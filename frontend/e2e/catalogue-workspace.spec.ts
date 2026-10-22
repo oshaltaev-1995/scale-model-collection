@@ -488,8 +488,59 @@ test('Catalogue overview opens DeAgostini series and keeps empty placeholders ou
 
   const istCard = page.getByRole('link', { name: /IST Models/ });
   await expect(istCard).toContainText('Coming soon');
-  await expect(istCard).toContainText('0 records');
+  await expect(istCard).not.toContainText('0 records');
   await expect(istCard).not.toContainText('prepared for future verified records');
+
+  const overviewCards = page.locator('.catalogue-overview-grid > li > a');
+  const desktopBoxes = await overviewCards.evaluateAll((cards) =>
+    cards.map((card) => {
+      const box = card.getBoundingClientRect();
+      return { height: box.height, left: box.left, top: box.top };
+    }),
+  );
+  expect(Math.max(...desktopBoxes.map(({ height }) => height))).toBeCloseTo(
+    Math.min(...desktopBoxes.map(({ height }) => height)),
+    0,
+  );
+  const desktopColumns = new Set(
+    desktopBoxes.filter(({ top }) => top === desktopBoxes[0]?.top).map(({ left }) => left),
+  ).size;
+  expect(desktopColumns).toBeGreaterThanOrEqual(3);
+  expect(desktopColumns).toBeLessThanOrEqual(4);
+  await capture(page, 'catalogue-overview-cards-en-1440-light.png');
+
+  await page.setViewportSize({ width: 900, height: 1000 });
+  await expectNoOverflow(page);
+  const mediumBoxes = await overviewCards.evaluateAll((cards) =>
+    cards.map((card) => {
+      const box = card.getBoundingClientRect();
+      return { left: box.left, top: box.top };
+    }),
+  );
+  expect(
+    new Set(mediumBoxes.filter(({ top }) => top === mediumBoxes[0]?.top).map(({ left }) => left))
+      .size,
+  ).toBeLessThanOrEqual(3);
+  await capture(page, 'catalogue-overview-cards-en-900-light.png');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expectNoOverflow(page);
+  const mobileBoxes = await overviewCards.evaluateAll((cards) =>
+    cards.map((card) => card.getBoundingClientRect().left),
+  );
+  expect(new Set(mobileBoxes).size).toBe(1);
+  await capture(page, 'catalogue-overview-cards-en-390-dark.png');
+
+  await page.goto(`${russianOrigin}/catalogue`);
+  await expect(page.getByRole('link', { name: /Саратовская линия/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /IST Models/ })).toContainText('Готовится');
+  await expectNoOverflow(page);
+  await capture(page, 'catalogue-overview-cards-ru-390-dark.png');
+
+  await page.goto(`${englishOrigin}/catalogue`);
 
   const makerPicker = page.getByLabel('Scale-model maker / publisher');
   await makerPicker.click();

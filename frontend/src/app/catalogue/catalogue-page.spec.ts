@@ -309,7 +309,7 @@ describe('CataloguePage', () => {
     expect(pickerText).toContain('New Maker');
     expect(pickerText).not.toContain('IST Models');
     expect(pickerText).toContain('Our Autoprom');
-    expect(pickerText).toContain('Saratov line (Tantal/Radon/Agat/Mossar)');
+    expect(pickerText).toContain('Saratov line');
     expect(listItems).toHaveBeenLastCalledWith(
       expect.objectContaining({ manufacturerGroup: 'saratov-lineage', sort: 'article' }),
     );
@@ -326,6 +326,7 @@ describe('CataloguePage', () => {
     ) as HTMLAnchorElement;
     expect(placeholder).not.toBeNull();
     expect(placeholder.textContent).toContain('Coming soon');
-    expect(placeholder.textContent).toContain('0 records');
+    expect(placeholder.textContent).not.toContain('0 records');
+    expect(placeholder.textContent).not.toContain('future verified records');
   });
 });

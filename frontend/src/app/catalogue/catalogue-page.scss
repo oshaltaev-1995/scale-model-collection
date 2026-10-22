@@ -9,9 +9,10 @@
 }
 
 .catalogue-overview-grid {
+  align-items: stretch;
   display: grid;
   gap: var(--ov-space-3);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.75rem), 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -25,25 +26,34 @@
   color: inherit;
   display: grid;
   gap: var(--ov-space-3);
-  grid-template-columns: 6rem minmax(0, 1fr);
-  min-height: 5.5rem;
-  padding: var(--ov-space-4);
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  height: 100%;
+  min-height: 6.25rem;
+  padding: var(--ov-space-3);
   text-decoration: none;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+  width: 100%;
 }
 
-.catalogue-overview-grid a:hover {
+.catalogue-overview-grid a:hover,
+.catalogue-overview-grid a:focus-visible {
   border-color: var(--ov-border-strong);
   box-shadow: var(--ov-shadow-subtle);
+  transform: translateY(-2px);
 }
 .catalogue-overview-grid li {
+  display: flex;
   min-width: 0;
 }
 .catalogue-overview-grid .catalogue-logo {
   align-items: center;
   display: flex;
-  height: 4rem;
+  height: 4.5rem;
   justify-content: center;
-  width: 6rem;
+  width: 6.5rem;
 }
 .catalogue-overview-grid img {
   height: 100%;
@@ -52,14 +62,16 @@
   width: 100%;
 }
 .catalogue-overview-copy {
+  align-content: center;
   display: grid;
   gap: 0.2rem;
   min-width: 0;
-  overflow-wrap: break-word;
 }
 .catalogue-overview-copy strong {
-  hyphens: auto;
+  hyphens: manual;
+  line-height: 1.2;
   overflow-wrap: normal;
+  text-wrap: balance;
   word-break: normal;
 }
 
@@ -72,10 +84,6 @@
 
   .catalogue-overview-grid .catalogue-logo {
     width: 4.5rem;
-  }
-
-  .catalogue-overview-copy strong {
-    overflow-wrap: anywhere;
   }
 }
 .catalogue-overview-grid small {
@@ -219,10 +227,6 @@ button:disabled {
 }
 
 @media (max-width: 64rem) {
-  .catalogue-overview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .catalogue-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

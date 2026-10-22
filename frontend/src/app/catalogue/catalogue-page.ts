@@ -244,8 +244,9 @@ export class CataloguePage implements OnInit, OnDestroy {
     const labels: Record<string, string> = {
       deagostini: 'DeAgostini',
       'nash-avtoprom': $localize`:@@cataloguePublicMakerNap:Our Autoprom`,
-      'saratov-lineage': $localize`:@@cataloguePublicMakerSaratov:Saratov line (Tantal/Radon/Agat/Mossar)`,
+      'saratov-lineage': $localize`:@@cataloguePublicMakerSaratov:Saratov line`,
     };
+    if (group.key === 'saratov-lineage') return labels[group.key];
     return group.display_name ?? group.name ?? labels[group.key] ?? group.key;
   }
 

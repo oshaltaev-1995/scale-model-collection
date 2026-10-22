@@ -43,18 +43,13 @@
               </span>
               <span class="catalogue-overview-copy">
                 <strong>{{ groupLabel(catalogue) }}</strong>
-                @if (catalogue.description && !catalogue.is_catalogue_placeholder) {
-                  <small>{{ catalogue.description }}</small>
-                }
-                @if (catalogue.logo_attribution) {
-                  <small class="logo-credit">{{ catalogue.logo_attribution }}</small>
-                }
                 @if (catalogue.is_catalogue_placeholder) {
                   <small class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</small>
+                } @else {
+                  <small
+                    >{{ catalogue.item_count }} {{ recordCountLabel(catalogue.item_count) }}</small
+                  >
                 }
-                <small
-                  >{{ catalogue.item_count }} {{ recordCountLabel(catalogue.item_count) }}</small
-                >
               </span>
             </a>
           </li>

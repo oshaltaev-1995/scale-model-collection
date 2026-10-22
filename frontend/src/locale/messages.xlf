@@ -2180,7 +2180,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">183,185</context>
+          <context context-type="linenumber">178,180</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
@@ -2640,7 +2640,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.ts</context>
-          <context context-type="linenumber">333</context>
+          <context context-type="linenumber">334</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.ts</context>
@@ -2659,7 +2659,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.ts</context>
-          <context context-type="linenumber">334</context>
+          <context context-type="linenumber">335</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.ts</context>
@@ -3041,7 +3041,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.ts</context>
-          <context context-type="linenumber">326</context>
+          <context context-type="linenumber">327</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.ts</context>
@@ -3641,7 +3641,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">86,87</context>
+          <context context-type="linenumber">81,82</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -3660,7 +3660,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">105</context>
+          <context context-type="linenumber">100</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -3675,7 +3675,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">106,107</context>
+          <context context-type="linenumber">101,102</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -3874,7 +3874,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">84,85</context>
+          <context context-type="linenumber">79,80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -4046,7 +4046,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">94,95</context>
+          <context context-type="linenumber">89,90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueNoBrand" datatype="html">
@@ -4064,7 +4064,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">114,116</context>
+          <context context-type="linenumber">109,111</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -4289,7 +4289,7 @@
         <source>Coming soon</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">53,55</context>
+          <context context-type="linenumber">47,48</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4300,14 +4300,14 @@
         <source>All models and search</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">64,69</context>
+          <context context-type="linenumber">59,64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSearchLabel" datatype="html">
         <source>Search Catalogue</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">71,73</context>
+          <context context-type="linenumber">66,68</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4330,21 +4330,21 @@
         <source>Model, alias, article or issue number</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">78,79</context>
+          <context context-type="linenumber">73,74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueAllBrands" datatype="html">
         <source>All prototype marques</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">96,97</context>
+          <context context-type="linenumber">91,92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueAllScales" datatype="html">
         <source>All scales</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">121,122</context>
+          <context context-type="linenumber">116,117</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -4355,7 +4355,7 @@
         <source>Order</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">128,129</context>
+          <context context-type="linenumber">123,124</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4370,7 +4370,7 @@
         <source>Catalogue order</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">130,131</context>
+          <context context-type="linenumber">125,126</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4385,7 +4385,7 @@
         <source>Title, A–Z</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">131,132</context>
+          <context context-type="linenumber">126,127</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4400,7 +4400,7 @@
         <source>Article / issue number</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">132,134</context>
+          <context context-type="linenumber">127,129</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4415,7 +4415,7 @@
         <source>Collection status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">136,137</context>
+          <context context-type="linenumber">131,132</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
@@ -4426,7 +4426,7 @@
         <source>All models</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">138,139</context>
+          <context context-type="linenumber">133,134</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
@@ -4437,7 +4437,7 @@
         <source>In my collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">139,140</context>
+          <context context-type="linenumber">134,135</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
@@ -4448,7 +4448,7 @@
         <source>Missing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">140,142</context>
+          <context context-type="linenumber">135,137</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
@@ -4459,7 +4459,7 @@
         <source>Show records</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">145,146</context>
+          <context context-type="linenumber">140,141</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4474,18 +4474,18 @@
         <source> Clear filters </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">148,151</context>
+          <context context-type="linenumber">143,146</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">192,194</context>
+          <context context-type="linenumber">187,189</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLoading" datatype="html">
         <source>Loading Catalogue records…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">167,169</context>
+          <context context-type="linenumber">162,164</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -4496,70 +4496,70 @@
         <source>Catalogue page unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">173,174</context>
+          <context context-type="linenumber">168,169</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cataloguePageFailureBody" datatype="html">
         <source> This page could not be loaded. Return to the previous page or retry. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">175,177</context>
+          <context context-type="linenumber">170,172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueReturnPreviousPage" datatype="html">
         <source> Previous page </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">178,180</context>
+          <context context-type="linenumber">173,175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueNoResultsTitle" datatype="html">
         <source>No matching records</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">189,190</context>
+          <context context-type="linenumber">184,185</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueNoResultsBody" datatype="html">
         <source>Try a broader search or clear one of the filters.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">190,191</context>
+          <context context-type="linenumber">185,186</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueEmptyTitle" datatype="html">
         <source>The Catalogue is empty</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">195,196</context>
+          <context context-type="linenumber">190,191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueEmptyBody" datatype="html">
         <source>Reference records will appear here when available.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">196,199</context>
+          <context context-type="linenumber">191,194</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueGridLabel" datatype="html">
         <source>Catalogue records</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">202,203</context>
+          <context context-type="linenumber">197,198</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cataloguePagesLabel" datatype="html">
         <source>Catalogue pages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">245,246</context>
+          <context context-type="linenumber">240,241</context>
         </context-group>
       </trans-unit>
       <trans-unit id="previousPage" datatype="html">
         <source> Previous </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">254,255</context>
+          <context context-type="linenumber">249,250</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4614,7 +4614,7 @@
         <source>Page <x id="INTERPOLATION" equiv-text="{{ page() }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ pageCount() }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">256,257</context>
+          <context context-type="linenumber">251,252</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4629,7 +4629,7 @@
         <source> Next </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
-          <context context-type="linenumber">263,264</context>
+          <context context-type="linenumber">258,259</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
@@ -4703,7 +4703,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="cataloguePublicMakerSaratov" datatype="html">
-        <source>Saratov line (Tantal/Radon/Agat/Mossar)</source>
+        <source>Saratov line</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.ts</context>
           <context context-type="linenumber">247</context>
@@ -4717,7 +4717,7 @@
         <source><x id="INTERPOLATION" equiv-text="count"/> Catalogue records</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.ts</context>
-          <context context-type="linenumber">275</context>
+          <context context-type="linenumber">276</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueContributionsEyebrow" datatype="html">

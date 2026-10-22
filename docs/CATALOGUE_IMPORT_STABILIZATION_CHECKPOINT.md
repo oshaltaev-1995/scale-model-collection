@@ -1,6 +1,6 @@
 # Catalogue import stabilization checkpoint — 2026-10-22
 
-Status: **TARGETED FIXES IMPLEMENTED; VALIDATION IN PROGRESS**. The production baseline is application
+Status: **FINAL LOCAL CANDIDATE VERIFIED; SELECTEL GATE PENDING**. The production baseline is application
 release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208` on schema
 `20261022_0060`. No production data has been changed by this package.
 
@@ -37,9 +37,12 @@ release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208` on schema
    Model-number aliases and historical production manufacturers make records
    discoverable, but add only low-confidence evidence and cannot auto-link on
    their own. Manual unlinked/exclude decisions remain available.
-4. DOCX wording/date formatting and Catalogue overview card alignment/status
-   copy are implemented. The existing shared Russian plural helper already
-   returns `52 позиции`; its regression test remains part of this package.
+4. DOCX wording/date formatting and a compact, equal-height Catalogue overview
+   grid are implemented. Overview cards now contain only the logo, title and
+   one count/status line; placeholders do not repeat `0 records`, and the public
+   Saratov label is `Saratov line` / `Саратовская линия`. The existing shared
+   Russian plural helper already returns `52 позиции`; its regression test
+   remains part of this package.
 
 ## Verification and release state
 
@@ -52,11 +55,18 @@ release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208` on schema
 - Focused Playwright browser pass: `5 passed` across the transfer workflow and
   Catalogue overview at phone/desktop viewport sizes; no tested console errors
   and no horizontal overflow.
+- Catalogue grid refinement: `8 passed` focused Angular tests and `1 passed`
+  focused Playwright scenario covering equal card heights, responsive column
+  reduction, placeholder copy, RU/EN and light/dark rendering at 1440, 900 and
+  390 px. Screenshots are in
+  `artifacts/ui-review/x3a-catalogue/catalogue-overview-cards-*` and were
+  inspected visually.
 - The owner's `143.xlsx` was opened read-only: `Коллекция` and `Бывшие` are the
   only sheets, their populated bounds are respectively rows 1–171 / 18 columns
   and row 7 / 18 columns, and the A1 row contains `Москвич 408`, `А1`,
   `С-СО-51Д`. The workbook was not uploaded, applied or modified.
-- Candidate SHA: not created.
+- Candidate SHA: the commit containing this checkpoint; the exact immutable SHA
+  is recorded by the Selectel gate evidence before execution.
 - Selectel gate: not started.
 - Backup/deploy: not started.
 

@@ -957,7 +957,16 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   protected catalogueChoiceChanged(): void {
-    this.invalidatePreviewReview();
+    this.reviewed = false;
+    this.activeImport.update((job) => {
+      if (!job || !job.summary['preview_hash']) return job;
+      const summary = { ...job.summary };
+      delete summary['preview_hash'];
+      return { ...job, summary };
+    });
+    this.notice.set(
+      $localize`:@@importPreviewStale:Settings changed. Save the mapping to build and review a new preview.`,
+    );
   }
 
   protected searchCatalogue(row: ImportPreviewRow): void {

@@ -581,6 +581,56 @@ describe('TransfersPage import state', () => {
     expect(page.reviewed).toBe(false);
   });
 
+  it('keeps the current preview visible while several Catalogue decisions are collected', () => {
+    const job = importJob('catalogue-batch', 'ready_to_apply');
+    job.summary = { preview_hash: 'ab'.repeat(32), source_rows: 2 };
+    page.openImport(job);
+    const rows = [
+      {
+        source_row_number: 2,
+        status: 'error' as const,
+        source: { cells: [] },
+        normalized: {
+          catalogue_match: {
+            state: 'review_required',
+            candidates: [],
+            selection: 'automatic_none',
+          },
+        },
+        issues: [{ code: 'CATALOGUE_MATCH_REVIEW_REQUIRED', blocking: true }],
+      },
+      {
+        source_row_number: 3,
+        status: 'error' as const,
+        source: { cells: [] },
+        normalized: {
+          catalogue_match: {
+            state: 'review_required',
+            candidates: [],
+            selection: 'automatic_none',
+          },
+        },
+        issues: [{ code: 'CATALOGUE_MATCH_REVIEW_REQUIRED', blocking: true }],
+      },
+    ];
+    page.previewRows.set(rows);
+    page.previewFilter.set('errors');
+    page.togglePreviewRow(2);
+    page.reviewed = true;
+
+    page.catalogueChoices[2] = 'unlinked';
+    page.catalogueChoiceChanged();
+    page.catalogueChoices[3] = 'unlinked';
+    page.catalogueChoiceChanged();
+
+    expect(page.previewRows()).toEqual(rows);
+    expect(page.previewFilter()).toBe('errors');
+    expect(page.expandedPreviewRow()).toBe(2);
+    expect(page.catalogueChoices).toMatchObject({ 2: 'unlinked', 3: 'unlinked' });
+    expect(page.activeImport()?.summary['preview_hash']).toBeUndefined();
+    expect(page.reviewed).toBe(false);
+  });
+
   it('finds and submits an exact manual Catalogue choice outside the shortlist', () => {
     const job = importJob('manual-search', 'ready_to_apply');
     job.summary = { preview_hash: 'ab'.repeat(32), source_rows: 1 };

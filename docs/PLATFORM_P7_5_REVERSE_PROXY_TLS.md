@@ -31,12 +31,12 @@ conflict was found. P7.2's measured one-backend-process/one-worker topology rema
 
 ## Decision and artifact map
 
-Use official, explicitly versioned `nginx:1.30.5-alpine` as the sole normal public ingress.
+Use official, explicitly versioned `nginx:1.30.6-alpine-slim` as the sole normal public ingress.
 Nginx is small and directly supports static serving, bounded proxying, redirects, gzip, TLS,
 cache and log policy without another runtime service. `infra/docker/edge.Dockerfile` builds the
 EN/RU Angular artifact and copies it into the Nginx image. No Node server runs in production.
-The versioned image tag was checked against the [official Docker image listing](https://hub.docker.com/_/nginx/tags?name=1.30.5-alpine)
-on 2026-09-19; the configuration follows Nginx's [TLS](https://nginx.org/en/docs/http/ngx_http_ssl_module.html),
+The versioned image tag was checked against the [official Docker image listing](https://hub.docker.com/_/nginx/tags?name=1.30.6-alpine)
+on 2026-10-23; the configuration follows Nginx's [TLS](https://nginx.org/en/docs/http/ngx_http_ssl_module.html),
 [access-log](https://nginx.org/en/docs/http/ngx_http_log_module.html) and
 [gzip](https://nginx.org/en/docs/http/ngx_http_gzip_module.html) directives. The exact image
 should be refreshed under normal security review before actual deployment.

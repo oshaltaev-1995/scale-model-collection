@@ -166,8 +166,7 @@ class ImportCatalogueIndex:
                     )
                     .join(
                         CatalogueManufacturer,
-                        CatalogueManufacturer.id
-                        == CatalogueProductionAssignment.manufacturer_id,
+                        CatalogueManufacturer.id == CatalogueProductionAssignment.manufacturer_id,
                     )
                     .where(CatalogueProductionAssignment.catalogue_item_id.in_(ids))
                 )

@@ -67,7 +67,9 @@ release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208` on schema
   `С-СО-51Д`. The workbook was not uploaded, applied or modified.
 - Candidate SHA: the commit containing this checkpoint; the exact immutable SHA
   is recorded by the Selectel gate evidence before execution.
-- Selectel gate: not started.
+- Selectel gate: the first candidate stopped at `backend format` before tests or
+  publication; the single formatter finding was corrected. The final candidate
+  gate is pending.
 - Backup/deploy: not started.
 
 ## Deferred by scope

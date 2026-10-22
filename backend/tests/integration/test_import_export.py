@@ -317,6 +317,7 @@ async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_ap
     )
     assert intent.status_code == 201, intent.text
     assert intent.json()["job"]["source_format"] == "csv"
+    assert intent.json()["job"]["mapping"] is None
     import_id = intent.json()["job"]["id"]
     storage.objects[intent.json()["upload"]["fields"]["key"]] = source
     assert (

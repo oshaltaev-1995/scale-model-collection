@@ -68,7 +68,10 @@ release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208` on schema
 - Candidate SHA: the commit containing this checkpoint; the exact immutable SHA
   is recorded by the Selectel gate evidence before execution.
 - Selectel gate: the first candidate stopped at `backend format` before tests or
-  publication; the single formatter finding was corrected. The final candidate
+  publication; the formatter finding was corrected. The next candidate exposed
+  an initial-import response validation regression because persisted mappings
+  are legitimately absent before mapping; the response contract and regression
+  coverage were corrected before any image publication. The final candidate
   gate is pending.
 - Backup/deploy: not started.
 

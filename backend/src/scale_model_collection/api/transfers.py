@@ -181,7 +181,7 @@ class ImportResponse(BaseModel):
     sheets: list[dict[str, object]]
     selected_sheet: str | None
     header_row: int | None
-    mapping: dict[str, object]
+    mapping: dict[str, object] | None
     mapping_revision: int
     approved_at: datetime | None
     applied_at: datetime | None

@@ -1,9 +1,9 @@
 # Catalogue logo sources and rights checkpoint
 
-Status: file-specific review and owner workflow implemented, 2026-10-21. Logo
-binaries remain in the owner's external working folder and in private object
-storage after an approved upload; they are not committed to Git and they are
-not Catalogue vehicle media.
+Status: owner workflow implemented and eight owner-generated navigation files
+activated, 2026-10-22. Logo binaries remain in the owner's external working
+folder and in private object storage after an approved upload; they are not
+committed to Git and they are not Catalogue vehicle media.
 
 ## Owner-approved OMA navigation artwork — 2026-10-22
 
@@ -23,6 +23,29 @@ DeAgostini logo in this set. Originals remain byte-for-byte in private object
 storage. A display-only WebP derivative trims transparent outer canvas with a
 safe margin and preserves alpha; it does not crop visible artwork. The files
 remain separate from `CatalogueMedia` and personal photographs.
+
+### Production activation record
+
+All eight approved files were activated append-only through the Owner/Admin
+workflow on 2026-10-22. The recorded SHA-256 values match the source-controlled
+manifest exactly. Each immutable original is stored under
+`catalogue-logos/<logo-id>/original.png`; the optimized transparent public
+derivative is stored under `catalogue-logos/<logo-id>/display.webp`.
+
+| File | Target | Active logo ID | Public surface |
+|---|---|---|---|
+| `Авторский логотип Автолегенды СССР.png` | series `9247bf3c-4983-4377-9e6b-b305c685d627` | `c85c45a5-002a-4d67-ab97-4089cb56da36` | `/ru/catalogue/series/9247bf3c-4983-4377-9e6b-b305c685d627` |
+| `Автолегенды СССР — грузовики-1.png` | series `cbc4c49c-28d8-4b74-8c13-aa57633ce4bb` | `b944ce78-2f0e-40f5-9ea5-305ca08d4d19` | `/ru/catalogue/series/cbc4c49c-28d8-4b74-8c13-aa57633ce4bb` |
+| `Автолегенды_ новая эпоха-2.png` | series `e852564d-fb53-4e64-a41c-43e808315426` | `113bda07-448a-4cdc-a625-d167f3d24d75` | `/ru/catalogue/series/e852564d-fb53-4e64-a41c-43e808315426` |
+| `Исправленная буква Л в логотипе-4.png` | series `21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4` | `1a8b79b2-2c66-4f7e-8c06-a285a240bed8` | `/ru/catalogue/series/21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4` |
+| `Исправленный логотип Саратовская линия.png` | group `saratov-lineage` | `434dfe73-d4be-4b2e-8e3c-3445ef05c003` | `/ru/catalogue` and the Saratov group route |
+| `Типографический знак Наш автопром-6.png` | group `nash-avtoprom` | `f28ade0b-2127-40d4-9cbf-f739561b1f5f` | `/ru/catalogue` and the NAP group route |
+| `Каталожный логотип IST Models-9.png` | manufacturer `36be965d-6008-5df4-9d2c-872123272b57` | `647ae55d-2f14-4823-a663-5441eadd1f08` | `/ru/catalogue/manufacturers/36be965d-6008-5df4-9d2c-872123272b57` |
+| `Редакционный логотип DIP MODELS-7.png` | manufacturer `082e239a-3f2d-5c4a-944a-3aa6a6cc16a0` | `3deb02d9-44bf-4017-8e29-5db1ce4f2e16` | `/ru/catalogue/manufacturers/082e239a-3f2d-5c4a-944a-3aa6a6cc16a0` |
+
+RU/EN public overview and the DeAgostini four-series view were checked after
+activation. DeAgostini intentionally retains a text-only publisher card because
+the approved set contains no publisher-wide DeAgostini artwork.
 
 ## Display context and legal decision rule
 

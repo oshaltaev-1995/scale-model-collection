@@ -1881,6 +1881,33 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-22 current production note — Catalogue navigation and transfers:**
+application release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208`, schema
+`20261022_0060`, backend digest
+`sha256:acfad8be2bcc2c7678c1cff57701137cdabb8817272a05654f9ba065ef3f6656`
+and edge digest
+`sha256:a27676fb0e56c9a69e89b25ce51a7ff15bf7b0409999e03fc1566184cccd5566`
+are live. The exact Selectel gate passed with zero Critical/High findings;
+GitHub Actions were not used. The independent rollback point is backup
+`20261022T061616Z-d292562a` / restic snapshot
+`dceadc2a0ec997269d8115bb4913cc6efee6845bc4a4e08d5b807ef2c144961e`;
+the protected production record is under
+`/var/lib/omaverstas/deployments/release-34a2dddc7bb6ddf692c66939d9dfb1f1aab15208/20261022T081514Z/`.
+The release adds the honest empty IST Models and DiP Models routes, four-series
+DeAgostini navigation, owner-generated logo derivatives, CSV/XLSX plus bounded
+simple-table DOCX staging, fail-closed Catalogue linking and the ten-scenario
+import/export/analytics matrix. All eight owner-approved generated artworks are
+active by exact checksum and target; the earlier external candidates remain
+inactive. The real owner workbook `143.xlsx` was inspected locally and staged
+in production without apply. Production job
+`2d8bf5d5-037c-4f6d-9a60-f1002201b0a3` preserved the exact source checksum and
+left all 98 Catalogue-review decisions explicit; no CollectionItem was created.
+The cutover retained all 1,042 Catalogue identities, 1,304 media rows, 64 active
+review decisions, 1,042 active selections and the active Saratov publication by
+exact fingerprints. Closed Alpha enforcement, Community and Messaging/Exchange
+retained their existing enabled state. See `CATALOGUE_COMPLETION_CHECKPOINT.md`;
+this package does not close the separate legal remainder.
+
 **2026-10-22 current production note — Catalogue completion:** application
 release `abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe`, schema
 `20261021_0059`, backend digest

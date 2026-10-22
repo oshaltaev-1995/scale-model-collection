@@ -1,8 +1,8 @@
 # Catalogue completion checkpoint — 2026-10-22
 
 Status: **DEPLOYED AND VERIFIED**. Application release
-`abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe` is live on schema
-`20261021_0059`; this checkpoint does not close all of P7 or RELEASE-LEGAL.
+`34a2dddc7bb6ddf692c66939d9dfb1f1aab15208` is live on schema
+`20261022_0060`; this checkpoint does not close all of P7 or RELEASE-LEGAL.
 
 ## Completed in production
 
@@ -33,8 +33,23 @@ Status: **DEPLOYED AND VERIFIED**. Application release
   expands Catalogue and personal-item discovery beyond the former 20/50-row
   tails without changing manual wishes or acquisition price semantics.
 - Owner-only logo upload/history/disable and public logo projection are
-  implemented separately from vehicle/personal media. All 13 current external
-  candidates remain file-specific fallbacks pending sufficient rights evidence.
+  implemented separately from vehicle/personal media. The 13 earlier external
+  candidates remain file-specific fallbacks pending sufficient rights evidence;
+  eight separately supplied owner-approved generated navigation artworks are
+  pinned by exact target and checksum in
+  `reference/catalogue/catalogue-navigation-logos-v1.json`.
+- IST Models and DiP Models are explicit public `Coming soon` manufacturer
+  placeholders with stable routes and zero CatalogueItems. They remain available
+  in Owner authoring without entering item search filters or Catalogue pickers.
+- DeAgostini overview navigation exposes its four actual series with factual
+  310 / 56 / 39 / 80 totals and retains the aggregate 485-item route.
+- Private tabular transfer accepts CSV, XLSX and bounded simple-table DOCX via
+  the existing staged parse, mapping, preview and atomic apply flow. Catalogue
+  links are fail-closed: exact reviewed matches may be selected, ambiguous rows
+  remain explicit, and imports never merge merely similar physical items.
+- Export and analytics retain physical-instance status, currency and series
+  semantics; the versioned ten-scenario matrix freezes round-trip, ambiguity,
+  duplicate, failure and analytics expectations.
 - Owner Catalogue authoring uses server-side search/filtering and 24-item
   pagination rather than rendering all 1,042 rows. Long names, status chips and
   workspace links remain bounded on desktop and mobile, with exact-version
@@ -47,7 +62,7 @@ Status: **DEPLOYED AND VERIFIED**. Application release
 - Four evidence-backed Russian display-title corrections were applied through
   the guarded, idempotent and audited reconciliation command. Canonical source
   names, UUIDs, articles, issue values and relationships were not changed.
-- Additive schema head is `20261021_0059`.
+- Additive schema head is `20261022_0060`.
 
 ## Verification evidence
 
@@ -55,15 +70,19 @@ Status: **DEPLOYED AND VERIFIED**. Application release
 - Backend mypy: PASS, 162 source files.
 - Focused backend unit/integration: PASS, 36 tests in the final affected slice;
   logo migration/storage and schema checks also pass in their dedicated runs.
-- Frontend i18n: PASS, 2,584 EN / 2,584 RU messages.
-- Focused frontend unit: PASS, 37 tests across the eight directly affected specs.
+- Frontend i18n: PASS, 2,598 EN / 2,598 RU messages.
+- Focused final picker regression: PASS, 5 tests; the full final gate ran 416
+  frontend unit tests.
 - Frontend lint/build: PASS. Existing bundle-budget warnings remain warnings.
-- Alembic: one head at `20261021_0059`; current isolated automation database is
+- Alembic: one head at `20261022_0060`; current isolated automation database is
   at head and `alembic check` reports no drift.
-- Selectel gate: PASS for the exact release, with 1,708 backend tests passing
-  (4 skipped), 412 frontend unit tests passing and 161 Playwright tests passing
+- Selectel gate: PASS for the exact release, with 1,717 backend tests passing
+  (4 skipped), 416 frontend unit tests passing and 162 Playwright tests passing
   (1 skipped, no retries in the final run). Backend and edge scans found zero
-  Critical/High vulnerabilities. GitHub Actions were not used.
+  Critical/High vulnerabilities. The first unchanged-SHA attempt reached the
+  external npm registry timeout only; its evidence was retained and one bounded
+  retry passed after the registry returned normally. GitHub Actions were not
+  used.
 - Exact-candidate browser and visual verification covered RU/EN, dark/light and
   1440/900/390 layouts in the available Chrome Owner/Admin session. Catalogue
   overview, both current and legacy Saratov links, NAP, manufacturer, series,
@@ -74,29 +93,55 @@ Status: **DEPLOYED AND VERIFIED**. Application release
   and Safari User 2 were not available to the automation session and are
   recorded as `NOT TESTED` rather than inferred.
 
+## Real owner workbook checkpoint
+
+- `/Users/olegshaltaev/Desktop/каталог/original logo/143.xlsx` was inspected
+  read-only at SHA-256
+  `1ef54aecb407e299ee22efb44632e83f195285306f0043d1c9fa8bb984bca081`
+  (54,508 bytes). No CollectionItem was created or changed.
+- `Коллекция` is `A1:R171`: 166 source rows produced 152 preview warnings,
+  seven errors and seven skipped rows. Rows 33, 44, 45, 69 and 107 use the
+  unsupported packaging-date value `Репринт`; row 163 uses `—`; row 171 is a
+  totals/formula row without an item name.
+- `Бывшие` is `A1:R7`: its one data row has no sheet-local header and therefore
+  requires an explicit header/mapping decision rather than a guessed import.
+- This is intentionally a dry-run result. Apply remains blocked until the owner
+  resolves those mappings; the staged import contract is working as designed.
+- The same exact source was then uploaded into the private production staging
+  flow as job `2d8bf5d5-037c-4f6d-9a60-f1002201b0a3`. Mapping revision 2 uses
+  sheet `Коллекция`, header row 5, RUB and explicit `packaging.status=present`;
+  personal value categories remain ignored rather than silently creating global
+  categories. Its frozen preview contains 166 rows: 54 warnings, 105 errors and
+  seven skipped rows, including 98 explicit Catalogue-review decisions, 32
+  proposed Catalogue links and 22 unlinked rows. `applied_at` remains null and
+  no CollectionItem was created. The source bytes and SHA-256 match the local
+  file, and the private source remains retained under the normal expiry policy.
+
 ## Production release
 
-- Backend: `sha256:e0ae833cb47d2d0049bf4e10693a8a5b97622e877b605cb50a8d731852ff5760`.
-- Edge: `sha256:5a492e5d2de17aab4c0ce5c2dbd0ee5c859dfaea18a8c9e1d069ad444effe34d`.
-- Independent backup: `20261022T000135Z-ffeda8fe`, restic snapshot
-  `53e075dfdefeb92b6e2eb862b31b03f718d2639b9fd2214f22cdc8e82dc51ce5`.
+- Backend: `sha256:acfad8be2bcc2c7678c1cff57701137cdabb8817272a05654f9ba065ef3f6656`.
+- Edge: `sha256:a27676fb0e56c9a69e89b25ce51a7ff15bf7b0409999e03fc1566184cccd5566`.
+- Independent backup: `20261022T061616Z-d292562a`, restic snapshot
+  `dceadc2a0ec997269d8115bb4913cc6efee6845bc4a4e08d5b807ef2c144961e`.
 - Protected gate and deployment evidence:
-  `/var/lib/omaverstas-builder/evidence/abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe/gate.json`
+  `/var/lib/omaverstas-builder/evidence/34a2dddc7bb6ddf692c66939d9dfb1f1aab15208/gate.json`
   and
-  `/var/lib/omaverstas/deployments/release-abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe/20261022T000133Z/`.
-- The `0058 -> 0059` cutover retained 1,042 Catalogue items, 1,304 media rows,
+  `/var/lib/omaverstas/deployments/release-34a2dddc7bb6ddf692c66939d9dfb1f1aab15208/20261022T081514Z/`.
+- The `0059 -> 0060` cutover retained 1,042 Catalogue items, 1,304 media rows,
   all 64 active review decisions, all 1,042 active media selections and the one
   active cohort publication with identical cutover/post fingerprints. No
   historical media reconciliation was run. Four title edits produced four
   dedicated audit events and an idempotent follow-up found no remaining edit.
-- Logo management is live but `catalogue_logos` intentionally contains zero
-  active rows: each of the 13 external files remains an entity-specific fallback
-  until adequate rights evidence exists.
+- Exactly eight generated-logo rows are active. Their immutable row IDs,
+  target IDs, source checksums and public routes are recorded in
+  `CATALOGUE_LOGO_SOURCES.md`; all match
+  `reference/catalogue/catalogue-navigation-logos-v1.json`. The earlier 13
+  external candidates remain inactive. Public smoke confirmed the NAP,
+  Saratov, IST and DiP overview cards and all four DeAgostini series cards.
 - Closed Alpha enforcement, Community and Messaging/Exchange remained enabled.
-  The host monitor reports healthy app/mail/backup/TLS checks but withholds
-  heartbeat because disk use (73.68%) and swap use cross the configured resource
-  warning threshold. Available memory was 6.3 GiB, so swap occupancy alone is
-  not treated as current memory pressure; the warning was not relabelled healthy.
+  A bounded prune of the isolated release builder cache reduced root disk use
+  from 73% to 62% without deleting production images or evidence. The fresh
+  monitor cycle delivered heartbeat and reports application, mail, backup and
+  TLS healthy; `swap_in_use` remains a truthful non-failing resource warning.
 
-The next agreed package is XLSX/CSV import plus analytics verification. It does
-not begin automatically. Archive/offline/synchronisation remain later work.
+Archive/offline/synchronisation remain later work.

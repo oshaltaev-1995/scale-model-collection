@@ -368,7 +368,10 @@ async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_ap
     assert mapped.json()["selected_sheet"] == "CSV"
     assert mapped.json()["header_row"] == 1
     assert mapped.json()["mapping"]["columns"] == mapping["columns"]
-    assert mapped.json()["mapping"]["category_values"] == mapping["category_values"]
+    assert mapped.json()["mapping"]["category_values"] == {
+        "Common": {"category_id": None, "new_name": "Imported common"},
+        "Late category": {"category_id": None, "new_name": "Imported late"},
+    }
     assert (
         await _run_until(
             database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}

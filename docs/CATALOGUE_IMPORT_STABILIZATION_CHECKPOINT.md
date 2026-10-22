@@ -71,7 +71,11 @@ release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208` on schema
   publication; the formatter finding was corrected. The next candidate exposed
   an initial-import response validation regression because persisted mappings
   are legitimately absent before mapping; the response contract and regression
-  coverage were corrected before any image publication. The final candidate
+  coverage were corrected before any image publication. A subsequent full
+  backend run passed `1717` tests and skipped `4`, with one assertion mismatch:
+  the canonical mapping response explicitly includes `category_id: null` for a
+  requested new Category. The assertion now checks that normalized API contract
+  instead of comparing it to the shorter request payload. The final candidate
   gate is pending.
 - Backup/deploy: not started.
 

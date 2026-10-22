@@ -73,7 +73,27 @@ After parsing, the user chooses a sheet and any header row within the displayed 
 
 Blank cells remain absent rather than invented. Scale shorthand such as `43` or `1/43` can normalize to `1:43`. Exact day, numeric or EN/RU named month/year, year (including Russian `г.`/`год` suffixes and integral numeric Excel cells), unambiguous month/year or year ranges, and recognized approximate period text normalize to `start`, `end`, `precision`, and preserved `display_text`. Beginning/middle/end-of-year expressions retain `approximate` precision and use January–April, May–August, and September–December boundaries respectively; beginning/middle/end-of-decade expressions use years 0–2, 3–6, and 7–9. These deterministic boundaries support ordering and filtering but never replace the preserved collector-facing text. Parsing is anchored and fail-closed: malformed, reversed, or genuinely ambiguous free text blocks the row rather than being guessed. Money uses exact decimal text and requires an uppercase three-letter currency, supplied by a mapped value or explicit default. Currency conversion is never performed.
 
-The preview shows source cells beside normalized records and stable warning/error codes. It is paged rather than truncated, while complete distinct Category source values and Tag decisions are summarized from every persisted preview row. Tag preview classifies owner Tags as reviewed existing IDs or planned definitions, reports invalid names, normalized duplicates, and the 50-Tag Item limit, and creates no definitions or assignments. Exact canonical-equivalent normalized rows and a previously applied identical source hash are advisory warnings only: neither blocks apply, merges rows, nor changes holding role. Blocking rows prevent approval unless the owner explicitly enables skip-invalid-rows; skipped rows remain visible in the frozen preview and completion summary. Category, characteristic, and Tag definition creation happens only during the approved apply transaction, never during preview.
+The preview is a compact 25-row page rather than a technical dump. Its primary table shows source
+row, model, maker/series context, a short human status, Catalogue decision and the available action.
+Whole-preview counters drive `all`, attention, error, warning, ready, unlinked and excluded filters;
+they never describe only the current page. Expanding one row shows source cells, normalized values,
+stable issues, Catalogue candidates with match reasons, full Catalogue search and the frozen user
+decision. Raw JSON is retained only in a collapsed diagnostic disclosure.
+
+Selected sheet, header, mapping, Catalogue decisions and supported row corrections are persisted in
+the versioned mapping. A correction targets one mapped scalar field on one source row, preserves the
+original cell beside the explicit override and rebuilds the complete preview. Formula execution,
+silent guessing, arbitrary category/Tag edits and global Catalogue creation remain forbidden. Fields
+outside this bounded correction contract must be fixed in the source file and uploaded as a new job.
+
+Complete distinct Category source values and Tag decisions are still summarized from every persisted
+preview row. Tag preview classifies owner Tags as reviewed existing IDs or planned definitions,
+reports invalid names, normalized duplicates, and the 50-Tag Item limit, and creates no definitions
+or assignments. Exact canonical-equivalent normalized rows and a previously applied identical source
+hash are advisory warnings only: neither blocks apply, merges rows, nor changes holding role.
+Blocking rows prevent approval unless the owner explicitly enables skip-invalid-rows; skipped rows
+remain visible in the frozen preview and completion summary. Category, characteristic, and Tag
+definition creation happens only during the approved apply transaction, never during preview.
 
 Money normalization is shared by XLSX and CSV: a decimal point or one comma without a dot is
 accepted; spaces/NBSP and decimal commas produce a visible normalization warning; mixed punctuation
@@ -190,9 +210,17 @@ Every API lookup, collection/category/characteristic/Tag selection, preview row,
 
 ## API and Responsive UI
 
-Owner-scoped API endpoints cover import intent/finalize/list/detail/mapping/preview/approve/apply and export create/list/detail/download-grant. Unsafe requests reuse the same-origin CSRF header plus Origin/Referer validation.
+Owner-scoped API endpoints cover import intent/finalize/list/detail/mapping/preview/approve/apply and
+export create/list/detail/download-grant. Preview defaults to 25 rows, accepts the documented filter
+set and returns whole-revision counters with the selected-page total. Unsafe requests reuse the
+same-origin CSRF header plus Origin/Referer validation.
 
-The EN/RU Angular workspace presents a touch-friendly phone workflow: upload progress, sheet/header context, explicit mapping, source-to-normalized preview, visible issues, immutable-review confirmation, completion report, export scope, background state, expiry, and download. Jobs continue when the page is left. Playwright covers the full phone import flow, all-data export/download grant, and Russian system states.
+The EN/RU Angular workspace presents a touch-friendly phone workflow: upload progress, sheet/header
+context, explicit mapping, compact filtered preview, expandable row review/correction, immutable-review
+confirmation, completion report, export scope, background state, expiry, and download. Jobs continue
+when the page is left. The compact table becomes readable row cards at phone width without horizontal
+overflow. Playwright covers the full phone import flow, explicit row correction, all-data
+export/download grant, and Russian system states.
 
 ## Validation Evidence
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any
@@ -34,6 +35,25 @@ def _normal(value: object | None, maximum_length: int = 500) -> str | None:
 
 
 _CODE_HOMOGLYPHS = str.maketrans({"а": "a", "в": "b", "е": "e", "к": "k", "м": "m"})
+_ALPHANUMERIC = re.compile(r"[^0-9a-zа-яё]+", re.IGNORECASE)
+_CITY_QUALIFIER = re.compile(r"\s*\(\s*г\.?\s+[^)]*\)\s*$", re.IGNORECASE)
+
+
+def _identity_keys(value: object | None) -> set[str]:
+    """Return conservative import-only spelling keys without changing Catalogue identity."""
+    normalized = _normal(value)
+    if normalized is None:
+        return set()
+    compact = _ALPHANUMERIC.sub("", normalized)
+    return {normalized, compact} if compact else {normalized}
+
+
+def _manufacturer_keys(value: object | None) -> set[str]:
+    normalized = _normal(value, 160)
+    if normalized is None:
+        return set()
+    without_city = _CITY_QUALIFIER.sub("", normalized)
+    return {key for candidate in (normalized, without_city) for key in _identity_keys(candidate)}
 
 
 def _historical_code_keys(value: object | None) -> set[str]:
@@ -87,10 +107,13 @@ class ImportCatalogueIndex:
         self.alias_codes: dict[UUID, set[str]] = defaultdict(set)
         self.articles: dict[UUID, set[str]] = defaultdict(set)
         self.by_name: dict[str, set[UUID]] = defaultdict(set)
+        self.by_identity: dict[str, set[UUID]] = defaultdict(set)
         self.by_alias: dict[str, set[UUID]] = defaultdict(set)
         self.by_article: dict[str, set[UUID]] = defaultdict(set)
         self.by_issue: dict[str, set[UUID]] = defaultdict(set)
         self.production_manufacturers: dict[UUID, set[str]] = defaultdict(set)
+        self.manufacturer_keys: dict[UUID, set[str]] = defaultdict(set)
+        self.production_manufacturer_keys: dict[UUID, set[str]] = defaultdict(set)
 
     @classmethod
     async def load(cls, session: AsyncSession) -> ImportCatalogueIndex:
@@ -121,8 +144,22 @@ class ImportCatalogueIndex:
         for item, manufacturer, series, brand, scale in rows:
             value.rows[item.id] = (item, manufacturer, series, brand, scale)
             value.by_name[item.normalized_name].add(item.id)
+            value.manufacturer_keys[item.id].update(_manufacturer_keys(manufacturer.name))
+            value.manufacturer_keys[item.id].update(
+                _manufacturer_keys(manufacturer.display_name_ru)
+            )
+            value.manufacturer_keys[item.id].update(
+                _manufacturer_keys(manufacturer.display_name_en)
+            )
+            for key in _identity_keys(item.name):
+                value.by_identity[key].add(item.id)
             if item.normalized_display_name_ru:
                 value.by_name[item.normalized_display_name_ru].add(item.id)
+                for key in _identity_keys(item.display_name_ru):
+                    value.by_identity[key].add(item.id)
+            if item.display_name_en:
+                for key in _identity_keys(item.display_name_en):
+                    value.by_identity[key].add(item.id)
             article = _normal(item.article_number, 100)
             issue = _normal(item.issue_number, 64)
             if article:
@@ -140,6 +177,8 @@ class ImportCatalogueIndex:
             ).all():
                 value.aliases[item_id].add(normalized)
                 value.by_name[normalized].add(item_id)
+                for key in _identity_keys(normalized):
+                    value.by_identity[key].add(item_id)
                 for code in _historical_code_keys(normalized):
                     value.alias_codes[item_id].add(code)
                     value.by_alias[code].add(item_id)
@@ -172,6 +211,9 @@ class ImportCatalogueIndex:
                 )
             ).all():
                 value.production_manufacturers[item_id].add(normalized_name)
+                value.production_manufacturer_keys[item_id].update(
+                    _manufacturer_keys(normalized_name)
+                )
         return value
 
     def candidate(
@@ -211,9 +253,13 @@ class ImportCatalogueIndex:
         issue_keys = _historical_code_keys(item_data.get("model_number"))
         scale = str(item_data.get("scale") or "").replace(" ", "") or None
         candidate_ids: set[UUID] = set()
+        identity_keys: set[str] = set()
         for identity in (name, prototype):
             if identity:
                 candidate_ids.update(self.by_name.get(identity, set()))
+                for key in _identity_keys(identity):
+                    identity_keys.add(key)
+                    candidate_ids.update(self.by_identity.get(key, set()))
         if article:
             candidate_ids.update(self.by_article.get(article, set()))
         if issue:
@@ -238,11 +284,29 @@ class ImportCatalogueIndex:
             elif identity_values & self.aliases[item_id]:
                 reasons.append("alias")
                 score += 40
-            maker_match = manufacturer == maker.normalized_name if manufacturer else False
+            elif identity_keys & {
+                key
+                for value in (item.name, item.display_name_ru, item.display_name_en)
+                for key in _identity_keys(value)
+            }:
+                reasons.append("normalized_name")
+                score += 45
+            manufacturer_keys = _manufacturer_keys(manufacturer)
+            catalogue_maker_keys = self.manufacturer_keys[item_id] or {
+                key
+                for value in (maker.name, maker.display_name_ru, maker.display_name_en)
+                for key in _manufacturer_keys(value)
+            }
+            historical_maker_keys = self.production_manufacturer_keys[item_id] or {
+                key
+                for value in self.production_manufacturers[item_id]
+                for key in _manufacturer_keys(value)
+            }
+            maker_match = bool(manufacturer_keys & catalogue_maker_keys)
             if maker_match:
                 reasons.append("manufacturer")
                 score += 30
-            elif manufacturer and manufacturer in self.production_manufacturers[item_id]:
+            elif manufacturer_keys & historical_maker_keys:
                 reasons.append("historical_manufacturer")
                 score += 10
             series_match = (

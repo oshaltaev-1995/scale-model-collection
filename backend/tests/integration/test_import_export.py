@@ -362,6 +362,13 @@ async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_ap
             "Common": {"new_name": "Imported common"},
             "Late category": {"new_name": "Imported late"},
         },
+        "row_overrides": [
+            {
+                "source_row_number": 4,
+                "target": "acquisition.price",
+                "value": "999.95",
+            }
+        ],
     }
     mapped = await client.put(f"/api/v1/imports/{import_id}/mapping", headers=headers, json=mapping)
     assert mapped.status_code == 200, mapped.text
@@ -372,6 +379,7 @@ async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_ap
         "Common": {"category_id": None, "new_name": "Imported common"},
         "Late category": {"category_id": None, "new_name": "Imported late"},
     }
+    assert mapped.json()["mapping"]["row_overrides"] == mapping["row_overrides"]
     assert (
         await _run_until(
             database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}
@@ -390,6 +398,24 @@ async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_ap
     assert second_page.json()["page"] == 2
     assert second_page.json()["total"] == 205
     assert second_page.json()["rows"][4]["source_row_number"] == 206
+    counts = second_page.json()["counts"]
+    assert counts["all"] == 205
+    assert counts["attention"] == counts["warnings"] + counts["errors"]
+    assert (
+        counts["all"]
+        == counts["ready"] + counts["warnings"] + counts["errors"] + counts["excluded"]
+    )
+    warnings_page = await client.get(
+        f"/api/v1/imports/{import_id}/preview",
+        params={"filter": "warnings", "page_size": 25},
+    )
+    assert warnings_page.status_code == 200
+    assert warnings_page.json()["total"] == counts["warnings"]
+    assert all(row["status"] == "warning" for row in warnings_page.json()["rows"])
+    first_page = await client.get(f"/api/v1/imports/{import_id}/preview")
+    corrected_row = first_page.json()["rows"][2]
+    assert corrected_row["normalized"]["acquisition"]["price"] == "999.95"
+    assert any(issue["code"] == "USER_VALUE_OVERRIDE_APPLIED" for issue in corrected_row["issues"])
 
     preview_hash = ready["summary"]["preview_hash"]
     assert (

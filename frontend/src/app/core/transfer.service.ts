@@ -40,6 +40,11 @@ export interface ImportMappingRequest {
     action: 'auto' | 'link' | 'unlinked' | 'exclude';
     catalogue_item_id?: string;
   }[];
+  row_overrides?: {
+    source_row_number: number;
+    target: string;
+    value: string | number | boolean | null;
+  }[];
 }
 
 export type ImportPersistedMapping = Partial<
@@ -174,13 +179,18 @@ export interface ImportSourceCell {
   value: unknown;
   formula: boolean;
   target: string;
+  override_value?: unknown;
 }
+
+export type ImportPreviewFilter =
+  'all' | 'attention' | 'errors' | 'warnings' | 'ready' | 'unlinked' | 'excluded';
 
 export interface ImportPreviewPage {
   rows: ImportPreviewRow[];
   page: number;
   page_size: number;
   total: number;
+  counts: Record<ImportPreviewFilter, number>;
 }
 
 export interface ExportJob {
@@ -241,9 +251,14 @@ export class TransferService {
     return this.http.put<ImportJob>(`${this.apiBase}/imports/${id}/mapping`, input);
   }
 
-  previewImport(id: string, page = 1, pageSize = 50): Observable<ImportPreviewPage> {
+  previewImport(
+    id: string,
+    page = 1,
+    pageSize = 25,
+    filter: ImportPreviewFilter = 'all',
+  ): Observable<ImportPreviewPage> {
     return this.http.get<ImportPreviewPage>(`${this.apiBase}/imports/${id}/preview`, {
-      params: { page, page_size: pageSize },
+      params: { page, page_size: pageSize, filter },
     });
   }
 

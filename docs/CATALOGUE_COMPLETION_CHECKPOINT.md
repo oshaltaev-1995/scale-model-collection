@@ -35,9 +35,9 @@ Status: **DEPLOYED AND VERIFIED**. Application release
 - Owner-only logo upload/history/disable and public logo projection are
   implemented separately from vehicle/personal media. The 13 earlier external
   candidates remain file-specific fallbacks pending sufficient rights evidence;
-  eight separately supplied owner-approved generated navigation artworks are
+  nine separately supplied owner-approved generated navigation artworks are
   pinned by exact target and checksum in
-  `reference/catalogue/catalogue-navigation-logos-v1.json`.
+  `reference/catalogue/catalogue-navigation-logos-v2.json`.
 - IST Models and DiP Models are explicit public `Coming soon` manufacturer
   placeholders with stable routes and zero CatalogueItems. They remain available
   in Owner authoring without entering item search filters or Catalogue pickers.
@@ -132,10 +132,10 @@ Status: **DEPLOYED AND VERIFIED**. Application release
   active cohort publication with identical cutover/post fingerprints. No
   historical media reconciliation was run. Four title edits produced four
   dedicated audit events and an idempotent follow-up found no remaining edit.
-- Exactly eight generated-logo rows are active. Their immutable row IDs,
+- Exactly nine generated-logo rows are active. Their immutable row IDs,
   target IDs, source checksums and public routes are recorded in
   `CATALOGUE_LOGO_SOURCES.md`; all match
-  `reference/catalogue/catalogue-navigation-logos-v1.json`. The earlier 13
+  `reference/catalogue/catalogue-navigation-logos-v2.json`. The earlier 13
   external candidates remain inactive. Public smoke confirmed the NAP,
   Saratov, IST and DiP overview cards and all four DeAgostini series cards.
 - Closed Alpha enforcement, Community and Messaging/Exchange remained enabled.

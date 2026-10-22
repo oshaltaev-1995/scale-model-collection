@@ -8,7 +8,7 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.api.collections import _owned_collection
@@ -115,6 +115,21 @@ class CatalogueRowDecision(StrictRequest):
         return self
 
 
+class ImportRowOverride(StrictRequest):
+    source_row_number: int = Field(ge=1)
+    target: str = Field(min_length=1, max_length=200)
+    value: str | int | float | bool | None = None
+
+    @field_validator("value")
+    @classmethod
+    def bounded_value(
+        cls, value: str | int | float | bool | None
+    ) -> str | int | float | bool | None:
+        if isinstance(value, str) and len(value) > 50_000:
+            raise ValueError("row override value is too long")
+        return value
+
+
 class ImportMappingRequest(StrictRequest):
     sheet_name: str = Field(min_length=1, max_length=255)
     header_row: int = Field(ge=1)
@@ -128,6 +143,7 @@ class ImportMappingRequest(StrictRequest):
     default_packaging_status: Literal["present", "none", "unknown"] | None = None
     skip_invalid_rows: bool = False
     catalogue_decisions: list[CatalogueRowDecision] = Field(default_factory=list, max_length=20_000)
+    row_overrides: list[ImportRowOverride] = Field(default_factory=list, max_length=20_000)
 
     @field_validator("default_currency")
     @classmethod
@@ -139,6 +155,14 @@ class ImportMappingRequest(StrictRequest):
     def unique_catalogue_rows(cls, value: list[CatalogueRowDecision]) -> list[CatalogueRowDecision]:
         if len({row.source_row_number for row in value}) != len(value):
             raise ValueError("catalogue decisions must identify unique source rows")
+        return value
+
+    @field_validator("row_overrides")
+    @classmethod
+    def unique_row_overrides(cls, value: list[ImportRowOverride]) -> list[ImportRowOverride]:
+        identities = {(entry.source_row_number, entry.target) for entry in value}
+        if len(identities) != len(value):
+            raise ValueError("row overrides must identify unique row and target pairs")
         return value
 
 
@@ -210,6 +234,7 @@ class ImportPreviewPage(BaseModel):
     page: int
     page_size: int
     total: int
+    counts: dict[str, int]
 
 
 class ExportResponse(BaseModel):
@@ -543,6 +568,12 @@ async def map_import(
             for decision in payload.catalogue_decisions
         ):
             raise auth_error("IMPORT_MAPPING_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+        if any(
+            override.source_row_number <= payload.header_row
+            or override.source_row_number > int(str(sheet["rows"]))
+            for override in payload.row_overrides
+        ):
+            raise auth_error("IMPORT_MAPPING_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
         targets = [column.target for column in payload.columns if column.target != "ignore"]
         mapped_columns = [column.column for column in payload.columns]
         expected_columns = set(range(1, int(str(sheet["columns"])) + 1))
@@ -554,6 +585,13 @@ async def map_import(
             or "item.name" not in targets
             or any(target == "unresolved" for target in targets)
         ):
+            raise auth_error("IMPORT_MAPPING_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+        overridable_targets = {
+            target
+            for target in targets
+            if target != "catalogue.id" and target not in {"category", "tags"}
+        }
+        if any(override.target not in overridable_targets for override in payload.row_overrides):
             raise auth_error("IMPORT_MAPPING_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
         existing_ids: list[UUID] = []
         for target in targets:
@@ -718,19 +756,36 @@ async def get_import_preview(
     auth: CurrentAuth,
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
-    page_size: Annotated[int, Query(ge=1, le=200)] = 50,
+    page_size: Annotated[int, Query(ge=1, le=200)] = 25,
+    preview_filter: Annotated[
+        Literal["all", "attention", "errors", "warnings", "ready", "unlinked", "excluded"],
+        Query(alias="filter"),
+    ] = "all",
 ) -> ImportPreviewPage:
     row = await _owned_import(session, auth.user.id, import_id)
+    base_conditions = (
+        ImportRow.import_job_id == import_id,
+        ImportRow.owner_user_id == auth.user.id,
+        ImportRow.mapping_revision == row.mapping_revision,
+    )
+    catalogue_state = ImportRow.normalized_json["catalogue_match"]["state"].as_string()
+    filter_conditions = {
+        "all": None,
+        "attention": ImportRow.status.in_(("warning", "error")),
+        "errors": ImportRow.status == "error",
+        "warnings": ImportRow.status == "warning",
+        "ready": ImportRow.status == "ready",
+        "unlinked": catalogue_state == "unlinked",
+        "excluded": ImportRow.status == "skipped",
+    }
+    selected_filter = filter_conditions[preview_filter]
+    statement = select(ImportRow).where(*base_conditions)
+    if selected_filter is not None:
+        statement = statement.where(selected_filter)
     rows = list(
         (
             await session.execute(
-                select(ImportRow)
-                .where(
-                    ImportRow.import_job_id == import_id,
-                    ImportRow.owner_user_id == auth.user.id,
-                    ImportRow.mapping_revision == row.mapping_revision,
-                )
-                .order_by(ImportRow.source_row_number)
+                statement.order_by(ImportRow.source_row_number)
                 .offset((page - 1) * page_size)
                 .limit(page_size)
             )
@@ -738,10 +793,21 @@ async def get_import_preview(
         .scalars()
         .all()
     )
-    total = sum(
-        int(str(row.result_summary_json.get(key, 0)))
-        for key in ("ready", "warning", "error", "skipped")
-    )
+    count_row = (
+        await session.execute(
+            select(
+                func.count().label("all"),
+                func.count().filter(ImportRow.status.in_(("warning", "error"))).label("attention"),
+                func.count().filter(ImportRow.status == "error").label("errors"),
+                func.count().filter(ImportRow.status == "warning").label("warnings"),
+                func.count().filter(ImportRow.status == "ready").label("ready"),
+                func.count().filter(catalogue_state == "unlinked").label("unlinked"),
+                func.count().filter(ImportRow.status == "skipped").label("excluded"),
+            ).where(*base_conditions)
+        )
+    ).one()
+    counts = {key: int(getattr(count_row, key)) for key in filter_conditions}
+    total = counts[preview_filter]
     return ImportPreviewPage(
         rows=[
             ImportPreviewRowResponse(
@@ -756,6 +822,7 @@ async def get_import_preview(
         page=page,
         page_size=page_size,
         total=total,
+        counts=counts,
     )
 
 

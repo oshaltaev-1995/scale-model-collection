@@ -109,3 +109,57 @@ def test_historical_number_alias_and_production_maker_are_discoverable_but_not_s
     assert candidates[0].score == 20
     assert candidates[0].reasons == ("historical_manufacturer", "issue_alias")
     assert index.auto_select(candidates) is None
+
+
+def test_real_saratov_spelling_uses_name_article_number_and_historical_maker_safely() -> None:
+    index = ImportCatalogueIndex()
+    item_id = UUID("b5cab3c2-412e-460e-accf-e8378aa629f2")
+    index.rows[item_id] = _row(
+        str(item_id),
+        name="Москвич-408",
+        maker="Радон",
+        series="Саратовская линия",
+        article="С-СО-51Д",
+    )
+    for key in ("москвич-408", "москвич408"):
+        index.by_identity[key].add(item_id)
+    index.articles[item_id].add("с-со-51д")
+    index.by_article["с-со-51д"].add(item_id)
+    index.alias_codes[item_id].update(_historical_code_keys("A1"))
+    for code in _historical_code_keys("A1"):
+        index.by_alias[code].add(item_id)
+    index.production_manufacturer_keys[item_id].update({"по тантал", "потантал"})
+
+    candidates = index.matches(
+        {
+            "item": {
+                "name": "Москвич 408",
+                "model_number": "А1",
+                "article_number": "С-СО-51Д",
+                "model_manufacturer": 'ПО "Тантал" (г. Саратов)',
+            }
+        }
+    )
+
+    assert [row.id for row in candidates] == [item_id]
+    assert candidates[0].score == 100
+    assert candidates[0].reasons == (
+        "normalized_name",
+        "historical_manufacturer",
+        "article",
+        "issue_alias",
+    )
+    assert index.auto_select(candidates) == candidates[0]
+
+    service_variant = index.matches(
+        {
+            "item": {
+                "name": "Москвич 408 Такси",
+                "model_number": "А1",
+                "article_number": "С-СО-96Д",
+                "model_manufacturer": 'ПО "Тантал" (г. Саратов)',
+            }
+        }
+    )
+    assert service_variant[0].score == 20
+    assert index.auto_select(service_variant) is None

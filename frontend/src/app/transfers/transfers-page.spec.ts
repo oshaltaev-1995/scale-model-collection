@@ -7,7 +7,14 @@ import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CatalogueService } from '../core/catalogue.service';
 import { OnboardingService } from '../core/onboarding.service';
-import { ExportJob, ImportJob, ImportPreviewRow, TransferService } from '../core/transfer.service';
+import {
+  ExportJob,
+  ImportJob,
+  ImportPreviewFilter,
+  ImportPreviewRow,
+  ImportSourceCell,
+  TransferService,
+} from '../core/transfer.service';
 import { TransfersPage } from './transfers-page';
 
 function importJob(id: string, status: string): ImportJob {
@@ -91,6 +98,10 @@ interface TransfersHarness {
   catalogueChoices: Record<number, string>;
   catalogueSearchQueries: Record<number, string>;
   catalogueSearchResults: () => Record<number, { id: string }[]>;
+  previewFilter: { (): ImportPreviewFilter; set(value: ImportPreviewFilter): void };
+  previewCounts: () => Record<ImportPreviewFilter, number>;
+  expandedPreviewRow: () => number | null;
+  rowOverrides: Record<number, Record<string, string | number | boolean | null>>;
   exports: () => ExportJob[];
   exportsLoading: () => boolean;
   exportsLoadError: () => boolean;
@@ -105,6 +116,10 @@ interface TransfersHarness {
   catalogueChoiceChanged(): void;
   searchCatalogue(row: ImportPreviewRow): void;
   catalogueCandidates(row: ImportPreviewRow): { id: string }[];
+  selectPreviewFilter(filter: ImportPreviewFilter): void;
+  togglePreviewRow(sourceRow: number): void;
+  updateRowOverrideDraft(row: ImportPreviewRow, cell: ImportSourceCell, value: string): void;
+  saveRowOverride(row: ImportPreviewRow, cell: ImportSourceCell): void;
   submitMapping(): void;
   closeImport(): void;
   reloadExports(): void;
@@ -155,7 +170,23 @@ describe('TransfersPage import state', () => {
       listImports: vi.fn(() => of([])),
       listExports: vi.fn(() => of([])),
       getImport: vi.fn(() => oldPoll),
-      previewImport: vi.fn(() => of({ rows: [], page: 1, page_size: 50, total: 0 })),
+      previewImport: vi.fn(() =>
+        of({
+          rows: [],
+          page: 1,
+          page_size: 25,
+          total: 0,
+          counts: {
+            all: 0,
+            attention: 0,
+            errors: 0,
+            warnings: 0,
+            ready: 0,
+            unlinked: 0,
+            excluded: 0,
+          },
+        }),
+      ),
       getExport: vi.fn(() => of(exportJob('export-default', 'ready'))),
       createExport: vi.fn(() => of(exportJob('account-export', 'queued'))),
       mapImport: vi.fn((id: string) => of(importJob(id, 'previewing'))),
@@ -332,8 +363,17 @@ describe('TransfersPage import state', () => {
           },
         ],
         page: 1,
-        page_size: 50,
+        page_size: 25,
         total: 1,
+        counts: {
+          all: 1,
+          attention: 0,
+          errors: 0,
+          warnings: 0,
+          ready: 1,
+          unlinked: 0,
+          excluded: 0,
+        },
       }),
     );
 
@@ -349,7 +389,100 @@ describe('TransfersPage import state', () => {
     expect(text).toContain('Invalid — blocks apply');
     expect(text).toContain('bad control');
     expect(text).toContain('Collapsed equivalent entries');
-    expect(text).toContain('Existing Tag — will reuse');
+    expect(text).toContain('Will reuse');
+  });
+
+  it('renders compact paged rows, whole-preview counters, and filter requests', () => {
+    const job = importJob('compact-preview', 'ready_to_apply');
+    job.summary = { source_rows: 31, preview_hash: 'ab'.repeat(32) };
+    transfers.previewImport.mockReturnValue(
+      of({
+        rows: [
+          {
+            source_row_number: 6,
+            status: 'warning',
+            source: {
+              cells: [
+                {
+                  column: 1,
+                  header: 'Модель',
+                  value: 'Москвич-408',
+                  formula: false,
+                  target: 'item.name',
+                },
+              ],
+            },
+            normalized: {
+              item: { name: 'Москвич-408', model_manufacturer: 'ПО «Тантал»', series: 'A1' },
+              catalogue_match: {
+                state: 'review_required',
+                candidates: [],
+                selection: 'automatic_none',
+              },
+            },
+            issues: [
+              { code: 'CATALOGUE_MATCH_REVIEW_REQUIRED', field: 'catalogue.id', blocking: true },
+            ],
+          },
+        ],
+        page: 1,
+        page_size: 25,
+        total: 31,
+        counts: {
+          all: 31,
+          attention: 12,
+          errors: 7,
+          warnings: 5,
+          ready: 18,
+          unlinked: 4,
+          excluded: 1,
+        },
+      }),
+    );
+
+    page.openImport(job);
+    fixture.detectChanges();
+
+    const table = fixture.nativeElement.querySelector('.preview-table') as HTMLElement;
+    expect(table.textContent).toContain('Москвич-408');
+    expect(table.textContent).toContain('ПО «Тантал» · A1');
+    expect(table.textContent).toContain('Needs a decision');
+    expect(page.previewCounts().all).toBe(31);
+    expect(page.expandedPreviewRow()).toBeNull();
+
+    page.selectPreviewFilter('errors');
+    expect(transfers.previewImport).toHaveBeenLastCalledWith('compact-preview', 1, 25, 'errors');
+  });
+
+  it('submits an explicit row correction as a versioned mapping decision', () => {
+    const job = importJob('row-correction', 'ready_to_apply');
+    job.summary = { source_rows: 1, preview_hash: 'ab'.repeat(32) };
+    const cell: ImportSourceCell = {
+      column: 2,
+      header: 'Цена',
+      value: '1 250 руб.',
+      formula: false,
+      target: 'acquisition.price',
+    };
+    const row: ImportPreviewRow = {
+      source_row_number: 2,
+      status: 'error',
+      source: { cells: [cell] },
+      normalized: { item: { name: 'Test model' } },
+      issues: [{ code: 'PRICE_INVALID', field: 'acquisition.price', blocking: true }],
+    };
+    page.openImport(job);
+    page.updateRowOverrideDraft(row, cell, '1250.00');
+
+    page.saveRowOverride(row, cell);
+
+    expect(page.rowOverrides[2]['acquisition.price']).toBe('1250.00');
+    expect(transfers.mapImport).toHaveBeenCalledWith(
+      'row-correction',
+      expect.objectContaining({
+        row_overrides: [{ source_row_number: 2, target: 'acquisition.price', value: '1250.00' }],
+      }),
+    );
   });
 
   it('preserves explicit local mapping when the matching preview generation settles', async () => {

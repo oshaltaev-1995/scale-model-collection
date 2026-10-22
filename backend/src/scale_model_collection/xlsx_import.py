@@ -1117,23 +1117,38 @@ def _normalise_row(
     issues: list[dict[str, object]] = list(extra_issues)
     source_cells: list[dict[str, object]] = []
     normalized: dict[str, Any] = {"item": {}, "custom": {}}
+    override_entries = mapping.get("row_overrides", [])
+    if not isinstance(override_entries, list):
+        raise WorkbookRejected("IMPORT_MAPPING_INVALID")
+    row_overrides = {
+        str(entry["target"]): entry.get("value")
+        for entry in override_entries
+        if isinstance(entry, dict)
+        and entry.get("source_row_number") == row_number
+        and isinstance(entry.get("target"), str)
+    }
     for entry in columns:
         column = int(str(entry["column"]))
         target = str(entry["target"])
-        value = values[column - 1] if column <= len(values) else None
+        source_value = values[column - 1] if column <= len(values) else None
+        overridden = target in row_overrides
+        value = row_overrides[target] if overridden else source_value
         is_formula = (row_number, column) in formulas
         source_cells.append(
             {
                 "column": column,
                 "header": headers[column - 1] if column <= len(headers) else "",
-                "value": _serialise_cell(value),
+                "value": _serialise_cell(source_value),
                 "formula": is_formula,
                 "target": target,
+                **({"override_value": _serialise_cell(value)} if overridden else {}),
             }
         )
         if target == "ignore":
             continue
-        if is_formula:
+        if overridden:
+            issues.append(_issue("USER_VALUE_OVERRIDE_APPLIED", field=target))
+        elif is_formula:
             issues.append(_issue("FORMULA_CELL_NOT_IMPORTED", field=target, blocking=True))
             continue
         if target.startswith("item.") and target in _DIRECT_ITEM_TARGETS:

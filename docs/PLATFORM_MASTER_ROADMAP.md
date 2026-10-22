@@ -1881,6 +1881,19 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-22 IMPORT-UX release candidate:** the existing staged import architecture now presents a
+compact 25-row preview with whole-job attention/error/warning/ready/unlinked/excluded filters,
+expandable human-readable row evidence and explicit versioned scalar corrections. Original cells,
+atomic exactly-once apply, conservative Catalogue matching, tenant isolation and all three export
+contracts remain unchanged. Import-only spelling normalization can reconcile punctuation/city
+qualifiers when independent article/manufacturer context is present; it does not make articles
+globally unique or create Catalogue records. The owner has separately authorized applying the
+`Коллекция` sheet of `143.xlsx` after the final gate and backup. `Бывшие` remains
+excluded because the source has no safe header/status mapping for historical disposition. A ninth
+owner-generated navigation logo for DeAgostini was activated append-only by exact target and
+checksum; vehicle media and the prior eight active logos were not changed. Final release evidence is
+recorded in `IMPORT_UX_ANALYTICS_ACCEPTANCE.md`.
+
 **2026-10-22 current production note — Catalogue navigation and transfers:**
 application release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208`, schema
 `20261022_0060`, backend digest
@@ -1896,9 +1909,10 @@ the protected production record is under
 The release adds the honest empty IST Models and DiP Models routes, four-series
 DeAgostini navigation, owner-generated logo derivatives, CSV/XLSX plus bounded
 simple-table DOCX staging, fail-closed Catalogue linking and the ten-scenario
-import/export/analytics matrix. All eight owner-approved generated artworks are
-active by exact checksum and target; the earlier external candidates remain
-inactive. The real owner workbook `143.xlsx` was inspected locally and staged
+import/export/analytics matrix. The original eight owner-approved generated artworks are
+active by exact checksum and target; a ninth generated DeAgostini manufacturer-card artwork was
+activated append-only later on 2026-10-22 as recorded by the IMPORT-UX candidate. The earlier
+external candidates remain inactive. The real owner workbook `143.xlsx` was inspected locally and staged
 in production without apply. Production job
 `2d8bf5d5-037c-4f6d-9a60-f1002201b0a3` preserved the exact source checksum and
 left all 98 Catalogue-review decisions explicit; no CollectionItem was created.

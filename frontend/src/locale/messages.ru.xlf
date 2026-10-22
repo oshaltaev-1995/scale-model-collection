@@ -2626,6 +2626,37 @@
       <trans-unit id="errorDocxComplexTable" datatype="html"><source>The selected Word document uses merged or nested table cells. Use a simple rectangular table.</source><target state="final">В выбранном документе Word есть объединённые или вложенные ячейки. Используйте простую прямоугольную таблицу.</target></trans-unit>
       <trans-unit id="errorImportCatalogueStale" datatype="html"><source>A reviewed Catalogue record changed or became unavailable. Build and review a new preview.</source><target state="final">Проверенная запись Catalogue изменилась или стала недоступна. Создайте и проверьте новый предпросмотр.</target></trans-unit>
       <trans-unit id="issueFieldCatalogueId" datatype="html"><source>Catalogue ID</source><target state="final">ID Catalogue</target></trans-unit>
+      <trans-unit id="previewFilters" datatype="html"><source>Preview filters</source><target state="final">Фильтры предпросмотра</target></trans-unit>
+      <trans-unit id="importRowColumn" datatype="html"><source>Row</source><target state="final">Строка</target></trans-unit>
+      <trans-unit id="importModelColumn" datatype="html"><source>Model</source><target state="final">Модель</target></trans-unit>
+      <trans-unit id="importMakerSeriesColumn" datatype="html"><source>Manufacturer / series</source><target state="final">Производитель / серия</target></trans-unit>
+      <trans-unit id="importStatusColumn" datatype="html"><source>Status</source><target state="final">Статус</target></trans-unit>
+      <trans-unit id="actionColumn" datatype="html"><source>Action</source><target state="final">Действие</target></trans-unit>
+      <trans-unit id="importRowDetailsAction" datatype="html"><source>Details</source><target state="final">Подробнее</target></trans-unit>
+      <trans-unit id="importRowDetails" datatype="html"><source>Row details</source><target state="final">Подробности строки</target></trans-unit>
+      <trans-unit id="importCorrectedValue" datatype="html"><source>Corrected for import: <x id="INTERPOLATION" equiv-text="{{ cell.override_value }}"/></source><target state="final">Исправлено для импорта: <x id="INTERPOLATION" equiv-text="{{ cell.override_value }}"/></target></trans-unit>
+      <trans-unit id="importIssuesTitle" datatype="html"><source>What needs review</source><target state="final">Что нужно проверить</target></trans-unit>
+      <trans-unit id="importCorrectSourceValue" datatype="html"><source>Correct a source value for this import</source><target state="final">Исправить исходное значение для этого импорта</target></trans-unit>
+      <trans-unit id="importCorrectionHelp" datatype="html"><source>The original file is unchanged. Saving a correction creates a new versioned preview.</source><target state="final">Исходный файл не изменяется. Сохранение исправления создаёт новую версию предпросмотра.</target></trans-unit>
+      <trans-unit id="removeCorrection" datatype="html"><source>Use original value</source><target state="final">Использовать исходное значение</target></trans-unit>
+      <trans-unit id="importTechnicalDiagnostics" datatype="html"><source>Technical diagnostics</source><target state="final">Техническая диагностика</target></trans-unit>
+      <trans-unit id="previewFilterEmpty" datatype="html"><source>No rows match this filter.</source><target state="final">Нет строк, соответствующих этому фильтру.</target></trans-unit>
+      <trans-unit id="issueUserValueOverride" datatype="html"><source>Your explicit corrected value was applied to this preview.</source><target state="final">Ваше явное исправление применено к этому предпросмотру.</target></trans-unit>
+      <trans-unit id="rowNeedsDecision" datatype="html"><source>Needs a decision</source><target state="final">Требует решения</target></trans-unit>
+      <trans-unit id="rowUnlinked" datatype="html"><source>No Catalogue link</source><target state="final">Без связи с Catalogue</target></trans-unit>
+      <trans-unit id="rowExcluded" datatype="html"><source>Excluded</source><target state="final">Исключено</target></trans-unit>
+      <trans-unit id="previewFilterAll" datatype="html"><source>All rows</source><target state="final">Все строки</target></trans-unit>
+      <trans-unit id="previewFilterAttention" datatype="html"><source>Needs attention</source><target state="final">Требуют внимания</target></trans-unit>
+      <trans-unit id="previewFilterErrors" datatype="html"><source>Errors</source><target state="final">Ошибки</target></trans-unit>
+      <trans-unit id="previewFilterWarnings" datatype="html"><source>Warnings</source><target state="final">Предупреждения</target></trans-unit>
+      <trans-unit id="previewFilterReady" datatype="html"><source>Ready</source><target state="final">Готовые</target></trans-unit>
+      <trans-unit id="previewFilterUnlinked" datatype="html"><source>No Catalogue link</source><target state="final">Без связи с Catalogue</target></trans-unit>
+      <trans-unit id="previewFilterExcluded" datatype="html"><source>Excluded</source><target state="final">Исключённые</target></trans-unit>
+      <trans-unit id="catalogueDecisionPending" datatype="html"><source>Choose a match</source><target state="final">Выберите совпадение</target></trans-unit>
+      <trans-unit id="catalogueNoLink" datatype="html"><source>No link</source><target state="final">Без связи</target></trans-unit>
+      <trans-unit id="normalizedItemSection" datatype="html"><source>Item</source><target state="final">Модель</target></trans-unit>
+      <trans-unit id="normalizedAcquisitionSection" datatype="html"><source>Acquisition</source><target state="final">Приобретение</target></trans-unit>
+      <trans-unit id="normalizedPackagingSection" datatype="html"><source>Packaging</source><target state="final">Упаковка</target></trans-unit>
     </body>
   </file>
 </xliff>

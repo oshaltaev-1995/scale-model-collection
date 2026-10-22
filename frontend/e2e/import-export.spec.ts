@@ -328,8 +328,17 @@ test('phone import maps a non-first header, previews normalized rows, and applie
             },
           ],
           page: 1,
-          page_size: 200,
+          page_size: 25,
           total: 2,
+          counts: {
+            all: 2,
+            attention: 0,
+            errors: 0,
+            warnings: 0,
+            ready: 2,
+            unlinked: 0,
+            excluded: 0,
+          },
         }),
       });
       return;
@@ -459,6 +468,12 @@ test('phone import maps a non-first header, previews normalized rows, and applie
   await capturePhase4(page, 'import-export-desktop.png');
   await page.setViewportSize({ width: 390, height: 844 });
   await capturePhase4(page, 'import-export-mobile.png');
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.getByLabel('Appearance').selectOption('dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await capturePhase4(page, 'import-export-desktop-dark.png');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await capturePhase4(page, 'import-export-mobile-dark.png');
   await page
     .getByLabel('I reviewed this exact preview and want to create these physical items.')
     .check();
@@ -581,8 +596,17 @@ test('CSV history exposes explicit unresolved decisions and preview pagination',
             },
           ],
           page: requestedPage,
-          page_size: 50,
+          page_size: 25,
           total: 120,
+          counts: {
+            all: 120,
+            attention: 2,
+            errors: 0,
+            warnings: 2,
+            ready: 118,
+            unlinked: 0,
+            excluded: 0,
+          },
         }),
       });
       return;
@@ -638,12 +662,132 @@ test('CSV history exposes explicit unresolved decisions and preview pagination',
   ).toBeVisible();
   await unresolved.selectOption('ignore');
   await expect(unresolved).toHaveValue('ignore');
-  await expect(page.getByText('Page 1 of 3 · 120 rows')).toHaveCount(0);
+  await expect(page.getByText('Page 1 of 5 · 120 rows')).toHaveCount(0);
   await page.getByRole('button', { name: 'Build a new preview' }).click();
   await expect(page.getByText('Exact normalized duplicate rows are marked below.')).toBeVisible();
-  await expect(page.getByText('Page 1 of 3 · 120 rows')).toBeVisible();
+  await expect(page.getByText('Page 1 of 5 · 120 rows')).toBeVisible();
   await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.getByText('Page 2 of 3 · 120 rows')).toBeVisible();
+  await expect(page.getByText('Page 2 of 5 · 120 rows')).toBeVisible();
+});
+
+test('compact preview exposes whole-job filters and submits an explicit row correction on phone', async ({
+  page,
+}) => {
+  await mockSession(page);
+  const ready = importJob('ready_to_apply', {
+    source_rows: 1,
+    ready: 0,
+    warning: 0,
+    error: 1,
+    skipped: 0,
+    preview_hash: previewHash,
+  });
+  let mappingPayload: Record<string, unknown> | null = null;
+  await page.route('**/api/v1/imports**', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.pathname.endsWith('/preview')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          rows: [
+            {
+              source_row_number: 3,
+              status: 'error',
+              source: {
+                cells: [
+                  {
+                    column: 1,
+                    header: 'Name',
+                    value: 'Physical model A',
+                    formula: false,
+                    target: 'item.name',
+                  },
+                  {
+                    column: 2,
+                    header: 'Scale',
+                    value: '43',
+                    formula: false,
+                    target: 'item.scale',
+                  },
+                  {
+                    column: 3,
+                    header: 'Collector note code',
+                    value: 'bad value',
+                    formula: false,
+                    target: 'custom-new:column-3',
+                  },
+                ],
+              },
+              normalized: {
+                item: { name: 'Physical model A', scale: '1:43' },
+                catalogue_match: { state: 'unlinked', selection: 'automatic_none' },
+              },
+              issues: [{ code: 'PRICE_INVALID', field: 'custom-new:column-3', blocking: true }],
+            },
+          ],
+          page: 1,
+          page_size: 25,
+          total: 1,
+          counts: {
+            all: 1,
+            attention: 1,
+            errors: 1,
+            warnings: 0,
+            ready: 0,
+            unlinked: 1,
+            excluded: 0,
+          },
+        }),
+      });
+      return;
+    }
+    if (request.method() === 'PUT' && url.pathname.endsWith('/mapping')) {
+      mappingPayload = request.postDataJSON() as Record<string, unknown>;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ...ready, status: 'previewing', summary: {} }),
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(url.pathname.endsWith(`/${importId}`) ? ready : [ready]),
+    });
+  });
+  await page.route('**/api/v1/exports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${origin}/transfers`);
+  await page.getByRole('button', { name: /collection\.xlsx/ }).click();
+  await expect(page.getByRole('button', { name: /All rows 1/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Errors 1/ })).toBeVisible();
+  await expect(page.getByText('Physical model A', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Details' }).click();
+  await page.getByText('Correct a source value for this import').click();
+  await page.getByLabel('Collector note code').fill('corrected value');
+  await page.getByRole('button', { name: 'Save correction' }).nth(2).click();
+
+  await expect.poll(() => mappingPayload).not.toBeNull();
+  expect(mappingPayload).toEqual(
+    expect.objectContaining({
+      row_overrides: [
+        {
+          source_row_number: 3,
+          target: 'custom-new:column-3',
+          value: 'corrected value',
+        },
+      ],
+    }),
+  );
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    .toBe(true);
 });
 
 for (const sourceFormat of ['xlsx', 'csv'] as const) {
@@ -712,8 +856,17 @@ for (const sourceFormat of ['xlsx', 'csv'] as const) {
               },
             ],
             page: 1,
-            page_size: 50,
+            page_size: 25,
             total: 1,
+            counts: {
+              all: 1,
+              attention: 1,
+              errors: 0,
+              warnings: 1,
+              ready: 0,
+              unlinked: 0,
+              excluded: 0,
+            },
           }),
         });
         return;
@@ -760,8 +913,9 @@ for (const sourceFormat of ['xlsx', 'csv'] as const) {
     await expect(
       page.getByRole('heading', { name: 'Tag decisions for this complete preview' }),
     ).toBeVisible();
-    await expect(page.getByText('Existing Tag — will reuse')).toBeVisible();
-    await expect(page.getByText('New Tag — will create')).toBeVisible();
+    await expect(page.getByText('Will reuse')).toBeVisible();
+    await expect(page.getByText('Will create')).toBeVisible();
+    await page.getByRole('button', { name: 'Details' }).click();
     await expect(page.getByText('СССР\nRestoration\nссср')).toBeVisible();
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))

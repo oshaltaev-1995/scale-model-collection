@@ -197,6 +197,30 @@ def test_header_selection_dates_duplicates_and_formula_are_explicit(
     assert preview.summary["warning"] == 1
     assert preview.summary["skipped"] == 1
 
+    corrected_mapping = {
+        **mapping,
+        "skip_invalid_rows": False,
+        "row_overrides": [
+            {
+                "source_row_number": 5,
+                "target": "acquisition.price",
+                "value": "25.00",
+            }
+        ],
+    }
+    corrected = build_preview(
+        path,
+        sheet_name="Inventory",
+        header_row=3,
+        mapping=corrected_mapping,
+        inspected=inspected,
+        settings=settings,
+    )
+    corrected_row = corrected.rows[1]
+    assert corrected_row.normalized["acquisition"]["price"] == "25.00"  # type: ignore[index]
+    assert not any(issue["code"] == "FORMULA_CELL_NOT_IMPORTED" for issue in corrected_row.issues)
+    assert any(issue["code"] == "USER_VALUE_OVERRIDE_APPLIED" for issue in corrected_row.issues)
+
 
 @pytest.mark.parametrize(
     ("source", "start", "end", "precision"),

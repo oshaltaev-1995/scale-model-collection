@@ -22069,6 +22069,37 @@
           <context context-type="linenumber">654</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="previewFilters" datatype="html"><source>Preview filters</source></trans-unit>
+      <trans-unit id="importRowColumn" datatype="html"><source>Row</source></trans-unit>
+      <trans-unit id="importModelColumn" datatype="html"><source>Model</source></trans-unit>
+      <trans-unit id="importMakerSeriesColumn" datatype="html"><source>Manufacturer / series</source></trans-unit>
+      <trans-unit id="importStatusColumn" datatype="html"><source>Status</source></trans-unit>
+      <trans-unit id="actionColumn" datatype="html"><source>Action</source></trans-unit>
+      <trans-unit id="importRowDetailsAction" datatype="html"><source>Details</source></trans-unit>
+      <trans-unit id="importRowDetails" datatype="html"><source>Row details</source></trans-unit>
+      <trans-unit id="importCorrectedValue" datatype="html"><source>Corrected for import: <x id="INTERPOLATION" equiv-text="{{ cell.override_value }}"/></source></trans-unit>
+      <trans-unit id="importIssuesTitle" datatype="html"><source>What needs review</source></trans-unit>
+      <trans-unit id="importCorrectSourceValue" datatype="html"><source>Correct a source value for this import</source></trans-unit>
+      <trans-unit id="importCorrectionHelp" datatype="html"><source>The original file is unchanged. Saving a correction creates a new versioned preview.</source></trans-unit>
+      <trans-unit id="removeCorrection" datatype="html"><source>Use original value</source></trans-unit>
+      <trans-unit id="importTechnicalDiagnostics" datatype="html"><source>Technical diagnostics</source></trans-unit>
+      <trans-unit id="previewFilterEmpty" datatype="html"><source>No rows match this filter.</source></trans-unit>
+      <trans-unit id="issueUserValueOverride" datatype="html"><source>Your explicit corrected value was applied to this preview.</source></trans-unit>
+      <trans-unit id="rowNeedsDecision" datatype="html"><source>Needs a decision</source></trans-unit>
+      <trans-unit id="rowUnlinked" datatype="html"><source>No Catalogue link</source></trans-unit>
+      <trans-unit id="rowExcluded" datatype="html"><source>Excluded</source></trans-unit>
+      <trans-unit id="previewFilterAll" datatype="html"><source>All rows</source></trans-unit>
+      <trans-unit id="previewFilterAttention" datatype="html"><source>Needs attention</source></trans-unit>
+      <trans-unit id="previewFilterErrors" datatype="html"><source>Errors</source></trans-unit>
+      <trans-unit id="previewFilterWarnings" datatype="html"><source>Warnings</source></trans-unit>
+      <trans-unit id="previewFilterReady" datatype="html"><source>Ready</source></trans-unit>
+      <trans-unit id="previewFilterUnlinked" datatype="html"><source>No Catalogue link</source></trans-unit>
+      <trans-unit id="previewFilterExcluded" datatype="html"><source>Excluded</source></trans-unit>
+      <trans-unit id="catalogueDecisionPending" datatype="html"><source>Choose a match</source></trans-unit>
+      <trans-unit id="catalogueNoLink" datatype="html"><source>No link</source></trans-unit>
+      <trans-unit id="normalizedItemSection" datatype="html"><source>Item</source></trans-unit>
+      <trans-unit id="normalizedAcquisitionSection" datatype="html"><source>Acquisition</source></trans-unit>
+      <trans-unit id="normalizedPackagingSection" datatype="html"><source>Packaging</source></trans-unit>
     </body>
   </file>
 </xliff>

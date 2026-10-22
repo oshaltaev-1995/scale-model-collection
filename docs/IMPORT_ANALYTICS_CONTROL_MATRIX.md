@@ -37,3 +37,25 @@ this matrix.
 The large fault/retry matrix runs only in the isolated release environment. Production smoke is
 limited to private, precisely identified test collections and does not include synthetic worker
 failures.
+
+## IMPORT-UX extension — 2026-10-22
+
+The matrix remains the same independent ten-scenario contract. IMPORT-UX adds focused evidence
+without changing its expected fixture data:
+
+- the compact preview paginates at 25 rows and exposes whole-preview counts for every filter;
+- reopening a job restores sheet, header, mapping, Catalogue decisions and explicit row overrides;
+- changing any of those inputs creates a new mapping revision and invalidates the old preview hash;
+- a supported scalar correction preserves the original source value, records the override and
+  rebuilds the preview before approval;
+- manual Catalogue search remains global while auto-linking stays conservative and contextual;
+- the `Москвич-408 / A1 / ПО «Тантал»` spelling variant resolves to existing identity
+  `b5cab3c2-412e-460e-accf-e8378aa629f2`, while service variants and article collisions remain
+  review decisions;
+- frontend interaction coverage checks filters, details, correction submission, reload, desktop and
+  390-pixel mobile layout rather than only DOM/CSS presence.
+
+The owner workbook `143.xlsx` is a separate acceptance input, not a replacement for the synthetic
+fixtures. Its `Коллекция` sheet has 166 source rows: six explicit packaging-date
+corrections and one totals-row exclusion yield 159 intended physical items. The `Бывшие`
+sheet has no sheet-local header/status contract and is not applied as current ownership.

@@ -24,7 +24,9 @@ import {
   ImportCatalogueCandidate,
   ImportCatalogueMatch,
   ImportMappingRequest,
+  ImportPreviewFilter,
   ImportPreviewRow,
+  ImportSourceCell,
   ImportRowTagDecision,
   ImportSheet,
   ImportTagDecisionSummary,
@@ -64,8 +66,13 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly activeImport = signal<ImportJob | null>(null);
   protected readonly previewRows = signal<ImportPreviewRow[]>([]);
   protected readonly previewPage = signal(1);
-  protected readonly previewPageSize = 50;
+  protected readonly previewPageSize = 25;
   protected readonly previewTotal = signal(0);
+  protected readonly previewFilter = signal<ImportPreviewFilter>('all');
+  protected readonly previewCounts = signal<Record<ImportPreviewFilter, number>>(
+    this.emptyPreviewCounts(),
+  );
+  protected readonly expandedPreviewRow = signal<number | null>(null);
   protected readonly previewPageCount = computed(() =>
     Math.max(1, Math.ceil(this.previewTotal() / this.previewPageSize)),
   );
@@ -108,6 +115,11 @@ export class TransfersPage implements OnInit, OnDestroy {
   );
   protected readonly catalogueSearchBusy = signal(new Set<number>());
   protected readonly catalogueSearchErrors = signal<Record<number, string>>({});
+  protected readonly rowOverrides: Record<
+    number,
+    Record<string, string | number | boolean | null>
+  > = {};
+  protected readonly rowOverrideDrafts: Record<string, string> = {};
   protected exportScope: 'all' | 'collection' = 'all';
   protected exportKind: 'portable_backup' | 'readable_xlsx' | 'account_data' = 'readable_xlsx';
   protected exportCollectionId = '';
@@ -297,6 +309,9 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.recognizeImportSuccess(job);
     this.reviewed = false;
     this.previewRows.set([]);
+    this.previewFilter.set('all');
+    this.previewCounts.set(this.emptyPreviewCounts());
+    this.expandedPreviewRow.set(null);
     this.clearCatalogueChoices();
     this.prepareMapping(job);
     if (job.summary['source_rows']) this.loadPreview(job.id, 1, generation);
@@ -310,17 +325,22 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.previewRows.set([]);
     this.previewPage.set(1);
     this.previewTotal.set(0);
+    this.previewFilter.set('all');
+    this.previewCounts.set(this.emptyPreviewCounts());
+    this.expandedPreviewRow.set(null);
     this.columnMappings.set([]);
     this.reloadJobs();
   }
 
   protected selectSheet(): void {
+    this.clearRowOverrides();
     this.invalidatePreviewReview();
     this.headerRow = this.currentSheet()?.suggested_header_row ?? 1;
     this.prepareColumns();
   }
 
   protected headerRowChanged(): void {
+    this.clearRowOverrides();
     this.invalidatePreviewReview();
     this.prepareColumns();
   }
@@ -343,6 +363,7 @@ export class TransfersPage implements OnInit, OnDestroy {
 
   protected mappingChanged(mapping: ColumnMapping): void {
     this.clearCatalogueChoices();
+    this.clearRowOverrides();
     if (mapping.target === `custom-new:column-${mapping.column}`) {
       this.customNames[mapping.target] ||= mapping.header || $localize`:@@customField:Custom field`;
       this.customTypes[mapping.target] ||= 'text';
@@ -428,6 +449,13 @@ export class TransfersPage implements OnInit, OnDestroy {
           : (choice as 'auto' | 'unlinked' | 'exclude'),
         ...(choice.startsWith('link:') ? { catalogue_item_id: choice.slice(5) } : {}),
       })),
+      row_overrides: Object.entries(this.rowOverrides).flatMap(([sourceRow, overrides]) =>
+        Object.entries(overrides).map(([target, value]) => ({
+          source_row_number: Number(sourceRow),
+          target,
+          value,
+        })),
+      ),
     };
     this.transfers
       .mapImport(job.id, request)
@@ -579,17 +607,129 @@ export class TransfersPage implements OnInit, OnDestroy {
       CATALOGUE_ID_UNAVAILABLE: $localize`:@@issueCatalogueIdUnavailable:The selected Catalogue record is unavailable or unpublished.`,
       CATALOGUE_MATCH_REVIEW_REQUIRED: $localize`:@@issueCatalogueReviewRequired:Choose an unambiguous Catalogue record, explicitly leave this item unlinked, or exclude the row.`,
       USER_EXCLUDED_ROW: $localize`:@@issueUserExcludedRow:You explicitly excluded this source row.`,
+      USER_VALUE_OVERRIDE_APPLIED: $localize`:@@issueUserValueOverride:Your explicit corrected value was applied to this preview.`,
     };
     return labels[code] ?? $localize`:@@unknownImportIssue:Unrecognised import issue`;
   }
 
-  protected rowStatusLabel(value: ImportPreviewRow['status']): string {
+  protected rowStatusLabel(row: ImportPreviewRow): string {
+    const match = this.catalogueMatch(row);
+    if (row.status === 'skipped') return $localize`:@@rowExcluded:Excluded`;
+    if (row.status === 'error') return $localize`:@@rowError:Error`;
+    if (match?.state === 'review_required') {
+      return $localize`:@@rowNeedsDecision:Needs a decision`;
+    }
+    if (row.status === 'warning') return $localize`:@@rowWarning:Warning`;
+    if (match?.state === 'unlinked') {
+      return $localize`:@@rowUnlinked:No Catalogue link`;
+    }
     return {
       ready: $localize`:@@rowReady:Ready`,
       warning: $localize`:@@rowWarning:Warning`,
       error: $localize`:@@rowError:Error`,
-      skipped: $localize`:@@rowSkipped:Skipped`,
-    }[value];
+      skipped: $localize`:@@rowExcluded:Excluded`,
+    }[row.status];
+  }
+
+  protected rowStatusKind(row: ImportPreviewRow): string {
+    const match = this.catalogueMatch(row);
+    if (row.status === 'skipped') return 'excluded';
+    if (row.status === 'error') return 'error';
+    if (match?.state === 'review_required') return 'decision';
+    if (row.status === 'warning') return 'warning';
+    if (match?.state === 'unlinked') return 'unlinked';
+    return row.status;
+  }
+
+  protected previewFilterLabel(filter: ImportPreviewFilter): string {
+    return {
+      all: $localize`:@@previewFilterAll:All rows`,
+      attention: $localize`:@@previewFilterAttention:Needs attention`,
+      errors: $localize`:@@previewFilterErrors:Errors`,
+      warnings: $localize`:@@previewFilterWarnings:Warnings`,
+      ready: $localize`:@@previewFilterReady:Ready`,
+      unlinked: $localize`:@@previewFilterUnlinked:No Catalogue link`,
+      excluded: $localize`:@@previewFilterExcluded:Excluded`,
+    }[filter];
+  }
+
+  protected readonly previewFilterOptions: ImportPreviewFilter[] = [
+    'all',
+    'attention',
+    'errors',
+    'warnings',
+    'ready',
+    'unlinked',
+    'excluded',
+  ];
+
+  protected selectPreviewFilter(filter: ImportPreviewFilter): void {
+    const job = this.activeImport();
+    if (!job || this.previewFilter() === filter) return;
+    this.previewFilter.set(filter);
+    this.expandedPreviewRow.set(null);
+    this.loadPreview(job.id, 1, this.importGeneration);
+  }
+
+  protected togglePreviewRow(sourceRow: number): void {
+    this.expandedPreviewRow.update((current) => (current === sourceRow ? null : sourceRow));
+  }
+
+  protected itemValue(row: ImportPreviewRow, key: string): string {
+    const item = row.normalized['item'];
+    if (typeof item !== 'object' || item === null) return '—';
+    const value = (item as Record<string, unknown>)[key];
+    return value === null || value === undefined || value === '' ? '—' : String(value);
+  }
+
+  protected manufacturerSeries(row: ImportPreviewRow): string {
+    const values = [
+      this.itemValue(row, 'model_manufacturer'),
+      this.itemValue(row, 'series'),
+    ].filter((value) => value !== '—');
+    return values.join(' · ') || '—';
+  }
+
+  protected catalogueSummary(row: ImportPreviewRow): string {
+    const match = this.catalogueMatch(row);
+    if (match?.selected) return match.selected.name;
+    if (match?.state === 'review_required') {
+      return $localize`:@@catalogueDecisionPending:Choose a match`;
+    }
+    if (match?.state === 'unlinked') return $localize`:@@catalogueNoLink:No link`;
+    if (match?.state === 'excluded') return $localize`:@@rowExcluded:Excluded`;
+    return '—';
+  }
+
+  protected normalizedEntries(row: ImportPreviewRow): { label: string; value: string }[] {
+    const entries: { label: string; value: string }[] = [];
+    for (const section of ['item', 'acquisition', 'packaging'] as const) {
+      const value = row.normalized[section];
+      if (typeof value !== 'object' || value === null) continue;
+      for (const [field, fieldValue] of Object.entries(value as Record<string, unknown>)) {
+        entries.push({
+          label: `${this.normalizedSectionLabel(section)} · ${this.issueFieldLabel(`${section}.${field}`)}`,
+          value: this.normalizedValue(fieldValue),
+        });
+      }
+    }
+    return entries;
+  }
+
+  protected normalizedSectionLabel(section: 'item' | 'acquisition' | 'packaging'): string {
+    return {
+      item: $localize`:@@normalizedItemSection:Item`,
+      acquisition: $localize`:@@normalizedAcquisitionSection:Acquisition`,
+      packaging: $localize`:@@normalizedPackagingSection:Packaging`,
+    }[section];
+  }
+
+  protected normalizedValue(value: unknown): string {
+    if (value === null || value === undefined || value === '') return '—';
+    if (typeof value !== 'object') return String(value);
+    const date = value as { display_text?: unknown };
+    if (typeof date.display_text === 'string') return date.display_text;
+    return JSON.stringify(value);
   }
 
   protected errorLabel(code: string | null): string {
@@ -709,10 +849,62 @@ export class TransfersPage implements OnInit, OnDestroy {
     return $localize`:@@issueFieldSource:Source value`;
   }
 
-  protected sourceCells(
-    row: ImportPreviewRow,
-  ): { header: string; value: unknown; formula: boolean }[] {
+  protected sourceCells(row: ImportPreviewRow): ImportSourceCell[] {
     return (row.source.cells ?? []).filter((cell) => cell.value !== null && cell.value !== '');
+  }
+
+  protected editableSourceCells(row: ImportPreviewRow): ImportSourceCell[] {
+    return (row.source.cells ?? []).filter(
+      (cell) =>
+        cell.target !== 'ignore' &&
+        cell.target !== 'category' &&
+        cell.target !== 'tags' &&
+        cell.target !== 'catalogue.id',
+    );
+  }
+
+  protected rowOverrideKey(row: ImportPreviewRow, cell: ImportSourceCell): string {
+    return `${row.source_row_number}:${cell.target}`;
+  }
+
+  protected rowOverrideDraft(row: ImportPreviewRow, cell: ImportSourceCell): string {
+    const key = this.rowOverrideKey(row, cell);
+    if (!(key in this.rowOverrideDrafts)) {
+      const current = cell.override_value ?? cell.value ?? '';
+      this.rowOverrideDrafts[key] = String(current);
+    }
+    return this.rowOverrideDrafts[key];
+  }
+
+  protected updateRowOverrideDraft(
+    row: ImportPreviewRow,
+    cell: ImportSourceCell,
+    value: string,
+  ): void {
+    this.rowOverrideDrafts[this.rowOverrideKey(row, cell)] = value;
+  }
+
+  protected hasRowOverride(row: ImportPreviewRow, cell: ImportSourceCell): boolean {
+    return this.rowOverrides[row.source_row_number]?.[cell.target] !== undefined;
+  }
+
+  protected saveRowOverride(row: ImportPreviewRow, cell: ImportSourceCell): void {
+    const draft = this.rowOverrideDrafts[this.rowOverrideKey(row, cell)] ?? '';
+    this.rowOverrides[row.source_row_number] ??= {};
+    this.rowOverrides[row.source_row_number][cell.target] = draft;
+    this.submitMapping();
+  }
+
+  protected clearRowOverride(row: ImportPreviewRow, cell: ImportSourceCell): void {
+    delete this.rowOverrides[row.source_row_number]?.[cell.target];
+    if (
+      this.rowOverrides[row.source_row_number] &&
+      !Object.keys(this.rowOverrides[row.source_row_number]).length
+    ) {
+      delete this.rowOverrides[row.source_row_number];
+    }
+    delete this.rowOverrideDrafts[this.rowOverrideKey(row, cell)];
+    this.submitMapping();
   }
 
   protected rowTagDecisions(row: ImportPreviewRow): ImportRowTagDecision[] {
@@ -809,6 +1001,11 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.catalogueSearchErrors.set({});
   }
 
+  private clearRowOverrides(): void {
+    for (const key of Object.keys(this.rowOverrides)) delete this.rowOverrides[Number(key)];
+    for (const key of Object.keys(this.rowOverrideDrafts)) delete this.rowOverrideDrafts[key];
+  }
+
   private prepareMapping(job: ImportJob): void {
     this.sheetName.set(job.selected_sheet ?? job.sheets[0]?.name ?? '');
     const sheet = job.sheets.find((candidate) => candidate.name === this.sheetName());
@@ -866,6 +1063,11 @@ export class TransfersPage implements OnInit, OnDestroy {
           ? `link:${decision.catalogue_item_id}`
           : decision.action;
     }
+    this.clearRowOverrides();
+    for (const override of persisted.row_overrides ?? []) {
+      this.rowOverrides[override.source_row_number] ??= {};
+      this.rowOverrides[override.source_row_number][override.target] = override.value;
+    }
   }
 
   private invalidatePreviewReview(): void {
@@ -874,6 +1076,8 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.previewRows.set([]);
     this.previewPage.set(1);
     this.previewTotal.set(0);
+    this.previewCounts.set(this.emptyPreviewCounts());
+    this.expandedPreviewRow.set(null);
     this.reviewed = false;
     this.activeImport.update((job) => {
       if (!job || !job.summary['preview_hash']) return job;
@@ -965,37 +1169,71 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.previewGeneration += 1;
     const previewGeneration = this.previewGeneration;
     this.previewLoad?.unsubscribe();
-    this.previewLoad = this.transfers.previewImport(id, page, this.previewPageSize).subscribe({
-      next: (result) => {
-        if (
-          generation !== this.importGeneration ||
-          previewGeneration !== this.previewGeneration ||
-          this.activeImport()?.id !== id
-        ) {
-          return;
-        }
-        this.previewRows.set(result.rows);
-        for (const row of result.rows) {
-          if (this.catalogueChoices[row.source_row_number]) continue;
-          const match = this.catalogueMatch(row);
-          this.catalogueChoices[row.source_row_number] =
-            match?.selection === 'explicit' && match.selected
-              ? `link:${match.selected.id}`
-              : match?.selection === 'explicit' && match.state === 'unlinked'
-                ? 'unlinked'
-                : match?.selection === 'explicit' && match.state === 'excluded'
-                  ? 'exclude'
-                  : 'auto';
-        }
-        this.previewPage.set(result.page);
-        this.previewTotal.set(result.total);
-      },
-      error: () => {
-        if (generation === this.importGeneration && this.activeImport()?.id === id) {
-          this.error.set($localize`:@@previewLoadError:Could not load this preview page.`);
-        }
-      },
-    });
+    this.previewLoad = this.transfers
+      .previewImport(id, page, this.previewPageSize, this.previewFilter())
+      .subscribe({
+        next: (result) => {
+          if (
+            generation !== this.importGeneration ||
+            previewGeneration !== this.previewGeneration ||
+            this.activeImport()?.id !== id
+          ) {
+            return;
+          }
+          this.previewRows.set(result.rows);
+          for (const row of result.rows) {
+            if (this.catalogueChoices[row.source_row_number]) continue;
+            const match = this.catalogueMatch(row);
+            this.catalogueChoices[row.source_row_number] =
+              match?.selection === 'explicit' && match.selected
+                ? `link:${match.selected.id}`
+                : match?.selection === 'explicit' && match.state === 'unlinked'
+                  ? 'unlinked'
+                  : match?.selection === 'explicit' && match.state === 'excluded'
+                    ? 'exclude'
+                    : 'auto';
+          }
+          this.previewPage.set(result.page);
+          this.previewTotal.set(result.total);
+          this.previewCounts.set(
+            result.counts ?? this.previewCountsFromSummary(this.activeImport()),
+          );
+        },
+        error: () => {
+          if (generation === this.importGeneration && this.activeImport()?.id === id) {
+            this.error.set($localize`:@@previewLoadError:Could not load this preview page.`);
+          }
+        },
+      });
+  }
+
+  private emptyPreviewCounts(): Record<ImportPreviewFilter, number> {
+    return {
+      all: 0,
+      attention: 0,
+      errors: 0,
+      warnings: 0,
+      ready: 0,
+      unlinked: 0,
+      excluded: 0,
+    };
+  }
+
+  private previewCountsFromSummary(job: ImportJob | null): Record<ImportPreviewFilter, number> {
+    const summary = job?.summary ?? {};
+    const ready = Number(summary['ready'] ?? 0);
+    const warnings = Number(summary['warning'] ?? 0);
+    const errors = Number(summary['error'] ?? 0);
+    const excluded = Number(summary['skipped'] ?? 0);
+    return {
+      all: ready + warnings + errors + excluded,
+      attention: warnings + errors,
+      errors,
+      warnings,
+      ready,
+      unlinked: Number(summary['catalogue_unlinked'] ?? 0),
+      excluded,
+    };
   }
 
   private watchExport(id: string): void {

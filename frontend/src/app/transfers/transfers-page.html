@@ -688,127 +688,283 @@
                   </section>
                 }
               }
-              <div class="preview-list">
-                @for (row of previewRows(); track row.source_row_number) {
-                  <article
-                    class="preview-row"
-                    [class.blocked]="row.status === 'error' || row.status === 'skipped'"
+              <nav
+                class="preview-filters"
+                aria-label="Preview filters"
+                i18n-aria-label="@@previewFilters"
+              >
+                @for (filter of previewFilterOptions; track filter) {
+                  <button
+                    type="button"
+                    [attr.aria-pressed]="previewFilter() === filter"
+                    (click)="selectPreviewFilter(filter)"
                   >
-                    <header>
-                      <strong i18n="@@rowLabel">Row {{ row.source_row_number }}</strong>
-                      <span class="status">{{ rowStatusLabel(row.status) }}</span>
-                    </header>
-                    <div class="preview-columns">
-                      <div>
-                        <h4 i18n="@@sourceValues">Source</h4>
-                        <dl>
-                          @for (cell of sourceCells(row); track cell.header) {
-                            <div>
-                              <dt>{{ cell.header }}</dt>
-                              <dd>
-                                {{ cell.value }}
-                                @if (cell.formula) {
-                                  <span class="formula" i18n="@@formulaBadge">formula</span>
-                                }
-                              </dd>
-                            </div>
-                          }
-                        </dl>
-                      </div>
-                      <div>
-                        <h4 i18n="@@normalizedValues">Normalized</h4>
-                        <pre>{{ row.normalized | json }}</pre>
-                        @if (rowTagDecisions(row).length) {
-                          <div class="row-tag-decisions">
-                            <strong i18n="@@tagsLabel">Tags</strong>
-                            <ul>
-                              @for (
-                                decision of rowTagDecisions(row);
-                                track decision.normalized_name
-                              ) {
-                                <li>
-                                  <span>{{ tagDecisionLabel(decision.state) }}</span
-                                  >:
-                                  {{ decision.display_name }}
-                                </li>
-                              }
-                            </ul>
-                          </div>
-                        }
-                      </div>
-                    </div>
-                    @if (catalogueMatch(row); as match) {
-                      <div class="catalogue-decision">
-                        <label>
-                          <span i18n="@@importCatalogueDecision">Catalogue relationship</span>
-                          <select
-                            [name]="'catalogue-decision-' + row.source_row_number"
-                            [(ngModel)]="catalogueChoices[row.source_row_number]"
-                            (change)="catalogueChoiceChanged()"
-                          >
-                            <option value="auto" i18n="@@importCatalogueAutomatic">
-                              Use only an unambiguous strong match
-                            </option>
-                            @for (candidate of catalogueCandidates(row); track candidate.id) {
-                              <option [value]="'link:' + candidate.id">
-                                {{ catalogueCandidateLabel(candidate) }}
-                              </option>
-                            }
-                            <option value="unlinked" i18n="@@importCatalogueUnlinked">
-                              Import without a Catalogue link
-                            </option>
-                            <option value="exclude" i18n="@@importExcludeRow">
-                              Exclude this source row
-                            </option>
-                          </select>
-                        </label>
-                        @if (match.selection === 'automatic_strong' && match.selected) {
-                          <small i18n="@@importCatalogueAutoSelected">
-                            Strong unambiguous match: {{ catalogueCandidateLabel(match.selected) }}
-                          </small>
-                        }
-                        <div class="catalogue-search">
-                          <label>
-                            <span i18n="@@importCatalogueSearchLabel"
-                              >Search the complete Catalogue</span
-                            >
-                            <input
-                              type="search"
-                              [name]="'catalogue-search-' + row.source_row_number"
-                              [(ngModel)]="catalogueSearchQueries[row.source_row_number]"
-                              placeholder="Name, alias, article, or issue number"
-                              i18n-placeholder="@@importCatalogueSearchPlaceholder"
-                              (keydown.enter)="$event.preventDefault(); searchCatalogue(row)"
-                            />
-                          </label>
+                    {{ previewFilterLabel(filter) }}
+                    <span>{{ previewCounts()[filter] }}</span>
+                  </button>
+                }
+              </nav>
+
+              <div class="preview-table-wrap">
+                <table class="preview-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" i18n="@@importRowColumn">Row</th>
+                      <th scope="col" i18n="@@importModelColumn">Model</th>
+                      <th scope="col" i18n="@@importMakerSeriesColumn">Manufacturer / series</th>
+                      <th scope="col" i18n="@@importStatusColumn">Status</th>
+                      <th scope="col" i18n="@@navGroupCatalogue">Catalogue</th>
+                      <th scope="col" i18n="@@actionColumn">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of previewRows(); track row.source_row_number) {
+                      <tr>
+                        <td data-label="Row" i18n-data-label="@@importRowColumn">
+                          {{ row.source_row_number }}
+                        </td>
+                        <td data-label="Model" i18n-data-label="@@importModelColumn">
+                          <strong>{{ itemValue(row, 'name') }}</strong>
+                        </td>
+                        <td
+                          data-label="Manufacturer / series"
+                          i18n-data-label="@@importMakerSeriesColumn"
+                        >
+                          {{ manufacturerSeries(row) }}
+                        </td>
+                        <td data-label="Status" i18n-data-label="@@importStatusColumn">
+                          <span class="row-status" [attr.data-kind]="rowStatusKind(row)">
+                            {{ rowStatusLabel(row) }}
+                          </span>
+                        </td>
+                        <td data-label="Catalogue">{{ catalogueSummary(row) }}</td>
+                        <td data-label="Action" i18n-data-label="@@actionColumn">
                           <button
                             type="button"
-                            (click)="searchCatalogue(row)"
-                            [disabled]="catalogueSearchBusy().has(row.source_row_number)"
-                            i18n="@@searchAction"
+                            class="secondary compact"
+                            [attr.aria-expanded]="expandedPreviewRow() === row.source_row_number"
+                            (click)="togglePreviewRow(row.source_row_number)"
+                            i18n="@@importRowDetailsAction"
                           >
-                            Search
+                            Details
                           </button>
-                          @if (catalogueSearchErrors()[row.source_row_number]; as searchError) {
-                            <small class="error-text" role="alert">{{ searchError }}</small>
-                          }
-                        </div>
-                      </div>
+                        </td>
+                      </tr>
+                      @if (expandedPreviewRow() === row.source_row_number) {
+                        <tr class="preview-detail-row">
+                          <td colspan="6">
+                            <section
+                              class="preview-detail"
+                              aria-label="Row details"
+                              i18n-aria-label="@@importRowDetails"
+                            >
+                              <div class="preview-columns">
+                                <div>
+                                  <h4 i18n="@@sourceValues">Source values</h4>
+                                  <dl>
+                                    @for (cell of sourceCells(row); track cell.column) {
+                                      <div>
+                                        <dt>{{ cell.header }}</dt>
+                                        <dd>
+                                          {{ cell.value }}
+                                          @if (cell.formula) {
+                                            <span class="formula" i18n="@@formulaBadge"
+                                              >formula</span
+                                            >
+                                          }
+                                          @if (cell.override_value !== undefined) {
+                                            <small i18n="@@importCorrectedValue">
+                                              Corrected for import: {{ cell.override_value }}
+                                            </small>
+                                          }
+                                        </dd>
+                                      </div>
+                                    }
+                                  </dl>
+                                </div>
+                                <div>
+                                  <h4 i18n="@@normalizedValues">Normalized values</h4>
+                                  <dl>
+                                    @for (entry of normalizedEntries(row); track entry.label) {
+                                      <div>
+                                        <dt>{{ entry.label }}</dt>
+                                        <dd>{{ entry.value }}</dd>
+                                      </div>
+                                    }
+                                  </dl>
+                                  @if (rowTagDecisions(row).length) {
+                                    <div class="row-tag-decisions">
+                                      <strong i18n="@@tagsLabel">Tags</strong>
+                                      <ul>
+                                        @for (
+                                          decision of rowTagDecisions(row);
+                                          track decision.normalized_name
+                                        ) {
+                                          <li>
+                                            {{ tagDecisionLabel(decision.state) }}:
+                                            {{ decision.display_name }}
+                                          </li>
+                                        }
+                                      </ul>
+                                    </div>
+                                  }
+                                </div>
+                              </div>
+
+                              @if (row.issues.length) {
+                                <div>
+                                  <h4 i18n="@@importIssuesTitle">What needs review</h4>
+                                  <ul class="issues">
+                                    @for (issue of row.issues; track $index) {
+                                      <li [class.blocking]="issue.blocking">
+                                        @if (issue.field) {
+                                          <strong>{{ issueFieldLabel(issue.field) }}:</strong>
+                                        }
+                                        {{ issueLabel(issue.code) }}
+                                      </li>
+                                    }
+                                  </ul>
+                                </div>
+                              }
+
+                              @if (catalogueMatch(row); as match) {
+                                <div class="catalogue-decision">
+                                  <label>
+                                    <span i18n="@@importCatalogueDecision"
+                                      >Catalogue relationship</span
+                                    >
+                                    <select
+                                      [name]="'catalogue-decision-' + row.source_row_number"
+                                      [(ngModel)]="catalogueChoices[row.source_row_number]"
+                                      (change)="catalogueChoiceChanged()"
+                                    >
+                                      <option value="auto" i18n="@@importCatalogueAutomatic">
+                                        Use only an unambiguous strong match
+                                      </option>
+                                      @for (
+                                        candidate of catalogueCandidates(row);
+                                        track candidate.id
+                                      ) {
+                                        <option [value]="'link:' + candidate.id">
+                                          {{ catalogueCandidateLabel(candidate) }}
+                                        </option>
+                                      }
+                                      <option value="unlinked" i18n="@@importCatalogueUnlinked">
+                                        Import without a Catalogue link
+                                      </option>
+                                      <option value="exclude" i18n="@@importExcludeRow">
+                                        Exclude this source row
+                                      </option>
+                                    </select>
+                                  </label>
+                                  @if (match.selection === 'automatic_strong' && match.selected) {
+                                    <small i18n="@@importCatalogueAutoSelected">
+                                      Strong unambiguous match:
+                                      {{ catalogueCandidateLabel(match.selected) }}
+                                    </small>
+                                  }
+                                  <div class="catalogue-search">
+                                    <label>
+                                      <span i18n="@@importCatalogueSearchLabel"
+                                        >Search the complete Catalogue</span
+                                      >
+                                      <input
+                                        type="search"
+                                        [name]="'catalogue-search-' + row.source_row_number"
+                                        [(ngModel)]="catalogueSearchQueries[row.source_row_number]"
+                                        placeholder="Name, alias, article, or issue number"
+                                        i18n-placeholder="@@importCatalogueSearchPlaceholder"
+                                        (keydown.enter)="
+                                          $event.preventDefault(); searchCatalogue(row)
+                                        "
+                                      />
+                                    </label>
+                                    <button
+                                      type="button"
+                                      (click)="searchCatalogue(row)"
+                                      [disabled]="catalogueSearchBusy().has(row.source_row_number)"
+                                      i18n="@@searchAction"
+                                    >
+                                      Search
+                                    </button>
+                                    @if (
+                                      catalogueSearchErrors()[row.source_row_number];
+                                      as searchError
+                                    ) {
+                                      <small class="error-text" role="alert">{{
+                                        searchError
+                                      }}</small>
+                                    }
+                                  </div>
+                                </div>
+                              }
+
+                              <details class="row-corrections">
+                                <summary i18n="@@importCorrectSourceValue">
+                                  Correct a source value for this import
+                                </summary>
+                                <p i18n="@@importCorrectionHelp">
+                                  The original file is unchanged. Saving a correction creates a new
+                                  versioned preview.
+                                </p>
+                                @for (cell of editableSourceCells(row); track cell.target) {
+                                  <div class="row-correction">
+                                    <label>
+                                      <span>{{ cell.header || issueFieldLabel(cell.target) }}</span>
+                                      <input
+                                        [name]="
+                                          'override-' + row.source_row_number + '-' + cell.column
+                                        "
+                                        [value]="rowOverrideDraft(row, cell)"
+                                        (input)="
+                                          updateRowOverrideDraft(
+                                            row,
+                                            cell,
+                                            $any($event.target).value
+                                          )
+                                        "
+                                      />
+                                    </label>
+                                    <button
+                                      type="button"
+                                      (click)="saveRowOverride(row, cell)"
+                                      i18n="@@saveCorrection"
+                                    >
+                                      Save correction
+                                    </button>
+                                    @if (hasRowOverride(row, cell)) {
+                                      <button
+                                        type="button"
+                                        class="secondary"
+                                        (click)="clearRowOverride(row, cell)"
+                                        i18n="@@removeCorrection"
+                                      >
+                                        Use original value
+                                      </button>
+                                    }
+                                  </div>
+                                }
+                              </details>
+
+                              <details class="diagnostic-json">
+                                <summary i18n="@@importTechnicalDiagnostics">
+                                  Technical diagnostics
+                                </summary>
+                                <pre>{{ row.normalized | json }}</pre>
+                              </details>
+                            </section>
+                          </td>
+                        </tr>
+                      }
+                    } @empty {
+                      <tr>
+                        <td colspan="6" class="empty-preview" i18n="@@previewFilterEmpty">
+                          No rows match this filter.
+                        </td>
+                      </tr>
                     }
-                    @if (row.issues.length) {
-                      <ul class="issues">
-                        @for (issue of row.issues; track $index) {
-                          <li [class.blocking]="issue.blocking">
-                            @if (issue.field) {
-                              <strong>{{ issueFieldLabel(issue.field) }}:</strong>
-                            }
-                            {{ issueLabel(issue.code) }}
-                          </li>
-                        }
-                      </ul>
-                    }
-                  </article>
-                }
+                  </tbody>
+                </table>
               </div>
               @if (previewTotal() > previewPageSize) {
                 <nav

@@ -1,32 +1,32 @@
 # Catalogue logo sources and rights checkpoint
 
-Status: owner workflow implemented and eight owner-generated navigation files
+Status: owner workflow implemented and nine owner-generated navigation files
 activated, 2026-10-22. Logo binaries remain in the owner's external working
 folder and in private object storage after an approved upload; they are not
 committed to Git and they are not Catalogue vehicle media.
 
 ## Owner-approved OMA navigation artwork — 2026-10-22
 
-The owner supplied eight new generated files from the separate local
+The owner supplied nine generated files from the separate local
 `original logo` folder and explicitly approved them for OMA Catalogue
 navigation. They are not the 13 third-party/external candidates reviewed below.
 Their file names, exact SHA-256 values, target IDs and approved context are
 versioned in
-`reference/catalogue/catalogue-navigation-logos-v1.json`. `rights_basis` is
+`reference/catalogue/catalogue-navigation-logos-v2.json`. `rights_basis` is
 `generated`; there is no invented source URL, outside author, publisher licence
 or partnership claim.
 
-The eight targets are the four existing DeAgostini series, the persistent
+The nine targets are the four existing DeAgostini series, the persistent
 `saratov-lineage` and `nash-avtoprom` presentation groups, and the explicit
-empty IST Models and DiP Models manufacturer placeholders. There is no general
-DeAgostini logo in this set. Originals remain byte-for-byte in private object
-storage. A display-only WebP derivative trims transparent outer canvas with a
-safe margin and preserves alpha; it does not crop visible artwork. The files
-remain separate from `CatalogueMedia` and personal photographs.
+empty IST Models and DiP Models manufacturer placeholders, plus the DeAgostini
+manufacturer/publisher card. Originals remain byte-for-byte in private object storage. A
+display-only WebP derivative trims transparent outer canvas with a safe margin and preserves alpha;
+it does not crop visible artwork. The files remain separate from `CatalogueMedia` and personal
+photographs.
 
 ### Production activation record
 
-All eight approved files were activated append-only through the Owner/Admin
+All nine approved files were activated append-only through the Owner/Admin
 workflow on 2026-10-22. The recorded SHA-256 values match the source-controlled
 manifest exactly. Each immutable original is stored under
 `catalogue-logos/<logo-id>/original.png`; the optimized transparent public
@@ -42,10 +42,11 @@ derivative is stored under `catalogue-logos/<logo-id>/display.webp`.
 | `Типографический знак Наш автопром-6.png` | group `nash-avtoprom` | `f28ade0b-2127-40d4-9cbf-f739561b1f5f` | `/ru/catalogue` and the NAP group route |
 | `Каталожный логотип IST Models-9.png` | manufacturer `36be965d-6008-5df4-9d2c-872123272b57` | `647ae55d-2f14-4823-a663-5441eadd1f08` | `/ru/catalogue/manufacturers/36be965d-6008-5df4-9d2c-872123272b57` |
 | `Редакционный логотип DIP MODELS-7.png` | manufacturer `082e239a-3f2d-5c4a-944a-3aa6a6cc16a0` | `3deb02d9-44bf-4017-8e29-5db1ce4f2e16` | `/ru/catalogue/manufacturers/082e239a-3f2d-5c4a-944a-3aa6a6cc16a0` |
+| `Винтажный логотип DEAGOSTINI с подчёркиванием.png` | manufacturer `b9f200e2-d4dd-4b82-801b-09b131384cfc` | `88c044b1-5b2b-43b8-a2ac-76e0dc788262` | `/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc` |
 
-RU/EN public overview and the DeAgostini four-series view were checked after
-activation. DeAgostini intentionally retains a text-only publisher card because
-the approved set contains no publisher-wide DeAgostini artwork.
+RU/EN public overview and the DeAgostini four-series view are checked after activation. The general
+DeAgostini card now uses the owner-approved generated navigation artwork; it is not presented as an
+official publisher binary or partnership claim.
 
 ## Display context and legal decision rule
 

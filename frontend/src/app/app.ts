@@ -8,6 +8,7 @@ import { canManageCatalogue } from './core/catalogue-access';
 import { AppLocale, LocaleService } from './core/locale.service';
 import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
+import { NativeRuntimeService } from './core/native-runtime.service';
 import { NotificationService } from './core/notification.service';
 import { PwaStatusService } from './core/pwa-status.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
@@ -32,6 +33,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   protected readonly locale = inject(LocaleService);
   protected readonly moderation = inject(ModerationService);
+  protected readonly native = inject(NativeRuntimeService);
   protected readonly messaging = inject(MessagingService);
   protected readonly notifications = inject(NotificationService);
   protected readonly pwa = inject(PwaStatusService);
@@ -73,8 +75,10 @@ export class App implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.capabilities.load().subscribe();
-    this.auth.initialize();
+    if (!this.native.isNative) {
+      this.capabilities.load().subscribe();
+      this.auth.initialize();
+    }
     this.lastRoutePath = this.router.url.split(/[?#]/u, 1)[0];
     this.routeFocusSubscription = this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
@@ -98,6 +102,11 @@ export class App implements OnInit, OnDestroy {
   protected logout(): void {
     this.closeMobileMenu(false);
     this.auth.logout().subscribe();
+  }
+
+  protected openNativeAccountMode(): void {
+    const locale = this.locale.current;
+    void this.native.openExternal(`https://omaverstas.com/${locale}/login`);
   }
 
   protected focusMainContent(event?: Event): void {
@@ -137,5 +146,18 @@ export class App implements OnInit, OnDestroy {
   @HostListener('document:keydown.escape')
   protected closeMobileMenuOnEscape(): void {
     this.closeMobileMenu();
+  }
+
+  @HostListener('document:click', ['$event'])
+  protected openExternalLinksInSystemBrowser(event: MouseEvent): void {
+    if (!this.native.isNative || event.defaultPrevented) return;
+    const target =
+      event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a') : null;
+    if (!target?.href) return;
+    const url = new URL(target.href, document.location.href);
+    if (url.origin === document.location.origin && target.target !== '_blank') return;
+    if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) return;
+    event.preventDefault();
+    void this.native.openExternal(url.toString());
   }
 }

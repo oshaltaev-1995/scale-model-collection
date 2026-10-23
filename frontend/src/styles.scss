@@ -69,6 +69,8 @@ body {
   font-size: var(--ov-text-md);
   line-height: var(--ov-leading-body);
   margin: 0;
+  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0)
+    env(safe-area-inset-left, 0);
 }
 
 app-home-page .introduction-card {

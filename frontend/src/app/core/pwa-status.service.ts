@@ -2,9 +2,12 @@ import { Injectable, OnDestroy, inject, signal } from '@angular/core';
 import { SwUpdate, VersionEvent } from '@angular/service-worker';
 import { Subscription } from 'rxjs';
 
+import { NativeRuntimeService } from './native-runtime.service';
+
 @Injectable({ providedIn: 'root' })
 export class PwaStatusService implements OnDestroy {
   private readonly updates = inject(SwUpdate, { optional: true });
+  private readonly native = inject(NativeRuntimeService);
   private readonly subscriptions = new Subscription();
   private readonly onlineListener = () => void this.refreshConnectivity();
   private readonly offlineListener = () => this.online.set(false);
@@ -18,7 +21,7 @@ export class PwaStatusService implements OnDestroy {
       window.addEventListener('online', this.onlineListener);
       window.addEventListener('offline', this.offlineListener);
     }
-    if (this.updates?.isEnabled) {
+    if (this.updates?.isEnabled && !this.native.isNative) {
       void this.refreshConnectivity();
       this.connectivityTimer = setInterval(() => void this.refreshConnectivity(), 30_000);
       this.subscriptions.add(
@@ -34,6 +37,10 @@ export class PwaStatusService implements OnDestroy {
     if (typeof window === 'undefined' || typeof navigator === 'undefined') return;
     if (!navigator.onLine) {
       this.online.set(false);
+      return;
+    }
+    if (this.native.isNative) {
+      this.online.set(true);
       return;
     }
     const timeout = new AbortController();

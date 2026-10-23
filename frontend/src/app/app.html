@@ -457,6 +457,55 @@
     }
     <main id="main-content" tabindex="-1"><router-outlet /></main>
   </div>
+} @else if (native.isNative) {
+  <header class="site-header native-site-header">
+    <a class="brand site-brand-full" routerLink="/collections/local">
+      <img
+        class="brand-wordmark-image site-brand-wordmark"
+        [src]="
+          theme.effective() === 'dark'
+            ? 'brand/oma-verstas-wordmark-light.svg'
+            : 'brand/oma-verstas-wordmark-dark.svg'
+        "
+        width="2048"
+        height="682"
+        alt=""
+      />
+      <span class="sr-only" i18n="@@applicationBrand">OMA VERSTAS</span>
+    </a>
+    <nav aria-label="Native workspace" i18n-aria-label="@@nativeWorkspaceNavigation">
+      <a routerLink="/collections/local" i18n="@@storageChoiceDevice">On this device</a>
+      <button type="button" (click)="openNativeAccountMode()" i18n="@@useServerCollection">
+        Use account storage
+      </button>
+      <a
+        [href]="locale.url('en')"
+        lang="en"
+        hreflang="en"
+        [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+        (click)="changeLocale($event, 'en')"
+        >EN</a
+      >
+      <span aria-hidden="true">/</span>
+      <a
+        [href]="locale.url('ru')"
+        lang="ru"
+        hreflang="ru"
+        [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+        (click)="changeLocale($event, 'ru')"
+        >RU</a
+      >
+      <app-theme-selector [compact]="true" />
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1"><router-outlet /></main>
+  <footer class="site-footer">
+    <nav aria-label="Legal information" i18n-aria-label="@@legalNavigation">
+      <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
+      <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
+      <a routerLink="/contacts" i18n="@@contactsLink">Contacts &amp; privacy requests</a>
+    </nav>
+  </footer>
 } @else {
   <header class="site-header">
     <a class="brand site-brand-full" routerLink="/">

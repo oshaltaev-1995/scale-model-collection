@@ -55,6 +55,11 @@ export class LocaleService {
 
   private remember(locale: AppLocale): void {
     const secure = this.document.location.protocol === 'https:' ? '; Secure' : '';
-    this.document.cookie = `smc-locale=${locale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    try {
+      this.document.cookie = `smc-locale=${locale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+      globalThis.localStorage.setItem('oma-verstas.locale', locale);
+    } catch {
+      // Native custom protocols or blocked storage must not break locale switching.
+    }
   }
 }

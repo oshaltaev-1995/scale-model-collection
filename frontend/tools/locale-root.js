@@ -7,15 +7,39 @@
   const browserLocale = navigator.languages?.some((value) => value.toLowerCase().startsWith('ru'))
     ? 'ru'
     : 'en';
+  const nativeRuntime =
+    '__TAURI_INTERNALS__' in window || !new Set(['http:', 'https:']).has(location.protocol);
+  let storedLocale;
+  try {
+    storedLocale = localStorage.getItem('oma-verstas.locale');
+  } catch {
+    storedLocale = null;
+  }
 
   const go = (locale) => {
     const selected = supported.has(locale) ? locale : browserLocale;
     const secure = location.protocol === 'https:' ? '; Secure' : '';
-    document.cookie = `smc-locale=${selected}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
-    location.replace(`/${selected}/${location.search}${location.hash}`);
+    try {
+      document.cookie = `smc-locale=${selected}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+      localStorage.setItem('oma-verstas.locale', selected);
+    } catch {
+      // A custom protocol can reject cookies; the selected locale still remains usable.
+    }
+    const route = nativeRuntime ? 'collections/local' : '';
+    location.replace(`/${selected}/${route}${location.search}${location.hash}`);
   };
 
-  const fallbackLocale = () => (supported.has(cookieLocale) ? cookieLocale : browserLocale);
+  const fallbackLocale = () =>
+    supported.has(cookieLocale)
+      ? cookieLocale
+      : supported.has(storedLocale)
+        ? storedLocale
+        : browserLocale;
+
+  if (nativeRuntime) {
+    go(fallbackLocale());
+    return;
+  }
 
   fetch('/api/v1/auth/me', {
     credentials: 'same-origin',

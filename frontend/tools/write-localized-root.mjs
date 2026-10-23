@@ -4,8 +4,11 @@ import { fileURLToPath } from 'node:url';
 
 const toolsDirectory = dirname(fileURLToPath(import.meta.url));
 const projectDirectory = resolve(toolsDirectory, '..');
-const output = resolve(projectDirectory, 'dist/scale-model-collection/browser/index.html');
-const localizedOutput = resolve(projectDirectory, 'dist/scale-model-collection/browser');
+const localizedOutput = resolve(
+  projectDirectory,
+  process.argv[2] ?? 'dist/scale-model-collection/browser',
+);
+const output = resolve(localizedOutput, 'index.html');
 
 for (const locale of ['en', 'ru']) {
   const indexPath = resolve(localizedOutput, locale, 'index.html');

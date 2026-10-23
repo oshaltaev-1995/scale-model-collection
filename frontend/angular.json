@@ -70,6 +70,11 @@
               ],
               "outputHashing": "all"
             },
+            "native": {
+              "outputPath": "dist/scale-model-collection-native",
+              "serviceWorker": false,
+              "sourceMap": false
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

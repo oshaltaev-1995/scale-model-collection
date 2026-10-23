@@ -7,6 +7,7 @@ import { AuthService } from './core/auth.service';
 import { canManageCatalogue } from './core/catalogue-access';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
+import { LocalCollectionsPage } from './local-collections/local-collections-page';
 
 export const guestOnlyGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
@@ -258,10 +259,7 @@ export const routes: Routes = [
   },
   {
     path: 'collections/local',
-    loadComponent: () =>
-      import('./local-collections/local-collections-page').then(
-        (module) => module.LocalCollectionsPage,
-      ),
+    component: LocalCollectionsPage,
   },
   {
     path: 'collections',

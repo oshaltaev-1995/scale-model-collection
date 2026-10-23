@@ -1963,6 +1963,27 @@ RU/EN responsive navigation and fail-closed public media were verified against t
 deployment, Actions run, illustration generation or public-media activation. See
 [`CATALOGUE_EXPANSION_SIX_DEAGOSTINI_SERIES.md`](CATALOGUE_EXPANSION_SIX_DEAGOSTINI_SERIES.md).
 
+**2026-10-23 local native client candidate — macOS foundation, iOS blocked by host prerequisites:**
+the owner authorized a local-only exception to the earlier native-client deferral. Tauri 2 now wraps
+the same localized Angular application with embedded offline assets, a separate native build tree,
+minimal file-dialog/filesystem/opener capabilities, an ad-hoc signed macOS bundle and explicit
+on-device versus account-storage boundaries. Local collections continue to use the existing
+IndexedDB plus OPFS/fallback model and Portable ZIP v1.3; no parallel Swift domain model, automatic
+sync, production API change or Service Worker inside the native bundle was introduced. Web/PWA
+output isolation and regression tests pass. The host has only Apple Command Line Tools: full Xcode,
+the iOS SDK/Simulator, CocoaPods, a signing identity and a connected iPhone are absent, so iOS
+project generation and target-specific acceptance remain **NOT TESTED** rather than inferred from
+browser evidence. The macOS release-like application passed native ZIP open/save, a 30-model and
+30-photo restore, edit/search, persistence after a complete window close/reopen, RU/EN switching and
+dark theme. Its exported Portable ZIP v1.3 passed archive, count and all 32 recorded checksum checks.
+A custom-protocol localized-route reload loop found during the executable smoke was fixed with a
+CSP-compatible external pre-bootstrap shim. A final process-isolated smoke denied network operations
+only to the release application while keeping the host online; embedded startup, offline editing and
+a second checksum-valid Portable ZIP export passed. No push, merge, Selectel gate, production
+access, deployment, TestFlight or App Store action occurred. See
+[`NATIVE_MACOS_IOS_ARCHITECTURE.md`](NATIVE_MACOS_IOS_ARCHITECTURE.md) and
+[`NATIVE_BUILD_AND_ACCEPTANCE.md`](NATIVE_BUILD_AND_ACCEPTANCE.md).
+
 **2026-10-22 current production note — Catalogue completion:** application
 release `abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe`, schema
 `20261021_0059`, backend digest
@@ -2290,6 +2311,11 @@ Possible sequence:
 3. native/mobile wrapper or dedicated app if justified.
 
 Do not duplicate the product across platforms too early.
+
+The owner approved a local-only Tauri 2 feasibility and macOS/iOS candidate on 2026-10-23. This is
+an explicit exception for shared-code validation, not authorization for public native distribution.
+The browser PWA remains supported, the native shell reuses the same Angular/local-storage domain,
+and iOS acceptance cannot advance without full Xcode and target-specific evidence.
 
 ## 12.5 — Broader collector domains
 
@@ -2631,7 +2657,8 @@ Unless a later reviewed decision changes this roadmap, do not prioritize before 
 
 - real-money payment processing;
 - complex marketplace transactions;
-- native mobile application;
+- native mobile application, except the owner-authorized 2026-10-23 local Tauri shared-code
+  feasibility candidate; public distribution remains a non-goal before a separate decision;
 - opaque recommendation algorithms;
 - ad platform;
 - advanced gamification;

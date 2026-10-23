@@ -172,3 +172,37 @@ Status: **PASS for the bounded local candidate**, subject to the browser limitat
 
 All four packages preserve the existing server mode and CollectionItem identity rules. Production,
 Selectel, GitHub Actions, and remote object storage remain outside this local sequence.
+
+## Follow-up — Tauri 2 native client candidate
+
+Status: **macOS candidate built locally; iOS target execution blocked by missing Apple toolchain**.
+
+- The native candidate is a thin Tauri 2 shell around the same RU/EN Angular application. It embeds
+  a Service-Worker-free native build while preserving the independent browser PWA output.
+- On-device collection records keep the existing versioned IndexedDB model; photographs continue
+  through OPFS when WKWebView exposes it and the established IndexedDB `ArrayBuffer` fallback
+  otherwise. Native open/save dialogs grant access only to paths selected by the user.
+- Portable ZIP v1.3 remains the only explicit transfer mechanism. There is no automatic account
+  upload, merge or two-way sync. Account mode opens the ordinary HTTPS application in the system
+  browser so the native shell does not weaken the existing cookie/CSRF/CORS contract.
+- A 30-item synthetic Portable ZIP with 30 raster PNG photographs, RUB/EUR values, duplicates and
+  former ownership states was generated outside the repository and passed archive/checksum checks.
+- The macOS arm64 `.app` is ad-hoc signed for local execution with identifier
+  `com.omaverstas.client`; it is not notarized and is not a public distribution build.
+- The available host has no full Xcode, `xcodebuild`, iOS SDK, Simulator, CocoaPods, Apple signing
+  identity or connected iPhone. Rust Apple targets alone are insufficient. Simulator and physical
+  iPhone rows therefore remain **NOT TESTED** until the owner installs the missing prerequisites.
+
+Verification for the shared candidate: 437 Angular unit tests, lint, 2,771/2,771 EN/RU messages,
+Rust fmt/clippy/test, ordinary PWA build, isolated native build, PWA/native output check, three
+focused Chromium local/offline flows, zero production npm vulnerabilities and strict macOS code
+signature verification all passed. The release macOS application additionally restored 30 models
+and 30 photographs from a native file picker, preserved an edited model through a full close/reopen,
+searched it, switched RU/EN and theme, and exported a checksum-valid v1.3 ZIP through the native save
+dialog. Target-specific evidence and the local DMG are recorded in
+`NATIVE_BUILD_AND_ACCEPTANCE.md`. A process-isolated macOS smoke then denied network operations only
+to the release app while preserving host connectivity; offline startup, edit and a second
+checksum-valid ZIP export passed.
+
+No production access, deployment, migration, backup, Selectel gate, GitHub Actions, push, merge,
+TestFlight, App Store operation or feature-flag change is authorized or performed by this follow-up.

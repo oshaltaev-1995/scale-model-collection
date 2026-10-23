@@ -1894,6 +1894,16 @@ owner-generated navigation logo for DeAgostini was activated append-only by exac
 checksum; vehicle media and the prior eight active logos were not changed. Final release evidence is
 recorded in `IMPORT_UX_ANALYTICS_ACCEPTANCE.md`.
 
+**2026-10-23 IMPORT-UX production acceptance:** release
+`5c1032d02f3a2b1a3628fe1ff436c4a40a568940` is live on schema `20261022_0060` after the full
+Selectel gate and independent backup. The owner-authorised production import created 158 physical
+items atomically in the owner's private collection: 110 linked to existing Catalogue identities and
+48 explicitly retained without a Catalogue link. Eight blank/totals rows were skipped and no global
+Catalogue records were created. Production analytics and the readable XLSX export reconcile to the
+same physical count and 743,800 RUB acquisition total. The `Бывшие` sheet remains excluded because
+the source has no safe historical-disposition mapping. Exact release, export and rollback evidence
+is recorded in `IMPORT_UX_ANALYTICS_ACCEPTANCE.md`.
+
 **2026-10-22 current production note — Catalogue navigation and transfers:**
 application release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208`, schema
 `20261022_0060`, backend digest

@@ -56,6 +56,12 @@ without changing its expected fixture data:
   390-pixel mobile layout rather than only DOM/CSS presence.
 
 The owner workbook `143.xlsx` is a separate acceptance input, not a replacement for the synthetic
-fixtures. Its `Коллекция` sheet has 166 source rows: six explicit packaging-date
-corrections and one totals-row exclusion yield 159 intended physical items. The `Бывшие`
-sheet has no sheet-local header/status contract and is not applied as current ownership.
+fixtures. Its `Коллекция` sheet has 166 source rows: 158 physical-item rows, seven blank rows and one
+totals/formula row. Six explicit packaging-date corrections plus eight skipped non-item rows yield
+158 imported physical items. The `Бывшие` sheet has no sheet-local header/status contract and is not
+applied as current ownership.
+
+The final Selectel run executed the full unchanged ten-scenario contract: 1,719 backend tests passed
+with 4 skipped, 423 frontend unit tests passed, and 164 Playwright tests passed with 1 skipped. The
+production owner run is additional evidence, not a substitute for the isolated failure, retry and
+cross-tenant fixtures.

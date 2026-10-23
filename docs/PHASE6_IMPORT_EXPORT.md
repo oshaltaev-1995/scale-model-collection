@@ -231,3 +231,17 @@ The ignored private reference workbook was read structurally only. Its worksheet
 ## Deferred Work
 
 Phase 7 owns analytics and experience hardening. Portable restore, CSV export, larger resumable imports, import templates for named collection styles, generic multi-component packaging, cross-collection item movement, public sharing, provider selection, and production capacity tuning require separate review. Portable `1.3` is deliberately structured for a future restore implementation, but P2.11 adds no ZIP upload, ID remapping, conflict resolver, or restore API. Redis, RabbitMQ, microservices, Kubernetes, AI and billing remain outside this bounded import/export contract.
+
+## 2026-10-23 production acceptance
+
+The owner-authorised `143.xlsx` import used the existing staged architecture without changing its
+contracts. Import job `2d8bf5d5-037c-4f6d-9a60-f1002201b0a3` applied mapping revision 12 exactly
+once into private collection `6969a92a-b84e-4163-837f-5f9b2c514114`: 158 physical items, 110
+existing Catalogue links, 48 explicit unlinked decisions and 8 skipped blank/totals rows. No global
+Catalogue rows or user-defined metadata definitions were created. The readable XLSX output was
+downloaded and independently reconciled to the production item count and RUB totals. Portable ZIP
+job `e8317ea9-93f9-4038-ab9c-f638baab7cba` and account-data ZIP job
+`935e7deb-ecc6-427c-b13f-52a761982aac` both passed archive and manifest-integrity checks. The
+portable canonical payload has 158 CollectionItems, 158 Acquisitions, 158 Packaging rows and 36
+Catalogue references. Portable ZIP restore remains a later package; export success is not a restore
+claim.

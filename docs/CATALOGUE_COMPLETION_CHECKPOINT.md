@@ -95,27 +95,25 @@ Status: **DEPLOYED AND VERIFIED**. Application release
 
 ## Real owner workbook checkpoint
 
-- `/Users/olegshaltaev/Desktop/каталог/original logo/143.xlsx` was inspected
-  read-only at SHA-256
+- `/Users/olegshaltaev/Desktop/каталог/original logo/143.xlsx` was retained unchanged at SHA-256
   `1ef54aecb407e299ee22efb44632e83f195285306f0043d1c9fa8bb984bca081`
-  (54,508 bytes). No CollectionItem was created or changed.
+  (54,508 bytes). The owner later gave explicit authority to apply its current-collection sheet.
 - `Коллекция` is `A1:R171`: 166 source rows produced 152 preview warnings,
   seven errors and seven skipped rows. Rows 33, 44, 45, 69 and 107 use the
   unsupported packaging-date value `Репринт`; row 163 uses `—`; row 171 is a
   totals/formula row without an item name.
 - `Бывшие` is `A1:R7`: its one data row has no sheet-local header and therefore
   requires an explicit header/mapping decision rather than a guessed import.
-- This is intentionally a dry-run result. Apply remains blocked until the owner
-  resolves those mappings; the staged import contract is working as designed.
-- The same exact source was then uploaded into the private production staging
-  flow as job `2d8bf5d5-037c-4f6d-9a60-f1002201b0a3`. Mapping revision 2 uses
-  sheet `Коллекция`, header row 5, RUB and explicit `packaging.status=present`;
-  personal value categories remain ignored rather than silently creating global
-  categories. Its frozen preview contains 166 rows: 54 warnings, 105 errors and
-  seven skipped rows, including 98 explicit Catalogue-review decisions, 32
-  proposed Catalogue links and 22 unlinked rows. `applied_at` remains null and
-  no CollectionItem was created. The source bytes and SHA-256 match the local
-  file, and the private source remains retained under the normal expiry policy.
+- The same exact source was uploaded into the private production staging flow as job
+  `2d8bf5d5-037c-4f6d-9a60-f1002201b0a3`. After explicit scalar corrections and conservative
+  Catalogue decisions, mapping revision 12 completed atomically on 2026-10-23: 158 physical items
+  were created, 8 non-item rows were skipped, 110 rows retained Catalogue links and 48 were
+  deliberately left unlinked. The target `Моя коллекция` collection is private. No global
+  Catalogue item, category, characteristic or Tag definition was created.
+- The required `Москвич-408 / А1 / ПО «Тантал»` rows resolve to
+  `b5cab3c2-412e-460e-accf-e8378aa629f2`. The Catalogue still contains exactly 1,042 records.
+- `Бывшие` remains unimported: one data row without a sheet-local header and explicit disposition
+  semantics cannot safely be represented as current ownership.
 
 ## Production release
 

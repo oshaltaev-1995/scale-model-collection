@@ -37,7 +37,10 @@ export class LocaleService {
     }
     event.preventDefault();
     this.remember(locale);
-    const navigate = () => this.document.location.assign(this.url(locale));
+    const navigate = () =>
+      this.document.location.assign(
+        '__TAURI_INTERNALS__' in globalThis ? this.nativeUrl(locale) : this.url(locale),
+      );
     if (!authenticated) {
       navigate();
       return;
@@ -61,5 +64,11 @@ export class LocaleService {
     } catch {
       // Native custom protocols or blocked storage must not break locale switching.
     }
+  }
+
+  private nativeUrl(locale: AppLocale): string {
+    const target = new URL(this.url(locale), this.document.location.href);
+    const route = target.pathname.replace(/^\/(?:en|ru)\/?/u, '') || 'collections/local';
+    return `/${locale}/index.html?nativeRoute=${encodeURIComponent(route)}${target.hash}`;
   }
 }

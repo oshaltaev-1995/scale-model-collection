@@ -324,7 +324,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
 function localError(error: unknown): string {
   const code = error instanceof Error ? error.message : '';
   const messages: Record<string, string> = {
-    LOCAL_STORAGE_QUOTA: $localize`:@@localStorageQuotaError:This browser has no space for the operation. Export a backup and free storage before retrying.`,
+    LOCAL_STORAGE_QUOTA: $localize`:@@localStorageQuotaError:This device has no space for the operation. Export a backup and free storage before retrying.`,
     LOCAL_RESTORE_ACCOUNT_DATA_UNSUPPORTED: $localize`:@@localAccountDataUnsupported:Account-data ZIP is not a Portable ZIP backup and cannot be restored here.`,
     LOCAL_RESTORE_CHECKSUM: $localize`:@@localRestoreChecksumError:The backup checksum does not match. Nothing was restored.`,
     LOCAL_RESTORE_PATH: $localize`:@@localRestorePathError:The ZIP contains an unsafe path. Nothing was restored.`,

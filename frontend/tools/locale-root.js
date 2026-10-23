@@ -25,8 +25,11 @@
     } catch {
       // A custom protocol can reject cookies; the selected locale still remains usable.
     }
-    const route = nativeRuntime ? 'collections/local' : '';
-    location.replace(`/${selected}/${route}${location.search}${location.hash}`);
+    if (nativeRuntime) {
+      location.replace(`/${selected}/index.html?nativeRoute=collections%2Flocal${location.hash}`);
+      return;
+    }
+    location.replace(`/${selected}/${location.search}${location.hash}`);
   };
 
   const fallbackLocale = () =>

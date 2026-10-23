@@ -16,6 +16,7 @@ describe('LocaleService', () => {
       pathname: '/ru/items/item-a',
       search: '?tab=history',
       hash: '#record',
+      href: 'http://localhost/ru/items/item-a?tab=history#record',
       assign,
     },
     cookie: '',
@@ -32,6 +33,10 @@ describe('LocaleService', () => {
         { provide: DOCUMENT, useValue: documentStub },
       ],
     });
+  });
+
+  afterEach(() => {
+    delete (globalThis as typeof globalThis & { __TAURI_INTERNALS__?: object }).__TAURI_INTERNALS__;
   });
 
   it('preserves the logical route, parameters, query and fragment', () => {
@@ -56,5 +61,14 @@ describe('LocaleService', () => {
     expect(documentStub.cookie).toContain('smc-locale=en');
     expect(assign).toHaveBeenCalledWith('/en/items/item-a?tab=history#record');
     http.verify();
+  });
+
+  it('loads the physical localized entry before restoring a native route', () => {
+    (globalThis as typeof globalThis & { __TAURI_INTERNALS__?: object }).__TAURI_INTERNALS__ = {};
+    const locale = TestBed.inject(LocaleService);
+
+    locale.switch(new Event('click'), 'en', false);
+
+    expect(assign).toHaveBeenCalledWith('/en/index.html?nativeRoute=items%2Fitem-a#record');
   });
 });

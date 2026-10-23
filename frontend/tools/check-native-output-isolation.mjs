@@ -12,6 +12,9 @@ await access(resolve(native, 'ru/index.html'));
 
 for (const locale of ['en', 'ru']) {
   const nativeIndex = await readFile(resolve(native, locale, 'index.html'), 'utf8');
+  if (!nativeIndex.includes('native-entry.js')) {
+    throw new Error(`Native ${locale} bundle is missing the custom-protocol entry shim.`);
+  }
   if (nativeIndex.includes('ngsw-worker.js')) {
     throw new Error(`Native ${locale} bundle unexpectedly registers the Angular Service Worker.`);
   }

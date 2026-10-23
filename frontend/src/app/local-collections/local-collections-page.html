@@ -2,15 +2,26 @@
   <header class="ui-page-header local-hero">
     <div>
       <p class="ui-eyebrow" i18n="@@localCollectionsEyebrow">On-device collection</p>
-      <h1 i18n="@@localCollectionsTitle">Your collection, stored in this browser</h1>
+      <h1 i18n="@@localCollectionsTitle">Your collection, stored on this device</h1>
       <p i18n="@@localCollectionsIntro">
         These records and photos stay on this device. They are not sent to your OMA VERSTAS account,
         cloud media storage or event analytics.
       </p>
     </div>
-    <a class="server-link" routerLink="/collections" i18n="@@useServerCollection"
-      >Use account storage</a
-    >
+    @if (native.isNative) {
+      <button
+        class="server-link"
+        type="button"
+        (click)="openAccountMode()"
+        i18n="@@useServerCollection"
+      >
+        Use account storage
+      </button>
+    } @else {
+      <a class="server-link" routerLink="/collections" i18n="@@useServerCollection"
+        >Use account storage</a
+      >
+    }
   </header>
 
   <section class="storage-choice ui-surface" aria-labelledby="storage-choice-heading">
@@ -21,14 +32,21 @@
       <p>
         <strong i18n="@@storageChoiceDevice">On this device</strong> ·
         <span i18n="@@storageChoiceDeviceDetail"
-          >works without an account; belongs to this browser profile.</span
+          >works without an account; belongs to this app or browser profile.</span
         >
       </p>
-      <p i18n="@@localStorageWarning">
-        Browser storage is not encrypted by OMA VERSTAS and can be lost when browser data is cleared
-        or the system evicts storage. On a shared computer, other people using this browser profile
-        may see it. Export Portable ZIP backups regularly.
-      </p>
+      @if (native.isNative) {
+        <p i18n="@@nativeStorageWarning">
+          App data is not encrypted by OMA VERSTAS and may be removed when the app is uninstalled.
+          Device encryption is a separate system control. Export Portable ZIP backups regularly.
+        </p>
+      } @else {
+        <p i18n="@@localStorageWarning">
+          Browser storage is not encrypted by OMA VERSTAS and can be lost when browser data is
+          cleared or the system evicts storage. On a shared computer, other people using this
+          browser profile may see it. Export Portable ZIP backups regularly.
+        </p>
+      }
     </div>
     <div class="storage-health">
       <span>{{ storageUsage() }}</span>
@@ -121,14 +139,30 @@
         are never replaced and duplicate physical models remain separate.
       </p>
     </div>
-    <input
-      type="file"
-      accept=".zip,application/zip"
-      [disabled]="busy()"
-      (change)="inspectRestore($event)"
-      aria-label="Portable ZIP"
-      i18n-aria-label="@@localPortableZipFile"
-    />
+    @if (native.isNative) {
+      <div class="native-file-choice">
+        <button
+          type="button"
+          [disabled]="busy()"
+          (click)="inspectNativeRestore()"
+          i18n="@@choosePortableZip"
+        >
+          Choose Portable ZIP
+        </button>
+        @if (restoreFilename()) {
+          <small>{{ restoreFilename() }}</small>
+        }
+      </div>
+    } @else {
+      <input
+        type="file"
+        accept=".zip,application/zip"
+        [disabled]="busy()"
+        (change)="inspectRestore($event)"
+        aria-label="Portable ZIP"
+        i18n-aria-label="@@localPortableZipFile"
+      />
+    }
     @if (restorePreview(); as preview) {
       <div class="restore-preview">
         <strong i18n="@@restoreVerifiedPreview">Verified preview</strong>
@@ -275,7 +309,7 @@
                 [(ngModel)]="itemDraft.currency"
                 maxlength="3"
                 placeholder="RUB"
-              i18n-placeholder="@@currencyRUBPlaceholder"
+                i18n-placeholder="@@currencyRUBPlaceholder"
               />
             </div>
             <label for="local-date" i18n="@@localAcquisitionDate">Acquisition date</label

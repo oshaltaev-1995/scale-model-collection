@@ -162,6 +162,34 @@ describe('LocalCollectionService', () => {
     ).rejects.toThrow('LOCAL_RESTORE_CHECKSUM');
     expect(await service.listCollections()).toHaveLength(1);
   });
+
+  it('preserves a large original photo through export and restore', async () => {
+    const collection = await service.createCollection('Large photo source');
+    const item = await service.saveItem(collection.id, { name: 'Large photo model' });
+    const bytes = new Uint8Array(12 * 1024 * 1024);
+    for (let index = 0; index < bytes.length; index += 1) bytes[index] = index % 251;
+    await service.addPhoto(
+      item.id,
+      new File([bytes], 'large-original.jpg', { type: 'image/jpeg' }),
+    );
+
+    const backup = await service.exportPortableZip(collection.id);
+    const restored = await service.importPortableZip(
+      new File([backup], 'large-photo.zip', { type: 'application/zip' }),
+    );
+    expect(restored).toEqual({ collections: 1, items: 1, photos: 1 });
+
+    const restoredCollection = (await service.listCollections()).find(
+      (row) => row.id !== collection.id,
+    )!;
+    const restoredItem = (await service.listItems(restoredCollection.id))[0];
+    const restoredPhoto = (await service.listPhotos(restoredItem.id))[0];
+    const restoredBytes = new Uint8Array(
+      await (await service.photoBlob(restoredPhoto)).arrayBuffer(),
+    );
+    expect(restoredBytes.byteLength).toBe(bytes.byteLength);
+    expect(restoredBytes.every((value, index) => value === index % 251)).toBe(true);
+  }, 30_000);
 });
 
 function testZip(files: Record<string, Uint8Array>): Uint8Array {

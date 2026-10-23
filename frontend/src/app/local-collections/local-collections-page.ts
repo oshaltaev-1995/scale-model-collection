@@ -11,6 +11,7 @@ import {
   LocalPhoto,
   LocalRestorePreview,
 } from '../core/local-collection.service';
+import { NativeRuntimeService } from '../core/native-runtime.service';
 
 @Component({
   selector: 'app-local-collections-page',
@@ -20,6 +21,7 @@ import {
 })
 export class LocalCollectionsPage implements OnInit, OnDestroy {
   private readonly storage = inject(LocalCollectionService);
+  protected readonly native = inject(NativeRuntimeService);
   protected readonly collections = signal<LocalCollection[]>([]);
   protected readonly selectedId = signal('');
   protected readonly items = signal<LocalCollectionItem[]>([]);
@@ -32,6 +34,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected readonly persistence = signal<boolean | null>(null);
   protected readonly estimate = signal<StorageEstimate | null>(null);
   protected readonly restorePreview = signal<LocalRestorePreview | null>(null);
+  protected readonly restoreFilename = signal('');
   protected readonly showItemForm = signal(false);
   protected newCollectionName = '';
   protected search = '';
@@ -39,8 +42,10 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected itemDraft = this.blankItem();
 
   async ngOnInit(): Promise<void> {
-    await this.refreshCollections();
-    this.estimate.set(await this.storage.storageEstimate());
+    await this.run(async () => {
+      await this.refreshCollections();
+      this.estimate.set(await this.storage.storageEstimate());
+    });
   }
 
   ngOnDestroy(): void {
@@ -165,10 +170,21 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     this.restoreFile = file ?? null;
+    this.restoreFilename.set(file?.name ?? '');
     this.restorePreview.set(null);
     if (!file) return;
     await this.run(async () => {
       this.restorePreview.set(await this.storage.inspectPortableZip(file));
+    });
+  }
+
+  protected async inspectNativeRestore(): Promise<void> {
+    await this.run(async () => {
+      const selected = await this.native.pickPortableZip();
+      if (!selected) return;
+      this.restoreFile = selected.file;
+      this.restoreFilename.set(selected.file.name);
+      this.restorePreview.set(await this.storage.inspectPortableZip(selected.file));
     });
   }
 
@@ -180,6 +196,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
       const result = await this.storage.importPortableZip(file);
       await this.refreshCollections();
       this.restoreFile = null;
+      this.restoreFilename.set('');
       this.restorePreview.set(null);
       await this.updateEstimate();
       this.status.set(
@@ -193,13 +210,27 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     if (!collection) return;
     await this.run(async () => {
       const blob = await this.storage.exportPortableZip(collection.id);
+      const filename = `${safeDownloadName(collection.name)}-portable-v1.3.zip`;
+      if (this.native.isNative) {
+        const saved = await this.native.saveBlob(blob, filename);
+        if (!saved) return;
+        this.status.set($localize`:@@localBackupCreated:Portable ZIP backup created.`);
+        return;
+      }
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement('a');
       anchor.href = url;
-      anchor.download = `${safeDownloadName(collection.name)}-portable-v1.3.zip`;
+      anchor.download = filename;
       anchor.click();
       URL.revokeObjectURL(url);
       this.status.set($localize`:@@localBackupCreated:Portable ZIP backup created.`);
+    });
+  }
+
+  protected async openAccountMode(): Promise<void> {
+    const locale = document.documentElement.lang === 'ru' ? 'ru' : 'en';
+    await this.run(async () => {
+      await this.native.openExternal(`https://omaverstas.com/${locale}/login`);
     });
   }
 

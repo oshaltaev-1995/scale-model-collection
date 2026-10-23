@@ -22,6 +22,14 @@
 .server-link {
   white-space: nowrap;
 }
+.native-file-choice {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 20rem;
+}
+.native-file-choice small {
+  overflow-wrap: anywhere;
+}
 .storage-choice,
 .collection-tools,
 .restore-panel,

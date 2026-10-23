@@ -191,6 +191,7 @@ export interface ImportPreviewPage {
   page_size: number;
   total: number;
   counts: Record<ImportPreviewFilter, number>;
+  details_retained?: boolean;
 }
 
 export interface ExportJob {

@@ -454,6 +454,49 @@ describe('TransfersPage import state', () => {
     expect(transfers.previewImport).toHaveBeenLastCalledWith('compact-preview', 1, 25, 'errors');
   });
 
+  it('preserves the completed import summary when retained row details have expired', () => {
+    const job = importJob('completed-expired-preview', 'completed');
+    job.summary = {
+      source_rows: 166,
+      ready: 7,
+      warning: 54,
+      error: 0,
+      skipped: 105,
+      catalogue_unlinked: 22,
+      applied: 61,
+      source_retained: false,
+    };
+    transfers.previewImport.mockReturnValue(
+      of({
+        rows: [],
+        page: 1,
+        page_size: 25,
+        total: 0,
+        counts: {
+          all: 0,
+          attention: 0,
+          errors: 0,
+          warnings: 0,
+          ready: 0,
+          unlinked: 0,
+          excluded: 0,
+        },
+        details_retained: false,
+      }),
+    );
+
+    page.openImport(job);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Source rows');
+    expect(root.textContent).toContain('166');
+    expect(root.textContent).toContain('row-level preview details expired');
+    expect(root.querySelector('.preview-table')).toBeNull();
+    expect(page.previewCounts().all).toBe(166);
+    expect(page.previewCounts().warnings).toBe(54);
+  });
+
   it('submits an explicit row correction as a versioned mapping decision', () => {
     const job = importJob('row-correction', 'ready_to_apply');
     job.summary = { source_rows: 1, preview_hash: 'ab'.repeat(32) };

@@ -87,6 +87,16 @@ describe('CataloguePage', () => {
               of({
                 items: [
                   {
+                    id: 'deagostini-id',
+                    name: 'DeAgostini',
+                    display_name: 'DeAgostini',
+                    logo_url: '/catalogue-logos/deagostini.webp',
+                    item_count: 485,
+                    series_count: 4,
+                    created_at: '',
+                    updated_at: '',
+                  },
+                  {
                     id: 'new-maker',
                     name: 'New Maker',
                     display_name: 'New Maker',
@@ -121,7 +131,12 @@ describe('CataloguePage', () => {
             listManufacturerGroups: () =>
               of({
                 items: [
-                  { key: 'deagostini', item_count: 485, landing_manufacturer_id: 'deagostini-id' },
+                  {
+                    key: 'deagostini',
+                    item_count: 485,
+                    landing_manufacturer_id: 'deagostini-id',
+                    logo_url: '/catalogue-logos/deagostini.webp',
+                  },
                   { key: 'nash-avtoprom', item_count: 505 },
                   { key: 'saratov-lineage', item_count: 52 },
                 ],
@@ -317,7 +332,13 @@ describe('CataloguePage', () => {
 
   it('keeps public catalogue sections query-backed and owner-managed manufacturers route-backed', () => {
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('a[href="/catalogue/manufacturers/deagostini-id"]')).not.toBeNull();
+    const deagostini = root.querySelector(
+      'a[href="/catalogue/manufacturers/deagostini-id"]',
+    ) as HTMLAnchorElement;
+    expect(deagostini).not.toBeNull();
+    expect(deagostini.querySelector('img')?.getAttribute('src')).toBe(
+      '/catalogue-logos/deagostini.webp',
+    );
     expect(root.querySelector('a[href="/catalogue?maker=nash-avtoprom"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue?maker=saratov-lineage"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue/manufacturers/new-maker"]')).not.toBeNull();

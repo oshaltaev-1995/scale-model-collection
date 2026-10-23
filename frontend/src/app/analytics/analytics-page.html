@@ -303,9 +303,15 @@
     <div class="section-grid">
       <details class="panel ui-surface analytics-section" open aria-labelledby="composition-title">
         <summary><h2 id="composition-title" i18n="@@compositionAnalytics">Composition</h2></summary>
+        <p class="definition" i18n="@@analyticsPersonalMetadataDefinition">
+          These groups use values recorded on your physical collection items. They are separate from
+          linked Catalogue identities and Catalogue series coverage.
+        </p>
         <h3>
           <span i18n="@@analyticsTopEight">Top 8</span> ·
-          <span i18n="@@manufacturerColumn">Manufacturer</span>
+          <span i18n="@@analyticsRecordedModelManufacturers"
+            >Recorded scale-model manufacturers</span
+          >
         </h3>
         <ul class="ranked-list">
           @for (row of top(data.composition.manufacturers); track row.key) {
@@ -357,7 +363,7 @@
         }
         <h3>
           <span i18n="@@analyticsTopEight">Top 8</span> ·
-          <span i18n="@@seriesLabel">Series</span>
+          <span i18n="@@analyticsPersonalSeriesLabels">Personal series labels</span>
         </h3>
         <ul class="ranked-list">
           @for (row of top(data.composition.series); track row.key) {
@@ -383,7 +389,7 @@
         }
         <h3>
           <span i18n="@@analyticsTopEight">Top 8</span> ·
-          <span i18n="@@scaleColumn">Scale</span>
+          <span i18n="@@analyticsPersonalScaleLabels">Personal scale labels</span>
         </h3>
         <ul class="ranked-list">
           @for (row of top(data.composition.scales); track row.key) {

@@ -501,7 +501,6 @@
       <trans-unit id="errorRows" datatype="html"><source>Errors</source><target state="final">Ошибки</target></trans-unit>
       <trans-unit id="skippedRows" datatype="html"><source>Skipped</source><target state="final">Пропущено</target></trans-unit>
       <trans-unit id="embeddedMediaIgnored" datatype="html"><source> Embedded workbook images were detected and intentionally ignored as item media. </source><target state="final"> В таблице обнаружены встроенные изображения; они намеренно не импортируются как фотографии предметов. </target></trans-unit>
-      <trans-unit id="rowLabel" datatype="html"><source>Row <x id="INTERPOLATION" equiv-text="{{ row.source_row_number }}"/></source><target state="final">Строка <x id="INTERPOLATION" equiv-text="{{ row.source_row_number }}"/></target></trans-unit>
       <trans-unit id="sourceValues" datatype="html"><source>Source</source><target state="final">Исходные данные</target></trans-unit>
       <trans-unit id="normalizedValues" datatype="html"><source>Normalized</source><target state="final">Нормализованные данные</target></trans-unit>
       <trans-unit id="previewReviewed" datatype="html"><source> I reviewed this exact preview and want to create these physical items. </source><target state="final"> Я проверил именно этот предпросмотр и хочу создать эти физические предметы. </target></trans-unit>
@@ -567,7 +566,6 @@
       <trans-unit id="rowReady" datatype="html"><source>Ready</source><target state="final">Готово</target></trans-unit>
       <trans-unit id="rowWarning" datatype="html"><source>Warning</source><target state="final">Предупреждение</target></trans-unit>
       <trans-unit id="rowError" datatype="html"><source>Error</source><target state="final">Ошибка</target></trans-unit>
-      <trans-unit id="rowSkipped" datatype="html"><source>Skipped</source><target state="final">Пропущено</target></trans-unit>
       <trans-unit id="errorNotXlsx" datatype="html"><source>The file is not a valid .xlsx workbook.</source><target state="final">Файл не является корректной таблицей .xlsx.</target></trans-unit>
       <trans-unit id="errorActiveContent" datatype="html"><source>Macros or external workbook links are not accepted.</source><target state="final">Макросы и внешние ссылки на другие таблицы не принимаются.</target></trans-unit>
       <trans-unit id="errorImportSize" datatype="html"><source>The tabular source exceeds the upload limit.</source><target state="final">Табличный источник превышает допустимый размер.</target></trans-unit>
@@ -2657,6 +2655,11 @@
       <trans-unit id="normalizedItemSection" datatype="html"><source>Item</source><target state="final">Модель</target></trans-unit>
       <trans-unit id="normalizedAcquisitionSection" datatype="html"><source>Acquisition</source><target state="final">Приобретение</target></trans-unit>
       <trans-unit id="normalizedPackagingSection" datatype="html"><source>Packaging</source><target state="final">Упаковка</target></trans-unit>
+      <trans-unit id="analyticsPersonalMetadataDefinition" datatype="html"><source> These groups use values recorded on your physical collection items. They are separate from linked Catalogue identities and Catalogue series coverage. </source><target state="final">Эти группы используют значения, записанные у физических экземпляров в вашей коллекции. Они отделены от связанных идентификаторов Catalogue и прогресса по сериям Catalogue.</target></trans-unit>
+      <trans-unit id="analyticsRecordedModelManufacturers" datatype="html"><source>Recorded scale-model manufacturers</source><target state="final">Указанные производители масштабных моделей</target></trans-unit>
+      <trans-unit id="analyticsPersonalSeriesLabels" datatype="html"><source>Personal series labels</source><target state="final">Личные обозначения серий</target></trans-unit>
+      <trans-unit id="analyticsPersonalScaleLabels" datatype="html"><source>Personal scale labels</source><target state="final">Личные обозначения масштаба</target></trans-unit>
+      <trans-unit id="importPreviewDetailsExpired" datatype="html"><source> The import summary is retained, but row-level preview details expired under the source-file retention policy. </source><target state="final">Сводка импорта сохранена, но построчный предпросмотр удалён по истечении срока хранения исходного файла.</target></trans-unit>
     </body>
   </file>
 </xliff>

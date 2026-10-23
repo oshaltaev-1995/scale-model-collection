@@ -72,6 +72,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly previewCounts = signal<Record<ImportPreviewFilter, number>>(
     this.emptyPreviewCounts(),
   );
+  protected readonly previewDetailsRetained = signal(true);
   protected readonly expandedPreviewRow = signal<number | null>(null);
   protected readonly previewPageCount = computed(() =>
     Math.max(1, Math.ceil(this.previewTotal() / this.previewPageSize)),
@@ -311,6 +312,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.previewRows.set([]);
     this.previewFilter.set('all');
     this.previewCounts.set(this.emptyPreviewCounts());
+    this.previewDetailsRetained.set(true);
     this.expandedPreviewRow.set(null);
     this.clearCatalogueChoices();
     this.prepareMapping(job);
@@ -327,6 +329,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.previewTotal.set(0);
     this.previewFilter.set('all');
     this.previewCounts.set(this.emptyPreviewCounts());
+    this.previewDetailsRetained.set(true);
     this.expandedPreviewRow.set(null);
     this.columnMappings.set([]);
     this.reloadJobs();
@@ -1204,8 +1207,12 @@ export class TransfersPage implements OnInit, OnDestroy {
           }
           this.previewPage.set(result.page);
           this.previewTotal.set(result.total);
+          const detailsRetained = result.details_retained !== false;
+          this.previewDetailsRetained.set(detailsRetained);
           this.previewCounts.set(
-            result.counts ?? this.previewCountsFromSummary(this.activeImport()),
+            detailsRetained
+              ? (result.counts ?? this.previewCountsFromSummary(this.activeImport()))
+              : this.previewCountsFromSummary(this.activeImport()),
           );
         },
         error: () => {

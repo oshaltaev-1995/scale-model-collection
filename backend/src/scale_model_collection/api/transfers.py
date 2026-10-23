@@ -235,6 +235,7 @@ class ImportPreviewPage(BaseModel):
     page_size: int
     total: int
     counts: dict[str, int]
+    details_retained: bool
 
 
 class ExportResponse(BaseModel):
@@ -823,6 +824,8 @@ async def get_import_preview(
         page_size=page_size,
         total=total,
         counts=counts,
+        details_retained=counts["all"] > 0
+        or int(str(row.result_summary_json.get("source_rows", 0))) == 0,
     )
 
 

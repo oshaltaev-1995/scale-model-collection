@@ -703,11 +703,16 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
     owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
         catalogue_media_context
     )
-    item_id = await _catalogue_item(database, "Logo target model")
-    async with database.sessions() as session:
-        item = await session.get(CatalogueItem, item_id)
-        assert item is not None
-        manufacturer_id = item.manufacturer_id
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer = await mutation.resolve_or_create_manufacturer("DeAgostini")
+        manufacturer.editorial_state = "published"
+        item = await mutation.create_item(
+            manufacturer_id=manufacturer.id,
+            name="Logo target model",
+        )
+        item.editorial_state = "published"
+        manufacturer_id = manufacturer.id
 
     payload = {
         "target_kind": "manufacturer",
@@ -757,6 +762,14 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
     )
     assert second_final.status_code == 200, second_final.text
 
+    grouped_navigation = await owner.get("/api/v1/catalogue/manufacturer-groups")
+    assert grouped_navigation.status_code == 200, grouped_navigation.text
+    deagostini_group = next(
+        row for row in grouped_navigation.json()["items"] if row["key"] == "deagostini"
+    )
+    assert deagostini_group["landing_manufacturer_id"] == str(manufacturer_id)
+    assert deagostini_group["logo_url"] == second_final.json()["url"]
+
     async with database.sessions() as session:
         history = list(
             await session.scalars(
@@ -779,10 +792,10 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
     # retain the public text fallback rather than fail the Catalogue endpoint.
     assert history[1].display_storage_key is not None
     storage.objects.pop(history[1].display_storage_key)
-    public_manufacturers = await owner.get("/api/v1/catalogue/manufacturers")
-    assert public_manufacturers.status_code == 200, public_manufacturers.text
+    grouped_navigation = await owner.get("/api/v1/catalogue/manufacturer-groups")
+    assert grouped_navigation.status_code == 200, grouped_navigation.text
     projected = next(
-        row for row in public_manufacturers.json()["items"] if row["id"] == str(manufacturer_id)
+        row for row in grouped_navigation.json()["items"] if row["key"] == "deagostini"
     )
     assert projected["logo_url"] is None
 

@@ -1069,22 +1069,29 @@ async def list_catalogue_manufacturer_groups(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueManufacturerGroupPage:
+    landing_manufacturer_ids: dict[str, UUID] = {}
+    deagostini_id = await session.scalar(
+        select(CatalogueManufacturer.id).where(
+            CatalogueManufacturer.normalized_name == "deagostini",
+            CatalogueManufacturer.editorial_state == "published",
+        )
+    )
+    if deagostini_id is not None:
+        landing_manufacturer_ids["deagostini"] = deagostini_id
+    logo_targets = [("manufacturer_group", key) for key in PUBLIC_MANUFACTURER_GROUPS]
+    logo_targets.extend(
+        ("manufacturer", str(manufacturer_id))
+        for manufacturer_id in landing_manufacturer_ids.values()
+    )
     logos = await active_logo_projection(
         session,
         storage,
         cast(Settings, request.app.state.settings),
-        [("manufacturer_group", key) for key in PUBLIC_MANUFACTURER_GROUPS],
+        logo_targets,
     )
     rows: list[CatalogueManufacturerGroupResponse] = []
     for key in PUBLIC_MANUFACTURER_GROUPS:
-        landing_manufacturer_id = None
-        if key == "deagostini":
-            landing_manufacturer_id = await session.scalar(
-                select(CatalogueManufacturer.id).where(
-                    CatalogueManufacturer.normalized_name == "deagostini",
-                    CatalogueManufacturer.editorial_state == "published",
-                )
-            )
+        landing_manufacturer_id = landing_manufacturer_ids.get(key)
         count = int(
             (
                 await session.scalar(
@@ -1105,6 +1112,10 @@ async def list_catalogue_manufacturer_groups(
             or 0
         )
         logo = logos.get(("manufacturer_group", key))
+        if logo is None and landing_manufacturer_id is not None:
+            # A group landing on one canonical manufacturer may reuse that manufacturer's
+            # already-reviewed active logo. This does not create or activate another asset.
+            logo = logos.get(("manufacturer", str(landing_manufacturer_id)))
         rows.append(
             CatalogueManufacturerGroupResponse(
                 key=key,

@@ -186,6 +186,9 @@ describe('AnalyticsPage', () => {
     expect(fixture.nativeElement.textContent).toContain('Recent model');
     expect(fixture.nativeElement.textContent).toContain('Missing manufacturer');
     expect(fixture.nativeElement.textContent).toContain('No usable photo');
+    expect(fixture.nativeElement.textContent).toContain('Recorded scale-model manufacturers');
+    expect(fixture.nativeElement.textContent).toContain('Personal series labels');
+    expect(fixture.nativeElement.textContent).toContain('linked Catalogue identities');
   });
 
   it('retries report and Collection-list failures independently', async () => {

@@ -1888,3 +1888,69 @@ async def test_import_apply_rolls_back_fully_and_retry_after_commit_is_idempoten
                 .where(CollectionItem.name.like("Atomic row%"))
             )
         ) == 2
+
+
+@pytest.mark.integration
+async def test_completed_import_preview_reports_expired_row_detail_without_losing_summary(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = phase6_context
+    await _register_login(client, database, settings, "expired-preview@example.com")
+    collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    async with database.sessions() as session:
+        owner_id = await session.scalar(
+            select(Collection.owner_user_id).where(Collection.id == collection_id)
+        )
+    assert owner_id is not None
+    import_id = uuid4()
+    now = datetime.now(UTC)
+    async with database.sessions.begin() as session:
+        session.add(
+            ImportJob(
+                id=import_id,
+                owner_user_id=owner_id,
+                target_collection_id=collection_id,
+                status="completed",
+                original_filename="retained-summary.xlsx",
+                source_storage_key=f"imports/{owner_id}/{import_id}/source.xlsx",
+                source_sha256=bytes.fromhex("ab" * 32),
+                source_byte_size=100,
+                mapping_revision=1,
+                applied_at=now,
+                result_summary_json={
+                    "source_rows": 166,
+                    "ready": 61,
+                    "warning": 54,
+                    "error": 0,
+                    "skipped": 51,
+                    "catalogue_unlinked": 22,
+                    "applied": 61,
+                    "source_retained": False,
+                },
+                source_expires_at=now - timedelta(hours=1),
+            )
+        )
+
+    preview = await client.get(f"/api/v1/imports/{import_id}/preview")
+
+    assert preview.status_code == 200, preview.text
+    assert preview.json() == {
+        "rows": [],
+        "page": 1,
+        "page_size": 25,
+        "total": 0,
+        "counts": {
+            "all": 0,
+            "attention": 0,
+            "errors": 0,
+            "warnings": 0,
+            "ready": 0,
+            "unlinked": 0,
+            "excluded": 0,
+        },
+        "details_retained": False,
+    }
+    completed = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert completed["summary"]["source_rows"] == 166
+    assert completed["summary"]["applied"] == 61
+    assert completed["summary"]["source_retained"] is False

@@ -72,11 +72,45 @@ only as a bounded photo-fixture source for restore tests. The archive itself rem
 
 ## Package 3 — Device-local collection mode
 
-Status: **NEXT**.
+Status: **COMPLETE locally**.
+
+- `/collections/local` is an unauthenticated on-device workspace within the existing Angular
+  application and design system. `/collections` now identifies account/server storage and links to
+  the local choice; the local page links back. No hidden copying or synchronization exists.
+- Structured data uses versioned IndexedDB (`oma-verstas-local`, schema 1). Original local photos
+  use OPFS when available and an IndexedDB `ArrayBuffer` fallback otherwise. Every record and photo
+  is scoped by explicit local collection/item IDs; server UUIDs are never authoritative locally.
+- Local CRUD covers collections, physical items, lifecycle/holding state, manufacturer, series,
+  scale, price/currency, acquisition date, private notes and photos. Search, ownership/duplicate
+  counts and currency-separated purchase totals run locally. Unknown price remains distinct from
+  zero and currencies are never summed together.
+- The storage explanation states that data belongs to the browser profile, is not OMA-encrypted,
+  may be evicted, can be visible to another user of the same profile and needs regular backups.
+  `navigator.storage.persist()` is requested only after an explicit click and current quota usage is
+  displayed when available.
+- Local Portable ZIP v1.3 import is checksum/path/size/ratio/relationship checked, always creates
+  new local collections and preserves physical duplicates. Export produces canonical `data.json`,
+  original photo payloads, a readable XLSX convenience workbook and a complete checksum manifest.
+  This is the explicit transfer boundary between device and account modes.
+
+Verification:
+
+- IndexedDB/OPFS service tests: 3 passed, including 100 items, edit-safe reload through a fresh
+  service instance, duplicate models, owned/sold states, known/unknown prices, RUB, an existing
+  Catalogue reference, two same-named original photos, repeated ZIP restore, ZIP Slip and checksum
+  rejection;
+- phone Chromium browser flow: EN and RU passed; create collection, add/edit an item and photo,
+  reload persistence, responsive overflow check and zero collection-data API mutations;
+- EN/RU message parity: 2,763 / 2,763; localized production build passed.
+
+Limitations retained deliberately: there is no automatic device/account sync, cross-browser copy,
+OMA-managed encryption or guarantee against browser eviction. Catalogue lookups are not available
+offline unless they are already represented in imported Portable ZIP data. Safari, Firefox and
+physical mobile devices remain for the combined Package 4 compatibility pass.
 
 ## Package 4 — PWA and offline shell
 
-Status: **PENDING Package 3**.
+Status: **NEXT**.
 
 All four packages preserve the existing server mode and CollectionItem identity rules. Production,
 Selectel, GitHub Actions, and remote object storage remain outside this local sequence.

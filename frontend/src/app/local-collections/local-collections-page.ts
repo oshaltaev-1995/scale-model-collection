@@ -1,0 +1,321 @@
+import { KeyValuePipe } from '@angular/common';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+
+import {
+  LocalCollection,
+  LocalCollectionItem,
+  LocalCollectionService,
+  LocalCollectionStats,
+  LocalPhoto,
+  LocalRestorePreview,
+} from '../core/local-collection.service';
+
+@Component({
+  selector: 'app-local-collections-page',
+  imports: [FormsModule, KeyValuePipe, RouterLink],
+  templateUrl: './local-collections-page.html',
+  styleUrl: './local-collections-page.scss',
+})
+export class LocalCollectionsPage implements OnInit, OnDestroy {
+  private readonly storage = inject(LocalCollectionService);
+  protected readonly collections = signal<LocalCollection[]>([]);
+  protected readonly selectedId = signal('');
+  protected readonly items = signal<LocalCollectionItem[]>([]);
+  protected readonly selectedItem = signal<LocalCollectionItem | null>(null);
+  protected readonly photos = signal<(LocalPhoto & { url: string })[]>([]);
+  protected readonly stats = signal<LocalCollectionStats | null>(null);
+  protected readonly busy = signal(false);
+  protected readonly status = signal('');
+  protected readonly error = signal('');
+  protected readonly persistence = signal<boolean | null>(null);
+  protected readonly estimate = signal<StorageEstimate | null>(null);
+  protected readonly restorePreview = signal<LocalRestorePreview | null>(null);
+  protected readonly showItemForm = signal(false);
+  protected newCollectionName = '';
+  protected search = '';
+  protected restoreFile: File | null = null;
+  protected itemDraft = this.blankItem();
+
+  async ngOnInit(): Promise<void> {
+    await this.refreshCollections();
+    this.estimate.set(await this.storage.storageEstimate());
+  }
+
+  ngOnDestroy(): void {
+    this.revokePhotoUrls();
+  }
+
+  protected selectedCollection(): LocalCollection | undefined {
+    return this.collections().find((row) => row.id === this.selectedId());
+  }
+
+  protected async requestPersistence(): Promise<void> {
+    this.persistence.set(await this.storage.requestPersistentStorage());
+  }
+
+  protected async createCollection(): Promise<void> {
+    await this.run(async () => {
+      const collection = await this.storage.createCollection(this.newCollectionName);
+      this.newCollectionName = '';
+      await this.refreshCollections(collection.id);
+      this.status.set(
+        $localize`:@@localCollectionCreated:Local collection created on this device.`,
+      );
+    });
+  }
+
+  protected async selectCollection(value: string): Promise<void> {
+    this.selectedId.set(value);
+    this.selectedItem.set(null);
+    this.showItemForm.set(false);
+    await this.refreshItems();
+  }
+
+  protected async deleteCollection(): Promise<void> {
+    const collection = this.selectedCollection();
+    if (!collection) return;
+    if (
+      !confirm(
+        $localize`:@@localDeleteCollectionConfirm:Delete this local collection and all of its local photos? This cannot be undone.`,
+      )
+    )
+      return;
+    await this.run(async () => {
+      await this.storage.deleteCollection(collection.id);
+      await this.refreshCollections();
+      this.status.set(
+        $localize`:@@localCollectionDeleted:Local collection deleted from this device.`,
+      );
+    });
+  }
+
+  protected startNewItem(): void {
+    this.selectedItem.set(null);
+    this.itemDraft = this.blankItem();
+    this.showItemForm.set(true);
+  }
+
+  protected async editItem(item: LocalCollectionItem): Promise<void> {
+    this.selectedItem.set(item);
+    this.itemDraft = { ...item, characteristics: { ...item.characteristics } };
+    this.showItemForm.set(true);
+    await this.loadPhotos(item.id);
+  }
+
+  protected cancelItem(): void {
+    this.selectedItem.set(null);
+    this.showItemForm.set(false);
+    this.revokePhotoUrls();
+    this.photos.set([]);
+  }
+
+  protected async saveItem(): Promise<void> {
+    const collectionId = this.selectedId();
+    if (!collectionId) return;
+    await this.run(async () => {
+      const item = await this.storage.saveItem(collectionId, this.itemDraft);
+      this.itemDraft = { ...item };
+      this.selectedItem.set(item);
+      await this.refreshItems();
+      this.status.set($localize`:@@localItemSaved:Item saved locally.`);
+    });
+  }
+
+  protected async deleteItem(item: LocalCollectionItem): Promise<void> {
+    if (!confirm($localize`:@@localDeleteItemConfirm:Delete this local item and its local photos?`))
+      return;
+    await this.run(async () => {
+      await this.storage.deleteItem(item.id);
+      this.cancelItem();
+      await this.refreshItems();
+      this.status.set($localize`:@@localItemDeleted:Local item deleted.`);
+    });
+  }
+
+  protected async addPhotos(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const item = this.selectedItem();
+    if (!item || !input.files?.length) return;
+    await this.run(async () => {
+      for (const file of Array.from(input.files ?? [])) await this.storage.addPhoto(item.id, file);
+      input.value = '';
+      await this.loadPhotos(item.id);
+      await this.updateEstimate();
+      this.status.set($localize`:@@localPhotosSaved:Photos saved on this device.`);
+    });
+  }
+
+  protected async deletePhoto(photo: LocalPhoto): Promise<void> {
+    if (!confirm($localize`:@@localDeletePhotoConfirm:Delete this local photo?`)) return;
+    await this.run(async () => {
+      await this.storage.deletePhoto(photo);
+      const item = this.selectedItem();
+      if (item) await this.loadPhotos(item.id);
+      await this.updateEstimate();
+    });
+  }
+
+  protected async applySearch(): Promise<void> {
+    await this.refreshItems();
+  }
+
+  protected async inspectRestore(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    this.restoreFile = file ?? null;
+    this.restorePreview.set(null);
+    if (!file) return;
+    await this.run(async () => {
+      this.restorePreview.set(await this.storage.inspectPortableZip(file));
+    });
+  }
+
+  protected async restore(): Promise<void> {
+    const file = this.restoreFile;
+    const preview = this.restorePreview();
+    if (!file || !preview) return;
+    await this.run(async () => {
+      const result = await this.storage.importPortableZip(file);
+      await this.refreshCollections();
+      this.restoreFile = null;
+      this.restorePreview.set(null);
+      await this.updateEstimate();
+      this.status.set(
+        $localize`:@@localRestoreComplete:Restore complete: ${result.collections}:collections: collections, ${result.items}:items: items and ${result.photos}:photos: photos were created locally.`,
+      );
+    });
+  }
+
+  protected async exportCollection(): Promise<void> {
+    const collection = this.selectedCollection();
+    if (!collection) return;
+    await this.run(async () => {
+      const blob = await this.storage.exportPortableZip(collection.id);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `${safeDownloadName(collection.name)}-portable-v1.3.zip`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+      this.status.set($localize`:@@localBackupCreated:Portable ZIP backup created.`);
+    });
+  }
+
+  protected storageUsage(): string {
+    const value = this.estimate();
+    if (!value?.usage || !value.quota)
+      return $localize`:@@localStorageEstimateUnknown:Storage estimate unavailable.`;
+    return `${formatBytes(value.usage)} / ${formatBytes(value.quota)}`;
+  }
+
+  protected editorTitle(): string {
+    return this.selectedItem()
+      ? $localize`:@@editLocalItem:Edit local item`
+      : $localize`:@@addLocalItem:Add local item`;
+  }
+
+  private async refreshCollections(preferredId?: string): Promise<void> {
+    const rows = await this.storage.listCollections();
+    this.collections.set(rows.sort((a, b) => a.name.localeCompare(b.name)));
+    const selected =
+      preferredId ??
+      (rows.some((row) => row.id === this.selectedId()) ? this.selectedId() : (rows[0]?.id ?? ''));
+    this.selectedId.set(selected);
+    await this.refreshItems();
+  }
+
+  private async refreshItems(): Promise<void> {
+    const id = this.selectedId();
+    if (!id) {
+      this.items.set([]);
+      this.stats.set(null);
+      return;
+    }
+    this.items.set(await this.storage.listItems(id, this.search));
+    this.stats.set(await this.storage.stats(id));
+  }
+
+  private async loadPhotos(itemId: string): Promise<void> {
+    this.revokePhotoUrls();
+    const result = [];
+    for (const photo of await this.storage.listPhotos(itemId)) {
+      result.push({ ...photo, url: URL.createObjectURL(await this.storage.photoBlob(photo)) });
+    }
+    this.photos.set(result);
+  }
+
+  private revokePhotoUrls(): void {
+    for (const photo of this.photos()) URL.revokeObjectURL(photo.url);
+  }
+
+  private async updateEstimate(): Promise<void> {
+    this.estimate.set(await this.storage.storageEstimate());
+  }
+
+  private async run(operation: () => Promise<void>): Promise<void> {
+    this.busy.set(true);
+    this.error.set('');
+    this.status.set('');
+    try {
+      await operation();
+    } catch (error) {
+      this.error.set(localError(error));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  private blankItem(): LocalCollectionItem {
+    return {
+      id: '',
+      collectionId: '',
+      name: '',
+      modelManufacturer: '',
+      series: '',
+      scale: '',
+      condition: 'unknown',
+      lifecycleStatus: 'owned',
+      holdingRole: 'collection',
+      price: null,
+      currency: null,
+      acquisitionDate: null,
+      notes: '',
+      catalogueItemId: null,
+      characteristics: {},
+      createdAt: '',
+      updatedAt: '',
+    };
+  }
+}
+
+function localError(error: unknown): string {
+  const code = error instanceof Error ? error.message : '';
+  const messages: Record<string, string> = {
+    LOCAL_STORAGE_QUOTA: $localize`:@@localStorageQuotaError:This browser has no space for the operation. Export a backup and free storage before retrying.`,
+    LOCAL_RESTORE_ACCOUNT_DATA_UNSUPPORTED: $localize`:@@localAccountDataUnsupported:Account-data ZIP is not a Portable ZIP backup and cannot be restored here.`,
+    LOCAL_RESTORE_CHECKSUM: $localize`:@@localRestoreChecksumError:The backup checksum does not match. Nothing was restored.`,
+    LOCAL_RESTORE_PATH: $localize`:@@localRestorePathError:The ZIP contains an unsafe path. Nothing was restored.`,
+    LOCAL_MONEY_INVALID: $localize`:@@localMoneyInvalid:Enter a non-negative amount with at most two decimal places.`,
+    LOCAL_CURRENCY_INVALID: $localize`:@@localCurrencyInvalid:Use a three-letter currency code such as RUB or EUR.`,
+  };
+  return (
+    messages[code] ??
+    $localize`:@@localOperationError:The local operation could not be completed. Your existing local data was not replaced.`
+  );
+}
+
+function safeDownloadName(value: string): string {
+  return (
+    value
+      .toLocaleLowerCase()
+      .replace(/[^a-z0-9а-яё_-]+/giu, '-')
+      .replace(/^-|-$/g, '') || 'collection'
+  );
+}
+
+function formatBytes(value: number): string {
+  if (value < 1024 * 1024) return `${Math.ceil(value / 1024)} KiB`;
+  return `${(value / (1024 * 1024)).toFixed(1)} MiB`;
+}

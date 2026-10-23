@@ -2713,6 +2713,80 @@
       <trans-unit id="restoreWishlistDuplicate" datatype="html"><source>An already active Wishlist identity was not duplicated.</source><target state="final">Уже активная позиция Wishlist не была продублирована.</target></trans-unit>
       <trans-unit id="restoreCompletedNotice" datatype="html"><source>Portable backup restored into a new private collection.</source><target state="final">Переносимая копия восстановлена в новую приватную коллекцию.</target></trans-unit>
       <trans-unit id="restoreStatusError" datatype="html"><source>Could not refresh restore status.</source><target state="final">Не удалось обновить статус восстановления.</target></trans-unit>
+      <trans-unit id="serverStorageMode" datatype="html"><source>Stored in your OMA VERSTAS account</source><target state="final">Хранится в вашем аккаунте OMA VERSTAS</target></trans-unit>
+      <trans-unit id="serverStorageModeHelp" datatype="html"><source>This workspace uses the server and your signed-in account. It is separate from collections stored only in this browser.</source><target state="final">Это рабочее пространство использует сервер и ваш аккаунт. Оно отделено от коллекций, хранящихся только в этом браузере.</target></trans-unit>
+      <trans-unit id="useLocalCollection" datatype="html"><source>Use on-device storage</source><target state="final">Хранить на устройстве</target></trans-unit>
+      <trans-unit id="localCollectionsEyebrow" datatype="html"><source>On-device collection</source><target state="final">Коллекция на устройстве</target></trans-unit>
+      <trans-unit id="localCollectionsTitle" datatype="html"><source>Your collection, stored in this browser</source><target state="final">Ваша коллекция в этом браузере</target></trans-unit>
+      <trans-unit id="localCollectionsIntro" datatype="html"><source>These records and photos stay on this device. They are not sent to your OMA VERSTAS account, cloud media storage or event analytics.</source><target state="final">Эти записи и фотографии остаются на устройстве. Они не отправляются в аккаунт OMA VERSTAS, облачное хранилище медиа или аналитику событий.</target></trans-unit>
+      <trans-unit id="useServerCollection" datatype="html"><source>Use account storage</source><target state="final">Хранить в аккаунте</target></trans-unit>
+      <trans-unit id="storageChoiceTitle" datatype="html"><source>Where should the collection be stored?</source><target state="final">Где хранить коллекцию?</target></trans-unit>
+      <trans-unit id="storageChoiceDevice" datatype="html"><source>On this device</source><target state="final">На этом устройстве</target></trans-unit>
+      <trans-unit id="storageChoiceDeviceDetail" datatype="html"><source>works without an account; belongs to this browser profile.</source><target state="final">работает без аккаунта; привязано к профилю браузера.</target></trans-unit>
+      <trans-unit id="localStorageWarning" datatype="html"><source>Browser storage is not encrypted by OMA VERSTAS and can be lost when browser data is cleared or the system evicts storage. On a shared computer, other people using this browser profile may see it. Export Portable ZIP backups regularly.</source><target state="final">OMA VERSTAS не шифрует хранилище браузера. Данные могут исчезнуть при очистке браузера или автоматическом освобождении места. На общем компьютере их могут увидеть другие пользователи этого профиля. Регулярно экспортируйте резервную копию Portable ZIP.</target></trans-unit>
+      <trans-unit id="requestPersistentStorage" datatype="html"><source>Ask browser to retain data</source><target state="final">Попросить браузер сохранять данные</target></trans-unit>
+      <trans-unit id="persistenceGranted" datatype="html"><source>Persistent-storage request granted.</source><target state="final">Браузер разрешил постоянное хранение.</target></trans-unit>
+      <trans-unit id="persistenceDenied" datatype="html"><source>The browser did not grant persistence. Backups remain essential.</source><target state="final">Браузер не разрешил постоянное хранение. Резервные копии по-прежнему необходимы.</target></trans-unit>
+      <trans-unit id="localCollectionSelector" datatype="html"><source>Local collection</source><target state="final">Локальная коллекция</target></trans-unit>
+      <trans-unit id="newLocalCollectionPlaceholder" datatype="html"><source>New local collection</source><target state="final">Новая локальная коллекция</target></trans-unit>
+      <trans-unit id="exportPortableBackup" datatype="html"><source>Export Portable ZIP</source><target state="final">Экспортировать Portable ZIP</target></trans-unit>
+      <trans-unit id="deleteLocalCollection" datatype="html"><source>Delete local collection</source><target state="final">Удалить локальную коллекцию</target></trans-unit>
+      <trans-unit id="restorePortableLocally" datatype="html"><source>Restore Portable ZIP on this device</source><target state="final">Восстановить Portable ZIP на этом устройстве</target></trans-unit>
+      <trans-unit id="restorePortableLocallyHelp" datatype="html"><source>A restore creates new local collections and new technical IDs. Existing local collections are never replaced and duplicate physical models remain separate.</source><target state="final">Восстановление создаёт новые локальные коллекции и технические ID. Существующие коллекции не заменяются, а одинаковые физические экземпляры остаются раздельными.</target></trans-unit>
+      <trans-unit id="restoreVerifiedPreview" datatype="html"><source>Verified preview</source><target state="final">Проверенный предпросмотр</target></trans-unit>
+      <trans-unit id="collectionsCountLabel" datatype="html"><source>collections</source><target state="final">коллекций</target></trans-unit>
+      <trans-unit id="confirmLocalRestore" datatype="html"><source>Create these local collections</source><target state="final">Создать эти локальные коллекции</target></trans-unit>
+      <trans-unit id="localCollectionSummary" datatype="html"><source>Local collection</source><target state="final">Локальная коллекция</target></trans-unit>
+      <trans-unit id="currentInstances" datatype="html"><source>Current instances</source><target state="final">Текущих экземпляров</target></trans-unit>
+      <trans-unit id="knownPurchasePrices" datatype="html"><source>Known purchase prices</source><target state="final">Известная стоимость покупок</target></trans-unit>
+      <trans-unit id="unknownPrices" datatype="html"><source>Unknown prices</source><target state="final">Цена не указана</target></trans-unit>
+      <trans-unit id="searchCollection" datatype="html"><source>Search collection</source><target state="final">Поиск по коллекции</target></trans-unit>
+      <trans-unit id="searchLocalItems" datatype="html"><source>Search local items</source><target state="final">Поиск локальных моделей</target></trans-unit>
+      <trans-unit id="addLocalItem" datatype="html"><source>Add local item</source><target state="final">Добавить локальную модель</target></trans-unit>
+      <trans-unit id="localItemsLabel" datatype="html"><source>Local items</source><target state="final">Локальные модели</target></trans-unit>
+      <trans-unit id="localCollectionEmpty" datatype="html"><source>No local items match this view.</source><target state="final">В этом представлении нет подходящих локальных моделей.</target></trans-unit>
+      <trans-unit id="scale" datatype="html"><source>Scale</source><target state="final">Масштаб</target></trans-unit>
+      <trans-unit id="purchasePrice" datatype="html"><source>Purchase price</source><target state="final">Цена покупки</target></trans-unit>
+      <trans-unit id="currencyRUBPlaceholder" datatype="html"><source>RUB</source><target state="final">RUB</target></trans-unit>
+      <trans-unit id="holdingCollection" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="holdingDuplicate" datatype="html"><source>Duplicate</source><target state="final">Дубликат</target></trans-unit>
+      <trans-unit id="lifecycleStatus" datatype="html"><source>Ownership status</source><target state="final">Статус владения</target></trans-unit>
+      <trans-unit id="owned" datatype="html"><source>Owned</source><target state="final">Во владении</target></trans-unit>
+      <trans-unit id="sold" datatype="html"><source>Sold</source><target state="final">Продано</target></trans-unit>
+      <trans-unit id="exchanged" datatype="html"><source>Exchanged</source><target state="final">Обменено</target></trans-unit>
+      <trans-unit id="lost" datatype="html"><source>Lost</source><target state="final">Утрачено</target></trans-unit>
+      <trans-unit id="gifted" datatype="html"><source>Gifted</source><target state="final">Подарено</target></trans-unit>
+      <trans-unit id="saveItem" datatype="html"><source>Save item</source><target state="final">Сохранить модель</target></trans-unit>
+      <trans-unit id="deleteItem" datatype="html"><source>Delete item</source><target state="final">Удалить модель</target></trans-unit>
+      <trans-unit id="localPhotos" datatype="html"><source>Local photos</source><target state="final">Локальные фотографии</target></trans-unit>
+      <trans-unit id="deletePhoto" datatype="html"><source>Delete photo</source><target state="final">Удалить фотографию</target></trans-unit>
+      <trans-unit id="startLocalCollection" datatype="html"><source>Create your first local collection</source><target state="final">Создайте первую локальную коллекцию</target></trans-unit>
+      <trans-unit id="startLocalCollectionHelp" datatype="html"><source>No sign-in or server connection is required. Export a Portable ZIP after adding data.</source><target state="final">Вход и соединение с сервером не нужны. После добавления данных экспортируйте Portable ZIP.</target></trans-unit>
+      <trans-unit id="localCollectionCreated" datatype="html"><source>Local collection created on this device.</source><target state="final">Локальная коллекция создана на этом устройстве.</target></trans-unit>
+      <trans-unit id="localDeleteCollectionConfirm" datatype="html"><source>Delete this local collection and all of its local photos? This cannot be undone.</source><target state="final">Удалить эту локальную коллекцию и все её фотографии? Отменить действие нельзя.</target></trans-unit>
+      <trans-unit id="localCollectionDeleted" datatype="html"><source>Local collection deleted from this device.</source><target state="final">Локальная коллекция удалена с этого устройства.</target></trans-unit>
+      <trans-unit id="localItemSaved" datatype="html"><source>Item saved locally.</source><target state="final">Модель сохранена локально.</target></trans-unit>
+      <trans-unit id="localDeleteItemConfirm" datatype="html"><source>Delete this local item and its local photos?</source><target state="final">Удалить эту локальную модель и её фотографии?</target></trans-unit>
+      <trans-unit id="localItemDeleted" datatype="html"><source>Local item deleted.</source><target state="final">Локальная модель удалена.</target></trans-unit>
+      <trans-unit id="localPhotosSaved" datatype="html"><source>Photos saved on this device.</source><target state="final">Фотографии сохранены на этом устройстве.</target></trans-unit>
+      <trans-unit id="localDeletePhotoConfirm" datatype="html"><source>Delete this local photo?</source><target state="final">Удалить эту локальную фотографию?</target></trans-unit>
+      <trans-unit id="localRestoreComplete" datatype="html"><source>Restore complete: <x id="collections" equiv-text="result.collections"/> collections, <x id="items" equiv-text="result.items"/> items and <x id="photos" equiv-text="result.photos"/> photos were created locally.</source><target state="final">Восстановление завершено: локально создано <x id="collections" equiv-text="result.collections"/> коллекций, <x id="items" equiv-text="result.items"/> моделей и <x id="photos" equiv-text="result.photos"/> фотографий.</target></trans-unit>
+      <trans-unit id="localBackupCreated" datatype="html"><source>Portable ZIP backup created.</source><target state="final">Резервная копия Portable ZIP создана.</target></trans-unit>
+      <trans-unit id="localStorageEstimateUnknown" datatype="html"><source>Storage estimate unavailable.</source><target state="final">Оценка доступного места недоступна.</target></trans-unit>
+      <trans-unit id="editLocalItem" datatype="html"><source>Edit local item</source><target state="final">Редактировать локальную модель</target></trans-unit>
+      <trans-unit id="localStorageQuotaError" datatype="html"><source>This browser has no space for the operation. Export a backup and free storage before retrying.</source><target state="final">В браузере недостаточно места. Экспортируйте резервную копию и освободите место перед повтором.</target></trans-unit>
+      <trans-unit id="localAccountDataUnsupported" datatype="html"><source>Account-data ZIP is not a Portable ZIP backup and cannot be restored here.</source><target state="final">ZIP с данными аккаунта не является резервной копией Portable ZIP и не может быть восстановлен здесь.</target></trans-unit>
+      <trans-unit id="localRestoreChecksumError" datatype="html"><source>The backup checksum does not match. Nothing was restored.</source><target state="final">Контрольная сумма резервной копии не совпадает. Ничего не восстановлено.</target></trans-unit>
+      <trans-unit id="localRestorePathError" datatype="html"><source>The ZIP contains an unsafe path. Nothing was restored.</source><target state="final">ZIP содержит небезопасный путь. Ничего не восстановлено.</target></trans-unit>
+      <trans-unit id="localMoneyInvalid" datatype="html"><source>Enter a non-negative amount with at most two decimal places.</source><target state="final">Введите неотрицательную сумму, не более двух знаков после запятой.</target></trans-unit>
+      <trans-unit id="localCurrencyInvalid" datatype="html"><source>Use a three-letter currency code such as RUB or EUR.</source><target state="final">Используйте трёхбуквенный код валюты, например RUB или EUR.</target></trans-unit>
+      <trans-unit id="localOperationError" datatype="html"><source>The local operation could not be completed. Your existing local data was not replaced.</source><target state="final">Локальную операцию выполнить не удалось. Существующие локальные данные не заменены.</target></trans-unit>
+      <trans-unit id="localPortableZipFile" datatype="html"><source>Portable ZIP</source><target state="final">Portable ZIP</target></trans-unit>
+      <trans-unit id="localItemsCountLabel" datatype="html"><source>items</source><target state="final">моделей</target></trans-unit>
+      <trans-unit id="localPhotosCountLabel" datatype="html"><source>photos</source><target state="final">фотографий</target></trans-unit>
+      <trans-unit id="localFormerItems" datatype="html"><source>Former items</source><target state="final">Выбывших моделей</target></trans-unit>
+      <trans-unit id="localItemName" datatype="html"><source>Model name</source><target state="final">Название модели</target></trans-unit>
+      <trans-unit id="localAcquisitionDate" datatype="html"><source>Acquisition date</source><target state="final">Дата приобретения</target></trans-unit>
     </body>
   </file>
 </xliff>

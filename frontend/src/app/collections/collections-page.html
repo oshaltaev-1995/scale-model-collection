@@ -1,4 +1,16 @@
 <section class="workspace">
+  <aside class="storage-mode-note ui-surface" aria-labelledby="server-storage-heading">
+    <div>
+      <strong id="server-storage-heading" i18n="@@serverStorageMode"
+        >Stored in your OMA VERSTAS account</strong
+      >
+      <p i18n="@@serverStorageModeHelp">
+        This workspace uses the server and your signed-in account. It is separate from collections
+        stored only in this browser.
+      </p>
+    </div>
+    <a routerLink="/collections/local" i18n="@@useLocalCollection">Use on-device storage</a>
+  </aside>
   <header class="workspace-header ui-page-header">
     <div class="workspace-heading">
       <p class="eyebrow ui-eyebrow" i18n="@@collectionsEyebrow">Private collection workspace</p>

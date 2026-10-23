@@ -1308,6 +1308,20 @@ Owner/Admin remains immutable in the application API, and the host path protects
 owner. See [`CLOSED_ALPHA_ACCESS_CONTROL.md`](CLOSED_ALPHA_ACCESS_CONTROL.md) and
 [`CLOSED_ALPHA_ADMIN_PANEL.md`](CLOSED_ALPHA_ADMIN_PANEL.md).
 
+## 18.58 Device-local collection boundary
+
+The Angular application offers a separate `/collections/local` data source. Structured records are
+stored in a versioned IndexedDB database; original user-selected photo bytes use OPFS when the
+browser supports it and otherwise use an IndexedDB `ArrayBuffer`. The local service imports no
+HTTP client and performs no event-analytics call. Local and account collection IDs are separate,
+and there is no implicit synchronization, identity merge or server fallback.
+
+Portable ZIP v1.3 is the only explicit transfer boundary. Import creates new IDs and collections;
+export includes canonical relational JSON, a convenience workbook, original photo bytes and a
+checksum manifest. UI copy states the browser-profile, shared-device, eviction, backup and
+unencrypted-at-rest limitations. Persistent-storage permission is an explicit user action, not a
+guarantee. The PWA shell may cache application code but must never cache authenticated API data.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

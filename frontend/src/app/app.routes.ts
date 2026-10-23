@@ -257,6 +257,13 @@ export const routes: Routes = [
       import('./onboarding/onboarding-page').then((module) => module.OnboardingPage),
   },
   {
+    path: 'collections/local',
+    loadComponent: () =>
+      import('./local-collections/local-collections-page').then(
+        (module) => module.LocalCollectionsPage,
+      ),
+  },
+  {
     path: 'collections',
     loadComponent: () =>
       import('./collections/collections-page').then((module) => module.CollectionsPage),

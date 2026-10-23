@@ -438,7 +438,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">57,59</context>
+          <context context-type="linenumber">69,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="analyticsPeriod" datatype="html">
@@ -505,7 +505,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">52,55</context>
+          <context context-type="linenumber">64,67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tryAgain" datatype="html">
@@ -573,7 +573,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">517,518</context>
+          <context context-type="linenumber">529,530</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.ts</context>
@@ -591,6 +591,10 @@
           <context context-type="sourcefile">src/app/daily/home-page.ts</context>
           <context context-type="linenumber">248</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">173,174</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="lifecycleSold" datatype="html">
         <source>Sold</source>
@@ -600,7 +604,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">640,641</context>
+          <context context-type="linenumber">652,653</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -619,7 +623,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">641,642</context>
+          <context context-type="linenumber">653,654</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -638,7 +642,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">642,643</context>
+          <context context-type="linenumber">654,655</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -657,7 +661,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">643,644</context>
+          <context context-type="linenumber">655,656</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -676,7 +680,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">644,645</context>
+          <context context-type="linenumber">656,657</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -1106,7 +1110,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">305,306</context>
+          <context context-type="linenumber">317,318</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutCategories" datatype="html">
@@ -1198,7 +1202,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">39,44</context>
+          <context context-type="linenumber">51,56</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.ts</context>
@@ -1467,7 +1471,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">15,18</context>
+          <context context-type="linenumber">27,30</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -2163,11 +2167,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">698,699</context>
+          <context context-type="linenumber">710,711</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">742,744</context>
+          <context context-type="linenumber">754,756</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -3272,6 +3276,10 @@
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">1781,1782</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">255,256</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoTarget" datatype="html">
         <source>Exact target</source>
@@ -3578,7 +3586,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">577,578</context>
+          <context context-type="linenumber">589,590</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -3591,6 +3599,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
           <context context-type="linenumber">198,199</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">205,207</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -3705,7 +3717,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1064,1065</context>
+          <context context-type="linenumber">1076,1077</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -3739,7 +3751,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1068,1069</context>
+          <context context-type="linenumber">1080,1081</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -4152,7 +4164,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1001,1002</context>
+          <context context-type="linenumber">1013,1014</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -6539,7 +6551,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">719,720</context>
+          <context context-type="linenumber">731,732</context>
         </context-group>
       </trans-unit>
       <trans-unit id="clearFilters" datatype="html">
@@ -6550,11 +6562,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">722,723</context>
+          <context context-type="linenumber">734,735</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">762,763</context>
+          <context context-type="linenumber">774,775</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -6867,22 +6879,43 @@
           <context context-type="linenumber">151,152</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="serverStorageMode" datatype="html">
+        <source>Stored in your OMA VERSTAS account</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">5,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="serverStorageModeHelp" datatype="html">
+        <source> This workspace uses the server and your signed-in account. It is separate from collections stored only in this browser. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">8,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="useLocalCollection" datatype="html">
+        <source>Use on-device storage</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="collectionsEyebrow" datatype="html">
         <source>Private collection workspace</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">4,5</context>
+          <context context-type="linenumber">16,17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="defaultCollection" datatype="html">
         <source>Default collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">12,14</context>
+          <context context-type="linenumber">24,26</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">158,160</context>
+          <context context-type="linenumber">170,172</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -6897,7 +6930,7 @@
         <source>Items</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">18,19</context>
+          <context context-type="linenumber">30,31</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/share/shared-resource-page.html</context>
@@ -6908,7 +6941,7 @@
         <source> Quick Add </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">30,32</context>
+          <context context-type="linenumber">42,44</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -6919,61 +6952,69 @@
         <source> New collection </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">82,84</context>
+          <context context-type="linenumber">94,96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="setDefault" datatype="html">
         <source> Set as default </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">91,92</context>
+          <context context-type="linenumber">103,104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionSettings" datatype="html">
         <source> Settings </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">102,104</context>
+          <context context-type="linenumber">114,116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionName" datatype="html">
         <source>Collection name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">113,115</context>
+          <context context-type="linenumber">125,127</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">161,163</context>
+          <context context-type="linenumber">173,175</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">76,79</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionDescription" datatype="html">
         <source>Description</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">123,125</context>
+          <context context-type="linenumber">135,137</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">171,173</context>
+          <context context-type="linenumber">183,185</context>
         </context-group>
       </trans-unit>
       <trans-unit id="createCollection" datatype="html">
         <source> Create collection </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">139,141</context>
+          <context context-type="linenumber">151,153</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">92,94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cancelAction" datatype="html">
         <source> Cancel </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">147,148</context>
+          <context context-type="linenumber">159,160</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">195,196</context>
+          <context context-type="linenumber">207,208</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
@@ -7020,28 +7061,28 @@
         <source>Collection details</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">156,157</context>
+          <context context-type="linenumber">168,169</context>
         </context-group>
       </trans-unit>
       <trans-unit id="saveCollection" datatype="html">
         <source> Save collection </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">187,188</context>
+          <context context-type="linenumber">199,200</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionVisibility" datatype="html">
         <source> Collection visibility </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">201,203</context>
+          <context context-type="linenumber">213,215</context>
         </context-group>
       </trans-unit>
       <trans-unit id="visibilityLabel" datatype="html">
         <source>Visibility</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">204,206</context>
+          <context context-type="linenumber">216,218</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7056,7 +7097,7 @@
         <source>Private</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">211,212</context>
+          <context context-type="linenumber">223,224</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7083,7 +7124,7 @@
         <source>Public</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">212,213</context>
+          <context context-type="linenumber">224,225</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7106,14 +7147,14 @@
         <source> Public pages never include private photos, financial details, seller data, or private notes. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">215,217</context>
+          <context context-type="linenumber">227,229</context>
         </context-group>
       </trans-unit>
       <trans-unit id="viewPublicPage" datatype="html">
         <source>View public page</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">222,224</context>
+          <context context-type="linenumber">234,236</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7132,7 +7173,7 @@
         <source> Loading visibility… </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">226,228</context>
+          <context context-type="linenumber">238,240</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7143,7 +7184,7 @@
         <source>Share link</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">231,232</context>
+          <context context-type="linenumber">243,244</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7154,21 +7195,21 @@
         <source> A share link is unlisted bearer access. It does not make this collection public, and anyone with the link can view the safe read-only page until you revoke it. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">233,235</context>
+          <context context-type="linenumber">245,247</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionLiveShareWarning" datatype="html">
         <source> Active items in this collection are shared, including new items added later. Private photos, prices, seller data, and notes remain private. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">237,240</context>
+          <context context-type="linenumber">249,252</context>
         </context-group>
       </trans-unit>
       <trans-unit id="shareLinkActive" datatype="html">
         <source>Share link active</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">243,244</context>
+          <context context-type="linenumber">255,256</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7179,7 +7220,7 @@
         <source>Share URL</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">249,250</context>
+          <context context-type="linenumber">261,262</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7194,7 +7235,7 @@
         <source> Copy link </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">252,253</context>
+          <context context-type="linenumber">264,265</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7209,7 +7250,7 @@
         <source> For security, the original address is shown only when created. Create a new link if you need another copy. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">256,258</context>
+          <context context-type="linenumber">268,270</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7224,7 +7265,7 @@
         <source> Create new link </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">267,268</context>
+          <context context-type="linenumber">279,280</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7239,7 +7280,7 @@
         <source> Revoke link </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">275,276</context>
+          <context context-type="linenumber">287,288</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7254,7 +7295,7 @@
         <source> Create share link </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">285,286</context>
+          <context context-type="linenumber">297,298</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7265,7 +7306,7 @@
         <source> Loading share-link state… </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">290,292</context>
+          <context context-type="linenumber">302,304</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7276,42 +7317,42 @@
         <source>Advanced</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">302,303</context>
+          <context context-type="linenumber">314,315</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categoriesHelp" datatype="html">
         <source> Categories belong only to this collection. Inactive categories stay on existing items. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">307,308</context>
+          <context context-type="linenumber">319,320</context>
         </context-group>
       </trans-unit>
       <trans-unit id="newCategoryName" datatype="html">
         <source>New category name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">311,313</context>
+          <context context-type="linenumber">323,325</context>
         </context-group>
       </trans-unit>
       <trans-unit id="newCategoryPlaceholder" datatype="html">
         <source>New category</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">317,318</context>
+          <context context-type="linenumber">329,330</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addCategory" datatype="html">
         <source>Add category</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">320,321</context>
+          <context context-type="linenumber">332,333</context>
         </context-group>
       </trans-unit>
       <trans-unit id="characteristicsTitle" datatype="html">
         <source>Custom characteristics</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">352,353</context>
+          <context context-type="linenumber">364,365</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7322,7 +7363,7 @@
         <source>Characteristic name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">355,357</context>
+          <context context-type="linenumber">367,369</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -7333,14 +7374,14 @@
         <source>Characteristic name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">361,362</context>
+          <context context-type="linenumber">373,374</context>
         </context-group>
       </trans-unit>
       <trans-unit id="characteristicType" datatype="html">
         <source>Characteristic type</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">365,367</context>
+          <context context-type="linenumber">377,379</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -7351,49 +7392,49 @@
         <source>Text</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">372,373</context>
+          <context context-type="linenumber">384,385</context>
         </context-group>
       </trans-unit>
       <trans-unit id="characteristicNumber" datatype="html">
         <source>Number</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">373,374</context>
+          <context context-type="linenumber">385,386</context>
         </context-group>
       </trans-unit>
       <trans-unit id="characteristicBoolean" datatype="html">
         <source>Yes / no</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">374,375</context>
+          <context context-type="linenumber">386,387</context>
         </context-group>
       </trans-unit>
       <trans-unit id="characteristicDate" datatype="html">
         <source>Date</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">375,376</context>
+          <context context-type="linenumber">387,388</context>
         </context-group>
       </trans-unit>
       <trans-unit id="characteristicSelect" datatype="html">
         <source>Select</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">376,377</context>
+          <context context-type="linenumber">388,389</context>
         </context-group>
       </trans-unit>
       <trans-unit id="characteristicMultiSelect" datatype="html">
         <source> Multiple select </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">378,379</context>
+          <context context-type="linenumber">390,391</context>
         </context-group>
       </trans-unit>
       <trans-unit id="characteristicOptions" datatype="html">
         <source>Characteristic options</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">386,388</context>
+          <context context-type="linenumber">398,400</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -7404,105 +7445,105 @@
         <source>Options, separated by commas</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">392,393</context>
+          <context context-type="linenumber">404,405</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addCharacteristic" datatype="html">
         <source>Add characteristic</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">396,398</context>
+          <context context-type="linenumber">408,410</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionArchiveTitle" datatype="html">
         <source>Collection archive</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">424,425</context>
+          <context context-type="linenumber">436,437</context>
         </context-group>
       </trans-unit>
       <trans-unit id="archivedCollectionHelp" datatype="html">
         <source> Items and history remain available. Restore this collection before adding new items, importing, or converting Wishlist entries into it. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">427,429</context>
+          <context context-type="linenumber">439,441</context>
         </context-group>
       </trans-unit>
       <trans-unit id="restoreCollection" datatype="html">
         <source> Restore collection </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">436,438</context>
+          <context context-type="linenumber">448,450</context>
         </context-group>
       </trans-unit>
       <trans-unit id="defaultCollectionArchiveHelp" datatype="html">
         <source> The default collection cannot be archived. Choose another active default first. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">440,442</context>
+          <context context-type="linenumber">452,454</context>
         </context-group>
       </trans-unit>
       <trans-unit id="archiveCollectionHelp" datatype="html">
         <source> Archiving preserves every item and historical record but removes this collection from active target choices. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">444,446</context>
+          <context context-type="linenumber">456,458</context>
         </context-group>
       </trans-unit>
       <trans-unit id="archiveCollection" datatype="html">
         <source> Archive collection </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">453,455</context>
+          <context context-type="linenumber">465,467</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionDangerZone" datatype="html">
         <source>Delete collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">458,459</context>
+          <context context-type="linenumber">470,471</context>
         </context-group>
       </trans-unit>
       <trans-unit id="defaultCollectionDeleteHelp" datatype="html">
         <source> The default collection cannot be deleted. Choose another collection as the default first. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">461,464</context>
+          <context context-type="linenumber">473,476</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionDeleteHelp" datatype="html">
         <source> Only an entirely empty collection can be deleted. Items are never cascade-deleted. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">466,468</context>
+          <context context-type="linenumber">478,480</context>
         </context-group>
       </trans-unit>
       <trans-unit id="deleteCollection" datatype="html">
         <source> Delete collection </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">475,476</context>
+          <context context-type="linenumber">487,488</context>
         </context-group>
       </trans-unit>
       <trans-unit id="stateNavigationHint" datatype="html">
         <source> Scroll horizontally for more item views. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">484,487</context>
+          <context context-type="linenumber">496,499</context>
         </context-group>
       </trans-unit>
       <trans-unit id="itemViewTabs" datatype="html">
         <source>Item views</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">489,490</context>
+          <context context-type="linenumber">501,502</context>
         </context-group>
       </trans-unit>
       <trans-unit id="currentCollection" datatype="html">
         <source>Collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">505,506</context>
+          <context context-type="linenumber">517,518</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.ts</context>
@@ -7517,7 +7558,7 @@
         <source> Former Items </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">530,532</context>
+          <context context-type="linenumber">542,544</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -7532,7 +7573,7 @@
         <source> Archive </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">542,544</context>
+          <context context-type="linenumber">554,556</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -7547,7 +7588,7 @@
         <source> Recently Deleted </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">554,556</context>
+          <context context-type="linenumber">566,568</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -7558,25 +7599,25 @@
         <source>Search items</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">569,571</context>
+          <context context-type="linenumber">581,583</context>
         </context-group>
       </trans-unit>
       <trans-unit id="searchPlaceholder" datatype="html">
         <source>Search name, maker, model or article</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">574,575</context>
+          <context context-type="linenumber">586,587</context>
         </context-group>
       </trans-unit>
       <trans-unit id="clearSearch" datatype="html">
         <source> Clear search </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">580,581</context>
+          <context context-type="linenumber">592,593</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">757,758</context>
+          <context context-type="linenumber">769,770</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -7591,67 +7632,67 @@
         <source>View</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">584</context>
+          <context context-type="linenumber">596</context>
         </context-group>
       </trans-unit>
       <trans-unit id="tableView" datatype="html">
         <source> Table </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">591,592</context>
+          <context context-type="linenumber">603,604</context>
         </context-group>
       </trans-unit>
       <trans-unit id="galleryView" datatype="html">
         <source> Gallery </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">599,600</context>
+          <context context-type="linenumber">611,612</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sortItems" datatype="html">
         <source>Sort</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">606,607</context>
+          <context context-type="linenumber">618,619</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sortRecentlyAdded" datatype="html">
         <source>Recently added</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">608,609</context>
+          <context context-type="linenumber">620,621</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sortName" datatype="html">
         <source>Name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">609,610</context>
+          <context context-type="linenumber">621,622</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sortProductionDate" datatype="html">
         <source>Production date</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">610,611</context>
+          <context context-type="linenumber">622,623</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sortManufacturer" datatype="html">
         <source>Manufacturer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">611,612</context>
+          <context context-type="linenumber">623,624</context>
         </context-group>
       </trans-unit>
       <trans-unit id="modelNumber" datatype="html">
         <source>Model number</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">612,613</context>
+          <context context-type="linenumber">624,625</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">791,792</context>
+          <context context-type="linenumber">803,804</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7682,28 +7723,28 @@
         <source>Direction</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">616,618</context>
+          <context context-type="linenumber">628,630</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sortAscending" datatype="html">
         <source>Ascending</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">622,623</context>
+          <context context-type="linenumber">634,635</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sortDescending" datatype="html">
         <source>Descending</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">623,624</context>
+          <context context-type="linenumber">635,636</context>
         </context-group>
       </trans-unit>
       <trans-unit id="filters" datatype="html">
         <source>Filters</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">629,630</context>
+          <context context-type="linenumber">641,642</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -7714,39 +7755,39 @@
         <source>Lifecycle</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">637,638</context>
+          <context context-type="linenumber">649,650</context>
         </context-group>
       </trans-unit>
       <trans-unit id="allFormerItems" datatype="html">
         <source>All former items</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">639,640</context>
+          <context context-type="linenumber">651,652</context>
         </context-group>
       </trans-unit>
       <trans-unit id="conditionColumn" datatype="html">
         <source>Condition</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">649,650</context>
+          <context context-type="linenumber">661,662</context>
         </context-group>
       </trans-unit>
       <trans-unit id="allValues" datatype="html">
         <source>All</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">651,652</context>
+          <context context-type="linenumber">663,664</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">685,686</context>
+          <context context-type="linenumber">697,698</context>
         </context-group>
       </trans-unit>
       <trans-unit id="conditionMint" datatype="html">
         <source>Mint</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">652,653</context>
+          <context context-type="linenumber">664,665</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -7769,7 +7810,7 @@
         <source>Excellent</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">653,654</context>
+          <context context-type="linenumber">665,666</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -7792,7 +7833,7 @@
         <source>Good</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">654,655</context>
+          <context context-type="linenumber">666,667</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -7815,7 +7856,7 @@
         <source>Fair</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">655,656</context>
+          <context context-type="linenumber">667,668</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -7838,7 +7879,7 @@
         <source>Poor</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">656,657</context>
+          <context context-type="linenumber">668,669</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -7861,7 +7902,7 @@
         <source>Damaged</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">657,658</context>
+          <context context-type="linenumber">669,670</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -7884,7 +7925,7 @@
         <source>Unknown</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">658,659</context>
+          <context context-type="linenumber">670,671</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -7923,7 +7964,7 @@
         <source>Other</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">659,660</context>
+          <context context-type="linenumber">671,672</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
@@ -7946,18 +7987,18 @@
         <source>Manufacturer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">663,664</context>
+          <context context-type="linenumber">675,676</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">789,790</context>
+          <context context-type="linenumber">801,802</context>
         </context-group>
       </trans-unit>
       <trans-unit id="prototypeBrand" datatype="html">
         <source>Brand</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">667,668</context>
+          <context context-type="linenumber">679,680</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -7980,7 +8021,7 @@
         <source>Series</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">671,672</context>
+          <context context-type="linenumber">683,684</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -7999,18 +8040,18 @@
         <source>Scale</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">675,676</context>
+          <context context-type="linenumber">687,688</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">790,791</context>
+          <context context-type="linenumber">802,803</context>
         </context-group>
       </trans-unit>
       <trans-unit id="vehicleType" datatype="html">
         <source>Vehicle type</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">679,680</context>
+          <context context-type="linenumber">691,692</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -8025,7 +8066,7 @@
         <source>Category</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">683,684</context>
+          <context context-type="linenumber">695,696</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -8044,7 +8085,7 @@
         <source>Filter by Tag</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">692,693</context>
+          <context context-type="linenumber">704,705</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -8059,7 +8100,7 @@
         <source>Loading Tags…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">694,695</context>
+          <context context-type="linenumber">706,707</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -8074,7 +8115,7 @@
         <source>No Tags yet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">701,702</context>
+          <context context-type="linenumber">713,714</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -8089,7 +8130,7 @@
         <source>Items must have every selected Tag.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">715,717</context>
+          <context context-type="linenumber">727,729</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -8100,7 +8141,7 @@
         <source>Active filters</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">729</context>
+          <context context-type="linenumber">741</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -8111,35 +8152,35 @@
         <source> Loading items… </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">736,739</context>
+          <context context-type="linenumber">748,751</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noMatchingItems" datatype="html">
         <source>No matching items</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">752,753</context>
+          <context context-type="linenumber">764,765</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noMatchingItemsHelp" datatype="html">
         <source>Items may be hidden by the current search or filters.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">753,754</context>
+          <context context-type="linenumber">765,766</context>
         </context-group>
       </trans-unit>
       <trans-unit id="emptyItemsBody" datatype="html">
         <source>Quick Add needs only a name. Details can be added later.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">770,772</context>
+          <context context-type="linenumber">782,784</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addFirstItem" datatype="html">
         <source> Add an item </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">777,778</context>
+          <context context-type="linenumber">789,790</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -8150,14 +8191,14 @@
         <source>Name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">786,787</context>
+          <context context-type="linenumber">798,799</context>
         </context-group>
       </trans-unit>
       <trans-unit id="colourLabel" datatype="html">
         <source>Colour</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">787,788</context>
+          <context context-type="linenumber">799,800</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -8168,7 +8209,7 @@
         <source>Production date</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">788,789</context>
+          <context context-type="linenumber">800,801</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -8183,22 +8224,22 @@
         <source>Actions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">792,793</context>
+          <context context-type="linenumber">804,805</context>
         </context-group>
       </trans-unit>
       <trans-unit id="customColourShade" datatype="html">
         <source>Custom shade</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">819,821</context>
+          <context context-type="linenumber">831,833</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">917,919</context>
+          <context context-type="linenumber">929,931</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1047,1049</context>
+          <context context-type="linenumber">1059,1061</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -8213,41 +8254,41 @@
         <source> Archive </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">843,844</context>
+          <context context-type="linenumber">855,856</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">944,945</context>
+          <context context-type="linenumber">956,957</context>
         </context-group>
       </trans-unit>
       <trans-unit id="unarchiveListAction" datatype="html">
         <source> Unarchive </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">852,853</context>
+          <context context-type="linenumber">864,865</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">949,950</context>
+          <context context-type="linenumber">961,962</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1005,1006</context>
+          <context context-type="linenumber">1017,1018</context>
         </context-group>
       </trans-unit>
       <trans-unit id="delete" datatype="html">
         <source> Delete </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">860</context>
+          <context context-type="linenumber">872</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">952</context>
+          <context context-type="linenumber">964</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1013</context>
+          <context context-type="linenumber">1025</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -8258,52 +8299,52 @@
         <source> Restore </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">865</context>
+          <context context-type="linenumber">877</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">956,957</context>
+          <context context-type="linenumber">968,969</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1017</context>
+          <context context-type="linenumber">1029</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noPhoto" datatype="html">
         <source>No photo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">886,887</context>
+          <context context-type="linenumber">898,899</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">890,891</context>
+          <context context-type="linenumber">902,903</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">976,977</context>
+          <context context-type="linenumber">988,989</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">980,981</context>
+          <context context-type="linenumber">992,993</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination" datatype="html">
         <source>Pagination</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1062</context>
+          <context context-type="linenumber">1074</context>
         </context-group>
       </trans-unit>
       <trans-unit id="close" datatype="html">
         <source>Close</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1081</context>
+          <context context-type="linenumber">1093</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1097</context>
+          <context context-type="linenumber">1109</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -8318,35 +8359,35 @@
         <source>Fast mobile capture</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1101,1102</context>
+          <context context-type="linenumber">1113,1114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="quickTitle" datatype="html">
         <source>Add an item</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1102,1103</context>
+          <context context-type="linenumber">1114,1115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="quickHelp" datatype="html">
         <source>Only the collection and item name are required.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1103,1104</context>
+          <context context-type="linenumber">1115,1116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="quickAddCatalogueLinked" datatype="html">
         <source> This item will stay linked to the selected Catalogue record. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1106,1109</context>
+          <context context-type="linenumber">1118,1121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="targetCollection" datatype="html">
         <source>Target collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1113,1115</context>
+          <context context-type="linenumber">1125,1127</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -8373,21 +8414,21 @@
         <source>Item name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1125,1127</context>
+          <context context-type="linenumber">1137,1139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="savingItemStatus" datatype="html">
         <source>Saving item…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1148,1150</context>
+          <context context-type="linenumber">1160,1162</context>
         </context-group>
       </trans-unit>
       <trans-unit id="saveAndContinue" datatype="html">
         <source>Save and add details</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1150,1152</context>
+          <context context-type="linenumber">1162,1164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueErrorUnavailable" datatype="html">
@@ -9838,6 +9879,10 @@
           <context context-type="linenumber">902,904</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">248,250</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
           <context context-type="linenumber">122,123</context>
         </context-group>
@@ -10232,6 +10277,10 @@
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">1722,1723</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">301,302</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="additionalFields" datatype="html">
         <source>Additional fields</source>
@@ -10514,6 +10563,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">2458,2459</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">271,272</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -15100,6 +15153,537 @@
           <context context-type="linenumber">185,190</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="localCollectionsEyebrow" datatype="html">
+        <source>On-device collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localCollectionsTitle" datatype="html">
+        <source>Your collection, stored in this browser</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localCollectionsIntro" datatype="html">
+        <source> These records and photos stay on this device. They are not sent to your OMA VERSTAS account, cloud media storage or event analytics. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="useServerCollection" datatype="html">
+        <source>Use account storage</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">12,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="storageChoiceTitle" datatype="html">
+        <source> Where should the collection be stored? </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">19,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="storageChoiceDevice" datatype="html">
+        <source>On this device</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="storageChoiceDeviceDetail" datatype="html">
+        <source>works without an account; belongs to this browser profile.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">24,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localStorageWarning" datatype="html">
+        <source> Browser storage is not encrypted by OMA VERSTAS and can be lost when browser data is cleared or the system evicts storage. On a shared computer, other people using this browser profile may see it. Export Portable ZIP backups regularly. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">28,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="requestPersistentStorage" datatype="html">
+        <source> Ask browser to retain data </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="persistenceGranted" datatype="html">
+        <source>Persistent-storage request granted.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">44,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="persistenceDenied" datatype="html">
+        <source>The browser did not grant persistence. Backups remain essential.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">48,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localCollectionSelector" datatype="html">
+        <source>Local collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">63,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="newLocalCollectionPlaceholder" datatype="html">
+        <source>New local collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">84,85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="exportPortableBackup" datatype="html">
+        <source> Export Portable ZIP </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">102,104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deleteLocalCollection" datatype="html">
+        <source> Delete local collection </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">111,114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="restorePortableLocally" datatype="html">
+        <source>Restore Portable ZIP on this device</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">118,119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="restorePortableLocallyHelp" datatype="html">
+        <source> A restore creates new local collections and new technical IDs. Existing local collections are never replaced and duplicate physical models remain separate. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">120,124</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localPortableZipFile" datatype="html">
+        <source>Portable ZIP</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">129,130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="restoreVerifiedPreview" datatype="html">
+        <source>Verified preview</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">134,136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectionsCountLabel" datatype="html">
+        <source>collections</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">137,138</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localItemsCountLabel" datatype="html">
+        <source>items</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">138,139</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">165,167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localPhotosCountLabel" datatype="html">
+        <source>photos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">139,141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="confirmLocalRestore" datatype="html">
+        <source> Create these local collections </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">149,151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localCollectionSummary" datatype="html">
+        <source>Local collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">158,159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="currentInstances" datatype="html">
+        <source>Current instances</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">169,171</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localFormerItems" datatype="html">
+        <source>Former items</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">177,179</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="knownPurchasePrices" datatype="html">
+        <source>Known purchase prices</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">182,184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="unknownPrices" datatype="html">
+        <source>Unknown prices</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">187,189</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="searchCollection" datatype="html">
+        <source>Search collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">196,198</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="searchLocalItems" datatype="html">
+        <source>Search local items</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">202,203</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="addLocalItem" datatype="html">
+        <source> Add local item </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">208,210</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localItemsLabel" datatype="html">
+        <source>Local items</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">213</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localCollectionEmpty" datatype="html">
+        <source>No local items match this view.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">222,226</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="closeAction" datatype="html">
+        <source>Close</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">235,236</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">164,165</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">1373,1374</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localItemName" datatype="html">
+        <source>Model name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">240,242</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="scale" datatype="html">
+        <source>Scale</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">262,263</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="purchasePrice" datatype="html">
+        <source>Purchase price</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">265,266</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="currencyRUBPlaceholder" datatype="html">
+        <source>RUB</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">278</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localAcquisitionDate" datatype="html">
+        <source>Acquisition date</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">281,283</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="holdingRole" datatype="html">
+        <source>Holding role</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">288,289</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+          <context context-type="linenumber">632,633</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="holdingCollection" datatype="html">
+        <source>Collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">290,291</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="holdingDuplicate" datatype="html">
+        <source>Duplicate</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">291,292</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lifecycleStatus" datatype="html">
+        <source>Ownership status</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">293,294</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="owned" datatype="html">
+        <source>Owned</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">295,296</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sold" datatype="html">
+        <source>Sold</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">296,297</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="exchanged" datatype="html">
+        <source>Exchanged</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">297,298</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lost" datatype="html">
+        <source>Lost</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">298,299</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="gifted" datatype="html">
+        <source>Gifted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">299,300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="saveItem" datatype="html">
+        <source> Save item </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">315,316</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deleteItem" datatype="html">
+        <source> Delete item </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">325,326</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localPhotos" datatype="html">
+        <source>Local photos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">332,333</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deletePhoto" datatype="html">
+        <source> Delete photo </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">346,347</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="startLocalCollection" datatype="html">
+        <source>Create your first local collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">358,359</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="startLocalCollectionHelp" datatype="html">
+        <source> No sign-in or server connection is required. Export a Portable ZIP after adding data. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">360,364</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localCollectionCreated" datatype="html">
+        <source>Local collection created on this device.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localDeleteCollectionConfirm" datatype="html">
+        <source>Delete this local collection and all of its local photos? This cannot be undone.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localCollectionDeleted" datatype="html">
+        <source>Local collection deleted from this device.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localItemSaved" datatype="html">
+        <source>Item saved locally.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localDeleteItemConfirm" datatype="html">
+        <source>Delete this local item and its local photos?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localItemDeleted" datatype="html">
+        <source>Local item deleted.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localPhotosSaved" datatype="html">
+        <source>Photos saved on this device.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localDeletePhotoConfirm" datatype="html">
+        <source>Delete this local photo?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localRestoreComplete" datatype="html">
+        <source>Restore complete: <x id="collections" equiv-text="result.collections"/> collections, <x id="items" equiv-text="result.items"/> items and <x id="photos" equiv-text="result.photos"/> photos were created locally.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">186</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localBackupCreated" datatype="html">
+        <source>Portable ZIP backup created.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localStorageEstimateUnknown" datatype="html">
+        <source>Storage estimate unavailable.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">209</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editLocalItem" datatype="html">
+        <source>Edit local item</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">215</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localStorageQuotaError" datatype="html">
+        <source>This browser has no space for the operation. Export a backup and free storage before retrying.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">296</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localAccountDataUnsupported" datatype="html">
+        <source>Account-data ZIP is not a Portable ZIP backup and cannot be restored here.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">297</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localRestoreChecksumError" datatype="html">
+        <source>The backup checksum does not match. Nothing was restored.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">298</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localRestorePathError" datatype="html">
+        <source>The ZIP contains an unsafe path. Nothing was restored.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">299</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localMoneyInvalid" datatype="html">
+        <source>Enter a non-negative amount with at most two decimal places.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localCurrencyInvalid" datatype="html">
+        <source>Use a three-letter currency code such as RUB or EUR.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">301</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="localOperationError" datatype="html">
+        <source>The local operation could not be completed. Your existing local data was not replaced.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">305</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="exchangeContextEyebrow" datatype="html">
         <source>Exchange</source>
         <context-group purpose="location">
@@ -19246,17 +19830,6 @@
           <context context-type="linenumber">159,160</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="closeAction" datatype="html">
-        <source>Close</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">164,165</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">1373,1374</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="backgroundSafeToLeave" datatype="html">
         <source> This work continues in the background. It is safe to leave this page. </source>
         <context-group purpose="location">
@@ -22439,13 +23012,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">615,617</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="holdingRole" datatype="html">
-        <source>Holding role</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
-          <context context-type="linenumber">632,633</context>
         </context-group>
       </trans-unit>
       <trans-unit id="curatedCollectionRole" datatype="html">

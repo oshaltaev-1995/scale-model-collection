@@ -17,6 +17,18 @@ const completionReviewDirectory = resolve(
   'ui-review',
   'catalogue-ui-completion',
 );
+const deagostiniSeries = [
+  ['93000000-0000-4000-8000-000000000030', 'Автолегенды СССР', 153],
+  ['93000000-0000-4000-8000-000000000031', 'Автолегенды СССР. Грузовики', 56],
+  ['93000000-0000-4000-8000-000000000032', 'Автолегенды. Новая эпоха', 39],
+  ['93000000-0000-4000-8000-000000000033', 'Автомобиль на службе', 80],
+  ['b39b47e8-658c-5487-87c6-9ca780b71962', 'Автолегенды СССР — Лучшее', 148],
+  ['56ba47cd-f38e-55f7-9665-6c4697f38e99', 'Автолегенды СССР. Спецвыпуск «Спорт»', 9],
+  ['73c1e8fc-e246-534d-b355-94f11ceef29c', 'Автолегенды СССР — Милиция СССР', 11],
+  ['91697757-c5b4-5114-a000-862b113d3a41', 'Автолегенды СССР и Соцстран', 133],
+  ['c3226fef-4772-5210-a351-192f2f7f24b6', 'Автолегенды СССР. Спецвыпуски', 4],
+  ['7244ab28-1462-5965-9302-acdee28e1f7f', 'Автолегенды СССР. УАЗ на службе', 8],
+] as const;
 
 const json = (body: unknown) => ({
   status: 200,
@@ -143,7 +155,7 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
     route.fulfill(
       json({
         items: [
-          { key: 'deagostini', item_count: 485, landing_manufacturer_id: deagostiniId },
+          { key: 'deagostini', item_count: 641, landing_manufacturer_id: deagostiniId },
           { key: 'nash-avtoprom', item_count: 505 },
           { key: 'saratov-lineage', item_count: 52 },
         ],
@@ -158,18 +170,13 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
           id: deagostiniId,
           name: 'DeAgostini',
           display_name: 'DeAgostini',
-          item_count: 485,
-          series_count: 4,
+          item_count: 641,
+          series_count: 10,
           created_at: '2026-01-01T00:00:00Z',
           updated_at: '2026-01-01T00:00:00Z',
         },
-        series: [
-          ['Автолегенды СССР', 310],
-          ['Автолегенды СССР. Грузовики', 56],
-          ['Автолегенды. Новая эпоха', 39],
-          ['Автомобиль на службе', 80],
-        ].map(([name, itemCount], index) => ({
-          id: `93000000-0000-4000-8000-${String(index + 30).padStart(12, '0')}`,
+        series: deagostiniSeries.map(([id, name, itemCount], index) => ({
+          id,
           manufacturer_id: deagostiniId,
           name,
           display_name: name,
@@ -178,7 +185,7 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
           created_at: '2026-01-01T00:00:00Z',
           updated_at: '2026-01-01T00:00:00Z',
         })),
-        item_count: 485,
+        item_count: 641,
       }),
     ),
   );
@@ -550,13 +557,7 @@ test('Catalogue overview opens DeAgostini series and keeps empty placeholders ou
   await page.getByRole('link', { name: /DeAgostini/ }).click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue/manufacturers/${deagostiniId}`);
   await expect(page.getByRole('heading', { level: 1, name: 'DeAgostini' })).toBeVisible();
-  for (const [name, count, index] of [
-    ['Автолегенды СССР', 310, 0],
-    ['Автолегенды СССР. Грузовики', 56, 1],
-    ['Автолегенды. Новая эпоха', 39, 2],
-    ['Автомобиль на службе', 80, 3],
-  ] as const) {
-    const seriesId = `93000000-0000-4000-8000-${String(index + 30).padStart(12, '0')}`;
+  for (const [seriesId, name, count] of deagostiniSeries) {
     const card = page.locator(`a[href="/en/catalogue/series/${seriesId}"]`);
     await expect(card).toContainText(name);
     await expect(card).toContainText(String(count));

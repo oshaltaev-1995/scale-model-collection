@@ -5,6 +5,16 @@ activated, 2026-10-22. Logo binaries remain in the owner's external working
 folder and in private object storage after an approved upload; they are not
 committed to Git and they are not Catalogue vehicle media.
 
+## Local six-series append — 2026-10-23
+
+Six additional owner-generated PNG originals are pinned by checksum and deterministic series ID in
+`reference/catalogue/catalogue-navigation-logos-v3.json`: «Лучшее», «Спорт», «Милиция СССР»,
+«СССР и Соцстран», «Спецвыпуски» and «УАЗ на службе». The extensionless `АЛ-лучшее` input was
+decoded as PNG; all six inputs are 1536×1024 RGBA and retain transparency. Exact SHA-256 values are
+in the manifest. Their isolated local activation preserved the originals and made only the normal
+display WebP derivatives. It did not change the nine existing targets, vehicle media or personal
+photos. This append is a local candidate only and is not active in production.
+
 ## Owner-approved OMA navigation artwork — 2026-10-22
 
 The owner supplied nine generated files from the separate local

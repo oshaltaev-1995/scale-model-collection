@@ -16,6 +16,21 @@ const series = {
   created_at: '',
   updated_at: '',
 };
+const expandedSeries = [
+  ['best', 'Автолегенды СССР — Лучшее'],
+  ['sport', 'Автолегенды СССР. Спецвыпуск «Спорт»'],
+  ['militia', 'Автолегенды СССР — Милиция СССР'],
+  ['socstran', 'Автолегенды СССР и Соцстран'],
+  ['specials', 'Автолегенды СССР. Спецвыпуски'],
+  ['uaz', 'Автолегенды СССР. УАЗ на службе'],
+].map(([id, name], index) => ({
+  ...series,
+  id: `series-${id}`,
+  name,
+  display_name: name,
+  item_count: [148, 9, 11, 133, 4, 8][index],
+  logo_url: `https://media.example.test/${id}.webp`,
+}));
 
 describe('CatalogueManufacturerPage', () => {
   let fixture: ComponentFixture<CatalogueManufacturerPage>;
@@ -41,7 +56,8 @@ describe('CatalogueManufacturerPage', () => {
         {
           provide: CatalogueService,
           useValue: {
-            getManufacturer: () => of({ manufacturer, series: [series], item_count: 310 }),
+            getManufacturer: () =>
+              of({ manufacturer, series: [series, ...expandedSeries], item_count: 641 }),
             listItems,
             errorMessage: () => 'Unavailable',
           },
@@ -62,5 +78,17 @@ describe('CatalogueManufacturerPage', () => {
     });
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Page 4 of 13');
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('310 records');
+  });
+
+  it('renders all six expanded series with managed logos and exact counts', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const cards = [...element.querySelectorAll<HTMLAnchorElement>('.taxonomy-cards a')];
+    expect(cards).toHaveLength(7);
+    for (const expected of expandedSeries) {
+      const card = cards.find((value) => value.textContent?.includes(expected.name));
+      expect(card).toBeDefined();
+      expect(card?.querySelector('img')?.src).toBe(expected.logo_url);
+      expect(card?.textContent).toContain(String(expected.item_count));
+    }
   });
 });

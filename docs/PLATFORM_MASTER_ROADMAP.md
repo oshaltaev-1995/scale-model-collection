@@ -1950,6 +1950,19 @@ Firefox, Safari and physical iOS/Android PWA lifecycle remain explicitly not tes
 access, deployment, Actions run, push, or feature activation occurred. See
 [`LOCAL_PORTABILITY_OFFLINE_CHECKPOINT.md`](LOCAL_PORTABILITY_OFFLINE_CHECKPOINT.md).
 
+**2026-10-23 local Catalogue expansion candidate — six DeAgostini series:** the owner research
+workbook has been normalized into a deterministic 313-release manifest. The bounded reconciliation
+preserves 157 existing item UUIDs while moving issues 151–283, Sport, Militia and four general
+specials out of the 310-record main line; it creates 148 «Лучшее» and eight base UAZ releases. All
+42 initially blank «Лучшее» titles were resolved from researched sources, while conflicting UAZ
+colour variants and exact Militia #6/#7 modification details remain explicit backlog. Six
+owner-generated logo originals are checksum-pinned to the new series through the existing managed
+logo architecture. Apply/idempotency/rollback, media and user-link preservation, Catalogue API,
+RU/EN responsive navigation and fail-closed public media were verified against the isolated
+1,042-item database copy. Schema remains `20261023_0061`; there was no production access, push,
+deployment, Actions run, illustration generation or public-media activation. See
+[`CATALOGUE_EXPANSION_SIX_DEAGOSTINI_SERIES.md`](CATALOGUE_EXPANSION_SIX_DEAGOSTINI_SERIES.md).
+
 **2026-10-22 current production note — Catalogue completion:** application
 release `abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe`, schema
 `20261021_0059`, backend digest

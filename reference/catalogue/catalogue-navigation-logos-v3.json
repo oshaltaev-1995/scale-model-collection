@@ -1,0 +1,116 @@
+{
+  "version": "catalogue-navigation-logos-v3",
+  "approved_by_owner": true,
+  "approved_on": "2026-10-23",
+  "rights_basis": "generated",
+  "usage_context": "OMA VERSTAS Catalogue navigation artwork only; not an official manufacturer or publisher mark and not evidence of partnership.",
+  "legal_note": "Owner-provided local generated artwork. Original files are retained unchanged; only transparent display derivatives may be optically trimmed.",
+  "supersedes": "catalogue-navigation-logos-v2",
+  "logos": [
+    {
+      "filename": "Авторский логотип Автолегенды СССР.png",
+      "sha256": "4df1c682573655579f588732f0f7bc2de9d804e6b78e22aa09514d5077bd6700",
+      "target_kind": "series",
+      "target_key": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "label": "Автолегенды СССР"
+    },
+    {
+      "filename": "Автолегенды СССР — грузовики-1.png",
+      "sha256": "08436a573684d5acd899d909a38c67e4d07146a959504b43b969ef7e096c8ff6",
+      "target_kind": "series",
+      "target_key": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "label": "Автолегенды СССР. Грузовики"
+    },
+    {
+      "filename": "Автолегенды_ новая эпоха-2.png",
+      "sha256": "4611b598c934ad508b9929c82013eee290b0bdb749332fe92d7c580f04586a70",
+      "target_kind": "series",
+      "target_key": "e852564d-fb53-4e64-a41c-43e808315426",
+      "label": "Автолегенды. Новая эпоха"
+    },
+    {
+      "filename": "Исправленная буква Л в логотипе-4.png",
+      "sha256": "a2d42baf7a84b37a6eeb937e8bd6a4e3181885b4a3df5de89948418ad572a96a",
+      "target_kind": "series",
+      "target_key": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "label": "Автомобиль на службе"
+    },
+    {
+      "filename": "Исправленный логотип Саратовская линия.png",
+      "sha256": "1eff438e110cd59f386e1a6e7bd3c50338d5768be3eccaee78ab209ee94223b5",
+      "target_kind": "manufacturer_group",
+      "target_key": "saratov-lineage",
+      "label": "Саратовская линия"
+    },
+    {
+      "filename": "Типографический знак Наш автопром-6.png",
+      "sha256": "165771eef08575a35efebff47d212c90895f3e37d3a087dae699c93f50c4d28e",
+      "target_kind": "manufacturer_group",
+      "target_key": "nash-avtoprom",
+      "label": "Наш автопром"
+    },
+    {
+      "filename": "Каталожный логотип IST Models-9.png",
+      "sha256": "bb6653ea6b0672ec65e2aea728008634e763dc869a0bada272abe9f8f40b8cb2",
+      "target_kind": "manufacturer",
+      "target_key": "36be965d-6008-5df4-9d2c-872123272b57",
+      "label": "IST Models"
+    },
+    {
+      "filename": "Редакционный логотип DIP MODELS-7.png",
+      "sha256": "b9c0a0f4f9276c659faa5470bf306412890662d9b6bab0595e64c9c83c0b9c14",
+      "target_kind": "manufacturer",
+      "target_key": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "label": "DiP Models"
+    },
+    {
+      "filename": "Винтажный логотип DEAGOSTINI с подчёркиванием.png",
+      "sha256": "5c1342c81747125c03a5072ef9a85eeeee1923b8cce3d5527e6c16a9abe2c9db",
+      "target_kind": "manufacturer",
+      "target_key": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "label": "DeAgostini"
+    },
+    {
+      "filename": "АЛ-лучшее",
+      "sha256": "b1a595c693aff7e0ff5f961848559724ce899130b9cb238c867966470589fa05",
+      "target_kind": "series",
+      "target_key": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "label": "Автолегенды СССР — Лучшее"
+    },
+    {
+      "filename": "АЛ-Спорт.png",
+      "sha256": "4dee5a75f21e6c64bac2e4835ea9ab91dc4426c2d01e31a5fe64db4287ed95f0",
+      "target_kind": "series",
+      "target_key": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "label": "Автолегенды СССР. Спецвыпуск «Спорт»"
+    },
+    {
+      "filename": "АЛ-милиция.png",
+      "sha256": "6b859314f5c97421037f2d651d5bee73168710ec011d2a8ae16f1f3b0b4c1cf0",
+      "target_kind": "series",
+      "target_key": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "label": "Автолегенды СССР — Милиция СССР"
+    },
+    {
+      "filename": "АЛ ссср-соцстран.png",
+      "sha256": "7306c8af063c0426c962001bba94fe7c97398ddfb8e3119e67bbe4722ce1ca16",
+      "target_kind": "series",
+      "target_key": "91697757-c5b4-5114-a000-862b113d3a41",
+      "label": "Автолегенды СССР и Соцстран"
+    },
+    {
+      "filename": "АЛ-спецвыпуски.png",
+      "sha256": "02dd1cd7331b1f499bcde6b76268f5a45060fd30d58b7a77bba93cbcf8392f3c",
+      "target_kind": "series",
+      "target_key": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "label": "Автолегенды СССР. Спецвыпуски"
+    },
+    {
+      "filename": "АЛ-уаз.png",
+      "sha256": "99eba5e83314366fdc1d8b559f24478a09549a4702afeda984aa5c907d3dcfd3",
+      "target_kind": "series",
+      "target_key": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "label": "Автолегенды СССР. УАЗ на службе"
+    }
+  ]
+}

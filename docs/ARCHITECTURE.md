@@ -1320,7 +1320,15 @@ Portable ZIP v1.3 is the only explicit transfer boundary. Import creates new IDs
 export includes canonical relational JSON, a convenience workbook, original photo bytes and a
 checksum manifest. UI copy states the browser-profile, shared-device, eviction, backup and
 unencrypted-at-rest limitations. Persistent-storage permission is an explicit user action, not a
-guarantee. The PWA shell may cache application code but must never cache authenticated API data.
+guarantee.
+
+The localized production client is an installable PWA. Its Angular Service Worker prefetches only
+the versioned app shell and static brand assets. `/api/**` and `/health/**` are excluded from
+navigation fallback and no API data cache is configured, so authenticated responses do not cross
+account boundaries through Cache Storage. IndexedDB/OPFS data remains independent of the app-shell
+version and is never uploaded implicitly. Connectivity is confirmed against uncached
+`/health/live`, and the UI reports unavailable server features while retaining the local workspace.
+New shell versions require an explicit ready-version activation and reload.
 
 ## 19. Current and Open Decisions
 

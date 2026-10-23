@@ -1,6 +1,7 @@
 import { provideHttpClient, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideServiceWorker } from '@angular/service-worker';
 
 import { API_BASE_URL } from './core/api-base-url';
 import { appLocaleInterceptor } from './core/app-locale.interceptor';
@@ -19,6 +20,10 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([appLocaleInterceptor, authSessionInterceptor]),
     ),
     provideRouter(routes),
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
     { provide: API_BASE_URL, useValue: '/api/v1' },
     { provide: SUPPORT_PROJECT_CHANNEL, useValue: OZON_SUPPORT_PROJECT_CHANNEL },
   ],

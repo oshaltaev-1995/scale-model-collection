@@ -92,6 +92,8 @@ Status: **COMPLETE locally**.
   new local collections and preserves physical duplicates. Export produces canonical `data.json`,
   original photo payloads, a readable XLSX convenience workbook and a complete checksum manifest.
   This is the explicit transfer boundary between device and account modes.
+- The combined acceptance updates the bounded browser ZIP implementation to `fflate` 0.8.3 after
+  the package audit identified the malformed-ZIP64 infinite-loop advisory affecting 0.8.2.
 
 Verification:
 
@@ -110,7 +112,63 @@ physical mobile devices remain for the combined Package 4 compatibility pass.
 
 ## Package 4 — PWA and offline shell
 
-Status: **NEXT**.
+Status: **COMPLETE locally**.
+
+- The localized Angular production build now emits an installable Web App Manifest, approved-brand
+  192 px, 512 px and maskable icons, and an Angular Service Worker for each locale scope. The
+  installed start route is the existing `/collections/local` workspace; this remains one OMA
+  VERSTAS codebase rather than a separate local application.
+- The service worker prefetches only the versioned application shell, static fonts and approved
+  brand assets. It has no API data group, excludes `/api/**` and `/health/**` from navigation
+  fallback, and therefore does not persist authenticated/private API responses in shared Cache
+  Storage. IndexedDB/OPFS remain the only local-collection data stores.
+- Connectivity is fail-closed against the uncached same-origin `/health/live` endpoint instead of
+  relying only on `navigator.onLine`. When the server cannot be reached, a global RU/EN status
+  keeps the on-device route available and identifies account/server features as unavailable.
+- Angular's version-ready event exposes an explicit update action. Activation reloads only after a
+  new shell is ready; installation failure remains visible instead of silently presenting stale
+  state.
+- The localized development server serves manifests with the correct MIME type and the same
+  production CSP source. No CSP relaxation or inline executable content was added.
+
+Verification:
+
+- PWA status unit test: passed (real reachability failure/recovery and ready-version signal);
+- installable localized production build: passed; both `en` and `ru` outputs contain `ngsw.json`,
+  `ngsw-worker.js`, manifest and icons, with zero configured API data caches;
+- real-network-off Playwright flow on mobile Chromium: passed. A controlled browser profile created
+  a collection, model, zero-valued RUB price and original photo, loaded twice with network disabled,
+  edited the model, exported Portable ZIP offline, then restored it into an isolated second browser
+  profile while still offline. The restored values and photo were compared in the UI;
+- RU/EN message parity: 2,768 / 2,768; lint and localized build passed. Existing bundle/style budget
+  warnings remain unchanged release risks rather than errors.
+- production-dependency audit: zero known vulnerabilities after the focused `fflate` 0.8.3 update;
+  separate development-tool findings remain outside the shipped browser dependency set.
+
+Compatibility status: Chromium automation **PASS** at a mobile viewport. Firefox, Safari, installed
+iOS/Android devices and browser-specific install prompts are **NOT TESTED** because the available
+Playwright installation contains Chromium only and Playwright does not provide a valid substitute
+for native Safari PWA lifecycle testing. Package 3's RU/EN mobile browser tests remain valid for the
+local workspace itself.
+
+## Combined local acceptance
+
+Status: **PASS for the bounded local candidate**, subject to the browser limitations above.
+
+- Online/server collection mode remains separate and its routes were not replaced.
+- Portable ZIP v1.3 server restore and device-local restore preserve physical duplicates, exact
+  decimal money semantics, currencies, unknown prices, Catalogue fingerprints and original photos.
+- Local CRUD, persistence, search/statistics, offline edit and ZIP backup/restore are covered across
+  unit, isolated backend integration and browser tests.
+- The compatible schema head is `20261023_0061`; it has not been applied to production.
+- Migration/head assertions and the isolated PostgreSQL/backup/Cloud.ru restore-drill contracts now
+  track `20261023_0061`. The combined backend sweep reached 1,723 passing tests and 4 expected skips;
+  its only three failures were the stale `0060` smoke constants. After correcting those constants,
+  the focused deployment/database contract set passed 23/23 together with Ruff and mypy. The full
+  10-minute suite was not repeated a third time because no backend runtime logic changed.
+- The supplied incomplete photo archive remains unmodified and is not represented as restorable.
+- No Selectel gate, production smoke, deployment, production data access, GitHub Actions, push or
+  feature activation was performed.
 
 All four packages preserve the existing server mode and CollectionItem identity rules. Production,
 Selectel, GitHub Actions, and remote object storage remain outside this local sequence.

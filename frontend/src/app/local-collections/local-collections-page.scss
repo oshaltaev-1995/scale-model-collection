@@ -27,7 +27,7 @@
 .restore-panel,
 .item-editor {
   padding: 1.1rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--smc-border);
   border-radius: 1rem;
 }
 .storage-choice {
@@ -61,7 +61,7 @@
   gap: 0.5rem;
   padding: 0.9rem;
   border-radius: 0.75rem;
-  background: var(--color-surface-subtle);
+  background: var(--smc-surface-subtle);
 }
 .restore-preview small {
   overflow-wrap: anywhere;
@@ -78,12 +78,12 @@
 .stat-grid span {
   min-width: 7rem;
   padding: 0.7rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--smc-border);
   border-radius: 0.75rem;
   display: grid;
 }
 .stat-grid small {
-  color: var(--color-text-muted);
+  color: var(--smc-muted);
 }
 .item-toolbar {
   margin: 1.25rem 0;
@@ -118,13 +118,13 @@
   gap: 0.35rem;
   padding: 1rem;
   border-radius: 0.9rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
+  border: 1px solid var(--smc-border);
+  background: var(--smc-surface);
+  color: var(--smc-text);
 }
 .local-item-card:hover,
 .local-item-card:focus-visible {
-  border-color: var(--color-accent);
+  border-color: var(--smc-accent);
   transform: translateY(-1px);
 }
 .item-model {
@@ -159,8 +159,8 @@
   margin-top: 0.6rem;
 }
 .danger {
-  color: var(--color-danger-text);
-  border-color: var(--color-danger-border);
+  color: var(--smc-danger);
+  border-color: var(--smc-danger-border);
 }
 .photo-grid {
   display: grid;
@@ -184,7 +184,7 @@
 .empty-state {
   padding: 2rem;
   text-align: center;
-  border: 1px dashed var(--color-border);
+  border: 1px dashed var(--smc-border);
   border-radius: 1rem;
 }
 @media (max-width: 900px) {

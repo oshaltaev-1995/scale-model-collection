@@ -9,6 +9,7 @@ import { AppLocale, LocaleService } from './core/locale.service';
 import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
 import { NotificationService } from './core/notification.service';
+import { PwaStatusService } from './core/pwa-status.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 import { ThemeService } from './core/theme.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
@@ -33,6 +34,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly moderation = inject(ModerationService);
   protected readonly messaging = inject(MessagingService);
   protected readonly notifications = inject(NotificationService);
+  protected readonly pwa = inject(PwaStatusService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
   protected readonly theme = inject(ThemeService);
   protected readonly mobileMenuOpen = signal(false);

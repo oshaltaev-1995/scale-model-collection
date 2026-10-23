@@ -6,6 +6,32 @@
   >Skip to main content</a
 >
 
+@if (!pwa.online()) {
+  <aside class="network-status offline" role="status">
+    <span i18n="@@offlineStatusMessage"
+      >The OMA VERSTAS server is unavailable. On-device collections remain available; account and
+      server features will return when the connection is restored.</span
+    >
+    <a routerLink="/collections/local" i18n="@@openLocalCollectionsOffline"
+      >Open on-device collections</a
+    >
+  </aside>
+}
+@if (pwa.updateAvailable()) {
+  <aside class="network-status update" role="status">
+    <span i18n="@@pwaUpdateAvailable">A new OMA VERSTAS version is ready.</span>
+    <button type="button" (click)="pwa.activateUpdate()" i18n="@@pwaUpdateAction">
+      Update now
+    </button>
+  </aside>
+}
+@if (pwa.updateError()) {
+  <aside class="network-status warning" role="status" i18n="@@pwaUpdateError">
+    The app update could not be installed. Keep this tab open and retry when the connection is
+    stable.
+  </aside>
+}
+
 <ng-template #workspaceLinks let-mobile="mobile">
   <div class="nav-group">
     <p class="nav-group-label" i18n="@@navGroupCollection">Collection</p>

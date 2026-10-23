@@ -1932,7 +1932,7 @@ exact fingerprints. Closed Alpha enforcement, Community and Messaging/Exchange
 retained their existing enabled state. See `CATALOGUE_COMPLETION_CHECKPOINT.md`;
 this package does not close the separate legal remainder.
 
-**2026-10-23 local portability/offline sequence:** Packages 1 through 3 are complete locally on the
+**2026-10-23 local portability/offline sequence:** Packages 1 through 4 are complete locally on the
 isolated feature branch. Package 1 restores the active DeAgostini identity on the Catalogue
 overview, makes completed import history honest after row-detail retention expiry, and separates
 personal item metadata labels from Catalogue coverage terminology. Package 2 implements a strict,
@@ -1941,9 +1941,13 @@ collection semantics, exact Catalogue identity checks, byte-for-byte original-ph
 atomic database publication and storage cleanup. Package 3 adds a distinct on-device workspace to
 the same Angular application: versioned IndexedDB records, OPFS photo storage with IndexedDB
 fallback, explicit storage choice and warning, local CRUD/search/statistics, and local Portable ZIP
-v1.3 import/export without account authentication or network mutation. Schema head advances compatibly to
-`20261023_0061`; no production migration occurred. No production access, deployment, Actions run,
-push, or feature activation occurred. The PWA/offline shell remains the final local package; see
+v1.3 import/export without account authentication or network mutation. Package 4 adds the localized
+installable app manifest, approved-brand icons, static-only Angular Service Worker, explicit update
+lifecycle, fail-closed server reachability status and a real-network-off browser round trip. The
+worker has no API data cache and excludes API/health navigation fallbacks. Schema head advances
+compatibly to `20261023_0061`; no production migration occurred. Chromium automation passed;
+Firefox, Safari and physical iOS/Android PWA lifecycle remain explicitly not tested. No production
+access, deployment, Actions run, push, or feature activation occurred. See
 [`LOCAL_PORTABILITY_OFFLINE_CHECKPOINT.md`](LOCAL_PORTABILITY_OFFLINE_CHECKPOINT.md).
 
 **2026-10-22 current production note — Catalogue completion:** application

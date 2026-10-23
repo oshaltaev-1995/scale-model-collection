@@ -2787,6 +2787,11 @@
       <trans-unit id="localFormerItems" datatype="html"><source>Former items</source><target state="final">Выбывших моделей</target></trans-unit>
       <trans-unit id="localItemName" datatype="html"><source>Model name</source><target state="final">Название модели</target></trans-unit>
       <trans-unit id="localAcquisitionDate" datatype="html"><source>Acquisition date</source><target state="final">Дата приобретения</target></trans-unit>
+      <trans-unit id="offlineStatusMessage" datatype="html"><source>The OMA VERSTAS server is unavailable. On-device collections remain available; account and server features will return when the connection is restored.</source><target state="final">Сервер OMA VERSTAS недоступен. Коллекции на устройстве доступны, а функции аккаунта и сервера возобновятся после восстановления подключения.</target></trans-unit>
+      <trans-unit id="openLocalCollectionsOffline" datatype="html"><source>Open on-device collections</source><target state="final">Открыть коллекции на устройстве</target></trans-unit>
+      <trans-unit id="pwaUpdateAvailable" datatype="html"><source>A new OMA VERSTAS version is ready.</source><target state="final">Новая версия OMA VERSTAS готова.</target></trans-unit>
+      <trans-unit id="pwaUpdateAction" datatype="html"><source>Update now</source><target state="final">Обновить сейчас</target></trans-unit>
+      <trans-unit id="pwaUpdateError" datatype="html"><source>The app update could not be installed. Keep this tab open and retry when the connection is stable.</source><target state="final">Не удалось установить обновление приложения. Оставьте вкладку открытой и повторите попытку при стабильном подключении.</target></trans-unit>
     </body>
   </file>
 </xliff>

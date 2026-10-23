@@ -3,6 +3,38 @@
   min-height: 100dvh;
 }
 
+.network-status {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  position: relative;
+  z-index: 20;
+}
+
+.network-status.offline {
+  background: var(--smc-warning-surface);
+  color: var(--smc-warning);
+}
+
+.network-status.update {
+  background: var(--smc-success-surface);
+  color: var(--smc-success);
+}
+
+.network-status.warning {
+  background: var(--smc-danger-surface);
+  color: var(--smc-danger);
+}
+
+@media (max-width: 40rem) {
+  .network-status {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
 .notification-badge {
   display: inline-grid;
   min-width: 1.45rem;

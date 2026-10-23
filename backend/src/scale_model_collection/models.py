@@ -194,6 +194,17 @@ class ExportStatus(StrEnum):
     EXPIRED = "expired"
 
 
+class RestoreStatus(StrEnum):
+    AWAITING_UPLOAD = "awaiting_upload"
+    UPLOADED = "uploaded"
+    INSPECTING = "inspecting"
+    READY_TO_APPLY = "ready_to_apply"
+    APPLYING = "applying"
+    COMPLETED = "completed"
+    FAILED = "failed"
+    EXPIRED = "expired"
+
+
 class CatalogueBatchStatus(StrEnum):
     QUEUED = "queued"
     PROCESSING = "processing"
@@ -5501,6 +5512,43 @@ class ExportJob(TimestampMixin, Base):
     error_code: Mapped[str | None] = mapped_column(String(100))
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     downloaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PortableRestoreJob(TimestampMixin, Base):
+    __tablename__ = "portable_restore_jobs"
+    __table_args__ = (
+        UniqueConstraint("id", "owner_user_id", name="uq_portable_restore_jobs_id_owner"),
+        UniqueConstraint("source_storage_key", name="uq_portable_restore_jobs_source_key"),
+        CheckConstraint(
+            "status IN ('awaiting_upload', 'uploaded', 'inspecting', 'ready_to_apply', "
+            "'applying', 'completed', 'failed', 'expired')",
+            name="ck_portable_restore_jobs_status",
+        ),
+        CheckConstraint(
+            "source_byte_size IS NULL OR source_byte_size > 0",
+            name="ck_portable_restore_jobs_size",
+        ),
+        Index("ix_portable_restore_jobs_owner_created", "owner_user_id", "created_at"),
+        Index("ix_portable_restore_jobs_expiry", "source_expires_at", "status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    status: Mapped[str] = mapped_column(
+        String(24), default=RestoreStatus.AWAITING_UPLOAD, nullable=False
+    )
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    source_storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    source_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    source_byte_size: Mapped[int | None] = mapped_column(BigInteger)
+    preview_json: Mapped[dict[str, object]] = mapped_column(JSONB, default=dict, nullable=False)
+    result_json: Mapped[dict[str, object]] = mapped_column(JSONB, default=dict, nullable=False)
+    requested_collection_name: Mapped[str | None] = mapped_column(String(200))
+    error_code: Mapped[str | None] = mapped_column(String(100))
+    source_expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    applied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Session(Base):

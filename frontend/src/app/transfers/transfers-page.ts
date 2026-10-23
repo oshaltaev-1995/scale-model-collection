@@ -30,6 +30,7 @@ import {
   ImportRowTagDecision,
   ImportSheet,
   ImportTagDecisionSummary,
+  RestoreJob,
   TransferService,
 } from '../core/transfer.service';
 import { InfoDisclosure } from '../ui/info-disclosure';
@@ -62,6 +63,13 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly exports = signal<ExportJob[]>([]);
   protected readonly exportsLoading = signal(true);
   protected readonly exportsLoadError = signal(false);
+  protected readonly restores = signal<RestoreJob[]>([]);
+  protected readonly restoresLoading = signal(true);
+  protected readonly restoresLoadError = signal(false);
+  protected readonly activeRestore = signal<RestoreJob | null>(null);
+  protected readonly restoreFile = signal<File | null>(null);
+  protected restoreCollectionName = '';
+  protected restoreConfirmed = false;
   protected readonly exportStatusAnnouncement = signal('');
   protected readonly activeImport = signal<ImportJob | null>(null);
   protected readonly previewRows = signal<ImportPreviewRow[]>([]);
@@ -89,7 +97,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly gettingStarted = signal(
     this.route.snapshot.queryParamMap.get('gettingStarted') === '1',
   );
-  protected readonly tab = signal<'import' | 'export'>('import');
+  protected readonly tab = signal<'import' | 'export' | 'restore'>('import');
   protected readonly currentSheet = computed<ImportSheet | null>(() => {
     const job = this.activeImport();
     return job?.sheets.find((sheet) => sheet.name === this.sheetName()) ?? null;
@@ -132,6 +140,8 @@ export class TransfersPage implements OnInit, OnDestroy {
   private previewLoad: Subscription | null = null;
   private exportListGeneration = 0;
   private readonly exportPolls = new Map<string, Subscription>();
+  private restoreListGeneration = 0;
+  private readonly restorePolls = new Map<string, Subscription>();
 
   ngOnInit(): void {
     this.defaultCurrency = this.auth.user()?.preferred_currency ?? '';
@@ -160,6 +170,9 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.exportListGeneration += 1;
     for (const poll of this.exportPolls.values()) poll.unsubscribe();
     this.exportPolls.clear();
+    this.restoreListGeneration += 1;
+    for (const poll of this.restorePolls.values()) poll.unsubscribe();
+    this.restorePolls.clear();
   }
 
   protected activeCollections(): CollectionSummary[] {
@@ -169,6 +182,30 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected reloadJobs(): void {
     this.reloadImports();
     this.reloadExports();
+    this.reloadRestores();
+  }
+
+  protected reloadRestores(): void {
+    const generation = ++this.restoreListGeneration;
+    this.restoresLoading.set(true);
+    this.restoresLoadError.set(false);
+    this.transfers
+      .listRestores()
+      .pipe(
+        finalize(() => {
+          if (generation === this.restoreListGeneration) this.restoresLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (rows) => {
+          if (generation !== this.restoreListGeneration) return;
+          this.restores.set(rows);
+          for (const job of rows) if (this.processingRestore(job.status)) this.watchRestore(job.id);
+        },
+        error: () => {
+          if (generation === this.restoreListGeneration) this.restoresLoadError.set(true);
+        },
+      });
   }
 
   protected reloadImports(): void {
@@ -250,6 +287,92 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.sourceFile.set(input.files?.[0] ?? null);
     if (!this.isCsvFile()) this.delimiterMode = 'auto';
     this.error.set('');
+  }
+
+  protected chooseRestoreFile(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.restoreFile.set(input.files?.[0] ?? null);
+    this.error.set('');
+  }
+
+  protected startRestore(): void {
+    const file = this.restoreFile();
+    if (!file) return;
+    if (!file.name.toLocaleLowerCase().endsWith('.zip')) {
+      this.error.set($localize`:@@portableZipOnlyError:Choose a Portable ZIP backup.`);
+      return;
+    }
+    this.busy.set(true);
+    this.error.set('');
+    this.restoreConfirmed = false;
+    this.notice.set($localize`:@@restoreUploading:Uploading backup to private quarantine…`);
+    this.transfers
+      .createRestore(file.name)
+      .pipe(
+        switchMap((intent) =>
+          this.transfers
+            .uploadRestore(intent, file)
+            .pipe(switchMap(() => this.transfers.finalizeRestore(intent.job.id))),
+        ),
+        finalize(() => this.busy.set(false)),
+      )
+      .subscribe({
+        next: (job) => {
+          this.activeRestore.set(job);
+          this.mergeRestores([job]);
+          this.notice.set($localize`:@@restoreInspecting:Backup queued for strict verification.`);
+          this.watchRestore(job.id);
+        },
+        error: (reason: unknown) =>
+          this.error.set(
+            this.importErrorMessage(
+              reason,
+              $localize`:@@restoreUploadError:Backup upload could not be completed.`,
+            ),
+          ),
+      });
+  }
+
+  protected openRestore(job: RestoreJob): void {
+    this.activeRestore.set(job);
+    this.restoreConfirmed = false;
+    this.restoreCollectionName = job.requested_collection_name ?? '';
+    this.error.set('');
+    if (this.processingRestore(job.status)) this.watchRestore(job.id);
+  }
+
+  protected closeRestore(): void {
+    this.activeRestore.set(null);
+    this.restoreConfirmed = false;
+    this.restoreCollectionName = '';
+  }
+
+  protected applyRestore(): void {
+    const job = this.activeRestore();
+    if (!job || !job.source_sha256 || !this.restoreConfirmed) return;
+    const collections = job.preview.collections ?? [];
+    const collectionName =
+      collections.length === 1 ? this.restoreCollectionName.trim() || null : null;
+    this.busy.set(true);
+    this.error.set('');
+    this.transfers
+      .applyRestore(job.id, job.source_sha256, collectionName)
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.activeRestore.set(updated);
+          this.mergeRestores([updated]);
+          this.notice.set($localize`:@@restoreApplying:Verified backup is restoring atomically.`);
+          this.watchRestore(updated.id);
+        },
+        error: (reason: unknown) =>
+          this.error.set(
+            this.importErrorMessage(
+              reason,
+              $localize`:@@restoreApplyError:This verified backup could not be restored.`,
+            ),
+          ),
+      });
   }
 
   protected isCsvFile(): boolean {
@@ -561,6 +684,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       awaiting_upload: $localize`:@@statusAwaitingUpload:Awaiting upload`,
       uploaded: $localize`:@@statusUploaded:Uploaded`,
       parsing: $localize`:@@statusParsing:Parsing safely`,
+      inspecting: $localize`:@@statusInspecting:Verifying backup`,
       mapping_required: $localize`:@@statusMappingRequired:Mapping required`,
       previewing: $localize`:@@statusPreviewing:Building preview`,
       ready_to_apply: $localize`:@@statusReadyApply:Ready for review`,
@@ -781,6 +905,20 @@ export class TransfersPage implements OnInit, OnDestroy {
       IMPORT_NOT_FOUND: $localize`:@@errorImportNotFound:This import is unavailable or has expired.`,
       IMPORT_PARSE_WORKER_FAILED: $localize`:@@errorImportParseWorker:Source inspection could not finish after safe retries. Upload the source again.`,
       IMPORT_PREVIEW_WORKER_FAILED: $localize`:@@errorImportPreviewWorker:Preview creation could not finish after safe retries. Review the mapping and build it again.`,
+      RESTORE_MANIFEST_MISSING: $localize`:@@errorRestoreManifestMissing:This ZIP is not a Portable ZIP backup because its manifest is missing.`,
+      RESTORE_ACCOUNT_DATA_UNSUPPORTED: $localize`:@@errorRestoreAccountData:Account-data ZIP is a separate privacy export and cannot be restored as a collection.`,
+      RESTORE_VERSION_UNSUPPORTED: $localize`:@@errorRestoreVersion:This Portable ZIP version is not supported.`,
+      RESTORE_CHECKSUM_MISMATCH: $localize`:@@errorRestoreChecksum:A file does not match the backup manifest. The archive may be damaged or changed.`,
+      RESTORE_ARCHIVE_PATH_INVALID: $localize`:@@errorRestorePath:The ZIP contains an unsafe file path.`,
+      RESTORE_ARCHIVE_COMPRESSION_LIMIT: $localize`:@@errorRestoreCompression:The ZIP has an unsafe compression ratio.`,
+      RESTORE_ARCHIVE_SIZE_LIMIT: $localize`:@@errorRestoreExpanded:The ZIP expands beyond the safe processing limit.`,
+      RESTORE_UNKNOWN_OR_MISSING_FILE: $localize`:@@errorRestoreUnknownFile:The ZIP has unknown files or is missing a declared file.`,
+      RESTORE_RELATIONSHIP_INVALID: $localize`:@@errorRestoreRelationship:The portable data contains a broken relationship.`,
+      RESTORE_MEDIA_MANIFEST_INVALID: $localize`:@@errorRestoreMediaManifest:The photo manifest does not match the portable data.`,
+      RESTORE_PRIVACY_SETTINGS_NOT_APPLIED: $localize`:@@restorePrivacyNotApplied:Existing account privacy settings are preserved and are not overwritten by collection restore.`,
+      RESTORE_CATALOGUE_IDENTITY_CHANGED: $localize`:@@restoreCatalogueChanged:A Catalogue identity changed, so its restored item is safely left unlinked.`,
+      RESTORE_CATALOGUE_IDENTITY_MISSING: $localize`:@@restoreCatalogueMissing:A Catalogue identity is unavailable, so its restored item is safely left unlinked.`,
+      RESTORE_WISHLIST_DUPLICATE_SKIPPED: $localize`:@@restoreWishlistDuplicate:An already active Wishlist identity was not duplicated.`,
       IMPORT_APPLY_WORKER_FAILED: $localize`:@@errorImportApplyWorker:Atomic apply could not finish after safe retries. No partial import was committed; build and approve a new preview.`,
       IMPORT_TAG_PREVIEW_STALE: $localize`:@@errorImportTagPreviewStale:A reviewed existing Tag changed or was deleted. No partial import was committed; build and review a new preview.`,
       IMPORT_TAG_CONFLICT: $localize`:@@errorImportTagConflict:Tag definitions changed during apply and could not be resolved safely. No partial import was committed; build a new preview.`,
@@ -1315,8 +1453,65 @@ export class TransfersPage implements OnInit, OnDestroy {
     });
   }
 
+  private mergeRestores(incoming: RestoreJob[]): void {
+    this.restores.update((current) => {
+      const merged = new Map(current.map((job) => [job.id, job]));
+      for (const job of incoming) {
+        const existing = merged.get(job.id);
+        const wouldRegressTerminal =
+          existing !== undefined &&
+          !this.processingRestore(existing.status) &&
+          this.processingRestore(job.status);
+        if (
+          !existing ||
+          (!wouldRegressTerminal && Date.parse(job.updated_at) >= Date.parse(existing.updated_at))
+        ) {
+          merged.set(job.id, job);
+        }
+      }
+      return [...merged.values()].sort(
+        (left, right) =>
+          Date.parse(right.created_at) - Date.parse(left.created_at) ||
+          right.id.localeCompare(left.id),
+      );
+    });
+  }
+
+  private watchRestore(id: string): void {
+    this.restorePolls.get(id)?.unsubscribe();
+    const poll = timer(0, 750)
+      .pipe(
+        switchMap(() => this.transfers.getRestore(id)),
+        takeWhile((job) => this.processingRestore(job.status), true),
+      )
+      .subscribe({
+        next: (job) => {
+          this.mergeRestores([job]);
+          if (this.activeRestore()?.id === job.id) this.activeRestore.set(job);
+          if (job.status === 'completed') {
+            this.notice.set(
+              $localize`:@@restoreCompletedNotice:Portable backup restored into a new private collection.`,
+            );
+            this.collectionsApi.listCollections().subscribe({
+              next: (rows) => this.collections.set(rows),
+            });
+          }
+        },
+        error: () =>
+          this.error.set($localize`:@@restoreStatusError:Could not refresh restore status.`),
+      });
+    this.restorePolls.set(id, poll);
+    poll.add(() => {
+      if (this.restorePolls.get(id) === poll) this.restorePolls.delete(id);
+    });
+  }
+
   private processingExport(status: ExportJob['status']): boolean {
     return status === 'queued' || status === 'running';
+  }
+
+  private processingRestore(status: RestoreJob['status']): boolean {
+    return ['awaiting_upload', 'uploaded', 'inspecting', 'applying'].includes(status);
   }
 
   private processingImport(status: string): boolean {

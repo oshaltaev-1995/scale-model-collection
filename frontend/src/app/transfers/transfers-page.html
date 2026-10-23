@@ -40,6 +40,14 @@
     >
       Export data
     </button>
+    <button
+      type="button"
+      [attr.aria-current]="tab() === 'restore'"
+      (click)="tab.set('restore')"
+      i18n="@@restoreTab"
+    >
+      Restore backup
+    </button>
   </nav>
 
   @if (tab() === 'import') {
@@ -1120,7 +1128,7 @@
         }
       </section>
     }
-  } @else {
+  } @else if (tab() === 'export') {
     <div class="two-column">
       <form class="panel" (ngSubmit)="createExport()">
         <div class="step-number">1</div>
@@ -1283,5 +1291,216 @@
         </div>
       </section>
     </div>
+  } @else {
+    <div class="two-column">
+      <form class="panel start-panel" (ngSubmit)="startRestore()">
+        <div class="step-number">1</div>
+        <div>
+          <h2 i18n="@@restorePortableBackup">Restore a Portable ZIP backup</h2>
+          <p i18n="@@restorePortableBackupHelp">
+            The version, manifest, checksums, relationships and original photos are verified before
+            anything is created. Restore always creates new private collections and never replaces
+            an existing collection.
+          </p>
+        </div>
+        <label>
+          <span i18n="@@portableZipFile">Portable ZIP v1.3 backup</span>
+          <input
+            name="restoreFile"
+            type="file"
+            accept=".zip,application/zip"
+            (input)="chooseRestoreFile($event)"
+            (change)="chooseRestoreFile($event)"
+            required
+          />
+        </label>
+        <button
+          class="primary"
+          type="submit"
+          [disabled]="busy() || !restoreFile()"
+          i18n="@@uploadVerifyBackup"
+        >
+          Upload and verify backup
+        </button>
+        <small i18n="@@accountDataRestoreSeparate">
+          Account-data ZIP is a separate privacy export and cannot be restored here.
+        </small>
+      </form>
+
+      <section class="panel jobs-panel">
+        <header class="panel-heading">
+          <div>
+            <p class="eyebrow" i18n="@@restoreJobsEyebrow">Verified recovery</p>
+            <h2 i18n="@@recentRestores">Recent restore jobs</h2>
+          </div>
+          <button type="button" (click)="reloadRestores()" i18n="@@refreshAction">Refresh</button>
+        </header>
+        @if (restoresLoading() && restores().length === 0) {
+          <p class="empty" role="status" i18n="@@restoresLoading">Loading restore history…</p>
+        } @else if (restoresLoadError()) {
+          <p class="alert error" role="alert" i18n="@@restoresLoadError">
+            Restore history could not be loaded.
+          </p>
+        } @else if (restores().length === 0) {
+          <p class="empty" i18n="@@noRestores">No restore jobs yet.</p>
+        } @else {
+          <div class="job-list">
+            @for (job of restores(); track job.id) {
+              <button class="job-card" type="button" (click)="openRestore(job)">
+                <span>
+                  <strong>{{ job.filename }}</strong>
+                  <small>{{ formatBytes(job.source_byte_size) }}</small>
+                  <time [attr.datetime]="job.created_at">{{ formatDateTime(job.created_at) }}</time>
+                </span>
+                <span class="status" [class.failed]="job.status === 'failed'">
+                  {{ statusLabel(job.status) }}
+                </span>
+              </button>
+            }
+          </div>
+        }
+      </section>
+    </div>
+
+    @if (activeRestore(); as job) {
+      <section class="wizard restore-wizard" aria-labelledby="restore-wizard-title">
+        <header class="panel-heading">
+          <div>
+            <p class="eyebrow" i18n="@@restorePreviewEyebrow">Portable backup preview</p>
+            <h2 id="restore-wizard-title">{{ job.filename }}</h2>
+            <p>{{ formatBytes(job.source_byte_size) }} · {{ statusLabel(job.status) }}</p>
+          </div>
+          <button type="button" (click)="closeRestore()" i18n="@@closeAction">Close</button>
+        </header>
+
+        @if (job.error_code) {
+          <p class="alert error" role="alert">{{ errorLabel(job.error_code) }}</p>
+        }
+        @if (['awaiting_upload', 'uploaded', 'inspecting', 'applying'].includes(job.status)) {
+          <div class="progress-block" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <div>
+              <strong>{{ statusLabel(job.status) }}</strong>
+              <p i18n="@@backgroundSafeToLeave">
+                This work continues in the background. It is safe to leave this page.
+              </p>
+            </div>
+          </div>
+        }
+
+        @if (job.status === 'ready_to_apply') {
+          <section class="wizard-section restore-preview">
+            <div class="section-heading">
+              <span class="step-number">2</span>
+              <div>
+                <h3 i18n="@@reviewRestoreContents">Review verified contents</h3>
+                <p i18n="@@restorePrivatePolicy">
+                  New technical IDs will be assigned. Every restored collection and item starts
+                  private; physical duplicates remain separate items.
+                </p>
+              </div>
+            </div>
+            <dl class="completion-summary">
+              <div>
+                <dt i18n="@@collectionsLabel">Collections</dt>
+                <dd>{{ job.preview.collections?.length || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@itemsLabel">Items</dt>
+                <dd>{{ job.preview.counts?.['CollectionItems'] || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@photosLabel">Original photos</dt>
+                <dd>{{ job.preview.photos || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueReferencesLabel">Catalogue references</dt>
+                <dd>{{ job.preview.counts?.['CatalogueReferences'] || 0 }}</dd>
+              </div>
+            </dl>
+            <ul class="restore-collections">
+              @for (collection of job.preview.collections || []; track collection.source_id) {
+                <li>
+                  <strong>{{ collection.name }}</strong> · {{ collection.items }}
+                  <span i18n="@@itemsLowercase">items</span>
+                </li>
+              }
+            </ul>
+            @if ((job.preview.collections?.length || 0) === 1) {
+              <label>
+                <span i18n="@@restoredCollectionName">New collection name (optional)</span>
+                <input
+                  name="restoreCollectionName"
+                  maxlength="200"
+                  [(ngModel)]="restoreCollectionName"
+                  [placeholder]="job.preview.collections?.[0]?.name || ''"
+                />
+              </label>
+            }
+            @if ((job.preview.warnings?.length || 0) > 0) {
+              <div class="alert">
+                <strong i18n="@@restoreWarnings">Restore notes</strong>
+                <ul>
+                  @for (warning of job.preview.warnings || []; track $index) {
+                    <li>{{ errorLabel(warning.code) }}</li>
+                  }
+                </ul>
+              </div>
+            }
+            <label class="check approval-box">
+              <input name="restoreConfirmed" type="checkbox" [(ngModel)]="restoreConfirmed" />
+              <span i18n="@@confirmRestoreExactBackup">
+                I reviewed this exact verified backup and want to create new private collections.
+              </span>
+            </label>
+            <button
+              class="primary"
+              type="button"
+              (click)="applyRestore()"
+              [disabled]="busy() || !restoreConfirmed"
+              i18n="@@restoreOnce"
+            >
+              Restore once
+            </button>
+          </section>
+        } @else if (job.status === 'completed') {
+          <section class="completion-card">
+            <span aria-hidden="true">✓</span>
+            <div>
+              <h3 i18n="@@restoreComplete">Restore completed</h3>
+              <p i18n="@@restoreCompleteHelp">
+                New private collections were created atomically from the verified archive.
+              </p>
+              <dl class="completion-summary">
+                <div>
+                  <dt i18n="@@collectionsCreated">Collections created</dt>
+                  <dd>{{ job.result.collections_created || 0 }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@restoredItemsCreated">Items created</dt>
+                  <dd>{{ job.result.items_created || 0 }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@photosRestored">Photos restored</dt>
+                  <dd>{{ job.result.photos_restored || 0 }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@catalogueLinksRestored">Catalogue links restored</dt>
+                  <dd>{{ job.result.catalogue_links_restored || 0 }}</dd>
+                </div>
+              </dl>
+              @if (job.result.collection_ids?.[0]; as collectionId) {
+                <a
+                  routerLink="/collections"
+                  [queryParams]="{ collectionId }"
+                  i18n="@@openRestoredCollection"
+                  >Open restored collection</a
+                >
+              }
+            </div>
+          </section>
+        }
+      </section>
+    }
   }
 </section>

@@ -13,6 +13,7 @@ import {
   ImportPreviewFilter,
   ImportPreviewRow,
   ImportSourceCell,
+  RestoreJob,
   TransferService,
 } from '../core/transfer.service';
 import { TransfersPage } from './transfers-page';
@@ -55,6 +56,40 @@ function importJob(id: string, status: string): ImportJob {
     source_expires_at: '2026-09-05T12:00:00Z',
     created_at: '2026-08-29T12:00:00Z',
     updated_at: '2026-08-29T12:00:00Z',
+  };
+}
+
+function restoreJob(id: string, status: RestoreJob['status']): RestoreJob {
+  return {
+    id,
+    filename: `${id}.zip`,
+    status,
+    source_byte_size: 8192,
+    source_sha256: status === 'ready_to_apply' || status === 'completed' ? 'b'.repeat(64) : null,
+    preview: {
+      scope: 'collection',
+      collections: [{ source_id: 'source-collection', name: 'Original', items: 21 }],
+      counts: { CollectionItems: 21, CatalogueReferences: 4 },
+      photos: 3,
+      warnings: [],
+      publication_policy: 'new_private_collections',
+    },
+    result:
+      status === 'completed'
+        ? {
+            collection_ids: ['restored-collection'],
+            collections_created: 1,
+            items_created: 21,
+            photos_restored: 3,
+            catalogue_links_restored: 4,
+          }
+        : {},
+    requested_collection_name: null,
+    error_code: null,
+    source_expires_at: '2026-10-30T12:00:00Z',
+    applied_at: status === 'completed' ? '2026-10-23T12:00:00Z' : null,
+    created_at: '2026-10-23T10:00:00Z',
+    updated_at: '2026-10-23T10:01:00Z',
   };
 }
 
@@ -105,11 +140,16 @@ interface TransfersHarness {
   exports: () => ExportJob[];
   exportsLoading: () => boolean;
   exportsLoadError: () => boolean;
-  tab: { set(value: 'import' | 'export'): void };
+  restores: () => RestoreJob[];
+  activeRestore: () => RestoreJob | null;
+  restoreConfirmed: boolean;
+  tab: { set(value: 'import' | 'export' | 'restore'): void };
   exportKind: 'portable_backup' | 'readable_xlsx' | 'account_data';
   exportScope: 'all' | 'collection';
   exportCollectionId: string;
   createExport(): void;
+  openRestore(job: RestoreJob): void;
+  applyRestore(): void;
   openImport(job: ImportJob): void;
   selectSheet(): void;
   mappingChanged(mapping: { column: number; header: string; target: string }): void;
@@ -147,10 +187,13 @@ describe('TransfersPage import state', () => {
   let transfers: {
     listImports: ReturnType<typeof vi.fn>;
     listExports: ReturnType<typeof vi.fn>;
+    listRestores: ReturnType<typeof vi.fn>;
     getImport: ReturnType<typeof vi.fn>;
     previewImport: ReturnType<typeof vi.fn>;
     getExport: ReturnType<typeof vi.fn>;
     createExport: ReturnType<typeof vi.fn>;
+    getRestore: ReturnType<typeof vi.fn>;
+    applyRestore: ReturnType<typeof vi.fn>;
     mapImport: ReturnType<typeof vi.fn>;
   };
 
@@ -169,6 +212,7 @@ describe('TransfersPage import state', () => {
     transfers = {
       listImports: vi.fn(() => of([])),
       listExports: vi.fn(() => of([])),
+      listRestores: vi.fn(() => of([])),
       getImport: vi.fn(() => oldPoll),
       previewImport: vi.fn(() =>
         of({
@@ -189,6 +233,8 @@ describe('TransfersPage import state', () => {
       ),
       getExport: vi.fn(() => of(exportJob('export-default', 'ready'))),
       createExport: vi.fn(() => of(exportJob('account-export', 'queued'))),
+      getRestore: vi.fn(() => of(restoreJob('restore-default', 'completed'))),
+      applyRestore: vi.fn(() => of(restoreJob('restore-ready', 'applying'))),
       mapImport: vi.fn((id: string) => of(importJob(id, 'previewing'))),
     };
     await TestBed.configureTestingModule({
@@ -306,6 +352,23 @@ describe('TransfersPage import state', () => {
 
     expect(transfers.createExport).toHaveBeenCalledWith('all', null, 'account_data', 'en');
     expect(page.exports().map((job) => job.id)).toContain('account-export');
+  });
+
+  it('shows verified restore contents and requires explicit confirmation before apply', () => {
+    const ready = restoreJob('restore-ready', 'ready_to_apply');
+    page.tab.set('restore');
+    page.openRestore(ready);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Review verified contents');
+    expect(fixture.nativeElement.textContent).toContain('21');
+    expect(fixture.nativeElement.textContent).toContain('Original photos');
+
+    page.applyRestore();
+    expect(transfers.applyRestore).not.toHaveBeenCalled();
+    page.restoreConfirmed = true;
+    page.applyRestore();
+    expect(transfers.applyRestore).toHaveBeenCalledWith('restore-ready', 'b'.repeat(64), null);
   });
 
   it('offers the Tags target and renders complete existing/new Tag decisions', () => {

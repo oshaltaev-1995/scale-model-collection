@@ -181,6 +181,10 @@ class Settings(BaseSettings):
     import_retention_days: int = Field(default=7, ge=1, le=30)
     export_retention_hours: int = Field(default=24, ge=1, le=168)
     export_max_original_bytes: int = Field(default=5 * 1024 * 1024 * 1024, ge=1)
+    restore_max_input_bytes: int = Field(default=5 * 1024 * 1024 * 1024, ge=1)
+    restore_max_uncompressed_bytes: int = Field(default=20 * 1024 * 1024 * 1024, ge=1)
+    restore_max_archive_members: int = Field(default=20_000, ge=3)
+    restore_max_compression_ratio: int = Field(default=200, ge=1, le=10_000)
 
     @model_validator(mode="before")
     @classmethod

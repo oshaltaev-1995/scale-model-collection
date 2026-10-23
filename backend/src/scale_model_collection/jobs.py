@@ -77,6 +77,12 @@ from scale_model_collection.portable_export import (
     generate_export,
     mark_export_terminal_failure,
 )
+from scale_model_collection.portable_restore import (
+    apply_restore,
+    expire_restore,
+    inspect_restore,
+    mark_restore_terminal_failure,
+)
 from scale_model_collection.security import decrypt_job_payload
 from scale_model_collection.storage import ObjectStorage, StorageError, UnavailableStorage
 
@@ -600,6 +606,50 @@ class Worker:
                     export_id=export_id,
                     owner_user_id=owner_user_id,
                     expected_expiry=expires_at,
+                )
+            elif job.kind == "inspect_restore":
+                restore_id, owner_user_id = self._transfer_payload(payload, "restore_id")
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    inspect_restore(
+                        self.sessions,
+                        self.storage,
+                        self.settings,
+                        restore_id=restore_id,
+                        owner_user_id=owner_user_id,
+                    ),
+                )
+            elif job.kind == "apply_restore":
+                restore_id, owner_user_id = self._transfer_payload(payload, "restore_id")
+                try:
+                    source_sha256 = bytes.fromhex(str(payload["source_sha256"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid restore apply payload") from exc
+                if len(source_sha256) != 32:
+                    raise PermanentEmailError("invalid restore apply payload")
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    apply_restore(
+                        self.sessions,
+                        self.storage,
+                        self.settings,
+                        restore_id=restore_id,
+                        owner_user_id=owner_user_id,
+                        expected_sha256=source_sha256,
+                    ),
+                )
+            elif job.kind == "expire_restore":
+                restore_id, owner_user_id = self._transfer_payload(payload, "restore_id")
+                try:
+                    source_expires_at = datetime.fromisoformat(str(payload["source_expires_at"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid restore expiry payload") from exc
+                provider_id = await expire_restore(
+                    self.sessions,
+                    self.storage,
+                    restore_id=restore_id,
+                    owner_user_id=owner_user_id,
+                    expected_expiry=source_expires_at,
                 )
             elif job.kind == NOTIFICATION_EMAIL_JOB_KIND:
                 try:
@@ -1196,6 +1246,7 @@ class Worker:
         import_mapping_revision: int | None = None
         import_preview_hash: str | None = None
         export_identity: tuple[UUID, UUID] | None = None
+        restore_identity: tuple[UUID, UUID] | None = None
         catalogue_identity: UUID | None = None
         if terminal and job.kind in {"parse_import", "preview_import", "apply_import"}:
             try:
@@ -1226,6 +1277,17 @@ class Worker:
                 )
             except InvalidTag, KeyError, TypeError, ValueError:
                 export_identity = None
+        if terminal and job.kind in {"inspect_restore", "apply_restore"}:
+            try:
+                payload = decrypt_job_payload(
+                    job.payload_encrypted, job_id=str(job.id), settings=self.settings
+                )
+                restore_identity = (
+                    UUID(str(payload["restore_id"])),
+                    UUID(str(payload["owner_user_id"])),
+                )
+            except InvalidTag, KeyError, TypeError, ValueError:
+                restore_identity = None
         if terminal and job.kind in {"catalogue_ingest_batch", "catalogue_apply_record"}:
             try:
                 payload = decrypt_job_payload(
@@ -1253,6 +1315,13 @@ class Worker:
                     job_kind=job.kind,
                     mapping_revision=import_mapping_revision,
                     preview_hash=import_preview_hash,
+                )
+            if updated and terminal and restore_identity is not None:
+                await mark_restore_terminal_failure(
+                    session,
+                    restore_id=restore_identity[0],
+                    owner_user_id=restore_identity[1],
+                    job_kind=job.kind,
                 )
             if updated and terminal and export_identity is not None:
                 artifact_to_delete = await mark_export_terminal_failure(

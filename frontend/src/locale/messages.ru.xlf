@@ -2660,6 +2660,59 @@
       <trans-unit id="analyticsPersonalSeriesLabels" datatype="html"><source>Personal series labels</source><target state="final">Личные обозначения серий</target></trans-unit>
       <trans-unit id="analyticsPersonalScaleLabels" datatype="html"><source>Personal scale labels</source><target state="final">Личные обозначения масштаба</target></trans-unit>
       <trans-unit id="importPreviewDetailsExpired" datatype="html"><source> The import summary is retained, but row-level preview details expired under the source-file retention policy. </source><target state="final">Сводка импорта сохранена, но построчный предпросмотр удалён по истечении срока хранения исходного файла.</target></trans-unit>
+      <trans-unit id="restoreTab" datatype="html"><source> Restore backup </source><target state="final">Восстановление</target></trans-unit>
+      <trans-unit id="restorePortableBackup" datatype="html"><source>Restore a Portable ZIP backup</source><target state="final">Восстановить резервную копию Portable ZIP</target></trans-unit>
+      <trans-unit id="restorePortableBackupHelp" datatype="html"><source> The version, manifest, checksums, relationships and original photos are verified before anything is created. Restore always creates new private collections and never replaces an existing collection. </source><target state="final">До создания данных проверяются версия, манифест, контрольные суммы, связи и оригиналы фотографий. Восстановление всегда создаёт новые приватные коллекции и не заменяет существующие.</target></trans-unit>
+      <trans-unit id="portableZipFile" datatype="html"><source>Portable ZIP v1.3 backup</source><target state="final">Резервная копия Portable ZIP v1.3</target></trans-unit>
+      <trans-unit id="uploadVerifyBackup" datatype="html"><source> Upload and verify backup </source><target state="final">Загрузить и проверить копию</target></trans-unit>
+      <trans-unit id="accountDataRestoreSeparate" datatype="html"><source> Account-data ZIP is a separate privacy export and cannot be restored here. </source><target state="final">ZIP с данными аккаунта — отдельный privacy-экспорт; здесь его восстановить нельзя.</target></trans-unit>
+      <trans-unit id="restoreJobsEyebrow" datatype="html"><source>Verified recovery</source><target state="final">Проверенное восстановление</target></trans-unit>
+      <trans-unit id="recentRestores" datatype="html"><source>Recent restore jobs</source><target state="final">Недавние восстановления</target></trans-unit>
+      <trans-unit id="restoresLoading" datatype="html"><source>Loading restore history…</source><target state="final">Загружаем историю восстановлений…</target></trans-unit>
+      <trans-unit id="restoresLoadError" datatype="html"><source> Restore history could not be loaded. </source><target state="final">Не удалось загрузить историю восстановлений.</target></trans-unit>
+      <trans-unit id="noRestores" datatype="html"><source>No restore jobs yet.</source><target state="final">Восстановлений пока нет.</target></trans-unit>
+      <trans-unit id="restorePreviewEyebrow" datatype="html"><source>Portable backup preview</source><target state="final">Предпросмотр переносимой копии</target></trans-unit>
+      <trans-unit id="reviewRestoreContents" datatype="html"><source>Review verified contents</source><target state="final">Проверьте подтверждённое содержимое</target></trans-unit>
+      <trans-unit id="restorePrivatePolicy" datatype="html"><source> New technical IDs will be assigned. Every restored collection and item starts private; physical duplicates remain separate items. </source><target state="final">Будут назначены новые технические ID. Все восстановленные коллекции и модели сначала приватны; физические дубликаты остаются отдельными экземплярами.</target></trans-unit>
+      <trans-unit id="collectionsLabel" datatype="html"><source>Collections</source><target state="final">Коллекции</target></trans-unit>
+      <trans-unit id="itemsLabel" datatype="html"><source>Items</source><target state="final">Модели</target></trans-unit>
+      <trans-unit id="photosLabel" datatype="html"><source>Original photos</source><target state="final">Оригиналы фотографий</target></trans-unit>
+      <trans-unit id="catalogueReferencesLabel" datatype="html"><source>Catalogue references</source><target state="final">Связи с Catalogue</target></trans-unit>
+      <trans-unit id="itemsLowercase" datatype="html"><source>items</source><target state="final">моделей</target></trans-unit>
+      <trans-unit id="restoredCollectionName" datatype="html"><source>New collection name (optional)</source><target state="final">Название новой коллекции (необязательно)</target></trans-unit>
+      <trans-unit id="restoreWarnings" datatype="html"><source>Restore notes</source><target state="final">Примечания к восстановлению</target></trans-unit>
+      <trans-unit id="confirmRestoreExactBackup" datatype="html"><source> I reviewed this exact verified backup and want to create new private collections. </source><target state="final">Я проверил именно эту подтверждённую копию и хочу создать новые приватные коллекции.</target></trans-unit>
+      <trans-unit id="restoreOnce" datatype="html"><source> Restore once </source><target state="final">Восстановить один раз</target></trans-unit>
+      <trans-unit id="restoreComplete" datatype="html"><source>Restore completed</source><target state="final">Восстановление завершено</target></trans-unit>
+      <trans-unit id="restoreCompleteHelp" datatype="html"><source> New private collections were created atomically from the verified archive. </source><target state="final">Новые приватные коллекции атомарно созданы из проверенного архива.</target></trans-unit>
+      <trans-unit id="collectionsCreated" datatype="html"><source>Collections created</source><target state="final">Создано коллекций</target></trans-unit>
+      <trans-unit id="restoredItemsCreated" datatype="html"><source>Items created</source><target state="final">Создано моделей</target></trans-unit>
+      <trans-unit id="photosRestored" datatype="html"><source>Photos restored</source><target state="final">Восстановлено фотографий</target></trans-unit>
+      <trans-unit id="catalogueLinksRestored" datatype="html"><source>Catalogue links restored</source><target state="final">Восстановлено связей с Catalogue</target></trans-unit>
+      <trans-unit id="openRestoredCollection" datatype="html"><source>Open restored collection</source><target state="final">Открыть восстановленную коллекцию</target></trans-unit>
+      <trans-unit id="portableZipOnlyError" datatype="html"><source>Choose a Portable ZIP backup.</source><target state="final">Выберите резервную копию Portable ZIP.</target></trans-unit>
+      <trans-unit id="restoreUploading" datatype="html"><source>Uploading backup to private quarantine…</source><target state="final">Загружаем копию в приватный карантин…</target></trans-unit>
+      <trans-unit id="restoreInspecting" datatype="html"><source>Backup queued for strict verification.</source><target state="final">Копия поставлена в очередь на строгую проверку.</target></trans-unit>
+      <trans-unit id="restoreUploadError" datatype="html"><source>Backup upload could not be completed.</source><target state="final">Не удалось загрузить резервную копию.</target></trans-unit>
+      <trans-unit id="restoreApplying" datatype="html"><source>Verified backup is restoring atomically.</source><target state="final">Проверенная копия восстанавливается атомарно.</target></trans-unit>
+      <trans-unit id="restoreApplyError" datatype="html"><source>This verified backup could not be restored.</source><target state="final">Не удалось восстановить эту проверенную копию.</target></trans-unit>
+      <trans-unit id="statusInspecting" datatype="html"><source>Verifying backup</source><target state="final">Проверка копии</target></trans-unit>
+      <trans-unit id="errorRestoreManifestMissing" datatype="html"><source>This ZIP is not a Portable ZIP backup because its manifest is missing.</source><target state="final">Этот ZIP не является Portable ZIP: отсутствует манифест.</target></trans-unit>
+      <trans-unit id="errorRestoreAccountData" datatype="html"><source>Account-data ZIP is a separate privacy export and cannot be restored as a collection.</source><target state="final">ZIP с данными аккаунта — отдельный privacy-экспорт; его нельзя восстановить как коллекцию.</target></trans-unit>
+      <trans-unit id="errorRestoreVersion" datatype="html"><source>This Portable ZIP version is not supported.</source><target state="final">Эта версия Portable ZIP не поддерживается.</target></trans-unit>
+      <trans-unit id="errorRestoreChecksum" datatype="html"><source>A file does not match the backup manifest. The archive may be damaged or changed.</source><target state="final">Файл не совпадает с манифестом. Архив мог быть повреждён или изменён.</target></trans-unit>
+      <trans-unit id="errorRestorePath" datatype="html"><source>The ZIP contains an unsafe file path.</source><target state="final">ZIP содержит небезопасный путь к файлу.</target></trans-unit>
+      <trans-unit id="errorRestoreCompression" datatype="html"><source>The ZIP has an unsafe compression ratio.</source><target state="final">ZIP имеет небезопасную степень сжатия.</target></trans-unit>
+      <trans-unit id="errorRestoreExpanded" datatype="html"><source>The ZIP expands beyond the safe processing limit.</source><target state="final">Распакованный ZIP превышает безопасный лимит обработки.</target></trans-unit>
+      <trans-unit id="errorRestoreUnknownFile" datatype="html"><source>The ZIP has unknown files or is missing a declared file.</source><target state="final">ZIP содержит неизвестные файлы или в нём нет заявленного файла.</target></trans-unit>
+      <trans-unit id="errorRestoreRelationship" datatype="html"><source>The portable data contains a broken relationship.</source><target state="final">В переносимых данных обнаружена нарушенная связь.</target></trans-unit>
+      <trans-unit id="errorRestoreMediaManifest" datatype="html"><source>The photo manifest does not match the portable data.</source><target state="final">Манифест фотографий не совпадает с переносимыми данными.</target></trans-unit>
+      <trans-unit id="restorePrivacyNotApplied" datatype="html"><source>Existing account privacy settings are preserved and are not overwritten by collection restore.</source><target state="final">Текущие настройки приватности аккаунта сохранены и не перезаписываются восстановлением коллекции.</target></trans-unit>
+      <trans-unit id="restoreCatalogueChanged" datatype="html"><source>A Catalogue identity changed, so its restored item is safely left unlinked.</source><target state="final">Идентификатор Catalogue изменился, поэтому восстановленная модель безопасно оставлена без связи.</target></trans-unit>
+      <trans-unit id="restoreCatalogueMissing" datatype="html"><source>A Catalogue identity is unavailable, so its restored item is safely left unlinked.</source><target state="final">Идентификатор Catalogue недоступен, поэтому восстановленная модель безопасно оставлена без связи.</target></trans-unit>
+      <trans-unit id="restoreWishlistDuplicate" datatype="html"><source>An already active Wishlist identity was not duplicated.</source><target state="final">Уже активная позиция Wishlist не была продублирована.</target></trans-unit>
+      <trans-unit id="restoreCompletedNotice" datatype="html"><source>Portable backup restored into a new private collection.</source><target state="final">Переносимая копия восстановлена в новую приватную коллекцию.</target></trans-unit>
+      <trans-unit id="restoreStatusError" datatype="html"><source>Could not refresh restore status.</source><target state="final">Не удалось обновить статус восстановления.</target></trans-unit>
     </body>
   </file>
 </xliff>

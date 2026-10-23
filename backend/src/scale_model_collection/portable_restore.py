@@ -1,0 +1,1144 @@
+"""Strict, tenant-safe restore of the canonical Portable ZIP v1.3 format."""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import zipfile
+from dataclasses import dataclass
+from datetime import date, datetime
+from decimal import Decimal
+from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory
+from typing import Any
+from uuid import UUID, uuid5
+
+from sqlalchemy import Date, DateTime, LargeBinary, Numeric, select
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from scale_model_collection.config import Settings
+from scale_model_collection.media_processing import ImageRejected, ProcessedImage, process_image
+from scale_model_collection.models import (
+    Acquisition,
+    CatalogueBrand,
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueScale,
+    CatalogueSeries,
+    CharacteristicDefinition,
+    Collection,
+    CollectionCategory,
+    CollectionItem,
+    CollectionItemExchangeOffer,
+    CollectionItemTag,
+    CustomEvent,
+    Disposition,
+    ItemCharacteristicValue,
+    Media,
+    MediaDerivative,
+    MediaStatus,
+    PackagingRecord,
+    PortableRestoreJob,
+    RestoreStatus,
+    Tag,
+    Valuation,
+    WishlistItem,
+)
+from scale_model_collection.security import utcnow
+from scale_model_collection.storage import ObjectStorage, StorageNotFound
+
+PORTABLE_FORMAT = "scale-model-collection-portable-export"
+PORTABLE_DATA_FORMAT = "scale-model-collection-portable-data"
+PORTABLE_VERSION = "1.3"
+REQUIRED_TABLES = {
+    "Collections",
+    "CollectionItems",
+    "CatalogueReferences",
+    "Tags",
+    "ItemTags",
+    "Categories",
+    "CharacteristicDefinitions",
+    "CharacteristicValues",
+    "Acquisitions",
+    "Packaging",
+    "Valuations",
+    "Dispositions",
+    "CustomEvents",
+    "CollectionItemExchangeOffers",
+    "Media",
+}
+OPTIONAL_TABLES = {"Wishlist", "PrivacySettings"}
+
+
+class RestoreRejected(RuntimeError):
+    def __init__(self, code: str) -> None:
+        super().__init__(code)
+        self.code = code
+
+
+@dataclass(frozen=True)
+class InspectedArchive:
+    sha256: bytes
+    byte_size: int
+    manifest: dict[str, Any]
+    data: dict[str, Any]
+    tables: dict[str, list[dict[str, Any]]]
+    warnings: tuple[dict[str, object], ...]
+
+
+@dataclass(frozen=True)
+class PreparedPhoto:
+    old_media_id: UUID
+    new_media_id: UUID
+    old_item_id: UUID
+    archive_path: str
+    source: dict[str, Any]
+    body: bytes
+    processed: ProcessedImage
+
+
+def _safe_member_name(name: str) -> bool:
+    if not name or "\\" in name or "\x00" in name or name.startswith("/"):
+        return False
+    path = PurePosixPath(name)
+    return not path.is_absolute() and all(part not in {"", ".", ".."} for part in path.parts)
+
+
+def _read_json(archive: zipfile.ZipFile, name: str, *, maximum: int) -> dict[str, Any]:
+    try:
+        info = archive.getinfo(name)
+    except KeyError as exc:
+        raise RestoreRejected("RESTORE_REQUIRED_FILE_MISSING") from exc
+    if info.file_size > maximum:
+        raise RestoreRejected("RESTORE_METADATA_TOO_LARGE")
+    try:
+        value = json.loads(archive.read(info))
+    except (UnicodeDecodeError, json.JSONDecodeError, OSError) as exc:
+        raise RestoreRejected("RESTORE_METADATA_INVALID") from exc
+    if not isinstance(value, dict):
+        raise RestoreRejected("RESTORE_METADATA_INVALID")
+    return value
+
+
+def _hex_digest(value: object) -> str:
+    text = str(value)
+    if len(text) != 64:
+        raise RestoreRejected("RESTORE_MANIFEST_INVALID")
+    try:
+        bytes.fromhex(text)
+    except ValueError as exc:
+        raise RestoreRejected("RESTORE_MANIFEST_INVALID") from exc
+    return text
+
+
+def _require_uuid(value: object, code: str = "RESTORE_DATA_INVALID") -> UUID:
+    try:
+        return UUID(str(value))
+    except (TypeError, ValueError) as exc:
+        raise RestoreRejected(code) from exc
+
+
+def inspect_archive(path: Path, settings: Settings) -> InspectedArchive:
+    """Validate archive shape, limits, canonical payload and every frozen digest."""
+
+    digest = hashlib.sha256()
+    byte_size = 0
+    with path.open("rb") as source:
+        while block := source.read(1024 * 1024):
+            byte_size += len(block)
+            if byte_size > settings.restore_max_input_bytes:
+                raise RestoreRejected("RESTORE_FILE_TOO_LARGE")
+            digest.update(block)
+    try:
+        archive = zipfile.ZipFile(path)
+    except (zipfile.BadZipFile, OSError) as exc:
+        raise RestoreRejected("RESTORE_ARCHIVE_INVALID") from exc
+    with archive:
+        infos = [info for info in archive.infolist() if not info.is_dir()]
+        if len(infos) > settings.restore_max_archive_members:
+            raise RestoreRejected("RESTORE_ARCHIVE_MEMBER_LIMIT")
+        names: set[str] = set()
+        expanded = 0
+        for info in infos:
+            if not _safe_member_name(info.filename) or info.filename in names:
+                raise RestoreRejected("RESTORE_ARCHIVE_PATH_INVALID")
+            if info.flag_bits & 0x1:
+                raise RestoreRejected("RESTORE_ARCHIVE_ENCRYPTED")
+            names.add(info.filename)
+            expanded += info.file_size
+            if expanded > settings.restore_max_uncompressed_bytes:
+                raise RestoreRejected("RESTORE_ARCHIVE_SIZE_LIMIT")
+            if info.file_size and (
+                info.compress_size == 0
+                or info.file_size / info.compress_size > settings.restore_max_compression_ratio
+            ):
+                raise RestoreRejected("RESTORE_ARCHIVE_COMPRESSION_LIMIT")
+
+        if "manifest.json" not in names:
+            # Account-data exports intentionally use another contract and must not be guessed.
+            if "account-data.json" in names:
+                raise RestoreRejected("RESTORE_ACCOUNT_DATA_UNSUPPORTED")
+            raise RestoreRejected("RESTORE_MANIFEST_MISSING")
+        manifest = _read_json(archive, "manifest.json", maximum=2 * 1024 * 1024)
+        if manifest.get("format") != PORTABLE_FORMAT:
+            raise RestoreRejected("RESTORE_FORMAT_UNSUPPORTED")
+        if str(manifest.get("version")) != PORTABLE_VERSION:
+            raise RestoreRejected("RESTORE_VERSION_UNSUPPORTED")
+        if manifest.get("canonical_data") != "data.json":
+            raise RestoreRejected("RESTORE_MANIFEST_INVALID")
+        listed = manifest.get("files")
+        integrity = manifest.get("file_integrity")
+        if not isinstance(listed, list) or not all(isinstance(value, str) for value in listed):
+            raise RestoreRejected("RESTORE_MANIFEST_INVALID")
+        if set(listed) != names or not isinstance(integrity, dict):
+            raise RestoreRejected("RESTORE_UNKNOWN_OR_MISSING_FILE")
+        if any(
+            name not in {"manifest.json", "data.json", "collection.xlsx"}
+            and not name.startswith("photos/")
+            for name in names
+        ):
+            raise RestoreRejected("RESTORE_UNKNOWN_OR_MISSING_FILE")
+        if "data.json" not in names or "collection.xlsx" not in names:
+            raise RestoreRejected("RESTORE_REQUIRED_FILE_MISSING")
+        if set(integrity) != names - {"manifest.json"}:
+            raise RestoreRejected("RESTORE_MANIFEST_INVALID")
+        for name, expected in integrity.items():
+            if not isinstance(expected, dict):
+                raise RestoreRejected("RESTORE_MANIFEST_INVALID")
+            info = archive.getinfo(name)
+            if int(expected.get("byte_size", -1)) != info.file_size:
+                raise RestoreRejected("RESTORE_CHECKSUM_MISMATCH")
+            actual = hashlib.sha256(archive.read(info)).hexdigest()
+            if actual != _hex_digest(expected.get("sha256")):
+                raise RestoreRejected("RESTORE_CHECKSUM_MISMATCH")
+
+        data = _read_json(
+            archive,
+            "data.json",
+            maximum=min(settings.restore_max_uncompressed_bytes, 512 * 1024 * 1024),
+        )
+        if data.get("format") != PORTABLE_DATA_FORMAT:
+            raise RestoreRejected("RESTORE_DATA_FORMAT_UNSUPPORTED")
+        if str(data.get("version")) != PORTABLE_VERSION:
+            raise RestoreRejected("RESTORE_VERSION_UNSUPPORTED")
+        if data.get("scope") != manifest.get("scope") or data.get("collection_id") != manifest.get(
+            "collection_id"
+        ):
+            raise RestoreRejected("RESTORE_MANIFEST_DATA_MISMATCH")
+        raw_tables = data.get("tables")
+        if not isinstance(raw_tables, dict):
+            raise RestoreRejected("RESTORE_DATA_INVALID")
+        if not REQUIRED_TABLES.issubset(raw_tables) or not set(raw_tables).issubset(
+            REQUIRED_TABLES | OPTIONAL_TABLES
+        ):
+            raise RestoreRejected("RESTORE_TABLES_UNSUPPORTED")
+        tables: dict[str, list[dict[str, Any]]] = {}
+        for name, rows in raw_tables.items():
+            if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+                raise RestoreRejected("RESTORE_DATA_INVALID")
+            tables[name] = rows
+            if int(dict(manifest.get("tables") or {}).get(name, -1)) != len(rows):
+                raise RestoreRejected("RESTORE_MANIFEST_DATA_MISMATCH")
+
+        _validate_relationships(tables, manifest)
+        warnings: list[dict[str, object]] = []
+        if tables.get("PrivacySettings"):
+            warnings.append(
+                {
+                    "code": "RESTORE_PRIVACY_SETTINGS_NOT_APPLIED",
+                    "count": len(tables["PrivacySettings"]),
+                }
+            )
+        return InspectedArchive(
+            sha256=digest.digest(),
+            byte_size=byte_size,
+            manifest=manifest,
+            data=data,
+            tables=tables,
+            warnings=tuple(warnings),
+        )
+
+
+def _validate_relationships(
+    tables: dict[str, list[dict[str, Any]]], manifest: dict[str, Any]
+) -> None:
+    collections = {_require_uuid(row.get("id")) for row in tables["Collections"]}
+    items = {_require_uuid(row.get("id")): row for row in tables["CollectionItems"]}
+    categories = {_require_uuid(row.get("id")): row for row in tables["Categories"]}
+    definitions = {_require_uuid(row.get("id")): row for row in tables["CharacteristicDefinitions"]}
+    tags = {_require_uuid(row.get("id")) for row in tables["Tags"]}
+    if not collections or len(items) != len(tables["CollectionItems"]):
+        raise RestoreRejected("RESTORE_DATA_INVALID")
+    for row in tables["CollectionItems"]:
+        if _require_uuid(row.get("collection_id")) not in collections:
+            raise RestoreRejected("RESTORE_RELATIONSHIP_INVALID")
+        category = row.get("category_id")
+        if category is not None and _require_uuid(category) not in categories:
+            raise RestoreRejected("RESTORE_RELATIONSHIP_INVALID")
+    item_ids = set(items)
+    for name in (
+        "Acquisitions",
+        "Packaging",
+        "Valuations",
+        "Dispositions",
+        "CustomEvents",
+        "CharacteristicValues",
+        "CollectionItemExchangeOffers",
+        "Media",
+    ):
+        for row in tables[name]:
+            if _require_uuid(row.get("collection_item_id")) not in item_ids:
+                raise RestoreRejected("RESTORE_RELATIONSHIP_INVALID")
+    for row in tables["ItemTags"]:
+        if (
+            _require_uuid(row.get("collection_item_id")) not in item_ids
+            or _require_uuid(row.get("tag_id")) not in tags
+        ):
+            raise RestoreRejected("RESTORE_RELATIONSHIP_INVALID")
+    for row in tables["CharacteristicValues"]:
+        if _require_uuid(row.get("definition_id")) not in definitions:
+            raise RestoreRejected("RESTORE_RELATIONSHIP_INVALID")
+    media_by_id = {_require_uuid(row.get("id")): row for row in tables["Media"]}
+    photos = manifest.get("photos")
+    if not isinstance(photos, list) or len(photos) != len(media_by_id):
+        raise RestoreRejected("RESTORE_MEDIA_MANIFEST_INVALID")
+    seen_paths: set[str] = set()
+    for photo in photos:
+        if not isinstance(photo, dict):
+            raise RestoreRejected("RESTORE_MEDIA_MANIFEST_INVALID")
+        media_id = _require_uuid(photo.get("media_id"))
+        path = str(photo.get("archive_path", ""))
+        media = media_by_id.get(media_id)
+        if media is None or media.get("archive_path") != path or path in seen_paths:
+            raise RestoreRejected("RESTORE_MEDIA_MANIFEST_INVALID")
+        seen_paths.add(path)
+
+
+def preview_payload(archive: InspectedArchive) -> dict[str, object]:
+    tables = archive.tables
+    return {
+        "format": PORTABLE_FORMAT,
+        "version": PORTABLE_VERSION,
+        "scope": archive.manifest.get("scope"),
+        "source_sha256": archive.sha256.hex(),
+        "collections": [
+            {
+                "source_id": row.get("id"),
+                "name": row.get("name"),
+                "items": sum(
+                    item.get("collection_id") == row.get("id") for item in tables["CollectionItems"]
+                ),
+            }
+            for row in tables["Collections"]
+        ],
+        "counts": {name: len(rows) for name, rows in tables.items()},
+        "photos": len(tables["Media"]),
+        "warnings": list(archive.warnings),
+        "publication_policy": "new_private_collections",
+    }
+
+
+async def _download_and_inspect(
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    key: str,
+) -> tuple[TemporaryDirectory[str], Path, InspectedArchive]:
+    directory = TemporaryDirectory(prefix="smc-restore-")
+    path = Path(directory.name) / "restore.zip"
+    try:
+        await storage.download_to_path(key=key, path=path)
+        inspected = await asyncio.to_thread(inspect_archive, path, settings)
+    except Exception:
+        directory.cleanup()
+        raise
+    return directory, path, inspected
+
+
+async def inspect_restore(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    restore_id: UUID,
+    owner_user_id: UUID,
+) -> str:
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(PortableRestoreJob)
+                .where(
+                    PortableRestoreJob.id == restore_id,
+                    PortableRestoreJob.owner_user_id == owner_user_id,
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            return "restore-missing"
+        if row.status == RestoreStatus.READY_TO_APPLY:
+            return "restore-ready"
+        if row.status not in {RestoreStatus.UPLOADED, RestoreStatus.INSPECTING}:
+            return "restore-settled"
+        row.status = RestoreStatus.INSPECTING
+        source_key = row.source_storage_key
+    try:
+        directory, _, archive = await _download_and_inspect(storage, settings, key=source_key)
+    except RestoreRejected as exc:
+        async with sessions.begin() as session:
+            row = await session.scalar(
+                select(PortableRestoreJob).where(
+                    PortableRestoreJob.id == restore_id,
+                    PortableRestoreJob.owner_user_id == owner_user_id,
+                )
+            )
+            if row is not None:
+                row.status = RestoreStatus.FAILED
+                row.error_code = exc.code
+        return f"rejected:{exc.code}"
+    try:
+        async with sessions.begin() as session:
+            row = (
+                await session.execute(
+                    select(PortableRestoreJob)
+                    .where(
+                        PortableRestoreJob.id == restore_id,
+                        PortableRestoreJob.owner_user_id == owner_user_id,
+                    )
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if row is None:
+                return "restore-missing"
+            row.source_sha256 = archive.sha256
+            row.source_byte_size = archive.byte_size
+            row.preview_json = preview_payload(archive)
+            row.error_code = None
+            row.status = RestoreStatus.READY_TO_APPLY
+    finally:
+        directory.cleanup()
+    return "restore-inspected"
+
+
+def _converted(model: Any, source: dict[str, Any], *, exclude: set[str]) -> dict[str, Any]:
+    values: dict[str, Any] = {}
+    for column in model.__table__.columns:
+        if column.name in exclude or column.name not in source:
+            continue
+        value = source[column.name]
+        if value is None:
+            values[column.name] = None
+        elif isinstance(column.type, PGUUID):
+            values[column.name] = _require_uuid(value)
+        elif isinstance(column.type, DateTime):
+            values[column.name] = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        elif isinstance(column.type, Date):
+            values[column.name] = date.fromisoformat(str(value))
+        elif isinstance(column.type, Numeric):
+            values[column.name] = Decimal(str(value))
+        elif isinstance(column.type, LargeBinary):
+            values[column.name] = bytes.fromhex(str(value))
+        else:
+            values[column.name] = value
+    return values
+
+
+async def _compatible_catalogue_ids(
+    session: AsyncSession, references: list[dict[str, Any]]
+) -> tuple[set[UUID], list[dict[str, object]]]:
+    expected = {_require_uuid(row.get("id")): row for row in references}
+    if not expected:
+        return set(), []
+    rows = (
+        await session.execute(
+            select(
+                CatalogueItem,
+                CatalogueManufacturer,
+                CatalogueBrand,
+                CatalogueSeries,
+                CatalogueScale,
+            )
+            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+            .outerjoin(CatalogueBrand, CatalogueBrand.id == CatalogueItem.brand_id)
+            .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+            .outerjoin(CatalogueScale, CatalogueScale.id == CatalogueItem.scale_id)
+            .where(CatalogueItem.id.in_(expected))
+        )
+    ).all()
+    compatible: set[UUID] = set()
+    warnings: list[dict[str, object]] = []
+    found: set[UUID] = set()
+    for item, manufacturer, brand, series, scale in rows:
+        found.add(item.id)
+        source = expected[item.id]
+        actual = {
+            "manufacturer_name": manufacturer.name,
+            "brand_name": brand.name if brand else None,
+            "series_name": series.name if series else None,
+            "scale": scale.display_name if scale else None,
+            "name": item.name,
+            "article_number": item.article_number,
+            "issue_number": item.issue_number,
+            "prototype_model": item.prototype_model,
+            "colour_name": item.colour_name,
+            "release_date": item.release_date.isoformat() if item.release_date else None,
+        }
+        if all(actual[key] == source.get(key) for key in actual):
+            compatible.add(item.id)
+        else:
+            warnings.append({"code": "RESTORE_CATALOGUE_IDENTITY_CHANGED", "id": str(item.id)})
+    for missing in expected.keys() - found:
+        warnings.append({"code": "RESTORE_CATALOGUE_IDENTITY_MISSING", "id": str(missing)})
+    return compatible, warnings
+
+
+def _deterministic_id(restore_id: UUID, kind: str, old_id: object) -> UUID:
+    return uuid5(restore_id, f"{kind}:{old_id}")
+
+
+def _unique_restore_name(source: str, requested: str | None, index: int, total: int) -> str:
+    base = requested.strip() if requested and total == 1 else f"{source} — restored"
+    if total > 1 and requested:
+        base = f"{requested.strip()} — {source}"
+    return base[:200]
+
+
+def _prepare_photos(
+    path: Path,
+    archive: InspectedArchive,
+    settings: Settings,
+    *,
+    restore_id: UUID,
+) -> list[PreparedPhoto]:
+    photos: list[PreparedPhoto] = []
+    with zipfile.ZipFile(path) as bundle:
+        for source in archive.tables["Media"]:
+            old_id = _require_uuid(source.get("id"))
+            old_item_id = _require_uuid(source.get("collection_item_id"))
+            archive_path = str(source.get("archive_path"))
+            body = bundle.read(archive_path)
+            declared = str(source.get("detected_media_type") or source.get("declared_media_type"))
+            try:
+                processed = process_image(body, declared, settings)
+            except ImageRejected as exc:
+                raise RestoreRejected(f"RESTORE_{exc.code}") from exc
+            photos.append(
+                PreparedPhoto(
+                    old_media_id=old_id,
+                    new_media_id=_deterministic_id(restore_id, "media", old_id),
+                    old_item_id=old_item_id,
+                    archive_path=archive_path,
+                    source=source,
+                    body=body,
+                    processed=processed,
+                )
+            )
+    return photos
+
+
+async def _upload_photos(
+    storage: ObjectStorage,
+    photos: list[PreparedPhoto],
+    *,
+    restore_id: UUID,
+    owner_user_id: UUID,
+) -> list[str]:
+    uploaded: list[str] = []
+    try:
+        for photo in photos:
+            prefix = f"restores/{owner_user_id}/{restore_id}/media/{photo.new_media_id}"
+            original_key = f"{prefix}/original"
+            await storage.put(
+                key=original_key,
+                body=photo.body,
+                content_type=photo.processed.detected_media_type,
+            )
+            uploaded.append(original_key)
+            for derivative in photo.processed.derivatives:
+                key = f"{prefix}/{derivative.kind}.webp"
+                await storage.put(key=key, body=derivative.body, content_type=derivative.media_type)
+                uploaded.append(key)
+    except Exception:
+        for key in reversed(uploaded):
+            await storage.delete(key=key)
+        raise
+    return uploaded
+
+
+async def apply_restore(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    restore_id: UUID,
+    owner_user_id: UUID,
+    expected_sha256: bytes,
+) -> str:
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(PortableRestoreJob)
+                .where(
+                    PortableRestoreJob.id == restore_id,
+                    PortableRestoreJob.owner_user_id == owner_user_id,
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            return "restore-missing"
+        if row.status == RestoreStatus.COMPLETED:
+            return "restore-completed"
+        if row.status not in {RestoreStatus.READY_TO_APPLY, RestoreStatus.APPLYING}:
+            return "restore-settled"
+        if row.source_sha256 != expected_sha256:
+            row.status = RestoreStatus.FAILED
+            row.error_code = "RESTORE_SOURCE_CHANGED"
+            return "rejected:RESTORE_SOURCE_CHANGED"
+        row.status = RestoreStatus.APPLYING
+        source_key = row.source_storage_key
+        requested_name = row.requested_collection_name
+
+    directory: TemporaryDirectory[str] | None = None
+    uploaded: list[str] = []
+    try:
+        directory, path, archive = await _download_and_inspect(storage, settings, key=source_key)
+        if archive.sha256 != expected_sha256:
+            raise RestoreRejected("RESTORE_SOURCE_CHANGED")
+        photos = await asyncio.to_thread(
+            _prepare_photos, path, archive, settings, restore_id=restore_id
+        )
+        uploaded = await _upload_photos(
+            storage, photos, restore_id=restore_id, owner_user_id=owner_user_id
+        )
+        result = await _apply_database(
+            sessions,
+            archive,
+            photos,
+            restore_id=restore_id,
+            owner_user_id=owner_user_id,
+            requested_name=requested_name,
+        )
+    except RestoreRejected as exc:
+        for key in reversed(uploaded):
+            await storage.delete(key=key)
+        async with sessions.begin() as session:
+            row = await session.scalar(
+                select(PortableRestoreJob).where(
+                    PortableRestoreJob.id == restore_id,
+                    PortableRestoreJob.owner_user_id == owner_user_id,
+                )
+            )
+            if row is not None:
+                row.status = RestoreStatus.FAILED
+                row.error_code = exc.code
+        return f"rejected:{exc.code}"
+    except Exception:
+        for key in reversed(uploaded):
+            await storage.delete(key=key)
+        raise
+    finally:
+        if directory is not None:
+            directory.cleanup()
+
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(PortableRestoreJob)
+                .where(
+                    PortableRestoreJob.id == restore_id,
+                    PortableRestoreJob.owner_user_id == owner_user_id,
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            return "restore-missing-after-apply"
+        row.result_json = result
+        row.applied_at = utcnow()
+        row.status = RestoreStatus.COMPLETED
+        row.error_code = None
+    return "restore-applied"
+
+
+async def _apply_database(
+    sessions: async_sessionmaker[AsyncSession],
+    archive: InspectedArchive,
+    photos: list[PreparedPhoto],
+    *,
+    restore_id: UUID,
+    owner_user_id: UUID,
+    requested_name: str | None,
+) -> dict[str, object]:
+    tables = archive.tables
+    collection_map = {
+        _require_uuid(row["id"]): _deterministic_id(restore_id, "collection", row["id"])
+        for row in tables["Collections"]
+    }
+    item_map = {
+        _require_uuid(row["id"]): _deterministic_id(restore_id, "item", row["id"])
+        for row in tables["CollectionItems"]
+    }
+    category_map = {
+        _require_uuid(row["id"]): _deterministic_id(restore_id, "category", row["id"])
+        for row in tables["Categories"]
+    }
+    definition_map = {
+        _require_uuid(row["id"]): _deterministic_id(restore_id, "definition", row["id"])
+        for row in tables["CharacteristicDefinitions"]
+    }
+    tag_map: dict[UUID, UUID] = {}
+    valuation_map = {
+        _require_uuid(row["id"]): _deterministic_id(restore_id, "valuation", row["id"])
+        for row in tables["Valuations"]
+    }
+    disposition_map = {
+        _require_uuid(row["id"]): _deterministic_id(restore_id, "disposition", row["id"])
+        for row in tables["Dispositions"]
+    }
+    warnings = list(archive.warnings)
+    restored_wishlist = 0
+    async with sessions.begin() as session:
+        existing = await session.scalar(
+            select(PortableRestoreJob.id).where(
+                PortableRestoreJob.id == restore_id,
+                PortableRestoreJob.owner_user_id == owner_user_id,
+                PortableRestoreJob.applied_at.is_not(None),
+            )
+        )
+        if existing is not None:
+            raise RestoreRejected("RESTORE_ALREADY_APPLIED")
+        compatible_catalogue, catalogue_warnings = await _compatible_catalogue_ids(
+            session, tables["CatalogueReferences"]
+        )
+        warnings.extend(catalogue_warnings)
+        collection_rows = tables["Collections"]
+        for index, source in enumerate(collection_rows):
+            old_id = _require_uuid(source["id"])
+            session.add(
+                Collection(
+                    **_converted(
+                        Collection,
+                        source,
+                        exclude={"id", "owner_user_id", "name", "slug", "is_default", "visibility"},
+                    ),
+                    id=collection_map[old_id],
+                    owner_user_id=owner_user_id,
+                    name=_unique_restore_name(
+                        str(source.get("name") or "Restored collection"),
+                        requested_name,
+                        index,
+                        len(collection_rows),
+                    ),
+                    slug=f"restored-{restore_id.hex[:12]}-{index + 1}",
+                    is_default=False,
+                    visibility="private",
+                )
+            )
+        # These models intentionally do not declare ORM relationships.  Flush each
+        # dependency layer explicitly so PostgreSQL sees the remapped parent rows
+        # before the child inserts below.
+        await session.flush()
+        for source in tables["Categories"]:
+            old_id = _require_uuid(source["id"])
+            old_collection = _require_uuid(source["collection_id"])
+            session.add(
+                CollectionCategory(
+                    **_converted(
+                        CollectionCategory,
+                        source,
+                        exclude={"id", "collection_id", "owner_user_id"},
+                    ),
+                    id=category_map[old_id],
+                    collection_id=collection_map[old_collection],
+                    owner_user_id=owner_user_id,
+                )
+            )
+        for source in tables["CharacteristicDefinitions"]:
+            old_id = _require_uuid(source["id"])
+            old_collection = _require_uuid(source["collection_id"])
+            session.add(
+                CharacteristicDefinition(
+                    **_converted(
+                        CharacteristicDefinition,
+                        source,
+                        exclude={"id", "collection_id", "owner_user_id"},
+                    ),
+                    id=definition_map[old_id],
+                    collection_id=collection_map[old_collection],
+                    owner_user_id=owner_user_id,
+                )
+            )
+        await session.flush()
+        existing_tags = {
+            tag.normalized_name: tag.id
+            for tag in (
+                await session.execute(select(Tag).where(Tag.owner_user_id == owner_user_id))
+            )
+            .scalars()
+            .all()
+        }
+        for source in tables["Tags"]:
+            old_id = _require_uuid(source["id"])
+            normalized_name = str(source["normalized_name"])
+            if normalized_name in existing_tags:
+                tag_map[old_id] = existing_tags[normalized_name]
+                continue
+            new_id = _deterministic_id(restore_id, "tag", old_id)
+            tag_map[old_id] = new_id
+            session.add(
+                Tag(
+                    **_converted(Tag, source, exclude={"id", "owner_user_id"}),
+                    id=new_id,
+                    owner_user_id=owner_user_id,
+                )
+            )
+        await session.flush()
+        for source in tables["CollectionItems"]:
+            old_id = _require_uuid(source["id"])
+            old_collection = _require_uuid(source["collection_id"])
+            old_catalogue = (
+                _require_uuid(source["catalogue_item_id"])
+                if source.get("catalogue_item_id") is not None
+                else None
+            )
+            old_category = (
+                _require_uuid(source["category_id"])
+                if source.get("category_id") is not None
+                else None
+            )
+            session.add(
+                CollectionItem(
+                    **_converted(
+                        CollectionItem,
+                        source,
+                        exclude={
+                            "id",
+                            "owner_user_id",
+                            "collection_id",
+                            "catalogue_item_id",
+                            "category_id",
+                            "visibility",
+                        },
+                    ),
+                    id=item_map[old_id],
+                    owner_user_id=owner_user_id,
+                    collection_id=collection_map[old_collection],
+                    catalogue_item_id=(
+                        old_catalogue if old_catalogue in compatible_catalogue else None
+                    ),
+                    category_id=category_map.get(old_category) if old_category else None,
+                    visibility="private",
+                )
+            )
+        await session.flush()
+
+        for source in tables["ItemTags"]:
+            session.add(
+                CollectionItemTag(
+                    collection_item_id=item_map[_require_uuid(source["collection_item_id"])],
+                    tag_id=tag_map[_require_uuid(source["tag_id"])],
+                    owner_user_id=owner_user_id,
+                    **_converted(
+                        CollectionItemTag,
+                        source,
+                        exclude={"collection_item_id", "tag_id", "owner_user_id"},
+                    ),
+                )
+            )
+        for source in tables["CharacteristicValues"]:
+            old_collection = _require_uuid(source["collection_id"])
+            session.add(
+                ItemCharacteristicValue(
+                    **_converted(
+                        ItemCharacteristicValue,
+                        source,
+                        exclude={
+                            "id",
+                            "collection_item_id",
+                            "definition_id",
+                            "collection_id",
+                            "owner_user_id",
+                        },
+                    ),
+                    id=_deterministic_id(restore_id, "characteristic-value", source["id"]),
+                    collection_item_id=item_map[_require_uuid(source["collection_item_id"])],
+                    definition_id=definition_map[_require_uuid(source["definition_id"])],
+                    collection_id=collection_map[old_collection],
+                    owner_user_id=owner_user_id,
+                )
+            )
+        simple_specs = (
+            ("Acquisitions", Acquisition, "acquisition"),
+            ("Packaging", PackagingRecord, "packaging"),
+            ("CustomEvents", CustomEvent, "event"),
+        )
+        for table_name, model, namespace in simple_specs:
+            for source in tables[table_name]:
+                clean_source = dict(source)
+                clean_source.pop("status", None)  # v1.3 legacy Packaging alias.
+                session.add(
+                    model(
+                        **_converted(
+                            model,
+                            clean_source,
+                            exclude={"id", "collection_item_id", "owner_user_id"},
+                        ),
+                        id=_deterministic_id(restore_id, namespace, source["id"]),
+                        collection_item_id=item_map[_require_uuid(source["collection_item_id"])],
+                        owner_user_id=owner_user_id,
+                    )
+                )
+        for source in tables["Valuations"]:
+            old_id = _require_uuid(source["id"])
+            supersedes = source.get("supersedes_valuation_id")
+            session.add(
+                Valuation(
+                    **_converted(
+                        Valuation,
+                        source,
+                        exclude={
+                            "id",
+                            "collection_item_id",
+                            "owner_user_id",
+                            "supersedes_valuation_id",
+                        },
+                    ),
+                    id=valuation_map[old_id],
+                    collection_item_id=item_map[_require_uuid(source["collection_item_id"])],
+                    owner_user_id=owner_user_id,
+                    supersedes_valuation_id=(
+                        valuation_map[_require_uuid(supersedes)] if supersedes else None
+                    ),
+                )
+            )
+        for source in tables["Dispositions"]:
+            old_id = _require_uuid(source["id"])
+            correction = source.get("correction_of_id")
+            session.add(
+                Disposition(
+                    **_converted(
+                        Disposition,
+                        source,
+                        exclude={
+                            "id",
+                            "collection_item_id",
+                            "owner_user_id",
+                            "correction_of_id",
+                        },
+                    ),
+                    id=disposition_map[old_id],
+                    collection_item_id=item_map[_require_uuid(source["collection_item_id"])],
+                    owner_user_id=owner_user_id,
+                    correction_of_id=(
+                        disposition_map[_require_uuid(correction)] if correction else None
+                    ),
+                )
+            )
+        for source in tables["CollectionItemExchangeOffers"]:
+            old_item = _require_uuid(source["collection_item_id"])
+            session.add(
+                CollectionItemExchangeOffer(
+                    **_converted(
+                        CollectionItemExchangeOffer,
+                        source,
+                        exclude={"id", "collection_item_id", "owner_user_id"},
+                    ),
+                    id=_deterministic_id(restore_id, "exchange-offer", old_item),
+                    collection_item_id=item_map[old_item],
+                    owner_user_id=owner_user_id,
+                )
+            )
+        photo_by_old = {photo.old_media_id: photo for photo in photos}
+        for source in tables["Media"]:
+            old_id = _require_uuid(source["id"])
+            photo = photo_by_old[old_id]
+            prefix = f"restores/{owner_user_id}/{restore_id}/media/{photo.new_media_id}"
+            session.add(
+                Media(
+                    **_converted(
+                        Media,
+                        source,
+                        exclude={
+                            "id",
+                            "owner_user_id",
+                            "collection_item_id",
+                            "quarantine_storage_key",
+                            "original_storage_key",
+                            "detected_media_type",
+                            "byte_size",
+                            "width",
+                            "height",
+                            "processing_status",
+                            "error_code",
+                            "upload_expires_at",
+                            "deleted_at",
+                            "objects_deleted_at",
+                        },
+                    ),
+                    id=photo.new_media_id,
+                    owner_user_id=owner_user_id,
+                    collection_item_id=item_map[photo.old_item_id],
+                    quarantine_storage_key=f"{prefix}/quarantine-consumed",
+                    original_storage_key=f"{prefix}/original",
+                    detected_media_type=photo.processed.detected_media_type,
+                    byte_size=photo.processed.byte_size,
+                    width=photo.processed.width,
+                    height=photo.processed.height,
+                    processing_status=MediaStatus.READY,
+                    error_code=None,
+                    upload_expires_at=utcnow(),
+                    deleted_at=None,
+                    objects_deleted_at=None,
+                )
+            )
+            for derivative in photo.processed.derivatives:
+                session.add(
+                    MediaDerivative(
+                        id=_deterministic_id(restore_id, f"media-{derivative.kind}", old_id),
+                        media_id=photo.new_media_id,
+                        kind=derivative.kind,
+                        storage_key=f"{prefix}/{derivative.kind}.webp",
+                        media_type=derivative.media_type,
+                        byte_size=len(derivative.body),
+                        width=derivative.width,
+                        height=derivative.height,
+                    )
+                )
+
+        # Account-wide privacy is deliberately not overwritten by a collection restore.
+        # Wishlist rows are restored only when they cannot collide with an active identity.
+        for source in tables.get("Wishlist", []):
+            catalogue_id = (
+                _require_uuid(source["catalogue_item_id"])
+                if source.get("catalogue_item_id") is not None
+                else None
+            )
+            if catalogue_id is not None and catalogue_id not in compatible_catalogue:
+                catalogue_id = None
+            if (
+                catalogue_id is not None
+                and source.get("fulfilled_at") is None
+                and source.get("dismissed_at") is None
+            ):
+                collision = await session.scalar(
+                    select(WishlistItem.id).where(
+                        WishlistItem.user_id == owner_user_id,
+                        WishlistItem.catalogue_item_id == catalogue_id,
+                        WishlistItem.fulfilled_at.is_(None),
+                        WishlistItem.dismissed_at.is_(None),
+                        WishlistItem.deleted_at.is_(None),
+                    )
+                )
+                if collision is not None:
+                    warnings.append(
+                        {"code": "RESTORE_WISHLIST_DUPLICATE_SKIPPED", "id": str(source["id"])}
+                    )
+                    continue
+            target = source.get("target_collection_id")
+            fulfilled = source.get("fulfilled_collection_item_id")
+            session.add(
+                WishlistItem(
+                    **_converted(
+                        WishlistItem,
+                        source,
+                        exclude={
+                            "id",
+                            "user_id",
+                            "target_collection_id",
+                            "catalogue_item_id",
+                            "fulfilled_collection_item_id",
+                        },
+                    ),
+                    id=_deterministic_id(restore_id, "wishlist", source["id"]),
+                    user_id=owner_user_id,
+                    target_collection_id=(
+                        collection_map.get(_require_uuid(target)) if target else None
+                    ),
+                    catalogue_item_id=catalogue_id,
+                    fulfilled_collection_item_id=(
+                        item_map.get(_require_uuid(fulfilled)) if fulfilled else None
+                    ),
+                )
+            )
+            restored_wishlist += 1
+        await session.flush()
+    return {
+        "source_sha256": archive.sha256.hex(),
+        "collection_ids": [str(value) for value in collection_map.values()],
+        "collections_created": len(collection_map),
+        "items_created": len(item_map),
+        "photos_restored": len(photos),
+        "catalogue_links_restored": sum(
+            row.get("catalogue_item_id") is not None
+            and _require_uuid(row["catalogue_item_id"]) in compatible_catalogue
+            for row in tables["CollectionItems"]
+        ),
+        "wishlist_rows_restored": restored_wishlist,
+        "warnings": warnings,
+    }
+
+
+async def expire_restore(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    *,
+    restore_id: UUID,
+    owner_user_id: UUID,
+    expected_expiry: datetime,
+) -> str:
+    source_key: str | None = None
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(PortableRestoreJob)
+                .where(
+                    PortableRestoreJob.id == restore_id,
+                    PortableRestoreJob.owner_user_id == owner_user_id,
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            return "restore-missing"
+        if row.source_expires_at != expected_expiry or utcnow() < expected_expiry:
+            return "restore-expiry-not-due"
+        source_key = row.source_storage_key
+        if row.status not in {RestoreStatus.COMPLETED, RestoreStatus.FAILED}:
+            row.status = RestoreStatus.EXPIRED
+            row.error_code = "RESTORE_SOURCE_EXPIRED"
+    if source_key is not None:
+        try:
+            await storage.delete(key=source_key)
+        except StorageNotFound:
+            pass
+    return "restore-expired"
+
+
+async def mark_restore_terminal_failure(
+    session: AsyncSession,
+    *,
+    restore_id: UUID,
+    owner_user_id: UUID,
+    job_kind: str,
+) -> None:
+    row = (
+        await session.execute(
+            select(PortableRestoreJob)
+            .where(
+                PortableRestoreJob.id == restore_id,
+                PortableRestoreJob.owner_user_id == owner_user_id,
+            )
+            .with_for_update()
+        )
+    ).scalar_one_or_none()
+    if row is None or row.status in {
+        RestoreStatus.COMPLETED,
+        RestoreStatus.FAILED,
+        RestoreStatus.EXPIRED,
+    }:
+        return
+    row.status = RestoreStatus.FAILED
+    row.error_code = f"RESTORE_{job_kind.upper()}_FAILED"

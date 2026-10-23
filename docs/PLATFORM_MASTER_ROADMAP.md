@@ -1932,12 +1932,16 @@ exact fingerprints. Closed Alpha enforcement, Community and Messaging/Exchange
 retained their existing enabled state. See `CATALOGUE_COMPLETION_CHECKPOINT.md`;
 this package does not close the separate legal remainder.
 
-**2026-10-23 local portability/offline sequence:** Package 1 is complete locally on the isolated
-feature branch. It restores the active DeAgostini identity on the Catalogue overview, makes
-completed import history honest after row-detail retention expiry, and separates personal item
-metadata labels from Catalogue coverage terminology. No migration, production access, deployment,
-Actions run, push, or feature activation occurred. Portable ZIP v1.3 restore, device-local mode,
-and the PWA/offline shell remain the next three sequential local packages; see
+**2026-10-23 local portability/offline sequence:** Packages 1 and 2 are complete locally on the
+isolated feature branch. Package 1 restores the active DeAgostini identity on the Catalogue
+overview, makes completed import history honest after row-detail retention expiry, and separates
+personal item metadata labels from Catalogue coverage terminology. Package 2 implements a strict,
+tenant-scoped Portable ZIP v1.3 preview/apply workflow with deterministic ID remapping, new-private-
+collection semantics, exact Catalogue identity checks, byte-for-byte original-photo recovery,
+atomic database publication and storage cleanup. Schema head advances compatibly to
+`20261023_0061`; no production migration occurred. No production access, deployment, Actions run,
+push, or feature activation occurred. Device-local mode and the PWA/offline shell remain the next
+two sequential local packages; see
 [`LOCAL_PORTABILITY_OFFLINE_CHECKPOINT.md`](LOCAL_PORTABILITY_OFFLINE_CHECKPOINT.md).
 
 **2026-10-22 current production note — Catalogue completion:** application

@@ -14,6 +14,7 @@ from uuid import UUID, uuid4
 import pytest
 import xlsxwriter  # type: ignore[import-untyped]
 from httpx import ASGITransport, AsyncClient
+from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
 from tests.destructive_safety import isolated_database_url
@@ -31,12 +32,14 @@ from scale_model_collection.jobs import Worker
 from scale_model_collection.models import (
     Acquisition,
     BackgroundJob,
+    CatalogueItem,
     CharacteristicDefinition,
     Collection,
     CollectionCategory,
     CollectionItem,
     CollectionItemExchangeOffer,
     CollectionItemTag,
+    CustomEvent,
     Disposition,
     ExportJob,
     ImportJob,
@@ -44,7 +47,9 @@ from scale_model_collection.models import (
     ItemCharacteristicValue,
     Media,
     PackagingRecord,
+    PortableRestoreJob,
     Tag,
+    Valuation,
     WishlistItem,
 )
 from scale_model_collection.portable_export import (
@@ -281,7 +286,7 @@ async def _run_until(
     database: Database,
     settings: Settings,
     storage: MemoryStorage,
-    model: type[ImportJob] | type[ExportJob],
+    model: type[ImportJob] | type[ExportJob] | type[PortableRestoreJob],
     resource_id: str,
     states: set[str],
 ) -> str:
@@ -295,6 +300,12 @@ async def _run_until(
         if current in states:
             return str(current)
     raise AssertionError("background transfer did not settle")
+
+
+def _jpeg(colour: str = "orange") -> bytes:
+    output = BytesIO()
+    Image.new("RGB", (120, 80), colour).save(output, format="JPEG")
+    return output.getvalue()
 
 
 @pytest.mark.integration
@@ -1729,6 +1740,342 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
         assert (
             await other.post(f"/api/v1/exports/{export_id}/download-grant", headers=other_headers)
         ).status_code == 404
+
+
+@pytest.mark.integration
+async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isolation(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "restore-owner@example.com")
+    default_collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    source_collection_id = uuid4()
+    original_photo = _jpeg("navy")
+    second_photo = _jpeg("gold")
+    async with database.sessions.begin() as session:
+        owner_id = await session.scalar(
+            select(Collection.owner_user_id).where(Collection.id == default_collection_id)
+        )
+        catalogue_id = await session.scalar(
+            select(CatalogueItem.id).order_by(CatalogueItem.id).limit(1)
+        )
+        assert owner_id is not None
+        session.add(
+            Collection(
+                id=source_collection_id,
+                owner_user_id=owner_id,
+                name="Round-trip source",
+                slug="round-trip-source",
+                is_default=False,
+                visibility="private",
+            )
+        )
+        await session.flush()
+        category = CollectionCategory(
+            collection_id=source_collection_id,
+            owner_user_id=owner_id,
+            name="Die-cast",
+            sort_order=1,
+        )
+        definition = CharacteristicDefinition(
+            collection_id=source_collection_id,
+            owner_user_id=owner_id,
+            name="Shelf code",
+            value_type="text",
+            sort_order=1,
+        )
+        tag = Tag(owner_user_id=owner_id, name="Round trip", normalized_name="round trip")
+        session.add_all([category, definition, tag])
+        await session.flush()
+        items: list[CollectionItem] = []
+        for index in range(22):
+            item = CollectionItem(
+                owner_user_id=owner_id,
+                collection_id=source_collection_id,
+                catalogue_item_id=catalogue_id if index == 0 else None,
+                name="Duplicate physical model" if index < 2 else f"Round-trip item {index}",
+                lifecycle_status="sold" if index == 21 else "owned",
+                holding_role="duplicate" if index == 1 else "collection",
+                visibility="private",
+                category_id=category.id if index == 0 else None,
+                private_notes=f"private-{index}",
+                scale="1:43",
+            )
+            session.add(item)
+            items.append(item)
+        await session.flush()
+        session.add_all(
+            [
+                Acquisition(
+                    collection_item_id=items[0].id,
+                    owner_user_id=owner_id,
+                    acquisition_type="purchase",
+                    date_start=datetime(2024, 1, 1, tzinfo=UTC).date(),
+                    date_precision="exact_day",
+                    price="1200.50",
+                    currency="RUB",
+                ),
+                Acquisition(
+                    collection_item_id=items[1].id,
+                    owner_user_id=owner_id,
+                    acquisition_type="purchase",
+                    date_start=datetime(2024, 2, 1, tzinfo=UTC).date(),
+                    date_end=datetime(2024, 2, 29, tzinfo=UTC).date(),
+                    date_precision="month",
+                    price="25.00",
+                    currency="EUR",
+                ),
+                Acquisition(
+                    collection_item_id=items[2].id,
+                    owner_user_id=owner_id,
+                    acquisition_type="gift",
+                    date_precision="unknown",
+                    price=None,
+                    currency=None,
+                ),
+                PackagingRecord(
+                    collection_item_id=items[0].id,
+                    owner_user_id=owner_id,
+                    presence="present",
+                    kind="original",
+                    condition="normal",
+                    acquired_precision="unknown",
+                ),
+                ItemCharacteristicValue(
+                    collection_item_id=items[0].id,
+                    definition_id=definition.id,
+                    collection_id=source_collection_id,
+                    owner_user_id=owner_id,
+                    value_json="A-01",
+                ),
+                CollectionItemTag(
+                    collection_item_id=items[0].id,
+                    tag_id=tag.id,
+                    owner_user_id=owner_id,
+                ),
+                Valuation(
+                    collection_item_id=items[0].id,
+                    owner_user_id=owner_id,
+                    valued_start=datetime(2025, 1, 1, tzinfo=UTC).date(),
+                    valued_end=datetime(2025, 12, 31, tzinfo=UTC).date(),
+                    valued_precision="year",
+                    amount="1750.00",
+                    currency="RUB",
+                ),
+                CustomEvent(
+                    collection_item_id=items[0].id,
+                    owner_user_id=owner_id,
+                    event_type="note",
+                    occurred_start=datetime(2025, 3, 1, tzinfo=UTC).date(),
+                    occurred_end=datetime(2025, 3, 31, tzinfo=UTC).date(),
+                    occurred_precision="month",
+                    title="Inspected",
+                ),
+                Disposition(
+                    collection_item_id=items[21].id,
+                    owner_user_id=owner_id,
+                    kind="sale",
+                    occurred_start=datetime(2026, 1, 2, tzinfo=UTC).date(),
+                    occurred_precision="exact_day",
+                    amount="3000",
+                    currency="RUB",
+                    prior_holding_role="collection",
+                ),
+            ]
+        )
+        media_ids = [uuid4(), uuid4()]
+        for media_id, body, order, primary in (
+            (media_ids[0], original_photo, 0, True),
+            (media_ids[1], second_photo, 1, False),
+        ):
+            key = f"originals/{owner_id}/{media_id}/original"
+            storage.objects[key] = body
+            session.add(
+                Media(
+                    id=media_id,
+                    owner_user_id=owner_id,
+                    collection_item_id=items[0].id,
+                    quarantine_storage_key=f"quarantine/{owner_id}/{media_id}/upload",
+                    original_storage_key=key,
+                    original_filename="same-name.jpg",
+                    declared_media_type="image/jpeg",
+                    detected_media_type="image/jpeg",
+                    byte_size=len(body),
+                    width=120,
+                    height=80,
+                    processing_status="ready",
+                    sort_order=order,
+                    is_primary=primary,
+                    upload_expires_at=datetime.now(UTC) + timedelta(hours=1),
+                )
+            )
+
+    source_export = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
+    assert source_export.status_code == 201, source_export.text
+    source_export_id = source_export.json()["id"]
+    assert (
+        await _run_until(
+            database, settings, storage, ExportJob, source_export_id, {"ready", "failed"}
+        )
+        == "ready"
+    )
+    archive_bytes = storage.objects[f"exports/{owner_id}/{source_export_id}/collection-export.zip"]
+    with zipfile.ZipFile(BytesIO(archive_bytes)) as archive:
+        source_data = json.loads(archive.read("data.json"))
+    source_items = [
+        row
+        for row in source_data["tables"]["CollectionItems"]
+        if row["collection_id"] == str(source_collection_id)
+    ]
+    assert len(source_items) == 22
+
+    intent = await client.post("/api/v1/restores", headers=headers, json={"filename": "backup.zip"})
+    assert intent.status_code == 201, intent.text
+    restore_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = archive_bytes
+    assert (
+        await client.post(f"/api/v1/restores/{restore_id}/finalize", headers=headers)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            PortableRestoreJob,
+            restore_id,
+            {"ready_to_apply", "failed"},
+        )
+        == "ready_to_apply"
+    )
+    preview = (await client.get(f"/api/v1/restores/{restore_id}")).json()
+    assert preview["preview"]["counts"]["CollectionItems"] == 22
+    assert preview["preview"]["photos"] == 2
+    assert preview["preview"]["publication_policy"] == "new_private_collections"
+    apply = await client.post(
+        f"/api/v1/restores/{restore_id}/apply",
+        headers=headers,
+        json={"source_sha256": preview["source_sha256"]},
+    )
+    assert apply.status_code == 200, apply.text
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            PortableRestoreJob,
+            restore_id,
+            {"completed", "failed"},
+        )
+        == "completed"
+    )
+    completed = (await client.get(f"/api/v1/restores/{restore_id}")).json()
+    assert completed["result"]["collections_created"] == 2
+    assert completed["result"]["items_created"] == 22
+    assert completed["result"]["photos_restored"] == 2
+    assert (
+        await client.post(
+            f"/api/v1/restores/{restore_id}/apply",
+            headers=headers,
+            json={"source_sha256": preview["source_sha256"]},
+        )
+    ).json()["status"] == "completed"
+
+    restored_collection_ids = [UUID(value) for value in completed["result"]["collection_ids"]]
+    async with database.sessions() as session:
+        restored_collections = list(
+            (
+                await session.execute(
+                    select(Collection).where(Collection.id.in_(restored_collection_ids))
+                )
+            )
+            .scalars()
+            .all()
+        )
+        assert all(
+            row.owner_user_id == owner_id and row.visibility == "private"
+            for row in restored_collections
+        )
+        restored_source = next(
+            row for row in restored_collections if row.name.startswith("Round-trip source")
+        )
+        restored_items = list(
+            (
+                await session.execute(
+                    select(CollectionItem).where(CollectionItem.collection_id == restored_source.id)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        assert len(restored_items) == 22
+        assert sum(item.name == "Duplicate physical model" for item in restored_items) == 2
+        assert all(
+            item.id not in {UUID(row["id"]) for row in source_items} for item in restored_items
+        )
+        restored_media = list(
+            (
+                await session.execute(
+                    select(Media).where(
+                        Media.owner_user_id == owner_id,
+                        Media.original_storage_key.like(f"restores/{owner_id}/{restore_id}/%"),
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+        assert [row.original_filename for row in restored_media] == [
+            "same-name.jpg",
+            "same-name.jpg",
+        ]
+        assert len({row.id for row in restored_media}) == 2
+        assert {storage.objects[str(row.original_storage_key)] for row in restored_media} == {
+            original_photo,
+            second_photo,
+        }
+
+    roundtrip_export = await client.post(
+        "/api/v1/exports",
+        headers=headers,
+        json={"scope": "collection", "collection_id": str(restored_source.id)},
+    )
+    roundtrip_export_id = roundtrip_export.json()["id"]
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            ExportJob,
+            roundtrip_export_id,
+            {"ready", "failed"},
+        )
+        == "ready"
+    )
+    roundtrip_bytes = storage.objects[
+        f"exports/{owner_id}/{roundtrip_export_id}/collection-export.zip"
+    ]
+    with zipfile.ZipFile(BytesIO(roundtrip_bytes)) as archive:
+        roundtrip_data = json.loads(archive.read("data.json"))
+        assert len(roundtrip_data["tables"]["CollectionItems"]) == 22
+        assert len(roundtrip_data["tables"]["Media"]) == 2
+        assert sorted(
+            (row["name"], row["lifecycle_status"], row["holding_role"], row["private_notes"])
+            for row in roundtrip_data["tables"]["CollectionItems"]
+        ) == sorted(
+            (row["name"], row["lifecycle_status"], row["holding_role"], row["private_notes"])
+            for row in source_items
+        )
+        photo_paths = [row["archive_path"] for row in roundtrip_data["tables"]["Media"]]
+        assert {hashlib.sha256(archive.read(path)).hexdigest() for path in photo_paths} == {
+            hashlib.sha256(original_photo).hexdigest(),
+            hashlib.sha256(second_photo).hexdigest(),
+        }
+
+    app = client._transport.app  # type: ignore[attr-defined]
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as other:
+        await _register_login(other, database, settings, "restore-other@example.com")
+        assert (await other.get(f"/api/v1/restores/{restore_id}")).status_code == 404
+        assert (await other.get(f"/api/v1/collections/{restored_source.id}")).status_code == 404
 
 
 @pytest.mark.integration

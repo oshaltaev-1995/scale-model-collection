@@ -228,9 +228,24 @@ Synthetic unit and PostgreSQL integration coverage includes malformed/active/ext
 
 The ignored private reference workbook was read structurally only. Its worksheets were selectable; the defensive inspector suggested a non-first header; title rows stayed outside the candidate range; formulas were not import-ready; historical precision, separate acquisition/packaging, preserved notes, similar physical rows, and a specialist custom-field mapping all survived a frozen preview. Embedded-media handling was checked. The operation was never approved or applied. No personal rows or financial/collection totals were copied into documentation, fixtures, logs, or reports, and `reference/private/` remains ignored and untracked.
 
+## Portable ZIP v1.3 restore (local candidate, 2026-10-23)
+
+The later local portability package now consumes the existing Portable ZIP v1.3 contract without
+creating a second format. An authenticated owner uploads a ZIP, receives a strict manifest,
+checksum, relationship and media preview, confirms its SHA-256, and restores into newly created
+private collections. Physical duplicates remain distinct and all technical IDs are remapped.
+Catalogue links are retained only when their exported identity fingerprint matches the current
+Catalogue row. Original user-photo bytes are restored while derivatives are safely regenerated.
+Account-data ZIP is deliberately rejected as a different contract. This implementation is local
+and migration `20261023_0061` has not been deployed.
+
 ## Deferred Work
 
-Phase 7 owns analytics and experience hardening. Portable restore, CSV export, larger resumable imports, import templates for named collection styles, generic multi-component packaging, cross-collection item movement, public sharing, provider selection, and production capacity tuning require separate review. Portable `1.3` is deliberately structured for a future restore implementation, but P2.11 adds no ZIP upload, ID remapping, conflict resolver, or restore API. Redis, RabbitMQ, microservices, Kubernetes, AI and billing remain outside this bounded import/export contract.
+Phase 7 owns analytics and experience hardening. CSV export, larger resumable imports, import
+templates for named collection styles, generic multi-component packaging, cross-collection item
+movement, public sharing, provider selection, and production capacity tuning require separate
+review. Redis, RabbitMQ, microservices, Kubernetes, AI and billing remain outside this bounded
+import/export contract.
 
 ## 2026-10-23 production acceptance
 
@@ -243,5 +258,5 @@ downloaded and independently reconciled to the production item count and RUB tot
 job `e8317ea9-93f9-4038-ab9c-f638baab7cba` and account-data ZIP job
 `935e7deb-ecc6-427c-b13f-52a761982aac` both passed archive and manifest-integrity checks. The
 portable canonical payload has 158 CollectionItems, 158 Acquisitions, 158 Packaging rows and 36
-Catalogue references. Portable ZIP restore remains a later package; export success is not a restore
-claim.
+Catalogue references. At that production checkpoint Portable ZIP restore was not deployed; export
+success remains distinct from any later restore claim.

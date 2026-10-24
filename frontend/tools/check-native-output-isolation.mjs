@@ -26,4 +26,12 @@ for (const locale of ['en', 'ru']) {
   }
 }
 
+const nativeEntry = await readFile(resolve(native, 'en/native-entry.js'), 'utf8');
+if (!nativeEntry.includes("location.hash.startsWith('#/')")) {
+  throw new Error('Native entry shim must preserve hash routes across WebView restarts.');
+}
+if (nativeEntry.includes('`/${locale}/${route}')) {
+  throw new Error('Native entry shim must not replace the physical localized entry path.');
+}
+
 console.log('PWA/native output isolation: PASS');

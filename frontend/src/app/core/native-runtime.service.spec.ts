@@ -1,4 +1,5 @@
 import { NativeRuntimeService, nativeRuntimeAvailable } from './native-runtime.service';
+import { vi } from 'vitest';
 
 class TestNativeRuntimeService extends NativeRuntimeService {
   readonly opened: string[] = [];
@@ -42,6 +43,42 @@ describe('NativeRuntimeService', () => {
     ]);
   });
 
+  it('uses the iOS share sheet for exported files instead of the unreliable document write path', async () => {
+    const tauriDescriptor = Object.getOwnPropertyDescriptor(window, '__TAURI_INTERNALS__');
+    const userAgentDescriptor = Object.getOwnPropertyDescriptor(navigator, 'userAgent');
+    const shareDescriptor = Object.getOwnPropertyDescriptor(navigator, 'share');
+    const canShareDescriptor = Object.getOwnPropertyDescriptor(navigator, 'canShare');
+    const share = vi.fn(async (data: ShareData) => {
+      void data;
+    });
+
+    Object.defineProperty(window, '__TAURI_INTERNALS__', { configurable: true, value: {} });
+    Object.defineProperty(navigator, 'userAgent', {
+      configurable: true,
+      value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)',
+    });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: share });
+    Object.defineProperty(navigator, 'canShare', {
+      configurable: true,
+      value: ({ files }: ShareData) => files?.length === 1,
+    });
+
+    try {
+      const service = new TestNativeRuntimeService();
+      expect(await service.saveBlob(new Blob(['portable']), 'portable-v1.3.zip')).toBe(true);
+      expect(share).toHaveBeenCalledOnce();
+      const payload = share.mock.calls[0]?.[0] as ShareData;
+      expect(payload.title).toBe('portable-v1.3.zip');
+      expect(payload.files?.[0]?.name).toBe('portable-v1.3.zip');
+      expect(service.written).toEqual([]);
+    } finally {
+      restoreProperty(window, '__TAURI_INTERNALS__', tauriDescriptor);
+      restoreProperty(navigator, 'userAgent', userAgentDescriptor);
+      restoreProperty(navigator, 'share', shareDescriptor);
+      restoreProperty(navigator, 'canShare', canShareDescriptor);
+    }
+  });
+
   it('opens only explicitly safe external protocols', async () => {
     const service = new TestNativeRuntimeService();
     expect(await service.openExternal('https://omaverstas.com/en/login')).toBe(true);
@@ -51,3 +88,15 @@ describe('NativeRuntimeService', () => {
     );
   });
 });
+
+function restoreProperty(
+  target: object,
+  key: PropertyKey,
+  descriptor: PropertyDescriptor | undefined,
+): void {
+  if (descriptor) {
+    Object.defineProperty(target, key, descriptor);
+  } else {
+    Reflect.deleteProperty(target, key);
+  }
+}

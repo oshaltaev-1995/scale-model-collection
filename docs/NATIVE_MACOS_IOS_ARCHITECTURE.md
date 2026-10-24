@@ -1,14 +1,16 @@
 # OMA VERSTAS native macOS + iOS architecture
 
 **Decision date:** 2026-10-23
-**Status:** Accepted local foundation; iOS execution blocked until full Xcode is installed.
+**Status:** Accepted local foundation; macOS and bounded iOS Simulator acceptance passed.
 
 ## Decision
 
 Use Tauri 2 as a thin native shell around the existing localized Angular application. The browser
 PWA, macOS application and iOS application keep one UI and one local domain model. The native shell
 embeds immutable Angular assets and adds only narrowly scoped system integration for file open/save,
-external URLs, platform detection and desktop window state.
+external URLs, platform detection and desktop window state. iOS exports use the platform Share
+Sheet because a user-selected Tauri document-provider path can be finalized as a zero-byte file;
+macOS continues to use the native save dialog and scoped filesystem write.
 
 Local collections continue to use the versioned `oma-verstas-local` IndexedDB database. Photos use
 OPFS when the actual WebView exposes a working origin-private file system and the existing IndexedDB
@@ -19,7 +21,9 @@ introduced only if an executable WKWebView persistence test fails on a target pl
 The native build disables Angular Service Worker registration. Assets are embedded in the app and
 must start without a network connection. It writes to a separate native `dist` tree so building a
 native shell cannot replace the PWA output or remove its Service Worker. Browser PWA behavior
-remains unchanged.
+remains unchanged. Native Angular navigation uses hash location so the physical localized
+`index.html` resource remains stable across iOS scene/WebView restoration; browser routing remains
+path-based.
 
 ## Storage and account boundary
 
@@ -54,14 +58,18 @@ The source candidate contains Angular 22.2.1, Node 24.19.0/npm 11.17.0 and the c
 IndexedDB/OPFS/Portable ZIP implementation. Tauri CLI/API 2.12.4 and current official plugins are
 pinned in the frontend lockfile. Rust stable 1.99.1 and Apple iOS Rust targets are installed locally.
 
-The host currently has Apple Command Line Tools only. `xcodebuild`, `iphoneos`, `simctl` and
-CocoaPods are unavailable. Official Tauri iOS prerequisites require full Xcode and CocoaPods, so an
-iOS project, Simulator run and physical-device claim cannot be completed until those prerequisites
-are installed. Only 20 GiB was free at the initial preflight (12 GiB after local Rust/native build
-artifacts), so Xcode was not installed blindly. A bounded `tauri ios init --ci` preflight installed
-the small `xcodegen` and `libimobiledevice` prerequisites, then stopped before project generation
-because CocoaPods needs an owner-authorized installation and full Xcode is still absent. No Apple ID,
-certificate or provisioning profile was created.
+The host now has full Xcode 27.1, iOS SDK/Simulator 27.1, CocoaPods 1.17.0 and the required Rust iOS
+targets. `tauri ios init --ci` generated a source-controlled Xcode project and an unsigned arm64
+Simulator build succeeds. Executable iOS evidence confirms IndexedDB plus OPFS/fallback persistence
+across process restart and install-over-build. It also confirms a Files import and Share Sheet
+export/re-import round trip for a Portable ZIP v1.3 fixture containing one collection, 30 items and
+30 photos. The exported archive passes its ZIP integrity check and all data persists after a
+complete relaunch. The native container remains distinct from browser and server data.
+
+No Apple ID, certificate, provisioning profile or development team is committed. There are zero
+local code-signing identities and no physical iPhone is connected, so real-device installation is
+still **NOT TESTED**. Target-isolated iOS network-off and executable system-browser account handoff
+remain open; browser or macOS evidence is not used to mark those iOS cells as passed.
 
 Official references used for this decision:
 
@@ -70,6 +78,8 @@ Official references used for this decision:
 - [Tauri dialog plugin](https://v2.tauri.app/plugin/dialog/)
 - [Tauri filesystem plugin](https://v2.tauri.app/plugin/file-system/)
 - [Tauri iOS code signing](https://v2.tauri.app/distribute/sign/ios/)
+- [Tauri iOS document-provider zero-byte issue](https://github.com/tauri-apps/plugins-workspace/issues/1976)
+- [Apple Web Share in Safari and WKWebView](https://developer.apple.com/videos/play/wwdc2019/518/?time=347)
 
 ## Rejected alternatives
 

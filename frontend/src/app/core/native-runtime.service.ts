@@ -43,6 +43,13 @@ export class NativeRuntimeService {
 
   async saveBlob(blob: Blob, suggestedName: string): Promise<boolean> {
     if (!this.isNative) return false;
+    const file = new File([blob], suggestedName, {
+      type: blob.type || 'application/octet-stream',
+    });
+    if (iosNativeRuntime() && navigator.share && navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], title: suggestedName });
+      return true;
+    }
     const bindings = await this.loadBindings();
     const path = await bindings.save({
       defaultPath: suggestedName,
@@ -76,6 +83,11 @@ export class NativeRuntimeService {
 
 export function nativeRuntimeAvailable(): boolean {
   return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+}
+
+function iosNativeRuntime(): boolean {
+  if (!nativeRuntimeAvailable() || typeof navigator === 'undefined') return false;
+  return /iPad|iPhone|iPod/u.test(navigator.userAgent);
 }
 
 function filename(path: string): string {

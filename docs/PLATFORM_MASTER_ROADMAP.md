@@ -1963,7 +1963,24 @@ RU/EN responsive navigation and fail-closed public media were verified against t
 deployment, Actions run, illustration generation or public-media activation. See
 [`CATALOGUE_EXPANSION_SIX_DEAGOSTINI_SERIES.md`](CATALOGUE_EXPANSION_SIX_DEAGOSTINI_SERIES.md).
 
-**2026-10-23 local native client candidate — macOS foundation, iOS blocked by host prerequisites:**
+**2026-10-24 local native client continuation — iOS Simulator foundation:** full Xcode 27.1, iOS
+SDK/Simulator 27.1 and CocoaPods 1.17.0 are installed. Tauri generated the source-controlled Xcode
+project and produced an unsigned arm64 Simulator bundle. The Simulator passed local collection/item
+creation, system Photos selection and WebKit persistence across a full process restart and
+install-over-build. The lifecycle smoke exposed and corrected a native routing defect by retaining
+the physical localized `index.html` and using Angular hash routing only inside Tauri; normal browser
+routing is unchanged. Files import plus Share Sheet export/re-import passed with a 30-item/30-photo
+Portable ZIP v1.3; the exported 176,296-byte archive passes `unzip -t`, and both restored collections
+survive terminate/relaunch. The Share Sheet avoids the observed Tauri iOS document-provider
+zero-byte finalization while macOS keeps the native save dialog. Target-isolated network-off and
+system-browser account handoff remain explicitly open. There is no signing identity, configured
+development team or connected physical iPhone, so the iPhone XR smoke is **NOT TESTED**. The fixed
+Zod 4.6.7 patch is pinned without an Angular upgrade and the production npm audit is clean; eight
+remaining findings are confined to development build/test dependencies. The final unsigned bundle
+was installed over the existing Simulator app and relaunched without replacing its data container.
+No production access, deployment, push, merge, TestFlight or App Store action occurred.
+
+**2026-10-23 local native client candidate — macOS foundation, initial iOS prerequisite blocker:**
 the owner authorized a local-only exception to the earlier native-client deferral. Tauri 2 now wraps
 the same localized Angular application with embedded offline assets, a separate native build tree,
 minimal file-dialog/filesystem/opener capabilities, an ad-hoc signed macOS bundle and explicit
@@ -2315,7 +2332,8 @@ Do not duplicate the product across platforms too early.
 The owner approved a local-only Tauri 2 feasibility and macOS/iOS candidate on 2026-10-23. This is
 an explicit exception for shared-code validation, not authorization for public native distribution.
 The browser PWA remains supported, the native shell reuses the same Angular/local-storage domain,
-and iOS acceptance cannot advance without full Xcode and target-specific evidence.
+and iOS acceptance now has target-specific Simulator evidence. Physical-device acceptance still
+requires the owner's Apple development team/signing identity and a connected trusted iPhone.
 
 ## 12.5 — Broader collector domains
 

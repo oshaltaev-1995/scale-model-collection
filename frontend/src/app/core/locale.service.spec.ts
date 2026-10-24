@@ -69,6 +69,24 @@ describe('LocaleService', () => {
 
     locale.switch(new Event('click'), 'en', false);
 
-    expect(assign).toHaveBeenCalledWith('/en/index.html?nativeRoute=items%2Fitem-a#record');
+    expect(assign).toHaveBeenCalledWith(
+      '/en/index.html?nativeRoute=items%2Fitem-a#/items/item-a?tab=history#record',
+    );
+  });
+
+  it('preserves a native hash route while switching localized entry documents', () => {
+    (globalThis as typeof globalThis & { __TAURI_INTERNALS__?: object }).__TAURI_INTERNALS__ = {};
+    documentStub.location.pathname = '/ru/index.html';
+    documentStub.location.search = '?nativeRoute=collections%2Flocal';
+    documentStub.location.hash = '#/collections/local?view=cards#photos';
+    documentStub.location.href =
+      'tauri://localhost/ru/index.html?nativeRoute=collections%2Flocal#/collections/local?view=cards#photos';
+    const locale = TestBed.inject(LocaleService);
+
+    locale.switch(new Event('click'), 'en', false);
+
+    expect(assign).toHaveBeenCalledWith(
+      '/en/index.html?nativeRoute=collections%2Flocal#/collections/local?view=cards#photos',
+    );
   });
 });

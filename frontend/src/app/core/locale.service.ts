@@ -68,7 +68,17 @@ export class LocaleService {
 
   private nativeUrl(locale: AppLocale): string {
     const target = new URL(this.url(locale), this.document.location.href);
-    const route = target.pathname.replace(/^\/(?:en|ru)\/?/u, '') || 'collections/local';
-    return `/${locale}/index.html?nativeRoute=${encodeURIComponent(route)}${target.hash}`;
+    const nativeHash = this.document.location.hash.startsWith('#/')
+      ? this.document.location.hash
+      : '';
+    const hashRoute = nativeHash.slice(2).split(/[?#]/u, 1)[0];
+    const requestedRoute = new URL(this.document.location.href).searchParams.get('nativeRoute');
+    const route =
+      hashRoute ||
+      requestedRoute ||
+      target.pathname.replace(/^\/(?:en|ru)\/?/u, '') ||
+      'collections/local';
+    const destinationHash = nativeHash || `#/${route}${target.search}${target.hash}`;
+    return `/${locale}/index.html?nativeRoute=${encodeURIComponent(route)}${destinationHash}`;
   }
 }

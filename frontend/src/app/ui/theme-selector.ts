@@ -10,6 +10,7 @@ import { ThemePreference, ThemeService } from '../core/theme.service';
 export class ThemeSelector {
   protected readonly theme = inject(ThemeService);
   readonly compact = input(false);
+  readonly iconOnly = input(false);
 
   protected selectTheme(event: Event): void {
     this.theme.setPreference((event.target as HTMLSelectElement).value as ThemePreference);

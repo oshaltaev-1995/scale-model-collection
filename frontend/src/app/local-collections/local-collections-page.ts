@@ -1,7 +1,6 @@
 import { KeyValuePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import {
   LocalCollection,
@@ -15,7 +14,7 @@ import { NativeRuntimeService } from '../core/native-runtime.service';
 
 @Component({
   selector: 'app-local-collections-page',
-  imports: [FormsModule, KeyValuePipe, RouterLink],
+  imports: [FormsModule, KeyValuePipe],
   templateUrl: './local-collections-page.html',
   styleUrl: './local-collections-page.scss',
 })
@@ -27,6 +26,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected readonly items = signal<LocalCollectionItem[]>([]);
   protected readonly selectedItem = signal<LocalCollectionItem | null>(null);
   protected readonly photos = signal<(LocalPhoto & { url: string })[]>([]);
+  protected readonly itemPhotoUrls = signal<Record<string, string>>({});
   protected readonly stats = signal<LocalCollectionStats | null>(null);
   protected readonly busy = signal(false);
   protected readonly status = signal('');
@@ -49,7 +49,8 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.revokePhotoUrls();
+    this.revokeEditorPhotoUrls();
+    this.revokeItemPhotoUrls();
   }
 
   protected selectedCollection(): LocalCollection | undefined {
@@ -112,7 +113,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected cancelItem(): void {
     this.selectedItem.set(null);
     this.showItemForm.set(false);
-    this.revokePhotoUrls();
+    this.revokeEditorPhotoUrls();
     this.photos.set([]);
   }
 
@@ -147,6 +148,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
       for (const file of Array.from(input.files ?? [])) await this.storage.addPhoto(item.id, file);
       input.value = '';
       await this.loadPhotos(item.id);
+      await this.refreshItemPhotos(this.items());
       await this.updateEstimate();
       this.status.set($localize`:@@localPhotosSaved:Photos saved on this device.`);
     });
@@ -158,6 +160,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
       await this.storage.deletePhoto(photo);
       const item = this.selectedItem();
       if (item) await this.loadPhotos(item.id);
+      await this.refreshItemPhotos(this.items());
       await this.updateEstimate();
     });
   }
@@ -247,6 +250,38 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
       : $localize`:@@addLocalItem:Add local item`;
   }
 
+  protected itemPhotoUrl(itemId: string): string | undefined {
+    return this.itemPhotoUrls()[itemId];
+  }
+
+  protected itemIdentity(item: LocalCollectionItem): string {
+    return [item.modelManufacturer, item.series, item.scale].filter(Boolean).join(' · ');
+  }
+
+  protected itemPrice(item: LocalCollectionItem): string {
+    return item.price === null ? '' : `${item.price}${item.currency ? ` ${item.currency}` : ''}`;
+  }
+
+  protected lifecycleLabel(status: string): string {
+    const labels: Record<string, string> = {
+      owned: $localize`:@@owned:Owned`,
+      sold: $localize`:@@sold:Sold`,
+      exchanged: $localize`:@@exchanged:Exchanged`,
+      gifted: $localize`:@@gifted:Gifted`,
+      lost: $localize`:@@lost:Lost`,
+      disposed: $localize`:@@disposed:Disposed`,
+    };
+    return labels[status] ?? $localize`:@@localStatusUnknown:Status not specified`;
+  }
+
+  protected itemCardLabel(item: LocalCollectionItem): string {
+    return $localize`:@@editLocalItemNamed:Edit ${item.name}:ITEM_NAME:`;
+  }
+
+  protected deletePhotoLabel(filename: string): string {
+    return $localize`:@@deleteLocalPhotoNamed:Delete photo ${filename}:PHOTO_NAME:`;
+  }
+
   private async refreshCollections(preferredId?: string): Promise<void> {
     const rows = await this.storage.listCollections();
     this.collections.set(rows.sort((a, b) => a.name.localeCompare(b.name)));
@@ -262,14 +297,20 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     if (!id) {
       this.items.set([]);
       this.stats.set(null);
+      this.revokeItemPhotoUrls();
       return;
     }
-    this.items.set(await this.storage.listItems(id, this.search));
-    this.stats.set(await this.storage.stats(id));
+    const [items, stats] = await Promise.all([
+      this.storage.listItems(id, this.search),
+      this.storage.stats(id),
+    ]);
+    this.items.set(items);
+    this.stats.set(stats);
+    await this.refreshItemPhotos(items);
   }
 
   private async loadPhotos(itemId: string): Promise<void> {
-    this.revokePhotoUrls();
+    this.revokeEditorPhotoUrls();
     const result = [];
     for (const photo of await this.storage.listPhotos(itemId)) {
       result.push({ ...photo, url: URL.createObjectURL(await this.storage.photoBlob(photo)) });
@@ -277,8 +318,29 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     this.photos.set(result);
   }
 
-  private revokePhotoUrls(): void {
+  private revokeEditorPhotoUrls(): void {
     for (const photo of this.photos()) URL.revokeObjectURL(photo.url);
+  }
+
+  private async refreshItemPhotos(items: LocalCollectionItem[]): Promise<void> {
+    this.revokeItemPhotoUrls();
+    const urls: Record<string, string> = {};
+    await Promise.all(
+      items.map(async (item) => {
+        try {
+          const first = (await this.storage.listPhotos(item.id))[0];
+          if (first) urls[item.id] = URL.createObjectURL(await this.storage.photoBlob(first));
+        } catch {
+          // A missing local photo must not make the rest of the collection unreadable.
+        }
+      }),
+    );
+    this.itemPhotoUrls.set(urls);
+  }
+
+  private revokeItemPhotoUrls(): void {
+    for (const url of Object.values(this.itemPhotoUrls())) URL.revokeObjectURL(url);
+    this.itemPhotoUrls.set({});
   }
 
   private async updateEstimate(): Promise<void> {

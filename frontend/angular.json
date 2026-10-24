@@ -38,6 +38,7 @@
             ],
             "styles": [
               "src/styles.scss",
+              "src/app/local-collections/local-collections.global.scss",
               "src/app/collections/item-page.scss",
               "src/app/collections/collections-page.scss",
               "src/app/analytics/analytics-page.scss",

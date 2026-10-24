@@ -27,4 +27,24 @@ describe('ThemeSelector', () => {
     select.dispatchEvent(new Event('change'));
     expect(setPreference).toHaveBeenCalledWith('dark');
   });
+
+  it('uses the select itself as an accessible circular touch target in icon-only mode', () => {
+    const fixture = TestBed.configureTestingModule({
+      imports: [ThemeSelector],
+      providers: [
+        {
+          provide: ThemeService,
+          useValue: { preference: () => 'system', setPreference: vi.fn() },
+        },
+      ],
+    }).createComponent(ThemeSelector);
+    fixture.componentRef.setInput('compact', true);
+    fixture.componentRef.setInput('iconOnly', true);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.theme-selector.icon-only')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('select')?.getAttribute('aria-label')).toBe(
+      'Appearance',
+    );
+  });
 });

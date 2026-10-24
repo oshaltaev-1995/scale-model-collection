@@ -73,6 +73,14 @@ body {
     env(safe-area-inset-left, 0);
 }
 
+body:has(app-root.native-runtime) {
+  padding: 0;
+}
+
+app-root.native-runtime main {
+  padding-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+}
+
 app-home-page .introduction-card {
   align-items: center;
   display: flex;

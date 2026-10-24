@@ -459,43 +459,64 @@
   </div>
 } @else if (native.isNative) {
   <header class="site-header native-site-header">
-    <a class="brand site-brand-full" routerLink="/collections/local">
-      <img
-        class="brand-wordmark-image site-brand-wordmark"
-        [src]="
-          theme.effective() === 'dark'
-            ? 'brand/oma-verstas-wordmark-light.svg'
-            : 'brand/oma-verstas-wordmark-dark.svg'
-        "
-        width="2048"
-        height="682"
-        alt=""
-      />
-      <span class="sr-only" i18n="@@applicationBrand">OMA VERSTAS</span>
-    </a>
-    <nav aria-label="Native workspace" i18n-aria-label="@@nativeWorkspaceNavigation">
-      <a routerLink="/collections/local" i18n="@@storageChoiceDevice">On this device</a>
-      <button type="button" (click)="openNativeAccountMode()" i18n="@@useServerCollection">
-        Use account storage
+    <div class="native-header-brand-row">
+      <a class="brand site-brand-full" routerLink="/collections/local">
+        <img
+          class="brand-wordmark-image site-brand-wordmark"
+          [src]="
+            theme.effective() === 'dark'
+              ? 'brand/oma-verstas-wordmark-light.svg'
+              : 'brand/oma-verstas-wordmark-dark.svg'
+          "
+          width="2048"
+          height="682"
+          alt=""
+        />
+        <span class="sr-only" i18n="@@applicationBrand">OMA VERSTAS</span>
+      </a>
+      <div class="native-utilities">
+        <div
+          class="native-language-switch"
+          aria-label="Language"
+          i18n-aria-label="Language switcher label"
+        >
+          <a
+            [href]="locale.url('en')"
+            lang="en"
+            hreflang="en"
+            [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+            (click)="changeLocale($event, 'en')"
+            >EN</a
+          >
+          <a
+            [href]="locale.url('ru')"
+            lang="ru"
+            hreflang="ru"
+            [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+            (click)="changeLocale($event, 'ru')"
+            >RU</a
+          >
+        </div>
+        <app-theme-selector [compact]="true" [iconOnly]="true" />
+      </div>
+    </div>
+    <nav
+      class="native-mode-switch"
+      aria-label="Native workspace"
+      i18n-aria-label="@@nativeWorkspaceNavigation"
+    >
+      <a
+        routerLink="/collections/local"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        i18n="@@storageChoiceDevice"
+        >On this device</a
+      >
+      <button class="native-account-link" type="button" (click)="openNativeAccountMode()">
+        <span i18n="@@nativeAccountMode">OMA account</span>
+        <span aria-hidden="true">↗</span>
+        <span class="sr-only" i18n="@@opensInSystemBrowser">opens in system browser</span>
       </button>
-      <a
-        [href]="locale.url('en')"
-        lang="en"
-        hreflang="en"
-        [attr.aria-current]="locale.current === 'en' ? 'true' : null"
-        (click)="changeLocale($event, 'en')"
-        >EN</a
-      >
-      <span aria-hidden="true">/</span>
-      <a
-        [href]="locale.url('ru')"
-        lang="ru"
-        hreflang="ru"
-        [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
-        (click)="changeLocale($event, 'ru')"
-        >RU</a
-      >
-      <app-theme-selector [compact]="true" />
     </nav>
   </header>
   <main id="main-content" tabindex="-1"><router-outlet /></main>

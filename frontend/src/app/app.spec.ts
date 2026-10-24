@@ -9,6 +9,7 @@ import { AuthService, AuthUser } from './core/auth.service';
 import { LocaleService } from './core/locale.service';
 import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
+import { NativeRuntimeService } from './core/native-runtime.service';
 import { NotificationService } from './core/notification.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 
@@ -23,12 +24,15 @@ describe('App', () => {
   const unreadConversations = signal(0);
   const extensionEnabled = signal(true);
   const communityEnabled = signal(true);
+  const nativeRuntime = { isNative: false, openExternal: vi.fn().mockResolvedValue(true) };
 
   beforeEach(async () => {
     user.set(null);
     unreadConversations.set(0);
     extensionEnabled.set(true);
     communityEnabled.set(true);
+    nativeRuntime.isNative = false;
+    nativeRuntime.openExternal.mockClear();
     const auth = {
       initialize: vi.fn(),
       logout: () => of({ code: 'AUTH_LOGGED_OUT' }),
@@ -70,6 +74,7 @@ describe('App', () => {
             load: () => of(extensionEnabled()),
           },
         },
+        { provide: NativeRuntimeService, useValue: nativeRuntime },
       ],
     }).compileComponents();
   });
@@ -95,6 +100,21 @@ describe('App', () => {
     expect(
       fixture.nativeElement.querySelector('footer a[routerlink="/support-project"]')?.textContent,
     ).toContain('Support OMA VERSTAS');
+  });
+
+  it('uses a compact native mode switch and opens account mode in the system browser', async () => {
+    nativeRuntime.isNative = true;
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.native-site-header')).not.toBeNull();
+    expect(root.querySelector('.native-mode-switch a')?.textContent).toContain('On this device');
+    const accountButton = root.querySelector('.native-account-link') as HTMLButtonElement;
+    expect(accountButton.textContent).toContain('OMA account');
+    accountButton.click();
+    await fixture.whenStable();
+    expect(nativeRuntime.openExternal).toHaveBeenCalledWith('https://omaverstas.com/en/login');
   });
 
   it('moves skip-link and meaningful route navigation focus to the main target', async () => {

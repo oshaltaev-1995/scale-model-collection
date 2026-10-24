@@ -1,7 +1,8 @@
 # OMA VERSTAS native macOS + iOS architecture
 
 **Decision date:** 2026-10-23
-**Status:** Accepted local foundation; macOS, iOS Simulator and physical iPhone XR acceptance passed.
+**Status:** Accepted local foundation and mobile UX contract; macOS, iOS Simulator and physical
+iPhone XR acceptance passed.
 
 ## Decision
 
@@ -40,6 +41,26 @@ not acceptable to weaken SameSite, CORS or CSRF globally. A future embedded acco
 requires a separately tested native-session design or an isolated remote WebView with no native IPC
 capabilities.
 
+## Native mobile presentation contract
+
+The native shell exposes one compact, persistent workspace header with two explicit destinations:
+**On this device** and **OMA account**. The local destination stays inside the embedded application;
+the account destination is labelled as an external handoff and opens the existing HTTPS service in
+the system browser. It never implies upload or synchronization. Language and `System | Light |
+Dark` remain first-class controls with touch-sized focus states.
+
+`viewport-fit=cover` and the native root class establish one safe-area boundary for the shell. The
+sticky header consumes the top inset; the main layout, footer and long-form actions consume the
+appropriate side and bottom insets. Individual feature screens must not add guessed fixed status-bar
+padding. The local collection workspace uses the shared mobile spacing, surface, control and action
+tokens while keeping browser/PWA presentation independent.
+
+Local storage warnings, the Portable ZIP recovery boundary and the absence of OMA application-level
+encryption remain visible in compact disclosures. Item cards show a photo thumbnail when available,
+human-readable identity data and localized lifecycle state; missing values do not produce technical
+separator strings. Forms group identity, purchase, collection status, notes and photographs, with a
+primary save action and a separately confirmed destructive action.
+
 ## Security
 
 - Tauri CSP is enabled; scripts remain `self` only.
@@ -71,8 +92,12 @@ Team identity/profile was used to sign and install the embedded-assets build on 
 running iOS 18.7.10. Executable evidence now covers local create/edit, two Photos-picker images,
 persistence across terminate/relaunch and install-over-build, search/statistics, and Share Sheet ZIP
 export in Airplane Mode with Wi-Fi both on and off. The exported one-collection/two-item/two-photo
-archive passes all recorded integrity checks. Physical system-browser account handoff remains open,
-as does dedicated native mobile safe-area and list-layout polish.
+archive passes all recorded integrity checks. The subsequent mobile-polish candidate centralizes
+safe-area handling, introduces the compact local/account navigation model and replaces the technical
+local list/form presentation. The owner accepted signed build `0.1.0.5` on the physical XR after
+confirming the compact theme picker, storage disclosure geometry, retained local data and the
+system-browser account handoff. The latter required the existing URL allowlist plus the narrowly
+scoped Tauri `open_url` command permission; arbitrary shell or filesystem access remains disabled.
 
 Official references used for this decision:
 

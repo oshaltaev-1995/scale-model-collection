@@ -76,6 +76,7 @@ Physical iPhone XR evidence created on 2026-10-24:
 - `/Users/olegshaltaev/Documents/OMA VERSTAS Native Artifacts/iPhone XR physical smoke 20261024/OMA VERSTAS 0.1.0.2 iPhone XR.ipa`
 - `/Users/olegshaltaev/Documents/OMA VERSTAS Native Artifacts/iPhone XR physical smoke 20261024/iphone-xr-smoke-portable-v1.3.zip`
 - `/Users/olegshaltaev/Documents/OMA VERSTAS Native Artifacts/iPhone XR physical smoke 20261024/iphone-xr-smoke-1.jpg` through `iphone-xr-smoke-9.jpg`
+- `/Users/olegshaltaev/Documents/OMA VERSTAS Native Artifacts/Native Mobile UX 20261024/OMA VERSTAS 0.1.0.5 iPhone XR.ipa` (SHA-256 `93bb061d754c4cc81a44c6c483d2378a42169183c7f21dc58973d1ca3e31f13f`)
 
 The application is arm64, has bundle identifier `com.omaverstas.client`, minimum macOS 13.0 and an
 ad-hoc local signature with hardened runtime. `codesign --verify --deep --strict` passes both the
@@ -124,12 +125,12 @@ the normal limited provisioning lifetime and is not a TestFlight/App Store distr
 
 ## Acceptance matrix
 
-| Client          | Local data                                                                                          | Photos                                               | Portable ZIP                                                                     | Offline                                                     | Account mode                                                                 |
-| --------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Web/PWA         | PASS by automated regression                                                                        | PASS                                                 | PASS                                                                             | PASS                                                        | PASS by existing web tests                                                   |
-| macOS           | PASS — 30-item restore, edit, search and full-restart persistence                                   | PASS — 30/30 reopened after restart                  | PASS — native open/save round trip and 32 checksums                              | PASS — process-isolated network denial, offline edit/export | System-browser account boundary PASS; embedded login NOT IMPLEMENTED         |
-| iOS Simulator   | PASS — native create/edit, 30-item restore and IndexedDB survival across restart/install-over-build | PASS — system picker plus 30/30 ZIP photos persisted | PASS — Files import, Share Sheet export, integrity check and re-import (1/30/30) | NOT TESTED under target-isolated network denial             | System-browser boundary covered by unit tests; executable handoff NOT TESTED |
-| Physical iPhone | PASS — two local items persisted across terminate/relaunch and install-over-build                  | PASS — two system-picker photos reopened             | PASS — Share Sheet export, ZIP integrity and 4/4 recorded checksums              | PASS — launch/read/write/search/stats/export in Airplane Mode with Wi-Fi on and off | NOT TESTED — system-browser account handoff was not exercised                |
+| Client          | Local data                                                                                          | Photos                                               | Portable ZIP                                                                     | Offline                                                                             | Account mode                                                                      |
+| --------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Web/PWA         | PASS by automated regression                                                                        | PASS                                                 | PASS                                                                             | PASS                                                                                | PASS by existing web tests                                                        |
+| macOS           | PASS — 30-item restore, edit, search and full-restart persistence                                   | PASS — 30/30 reopened after restart                  | PASS — native open/save round trip and 32 checksums                              | PASS — process-isolated network denial, offline edit/export                         | System-browser account boundary PASS; embedded login NOT IMPLEMENTED              |
+| iOS Simulator   | PASS — native create/edit, 30-item restore and IndexedDB survival across restart/install-over-build | PASS — system picker plus 30/30 ZIP photos persisted | PASS — Files import, Share Sheet export, integrity check and re-import (1/30/30) | NOT TESTED under target-isolated network denial                                     | System-browser boundary covered by unit tests; executable handoff NOT TESTED      |
+| Physical iPhone | PASS — two local items persisted across terminate/relaunch and install-over-build                   | PASS — two system-picker photos reopened             | PASS — Share Sheet export, ZIP integrity and 4/4 recorded checksums              | PASS — launch/read/write/search/stats/export in Airplane Mode with Wi-Fi on and off | PASS — owner confirmed the signed build opens account login in the system browser |
 
 Update this matrix only from target-specific executable evidence. Chromium Playwright is not native
 WKWebView evidence.
@@ -142,7 +143,7 @@ explicit backup and transfer mechanism; there is no automatic upload, merge or s
 
 ## Automated verification recorded for this candidate
 
-- Angular: 86 files / 439 unit tests passed; lint passed; EN/RU parity is 2,771 / 2,771.
+- Angular: 86 files / 442 unit tests passed; lint passed; EN/RU parity is 2,792 / 2,792.
 - Browser regression: EN and RU local collection flows plus the real network-off PWA Portable ZIP
   round trip passed (3/3 focused Playwright scenarios).
 - Native/PWA isolation: both localized builds passed; PWA output retains `ngsw`, native output has
@@ -196,6 +197,28 @@ explicit backup and transfer mechanism; there is no automatic upload, merge or s
   corrected home-screen icon was confirmed by the owner. The signed IPA passes strict `codesign`
   verification and has SHA-256
   `170e2b33357afacdaee9b6d527b67a2b485ffc90a5a768705e7106a7b74a1a8f`.
+- The native mobile UX candidate adds a compact local/account header, localized theme control,
+  collapsed storage/restore/create disclosures, balanced statistics, photo-aware human-readable
+  item cards and grouped editing actions. `viewport-fit=cover` plus a centralized native root
+  contract protect the status bar, landscape side insets, footer and home indicator without
+  per-screen fixed padding. The arm64 Simulator bundle launched from embedded assets in portrait
+  and landscape; the release-like macOS `.app` rebuilt, passed strict code-signature validation and
+  reopened its existing 30-item collection. Signed physical builds were installed over the
+  accepted iPhone application without uninstalling it; the final owner-accepted polish build is
+  `0.1.0.5`.
+- Physical XR review found and closed three final presentation/integration defects: the theme
+  control is now one accessible circular glyph whose transparent native select opens the three iOS
+  choices; the storage disclosure no longer acquires a column-axis flex basis; and the OMA account
+  button opens the existing login route in the system browser. The account failure was traced to a
+  missing Tauri `opener:allow-open-url` command permission while the URL scope was already present.
+  The fix retains `opener:allow-default-urls`, so only the existing `http`, `https`, `mailto` and
+  `tel` schemes are allowed. The owner confirmed all three corrections and retained models/photos
+  on build `0.1.0.5`.
+- Focused mobile Playwright passed EN and RU at 390 px, including create, edit, photo persistence,
+  localized cards, theme switch, a real offline reload, delete confirmation, no API mutations and
+  no horizontal overflow (2/2). Browser-native visual surrogates for RU/EN and light/dark plus the
+  Simulator capture are stored outside Git in the dated Native Mobile UX artifacts folder under the
+  owner's Documents directory.
 - The production dependency audit reports zero vulnerabilities. The transitive Zod runtime finding
   is pinned to fixed patch 4.6.7 through an npm override without upgrading Angular. Development-only
   audit findings remain separate from the shipped runtime audit: 8 total (1 low, 3 moderate and 4
@@ -203,11 +226,11 @@ explicit backup and transfer mechanism; there is no automatic upload, merge or s
   requires a separately reviewed Angular CLI/build and Vitest patch update.
 
 The ordinary localized build continues to report the existing Angular bundle/style budget warnings;
-the current initial bundle is 619.32 kB against the 500 kB warning budget. This is a warning, not a hidden
-native build failure.
+the current initial bundle is 635.74 kB against the 500 kB warning budget. This is a warning, not a
+hidden native build failure.
 
-Physical-device screenshots also record presentation debt rather than hiding it: the current local
-collection list is visually sparse/technical, and some long pages can scroll beneath the iOS status
-bar instead of maintaining a polished safe-area offset. Controls remained operable and the owner
-accepted the functional milestone, but a dedicated native mobile UX/safe-area polish package remains
-open. Physical account-mode handoff is also still not tested.
+The dedicated native mobile UX/safe-area polish package is implemented and accepted by automated
+mobile regression, embedded-assets Simulator execution, macOS native regression and owner review on
+the physical iPhone XR. Build `0.1.0.5` retained local data and photographs, kept content clear of
+the status bar and home indicator, exposed a working theme picker and opened account mode in the
+system browser. No synchronization, embedded native login or public distribution was introduced.

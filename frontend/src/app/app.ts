@@ -1,5 +1,14 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, effect, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  effect,
+  HostBinding,
+  HostListener,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 
@@ -39,6 +48,8 @@ export class App implements OnInit, OnDestroy {
   protected readonly pwa = inject(PwaStatusService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
   protected readonly theme = inject(ThemeService);
+  @HostBinding('class.native-runtime')
+  protected readonly nativeRuntime = this.native.isNative;
   protected readonly mobileMenuOpen = signal(false);
   protected readonly canManageCatalogue = canManageCatalogue;
   private readonly router = inject(Router);
@@ -105,8 +116,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   protected openNativeAccountMode(): void {
-    const locale = this.locale.current;
-    void this.native.openExternal(`https://omaverstas.com/${locale}/login`);
+    void this.native.openExternal(`https://omaverstas.com/${this.locale.current}/login`);
   }
 
   protected focusMainContent(event?: Event): void {

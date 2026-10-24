@@ -1983,6 +1983,28 @@ The fixed Zod 4.6.7 patch is pinned without an Angular upgrade and the productio
 eight remaining findings are confined to development build/test dependencies. No production access,
 deployment, push, merge, TestFlight or App Store action occurred.
 
+**2026-10-24 local native mobile UX polish:** the shared Angular/Tauri client now presents a compact
+mobile-native workspace instead of the earlier technical prototype. The header exposes explicit
+**On this device / OMA account** destinations, compact RU/EN and named theme controls; the account
+handoff still uses the system browser and never implies synchronization. Local onboarding, storage
+and backup warnings, collection creation/restore, statistics, search, item cards, grouped forms,
+photo controls and the legal footer were normalized to one mobile spacing/control system. Item cards
+now use persisted first-photo thumbnails, meaningful identity lines and localized lifecycle state
+without raw enum values or empty separators. `viewport-fit=cover` and the native shell centrally
+handle top/side/bottom safe areas for portrait, landscape, long forms and the home indicator.
+Regression evidence is 442 Angular tests, lint, 2/2 RU/EN 390 px Playwright flows with offline reload,
+2,792/2,792 translation parity, native-output isolation, Rust fmt/Clippy/tests, an embedded-assets
+Simulator build and a rebuilt ad-hoc signed macOS `.app`. Signed iPhone builds were installed over
+the accepted XR application without uninstalling or changing the local-data contract. Physical
+review exposed and closed three final issues: the theme control is a single touch-sized glyph backed
+by the native three-option picker, the storage disclosure no longer stretches or escapes its
+surface, and the account control opens the existing login route in the system browser. The latter
+required the scoped Tauri `open_url` command permission in addition to the existing default-URL
+allowlist. The owner accepted build `0.1.0.5` with the two existing models and photographs preserved.
+Visual evidence is stored outside Git in the dated Native Mobile UX artifacts folder under the
+owner's Documents directory. No Catalogue change, sync, production access, deployment, push, merge,
+TestFlight or App Store action occurred.
+
 **2026-10-23 local native client candidate — macOS foundation, initial iOS prerequisite blocker:**
 the owner authorized a local-only exception to the earlier native-client deferral. Tauri 2 now wraps
 the same localized Angular application with embedded offline assets, a separate native build tree,

@@ -11,6 +11,8 @@ describe('LocalCollectionsPage native shell', () => {
     listCollections: ReturnType<typeof vi.fn>;
     storageEstimate: ReturnType<typeof vi.fn>;
     listItems: ReturnType<typeof vi.fn>;
+    listPhotos: ReturnType<typeof vi.fn>;
+    photoBlob: ReturnType<typeof vi.fn>;
     stats: ReturnType<typeof vi.fn>;
   };
   let native: { isNative: boolean; openExternal: ReturnType<typeof vi.fn> };
@@ -20,6 +22,8 @@ describe('LocalCollectionsPage native shell', () => {
       listCollections: vi.fn().mockResolvedValue([]),
       storageEstimate: vi.fn().mockResolvedValue({ usage: 1024, quota: 1024 * 1024 }),
       listItems: vi.fn().mockResolvedValue([]),
+      listPhotos: vi.fn().mockResolvedValue([]),
+      photoBlob: vi.fn(),
       stats: vi.fn().mockResolvedValue(null),
     };
     native = {
@@ -36,9 +40,10 @@ describe('LocalCollectionsPage native shell', () => {
     }).compileComponents();
   });
 
-  it('uses native open/save controls and keeps account storage visibly separate', async () => {
+  it('uses native file controls and explains the local/account boundary without a duplicate CTA', async () => {
     fixture = TestBed.createComponent(LocalCollectionsPage);
     fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
     await fixture.whenStable();
     fixture.detectChanges();
 
@@ -47,12 +52,10 @@ describe('LocalCollectionsPage native shell', () => {
     expect(root.textContent).toContain('Choose Portable ZIP');
     expect(root.querySelector('input[type="file"][accept*="zip"]')).toBeNull();
 
-    const accountButton = [...root.querySelectorAll('button')].find((button) =>
-      button.textContent?.includes('Use account storage'),
-    );
-    accountButton?.click();
-    await fixture.whenStable();
-    expect(native.openExternal).toHaveBeenCalledWith('https://omaverstas.com/en/login');
+    expect(root.textContent).toContain('not uploaded or synchronized automatically');
+    expect(root.textContent).toContain('Protect local data');
+    expect(root.textContent).not.toContain('Use account storage');
+    expect(native.openExternal).not.toHaveBeenCalled();
   });
 
   it('shows a recoverable error surface when native storage cannot be opened', async () => {
@@ -67,5 +70,63 @@ describe('LocalCollectionsPage native shell', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain(
       'Restore Portable ZIP on this device',
     );
+  });
+
+  it('renders human-readable compact cards without empty technical separators', async () => {
+    storage.listCollections.mockResolvedValue([
+      {
+        id: 'collection-a',
+        name: 'Saratov',
+        description: '',
+        createdAt: '2026-10-24T10:00:00Z',
+        updatedAt: '2026-10-24T10:00:00Z',
+      },
+    ]);
+    storage.listItems.mockResolvedValue([
+      {
+        id: 'item-a',
+        collectionId: 'collection-a',
+        name: 'Moskvich-408 with a deliberately long collector title',
+        modelManufacturer: 'Tantal',
+        series: 'Saratov',
+        scale: '1:43',
+        condition: 'unknown',
+        lifecycleStatus: 'owned',
+        holdingRole: 'duplicate',
+        price: null,
+        currency: null,
+        acquisitionDate: null,
+        notes: '',
+        catalogueItemId: null,
+        characteristics: {},
+        createdAt: '2026-10-24T10:00:00Z',
+        updatedAt: '2026-10-24T10:00:00Z',
+      },
+    ]);
+    storage.stats.mockResolvedValue({
+      total: 1,
+      current: 1,
+      duplicate: 1,
+      former: 0,
+      knownPrices: {},
+      unknownPrices: 1,
+    });
+
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const card = (fixture.nativeElement as HTMLElement).querySelector(
+      '.local-item-card',
+    ) as HTMLButtonElement;
+    expect(card.textContent).toContain('Moskvich-408');
+    expect(card.textContent).toContain('Tantal · Saratov · 1:43');
+    expect(card.textContent).toContain('Owned');
+    expect(card.textContent).toContain('Duplicate');
+    expect(card.textContent).not.toContain('owned');
+    expect(card.textContent).not.toContain('— · —');
+    expect(card.getAttribute('aria-label')).toContain('Edit Moskvich-408');
   });
 });

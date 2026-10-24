@@ -2718,14 +2718,23 @@
       <trans-unit id="useLocalCollection" datatype="html"><source>Use on-device storage</source><target state="final">Хранить на устройстве</target></trans-unit>
       <trans-unit id="localCollectionsEyebrow" datatype="html"><source>On-device collection</source><target state="final">Коллекция на устройстве</target></trans-unit>
       <trans-unit id="localCollectionsTitle" datatype="html"><source>Your collection, stored on this device</source><target state="final">Ваша коллекция на этом устройстве</target></trans-unit>
-      <trans-unit id="localCollectionsIntro" datatype="html"><source>These records and photos stay on this device. They are not sent to your OMA VERSTAS account, cloud media storage or event analytics.</source><target state="final">Эти записи и фотографии остаются на устройстве. Они не отправляются в аккаунт OMA VERSTAS, облачное хранилище медиа или аналитику событий.</target></trans-unit>
-      <trans-unit id="useServerCollection" datatype="html"><source>Use account storage</source><target state="final">Хранить в аккаунте</target></trans-unit>
-      <trans-unit id="storageChoiceTitle" datatype="html"><source>Where should the collection be stored?</source><target state="final">Где хранить коллекцию?</target></trans-unit>
+      <trans-unit id="localCollectionsIntro" datatype="html"><source>Private local records and photos that keep working offline. No account is required.</source><target state="final">Личные записи и фотографии остаются на устройстве и доступны без интернета. Аккаунт не требуется.</target></trans-unit>
       <trans-unit id="storageChoiceDevice" datatype="html"><source>On this device</source><target state="final">На этом устройстве</target></trans-unit>
-      <trans-unit id="storageChoiceDeviceDetail" datatype="html"><source>works without an account; belongs to this app or browser profile.</source><target state="final">работает без аккаунта; привязано к приложению или профилю браузера.</target></trans-unit>
+      <trans-unit id="storageChoiceDeviceDetail" datatype="html"><source>Works without an account and belongs to this app or browser profile.</source><target state="final">Работает без аккаунта и привязано к приложению или профилю браузера.</target></trans-unit>
       <trans-unit id="localStorageWarning" datatype="html"><source>Browser storage is not encrypted by OMA VERSTAS and can be lost when browser data is cleared or the system evicts storage. On a shared computer, other people using this browser profile may see it. Export Portable ZIP backups regularly.</source><target state="final">OMA VERSTAS не шифрует хранилище браузера. Данные могут исчезнуть при очистке браузера или автоматическом освобождении места. На общем компьютере их могут увидеть другие пользователи этого профиля. Регулярно экспортируйте резервную копию Portable ZIP.</target></trans-unit>
       <trans-unit id="nativeStorageWarning" datatype="html"><source>App data is not encrypted by OMA VERSTAS and may be removed when the app is uninstalled. Device encryption is a separate system control. Export Portable ZIP backups regularly.</source><target state="final">OMA VERSTAS не шифрует данные приложения. Они могут быть удалены вместе с приложением. Системное шифрование устройства — отдельная мера защиты. Регулярно экспортируйте резервную копию Portable ZIP.</target></trans-unit>
       <trans-unit id="nativeWorkspaceNavigation" datatype="html"><source>Native workspace</source><target state="final">Навигация приложения</target></trans-unit>
+      <trans-unit id="nativeAccountMode" datatype="html"><source>OMA account</source><target state="final">Аккаунт OMA</target></trans-unit>
+      <trans-unit id="opensInSystemBrowser" datatype="html"><source>opens in system browser</source><target state="final">откроется в системном браузере</target></trans-unit>
+      <trans-unit id="localModeFeatures" datatype="html"><source>Local mode features</source><target state="final">Возможности локального режима</target></trans-unit>
+      <trans-unit id="localOfflineReady" datatype="html"><source>Offline ready</source><target state="final">Работает без интернета</target></trans-unit>
+      <trans-unit id="localNoAccount" datatype="html"><source>No account required</source><target state="final">Без регистрации</target></trans-unit>
+      <trans-unit id="localDataStaysHere" datatype="html"><source>Your data stays here</source><target state="final">Данные остаются здесь</target></trans-unit>
+      <trans-unit id="localStorageAndBackups" datatype="html"><source>Storage &amp; backups</source><target state="final">Хранение и резервные копии</target></trans-unit>
+      <trans-unit id="localAccountBoundary" datatype="html"><source>OMA account mode opens the online service separately. Local collections are not uploaded or synchronized automatically; Portable ZIP is the explicit transfer method.</source><target state="final">Режим аккаунта OMA отдельно открывает онлайн-сервис. Локальные коллекции не загружаются и не синхронизируются автоматически; перенос выполняется явно через Portable ZIP.</target></trans-unit>
+      <trans-unit id="protectLocalData" datatype="html"><source>Protect local data</source><target state="final">Защитить локальные данные</target></trans-unit>
+      <trans-unit id="localCollectionControls" datatype="html"><source>Collection controls</source><target state="final">Управление коллекцией</target></trans-unit>
+      <trans-unit id="restorePortableSummary" datatype="html"><source>Bring an existing backup into a new local collection.</source><target state="final">Перенесите существующую копию в новую локальную коллекцию.</target></trans-unit>
       <trans-unit id="requestPersistentStorage" datatype="html"><source>Ask browser to retain data</source><target state="final">Попросить браузер сохранять данные</target></trans-unit>
       <trans-unit id="persistenceGranted" datatype="html"><source>Persistent-storage request granted.</source><target state="final">Браузер разрешил постоянное хранение.</target></trans-unit>
       <trans-unit id="persistenceDenied" datatype="html"><source>The browser did not grant persistence. Backups remain essential.</source><target state="final">Браузер не разрешил постоянное хранение. Резервные копии по-прежнему необходимы.</target></trans-unit>
@@ -2762,7 +2771,6 @@
       <trans-unit id="saveItem" datatype="html"><source>Save item</source><target state="final">Сохранить модель</target></trans-unit>
       <trans-unit id="deleteItem" datatype="html"><source>Delete item</source><target state="final">Удалить модель</target></trans-unit>
       <trans-unit id="localPhotos" datatype="html"><source>Local photos</source><target state="final">Локальные фотографии</target></trans-unit>
-      <trans-unit id="deletePhoto" datatype="html"><source>Delete photo</source><target state="final">Удалить фотографию</target></trans-unit>
       <trans-unit id="startLocalCollection" datatype="html"><source>Create your first local collection</source><target state="final">Создайте первую локальную коллекцию</target></trans-unit>
       <trans-unit id="startLocalCollectionHelp" datatype="html"><source>No sign-in or server connection is required. Export a Portable ZIP after adding data.</source><target state="final">Вход и соединение с сервером не нужны. После добавления данных экспортируйте Portable ZIP.</target></trans-unit>
       <trans-unit id="localCollectionCreated" datatype="html"><source>Local collection created on this device.</source><target state="final">Локальная коллекция создана на этом устройстве.</target></trans-unit>
@@ -2789,6 +2797,19 @@
       <trans-unit id="localPhotosCountLabel" datatype="html"><source>photos</source><target state="final">фотографий</target></trans-unit>
       <trans-unit id="localFormerItems" datatype="html"><source>Former items</source><target state="final">Выбывших моделей</target></trans-unit>
       <trans-unit id="localItemName" datatype="html"><source>Model name</source><target state="final">Название модели</target></trans-unit>
+      <trans-unit id="localItemDetails" datatype="html"><source>Model details</source><target state="final">Сведения о модели</target></trans-unit>
+      <trans-unit id="localIdentitySection" datatype="html"><source>Identity</source><target state="final">Основные сведения</target></trans-unit>
+      <trans-unit id="localPurchaseSection" datatype="html"><source>Purchase</source><target state="final">Приобретение</target></trans-unit>
+      <trans-unit id="localStatusSection" datatype="html"><source>Collection status</source><target state="final">Статус в коллекции</target></trans-unit>
+      <trans-unit id="localNotesSection" datatype="html"><source>Notes</source><target state="final">Заметки</target></trans-unit>
+      <trans-unit id="localNotesPlaceholder" datatype="html"><source>Add private notes</source><target state="final">Добавьте личные заметки</target></trans-unit>
+      <trans-unit id="localPhotosStayPrivate" datatype="html"><source>Originals stay on this device and in your Portable ZIP backup.</source><target state="final">Оригиналы остаются на устройстве и в резервной копии Portable ZIP.</target></trans-unit>
+      <trans-unit id="addPhotos" datatype="html"><source>Add photos</source><target state="final">Добавить фото</target></trans-unit>
+      <trans-unit id="localNoPhotos" datatype="html"><source>No photos yet.</source><target state="final">Фотографий пока нет.</target></trans-unit>
+      <trans-unit id="disposed" datatype="html"><source>Disposed</source><target state="final">Выбыла</target></trans-unit>
+      <trans-unit id="localStatusUnknown" datatype="html"><source>Status not specified</source><target state="final">Статус не указан</target></trans-unit>
+      <trans-unit id="editLocalItemNamed" datatype="html"><source>Edit <x id="ITEM_NAME" equiv-text="item.name"/></source><target state="final">Редактировать: <x id="ITEM_NAME" equiv-text="item.name"/></target></trans-unit>
+      <trans-unit id="deleteLocalPhotoNamed" datatype="html"><source>Delete photo <x id="PHOTO_NAME" equiv-text="filename"/></source><target state="final">Удалить фото <x id="PHOTO_NAME" equiv-text="filename"/></target></trans-unit>
       <trans-unit id="localAcquisitionDate" datatype="html"><source>Acquisition date</source><target state="final">Дата приобретения</target></trans-unit>
       <trans-unit id="offlineStatusMessage" datatype="html"><source>The OMA VERSTAS server is unavailable. On-device collections remain available; account and server features will return when the connection is restored.</source><target state="final">Сервер OMA VERSTAS недоступен. Коллекции на устройстве доступны, а функции аккаунта и сервера возобновятся после восстановления подключения.</target></trans-unit>
       <trans-unit id="openLocalCollectionsOffline" datatype="html"><source>Open on-device collections</source><target state="final">Открыть коллекции на устройстве</target></trans-unit>

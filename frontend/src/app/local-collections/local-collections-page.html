@@ -1,40 +1,37 @@
 <main class="local-workspace">
-  <header class="ui-page-header local-hero">
+  <header class="local-hero">
     <div>
       <p class="ui-eyebrow" i18n="@@localCollectionsEyebrow">On-device collection</p>
       <h1 i18n="@@localCollectionsTitle">Your collection, stored on this device</h1>
-      <p i18n="@@localCollectionsIntro">
-        These records and photos stay on this device. They are not sent to your OMA VERSTAS account,
-        cloud media storage or event analytics.
+      <p class="local-intro" i18n="@@localCollectionsIntro">
+        Private local records and photos that keep working offline. No account is required.
       </p>
     </div>
-    @if (native.isNative) {
-      <button
-        class="server-link"
-        type="button"
-        (click)="openAccountMode()"
-        i18n="@@useServerCollection"
-      >
-        Use account storage
-      </button>
-    } @else {
-      <a class="server-link" routerLink="/collections" i18n="@@useServerCollection"
-        >Use account storage</a
-      >
-    }
+    <div
+      class="local-capabilities"
+      aria-label="Local mode features"
+      i18n-aria-label="@@localModeFeatures"
+    >
+      <span i18n="@@localOfflineReady">Offline ready</span>
+      <span i18n="@@localNoAccount">No account required</span>
+    </div>
   </header>
 
-  <section class="storage-choice ui-surface" aria-labelledby="storage-choice-heading">
-    <div>
-      <h2 id="storage-choice-heading" i18n="@@storageChoiceTitle">
-        Where should the collection be stored?
-      </h2>
-      <p>
-        <strong i18n="@@storageChoiceDevice">On this device</strong> ·
-        <span i18n="@@storageChoiceDeviceDetail"
-          >works without an account; belongs to this app or browser profile.</span
-        >
-      </p>
+  <section class="storage-summary" aria-labelledby="storage-summary-heading">
+    <div class="storage-summary-copy">
+      <span class="storage-icon" aria-hidden="true">↓</span>
+      <div>
+        <h2 id="storage-summary-heading" i18n="@@localDataStaysHere">Your data stays here</h2>
+        <p>
+          <span i18n="@@storageChoiceDeviceDetail"
+            >Works without an account and belongs to this app or browser profile.</span
+          >
+          <strong>{{ storageUsage() }}</strong>
+        </p>
+      </div>
+    </div>
+    <details class="storage-details">
+      <summary i18n="@@localStorageAndBackups">Storage &amp; backups</summary>
       @if (native.isNative) {
         <p i18n="@@nativeStorageWarning">
           App data is not encrypted by OMA VERSTAS and may be removed when the app is uninstalled.
@@ -47,16 +44,16 @@
           browser profile may see it. Export Portable ZIP backups regularly.
         </p>
       }
-    </div>
-    <div class="storage-health">
-      <span>{{ storageUsage() }}</span>
-      <button
-        type="button"
-        [disabled]="busy()"
-        (click)="requestPersistence()"
-        i18n="@@requestPersistentStorage"
-      >
-        Ask browser to retain data
+      <p i18n="@@localAccountBoundary">
+        OMA account mode opens the online service separately. Local collections are not uploaded or
+        synchronized automatically; Portable ZIP is the explicit transfer method.
+      </p>
+      <button type="button" [disabled]="busy()" (click)="requestPersistence()">
+        @if (native.isNative) {
+          <span i18n="@@protectLocalData">Protect local data</span>
+        } @else {
+          <span i18n="@@requestPersistentStorage">Ask browser to retain data</span>
+        }
       </button>
       @if (persistence() === true) {
         <small i18n="@@persistenceGranted">Persistent-storage request granted.</small>
@@ -66,7 +63,7 @@
           >The browser did not grant persistence. Backups remain essential.</small
         >
       }
-    </div>
+    </details>
   </section>
 
   @if (error()) {
@@ -76,69 +73,85 @@
     <p class="operation-status" role="status">{{ status() }}</p>
   }
 
-  <section class="collection-tools ui-surface">
-    <label>
-      <span i18n="@@localCollectionSelector">Local collection</span>
+  <section
+    class="collection-tools ui-surface"
+    aria-label="Collection controls"
+    i18n-aria-label="@@localCollectionControls"
+  >
+    <div class="collection-picker">
+      <label for="local-collection-selector" i18n="@@localCollectionSelector"
+        >Local collection</label
+      >
       <select
+        id="local-collection-selector"
         [ngModel]="selectedId()"
         (ngModelChange)="selectCollection($event)"
-        [disabled]="busy()"
+        [disabled]="busy() || !collections().length"
       >
         @for (collection of collections(); track collection.id) {
           <option [value]="collection.id">{{ collection.name }}</option>
         }
       </select>
-    </label>
-    <form (ngSubmit)="createCollection()" class="new-collection-form">
-      <label for="local-collection-name" class="visually-hidden" i18n="@@collectionName"
-        >Collection name</label
-      >
-      <input
-        id="local-collection-name"
-        name="localCollectionName"
-        [(ngModel)]="newCollectionName"
-        maxlength="200"
-        required
-        placeholder="New local collection"
-        i18n-placeholder="@@newLocalCollectionPlaceholder"
-      />
-      <button
-        type="submit"
-        [disabled]="busy() || !newCollectionName.trim()"
-        i18n="@@createCollection"
-      >
-        Create collection
-      </button>
-    </form>
+    </div>
+    <details class="new-collection-disclosure" [attr.open]="selectedCollection() ? null : ''">
+      <summary i18n="@@newLocalCollectionPlaceholder">New local collection</summary>
+      <form (ngSubmit)="createCollection()" class="new-collection-form">
+        <label for="local-collection-name" i18n="@@collectionName">Collection name</label>
+        <div class="inline-control">
+          <input
+            id="local-collection-name"
+            name="localCollectionName"
+            [(ngModel)]="newCollectionName"
+            maxlength="200"
+            required
+            placeholder="New local collection"
+            i18n-placeholder="@@newLocalCollectionPlaceholder"
+          />
+          <button
+            class="primary"
+            type="submit"
+            [disabled]="busy() || !newCollectionName.trim()"
+            i18n="@@createCollection"
+          >
+            Create collection
+          </button>
+        </div>
+      </form>
+    </details>
     @if (selectedCollection()) {
-      <button
-        type="button"
-        [disabled]="busy()"
-        (click)="exportCollection()"
-        i18n="@@exportPortableBackup"
-      >
-        Export Portable ZIP
-      </button>
-      <button
-        class="danger"
-        type="button"
-        [disabled]="busy()"
-        (click)="deleteCollection()"
-        i18n="@@deleteLocalCollection"
-      >
-        Delete local collection
-      </button>
+      <div class="collection-file-actions">
+        <button
+          type="button"
+          [disabled]="busy()"
+          (click)="exportCollection()"
+          i18n="@@exportPortableBackup"
+        >
+          Export Portable ZIP
+        </button>
+        <button
+          class="danger quiet-danger"
+          type="button"
+          [disabled]="busy()"
+          (click)="deleteCollection()"
+          i18n="@@deleteLocalCollection"
+        >
+          Delete local collection
+        </button>
+      </div>
     }
   </section>
 
-  <section class="restore-panel ui-surface">
-    <div>
-      <h2 i18n="@@restorePortableLocally">Restore Portable ZIP on this device</h2>
-      <p i18n="@@restorePortableLocallyHelp">
-        A restore creates new local collections and new technical IDs. Existing local collections
-        are never replaced and duplicate physical models remain separate.
-      </p>
-    </div>
+  <details class="restore-panel ui-surface">
+    <summary>
+      <span i18n="@@restorePortableLocally">Restore Portable ZIP on this device</span>
+      <small i18n="@@restorePortableSummary"
+        >Bring an existing backup into a new local collection.</small
+      >
+    </summary>
+    <p i18n="@@restorePortableLocallyHelp">
+      A restore creates new local collections and new technical IDs. Existing local collections are
+      never replaced and duplicate physical models remain separate.
+    </p>
     @if (native.isNative) {
       <div class="native-file-choice">
         <button
@@ -154,14 +167,17 @@
         }
       </div>
     } @else {
-      <input
-        type="file"
-        accept=".zip,application/zip"
-        [disabled]="busy()"
-        (change)="inspectRestore($event)"
-        aria-label="Portable ZIP"
-        i18n-aria-label="@@localPortableZipFile"
-      />
+      <label class="file-picker-control">
+        <input
+          type="file"
+          accept=".zip,application/zip"
+          [disabled]="busy()"
+          (change)="inspectRestore($event)"
+          aria-label="Portable ZIP"
+          i18n-aria-label="@@localPortableZipFile"
+        />
+        <span i18n="@@choosePortableZip">Choose Portable ZIP</span>
+      </label>
     }
     @if (restorePreview(); as preview) {
       <div class="restore-preview">
@@ -184,7 +200,7 @@
         </button>
       </div>
     }
-  </section>
+  </details>
 
   @if (selectedCollection(); as collection) {
     <section class="collection-summary">
@@ -211,7 +227,7 @@
             ><small i18n="@@localFormerItems">Former items</small></span
           >
           @for (money of summary.knownPrices | keyvalue; track money.key) {
-            <span
+            <span class="stat-money"
               ><strong>{{ money.value }} {{ money.key }}</strong
               ><small i18n="@@knownPurchasePrices">Known purchase prices</small></span
             >
@@ -224,9 +240,9 @@
       }
     </section>
 
-    <section class="item-toolbar">
+    <section class="item-toolbar" [class.editor-open]="showItemForm()">
       <form (ngSubmit)="applySearch()" role="search">
-        <label for="local-search" class="visually-hidden" i18n="@@searchCollection"
+        <label for="local-search" class="sr-only" i18n="@@searchCollection"
           >Search collection</label
         >
         <input
@@ -238,30 +254,61 @@
         />
         <button type="submit" i18n="@@searchAction">Search</button>
       </form>
-      <button class="primary" type="button" (click)="startNewItem()" i18n="@@addLocalItem">
-        Add local item
+      <button class="primary add-item-action" type="button" (click)="startNewItem()">
+        <span aria-hidden="true">＋</span><span i18n="@@addLocalItem">Add local item</span>
       </button>
     </section>
 
     <div class="item-layout" [class.with-editor]="showItemForm()">
       <section class="local-item-grid" aria-label="Local items" i18n-aria-label="@@localItemsLabel">
         @for (item of items(); track item.id) {
-          <button class="local-item-card" type="button" (click)="editItem(item)">
-            <span class="item-model">{{ item.name }}</span>
-            <span>{{ item.modelManufacturer || '—' }} · {{ item.series || '—' }}</span>
-            <span>{{ item.scale || '—' }} · {{ item.lifecycleStatus }}</span>
-            <span>{{ item.price === null ? '—' : item.price + ' ' + (item.currency || '') }}</span>
+          <button
+            class="local-item-card"
+            type="button"
+            (click)="editItem(item)"
+            [attr.aria-label]="itemCardLabel(item)"
+          >
+            <span class="item-thumbnail" aria-hidden="true">
+              @if (itemPhotoUrl(item.id); as photoUrl) {
+                <img [src]="photoUrl" alt="" />
+              } @else {
+                <span class="thumbnail-placeholder"></span>
+              }
+            </span>
+            <span class="item-card-copy">
+              <strong class="item-model">{{ item.name }}</strong>
+              @if (itemIdentity(item); as identity) {
+                <span class="item-identity">{{ identity }}</span>
+              }
+              <span class="item-badges">
+                <span>{{ lifecycleLabel(item.lifecycleStatus) }}</span>
+                @if (item.holdingRole === 'duplicate') {
+                  <span i18n="@@holdingDuplicate">Duplicate</span>
+                }
+                @if (item.price !== null) {
+                  <span>{{ itemPrice(item) }}</span>
+                }
+              </span>
+            </span>
+            <span class="item-disclosure" aria-hidden="true">›</span>
           </button>
         } @empty {
-          <p class="empty-state" i18n="@@localCollectionEmpty">No local items match this view.</p>
+          <div class="empty-state compact-empty">
+            <span aria-hidden="true">◇</span>
+            <p i18n="@@localCollectionEmpty">No local items match this view.</p>
+          </div>
         }
       </section>
 
       @if (showItemForm()) {
-        <aside class="item-editor ui-surface">
+        <aside class="item-editor ui-surface" aria-labelledby="local-editor-title">
           <header>
-            <h2>{{ editorTitle() }}</h2>
+            <div>
+              <p class="ui-eyebrow" i18n="@@localItemDetails">Model details</p>
+              <h2 id="local-editor-title">{{ editorTitle() }}</h2>
+            </div>
             <button
+              class="editor-close"
               type="button"
               (click)="cancelItem()"
               i18n-aria-label="@@closeAction"
@@ -271,74 +318,123 @@
             </button>
           </header>
           <form (ngSubmit)="saveItem()">
-            <label for="local-name" i18n="@@localItemName">Model name</label
-            ><input
-              id="local-name"
-              name="name"
-              [(ngModel)]="itemDraft.name"
-              maxlength="500"
-              required
-            />
-            <label for="local-manufacturer" i18n="@@modelManufacturer">Model manufacturer</label
-            ><input
-              id="local-manufacturer"
-              name="manufacturer"
-              [(ngModel)]="itemDraft.modelManufacturer"
-              maxlength="300"
-            />
-            <label for="local-series" i18n="@@series">Series</label
-            ><input
-              id="local-series"
-              name="series"
-              [(ngModel)]="itemDraft.series"
-              maxlength="300"
-            />
-            <label for="local-scale" i18n="@@scale">Scale</label
-            ><input id="local-scale" name="scale" [(ngModel)]="itemDraft.scale" maxlength="50" />
-            <div class="form-pair">
-              <label for="local-price" i18n="@@purchasePrice">Purchase price</label
-              ><input
-                id="local-price"
-                name="price"
-                [(ngModel)]="itemDraft.price"
-                inputmode="decimal"
-              /><label for="local-currency" i18n="@@currency">Currency</label
-              ><input
-                id="local-currency"
-                name="currency"
-                [(ngModel)]="itemDraft.currency"
-                maxlength="3"
-                placeholder="RUB"
-                i18n-placeholder="@@currencyRUBPlaceholder"
+            <fieldset>
+              <legend i18n="@@localIdentitySection">Identity</legend>
+              <label for="local-name" i18n="@@localItemName">Model name</label>
+              <input
+                id="local-name"
+                name="name"
+                [(ngModel)]="itemDraft.name"
+                maxlength="500"
+                required
               />
-            </div>
-            <label for="local-date" i18n="@@localAcquisitionDate">Acquisition date</label
-            ><input
-              id="local-date"
-              name="date"
-              [(ngModel)]="itemDraft.acquisitionDate"
-              type="date"
-            />
-            <label for="local-role" i18n="@@holdingRole">Holding role</label
-            ><select id="local-role" name="role" [(ngModel)]="itemDraft.holdingRole">
-              <option value="collection" i18n="@@holdingCollection">Collection</option>
-              <option value="duplicate" i18n="@@holdingDuplicate">Duplicate</option>
-            </select>
-            <label for="local-lifecycle" i18n="@@lifecycleStatus">Ownership status</label
-            ><select id="local-lifecycle" name="lifecycle" [(ngModel)]="itemDraft.lifecycleStatus">
-              <option value="owned" i18n="@@owned">Owned</option>
-              <option value="sold" i18n="@@sold">Sold</option>
-              <option value="exchanged" i18n="@@exchanged">Exchanged</option>
-              <option value="lost" i18n="@@lost">Lost</option>
-              <option value="gifted" i18n="@@gifted">Gifted</option>
-            </select>
-            <label for="local-notes" i18n="@@privateNotes">Private notes</label
-            ><textarea
-              id="local-notes"
-              name="notes"
-              [(ngModel)]="itemDraft.notes"
-              rows="4"
-            ></textarea>
+              <div class="field-grid">
+                <div>
+                  <label for="local-manufacturer" i18n="@@modelManufacturer"
+                    >Model manufacturer</label
+                  ><input
+                    id="local-manufacturer"
+                    name="manufacturer"
+                    [(ngModel)]="itemDraft.modelManufacturer"
+                    maxlength="300"
+                  />
+                </div>
+                <div>
+                  <label for="local-series" i18n="@@series">Series</label
+                  ><input
+                    id="local-series"
+                    name="series"
+                    [(ngModel)]="itemDraft.series"
+                    maxlength="300"
+                  />
+                </div>
+                <div class="short-field">
+                  <label for="local-scale" i18n="@@scale">Scale</label
+                  ><input
+                    id="local-scale"
+                    name="scale"
+                    [(ngModel)]="itemDraft.scale"
+                    maxlength="50"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend i18n="@@localPurchaseSection">Purchase</legend>
+              <div class="field-grid purchase-fields">
+                <div>
+                  <label for="local-price" i18n="@@purchasePrice">Purchase price</label
+                  ><input
+                    id="local-price"
+                    name="price"
+                    [(ngModel)]="itemDraft.price"
+                    inputmode="decimal"
+                  />
+                </div>
+                <div class="short-field">
+                  <label for="local-currency" i18n="@@currency">Currency</label
+                  ><input
+                    id="local-currency"
+                    name="currency"
+                    [(ngModel)]="itemDraft.currency"
+                    maxlength="3"
+                    placeholder="RUB"
+                    i18n-placeholder="@@currencyRUBPlaceholder"
+                  />
+                </div>
+                <div>
+                  <label for="local-date" i18n="@@localAcquisitionDate">Acquisition date</label
+                  ><input
+                    id="local-date"
+                    name="date"
+                    [(ngModel)]="itemDraft.acquisitionDate"
+                    type="date"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend i18n="@@localStatusSection">Collection status</legend>
+              <div class="field-grid">
+                <div>
+                  <label for="local-role" i18n="@@holdingRole">Holding role</label
+                  ><select id="local-role" name="role" [(ngModel)]="itemDraft.holdingRole">
+                    <option value="collection" i18n="@@holdingCollection">Collection</option>
+                    <option value="duplicate" i18n="@@holdingDuplicate">Duplicate</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="local-lifecycle" i18n="@@lifecycleStatus">Ownership status</label
+                  ><select
+                    id="local-lifecycle"
+                    name="lifecycle"
+                    [(ngModel)]="itemDraft.lifecycleStatus"
+                  >
+                    <option value="owned" i18n="@@owned">Owned</option>
+                    <option value="sold" i18n="@@sold">Sold</option>
+                    <option value="exchanged" i18n="@@exchanged">Exchanged</option>
+                    <option value="lost" i18n="@@lost">Lost</option>
+                    <option value="gifted" i18n="@@gifted">Gifted</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend i18n="@@localNotesSection">Notes</legend>
+              <label for="local-notes" class="sr-only" i18n="@@privateNotes">Private notes</label>
+              <textarea
+                id="local-notes"
+                name="notes"
+                [(ngModel)]="itemDraft.notes"
+                rows="4"
+                placeholder="Add private notes"
+                i18n-placeholder="@@localNotesPlaceholder"
+              ></textarea>
+            </fieldset>
+
             <div class="form-actions">
               <button
                 class="primary"
@@ -350,7 +446,7 @@
               </button>
               @if (selectedItem(); as item) {
                 <button
-                  class="danger"
+                  class="danger quiet-danger"
                   type="button"
                   [disabled]="busy()"
                   (click)="deleteItem(item)"
@@ -361,25 +457,43 @@
               }
             </div>
           </form>
+
           @if (selectedItem()) {
             <section class="photo-editor">
-              <h3 i18n="@@localPhotos">Local photos</h3>
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                [disabled]="busy()"
-                (change)="addPhotos($event)"
-              />
+              <div class="photo-heading">
+                <div>
+                  <h3 i18n="@@localPhotos">Local photos</h3>
+                  <p i18n="@@localPhotosStayPrivate">
+                    Originals stay on this device and in your Portable ZIP backup.
+                  </p>
+                </div>
+                <label class="file-picker-control photo-picker">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    [disabled]="busy()"
+                    (change)="addPhotos($event)"
+                  />
+                  <span i18n="@@addPhotos">Add photos</span>
+                </label>
+              </div>
               <div class="photo-grid">
                 @for (photo of photos(); track photo.id) {
                   <figure>
                     <img [src]="photo.url" [alt]="photo.filename" />
-                    <figcaption>{{ photo.filename }}</figcaption>
-                    <button type="button" (click)="deletePhoto(photo)" i18n="@@deletePhoto">
-                      Delete photo
+                    <figcaption title="{{ photo.filename }}">{{ photo.filename }}</figcaption>
+                    <button
+                      class="photo-delete"
+                      type="button"
+                      (click)="deletePhoto(photo)"
+                      [attr.aria-label]="deletePhotoLabel(photo.filename)"
+                    >
+                      <span aria-hidden="true">×</span>
                     </button>
                   </figure>
+                } @empty {
+                  <p class="photo-empty" i18n="@@localNoPhotos">No photos yet.</p>
                 }
               </div>
             </section>
@@ -388,7 +502,8 @@
       }
     </div>
   } @else {
-    <section class="empty-state">
+    <section class="empty-state onboarding-empty">
+      <span aria-hidden="true">＋</span>
       <h2 i18n="@@startLocalCollection">Create your first local collection</h2>
       <p i18n="@@startLocalCollectionHelp">
         No sign-in or server connection is required. Export a Portable ZIP after adding data.

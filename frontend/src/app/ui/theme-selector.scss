@@ -43,3 +43,51 @@ select {
   min-height: 2.35rem;
   padding-block: 0.4rem;
 }
+
+.icon-only {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  display: inline-grid;
+  height: 2.75rem;
+  justify-items: center;
+  position: relative;
+  width: 2.75rem;
+}
+
+.icon-only:has(select:focus-visible) {
+  outline: 3px solid var(--smc-focus-ring);
+  outline-offset: 2px;
+}
+
+.icon-only .theme-selector-label {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.icon-only .theme-current-icon {
+  display: inline-grid;
+  font-size: 1.7rem;
+  height: 100%;
+  place-items: center;
+  pointer-events: none;
+  width: 100%;
+}
+
+.icon-only select {
+  appearance: none;
+  cursor: pointer;
+  height: 100%;
+  inset: 0;
+  min-height: 0;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  width: 100%;
+}

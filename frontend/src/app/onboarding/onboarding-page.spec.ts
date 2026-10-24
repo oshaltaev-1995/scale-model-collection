@@ -125,6 +125,9 @@ describe('OnboardingPage', () => {
     const title = fixture.nativeElement.querySelector('.ready-title') as HTMLElement;
     expect(title.textContent?.replace(/\s+/gu, ' ').trim()).toBe('Add to it your first item.');
     expect(title.querySelector('.keep-together')?.textContent?.trim()).toBe('your first item.');
+    expect(fixture.nativeElement.querySelector('a[routerlink="/apps"]')?.textContent).toContain(
+      'OMA on your devices',
+    );
   });
 
   it('marks only an explicit skip and returns home', async () => {

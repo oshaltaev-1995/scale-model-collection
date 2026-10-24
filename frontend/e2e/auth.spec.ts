@@ -149,7 +149,7 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
 
   await page.goto(gateway);
   await expect(page).toHaveURL(`${russianOrigin}/home`, { timeout: 15_000 });
-  await expect(page).toHaveTitle('OMA VERSTAS');
+  await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
   expect(rootCsp).toContain("script-src 'self'");
   expect(cspDirective(rootCsp, 'script-src')).not.toContain("'unsafe-inline'");
 
@@ -166,7 +166,7 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
 
   await page.goto(gateway);
   await expect(page).toHaveURL(`${russianOrigin}/login`);
-  await expect(page).toHaveTitle('OMA VERSTAS');
+  await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
   expect(scriptErrors).toEqual([]);
 });
 
@@ -187,12 +187,15 @@ test('English and Russian entrypoints load under the production CSP without brow
   await page.unroute('**/api/v1/auth/me');
   await mockAnonymousSession(page, new URL(englishOrigin).origin);
 
-  for (const origin of [englishOrigin, russianOrigin]) {
+  for (const [origin, title] of [
+    [englishOrigin, 'OMA VERSTAS — Scale Model Collections'],
+    [russianOrigin, 'OMA VERSTAS — Коллекции масштабных моделей'],
+  ] as const) {
     const response = await page.goto(`${origin}/login`);
     const csp = response?.headers()['content-security-policy'] ?? '';
     expect(csp).toContain("script-src 'self'");
     expect(cspDirective(csp, 'script-src')).not.toContain("'unsafe-inline'");
-    await expect(page).toHaveTitle('OMA VERSTAS');
+    await expect(page).toHaveTitle(title);
   }
 
   expect(scriptErrors).toEqual([]);
@@ -340,7 +343,12 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
   await expect(navigation).toBeHidden();
   await expect(mobileMenu).toBeFocused();
   await expectNoHorizontalOverflow(page);
-  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+  expect(
+    await page.evaluate(() => ({
+      localKeys: Object.keys(localStorage).sort(),
+      sessionKeys: Object.keys(sessionStorage).sort(),
+    })),
+  ).toEqual({ localKeys: ['oma-verstas.locale'], sessionKeys: [] });
 });
 
 test('verification link preserves its token and posts to the verification endpoint', async ({
@@ -545,7 +553,7 @@ test('Russian registration is localized and fits a representative phone viewport
   await page.locator('#accept-terms').check();
   await page.locator('#acknowledge-privacy').check();
   await page.getByRole('button', { name: 'Создать аккаунт' }).click();
-  await expect(page.getByRole('status')).toContainText('Проверьте почту');
+  await expect(page.getByText('Проверьте почту, чтобы завершить регистрацию.')).toBeVisible();
   expect(registrationPayload).toEqual({
     email: 'new-collector@example.test',
     password: 'a secure password for registration',

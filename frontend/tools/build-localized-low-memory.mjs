@@ -69,6 +69,7 @@ try {
 
   const locales = (await readdir(outputDirectory)).filter((entry) => ['en', 'ru'].includes(entry));
   if (locales.length !== 2) throw new Error('Low-memory build did not produce both locale bundles');
+  await import('./write-localized-root.mjs');
   console.log(`Low-memory localized build ready: ${basename(outputDirectory)}/{en,ru}`);
 } finally {
   await rm(stagingRoot, { force: true, recursive: true });

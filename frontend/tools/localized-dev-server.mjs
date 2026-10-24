@@ -107,9 +107,14 @@ const server = createServer(async (req, res) => {
   const relative = decodeURIComponent(match[2] ?? '');
   const localeDirectory = resolve(outputDirectory, locale);
   const requested = resolve(localeDirectory, relative || 'index.html');
+  const requestedIndex = resolve(requested, 'index.html');
   const safe = requested === localeDirectory || requested.startsWith(`${localeDirectory}${sep}`);
   const candidate =
-    safe && (await existingFile(requested)) ? requested : resolve(localeDirectory, 'index.html');
+    safe && (await existingFile(requested))
+      ? requested
+      : safe && (await existingFile(requestedIndex))
+        ? requestedIndex
+        : resolve(localeDirectory, 'index.html');
   if (!(await existingFile(candidate))) {
     res.writeHead(503, { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '1' });
     res.end('Localized frontend is building');

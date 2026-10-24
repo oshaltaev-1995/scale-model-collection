@@ -238,6 +238,14 @@ describe('public project-support route', () => {
   });
 });
 
+describe('public apps route', () => {
+  it('keeps platform information public during Closed Alpha', () => {
+    const route = routes.find((candidate) => candidate.path === 'apps');
+    expect(route?.canActivate).toBeUndefined();
+    expect(route?.loadComponent).toBeDefined();
+  });
+});
+
 describe('messagingExchangeGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 

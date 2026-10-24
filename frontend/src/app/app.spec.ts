@@ -100,6 +100,12 @@ describe('App', () => {
     expect(
       fixture.nativeElement.querySelector('footer a[routerlink="/support-project"]')?.textContent,
     ).toContain('Support OMA VERSTAS');
+    expect(
+      fixture.nativeElement.querySelector('header a[routerlink="/apps"]')?.textContent,
+    ).toContain('Apps');
+    expect(
+      fixture.nativeElement.querySelector('footer a[routerlink="/apps"]')?.textContent,
+    ).toContain('Apps');
   });
 
   it('uses a compact native mode switch and opens account mode in the system browser', async () => {
@@ -165,6 +171,9 @@ describe('App', () => {
       fixture.nativeElement.querySelector('.app-sidebar a[routerlink="/support-project"]')
         ?.textContent,
     ).toContain('Support OMA VERSTAS');
+    expect(
+      fixture.nativeElement.querySelector('.app-sidebar a[routerlink="/apps"]')?.textContent,
+    ).toContain('Apps');
   });
 
   it('places Messages before Notifications and caps its unread badge visibly at 99+', () => {

@@ -148,6 +148,10 @@ export const routes: Routes = [
       import('./support/support-project-page').then((module) => module.SupportProjectPage),
   },
   {
+    path: 'apps',
+    loadComponent: () => import('./apps/apps-page').then((module) => module.AppsPage),
+  },
+  {
     path: 'account',
     canActivate: [authenticatedGuard],
     loadComponent: () => import('./auth/account-page').then((module) => module.AccountPage),

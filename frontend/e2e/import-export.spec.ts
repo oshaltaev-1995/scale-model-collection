@@ -267,6 +267,9 @@ async function mockSession(page: Page, base = origin, locale = 'en'): Promise<vo
   await page.route(`**/api/v1/collections/${collectionId}/characteristics`, (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
+  await page.route('**/api/v1/restores**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
 }
 
 test('phone import maps a non-first header, previews normalized rows, and applies once', async ({

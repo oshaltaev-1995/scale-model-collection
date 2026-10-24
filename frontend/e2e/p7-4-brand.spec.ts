@@ -25,7 +25,11 @@ for (const [locale, origin] of [
     ]) {
       await page.setViewportSize(viewport);
       await page.goto(`${origin}/login`);
-      await expect(page).toHaveTitle('OMA VERSTAS');
+      await expect(page).toHaveTitle(
+        locale === 'en'
+          ? 'OMA VERSTAS — Scale Model Collections'
+          : 'OMA VERSTAS — Коллекции масштабных моделей',
+      );
       await expect(page.locator('.site-header .brand').first()).toContainText('OMA VERSTAS');
       await expect(page.locator('.auth-hero-caption strong')).toHaveText(
         locale === 'en' ? 'Your collection, your space.' : 'Своя коллекция — своё пространство',

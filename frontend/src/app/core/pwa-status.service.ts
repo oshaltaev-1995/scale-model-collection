@@ -49,7 +49,7 @@ export class PwaStatusService implements OnDestroy {
       const response = await fetch(new URL('/health/live', window.location.origin), {
         cache: 'no-store',
         credentials: 'omit',
-        method: 'HEAD',
+        method: 'GET',
         signal: timeout.signal,
       });
       this.online.set(response.ok);

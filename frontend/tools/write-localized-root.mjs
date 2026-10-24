@@ -1,6 +1,10 @@
-import { copyFile, mkdir, readFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { execFile } from 'node:child_process';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+
+import { publicSiteMetadata, socialImageUrl } from './site-metadata.mjs';
 
 const toolsDirectory = dirname(fileURLToPath(import.meta.url));
 const projectDirectory = resolve(toolsDirectory, '..');
@@ -9,6 +13,47 @@ const localizedOutput = resolve(
   process.argv[2] ?? 'dist/scale-model-collection/browser',
 );
 const output = resolve(localizedOutput, 'index.html');
+const nativeBuild = localizedOutput.includes('scale-model-collection-native');
+const execFileAsync = promisify(execFile);
+
+function escapeAttribute(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+}
+
+function withPublicMetadata(index, locale, page) {
+  const metadata = publicSiteMetadata[locale][page];
+  const canonical = `https://omaverstas.com${metadata.path}`;
+  const alternateLocale = locale === 'ru' ? 'en_US' : 'ru_RU';
+  const block = `
+    <!-- oma-social-metadata:start -->
+    <link rel="canonical" href="${canonical}" />
+    <meta property="og:title" content="${escapeAttribute(metadata.title)}" />
+    <meta property="og:description" content="${escapeAttribute(metadata.description)}" />
+    <meta property="og:image" content="${socialImageUrl}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1672" />
+    <meta property="og:image:height" content="941" />
+    <meta property="og:image:alt" content="${escapeAttribute(metadata.imageAlt)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:site_name" content="OMA VERSTAS" />
+    <meta property="og:locale" content="${metadata.locale}" />
+    <meta property="og:locale:alternate" content="${alternateLocale}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeAttribute(metadata.title)}" />
+    <meta name="twitter:description" content="${escapeAttribute(metadata.description)}" />
+    <meta name="twitter:image" content="${socialImageUrl}" />
+    <meta name="twitter:image:alt" content="${escapeAttribute(metadata.imageAlt)}" />
+    <!-- oma-social-metadata:end -->`;
+  return index
+    .replace(/<title>.*?<\/title>/su, `<title>${metadata.title}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/su,
+      `<meta name="description" content="${escapeAttribute(metadata.description)}" />`,
+    )
+    .replace(/\s*<!-- oma-social-metadata:start -->.*?<!-- oma-social-metadata:end -->/su, '')
+    .replace('</head>', `${block}\n  </head>`);
+}
 
 for (const locale of ['en', 'ru']) {
   const indexPath = resolve(localizedOutput, locale, 'index.html');
@@ -19,6 +64,28 @@ for (const locale of ['en', 'ru']) {
         'this is incompatible with the production script-src policy.',
     );
   }
+  if (!nativeBuild) {
+    const localizedIndex = withPublicMetadata(index, locale, 'site');
+    await writeFile(indexPath, localizedIndex);
+    const appsDirectory = resolve(localizedOutput, locale, 'apps');
+    await mkdir(appsDirectory, { recursive: true });
+    await writeFile(
+      resolve(appsDirectory, 'index.html'),
+      withPublicMetadata(index, locale, 'apps'),
+    );
+    // Angular generates ngsw.json before this metadata pass. Regenerate it so
+    // the crawler-visible index remains a valid, cacheable offline shell.
+    await execFileAsync(
+      process.execPath,
+      [
+        resolve(projectDirectory, 'node_modules/@angular/service-worker/ngsw-config.js'),
+        relative(projectDirectory, resolve(localizedOutput, locale)),
+        'ngsw-config.json',
+        `/${locale}/`,
+      ],
+      { cwd: projectDirectory },
+    );
+  }
 }
 
 await mkdir(dirname(output), { recursive: true });
@@ -27,3 +94,11 @@ await copyFile(
   resolve(toolsDirectory, 'locale-root.js'),
   resolve(localizedOutput, 'locale-root.js'),
 );
+if (!nativeBuild) {
+  const brandDirectory = resolve(localizedOutput, 'brand');
+  await mkdir(brandDirectory, { recursive: true });
+  await copyFile(
+    resolve(projectDirectory, 'public/brand/oma-verstas-social-preview.png'),
+    resolve(brandDirectory, 'oma-verstas-social-preview.png'),
+  );
+}

@@ -26,7 +26,7 @@ async function waitForInstalledShell(page: import('@playwright/test').Page): Pro
 test('installed app keeps local CRUD, photos and Portable ZIP restore working offline', async ({
   browser,
 }) => {
-  const sourceContext = await browser.newContext();
+  const sourceContext = await browser.newContext({ serviceWorkers: 'allow' });
   const source = await sourceContext.newPage();
   const apiMutations: string[] = [];
   source.on('request', (request) => {
@@ -82,13 +82,14 @@ test('installed app keeps local CRUD, photos and Portable ZIP restore working of
   const backupPath = await download.path();
   expect(backupPath).toBeTruthy();
 
-  const targetContext = await browser.newContext();
+  const targetContext = await browser.newContext({ serviceWorkers: 'allow' });
   const target = await targetContext.newPage();
   await blockApi(target);
   await target.goto(`${englishOrigin}/collections/local`);
   await waitForInstalledShell(target);
   await targetContext.setOffline(true);
   await target.reload();
+  await target.getByText('Restore Portable ZIP on this device', { exact: true }).click();
   await target.locator('input[type=file][accept*="zip"]').setInputFiles(backupPath!);
   await expect(target.getByText('Verified preview')).toBeVisible();
   await target.getByRole('button', { name: 'Create these local collections' }).click();

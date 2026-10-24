@@ -23551,6 +23551,43 @@
           <context context-type="linenumber">654</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="navApps" datatype="html"><source>Apps</source></trans-unit>
+      <trans-unit id="appsEyebrow" datatype="html"><source>One OMA VERSTAS</source></trans-unit>
+      <trans-unit id="appsTitle" datatype="html"><source>OMA VERSTAS on your devices</source></trans-unit>
+      <trans-unit id="appsLead" datatype="html"><source> Keep your scale-model collection at home and on the move. Use OMA VERSTAS on a computer, iPhone or in a browser. </source></trans-unit>
+      <trans-unit id="appsNativeLabel" datatype="html"><source>Native applications</source></trans-unit>
+      <trans-unit id="appsTestingStatus" datatype="html"><source>Testing</source></trans-unit>
+      <trans-unit id="appsMacTitle" datatype="html"><source>OMA VERSTAS for macOS</source></trans-unit>
+      <trans-unit id="appsMacBody" datatype="html"><source> An on-device collection, photos, search, statistics and Portable ZIP. No permanent internet connection is required. </source></trans-unit>
+      <trans-unit id="appsLocalStorageFeature" datatype="html"><source>On-device storage</source></trans-unit>
+      <trans-unit id="appsOfflineFeature" datatype="html"><source>Works offline</source></trans-unit>
+      <trans-unit id="appsZipFeature" datatype="html"><source>ZIP backups</source></trans-unit>
+      <trans-unit id="appsDownloadMac" datatype="html"><source> Download for macOS </source></trans-unit>
+      <trans-unit id="appsPublicPreparing" datatype="html"><source> Public version in preparation </source></trans-unit>
+      <trans-unit id="appsIphoneTestingStatus" datatype="html"><source>Testing on iPhone</source></trans-unit>
+      <trans-unit id="appsIphoneTitle" datatype="html"><source>OMA VERSTAS for iPhone</source></trans-unit>
+      <trans-unit id="appsIphoneBody" datatype="html"><source> Keep your personal collection on your phone, add photos, browse models and save portable backups. </source></trans-unit>
+      <trans-unit id="appsPocketFeature" datatype="html"><source>Your collection close at hand</source></trans-unit>
+      <trans-unit id="appsDevicePhotosFeature" datatype="html"><source>Photos from your device</source></trans-unit>
+      <trans-unit id="appsOfflineZipFeature" datatype="html"><source>Offline and Portable ZIP</source></trans-unit>
+      <trans-unit id="appsOpenIos" datatype="html"><source> Open iPhone distribution </source></trans-unit>
+      <trans-unit id="appsWebStatus" datatype="html"><source>Web version</source></trans-unit>
+      <trans-unit id="appsWebTitle" datatype="html"><source>OMA VERSTAS in your browser</source></trans-unit>
+      <trans-unit id="appsWebBody" datatype="html"><source>Use the web version without installing a separate application.</source></trans-unit>
+      <trans-unit id="appsPwaNote" datatype="html"><source> After the combined Web/PWA release is published and verified, supported desktop browsers can install the web app. On iPhone, Safari can add it to the Home Screen. </source></trans-unit>
+      <trans-unit id="appsOpenWeb" datatype="html"><source> Open web version </source></trans-unit>
+      <trans-unit id="appsStorageEyebrow" datatype="html"><source>Storage modes</source></trans-unit>
+      <trans-unit id="appsStorageTitle" datatype="html"><source>Where will my collections be stored?</source></trans-unit>
+      <trans-unit id="appsDeviceStorageBody" datatype="html"><source>Data and photos stay on the device.</source></trans-unit>
+      <trans-unit id="appsDeviceOfflineBody" datatype="html"><source>You can work without an internet connection.</source></trans-unit>
+      <trans-unit id="appsDeviceAccountBody" datatype="html"><source>An account is not required.</source></trans-unit>
+      <trans-unit id="appsAccountStorageTitle" datatype="html"><source>In your OMA account</source></trans-unit>
+      <trans-unit id="appsAccountStorageBody" datatype="html"><source> Server collections, Catalogue, Community, Messages and Exchange are available within your permitted access. Online functions require a connection and authorization. </source></trans-unit>
+      <trans-unit id="appsNoSyncNote" datatype="html"><source> On-device collections do not yet synchronize automatically with your account. Use Portable ZIP for an explicit transfer between supported clients. </source></trans-unit>
+      <trans-unit id="appsBackupsLabel" datatype="html"><source>Portable backups</source></trans-unit>
+      <trans-unit id="appsBackupsTitle" datatype="html"><source>Keep a portable backup</source></trans-unit>
+      <trans-unit id="appsBackupsBody" datatype="html"><source> Portable ZIP keeps structured collection data and photographs together for an explicit backup or move. OMA does not add separate local-data encryption in this release. </source></trans-unit>
+      <trans-unit id="onboardingDevicesLink" datatype="html"><source> OMA on your devices </source></trans-unit>
     </body>
   </file>
 </xliff>

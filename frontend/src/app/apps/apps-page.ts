@@ -1,0 +1,81 @@
+import { DOCUMENT } from '@angular/common';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
+import { RouterLink } from '@angular/router';
+
+import { LocaleService } from '../core/locale.service';
+import { APP_PLATFORM_RELEASES, AppPlatformRelease } from './apps-platform.config';
+
+@Component({
+  imports: [RouterLink],
+  selector: 'app-apps-page',
+  styleUrl: './apps-page.scss',
+  templateUrl: './apps-page.html',
+})
+export class AppsPage implements OnInit, OnDestroy {
+  private readonly document = inject(DOCUMENT);
+  private readonly meta = inject(Meta);
+  private readonly title = inject(Title);
+  protected readonly locale = inject(LocaleService);
+  protected readonly releases = APP_PLATFORM_RELEASES;
+
+  ngOnInit(): void {
+    const isRussian = this.locale.current === 'ru';
+    const title = isRussian
+      ? 'Приложения OMA VERSTAS — macOS, iPhone и Web'
+      : 'OMA VERSTAS apps — macOS, iPhone and Web';
+    const description = isRussian
+      ? 'OMA VERSTAS на компьютере, iPhone и в браузере: локальные коллекции, работа без сети и переносимые резервные копии.'
+      : 'Use OMA VERSTAS on a computer, iPhone or in a browser with on-device collections, offline access and portable backups.';
+    const canonical = `https://omaverstas.com/${this.locale.current}/apps`;
+    const image = 'https://omaverstas.com/brand/oma-verstas-social-preview.png';
+
+    this.title.setTitle(title);
+    this.updateMeta('name', 'description', description);
+    this.updateMeta('property', 'og:title', title);
+    this.updateMeta('property', 'og:description', description);
+    this.updateMeta('property', 'og:url', canonical);
+    this.updateMeta('property', 'og:image', image);
+    this.updateMeta('name', 'twitter:title', title);
+    this.updateMeta('name', 'twitter:description', description);
+    this.updateMeta('name', 'twitter:image', image);
+    this.canonicalLink().href = canonical;
+  }
+
+  ngOnDestroy(): void {
+    const isRussian = this.locale.current === 'ru';
+    const title = isRussian
+      ? 'OMA VERSTAS — Коллекции масштабных моделей'
+      : 'OMA VERSTAS — Scale Model Collections';
+    const description = isRussian
+      ? 'Каталог масштабных моделей автомобилей, личные коллекции и сообщество коллекционеров.'
+      : 'A scale model car catalogue, personal collections and a community for collectors.';
+    const canonical = `https://omaverstas.com/${this.locale.current}/`;
+    this.title.setTitle(title);
+    this.updateMeta('name', 'description', description);
+    this.updateMeta('property', 'og:title', title);
+    this.updateMeta('property', 'og:description', description);
+    this.updateMeta('property', 'og:url', canonical);
+    this.updateMeta('name', 'twitter:title', title);
+    this.updateMeta('name', 'twitter:description', description);
+    this.canonicalLink().href = canonical;
+  }
+
+  protected hasPublicAction(release: AppPlatformRelease): boolean {
+    return release.status === 'available' && Boolean(release.publicUrl);
+  }
+
+  private updateMeta(attribute: 'name' | 'property', key: string, content: string): void {
+    this.meta.updateTag({ [attribute]: key, content }, `${attribute}='${key}'`);
+  }
+
+  private canonicalLink(): HTMLLinkElement {
+    let link = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = this.document.createElement('link');
+      link.rel = 'canonical';
+      this.document.head.append(link);
+    }
+    return link;
+  }
+}

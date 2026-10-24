@@ -2005,6 +2005,21 @@ Visual evidence is stored outside Git in the dated Native Mobile UX artifacts fo
 owner's Documents directory. No Catalogue change, sync, production access, deployment, push, merge,
 TestFlight or App Store action occurred.
 
+**2026-10-24 unified local release candidate RC-1:** the accepted import/Portable ZIP, local
+collections, Web/PWA, six-series DeAgostini expansion and Tauri macOS/iOS milestones now coexist in
+one linear candidate tree. A public `/en/apps` and `/ru/apps` information surface explains the
+tested-but-not-public macOS/iPhone clients, the available web entry point, local/account storage and
+the absence of automatic synchronization; native download controls stay absent until both a verified
+stable URL and `available` status are configured. Crawler-visible localized Open Graph/Twitter
+metadata and the owner's 1200 × 630 OMA social card are emitted in the initial HTML without Angular
+execution and excluded from native bundles. An isolated 1,042-item Catalogue cycle independently
+reconfirmed 1,198 final items, 641 DeAgostini items, ten DeAgostini series, 156 creates, 157 stable
+UUID reassignments, 228 preserved media relationships, idempotent apply and safe rollback/reapply.
+Schema remains locally at `20261023_0061`; production remains on `20261022_0060`. RC-1 has not been
+pushed, merged, passed through Selectel or deployed. It must proceed through independent integration
+review before the full release gate, backup and one controlled deployment. See
+[`UNIFIED_RELEASE_CANDIDATE_RC1.md`](UNIFIED_RELEASE_CANDIDATE_RC1.md).
+
 **2026-10-23 local native client candidate — macOS foundation, initial iOS prerequisite blocker:**
 the owner authorized a local-only exception to the earlier native-client deferral. Tauri 2 now wraps
 the same localized Angular application with embedded offline assets, a separate native build tree,

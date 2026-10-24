@@ -15,6 +15,9 @@ for (const locale of ['en', 'ru']) {
   if (!nativeIndex.includes('native-entry.js')) {
     throw new Error(`Native ${locale} bundle is missing the custom-protocol entry shim.`);
   }
+  if (nativeIndex.includes('oma-social-metadata:start')) {
+    throw new Error(`Native ${locale} bundle unexpectedly contains public crawler metadata.`);
+  }
   if (nativeIndex.includes('ngsw-worker.js')) {
     throw new Error(`Native ${locale} bundle unexpectedly registers the Angular Service Worker.`);
   }

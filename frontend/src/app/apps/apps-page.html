@@ -1,0 +1,134 @@
+<article class="apps-page">
+  <header class="apps-hero">
+    <div class="hero-copy">
+      <img
+        class="hero-mark"
+        src="brand/oma-verstas-illustration-primary-transparent.svg"
+        width="1659"
+        height="948"
+        alt="OMA VERSTAS"
+        i18n-alt="@@applicationBrand"
+      />
+      <p class="eyebrow" i18n="@@appsEyebrow">One OMA VERSTAS</p>
+      <h1 i18n="@@appsTitle">OMA VERSTAS on your devices</h1>
+      <p class="lead" i18n="@@appsLead">
+        Keep your scale-model collection at home and on the move. Use OMA VERSTAS on a computer,
+        iPhone or in a browser.
+      </p>
+    </div>
+  </header>
+
+  <section
+    class="platform-grid"
+    aria-label="Native applications"
+    i18n-aria-label="@@appsNativeLabel"
+  >
+    <article class="platform-card">
+      <img class="platform-icon" src="apps/icons/macos.svg" width="96" height="96" alt="" />
+      <div class="platform-heading">
+        <p class="status" i18n="@@appsTestingStatus">Testing</p>
+        <h2 i18n="@@appsMacTitle">OMA VERSTAS for macOS</h2>
+      </div>
+      <p i18n="@@appsMacBody">
+        An on-device collection, photos, search, statistics and Portable ZIP. No permanent internet
+        connection is required.
+      </p>
+      <ul>
+        <li i18n="@@appsLocalStorageFeature">On-device storage</li>
+        <li i18n="@@appsOfflineFeature">Works offline</li>
+        <li i18n="@@appsZipFeature">ZIP backups</li>
+      </ul>
+      @if (hasPublicAction(releases.macos)) {
+        <a class="platform-action" [href]="releases.macos.publicUrl" i18n="@@appsDownloadMac">
+          Download for macOS
+        </a>
+      } @else {
+        <p class="availability" role="status" i18n="@@appsPublicPreparing">
+          Public version in preparation
+        </p>
+      }
+    </article>
+
+    <article class="platform-card">
+      <img class="platform-icon" src="apps/icons/iphone.svg" width="96" height="96" alt="" />
+      <div class="platform-heading">
+        <p class="status" i18n="@@appsIphoneTestingStatus">Testing on iPhone</p>
+        <h2 i18n="@@appsIphoneTitle">OMA VERSTAS for iPhone</h2>
+      </div>
+      <p i18n="@@appsIphoneBody">
+        Keep your personal collection on your phone, add photos, browse models and save portable
+        backups.
+      </p>
+      <ul>
+        <li i18n="@@appsPocketFeature">Your collection close at hand</li>
+        <li i18n="@@appsDevicePhotosFeature">Photos from your device</li>
+        <li i18n="@@appsOfflineZipFeature">Offline and Portable ZIP</li>
+      </ul>
+      @if (hasPublicAction(releases.ios)) {
+        <a class="platform-action" [href]="releases.ios.publicUrl" i18n="@@appsOpenIos">
+          Open iPhone distribution
+        </a>
+      } @else {
+        <p class="availability" role="status" i18n="@@appsPublicPreparing">
+          Public version in preparation
+        </p>
+      }
+    </article>
+  </section>
+
+  <section class="web-card" aria-labelledby="apps-web-title">
+    <img class="platform-icon" src="apps/icons/web.svg" width="96" height="96" alt="" />
+    <div>
+      <p class="status" i18n="@@appsWebStatus">Web version</p>
+      <h2 id="apps-web-title" i18n="@@appsWebTitle">OMA VERSTAS in your browser</h2>
+      <p i18n="@@appsWebBody">Use the web version without installing a separate application.</p>
+      <p class="install-note" i18n="@@appsPwaNote">
+        After the combined Web/PWA release is published and verified, supported desktop browsers can
+        install the web app. On iPhone, Safari can add it to the Home Screen.
+      </p>
+    </div>
+    @if (hasPublicAction(releases.web)) {
+      <a class="platform-action primary" [routerLink]="releases.web.publicUrl" i18n="@@appsOpenWeb">
+        Open web version
+      </a>
+    }
+  </section>
+
+  <section class="storage-section" aria-labelledby="apps-storage-title">
+    <header>
+      <p class="eyebrow" i18n="@@appsStorageEyebrow">Storage modes</p>
+      <h2 id="apps-storage-title" i18n="@@appsStorageTitle">
+        Where will my collections be stored?
+      </h2>
+    </header>
+    <div class="storage-grid">
+      <article>
+        <h3 i18n="@@storageChoiceDevice">On this device</h3>
+        <ul>
+          <li i18n="@@appsDeviceStorageBody">Data and photos stay on the device.</li>
+          <li i18n="@@appsDeviceOfflineBody">You can work without an internet connection.</li>
+          <li i18n="@@appsDeviceAccountBody">An account is not required.</li>
+        </ul>
+      </article>
+      <article>
+        <h3 i18n="@@appsAccountStorageTitle">In your OMA account</h3>
+        <p i18n="@@appsAccountStorageBody">
+          Server collections, Catalogue, Community, Messages and Exchange are available within your
+          permitted access. Online functions require a connection and authorization.
+        </p>
+      </article>
+    </div>
+    <p class="sync-note" i18n="@@appsNoSyncNote">
+      On-device collections do not yet synchronize automatically with your account. Use Portable ZIP
+      for an explicit transfer between supported clients.
+    </p>
+  </section>
+
+  <aside class="backup-note" aria-label="Portable backups" i18n-aria-label="@@appsBackupsLabel">
+    <strong i18n="@@appsBackupsTitle">Keep a portable backup</strong>
+    <span i18n="@@appsBackupsBody">
+      Portable ZIP keeps structured collection data and photographs together for an explicit backup
+      or move. OMA does not add separate local-data encryption in this release.
+    </span>
+  </aside>
+</article>

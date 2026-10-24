@@ -9,6 +9,7 @@
     "build:native": "ng build --localize --configuration production,native && node tools/write-localized-root.mjs dist/scale-model-collection-native/browser",
     "fixture:native": "node tools/generate-native-acceptance-fixture.mjs",
     "check:native-output": "node tools/check-native-output-isolation.mjs",
+    "check:social-metadata": "node tools/check-social-metadata.mjs",
     "build:low-memory": "node tools/build-localized-low-memory.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",

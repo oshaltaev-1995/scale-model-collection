@@ -2816,6 +2816,43 @@
       <trans-unit id="pwaUpdateAvailable" datatype="html"><source>A new OMA VERSTAS version is ready.</source><target state="final">Новая версия OMA VERSTAS готова.</target></trans-unit>
       <trans-unit id="pwaUpdateAction" datatype="html"><source>Update now</source><target state="final">Обновить сейчас</target></trans-unit>
       <trans-unit id="pwaUpdateError" datatype="html"><source>The app update could not be installed. Keep this tab open and retry when the connection is stable.</source><target state="final">Не удалось установить обновление приложения. Оставьте вкладку открытой и повторите попытку при стабильном подключении.</target></trans-unit>
+      <trans-unit id="navApps" datatype="html"><source>Apps</source><target state="final">Приложения</target></trans-unit>
+      <trans-unit id="appsEyebrow" datatype="html"><source>One OMA VERSTAS</source><target state="final">Единая OMA VERSTAS</target></trans-unit>
+      <trans-unit id="appsTitle" datatype="html"><source>OMA VERSTAS on your devices</source><target state="final">OMA VERSTAS на ваших устройствах</target></trans-unit>
+      <trans-unit id="appsLead" datatype="html"><source> Keep your scale-model collection at home and on the move. Use OMA VERSTAS on a computer, iPhone or in a browser. </source><target state="final">Ведите коллекцию масштабных моделей дома и в дороге. Используйте OMA VERSTAS на компьютере, iPhone или в браузере.</target></trans-unit>
+      <trans-unit id="appsNativeLabel" datatype="html"><source>Native applications</source><target state="final">Нативные приложения</target></trans-unit>
+      <trans-unit id="appsTestingStatus" datatype="html"><source>Testing</source><target state="final">Тестируется</target></trans-unit>
+      <trans-unit id="appsMacTitle" datatype="html"><source>OMA VERSTAS for macOS</source><target state="final">OMA VERSTAS для macOS</target></trans-unit>
+      <trans-unit id="appsMacBody" datatype="html"><source> An on-device collection, photos, search, statistics and Portable ZIP. No permanent internet connection is required. </source><target state="final">Локальная коллекция, фотографии, поиск, статистика и Portable ZIP. Работает без обязательного подключения к интернету.</target></trans-unit>
+      <trans-unit id="appsLocalStorageFeature" datatype="html"><source>On-device storage</source><target state="final">Локальное хранение</target></trans-unit>
+      <trans-unit id="appsOfflineFeature" datatype="html"><source>Works offline</source><target state="final">Работа без сети</target></trans-unit>
+      <trans-unit id="appsZipFeature" datatype="html"><source>ZIP backups</source><target state="final">Резервные копии ZIP</target></trans-unit>
+      <trans-unit id="appsDownloadMac" datatype="html"><source> Download for macOS </source><target state="final">Скачать для macOS</target></trans-unit>
+      <trans-unit id="appsPublicPreparing" datatype="html"><source> Public version in preparation </source><target state="final">Публичная версия готовится</target></trans-unit>
+      <trans-unit id="appsIphoneTestingStatus" datatype="html"><source>Testing on iPhone</source><target state="final">Тестируется на iPhone</target></trans-unit>
+      <trans-unit id="appsIphoneTitle" datatype="html"><source>OMA VERSTAS for iPhone</source><target state="final">OMA VERSTAS для iPhone</target></trans-unit>
+      <trans-unit id="appsIphoneBody" datatype="html"><source> Keep your personal collection on your phone, add photos, browse models and save portable backups. </source><target state="final">Ведите личную коллекцию на телефоне, добавляйте фотографии, просматривайте модели и сохраняйте резервные копии.</target></trans-unit>
+      <trans-unit id="appsPocketFeature" datatype="html"><source>Your collection close at hand</source><target state="final">Коллекция всегда под рукой</target></trans-unit>
+      <trans-unit id="appsDevicePhotosFeature" datatype="html"><source>Photos from your device</source><target state="final">Фотографии с устройства</target></trans-unit>
+      <trans-unit id="appsOfflineZipFeature" datatype="html"><source>Offline and Portable ZIP</source><target state="final">Offline и Portable ZIP</target></trans-unit>
+      <trans-unit id="appsOpenIos" datatype="html"><source> Open iPhone distribution </source><target state="final">Открыть установку на iPhone</target></trans-unit>
+      <trans-unit id="appsWebStatus" datatype="html"><source>Web version</source><target state="final">Веб-версия</target></trans-unit>
+      <trans-unit id="appsWebTitle" datatype="html"><source>OMA VERSTAS in your browser</source><target state="final">OMA VERSTAS в браузере</target></trans-unit>
+      <trans-unit id="appsWebBody" datatype="html"><source>Use the web version without installing a separate application.</source><target state="final">Используйте веб-версию без установки отдельного приложения.</target></trans-unit>
+      <trans-unit id="appsPwaNote" datatype="html"><source> After the combined Web/PWA release is published and verified, supported desktop browsers can install the web app. On iPhone, Safari can add it to the Home Screen. </source><target state="final">После публикации и проверки объединённого Web/PWA-релиза поддерживаемые браузеры на компьютере смогут установить веб-приложение. На iPhone его можно будет добавить «На экран Домой» через Safari.</target></trans-unit>
+      <trans-unit id="appsOpenWeb" datatype="html"><source> Open web version </source><target state="final">Открыть веб-версию</target></trans-unit>
+      <trans-unit id="appsStorageEyebrow" datatype="html"><source>Storage modes</source><target state="final">Режимы хранения</target></trans-unit>
+      <trans-unit id="appsStorageTitle" datatype="html"><source>Where will my collections be stored?</source><target state="final">Где будут храниться мои коллекции?</target></trans-unit>
+      <trans-unit id="appsDeviceStorageBody" datatype="html"><source>Data and photos stay on the device.</source><target state="final">Данные и фотографии остаются локальными.</target></trans-unit>
+      <trans-unit id="appsDeviceOfflineBody" datatype="html"><source>You can work without an internet connection.</source><target state="final">Можно работать без интернета.</target></trans-unit>
+      <trans-unit id="appsDeviceAccountBody" datatype="html"><source>An account is not required.</source><target state="final">Аккаунт не обязателен.</target></trans-unit>
+      <trans-unit id="appsAccountStorageTitle" datatype="html"><source>In your OMA account</source><target state="final">В аккаунте OMA</target></trans-unit>
+      <trans-unit id="appsAccountStorageBody" datatype="html"><source> Server collections, Catalogue, Community, Messages and Exchange are available within your permitted access. Online functions require a connection and authorization. </source><target state="final">Доступны серверные коллекции, Catalogue, Community, Messages и Exchange в рамках разрешённого доступа. Для онлайн-функций требуется подключение и авторизация.</target></trans-unit>
+      <trans-unit id="appsNoSyncNote" datatype="html"><source> On-device collections do not yet synchronize automatically with your account. Use Portable ZIP for an explicit transfer between supported clients. </source><target state="final">Локальные коллекции пока не синхронизируются автоматически с аккаунтом. Для явного переноса между поддерживаемыми клиентами используйте Portable ZIP.</target></trans-unit>
+      <trans-unit id="appsBackupsLabel" datatype="html"><source>Portable backups</source><target state="final">Переносимые резервные копии</target></trans-unit>
+      <trans-unit id="appsBackupsTitle" datatype="html"><source>Keep a portable backup</source><target state="final">Сохраняйте переносимую копию</target></trans-unit>
+      <trans-unit id="appsBackupsBody" datatype="html"><source> Portable ZIP keeps structured collection data and photographs together for an explicit backup or move. OMA does not add separate local-data encryption in this release. </source><target state="final">Portable ZIP объединяет структурированные данные коллекции и фотографии для явного резервного копирования или переноса. В этом выпуске OMA не добавляет отдельное шифрование локальных данных.</target></trans-unit>
+      <trans-unit id="onboardingDevicesLink" datatype="html"><source> OMA on your devices </source><target state="final">OMA на ваших устройствах</target></trans-unit>
     </body>
   </file>
 </xliff>

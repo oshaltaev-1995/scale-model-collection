@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 import { englishOrigin, russianOrigin } from './environment';
 
+test.use({ serviceWorkers: 'allow' });
+
 for (const [locale, origin] of [
   ['EN', englishOrigin],
   ['RU', russianOrigin],

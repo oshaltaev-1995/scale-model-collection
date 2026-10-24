@@ -31,7 +31,7 @@ describe('PwaStatusService', () => {
     await vi.waitFor(() => expect(service.online()).toBe(false));
     expect(fetchMock).toHaveBeenCalledWith(
       new URL('/health/live', window.location.origin),
-      expect.objectContaining({ cache: 'no-store', credentials: 'omit', method: 'HEAD' }),
+      expect.objectContaining({ cache: 'no-store', credentials: 'omit', method: 'GET' }),
     );
 
     window.dispatchEvent(new Event('offline'));

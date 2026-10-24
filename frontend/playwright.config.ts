@@ -25,6 +25,10 @@ export default defineConfig({
   workers: process.env['CI'] ? undefined : 1,
   reporter: process.env['CI'] ? 'github' : 'list',
   use: {
+    // Route-heavy UI tests must observe their mocked API responses rather than a
+    // previously activated production service worker. The dedicated PWA test
+    // creates its own contexts with service workers enabled.
+    serviceWorkers: 'block',
     trace: 'on-first-retry',
   },
   projects: [

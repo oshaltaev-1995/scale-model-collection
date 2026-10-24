@@ -1963,7 +1963,7 @@ RU/EN responsive navigation and fail-closed public media were verified against t
 deployment, Actions run, illustration generation or public-media activation. See
 [`CATALOGUE_EXPANSION_SIX_DEAGOSTINI_SERIES.md`](CATALOGUE_EXPANSION_SIX_DEAGOSTINI_SERIES.md).
 
-**2026-10-24 local native client continuation — iOS Simulator foundation:** full Xcode 27.1, iOS
+**2026-10-24 local native client continuation — iOS Simulator and iPhone XR foundation:** full Xcode 27.1, iOS
 SDK/Simulator 27.1 and CocoaPods 1.17.0 are installed. Tauri generated the source-controlled Xcode
 project and produced an unsigned arm64 Simulator bundle. The Simulator passed local collection/item
 creation, system Photos selection and WebKit persistence across a full process restart and
@@ -1972,13 +1972,16 @@ the physical localized `index.html` and using Angular hash routing only inside T
 routing is unchanged. Files import plus Share Sheet export/re-import passed with a 30-item/30-photo
 Portable ZIP v1.3; the exported 176,296-byte archive passes `unzip -t`, and both restored collections
 survive terminate/relaunch. The Share Sheet avoids the observed Tauri iOS document-provider
-zero-byte finalization while macOS keeps the native save dialog. Target-isolated network-off and
-system-browser account handoff remain explicitly open. There is no signing identity, configured
-development team or connected physical iPhone, so the iPhone XR smoke is **NOT TESTED**. The fixed
-Zod 4.6.7 patch is pinned without an Angular upgrade and the production npm audit is clean; eight
-remaining findings are confined to development build/test dependencies. The final unsigned bundle
-was installed over the existing Simulator app and relaunched without replacing its data container.
-No production access, deployment, push, merge, TestFlight or App Store action occurred.
+zero-byte finalization while macOS keeps the native save dialog. A free Personal Team then signed an
+embedded-assets package build for the owner's iPhone XR on iOS 18.7.10. The physical device passed
+local collection/two-item/two-photo persistence, search/statistics, install-over-build preservation,
+and Share Sheet export in Airplane Mode with Wi-Fi both on and off. The exported Portable ZIP passes
+all four recorded integrity checks. The generated default iOS icon set was replaced by the approved
+OMA icon master and confirmed on the home screen. Physical account handoff and dedicated native
+safe-area/list-layout polish remain open. No Apple credentials or signing material are committed.
+The fixed Zod 4.6.7 patch is pinned without an Angular upgrade and the production npm audit is clean;
+eight remaining findings are confined to development build/test dependencies. No production access,
+deployment, push, merge, TestFlight or App Store action occurred.
 
 **2026-10-23 local native client candidate — macOS foundation, initial iOS prerequisite blocker:**
 the owner authorized a local-only exception to the earlier native-client deferral. Tauri 2 now wraps
@@ -2332,8 +2335,9 @@ Do not duplicate the product across platforms too early.
 The owner approved a local-only Tauri 2 feasibility and macOS/iOS candidate on 2026-10-23. This is
 an explicit exception for shared-code validation, not authorization for public native distribution.
 The browser PWA remains supported, the native shell reuses the same Angular/local-storage domain,
-and iOS acceptance now has target-specific Simulator evidence. Physical-device acceptance still
-requires the owner's Apple development team/signing identity and a connected trusted iPhone.
+and iOS acceptance now has target-specific Simulator plus physical iPhone XR evidence. Public
+distribution still requires a separately authorized Apple Developer/TestFlight/App Store package;
+the current Personal Team build is local development only.
 
 ## 12.5 — Broader collector domains
 

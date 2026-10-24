@@ -71,6 +71,12 @@ Additional iOS Simulator artifacts created on 2026-10-24:
 - `/Users/olegshaltaev/Documents/OMA VERSTAS Native Artifacts/OMA VERSTAS 0.1.0 iOS Simulator 20261024.app`
 - `/Users/olegshaltaev/Documents/OMA VERSTAS Native Artifacts/oma-native-ios-simulator-roundtrip-v1.3-20261024.zip`
 
+Physical iPhone XR evidence created on 2026-10-24:
+
+- `/Users/olegshaltaev/Documents/OMA VERSTAS Native Artifacts/iPhone XR physical smoke 20261024/OMA VERSTAS 0.1.0.2 iPhone XR.ipa`
+- `/Users/olegshaltaev/Documents/OMA VERSTAS Native Artifacts/iPhone XR physical smoke 20261024/iphone-xr-smoke-portable-v1.3.zip`
+- `/Users/olegshaltaev/Documents/OMA VERSTAS Native Artifacts/iPhone XR physical smoke 20261024/iphone-xr-smoke-1.jpg` through `iphone-xr-smoke-9.jpg`
+
 The application is arm64, has bundle identifier `com.omaverstas.client`, minimum macOS 13.0 and an
 ad-hoc local signature with hardened runtime. `codesign --verify --deep --strict` passes both the
 direct `.app` and the copy mounted from the compressed read-only DMG. It is deliberately not
@@ -96,17 +102,25 @@ Generate or refresh it only from the source candidate:
    keep the `com.omaverstas.client` bundle identifier (or choose an explicitly approved unique
    development suffix), connect the unlocked trusted iPhone, trust the Mac and select **Run**.
 
+For a package build with embedded assets, use:
+
+```sh
+npm run tauri -- ios build --debug --ci --export-method debugging
+```
+
+Install the exported IPA through Xcode, or extract its `Payload/*.app` and install that app bundle
+with `devicectl`. A `tauri ios dev` build intentionally loads its frontend from the Mac and is not
+offline acceptance evidence.
+
 A free personal team is sufficient for development installation on the owner's device but has
 limited provisioning lifetime. TestFlight and App Store distribution require the separate paid
 Apple Developer Program and are not authorized by this package.
 
-Current physical-device blocker evidence: the complete Xcode/iOS/CocoaPods toolchain and generated
-project now exist, but the signing identity count is zero, no Apple development team is configured
-and no physical iPhone is visible to Device Hub or `devicectl`. The iPhone XR therefore remains a
-manual signing/device checkpoint, not a failed application build. The installed iOS 27.1 runtime
-offers the `iPhone Duo` simulator; older simulated iPhone device types are not compatible with that
-runtime. This does not imply incompatibility with the real iPhone XR on iOS 18.7.9 because the app's
-minimum iOS version is 16.4.
+Physical-device signing and installation are complete on the owner's iPhone XR running iOS 18.7.10.
+The owner selected a free Personal Team in Xcode, created the local development identity/profile,
+enabled Developer Mode and explicitly trusted the profile on the device. No Apple ID, team ID,
+certificate, private key or provisioning profile is committed. The Personal Team installation has
+the normal limited provisioning lifetime and is not a TestFlight/App Store distribution build.
 
 ## Acceptance matrix
 
@@ -115,7 +129,7 @@ minimum iOS version is 16.4.
 | Web/PWA         | PASS by automated regression                                                                        | PASS                                                 | PASS                                                                             | PASS                                                        | PASS by existing web tests                                                   |
 | macOS           | PASS — 30-item restore, edit, search and full-restart persistence                                   | PASS — 30/30 reopened after restart                  | PASS — native open/save round trip and 32 checksums                              | PASS — process-isolated network denial, offline edit/export | System-browser account boundary PASS; embedded login NOT IMPLEMENTED         |
 | iOS Simulator   | PASS — native create/edit, 30-item restore and IndexedDB survival across restart/install-over-build | PASS — system picker plus 30/30 ZIP photos persisted | PASS — Files import, Share Sheet export, integrity check and re-import (1/30/30) | NOT TESTED under target-isolated network denial             | System-browser boundary covered by unit tests; executable handoff NOT TESTED |
-| Physical iPhone | NOT TESTED — device/signing identity unavailable                                                    | NOT TESTED                                           | NOT TESTED                                                                       | NOT TESTED                                                  | NOT TESTED                                                                   |
+| Physical iPhone | PASS — two local items persisted across terminate/relaunch and install-over-build                  | PASS — two system-picker photos reopened             | PASS — Share Sheet export, ZIP integrity and 4/4 recorded checksums              | PASS — launch/read/write/search/stats/export in Airplane Mode with Wi-Fi on and off | NOT TESTED — system-browser account handoff was not exercised                |
 
 Update this matrix only from target-specific executable evidence. Chromium Playwright is not native
 WKWebView evidence.
@@ -169,6 +183,19 @@ explicit backup and transfer mechanism; there is no automatic upload, merge or s
   and photographs, saved an offline edit and exported another v1.3 ZIP. That archive contains one
   collection, 30 items and 30 media/photo records, preserves the offline edit and passes all 32
   recorded checksums.
+- A signed embedded-assets build was installed on an iPhone XR with iOS 18.7.10. The owner created
+  one collection with two physical models and two photographs, then confirmed persistence after a
+  complete terminate/relaunch. Search and local statistics worked. Share Sheet export succeeded in
+  Airplane Mode both with Wi-Fi left on and with Wi-Fi disabled; the Mac remained online throughout.
+  The resulting Portable ZIP v1.3 contains one collection, two items and two photographs, passes
+  `unzip -t`, and all four recorded byte-size/SHA-256 checks pass. Its archive SHA-256 is
+  `3eed66c3af4723f8249b860d474bf024482c3f0da7627bf585f60d24cebd7b5e`.
+- Installing build `0.1.0.2` over the accepted iPhone build retained the same application data
+  container and both test items. The stale generated iOS icon set was replaced with the approved OMA
+  app-icon master; all 18 source/generated PNGs are synchronized, contain no alpha channel, and the
+  corrected home-screen icon was confirmed by the owner. The signed IPA passes strict `codesign`
+  verification and has SHA-256
+  `170e2b33357afacdaee9b6d527b67a2b485ffc90a5a768705e7106a7b74a1a8f`.
 - The production dependency audit reports zero vulnerabilities. The transitive Zod runtime finding
   is pinned to fixed patch 4.6.7 through an npm override without upgrading Angular. Development-only
   audit findings remain separate from the shipped runtime audit: 8 total (1 low, 3 moderate and 4
@@ -178,3 +205,9 @@ explicit backup and transfer mechanism; there is no automatic upload, merge or s
 The ordinary localized build continues to report the existing Angular bundle/style budget warnings;
 the current initial bundle is 619.32 kB against the 500 kB warning budget. This is a warning, not a hidden
 native build failure.
+
+Physical-device screenshots also record presentation debt rather than hiding it: the current local
+collection list is visually sparse/technical, and some long pages can scroll beneath the iOS status
+bar instead of maintaining a polished safe-area offset. Controls remained operable and the owner
+accepted the functional milestone, but a dedicated native mobile UX/safe-area polish package remains
+open. Physical account-mode handoff is also still not tested.

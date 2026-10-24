@@ -1,7 +1,7 @@
 # OMA VERSTAS native macOS + iOS architecture
 
 **Decision date:** 2026-10-23
-**Status:** Accepted local foundation; macOS and bounded iOS Simulator acceptance passed.
+**Status:** Accepted local foundation; macOS, iOS Simulator and physical iPhone XR acceptance passed.
 
 ## Decision
 
@@ -66,10 +66,13 @@ export/re-import round trip for a Portable ZIP v1.3 fixture containing one colle
 30 photos. The exported archive passes its ZIP integrity check and all data persists after a
 complete relaunch. The native container remains distinct from browser and server data.
 
-No Apple ID, certificate, provisioning profile or development team is committed. There are zero
-local code-signing identities and no physical iPhone is connected, so real-device installation is
-still **NOT TESTED**. Target-isolated iOS network-off and executable system-browser account handoff
-remain open; browser or macOS evidence is not used to mark those iOS cells as passed.
+No Apple ID, certificate, provisioning profile or development team is committed. A local Personal
+Team identity/profile was used to sign and install the embedded-assets build on the owner's iPhone XR
+running iOS 18.7.10. Executable evidence now covers local create/edit, two Photos-picker images,
+persistence across terminate/relaunch and install-over-build, search/statistics, and Share Sheet ZIP
+export in Airplane Mode with Wi-Fi both on and off. The exported one-collection/two-item/two-photo
+archive passes all recorded integrity checks. Physical system-browser account handoff remains open,
+as does dedicated native mobile safe-area and list-layout polish.
 
 Official references used for this decision:
 

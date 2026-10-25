@@ -187,3 +187,20 @@ None known after the local acceptance gates.
 - Continue native list/form visual refinement only after the independent RC review; it is not part
   of this stabilization candidate.
 
+## Security gate recovery checkpoint
+
+The first immutable release selection,
+`720afba7741b70183f2613883e4e52fde3f0dbd8`, stopped safely during the Selectel gate before any
+backup, staging, migration, Catalogue apply or production deployment. The completed backend
+portion reported 1,731 passing tests and four expected skips, while the mandatory Python
+dependency audit rejected transitive development dependency `filelock==3.32.3` for
+`CVE-2026-112940`, `CVE-2026-112913` and `CVE-2026-112907`.
+
+The bounded recovery pins the first fixed release, `filelock==4.2.1`, in the development dependency
+group used by `pip-audit[filecache]` and regenerates `backend/uv.lock` through `uv`. No production
+runtime dependency, application code, schema, Catalogue manifest or media asset changes as part of
+this correction. A locked installation resolves `filelock==4.2.1`, and the repeated dependency
+audit reports no known vulnerabilities. The failed gate evidence is retained under its original
+SHA and is not reusable by the successor immutable release candidate, which requires a complete
+new Selectel gate.
+

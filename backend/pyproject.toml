@@ -37,6 +37,7 @@ smc-deagostini-six-series = "scale_model_collection.catalogue_deagostini_six_ser
 
 [dependency-groups]
 dev = [
+    "filelock==4.2.1",
     "httpx==0.28.1",
     "mypy==2.3.0",
     "pip-audit==2.10.1",

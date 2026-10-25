@@ -227,3 +227,14 @@ three previously failing scenarios pass in the Debian/Chromium gate image. This 
 immutable candidate; no evidence from `b9aed3c7dfc7464e0b204026aac910b6115a8336` is reusable for its
 full gate.
 
+Candidate `2c8b59e84e23c89fc48156635ccc9785136a7950` closed the browser regressions and
+passed the complete backend suite (`1,731 passed`, four expected skips), Python dependency audit,
+frontend formatting/lint/localization/unit/build checks, frontend dependency audit and the full
+Playwright matrix (`170 passed`, one expected skip). The gate then stopped before image publication
+at the P7.5 edge foundation smoke because that legacy smoke still required the pre-RC literal
+`<title>OMA VERSTAS</title>`. The built root and localized shells correctly contain the RC-1
+crawler-visible Social Preview titles already covered by the dedicated metadata tests. The bounded
+correction updates only the edge smoke's exact EN/RU title expectations; it does not change runtime
+HTML, application code, schema, Catalogue data or production. A successor immutable SHA and full
+gate remain mandatory.
+

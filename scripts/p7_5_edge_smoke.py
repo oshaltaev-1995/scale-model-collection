@@ -93,6 +93,9 @@ def check(condition: bool, description: str) -> None:
 
 
 def smoke(env: dict[str, str], cert: Path) -> None:
+    english_title = "<title>OMA VERSTAS — Scale Model Collections</title>".encode()
+    russian_title = "<title>OMA VERSTAS — Коллекции масштабных моделей</title>".encode()
+
     status, headers, _ = request("/en/feed?x=1", env=env, cert=cert, secure=False)
     check(
         status == 308 and headers.get("location") == "https://omaverstas.com/en/feed?x=1",
@@ -109,7 +112,10 @@ def smoke(env: dict[str, str], cert: Path) -> None:
 
     status, headers, body = request("/", env=env, cert=cert)
     check(status == 200, "HTTPS serves the locale root")
-    check(b"<title>OMA VERSTAS</title>" in body, "locale root uses the product title")
+    check(
+        russian_title in body,
+        "locale root uses the crawler-visible Russian product title",
+    )
     check(
         b'<script src="/locale-root.js" defer></script>' in body,
         "locale root loads its bootstrap from same-origin JavaScript",
@@ -136,7 +142,10 @@ def smoke(env: dict[str, str], cert: Path) -> None:
 
     status, headers, body = request("/en/", env=env, cert=cert)
     check(status == 200 and b"<html" in body.lower(), "HTTPS serves Angular EN")
-    check(b"<title>OMA VERSTAS</title>" in body, "English shell uses the product title")
+    check(
+        english_title in body,
+        "English shell uses the crawler-visible product title",
+    )
     check(
         headers.get("strict-transport-security") == "max-age=86400",
         "HTTPS HSTS is conservative",
@@ -176,7 +185,10 @@ def smoke(env: dict[str, str], cert: Path) -> None:
     )
     status, _, body = request("/ru/", env=env, cert=cert)
     check(status == 200 and b"<html" in body.lower(), "HTTPS serves Angular RU")
-    check(b"<title>OMA VERSTAS</title>" in body, "Russian shell uses the product title")
+    check(
+        russian_title in body,
+        "Russian shell uses the crawler-visible product title",
+    )
     obsolete_tls = subprocess.run(  # noqa: S603 - fixed curl command
         [  # noqa: S607 - curl is a required local verification prerequisite
             "curl",

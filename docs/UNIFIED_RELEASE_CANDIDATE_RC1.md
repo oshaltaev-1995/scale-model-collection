@@ -204,3 +204,13 @@ audit reports no known vulnerabilities. The failed gate evidence is retained und
 SHA and is not reusable by the successor immutable release candidate, which requires a complete
 new Selectel gate.
 
+The successor candidate `2fd58bbc98315f0db1964cef5c2b6c9786c9ba9d` passed the dependency audit
+and every backend/static/frontend check reached before Playwright, then stopped without publishing
+images or changing production when the browser matrix reported 13 failures. The bounded correction
+replaces three global `networkidle` waits with page-specific readiness, makes the import/export
+fixture cover URL suffixes deterministically, and removes the confirmed 320/360 px public-header
+and collection-filter overflow. No API, database, Catalogue or native-storage contract changes.
+After a fresh localized production-like build, the affected browser matrix reports 40 PASS and one
+expected skip. This correction creates another immutable SHA and requires a complete new Selectel
+gate; neither earlier gate result is reusable.
+

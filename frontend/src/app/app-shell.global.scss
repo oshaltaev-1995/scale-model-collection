@@ -719,20 +719,11 @@ app-root:has(.site-header) main {
     gap: 0.2rem;
   }
 
-  app-root:has(.site-header) .site-header nav app-theme-selector {
-    flex: 0 1 7rem;
-    max-width: 7rem;
-    min-width: 7rem;
-    width: 7rem;
-  }
-
-  app-root:has(.site-header) .site-header nav app-theme-selector .theme-selector-label {
-    display: none;
-  }
-
-  app-root:has(.site-header) .site-header nav app-theme-selector .theme-current-icon {
-    display: inline-grid;
-    place-items: center;
+  .site-header nav app-theme-selector {
+    flex: 0 0 2.75rem;
+    max-width: 2.75rem;
+    min-width: 2.75rem;
+    width: 2.75rem;
   }
 
   app-root:has(.site-header) .site-header nav a {

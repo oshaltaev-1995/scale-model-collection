@@ -347,7 +347,6 @@ async function capture(page: Page, name: string, cleanMobile = false): Promise<v
 async function openState(page: Page, state: MediaState): Promise<void> {
   await page.goto(`${englishOrigin}/items/${itemId}?state=${state}`);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.waitForLoadState('networkidle');
 }
 
 test('Phase 3 distinguishes personal, prototype, and empty media accessibly', async ({ page }) => {

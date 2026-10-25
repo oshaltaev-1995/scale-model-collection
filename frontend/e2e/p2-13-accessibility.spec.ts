@@ -36,10 +36,9 @@ async function openWorkspacePage(
   const pageErrors: Error[] = [];
   page.on('pageerror', (error) => pageErrors.push(error));
   await page.goto(`${p213Origin}${path}`);
-  await page.waitForLoadState('networkidle');
   await expect(page).toHaveURL(`${p213Origin}${path}`);
-  expect(pageErrors).toEqual([]);
   await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+  expect(pageErrors).toEqual([]);
 }
 
 test.describe('P2.13 bounded accessibility smoke', () => {

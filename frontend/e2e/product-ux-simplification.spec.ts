@@ -620,10 +620,10 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
       body: JSON.stringify(item),
     });
   });
-  await page.route('**/api/v1/imports', (route) =>
+  await page.route('**/api/v1/imports**', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
-  await page.route('**/api/v1/exports', (route) =>
+  await page.route('**/api/v1/exports**', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
 }

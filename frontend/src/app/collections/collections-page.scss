@@ -1279,6 +1279,7 @@ app-collections-page {
 
     .toolbar {
       display: grid;
+      min-width: 0;
       padding: var(--ov-space-3);
     }
 
@@ -1286,6 +1287,8 @@ app-collections-page {
     .toolbar-secondary {
       align-items: stretch;
       flex-direction: column;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .search {
@@ -1321,6 +1324,8 @@ app-collections-page {
 
     .filters {
       margin-left: 0;
+      max-width: 100%;
+      min-width: 0;
       width: 100%;
     }
 
@@ -1330,8 +1335,19 @@ app-collections-page {
 
     .filter-grid {
       grid-template-columns: 1fr;
+      max-width: 100%;
+      min-width: 0;
       position: static;
       width: 100%;
+    }
+
+    .filter-grid label,
+    .filter-grid fieldset,
+    .filter-grid input,
+    .filter-grid select,
+    .filter-grid button {
+      max-width: 100%;
+      min-width: 0;
     }
 
     .gallery-grid {

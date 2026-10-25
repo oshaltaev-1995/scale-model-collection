@@ -212,7 +212,7 @@ test('Phase 2 mobile layouts avoid horizontal page overflow', async ({ page }) =
     ['/collections', 'collections-gallery-mobile.png'],
   ] as const) {
     await page.goto(`${englishOrigin}${path}`);
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#main-content h1')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       await page.evaluate(() => document.documentElement.clientWidth + 1),
     );

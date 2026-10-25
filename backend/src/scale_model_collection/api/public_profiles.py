@@ -22,6 +22,10 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    latest_public_profile_consent,
+    public_profile_consent_is_current,
+)
 from scale_model_collection.public_profiles import (
     PUBLIC_PROFILE_BIO_MAX_LENGTH,
     PUBLIC_PROFILE_DISPLAY_NAME_MAX_LENGTH,
@@ -142,15 +146,27 @@ def _public_response(row: PublicProfile) -> PublicProfileResponse:
 def _owner_response(
     row: PublicProfile, consent: PublicProfilePublicationConsent | None = None
 ) -> OwnerPublicProfileResponse:
+    required_fields = _required_fields(
+        bio=row.bio,
+        location=row.location,
+        interests=list(row.interests_json),
+        links=list(row.links_json),
+    )
+    consent_is_current = (
+        consent is not None
+        and consent.action == "grant"
+        and consent.document_version == PUBLIC_PROFILE_CONSENT_VERSION
+        and set(consent.fields_json) == required_fields
+    )
     return OwnerPublicProfileResponse(
         **_public_response(row).model_dump(),
         status=cast(Literal["active", "inactive"], row.status),
         updated_at=row.updated_at,
         publication_consent_version=(
-            consent.document_version if consent is not None and consent.action == "grant" else None
+            consent.document_version if consent is not None and consent_is_current else None
         ),
         publication_consent_fields=(
-            list(consent.fields_json) if consent is not None and consent.action == "grant" else []
+            list(consent.fields_json) if consent is not None and consent_is_current else []
         ),
     )
 
@@ -167,18 +183,7 @@ async def _owned_profile(
 async def _latest_consent(
     session: DBSession, owner_user_id: UUID, *, lock: bool = False
 ) -> PublicProfilePublicationConsent | None:
-    statement = (
-        select(PublicProfilePublicationConsent)
-        .where(PublicProfilePublicationConsent.user_id == owner_user_id)
-        .order_by(
-            PublicProfilePublicationConsent.created_at.desc(),
-            PublicProfilePublicationConsent.id.desc(),
-        )
-        .limit(1)
-    )
-    if lock:
-        statement = statement.with_for_update()
-    return cast(PublicProfilePublicationConsent | None, await session.scalar(statement))
+    return await latest_public_profile_consent(session, owner_user_id, lock=lock)
 
 
 def _required_fields(
@@ -435,5 +440,7 @@ async def get_public_profile(
         )
     )
     if row is None:
+        raise auth_error("PUBLIC_PROFILE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    if not await public_profile_consent_is_current(session, row):
         raise auth_error("PUBLIC_PROFILE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
     return _public_response(row)

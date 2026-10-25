@@ -14,6 +14,10 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+    public_profile_consent_is_current,
+)
 from scale_model_collection.public_profiles import (
     PublicProfileValidationError,
     normalize_public_handle,
@@ -72,6 +76,7 @@ async def _active_target(
         .where(
             PublicProfile.normalized_handle == _normalized_handle(handle),
             PublicProfile.status == PublicProfileStatus.ACTIVE,
+            current_public_profile_consent_predicate(PublicProfile),
             User.status == UserStatus.ACTIVE,
             User.deleted_at.is_(None),
         )
@@ -215,19 +220,15 @@ async def list_following(
             .limit(page_size)
         )
     ).all()
-    entries = [
-        FollowingEntry(
-            follow=follow,
-            profile=(
-                profile
-                if profile.status == PublicProfileStatus.ACTIVE
-                and owner.status == UserStatus.ACTIVE
-                and owner.deleted_at is None
-                else None
-            ),
+    entries: list[FollowingEntry] = []
+    for follow, profile, owner in rows:
+        visible = (
+            profile.status == PublicProfileStatus.ACTIVE
+            and owner.status == UserStatus.ACTIVE
+            and owner.deleted_at is None
+            and await public_profile_consent_is_current(session, profile)
         )
-        for follow, profile, owner in rows
-    ]
+        entries.append(FollowingEntry(follow=follow, profile=profile if visible else None))
     return FollowingPage(entries=entries, total=total)
 
 
@@ -250,6 +251,7 @@ async def effective_followed_profile_ids(
             .where(
                 PublicProfileFollow.follower_user_id == follower_user_id,
                 PublicProfile.status == PublicProfileStatus.ACTIVE,
+                current_public_profile_consent_predicate(PublicProfile),
                 target_owner.status == UserStatus.ACTIVE,
                 target_owner.deleted_at.is_(None),
                 follower.status == UserStatus.ACTIVE,

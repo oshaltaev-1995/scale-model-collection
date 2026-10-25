@@ -1,9 +1,11 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { BehaviorSubject, of } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueService } from '../core/catalogue.service';
+import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CatalogueManufacturerPage } from './manufacturer-page';
 
@@ -42,6 +44,13 @@ describe('CatalogueManufacturerPage', () => {
       imports: [CatalogueManufacturerPage],
       providers: [
         provideRouter([]),
+        {
+          provide: AuthService,
+          useValue: {
+            user: signal({ id: 'viewer' }),
+            ensureInitialized: () => of({ id: 'viewer' }),
+          },
+        },
         {
           provide: CollectionService,
           useValue: { addWishlistCatalogueItem: vi.fn(), removeWishlistCatalogueItem: vi.fn() },

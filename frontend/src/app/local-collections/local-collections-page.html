@@ -78,21 +78,23 @@
     aria-label="Collection controls"
     i18n-aria-label="@@localCollectionControls"
   >
-    <div class="collection-picker">
-      <label for="local-collection-selector" i18n="@@localCollectionSelector"
-        >Local collection</label
-      >
-      <select
-        id="local-collection-selector"
-        [ngModel]="selectedId()"
-        (ngModelChange)="selectCollection($event)"
-        [disabled]="busy() || !collections().length"
-      >
-        @for (collection of collections(); track collection.id) {
-          <option [value]="collection.id">{{ collection.name }}</option>
-        }
-      </select>
-    </div>
+    @if (collections().length) {
+      <div class="collection-picker">
+        <label for="local-collection-selector" i18n="@@localCollectionSelector"
+          >Local collection</label
+        >
+        <select
+          id="local-collection-selector"
+          [ngModel]="selectedId()"
+          (ngModelChange)="selectCollection($event)"
+          [disabled]="busy()"
+        >
+          @for (collection of collections(); track collection.id) {
+            <option [value]="collection.id">{{ collection.name }}</option>
+          }
+        </select>
+      </div>
+    }
     <details class="new-collection-disclosure" [attr.open]="selectedCollection() ? null : ''">
       <summary i18n="@@newLocalCollectionPlaceholder">New local collection</summary>
       <form (ngSubmit)="createCollection()" class="new-collection-form">
@@ -481,7 +483,15 @@
               <div class="photo-grid">
                 @for (photo of photos(); track photo.id) {
                   <figure>
-                    <img [src]="photo.url" [alt]="photo.filename" />
+                    <button
+                      class="local-photo-open"
+                      type="button"
+                      (click)="openPhotoViewer(photo)"
+                      aria-label="Open photo full screen"
+                      i18n-aria-label="@@openPhotoFullscreen"
+                    >
+                      <img [src]="photo.url" [alt]="photo.filename" loading="lazy" />
+                    </button>
                     <figcaption title="{{ photo.filename }}">{{ photo.filename }}</figcaption>
                     <button
                       class="photo-delete"
@@ -511,3 +521,11 @@
     </section>
   }
 </main>
+
+@if (photoViewerId()) {
+  <app-photo-viewer
+    [images]="photoViewerImages()"
+    [initialId]="photoViewerId()"
+    (closed)="photoViewerId.set('')"
+  />
+}

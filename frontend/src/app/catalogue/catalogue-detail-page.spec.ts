@@ -1,4 +1,4 @@
-import { signal } from '@angular/core';
+import { signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { BehaviorSubject, of, throwError } from 'rxjs';
@@ -9,6 +9,7 @@ import {
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
+import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { ExchangeService, PublicExchangeOfferPage } from '../core/exchange.service';
 import { PublicProfileService } from '../core/public-profile.service';
@@ -100,6 +101,13 @@ describe('CatalogueDetailPage', () => {
       providers: [
         provideRouter([]),
         {
+          provide: AuthService,
+          useValue: {
+            user: signal({ id: 'viewer' }),
+            ensureInitialized: () => of({ id: 'viewer' }),
+          },
+        },
+        {
           provide: ActivatedRoute,
           useValue: {
             paramMap: params,
@@ -187,6 +195,25 @@ describe('CatalogueDetailPage', () => {
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('app-info-disclosure'),
     ).not.toBeNull();
+  });
+
+  it('loads a guest detail without private profile calls and offers sign-in actions', async () => {
+    await configure(record);
+    const auth = TestBed.inject(AuthService) as unknown as {
+      user: WritableSignal<Record<string, string> | null>;
+    };
+    auth.user.set(null);
+    const profiles = TestBed.inject(PublicProfileService);
+    const getOwn = vi.spyOn(profiles, 'getOwn');
+
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(getOwn).not.toHaveBeenCalled();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Sign in to add to your collection or Wishlist');
+    expect(root.querySelector('a[href^="/login"]')).not.toBeNull();
   });
 
   it('returns grouped Saratov records to the authoritative public section', async () => {

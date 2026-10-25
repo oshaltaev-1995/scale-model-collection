@@ -104,14 +104,18 @@
             <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
             <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
           </select></label
-        ><label for="series-ownership"
-          ><span i18n="@@catalogueOwnershipFilter">Collection status</span
-          ><select id="series-ownership" name="seriesOwnership" [(ngModel)]="ownership">
-            <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
-            <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
-            <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
-          </select></label
-        ><button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
+        >
+        @if (auth.user()) {
+          <label for="series-ownership"
+            ><span i18n="@@catalogueOwnershipFilter">Collection status</span
+            ><select id="series-ownership" name="seriesOwnership" [(ngModel)]="ownership">
+              <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
+              <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
+              <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
+            </select></label
+          >
+        }
+        <button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
       </form>
       <ul class="item-grid">
         @for (item of items(); track item.id) {
@@ -128,15 +132,25 @@
                 item.issue_number ? '#' + item.issue_number : item.article_number
               }}</small></a
             >
-            <button
-              type="button"
-              class="wishlist-action"
-              [class.active]="item.wishlist_state === 'active'"
-              [disabled]="wishlistBusy().has(item.id)"
-              (click)="toggleWishlist(item)"
-            >
-              {{ wishlistLabel(item) }}
-            </button>
+            @if (auth.user()) {
+              <button
+                type="button"
+                class="wishlist-action"
+                [class.active]="item.wishlist_state === 'active'"
+                [disabled]="wishlistBusy().has(item.id)"
+                (click)="toggleWishlist(item)"
+              >
+                {{ wishlistLabel(item) }}
+              </button>
+            } @else {
+              <a
+                class="wishlist-action guest-wishlist-action"
+                routerLink="/login"
+                [queryParams]="{ returnUrl: '/catalogue/items/' + item.id }"
+                i18n="@@catalogueSignInWishlist"
+                >Sign in to use Wishlist</a
+              >
+            }
           </li>
         } @empty {
           <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>

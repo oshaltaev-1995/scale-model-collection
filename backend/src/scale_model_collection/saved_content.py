@@ -16,6 +16,9 @@ from scale_model_collection.models import (
     User,
 )
 from scale_model_collection.privacy import collection_visibility, item_visibility
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.public_profiles import (
     PublicProfileValidationError,
     normalize_public_handle,
@@ -71,7 +74,10 @@ async def _profile_owner(session: AsyncSession, handle: str) -> tuple[PublicProf
         await session.execute(
             select(PublicProfile, User)
             .join(User, User.id == PublicProfile.owner_user_id)
-            .where(PublicProfile.normalized_handle == _normalized_handle(handle))
+            .where(
+                PublicProfile.normalized_handle == _normalized_handle(handle),
+                current_public_profile_consent_predicate(PublicProfile),
+            )
         )
     ).one_or_none()
     if row is None:
@@ -293,7 +299,10 @@ async def list_saved(
     profiles = {
         row.owner_user_id: row
         for row in await session.scalars(
-            select(PublicProfile).where(PublicProfile.owner_user_id.in_(owner_ids))
+            select(PublicProfile).where(
+                PublicProfile.owner_user_id.in_(owner_ids),
+                current_public_profile_consent_predicate(PublicProfile),
+            )
         )
     }
     entries: list[SavedEntry] = []

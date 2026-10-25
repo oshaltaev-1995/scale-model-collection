@@ -713,27 +713,21 @@ app-root:has(.site-header) main {
     display: block;
   }
 
-  app-root:has(.site-header) .site-header nav {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    gap: 0.2rem;
-  }
-
-  .site-header nav app-theme-selector {
-    flex: 0 0 2.75rem;
-    max-width: 2.75rem;
-    min-width: 2.75rem;
-    width: 2.75rem;
-  }
-
-  app-root:has(.site-header) .site-header nav a {
-    min-width: 1.6rem;
-    padding-inline: 0.1rem;
-  }
-
-  app-root:has(.site-header) .site-header nav > a:first-child,
-  app-root:has(.site-header) .site-header nav > a:nth-child(2) {
+  app-root:has(.site-header) .site-header .public-desktop-nav {
     display: none;
+  }
+
+  app-root:has(.site-header) .site-header .public-menu-button {
+    align-items: center;
+    background: var(--smc-control-background);
+    border: 1px solid var(--smc-border-strong);
+    color: var(--smc-text);
+    display: flex;
+    flex: 0 0 auto;
+    font-weight: 700;
+    gap: 0.5rem;
+    min-height: var(--ov-control-height);
+    padding-inline: 0.7rem;
   }
 
   app-root:has(.site-header) main {
@@ -744,4 +738,38 @@ app-root:has(.site-header) main {
   app-root:has(.site-header) main > router-outlet {
     display: none;
   }
+}
+
+.public-drawer {
+  z-index: 31;
+}
+
+.public-scrim {
+  z-index: 30;
+}
+
+.public-drawer-links {
+  align-items: stretch;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.public-drawer-links a {
+  border-radius: var(--ov-radius-sm);
+  justify-content: flex-start;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+}
+
+.public-drawer-links a:hover,
+.public-drawer-links a:focus-visible {
+  background: var(--smc-control-hover);
+}
+
+.public-drawer-utilities {
+  border-top: 1px solid var(--smc-border);
+  display: grid;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
 }

@@ -93,9 +93,10 @@ async def test_ingestion_provenance_is_value_bound_bounded_and_idempotent(
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://testserver"
     ) as client:
-        assert (
-            await client.get(f"/api/v1/catalogue/items/{item_id}/provenance")
-        ).status_code == 401
+        guest_response = await client.get(f"/api/v1/catalogue/items/{item_id}/provenance")
+        assert guest_response.status_code == 200, guest_response.text
+        assert "private_notes" not in guest_response.text
+        assert "seller" not in guest_response.text
         await _register_verify_login(
             client, database, settings, email="provenance-reader@example.com"
         )

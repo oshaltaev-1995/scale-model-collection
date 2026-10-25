@@ -178,6 +178,60 @@ async def test_publication_consent_is_separate_exact_append_only_and_revocable(
 
 
 @pytest.mark.integration
+async def test_public_projection_fails_closed_when_latest_consent_no_longer_allows_dissemination(
+    profile_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = profile_context
+    headers = await _register_verify_login(
+        client, database, settings, email="fail-closed-owner@example.com"
+    )
+    created = await client.post(
+        "/api/v1/public-profile",
+        headers=headers,
+        json=_profile_payload("fail-closed-owner"),
+    )
+    assert created.status_code == 201, created.text
+
+    async with database.sessions.begin() as session:
+        owner_id = await session.scalar(
+            select(User.id).where(User.email == "fail-closed-owner@example.com")
+        )
+        assert owner_id is not None
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=owner_id,
+                document_version="2026-10-17",
+                fields_json=[],
+                action="revoke",
+            )
+        )
+
+    own = await client.get("/api/v1/public-profile")
+    assert own.status_code == 200
+    assert own.json()["publication_consent_version"] is None
+    assert own.json()["publication_consent_fields"] == []
+    assert (await client.get("/api/v1/public-profiles/fail-closed-owner")).status_code == 404
+    assert (
+        await client.get("/api/v1/public-profiles/fail-closed-owner/content")
+    ).status_code == 404
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle"],
+                action="grant",
+            )
+        )
+    incomplete = await client.get("/api/v1/public-profile")
+    assert incomplete.status_code == 200
+    assert incomplete.json()["publication_consent_version"] is None
+    assert incomplete.json()["publication_consent_fields"] == []
+    assert (await client.get("/api/v1/public-profiles/fail-closed-owner")).status_code == 404
+
+
+@pytest.mark.integration
 async def test_profile_is_explicit_allowlisted_and_never_publishes_private_account_or_collection_data(
     profile_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

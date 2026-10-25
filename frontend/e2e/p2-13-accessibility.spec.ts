@@ -161,6 +161,19 @@ test.describe('P2.13 responsive and keyboard boundaries', () => {
     await expect(trigger).toBeFocused();
   });
 
+  test('Collection filters expose their visible labels as accessible names', async ({ page }) => {
+    await mockP213Workspace(page);
+    await page.goto(`${p213Origin}/collections`);
+    await page.getByText('Filters', { exact: true }).click();
+
+    for (const name of ['Condition', 'Category']) {
+      await expect(page.getByRole('combobox', { name, exact: true })).toBeVisible();
+    }
+    for (const name of ['Manufacturer', 'Brand', 'Series', 'Scale', 'Vehicle type']) {
+      await expect(page.getByRole('textbox', { name, exact: true })).toBeVisible();
+    }
+  });
+
   test('session expiry leaves no private shell mounted', async ({ page }) => {
     await mockP213Workspace(page);
     await page.goto(`${p213Origin}/home`);

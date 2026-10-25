@@ -19,8 +19,9 @@ import {
   CatalogueSeriesDetail,
   CatalogueService,
 } from '../core/catalogue.service';
-import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
+import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 
 @Component({
   imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
@@ -30,6 +31,7 @@ import { CollectionService } from '../core/collection.service';
 })
 export class CatalogueSeriesPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
+  protected readonly auth = inject(AuthService);
   private readonly collectionsApi = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -50,6 +52,10 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly logoSourceLabel = $localize`:@@catalogueLogoPublicSource:Logo source`;
 
   ngOnInit(): void {
+    this.auth.ensureInitialized().subscribe(() => this.initializePage());
+  }
+
+  private initializePage(): void {
     this.request = combineLatest([this.route.paramMap, this.route.queryParamMap])
       .pipe(
         tap(() => {
@@ -64,7 +70,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
             requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
           const requestedOwnership = query.get('ownership');
           this.ownership =
-            requestedOwnership === 'owned' || requestedOwnership === 'missing'
+            this.auth.user() && (requestedOwnership === 'owned' || requestedOwnership === 'missing')
               ? requestedOwnership
               : 'all';
           return this.api.getSeries(params.get('seriesId') ?? '').pipe(
@@ -78,9 +84,9 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
                   page: requestedPage,
                   pageSize: this.pageSize,
                 }),
-                progress: this.api
-                  .getSeriesProgress(series.series.id)
-                  .pipe(catchError(() => of(null))),
+                progress: this.auth.user()
+                  ? this.api.getSeriesProgress(series.series.id).pipe(catchError(() => of(null)))
+                  : of(null),
               }).pipe(map(({ items, progress }) => ({ items, progress, series }))),
             ),
           );
@@ -155,6 +161,12 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   }
 
   protected toggleWishlist(item: CatalogueItemReference): void {
+    if (!this.auth.user()) {
+      void this.router.navigate(['/login'], {
+        queryParams: { returnUrl: this.router.url },
+      });
+      return;
+    }
     if (this.wishlistBusy().has(item.id)) return;
     this.wishlistBusy.update((value) => new Set(value).add(item.id));
     const request =

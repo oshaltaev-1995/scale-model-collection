@@ -39,6 +39,9 @@ from scale_model_collection.models import (
     UserInterestSignal,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 
 EXTRACTOR_VERSION: Final = 1
 PROFILE_VERSION: Final = 1
@@ -161,6 +164,7 @@ async def _catalogue_ids_by_post(
                     User.status == UserStatus.ACTIVE,
                     User.deleted_at.is_(None),
                     PublicProfile.status == PublicProfileStatus.ACTIVE,
+                    current_public_profile_consent_predicate(PublicProfile),
                 )
             )
         ).all()
@@ -189,6 +193,7 @@ async def _catalogue_ids_by_post(
                     User.status == UserStatus.ACTIVE,
                     User.deleted_at.is_(None),
                     PublicProfile.status == PublicProfileStatus.ACTIVE,
+                    current_public_profile_consent_predicate(PublicProfile),
                 )
             )
         ).all()

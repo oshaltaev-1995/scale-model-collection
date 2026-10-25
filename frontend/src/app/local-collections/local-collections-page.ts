@@ -1,5 +1,5 @@
 import { KeyValuePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import {
@@ -11,10 +11,13 @@ import {
   LocalRestorePreview,
 } from '../core/local-collection.service';
 import { NativeRuntimeService } from '../core/native-runtime.service';
+import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
+
+const LOCAL_COLLECTION_SELECTION_KEY = 'oma-verstas.local-collection.selected';
 
 @Component({
   selector: 'app-local-collections-page',
-  imports: [FormsModule, KeyValuePipe],
+  imports: [FormsModule, KeyValuePipe, PhotoViewer],
   templateUrl: './local-collections-page.html',
   styleUrl: './local-collections-page.scss',
 })
@@ -26,6 +29,15 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected readonly items = signal<LocalCollectionItem[]>([]);
   protected readonly selectedItem = signal<LocalCollectionItem | null>(null);
   protected readonly photos = signal<(LocalPhoto & { url: string })[]>([]);
+  protected readonly photoViewerId = signal('');
+  protected readonly photoViewerImages = computed<PhotoViewerImage[]>(() =>
+    this.photos().map((photo) => ({
+      id: photo.id,
+      src: photo.url,
+      alt: photo.filename,
+      caption: photo.filename,
+    })),
+  );
   protected readonly itemPhotoUrls = signal<Record<string, string>>({});
   protected readonly stats = signal<LocalCollectionStats | null>(null);
   protected readonly busy = signal(false);
@@ -74,6 +86,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
 
   protected async selectCollection(value: string): Promise<void> {
     this.selectedId.set(value);
+    this.persistSelectedCollection(value);
     this.selectedItem.set(null);
     this.showItemForm.set(false);
     await this.refreshItems();
@@ -282,14 +295,42 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     return $localize`:@@deleteLocalPhotoNamed:Delete photo ${filename}:PHOTO_NAME:`;
   }
 
+  protected openPhotoViewer(photo: LocalPhoto): void {
+    this.photoViewerId.set(photo.id);
+  }
+
   private async refreshCollections(preferredId?: string): Promise<void> {
     const rows = await this.storage.listCollections();
     this.collections.set(rows.sort((a, b) => a.name.localeCompare(b.name)));
+    const persistedId = this.persistedSelectedCollection();
     const selected =
       preferredId ??
-      (rows.some((row) => row.id === this.selectedId()) ? this.selectedId() : (rows[0]?.id ?? ''));
+      (rows.some((row) => row.id === this.selectedId())
+        ? this.selectedId()
+        : rows.some((row) => row.id === persistedId)
+          ? persistedId
+          : (rows[0]?.id ?? ''));
     this.selectedId.set(selected);
+    this.persistSelectedCollection(selected);
     await this.refreshItems();
+  }
+
+  private persistedSelectedCollection(): string {
+    try {
+      return globalThis.localStorage?.getItem(LOCAL_COLLECTION_SELECTION_KEY) ?? '';
+    } catch {
+      return '';
+    }
+  }
+
+  private persistSelectedCollection(collectionId: string): void {
+    try {
+      if (collectionId)
+        globalThis.localStorage?.setItem(LOCAL_COLLECTION_SELECTION_KEY, collectionId);
+      else globalThis.localStorage?.removeItem(LOCAL_COLLECTION_SELECTION_KEY);
+    } catch {
+      // Local collection data remains usable when preference storage is unavailable.
+    }
   }
 
   private async refreshItems(): Promise<void> {

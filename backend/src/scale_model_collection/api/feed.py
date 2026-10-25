@@ -41,6 +41,9 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.reactions import reaction_summaries
 from scale_model_collection.saved_content import saved_relations_for_targets
 from scale_model_collection.storage import ObjectStorage
@@ -136,6 +139,7 @@ async def _active_actors(
         .where(
             PublicProfile.id.in_(profile_ids),
             PublicProfile.status == PublicProfileStatus.ACTIVE,
+            current_public_profile_consent_predicate(PublicProfile),
             User.status == UserStatus.ACTIVE,
             User.deleted_at.is_(None),
         )

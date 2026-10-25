@@ -67,6 +67,11 @@ describe('MessagingService', () => {
   });
 
   it('sends only M3 request fields and exposes block, report and moderation routes', () => {
+    service.findConversationWith('collector/43').subscribe();
+    const lookup = http.expectOne('/api/v1/direct-conversations/by-participant/collector%2F43');
+    expect(lookup.request.method).toBe('GET');
+    lookup.flush({ conversation: null });
+
     service.startConversation('collector-43', 'Hello', 'client-1').subscribe();
     const start = http.expectOne('/api/v1/direct-conversations');
     expect(start.request.method).toBe('POST');

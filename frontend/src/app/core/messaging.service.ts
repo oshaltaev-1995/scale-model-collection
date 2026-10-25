@@ -59,6 +59,10 @@ export interface InboxResponse {
   next_cursor: string | null;
 }
 
+export interface ConversationLookupResponse {
+  conversation: DirectConversation | null;
+}
+
 export interface MessageHistoryResponse {
   messages: DirectMessage[];
   next_before_sequence: number | null;
@@ -162,6 +166,12 @@ export class MessagingService {
   getConversation(conversationId: string): Observable<DirectConversation> {
     return this.http.get<DirectConversation>(
       `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}`,
+    );
+  }
+
+  findConversationWith(handle: string): Observable<ConversationLookupResponse> {
+    return this.http.get<ConversationLookupResponse>(
+      `${this.apiBase}/direct-conversations/by-participant/${encodeURIComponent(handle)}`,
     );
   }
 

@@ -68,6 +68,7 @@ export class PublicProfilePage implements OnInit {
   protected readonly followError = signal('');
   protected readonly followStatus = signal('');
   protected readonly messageDialogOpen = signal(false);
+  protected readonly messageOpening = signal(false);
   protected readonly messageSending = signal(false);
   protected readonly messageError = signal('');
   protected messageDraft = '';
@@ -259,9 +260,29 @@ export class PublicProfilePage implements OnInit {
   }
 
   protected openMessageDialog(): void {
-    if (!this.auth.user() || this.followState()?.reason === 'self') return;
+    const profile = this.profile();
+    if (
+      !profile ||
+      !this.auth.user() ||
+      this.followState()?.reason === 'self' ||
+      this.messageOpening()
+    )
+      return;
     this.messageError.set('');
-    this.messageDialogOpen.set(true);
+    this.messageOpening.set(true);
+    this.messaging
+      .findConversationWith(profile.handle)
+      .pipe(finalize(() => this.messageOpening.set(false)))
+      .subscribe({
+        next: ({ conversation }) => {
+          if (conversation) {
+            void this.router.navigate(['/messages', conversation.id]);
+            return;
+          }
+          this.messageDialogOpen.set(true);
+        },
+        error: (error) => this.messageError.set(this.messaging.errorMessage(error)),
+      });
   }
 
   protected loadMorePosts(): void {

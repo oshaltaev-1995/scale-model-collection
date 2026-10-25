@@ -49,8 +49,13 @@
 }
 
 .site-footer {
-  margin: 1.5rem auto 0;
-  padding: 1rem 1.25rem 2.5rem;
+  align-items: end;
+  border-top: 1px solid var(--smc-border);
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 1.2fr);
+  margin: 2.5rem auto 0;
+  padding: 2rem 1.25rem 2.5rem;
   width: min(100%, 88rem);
 }
 
@@ -58,16 +63,65 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.5rem;
-  justify-content: center;
+  justify-content: flex-end;
+}
+
+.site-footer-intro {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 27rem;
+}
+
+.site-footer-intro p {
+  color: var(--smc-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.site-footer-wordmark {
+  width: 8.5rem;
+}
+
+.public-menu-button {
+  display: none;
+}
+
+.workspace-stage {
+  display: grid;
+  min-width: 0;
+}
+
+.workspace-footer {
+  border-top: 1px solid var(--smc-border);
+  margin: 0 clamp(1rem, 3.5vw, 3rem);
+  padding: 1rem 0 1.5rem;
+}
+
+.workspace-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  justify-content: flex-end;
+}
+
+.workspace-footer a {
+  color: var(--brand-link);
+  font-size: var(--ov-text-xs);
+  font-weight: 700;
+  min-height: 2.5rem;
+  place-content: center;
 }
 
 @media (max-width: 40rem) {
   .site-footer {
+    align-items: start;
+    grid-template-columns: 1fr;
     padding-bottom: 1.75rem;
   }
 
   .site-footer nav {
     gap: 0.25rem 1rem;
+    justify-content: flex-start;
   }
 }
 

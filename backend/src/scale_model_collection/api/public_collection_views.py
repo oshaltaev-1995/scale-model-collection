@@ -36,6 +36,7 @@ from scale_model_collection.privacy import (
     item_visibility,
     public_identity_available,
 )
+from scale_model_collection.public_profile_consent import public_profile_consent_is_current
 from scale_model_collection.public_profiles import (
     PUBLIC_PROFILE_HANDLE_MAX_LENGTH,
     PublicProfileValidationError,
@@ -166,6 +167,8 @@ async def _public_identity(session: DBSession, handle: str) -> tuple[PublicProfi
     if row is None:
         raise _not_found()
     profile, owner = row
+    if not await public_profile_consent_is_current(session, profile):
+        raise _not_found()
     return profile, owner
 
 

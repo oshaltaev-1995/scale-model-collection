@@ -252,6 +252,11 @@ button:disabled {
   color: var(--smc-terracotta);
 }
 
+.guest-wishlist-action {
+  color: var(--brand-link);
+  text-decoration: none;
+}
+
 .catalogue-card {
   background: var(--smc-surface);
   border: 1px solid var(--smc-border);

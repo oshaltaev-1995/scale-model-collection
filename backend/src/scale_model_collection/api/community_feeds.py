@@ -66,6 +66,9 @@ from scale_model_collection.models import (
     UserInterestSignal,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage
 
@@ -254,6 +257,7 @@ def _for_you_base_eligible(
         Post.author_user_id != viewer_user_id,
         Post.created_at <= as_of,
         PublicProfile.status == PublicProfileStatus.ACTIVE,
+        current_public_profile_consent_predicate(PublicProfile),
         User.status == UserStatus.ACTIVE,
         User.deleted_at.is_(None),
         _not_blocked(viewer_user_id),
@@ -724,6 +728,7 @@ async def suppress_recommendation_author(
             select(PublicProfile).where(
                 PublicProfile.handle == handle.casefold(),
                 PublicProfile.status == PublicProfileStatus.ACTIVE,
+                current_public_profile_consent_predicate(PublicProfile),
                 PublicProfile.owner_user_id != auth.user.id,
             )
         )
@@ -804,6 +809,7 @@ async def latest_posts(
     live_author = and_(
         Post.author_erased_at.is_(None),
         PublicProfile.status == PublicProfileStatus.ACTIVE,
+        current_public_profile_consent_predicate(PublicProfile),
         User.status == UserStatus.ACTIVE,
         User.deleted_at.is_(None),
     )
@@ -871,6 +877,7 @@ async def following_posts(
             Post.moderation_removed_at.is_(None),
             Post.author_erased_at.is_(None),
             PublicProfile.status == PublicProfileStatus.ACTIVE,
+            current_public_profile_consent_predicate(PublicProfile),
             User.status == UserStatus.ACTIVE,
             User.deleted_at.is_(None),
             _not_blocked(viewer_id),

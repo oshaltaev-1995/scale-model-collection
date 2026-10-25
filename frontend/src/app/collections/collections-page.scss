@@ -190,6 +190,12 @@ app-collections-page {
     min-width: 0;
     width: 100%;
   }
+
+  .filters[open] {
+    flex-basis: 100%;
+    margin-left: 0;
+    width: 100%;
+  }
   .filters summary {
     cursor: pointer;
     font-weight: 750;
@@ -369,6 +375,15 @@ app-collections-page {
     width: 0.8rem;
   }
   .card-photo {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: zoom-in;
+    display: block;
+    min-height: 0;
+    padding: 0;
+    width: 100%;
     background: var(--smc-surface-subtle);
     border-radius: 0.7rem;
     display: block;
@@ -989,10 +1004,8 @@ app-collections-page {
     grid-template-columns: repeat(4, minmax(9rem, 1fr));
     margin-top: var(--ov-space-3);
     padding: var(--ov-space-4);
-    position: absolute;
-    right: 0;
-    width: min(64rem, calc(100vw - 4rem));
-    z-index: 4;
+    position: static;
+    width: 100%;
   }
 
   .toolbar-secondary {
@@ -1074,12 +1087,15 @@ app-collections-page {
 
   .card-photo,
   .photo-placeholder {
+    aspect-ratio: 4 / 3;
     border: 0;
     border-radius: var(--ov-radius-lg) var(--ov-radius-lg) 0 0;
-    height: clamp(11.5rem, 17vw, 14rem);
+    height: auto;
   }
 
   .card-photo img {
+    background: var(--smc-surface-subtle);
+    object-fit: contain;
     transition: transform 220ms ease;
   }
 
@@ -1237,9 +1253,32 @@ app-collections-page {
   }
 
   @media (max-width: 64rem) {
+    .toolbar-secondary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .state-navigation {
+      overflow-x: hidden;
+    }
+
+    .role-tabs {
+      max-width: 100%;
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    .filters,
+    .filters[open] {
+      display: block;
+      margin-left: 0;
+      max-width: 100%;
+      width: 100%;
+    }
+
     .filter-grid {
       grid-template-columns: repeat(2, minmax(9rem, 1fr));
-      width: min(42rem, calc(100vw - 3rem));
+      width: 100%;
     }
   }
 
@@ -1374,7 +1413,7 @@ app-collections-page {
 
     .card-photo,
     .photo-placeholder {
-      height: clamp(12rem, 58vw, 18rem);
+      height: auto;
     }
 
     .mobile-item-row {

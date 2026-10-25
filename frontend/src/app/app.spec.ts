@@ -108,6 +108,26 @@ describe('App', () => {
     ).toContain('Apps');
   });
 
+  it('opens the public mobile navigation and closes it with Escape', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const menu = fixture.nativeElement.querySelector('#public-menu-button') as HTMLButtonElement;
+    menu.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('#public-navigation')).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('#public-navigation a[routerlink="/catalogue"]'),
+    ).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('#public-navigation a[routerlink="/apps"]'),
+    ).not.toBeNull();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#public-navigation')).toBeNull();
+  });
+
   it('uses a compact native mode switch and opens account mode in the system browser', async () => {
     nativeRuntime.isNative = true;
     const fixture = TestBed.createComponent(App);

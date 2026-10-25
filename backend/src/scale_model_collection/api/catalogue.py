@@ -1,4 +1,4 @@
-"""Authenticated global Catalogue read API."""
+"""Public global Catalogue reads with optional viewer personalization."""
 
 import asyncio
 from datetime import date, datetime
@@ -13,7 +13,7 @@ from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue_logos import LogoResponse, active_logo_projection
-from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
+from scale_model_collection.auth import CurrentAuth, DBSession, OptionalAuth, auth_error
 from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
     catalogue_item_sort_expression,
@@ -52,6 +52,10 @@ from scale_model_collection.models import (
 from scale_model_collection.storage import ObjectStorage, StorageError
 
 router = APIRouter(prefix="/api/v1/catalogue", tags=["catalogue"])
+
+
+def _viewer_locale(request: Request, auth: OptionalAuth) -> str:
+    return requested_locale(request, auth.user.preferred_locale if auth is not None else "en")
 
 
 class CataloguePrimaryImageResponse(BaseModel):
@@ -700,7 +704,7 @@ def _item_statement() -> tuple[Any, Any, Any, Any]:
 @router.get("/items", response_model=CatalogueItemPage)
 async def list_catalogue_items(
     request: Request,
-    auth: CurrentAuth,
+    auth: OptionalAuth,
     session: DBSession,
     storage: Storage,
     q: Annotated[str | None, Query(max_length=200)] = None,
@@ -715,7 +719,7 @@ async def list_catalogue_items(
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> CatalogueItemPage:
-    locale = requested_locale(request, auth.user.preferred_locale)
+    locale = _viewer_locale(request, auth)
     predicates: list[ColumnElement[bool]] = [
         CatalogueItem.merged_into_id.is_(None),
         CatalogueItem.editorial_state == "published",
@@ -788,18 +792,21 @@ async def list_catalogue_items(
         # Historical imports deliberately have no OMA publication timestamp. They must not
         # appear as fresh news merely because this endpoint needs a fallback ordering.
         predicates.append(CatalogueItem.published_at.is_not(None))
-    owned_exists = exists(
-        select(CollectionItem.id).where(
-            CollectionItem.owner_user_id == auth.user.id,
-            CollectionItem.catalogue_item_id == CatalogueItem.id,
-            CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
-            CollectionItem.deleted_at.is_(None),
+    if ownership != "all" and auth is None:
+        raise auth_error("AUTH_SESSION_EXPIRED", status.HTTP_401_UNAUTHORIZED)
+    if auth is not None:
+        owned_exists = exists(
+            select(CollectionItem.id).where(
+                CollectionItem.owner_user_id == auth.user.id,
+                CollectionItem.catalogue_item_id == CatalogueItem.id,
+                CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+                CollectionItem.deleted_at.is_(None),
+            )
         )
-    )
-    if ownership == "owned":
-        predicates.append(owned_exists)
-    elif ownership == "missing":
-        predicates.append(~owned_exists)
+        if ownership == "owned":
+            predicates.append(owned_exists)
+        elif ownership == "missing":
+            predicates.append(~owned_exists)
     if q and (term := q.strip()):
         try:
             normalized_term = normalize_catalogue_search_text(term)
@@ -848,8 +855,10 @@ async def list_catalogue_items(
         derivative_kind="gallery",
         locale=locale,
     )
-    owned_item_ids, wishlist_states = await _viewer_states(
-        session, auth.user.id, [row[0].id for row in rows]
+    owned_item_ids, wishlist_states = (
+        await _viewer_states(session, auth.user.id, [row[0].id for row in rows])
+        if auth is not None
+        else (set(), {})
     )
     return CatalogueItemPage(
         items=[
@@ -877,11 +886,11 @@ async def list_catalogue_items(
 async def get_catalogue_item(
     catalogue_item_id: UUID,
     request: Request,
-    auth: CurrentAuth,
+    auth: OptionalAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueItemResponse:
-    locale = requested_locale(request, auth.user.preferred_locale)
+    locale = _viewer_locale(request, auth)
     statement, _brand, _series, _scale = _item_statement()
     row = (
         await session.execute(
@@ -912,7 +921,11 @@ async def get_catalogue_item(
         derivative_kind="detail",
         locale=locale,
     )
-    owned_item_ids, wishlist_states = await _viewer_states(session, auth.user.id, [row[0].id])
+    owned_item_ids, wishlist_states = (
+        await _viewer_states(session, auth.user.id, [row[0].id])
+        if auth is not None
+        else (set(), {})
+    )
     catalogue_section = await _item_catalogue_section(session, row[0].id, locale)
     return _item_response(
         *row,
@@ -932,13 +945,21 @@ async def get_catalogue_item(
 )
 async def get_catalogue_item_provenance(
     catalogue_item_id: UUID,
-    _auth: CurrentAuth,
+    _auth: OptionalAuth,
     session: DBSession,
 ) -> CatalogueItemProvenanceResponse:
     resolved = await resolve_catalogue_item(session, catalogue_item_id)
     if resolved is None:
         raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
     item, _path = resolved
+    manufacturer_is_public = await session.scalar(
+        select(CatalogueManufacturer.id).where(
+            CatalogueManufacturer.id == item.manufacturer_id,
+            CatalogueManufacturer.editorial_state == "published",
+        )
+    )
+    if item.editorial_state != "published" or manufacturer_is_public is None:
+        raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
     projection = await provenance_projection(session, catalogue_item=item)
     projection["requested_catalogue_item_id"] = catalogue_item_id
     return CatalogueItemProvenanceResponse.model_validate(projection)
@@ -946,16 +967,30 @@ async def get_catalogue_item_provenance(
 
 @router.get("/brands", response_model=CatalogueBrandPage)
 async def list_catalogue_brands(
-    _auth: CurrentAuth,
+    _auth: OptionalAuth,
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 100,
 ) -> CatalogueBrandPage:
-    total = int((await session.scalar(select(func.count()).select_from(CatalogueBrand))) or 0)
+    public_brand = exists(
+        select(CatalogueItem.id)
+        .join(CatalogueManufacturer)
+        .where(
+            CatalogueItem.brand_id == CatalogueBrand.id,
+            CatalogueItem.editorial_state == "published",
+            CatalogueItem.merged_into_id.is_(None),
+            CatalogueManufacturer.editorial_state == "published",
+        )
+    )
+    total = int(
+        (await session.scalar(select(func.count()).select_from(CatalogueBrand).where(public_brand)))
+        or 0
+    )
     rows = list(
         (
             await session.execute(
                 select(CatalogueBrand)
+                .where(public_brand)
                 .order_by(CatalogueBrand.normalized_name, CatalogueBrand.id)
                 .offset((page - 1) * page_size)
                 .limit(page_size)
@@ -973,13 +1008,13 @@ async def list_catalogue_brands(
 @router.get("/manufacturers", response_model=CatalogueManufacturerPage)
 async def list_catalogue_manufacturers(
     request: Request,
-    auth: CurrentAuth,
+    auth: OptionalAuth,
     session: DBSession,
     storage: Storage,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> CatalogueManufacturerPage:
-    locale = requested_locale(request, auth.user.preferred_locale)
+    locale = _viewer_locale(request, auth)
     total = int(
         (
             await session.scalar(
@@ -1065,7 +1100,7 @@ async def list_catalogue_manufacturers(
 @router.get("/manufacturer-groups", response_model=CatalogueManufacturerGroupPage)
 async def list_catalogue_manufacturer_groups(
     request: Request,
-    _auth: CurrentAuth,
+    _auth: OptionalAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueManufacturerGroupPage:
@@ -1132,7 +1167,7 @@ async def list_catalogue_manufacturer_groups(
 @router.get("/series", response_model=CatalogueSeriesPage)
 async def list_catalogue_series(
     request: Request,
-    auth: CurrentAuth,
+    auth: OptionalAuth,
     session: DBSession,
     storage: Storage,
     manufacturer_id: UUID | None = None,
@@ -1140,7 +1175,7 @@ async def list_catalogue_series(
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> CatalogueSeriesPage:
-    locale = requested_locale(request, auth.user.preferred_locale)
+    locale = _viewer_locale(request, auth)
     if manufacturer_group and manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
         raise auth_error(
             "CATALOGUE_MANUFACTURER_GROUP_INVALID",
@@ -1230,16 +1265,30 @@ async def list_catalogue_series(
 
 @router.get("/scales", response_model=CatalogueScalePage)
 async def list_catalogue_scales(
-    _auth: CurrentAuth,
+    _auth: OptionalAuth,
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> CatalogueScalePage:
-    total = int((await session.scalar(select(func.count()).select_from(CatalogueScale))) or 0)
+    public_scale = exists(
+        select(CatalogueItem.id)
+        .join(CatalogueManufacturer)
+        .where(
+            CatalogueItem.scale_id == CatalogueScale.id,
+            CatalogueItem.editorial_state == "published",
+            CatalogueItem.merged_into_id.is_(None),
+            CatalogueManufacturer.editorial_state == "published",
+        )
+    )
+    total = int(
+        (await session.scalar(select(func.count()).select_from(CatalogueScale).where(public_scale)))
+        or 0
+    )
     rows = list(
         (
             await session.execute(
                 select(CatalogueScale)
+                .where(public_scale)
                 .order_by(CatalogueScale.denominator, CatalogueScale.id)
                 .offset((page - 1) * page_size)
                 .limit(page_size)
@@ -1257,10 +1306,10 @@ async def list_catalogue_scales(
 @router.get("/overview", response_model=CatalogueOverviewResponse)
 async def get_catalogue_overview(
     request: Request,
-    auth: CurrentAuth,
+    auth: OptionalAuth,
     session: DBSession,
 ) -> CatalogueOverviewResponse:
-    locale = requested_locale(request, auth.user.preferred_locale)
+    locale = _viewer_locale(request, auth)
     manufacturer_count = int(
         (
             await session.scalar(
@@ -1353,11 +1402,11 @@ async def get_catalogue_overview(
 async def get_catalogue_manufacturer(
     manufacturer_id: UUID,
     request: Request,
-    auth: CurrentAuth,
+    auth: OptionalAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueManufacturerDetailResponse:
-    locale = requested_locale(request, auth.user.preferred_locale)
+    locale = _viewer_locale(request, auth)
     manufacturer = await session.scalar(
         select(CatalogueManufacturer).where(
             CatalogueManufacturer.id == manufacturer_id,
@@ -1432,11 +1481,11 @@ async def get_catalogue_manufacturer(
 async def get_catalogue_series(
     series_id: UUID,
     request: Request,
-    auth: CurrentAuth,
+    auth: OptionalAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueSeriesDetailResponse:
-    locale = requested_locale(request, auth.user.preferred_locale)
+    locale = _viewer_locale(request, auth)
     row = (
         await session.execute(
             select(CatalogueSeries, CatalogueManufacturer)

@@ -6,6 +6,7 @@ import { NativeRuntimeService } from '../core/native-runtime.service';
 import { LocalCollectionsPage } from './local-collections-page';
 
 describe('LocalCollectionsPage native shell', () => {
+  const selectionKey = 'oma-verstas.local-collection.selected';
   let fixture: ComponentFixture<LocalCollectionsPage>;
   let storage: {
     listCollections: ReturnType<typeof vi.fn>;
@@ -18,6 +19,7 @@ describe('LocalCollectionsPage native shell', () => {
   let native: { isNative: boolean; openExternal: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
+    localStorage.removeItem(selectionKey);
     storage = {
       listCollections: vi.fn().mockResolvedValue([]),
       storageEstimate: vi.fn().mockResolvedValue({ usage: 1024, quota: 1024 * 1024 }),
@@ -39,6 +41,8 @@ describe('LocalCollectionsPage native shell', () => {
       ],
     }).compileComponents();
   });
+
+  afterEach(() => localStorage.removeItem(selectionKey));
 
   it('uses native file controls and explains the local/account boundary without a duplicate CTA', async () => {
     fixture = TestBed.createComponent(LocalCollectionsPage);
@@ -128,5 +132,41 @@ describe('LocalCollectionsPage native shell', () => {
     expect(card.textContent).not.toContain('owned');
     expect(card.textContent).not.toContain('— · —');
     expect(card.getAttribute('aria-label')).toContain('Edit Moskvich-408');
+  });
+
+  it('restores the selected local collection across localized route recreation', async () => {
+    storage.listCollections.mockResolvedValue([
+      { id: 'collection-a', name: 'A', description: '', createdAt: '', updatedAt: '' },
+      { id: 'collection-b', name: 'B', description: '', createdAt: '', updatedAt: '' },
+    ]);
+    localStorage.setItem(selectionKey, 'collection-b');
+
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(storage.listItems).toHaveBeenCalledWith('collection-b', '');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector<HTMLSelectElement>(
+        '#local-collection-selector',
+      )?.value,
+    ).toBe('collection-b');
+  });
+
+  it('omits the meaningless collection selector in the empty state', async () => {
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('#local-collection-selector'),
+    ).toBeNull();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Create your first local collection',
+    );
   });
 });

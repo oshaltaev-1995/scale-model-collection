@@ -338,7 +338,10 @@ async function createFixture(
     follow: ReturnType<typeof vi.fn>;
     unfollow: ReturnType<typeof vi.fn>;
   },
-  messagingFixture?: { startConversation: ReturnType<typeof vi.fn> },
+  messagingFixture?: {
+    startConversation: ReturnType<typeof vi.fn>;
+    findConversationWith?: ReturnType<typeof vi.fn>;
+  },
   listProfileOffers: ReturnType<typeof vi.fn> = vi.fn(() =>
     of({ items: [], total: 0, next_cursor: null }),
   ),
@@ -408,6 +411,8 @@ async function createFixture(
       {
         provide: MessagingService,
         useValue: {
+          findConversationWith:
+            messagingFixture?.findConversationWith ?? vi.fn(() => of({ conversation: null })),
           startConversation: messagingFixture?.startConversation ?? vi.fn(),
           loadUnreadCount: vi.fn(),
           errorMessage: () => 'Messaging unavailable',

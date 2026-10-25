@@ -117,6 +117,16 @@
       </div>
       <fieldset class="publication-consent">
         <legend i18n="@@publicProfileConsentLegend">Public dissemination consent</legend>
+        @if (profile()?.publication_consent_version) {
+          <p class="consent-status active" role="status" i18n="@@publicProfileConsentActive">
+            Current publication consent is active. The checked fields below are the fields currently
+            covered by it.
+          </p>
+        } @else {
+          <p class="consent-status" role="status" i18n="@@publicProfileConsentInactive">
+            No active publication consent. The public profile is not available.
+          </p>
+        }
         <p i18n="@@publicProfileConsentIntro">
           This is separate from the Terms. Select exactly the profile fields you want available to
           an unlimited audience. Optional fields must be empty unless selected. You can revoke this
@@ -137,7 +147,7 @@
         <label class="consent-confirmation">
           <input type="checkbox" name="consentConfirmed" [(ngModel)]="consentConfirmed" />
           <span i18n="@@publicProfileConsentConfirm">
-            I voluntarily consent to publication of the selected fields (version 2026-10-17).
+            I voluntarily consent to publication of this exact field selection (version 2026-10-17).
           </span>
         </label>
         @if (profile()?.publication_consent_version) {

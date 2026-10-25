@@ -77,6 +77,9 @@ from scale_model_collection.models import (
     UserStatus,
 )
 from scale_model_collection.public_exchange import EligibleExchangeOffer
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.public_profiles import normalize_public_handle
 
 conversation_router = APIRouter(prefix="/api/v1/direct-conversations", tags=["messaging"])
@@ -163,6 +166,10 @@ class InboxConversationResponse(ConversationResponse):
 class InboxResponse(BaseModel):
     conversations: list[InboxConversationResponse]
     next_cursor: str | None
+
+
+class ConversationLookupResponse(BaseModel):
+    conversation: ConversationResponse | None
 
 
 class MessageHistoryResponse(BaseModel):
@@ -362,6 +369,7 @@ async def _active_profiles(
         .where(
             PublicProfile.owner_user_id.in_(user_ids),
             PublicProfile.status == PublicProfileStatus.ACTIVE,
+            current_public_profile_consent_predicate(PublicProfile),
             User.status == UserStatus.ACTIVE,
             User.deleted_at.is_(None),
         )
@@ -717,6 +725,58 @@ async def get_unread_count(auth: CurrentAuth, session: DBSession) -> UnreadCount
     return UnreadCountResponse(unread_conversation_count=int(count or 0))
 
 
+@conversation_router.get(
+    "/by-participant/{handle}",
+    response_model=ConversationLookupResponse,
+)
+async def get_conversation_by_participant(
+    handle: Annotated[str, Path(min_length=1, max_length=64)],
+    auth: CurrentAuth,
+    session: DBSession,
+) -> ConversationLookupResponse:
+    """Resolve an existing live conversation without creating or sending anything."""
+
+    try:
+        _, normalized_handle = normalize_public_handle(handle)
+    except ValueError as error:
+        raise auth_error("MESSAGING_UNAVAILABLE", status.HTTP_404_NOT_FOUND) from error
+    target = cast(
+        PublicProfile | None,
+        await session.scalar(
+            select(PublicProfile)
+            .join(User, User.id == PublicProfile.owner_user_id)
+            .where(
+                PublicProfile.normalized_handle == normalized_handle,
+                PublicProfile.status == PublicProfileStatus.ACTIVE,
+                current_public_profile_consent_predicate(PublicProfile),
+                User.status == UserStatus.ACTIVE,
+                User.deleted_at.is_(None),
+            )
+        ),
+    )
+    if target is None or target.owner_user_id == auth.user.id:
+        raise auth_error("MESSAGING_UNAVAILABLE", status.HTTP_404_NOT_FOUND)
+    first_user_id, second_user_id = sorted((auth.user.id, target.owner_user_id))
+    conversation = cast(
+        DirectConversation | None,
+        await session.scalar(
+            select(DirectConversation).where(
+                DirectConversation.participant_1_user_id == first_user_id,
+                DirectConversation.participant_2_user_id == second_user_id,
+            )
+        ),
+    )
+    if conversation is None:
+        return ConversationLookupResponse(conversation=None)
+    return ConversationLookupResponse(
+        conversation=await _conversation_state(
+            session,
+            conversation=conversation,
+            viewer_user_id=auth.user.id,
+        )
+    )
+
+
 @conversation_router.post("", response_model=SendResponse, status_code=status.HTTP_201_CREATED)
 async def start_conversation(
     request: Request,
@@ -739,6 +799,7 @@ async def start_conversation(
                     .where(
                         PublicProfile.normalized_handle == normalized_handle,
                         PublicProfile.status == PublicProfileStatus.ACTIVE,
+                        current_public_profile_consent_predicate(PublicProfile),
                         User.status == UserStatus.ACTIVE,
                         User.deleted_at.is_(None),
                     )

@@ -22,6 +22,9 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.security import utcnow
 
 
@@ -36,6 +39,7 @@ async def _active_actor_profile(
             .where(
                 PublicProfile.owner_user_id == owner_user_id,
                 PublicProfile.status == PublicProfileStatus.ACTIVE,
+                current_public_profile_consent_predicate(PublicProfile),
                 User.status == UserStatus.ACTIVE,
                 User.deleted_at.is_(None),
             )
@@ -185,6 +189,7 @@ def _effective_statement() -> Select[tuple[SocialActivity]]:
         .where(
             SocialActivity.retired_at.is_(None),
             PublicProfile.status == PublicProfileStatus.ACTIVE,
+            current_public_profile_consent_predicate(PublicProfile),
             actor_owner.status == UserStatus.ACTIVE,
             actor_owner.deleted_at.is_(None),
             or_(

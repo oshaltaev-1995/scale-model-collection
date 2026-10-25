@@ -51,6 +51,7 @@ export class App implements OnInit, OnDestroy {
   @HostBinding('class.native-runtime')
   protected readonly nativeRuntime = this.native.isNative;
   protected readonly mobileMenuOpen = signal(false);
+  protected readonly publicMenuOpen = signal(false);
   protected readonly canManageCatalogue = canManageCatalogue;
   private readonly router = inject(Router);
   private routeFocusSubscription?: Subscription;
@@ -145,6 +146,19 @@ export class App implements OnInit, OnDestroy {
     setTimeout(() => document.querySelector<HTMLElement>('#mobile-navigation a')?.focus());
   }
 
+  protected openPublicMenu(): void {
+    this.publicMenuOpen.set(true);
+    setTimeout(() => document.querySelector<HTMLElement>('#public-navigation a')?.focus());
+  }
+
+  protected closePublicMenu(restoreFocus = true): void {
+    if (!this.publicMenuOpen()) return;
+    this.publicMenuOpen.set(false);
+    if (restoreFocus) {
+      setTimeout(() => document.querySelector<HTMLElement>('#public-menu-button')?.focus());
+    }
+  }
+
   protected closeMobileMenu(restoreFocus = true): void {
     if (!this.mobileMenuOpen()) return;
     this.mobileMenuOpen.set(false);
@@ -156,6 +170,7 @@ export class App implements OnInit, OnDestroy {
   @HostListener('document:keydown.escape')
   protected closeMobileMenuOnEscape(): void {
     this.closeMobileMenu();
+    this.closePublicMenu();
   }
 
   @HostListener('document:click', ['$event'])

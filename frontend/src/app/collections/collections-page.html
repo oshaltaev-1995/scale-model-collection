@@ -645,21 +645,21 @@
           </summary>
           <div class="filter-grid">
             @if (section() === 'former') {
-              <label
-                ><span i18n="@@lifecycleFilter">Lifecycle</span
-                ><select name="filterLifecycle" [(ngModel)]="filterLifecycle">
+              <label for="filter-lifecycle">
+                <span i18n="@@lifecycleFilter">Lifecycle</span>
+                <select id="filter-lifecycle" name="filterLifecycle" [(ngModel)]="filterLifecycle">
                   <option value="" i18n="@@allFormerItems">All former items</option>
                   <option value="sold" i18n="@@lifecycleSold">Sold</option>
                   <option value="exchanged" i18n="@@lifecycleExchanged">Exchanged</option>
                   <option value="gifted" i18n="@@lifecycleGifted">Gifted</option>
                   <option value="lost" i18n="@@lifecycleLost">Lost</option>
                   <option value="disposed" i18n="@@lifecycleDisposed">Disposed</option>
-                </select></label
-              >
+                </select>
+              </label>
             }
-            <label
-              ><span i18n="@@conditionColumn">Condition</span
-              ><select name="filterCondition" [(ngModel)]="filterCondition">
+            <label for="filter-condition">
+              <span i18n="@@conditionColumn">Condition</span>
+              <select id="filter-condition" name="filterCondition" [(ngModel)]="filterCondition">
                 <option value="" i18n="@@allValues">All</option>
                 <option value="mint" i18n="@@conditionMint">Mint</option>
                 <option value="excellent" i18n="@@conditionExcellent">Excellent</option>
@@ -669,37 +669,45 @@
                 <option value="damaged" i18n="@@conditionDamaged">Damaged</option>
                 <option value="unknown" i18n="@@conditionUnknown">Unknown</option>
                 <option value="other" i18n="@@conditionOther">Other</option>
-              </select></label
-            >
-            <label
-              ><span i18n="@@manufacturerColumn">Manufacturer</span
-              ><input name="filterManufacturer" [(ngModel)]="filterManufacturer"
-            /></label>
-            <label
-              ><span i18n="@@prototypeBrand">Brand</span
-              ><input name="filterBrand" [(ngModel)]="filterBrand"
-            /></label>
-            <label
-              ><span i18n="@@seriesLabel">Series</span
-              ><input name="filterSeries" [(ngModel)]="filterSeries"
-            /></label>
-            <label
-              ><span i18n="@@scaleColumn">Scale</span
-              ><input name="filterScale" [(ngModel)]="filterScale"
-            /></label>
-            <label
-              ><span i18n="@@vehicleType">Vehicle type</span
-              ><input name="filterVehicleType" [(ngModel)]="filterVehicleType"
-            /></label>
-            <label
-              ><span i18n="@@category">Category</span
-              ><select name="filterCategory" [(ngModel)]="filterCategoryId">
+              </select>
+            </label>
+            <label for="filter-manufacturer">
+              <span i18n="@@manufacturerColumn">Manufacturer</span>
+              <input
+                id="filter-manufacturer"
+                name="filterManufacturer"
+                [(ngModel)]="filterManufacturer"
+              />
+            </label>
+            <label for="filter-brand">
+              <span i18n="@@prototypeBrand">Brand</span>
+              <input id="filter-brand" name="filterBrand" [(ngModel)]="filterBrand" />
+            </label>
+            <label for="filter-series">
+              <span i18n="@@seriesLabel">Series</span>
+              <input id="filter-series" name="filterSeries" [(ngModel)]="filterSeries" />
+            </label>
+            <label for="filter-scale">
+              <span i18n="@@scaleColumn">Scale</span>
+              <input id="filter-scale" name="filterScale" [(ngModel)]="filterScale" />
+            </label>
+            <label for="filter-vehicle-type">
+              <span i18n="@@vehicleType">Vehicle type</span>
+              <input
+                id="filter-vehicle-type"
+                name="filterVehicleType"
+                [(ngModel)]="filterVehicleType"
+              />
+            </label>
+            <label for="filter-category">
+              <span i18n="@@category">Category</span>
+              <select id="filter-category" name="filterCategory" [(ngModel)]="filterCategoryId">
                 <option value="" i18n="@@allValues">All</option>
                 @for (category of categories(); track category.id) {
                   <option [value]="category.id">{{ category.name }}</option>
                 }
-              </select></label
-            >
+              </select>
+            </label>
             <fieldset class="tag-filter" [attr.aria-busy]="tagsLoading()">
               <legend i18n="@@filterByTag">Filter by Tag</legend>
               @if (tagsLoading()) {
@@ -978,9 +986,21 @@
         @for (item of items(); track item.id) {
           <article class="item-card">
             @if (item.primary_thumbnail_url) {
-              <a [routerLink]="['/items', item.id]" class="card-photo">
-                <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
-              </a>
+              @if (section() === 'deleted') {
+                <div class="card-photo">
+                  <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+                </div>
+              } @else {
+                <button
+                  type="button"
+                  class="card-photo"
+                  (click)="openCardPhoto(item)"
+                  aria-label="Open photo full screen"
+                  i18n-aria-label="@@openPhotoFullscreen"
+                >
+                  <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+                </button>
+              }
             } @else {
               <div
                 class="photo-placeholder no-photo-placeholder"
@@ -1082,6 +1102,15 @@
       </nav>
     }
   </section>
+
+  @if (photoViewerOpen()) {
+    <app-photo-viewer
+      [images]="photoViewerImages()"
+      [initialId]="photoViewerMediaId()"
+      (imageRefreshRequested)="refreshCardViewerImage($event)"
+      (closed)="closeCardPhotoViewer()"
+    />
+  }
 </section>
 
 @if (showQuickAdd()) {

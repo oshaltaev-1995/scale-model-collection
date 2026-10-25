@@ -463,7 +463,16 @@
         </div>
       </aside>
     }
-    <main id="main-content" tabindex="-1"><router-outlet /></main>
+    <div class="workspace-stage">
+      <main id="main-content" tabindex="-1"><router-outlet /></main>
+      <footer class="workspace-footer">
+        <nav aria-label="Product information" i18n-aria-label="@@productInformationNavigation">
+          <a routerLink="/apps" i18n="@@navApps">Apps</a>
+          <a routerLink="/support-project" i18n="@@supportProjectLink">Support OMA VERSTAS</a>
+          <a routerLink="/contacts" i18n="@@contactsLink">Contacts &amp; privacy requests</a>
+        </nav>
+      </footer>
+    </div>
   </div>
 } @else if (native.isNative) {
   <header class="site-header native-site-header">
@@ -566,7 +575,11 @@
       />
       <span class="sr-only" i18n="@@mobileProductName">OMA VERSTAS</span>
     </a>
-    <nav aria-label="Language and appearance" i18n-aria-label="@@publicUtilitiesLabel">
+    <nav
+      class="public-desktop-nav"
+      aria-label="Language and appearance"
+      i18n-aria-label="@@publicUtilitiesLabel"
+    >
       <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>
       <a routerLink="/apps" i18n="@@navApps">Apps</a>
       <a routerLink="/login" i18n="@@navLogin">Log in</a>
@@ -590,9 +603,105 @@
       >
       <app-theme-selector [compact]="true" [iconOnly]="true" />
     </nav>
+    <button
+      id="public-menu-button"
+      class="public-menu-button"
+      type="button"
+      aria-controls="public-navigation"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="publicMenuOpen()"
+      (click)="openPublicMenu()"
+    >
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span i18n="@@openNavigation">Menu</span>
+    </button>
   </header>
+  @if (publicMenuOpen()) {
+    <button
+      class="mobile-scrim public-scrim"
+      type="button"
+      (click)="closePublicMenu()"
+      aria-label="Close navigation"
+      i18n-aria-label="@@closeNavigation"
+    ></button>
+    <aside
+      appDialogFocus
+      id="public-navigation"
+      class="mobile-drawer public-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Public navigation"
+      i18n-aria-label="@@publicNavigation"
+    >
+      <div class="mobile-drawer-header">
+        <strong i18n="@@navigationTitle">Navigate</strong>
+        <button
+          class="icon-button"
+          type="button"
+          (click)="closePublicMenu()"
+          aria-label="Close navigation"
+          i18n-aria-label="@@closeNavigation"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <nav class="public-drawer-links" aria-label="Public pages" i18n-aria-label="@@publicPages">
+        <a routerLink="/catalogue" (click)="closePublicMenu(false)" i18n="@@navCatalogueBrowse"
+          >Catalogue</a
+        >
+        <a routerLink="/apps" (click)="closePublicMenu(false)" i18n="@@navApps">Apps</a>
+        <a routerLink="/login" (click)="closePublicMenu(false)" i18n="@@navLogin">Log in</a>
+        <a routerLink="/register" (click)="closePublicMenu(false)" i18n="@@navRegister">Register</a>
+        <a
+          routerLink="/support-project"
+          (click)="closePublicMenu(false)"
+          i18n="@@supportProjectLink"
+          >Support OMA VERSTAS</a
+        >
+      </nav>
+      <div class="public-drawer-utilities">
+        <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
+          <a
+            [href]="locale.url('en')"
+            lang="en"
+            hreflang="en"
+            [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+            (click)="changeLocale($event, 'en')"
+            >EN</a
+          >
+          <span aria-hidden="true">/</span>
+          <a
+            [href]="locale.url('ru')"
+            lang="ru"
+            hreflang="ru"
+            [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+            (click)="changeLocale($event, 'ru')"
+            >RU</a
+          >
+        </div>
+        <app-theme-selector [compact]="true" />
+      </div>
+    </aside>
+  }
   <main id="main-content" tabindex="-1"><router-outlet /></main>
   <footer class="site-footer">
+    <div class="site-footer-intro">
+      <img
+        class="brand-wordmark-image site-footer-wordmark"
+        [src]="
+          theme.effective() === 'dark'
+            ? 'brand/oma-verstas-wordmark-light.svg'
+            : 'brand/oma-verstas-wordmark-dark.svg'
+        "
+        width="2048"
+        height="682"
+        alt="OMA VERSTAS"
+        i18n-alt="@@brandLogoAlt"
+      />
+      <p i18n="@@footerProductSummary">
+        A careful home for model-car catalogues and personal collections.
+      </p>
+    </div>
     <nav aria-label="Legal information" i18n-aria-label="@@legalNavigation">
       <a routerLink="/apps" i18n="@@navApps">Apps</a>
       <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>

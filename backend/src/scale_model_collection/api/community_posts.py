@@ -64,6 +64,10 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+    public_profile_consent_is_current,
+)
 from scale_model_collection.public_profiles import (
     PUBLIC_PROFILE_HANDLE_MAX_LENGTH,
     PublicProfileValidationError,
@@ -332,6 +336,7 @@ async def _active_profile(session: AsyncSession, user_id: UUID) -> PublicProfile
         select(PublicProfile).where(
             PublicProfile.owner_user_id == user_id,
             PublicProfile.status == PublicProfileStatus.ACTIVE,
+            current_public_profile_consent_predicate(PublicProfile),
         )
     )
     if profile is None:
@@ -369,6 +374,8 @@ async def _can_read_post(
         or author.status != UserStatus.ACTIVE
         or author.deleted_at is not None
     ):
+        return False
+    if not await public_profile_consent_is_current(session, profile):
         return False
     if post.audience == PostAudience.PUBLIC:
         return True
@@ -896,6 +903,8 @@ async def list_author_posts(
     )
     viewer_id = auth.user.id if auth else None
     if profile is None:
+        raise _neutral_not_found()
+    if not await public_profile_consent_is_current(session, profile):
         raise _neutral_not_found()
     author = await session.get(User, profile.owner_user_id)
     is_owner = viewer_id == profile.owner_user_id

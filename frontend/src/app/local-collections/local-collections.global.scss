@@ -602,6 +602,23 @@ app-local-collections-page {
   position: relative;
 }
 
+.local-photo-open {
+  background: transparent;
+  border: 0;
+  border-radius: 0.7rem;
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+}
+
+.local-photo-open:hover,
+.local-photo-open:focus-visible {
+  background: transparent;
+  transform: none;
+}
+
 .photo-grid img {
   aspect-ratio: 4 / 3;
   border-radius: 0.7rem;

@@ -8,9 +8,10 @@ import {
   CatalogueManufacturerDetail,
   CatalogueService,
 } from '../core/catalogue.service';
-import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { localizedCountNoun } from '../core/localized-count';
+import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 
 @Component({
   imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
@@ -20,6 +21,7 @@ import { localizedCountNoun } from '../core/localized-count';
 })
 export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
+  protected readonly auth = inject(AuthService);
   private readonly collectionsApi = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -38,6 +40,10 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly logoSourceLabel = $localize`:@@catalogueLogoPublicSource:Logo source`;
 
   ngOnInit(): void {
+    this.auth.ensureInitialized().subscribe(() => this.initializePage());
+  }
+
+  private initializePage(): void {
     this.request = combineLatest([this.route.paramMap, this.route.queryParamMap])
       .pipe(
         tap(() => {
@@ -107,6 +113,12 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   }
 
   protected toggleWishlist(item: CatalogueItemReference): void {
+    if (!this.auth.user()) {
+      void this.router.navigate(['/login'], {
+        queryParams: { returnUrl: this.router.url },
+      });
+      return;
+    }
     if (this.wishlistBusy().has(item.id)) return;
     this.wishlistBusy.update((value) => new Set(value).add(item.id));
     const request =

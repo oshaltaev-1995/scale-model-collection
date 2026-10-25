@@ -29,6 +29,9 @@ from scale_model_collection.models import (
     UserStatus,
 )
 from scale_model_collection.privacy import collection_visibility
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.security import generate_token, token_digest, utcnow
 from scale_model_collection.storage import ObjectStorage
 
@@ -365,6 +368,7 @@ async def _optional_public_owner(
             select(PublicProfile).where(
                 PublicProfile.owner_user_id == owner_user_id,
                 PublicProfile.status == PublicProfileStatus.ACTIVE,
+                current_public_profile_consent_predicate(PublicProfile),
             )
         ),
     )

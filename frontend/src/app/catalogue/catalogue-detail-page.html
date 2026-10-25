@@ -94,26 +94,36 @@
           physical item.
         </p>
         <div class="detail-actions">
-          <a
-            class="primary button-link"
-            routerLink="/collections"
-            [queryParams]="{ quickAdd: 1, catalogueItem: record.id }"
-            i18n="@@catalogueAddCollection"
-            >Add to collection</a
-          >
-          <button
-            type="button"
-            [class.active]="record.wishlist_state === 'active'"
-            [disabled]="wishlistBusy()"
-            (click)="toggleWishlist()"
-          >
-            <span aria-hidden="true">{{ record.wishlist_state === 'active' ? '♥' : '♡' }}</span>
-            @if (record.wishlist_state === 'active') {
-              <span i18n="@@catalogueInWishlist">In Wishlist</span>
-            } @else {
-              <span i18n="@@catalogueAddWishlist">Add to Wishlist</span>
-            }
-          </button>
+          @if (auth.user()) {
+            <a
+              class="primary button-link"
+              routerLink="/collections"
+              [queryParams]="{ quickAdd: 1, catalogueItem: record.id }"
+              i18n="@@catalogueAddCollection"
+              >Add to collection</a
+            >
+            <button
+              type="button"
+              [class.active]="record.wishlist_state === 'active'"
+              [disabled]="wishlistBusy()"
+              (click)="toggleWishlist()"
+            >
+              <span aria-hidden="true">{{ record.wishlist_state === 'active' ? '♥' : '♡' }}</span>
+              @if (record.wishlist_state === 'active') {
+                <span i18n="@@catalogueInWishlist">In Wishlist</span>
+              } @else {
+                <span i18n="@@catalogueAddWishlist">Add to Wishlist</span>
+              }
+            </button>
+          } @else {
+            <a
+              class="primary button-link"
+              routerLink="/login"
+              [queryParams]="{ returnUrl: '/catalogue/items/' + record.id }"
+              i18n="@@catalogueSignInToCollect"
+              >Sign in to add to your collection or Wishlist</a
+            >
+          }
         </div>
         @if (wishlistError()) {
           <p class="inline-error" role="alert">{{ wishlistError() }}</p>

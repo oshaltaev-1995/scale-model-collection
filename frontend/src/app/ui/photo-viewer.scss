@@ -1,0 +1,141 @@
+:host {
+  inset: 0;
+  position: fixed;
+  z-index: 1000;
+}
+
+.photo-viewer-backdrop {
+  align-items: center;
+  background: rgb(3 13 11 / 94%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  position: absolute;
+}
+
+.photo-viewer {
+  display: grid;
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  width: 100%;
+}
+
+header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 2;
+}
+
+.photo-position,
+.viewer-close,
+.viewer-arrow {
+  background: rgb(7 30 25 / 78%);
+  border: 1px solid rgb(255 255 255 / 32%);
+  color: white;
+}
+
+.photo-position {
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  padding: 0.55rem 0.8rem;
+}
+
+.viewer-close,
+.viewer-arrow {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 3rem;
+  min-width: 3rem;
+  padding: 0;
+}
+
+.viewer-close {
+  border-radius: 50%;
+  font-size: 2rem;
+}
+
+figure {
+  align-content: center;
+  display: grid;
+  gap: 0.65rem;
+  height: 100%;
+  justify-items: center;
+  margin: 0;
+  min-height: 0;
+  padding: 3.75rem 3.5rem 1rem;
+}
+
+figure img {
+  max-height: calc(100dvh - 7rem);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+figure img.loading {
+  opacity: 0;
+}
+
+.viewer-loading {
+  color: rgb(255 255 255 / 82%);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+figcaption {
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.9rem;
+  max-width: 50rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.viewer-arrow {
+  border-radius: 50%;
+  font-size: 2.2rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.viewer-arrow.previous {
+  left: 0;
+}
+
+.viewer-arrow.next {
+  right: 0;
+}
+
+.viewer-error {
+  color: white;
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .photo-viewer-backdrop {
+    padding-inline: max(0.5rem, env(safe-area-inset-left)) max(0.5rem, env(safe-area-inset-right));
+  }
+
+  figure {
+    padding-inline: 0.25rem;
+  }
+
+  .viewer-arrow {
+    bottom: 0.25rem;
+    top: auto;
+    transform: none;
+  }
+}

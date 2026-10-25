@@ -145,6 +145,48 @@ app-item-page {
     width: 100%;
   }
 
+  .media-viewer-trigger {
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+    display: block;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+    width: 100%;
+  }
+
+  .media-viewer-trigger:hover,
+  .media-viewer-trigger:focus-visible {
+    background: transparent;
+    transform: none;
+  }
+
+  .viewer-hint {
+    background: rgb(7 30 25 / 78%);
+    border-radius: 999px;
+    bottom: 0.8rem;
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 750;
+    opacity: 0;
+    padding: 0.45rem 0.65rem;
+    position: absolute;
+    right: 0.8rem;
+    transform: translateY(0.25rem);
+    transition:
+      opacity 140ms ease,
+      transform 140ms ease;
+  }
+
+  .media-viewer-trigger:hover .viewer-hint,
+  .media-viewer-trigger:focus-visible .viewer-hint {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   .media-placeholder {
     align-content: center;
     color: var(--smc-muted);

@@ -9,6 +9,7 @@ import {
   CatalogueItemReference,
   CatalogueService,
 } from '../core/catalogue.service';
+import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import {
   ExchangeService,
@@ -29,6 +30,7 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 })
 export class CatalogueDetailPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
+  protected readonly auth = inject(AuthService);
   private readonly collectionsApi = inject(CollectionService);
   private readonly exchange = inject(ExchangeService);
   private readonly profiles = inject(PublicProfileService);
@@ -40,6 +42,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   private provenanceRequest?: Subscription;
   private offersRequest?: Subscription;
   private ownProfileRequest?: Subscription;
+  private authRequest?: Subscription;
   private requestGeneration = 0;
 
   protected readonly item = signal<CatalogueItemReference | null>(null);
@@ -62,12 +65,18 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly wishlistError = signal('');
 
   ngOnInit(): void {
-    this.ownProfileRequest = this.profiles
-      .getOwn()
-      .pipe(catchError(() => of(null)))
-      .subscribe((profile) =>
-        this.ownHandle.set(profile?.status === 'active' ? profile.handle : null),
-      );
+    this.authRequest = this.auth.ensureInitialized().subscribe(() => this.initializePage());
+  }
+
+  private initializePage(): void {
+    if (this.auth.user()) {
+      this.ownProfileRequest = this.profiles
+        .getOwn()
+        .pipe(catchError(() => of(null)))
+        .subscribe((profile) =>
+          this.ownHandle.set(profile?.status === 'active' ? profile.handle : null),
+        );
+    }
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       const id = params.get('catalogueItemId');
       if (id) this.load(id);
@@ -77,6 +86,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.requestGeneration += 1;
     this.routeSubscription?.unsubscribe();
+    this.authRequest?.unsubscribe();
     this.itemRequest?.unsubscribe();
     this.provenanceRequest?.unsubscribe();
     this.offersRequest?.unsubscribe();
@@ -134,6 +144,12 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected toggleWishlist(): void {
     const current = this.item();
     if (!current || this.wishlistBusy()) return;
+    if (!this.auth.user()) {
+      void this.router.navigate(['/login'], {
+        queryParams: { returnUrl: this.router.url },
+      });
+      return;
+    }
     this.wishlistBusy.set(true);
     this.wishlistError.set('');
     const request =

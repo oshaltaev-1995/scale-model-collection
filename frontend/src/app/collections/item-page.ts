@@ -56,6 +56,7 @@ import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
 type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | null;
@@ -74,7 +75,7 @@ class MediaFileFailure {
 const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
 
 @Component({
-  imports: [DialogFocusDirective, FormsModule, RouterLink],
+  imports: [DialogFocusDirective, FormsModule, PhotoViewer, RouterLink],
   selector: 'app-item-page',
   templateUrl: './item-page.html',
 })
@@ -181,6 +182,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly packagingRecords = signal<PackagingRecord[]>([]);
   protected readonly media = signal<ItemMedia[]>([]);
   protected readonly selectedMediaId = signal('');
+  protected readonly photoViewerMediaId = signal('');
   protected readonly uploading = signal(false);
   protected readonly mediaMessage = signal('');
   protected readonly mediaActionError = signal('');
@@ -213,6 +215,23 @@ export class ItemPage implements OnInit, OnDestroy {
       this.media().find((row) => row.is_primary && row.processing_status === 'ready') ??
       this.media().find((row) => row.processing_status === 'ready') ??
       null,
+  );
+  protected readonly photoViewerImages = computed<PhotoViewerImage[]>(() =>
+    this.media()
+      .filter((row) => row.processing_status === 'ready')
+      .flatMap((row) => {
+        const source = this.derivative(row, 'detail') ?? this.derivative(row, 'gallery');
+        return source
+          ? [
+              {
+                id: row.id,
+                src: source.url,
+                alt: `${this.item()?.name ?? ''} — ${this.photoTypeLabel(row.photo_type)}`,
+                caption: this.photoTypeLabel(row.photo_type),
+              },
+            ]
+          : [];
+      }),
   );
   protected readonly catalogueHeroImage = computed(() => {
     if (
@@ -967,6 +986,19 @@ export class ItemPage implements OnInit, OnDestroy {
     } catch {
       this.mediaActionError.set($localize`:@@mediaReadError:Could not open this private photo.`);
     }
+  }
+
+  protected async openPhotoViewer(row: ItemMedia | null): Promise<void> {
+    if (!row || row.processing_status !== 'ready') return;
+    await this.selectPhoto(row);
+    if (this.photoViewerImages().some((image) => image.id === row.id)) {
+      this.photoViewerMediaId.set(row.id);
+    }
+  }
+
+  protected refreshViewerImage(mediaId: string): void {
+    const row = this.media().find((candidate) => candidate.id === mediaId);
+    if (row) this.recoverMediaImage(row, 'detail');
   }
 
   protected async uploadFiles(event: Event): Promise<void> {

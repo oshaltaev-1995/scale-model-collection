@@ -2853,6 +2853,25 @@
       <trans-unit id="appsBackupsTitle" datatype="html"><source>Keep a portable backup</source><target state="final">Сохраняйте переносимую копию</target></trans-unit>
       <trans-unit id="appsBackupsBody" datatype="html"><source> Portable ZIP keeps structured collection data and photographs together for an explicit backup or move. OMA does not add separate local-data encryption in this release. </source><target state="final">Portable ZIP объединяет структурированные данные коллекции и фотографии для явного резервного копирования или переноса. В этом выпуске OMA не добавляет отдельное шифрование локальных данных.</target></trans-unit>
       <trans-unit id="onboardingDevicesLink" datatype="html"><source> OMA on your devices </source><target state="final">OMA на ваших устройствах</target></trans-unit>
+      <trans-unit id="analyticsDuplicateDefinition" datatype="html"><source> Duplicates are separate physical models marked with the Duplicate storage role; they are not merged with the main collection count. </source><target state="final">Дубли — отдельные физические модели с ролью хранения «Дубль»; они не объединяются с количеством основной коллекции.</target></trans-unit>
+      <trans-unit id="productInformationNavigation" datatype="html"><source>Product information</source><target state="final">Информация о продукте</target></trans-unit>
+      <trans-unit id="publicNavigation" datatype="html"><source>Public navigation</source><target state="final">Публичная навигация</target></trans-unit>
+      <trans-unit id="publicPages" datatype="html"><source>Public pages</source><target state="final">Публичные страницы</target></trans-unit>
+      <trans-unit id="footerProductSummary" datatype="html"><source> A careful home for model-car catalogues and personal collections. </source><target state="final">Удобное пространство для каталогов масштабных моделей и личных коллекций.</target></trans-unit>
+      <trans-unit id="closedAlphaRegistrationTitle" datatype="html"><source>Closed Alpha access</source><target state="final">Доступ к закрытому тестированию</target></trans-unit>
+      <trans-unit id="closedAlphaRegistrationBody" datatype="html"><source>Registration is currently available only to invited testers. Use the exact email address from your invitation, then confirm it using the separate verification email.</source><target state="final">Регистрация сейчас доступна только приглашённым тестировщикам. Используйте точный адрес из приглашения, затем подтвердите его в отдельном письме.</target></trans-unit>
+      <trans-unit id="openPhotoFullscreen" datatype="html"><source>Open photo full screen</source><target state="final">Открыть фото на весь экран</target></trans-unit>
+      <trans-unit id="publicProfileConsentActive" datatype="html"><source> Current publication consent is active. The checked fields below are the fields currently covered by it. </source><target state="final">Согласие на публикацию действует. Отмеченные ниже поля входят в текущее согласие.</target></trans-unit>
+      <trans-unit id="publicProfileConsentInactive" datatype="html"><source> No active publication consent. The public profile is not available. </source><target state="final">Действующего согласия на публикацию нет. Публичный профиль недоступен.</target></trans-unit>
+      <trans-unit id="photoViewerLabel" datatype="html"><source>Photo viewer</source><target state="final">Просмотр фотографий</target></trans-unit>
+      <trans-unit id="closePhotoViewer" datatype="html"><source>Close photo viewer</source><target state="final">Закрыть просмотр фотографий</target></trans-unit>
+      <trans-unit id="photoViewerLoading" datatype="html"><source> Loading photo… </source><target state="final">Загрузка фотографии…</target></trans-unit>
+      <trans-unit id="photoViewerLoadError" datatype="html"><source> This photo could not be displayed. </source><target state="final">Не удалось показать эту фотографию.</target></trans-unit>
+      <trans-unit id="previousPhoto" datatype="html"><source>Previous photo</source><target state="final">Предыдущая фотография</target></trans-unit>
+      <trans-unit id="nextPhoto" datatype="html"><source>Next photo</source><target state="final">Следующая фотография</target></trans-unit>
+      <trans-unit id="catalogueSignInWishlist" datatype="html"><source>Sign in to use Wishlist</source><target state="final">Войдите, чтобы использовать вишлист</target></trans-unit>
+      <trans-unit id="catalogueSignInToCollect" datatype="html"><source>Sign in to add to your collection or Wishlist</source><target state="final">Войдите, чтобы добавить модель в коллекцию или вишлист</target></trans-unit>
+      <trans-unit id="brandLogoAlt" datatype="html"><source>OMA VERSTAS</source><target state="final">OMA VERSTAS</target></trans-unit>
     </body>
   </file>
 </xliff>

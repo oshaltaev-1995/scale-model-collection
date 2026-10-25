@@ -56,11 +56,20 @@
               <button type="button" (click)="retryMediaLoad()" i18n="@@retry">Retry</button>
             </div>
           } @else if (derivative(selectedMedia(), 'detail'); as hero) {
-            <img
-              [src]="hero.url"
-              [alt]="current.name + ' — ' + photoTypeLabel(selectedMedia()!.photo_type)"
-              (error)="recoverMediaImage(selectedMedia()!, 'detail')"
-            />
+            <button
+              class="media-viewer-trigger"
+              type="button"
+              (click)="openPhotoViewer(selectedMedia())"
+              aria-label="Open photo full screen"
+              i18n-aria-label="@@openPhotoFullscreen"
+            >
+              <img
+                [src]="hero.url"
+                [alt]="current.name + ' — ' + photoTypeLabel(selectedMedia()!.photo_type)"
+                (error)="recoverMediaImage(selectedMedia()!, 'detail')"
+              />
+              <span class="viewer-hint" i18n="@@openPhotoFullscreen">Open photo full screen</span>
+            </button>
           } @else if (selectedMedia()) {
             <div
               class="media-placeholder"
@@ -2595,3 +2604,12 @@
     <p class="loading-state" role="status" i18n="@@loadingItem">Loading item…</p>
   }
 </section>
+
+@if (photoViewerMediaId()) {
+  <app-photo-viewer
+    [images]="photoViewerImages()"
+    [initialId]="photoViewerMediaId()"
+    (imageRefreshRequested)="refreshViewerImage($event)"
+    (closed)="photoViewerMediaId.set('')"
+  />
+}

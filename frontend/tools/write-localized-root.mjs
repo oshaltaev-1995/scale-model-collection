@@ -30,6 +30,7 @@ function withPublicMetadata(index, locale, page) {
     <meta property="og:title" content="${escapeAttribute(metadata.title)}" />
     <meta property="og:description" content="${escapeAttribute(metadata.description)}" />
     <meta property="og:image" content="${socialImageUrl}" />
+    <meta property="og:image:secure_url" content="${socialImageUrl}" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1672" />
     <meta property="og:image:height" content="941" />

@@ -149,6 +149,7 @@ export class ProfilePage implements OnInit {
   protected toggleConsentField(field: PublicationField, checked: boolean): void {
     if (checked) this.consentFields.add(field);
     else this.consentFields.delete(field);
+    this.consentConfirmed = false;
   }
 
   protected revokePublicationConsent(): void {

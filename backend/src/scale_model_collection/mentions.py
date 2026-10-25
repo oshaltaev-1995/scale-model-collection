@@ -17,6 +17,9 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.security import utcnow
 
 COMMENT_MENTION_MAX_DISTINCT_HANDLES = 10
@@ -65,6 +68,7 @@ async def _active_profiles_by_handle(
             .where(
                 PublicProfile.normalized_handle.in_(handles),
                 PublicProfile.status == PublicProfileStatus.ACTIVE,
+                current_public_profile_consent_predicate(PublicProfile),
                 User.status == UserStatus.ACTIVE,
                 User.deleted_at.is_(None),
             )
@@ -179,6 +183,7 @@ async def active_mentions_for_comments(
                 CommentMention.comment_id.in_(comment_ids),
                 CommentMention.removed_at.is_(None),
                 PublicProfile.status == PublicProfileStatus.ACTIVE,
+                current_public_profile_consent_predicate(PublicProfile),
                 User.status == UserStatus.ACTIVE,
                 User.deleted_at.is_(None),
             )

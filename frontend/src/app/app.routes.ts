@@ -96,7 +96,7 @@ export const communityNetworkGuard: CanActivateFn = () => {
 };
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'login' },
+  { path: '', pathMatch: 'full', redirectTo: 'catalogue' },
   { path: 'login', component: AuthPage, canActivate: [guestOnlyGuard], data: { mode: 'login' } },
   {
     path: 'register',

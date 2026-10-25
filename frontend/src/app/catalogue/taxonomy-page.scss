@@ -119,6 +119,15 @@
   border-color: var(--smc-terracotta);
   color: var(--smc-terracotta);
 }
+.item-grid a.guest-wishlist-action {
+  align-items: center;
+  background: transparent;
+  border-radius: var(--ov-radius-sm);
+  display: inline-flex;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: var(--ov-space-2) var(--ov-space-3);
+}
 .taxonomy-cards a,
 .item-grid a {
   background: var(--smc-surface-raised);

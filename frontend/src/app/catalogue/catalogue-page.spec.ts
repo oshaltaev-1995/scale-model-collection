@@ -1,3 +1,4 @@
+import { signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
@@ -8,6 +9,7 @@ import {
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
+import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CataloguePage } from './catalogue-page';
 
@@ -66,6 +68,13 @@ describe('CataloguePage', () => {
       imports: [CataloguePage],
       providers: [
         provideRouter([]),
+        {
+          provide: AuthService,
+          useValue: {
+            user: signal({ id: 'viewer' }),
+            ensureInitialized: () => of({ id: 'viewer' }),
+          },
+        },
         {
           provide: ActivatedRoute,
           useValue: {
@@ -198,6 +207,19 @@ describe('CataloguePage', () => {
     expect(image.getAttribute('height')).toBe('640');
     expect(image.getAttribute('loading')).toBe('lazy');
     expect(image.getAttribute('decoding')).toBe('async');
+  });
+
+  it('keeps guest browsing public while replacing personal controls with sign-in links', () => {
+    const auth = TestBed.inject(AuthService) as unknown as {
+      user: WritableSignal<Record<string, string> | null>;
+    };
+    auth.user.set(null);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#catalogue-ownership')).toBeNull();
+    expect(root.querySelector('a.guest-wishlist-action[href^="/login"]')).not.toBeNull();
+    expect(root.textContent).toContain('Sign in to use Wishlist');
   });
 
   it('suppresses a superseded response after a query change', () => {

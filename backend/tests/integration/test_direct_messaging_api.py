@@ -130,6 +130,35 @@ async def _start(
 
 
 @pytest.mark.integration
+async def test_existing_conversation_can_be_resolved_without_sending_or_creating(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    _first_id, _second_id, second_headers = await _two_users(
+        client, database, settings, prefix="lookup"
+    )
+    empty = await client.get("/api/v1/direct-conversations/by-participant/lookup-first")
+    assert empty.status_code == 200
+    assert empty.json() == {"conversation": None}
+
+    started = await _start(
+        client,
+        second_headers,
+        target_handle="lookup-first",
+        body="First and only message",
+    )
+    assert started.status_code == 201, started.text
+    conversation_id = started.json()["conversation"]["id"]
+
+    found = await client.get("/api/v1/direct-conversations/by-participant/LOOKUP-FIRST")
+    assert found.status_code == 200, found.text
+    assert found.json()["conversation"]["id"] == conversation_id
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 1
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 1
+
+
+@pytest.mark.integration
 async def test_c1_permanent_erasure_preserves_history_and_minimizes_identity(
     public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:

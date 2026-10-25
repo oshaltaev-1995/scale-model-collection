@@ -13,6 +13,7 @@ import {
   CatalogueService,
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
+import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { localizedCountNoun } from '../core/localized-count';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
@@ -27,10 +28,12 @@ import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picke
 })
 export class CataloguePage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
+  protected readonly auth = inject(AuthService);
   private readonly collectionsApi = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private routeSubscription?: Subscription;
+  private authSubscription?: Subscription;
   private itemsRequest?: Subscription;
   private seriesRequest?: Subscription;
   private requestGeneration = 0;
@@ -66,6 +69,10 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected ownership: 'all' | 'owned' | 'missing' = 'all';
 
   ngOnInit(): void {
+    this.authSubscription = this.auth.ensureInitialized().subscribe(() => this.initializePage());
+  }
+
+  private initializePage(): void {
     this.loadReferenceData();
     forkJoin({
       overview: this.api.getOverview(),
@@ -88,7 +95,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.scaleId = params.get('scale') ?? '';
       const requestedOwnership = params.get('ownership');
       this.ownership =
-        requestedOwnership === 'owned' || requestedOwnership === 'missing'
+        this.auth.user() && (requestedOwnership === 'owned' || requestedOwnership === 'missing')
           ? requestedOwnership
           : 'all';
       this.presentationGroup =
@@ -111,6 +118,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.requestGeneration += 1;
     this.routeSubscription?.unsubscribe();
+    this.authSubscription?.unsubscribe();
     this.itemsRequest?.unsubscribe();
     this.seriesRequest?.unsubscribe();
   }
@@ -301,6 +309,12 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected toggleWishlist(item: CatalogueItemReference): void {
+    if (!this.auth.user()) {
+      void this.router.navigate(['/login'], {
+        queryParams: { returnUrl: this.router.url },
+      });
+      return;
+    }
     if (this.wishlistBusy().has(item.id)) return;
     this.wishlistError.set('');
     this.wishlistBusy.update((value) => new Set(value).add(item.id));

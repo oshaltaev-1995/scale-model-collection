@@ -71,6 +71,9 @@ from scale_model_collection.models import (
     UserBlock,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.security import utcnow
 
 router = APIRouter(prefix="/api/v1/community", tags=["community-interactions"])
@@ -386,6 +389,7 @@ async def create_comment(
                 select(PublicProfile).where(
                     PublicProfile.owner_user_id == auth.user.id,
                     PublicProfile.status == PublicProfileStatus.ACTIVE,
+                    current_public_profile_consent_predicate(PublicProfile),
                 )
             )
             if profile is None:
@@ -507,7 +511,13 @@ async def list_comments(
         (
             await session.execute(
                 select(PostComment, PublicProfile)
-                .outerjoin(PublicProfile, PublicProfile.id == PostComment.author_public_profile_id)
+                .outerjoin(
+                    PublicProfile,
+                    and_(
+                        PublicProfile.id == PostComment.author_public_profile_id,
+                        current_public_profile_consent_predicate(PublicProfile),
+                    ),
+                )
                 .where(*predicates)
                 .order_by(PostComment.created_at.desc(), PostComment.id.desc())
                 .limit(limit + 1)
@@ -523,7 +533,11 @@ async def list_comments(
                 await session.execute(
                     select(PostComment, PublicProfile)
                     .outerjoin(
-                        PublicProfile, PublicProfile.id == PostComment.author_public_profile_id
+                        PublicProfile,
+                        and_(
+                            PublicProfile.id == PostComment.author_public_profile_id,
+                            current_public_profile_consent_predicate(PublicProfile),
+                        ),
                     )
                     .where(
                         PostComment.post_id == post_id,
@@ -733,7 +747,13 @@ async def list_saved_posts(
             await session.execute(
                 select(SavedPost, Post, PublicProfile, User)
                 .join(Post, Post.id == SavedPost.post_id)
-                .outerjoin(PublicProfile, PublicProfile.id == Post.author_public_profile_id)
+                .outerjoin(
+                    PublicProfile,
+                    and_(
+                        PublicProfile.id == Post.author_public_profile_id,
+                        current_public_profile_consent_predicate(PublicProfile),
+                    ),
+                )
                 .outerjoin(User, User.id == Post.author_user_id)
                 .where(*predicates)
                 .order_by(SavedPost.created_at.desc(), SavedPost.id.desc())

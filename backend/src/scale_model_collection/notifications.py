@@ -34,6 +34,9 @@ from scale_model_collection.models import (
 )
 from scale_model_collection.notification_preferences import notification_enabled
 from scale_model_collection.privacy import item_visibility
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.security import utcnow
 
 
@@ -416,7 +419,10 @@ async def _community_notification_contexts(
             await session.execute(
                 select(PublicProfile, User)
                 .join(User, User.id == PublicProfile.owner_user_id)
-                .where(PublicProfile.id.in_(actor_profile_ids))
+                .where(
+                    PublicProfile.id.in_(actor_profile_ids),
+                    current_public_profile_consent_predicate(PublicProfile),
+                )
             )
         ).all()
     }
@@ -429,7 +435,10 @@ async def _community_notification_contexts(
     author_profiles = {
         row.id: row
         for row in await session.scalars(
-            select(PublicProfile).where(PublicProfile.id.in_(author_profile_ids))
+            select(PublicProfile).where(
+                PublicProfile.id.in_(author_profile_ids),
+                current_public_profile_consent_predicate(PublicProfile),
+            )
         )
     }
     author_users = {

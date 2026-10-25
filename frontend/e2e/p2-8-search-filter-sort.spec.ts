@@ -401,9 +401,38 @@ test('Russian search and filter controls remain usable at 360 px without page ov
     mobileOverflow.clientWidth,
   );
   await page.setViewportSize({ width: 820, height: 1180 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-    await page.evaluate(() => document.documentElement.clientWidth),
-  );
+  const tabletOverflow = await page.evaluate(() => ({
+    clientWidth: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    offenders: [...document.querySelectorAll<HTMLElement>('body *')]
+      .filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.right > document.documentElement.clientWidth + 1 || rect.left < -1;
+      })
+      .slice(0, 8)
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        return `${element.tagName.toLowerCase()}.${element.className}[${rect.left},${rect.right};${rect.width}]`;
+      }),
+    filters: (() => {
+      const element = document.querySelector<HTMLElement>('.filters');
+      const parent = element?.parentElement;
+      if (!element || !parent) return null;
+      const style = getComputedStyle(element);
+      const parentStyle = getComputedStyle(parent);
+      return {
+        bounds: element.getBoundingClientRect().toJSON(),
+        flex: style.flex,
+        width: style.width,
+        parentDisplay: parentStyle.display,
+        parentBounds: parent.getBoundingClientRect().toJSON(),
+      };
+    })(),
+  }));
+  expect(
+    tabletOverflow.scrollWidth,
+    `${tabletOverflow.offenders.join('\n')}\n${JSON.stringify(tabletOverflow.filters)}`,
+  ).toBeLessThanOrEqual(tabletOverflow.clientWidth);
 });
 
 test('P2.9 Collection and Home send repeated Tag IDs with AND state and remain phone-safe', async ({

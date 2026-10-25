@@ -9,6 +9,7 @@ const requiredProperties = [
   'og:title',
   'og:description',
   'og:image',
+  'og:image:secure_url',
   'og:image:width',
   'og:image:height',
   'og:image:alt',
@@ -59,6 +60,10 @@ for (const locale of ['en', 'ru']) {
     }
     assert(attribute(html, 'property', 'og:image') === socialImageUrl, `${path} image is unstable`);
     assert(
+      attribute(html, 'property', 'og:image:secure_url') === socialImageUrl,
+      `${path} secure image URL is unstable`,
+    );
+    assert(
       attribute(html, 'name', 'twitter:card') === 'summary_large_image',
       `${path} card type is wrong`,
     );
@@ -70,6 +75,7 @@ assert(
   root.includes('https://omaverstas.com/brand/oma-verstas-social-preview.png'),
   'root metadata image is missing',
 );
+assert(root.includes('property="og:image:secure_url"'), 'root secure image metadata is missing');
 assert(
   root.includes('<script src="/locale-root.js" defer></script>'),
   'root locale bootstrap is not external',

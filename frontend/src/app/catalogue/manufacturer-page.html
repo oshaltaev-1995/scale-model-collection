@@ -94,15 +94,25 @@
               ><strong>{{ item.name }}</strong
               ><small>{{ item.series?.name || item.manufacturer.name }}</small></a
             >
-            <button
-              type="button"
-              class="wishlist-action"
-              [class.active]="item.wishlist_state === 'active'"
-              [disabled]="wishlistBusy().has(item.id)"
-              (click)="toggleWishlist(item)"
-            >
-              {{ wishlistLabel(item) }}
-            </button>
+            @if (auth.user()) {
+              <button
+                type="button"
+                class="wishlist-action"
+                [class.active]="item.wishlist_state === 'active'"
+                [disabled]="wishlistBusy().has(item.id)"
+                (click)="toggleWishlist(item)"
+              >
+                {{ wishlistLabel(item) }}
+              </button>
+            } @else {
+              <a
+                class="wishlist-action guest-wishlist-action"
+                routerLink="/login"
+                [queryParams]="{ returnUrl: '/catalogue/items/' + item.id }"
+                i18n="@@catalogueSignInWishlist"
+                >Sign in to use Wishlist</a
+              >
+            }
           </li>
         } @empty {
           <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>

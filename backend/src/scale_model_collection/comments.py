@@ -34,6 +34,10 @@ from scale_model_collection.notifications import (
     emit_mentions_created,
 )
 from scale_model_collection.privacy import item_visibility
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+    public_profile_consent_is_current,
+)
 from scale_model_collection.saved_content import SavedTargetUnavailableError, resolve_public_item
 from scale_model_collection.security import utcnow
 
@@ -149,6 +153,7 @@ async def _active_author(session: AsyncSession, user_id: UUID) -> PublicProfile:
         profile.status != PublicProfileStatus.ACTIVE
         or owner.status != UserStatus.ACTIVE
         or owner.deleted_at is not None
+        or not await public_profile_consent_is_current(session, profile)
     ):
         raise CommentAuthorUnavailableError
     return cast(PublicProfile, profile)
@@ -169,13 +174,16 @@ async def _ensure_comment_target_public(
     if row is None:
         raise CommentTargetUnavailableError
     item, profile, owner = row
-    if not item_visibility(item, owner=owner, profile=profile).effectively_public:
+    if not item_visibility(
+        item, owner=owner, profile=profile
+    ).effectively_public or not await public_profile_consent_is_current(session, profile):
         raise CommentTargetUnavailableError
 
 
 def _active_author_predicate(profile: Any, user: Any) -> ColumnElement[bool]:
     return and_(
         profile.status == PublicProfileStatus.ACTIVE,
+        current_public_profile_consent_predicate(profile),
         user.status == UserStatus.ACTIVE,
         user.deleted_at.is_(None),
     )
@@ -328,6 +336,7 @@ async def list_comments(
             and author.status == PublicProfileStatus.ACTIVE
             and author_user.status == UserStatus.ACTIVE
             and author_user.deleted_at is None
+            and await public_profile_consent_is_current(session, author)
         )
         entries.append(
             RootThreadEntry(
@@ -487,6 +496,7 @@ async def create_reply(
         root_author_row[0].status != PublicProfileStatus.ACTIVE
         or root_author_row[1].status != UserStatus.ACTIVE
         or root_author_row[1].deleted_at is not None
+        or not await public_profile_consent_is_current(session, root_author_row[0])
     ):
         raise CommentReplyTargetInvalidError
     author = await _active_author(session, author_user_id)
@@ -540,6 +550,7 @@ async def edit_own_comment(
                 PublicItemComment.moderation_removed_at.is_(None),
                 PublicProfile.owner_user_id == author_user_id,
                 PublicProfile.status == PublicProfileStatus.ACTIVE,
+                current_public_profile_consent_predicate(PublicProfile),
                 User.status == UserStatus.ACTIVE,
                 User.deleted_at.is_(None),
             )

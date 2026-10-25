@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
+  computed,
   ElementRef,
   HostListener,
   inject,
@@ -11,7 +12,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, Subscription } from 'rxjs';
+import { finalize, firstValueFrom, Subscription } from 'rxjs';
 
 import {
   Category,
@@ -36,9 +37,10 @@ import { OwnerPublicProfile } from '../core/public-profile.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 
 @Component({
-  imports: [DialogFocusDirective, FormsModule, RouterLink],
+  imports: [DialogFocusDirective, FormsModule, PhotoViewer, RouterLink],
   selector: 'app-collections-page',
   templateUrl: './collections-page.html',
 })
@@ -64,6 +66,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
   private itemRequestGeneration = 0;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly items = signal<CollectionItem[]>([]);
+  protected readonly photoViewerImages = signal<PhotoViewerImage[]>([]);
+  protected readonly photoViewerMediaId = signal('');
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
   protected readonly tags = signal<TagResponse[]>([]);
@@ -133,6 +137,53 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected newCharacteristicName = '';
   protected newCharacteristicType: CharacteristicDefinition['value_type'] = 'text';
   protected newCharacteristicOptions = '';
+
+  protected readonly photoViewerOpen = computed(() => this.photoViewerMediaId().length > 0);
+
+  protected async openCardPhoto(item: CollectionItem): Promise<void> {
+    if (!item.primary_media_id || this.section() === 'deleted') return;
+    try {
+      const rows = (await firstValueFrom(this.api.listMedia(item.id))).filter(
+        (row) => row.processing_status === 'ready',
+      );
+      const images = await Promise.all(
+        rows.map(async (row) => {
+          const grant = await firstValueFrom(this.api.getMediaReadGrant(row.id, 'detail'));
+          return {
+            id: row.id,
+            src: grant.url,
+            alt: `${item.name} — ${row.original_filename}`,
+            caption: row.original_filename,
+          } satisfies PhotoViewerImage;
+        }),
+      );
+      if (!images.length) return;
+      this.photoViewerImages.set(images);
+      this.photoViewerMediaId.set(
+        images.some((image) => image.id === item.primary_media_id)
+          ? item.primary_media_id
+          : images[0].id,
+      );
+    } catch {
+      this.status.set($localize`:@@mediaReadError:Could not open this private photo.`);
+    }
+  }
+
+  protected async refreshCardViewerImage(mediaId: string): Promise<void> {
+    try {
+      const grant = await firstValueFrom(this.api.getMediaReadGrant(mediaId, 'detail'));
+      this.photoViewerImages.update((images) =>
+        images.map((image) => (image.id === mediaId ? { ...image, src: grant.url } : image)),
+      );
+    } catch {
+      this.status.set($localize`:@@mediaReadError:Could not open this private photo.`);
+    }
+  }
+
+  protected closeCardPhotoViewer(): void {
+    this.photoViewerMediaId.set('');
+    this.photoViewerImages.set([]);
+  }
 
   ngOnInit(): void {
     const requestedSection = this.route.snapshot.queryParamMap.get('section');

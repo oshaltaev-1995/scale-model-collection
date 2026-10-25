@@ -2011,7 +2011,7 @@ one linear candidate tree. A public `/en/apps` and `/ru/apps` information surfac
 tested-but-not-public macOS/iPhone clients, the available web entry point, local/account storage and
 the absence of automatic synchronization; native download controls stay absent until both a verified
 stable URL and `available` status are configured. Crawler-visible localized Open Graph/Twitter
-metadata and the owner's 1200 × 630 OMA social card are emitted in the initial HTML without Angular
+metadata and the owner-approved original 1672 × 941 OMA social card are emitted in the initial HTML without Angular
 execution and excluded from native bundles. An isolated 1,042-item Catalogue cycle independently
 reconfirmed 1,198 final items, 641 DeAgostini items, ten DeAgostini series, 156 creates, 157 stable
 UUID reassignments, 228 preserved media relationships, idempotent apply and safe rollback/reapply.
@@ -2019,6 +2019,23 @@ Schema remains locally at `20261023_0061`; production remains on `20261022_0060`
 pushed, merged, passed through Selectel or deployed. It must proceed through independent integration
 review before the full release gate, backup and one controlled deployment. See
 [`UNIFIED_RELEASE_CANDIDATE_RC1.md`](UNIFIED_RELEASE_CANDIDATE_RC1.md).
+
+**2026-10-25 unified UI/UX correction candidate:** after RC-1 production acceptance, the confirmed
+Audit 1–7 correction set was consolidated on `codex/uiux-correction-rc`. The package makes
+published Catalogue reads genuinely guest-safe, enforces current field-complete public-profile
+consent at backend projection boundaries, clarifies Closed Alpha registration, adds usable public
+mobile navigation and resolves existing direct-message pairs before composition. One shared
+protected-derivative photo viewer now serves server and local collections with keyboard, touch,
+focus, expiry and non-cropping behavior. Collection/Catalogue card geometry, Analytics metrics,
+empty local storage, light wordmark contrast, responsive filters and the public/authenticated/native
+footer family are reconciled without a schema, Catalogue manifest, media-policy or synchronization
+change. The approved original social-card bytes remain unchanged and public crawler discovery adds
+an explicit `robots.txt`. Exact validation, release SHA, backup, image digests and production
+integrity are recorded in [`OMA_UIUX_RELEASE_REPORT.md`](OMA_UIUX_RELEASE_REPORT.md); confirmed audit
+closures and visual evidence are recorded in [`OMA_AUDIT_1_7_CLOSURE_MATRIX.md`](OMA_AUDIT_1_7_CLOSURE_MATRIX.md)
+and [`OMA_UIUX_VISUAL_ACCEPTANCE.md`](OMA_UIUX_VISUAL_ACCEPTANCE.md). Audit 7 remains PARTIAL outside
+the explicitly exercised findings; the package does not claim formal WCAG or new physical-iPhone
+acceptance.
 
 **2026-10-23 local native client candidate — macOS foundation, initial iOS prerequisite blocker:**
 the owner authorized a local-only exception to the earlier native-client deferral. Tauri 2 now wraps

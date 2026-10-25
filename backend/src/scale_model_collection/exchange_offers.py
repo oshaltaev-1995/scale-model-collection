@@ -16,6 +16,9 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 
 
 class ExchangeOfferReason(StrEnum):
@@ -55,6 +58,7 @@ def public_exchange_offer_predicates() -> tuple[ColumnElement[bool], ...]:
         User.status == UserStatus.ACTIVE,
         User.deleted_at.is_(None),
         PublicProfile.status == PublicProfileStatus.ACTIVE,
+        current_public_profile_consent_predicate(PublicProfile),
     )
 
 

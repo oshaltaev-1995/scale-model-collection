@@ -1,0 +1,76 @@
+<div class="photo-viewer-backdrop" role="presentation" (mousedown)="close()">
+  <section
+    appDialogFocus
+    class="photo-viewer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photo viewer"
+    i18n-aria-label="@@photoViewerLabel"
+    (mousedown)="$event.stopPropagation()"
+    (touchstart)="touchStart($event)"
+    (touchend)="touchEnd($event)"
+  >
+    <header>
+      <span class="photo-position" aria-live="polite"> {{ index + 1 }} / {{ images.length }} </span>
+      <button
+        #closeButton
+        class="viewer-close"
+        type="button"
+        (click)="close()"
+        aria-label="Close photo viewer"
+        i18n-aria-label="@@closePhotoViewer"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    @if (current(); as image) {
+      <figure>
+        @if (!imageFailed) {
+          @if (imageLoading) {
+            <div class="viewer-loading" role="status" i18n="@@photoViewerLoading">
+              Loading photo…
+            </div>
+          }
+          <img
+            [src]="image.src"
+            [alt]="image.alt"
+            [class.loading]="imageLoading"
+            loading="eager"
+            decoding="async"
+            (load)="imageLoaded()"
+            (error)="imageError()"
+          />
+        } @else {
+          <div class="viewer-error" role="alert" i18n="@@photoViewerLoadError">
+            This photo could not be displayed.
+          </div>
+        }
+        @if (image.caption) {
+          <figcaption>{{ image.caption }}</figcaption>
+        }
+      </figure>
+    }
+
+    @if (images.length > 1) {
+      <button
+        class="viewer-arrow previous"
+        type="button"
+        (click)="previous()"
+        aria-label="Previous photo"
+        i18n-aria-label="@@previousPhoto"
+      >
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button
+        class="viewer-arrow next"
+        type="button"
+        (click)="next()"
+        aria-label="Next photo"
+        i18n-aria-label="@@nextPhoto"
+      >
+        <span aria-hidden="true">›</span>
+      </button>
+    }
+  </section>
+</div>

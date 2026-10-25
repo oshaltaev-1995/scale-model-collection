@@ -47,10 +47,14 @@
                 <button
                   type="button"
                   class="primary"
+                  [disabled]="messageOpening()"
                   (click)="openMessageDialog()"
-                  i18n="@@messagesStartAction"
                 >
-                  Message
+                  @if (messageOpening()) {
+                    <span i18n="@@loading">Loading…</span>
+                  } @else {
+                    <span i18n="@@messagesStartAction">Message</span>
+                  }
                 </button>
               }
             </div>
@@ -63,6 +67,9 @@
       }
       @if (followStatus()) {
         <p class="follow-message" role="status" aria-live="polite">{{ followStatus() }}</p>
+      }
+      @if (messageError() && !messageDialogOpen()) {
+        <p class="follow-message error" role="alert">{{ messageError() }}</p>
       }
 
       @if (publicProfile.bio) {

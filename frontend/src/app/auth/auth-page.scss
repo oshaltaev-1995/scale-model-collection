@@ -92,6 +92,22 @@ h1 + p {
   margin-bottom: 0;
 }
 
+.closed-alpha-note {
+  background: var(--smc-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--smc-brass) 45%, var(--smc-border));
+  border-radius: var(--ov-radius-md);
+  color: var(--smc-text-secondary);
+  display: grid;
+  gap: 0.3rem;
+  line-height: 1.45;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+}
+
+.closed-alpha-note strong {
+  color: var(--smc-text);
+}
+
 form,
 .secondary {
   display: grid;

@@ -239,12 +239,36 @@ async def test_empty_explicit_placeholders_are_public_navigation_only(
 
 
 @pytest.mark.integration
-async def test_authenticated_catalogue_read_is_bounded_searchable_and_reference_only(
+async def test_public_catalogue_read_is_bounded_searchable_and_viewer_safe(
     catalogue_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
     client, database, settings = catalogue_context
     ids = await _seed_catalogue(database)
-    assert (await client.get("/api/v1/catalogue/items")).status_code == 401
+    guest_page = await client.get("/api/v1/catalogue/items")
+    assert guest_page.status_code == 200, guest_page.text
+    assert guest_page.json()["total"] == 3
+    assert all(row["owned"] is False for row in guest_page.json()["items"])
+    assert all(row["wishlist_state"] is None for row in guest_page.json()["items"])
+    assert all(row["wishlist_item_id"] is None for row in guest_page.json()["items"])
+    assert (
+        await client.get("/api/v1/catalogue/items", params={"ownership": "owned"})
+    ).status_code == 401
+    guest_detail = await client.get(f"/api/v1/catalogue/items/{ids['issue']}")
+    assert guest_detail.status_code == 200, guest_detail.text
+    assert guest_detail.json()["owned"] is False
+    assert guest_detail.json()["wishlist_state"] is None
+    for route in (
+        "/api/v1/catalogue/brands",
+        "/api/v1/catalogue/manufacturers",
+        "/api/v1/catalogue/manufacturer-groups",
+        "/api/v1/catalogue/series",
+        "/api/v1/catalogue/scales",
+        "/api/v1/catalogue/overview",
+        f"/api/v1/catalogue/series/{ids['series']}",
+        f"/api/v1/catalogue/items/{ids['issue']}/provenance",
+    ):
+        response = await client.get(route)
+        assert response.status_code == 200, f"{route}: {response.text}"
     await _register_verify_login(client, database, settings, email="catalogue-reader@example.com")
 
     page = await client.get("/api/v1/catalogue/items", params={"page_size": 2})

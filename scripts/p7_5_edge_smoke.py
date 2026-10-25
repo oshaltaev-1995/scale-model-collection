@@ -189,6 +189,13 @@ def smoke(env: dict[str, str], cert: Path) -> None:
         russian_title in body,
         "Russian shell uses the crawler-visible product title",
     )
+    for apps_path in ("/ru/apps", "/en/apps"):
+        status, headers, _ = request(apps_path, env=env, cert=cert)
+        check(status == 301, f"{apps_path} receives a canonical directory redirect")
+        check(
+            headers.get("location") == f"https://omaverstas.com{apps_path}/",
+            f"{apps_path} redirect omits the internal edge port",
+        )
     obsolete_tls = subprocess.run(  # noqa: S603 - fixed curl command
         [  # noqa: S607 - curl is a required local verification prerequisite
             "curl",

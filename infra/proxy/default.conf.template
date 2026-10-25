@@ -32,6 +32,9 @@ server {
 server {
     listen 8443 ssl;
     server_name ${SMC_EDGE_CANONICAL_HOST};
+    # The public listener is mapped from 443 to the container's 8443. Nginx
+    # directory redirects must never disclose that internal port.
+    port_in_redirect off;
     ssl_certificate /etc/nginx/tls/fullchain.pem;
     ssl_certificate_key /etc/nginx/tls/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;

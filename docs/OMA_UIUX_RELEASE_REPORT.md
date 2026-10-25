@@ -26,6 +26,16 @@ frontend, Playwright, image build, backup or deployment step ran for that failed
 consent predicate is now composed into the existing identity query; all evidence for the failed
 SHA remains non-reusable.
 
+The replacement candidate `ae408e67ae32f5ed4a034672d778bc361f136c5d` passed backend format,
+lint, types, Alembic and the full backend suite (`1733 passed, 4 skipped`), dependency audit,
+frontend format/lint, the frontend unit suite (`455 passed`) and the production build. Its gate
+then correctly stopped at Playwright (`168 passed, 1 skipped, 7 failed`). One failure exposed an
+incorrect root redirect for a remembered authenticated session. The remaining failures were stale
+browser actions and assertions that addressed the now-hidden desktop theme selector instead of the
+accepted mobile navigation drawer. No image publication, backup or production deployment ran for
+this failed SHA. The root contract was restored and the seven affected browser scenarios now pass
+locally against a fresh production build; the failed SHA evidence remains non-reusable.
+
 ## Backup, deployment and rollback
 
 | Field | Evidence |

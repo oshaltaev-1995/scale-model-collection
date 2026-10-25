@@ -102,7 +102,11 @@ test('blocking bootstrap applies and persists an explicit theme before Angular s
   );
   expect(await page.evaluate(() => getComputedStyle(document.body).colorScheme)).toBe('dark');
 
-  await page.getByLabel('Appearance', { exact: true }).selectOption('light');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page
+    .locator('.public-drawer')
+    .getByLabel('Appearance', { exact: true })
+    .selectOption('light');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.evaluate(() => localStorage.getItem('oma-verstas.theme'))).toBe('light');
   await page.reload({ waitUntil: 'domcontentloaded' });
@@ -126,7 +130,11 @@ test('System follows live OS changes while an explicit preference remains stable
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-  await page.getByLabel('Appearance', { exact: true }).selectOption('dark');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page
+    .locator('.public-drawer')
+    .getByLabel('Appearance', { exact: true })
+    .selectOption('dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
@@ -162,9 +170,23 @@ for (const [locale, origin, appearance] of [
       await page.setViewportSize({ width, height: width < 700 ? 844 : 1000 });
       await page.goto(`${origin}/register`);
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-      await expect(page.getByLabel(appearance, { exact: true })).toHaveValue('dark');
       if (width <= 390) {
-        await expect(page.locator('.site-header .theme-current-icon')).toBeVisible();
+        await page
+          .getByRole('button', { name: locale === 'ru' ? 'Меню' : 'Menu', exact: true })
+          .click();
+        const drawerTheme = page.locator('.public-drawer').getByLabel(appearance, { exact: true });
+        await expect(drawerTheme).toHaveValue('dark');
+        await expect(page.locator('.public-drawer .theme-current-icon')).toBeVisible();
+        await page
+          .locator('.public-drawer')
+          .getByRole('button', {
+            name: locale === 'ru' ? 'Закрыть навигацию' : 'Close navigation',
+            exact: true,
+          })
+          .click();
+      } else {
+        await expect(page.getByLabel(appearance, { exact: true })).toBeVisible();
+        await expect(page.getByLabel(appearance, { exact: true })).toHaveValue('dark');
       }
       await expect
         .poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor))

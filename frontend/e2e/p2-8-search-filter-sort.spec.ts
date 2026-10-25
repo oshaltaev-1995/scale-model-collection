@@ -383,8 +383,22 @@ test('Russian search and filter controls remain usable at 360 px without page ov
   await page.getByText('Фильтры', { exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Производитель', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Применить фильтры' })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-    await page.evaluate(() => document.documentElement.clientWidth),
+  const mobileOverflow = await page.evaluate(() => ({
+    clientWidth: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    offenders: [...document.querySelectorAll<HTMLElement>('body *')]
+      .filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.right > document.documentElement.clientWidth + 1 || rect.left < -1;
+      })
+      .slice(0, 8)
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        return `${element.tagName.toLowerCase()}.${element.className}[${rect.left},${rect.right};${rect.width}]`;
+      }),
+  }));
+  expect(mobileOverflow.scrollWidth, mobileOverflow.offenders.join('\n')).toBe(
+    mobileOverflow.clientWidth,
   );
   await page.setViewportSize({ width: 820, height: 1180 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(

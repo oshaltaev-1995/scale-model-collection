@@ -1,4 +1,7 @@
 app-collections-page {
+  max-width: 100%;
+  min-width: 0;
+
   .storage-mode-note {
     align-items: center;
     border: 1px solid var(--smc-border);
@@ -560,6 +563,21 @@ app-collections-page {
     justify-content: center;
   }
   @media (max-width: 46rem) {
+    .storage-mode-note {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .storage-mode-note > div,
+    .storage-mode-note a {
+      min-width: 0;
+    }
+
+    .storage-mode-note a {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
     .workspace-header,
     .collection-bar,
     .toolbar,

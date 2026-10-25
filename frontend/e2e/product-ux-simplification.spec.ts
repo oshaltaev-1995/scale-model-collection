@@ -216,6 +216,13 @@ function analyticsReport() {
 }
 
 async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrigin): Promise<void> {
+  await page.route('**/api/v1/**', (route) =>
+    route.fulfill({
+      status: 501,
+      contentType: 'application/json',
+      body: '{"detail":"unmocked product UX fixture request"}',
+    }),
+  );
   await mockSharedAuthenticatedApis(page);
   const isRussian = localeOrigin === russianOrigin;
   await page

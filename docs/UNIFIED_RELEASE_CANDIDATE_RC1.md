@@ -214,3 +214,16 @@ After a fresh localized production-like build, the affected browser matrix repor
 expected skip. This correction creates another immutable SHA and requires a complete new Selectel
 gate; neither earlier gate result is reusable.
 
+The next candidate, `b9aed3c7dfc7464e0b204026aac910b6115a8336`, again passed the backend,
+static-analysis, dependency, localization, unit and production-build stages, but its Playwright
+stage stopped on three remaining Linux/Chromium regressions. Production was still unchanged and no
+image was published. A gate-equivalent local container established the bounded causes: the account
+storage notice retained a no-wrap desktop layout at 320/360 px, and one export fixture could reach
+an unmocked live endpoint and remount its page. The correction stacks that notice vertically on
+phone widths, constrains the Collections host to the available width, and gives the product-UX
+fixture a fail-closed fallback API route. The overflow assertions now retain route and offending
+element diagnostics without rejecting intentionally scrollable internal tab controls. The exact
+three previously failing scenarios pass in the Debian/Chromium gate image. This creates a further
+immutable candidate; no evidence from `b9aed3c7dfc7464e0b204026aac910b6115a8336` is reusable for its
+full gate.
+

@@ -3,12 +3,24 @@ import { expect, Page, test } from '@playwright/test';
 
 import { mockP213Workspace, p213ItemId, p213Origin } from './api-fixtures';
 
-async function expectNoDocumentOverflow(page: Page): Promise<void> {
+async function expectNoDocumentOverflow(page: Page, context: string): Promise<void> {
   const dimensions = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
+    offenders: [...document.querySelectorAll<HTMLElement>('body *')]
+      .filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.right > document.documentElement.clientWidth + 1 || rect.left < -1;
+      })
+      .slice(0, 8)
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        return `${element.tagName.toLowerCase()}.${element.className}[${rect.left},${rect.right};${rect.width}]`;
+      }),
   }));
-  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth + 1);
+  expect(dimensions.scrollWidth, `${context}\n${dimensions.offenders.join('\n')}`).toBe(
+    dimensions.clientWidth,
+  );
 }
 
 async function expectNoSeriousAxeViolations(page: Page): Promise<void> {
@@ -90,7 +102,7 @@ test.describe('P2.13 responsive and keyboard boundaries', () => {
     );
     await page.goto(`${p213Origin}/login`);
     await expect(page.getByRole('heading', { name: 'Return to your collection' })).toBeVisible();
-    await expectNoDocumentOverflow(page);
+    await expectNoDocumentOverflow(page, '/login');
 
     await page.unroute('**/api/v1/auth/me');
     await page.unroute('**/api/v1/auth/csrf');
@@ -105,7 +117,7 @@ test.describe('P2.13 responsive and keyboard boundaries', () => {
     ]) {
       await page.goto(`${p213Origin}${path}`);
       await expect(page.locator('#main-content h1')).toBeVisible();
-      await expectNoDocumentOverflow(page);
+      await expectNoDocumentOverflow(page, path);
     }
 
     await page.goto(`${p213Origin}/wishlist`);

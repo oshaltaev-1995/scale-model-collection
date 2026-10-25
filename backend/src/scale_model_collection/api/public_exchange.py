@@ -33,7 +33,9 @@ from scale_model_collection.public_exchange import (
     get_eligible_exchange_offer,
     list_eligible_exchange_offers,
 )
-from scale_model_collection.public_profile_consent import public_profile_consent_is_current
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.public_profiles import (
     PUBLIC_PROFILE_HANDLE_MAX_LENGTH,
     PublicProfileValidationError,
@@ -122,14 +124,13 @@ async def _public_identity(session: DBSession, handle: str) -> tuple[PublicProfi
         await session.execute(
             select(PublicProfile, User)
             .join(User, User.id == PublicProfile.owner_user_id)
-            .where(PublicProfile.normalized_handle == normalized_handle)
+            .where(
+                PublicProfile.normalized_handle == normalized_handle,
+                current_public_profile_consent_predicate(PublicProfile),
+            )
         )
     ).one_or_none()
-    if (
-        row is None
-        or not public_identity_available(row[1], row[0])
-        or not await public_profile_consent_is_current(session, row[0])
-    ):
+    if row is None or not public_identity_available(row[1], row[0]):
         raise _not_found()
     return row[0], row[1]
 

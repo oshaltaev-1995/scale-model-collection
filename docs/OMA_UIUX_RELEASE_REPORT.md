@@ -19,6 +19,13 @@ result must not be substituted for production release evidence.
 | Selectel gate | NOT RUN for final SHA |
 | Critical / High | Pending image scan |
 
+The first immutable candidate `a2fb5d8400ba255a07ccdb8b2ff96063b4aed6e4` was correctly
+rejected by the gate: the new public-profile consent guard added one database round trip to the
+bounded public Exchange projection (`6` statements versus the enforced maximum of `5`). No
+frontend, Playwright, image build, backup or deployment step ran for that failed candidate. The
+consent predicate is now composed into the existing identity query; all evidence for the failed
+SHA remains non-reusable.
+
 ## Backup, deployment and rollback
 
 | Field | Evidence |

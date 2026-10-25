@@ -3,7 +3,15 @@
 **Project:** Scale Model Collection / future collector platform
 **Repository:** `oshaltaev-1995/scale-model-collection`
 **Status:** Canonical forward-looking product roadmap
-**Last updated:** 2026-10-09
+**Last updated:** 2026-10-26
+
+**Production checkpoint — Unified UI/UX Correction RC:** release
+`63784d18f9a69f52761a1b84fcfa17b93ebec6c6` was deployed on 2026-10-25 after the full protected
+Selectel gate, a verified independent backup and code-only schema preflight. Production remains on
+schema `20261023_0061`; Catalogue and owner-collection fingerprints are unchanged. Guest Catalogue,
+backend publication-consent enforcement, protected photo viewing, Analytics/Collection/Catalogue
+layout corrections, shared footers and server-side social metadata are live. See
+`docs/OMA_UIUX_RELEASE_REPORT.md` for immutable digests, backup/rollback evidence and residuals.
 
 ---
 

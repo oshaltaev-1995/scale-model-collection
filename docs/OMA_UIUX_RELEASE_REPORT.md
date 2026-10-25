@@ -1,76 +1,92 @@
 # OMA VERSTAS UI/UX Correction Release Report
 
-**Status:** local candidate validation passed; Selectel gate pending  
-**Baseline production release:** `134c164093125989300d0ae201c650c7c75602b7`  
-**Schema:** `20261023_0061` (no schema change in this package)
+**Status:** deployed and verified
 
-This record is completed only from immutable gate, backup and deployment evidence. A local test
-result must not be substituted for production release evidence.
+**Production release:** `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`
 
-## Candidate and gate
+**Previous release / rollback target:** `134c164093125989300d0ae201c650c7c75602b7`
+
+**Schema:** `20261023_0061` → `20261023_0061` (zero migrations)
+
+**Deployment completed:** `2026-10-25T23:57:49Z`
+
+## Candidate and protected gate
 
 | Field | Evidence |
 |---|---|
-| Release SHA | Pending final commit |
-| Changed production components | backend, edge |
-| Local backend | `1726 passed, 4 skipped`; Ruff/format PASS |
-| Local frontend | `88` files / `455` tests; lint/format PASS; i18n `2848 / 2848` |
-| Local browser | targeted correction/accessibility suite `23 passed` |
-| Selectel gate | NOT RUN for final SHA |
-| Critical / High | Pending image scan |
+| Release SHA | `63784d18f9a69f52761a1b84fcfa17b93ebec6c6` |
+| Changed production components | backend, edge (worker uses the backend image) |
+| Backend | `1733 passed, 4 skipped`; format, Ruff, mypy and Alembic drift PASS |
+| Frontend | `455 passed`; format/lint/build PASS; i18n `2848 / 2848` |
+| Browser matrix | `175 passed, 1 skipped` |
+| Foundation rehearsals | P7.5, P7.6, P7.9, P7.11, P7.12, P7.13, P7.14 and P7.18 PASS |
+| Dependency audits | Python and npm PASS |
+| Image security | Critical `0`, High `0` |
+| Gate result | PASS (`2026-10-25T22:06:41Z`–`22:50:26Z`) |
 
-The first immutable candidate `a2fb5d8400ba255a07ccdb8b2ff96063b4aed6e4` was correctly
-rejected by the gate: the new public-profile consent guard added one database round trip to the
-bounded public Exchange projection (`6` statements versus the enforced maximum of `5`). No
-frontend, Playwright, image build, backup or deployment step ran for that failed candidate. The
-consent predicate is now composed into the existing identity query; all evidence for the failed
-SHA remains non-reusable.
+Two earlier immutable candidates remain useful negative evidence. `a2fb5d8` stopped on the public
+Exchange statement budget. `ae408e6` stopped on seven Playwright regressions. Neither candidate
+was published or deployed. Their fixes are included in the final SHA and all gate evidence was
+regenerated for that SHA.
 
-The replacement candidate `ae408e67ae32f5ed4a034672d778bc361f136c5d` passed backend format,
-lint, types, Alembic and the full backend suite (`1733 passed, 4 skipped`), dependency audit,
-frontend format/lint, the frontend unit suite (`455 passed`) and the production build. Its gate
-then correctly stopped at Playwright (`168 passed, 1 skipped, 7 failed`). One failure exposed an
-incorrect root redirect for a remembered authenticated session. The remaining failures were stale
-browser actions and assertions that addressed the now-hidden desktop theme selector instead of the
-accepted mobile navigation drawer. No image publication, backup or production deployment ran for
-this failed SHA. The root contract was restored and the seven affected browser scenarios now pass
-locally against a fresh production build; the failed SHA evidence remains non-reusable.
+## Immutable images
+
+| Component | Digest |
+|---|---|
+| Backend / worker | `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:2f022e4b4ef923e6fb75ae57b0061f76c61412d31d891c419badd37377fa9612` |
+| Edge | `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:0a91874f88a5c2675c8db31f4bb5482268f5726c0182c48150870fad04988ff5` |
 
 ## Backup, deployment and rollback
 
 | Field | Evidence |
 |---|---|
-| Fresh independent backup | Pending |
-| Restic snapshot / manifest verification | Pending |
-| Production deployment | NOT STARTED |
-| Backend digest | Pending |
-| Edge digest | Pending |
-| Rollback target | `134c164093125989300d0ae201c650c7c75602b7` and its recorded immutable images |
+| Fresh independent backup | `20261025T225313Z-25c66591` (`verified`, within RPO) |
+| Restic snapshot | `49d867b5d9a878f85751734b810957720b2de44bf3c4df18a73742bfb48c7fac` |
+| Backup scope | full database plus full media bucket; manifest/checksums verified |
+| Deployment record | `/var/lib/omaverstas/deployments/release-63784d18f9a69f52761a1b84fcfa17b93ebec6c6/deployment.json` |
+| Rollback | previous digest-pinned release `134c164...`; schema-compatible image rollback |
 
-No destructive schema downgrade is planned. Since this correction has no migration, image rollback
-remains schema-compatible subject to the normal P7.18 verification.
+The first two cutover attempts exercised the bounded rollback path. One used an obsolete
+`p7_12_host_status.py --strict` invocation; another treated the documented resource warning exit
+code as fatal. A later diagnostic also established that `/ru/apps` and `/en/apps` use the expected
+directory-slash redirect before returning metadata-bearing HTML. No database mutation occurred in
+these attempts. The final cutover used the documented warning/critical distinction and verified
+the redirect chain explicitly.
 
-## Required production integrity
+## Production integrity
 
 | Invariant | Before | After |
 |---|---:|---:|
-| CatalogueItem | Pending read-only preflight | Pending |
-| DeAgostini | Pending | Pending |
-| Saratov published | Pending | Pending |
-| Owner physical items | Pending | Pending |
-| Catalogue links / unlinked / unique linked | Pending | Pending |
-| Acquisition / packaging RUB | Pending | Pending |
-| Relationship fingerprint | Pending | Pending |
+| CatalogueItem | 1198 | 1198 |
+| DeAgostini items / series | 641 / 10 | 641 / 10 |
+| Active managed logos | 15 | 15 |
+| Saratov published | 52 | 52 |
+| Owner physical items | 158 | 158 |
+| Catalogue links / unlinked / unique linked | 110 / 48 / 36 | 110 / 48 / 36 |
+| Acquisition / packaging RUB | 743800 / 429900 | 743800 / 429900 |
+| Orphan owner links / Catalogue FKs | 0 / 0 | 0 / 0 |
+| Relationship fingerprint | `7749117c6b87904b377ab4c23c9fcbce` | unchanged |
 
-Expected values are `1198`, `641`, `52`, `158`, `110 / 48 / 36`, `743800 / 429900`
-and `7749117c6b87904b377ab4c23c9fcbce`. A mismatch is investigated and never auto-corrected.
+## Production acceptance
 
-## Post-deployment acceptance
+- `/health/live` and `/health/ready`: HTTP 200; backend, worker, edge and PostgreSQL healthy.
+- Bounded authenticated production smoke: readiness, collection and Catalogue PASS.
+- Guest Catalogue overview: HTTP 200 without session data; guest Wishlist remains an auth prompt.
+- `/`, `/ru/`, `/en/`, Apps, Catalogue and login routes: HTTP 200 after the expected redirects.
+- Social metadata is present in raw final HTML without Angular execution. The approved PNG is
+  public as `image/png` and retains SHA-256
+  `a6c5e6478ecec621722b57d9f24a2f577007f574676f3e4eadb1a58398e360ab`.
+- Closed Alpha remains enforced. Community and Messaging/Exchange retain their prior enabled
+  state; no feature flag was changed by this release.
+- No unexpected backend or worker 5xx/error sequence was found after cutover.
 
-Pending: health/live/readiness, worker and monitoring, no unexpected 5xx, guest Catalogue RU/EN,
-profile consent fail-closed, registration/mobile navigation, existing conversation lookup,
-Analytics/Collections/footer, social-card raw HTML/image/robots, Closed Alpha/feature flags and data
-fingerprint comparison.
+## Residuals
 
-External messenger preview caches and physical iPhone acceptance are reported separately and are
-not prerequisites invented after the immutable gate.
+- **BLOCKER:** none.
+- **IMPORTANT FOLLOW-UP:** external Telegram/WhatsApp/LinkedIn/VK card rendering remains NOT
+  TESTED; their caches may retain the older preview until refreshed.
+- **NON-BLOCKING OPERATIONS:** root disk is about 73–74% used (warning at 70%, critical at 85%) and
+  about 234 MiB swap is allocated. Approximately 21 GiB remains free; monitor and use only the
+  bounded cache procedure if capacity grows.
+- **NON-BLOCKING UX:** the previously recorded 320 px public-header overflow remains a follow-up;
+  390 px is covered and functional.

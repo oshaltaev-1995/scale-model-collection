@@ -21,6 +21,7 @@ from scale_model_collection.models import (
     DiscussionReport,
     Notification,
     PublicProfile,
+    PublicProfilePublicationConsent,
     PublicProfileStatus,
     SocialActivity,
 )
@@ -242,6 +243,72 @@ async def test_report_validation_auth_csrf_and_target_eligibility_fail_closed(
         json={"reason": "spam", "reporter_user_id": str(UUID(int=1))},
     )
     assert spoof.status_code == 422
+
+    async with database.sessions.begin() as session:
+        root_profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.handle == "eligibility-root")
+        )
+        owner_profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.handle == "eligibility-owner")
+        )
+        assert root_profile is not None and owner_profile is not None
+        root_profile.location = "Helsinki"
+        owner_profile.location = "Helsinki"
+        root_owner_id = root_profile.owner_user_id
+        item_owner_id = owner_profile.owner_user_id
+        for owner_id in (root_owner_id, item_owner_id):
+            session.add(
+                PublicProfilePublicationConsent(
+                    user_id=owner_id,
+                    document_version="2026-10-17",
+                    fields_json=["display_name", "handle", "location"],
+                    action="grant",
+                )
+            )
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=root_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle"],
+                action="grant",
+            )
+        )
+    author_consent_missing = await client.post(
+        _report_path(root.json()["id"]), headers=reporter_headers, json={"reason": "spam"}
+    )
+    assert author_consent_missing.status_code == 404
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=root_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=item_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle"],
+                action="grant",
+            )
+        )
+    owner_consent_missing = await client.post(
+        _report_path(root.json()["id"]), headers=reporter_headers, json={"reason": "spam"}
+    )
+    assert owner_consent_missing.status_code == 404
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=item_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
 
     async with database.sessions.begin() as session:
         root_profile = await session.scalar(

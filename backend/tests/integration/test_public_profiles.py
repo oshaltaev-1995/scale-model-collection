@@ -15,12 +15,20 @@ from tests.integration.test_collections_items import _register_verify_login
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
+from scale_model_collection.legal import (
+    PUBLIC_PROFILE_OPTIONAL_FIELDS,
+    PUBLIC_PROFILE_REQUIRED_FIELDS,
+)
 from scale_model_collection.models import (
     Media,
     PublicProfile,
     PublicProfilePublicationConsent,
     User,
     UserStatus,
+)
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+    public_profile_consent_is_current,
 )
 from scale_model_collection.security import utcnow
 
@@ -67,6 +75,22 @@ def _profile_payload(handle: str = "collector-43") -> dict[str, object]:
             "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
         },
     }
+
+
+async def _consent_contract_state(database: Database, *, owner_id: UUID) -> tuple[bool, bool]:
+    async with database.sessions() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
+        )
+        assert profile is not None
+        direct = await public_profile_consent_is_current(session, profile)
+        correlated = await session.scalar(
+            select(PublicProfile.id).where(
+                PublicProfile.id == profile.id,
+                current_public_profile_consent_predicate(PublicProfile),
+            )
+        )
+    return direct, correlated is not None
 
 
 @pytest.mark.integration
@@ -229,6 +253,148 @@ async def test_public_projection_fails_closed_when_latest_consent_no_longer_allo
     assert incomplete.json()["publication_consent_version"] is None
     assert incomplete.json()["publication_consent_fields"] == []
     assert (await client.get("/api/v1/public-profiles/fail-closed-owner")).status_code == 404
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("omitted_field", sorted(PUBLIC_PROFILE_OPTIONAL_FIELDS))
+async def test_direct_and_correlated_consent_checks_have_fail_closed_field_parity(
+    profile_context: tuple[AsyncClient, Database, Settings],
+    omitted_field: str,
+) -> None:
+    client, database, settings = profile_context
+    email = f"consent-parity-{omitted_field}@example.com"
+    handle = f"consent-parity-{omitted_field}"
+    headers = await _register_verify_login(client, database, settings, email=email)
+    created = await client.post(
+        "/api/v1/public-profile",
+        headers=headers,
+        json=_profile_payload(handle),
+    )
+    assert created.status_code == 201, created.text
+
+    async with database.sessions() as session:
+        owner_id = await session.scalar(select(User.id).where(User.email == email))
+    assert owner_id is not None
+    assert await _consent_contract_state(database, owner_id=owner_id) == (True, True)
+
+    complete_fields = PUBLIC_PROFILE_REQUIRED_FIELDS | PUBLIC_PROFILE_OPTIONAL_FIELDS
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=owner_id,
+                document_version="2026-10-17",
+                fields_json=sorted(complete_fields - {omitted_field}),
+                action="grant",
+            )
+        )
+    assert await _consent_contract_state(database, owner_id=owner_id) == (False, False)
+    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=owner_id,
+                document_version="2026-10-17",
+                fields_json=sorted(complete_fields),
+                action="grant",
+            )
+        )
+    assert await _consent_contract_state(database, owner_id=owner_id) == (True, True)
+    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 200
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=owner_id,
+                document_version="stale-version",
+                fields_json=sorted(complete_fields),
+                action="grant",
+            )
+        )
+    assert await _consent_contract_state(database, owner_id=owner_id) == (False, False)
+    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=owner_id,
+                document_version="2026-10-17",
+                fields_json=[],
+                action="revoke",
+            )
+        )
+    assert await _consent_contract_state(database, owner_id=owner_id) == (False, False)
+    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
+
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
+        )
+        assert profile is not None
+        if omitted_field == "bio":
+            profile.bio = None
+        elif omitted_field == "location":
+            profile.location = None
+        elif omitted_field == "interests":
+            profile.interests_json = []
+        else:
+            assert omitted_field == "links"
+            profile.links_json = []
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=owner_id,
+                document_version="2026-10-17",
+                fields_json=sorted(complete_fields - {omitted_field}),
+                action="grant",
+            )
+        )
+    assert await _consent_contract_state(database, owner_id=owner_id) == (True, True)
+    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 200
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("scalar_field", ["bio", "location"])
+async def test_direct_and_correlated_consent_checks_treat_whitespace_as_public_data(
+    profile_context: tuple[AsyncClient, Database, Settings],
+    scalar_field: str,
+) -> None:
+    client, database, settings = profile_context
+    email = f"consent-space-{scalar_field}@example.com"
+    handle = f"consent-space-{scalar_field}"
+    payload = _profile_payload(handle)
+    payload.update({"bio": None, "location": None, "interests": [], "links": []})
+    payload["publication_consent"] = {
+        "version": "2026-10-17",
+        "confirmed": True,
+        "fields": sorted(PUBLIC_PROFILE_REQUIRED_FIELDS),
+    }
+    headers = await _register_verify_login(client, database, settings, email=email)
+    created = await client.post("/api/v1/public-profile", headers=headers, json=payload)
+    assert created.status_code == 201, created.text
+
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(select(PublicProfile).join(User).where(User.email == email))
+        assert profile is not None
+        owner_id = profile.owner_user_id
+        if scalar_field == "bio":
+            profile.bio = "   "
+        else:
+            assert scalar_field == "location"
+            profile.location = "   "
+    assert await _consent_contract_state(database, owner_id=owner_id) == (False, False)
+    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
+
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
+        )
+        assert profile is not None
+        if scalar_field == "bio":
+            profile.bio = ""
+        else:
+            profile.location = ""
+    assert await _consent_contract_state(database, owner_id=owner_id) == (True, True)
+    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 200
 
 
 @pytest.mark.integration

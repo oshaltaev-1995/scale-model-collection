@@ -18,6 +18,7 @@ from scale_model_collection.models import (
     PublicProfile,
     User,
 )
+from scale_model_collection.public_profile_consent import public_profile_consent_is_current
 
 router = APIRouter(prefix="/api/v1/items", tags=["exchange-offers"])
 
@@ -94,6 +95,8 @@ async def _state(
     profile = await session.scalar(
         select(PublicProfile).where(PublicProfile.owner_user_id == owner.id)
     )
+    if profile is not None and not await public_profile_consent_is_current(session, profile):
+        profile = None
     catalogue_item = (
         await session.get(CatalogueItem, item.catalogue_item_id)
         if item.catalogue_item_id is not None

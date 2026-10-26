@@ -18,6 +18,7 @@ from scale_model_collection.models import (
     BackgroundJob,
     PublicProfile,
     PublicProfileFollow,
+    PublicProfilePublicationConsent,
     PublicProfileStatus,
     ShareLink,
     SocialActivity,
@@ -252,6 +253,105 @@ async def test_stored_follow_survives_target_suppression_and_owner_can_remove_sa
     )
     assert removed.status_code == 204
     assert (await client.get("/api/v1/follows")).json()["total"] == 0
+
+
+@pytest.mark.integration
+async def test_incomplete_location_consent_suppresses_existing_follow_without_losing_it(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    target_headers, _collection = await _profile_and_default_collection(
+        client,
+        database,
+        settings,
+        email="consent-target@example.com",
+        handle="consent-target",
+    )
+    current = await client.get("/api/v1/public-profile")
+    expanded = await client.patch(
+        "/api/v1/public-profile",
+        headers=target_headers,
+        json={
+            "expected_updated_at": current.json()["updated_at"],
+            "location": "Helsinki",
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name", "location"],
+            },
+        },
+    )
+    assert expanded.status_code == 200, expanded.text
+    await _logout(client, target_headers)
+
+    follower_headers = await _register_verify_login(
+        client,
+        database,
+        settings,
+        email="consent-follower@example.com",
+    )
+    assert (
+        await client.post(
+            "/api/v1/follows/profiles/consent-target",
+            headers=follower_headers,
+            json={},
+        )
+    ).status_code == 200
+
+    async with database.sessions.begin() as session:
+        target = await session.scalar(
+            select(PublicProfile).where(PublicProfile.handle == "consent-target")
+        )
+        follower = await session.scalar(
+            select(User).where(User.email == "consent-follower@example.com")
+        )
+        assert target is not None and follower is not None
+        target_id = target.id
+        target_owner_id = target.owner_user_id
+        follower_id = follower.id
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=target_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle"],
+                action="grant",
+            )
+        )
+
+    assert (await client.get("/api/v1/public-profiles/consent-target")).status_code == 404
+    assert (await client.get("/api/v1/follows/profiles/consent-target/state")).status_code == 404
+    assert (
+        await client.post(
+            "/api/v1/follows/profiles/consent-target",
+            headers=follower_headers,
+            json={},
+        )
+    ).status_code == 404
+    following = (await client.get("/api/v1/follows")).json()
+    assert following["total"] == 1
+    assert following["items"][0]["available"] is False
+    assert following["items"][0]["profile"] is None
+    async with database.sessions() as session:
+        assert await effective_followed_profile_ids(session, follower_user_id=follower_id) == []
+        assert await session.scalar(select(func.count()).select_from(PublicProfileFollow)) == 1
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=target_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+
+    restored = (await client.get("/api/v1/follows")).json()["items"][0]
+    assert restored["available"] is True
+    assert restored["profile"]["handle"] == "consent-target"
+    async with database.sessions() as session:
+        assert await effective_followed_profile_ids(session, follower_user_id=follower_id) == [
+            target_id
+        ]
 
 
 @pytest.mark.integration

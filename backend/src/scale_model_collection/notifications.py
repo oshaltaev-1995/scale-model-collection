@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Any, cast
 from uuid import UUID, uuid4
 
-from sqlalchemy import and_, func, or_, select, update
+from sqlalchemy import and_, exists, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
@@ -245,6 +245,7 @@ def _effective_predicate(
         Notification.actor_public_profile_id.is_not(None),
         actor.id == Notification.actor_public_profile_id,
         actor.status == PublicProfileStatus.ACTIVE,
+        current_public_profile_consent_predicate(actor),
         actor_user.id == actor.owner_user_id,
         actor_user.status == UserStatus.ACTIVE,
         actor_user.deleted_at.is_(None),
@@ -261,6 +262,7 @@ def _effective_predicate(
         item_owner.deleted_at.is_(None),
         item_owner_profile.owner_user_id == item_owner.id,
         item_owner_profile.status == PublicProfileStatus.ACTIVE,
+        current_public_profile_consent_predicate(item_owner_profile),
         (
             (
                 (Notification.notification_type == NotificationType.ITEM_COMMENT_CREATED)
@@ -317,6 +319,94 @@ def _effective_source_query(*, recipient_user_id: UUID, unread_only: bool) -> Se
                 item_owner_profile=item_owner_profile,
                 mention=mention,
                 mentioned_profile=mentioned_profile,
+            ),
+        )
+    )
+    if unread_only:
+        statement = statement.where(Notification.read_at.is_(None))
+    return statement
+
+
+def _effective_community_source_query(
+    *, recipient_user_id: UUID, unread_only: bool
+) -> Select[tuple[UUID]]:
+    actor = aliased(PublicProfile)
+    actor_user = aliased(User)
+    comment = aliased(PostComment)
+    post = aliased(Post)
+    author_profile = aliased(PublicProfile)
+    author_user = aliased(User)
+    block = aliased(UserBlock)
+    followed = exists(
+        select(PublicProfileFollow.followed_public_profile_id).where(
+            PublicProfileFollow.follower_user_id == recipient_user_id,
+            PublicProfileFollow.followed_public_profile_id == author_profile.id,
+        )
+    )
+    blocked = exists(
+        select(block.blocker_user_id).where(
+            or_(
+                and_(
+                    block.blocker_user_id == recipient_user_id,
+                    block.blocked_user_id == post.author_user_id,
+                ),
+                and_(
+                    block.blocker_user_id == post.author_user_id,
+                    block.blocked_user_id == recipient_user_id,
+                ),
+            )
+        )
+    )
+    statement = (
+        select(Notification.id)
+        .select_from(Notification)
+        .join(actor, actor.id == Notification.actor_public_profile_id)
+        .join(actor_user, actor_user.id == actor.owner_user_id)
+        .join(comment, comment.id == Notification.community_comment_id)
+        .join(post, post.id == Notification.community_post_id)
+        .outerjoin(
+            author_profile,
+            and_(
+                author_profile.id == post.author_public_profile_id,
+                current_public_profile_consent_predicate(author_profile),
+            ),
+        )
+        .outerjoin(author_user, author_user.id == post.author_user_id)
+        .where(
+            Notification.recipient_user_id == recipient_user_id,
+            Notification.notification_type.in_(
+                [
+                    NotificationType.COMMUNITY_POST_COMMENT_CREATED,
+                    NotificationType.COMMUNITY_COMMENT_REPLY_CREATED,
+                ]
+            ),
+            actor.status == PublicProfileStatus.ACTIVE,
+            current_public_profile_consent_predicate(actor),
+            actor_user.status == UserStatus.ACTIVE,
+            actor_user.deleted_at.is_(None),
+            comment.post_id == post.id,
+            comment.author_public_profile_id == actor.id,
+            comment.deleted_at.is_(None),
+            comment.moderation_removed_at.is_(None),
+            comment.body.is_not(None),
+            post.deleted_at.is_(None),
+            post.moderation_removed_at.is_(None),
+            post.body.is_not(None),
+            ~blocked,
+            or_(
+                post.author_user_id == recipient_user_id,
+                and_(
+                    post.author_erased_at.is_not(None),
+                    post.audience == PostAudience.PUBLIC,
+                ),
+                and_(
+                    author_profile.id.is_not(None),
+                    author_profile.status == PublicProfileStatus.ACTIVE,
+                    author_user.id.is_not(None),
+                    author_user.status == UserStatus.ACTIVE,
+                    author_user.deleted_at.is_(None),
+                    or_(post.audience == PostAudience.PUBLIC, followed),
+                ),
             ),
         )
     )
@@ -557,12 +647,25 @@ async def list_notifications(
                 mention,
                 mentioned_profile,
             )
-            .outerjoin(actor, actor.id == Notification.actor_public_profile_id)
+            .select_from(Notification)
+            .outerjoin(
+                actor,
+                and_(
+                    actor.id == Notification.actor_public_profile_id,
+                    current_public_profile_consent_predicate(actor),
+                ),
+            )
             .outerjoin(actor_user, actor_user.id == actor.owner_user_id)
             .outerjoin(source, source.id == Notification.source_comment_id)
             .outerjoin(item, item.id == Notification.collection_item_id)
             .outerjoin(item_owner, item_owner.id == item.owner_user_id)
-            .outerjoin(item_owner_profile, item_owner_profile.owner_user_id == item_owner.id)
+            .outerjoin(
+                item_owner_profile,
+                and_(
+                    item_owner_profile.owner_user_id == item_owner.id,
+                    current_public_profile_consent_predicate(item_owner_profile),
+                ),
+            )
             .outerjoin(mention, mention.id == Notification.comment_mention_id)
             .outerjoin(
                 mentioned_profile,
@@ -631,12 +734,25 @@ async def get_notification_entry(
                 mention,
                 mentioned_profile,
             )
-            .outerjoin(actor, actor.id == Notification.actor_public_profile_id)
+            .select_from(Notification)
+            .outerjoin(
+                actor,
+                and_(
+                    actor.id == Notification.actor_public_profile_id,
+                    current_public_profile_consent_predicate(actor),
+                ),
+            )
             .outerjoin(actor_user, actor_user.id == actor.owner_user_id)
             .outerjoin(source, source.id == Notification.source_comment_id)
             .outerjoin(item, item.id == Notification.collection_item_id)
             .outerjoin(item_owner, item_owner.id == item.owner_user_id)
-            .outerjoin(item_owner_profile, item_owner_profile.owner_user_id == item_owner.id)
+            .outerjoin(
+                item_owner_profile,
+                and_(
+                    item_owner_profile.owner_user_id == item_owner.id,
+                    current_public_profile_consent_predicate(item_owner_profile),
+                ),
+            )
             .outerjoin(mention, mention.id == Notification.comment_mention_id)
             .outerjoin(
                 mentioned_profile,
@@ -671,29 +787,17 @@ async def get_notification_entry(
 
 
 async def unread_notification_count(session: AsyncSession, *, recipient_user_id: UUID) -> int:
-    effective = _effective_source_query(
+    effective_legacy = _effective_source_query(
         recipient_user_id=recipient_user_id,
         unread_only=True,
     ).subquery()
-    legacy = int((await session.scalar(select(func.count()).select_from(effective))) or 0)
+    effective_community = _effective_community_source_query(
+        recipient_user_id=recipient_user_id,
+        unread_only=True,
+    ).subquery()
+    legacy = int((await session.scalar(select(func.count()).select_from(effective_legacy))) or 0)
     community = int(
-        (
-            await session.scalar(
-                select(func.count())
-                .select_from(Notification)
-                .where(
-                    Notification.recipient_user_id == recipient_user_id,
-                    Notification.read_at.is_(None),
-                    Notification.notification_type.in_(
-                        [
-                            NotificationType.COMMUNITY_POST_COMMENT_CREATED,
-                            NotificationType.COMMUNITY_COMMENT_REPLY_CREATED,
-                        ]
-                    ),
-                )
-            )
-        )
-        or 0
+        (await session.scalar(select(func.count()).select_from(effective_community))) or 0
     )
     return legacy + community
 
@@ -721,7 +825,11 @@ async def mark_notification_read(
 
 
 async def mark_all_notifications_read(session: AsyncSession, *, recipient_user_id: UUID) -> int:
-    effective_unread = _effective_source_query(
+    effective_legacy_unread = _effective_source_query(
+        recipient_user_id=recipient_user_id,
+        unread_only=True,
+    )
+    effective_community_unread = _effective_community_source_query(
         recipient_user_id=recipient_user_id,
         unread_only=True,
     )
@@ -731,13 +839,8 @@ async def mark_all_notifications_read(session: AsyncSession, *, recipient_user_i
             Notification.recipient_user_id == recipient_user_id,
             Notification.read_at.is_(None),
             or_(
-                Notification.id.in_(effective_unread),
-                Notification.notification_type.in_(
-                    [
-                        NotificationType.COMMUNITY_POST_COMMENT_CREATED,
-                        NotificationType.COMMUNITY_COMMENT_REPLY_CREATED,
-                    ]
-                ),
+                Notification.id.in_(effective_legacy_unread),
+                Notification.id.in_(effective_community_unread),
             ),
         )
         .values(read_at=utcnow())

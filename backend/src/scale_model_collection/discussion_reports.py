@@ -23,6 +23,7 @@ from scale_model_collection.models import (
     UserStatus,
 )
 from scale_model_collection.privacy import item_visibility
+from scale_model_collection.public_profile_consent import public_profile_consent_is_current
 
 REPORT_DETAILS_MAX_LENGTH = 1000
 REPORT_STATE_MAX_COMMENTS = 50
@@ -118,6 +119,8 @@ async def _reportable_target(
         comment_author.status != PublicProfileStatus.ACTIVE
         or comment_author_user.status != UserStatus.ACTIVE
         or comment_author_user.deleted_at is not None
+        or not await public_profile_consent_is_current(session, comment_author)
+        or not await public_profile_consent_is_current(session, owner_profile)
         or not item_visibility(
             item,
             owner=owner,

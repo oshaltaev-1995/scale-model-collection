@@ -1,8 +1,9 @@
 # Renovation Decision Register
 
-**Status:** R0 record. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a prior
-product agreement. It is planning context, not fresh R0 authorization to implement and not proof
-that the authoritative contract has already changed.
+**Status:** R1A record. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
+prior product agreement. It is planning context, not fresh authorization to implement and not
+proof that the authoritative contract has already changed. `OWNER-APPROVED` records a direct
+decision in the current renovation programme; implementation still requires the relevant package.
 
 ## Product directions from the owner brief
 
@@ -25,6 +26,32 @@ that the authoritative contract has already changed.
 | PRD-15 | R7 uses exact approved media style; retired factory/matcher remain off. | `BRIEF-RECORDED CONSTRAINT`. | Explicit cohort, rights, owner review, dry-run, and rollback. |
 | PRD-16 | Social UI is simplified without discarding working social data. | `BRIEF-RECORDED DIRECTION`. | R5 interaction map before visual work. |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters. | `BRIEF-RECORDED PROPOSAL`, pending detailed sign-off. | ADR-R5-002 defines aggregation, pagination, unavailable states, removal, refresh, and navigation; Wishlist remains separate. |
+
+## Owner-approved programme principle
+
+### PRD-18 — OMA VERSTAS: Simple Surface, Powerful Core
+
+**Decision:** `OWNER-APPROVED` on 2026-10-26 for R2–R6.
+
+Future interface work should keep primary screens visually simple, airy, understandable, and
+pleasant while preserving backend capabilities, data, audit history, and specialist workflows.
+
+- Keep primary screens free of unnecessary explanations, borders, and technical detail.
+- Make primary actions immediately apparent.
+- Reveal advanced settings and complex operations progressively.
+- Use one visual hierarchy for cards, spacing, and typography.
+- Optimize ordinary collector workflows for simplicity; keep specialist functions in
+  administrative tools.
+- Treat RU/EN, mobile/desktop, Light/Dark, keyboard/focus, and accessibility as acceptance
+  dimensions.
+- Never delete capabilities or data merely to simplify presentation.
+
+The owner-nominated reference [moyakollektsiya.ru](https://moyakollektsiya.ru/) is a high-level cue
+for clarity and compactness only. Do not copy its design, branding, or components. The OMA VERSTAS
+identity remains distinct.
+
+This principle guides later authorized packages; it does not itself authorize UI implementation
+and caused no redesign in R1A.
 
 ## ADR candidates
 

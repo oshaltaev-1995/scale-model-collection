@@ -26,6 +26,7 @@ from scale_model_collection.models import (
     Media,
     PublicProfile,
     PublicProfileFollow,
+    PublicProfilePublicationConsent,
     PublicProfileStatus,
     ResourceVisibility,
     ShareLink,
@@ -209,6 +210,7 @@ async def test_effective_policy_ignores_parent_follow_sharelink_and_block_and_re
             handle="eligible-owner",
             normalized_handle="eligible-owner",
             display_name="Eligible owner",
+            location="Helsinki",
             interests_json=[],
             links_json=[],
             status=PublicProfileStatus.ACTIVE,
@@ -229,6 +231,12 @@ async def test_effective_policy_ignores_parent_follow_sharelink_and_block_and_re
                     token_hint="unchange",
                 ),
                 UserBlock(blocker_user_id=other_id, blocked_user_id=owner_id),
+                PublicProfilePublicationConsent(
+                    user_id=owner_id,
+                    document_version="2026-10-17",
+                    fields_json=["display_name", "handle", "location"],
+                    action="grant",
+                ),
             ]
         )
 
@@ -266,9 +274,30 @@ async def test_effective_policy_ignores_parent_follow_sharelink_and_block_and_re
         profile = await session.scalar(
             select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
         )
-        item = await session.get(CollectionItem, item_id, with_for_update=True)
-        assert profile is not None and item is not None
+        assert profile is not None
         profile.status = PublicProfileStatus.ACTIVE
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle"],
+                action="grant",
+            )
+        )
+    consent_missing = await owner.get(path)
+    assert consent_missing.json()["reason"] == "public_profile_unavailable"
+    assert consent_missing.json()["effectively_public"] is False
+    async with database.sessions.begin() as session:
+        item = await session.get(CollectionItem, item_id, with_for_update=True)
+        assert item is not None
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
         item.lifecycle_status = LifecycleStatus.EXCHANGED
     terminal = await owner.get(path)
     assert terminal.json()["reason"] == "item_not_owned"
@@ -335,7 +364,18 @@ async def test_catalogue_merge_repoints_physical_item_without_mutating_offer(
             status=PublicProfileStatus.ACTIVE,
         )
         offer = CollectionItemExchangeOffer(owner_user_id=owner_id, collection_item_id=item_id)
-        session.add_all([profile, offer])
+        session.add_all(
+            [
+                profile,
+                offer,
+                PublicProfilePublicationConsent(
+                    user_id=owner_id,
+                    document_version="2026-10-17",
+                    fields_json=["display_name", "handle"],
+                    action="grant",
+                ),
+            ]
+        )
         await session.flush()
         offer_id = offer.id
         survivor_id, duplicate_id = survivor.id, duplicate.id

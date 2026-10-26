@@ -16,6 +16,7 @@ from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_private_media import MemoryStorage
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
+from scale_model_collection.community_links import CommunityLinkResolverRegistry
 from scale_model_collection.community_media import (
     delete_post_media_objects,
     process_post_media,
@@ -33,6 +34,8 @@ from scale_model_collection.models import (
     Post,
     PostLinkedObject,
     PostMedia,
+    PublicProfile,
+    PublicProfilePublicationConsent,
     ResourceVisibility,
     User,
 )
@@ -302,7 +305,7 @@ async def test_link_projection_fails_closed_after_collection_becomes_private_and
         AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
     ],
 ) -> None:
-    owner, _follower, anonymous, database, settings, _storage = community_context
+    owner, _follower, anonymous, database, settings, storage = community_context
     headers = await _create_profile(
         owner,
         database,
@@ -335,6 +338,56 @@ async def test_link_projection_fails_closed_after_collection_becomes_private_and
         )
         assert response.status_code == 201, response.text
         ids.append(response.json()["id"])
+
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).join(User).where(User.email == "community-pagination@example.com")
+        )
+        assert profile is not None
+        profile.location = "Helsinki"
+        profile_owner_id = profile.owner_user_id
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=profile_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+
+    async def projected_link_state() -> str:
+        async with database.sessions() as session:
+            link = await session.scalar(
+                select(PostLinkedObject).where(PostLinkedObject.post_id == UUID(ids[-1]))
+            )
+            assert link is not None
+            projections = await CommunityLinkResolverRegistry().project_links(
+                session, storage, settings, [link]
+            )
+        return projections[link.id].state
+
+    assert await projected_link_state() == "available"
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=profile_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle"],
+                action="grant",
+            )
+        )
+    assert await projected_link_state() == "unavailable"
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=profile_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+    assert await projected_link_state() == "available"
 
     first = await anonymous.get("/api/v1/public-profiles/community-pages/posts?limit=2")
     assert first.status_code == 200

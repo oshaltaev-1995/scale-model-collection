@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Literal, cast
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.catalogue_media import approved_primary_rows
@@ -26,6 +26,9 @@ from scale_model_collection.models import (
     User,
 )
 from scale_model_collection.privacy import collection_visibility, item_visibility
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+)
 from scale_model_collection.storage import ObjectStorage, StorageError
 
 LinkKind = Literal["catalogue_item", "collection_item", "collection"]
@@ -173,8 +176,15 @@ class CommunityLinkResolverRegistry:
             (
                 await session.execute(
                     select(CollectionItem, User, PublicProfile)
+                    .select_from(CollectionItem)
                     .join(User, User.id == CollectionItem.owner_user_id)
-                    .outerjoin(PublicProfile, PublicProfile.owner_user_id == User.id)
+                    .outerjoin(
+                        PublicProfile,
+                        and_(
+                            PublicProfile.owner_user_id == User.id,
+                            current_public_profile_consent_predicate(PublicProfile),
+                        ),
+                    )
                     .where(CollectionItem.id.in_(item_ids))
                 )
             ).all()
@@ -185,8 +195,15 @@ class CommunityLinkResolverRegistry:
             (
                 await session.execute(
                     select(Collection, User, PublicProfile)
+                    .select_from(Collection)
                     .join(User, User.id == Collection.owner_user_id)
-                    .outerjoin(PublicProfile, PublicProfile.owner_user_id == User.id)
+                    .outerjoin(
+                        PublicProfile,
+                        and_(
+                            PublicProfile.owner_user_id == User.id,
+                            current_public_profile_consent_predicate(PublicProfile),
+                        ),
+                    )
                     .where(Collection.id.in_(collection_ids))
                 )
             ).all()

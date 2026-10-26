@@ -19,6 +19,7 @@ from scale_model_collection.models import (
     NotificationType,
     PublicItemComment,
     PublicProfile,
+    PublicProfilePublicationConsent,
     PublicProfileStatus,
     User,
     UserStatus,
@@ -210,6 +211,101 @@ async def test_inbox_projection_read_state_and_tenant_isolation(
     assert foreign.status_code == 404
     assert foreign.json()["detail"]["code"] == "NOTIFICATION_NOT_FOUND"
     assert root["body"] == "inbox root body must not enter the inbox"
+
+
+@pytest.mark.integration
+async def test_incomplete_location_consent_suppresses_legacy_notification_projection(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    _owner_headers, author_headers, _item, _root = await _foreign_root_notification(
+        client, database, settings, prefix="consent-notify"
+    )
+    async with database.sessions.begin() as session:
+        actor = await session.scalar(
+            select(PublicProfile).where(PublicProfile.normalized_handle == "consent-notify-author")
+        )
+        item_owner = await session.scalar(
+            select(PublicProfile).where(PublicProfile.normalized_handle == "consent-notify-owner")
+        )
+        assert actor is not None and item_owner is not None
+        actor.location = "Helsinki"
+        item_owner.location = "Helsinki"
+        actor_owner_id = actor.owner_user_id
+        item_owner_id = item_owner.owner_user_id
+        for owner_id in (actor_owner_id, item_owner_id):
+            session.add(
+                PublicProfilePublicationConsent(
+                    user_id=owner_id,
+                    document_version="2026-10-17",
+                    fields_json=["display_name", "handle", "location"],
+                    action="grant",
+                )
+            )
+
+    await _logout(client, author_headers)
+    await _login(client, email="consent-notify-owner@example.com")
+
+    async def assert_projection(*, kind: str, unread_count: int) -> None:
+        inbox = await client.get("/api/v1/notifications")
+        assert inbox.status_code == 200
+        notification = inbox.json()["notifications"][0]
+        assert notification["kind"] == kind
+        if kind == "unavailable":
+            assert set(notification) == {"kind", "id", "created_at", "read_at", "is_read"}
+            assert "consent-notify-author" not in inbox.text
+            assert "consent-notify-owner" not in inbox.text
+            assert "Helsinki" not in inbox.text
+            assert "Discussion model" not in inbox.text
+        count = await client.get("/api/v1/notifications/unread-count")
+        assert count.json() == {"unread_count": unread_count}
+
+    await assert_projection(kind="notification", unread_count=1)
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=actor_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle"],
+                action="grant",
+            )
+        )
+    await assert_projection(kind="unavailable", unread_count=0)
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=actor_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+    await assert_projection(kind="notification", unread_count=1)
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=item_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle"],
+                action="grant",
+            )
+        )
+    await assert_projection(kind="unavailable", unread_count=0)
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=item_owner_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+    await assert_projection(kind="notification", unread_count=1)
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(Notification)) == 1
 
 
 @pytest.mark.integration

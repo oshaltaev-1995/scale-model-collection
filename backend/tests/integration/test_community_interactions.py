@@ -27,10 +27,12 @@ from scale_model_collection.models import (
     CommunityContentReport,
     ExportJob,
     InterestTerm,
+    Notification,
     PostImpression,
     PostViewerPreference,
     PostViewerPreferenceKind,
     PublicProfile,
+    PublicProfilePublicationConsent,
     User,
     UserBlock,
     UserInterestSignal,
@@ -253,6 +255,66 @@ async def test_reports_moderation_evidence_and_notifications(
     assert notifications.json()["notifications"][0]["source"]["route"] == (
         f"/community/posts/{post_id}#discussion"
     )
+    assert (await owner.get("/api/v1/notifications/unread-count")).json() == {"unread_count": 1}
+
+    async with database.sessions.begin() as session:
+        visitor_profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.normalized_handle == "interaction-visitor")
+        )
+        assert visitor_profile is not None
+        visitor_profile.location = "Helsinki"
+        visitor_user_id = visitor_profile.owner_user_id
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=visitor_user_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=visitor_user_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle"],
+                action="grant",
+            )
+        )
+
+    suppressed = await owner.get("/api/v1/notifications", headers=owner_headers)
+    assert suppressed.json()["notifications"][0]["kind"] == "unavailable"
+    assert set(suppressed.json()["notifications"][0]) == {
+        "kind",
+        "id",
+        "created_at",
+        "read_at",
+        "is_read",
+    }
+    assert "interaction-visitor" not in suppressed.text
+    assert "Helsinki" not in suppressed.text
+    assert (await owner.get("/api/v1/notifications/unread-count")).json() == {"unread_count": 0}
+    mark_suppressed = await owner.put(
+        "/api/v1/notifications/read-all", headers=owner_headers, json={}
+    )
+    assert mark_suppressed.json() == {"marked_read": 0, "unread_count": 0}
+    async with database.sessions() as session:
+        stored_notification = await session.scalar(select(Notification))
+        assert stored_notification is not None
+        assert stored_notification.read_at is None
+
+    async with database.sessions.begin() as session:
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=visitor_user_id,
+                document_version="2026-10-17",
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+    restored = await owner.get("/api/v1/notifications", headers=owner_headers)
+    assert restored.json()["notifications"][0]["kind"] == "notification"
+    assert (await owner.get("/api/v1/notifications/unread-count")).json() == {"unread_count": 1}
 
     own_report = await owner.post(
         f"/api/v1/community/posts/{post_id}/reports",

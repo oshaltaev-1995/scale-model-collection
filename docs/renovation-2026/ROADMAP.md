@@ -39,9 +39,9 @@ R1 should be delivered as independently reviewable slices rather than one broad 
 4. **R1D — Essential navigation/session safety.** Address logout-all confirmation, scroll
    restoration, and the Community-notification deep-link defect with focused regressions.
 
-Only the narrow R1A privacy correction is proposed as the first implementation package. R1B guest
-continuity remains next in priority after that gate. The other slices remain queued until their
-entry conditions are met.
+R1A and R1B are complete work-branch packages with `PASS` package verdicts; neither is merged or
+deployed. R1C and R1D remain queued until their separate entry conditions and owner authorizations
+are met. No package begins automatically after R1B.
 
 ## Cross-package invariants
 

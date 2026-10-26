@@ -1,4 +1,5 @@
 AUTOMATION_COMPOSE = docker compose -f compose.automation.yaml
+R1B_E2E_FIXTURE = $(AUTOMATION_COMPOSE) run --rm -e SMC_RUN_DATABASE_TESTS=1 -e SMC_R1B_REAL_CATALOGUE=1 backend uv run python scripts/r1b_guest_catalogue_fixture.py
 HERMETIC_TEST_ENV = env -u SMC_PUBLIC_APP_LOCALE_PATH_EN -u SMC_PUBLIC_APP_LOCALE_PATH_RU -u SMC_SESSION_COOKIE_NAME -u SMC_CSRF_SIGNING_SECRET -u SMC_EMAIL_PROVIDER -u SMC_EMAIL_PAYLOAD_KEY -u SMC_EMAIL_SENDER_ADDRESS -u SMC_EMAIL_SENDER_NAME -u SMC_EMAIL_SMTP_HOST -u SMC_EMAIL_SMTP_PORT -u SMC_EMAIL_SMTP_TIMEOUT_SECONDS -u SMC_S3_MANAGE_BUCKET -u SMC_MESSAGING_EXCHANGE_ENABLED -u SMC_COMMUNITY_NETWORK_ENABLED
 BACKEND_TEST_REPO_MOUNTS = -v ./backend:/backend:ro -v ./reference:/reference:ro -v ./artifacts:/artifacts:ro -v ./scripts:/scripts:ro -v ./infra:/infra:ro -v ./.env.production.example:/.env.production.example:ro -v ./compose.automation.yaml:/compose.automation.yaml:ro -v ./compose.postgres.contract.yaml:/compose.postgres.contract.yaml:ro -v ./compose.secrets.contract.yaml:/compose.secrets.contract.yaml:ro -v ./compose.production.yaml:/compose.production.yaml:ro -v ./compose.backup.contract.yaml:/compose.backup.contract.yaml:ro
 VISUAL_ENV = SMC_AUTOMATION_POSTGRES_DB=smc_visual_test SMC_AUTOMATION_S3_BUCKET=smc-visual-private-media-test SMC_AUTOMATION_POSTGRES_PORT=55433 SMC_AUTOMATION_GARAGE_PORT=23900 SMC_AUTOMATION_BACKEND_PORT=28100 SMC_AUTOMATION_MAILPIT_SMTP_PORT=21025 SMC_AUTOMATION_MAILPIT_UI_PORT=28025 SMC_AUTOMATION_PUBLIC_APP_URL=http://127.0.0.1:24300
@@ -92,7 +93,11 @@ frontend-check:
 	npm --prefix frontend run build
 
 e2e: automation-up
-	SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e
+	$(R1B_E2E_FIXTURE) seed
+	@set -eu; \
+		cleanup() { $(R1B_E2E_FIXTURE) cleanup; }; \
+		trap cleanup EXIT HUP INT TERM; \
+		SMC_R1B_REAL_CATALOGUE=1 SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e
 
 visual-review-up:
 	$(VISUAL_COMPOSE) up --detach --wait postgres garage mailpit

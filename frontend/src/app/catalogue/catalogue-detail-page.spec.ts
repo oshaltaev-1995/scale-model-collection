@@ -211,8 +211,13 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
 
     expect(getOwn).not.toHaveBeenCalled();
+    expect(listCatalogueOffers).not.toHaveBeenCalled();
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Sign in to add to your collection or Wishlist');
+    expect(root.textContent).toContain('Sign in to view exchange offers from collectors.');
+    expect(root.textContent).not.toContain(
+      'No collectors have marked this model for exchange yet.',
+    );
     expect(root.querySelector('a[href^="/login"]')).not.toBeNull();
   });
 

@@ -277,6 +277,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   }
 
   private loadOffers(id: string, generation: number, append: boolean): void {
+    if (!this.auth.user()) return;
     this.offersRequest?.unsubscribe();
     const cursor = append ? (this.offersCursor() ?? undefined) : undefined;
     if (append) {

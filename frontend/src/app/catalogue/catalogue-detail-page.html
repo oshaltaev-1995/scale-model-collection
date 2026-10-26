@@ -220,7 +220,7 @@
               Available for exchange
             </h2>
           </div>
-          @if (!offersLoading() && !offersError()) {
+          @if (auth.user() && !offersLoading() && !offersError()) {
             <p class="exchange-count" aria-live="polite">
               <strong>{{ offersTotal() }}</strong>
               <span i18n="@@exchangeAvailableCount">available for exchange</span>
@@ -228,7 +228,20 @@
           }
         </div>
 
-        @if (offersLoading()) {
+        @if (!auth.user()) {
+          <div class="exchange-state">
+            <p i18n="@@exchangeCatalogueGuestPrompt">
+              Sign in to view exchange offers from collectors.
+            </p>
+            <a
+              class="button-link"
+              routerLink="/login"
+              [queryParams]="{ returnUrl: '/catalogue/items/' + record.id }"
+              i18n="@@exchangeCatalogueGuestAction"
+              >Sign in</a
+            >
+          </div>
+        } @else if (offersLoading()) {
           <p class="exchange-state" role="status" i18n="@@exchangeLoading">
             Loading exchange availability…
           </p>

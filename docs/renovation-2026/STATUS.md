@@ -1,14 +1,15 @@
 # Renovation Programme Status
 
-**As of:** 2026-10-26
+**As of:** 2026-10-27
 
 **Programme:** `PARTIAL`
 
-**Current package:** R1A — complete; acceptance gate `PASS`
+**Current package:** R1B — complete; acceptance gate `PASS`
 
-**Implementation:** R1A candidate complete on `codex/renovation-r1a`; not merged or deployed
+**Implementation:** cumulative R1A + R1B candidate complete on `codex/renovation-r1b`; not merged
+or deployed
 
-**Next proposed package:** R1B — not approved and not started
+**Next package:** none authorized; R1C was not started
 
 ## R0 foundation
 
@@ -41,18 +42,36 @@ merge, release, or deployment.
 documentation checks. `AUD4-001` is closed at repository/package level; production rollout remains
 a separate release decision.
 
+## R1B outcome
+
+R1B closed the repository-level Guest Catalogue continuity defect `AUD1-001` without changing the
+Exchange authorization policy:
+
+- the Catalogue detail page no longer calls the participant-only Exchange-offers endpoint while
+  the shell is anonymous;
+- with Exchange enabled, a guest sees a localized sign-in invitation; with Exchange disabled, the
+  section remains hidden;
+- authenticated and expired-session requests still use the unchanged protected endpoint and the
+  unchanged global session-expiry behavior;
+- public Catalogue list/detail/provenance remain accessible with an invalid session cookie and the
+  detail DTO exposes neutral Wishlist state without the tested private fields;
+- RU/EN hard-load, refresh, list → detail → back, manufacturer/series links, 320/390 px layouts,
+  protected 401 behavior, and R1A regressions passed in isolated API and browser gates.
+
+**Package gate:** `PASS` after full frontend (455 tests), backend (1741 passed), Playwright
+(179 passed, 1 explicitly conditional skip), i18n, Alembic, dependency, secret-hygiene, and
+documentation checks. `AUD1-001` is closed at repository/package level only. Production remains
+`NOT TESTED`; the package was not merged, released, or deployed.
+
 ## Confirmed facts still requiring action
 
-1. Guest Catalogue detail currently redirects to login even though its public API detail succeeds.
-   The auth-only Exchange offers request and session-expiry/public-route interaction is the
-   evidence-backed cause chain.
-2. Ordinary-user Catalogue contribution/correction writes conflict with the owner-admin-only
+1. Ordinary-user Catalogue contribution/correction writes conflict with the owner-admin-only
    direction recorded in the supplied brief.
-3. Brief-recorded mistaken-entry deletion conflicts with the current authoritative
+2. Brief-recorded mistaken-entry deletion conflicts with the current authoritative
    terminal-state/archive-first invariant.
-4. Community notification deep links have owner evidence and a strong fragment/read-path
+3. Community notification deep links have owner evidence and a strong fragment/read-path
    hypothesis, but no verified root cause yet.
-5. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
+4. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
    and not a Wishlist merge.
 
 ## Owner-approved future principle
@@ -73,5 +92,11 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-R1B Guest Catalogue continuity is the recommended next slice only after fresh owner authorization.
-R1A did not start R1B, redesign work, or deployment.
+Stop after R1B. No R1C, R2, redesign, merge, release, or deployment is authorized.
+
+The cumulative R1A + R1B branch is ready to **enter** a protected release gate, not ready to deploy:
+the gate still needs an exact immutable candidate, current production SHA verification,
+backup/rollback readiness, deployment authorization, and post-deploy production smoke. If R1B
+release preparation delays the P1 privacy correction, R1A is the smaller and safer independent
+privacy-hotfix candidate; it still requires its own protected release gate and explicit deployment
+authorization.

@@ -257,6 +257,32 @@ async def test_public_catalogue_read_is_bounded_searchable_and_viewer_safe(
     assert guest_detail.status_code == 200, guest_detail.text
     assert guest_detail.json()["owned"] is False
     assert guest_detail.json()["wishlist_state"] is None
+    assert guest_detail.json()["wishlist_item_id"] is None
+    forbidden_keys = {
+        "owner_user_id",
+        "purchase_price",
+        "private_notes",
+        "tags",
+        "photos",
+        "acquisition",
+    }
+    assert forbidden_keys.isdisjoint(guest_detail.json())
+
+    client.cookies.set(settings.session_cookie_name, "expired-session-token")
+    stale_session_page = await client.get("/api/v1/catalogue/items")
+    stale_session_detail = await client.get(f"/api/v1/catalogue/items/{ids['issue']}")
+    stale_session_provenance = await client.get(
+        f"/api/v1/catalogue/items/{ids['issue']}/provenance"
+    )
+    assert stale_session_page.status_code == 200, stale_session_page.text
+    assert stale_session_detail.status_code == 200, stale_session_detail.text
+    assert stale_session_provenance.status_code == 200, stale_session_provenance.text
+    assert stale_session_detail.json()["owned"] is False
+    assert stale_session_detail.json()["wishlist_state"] is None
+    assert stale_session_detail.json()["wishlist_item_id"] is None
+    assert forbidden_keys.isdisjoint(stale_session_detail.json())
+    client.cookies.delete(settings.session_cookie_name)
+
     for route in (
         "/api/v1/catalogue/brands",
         "/api/v1/catalogue/manufacturers",
@@ -296,14 +322,6 @@ async def test_public_catalogue_read_is_bounded_searchable_and_viewer_safe(
     assert payload["manufacturer"]["name"] == "DeAgostini"
     assert payload["series"]["name"] == "Автолегенды СССР"
     assert payload["aliases"] == ["Moskvich 407"]
-    forbidden_keys = {
-        "owner_user_id",
-        "purchase_price",
-        "private_notes",
-        "tags",
-        "photos",
-        "acquisition",
-    }
     assert forbidden_keys.isdisjoint(payload)
     manufacturers = (await client.get("/api/v1/catalogue/manufacturers")).json()
     assert manufacturers == {"items": [], "page": 1, "page_size": 50, "total": 0}

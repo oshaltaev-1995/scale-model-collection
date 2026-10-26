@@ -1939,6 +1939,8 @@
       <trans-unit id="catalogueReturnPreviousPage" datatype="html"><source> Previous page </source><target state="final"> Предыдущая страница </target></trans-unit>
       <trans-unit id="exchangeFundEyebrow" datatype="html"><source>Exchange fund</source><target state="final">Обменный фонд</target></trans-unit>
       <trans-unit id="exchangeAvailableTitle" datatype="html"><source> Available for exchange </source><target state="final"> Доступно для обмена </target></trans-unit>
+      <trans-unit id="exchangeCatalogueGuestPrompt" datatype="html"><source> Sign in to view exchange offers from collectors. </source><target state="final"> Войдите, чтобы посмотреть предложения коллекционеров по обмену. </target></trans-unit>
+      <trans-unit id="exchangeCatalogueGuestAction" datatype="html"><source>Sign in</source><target state="final">Войти</target></trans-unit>
       <trans-unit id="exchangeAvailableCount" datatype="html"><source>available for exchange</source><target state="final">в обменном фонде</target></trans-unit>
       <trans-unit id="exchangeLoading" datatype="html"><source> Loading exchange availability… </source><target state="final"> Загружаем данные об обмене… </target></trans-unit>
       <trans-unit id="exchangeCatalogueEmpty" datatype="html"><source> No collectors have marked this model for exchange yet. </source><target state="final"> Пока никто не отметил эту модель для обмена. </target></trans-unit>

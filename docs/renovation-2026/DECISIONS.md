@@ -1,6 +1,6 @@
 # Renovation Decision Register
 
-**Status:** R1A record. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
+**Status:** R1B record. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
 prior product agreement. It is planning context, not fresh authorization to implement and not
 proof that the authoritative contract has already changed. `OWNER-APPROVED` records a direct
 decision in the current renovation programme; implementation still requires the relevant package.
@@ -11,7 +11,7 @@ decision in the current renovation programme; implementation still requires the 
 |---|---|---|---|
 | PRD-01 | Catalogue authoring is owner-admin only; retire ordinary-user contribution/correction writes while preserving history. | `BRIEF-RECORDED DIRECTION`; `CONFLICT` with current contribution contracts and live routes. | Obtain package approval; decide reviewer authoring scope; update ADR/source of truth; enforce server-side before UI removal. |
 | PRD-02 | Catalogue reference records and physical collection items remain separate. | `BRIEF-RECORDED DIRECTION`, also a current invariant. | Preserve throughout every package. |
-| PRD-03 | Guests can move continuously from Catalogue list to public detail. | `BRIEF-RECORDED DIRECTION`; current browser flow is broken. | Owner approves the guest-continuity slice; focused fix and RU/EN browser regression. |
+| PRD-03 | Guests can move continuously from Catalogue list to public detail. Exchange offers remain participant-only. | `OWNER-APPROVED` for R1B on 2026-10-27; implemented and fix-verified on the R1B work branch, not deployed. | Preserve anonymous list/detail/navigation and prevent guest Exchange requests. Any public-Exchange policy change requires a separate owner decision. |
 | PRD-04 | Personal item photo has priority; approved Catalogue image is a labelled fallback. | `BRIEF-RECORDED DIRECTION`, partial implementation. | Preserve private-media boundary and add consistent card fallback. |
 | PRD-05 | `description` and `private_notes` remain distinct. | `BRIEF-RECORDED DIRECTION`, also implemented. | No schema collapse. |
 | PRD-06 | Acquisition, packaging, tags, categories, and characteristics are retained. | `BRIEF-RECORDED DIRECTION`, core implemented. | Regression coverage in R3/R4. |
@@ -52,6 +52,25 @@ identity remains distinct.
 
 This principle guides later authorized packages; it does not itself authorize UI implementation
 and caused no redesign in R1A.
+
+### PRD-03 — Guest Catalogue continuity with protected Exchange
+
+**Decision:** `OWNER-APPROVED` on 2026-10-27 for R1B.
+
+- Published Catalogue list, detail, public images/characteristics, refresh, back navigation, and
+  manufacturer/series destinations are guest-accessible in RU and EN.
+- `GET /api/v1/catalogue/items/{id}/exchange-offers` retains `ParticipantAuth`; R1B does not make
+  Exchange offers public and does not change backend authorization.
+- An anonymous Catalogue detail must not call that endpoint. When the Exchange capability is on,
+  it presents a localized sign-in invitation; when off, it presents no Exchange section.
+- Authenticated 401 responses still invoke the existing global session-expiry behavior. R1B adds
+  no broad interceptor exception and does not weaken private Collection, Wishlist mutation,
+  Messaging, or other participant-only actions.
+- A later proposal to expose Exchange offers to guests is a separate policy decision and must stop
+  for owner approval before implementation.
+
+This decision authorized only R1B. It did not authorize production deployment, R1C, R2, redesign,
+or Catalogue image work.
 
 ## ADR candidates
 

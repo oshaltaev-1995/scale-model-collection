@@ -1,6 +1,6 @@
 # OMA VERSTAS Renovation 2026
 
-**Programme status:** R0 discovery complete; implementation has not started.
+**Programme status:** R1A and R1B work-branch packages complete; programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -10,12 +10,16 @@ domain and security documents by itself.
 ## Current position
 
 - Working repository: `oshaltaev-1995/scale-model-collection`.
-- Starting repository/docs HEAD: `50f2fc47a70e6d120cf1e1fbf0e34a85a6f425f1`.
+- R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
+- R1A package commit: `685582b7e990b99c372544a2880cc940e3d1014b`.
 - Recorded production release and locally inspected matching application tree:
-  `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`.
+  `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
+  verified by R1B.
 - Migration head: `20261023_0061` (single head).
-- Active package: R0 is complete with a `PARTIAL` programme verdict; no R1 code is included.
-- Proposed next package: R1A, publication-consent fail-closed correction.
+- R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
+- R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.
+- No later package is authorized or active. R1C remains queued behind a separate product and
+  source-of-truth decision.
 
 ## Documents
 
@@ -27,6 +31,10 @@ domain and security documents by itself.
 - [Source index](SOURCE_INDEX.md) — authority order and supplied evidence provenance.
 - [R0 package](packages/R0-discovery.md) — discovery method and acceptance result.
 - [R0 run report](reports/2026-10-26-R0-discovery.md) — reproducible execution record.
+- [R1A package](packages/R1A-publication-consent.md) — publication-consent correction contract.
+- [R1A run report](reports/2026-10-26-R1A-publication-consent.md) — isolated verification record.
+- [R1B package](packages/R1B-guest-catalogue.md) — Guest Catalogue continuity contract.
+- [R1B run report](reports/2026-10-27-R1B-guest-catalogue.md) — API/browser verification record.
 - [Evidence policy](evidence/README.md) — privacy-safe evidence handling and naming.
 
 ## Authority and change control

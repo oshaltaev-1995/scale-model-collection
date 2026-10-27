@@ -4,12 +4,12 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R1C — complete; acceptance gate `PASS`
+**Current package:** R1D — complete; acceptance gate `PASS`
 
-**Implementation:** cumulative R1A + R1B + R1C candidate complete on
-`codex/renovation-r1c`; not merged or deployed
+**Implementation:** cumulative R1A + R1B + R1C + R1D candidate complete on
+`codex/renovation-r1d`; not merged or deployed
 
-**Next package:** none authorized; R1D is the recommended next bounded package
+**Next package:** none authorized; R2 is the recommended next bounded package
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -91,6 +91,32 @@ and localized builds, focused browser role/responsive/accessibility checks, focu
 regressions, documentation/link/hygiene checks, and no schema change. Production remains
 `NOT TESTED`; the package was not merged, released, or deployed.
 
+## R1D outcome
+
+R1D closed three repository-level navigation/session reliability defects:
+
+- real isolated two-account reproduction proved `OWNER-SOC-001` was caused by the frontend
+  encoding `#discussion` into the Community post path, while the backend notification projection
+  was correct;
+- notification links now preserve locale and fragment, read/unread navigation is sequenced behind
+  mark-read (including an already-pending request), and stale Community loads cannot overwrite the
+  active route;
+- the existing logout-all operation now requires an accessible RU/EN confirmation, preserves
+  Cancel/Escape as non-mutating, prevents duplicate requests, keeps focus trapped while pending,
+  and surfaces API failure;
+- a unified application scroll coordinator sends distinct routes to the top, restores Back/Forward
+  positions, retries asynchronous/initial/same-URL fragments, preserves query-only position, and
+  classifies native hash-location URLs without an unconditional `window.scrollTo`;
+- a real serial browser gate passed two-account notification/privacy, direct/refresh/same-URL
+  fragments, two-session logout-all, mobile/light/dark, and distinct/Back/Forward/query scroll;
+- the guarded synthetic fixture and its isolated stacks/volumes were removed with zero remaining
+  fixture rows.
+
+**Package gate:** `PASS` after 15 targeted backend security tests, the full 477-test frontend suite,
+lint/i18n/localized build, a 3/3 real Playwright gate, privacy-safe evidence, and independent final
+review. `OWNER-SOC-001`, `AUD9-001`, and `AUD9-017` are closed at repository/package level only.
+Production remains `NOT TESTED`; the package was not merged, released, or deployed.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -104,10 +130,10 @@ never automatic.
 
 1. Brief-recorded mistaken-entry deletion conflicts with the current authoritative
    terminal-state/archive-first invariant.
-2. Community notification deep links have owner evidence and a strong fragment/read-path
-   hypothesis, but no verified root cause yet.
-3. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
+2. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
    and not a Wishlist merge.
+3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
+   scoped correction.
 
 ## Owner-approved future principle
 
@@ -125,11 +151,11 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R1C. R1D, R2, redesign, merge, release, and deployment are not authorized.
+Stop after R1D. R2, redesign, merge, release, and deployment are not authorized.
 
-Under the Production Freeze, the cumulative R1A + R1B + R1C branch is a locally verified candidate,
-not a release candidate and not ready to deploy. A later accumulated gate must bind an exact
-immutable candidate, verify current production SHA, confirm backup/rollback readiness, receive
-explicit gate/deployment authorization, and include post-deploy production smoke. A confirmed
-critical security incident may be proposed separately as a hotfix but cannot bypass those explicit
-approvals.
+Under the Production Freeze, the cumulative R1A + R1B + R1C + R1D branch is a locally verified
+candidate, not a release candidate and not ready to deploy. A later accumulated gate must bind an
+exact immutable candidate, verify current production SHA, confirm backup/rollback readiness,
+receive explicit gate/deployment authorization, and include post-deploy production smoke. A
+confirmed critical security incident may be proposed separately as a hotfix but cannot bypass
+those explicit approvals.

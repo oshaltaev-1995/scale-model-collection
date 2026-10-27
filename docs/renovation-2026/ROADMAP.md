@@ -37,11 +37,14 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    work, close ordinary/reviewer contribution writes server-side, preserve all historical records,
    and remove misleading user entry points.
 4. **R1D — Essential navigation/session safety.** Address logout-all confirmation, scroll
-   restoration, and the Community-notification deep-link defect with focused regressions.
+   restoration, and the Community-notification deep-link defect with focused regressions. The
+   completed package preserves exact discussion fragments, sequences read state with navigation,
+   adds deliberate accessible logout-all confirmation, and coordinates route/history/query/anchor
+   scrolling without weakening session or Community privacy policy.
 
-R1A, R1B, and R1C are complete work-branch packages with `PASS` package verdicts; none is merged or
-deployed. R1D remains queued until separate owner authorization. No package begins automatically
-after R1C.
+R1A, R1B, R1C, and R1D are complete work-branch packages with `PASS` package verdicts; none is
+merged or deployed. R2 is the recommended next bounded package but remains unauthorized. No
+package begins automatically after R1D.
 
 ## Cross-package invariants
 

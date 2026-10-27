@@ -155,6 +155,7 @@ describe('CatalogueMediaReviewPage', () => {
   });
 
   it('saves a replacement decision against the selected media and selection fingerprint', () => {
+    authUser.set(user(true));
     queryParams.next(convertToParamMap({ item: 'item-a' }));
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
@@ -175,6 +176,17 @@ describe('CatalogueMediaReviewPage', () => {
       'replacement_required',
       'Wrong livery',
     );
+  });
+
+  it('keeps Catalogue Reviewer media inspection read-only', () => {
+    queryParams.next(convertToParamMap({ item: 'item-a' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Alternative media');
+    expect(root.querySelector('[name="decisionComment"]')).toBeNull();
+    expect(root.textContent).not.toContain('Mark suitable');
+    expect(root.textContent).not.toContain('Require replacement');
+    expect(root.textContent).not.toContain('Select this candidate');
   });
 
   it('offers cohort publication only to Owner/Admin', () => {

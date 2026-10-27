@@ -4187,6 +4187,145 @@ class CatalogueItemMediaDecision(TimestampMixin, Base):
     superseded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class CatalogueMediaItemPublication(TimestampMixin, Base):
+    """Append-only Owner publication or revocation event for one Catalogue item."""
+
+    __tablename__ = "catalogue_media_item_publications"
+    __table_args__ = (
+        CheckConstraint(
+            "event_number > 0", name="ck_catalogue_media_item_publications_event_number"
+        ),
+        CheckConstraint(
+            "event_type IN ('published', 'revoked')",
+            name="ck_catalogue_media_item_publications_event_type",
+        ),
+        CheckConstraint(
+            "char_length(btrim(policy_version)) > 0",
+            name="ck_catalogue_media_item_publications_policy",
+        ),
+        CheckConstraint(
+            "(event_type = 'published' AND catalogue_media_id IS NOT NULL AND "
+            "decision_id IS NOT NULL AND selection_id IS NOT NULL AND "
+            "content_sha256 IS NOT NULL AND selection_fingerprint IS NOT NULL AND "
+            "media_review_fingerprint IS NOT NULL AND "
+            "canonical_review_fingerprint IS NOT NULL AND "
+            "derivative_manifest_fingerprint IS NOT NULL AND "
+            "item_facts_fingerprint IS NOT NULL AND readiness_fingerprint IS NOT NULL AND "
+            "publication_request_fingerprint IS NOT NULL AND "
+            "reason IS NULL) OR "
+            "(event_type = 'revoked' AND catalogue_media_id IS NULL AND decision_id IS NULL AND "
+            "selection_id IS NULL AND content_sha256 IS NULL AND "
+            "selection_fingerprint IS NULL AND media_review_fingerprint IS NULL AND "
+            "canonical_review_fingerprint IS NULL AND "
+            "derivative_manifest_fingerprint IS NULL AND item_facts_fingerprint IS NULL AND "
+            "readiness_fingerprint IS NULL AND publication_request_fingerprint IS NULL AND "
+            "reason IS NOT NULL AND "
+            "char_length(btrim(reason)) > 0)",
+            name="ck_catalogue_media_item_publications_event_shape",
+        ),
+        CheckConstraint(
+            "content_sha256 IS NULL OR octet_length(content_sha256) = 32",
+            name="ck_catalogue_media_item_publications_checksum",
+        ),
+        CheckConstraint(
+            "selection_fingerprint IS NULL OR octet_length(selection_fingerprint) = 32",
+            name="ck_catalogue_media_item_publications_selection_fingerprint",
+        ),
+        CheckConstraint(
+            "media_review_fingerprint IS NULL OR octet_length(media_review_fingerprint) = 32",
+            name="ck_catalogue_media_item_publications_media_review_fingerprint",
+        ),
+        CheckConstraint(
+            "canonical_review_fingerprint IS NULL OR "
+            "octet_length(canonical_review_fingerprint) = 32",
+            name="ck_catalogue_media_item_publications_canonical_review_fp",
+        ),
+        CheckConstraint(
+            "derivative_manifest_fingerprint IS NULL OR "
+            "octet_length(derivative_manifest_fingerprint) = 32",
+            name="ck_catalogue_media_item_publications_derivative_fingerprint",
+        ),
+        CheckConstraint(
+            "item_facts_fingerprint IS NULL OR octet_length(item_facts_fingerprint) = 32",
+            name="ck_catalogue_media_item_publications_facts_fingerprint",
+        ),
+        CheckConstraint(
+            "readiness_fingerprint IS NULL OR octet_length(readiness_fingerprint) = 32",
+            name="ck_catalogue_media_item_publications_readiness_fingerprint",
+        ),
+        CheckConstraint(
+            "publication_request_fingerprint IS NULL OR "
+            "octet_length(publication_request_fingerprint) = 32",
+            name="ck_catalogue_media_item_publications_request_fingerprint",
+        ),
+        UniqueConstraint(
+            "catalogue_item_id",
+            "event_number",
+            name="uq_catalogue_media_item_publications_item_event",
+        ),
+        Index(
+            "ix_catalogue_media_item_publications_item_event",
+            "catalogue_item_id",
+            "event_number",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_media_item_publications_item",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    event_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    event_type: Mapped[str] = mapped_column(String(16), nullable=False)
+    policy_version: Mapped[str] = mapped_column(String(80), nullable=False)
+    catalogue_media_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media.id",
+            name="fk_catalogue_media_item_publications_media",
+            ondelete="RESTRICT",
+        ),
+    )
+    decision_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_item_media_decisions.id",
+            name="fk_catalogue_media_item_publications_decision",
+            ondelete="RESTRICT",
+        ),
+    )
+    selection_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_item_media_selections.id",
+            name="fk_catalogue_media_item_publications_selection",
+            ondelete="RESTRICT",
+        ),
+    )
+    content_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    selection_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    media_review_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    canonical_review_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    derivative_manifest_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    item_facts_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    readiness_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    publication_request_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    actor_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_catalogue_media_item_publications_actor",
+            ondelete="SET NULL",
+        ),
+    )
+    reason: Mapped[str | None] = mapped_column(String(1000))
+
+
 class CatalogueMediaCohortPublication(TimestampMixin, Base):
     """Owner-authorized complete-cohort publication checkpoint."""
 

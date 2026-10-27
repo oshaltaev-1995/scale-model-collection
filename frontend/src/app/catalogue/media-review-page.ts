@@ -187,7 +187,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected decide(decision: 'suitable' | 'replacement_required'): void {
     const item = this.detail();
     const comment = this.comment.trim();
-    if (!item?.selection || this.pending()) return;
+    if (!this.isOwner() || !item?.selection || this.pending()) return;
     if (decision === 'replacement_required' && !comment) {
       this.error.set(
         $localize`:@@catalogueIllustrationReplacementCommentRequired:Explain what must be replaced.`,
@@ -324,6 +324,9 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       no_current_selection: $localize`:@@catalogueIllustrationReasonMissingMedia:No eligible illustration is selected.`,
       no_matching_complete_cohort_publication: $localize`:@@catalogueIllustrationReasonCohortNotPublished:Cohort has not been published.`,
       complete_cohort_publication_active: $localize`:@@catalogueIllustrationReasonCohortPublished:Complete cohort publication is active.`,
+      item_publication_active: $localize`:@@catalogueIllustrationReasonItemPublished:This model has an active Owner publication checkpoint.`,
+      item_publication_revoked: $localize`:@@catalogueIllustrationReasonItemRevoked:The Owner revoked publication for this model.`,
+      item_publication_update_required: $localize`:@@catalogueIllustrationReasonItemUpdateRequired:The model publication is withheld until its changed facts or media are reviewed again.`,
     };
     return labels[reason] ?? reason.replaceAll('_', ' ');
   }

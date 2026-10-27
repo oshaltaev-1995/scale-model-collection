@@ -65,9 +65,11 @@ function item(index: number) {
   };
 }
 
-async function mockReviewWorkspace(page: Page): Promise<ReturnType<typeof item>[]> {
+async function mockReviewWorkspace(page: Page, owner = true): Promise<ReturnType<typeof item>[]> {
   const items = Array.from({ length: 24 }, (_, index) => item(index + 1));
   await page.route('**/api/v1/**', (route) => route.fulfill(json({ detail: 'unmocked' }, 501)));
+  await page.route('**/health/live', (route) => route.fulfill(json({ status: 'alive' })));
+  await page.route('**/health/ready', (route) => route.fulfill(json({ status: 'ready' })));
   await page
     .context()
     .addCookies([{ name: 'XSRF-TOKEN', value: 'review-csrf', url: englishOrigin }]);
@@ -82,7 +84,7 @@ async function mockReviewWorkspace(page: Page): Promise<ReturnType<typeof item>[
         status: 'active',
         default_collection_id: '20000000-0000-4000-8000-000000000013',
         default_collection_name: 'My Collection',
-        is_owner_admin: true,
+        is_owner_admin: owner,
         is_catalogue_reviewer: true,
         is_community_moderator: false,
       }),
@@ -120,6 +122,9 @@ async function mockReviewWorkspace(page: Page): Promise<ReturnType<typeof item>[
       }),
     ),
   );
+  await page.route('**/api/v1/catalogue/manufacturer-groups', (route) =>
+    route.fulfill(json({ items: [], total: 0 })),
+  );
   await page.route('**/api/v1/catalogue/series**', (route) =>
     route.fulfill(
       json({
@@ -138,7 +143,7 @@ async function mockReviewWorkspace(page: Page): Promise<ReturnType<typeof item>[
       }),
     ),
   );
-  await page.route('**/api/v1/catalogue/review/illustrations/items?**', (route) =>
+  await page.route(/\/api\/v1\/catalogue\/review\/illustrations\/items(?:\?.*)?$/u, (route) =>
     route.fulfill(
       json({
         items,
@@ -308,4 +313,53 @@ test('owner reviews a 24-release series grid and exact release detail across vie
     await page.evaluate(() => document.documentElement.clientWidth + 1),
   );
   await capturePhase4(page, 'catalogue-illustration-grid-ru-dark-mobile.png');
+});
+
+test('Catalogue Reviewer inspection remains read-only across narrow and tablet layouts', async ({
+  page,
+}) => {
+  const items = await mockReviewWorkspace(page, false);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('oma-verstas.theme')) {
+      localStorage.setItem('oma-verstas.theme', 'light');
+    }
+  });
+
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto(`${englishOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
+  await page.locator('.review-card').first().click();
+  await expect(page.getByRole('heading', { name: items[0]?.name })).toBeVisible();
+  await expect(page.getByText('Alternative media')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Upload a candidate image' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Mark suitable' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Require replacement' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Publish complete cohort' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Select this candidate' })).toHaveCount(0);
+  await expectPhase4Accessible(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth + 1),
+  );
+  await capturePhase4(page, 'catalogue-reviewer-read-only-en-light-320.png');
+
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.reload();
+  await expect(page.getByText('Alternative media')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth + 1),
+  );
+  await capturePhase4(page, 'catalogue-reviewer-read-only-en-light-tablet.png');
+
+  await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(
+    `${russianOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}&item=${items[0]?.id}`,
+  );
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByText('Другие медиа')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Отметить подходящим' })).toHaveCount(0);
+  await expectPhase4Accessible(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth + 1),
+  );
+  await capturePhase4(page, 'catalogue-reviewer-read-only-ru-dark-390.png');
 });

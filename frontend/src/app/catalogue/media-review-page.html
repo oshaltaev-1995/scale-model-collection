@@ -72,7 +72,7 @@
         </div>
         <p class="public-reason">{{ publicReason(item.public_reason) }}</p>
 
-        @if (item.selection) {
+        @if (isOwner() && item.selection) {
           <label>
             <span i18n="@@catalogueIllustrationDecisionComment">Review comment</span>
             <textarea

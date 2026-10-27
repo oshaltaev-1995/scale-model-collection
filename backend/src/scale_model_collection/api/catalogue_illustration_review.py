@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.sql.elements import ColumnElement
 
-from scale_model_collection.api.catalogue_review_auth import ReviewerAuth, ReviewerUnsafeAuth
+from scale_model_collection.api.catalogue_review_auth import ReviewerAuth
 from scale_model_collection.api.owner_admin_auth import OwnerAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_display_names import (
@@ -29,7 +29,11 @@ from scale_model_collection.catalogue_media_review import (
     active_decisions,
     cohort_readiness,
     current_selections,
+    item_publication_readiness,
+    latest_item_publications,
     publish_cohort,
+    publish_item,
+    revoke_item_publication,
     set_item_decision,
     unpublish_cohort,
 )
@@ -185,6 +189,44 @@ class CohortUnpublishRequest(StrictRequest):
     reason: str = Field(min_length=1, max_length=1000)
 
 
+class ItemPublishRequest(StrictRequest):
+    expected_readiness_fingerprint: str = Field(min_length=64, max_length=64)
+
+    @field_validator("expected_readiness_fingerprint")
+    @classmethod
+    def valid_fingerprint(cls, value: str) -> str:
+        try:
+            decoded = bytes.fromhex(value)
+        except ValueError as exc:
+            raise ValueError("invalid fingerprint") from exc
+        if len(decoded) != 32:
+            raise ValueError("invalid fingerprint")
+        return value.lower()
+
+
+class ItemRevokeRequest(StrictRequest):
+    reason: str = Field(min_length=1, max_length=1000)
+
+
+class ItemPublicationResponse(BaseModel):
+    item_id: UUID
+    ready: bool
+    blockers: list[str]
+    readiness_fingerprint: str
+    selected_media_id: UUID | None
+    published_media_id: UUID | None
+    latest_event_number: int | None
+    publication_state: Literal[
+        "unpublished",
+        "legacy_cohort",
+        "active",
+        "replacement_staged",
+        "update_required",
+        "revoked",
+    ]
+    public_projection_available: bool
+
+
 def _error(exc: CatalogueIllustrationReviewError) -> HTTPException:
     statuses = {
         "CATALOGUE_ILLUSTRATION_SELECTION_MISSING": status.HTTP_409_CONFLICT,
@@ -193,6 +235,9 @@ def _error(exc: CatalogueIllustrationReviewError) -> HTTPException:
         "CATALOGUE_ILLUSTRATION_SELECTION_INVALID": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_COHORT_NOT_READY": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_COHORT_STALE": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_ITEM_NOT_READY": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_ITEM_UNKNOWN": status.HTTP_404_NOT_FOUND,
         "CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN": status.HTTP_404_NOT_FOUND,
         "CATALOGUE_ILLUSTRATION_COHORT_NOT_PUBLISHED": status.HTTP_404_NOT_FOUND,
     }
@@ -221,6 +266,7 @@ async def _item_responses(
     ids = [row[0].id for row in rows]
     selections = await current_selections(session, ids)
     decisions = await active_decisions(session, ids)
+    item_publications = await latest_item_publications(session, ids)
     public_rows = await approved_primary_rows(session, ids, derivative_kind="thumbnail")
     storage = request.app.state.storage
     settings = request.app.state.settings
@@ -273,7 +319,18 @@ async def _item_responses(
             detail_url = urls.get("detail")
         public = item.id in public_rows
         if public:
-            public_reason = "complete_cohort_publication_active"
+            publication = item_publications.get(item.id)
+            public_reason = (
+                "item_publication_active"
+                if publication is not None and publication.event_type == "published"
+                else "complete_cohort_publication_active"
+            )
+        elif (
+            publication := item_publications.get(item.id)
+        ) is not None and publication.event_type == "revoked":
+            public_reason = "item_publication_revoked"
+        elif publication is not None:
+            public_reason = "item_publication_update_required"
         elif selection is None:
             public_reason = "no_current_selection"
         elif review_state == "replacement_required":
@@ -637,7 +694,7 @@ async def decide_item(
     item_id: UUID,
     payload: IllustrationDecisionRequest,
     request: Request,
-    auth: ReviewerUnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
 ) -> IllustrationDecisionResponse:
     try:
@@ -650,7 +707,7 @@ async def decide_item(
                 decision=payload.decision,
                 comment=payload.comment,
                 reviewer_user_id=auth.user.id,
-                decision_source="owner" if auth.user.is_owner_admin else "catalogue_reviewer",
+                decision_source="owner",
             )
             audit(
                 session,
@@ -663,6 +720,122 @@ async def decide_item(
                 metadata={"catalogue_item_id": str(item_id), "decision": row.decision},
             )
         return _decision_response(row)
+    except CatalogueIllustrationReviewError as exc:
+        raise _error(exc) from exc
+
+
+async def _item_publication_response(session: DBSession, item_id: UUID) -> ItemPublicationResponse:
+    readiness = await item_publication_readiness(session, item_id)
+    latest = (await latest_item_publications(session, [item_id])).get(item_id)
+    public_rows = await approved_primary_rows(session, [item_id], derivative_kind="thumbnail")
+    public_projection_available = item_id in public_rows
+    publication_state: Literal[
+        "unpublished",
+        "legacy_cohort",
+        "active",
+        "replacement_staged",
+        "update_required",
+        "revoked",
+    ]
+    if latest is None:
+        publication_state = "legacy_cohort" if public_projection_available else "unpublished"
+    elif latest.event_type == "revoked":
+        publication_state = "revoked"
+    elif not public_projection_available:
+        publication_state = "update_required"
+    elif latest.readiness_fingerprint == readiness.fingerprint:
+        publication_state = "active"
+    else:
+        publication_state = "replacement_staged"
+    return ItemPublicationResponse(
+        item_id=item_id,
+        ready=readiness.ready,
+        blockers=list(readiness.blockers),
+        readiness_fingerprint=readiness.publication_fingerprint.hex(),
+        selected_media_id=readiness.selection.media.id if readiness.selection else None,
+        published_media_id=(
+            latest.catalogue_media_id
+            if latest is not None and latest.event_type == "published"
+            else None
+        ),
+        latest_event_number=latest.event_number if latest else None,
+        publication_state=publication_state,
+        public_projection_available=public_projection_available,
+    )
+
+
+@router.get("/items/{item_id}/publication", response_model=ItemPublicationResponse)
+async def get_item_publication(
+    item_id: UUID,
+    _auth: ReviewerAuth,
+    session: DBSession,
+) -> ItemPublicationResponse:
+    try:
+        return await _item_publication_response(session, item_id)
+    except CatalogueIllustrationReviewError as exc:
+        raise _error(exc) from exc
+
+
+@router.post("/items/{item_id}/publication/publish", response_model=ItemPublicationResponse)
+async def publish_item_publication(
+    item_id: UUID,
+    payload: ItemPublishRequest,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+) -> ItemPublicationResponse:
+    try:
+        async with session.begin():
+            event = await publish_item(
+                session,
+                item_id=item_id,
+                expected_readiness_fingerprint=bytes.fromhex(
+                    payload.expected_readiness_fingerprint
+                ),
+                publisher_user_id=auth.user.id,
+            )
+            audit(
+                session,
+                action="catalogue_illustration.item_published",
+                actor_user_id=auth.user.id,
+                target_user_id=None,
+                resource_type="catalogue_media_item_publication",
+                resource_id=event.id,
+                request_id=getattr(request.state, "request_id", None),
+                metadata={"catalogue_item_id": str(item_id)},
+            )
+        return await _item_publication_response(session, item_id)
+    except CatalogueIllustrationReviewError as exc:
+        raise _error(exc) from exc
+
+
+@router.post("/items/{item_id}/publication/revoke", response_model=ItemPublicationResponse)
+async def revoke_item_publication_endpoint(
+    item_id: UUID,
+    payload: ItemRevokeRequest,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+) -> ItemPublicationResponse:
+    try:
+        async with session.begin():
+            event = await revoke_item_publication(
+                session,
+                item_id=item_id,
+                revoker_user_id=auth.user.id,
+                reason=payload.reason,
+            )
+            audit(
+                session,
+                action="catalogue_illustration.item_revoked",
+                actor_user_id=auth.user.id,
+                target_user_id=None,
+                resource_type="catalogue_media_item_publication",
+                resource_id=event.id,
+                request_id=getattr(request.state, "request_id", None),
+                metadata={"catalogue_item_id": str(item_id), "reason": payload.reason.strip()},
+            )
+        return await _item_publication_response(session, item_id)
     except CatalogueIllustrationReviewError as exc:
         raise _error(exc) from exc
 

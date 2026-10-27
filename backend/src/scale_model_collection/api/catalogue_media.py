@@ -15,7 +15,6 @@ from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue_review_auth import (
     ReviewerAuth,
-    ReviewerUnsafeAuth,
 )
 from scale_model_collection.api.owner_admin_auth import OwnerAdminUnsafeAuth
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
@@ -1346,7 +1345,7 @@ async def reject_catalogue_media(
     media_id: UUID,
     payload: ReviewReasonRequest,
     request: Request,
-    auth: ReviewerUnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1411,7 +1410,7 @@ async def catalogue_illustration_action(
     media_id: UUID,
     payload: IllustrationAlternativeRequest,
     request: Request,
-    auth: ReviewerUnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:

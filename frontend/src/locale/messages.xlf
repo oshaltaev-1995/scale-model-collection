@@ -7330,6 +7330,27 @@
           <context context-type="linenumber">320</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueIllustrationReasonItemPublished" datatype="html">
+        <source>This model has an active Owner publication checkpoint.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">327</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationReasonItemRevoked" datatype="html">
+        <source>The Owner revoked publication for this model.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">328</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationReasonItemUpdateRequired" datatype="html">
+        <source>The model publication is withheld until its changed facts or media are reviewed again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">329</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="catalogueIllustrationSummaryCatalogue" datatype="html">
         <source>Entire Catalogue</source>
         <context-group purpose="location">

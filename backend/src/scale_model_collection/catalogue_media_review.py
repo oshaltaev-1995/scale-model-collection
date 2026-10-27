@@ -7,10 +7,14 @@ import json
 from dataclasses import dataclass
 from uuid import UUID, uuid4
 
-from sqlalchemy import or_, select
+from sqlalchemy import func, literal, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from scale_model_collection.catalogue_media import PUBLIC_MEDIA_POLICY_VERSION, PUBLISHED_STATUS
+from scale_model_collection.catalogue_media import (
+    PUBLIC_MEDIA_POLICY_VERSION,
+    PUBLISHED_STATUS,
+    review_fingerprint,
+)
 from scale_model_collection.models import (
     CatalogueIllustrationAttempt,
     CatalogueIllustrationItemPlan,
@@ -24,11 +28,14 @@ from scale_model_collection.models import (
     CatalogueMediaCohortPublication,
     CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
+    CatalogueMediaItemPublication,
     CataloguePresentationGroup,
     CataloguePresentationGroupItem,
     CatalogueSeries,
 )
 from scale_model_collection.security import utcnow
+
+ITEM_PUBLICATION_POLICY_VERSION = "catalogue-media-item-v1"
 
 
 class CatalogueIllustrationReviewError(RuntimeError):
@@ -61,6 +68,26 @@ class CohortReadiness:
         return bool(self.item_ids) and self.ready_count == len(self.item_ids)
 
 
+@dataclass(frozen=True, slots=True)
+class ItemPublicationReadiness:
+    item: CatalogueItem
+    selection: IllustrationSelection | None
+    decision: CatalogueItemMediaDecision | None
+    persisted_selection: CatalogueItemMediaSelection | None
+    blockers: tuple[str, ...]
+    media_review_fingerprint: bytes | None
+    canonical_review_fingerprint: bytes | None
+    derivative_manifest_fingerprint: bytes | None
+    item_facts_fingerprint: bytes
+    fingerprint: bytes
+    publication_fingerprint: bytes
+    latest_publication: CatalogueMediaItemPublication | None
+
+    @property
+    def ready(self) -> bool:
+        return not self.blockers
+
+
 def selection_fingerprint(
     *, item_id: UUID, media_id: UUID, attempt_id: UUID | None, content_sha256: bytes
 ) -> bytes:
@@ -72,6 +99,70 @@ def selection_fingerprint(
     }
     return hashlib.sha256(
         json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    ).digest()
+
+
+def item_facts_fingerprint(item: CatalogueItem) -> bytes:
+    """Fingerprint image-significant Catalogue facts without coupling to UI lock versions."""
+
+    payload = {
+        "article_number": item.article_number,
+        "brand_id": str(item.brand_id) if item.brand_id else None,
+        "colour_name": item.colour_name,
+        "display_name_en": item.display_name_en,
+        "display_name_ru": item.display_name_ru,
+        "issue_number": item.issue_number,
+        "manufacturer_id": str(item.manufacturer_id),
+        "name": item.name,
+        "prototype_model": item.prototype_model,
+        "release_date": item.release_date.isoformat() if item.release_date else None,
+        "scale_id": str(item.scale_id) if item.scale_id else None,
+        "series_id": str(item.series_id) if item.series_id else None,
+    }
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    ).digest()
+
+
+def _publication_rights_complete(media: CatalogueMedia) -> bool:
+    if (
+        not media.rights_confirmed
+        or not media.rights_basis
+        or not media.rights_declaration_version
+        or media.rights_declared_at is None
+        or (media.attribution_required and not media.public_attribution)
+    ):
+        return False
+    if media.rights_basis == "own_work":
+        return True
+    if media.rights_basis == "licensed":
+        return bool(media.source_url and media.licence_name and media.licence_url)
+    if media.rights_basis == "rights_holder_permission":
+        return bool(media.permission_reference)
+    if media.rights_basis == "public_domain":
+        return bool(media.source_url and media.evidence_note)
+    if media.rights_basis == "generated":
+        return bool(media.evidence_note)
+    return False
+
+
+def _derivative_manifest_fingerprint(
+    derivatives: list[CatalogueMediaDerivative],
+) -> bytes:
+    manifest = [
+        {
+            "byte_size": derivative.byte_size,
+            "height": derivative.height,
+            "id": str(derivative.id),
+            "kind": derivative.kind,
+            "media_type": derivative.media_type,
+            "storage_key": derivative.storage_key,
+            "width": derivative.width,
+        }
+        for derivative in sorted(derivatives, key=lambda value: value.kind)
+    ]
+    return hashlib.sha256(
+        json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode()
     ).digest()
 
 
@@ -327,6 +418,345 @@ async def select_item_media(
     session.add(row)
     await session.flush()
     return row
+
+
+async def latest_item_publications(
+    session: AsyncSession, item_ids: list[UUID] | tuple[UUID, ...]
+) -> dict[UUID, CatalogueMediaItemPublication]:
+    unique_ids = list(dict.fromkeys(item_ids))
+    if not unique_ids:
+        return {}
+    latest = (
+        select(
+            CatalogueMediaItemPublication.catalogue_item_id.label("catalogue_item_id"),
+            CatalogueMediaItemPublication.event_number.label("event_number"),
+        )
+        .where(CatalogueMediaItemPublication.catalogue_item_id.in_(unique_ids))
+        .distinct(CatalogueMediaItemPublication.catalogue_item_id)
+        .order_by(
+            CatalogueMediaItemPublication.catalogue_item_id,
+            CatalogueMediaItemPublication.event_number.desc(),
+        )
+        .subquery()
+    )
+    rows = (
+        await session.scalars(
+            select(CatalogueMediaItemPublication).join(
+                latest,
+                (latest.c.catalogue_item_id == CatalogueMediaItemPublication.catalogue_item_id)
+                & (latest.c.event_number == CatalogueMediaItemPublication.event_number),
+            )
+        )
+    ).all()
+    return {row.catalogue_item_id: row for row in rows}
+
+
+async def item_publication_readiness(
+    session: AsyncSession,
+    item_id: UUID,
+    *,
+    lock_for_publication: bool = False,
+) -> ItemPublicationReadiness:
+    item_statement = select(CatalogueItem).where(CatalogueItem.id == item_id)
+    if lock_for_publication:
+        item_statement = item_statement.with_for_update()
+    item = await session.scalar(item_statement)
+    if item is None:
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_ITEM_UNKNOWN")
+
+    blockers: list[str] = []
+    if item.editorial_state != "published":
+        blockers.append("item_not_published")
+    if item.merged_into_id is not None:
+        blockers.append("item_merged")
+    manufacturer = await session.get(CatalogueManufacturer, item.manufacturer_id)
+    if manufacturer is None or manufacturer.editorial_state != "published":
+        blockers.append("manufacturer_not_published")
+    if item.series_id is not None:
+        series = await session.get(CatalogueSeries, item.series_id)
+        if series is None or series.editorial_state != "published":
+            blockers.append("series_not_published")
+
+    selection = (await current_selections(session, [item_id])).get(item_id)
+    decision = (await active_decisions(session, [item_id])).get(item_id)
+    persisted_selection = await session.scalar(
+        select(CatalogueItemMediaSelection).where(
+            CatalogueItemMediaSelection.catalogue_item_id == item_id,
+            CatalogueItemMediaSelection.superseded_at.is_(None),
+        )
+    )
+    canonical_media: CatalogueMedia | None = None
+    derivative_manifest: list[dict[str, object]] = []
+    current_review_fingerprint: bytes | None = None
+    canonical_review_fingerprint: bytes | None = None
+    derivative_manifest_fingerprint: bytes | None = None
+    if selection is None:
+        blockers.append("selection_missing")
+    else:
+        media = selection.media
+        if media.content_sha256 is None:
+            blockers.append("checksum_missing")
+        else:
+            current_review_fingerprint = review_fingerprint(media)
+            if media.review_fingerprint != current_review_fingerprint:
+                blockers.append("media_review_stale")
+        if media.processing_status != PUBLISHED_STATUS:
+            blockers.append("media_not_approved")
+        if not _publication_rights_complete(media):
+            blockers.append("rights_incomplete")
+        if media.content_kind not in {"photograph", "prototype_illustration"}:
+            blockers.append("content_kind_invalid")
+        canonical_media = await session.get(CatalogueMedia, media.duplicate_of_id or media.id)
+        if canonical_media is None or canonical_media.processing_status != PUBLISHED_STATUS:
+            blockers.append("canonical_media_not_approved")
+        else:
+            if canonical_media.content_sha256 is not None:
+                canonical_review_fingerprint = review_fingerprint(canonical_media)
+                if canonical_media.review_fingerprint != canonical_review_fingerprint:
+                    blockers.append("canonical_review_stale")
+            if (
+                canonical_media.content_sha256 != media.content_sha256
+                or canonical_media.content_kind not in {"photograph", "prototype_illustration"}
+            ):
+                blockers.append("canonical_media_mismatch")
+            if not _publication_rights_complete(canonical_media):
+                blockers.append("canonical_rights_incomplete")
+            derivatives = (
+                await session.scalars(
+                    select(CatalogueMediaDerivative)
+                    .where(CatalogueMediaDerivative.catalogue_media_id == canonical_media.id)
+                    .order_by(CatalogueMediaDerivative.kind)
+                )
+            ).all()
+            derivative_manifest = [
+                {
+                    "byte_size": derivative.byte_size,
+                    "height": derivative.height,
+                    "id": str(derivative.id),
+                    "kind": derivative.kind,
+                    "media_type": derivative.media_type,
+                    "storage_key": derivative.storage_key,
+                    "width": derivative.width,
+                }
+                for derivative in derivatives
+            ]
+            derivative_manifest_fingerprint = _derivative_manifest_fingerprint(list(derivatives))
+            if {derivative.kind for derivative in derivatives} < {
+                "thumbnail",
+                "gallery",
+                "detail",
+            }:
+                blockers.append("derivatives_incomplete")
+        if decision is None:
+            blockers.append("suitability_missing")
+        elif (
+            decision.catalogue_media_id != media.id
+            or decision.selection_fingerprint != selection.fingerprint
+            or decision.content_sha256 != media.content_sha256
+        ):
+            blockers.append("suitability_stale")
+        elif decision.decision == "replacement_required":
+            blockers.append("replacement_required")
+
+    facts_fingerprint = item_facts_fingerprint(item)
+    record = {
+        "blockers": blockers,
+        "canonical_media": (
+            {
+                "content_kind": canonical_media.content_kind,
+                "content_sha256": (
+                    canonical_media.content_sha256.hex() if canonical_media.content_sha256 else None
+                ),
+                "id": str(canonical_media.id),
+                "processing_status": canonical_media.processing_status,
+                "review_fingerprint": (
+                    canonical_review_fingerprint.hex() if canonical_review_fingerprint else None
+                ),
+                "rights_declared_at": (
+                    canonical_media.rights_declared_at.isoformat()
+                    if canonical_media.rights_declared_at
+                    else None
+                ),
+                "rights_declaration_version": canonical_media.rights_declaration_version,
+            }
+            if canonical_media
+            else None
+        ),
+        "decision": (
+            {
+                "content_sha256": decision.content_sha256.hex(),
+                "decision": decision.decision,
+                "id": str(decision.id),
+                "selection_fingerprint": decision.selection_fingerprint.hex(),
+            }
+            if decision
+            else None
+        ),
+        "derivatives": derivative_manifest,
+        "item_facts_fingerprint": facts_fingerprint.hex(),
+        "item_id": str(item.id),
+        "media": (
+            {
+                "content_kind": selection.media.content_kind,
+                "content_sha256": (
+                    selection.media.content_sha256.hex() if selection.media.content_sha256 else None
+                ),
+                "id": str(selection.media.id),
+                "processing_status": selection.media.processing_status,
+                "review_fingerprint": (
+                    current_review_fingerprint.hex() if current_review_fingerprint else None
+                ),
+                "rights_declared_at": (
+                    selection.media.rights_declared_at.isoformat()
+                    if selection.media.rights_declared_at
+                    else None
+                ),
+            }
+            if selection
+            else None
+        ),
+        "selection_fingerprint": selection.fingerprint.hex() if selection else None,
+    }
+    fingerprint = hashlib.sha256(
+        json.dumps(record, sort_keys=True, separators=(",", ":")).encode()
+    ).digest()
+    latest_publication = (await latest_item_publications(session, [item_id])).get(item_id)
+    publication_record = {
+        "latest_event": (
+            {
+                "event_number": latest_publication.event_number,
+                "event_type": latest_publication.event_type,
+                "id": str(latest_publication.id),
+            }
+            if latest_publication is not None
+            else None
+        ),
+        "readiness_fingerprint": fingerprint.hex(),
+    }
+    publication_fingerprint = hashlib.sha256(
+        json.dumps(publication_record, sort_keys=True, separators=(",", ":")).encode()
+    ).digest()
+    return ItemPublicationReadiness(
+        item=item,
+        selection=selection,
+        decision=decision,
+        persisted_selection=persisted_selection,
+        blockers=tuple(blockers),
+        media_review_fingerprint=current_review_fingerprint,
+        canonical_review_fingerprint=canonical_review_fingerprint,
+        derivative_manifest_fingerprint=derivative_manifest_fingerprint,
+        item_facts_fingerprint=facts_fingerprint,
+        fingerprint=fingerprint,
+        publication_fingerprint=publication_fingerprint,
+        latest_publication=latest_publication,
+    )
+
+
+async def publish_item(
+    session: AsyncSession,
+    *,
+    item_id: UUID,
+    expected_readiness_fingerprint: bytes,
+    publisher_user_id: UUID,
+) -> CatalogueMediaItemPublication:
+    readiness = await item_publication_readiness(session, item_id, lock_for_publication=True)
+    latest = readiness.latest_publication
+    if (
+        latest is not None
+        and latest.event_type == "published"
+        and latest.policy_version == ITEM_PUBLICATION_POLICY_VERSION
+        and latest.publication_request_fingerprint == expected_readiness_fingerprint
+        and latest.readiness_fingerprint == readiness.fingerprint
+    ):
+        return latest
+    if readiness.publication_fingerprint != expected_readiness_fingerprint:
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE")
+    if not readiness.ready or readiness.selection is None or readiness.decision is None:
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_ITEM_NOT_READY")
+    if (
+        readiness.media_review_fingerprint is None
+        or readiness.canonical_review_fingerprint is None
+        or readiness.derivative_manifest_fingerprint is None
+    ):
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_ITEM_NOT_READY")
+
+    persisted_selection = readiness.persisted_selection
+    if persisted_selection is None:
+        selection = readiness.selection
+        persisted_selection = CatalogueItemMediaSelection(
+            id=uuid4(),
+            catalogue_item_id=item_id,
+            catalogue_media_id=selection.media.id,
+            illustration_attempt_id=selection.attempt_id,
+            content_sha256=selection.media.content_sha256,
+            selection_fingerprint=selection.fingerprint,
+            source="factory" if selection.attempt_id else "migration",
+            selected_by_user_id=publisher_user_id,
+        )
+        session.add(persisted_selection)
+        await session.flush()
+
+    if (
+        latest is not None
+        and latest.event_type == "published"
+        and latest.policy_version == ITEM_PUBLICATION_POLICY_VERSION
+        and latest.readiness_fingerprint == readiness.fingerprint
+    ):
+        return latest
+    event = CatalogueMediaItemPublication(
+        id=uuid4(),
+        catalogue_item_id=item_id,
+        event_number=(latest.event_number + 1) if latest else 1,
+        event_type="published",
+        policy_version=ITEM_PUBLICATION_POLICY_VERSION,
+        catalogue_media_id=readiness.selection.media.id,
+        decision_id=readiness.decision.id,
+        selection_id=persisted_selection.id,
+        content_sha256=readiness.selection.media.content_sha256,
+        selection_fingerprint=readiness.selection.fingerprint,
+        media_review_fingerprint=readiness.media_review_fingerprint,
+        canonical_review_fingerprint=readiness.canonical_review_fingerprint,
+        derivative_manifest_fingerprint=readiness.derivative_manifest_fingerprint,
+        item_facts_fingerprint=readiness.item_facts_fingerprint,
+        readiness_fingerprint=readiness.fingerprint,
+        publication_request_fingerprint=readiness.publication_fingerprint,
+        actor_user_id=publisher_user_id,
+    )
+    session.add(event)
+    await session.flush()
+    return event
+
+
+async def revoke_item_publication(
+    session: AsyncSession,
+    *,
+    item_id: UUID,
+    revoker_user_id: UUID,
+    reason: str,
+) -> CatalogueMediaItemPublication:
+    item = await session.scalar(
+        select(CatalogueItem).where(CatalogueItem.id == item_id).with_for_update()
+    )
+    if item is None:
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_ITEM_UNKNOWN")
+    cleaned = reason.strip()
+    if not cleaned:
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_UNPUBLISH_REASON_REQUIRED")
+    latest = (await latest_item_publications(session, [item_id])).get(item_id)
+    if latest is not None and latest.event_type == "revoked":
+        return latest
+    event = CatalogueMediaItemPublication(
+        id=uuid4(),
+        catalogue_item_id=item_id,
+        event_number=(latest.event_number + 1) if latest else 1,
+        event_type="revoked",
+        policy_version=ITEM_PUBLICATION_POLICY_VERSION,
+        actor_user_id=revoker_user_id,
+        reason=cleaned,
+    )
+    session.add(event)
+    await session.flush()
+    return event
 
 
 async def cohort_item_ids(
@@ -693,68 +1123,164 @@ async def public_rows_from_cohort_publications(
     requested = set(item_ids)
     if not requested:
         return {}
-    snapshot_rows = (
-        await session.execute(
-            select(
-                CatalogueMediaCohortPublication.scope_kind,
-                CatalogueMediaCohortPublication.scope_key,
-                CatalogueMediaCohortPublicationItem.catalogue_item_id,
-                CatalogueMedia,
-            )
-            .join(
-                CatalogueMediaCohortPublicationItem,
-                CatalogueMediaCohortPublicationItem.publication_id
-                == CatalogueMediaCohortPublication.id,
-            )
-            .join(
-                CatalogueMedia,
-                CatalogueMedia.id == CatalogueMediaCohortPublicationItem.catalogue_media_id,
-            )
-            .join(
-                CatalogueItemMediaSelection,
-                CatalogueItemMediaSelection.id == CatalogueMediaCohortPublicationItem.selection_id,
-            )
-            .join(
-                CatalogueItemMediaDecision,
-                CatalogueItemMediaDecision.id == CatalogueMediaCohortPublicationItem.decision_id,
-            )
-            .where(
-                CatalogueMediaCohortPublication.revoked_at.is_(None),
-                CatalogueMediaCohortPublication.policy_version == PUBLIC_MEDIA_POLICY_VERSION,
-                CatalogueMediaCohortPublicationItem.catalogue_item_id.in_(requested),
-                CatalogueMedia.content_sha256 == CatalogueMediaCohortPublicationItem.content_sha256,
-                CatalogueItemMediaSelection.superseded_at.is_(None),
-                CatalogueItemMediaSelection.catalogue_item_id
-                == CatalogueMediaCohortPublicationItem.catalogue_item_id,
-                CatalogueItemMediaSelection.catalogue_media_id
-                == CatalogueMediaCohortPublicationItem.catalogue_media_id,
-                CatalogueItemMediaSelection.selection_fingerprint
-                == CatalogueMediaCohortPublicationItem.selection_fingerprint,
-                CatalogueItemMediaSelection.content_sha256
-                == CatalogueMediaCohortPublicationItem.content_sha256,
-                CatalogueItemMediaDecision.superseded_at.is_(None),
-                CatalogueItemMediaDecision.decision == "suitable",
-                CatalogueItemMediaDecision.catalogue_item_id
-                == CatalogueMediaCohortPublicationItem.catalogue_item_id,
-                CatalogueItemMediaDecision.catalogue_media_id
-                == CatalogueMediaCohortPublicationItem.catalogue_media_id,
-                CatalogueItemMediaDecision.selection_fingerprint
-                == CatalogueMediaCohortPublicationItem.selection_fingerprint,
-                CatalogueItemMediaDecision.content_sha256
-                == CatalogueMediaCohortPublicationItem.content_sha256,
-            )
+
+    # Fold both publication sources into one query so Catalogue and Exchange keep the established
+    # public-read budget. Any per-item event, including revocation or invalid history, blocks
+    # fallback to an older cohort grant for that item.
+    latest_event_numbers = (
+        select(
+            CatalogueMediaItemPublication.catalogue_item_id.label("catalogue_item_id"),
+            func.max(CatalogueMediaItemPublication.event_number).label("event_number"),
         )
-    ).all()
-    # The common fail-closed state has no matching active snapshot. Keep this one-query path cheap.
-    if not snapshot_rows:
+        .where(CatalogueMediaItemPublication.catalogue_item_id.in_(requested))
+        .group_by(CatalogueMediaItemPublication.catalogue_item_id)
+        .subquery()
+    )
+    item_candidates = (
+        select(
+            literal("item").label("source"),
+            literal(None).label("scope_kind"),
+            literal(None).label("scope_key"),
+            CatalogueMediaItemPublication.catalogue_item_id.label("catalogue_item_id"),
+            func.coalesce(CatalogueMedia.duplicate_of_id, CatalogueMedia.id).label(
+                "canonical_media_id"
+            ),
+            CatalogueMediaItemPublication.item_facts_fingerprint.label("item_facts_fingerprint"),
+            CatalogueMediaItemPublication.content_sha256.label("content_sha256"),
+            CatalogueMediaItemPublication.canonical_review_fingerprint.label(
+                "canonical_review_fingerprint"
+            ),
+            CatalogueMediaItemPublication.derivative_manifest_fingerprint.label(
+                "derivative_manifest_fingerprint"
+            ),
+        )
+        .join(
+            latest_event_numbers,
+            (
+                latest_event_numbers.c.catalogue_item_id
+                == CatalogueMediaItemPublication.catalogue_item_id
+            )
+            & (latest_event_numbers.c.event_number == CatalogueMediaItemPublication.event_number),
+        )
+        .join(
+            CatalogueItemMediaSelection,
+            CatalogueItemMediaSelection.id == CatalogueMediaItemPublication.selection_id,
+        )
+        .join(
+            CatalogueItemMediaDecision,
+            CatalogueItemMediaDecision.id == CatalogueMediaItemPublication.decision_id,
+        )
+        .join(
+            CatalogueMedia,
+            CatalogueMedia.id == CatalogueMediaItemPublication.catalogue_media_id,
+        )
+        .where(
+            CatalogueMediaItemPublication.event_type == "published",
+            CatalogueMediaItemPublication.policy_version == ITEM_PUBLICATION_POLICY_VERSION,
+            CatalogueMedia.content_sha256 == CatalogueMediaItemPublication.content_sha256,
+            CatalogueMedia.review_fingerprint
+            == CatalogueMediaItemPublication.media_review_fingerprint,
+            CatalogueMedia.processing_status == PUBLISHED_STATUS,
+            CatalogueMedia.rights_confirmed.is_(True),
+            CatalogueMedia.rights_basis.is_not(None),
+            CatalogueMedia.rights_declared_at.is_not(None),
+            CatalogueItemMediaSelection.catalogue_item_id
+            == CatalogueMediaItemPublication.catalogue_item_id,
+            CatalogueItemMediaSelection.catalogue_media_id
+            == CatalogueMediaItemPublication.catalogue_media_id,
+            CatalogueItemMediaSelection.selection_fingerprint
+            == CatalogueMediaItemPublication.selection_fingerprint,
+            CatalogueItemMediaSelection.content_sha256
+            == CatalogueMediaItemPublication.content_sha256,
+            CatalogueItemMediaDecision.decision == "suitable",
+            CatalogueItemMediaDecision.catalogue_item_id
+            == CatalogueMediaItemPublication.catalogue_item_id,
+            CatalogueItemMediaDecision.catalogue_media_id
+            == CatalogueMediaItemPublication.catalogue_media_id,
+            CatalogueItemMediaDecision.selection_fingerprint
+            == CatalogueMediaItemPublication.selection_fingerprint,
+            CatalogueItemMediaDecision.content_sha256
+            == CatalogueMediaItemPublication.content_sha256,
+            or_(
+                CatalogueItemMediaSelection.superseded_at.is_not(None),
+                CatalogueItemMediaDecision.superseded_at.is_(None),
+            ),
+        )
+    )
+    item_event_exists = (
+        select(CatalogueMediaItemPublication.id)
+        .where(
+            CatalogueMediaItemPublication.catalogue_item_id
+            == CatalogueMediaCohortPublicationItem.catalogue_item_id
+        )
+        .exists()
+    )
+    cohort_candidates = (
+        select(
+            literal("cohort").label("source"),
+            CatalogueMediaCohortPublication.scope_kind.label("scope_kind"),
+            CatalogueMediaCohortPublication.scope_key.label("scope_key"),
+            CatalogueMediaCohortPublicationItem.catalogue_item_id.label("catalogue_item_id"),
+            func.coalesce(CatalogueMedia.duplicate_of_id, CatalogueMedia.id).label(
+                "canonical_media_id"
+            ),
+            literal(None).label("item_facts_fingerprint"),
+            CatalogueMediaCohortPublicationItem.content_sha256.label("content_sha256"),
+            literal(None).label("canonical_review_fingerprint"),
+            literal(None).label("derivative_manifest_fingerprint"),
+        )
+        .join(
+            CatalogueMediaCohortPublicationItem,
+            CatalogueMediaCohortPublicationItem.publication_id
+            == CatalogueMediaCohortPublication.id,
+        )
+        .join(
+            CatalogueMedia,
+            CatalogueMedia.id == CatalogueMediaCohortPublicationItem.catalogue_media_id,
+        )
+        .join(
+            CatalogueItemMediaSelection,
+            CatalogueItemMediaSelection.id == CatalogueMediaCohortPublicationItem.selection_id,
+        )
+        .join(
+            CatalogueItemMediaDecision,
+            CatalogueItemMediaDecision.id == CatalogueMediaCohortPublicationItem.decision_id,
+        )
+        .where(
+            CatalogueMediaCohortPublication.revoked_at.is_(None),
+            CatalogueMediaCohortPublication.policy_version == PUBLIC_MEDIA_POLICY_VERSION,
+            CatalogueMediaCohortPublicationItem.catalogue_item_id.in_(requested),
+            ~item_event_exists,
+            CatalogueMedia.content_sha256 == CatalogueMediaCohortPublicationItem.content_sha256,
+            CatalogueItemMediaSelection.superseded_at.is_(None),
+            CatalogueItemMediaSelection.catalogue_item_id
+            == CatalogueMediaCohortPublicationItem.catalogue_item_id,
+            CatalogueItemMediaSelection.catalogue_media_id
+            == CatalogueMediaCohortPublicationItem.catalogue_media_id,
+            CatalogueItemMediaSelection.selection_fingerprint
+            == CatalogueMediaCohortPublicationItem.selection_fingerprint,
+            CatalogueItemMediaSelection.content_sha256
+            == CatalogueMediaCohortPublicationItem.content_sha256,
+            CatalogueItemMediaDecision.superseded_at.is_(None),
+            CatalogueItemMediaDecision.decision == "suitable",
+            CatalogueItemMediaDecision.catalogue_item_id
+            == CatalogueMediaCohortPublicationItem.catalogue_item_id,
+            CatalogueItemMediaDecision.catalogue_media_id
+            == CatalogueMediaCohortPublicationItem.catalogue_media_id,
+            CatalogueItemMediaDecision.selection_fingerprint
+            == CatalogueMediaCohortPublicationItem.selection_fingerprint,
+            CatalogueItemMediaDecision.content_sha256
+            == CatalogueMediaCohortPublicationItem.content_sha256,
+        )
+    )
+    candidate_rows = (await session.execute(item_candidates.union_all(cohort_candidates))).all()
+    if not candidate_rows:
         return {}
 
     item_rows = (
         await session.execute(
             select(
-                CatalogueItem.id,
-                CatalogueItem.manufacturer_id,
-                CatalogueItem.series_id,
+                CatalogueItem,
                 CatalogueManufacturer.editorial_state,
                 CatalogueSeries.editorial_state,
             )
@@ -771,13 +1297,23 @@ async def public_rows_from_cohort_publications(
         )
     ).all()
     current_items = {
-        item_id: (manufacturer_id, series_id, manufacturer_state, series_state)
-        for item_id, manufacturer_id, series_id, manufacturer_state, series_state in item_rows
+        item.id: (item, manufacturer_state, series_state)
+        for item, manufacturer_state, series_state in item_rows
     }
     group_keys = {
         scope_key
-        for scope_kind, scope_key, _item_id, _media in snapshot_rows
-        if scope_kind == "presentation_group"
+        for (
+            source,
+            scope_kind,
+            scope_key,
+            _item_id,
+            _media_id,
+            _facts,
+            _checksum,
+            _canonical_review,
+            _derivatives,
+        ) in candidate_rows
+        if source == "cohort" and scope_kind == "presentation_group"
     }
     group_memberships: set[tuple[str, UUID]] = set()
     if group_keys:
@@ -803,14 +1339,40 @@ async def public_rows_from_cohort_publications(
             ).all()
         }
 
-    canonical_ids: dict[UUID, tuple[UUID, bytes]] = {}
-    for scope_kind, scope_key, item_id, media in snapshot_rows:
+    canonical_ids: dict[UUID, tuple[UUID, bytes, bytes | None, bytes | None]] = {}
+    for (
+        source,
+        scope_kind,
+        scope_key,
+        item_id,
+        media_id,
+        facts_fingerprint,
+        checksum,
+        canonical_review,
+        derivative_manifest,
+    ) in candidate_rows:
         current = current_items.get(item_id)
         if current is None:
             continue
-        manufacturer_id, series_id, manufacturer_state, series_state = current
+        item, manufacturer_state, series_state = current
         if manufacturer_state != "published":
             continue
+        if source == "item":
+            if (
+                (item.series_id is not None and series_state != "published")
+                or facts_fingerprint != item_facts_fingerprint(item)
+                or checksum is None
+            ):
+                continue
+            canonical_ids[item_id] = (
+                media_id,
+                checksum,
+                canonical_review,
+                derivative_manifest,
+            )
+            continue
+        manufacturer_id = item.manufacturer_id
+        series_id = item.series_id
         in_scope = (
             (scope_kind == "manufacturer" and scope_key == str(manufacturer_id))
             or (
@@ -825,11 +1387,8 @@ async def public_rows_from_cohort_publications(
                 and (series_id is None or series_state == "published")
             )
         )
-        if in_scope and media.content_sha256 is not None:
-            canonical_ids[item_id] = (
-                media.duplicate_of_id or media.id,
-                media.content_sha256,
-            )
+        if in_scope and checksum is not None:
+            canonical_ids[item_id] = (media_id, checksum, None, None)
     if not canonical_ids:
         return {}
     rows = (
@@ -837,18 +1396,48 @@ async def public_rows_from_cohort_publications(
             select(CatalogueMedia, CatalogueMediaDerivative)
             .join(
                 CatalogueMediaDerivative,
-                (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
-                & (CatalogueMediaDerivative.kind == derivative_kind),
+                CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id,
             )
             .where(
-                CatalogueMedia.id.in_(media_id for media_id, _checksum in canonical_ids.values()),
+                CatalogueMedia.id.in_(
+                    media_id
+                    for media_id, _checksum, _review, _derivatives in canonical_ids.values()
+                ),
                 CatalogueMedia.processing_status == PUBLISHED_STATUS,
             )
         )
     ).all()
-    by_media = {media.id: (media, derivative) for media, derivative in rows}
-    return {
-        item_id: by_media[media_id]
-        for item_id, (media_id, checksum) in canonical_ids.items()
-        if media_id in by_media and by_media[media_id][0].content_sha256 == checksum
-    }
+    media_rows: dict[UUID, tuple[CatalogueMedia, list[CatalogueMediaDerivative]]] = {}
+    for media, derivative in rows:
+        media_rows.setdefault(media.id, (media, []))[1].append(derivative)
+    result: dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]] = {}
+    for item_id, (
+        media_id,
+        checksum,
+        expected_review_fingerprint,
+        expected_derivative_fingerprint,
+    ) in canonical_ids.items():
+        grouped = media_rows.get(media_id)
+        if grouped is None:
+            continue
+        media, derivatives = grouped
+        if (
+            media.content_sha256 != checksum
+            or not _publication_rights_complete(media)
+            or media.review_fingerprint != review_fingerprint(media)
+            or (
+                expected_review_fingerprint is not None
+                and media.review_fingerprint != expected_review_fingerprint
+            )
+            or (
+                expected_derivative_fingerprint is not None
+                and _derivative_manifest_fingerprint(derivatives) != expected_derivative_fingerprint
+            )
+        ):
+            continue
+        derivative = next(
+            (candidate for candidate in derivatives if candidate.kind == derivative_kind), None
+        )
+        if derivative is not None:
+            result[item_id] = (media, derivative)
+    return result

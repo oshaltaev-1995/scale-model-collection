@@ -254,11 +254,12 @@ async def approved_primary_rows(
 ) -> dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]]:
     """Resolve media permitted by the public complete-cohort policy.
 
-    Snapshot membership alone is insufficient: current scope membership, exact active selection,
-    matching suitability/checksum, approved canonical media, and the requested derivative must all
-    remain valid. Keeping those checks at this shared projection boundary covers Catalogue,
-    matching, public collections, feeds, Community links, and Exchange consumers without trusting
-    a mutable primary flag.
+    A publication row alone is insufficient. New item checkpoints validate their exact frozen
+    selection/decision/checksum and current image-significant facts; legacy cohort checkpoints also
+    require current scope membership and active selection/suitability. Both require approved
+    canonical media and the requested derivative. Keeping those checks at this shared projection
+    boundary covers Catalogue, matching, public collections, feeds, Community links, and Exchange
+    consumers without trusting a mutable primary flag.
     """
 
     # Import lazily to keep the media-processing worker independent of the review projection.

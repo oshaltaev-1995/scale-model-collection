@@ -44,6 +44,7 @@ from scale_model_collection.models import (
     CatalogueMediaCohortPublication,
     CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
+    CatalogueMediaItemPublication,
     CataloguePresentationGroup,
     CataloguePresentationGroupItem,
     Media,
@@ -1148,8 +1149,8 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
             "comment": "The selected execution is not the reviewed release.",
         },
     )
-    assert replacement.status_code == 409
-    assert replacement.json()["detail"]["code"] == "CATALOGUE_ILLUSTRATION_ITEM_CHANGED"
+    assert replacement.status_code == 403
+    assert replacement.json()["detail"]["code"] == "ADMIN_FORBIDDEN"
     hidden_gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
     assert hidden_gallery.json()["items"] == []
     refreshed_review = await reviewer.get(
@@ -1158,6 +1159,10 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
         params={"q": "Publication gate model"},
     )
     refreshed_item = refreshed_review.json()["items"][0]
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = True
     restored_decision = await reviewer.put(
         f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
         headers=reviewer_headers,
@@ -1957,6 +1962,19 @@ async def test_rights_validation_exact_duplicate_and_withdrawal(
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
         reviewer_user.is_owner_admin = False
+    reviewer_rejected = await reviewer.post(
+        f"/api/v1/catalogue/review/media/{duplicate['id']}/reject",
+        headers=reviewer_headers,
+        json={
+            "review_fingerprint": duplicate["review_fingerprint"],
+            "reason": "Exact byte duplicate",
+        },
+    )
+    assert reviewer_rejected.status_code == 403
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = True
     rejected = await reviewer.post(
         f"/api/v1/catalogue/review/media/{duplicate['id']}/reject",
         headers=reviewer_headers,
@@ -2226,3 +2244,667 @@ async def test_merge_exact_checksum_collision_retains_both_rights_records(
             )
             == 6
         )
+
+
+async def _ready_manual_item_publication(
+    owner: AsyncClient,
+    database: Database,
+    settings: Settings,
+    storage: MemoryStorage,
+    owner_headers: dict[str, str],
+    *,
+    name: str,
+    colour: str,
+) -> tuple[UUID, dict[str, object], dict[str, object]]:
+    item_id = await _catalogue_item(database, name)
+    media = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        item_id,
+        _jpeg(colour),
+    )
+    await _approve_candidate(owner, owner_headers, media)
+    selected = await owner.post(
+        f"/api/v1/catalogue/review/media/{media['id']}/select",
+        headers=owner_headers,
+        json={},
+    )
+    assert selected.status_code == 200, selected.text
+    detail = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}", headers=owner_headers
+    )
+    assert detail.status_code == 200, detail.text
+    decision = await owner.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=owner_headers,
+        json={
+            "expected_selection_fingerprint": detail.json()["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": detail.json()["item_lock_version"],
+            "decision": "suitable",
+        },
+    )
+    assert decision.status_code == 200, decision.text
+    preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    assert preview.status_code == 200, preview.text
+    assert preview.json()["ready"] is True
+    assert preview.json()["publication_state"] == "unpublished"
+    return item_id, media, preview.json()
+
+
+@pytest.mark.integration
+async def test_item_publication_materializes_legacy_primary_selection_idempotently(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id = await _catalogue_item(database, "Legacy primary item checkpoint")
+    media = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        item_id,
+        _jpeg("purple"),
+    )
+    await _approve_primary(owner, owner_headers, media)
+    detail = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}", headers=owner_headers
+    )
+    decision = await owner.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=owner_headers,
+        json={
+            "expected_selection_fingerprint": detail.json()["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": detail.json()["item_lock_version"],
+            "decision": "suitable",
+        },
+    )
+    assert decision.status_code == 200
+    async with database.sessions() as session:
+        assert (
+            int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueItemMediaSelection)
+                    .where(CatalogueItemMediaSelection.catalogue_item_id == item_id)
+                )
+                or 0
+            )
+            == 0
+        )
+    preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    assert preview.json()["ready"] is True
+    for _attempt in range(2):
+        published = await owner.post(
+            f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+            headers=owner_headers,
+            json={"expected_readiness_fingerprint": preview.json()["readiness_fingerprint"]},
+        )
+        assert published.status_code == 200, published.text
+        assert published.json()["publication_state"] == "active"
+    async with database.sessions() as session:
+        selection_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueItemMediaSelection)
+                .where(CatalogueItemMediaSelection.catalogue_item_id == item_id)
+            )
+            or 0
+        )
+        publication_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueMediaItemPublication)
+                .where(CatalogueMediaItemPublication.catalogue_item_id == item_id)
+            )
+            or 0
+        )
+    assert selection_count == publication_count == 1
+
+
+@pytest.mark.integration
+async def test_manual_item_publication_needs_no_factory_and_enforces_owner_media_writes(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, media, preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="Manual publication without factory",
+        colour="teal",
+    )
+    async with database.sessions() as session:
+        assert (
+            int(
+                await session.scalar(select(func.count()).select_from(CatalogueIllustrationJob))
+                or 0
+            )
+            == 0
+        )
+
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
+        reviewer_user.is_catalogue_reviewer = True
+    reviewer_preview = await reviewer.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=reviewer_headers,
+    )
+    assert reviewer_preview.status_code == 200
+    reviewer_detail = await reviewer.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}", headers=reviewer_headers
+    )
+    assert reviewer_detail.status_code == 200
+    reviewer_decision = await reviewer.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=reviewer_headers,
+        json={
+            "expected_selection_fingerprint": reviewer_detail.json()["selection"][
+                "selection_fingerprint"
+            ],
+            "expected_item_lock_version": reviewer_detail.json()["item_lock_version"],
+            "decision": "replacement_required",
+            "comment": "Reviewer must remain read-only.",
+        },
+    )
+    assert reviewer_decision.status_code == 403
+    reviewer_publish = await reviewer.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=reviewer_headers,
+        json={"expected_readiness_fingerprint": preview["readiness_fingerprint"]},
+    )
+    assert reviewer_publish.status_code == 403
+    reviewer_reject = await reviewer.post(
+        f"/api/v1/catalogue/review/media/{media['id']}/reject",
+        headers=reviewer_headers,
+        json={
+            "review_fingerprint": media["review_fingerprint"],
+            "reason": "Reviewer media rejection must be forbidden.",
+        },
+    )
+    assert reviewer_reject.status_code == 403
+    reviewer_factory_action = await reviewer.post(
+        f"/api/v1/catalogue/review/media/{media['id']}/illustration-action",
+        headers=reviewer_headers,
+        json={
+            "review_fingerprint": media["review_fingerprint"],
+            "reason": "Reviewer factory routing must be forbidden.",
+            "action": "regenerate",
+        },
+    )
+    assert reviewer_factory_action.status_code == 403
+
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_catalogue_reviewer = False
+    ordinary_preview = await reviewer.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=reviewer_headers,
+    )
+    assert ordinary_preview.status_code == 403
+
+    stale = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": "0" * 64},
+    )
+    assert stale.status_code == 409
+    assert stale.json()["detail"]["code"] == "CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE"
+    published = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": preview["readiness_fingerprint"]},
+    )
+    assert published.status_code == 200, published.text
+    assert published.json()["publication_state"] == "active"
+    assert published.json()["public_projection_available"] is True
+    repeated = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": preview["readiness_fingerprint"]},
+    )
+    assert repeated.status_code == 200
+    async with database.sessions() as session:
+        assert (
+            int(
+                await session.scalar(
+                    select(func.count()).select_from(CatalogueMediaItemPublication)
+                )
+                or 0
+            )
+            == 1
+        )
+
+    owner_cookies = dict(owner.cookies)
+    owner.cookies.clear()
+    guest_admin = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication"
+    )
+    guest_detail = await owner.get(f"/api/v1/catalogue/items/{item_id}")
+    owner.cookies.update(owner_cookies)
+    assert guest_admin.status_code == 401
+    assert guest_detail.status_code == 200
+    assert guest_detail.json()["primary_image"] is not None
+    assert "storage_key" not in str(guest_detail.json())
+    public_detail = await owner.get(f"/api/v1/catalogue/items/{item_id}")
+    assert public_detail.status_code == 200
+    assert public_detail.json()["primary_image"] is not None
+    assert "storage_key" not in str(public_detail.json())
+    assert "reviewer_user_id" not in str(public_detail.json())
+
+
+@pytest.mark.integration
+async def test_item_replacement_stages_old_public_image_then_cuts_over_append_only(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, original, preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="Safe staged replacement",
+        colour="navy",
+    )
+    first = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": preview["readiness_fingerprint"]},
+    )
+    assert first.status_code == 200, first.text
+
+    # A changed suitability decision for the published bytes fails closed until a new checkpoint.
+    published_detail = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}", headers=owner_headers
+    )
+    replacement_required = await owner.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=owner_headers,
+        json={
+            "expected_selection_fingerprint": published_detail.json()["selection"][
+                "selection_fingerprint"
+            ],
+            "expected_item_lock_version": published_detail.json()["item_lock_version"],
+            "decision": "replacement_required",
+            "comment": "The currently published execution is no longer suitable.",
+        },
+    )
+    assert replacement_required.status_code == 200
+    assert (await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()[
+        "items"
+    ] == []
+    restored_suitability = await owner.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=owner_headers,
+        json={
+            "expected_selection_fingerprint": published_detail.json()["selection"][
+                "selection_fingerprint"
+            ],
+            "expected_item_lock_version": published_detail.json()["item_lock_version"],
+            "decision": "suitable",
+        },
+    )
+    assert restored_suitability.status_code == 200
+    assert (await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()[
+        "items"
+    ] == []
+    restored_preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    assert restored_preview.json()["publication_state"] == "update_required"
+    restored_publication = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": restored_preview.json()["readiness_fingerprint"]},
+    )
+    assert restored_publication.status_code == 200
+
+    # Publication freezes rights-review and derivative evidence as well as the selected bytes.
+    async with database.sessions.begin() as session:
+        published_media = await session.get(CatalogueMedia, UUID(str(original["id"])))
+        assert published_media is not None
+        published_media.evidence_note = "Uncheckpointed provenance mutation"
+    assert (await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()[
+        "items"
+    ] == []
+    async with database.sessions.begin() as session:
+        published_media = await session.get(CatalogueMedia, UUID(str(original["id"])))
+        assert published_media is not None
+        published_media.evidence_note = None
+        derivative = await session.scalar(
+            select(CatalogueMediaDerivative).where(
+                CatalogueMediaDerivative.catalogue_media_id == published_media.id,
+                CatalogueMediaDerivative.kind == "gallery",
+            )
+        )
+        assert derivative is not None
+        original_derivative_key = derivative.storage_key
+        derivative.storage_key = f"{original_derivative_key}-uncheckpointed"
+    assert (await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()[
+        "items"
+    ] == []
+    async with database.sessions.begin() as session:
+        derivative = await session.scalar(
+            select(CatalogueMediaDerivative).where(
+                CatalogueMediaDerivative.catalogue_media_id == UUID(str(original["id"])),
+                CatalogueMediaDerivative.kind == "gallery",
+            )
+        )
+        assert derivative is not None
+        derivative.storage_key = original_derivative_key
+    assert (
+        len((await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()["items"])
+        == 1
+    )
+
+    alternative = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        item_id,
+        _jpeg("orange"),
+    )
+    await _approve_candidate(owner, owner_headers, alternative)
+    selected = await owner.post(
+        f"/api/v1/catalogue/review/media/{alternative['id']}/select",
+        headers=owner_headers,
+        json={},
+    )
+    assert selected.status_code == 200
+    staged = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    assert staged.status_code == 200
+    assert staged.json()["publication_state"] == "replacement_staged"
+    assert staged.json()["public_projection_available"] is True
+    assert staged.json()["published_media_id"] == original["id"]
+    assert staged.json()["selected_media_id"] == alternative["id"]
+    assert "suitability_missing" in staged.json()["blockers"]
+    staged_gallery = await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert staged_gallery.status_code == 200
+    assert staged_gallery.json()["items"][0]["id"] == original["id"]
+
+    detail = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}", headers=owner_headers
+    )
+    suitable = await owner.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=owner_headers,
+        json={
+            "expected_selection_fingerprint": detail.json()["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": detail.json()["item_lock_version"],
+            "decision": "suitable",
+        },
+    )
+    assert suitable.status_code == 200, suitable.text
+    replacement_preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    assert replacement_preview.json()["ready"] is True
+    cutover = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={
+            "expected_readiness_fingerprint": replacement_preview.json()["readiness_fingerprint"]
+        },
+    )
+    assert cutover.status_code == 200, cutover.text
+    assert cutover.json()["publication_state"] == "active"
+    cutover_gallery = await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert cutover_gallery.json()["items"][0]["id"] == alternative["id"]
+
+    authored = await owner.get(
+        f"/api/v1/catalogue/authoring/items/{item_id}", headers=owner_headers
+    )
+    changed_facts = await owner.patch(
+        f"/api/v1/catalogue/authoring/items/{item_id}",
+        headers=owner_headers,
+        json={
+            "expected_lock_version": authored.json()["lock_version"],
+            "prototype_model": "Corrected prototype identity",
+        },
+    )
+    assert changed_facts.status_code == 200, changed_facts.text
+    changed_status = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    assert changed_status.json()["publication_state"] == "update_required"
+    assert changed_status.json()["public_projection_available"] is False
+    assert (await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()[
+        "items"
+    ] == []
+
+    revoked = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/revoke",
+        headers=owner_headers,
+        json={"reason": "Explicit per-item withdrawal"},
+    )
+    assert revoked.status_code == 200
+    assert revoked.json()["publication_state"] == "revoked"
+    assert (await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()[
+        "items"
+    ] == []
+    repeated_revoke = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/revoke",
+        headers=owner_headers,
+        json={"reason": "Repeated request is idempotent"},
+    )
+    assert repeated_revoke.status_code == 200
+    async with database.sessions() as session:
+        events = list(
+            await session.scalars(
+                select(CatalogueMediaItemPublication)
+                .where(CatalogueMediaItemPublication.catalogue_item_id == item_id)
+                .order_by(CatalogueMediaItemPublication.event_number)
+            )
+        )
+    assert [event.event_type for event in events] == [
+        "published",
+        "published",
+        "published",
+        "revoked",
+    ]
+
+
+@pytest.mark.integration
+async def test_item_publication_overrides_but_preserves_historical_cohort_snapshot(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, series_id, cohort_fingerprint = await _ready_series_cohort(
+        owner,
+        reviewer,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        reviewer_headers,
+        name="Legacy cohort compatibility",
+    )
+    cohort_publish = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": cohort_fingerprint},
+    )
+    assert cohort_publish.status_code == 200, cohort_publish.text
+    legacy = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    assert legacy.status_code == 200
+    assert legacy.json()["publication_state"] == "legacy_cohort"
+    assert legacy.json()["public_projection_available"] is True
+
+    revoked = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/revoke",
+        headers=owner_headers,
+        json={"reason": "Item withdrawal overrides the historical cohort grant"},
+    )
+    assert revoked.status_code == 200
+    assert (await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()[
+        "items"
+    ] == []
+    async with database.sessions() as session:
+        cohort = await session.scalar(
+            select(CatalogueMediaCohortPublication).where(
+                CatalogueMediaCohortPublication.scope_kind == "series",
+                CatalogueMediaCohortPublication.scope_key == str(series_id),
+                CatalogueMediaCohortPublication.revoked_at.is_(None),
+            )
+        )
+        assert cohort is not None
+
+    item_preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    republished = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": item_preview.json()["readiness_fingerprint"]},
+    )
+    assert republished.status_code == 200, republished.text
+    active_preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    second_revoke = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/revoke",
+        headers=owner_headers,
+        json={"reason": "A revocation must invalidate an older publish token"},
+    )
+    assert second_revoke.status_code == 200
+    stale_restore = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": active_preview.json()["readiness_fingerprint"]},
+    )
+    assert stale_restore.status_code == 409
+    assert stale_restore.json()["detail"]["code"] == "CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE"
+    post_revoke_preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    explicit_restore = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={
+            "expected_readiness_fingerprint": post_revoke_preview.json()["readiness_fingerprint"]
+        },
+    )
+    assert explicit_restore.status_code == 200
+    cohort_revoke = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/unpublish",
+        headers=owner_headers,
+        json={"reason": "Per-item publication remains independently authorized"},
+    )
+    assert cohort_revoke.status_code == 200
+    assert (
+        len((await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()["items"])
+        == 1
+    )
+    async with database.sessions() as session:
+        assert (
+            int(
+                await session.scalar(
+                    select(func.count()).select_from(CatalogueMediaCohortPublicationItem)
+                )
+                or 0
+            )
+            == 1
+        )
+
+
+@pytest.mark.integration
+async def test_parallel_item_publish_and_selection_is_serialized_without_partial_event(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, _original, preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="Concurrent item checkpoint",
+        colour="green",
+    )
+    alternative = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        item_id,
+        _jpeg("red"),
+    )
+    await _approve_candidate(owner, owner_headers, alternative)
+
+    publish_response, selection_response = await asyncio.gather(
+        owner.post(
+            f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+            headers=owner_headers,
+            json={"expected_readiness_fingerprint": preview["readiness_fingerprint"]},
+        ),
+        owner.post(
+            f"/api/v1/catalogue/review/media/{alternative['id']}/select",
+            headers=owner_headers,
+            json={},
+        ),
+    )
+    assert selection_response.status_code == 200, selection_response.text
+    assert publish_response.status_code in {200, 409}, publish_response.text
+    if publish_response.status_code == 409:
+        assert (
+            publish_response.json()["detail"]["code"]
+            == "CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE"
+        )
+    async with database.sessions() as session:
+        event_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueMediaItemPublication)
+                .where(CatalogueMediaItemPublication.catalogue_item_id == item_id)
+            )
+            or 0
+        )
+    assert event_count == (1 if publish_response.status_code == 200 else 0)
+    gallery = await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert gallery.status_code == 200
+    assert len(gallery.json()["items"]) == event_count

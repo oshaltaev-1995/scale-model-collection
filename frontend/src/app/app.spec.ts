@@ -1,7 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { provideRouter, Router } from '@angular/router';
+import {
+  Event as RouterEvent,
+  NavigationEnd,
+  NavigationStart,
+  provideRouter,
+  Router,
+} from '@angular/router';
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import { App } from './app';
@@ -9,6 +15,7 @@ import { AuthService, AuthUser } from './core/auth.service';
 import { LocaleService } from './core/locale.service';
 import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
+import { NavigationScrollService } from './core/navigation-scroll.service';
 import { NativeRuntimeService } from './core/native-runtime.service';
 import { NotificationService } from './core/notification.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
@@ -25,6 +32,7 @@ describe('App', () => {
   const extensionEnabled = signal(true);
   const communityEnabled = signal(true);
   const nativeRuntime = { isNative: false, openExternal: vi.fn().mockResolvedValue(true) };
+  const navigationScroll = { start: vi.fn(), stop: vi.fn() };
 
   beforeEach(async () => {
     user.set(null);
@@ -33,6 +41,8 @@ describe('App', () => {
     communityEnabled.set(true);
     nativeRuntime.isNative = false;
     nativeRuntime.openExternal.mockClear();
+    navigationScroll.start.mockClear();
+    navigationScroll.stop.mockClear();
     const auth = {
       initialize: vi.fn(),
       logout: () => of({ code: 'AUTH_LOGGED_OUT' }),
@@ -74,6 +84,7 @@ describe('App', () => {
             load: () => of(extensionEnabled()),
           },
         },
+        { provide: NavigationScrollService, useValue: navigationScroll },
         { provide: NativeRuntimeService, useValue: nativeRuntime },
       ],
     }).compileComponents();
@@ -143,20 +154,56 @@ describe('App', () => {
     expect(nativeRuntime.openExternal).toHaveBeenCalledWith('https://omaverstas.com/en/login');
   });
 
-  it('moves skip-link and meaningful route navigation focus to the main target', async () => {
+  it('moves skip-link and meaningful route navigation focus without moving the viewport', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     fixture.detectChanges();
 
+    const main = fixture.nativeElement.querySelector('#main-content') as HTMLElement;
+    const focus = vi.spyOn(main, 'focus');
     const skip = fixture.nativeElement.querySelector('.skip-link') as HTMLAnchorElement;
     skip.click();
-    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#main-content'));
+    expect(document.activeElement).toBe(main);
+    expect(focus).toHaveBeenCalledWith();
 
     await router.navigateByUrl('/home');
     await router.navigateByUrl('/collections');
     fixture.detectChanges();
     await new Promise((resolve) => setTimeout(resolve));
-    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#main-content'));
+    expect(document.activeElement).toBe(main);
+    expect(focus).toHaveBeenLastCalledWith({ preventScroll: true });
+
+    focus.mockClear();
+    await router.navigateByUrl('/collections?section=duplicate');
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(focus).not.toHaveBeenCalled();
+  });
+
+  it('starts and stops the root navigation scroll coordinator with the app shell', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    expect(navigationScroll.start).toHaveBeenCalledOnce();
+
+    fixture.destroy();
+    expect(navigationScroll.stop).toHaveBeenCalledOnce();
+  });
+
+  it('does not move route focus while browser history restores the previous page', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    fixture.detectChanges();
+    await router.navigateByUrl('/home');
+    await router.navigateByUrl('/collections');
+    await new Promise((resolve) => setTimeout(resolve));
+
+    const main = fixture.nativeElement.querySelector('#main-content') as HTMLElement;
+    const focus = vi.spyOn(main, 'focus');
+    const events = router.events as Subject<RouterEvent>;
+    events.next(new NavigationStart(100, '/home', 'popstate'));
+    events.next(new NavigationEnd(100, '/home', '/home'));
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(focus).not.toHaveBeenCalled();
   });
 
   it('provides a deliberate short product label for the authenticated mobile header', () => {

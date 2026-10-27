@@ -9,7 +9,14 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  NavigationEnd,
+  NavigationStart,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 
 import { AuthService } from './core/auth.service';
@@ -17,6 +24,7 @@ import { canManageCatalogue } from './core/catalogue-access';
 import { AppLocale, LocaleService } from './core/locale.service';
 import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
+import { NavigationScrollService } from './core/navigation-scroll.service';
 import { NativeRuntimeService } from './core/native-runtime.service';
 import { NotificationService } from './core/notification.service';
 import { PwaStatusService } from './core/pwa-status.service';
@@ -48,6 +56,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly pwa = inject(PwaStatusService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
   protected readonly theme = inject(ThemeService);
+  private readonly navigationScroll = inject(NavigationScrollService);
   @HostBinding('class.native-runtime')
   protected readonly nativeRuntime = this.native.isNative;
   protected readonly mobileMenuOpen = signal(false);
@@ -57,6 +66,7 @@ export class App implements OnInit, OnDestroy {
   private routeFocusSubscription?: Subscription;
   private lastRoutePath = '';
   private routeNavigationSeen = false;
+  private routeNavigationRestoresHistory = false;
 
   constructor() {
     let notificationUserId: string | null = null;
@@ -91,10 +101,20 @@ export class App implements OnInit, OnDestroy {
       this.capabilities.load().subscribe();
       this.auth.initialize();
     }
+    this.navigationScroll.start();
     this.lastRoutePath = this.router.url.split(/[?#]/u, 1)[0];
     this.routeFocusSubscription = this.router.events
-      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .pipe(
+        filter(
+          (event): event is NavigationStart | NavigationEnd =>
+            event instanceof NavigationStart || event instanceof NavigationEnd,
+        ),
+      )
       .subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          this.routeNavigationRestoresHistory = event.navigationTrigger !== 'imperative';
+          return;
+        }
         const routePath = event.urlAfterRedirects.split(/[?#]/u, 1)[0];
         if (!this.routeNavigationSeen) {
           this.routeNavigationSeen = true;
@@ -103,12 +123,16 @@ export class App implements OnInit, OnDestroy {
         }
         if (routePath === this.lastRoutePath) return;
         this.lastRoutePath = routePath;
-        setTimeout(() => document.querySelector<HTMLElement>('#main-content')?.focus());
+        if (this.routeNavigationRestoresHistory) return;
+        setTimeout(() =>
+          document.querySelector<HTMLElement>('#main-content')?.focus({ preventScroll: true }),
+        );
       });
   }
 
   ngOnDestroy(): void {
     this.routeFocusSubscription?.unsubscribe();
+    this.navigationScroll.stop();
   }
 
   protected logout(): void {

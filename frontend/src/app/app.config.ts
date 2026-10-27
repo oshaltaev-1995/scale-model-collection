@@ -1,6 +1,6 @@
 import { provideHttpClient, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
 import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withHashLocation } from '@angular/router';
+import { provideRouter, withHashLocation, withInMemoryScrolling } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 
 import { API_BASE_URL } from './core/api-base-url';
@@ -20,7 +20,14 @@ export const appConfig: ApplicationConfig = {
       withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' }),
       withInterceptors([appLocaleInterceptor, authSessionInterceptor]),
     ),
-    provideRouter(routes, ...(nativeRuntimeAvailable() ? [withHashLocation()] : [])),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        anchorScrolling: 'disabled',
+        scrollPositionRestoration: 'disabled',
+      }),
+      ...(nativeRuntimeAvailable() ? [withHashLocation()] : []),
+    ),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',

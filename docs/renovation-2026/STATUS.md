@@ -1,18 +1,18 @@
 # Renovation Programme Status
 
-**As of:** 2026-10-27
+**As of:** 2026-10-28
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2B.2A — `PASS`; combined R2B.2 remains `PARTIAL`; stop boundary active
+**Current package:** R2B.2B — `PASS`; combined R2B.2 is `PASS`; stop boundary active
 
-**Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A package on
-`codex/renovation-r2b2`; R2B.2A runtime commit
-`d6b19b79689e4f306712e3ce12e5cf8bcc9fbad7`, verification commit
-`cff87f319414bc00f21d1abf90d7975e8aad42ed`; documentation closeout is recorded by final Git handoff;
-not merged or deployed
+**Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B package
+on `codex/renovation-r2b2b`; R2B.2B design commit
+`e23b8096d609321191c81c8e7f61e97d76b21f74`, implementation commit
+`1a188dff775335574adea54834740a1e38a71640`; documentation closeout is recorded by final Git
+handoff; not merged or deployed
 
-**Next package:** none authorized; R2B.2B is the recommended next bounded manual Owner workflow
+**Next package:** none authorized; R2C is the recommended next bounded queue/batch package
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -203,9 +203,39 @@ API fixtures; the separate real case verifies EN/RU page access and server-side 
 The complete migration/deploy-safety matrix passed 71/71 after all repository head contracts moved
 to sole head `0062`. Production migration/data/runtime remain `NOT TESTED`.
 
-Combined R2B.2 is `PARTIAL`: the compact R2B.2B create/upload/replace/review/publish interface and
-real browser/API acceptance are not implemented. R2C batch results, R3 personal-photo fallback,
-R7 factory integration and R2D merge work are documented but not started.
+At the R2B.2A stop boundary, combined R2B.2 was `PARTIAL`: the compact R2B.2B
+create/upload/replace/review/publish interface and real browser/API acceptance were not yet
+implemented. R2B.2B closes that gap below; R2C batch results, R3 personal-photo fallback, R7 factory
+integration and R2D merge work remain documented but not started.
+
+## R2B.2B outcome
+
+R2B.2B completes the manual Owner surface over the R2B.2A boundary:
+
+- one exact-item workspace creates or resumes a model without repeated search or cross-route
+  upload/review/publication navigation;
+- manual upload uses the existing object-storage/finalize/worker path with visible rights and
+  asynchronous processing state and no factory dependency;
+- technical approval, explicit selection, suitability, record publication and exact item
+  publication remain separate Owner actions with one state-derived next step;
+- a stale publication refreshes state and never silently retries with a new token;
+- public success requires both the public Catalogue DTO and a loaded eligible derivative;
+- existing candidates resume without re-upload, and staged replacement preserves the current
+  eligible public image until the new append-only checkpoint cuts over;
+- Reviewer sees the same evidence read-only while direct approval/publication writes return `403`;
+- a real isolated Owner/Reviewer browser run passed against PostgreSQL, Garage, the worker and real
+  APIs, including independent publication with an unready sibling and zero factory requests;
+- RU/EN, Light/Dark, 1440/768/390/320 px, keyboard/focus, no-overflow and axe serious/critical gates
+  passed with privacy-safe SHA-256 evidence.
+
+**Package gate:** `PASS` at repository/package level after 2/2 real E2E scenarios, the complete
+500-test frontend suite, 10 focused media integration tests, 9 representative R1A–R2B.2A backend
+regressions, Ruff/mypy, 3,006/3,006 i18n parity, localized builds and sole Alembic head `0062`.
+No schema migration was added. Production remains `NOT TESTED`; the package was not merged,
+released or deployed.
+
+Combined R2B.2 is now `PASS` on the work branch. R2C batch/queue, R2D merge integration, R3
+personal-photo fallback and R7 factory integration remain separately scoped and were not started.
 
 ## Production Freeze
 
@@ -224,8 +254,8 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. R2B.2B must expose the independent item checkpoint through the compact manual Owner workflow and
-   verify actual public availability after asynchronous processing.
+4. R2C must add the scalable server-paged aggregate queue and independently revalidated per-item
+   batch results without weakening the completed one-item workflow.
 5. R3 must complete private-photo priority → eligible Catalogue fallback → placeholder across
    lists/detail/web/native without N+1 queries or private-media disclosure.
 
@@ -245,8 +275,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2B.2A ordinary commits and normal branch push. R2B.2B, R2C, R2D, R3, R7, merge, release
-and deployment are not authorized automatically.
+Stop after R2B.2B ordinary commits and normal branch push. R2C, R2D, R3, R7, merge, release and
+deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

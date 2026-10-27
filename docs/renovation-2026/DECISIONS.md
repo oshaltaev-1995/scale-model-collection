@@ -1,9 +1,10 @@
 # Renovation Decision Register
 
-**Status:** updated through R2B.2A. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
-prior product agreement. It is planning context, not fresh authorization to implement and not
-proof that the authoritative contract has already changed. `OWNER-APPROVED` records a direct
-decision in the current renovation programme; implementation still requires the relevant package.
+**Status:** updated through R2B.2B. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
+describes a prior product agreement. It is planning context, not fresh authorization to implement
+and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
+direct decision in the current renovation programme; implementation still requires the relevant
+package.
 
 ## Product directions from the owner brief
 
@@ -149,8 +150,29 @@ remains active; no later package starts automatically.
   but autonomous approval/publication remains forbidden.
 
 R2B.2A implemented only the architecture/security/backend foundation and the Reviewer restriction.
-R2B.2B manual UI, R2C batch queue, R3 fallback and R7 factory integration remain separately
-authorized packages. See [ADR-R2-002](adr/ADR-R2-002-independent-item-media-publication.md).
+R2B.2B subsequently implemented the manual UI under its own authorization. R2C batch queue, R3
+fallback and R7 factory integration remain separate packages. See
+[ADR-R2-002](adr/ADR-R2-002-independent-item-media-publication.md).
+
+### R2B.2B — Guided Owner Catalogue Workspace
+
+**Decision:** `OWNER-AUTHORIZED` on 2026-10-28 from exact R2B.2A HEAD
+`6151656e89dc9daa5829ce0b7d1eba4d64b1864e`.
+
+- Implement one exact-item workspace for create/resume, manual upload or existing-candidate reuse,
+  technical review, selection, suitability, record publication and item-image publication.
+- Keep backend mutations independent and explicit; no one-click hidden approval chain.
+- Verify publication through the public Catalogue projection and loaded derivative rather than an
+  administrative success response alone.
+- Preserve the old eligible public image during replacement staging and every historical media,
+  provenance, decision and publication row.
+- Keep Reviewer read-only in UI and backend and use only synthetic data in isolated services.
+- Record a baseline, complete real Owner browser/API/storage/worker acceptance and perform critical
+  visual review across RU/EN, themes and supported narrow layouts.
+- Do not start R2C, R2D, R3, R7, production work, real-candidate mutation or factory execution.
+
+R2B.2B completed the bounded repository package without a migration. Combined R2B.2 is `PASS` on
+the work branch; OPS-01 remains active and no later package begins automatically.
 
 ## Owner-approved programme operations
 

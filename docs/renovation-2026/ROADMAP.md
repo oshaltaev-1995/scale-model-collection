@@ -42,11 +42,11 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    adds deliberate accessible logout-all confirmation, and coordinates route/history/query/anchor
    scrolling without weakening session or Community privacy policy.
 
-R1A, R1B, R1C, R1D, R2A, R2B.1 and the bounded R2B.2A foundation are complete work-branch packages
-with `PASS` package verdicts; none is merged or deployed. ADR-R2-002 replaces mandatory complete-
-cohort publication with an independent item checkpoint while retaining ADR-R2-001's layered
-fail-closed basis. Combined R2B.2 remains `PARTIAL`: R2B.2B and R2C-R2D require separate
-authorization and no package begins automatically.
+R1A, R1B, R1C, R1D, R2A, R2B.1, R2B.2A and R2B.2B are complete work-branch packages with `PASS`
+package verdicts; none is merged or deployed. ADR-R2-002 replaces mandatory complete-cohort
+publication with an independent item checkpoint while retaining ADR-R2-001's layered fail-closed
+basis, and R2B.2B exposes it through the real guided one-item workflow. Combined R2B.2 is `PASS` on
+the work branch. R2C-R2D require separate authorization and no package begins automatically.
 
 ## R2 decomposition
 
@@ -66,9 +66,11 @@ Owner-publication axes:
    append-only per-item checkpoint, exact item concurrency, historical cohort compatibility, safe
    replacement staging and Owner-only global-media writes. Complete with `PASS` at repository level
    on implementation commit `d6b19b79689e4f306712e3ce12e5cf8bcc9fbad7`.
-4. **R2B.2B — Manual Owner workflow.** Next proposed slice: create draft, upload/replace a manual
-   candidate, review/select/publish one ready item and verify its real public projection in a compact
-   RU/EN interface. Not implemented or authorized automatically.
+4. **R2B.2B — Manual Owner workflow.** One exact-item workspace now creates/resumes a draft,
+   uploads or reuses a manual candidate, exposes one state-driven action across technical review,
+   selection and suitability, publishes the record and exact item checkpoint, verifies the public
+   DTO/derivative, and stages safe replacement. Complete with `PASS` on implementation commit
+   `1a188dff775335574adea54834740a1e38a71640` after real isolated Owner/Reviewer E2E.
 5. **R2C — Scalable queue and selective batch publication.** Proposed server-paged aggregate queue,
    Owner-wide processing/failure visibility, durable URL filters, history and independently
    revalidated `success/skipped/stale/blocked/failed` item results.

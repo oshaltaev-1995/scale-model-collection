@@ -1,13 +1,15 @@
 # R2 Catalogue Administration Workspace Blueprint
 
-**Status:** R2A + R2B.1 + R2B.2A foundation implemented; R2B.2B-R2D proposed
+**Status:** R2A + R2B.1 + R2B.2A + R2B.2B implemented; R2C-R2D proposed
 
-**Audit date:** 2026-10-27
+**Audit date:** 2026-10-28
 
 **Runtime checkpoints:** R2A `c5598b8b06297ea28855534eef9887ff67fe43f2`; R2B.1
 `2cd08c83147eda7646a4cf29b533a094df52b5f8`; R2B.2A
 `d6b19b79689e4f306712e3ce12e5cf8bcc9fbad7`; migration/real-browser verification
-`cff87f319414bc00f21d1abf90d7975e8aad42ed`
+`cff87f319414bc00f21d1abf90d7975e8aad42ed`; R2B.2B design
+`e23b8096d609321191c81c8e7f61e97d76b21f74`; guided workspace
+`1a188dff775335574adea54834740a1e38a71640`
 
 **Governance:** [ADR-R1-001](../adr/ADR-R1-001-catalogue-governance.md) remains authoritative for
 roles, including the R2B.2A global-media read-only amendment for Reviewer.
@@ -23,10 +25,10 @@ or flattening the existing domain into a false linear state machine. The desired
 > Create record -> add image and rights evidence -> inspect -> decide -> publish -> replace or
 > correct without losing history.
 
-The runtime implements that journey through five independent state axes. R2B.2A changes only the
-fifth axis from mandatory complete-cohort publication to a normal per-item checkpoint with legacy
-cohort compatibility and narrows global-media mutations to Owner. R2B.2B will simplify the Owner
-surface without flattening those states.
+The runtime implements that journey through five independent state axes. R2B.2A changes the fifth
+axis from mandatory complete-cohort publication to a normal per-item checkpoint with legacy cohort
+compatibility and narrows global-media mutations to Owner. R2B.2B now presents the five axes as one
+guided Owner surface without flattening them or chaining independent mutations.
 
 This document is a static code-and-contract audit, not evidence that production has the same SHA or
 data. No production data, media, deployment, migration or mass generation was used.
@@ -156,27 +158,26 @@ work.
 
 | Route                                     | Current purpose                                                                                                   | Role                                                                                                                    | Current dependency / limitation                                                                                                                                                                                           |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/catalogue/manage`                       | Create/edit manufacturer, series and item drafts; publish/archive; link to image work                             | Owner                                                                                                                   | One long master/detail page; item list is server-paged but manufacturer/series lists are fetched whole; editor can sit below the selected list on narrow screens.                                                         |
+| `/catalogue/manage`                       | Browse/manage manufacturer, series and item records; open the exact item workspace                                | Owner                                                                                                                   | The legacy master/detail editor remains for compatibility and specialist record work; model create/edit actions now link to the guided workspace.                                                                        |
+| `/catalogue/manage/items/new` and `/catalogue/manage/items/{uuid}` | Create or resume one model through facts, manual media, review, exact publication and public verification | Owner; Reviewer read-only for an existing UUID | This is the R2B.2B primary one-item path. Aggregate queue/history, batch selection and Owner-wide processing remain R2C. |
 | `/catalogue/media?catalogueItemId=<uuid>` | Upload one exact item's candidate, declare rights, show uploader's submission history, approve/select/open review | Owner for new upload/finalize/approve/select; own historical reads/withdraw remain authenticated compatibility behavior | Direct upload plus worker polling; history is scoped to the current user, not all Owner activity. After `/select`, the screen still keys its review link off `is_primary`, although selection does not set primary.       |
-| `/catalogue/media-review`                 | Item-centric illustration grid/detail, history and current legacy-cohort controls; per-item API exists but guided UI is pending | Reviewer read-only; Owner mutations                                                                              | This is not the raw media moderation queue. R2B.2A removes Reviewer mutations; R2B.2B must expose item readiness/publication and real public verification without forcing a scope choice. |
+| `/catalogue/media-review`                 | Item-centric illustration grid/detail, history and legacy-cohort controls; link into exact guided item work       | Reviewer read-only; Owner mutations                                                                                    | This is not the raw media moderation queue. R2B.2B adds direct item-workspace continuation; aggregate scaling and raw-queue operational actions remain R2C.                                                               |
 | `/catalogue/duplicates`                   | Discover candidates, compare, preview affected graph and conflicts, execute confirmed merge                       | Reviewer/Owner preview; Owner execute                                                                                   | Preview is fingerprint-protected. It is a separate canonical-identity workflow, not a media cleanup shortcut.                                                                                                             |
 | `/catalogue/logos`                        | Upload rights-documented manufacturer/series/group logo, activate replacement, disable active logo                | Owner                                                                                                                   | Logo activation is immediate and separate from vehicle-image cohort publication.                                                                                                                                          |
 
 ### Current Owner flow
 
-1. Create or edit at `/catalogue/manage`; save remains a draft.
-2. Publish the canonical record separately when its facts and parent states are ready.
-3. Follow **Review or upload images** to `/catalogue/media` with the item UUID.
-4. Create an upload intent, send the file directly to private object storage, finalize immutable
-   rights evidence, then poll own submissions while processing runs.
-5. On the uploader history screen, technically approve and explicitly select the candidate. The
-   backend selection action does not set `is_primary`, while this screen exposes the suitability
-   link only for a primary row; the Owner may need to navigate to `/catalogue/media-review?item=...`
-   through the shared navigation. The unused `/primary` API is not an implied step.
-6. In item-centric illustration review, Owner records `suitable` for the exact selection.
-7. Use the item publication preview/token API to publish that ready model independently. The current
-   Angular page does not yet expose this final compact action; R2B.2B must do so and verify the
-   public projection.
+1. Open **Create model** or an exact existing model workspace from Records/Review.
+2. Save facts as a draft; creation replaces `new` with the stable UUID without losing component
+   state or the next image action.
+3. Upload a rights-documented manual candidate through private object storage and wait for bounded
+   worker processing, or resume an existing candidate without re-uploading.
+4. Perform technical approval, explicit selection and exact-fingerprint suitability as separate
+   state-driven actions.
+5. Publish the canonical record with its own confirmation when required.
+6. Publish the exact item image with the readiness token and its own confirmation.
+7. Treat success as verified only after the public Catalogue DTO contains the eligible image and
+   the browser loads the derivative. Stage later replacement beside the still-public old image.
 
 ### Current Reviewer flow
 
@@ -188,8 +189,9 @@ work.
 
 The backend also supports a raw pending-media queue and evidence detail for Reviewer/Owner; reject
 and bounded illustration actions (`regenerate`, identity review, reference review, leave missing)
-are Owner-only. No current routed Angular page calls those queue/action service methods. R2B.2B/R2C
-must treat this as a missing Owner surface, not claim that `/catalogue/media-review` exposes it.
+are Owner-only. No current routed Angular page calls those raw queue/action service methods. R2C
+must treat this as a missing aggregate Owner surface, not claim that `/catalogue/media-review` or
+the guided item workspace exposes it.
 
 ### Current replacement/correction flow
 
@@ -239,9 +241,9 @@ action is unavailable but must not receive a disabled control that suggests Revi
 Legal and technical detail should remain available through accessible disclosure panels; the
 default surface should explain the next task in plain language.
 
-### Target manual Owner flow for R2B.2B
+### Implemented manual Owner flow in R2B.2B
 
-This is an approved target that is not implemented by R2B.2A:
+This approved target is implemented by the exact-item workspace:
 
 1. **Record facts.** Create/save draft using the existing authoring API and optimistic locking.
 2. **Image and rights.** Upload for the exact item; show file restrictions, content kind, source,
@@ -435,7 +437,7 @@ vehicle illustration stepper.
 
 ## Reviewable package plan
 
-### R2A — workspace foundation (authorized now)
+### R2A — workspace foundation (implemented)
 
 - one clear administrative navigation across existing routes;
 - record editor discoverability, mobile focus/navigation and entity-specific headings;
@@ -461,7 +463,7 @@ vehicle illustration stepper.
 - preserved public query budget, cohort history, manual upload and legacy selection fallback;
 - recorded R2C batch, R3 personal-photo and R7 factory integration contracts.
 
-### R2B.2B — compact manual Owner flow (proposed next slice)
+### R2B.2B — compact manual Owner flow (implemented)
 
 - one item workspace with **Save draft**, **Add/replace image**, and **Review and publish**;
 - upload/right-evidence/processing/review/select/suitability/item-readiness guidance;
@@ -470,8 +472,8 @@ vehicle illustration stepper.
 - RU/EN, Light/Dark, keyboard/focus and desktop/tablet/390/320 acceptance against a real isolated
   API/storage stack.
 
-**Stop:** R2B.2B must not combine distinct backend success into a false all-success result, add
-Reviewer writes, start R2C/R3/R7, or touch real candidates.
+R2B.2B passed real isolated Owner/Reviewer API/storage/worker acceptance without combining backend
+success, adding Reviewer writes, invoking the factory or touching real candidates.
 
 ### R2C — scalable queue and audit visibility
 
@@ -492,17 +494,18 @@ Reviewer writes, start R2C/R3/R7, or touch real candidates.
 
 ## Known blockers and contract gaps
 
-R2B.2A resolves the independent item publication boundary. Remaining gaps are UI/scale/merge work,
-not permission to weaken it.
+R2B.2A resolves the independent item publication boundary and R2B.2B resolves its bounded manual
+one-item surface. Remaining gaps are aggregate scale/queue and merge integration, not permission to
+weaken the completed boundary.
 
-1. `is_primary` and active selection can diverge after an explicit selection exists. The current
-   upload/history page calls `/select` but gates its suitability-review link on `is_primary`;
-   `/primary` exists in the service/API but has no Catalogue frontend caller.
-2. The independent item API exists, but the Angular workspace does not yet expose its token,
-   blockers, publish/revoke action or real public verification.
-3. There is no unified workspace DTO, Owner-wide in-flight media queue, item/cohort history endpoint
+1. The compatibility upload/history page still keys one link on legacy `is_primary`, while the
+   guided workspace correctly treats explicit selection as authoritative. `/primary` remains a
+   separate legacy API and is not an implied step.
+2. There is no unified aggregate workspace DTO, Owner-wide in-flight media queue, item/cohort history endpoint
    or durable read-only Reviewer-recommendation/countersignature state. The raw media review queue
    and Owner reject/action APIs have no routed Angular surface.
+3. R2C must add bounded batch preview/results without turning approval or suitability into an
+   implicit mass action.
 4. Merge execution remains unchanged. ADR-R2-001/ADR-R2-002 require history to stay on original UUIDs,
    no automatic publication transfer, and a new checkpoint for affected survivor media in R2D.
 5. Logo history exposes `failed` as a model state but finalize failures do not provide the same
@@ -522,7 +525,7 @@ move them.
 | Illustration factory lineage       | `models.py:4538-4784`; `catalogue_illustration_factory.py:1815-1857`                                                                                                                    | Generated moderation and queue cases in `backend/tests/integration/test_catalogue_media.py`                                                                                 |
 | Duplicate merge                    | `api/catalogue_merges.py:189-264`; `catalogue_merges.py:172-1152`; migration `20260904_0019_catalogue_item_merges.py`                                                                   | `backend/tests/integration/test_catalogue_merges.py:272-732`; media merge cases at `test_catalogue_media.py:1648-1846`                                                      |
 | Logos                              | `models.py:4263-4326`; `api/catalogue_logos.py:51-357`; migrations `20261021_0058_catalogue_logos.py`, `20261021_0059_catalogue_logo_own_artwork.py`                                    | `backend/tests/integration/test_catalogue_media.py:754-908`; `test_catalogue_logo_migration.py:11`                                                                          |
-| Frontend routes/services           | `frontend/src/app/app.routes.ts:288-343`; `core/catalogue-authoring.service.ts`; `core/catalogue-media.service.ts`; `core/catalogue-merge.service.ts`; `core/catalogue-logo.service.ts` | Page/component specs and R2A browser matrix are reported in the R2A package report.                                                                                         |
+| Frontend routes/services           | `frontend/src/app/app.routes.ts`; `catalogue/catalogue-item-workspace-page.*`; `core/catalogue-authoring.service.ts`; `core/catalogue-media.service.ts`; `core/catalogue-merge.service.ts`; `core/catalogue-logo.service.ts` | R2A page/component evidence plus R2B.2B unit and real Owner/Reviewer browser/API/storage/worker acceptance. |
 
 Relevant additive migrations are `20260905_0020_catalogue_media.py`,
 `20260913_0021_catalogue_illustration_factory.py`, `20261020_0054_catalogue_review_workflow.py`,
@@ -531,8 +534,9 @@ Relevant additive migrations are `20260905_0020_catalogue_media.py`,
 `20261022_0060_catalogue_placeholders.py` and
 `20261027_0062_catalogue_item_media_publication.py`.
 
-## R2B.2A conclusion
+## R2B.2 conclusion
 
-R2B.2A provides the independent item checkpoint and Owner-only mutation boundary. R2B.2B may now
-build the compact manual Owner UX against this exact API. R2C scale/batch, R3 personal-photo
-fallback, R2D merge execution and R7 factory integration remain separately scoped.
+R2B.2A provides the independent item checkpoint and Owner-only mutation boundary. R2B.2B exposes it
+through the compact, real-service-verified manual Owner UX while keeping each mutation and public
+verification honest. R2C scale/batch, R3 personal-photo fallback, R2D merge execution and R7 factory
+integration remain separately scoped.

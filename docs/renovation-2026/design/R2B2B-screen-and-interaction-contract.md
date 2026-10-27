@@ -1,8 +1,8 @@
 # R2B.2B — Guided Owner Item Workspace Contract
 
-**Status:** implementation contract approved by the R2B.2B Owner brief
+**Status:** implemented and verified by R2B.2B; this contract remains the UX baseline
 
-**Date:** 2026-10-27
+**Date:** 2026-10-28
 
 **Base:** R2B.2A `6151656e89dc9daa5829ce0b7d1eba4d64b1864e`
 
@@ -164,3 +164,11 @@ publication, checkpoint success and public-byte verification remain separate sta
 
 The target does not minimize clicks by removing legal or security decisions. It removes navigation,
 search and repeated context acquisition while preserving every independent backend mutation.
+
+## Implementation closeout
+
+The target is implemented by commit `1a188dff775335574adea54834740a1e38a71640`. The real isolated
+Owner/Reviewer API, PostgreSQL, Garage, worker and browser evidence; before/after measurements;
+visual hashes; and residual scope are recorded in the
+[R2B.2B run report](../reports/2026-10-28-R2B2B-guided-owner-workspace.md). R2C aggregate queue and
+batch work remains separate and was not started.

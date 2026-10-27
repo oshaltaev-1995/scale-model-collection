@@ -1,5 +1,11 @@
 # Platform P3.8 — Global Catalogue Exit Audit and Phase 3 Closure
 
+> **R1C governance supersession — 2026-10-27.** This document preserves the historical P3.8
+> closure evidence and counts. ADR-R1-001 is the current authorization authority: new ordinary-user
+> and Catalogue Reviewer contributions/corrections are closed; Reviewers retain bounded
+> non-publishing review; only Owner/Admin may approve into canonical data, execute a merge, or
+> change Catalogue-media publication state. Existing records and history remain preserved.
+
 Status: **CLOSED**
 
 ## Purpose and exit criteria

@@ -5223,38 +5223,45 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueContributionsEyebrow" datatype="html">
-        <source>Shared Catalogue</source>
+        <source>Catalogue governance</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.html</context>
           <context context-type="linenumber">3,5</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueContributionsTitle" datatype="html">
-        <source>Catalogue contributions</source>
+        <source>Historical Catalogue contributions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.html</context>
           <context context-type="linenumber">5,7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="aboutCatalogueContributions" datatype="html">
-        <source>About Catalogue contributions</source>
+        <source>About historical Catalogue contributions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.html</context>
           <context context-type="linenumber">7,8</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueContributionsReviewSemantics" datatype="html">
-        <source> Your proposal never changes the shared Catalogue until a reviewer approves it. </source>
+        <source> New collector proposals are closed. Existing records and evidence remain available under their original access rules. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.html</context>
           <context context-type="linenumber">11,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueContributionsPurpose" datatype="html">
-        <source>Suggest a missing entry or correction.</source>
+        <source> Catalogue records are maintained by Owner Admins. This page preserves your earlier proposal history and the delegated review queue. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.html</context>
           <context context-type="linenumber">15,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueOpenOwnerWorkspace" datatype="html">
+        <source>Open Owner Catalogue workspace</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/contributions-page.html</context>
+          <context context-type="linenumber">21,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="suggestCorrectionTitle" datatype="html">
@@ -5486,7 +5493,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="myContributionsTitle" datatype="html">
-        <source>My contributions</source>
+        <source>My contribution history</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.html</context>
           <context context-type="linenumber">151,153</context>
@@ -5500,7 +5507,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="contributionsEmpty" datatype="html">
-        <source>You have not submitted a proposal yet.</source>
+        <source>You have no historical proposals.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.html</context>
           <context context-type="linenumber">155,157</context>
@@ -5668,10 +5675,17 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeIntro" datatype="html">
-        <source> Compare two records, explicitly choose the canonical survivor, preview every affected relationship, and confirm only when both records represent the same model. </source>
+        <source> Compare two records, explicitly choose the canonical survivor, preview every affected relationship, and let an Owner Admin confirm only when both records represent the same model. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">6,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeOwnerConfirmationRequired" datatype="html">
+        <source> Your review is read-only. An Owner Admin must make the final canonical merge decision. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">230,233</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeCandidateHeading" datatype="html">
@@ -6369,7 +6383,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaIntro" datatype="html">
-        <source> Catalogue images are shared reference media. They are separate from private photos of your physical collection items and require rights evidence and reviewer approval. </source>
+        <source> Catalogue images are shared reference media. They are separate from private photos of your physical collection items and require rights evidence plus an explicit Owner Admin publication decision. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">8,11</context>
@@ -6644,7 +6658,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaSubmitted" datatype="html">
-        <source>The image is processing and will remain pending until a reviewer decides.</source>
+        <source>The image is processing and will remain pending until an Owner Admin makes the publication decision.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.ts</context>
           <context context-type="linenumber">159</context>
@@ -15573,7 +15587,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="communityGuidelinesMediaBody" datatype="html">
-        <source> You are responsible for what you publish. Avoid personal contact details in public posts and photos. Catalogue evidence and corrections must follow the review workflow; attractive media is not automatically factual evidence. </source>
+        <source> You are responsible for what you publish. Avoid personal contact details in public posts and photos. Global Catalogue evidence, corrections and publication use an Owner-administered workflow; attractive media is not automatically factual evidence. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">131,135</context>

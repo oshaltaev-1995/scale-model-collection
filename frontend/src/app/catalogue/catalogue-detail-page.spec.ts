@@ -155,7 +155,7 @@ describe('CatalogueDetailPage', () => {
 
   afterEach(() => TestBed.resetTestingModule());
 
-  it('renders the reference identity, facts, correction CTA, and progressive provenance', async () => {
+  it('renders public facts and provenance without a contribution entry point', async () => {
     await configure({ ...record, brand: { id: 'brand-a', name: 'Москвич' } });
     fixture.detectChanges();
     await fixture.whenStable();
@@ -170,7 +170,8 @@ describe('CatalogueDetailPage', () => {
     expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
     expect(root.textContent).toContain('Supported');
     expect(root.querySelector('details:not([open])')).not.toBeNull();
-    expect(root.querySelector('a[href*="targetCatalogueItemId=catalogue-a"]')).not.toBeNull();
+    expect(root.querySelector('a[href*="catalogue/contributions"]')).toBeNull();
+    expect(root.textContent).not.toContain('Suggest a correction');
     expect(root.textContent).toContain('No collectors have marked this model for exchange yet.');
     expect(listCatalogueOffers).toHaveBeenCalledWith('catalogue-a', undefined);
   });

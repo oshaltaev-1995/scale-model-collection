@@ -99,6 +99,7 @@ async def _authenticate(
             )
         }
         users["reviewer-merge@example.com"].is_catalogue_reviewer = True
+        users["reviewer-merge@example.com"].is_owner_admin = True
         return (
             normal_headers,
             reviewer_headers,
@@ -400,6 +401,43 @@ async def test_merge_preview_is_reviewer_only_non_mutating_and_requires_identity
     assert "ambiguous_variant_collision" in {
         conflict["code"] for conflict in variant_conflict.json()["conflicts"]
     }
+
+
+@pytest.mark.integration
+async def test_r1c_reviewer_can_preview_but_only_owner_can_execute_merge(
+    merge_context: tuple[AsyncClient, AsyncClient, Database, Settings],
+) -> None:
+    _normal, reviewer, database, _settings = merge_context
+    _normal_headers, reviewer_headers, _normal_id, reviewer_id = await _authenticate(merge_context)
+    ids = await _seed_duplicate_graph(database)
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
+
+    pair = {
+        "survivor_item_id": str(ids["survivor"]),
+        "duplicate_item_id": str(ids["duplicate"]),
+    }
+    preview = await reviewer.post(
+        "/api/v1/catalogue-merge-reviews/preview", headers=reviewer_headers, json=pair
+    )
+    assert preview.status_code == 200 and preview.json()["executable"] is True
+    denied = await reviewer.post(
+        "/api/v1/catalogue-merge-reviews/execute",
+        headers=reviewer_headers,
+        json={
+            **pair,
+            "preview_sha256": preview.json()["preview_sha256"],
+            "reason": "A reviewer may inspect but not mutate the canonical graph.",
+            "confirmed": True,
+        },
+    )
+    assert denied.status_code == 403
+    async with database.sessions() as session:
+        duplicate = await session.get(CatalogueItem, ids["duplicate"])
+        assert duplicate is not None and duplicate.merged_into_id is None
+        assert await session.scalar(select(func.count()).select_from(CatalogueMerge)) == 0
 
 
 @pytest.mark.integration

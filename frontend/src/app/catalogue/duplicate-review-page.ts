@@ -10,6 +10,7 @@ import {
   CatalogueMergePreview,
   CatalogueMergeService,
 } from '../core/catalogue-merge.service';
+import { AuthService } from '../core/auth.service';
 
 @Component({
   imports: [FormsModule, KeyValuePipe],
@@ -20,6 +21,7 @@ import {
 export class DuplicateReviewPage {
   private readonly api = inject(CatalogueMergeService);
   private readonly route = inject(ActivatedRoute);
+  protected readonly auth = inject(AuthService);
 
   protected readonly candidates = signal<CatalogueMergeCandidate[]>([]);
   protected readonly selectedCandidate = signal<CatalogueMergeItem | null>(null);

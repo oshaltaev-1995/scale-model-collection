@@ -1,158 +1,38 @@
 <div class="contributions-page">
   <header class="page-header">
-    <p class="eyebrow" i18n="@@catalogueContributionsEyebrow">Shared Catalogue</p>
+    <p class="eyebrow" i18n="@@catalogueContributionsEyebrow">Catalogue governance</p>
     <div class="title-with-info">
-      <h1 i18n="@@catalogueContributionsTitle">Catalogue contributions</h1>
+      <h1 i18n="@@catalogueContributionsTitle">Historical Catalogue contributions</h1>
       <app-info-disclosure
-        label="About Catalogue contributions"
+        label="About historical Catalogue contributions"
         i18n-label="@@aboutCatalogueContributions"
       >
         <p i18n="@@catalogueContributionsReviewSemantics">
-          Your proposal never changes the shared Catalogue until a reviewer approves it.
+          New collector proposals are closed. Existing records and evidence remain available under
+          their original access rules.
         </p>
       </app-info-disclosure>
     </div>
-    <p i18n="@@catalogueContributionsPurpose">Suggest a missing entry or correction.</p>
+    <p i18n="@@catalogueContributionsPurpose">
+      Catalogue records are maintained by Owner Admins. This page preserves your earlier proposal
+      history and the delegated review queue.
+    </p>
+    @if (auth.user()?.is_owner_admin) {
+      <a class="button-link" routerLink="/catalogue/manage" i18n="@@catalogueOpenOwnerWorkspace"
+        >Open Owner Catalogue workspace</a
+      >
+    }
   </header>
 
   @if (error()) {
     <p class="message error" role="alert">{{ error() }}</p>
   }
-  @if (notice()) {
-    <p class="message success" role="status">{{ notice() }}</p>
-  }
-
-  <section class="panel" aria-labelledby="proposal-title">
-    <h2 id="proposal-title">
-      @if (mode === 'correction') {
-        <span i18n="@@suggestCorrectionTitle">Suggest a correction</span>
-      } @else if (mode === 'missing_series') {
-        <span i18n="@@suggestMissingSeriesTitle">Suggest a missing series</span>
-      } @else {
-        <span i18n="@@suggestMissingTitle">Suggest a missing entry</span>
-      }
-    </h2>
-    @if (target(); as item) {
-      <p class="target-summary">
-        <span i18n="@@contributionCurrentEntry">Current entry:</span>
-        <strong>{{ item.manufacturer.name }} · {{ item.name }}</strong>
-      </p>
-    }
-    <form (ngSubmit)="submit()">
-      @if (!target()) {
-        <label>
-          <span i18n="@@contributionProposalType">What would you like to suggest?</span>
-          <select name="proposalType" [(ngModel)]="mode">
-            <option value="missing_item" i18n="@@contributionTypeMissing">
-              Missing Catalogue entry
-            </option>
-            <option value="missing_series" i18n="@@contributionTypeMissingSeries">
-              Missing Catalogue series
-            </option>
-          </select>
-        </label>
-      }
-      <div class="field-grid">
-        <label>
-          <span i18n="@@contributionFieldManufacturer">Manufacturer</span>
-          <input name="manufacturerName" [(ngModel)]="manufacturerName" maxlength="200" />
-        </label>
-        @if (mode !== 'missing_series') {
-          <label>
-            <span i18n="@@contributionFieldName">Model name</span>
-            <input name="name" [(ngModel)]="name" maxlength="240" />
-          </label>
-          <label>
-            <span i18n="@@contributionFieldBrand">Brand</span>
-            <input name="brandName" [(ngModel)]="brandName" maxlength="160" />
-          </label>
-        }
-        <label>
-          <span i18n="@@contributionFieldSeries">Series</span>
-          <input name="seriesName" [(ngModel)]="seriesName" maxlength="200" />
-        </label>
-        @if (mode !== 'missing_series') {
-          <label>
-            <span i18n="@@contributionFieldScale">Scale denominator</span>
-            <input
-              name="scaleDenominator"
-              [(ngModel)]="scaleDenominator"
-              type="number"
-              min="1"
-              max="100000"
-            />
-          </label>
-          <label>
-            <span i18n="@@contributionFieldArticle">Article</span>
-            <input name="articleNumber" [(ngModel)]="articleNumber" maxlength="100" />
-          </label>
-          <label>
-            <span i18n="@@contributionFieldIssue">Issue / catalogue number</span>
-            <input name="issueNumber" [(ngModel)]="issueNumber" maxlength="64" />
-          </label>
-          <label>
-            <span i18n="@@contributionFieldPrototype">Prototype model</span>
-            <input name="prototypeModel" [(ngModel)]="prototypeModel" maxlength="200" />
-          </label>
-          <label>
-            <span i18n="@@contributionFieldColour">Colour</span>
-            <input name="colourName" [(ngModel)]="colourName" maxlength="100" />
-          </label>
-          <label>
-            <span i18n="@@contributionFieldReleaseDate">Release date</span>
-            <input name="releaseDate" [(ngModel)]="releaseDate" type="date" />
-          </label>
-          <label>
-            <span i18n="@@contributionFieldAlias">Alias</span>
-            <input name="alias" [(ngModel)]="alias" maxlength="240" />
-          </label>
-        }
-      </div>
-      @if (mode === 'missing_item') {
-        <label>
-          <span i18n="@@contributionVariantDescription"
-            >Variant or execution detail, if needed</span
-          >
-          <input name="variantDescription" [(ngModel)]="variantDescription" maxlength="500" />
-        </label>
-      }
-      <label>
-        <span i18n="@@contributionExplanation">Why is this change needed?</span>
-        <textarea
-          name="explanation"
-          [(ngModel)]="explanation"
-          maxlength="10000"
-          required
-        ></textarea>
-      </label>
-      <div class="field-grid">
-        <label>
-          <span i18n="@@contributionEvidenceUrl">Evidence URL</span>
-          <input name="evidenceUrl" [(ngModel)]="evidenceUrl" type="url" maxlength="2048" />
-        </label>
-        <label>
-          <span i18n="@@contributionEvidenceReference"
-            >Publication, packaging, or source reference</span
-          >
-          <input name="evidenceReference" [(ngModel)]="evidenceReference" maxlength="10000" />
-        </label>
-      </div>
-      <p class="hint" i18n="@@contributionEvidenceHint">
-        Evidence may describe physical packaging, a book, or private archival material. URLs are
-        recorded as untrusted references and are not fetched automatically.
-      </p>
-      <button type="submit" [disabled]="submitting()" [attr.aria-busy]="submitting()">
-        <span i18n="@@submitContributionAction">Submit for review</span>
-      </button>
-    </form>
-  </section>
-
   <section class="panel" aria-labelledby="my-contributions-title">
-    <h2 id="my-contributions-title" i18n="@@myContributionsTitle">My contributions</h2>
+    <h2 id="my-contributions-title" i18n="@@myContributionsTitle">My contribution history</h2>
     @if (loading()) {
       <p role="status" i18n="@@contributionsLoading">Loading contributions…</p>
     } @else if (!contributions().length) {
-      <p class="hint" i18n="@@contributionsEmpty">You have not submitted a proposal yet.</p>
+      <p class="hint" i18n="@@contributionsEmpty">You have no historical proposals.</p>
     } @else {
       <ul class="contribution-list">
         @for (row of contributions(); track row.id) {
@@ -232,7 +112,7 @@
               <aside class="duplicate-warning">
                 <strong i18n="@@contributionPossibleDuplicate">This item may already exist.</strong>
                 @for (match of row.likely_matches; track match.id) {
-                  <a [routerLink]="['/catalogue/contributions']"
+                  <a [routerLink]="['/catalogue/items', match.id]"
                     >{{ match.manufacturer }} · {{ match.name }}</a
                   >
                 }
@@ -248,14 +128,16 @@
               ></textarea>
             </label>
             <div class="review-actions">
-              <button
-                type="button"
-                (click)="approve(row)"
-                [disabled]="actionPendingId() === row.id"
-                i18n="@@approveContributionAction"
-              >
-                Approve
-              </button>
+              @if (auth.user()?.is_owner_admin) {
+                <button
+                  type="button"
+                  (click)="approve(row)"
+                  [disabled]="actionPendingId() === row.id"
+                  i18n="@@approveContributionAction"
+                >
+                  Approve
+                </button>
+              }
               <button
                 type="button"
                 class="danger"

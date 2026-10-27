@@ -385,6 +385,8 @@ describe('catalogueManagerGuard', () => {
     const upload = routes.find((route) => route.path === 'catalogue/media');
     expect(upload?.canActivate).toContain(ownerAdminGuard);
     expect(upload?.loadComponent).toBeTypeOf('function');
+    const history = routes.find((route) => route.path === 'catalogue/contributions');
+    expect(history?.canActivate).toContain(authenticatedGuard);
   });
 });
 

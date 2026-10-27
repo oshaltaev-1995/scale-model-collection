@@ -195,20 +195,6 @@
           }
         </dl>
       </section>
-
-      <aside class="contribution-callout ui-surface">
-        <h2 i18n="@@catalogueCorrectionTitle">Know something we should correct?</h2>
-        <p i18n="@@catalogueCorrectionBody">
-          Suggest a sourced correction for review. The published record changes only after approval.
-        </p>
-        <a
-          class="button-link"
-          [routerLink]="['/catalogue/contributions']"
-          [queryParams]="{ targetCatalogueItemId: record.id }"
-          i18n="@@suggestCatalogueCorrectionAction"
-          >Suggest a correction</a
-        >
-      </aside>
     </div>
 
     @if (capabilities.messagingExchangeEnabled()) {

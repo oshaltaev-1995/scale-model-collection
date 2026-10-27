@@ -1,5 +1,11 @@
 # Platform P3.6 — Catalogue Media
 
+> **R1C governance supersession — 2026-10-27.** This document retains the historical P3.6
+> implementation record. ADR-R1-001 is the current authority: Owner/Admin controls upload, approval,
+> hide/restore, primary selection and publication. Catalogue Reviewers retain delegated inspection,
+> rejection, the bounded non-publishing review action and illustration-suitability decisions. All
+> existing media, rights, provenance and moderation history remain retained.
+
 ## Closure status
 
 P3.6 is closed as a rights-documented, reviewer-moderated shared-image workflow for active

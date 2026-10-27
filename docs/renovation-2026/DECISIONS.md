@@ -1,6 +1,6 @@
 # Renovation Decision Register
 
-**Status:** R1B record. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
+**Status:** R1C record. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
 prior product agreement. It is planning context, not fresh authorization to implement and not
 proof that the authoritative contract has already changed. `OWNER-APPROVED` records a direct
 decision in the current renovation programme; implementation still requires the relevant package.
@@ -9,7 +9,7 @@ decision in the current renovation programme; implementation still requires the 
 
 | ID | Direction | R0 state | Implementation condition |
 |---|---|---|---|
-| PRD-01 | Catalogue authoring is owner-admin only; retire ordinary-user contribution/correction writes while preserving history. | `BRIEF-RECORDED DIRECTION`; `CONFLICT` with current contribution contracts and live routes. | Obtain package approval; decide reviewer authoring scope; update ADR/source of truth; enforce server-side before UI removal. |
+| PRD-01 | Catalogue authoring is owner-admin only; retire ordinary-user contribution/correction writes while preserving history. | `OWNER-APPROVED` for R1C on 2026-10-27; resolved by ADR-R1-001 and fix-verified on the R1C work branch, not deployed. | Enforce Owner-only canonical/publication mutations; preserve delegated non-publishing review and all historical records. |
 | PRD-02 | Catalogue reference records and physical collection items remain separate. | `BRIEF-RECORDED DIRECTION`, also a current invariant. | Preserve throughout every package. |
 | PRD-03 | Guests can move continuously from Catalogue list to public detail. Exchange offers remain participant-only. | `OWNER-APPROVED` for R1B on 2026-10-27; implemented and fix-verified on the R1B work branch, not deployed. | Preserve anonymous list/detail/navigation and prevent guest Exchange requests. Any public-Exchange policy change requires a separate owner decision. |
 | PRD-04 | Personal item photo has priority; approved Catalogue image is a labelled fallback. | `BRIEF-RECORDED DIRECTION`, partial implementation. | Preserve private-media boundary and add consistent card fallback. |
@@ -72,24 +72,60 @@ and caused no redesign in R1A.
 This decision authorized only R1B. It did not authorize production deployment, R1C, R2, redesign,
 or Catalogue image work.
 
+### PRD-01 — Owner-Admin-Only Catalogue Governance
+
+**Decision:** `OWNER-APPROVED` on 2026-10-27 for R1C.
+
+- The global Catalogue is centralized administrative reference data and remains distinct from a
+  collector's physical `CollectionItem`.
+- Ordinary Users and Catalogue Reviewers cannot create new contribution/correction rows or mutate
+  canonical Catalogue records.
+- Catalogue Reviewers retain delegated evidence inspection, queues, previews, suitability work,
+  and negative review decisions that do not grant publication.
+- Only Owner Admin may approve a historical contribution into canonical data, execute a duplicate
+  merge, author/edit/publish/archive Catalogue records, or change a Catalogue-media publication
+  state.
+- Existing Catalogue UUIDs, data, media rows, rights, provenance, audit events, and historical
+  contributions remain intact. Pending historical contributions are not auto-approved, rejected,
+  migrated, or deleted.
+- The exact matrix and endpoint boundary are normative in
+  [ADR-R1-001](adr/ADR-R1-001-catalogue-governance.md).
+
+This decision authorizes the bounded R1C policy/access correction and documentation reconciliation.
+It does not authorize an administrative redesign, a new review-state machine, image processing,
+production work, R2, or deployment.
+
+## Owner-approved programme operations
+
+### OPS-01 — Renovation Production Freeze
+
+**Decision:** `OWNER-APPROVED` on 2026-10-27.
+
+Renovation R1–R7 and the subsequent agreed UX polish should be completed predominantly as local
+work-branch packages before the next accumulated production candidate is proposed. Local isolated
+tests, documentation, small ordinary commits, and pushes of working branches continue.
+
+- No successful package triggers deployment or a full production release gate automatically.
+- The next accumulated release candidate, its immutable SHA, its full gate, and deployment each
+  require separate owner authorization.
+- Registration remains invitation-only and broad public launch is deferred pending the required
+  RKN procedure; this operational context does not weaken any security, privacy, backup, rollback,
+  or release control.
+- A confirmed critical security incident may justify a separately proposed and separately approved
+  hotfix and gate. No package or operator may invoke that exception unilaterally.
+- Production remains unchanged throughout the freeze unless one of those explicit approvals is
+  recorded.
+
 ## ADR candidates
 
-### ADR-R1-001 — Retire ordinary Catalogue contributions
+### ADR-R1-001 — Owner-Admin-Only Catalogue Governance
 
-**Brief-recorded direction:** ordinary users lose new contribution/correction writes while
-historical submissions remain preserved. Implementation still requires explicit package approval.
+**State:** `ACCEPTED` on 2026-10-27 under PRD-01.
 
-**Decision still needed:** whether reviewers may author or only review, how pending submissions are
-handled, and which source-of-truth clauses explicitly supersede the old contribution contract.
-
-Current approved docs and implementation allow an authenticated user to create, list, inspect, and
-withdraw a contribution. The new direction forbids that path. If approved, the safe sequence is:
-
-1. update the authoritative role contract;
-2. reject ordinary-user writes server-side while preserving read/history and existing rows;
-3. cover owner, reviewer, ordinary-user, and guest authorization;
-4. remove or replace contribution and correction UI entry points;
-5. document handling of pending historical contributions.
+The ADR defines the complete Guest / Ordinary User / Catalogue Reviewer / Owner Admin matrix,
+preserves historical workflows without migration, and separates delegated non-publishing review
+from canonical and publication mutations. See
+[ADR-R1-001](adr/ADR-R1-001-catalogue-governance.md).
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 

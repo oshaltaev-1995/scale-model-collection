@@ -5,6 +5,12 @@
 > background, orientation, framing and restrained catalogue presentation without reopening this
 > closed factory, rewriting historical assets or authorizing a new generation batch.
 
+> **R1C governance supersession — 2026-10-27.** This document preserves historical factory and
+> operator evidence. Its reviewer provisioning/approval commands are not current application-role
+> authority. Under ADR-R1-001, application canonical/publication mutations are Owner/Admin-only,
+> and any host/operator use requires an explicit Owner-authorized audited procedure. R1C ran no
+> factory, campaign, generation, approval, or image mutation.
+
 ## Status and reason for insertion
 
 P3.6B is an owner-approved production package between the closed P3.6A-R1 revision and P3.7.

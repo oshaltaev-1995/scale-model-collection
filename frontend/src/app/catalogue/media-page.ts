@@ -156,7 +156,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
         }),
       );
       this.message.set(
-        $localize`:@@catalogueMediaSubmitted:The image is processing and will remain pending until a reviewer decides.`,
+        $localize`:@@catalogueMediaSubmitted:The image is processing and will remain pending until an Owner Admin makes the publication decision.`,
       );
       this.resetForm();
       this.loadSubmissions(true);

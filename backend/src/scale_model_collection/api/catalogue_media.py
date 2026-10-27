@@ -1278,7 +1278,7 @@ async def approve_catalogue_media(
     media_id: UUID,
     payload: ReviewReasonRequest,
     request: Request,
-    auth: ReviewerUnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1507,7 +1507,7 @@ async def hide_catalogue_media(
     media_id: UUID,
     payload: ModerationReasonRequest,
     request: Request,
-    auth: ReviewerUnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1549,7 +1549,7 @@ async def hide_catalogue_media(
 async def unhide_catalogue_media(
     media_id: UUID,
     request: Request,
-    auth: ReviewerUnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1588,7 +1588,7 @@ async def unhide_catalogue_media(
 async def make_catalogue_media_primary(
     media_id: UUID,
     request: Request,
-    auth: ReviewerUnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:

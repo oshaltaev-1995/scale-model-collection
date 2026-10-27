@@ -1,19 +1,15 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import {
   CatalogueContribution,
   CatalogueContributionService,
-  CorrectionContributionInput,
-  MissingItemContributionInput,
-  MissingSeriesContributionInput,
 } from '../core/catalogue-contribution.service';
 import { AuthService } from '../core/auth.service';
 import { canManageCatalogue } from '../core/catalogue-access';
-import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
@@ -25,49 +21,16 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 export class ContributionsPage implements OnInit {
   protected readonly auth = inject(AuthService);
   private readonly api = inject(CatalogueContributionService);
-  private readonly catalogue = inject(CatalogueService);
-  private readonly route = inject(ActivatedRoute);
 
   protected readonly contributions = signal<CatalogueContribution[]>([]);
   protected readonly reviewQueue = signal<CatalogueContribution[]>([]);
-  protected readonly target = signal<CatalogueItemReference | null>(null);
   protected readonly loading = signal(true);
-  protected readonly submitting = signal(false);
   protected readonly actionPendingId = signal('');
   protected readonly error = signal('');
-  protected readonly notice = signal('');
   protected readonly reviewNotes = signal<Record<string, string>>({});
   protected readonly canManageCatalogue = canManageCatalogue;
 
-  protected mode: 'missing_item' | 'missing_series' | 'correction' = 'missing_item';
-  protected manufacturerName = '';
-  protected name = '';
-  protected brandName = '';
-  protected seriesName = '';
-  protected scaleDenominator = '43';
-  protected articleNumber = '';
-  protected issueNumber = '';
-  protected prototypeModel = '';
-  protected colourName = '';
-  protected releaseDate = '';
-  protected alias = '';
-  protected variantDescription = '';
-  protected explanation = '';
-  protected evidenceUrl = '';
-  protected evidenceReference = '';
-
   ngOnInit(): void {
-    const targetId =
-      this.route.snapshot.queryParamMap.get('targetCatalogueItemId') ??
-      this.route.snapshot.queryParamMap.get('catalogueItemId');
-    if (targetId) {
-      this.mode = 'correction';
-      this.scaleDenominator = '';
-      this.catalogue.getItem(targetId).subscribe({
-        next: (target) => this.target.set(target),
-        error: (error) => this.error.set(this.api.errorMessage(error)),
-      });
-    }
     this.load();
   }
 
@@ -87,136 +50,6 @@ export class ContributionsPage implements OnInit {
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });
     }
-  }
-
-  protected submit(): void {
-    this.error.set('');
-    this.notice.set('');
-    if (!this.explanation.trim()) {
-      this.error.set(
-        $localize`:@@contributionExplanationRequired:Explain why this Catalogue change is needed.`,
-      );
-      return;
-    }
-    const input =
-      this.mode === 'correction'
-        ? this.correctionInput()
-        : this.mode === 'missing_series'
-          ? this.missingSeriesInput()
-          : this.missingInput();
-    if (!input) return;
-    this.submitting.set(true);
-    this.api
-      .create(input)
-      .pipe(finalize(() => this.submitting.set(false)))
-      .subscribe({
-        next: (created) => {
-          this.notice.set(
-            $localize`:@@contributionSubmitted:Your Catalogue proposal was submitted for review.`,
-          );
-          this.contributions.update((rows) => [created, ...rows]);
-          this.resetForm();
-        },
-        error: (error) => this.error.set(this.api.errorMessage(error)),
-      });
-  }
-
-  private missingInput(): MissingItemContributionInput | null {
-    if (!this.manufacturerName.trim() || !this.name.trim()) {
-      this.error.set(
-        $localize`:@@contributionIdentityRequired:Manufacturer and model name are required.`,
-      );
-      return null;
-    }
-    const proposed: MissingItemContributionInput['proposed'] = {
-      manufacturer_name: this.manufacturerName.trim(),
-      name: this.name.trim(),
-    };
-    this.addOptionalStrings(proposed);
-    const scaleText = this.scaleDenominator ?? '';
-    const scale = Number(scaleText);
-    if (scaleText.trim() && Number.isInteger(scale) && scale > 0) {
-      proposed.scale_denominator = scale;
-    }
-    return {
-      contribution_type: 'missing_item',
-      proposed,
-      explanation: this.explanation.trim(),
-      ...this.evidenceInput(),
-    };
-  }
-
-  private correctionInput(): CorrectionContributionInput | null {
-    const target = this.target();
-    if (!target) {
-      this.error.set(
-        $localize`:@@contributionTargetRequired:Choose an existing Catalogue entry to correct.`,
-      );
-      return null;
-    }
-    const proposed: Record<string, string | number> = {};
-    this.addOptionalStrings(proposed);
-    if (this.manufacturerName.trim()) proposed['manufacturer_name'] = this.manufacturerName.trim();
-    if (this.name.trim()) proposed['name'] = this.name.trim();
-    const scaleText = this.scaleDenominator ?? '';
-    const scale = Number(scaleText);
-    if (scaleText.trim() && Number.isInteger(scale) && scale > 0) {
-      proposed['scale_denominator'] = scale;
-    }
-    if (!Object.keys(proposed).length) {
-      this.error.set($localize`:@@contributionChangeRequired:Enter at least one proposed change.`);
-      return null;
-    }
-    return {
-      contribution_type: 'correction',
-      target_catalogue_item_id: target.id,
-      proposed,
-      explanation: this.explanation.trim(),
-      ...this.evidenceInput(),
-    };
-  }
-
-  private missingSeriesInput(): MissingSeriesContributionInput | null {
-    if (!this.manufacturerName.trim() || !this.seriesName.trim()) {
-      this.error.set(
-        $localize`:@@contributionSeriesIdentityRequired:Manufacturer and series name are required.`,
-      );
-      return null;
-    }
-    return {
-      contribution_type: 'missing_series',
-      proposed: {
-        manufacturer_name: this.manufacturerName.trim(),
-        series_name: this.seriesName.trim(),
-      },
-      explanation: this.explanation.trim(),
-      ...this.evidenceInput(),
-    };
-  }
-
-  private addOptionalStrings(target: Record<string, string | number>): void {
-    for (const [key, value] of Object.entries({
-      brand_name: this.brandName,
-      series_name: this.seriesName,
-      article_number: this.articleNumber,
-      issue_number: this.issueNumber,
-      prototype_model: this.prototypeModel,
-      colour_name: this.colourName,
-      release_date: this.releaseDate,
-      alias: this.alias,
-      variant_description: this.variantDescription,
-    })) {
-      if (value.trim()) target[key] = value.trim();
-    }
-  }
-
-  private evidenceInput(): { evidence_url?: string; evidence_reference?: string } {
-    return {
-      ...(this.evidenceUrl.trim() ? { evidence_url: this.evidenceUrl.trim() } : {}),
-      ...(this.evidenceReference.trim()
-        ? { evidence_reference: this.evidenceReference.trim() }
-        : {}),
-    };
   }
 
   protected withdraw(row: CatalogueContribution): void {
@@ -304,24 +137,5 @@ export class ContributionsPage implements OnInit {
       correction: $localize`:@@contributionTypeCorrection:Catalogue correction`,
     };
     return labels[type];
-  }
-
-  private resetForm(): void {
-    this.explanation = '';
-    this.evidenceUrl = '';
-    this.evidenceReference = '';
-    this.variantDescription = '';
-    if (this.mode !== 'correction') {
-      this.manufacturerName = '';
-      this.name = '';
-      this.brandName = '';
-      this.seriesName = '';
-      this.articleNumber = '';
-      this.issueNumber = '';
-      this.prototypeModel = '';
-      this.colourName = '';
-      this.releaseDate = '';
-      this.alias = '';
-    }
   }
 }

@@ -490,25 +490,29 @@ Personal Collection search and all import/export independence remain unchanged. 
 
 ## P3.4 — Catalogue contribution workflow
 
-Status: **CLOSED**. Authenticated collectors can propose a missing CatalogueItem or a typed basic
-correction without receiving canonical write access. Pending proposals preserve evidence and, for
-corrections, submission-time current values. A distinct authorized reviewer approves or rejects;
-stale corrections conflict, approval is transactional/repeat-safe, and only allow-listed Catalogue
-fields pass through `CatalogueMutationService`. Rejection and withdrawal remain in user history.
+Status: **CLOSED / GOVERNANCE SUPERSEDED BY R1C**. P3.4 delivered the original authenticated
+collector proposal workflow. ADR-R1-001 now makes the global Catalogue centrally administered:
+ordinary users and Catalogue Reviewers cannot create new contributions or corrections. Historical
+pending proposals preserve evidence and submission-time values; their owners may still read and
+withdraw them, a Reviewer may inspect and reject them, and only Owner/Admin may approve one into
+canonical data. Stale corrections still conflict, approval remains transactional/repeat-safe, and
+only allow-listed Catalogue fields pass through `CatalogueMutationService`.
 
-The narrow `is_catalogue_reviewer` capability is enforced server-side and does not create a general
-RBAC/admin platform. Likely duplicates warn without deciding identity; article alone remains unsafe.
-Approval never relinks a CollectionItem. The lightweight EN/RU contributor history and reviewer
-queue expose no ingestion or historical-evidence internals. Merge/delete, bulk edits, reputation,
-discussion, notifications, media, and broader community moderation remain deferred. See
+The narrow `is_catalogue_reviewer` capability is enforced server-side for delegated queue review
+and rejection and does not create a general RBAC/admin platform. Likely duplicates warn without
+deciding identity; article alone remains unsafe. Approval never relinks a CollectionItem. The
+lightweight EN/RU historical contributor view and review queue expose no ingestion or
+historical-evidence internals. All contribution rows, provenance, UUIDs and audit events remain
+retained. See ADR-R1-001 and
 `PLATFORM_P3_4_CATALOGUE_CONTRIBUTIONS.md`.
 
 ## P3.5 — Duplicate detection and merge strategy
 
-Status: **CLOSED**. Exact deterministic hints assist the narrow Catalogue reviewer but never decide
-identity. A reviewer explicitly selects the survivor, reviews a non-mutating relationship-aware
-preview, supplies a reason, and confirms a fingerprint-bound atomic operation. Identity conflicts
-and stale plans fail closed.
+Status: **CLOSED / GOVERNANCE SUPERSEDED BY R1C**. Exact deterministic hints assist a Catalogue
+Reviewer or Owner/Admin but never decide identity. Either role may compare candidates and build a
+non-mutating relationship-aware preview; only Owner/Admin may select the final operation parameters,
+supply the reason and execute the fingerprint-bound atomic merge. Identity conflicts and stale plans
+fail closed.
 
 The duplicate remains a traceable tombstone redirect. CollectionItem FKs and active Catalogue
 evidence move to the survivor without changing personal metadata; SourceRecord and contribution
@@ -519,14 +523,18 @@ merged. See `PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`.
 
 ## P3.6 — Catalogue media
 
-Status: **CLOSED**. Shared Catalogue images now use a dedicated aggregate, Catalogue-only object-key
-namespace, versioned rights declaration, server-side validation/derivatives, and explicit reviewer
-moderation. Only approved rows can appear in bounded gallery and primary projections; exact-byte
-duplicates remain non-published evidence records, and PostgreSQL enforces zero/one approved primary.
+Status: **CLOSED / GOVERNANCE SUPERSEDED BY R1C**. Shared Catalogue images use a dedicated aggregate,
+Catalogue-only object-key namespace, versioned rights declaration and server-side
+validation/derivatives. Owner/Admin controls upload, approval, hide/restore, primary selection and
+cohort publication. A Catalogue Reviewer may inspect evidence, reject, use the bounded
+non-publishing review action and record illustration suitability. Only approved, otherwise eligible
+rows can appear in bounded gallery and primary projections; exact-byte duplicates remain
+non-published evidence records, and PostgreSQL enforces zero/one approved primary.
 
 Private CollectionItem photos are never promoted or used as fallback. P3.5 merge preview and
 execution preserve Catalogue-media rights/history and deterministic primary behavior. Existing P3.3
-surfaces receive only an approved primary thumbnail. Collector and reviewer flows are EN/RU complete;
+surfaces receive only an approved primary thumbnail. Historical records remain retained and the
+Owner/Reviewer flows are EN/RU complete;
 the withdrawn Catalogue Browse/Search/Detail scope remains withdrawn. Production activation remains
 gated on final legal review of declaration/terms wording. See `PLATFORM_P3_6_CATALOGUE_MEDIA.md`.
 
@@ -732,7 +740,7 @@ Potential sources:
 - manufacturer documentation;
 - packaging;
 - collector references;
-- user contributions;
+- reviewed historical contributions;
 - later external datasets.
 
 Avoid presenting uncertain catalogue data as unquestionable fact.
@@ -750,7 +758,8 @@ Phase 3 is complete when:
 2. physical items can optionally link to them;
 3. catalogue does not replace personal ownership data;
 4. search/discovery works;
-5. contribution/correction flow exists;
+5. Catalogue governance preserves historical contribution provenance while restricting canonical
+   authoring and publication to Owner/Admin;
 6. duplicate strategy exists;
 7. catalogue media is separated from private media;
 8. privacy is preserved.

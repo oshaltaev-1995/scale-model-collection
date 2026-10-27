@@ -10,6 +10,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
 from scale_model_collection.api.catalogue_review_auth import ReviewerAuth, ReviewerUnsafeAuth
+from scale_model_collection.api.owner_admin_auth import OwnerAdminUnsafeAuth
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.catalogue_contributions import (
     ContributionCreate,
@@ -165,7 +166,7 @@ async def _response(
 async def submit_contribution(
     payload: ContributionCreate,
     request: Request,
-    auth: UnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
 ) -> CatalogueContributionResponse:
     try:
@@ -303,7 +304,7 @@ async def approve_catalogue_contribution(
     contribution_id: UUID,
     payload: ReviewDecision,
     request: Request,
-    auth: ReviewerUnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
 ) -> CatalogueContributionResponse:
     try:

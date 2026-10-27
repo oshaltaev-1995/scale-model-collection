@@ -215,32 +215,37 @@ uses this API and the existing Catalogue search endpoint; no provenance/staging 
 ownership data cross the projection boundary. Import/export and personal search do not invoke the
 matcher. See `PLATFORM_P3_3_CATALOGUE_MATCHING.md`.
 
-### Catalogue contribution review
+### Catalogue contribution history and review
 
-P3.4 adds one dedicated `CatalogueContribution` aggregate rather than coupling collector proposals
-to trusted bulk ingestion. Contributor endpoints are authenticated and owner-scoped. Reviewer
-endpoints require the server-side `User.is_catalogue_reviewer` capability; frontend visibility is
-never authorization, and a reviewer cannot approve their own proposal.
+P3.4 added one dedicated `CatalogueContribution` aggregate rather than coupling collector proposals
+to trusted bulk ingestion. ADR-R1-001 closes new ordinary-user and Reviewer submissions: the create
+route is Owner/Admin-only as a compatibility path, while normal administrative creation uses the
+canonical authoring API. Historical contributor reads and pending withdrawal remain owner-scoped.
+Reviewer queue inspection and rejection require the server-side `User.is_catalogue_reviewer`
+capability; frontend visibility is never authorization. Approval into canonical data requires
+Owner/Admin.
 
-Typed request schemas become bounded persisted JSON plus a correction snapshot. Approval opens one
-transaction, locks the proposal and target, revalidates the stored payload, checks an exact
+Typed request schemas remain bounded persisted JSON plus a correction snapshot. Owner approval
+opens one transaction, locks the proposal and target, revalidates the stored payload, checks an exact
 duplicate or the relevant submission snapshot, and invokes `CatalogueMutationService`. The same
 transaction records outcome, resulting CatalogueItem, and audit event. Repeated approval returns the
 same result, while stale correction state fails with an explicit conflict. Evidence URLs remain
 untrusted strings and are not fetched. No contribution action writes CollectionItem linkage or
 personal metadata.
 
-The Angular route provides missing/correction forms, private contribution history, and a compact
-review queue. It displays current-to-proposed values and likely Catalogue candidates without
-exposing ingestion batches or historical-evidence internals. There is no generic admin console,
-notification platform, or community subsystem.
+The Angular route is retained as an authenticated historical/review surface: it provides private
+contribution history and a compact review queue without any creation form. It displays
+current-to-proposed values and likely Catalogue candidates without exposing ingestion batches or
+historical-evidence internals. Reviewer mutation controls are limited to rejection; approval is
+Owner-only. There is no generic admin console, notification platform, or community subsystem.
 
 ### Catalogue duplicate review and canonical resolution
 
-P3.5 adds a small `catalogue_merges` domain/service and reviewer API to the modular monolith. Exact
-candidate discovery only narrows review. Preview reads the full known CatalogueItem dependency graph
-and hashes the Item snapshots, references, actions, and conflicts. Execution locks the explicitly
-ordered pair, recomputes the plan, defers only the four Item-local composite evidence constraints,
+P3.5 adds a small `catalogue_merges` domain/service and review API to the modular monolith. Exact
+candidate discovery only narrows review. A Reviewer or Owner/Admin may inspect candidates and build
+a preview over the full known CatalogueItem dependency graph, hashing Item snapshots, references,
+actions, and conflicts. Owner-only execution locks the explicitly ordered pair, recomputes the plan,
+defers only the four Item-local composite evidence constraints,
 then rewires all active relationships and records the tombstone, merge decision, and audit in one
 transaction.
 
@@ -258,12 +263,13 @@ polymorphic. Both domains reuse the low-level object-storage adapter, image deco
 generator, durable background-job queue, and signed-grant primitives, but authorization, database
 rows, object namespaces, DTOs, lifecycle, cleanup, and export boundaries remain separate.
 
-Collectors create a bounded Catalogue upload intent and upload directly to a Catalogue quarantine
+Owner/Admin creates a bounded Catalogue upload intent and uploads directly to a Catalogue quarantine
 key. Finalization captures a validated versioned rights declaration and queues processing. The
 worker promotes the exact validated bytes into a private Catalogue original, creates deterministic
 metadata-free derivatives, computes SHA-256, and leaves the result pending review or exact-duplicate.
-The narrow Catalogue reviewer API approves/rejects, hides/restores, and selects the primary using
-row locks, a review fingerprint, audit events, and database constraints.
+Owner/Admin approves, hides/restores, and selects the primary using row locks, a review fingerprint,
+audit events, and database constraints. A Catalogue Reviewer may inspect evidence, reject unsuitable
+media, perform the bounded non-publishing review action, and record illustration suitability.
 
 Normal compact downstream projections and P3.3 suggestions batch-load approved primary thumbnails.
 Catalogue Browse instead loads the 960-pixel gallery derivative for high-DPI cards, while Catalogue
@@ -294,10 +300,12 @@ fully text-only packet, without copying ordinary web images into storage or cond
 
 Normal projections continue to query P3.6 only. A direct approved primary wins; otherwise one
 published illustration job may provide a labelled exact/base/family fallback to several distinct
-CatalogueItems. Reviewer approval/rejection remains the only publication decision, and P3.5 merge
-planning includes the Item-to-illustration mapping. The staged assistant supervisor is not another
+CatalogueItems. Owner approval remains the media publication decision; Reviewer rejection and
+suitability decisions cannot independently publish bytes. P3.5 merge planning includes the
+Item-to-illustration mapping. The staged assistant supervisor is not another
 queue: it reads deterministically prioritized pending candidates, applies the existing moderation
-transition only after strict policy validation, and appends campaign provenance to `AuditEvent`.
+transition only under explicit Owner-authorized operator procedures after strict policy validation,
+and appends campaign provenance to `AuditEvent`.
 Those events and current job state provide replay-safe checkpoints and a separate deep-research
 queue without changing normal reads.
 

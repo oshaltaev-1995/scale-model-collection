@@ -128,6 +128,7 @@ async def _authenticate(
         # reviewer identity exercises the independent moderation boundary.
         users["catalogue-media-collector@example.com"].is_owner_admin = True
         reviewer_user.is_catalogue_reviewer = True
+        reviewer_user.is_owner_admin = True
         return (
             collector_headers,
             reviewer_headers,
@@ -576,9 +577,13 @@ async def test_reviewer_cannot_upload_and_owner_intent_is_idempotent(
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     owner, reviewer, database, _settings, _storage = catalogue_media_context
-    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+    owner_headers, reviewer_headers, _owner_id, reviewer_id = await _authenticate(
         catalogue_media_context
     )
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
     item_id = await _catalogue_item(database, "Owner upload boundary")
     request_id = uuid4()
     payload = {
@@ -626,7 +631,7 @@ async def test_owner_manual_generated_candidate_can_enter_review_without_factory
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     owner, _reviewer, database, settings, storage = catalogue_media_context
-    owner_headers, reviewer_headers, owner_id, _reviewer_id = await _authenticate(
+    owner_headers, reviewer_headers, owner_id, reviewer_id = await _authenticate(
         catalogue_media_context
     )
     item_id = await _catalogue_item(database, "Manual prepared illustration")
@@ -667,6 +672,23 @@ async def test_owner_manual_generated_candidate_can_enter_review_without_factory
     )
     current = await owner.get(f"/api/v1/catalogue/review/media/{media_id}", headers=owner_headers)
     assert current.status_code == 200, current.text
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
+    reviewer_queue = await _reviewer.get(
+        "/api/v1/catalogue/review/media/queue", headers=reviewer_headers
+    )
+    assert reviewer_queue.status_code == 200
+    denied_approval = await _reviewer.post(
+        f"/api/v1/catalogue/review/media/{media_id}/approve",
+        headers=reviewer_headers,
+        json={
+            "review_fingerprint": current.json()["review_fingerprint"],
+            "reason": "A reviewer cannot grant publication state.",
+        },
+    )
+    assert denied_approval.status_code == 403
     approved = await owner.post(
         f"/api/v1/catalogue/review/media/{media_id}/approve",
         headers=owner_headers,
@@ -677,6 +699,39 @@ async def test_owner_manual_generated_candidate_can_enter_review_without_factory
     )
     assert approved.status_code == 200, approved.text
     assert approved.json()["status"] == "approved"
+    assert (
+        await _reviewer.post(
+            f"/api/v1/catalogue/review/media/{media_id}/primary",
+            headers=reviewer_headers,
+            json={},
+        )
+    ).status_code == 403
+    assert (
+        await _reviewer.post(
+            f"/api/v1/catalogue/review/media/{media_id}/hide",
+            headers=reviewer_headers,
+            json={"reason": "Reviewer cannot change publication state."},
+        )
+    ).status_code == 403
+    hidden = await owner.post(
+        f"/api/v1/catalogue/review/media/{media_id}/hide",
+        headers=owner_headers,
+        json={"reason": "Owner publication control check."},
+    )
+    assert hidden.status_code == 200 and hidden.json()["status"] == "hidden"
+    assert (
+        await _reviewer.post(
+            f"/api/v1/catalogue/review/media/{media_id}/unhide",
+            headers=reviewer_headers,
+            json={},
+        )
+    ).status_code == 403
+    restored = await owner.post(
+        f"/api/v1/catalogue/review/media/{media_id}/unhide",
+        headers=owner_headers,
+        json={},
+    )
+    assert restored.status_code == 200 and restored.json()["status"] == "approved"
     reviewer_select = await _reviewer.post(
         f"/api/v1/catalogue/review/media/{media_id}/select", headers=reviewer_headers, json={}
     )
@@ -700,9 +755,13 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     owner, reviewer, database, _settings, storage = catalogue_media_context
-    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+    owner_headers, reviewer_headers, _owner_id, reviewer_id = await _authenticate(
         catalogue_media_context
     )
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
     async with database.sessions.begin() as session:
         mutation = CatalogueMutationService(session)
         manufacturer = await mutation.resolve_or_create_manufacturer("DeAgostini")
@@ -910,6 +969,10 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
         },
     )
     assert suitable.status_code == 200
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
     reviewer_publish = await reviewer.post(
         f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
         headers=reviewer_headers,
@@ -1486,7 +1549,7 @@ async def test_rights_validation_exact_duplicate_and_withdrawal(
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     collector, reviewer, database, settings, storage = catalogue_media_context
-    collector_headers, reviewer_headers, _collector_id, _reviewer_id = await _authenticate(
+    collector_headers, reviewer_headers, _collector_id, reviewer_id = await _authenticate(
         catalogue_media_context
     )
     item_id = await _catalogue_item(database)
@@ -1509,6 +1572,10 @@ async def test_rights_validation_exact_duplicate_and_withdrawal(
         },
     )
     assert blocked.status_code == 409
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
     rejected = await reviewer.post(
         f"/api/v1/catalogue/review/media/{duplicate['id']}/reject",
         headers=reviewer_headers,

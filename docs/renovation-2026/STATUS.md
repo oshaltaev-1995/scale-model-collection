@@ -4,12 +4,15 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R1B — complete; acceptance gate `PASS`
+**Current package:** R1C — complete; acceptance gate `PASS`
 
-**Implementation:** cumulative R1A + R1B candidate complete on `codex/renovation-r1b`; not merged
-or deployed
+**Implementation:** cumulative R1A + R1B + R1C candidate complete on
+`codex/renovation-r1c`; not merged or deployed
 
-**Next package:** none authorized; R1C was not started
+**Next package:** none authorized; R1D is the recommended next bounded package
+
+**Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
+package `PASS`
 
 ## R0 foundation
 
@@ -63,15 +66,47 @@ Exchange authorization policy:
 documentation checks. `AUD1-001` is closed at repository/package level only. Production remains
 `NOT TESTED`; the package was not merged, released, or deployed.
 
+## R1C outcome
+
+R1C closed repository-level governance conflict `AUD9-002` under owner-approved PRD-01 and
+ADR-R1-001:
+
+- the global Catalogue is now documented and enforced as an Owner-Admin-governed reference base;
+- Guest and Ordinary User access remains read-only, while personal Collection/Wishlist operations
+  keep their existing private scopes;
+- Ordinary Users and Catalogue Reviewers receive server-side denial for new contribution/correction
+  writes; misleading forms, navigation, detail, and physical-item entry points are removed;
+- Catalogue Reviewers retain delegated queue/evidence inspection, rejection, duplicate preview,
+  and non-publishing illustration suitability, but cannot approve canonical changes, execute a
+  merge, or change Catalogue-media publication state;
+- Owner Admin retains canonical authoring/edit/publish, historical contribution approval, merge
+  execution, media/source/provenance administration, and final publication;
+- existing UUIDs, data, images, rights, provenance, audit/social events, contribution rows, and
+  pending/terminal histories are preserved without migration or automatic state changes;
+- authoritative product/domain/architecture/security/roadmap documents now agree with the accepted
+  matrix, while historical package records carry explicit supersession notices.
+
+**Package gate:** `PASS` after isolated direct-API role/security tests, full frontend unit/lint/i18n
+and localized builds, focused browser role/responsive/accessibility checks, focused R1A/R1B
+regressions, documentation/link/hygiene checks, and no schema change. Production remains
+`NOT TESTED`; the package was not merged, released, or deployed.
+
+## Production Freeze
+
+OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
+local work-branch packages. Isolated tests, documentation, small commits, and branch pushes
+continue. A package does not automatically start a production gate or deployment. The next
+accumulated candidate, full release gate, and deployment each require separate owner approval.
+A confirmed critical security incident may justify a separately approved hotfix; the exception is
+never automatic.
+
 ## Confirmed facts still requiring action
 
-1. Ordinary-user Catalogue contribution/correction writes conflict with the owner-admin-only
-   direction recorded in the supplied brief.
-2. Brief-recorded mistaken-entry deletion conflicts with the current authoritative
+1. Brief-recorded mistaken-entry deletion conflicts with the current authoritative
    terminal-state/archive-first invariant.
-3. Community notification deep links have owner evidence and a strong fragment/read-path
+2. Community notification deep links have owner evidence and a strong fragment/read-path
    hypothesis, but no verified root cause yet.
-4. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
+3. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
    and not a Wishlist merge.
 
 ## Owner-approved future principle
@@ -83,8 +118,6 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Owner decisions requested before later packages
 
-- Decide whether to approve R1C under brief-recorded PRD-01; choose reviewer rights (review-only, or
-  reviewer authoring plus review), then approve the source-of-truth amendment and transition.
 - Choose the mistaken-entry model in ADR-R4-001.
 - Approve or reject PRD-17 aggregation and specify all-sort, pagination, unavailable states,
   removal, refresh, and navigation; Wishlist remains separate.
@@ -92,11 +125,11 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R1B. No R1C, R2, redesign, merge, release, or deployment is authorized.
+Stop after R1C. R1D, R2, redesign, merge, release, and deployment are not authorized.
 
-The cumulative R1A + R1B branch is ready to **enter** a protected release gate, not ready to deploy:
-the gate still needs an exact immutable candidate, current production SHA verification,
-backup/rollback readiness, deployment authorization, and post-deploy production smoke. If R1B
-release preparation delays the P1 privacy correction, R1A is the smaller and safer independent
-privacy-hotfix candidate; it still requires its own protected release gate and explicit deployment
-authorization.
+Under the Production Freeze, the cumulative R1A + R1B + R1C branch is a locally verified candidate,
+not a release candidate and not ready to deploy. A later accumulated gate must bind an exact
+immutable candidate, verify current production SHA, confirm backup/rollback readiness, receive
+explicit gate/deployment authorization, and include post-deploy production smoke. A confirmed
+critical security incident may be proposed separately as a hotfix but cannot bypass those explicit
+approvals.

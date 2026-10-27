@@ -256,6 +256,9 @@ describe('App', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('a[routerlink="/catalogue/media"]')).toBeNull();
     expect(
+      fixture.nativeElement.querySelector('a[routerlink="/catalogue/contributions"]'),
+    ).toBeNull();
+    expect(
       fixture.nativeElement.querySelector('a[routerlink="/catalogue/media-review"]'),
     ).toBeNull();
     expect(fixture.nativeElement.querySelector('a[routerlink="/catalogue/duplicates"]')).toBeNull();
@@ -268,6 +271,9 @@ describe('App', () => {
     expect(
       fixture.nativeElement.querySelector('a[routerlink="/catalogue/duplicates"]'),
     ).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('a[routerlink="/catalogue/contributions"]'),
+    ).toBeNull();
   });
 
   it('exposes the current page in authenticated mobile navigation', async () => {

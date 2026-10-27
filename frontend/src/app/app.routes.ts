@@ -318,6 +318,7 @@ export const routes: Routes = [
   },
   {
     path: 'catalogue/contributions',
+    canActivate: [authenticatedGuard],
     loadComponent: () =>
       import('./catalogue/contributions-page').then((module) => module.ContributionsPage),
   },

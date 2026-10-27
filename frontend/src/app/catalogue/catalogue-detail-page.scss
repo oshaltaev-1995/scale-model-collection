@@ -116,11 +116,10 @@
   align-items: start;
   display: grid;
   gap: 1rem;
-  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .facts,
-.contribution-callout,
 .exchange-section,
 .provenance {
   background: var(--smc-surface);

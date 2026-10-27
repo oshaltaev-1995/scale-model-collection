@@ -1,5 +1,10 @@
 # Catalogue completion checkpoint — 2026-10-22
 
+> **R1C governance supersession — 2026-10-27.** This checkpoint remains historical deployment
+> evidence. ADR-R1-001 is the current application authorization contract: technical approval,
+> canonical changes, media publication state and final publication are Owner/Admin-only;
+> Catalogue Reviewers retain bounded non-publishing review and suitability decisions.
+
 Status: **DEPLOYED AND VERIFIED**. Application release
 `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208` is live on schema
 `20261022_0060`; this checkpoint does not close all of P7 or RELEASE-LEGAL.

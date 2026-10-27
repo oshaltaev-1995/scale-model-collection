@@ -1,5 +1,11 @@
 # Platform P3.4 — Catalogue Contributions and Review
 
+> **R1C governance supersession — 2026-10-27.** This document retains the historical P3.4
+> implementation record. ADR-R1-001 is the current authority: ordinary users and Catalogue
+> Reviewers cannot create new contributions/corrections; owners may still read and withdraw their
+> own pending historical rows; Reviewers may inspect and reject; only Owner/Admin may approve into
+> canonical data. Existing rows, evidence, provenance, UUIDs and audit events are preserved.
+
 ## Closure status
 
 P3.4 is closed as the first bounded collector contribution workflow. A user contribution is a

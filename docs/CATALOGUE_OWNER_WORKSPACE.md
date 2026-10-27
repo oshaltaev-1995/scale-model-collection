@@ -1,5 +1,10 @@
 # Catalogue owner workspace
 
+> **R1C governance update — 2026-10-27.** The deployed status, release SHA, schema, and production
+> counts below describe the historical 2026-10-21 checkpoint. The Owner-only approval/publication
+> wording in this document is the ADR-R1-001 contract implemented on the unmerged, undeployed R1C
+> work branch; it is not a claim that R1C is live in production.
+
 Status: **DEPLOYED**, 2026-10-21. Application release
 `49a768351c862372c0e69c24b9ba96b135f207d6` and schema `20261021_0058`
 are live. Protected release evidence is recorded in
@@ -22,9 +27,11 @@ rather than a database/import/deployment operation:
   series, manufacturer, or persistent presentation group.
 
 Backend authorization is authoritative. Owner/Admin alone can author records,
-upload shared Catalogue candidates, select publication lifecycle actions and
-download source-material archives. A Catalogue Reviewer can review exact
-item/media relationships but cannot author records or publish a cohort.
+upload shared Catalogue candidates, approve/hide/restore/select primary media,
+select publication lifecycle actions and download source-material archives. A
+Catalogue Reviewer can inspect evidence, reject unsuitable work, use the bounded
+non-publishing review action and review exact item/media suitability, but cannot
+author records or publish media or a cohort.
 Community Moderator alone gains no Catalogue permission. Personal
 `CollectionItem` photographs continue to use their separate private-media
 workflow.
@@ -41,7 +48,7 @@ workflow.
 | Continuing-series safety | `COMPLETE` | New drafts are excluded from the active revision and do not invalidate the already published media cohort. |
 | Persistent Saratov historical presentation | `COMPLETE` | The exact 52 UUIDs and their order are migrated into a presentation group without rewriting manufacturers or provenance. |
 | Manual Catalogue image upload | `COMPLETE` | Owner-only PNG/JPEG/WebP uses quarantine, validation, derivatives, rights evidence and idempotent request IDs. Draft items are resolved through the owner authoring endpoint rather than the published read surface. |
-| Review and cohort publication | `COMPLETE` | Technical approval, Owner candidate selection, item suitability and cohort publication are separate. Exact selection fingerprints, item lock versions and immutable publication membership fail closed for stale bytes or image-significant facts. Manufacturer scope covers catalogues without `series_id`. |
+| Review and cohort publication | `COMPLETE` | Owner technical approval, Owner candidate selection, delegated item suitability and Owner cohort publication are separate. Exact selection fingerprints, item lock versions and immutable publication membership fail closed for stale bytes or image-significant facts. Manufacturer scope covers catalogues without `series_id`. |
 | Source/derivative export | `COMPLETE` | Real original and selected derivative bytes plus a manifest and integrity hashes; scopes over 500 records are divided into bounded numbered parts with total/part metadata. |
 | Manufacturer/series logo workflow | `COMPLETE mechanism / per-file fallback` | Owner upload, validation, immutable history, disable, public projection and attribution are implemented. None of the 13 current external candidates has sufficient file-specific evidence for activation; see `CATALOGUE_LOGO_SOURCES.md`. |
 | Account-backed onboarding | `COMPLETE` | Home never forces navigation; completed/skipped state follows the account across browsers with local fallback. |
@@ -85,10 +92,11 @@ until it is reviewed and explicitly republished.
 4. Finalization is CSRF/origin protected and repeat-safe. The durable worker
    decodes the real bytes, enforces the existing size/pixel/format limits,
    strips metadata, preserves a private original and produces WebP derivatives.
-5. The candidate appears in the existing review workspace. A Catalogue
-   Reviewer may grant technical approval, but only Owner/Admin explicitly
-   selects which approved candidate represents the item. Selection appends a
-   new row and retires the prior active selection and suitability decision.
+5. The candidate appears in the existing review workspace. Owner/Admin grants
+   technical approval and explicitly selects which approved candidate represents
+   the item. A Catalogue Reviewer may inspect or reject unsuitable evidence and
+   record the separate item-suitability decision. Selection appends a new row and
+   retires the prior active selection and suitability decision.
 6. Technical approval or upload alone does not replace the currently published
    image. The exact selected bytes then receive a separate item-suitability
    decision. A decision request carries both the selection fingerprint and the

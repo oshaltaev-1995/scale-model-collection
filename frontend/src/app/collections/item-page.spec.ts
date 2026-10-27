@@ -962,6 +962,7 @@ describe('ItemPage collector view and edit modes', () => {
     expect(fixture.nativeElement.textContent).toContain('Not linked');
     expect(api.getCatalogueItem).not.toHaveBeenCalled();
     expect(api.getCatalogueSuggestions).toHaveBeenCalledWith(baseItem.id);
+    expect(fixture.nativeElement.querySelector('a[href="/catalogue/contributions"]')).toBeNull();
   });
 
   it('keeps matching advisory until the collector confirms and supports durable dismissal', async () => {
@@ -1085,6 +1086,7 @@ describe('ItemPage collector view and edit modes', () => {
     ).not.toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Some facts are not confirmed');
     expect(fixture.nativeElement.textContent).toContain('Sources');
+    expect(fixture.nativeElement.querySelector('a[href^="/catalogue/contributions"]')).toBeNull();
     click(fixture, 'Unlink');
     expect(setCatalogueLink).toHaveBeenCalledWith(baseItem.id, null);
     expect(editor(fixture).item()?.catalogue_item_id).toBeNull();

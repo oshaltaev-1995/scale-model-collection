@@ -11,6 +11,7 @@ from scale_model_collection.api.catalogue_review_auth import (
     ReviewerAuth,
     ReviewerUnsafeAuth,
 )
+from scale_model_collection.api.owner_admin_auth import OwnerAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_merges import (
     CatalogueMergeCandidate,
@@ -220,7 +221,7 @@ async def preview_catalogue_merge(
 async def execute_merge(
     payload: MergeExecute,
     request: Request,
-    auth: ReviewerUnsafeAuth,
+    auth: OwnerAdminUnsafeAuth,
     session: DBSession,
 ) -> MergeResultResponse:
     try:

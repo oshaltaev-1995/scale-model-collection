@@ -1,5 +1,10 @@
 # Platform P3.5 — Catalogue Duplicate Resolution and Controlled Merge
 
+> **R1C governance supersession — 2026-10-27.** This document retains the historical P3.5
+> implementation record. ADR-R1-001 is the current authority: Catalogue Reviewers may inspect
+> candidates and build non-mutating previews, while only Owner/Admin may execute a canonical merge.
+> Existing tombstones, merge history, UUIDs, provenance and audit records are preserved.
+
 ## Closure status
 
 P3.5 is closed as a reviewer-controlled canonical identity workflow. It provides deterministic

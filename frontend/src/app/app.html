@@ -84,15 +84,6 @@
       ><span class="nav-icon" aria-hidden="true"></span
       ><span i18n="@@navCatalogueBrowse">Catalogue</span></a
     >
-    <a
-      data-nav-icon="contribute"
-      routerLink="/catalogue/contributions"
-      routerLinkActive="active"
-      ariaCurrentWhenActive="page"
-      (click)="mobile && closeMobileMenu(false)"
-      ><span class="nav-icon" aria-hidden="true"></span
-      ><span i18n="@@navCatalogueContributions">Catalogue contributions</span></a
-    >
     @if (canManageCatalogue(auth.user())) {
       <a
         data-nav-icon="review"

@@ -7,11 +7,12 @@ The Catalogue review workspace treats a decision as a relationship between one s
 moderation (`approved`, `hidden`, factory QA) as an owner suitability decision, and it does not
 delete originals, derivatives, attempts, provenance, or historic decisions.
 
-Ordinary collectors can submit text proposals for a missing item, a missing series, or a factual
-correction. They cannot create or finalize shared Catalogue image uploads. Owner/Admin can upload
-a prepared photograph or prototype-illustration candidate for an exact Catalogue item from
-`/catalogue/media`; Catalogue Reviewer alone cannot upload shared bytes. Personal
-`CollectionItem` photographs remain a separate aggregate and workflow.
+ADR-R1-001 makes the global Catalogue centrally administered. Ordinary collectors and Catalogue
+Reviewers cannot submit a missing item, missing series, factual correction, or shared Catalogue
+image. Historical proposal rows remain available under their owner/review scopes. Owner/Admin can
+author canonical records and upload a prepared photograph or prototype-illustration candidate for
+an exact Catalogue item from `/catalogue/media`. Personal `CollectionItem` photographs remain a
+separate aggregate and workflow.
 
 ## Reviewer workflow
 

@@ -123,12 +123,12 @@ Suggestions expose only global Catalogue display facts, strength/ambiguity, and 
 codes—never private Item evidence, global provenance payloads, or the internal ordering weight.
 Dismissal audit records contain resource IDs but no personal matching fields.
 
-P3.4 contribution submissions are unsafe authenticated requests protected by the existing exact
-Origin and session-bound CSRF controls. Ordinary users can read and withdraw only their own pending
-proposals and cannot supply reviewer privilege through contribution payloads. The reviewer queue and
-decisions require the persisted `is_catalogue_reviewer` server capability; reviewers cannot act on
-their own proposals. This is a narrow Catalogue capability, not general RBAC or authorization based
-on frontend navigation.
+P3.4 contribution creation is an unsafe Owner/Admin-only compatibility request protected by the
+existing exact Origin and session-bound CSRF controls. Ordinary users and Catalogue Reviewers cannot
+create new proposals. Ordinary users can read and withdraw only their own pending historical rows.
+The review queue and rejection require the persisted `is_catalogue_reviewer` server capability;
+approval into canonical data requires Owner/Admin. This is a narrow Catalogue capability, not
+general RBAC or authorization based on frontend navigation.
 
 Persisted proposal payloads are type-specific and revalidated before application. Correction keys
 are allow-listed; arbitrary IDs, ownership/audit fields, historical-evidence structures, and unknown
@@ -138,9 +138,10 @@ the server does not fetch, scrape, redirect to, or mirror them. Contribution app
 identifiers; full evidence and proposed values remain in the contribution provenance row. Approval
 never changes CollectionItem fields or links.
 
-P3.5 candidate inspection requires the persisted Catalogue reviewer capability. Preview and execute
-also require the normal unsafe-request CSRF token and exact Origin; typed payloads accept only the two
-Item IDs, reviewed SHA-256, bounded reason, and literal confirmation. The server never trusts
+P3.5 candidate inspection and preview require the persisted Catalogue Reviewer capability or
+Owner/Admin. Execute requires Owner/Admin plus the normal unsafe-request CSRF token and exact Origin;
+typed payloads accept only the two Item IDs, reviewed SHA-256, bounded reason, and literal
+confirmation. The server never trusts
 frontend route visibility, candidate membership, or client-supplied affected counts. It locks and
 reloads both records, independently rebuilds the complete plan, blocks identity conflicts,
 self/cycle/obsolete destinations, and rejects stale fingerprints before mutation.
@@ -153,10 +154,10 @@ execution returns the existing decision and emits no second audit event.
 
 P3.6 shared Catalogue media is a separate authorization and storage domain from private Item media.
 Linking, importing, exporting, matching, or choosing a private primary never copies or publishes a
-private photo. Collector submission is an unsafe authenticated request protected by exact Origin
-and CSRF, resolves only an active canonical CatalogueItem, applies a bounded per-user/item active
-quota, and creates only server-chosen `catalogue-media/...` keys. Clients cannot submit object keys,
-review status, checksum, primary state, or reviewer identity.
+private photo. Submission is an unsafe Owner/Admin request protected by exact Origin and CSRF,
+resolves only an active canonical CatalogueItem, applies the bounded active quota, and creates only
+server-chosen `catalogue-media/...` keys. Clients cannot submit object keys, review status, checksum,
+primary state, or reviewer identity.
 
 Finalization requires an explicit allow-listed rights basis and basis-specific evidence. Evidence
 URLs are bounded untrusted text and are never fetched. The worker validates actual decoded content,
@@ -164,11 +165,13 @@ size, pixels, dimensions, animation, and type before creating metadata-free deri
 original is never a normal read. Short-lived signed derivative URLs are produced from trusted keys
 and are neither persisted nor logged.
 
-Normal users can read only their own submission history and approved public projections. The narrow
-Catalogue reviewer capability is rechecked server-side; self-approval and approval of incomplete,
-duplicate, unready, or stale-fingerprint submissions fail closed. Approval records an explicit
-reason. Only approved media can be primary, and a partial unique database index enforces one per
-Item. Public Catalogue DTOs omit storage keys, original filename, submitter/reviewer identity,
+Normal users can read only their own historical submission rows and approved public projections.
+The narrow Catalogue Reviewer capability is rechecked server-side for queue inspection, rejection,
+the bounded non-publishing review action and illustration suitability. Approval, hide/unhide and
+primary selection require Owner/Admin; incomplete, duplicate, unready, or stale-fingerprint
+submissions fail closed. Approval records an explicit reason. Only approved media can be primary,
+and a partial unique database index enforces one per Item. Public Catalogue DTOs omit storage keys,
+original filename, submitter/reviewer identity,
 internal evidence, and review notes. Audit metadata contains identifiers and bounded actions, not
 image bytes, signed URLs, credentials, or private Collection fields.
 
@@ -176,7 +179,7 @@ Expiry, processing retries, hiding, withdrawal, and merge consolidation use dete
 keys and never content-address across private/Catalogue boundaries. A recoverable processing job is
 not destroyed by expiry cleanup. Restrictive submitter/reviewer FKs conservatively retain rights
 and moderation history; final account-deletion and later withdrawal policy requires legal/privacy
-approval, while immediate reviewer hide remains available.
+approval. Hiding and restoration remain non-destructive Owner/Admin actions.
 
 P3.6B generated prototype candidates use an internal-only `generated` rights basis. Collector
 request schemas cannot select it. Only PD, CC0, and attribution-complete CC BY references are

@@ -377,13 +377,15 @@ Its evidence fingerprint suppresses only the rejected evidence version; relevant
 allow reconsideration. The composite Item/owner foreign key enforces tenant agreement. Dismissals
 are not exported and do not belong to global Catalogue provenance.
 
-## 6.5 Catalogue contributions (Platform P3.4)
+## 6.5 Catalogue contributions (Platform P3.4; governance superseded by ADR-R1-001)
 
-`CatalogueContribution` is an authenticated collector proposal, never a direct edit. It is either
+`CatalogueContribution` retains the historical authenticated proposal aggregate. It is either
 `missing_item`, with no target, or `correction`, with one required target CatalogueItem and a
 submission-time snapshot of every field proposed for change. States are `pending`, `approved`,
 `rejected`, and `withdrawn`. Only pending proposals can be withdrawn or reviewed; rejected and
-withdrawn proposals remain historical records.
+withdrawn proposals remain historical records. Ordinary users and Catalogue Reviewers cannot create
+new proposals. The create endpoint is retained only as an Owner-administered compatibility path;
+normal Owner authoring uses the canonical Catalogue authoring API.
 
 The proposed JSON is validated through type-specific schemas on submission and again on approval.
 Correction keys are allow-listed to basic Catalogue display metadata and optional alias creation;
@@ -392,16 +394,19 @@ ProductionAssignment, source provenance, IDs, or audit fields. A correction snap
 field by field under a locked transaction, so a newer canonical value produces an explicit stale
 conflict rather than being overwritten.
 
-Approval locks the contribution and is repeat-safe. Missing-item approval resolves ordinary
-Catalogue reference entities, checks exact duplicate identity without treating article as identity,
+Owner/Admin approval locks the contribution and is repeat-safe. Missing-item approval resolves
+ordinary Catalogue reference entities, checks exact duplicate identity without treating article as identity,
 creates through `CatalogueMutationService`, and records the resulting Item. Correction approval
 changes only proposed fields and records the target as its result. Submission/review audit events
 carry identifiers; the contribution itself retains evidence, before/proposed values, reviewer, time,
 and outcome. Approval never links or alters a `CollectionItem`.
 
-`User.is_catalogue_reviewer` is the narrow server-enforced P3.4 authorization primitive. It is not
-a general RBAC system and has no collector mutation endpoint. Reviewers cannot review their own
-proposals. Ordinary users can read only their own contribution history.
+`User.is_catalogue_reviewer` remains the narrow server-enforced capability for delegated queue
+inspection and rejection. It is not a general RBAC system and grants no canonical mutation or
+publication authority. A Reviewer cannot approve a proposal. Ordinary users can read only their own
+contribution history and may withdraw only their own still-pending historical row. Pending and
+terminal rows, reviewer references, evidence, resulting UUIDs, assertions and audit events are not
+migrated, deleted or rewritten.
 
 ## 6.6 Catalogue duplicate merge (Platform P3.5)
 
@@ -410,16 +415,18 @@ active Item has neither value; a merged Item points to a different CatalogueItem
 follows the retained chain with cycle/depth protection, while each successful operation flattens
 incoming tombstones to the selected active survivor.
 
-`CatalogueMerge` is the immutable reviewer decision: direct survivor, duplicate, reviewer, required
-reason, reviewed plan SHA-256, bounded relationship/action summary, and timestamp. The duplicate is
+`CatalogueMerge` is the immutable administrative decision: direct survivor, duplicate, deciding
+Owner/Admin recorded in the historical reviewer field, required reason, reviewed plan SHA-256,
+bounded relationship/action summary, and timestamp. The duplicate is
 unique in this history so it cannot acquire conflicting destinations. This is identity
 canonicalization, not deletion or ordinary field editing.
 
-Preview is non-mutating and includes canonical differences, blocking conflicts, active references,
-historical references, dismissal effects, and deterministic actions. Its fingerprint covers the
-Item snapshots and relationships. Execute locks both Items, rebuilds the preview, requires the exact
-fingerprint, and changes the graph in one transaction. It never chooses a survivor or a canonical
-field value for the reviewer.
+Preview is non-mutating and may be built by a Catalogue Reviewer or Owner/Admin. It includes
+canonical differences, blocking conflicts, active references, historical references, dismissal
+effects, and deterministic actions. Its fingerprint covers the
+Item snapshots and relationships. Only Owner/Admin may execute: execution locks both Items, rebuilds
+the preview, requires the exact fingerprint, and changes the graph in one transaction. It never
+chooses a survivor or a canonical field value for the operator.
 
 Active CollectionItem relationships, SourceLinks, unique Aliases, Variants, ArticleAssignments,
 PriceEvidence, and ProductionAssignments move to the survivor. Historical SourceRecord and
@@ -441,8 +448,10 @@ projections. Rights basis and its versioned declaration/evidence are required be
 reach review. `CatalogueMediaDerivative` owns deterministic thumbnail/gallery/detail display
 objects; the non-public original is storage evidence, not a public DTO field.
 
-At most one approved row is primary per Item. Reviewer operations own approval, rejection,
-hide/unhide, and primary selection. The server-computed checksum detects exact same-Item bytes;
+At most one approved row is primary per Item. Owner/Admin owns approval, hide/unhide and primary
+selection. A Catalogue Reviewer may inspect the queue, reject unsuitable media, perform the bounded
+non-publishing review action and record illustration suitability, but cannot grant publication or
+restore public eligibility. The server-computed checksum detects exact same-Item bytes;
 duplicate rows retain their separate rights evidence but cannot be independently published. P3.5
 merge moves media to the survivor, retains original targets, preserves a survivor primary, adopts a
 duplicate-side primary only when needed, and consolidates exact collisions without erasing evidence.
@@ -470,8 +479,9 @@ and publication state. Human decisions remain `owner`; delegated decisions addit
 append-only `AuditEvent` carrying `reviewer_type=assistant_campaign`, a stable campaign identifier,
 prototype/attempt, decision, confidence, factual-QA summary, covered Items, and the exact evidence
 fingerprint. The event distinguishes provenance without a parallel role or publication system.
-Delegated approval is valid only when the existing identity, research, geometry, variant, retry,
-technical-QA, factual-QA, derivative, and owner-review gates all pass.
+Delegated campaign approval is trusted host/operator tooling, not application Reviewer authority. It
+is valid only under explicit Owner authorization and when the existing identity, research, geometry,
+variant, retry, technical-QA, factual-QA, derivative, and owner-review gates all pass.
 
 A generated candidate is actionable in the normal moderation queue only while it is the selected
 QA-pass attempt of a `needs_human_review` job with at least one current targeted Item plan. A
@@ -1051,8 +1061,8 @@ Lock the immutable approved operation, verify it is not already applied, create 
 25. Wishlist fulfilment is mutually exclusive with dismissal and conversion creates at most one
     same-owner linked item under retry/concurrency; final item purge may clear the link but never the
     fulfilment timestamp or state.
-26. A Catalogue contribution is inert while pending; only a distinct authorized reviewer may apply
-    its typed, current-snapshot-valid proposal, and approval never changes personal Item linkage.
+26. A Catalogue contribution is inert while pending; only a distinct Owner/Admin may apply its
+    typed, current-snapshot-valid proposal, and approval never changes personal Item linkage.
 27. Collection, CollectionItem, and the owner-level Wishlist aggregate use only explicit
     `private | public` stored visibility; defaults and migrated rows are private.
 28. Effective public eligibility additionally requires an active owner account and active

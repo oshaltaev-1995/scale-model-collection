@@ -1,9 +1,11 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { DuplicateReviewPage } from './duplicate-review-page';
+import { AuthService, AuthUser } from '../core/auth.service';
 import {
   CatalogueMergeItem,
   CatalogueMergePreview,
@@ -21,8 +23,20 @@ describe('DuplicateReviewPage', () => {
     execute: ReturnType<typeof vi.fn>;
     errorMessage: ReturnType<typeof vi.fn>;
   };
+  const user = signal<AuthUser | null>(null);
 
   beforeEach(async () => {
+    user.set({
+      id: 'owner-a',
+      email: 'owner@example.com',
+      preferred_locale: 'en',
+      preferred_currency: 'EUR',
+      status: 'active',
+      default_collection_id: 'collection-owner',
+      default_collection_name: 'Owner collection',
+      is_catalogue_reviewer: false,
+      is_owner_admin: true,
+    });
     api = {
       candidates: vi.fn(() => of([{ item: duplicate, signals: ['same_normalized_name'] }])),
       preview: vi.fn(() => of(plan())),
@@ -43,6 +57,7 @@ describe('DuplicateReviewPage', () => {
       imports: [DuplicateReviewPage],
       providers: [
         { provide: CatalogueMergeService, useValue: api },
+        { provide: AuthService, useValue: { user } },
         {
           provide: ActivatedRoute,
           useValue: { snapshot: { queryParamMap: { get: () => source.id } } },
@@ -119,6 +134,23 @@ describe('DuplicateReviewPage', () => {
     expect(root.textContent).toContain('consolidated into the selected canonical');
   });
 
+  it('keeps duplicate review read-only for a Catalogue Reviewer', () => {
+    user.update((value) =>
+      value ? { ...value, is_owner_admin: false, is_catalogue_reviewer: true } : value,
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    click(root, 'Find deterministic candidates');
+    fixture.detectChanges();
+    select(root, 'candidate', duplicate.id);
+    fixture.detectChanges();
+    click(root, 'Preview merge');
+    fixture.detectChanges();
+
+    expect(root.textContent).toContain('Owner Admin must make the final canonical merge decision');
+    expect(button(root, 'Confirm merge')).toBeUndefined();
+    expect(api.execute).not.toHaveBeenCalled();
+  });
+
   it('surfaces a stale preview response without applying a merge', () => {
     api.execute.mockReturnValue(throwError(() => new Error('stale')));
     const root = fixture.nativeElement as HTMLElement;
@@ -179,11 +211,13 @@ function plan(): CatalogueMergePreview {
 }
 
 function click(root: HTMLElement, text: string): void {
-  const button = [...root.querySelectorAll('button')].find((row) =>
-    row.textContent?.includes(text),
-  );
-  if (!button) throw new Error(`Missing button ${text}`);
-  button.click();
+  const value = button(root, text);
+  if (!value) throw new Error(`Missing button ${text}`);
+  value.click();
+}
+
+function button(root: HTMLElement, text: string): HTMLButtonElement | undefined {
+  return [...root.querySelectorAll('button')].find((row) => row.textContent?.includes(text));
 }
 
 function select(root: HTMLElement, name: string, value: string): void {

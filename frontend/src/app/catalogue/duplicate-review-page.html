@@ -4,7 +4,7 @@
     <h1 i18n="@@catalogueMergeTitle">Resolve duplicate Catalogue records</h1>
     <p i18n="@@catalogueMergeIntro">
       Compare two records, explicitly choose the canonical survivor, preview every affected
-      relationship, and confirm only when both records represent the same model.
+      relationship, and let an Owner Admin confirm only when both records represent the same model.
     </p>
   </header>
 
@@ -206,7 +206,7 @@
         Personal Collection metadata is never changed.
       </p>
 
-      @if (plan.executable && !notice()) {
+      @if (plan.executable && !notice() && auth.user()?.is_owner_admin) {
         <label>
           <span i18n="@@catalogueMergeReason">Merge reason and evidence</span>
           <textarea name="reason" [(ngModel)]="reason" maxlength="2000"></textarea>
@@ -226,6 +226,10 @@
         >
           Confirm merge
         </button>
+      } @else if (plan.executable && !notice()) {
+        <p class="hint" i18n="@@catalogueMergeOwnerConfirmationRequired">
+          Your review is read-only. An Owner Admin must make the final canonical merge decision.
+        </p>
       }
     </section>
   }

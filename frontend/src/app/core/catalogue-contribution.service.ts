@@ -43,58 +43,10 @@ export interface CatalogueContributionPage {
   total: number;
 }
 
-export interface MissingItemContributionInput {
-  contribution_type: 'missing_item';
-  proposed: {
-    manufacturer_name: string;
-    name: string;
-    brand_name?: string;
-    series_name?: string;
-    scale_denominator?: number;
-    article_number?: string;
-    issue_number?: string;
-    prototype_model?: string;
-    colour_name?: string;
-    release_date?: string;
-    alias?: string;
-    variant_description?: string;
-  };
-  explanation: string;
-  evidence_url?: string;
-  evidence_reference?: string;
-}
-
-export interface CorrectionContributionInput {
-  contribution_type: 'correction';
-  target_catalogue_item_id: string;
-  proposed: Record<string, string | number>;
-  explanation: string;
-  evidence_url?: string;
-  evidence_reference?: string;
-}
-
-export interface MissingSeriesContributionInput {
-  contribution_type: 'missing_series';
-  proposed: {
-    manufacturer_name: string;
-    series_name: string;
-  };
-  explanation: string;
-  evidence_url?: string;
-  evidence_reference?: string;
-}
-
 @Injectable({ providedIn: 'root' })
 export class CatalogueContributionService {
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
-
-  create(
-    input:
-      MissingItemContributionInput | MissingSeriesContributionInput | CorrectionContributionInput,
-  ): Observable<CatalogueContribution> {
-    return this.http.post<CatalogueContribution>(`${this.apiBase}/catalogue-contributions`, input);
-  }
 
   listMine(): Observable<CatalogueContributionPage> {
     return this.http.get<CatalogueContributionPage>(`${this.apiBase}/catalogue-contributions`);

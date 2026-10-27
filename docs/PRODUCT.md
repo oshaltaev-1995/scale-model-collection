@@ -109,10 +109,14 @@ physical-Item creation and never silently overwrites a user's fields. Catalogue 
 authenticated reference reads, and the compact Item-detail link are post-MVP platform scope; they do
 not retroactively belong to the closed Collection MVP.
 
-Platform P3.4 adds an authenticated proposal workflow for missing Catalogue entries and basic
-corrections. A contribution is not a direct edit: canonical Catalogue data changes only after a
-distinct authorized reviewer approves a typed, non-stale proposal. Approval never links or changes a
-personal physical Item.
+Platform P3.4 originally added an authenticated proposal workflow for missing Catalogue entries and
+basic corrections. Renovation ADR-R1-001 supersedes that product policy: the global Catalogue is
+centrally administered, so ordinary users and Catalogue Reviewers cannot create new contributions or
+corrections. Historical proposals, evidence, outcomes, provenance and audit records remain intact;
+only Owner/Admin may approve a still-pending historical proposal into canonical data. A Reviewer may
+inspect delegated evidence and reject unsuitable historical work, but cannot create, edit, merge or
+publish canonical Catalogue data. None of these operations links or changes a personal physical
+Item.
 
 ## 4. Primary User Journeys
 

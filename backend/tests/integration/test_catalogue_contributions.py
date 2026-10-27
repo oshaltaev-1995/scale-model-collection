@@ -105,6 +105,8 @@ async def _authenticated_users(
             )
         }
         users["reviewer@example.com"].is_catalogue_reviewer = True
+        users["reviewer@example.com"].is_owner_admin = True
+        users["contributor@example.com"].is_owner_admin = True
         contributor_id = users["contributor@example.com"].id
         reviewer_id = users["reviewer@example.com"].id
         other_id = users["other@example.com"].id
@@ -133,6 +135,144 @@ def _missing_payload(*, name: str = "Москвич-2141") -> dict[str, object]:
         "evidence_url": "https://example.test/reference",
         "evidence_reference": "Original packaging in collector archive",
     }
+
+
+@pytest.mark.integration
+async def test_r1c_role_matrix_blocks_new_user_writes_and_preserves_history(
+    contribution_context: tuple[AsyncClient, AsyncClient, AsyncClient, Database, Settings, UUID],
+) -> None:
+    owner, reviewer, ordinary, database, _settings, existing_id = contribution_context
+    payload = _missing_payload(name="Denied ordinary proposal")
+    assert (await ordinary.post("/api/v1/catalogue-contributions", json=payload)).status_code == 401
+    (
+        owner_headers,
+        reviewer_headers,
+        ordinary_headers,
+        _owner_id,
+        reviewer_id,
+        ordinary_id,
+    ) = await _authenticated_users(contribution_context)
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
+        before_count = int(
+            await session.scalar(select(func.count()).select_from(CatalogueContribution)) or 0
+        )
+
+    denied_missing = await ordinary.post(
+        "/api/v1/catalogue-contributions", headers=ordinary_headers, json=payload
+    )
+    assert denied_missing.status_code == 403
+    denied_correction = await ordinary.post(
+        "/api/v1/catalogue-contributions",
+        headers=ordinary_headers,
+        json={
+            "contribution_type": "correction",
+            "target_catalogue_item_id": str(existing_id),
+            "proposed": {"name": "Denied correction"},
+            "explanation": "Must not reach the canonical Catalogue.",
+        },
+    )
+    assert denied_correction.status_code == 403
+    assert (
+        await reviewer.post(
+            "/api/v1/catalogue-contributions", headers=reviewer_headers, json=payload
+        )
+    ).status_code == 403
+
+    async with database.sessions.begin() as session:
+        assert (
+            int(await session.scalar(select(func.count()).select_from(CatalogueContribution)) or 0)
+            == before_count
+        )
+        rejectable = CatalogueContribution(
+            contributor_user_id=ordinary_id,
+            contribution_type="correction",
+            target_catalogue_item_id=existing_id,
+            proposed_payload_json={"name": "Historical rejected correction"},
+            target_snapshot_json={"name": "ВАЗ-2102"},
+            explanation="Historical proposal retained for delegated review.",
+            status="pending",
+        )
+        approvable = CatalogueContribution(
+            contributor_user_id=ordinary_id,
+            contribution_type="correction",
+            target_catalogue_item_id=existing_id,
+            proposed_payload_json={"name": "Owner-approved historical correction"},
+            target_snapshot_json={"name": "ВАЗ-2102"},
+            explanation="Historical proposal retained for Owner decision.",
+            status="pending",
+        )
+        withdrawable = CatalogueContribution(
+            contributor_user_id=ordinary_id,
+            contribution_type="missing_item",
+            proposed_payload_json={
+                "manufacturer_name": "Радон",
+                "name": "Historical withdrawn proposal",
+            },
+            explanation="Historical proposal retained for its author.",
+            status="pending",
+        )
+        session.add_all([rejectable, approvable, withdrawable])
+        await session.flush()
+        rejectable_id = rejectable.id
+        approvable_id = approvable.id
+        withdrawable_id = withdrawable.id
+
+    own_history = await ordinary.get("/api/v1/catalogue-contributions")
+    assert own_history.status_code == 200
+    assert {row["id"] for row in own_history.json()["items"]} == {
+        str(rejectable_id),
+        str(approvable_id),
+        str(withdrawable_id),
+    }
+    assert (
+        await ordinary.get(f"/api/v1/catalogue-contributions/{approvable_id}")
+    ).status_code == 200
+    withdrawn = await ordinary.post(
+        f"/api/v1/catalogue-contributions/{withdrawable_id}/withdraw",
+        headers=ordinary_headers,
+        json={},
+    )
+    assert withdrawn.status_code == 200 and withdrawn.json()["status"] == "withdrawn"
+
+    queue = await reviewer.get("/api/v1/catalogue-contribution-reviews")
+    assert queue.status_code == 200
+    assert {row["id"] for row in queue.json()["items"]} == {
+        str(rejectable_id),
+        str(approvable_id),
+    }
+    reviewer_approval = await reviewer.post(
+        f"/api/v1/catalogue-contribution-reviews/{approvable_id}/approve",
+        headers=reviewer_headers,
+        json={"review_note": "Reviewer cannot publish."},
+    )
+    assert reviewer_approval.status_code == 403
+    rejected = await reviewer.post(
+        f"/api/v1/catalogue-contribution-reviews/{rejectable_id}/reject",
+        headers=reviewer_headers,
+        json={"review_note": "Evidence is insufficient."},
+    )
+    assert rejected.status_code == 200 and rejected.json()["status"] == "rejected"
+
+    approved = await owner.post(
+        f"/api/v1/catalogue-contribution-reviews/{approvable_id}/approve",
+        headers=owner_headers,
+        json={"review_note": "Owner verified the retained evidence."},
+    )
+    assert approved.status_code == 200 and approved.json()["status"] == "approved"
+    async with database.sessions() as session:
+        item = await session.get(CatalogueItem, existing_id)
+        assert item is not None and item.name == "Owner-approved historical correction"
+        rows = list(
+            await session.scalars(
+                select(CatalogueContribution).where(
+                    CatalogueContribution.id.in_([rejectable_id, approvable_id, withdrawable_id])
+                )
+            )
+        )
+        assert {row.status for row in rows} == {"approved", "rejected", "withdrawn"}
 
 
 @pytest.mark.integration
@@ -222,7 +362,7 @@ async def test_submission_is_owner_scoped_pending_and_does_not_mutate_catalogue(
             json={},
         )
     ).status_code == 404
-    assert (await contributor.get("/api/v1/catalogue-contribution-reviews")).status_code == 403
+    assert (await other.get("/api/v1/catalogue-contribution-reviews")).status_code == 403
 
     correction = await contributor.post(
         "/api/v1/catalogue-contributions",

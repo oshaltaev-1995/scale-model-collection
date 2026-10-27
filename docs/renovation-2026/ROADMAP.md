@@ -18,7 +18,7 @@ conflict.
 | R5 — Discovery, connections, and Saved | Add opt-in collector discovery, subscriptions/followers presentation, DM initiation policy, social simplification, and an aggregated Saved experience. | Discoverability/DM and Saved ADRs approved. | Multi-account privacy matrix, block/opt-out coverage, data-preserving aggregate Saved UI. |
 | R6 — Shared design and accessibility | Reconcile navigation, theme glyphs, footer, responsive layouts, analytics presentation, localization, and accessibility. | R1–R5 interaction contracts stable enough to avoid rework. | RU/EN responsive matrix, keyboard/focus/screen-reader checks, visual regression evidence. |
 | R7 — Controlled media recovery | Assess and, only after owner approval, repair catalogue illustration gaps under the approved visual and rights standard. | R2 review tooling sufficient; explicit cohort/source approval; backup and dry-run ready. | Candidate manifest, rights/provenance, owner review, bounded mutation log, rollback evidence. |
-| R8 — Independent release acceptance | Gate every authorized small release and, eventually, the public-launch candidate. | A specific reviewable release candidate and explicit deploy authorization; no blocker for that candidate. | Candidate-scoped backend/frontend/browser/i18n/security gates, backup/rollback proof, production smoke, residual register. |
+| R8 — Independent release acceptance | Gate an explicitly authorized accumulated release candidate and, eventually, the public-launch candidate. | A specific reviewable release candidate and explicit gate/deploy authorization; no blocker for that candidate. | Candidate-scoped backend/frontend/browser/i18n/security gates, backup/rollback proof, production smoke, residual register. |
 
 ## R1 decomposition
 
@@ -32,16 +32,16 @@ R1 should be delivered as independently reviewable slices rather than one broad 
 2. **R1B — Guest Catalogue continuity.** Prevent anonymous Catalogue detail from being invalidated
    by an authenticated Exchange request; cover protected offers and list → detail → back/refresh in
    RU and EN without weakening unrelated session expiry.
-3. **R1C — Catalogue contribution access contract.** The owner brief records PRD-01 as prior
-   direction; after explicit package approval, reviewer scope, and source-of-truth amendment,
-   remove ordinary-user write entry points server-side first, preserve existing records and audit
-   history, then remove misleading UI.
+3. **R1C — Owner-Admin-Only Catalogue Governance.** Owner-approved PRD-01 and ADR-R1-001 reserve
+   canonical and publication mutations for Owner Admin, retain bounded non-publishing reviewer
+   work, close ordinary/reviewer contribution writes server-side, preserve all historical records,
+   and remove misleading user entry points.
 4. **R1D — Essential navigation/session safety.** Address logout-all confirmation, scroll
    restoration, and the Community-notification deep-link defect with focused regressions.
 
-R1A and R1B are complete work-branch packages with `PASS` package verdicts; neither is merged or
-deployed. R1C and R1D remain queued until their separate entry conditions and owner authorizations
-are met. No package begins automatically after R1B.
+R1A, R1B, and R1C are complete work-branch packages with `PASS` package verdicts; none is merged or
+deployed. R1D remains queued until separate owner authorization. No package begins automatically
+after R1C.
 
 ## Cross-package invariants
 
@@ -52,7 +52,24 @@ are met. No package begins automatically after R1B.
 - Money keeps amount and currency semantics; imports/exports and portable restore remain intact.
 - Privacy is opt-in and fail-closed; block and revocation must apply to every projection.
 - R7 never means unbounded generation or automatic publication.
-- No package deploys itself. Production change needs an explicit release package and gate.
+- No package deploys itself. Production change needs an explicitly authorized accumulated release
+  candidate, release gate, and deployment.
+
+## Production Freeze
+
+OPS-01, owner-approved on 2026-10-27, changes the release cadence for Renovation without weakening
+any technical release control:
+
+- R1–R7 and the subsequent agreed UX polish proceed predominantly as local work-branch packages;
+- isolated package tests, documentation, small commits, and branch pushes continue;
+- a package `PASS` does not automatically start R8 or authorize production access, a merge, a
+  migration, or deployment;
+- the next accumulated release candidate and full R8 gate will be scoped and authorized
+  separately before any production change;
+- a confirmed critical security incident may be proposed as a separate hotfix, but its gate and
+  deployment still require explicit owner approval;
+- registration remains invitation-only and broad public launch remains deferred pending the
+  required RKN procedure.
 
 ## Dependency outline
 
@@ -63,9 +80,10 @@ R0 ── R1 safety/contracts
        └─ R5 discovery/connections/Saved
              └─ R6 shared design/accessibility
 
-Any authorized small release from R1–R7 ── R8 independent acceptance
-Final public-launch candidate ──────────── R8 full launch gate
+Explicitly authorized accumulated candidate ── R8 independent acceptance
+Final public-launch candidate ──────────────── R8 full launch gate
 ```
 
-R8 repeats after every release; it is not postponed until all R1–R7 work is complete. R7 depends
-primarily on safe R2 review tooling and explicit media approval, not on completion of every R6 item.
+R8 runs only for a separately authorized release candidate during the Production Freeze; it does
+not run automatically after each local package. R7 depends primarily on safe R2 review tooling and
+explicit media approval, not on completion of every R6 item.

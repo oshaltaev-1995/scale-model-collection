@@ -1109,7 +1109,7 @@
       <trans-unit id="contributionErrorForbidden" datatype="html"><source>You do not have permission to review Catalogue proposals.</source><target state="final">У вас нет прав на проверку предложений в каталог.</target></trans-unit>
       <trans-unit id="contributionErrorInvalid" datatype="html"><source>Check the proposed fields and evidence, then try again.</source><target state="final">Проверьте предлагаемые поля и сведения об источнике, затем повторите попытку.</target></trans-unit>
       <trans-unit id="contributionErrorUnavailable" datatype="html"><source>We could not complete the Catalogue proposal action. Try again.</source><target state="final">Не удалось выполнить действие с предложением в каталог. Повторите попытку.</target></trans-unit>
-      <trans-unit id="navCatalogueDuplicates" datatype="html"><source>Duplicate review</source><target state="final">Проверка дубликатов</target></trans-unit>
+      <trans-unit id="navCatalogueDuplicates" datatype="html"><source>Duplicates</source><target state="final">Дубликаты</target></trans-unit>
       <trans-unit id="catalogueMergeEyebrow" datatype="html"><source>Catalogue review</source><target state="final">Проверка каталога</target></trans-unit>
       <trans-unit id="catalogueMergeTitle" datatype="html"><source>Resolve duplicate Catalogue records</source><target state="final">Объединение дублирующихся записей каталога</target></trans-unit>
       <trans-unit id="catalogueMergeIntro" datatype="html"><source> Compare two records, explicitly choose the canonical survivor, preview every affected relationship, and let an Owner Admin confirm only when both records represent the same model. </source><target state="final"> Сравните две записи, явно выберите каноническую запись и проверьте все затронутые связи. Финальное объединение подтверждает владелец-администратор, только если обе записи описывают одну модель. </target></trans-unit>
@@ -1238,7 +1238,7 @@
       <trans-unit id="catalogueMediaRightsConfirmation" datatype="html"><source> I confirm that I have the right to submit this image for shared Catalogue use and that the rights evidence above is accurate. </source><target state="final"> Я подтверждаю своё право отправить это изображение для общего каталога и достоверность указанных выше сведений о правах. </target></trans-unit>
       <trans-unit id="catalogueMediaSubmitAction" datatype="html"><source> Submit for review </source><target state="final"> Отправить на проверку </target></trans-unit>
       <trans-unit id="catalogueMediaChooseTargetTitle" datatype="html"><source>Choose an exact Catalogue entry first</source><target state="final">Сначала выберите точную запись каталога</target></trans-unit>
-      <trans-unit id="catalogueMediaChooseTargetBody" datatype="html"><source> Open a linked collection item and use “Submit Catalogue image” so the shared target is explicit. </source><target state="final"> Откройте связанный экземпляр коллекции и выберите «Отправить изображение каталога», чтобы однозначно указать общую запись. </target></trans-unit>
+      <trans-unit id="catalogueMediaChooseTargetBody" datatype="html"><source> Open Catalogue records, select a model, then choose “Review or upload images” so the shared target is explicit. </source><target state="final">Откройте записи каталога, выберите модель, затем нажмите «Проверить или загрузить изображения», чтобы однозначно указать общую запись.</target></trans-unit>
       <trans-unit id="catalogueMediaHistoryTitle" datatype="html"><source> Your submissions </source><target state="final"> Ваши отправленные изображения </target></trans-unit>
       <trans-unit id="catalogueMediaLoading" datatype="html"><source>Loading Catalogue image submissions…</source><target state="final">Загружаем отправленные изображения каталога…</target></trans-unit>
       <trans-unit id="catalogueMediaEmpty" datatype="html"><source>You have not submitted any Catalogue images.</source><target state="final">Вы ещё не отправляли изображения каталога.</target></trans-unit>
@@ -2879,6 +2879,27 @@
       <trans-unit id="catalogueSignInWishlist" datatype="html"><source>Sign in to use Wishlist</source><target state="final">Войдите, чтобы использовать вишлист</target></trans-unit>
       <trans-unit id="catalogueSignInToCollect" datatype="html"><source>Sign in to add to your collection or Wishlist</source><target state="final">Войдите, чтобы добавить модель в коллекцию или вишлист</target></trans-unit>
       <trans-unit id="brandLogoAlt" datatype="html"><source>OMA VERSTAS</source><target state="final">OMA VERSTAS</target></trans-unit>
+      <trans-unit id="navCatalogueRecords" datatype="html"><source>Catalogue records</source><target state="final">Записи каталога</target></trans-unit>
+      <trans-unit id="navCatalogueImages" datatype="html"><source>Images</source><target state="final">Изображения</target></trans-unit>
+      <trans-unit id="navCatalogueReviewQueue" datatype="html"><source>Review queue</source><target state="final">Очередь проверки</target></trans-unit>
+      <trans-unit id="navCatalogueLogos" datatype="html"><source>Logos</source><target state="final">Логотипы</target></trans-unit>
+      <trans-unit id="catalogueRecordTabsHint" datatype="html"><source> Swipe horizontally or use the arrow keys to view every record type. </source><target state="final">Проведите по вкладкам горизонтально или используйте клавиши со стрелками, чтобы открыть любой тип записи.</target></trans-unit>
+      <trans-unit id="catalogueModelsTab" datatype="html"><source>Models</source><target state="final">Модели</target></trans-unit>
+      <trans-unit id="catalogueBackToRecords" datatype="html"><source> Back to records </source><target state="final">Назад к списку</target></trans-unit>
+      <trans-unit id="requiredField" datatype="html"><source>Required</source><target state="final">Обязательно</target></trans-unit>
+      <trans-unit id="catalogueCanonicalNameLabel" datatype="html"><source>Canonical name</source><target state="final">Каноническое название</target></trans-unit>
+      <trans-unit id="catalogueCanonicalNameCreateHint" datatype="html"><source> This name becomes immutable when the record is created. Check the identity and spelling before saving; later wording changes belong in the localized display names. </source><target state="final">После создания записи это название нельзя будет изменить. Перед сохранением проверьте идентичность и написание; последующие редакционные изменения вносите в локализованные отображаемые названия.</target></trans-unit>
+      <trans-unit id="catalogueSaveInProgress" datatype="html"><source>Saving changes…</source><target state="final">Сохранение изменений…</target></trans-unit>
+      <trans-unit id="catalogueSaveNameAndManufacturerRequired" datatype="html"><source>Enter a canonical name and choose a manufacturer / publisher to enable saving.</source><target state="final">Введите каноническое название и выберите производителя или издателя, чтобы включить сохранение.</target></trans-unit>
+      <trans-unit id="catalogueSaveNameRequired" datatype="html"><source>Enter a canonical name to enable saving.</source><target state="final">Введите каноническое название, чтобы включить сохранение.</target></trans-unit>
+      <trans-unit id="catalogueSaveManufacturerRequired" datatype="html"><source>Choose a manufacturer / publisher to enable saving.</source><target state="final">Выберите производителя или издателя, чтобы включить сохранение.</target></trans-unit>
+      <trans-unit id="catalogueNewManufacturerTitle" datatype="html"><source>New manufacturer</source><target state="final">Новый производитель</target></trans-unit>
+      <trans-unit id="catalogueEditManufacturerTitle" datatype="html"><source>Edit manufacturer: <x id="RECORD_NAME" equiv-text="recordName"/></source><target state="final">Редактирование производителя: <x id="RECORD_NAME" equiv-text="recordName"/></target></trans-unit>
+      <trans-unit id="catalogueNewSeriesTitle" datatype="html"><source>New series</source><target state="final">Новая серия</target></trans-unit>
+      <trans-unit id="catalogueEditSeriesTitle" datatype="html"><source>Edit series: <x id="RECORD_NAME" equiv-text="recordName"/></source><target state="final">Редактирование серии: <x id="RECORD_NAME" equiv-text="recordName"/></target></trans-unit>
+      <trans-unit id="catalogueNewModelTitle" datatype="html"><source>New model</source><target state="final">Новая модель</target></trans-unit>
+      <trans-unit id="catalogueEditModelTitle" datatype="html"><source>Edit model: <x id="RECORD_NAME" equiv-text="recordName"/></source><target state="final">Редактирование модели: <x id="RECORD_NAME" equiv-text="recordName"/></target></trans-unit>
+      <trans-unit id="catalogueMediaOpenRecords" datatype="html"><source>Open Catalogue records</source><target state="final">Открыть записи каталога</target></trans-unit>
     </body>
   </file>
 </xliff>

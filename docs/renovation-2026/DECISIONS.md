@@ -1,31 +1,31 @@
 # Renovation Decision Register
 
-**Status:** R1C record. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
+**Status:** R2A record. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
 prior product agreement. It is planning context, not fresh authorization to implement and not
 proof that the authoritative contract has already changed. `OWNER-APPROVED` records a direct
 decision in the current renovation programme; implementation still requires the relevant package.
 
 ## Product directions from the owner brief
 
-| ID | Direction | R0 state | Implementation condition |
-|---|---|---|---|
-| PRD-01 | Catalogue authoring is owner-admin only; retire ordinary-user contribution/correction writes while preserving history. | `OWNER-APPROVED` for R1C on 2026-10-27; resolved by ADR-R1-001 and fix-verified on the R1C work branch, not deployed. | Enforce Owner-only canonical/publication mutations; preserve delegated non-publishing review and all historical records. |
-| PRD-02 | Catalogue reference records and physical collection items remain separate. | `BRIEF-RECORDED DIRECTION`, also a current invariant. | Preserve throughout every package. |
-| PRD-03 | Guests can move continuously from Catalogue list to public detail. Exchange offers remain participant-only. | `OWNER-APPROVED` for R1B on 2026-10-27; implemented and fix-verified on the R1B work branch, not deployed. | Preserve anonymous list/detail/navigation and prevent guest Exchange requests. Any public-Exchange policy change requires a separate owner decision. |
-| PRD-04 | Personal item photo has priority; approved Catalogue image is a labelled fallback. | `BRIEF-RECORDED DIRECTION`, partial implementation. | Preserve private-media boundary and add consistent card fallback. |
-| PRD-05 | `description` and `private_notes` remain distinct. | `BRIEF-RECORDED DIRECTION`, also implemented. | No schema collapse. |
-| PRD-06 | Acquisition, packaging, tags, categories, and characteristics are retained. | `BRIEF-RECORDED DIRECTION`, core implemented. | Regression coverage in R3/R4. |
-| PRD-07 | One removal experience covers disposition and mistaken entry; recoverable deletion must not create a foreign item. | `BRIEF-RECORDED DIRECTION`; `CONFLICT` for an owned mistaken item. | ADR-R4-001 and package approval before changing lifecycle or deletion rules. |
-| PRD-08 | Social relationship is subscription/follow, with optional public handle and opt-in search. | `BRIEF-RECORDED DIRECTION`, directory/search missing. | ADR-R5-001 privacy and messaging policy. |
-| PRD-09 | Theme icons are semantically clear; Support heart stays terracotta; Wishlist heart is filled only when selected. | `BRIEF-RECORDED DIRECTION`, polish pending. | R6 visual/accessibility evidence. |
-| PRD-10 | Maker/series destinations are consistent, including NAP and Saratov. | `BRIEF-RECORDED DIRECTION`, partial. | Define stable destination URLs and redirects. |
-| PRD-11 | Apps page presents web first. | `BRIEF-RECORDED DIRECTION`, not implemented. | R6 content/layout change. |
-| PRD-12 | Footer information architecture is improved consistently. | `BRIEF-RECORDED DIRECTION`, detailed target pending. | R6 design spec and responsive checks. |
-| PRD-13 | Do not introduce avatar upload automatically. | `BRIEF-RECORDED CONSTRAINT`. | Any avatar work needs a separate owner decision and privacy/storage design. |
-| PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history. | `BRIEF-RECORDED DIRECTION`. | R6 presentation-only change plus regression. |
-| PRD-15 | R7 uses exact approved media style; retired factory/matcher remain off. | `BRIEF-RECORDED CONSTRAINT`. | Explicit cohort, rights, owner review, dry-run, and rollback. |
-| PRD-16 | Social UI is simplified without discarding working social data. | `BRIEF-RECORDED DIRECTION`. | R5 interaction map before visual work. |
-| PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters. | `BRIEF-RECORDED PROPOSAL`, pending detailed sign-off. | ADR-R5-002 defines aggregation, pagination, unavailable states, removal, refresh, and navigation; Wishlist remains separate. |
+| ID     | Direction                                                                                                              | R0 state                                                                                                              | Implementation condition                                                                                                                             |
+| ------ | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PRD-01 | Catalogue authoring is owner-admin only; retire ordinary-user contribution/correction writes while preserving history. | `OWNER-APPROVED` for R1C on 2026-10-27; resolved by ADR-R1-001 and fix-verified on the R1C work branch, not deployed. | Enforce Owner-only canonical/publication mutations; preserve delegated non-publishing review and all historical records.                             |
+| PRD-02 | Catalogue reference records and physical collection items remain separate.                                             | `BRIEF-RECORDED DIRECTION`, also a current invariant.                                                                 | Preserve throughout every package.                                                                                                                   |
+| PRD-03 | Guests can move continuously from Catalogue list to public detail. Exchange offers remain participant-only.            | `OWNER-APPROVED` for R1B on 2026-10-27; implemented and fix-verified on the R1B work branch, not deployed.            | Preserve anonymous list/detail/navigation and prevent guest Exchange requests. Any public-Exchange policy change requires a separate owner decision. |
+| PRD-04 | Personal item photo has priority; approved Catalogue image is a labelled fallback.                                     | `BRIEF-RECORDED DIRECTION`, partial implementation.                                                                   | Preserve private-media boundary and add consistent card fallback.                                                                                    |
+| PRD-05 | `description` and `private_notes` remain distinct.                                                                     | `BRIEF-RECORDED DIRECTION`, also implemented.                                                                         | No schema collapse.                                                                                                                                  |
+| PRD-06 | Acquisition, packaging, tags, categories, and characteristics are retained.                                            | `BRIEF-RECORDED DIRECTION`, core implemented.                                                                         | Regression coverage in R3/R4.                                                                                                                        |
+| PRD-07 | One removal experience covers disposition and mistaken entry; recoverable deletion must not create a foreign item.     | `BRIEF-RECORDED DIRECTION`; `CONFLICT` for an owned mistaken item.                                                    | ADR-R4-001 and package approval before changing lifecycle or deletion rules.                                                                         |
+| PRD-08 | Social relationship is subscription/follow, with optional public handle and opt-in search.                             | `BRIEF-RECORDED DIRECTION`, directory/search missing.                                                                 | ADR-R5-001 privacy and messaging policy.                                                                                                             |
+| PRD-09 | Theme icons are semantically clear; Support heart stays terracotta; Wishlist heart is filled only when selected.       | `BRIEF-RECORDED DIRECTION`, polish pending.                                                                           | R6 visual/accessibility evidence.                                                                                                                    |
+| PRD-10 | Maker/series destinations are consistent, including NAP and Saratov.                                                   | `BRIEF-RECORDED DIRECTION`, partial.                                                                                  | Define stable destination URLs and redirects.                                                                                                        |
+| PRD-11 | Apps page presents web first.                                                                                          | `BRIEF-RECORDED DIRECTION`, not implemented.                                                                          | R6 content/layout change.                                                                                                                            |
+| PRD-12 | Footer information architecture is improved consistently.                                                              | `BRIEF-RECORDED DIRECTION`, detailed target pending.                                                                  | R6 design spec and responsive checks.                                                                                                                |
+| PRD-13 | Do not introduce avatar upload automatically.                                                                          | `BRIEF-RECORDED CONSTRAINT`.                                                                                          | Any avatar work needs a separate owner decision and privacy/storage design.                                                                          |
+| PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history.                          | `BRIEF-RECORDED DIRECTION`.                                                                                           | R6 presentation-only change plus regression.                                                                                                         |
+| PRD-15 | R7 uses exact approved media style; retired factory/matcher remain off.                                                | `BRIEF-RECORDED CONSTRAINT`.                                                                                          | Explicit cohort, rights, owner review, dry-run, and rollback.                                                                                        |
+| PRD-16 | Social UI is simplified without discarding working social data.                                                        | `BRIEF-RECORDED DIRECTION`.                                                                                           | R5 interaction map before visual work.                                                                                                               |
+| PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.  | `BRIEF-RECORDED PROPOSAL`, pending detailed sign-off.                                                                 | ADR-R5-002 defines aggregation, pagination, unavailable states, removal, refresh, and navigation; Wishlist remains separate.                         |
 
 ## Owner-approved programme principle
 
@@ -95,6 +95,21 @@ This decision authorizes the bounded R1C policy/access correction and documentat
 It does not authorize an administrative redesign, a new review-state machine, image processing,
 production work, R2, or deployment.
 
+### R2A — Catalogue Administration Workspace Foundation
+
+**Decision:** `OWNER-AUTHORIZED` on 2026-10-27 from exact R1D HEAD
+`428cda5dcd8da03759fa3ec8e95c85ae76981d37`.
+
+- R2A may map the current Catalogue lifecycle and improve navigation, record creation/editing,
+  responsive behavior, keyboard/focus behavior and explanatory copy on existing routes.
+- It must preserve the R1C permission matrix, optimistic locking, separate draft/publish/archive
+  actions, public Catalogue behavior, UUIDs, media/provenance/history and all backend states.
+- It may propose R2B-R2D and an ADR where current contracts conflict, but it may not implement a new
+  end-to-end media flow or silently choose new publication semantics.
+- OPS-01 remains active; R2A authorizes no production access, merge, release gate or deployment.
+
+This is package authorization, not an acceptance of ADR-R2-001 and not authorization for R2B.
+
 ## Owner-approved programme operations
 
 ### OPS-01 — Renovation Production Freeze
@@ -126,6 +141,20 @@ The ADR defines the complete Guest / Ordinary User / Catalogue Reviewer / Owner 
 preserves historical workflows without migration, and separates delegated non-publishing review
 from canonical and publication mutations. See
 [ADR-R1-001](adr/ADR-R1-001-catalogue-governance.md).
+
+### ADR-R2-001 — Catalogue Media Publication Boundary
+
+**State:** `PROPOSED` on 2026-10-27; no option accepted and no backend implementation.
+
+R2A found that the authoritative shorthand “approved media is published” does not describe the
+full fail-closed runtime: the public image also depends on current selection, matching suitability
+and an immutable complete-cohort publication snapshot. The Owner must decide terminology,
+primary-versus-selection behavior, all three cohort membership rules, publish-time concurrency /
+public validation and merge effects before R2B changes this domain. The proposal recommends, but
+does not accept, retaining the layered runtime and naming `approved` as technical approval.
+
+See [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md). Until it is accepted or
+rejected, current runtime behavior remains unchanged and R2B domain work is stopped.
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 

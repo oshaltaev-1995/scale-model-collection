@@ -15,6 +15,11 @@ label {
   font-weight: var(--ov-weight-semibold);
   min-block-size: 2.4em;
 }
+.required-label {
+  color: var(--smc-danger);
+  font-size: var(--ov-text-xs);
+  margin-inline-start: auto;
+}
 
 @media (max-width: 44rem) {
   label {

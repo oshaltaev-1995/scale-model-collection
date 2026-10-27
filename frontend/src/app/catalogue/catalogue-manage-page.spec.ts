@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
@@ -37,6 +37,7 @@ describe('CatalogueManagePage', () => {
     isConflict: ReturnType<typeof vi.fn>;
     errorMessage: ReturnType<typeof vi.fn>;
     materialsExportUrl: ReturnType<typeof vi.fn>;
+    materialsExportPlan: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -82,6 +83,7 @@ describe('CatalogueManagePage', () => {
       isConflict: vi.fn(() => false),
       errorMessage: vi.fn(() => 'Could not save'),
       materialsExportUrl: vi.fn(() => '/api/v1/catalogue/exports/materials'),
+      materialsExportPlan: vi.fn(() => of({ scope_item_count: 1, part_count: 1, part_size: 500 })),
     };
     await TestBed.configureTestingModule({
       imports: [CatalogueManagePage],
@@ -152,6 +154,166 @@ describe('CatalogueManagePage', () => {
     expect(api.listItemsPage).toHaveBeenLastCalledWith(
       expect.objectContaining({ page: 2, pageSize: 24 }),
     );
-    expect(root.textContent).toContain('New Catalogue record');
+    expect(root.textContent).toContain('New model');
+  });
+
+  it('identifies each entity in the editor heading and exposes keyboard-operable tabs', async () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
+    if (!tablist) throw new Error('Missing record-type tabs');
+
+    expect(root.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toContain(
+      'Models',
+    );
+    expect(root.querySelector('.editor-heading h2')?.textContent).toContain('New model');
+
+    tablist.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    fixture.detectChanges();
+    await flushFocus();
+
+    const manufacturerTab = root.querySelector<HTMLElement>('#catalogue-kind-manufacturers');
+    expect(manufacturerTab?.getAttribute('aria-selected')).toBe('true');
+    expect(manufacturerTab?.getAttribute('tabindex')).toBe('0');
+    expect(document.activeElement).toBe(manufacturerTab);
+    expect(root.querySelector('.editor-heading h2')?.textContent).toContain('New manufacturer');
+    root.querySelector<HTMLButtonElement>('.record-list li button')?.click();
+    fixture.detectChanges();
+    await flushFocus();
+    expect(root.querySelector('.editor-heading h2')?.textContent).toContain(
+      'Edit manufacturer: Saratov',
+    );
+
+    tablist.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    fixture.detectChanges();
+    await flushFocus();
+    expect(root.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toContain(
+      'Series',
+    );
+    expect(root.querySelector('.editor-heading h2')?.textContent).toContain('New series');
+    root.querySelector<HTMLButtonElement>('.record-list li button')?.click();
+    fixture.detectChanges();
+    await flushFocus();
+    expect(root.querySelector('.editor-heading h2')?.textContent).toContain(
+      'Edit series: Numbered Saratov',
+    );
+  });
+
+  it('explains creation requirements and keeps canonical-name immutability visible before save', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const name = root.querySelector<HTMLInputElement>('#record-name');
+    const manufacturer = root.querySelector<HTMLInputElement>(
+      '.record-editor app-searchable-picker input',
+    );
+    const save = root.querySelector<HTMLButtonElement>('.editor-actions .primary');
+    if (!name || !manufacturer || !save) throw new Error('Missing authoring controls');
+
+    expect(root.textContent).toContain('This name becomes immutable when the record is created');
+    expect(root.textContent).toContain(
+      'Enter a canonical name and choose a manufacturer / publisher to enable saving.',
+    );
+    expect(manufacturer.getAttribute('aria-required')).toBe('true');
+    expect(save.disabled).toBe(true);
+
+    name.value = 'New documented model';
+    name.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    expect(root.textContent).toContain('Choose a manufacturer / publisher to enable saving.');
+
+    manufacturer.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+    fixture.detectChanges();
+    const option = [...root.querySelectorAll<HTMLElement>('.record-editor [role="option"]')].find(
+      (candidate) => candidate.textContent?.includes('Saratov'),
+    );
+    option?.click();
+    fixture.detectChanges();
+    expect(save.disabled).toBe(false);
+
+    root
+      .querySelector<HTMLFormElement>('.record-editor')
+      ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    expect(api.create).toHaveBeenCalledWith(
+      'items',
+      expect.objectContaining({ name: 'New documented model', manufacturer_id: 'saratov' }),
+    );
+    expect(api.action).not.toHaveBeenCalled();
+    expect(root.querySelector('.editor-heading h2')?.textContent).toContain(
+      'Edit model: New documented model',
+    );
+    expect(root.textContent).toContain('Publish');
+  });
+
+  it('reveals and focuses the editor for both edit and new actions, then returns to records', async () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const heading = root.querySelector<HTMLElement>('.editor-heading h2');
+    const record = root.querySelector<HTMLButtonElement>('.record-list li button');
+    const create = root.querySelector<HTMLButtonElement>('.new-record');
+    const back = root.querySelector<HTMLButtonElement>('.mobile-record-return');
+    if (!heading || !record || !create || !back) throw new Error('Missing workspace controls');
+    const scrollIntoView = vi.fn();
+    heading.scrollIntoView = scrollIntoView;
+    create.scrollIntoView = scrollIntoView;
+
+    record.click();
+    fixture.detectChanges();
+    await flushFocus();
+    expect(document.activeElement).toBe(heading);
+    expect(heading.textContent).toContain('Edit model: VAZ-2101');
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
+
+    create.click();
+    fixture.detectChanges();
+    await flushFocus();
+    expect(document.activeElement).toBe(heading);
+    expect(heading.textContent).toContain('New model');
+
+    back.click();
+    fixture.detectChanges();
+    await flushFocus();
+    expect(document.activeElement).toBe(create);
+  });
+
+  it('does not steal focus from list controls when search resets the editor', async () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const search = root.querySelector<HTMLInputElement>('#manage-search');
+    const heading = root.querySelector<HTMLElement>('.editor-heading h2');
+    if (!search || !heading) throw new Error('Missing search or editor heading');
+    const focus = vi.spyOn(heading, 'focus');
+
+    search.focus();
+    root
+      .querySelector<HTMLFormElement>('.record-list form')
+      ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    await flushFocus();
+
+    expect(document.activeElement).toBe(search);
+    expect(focus).not.toHaveBeenCalled();
+  });
+
+  it('keeps the optimistic-lock conflict recovery available after the editor changes', () => {
+    api.update.mockReturnValue(throwError(() => new Error('stale')));
+    api.isConflict.mockReturnValue(true);
+    api.errorMessage.mockReturnValue('This record changed in another session.');
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('.record-list li button')?.click();
+    fixture.detectChanges();
+    root
+      .querySelector<HTMLFormElement>('.record-editor')
+      ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+
+    expect(root.querySelector('[role="alert"]')?.textContent).toContain(
+      'This record changed in another session.',
+    );
+    const reload = [...root.querySelectorAll<HTMLButtonElement>('.record-editor button')].find(
+      (button) => button.textContent?.includes('Reload latest version'),
+    );
+    reload?.click();
+    expect(api.get).toHaveBeenCalledWith('items', 'a9');
   });
 });
+
+async function flushFocus(): Promise<void> {
+  await new Promise<void>((resolve) => setTimeout(resolve));
+}

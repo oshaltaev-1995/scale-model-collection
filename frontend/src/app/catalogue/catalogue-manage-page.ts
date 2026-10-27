@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, ElementRef, inject, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize, forkJoin, Subscription } from 'rxjs';
@@ -24,9 +24,13 @@ import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picke
   templateUrl: './catalogue-manage-page.html',
 })
 export class CatalogueManagePage implements OnInit, OnDestroy {
+  @ViewChild('editorHeading') private editorHeading?: ElementRef<HTMLElement>;
+  @ViewChild('newRecordButton') private newRecordButton?: ElementRef<HTMLButtonElement>;
   private readonly api = inject(CatalogueAuthoringService);
   private readonly catalogue = inject(CatalogueService);
   private request?: Subscription;
+  private focusTimer?: ReturnType<typeof setTimeout>;
+  protected readonly kindTabs: CatalogueAuthoringKind[] = ['manufacturers', 'series', 'items'];
   protected readonly kind = signal<CatalogueAuthoringKind>('items');
   protected readonly records = signal<AuthoringRecord[]>([]);
   protected readonly manufacturers = signal<AuthoringRecord[]>([]);
@@ -78,6 +82,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   }
   ngOnDestroy(): void {
     this.request?.unsubscribe();
+    if (this.focusTimer) clearTimeout(this.focusTimer);
   }
 
   protected switchKind(kind: CatalogueAuthoringKind): void {
@@ -125,7 +130,62 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     );
   }
 
-  protected edit(record: AuthoringRecord): void {
+  protected saveDisabledReason(): string {
+    if (this.saving()) return $localize`:@@catalogueSaveInProgress:Saving changes…`;
+    const nameMissing = !this.name.trim();
+    const manufacturerMissing = this.kind() !== 'manufacturers' && !this.manufacturerId;
+    if (nameMissing && manufacturerMissing) {
+      return $localize`:@@catalogueSaveNameAndManufacturerRequired:Enter a canonical name and choose a manufacturer / publisher to enable saving.`;
+    }
+    if (nameMissing) {
+      return $localize`:@@catalogueSaveNameRequired:Enter a canonical name to enable saving.`;
+    }
+    if (manufacturerMissing) {
+      return $localize`:@@catalogueSaveManufacturerRequired:Choose a manufacturer / publisher to enable saving.`;
+    }
+    return '';
+  }
+
+  protected editorTitle(): string {
+    const recordName = this.selected()?.name;
+    if (this.kind() === 'manufacturers') {
+      return recordName
+        ? $localize`:@@catalogueEditManufacturerTitle:Edit manufacturer: ${recordName}:RECORD_NAME:`
+        : $localize`:@@catalogueNewManufacturerTitle:New manufacturer`;
+    }
+    if (this.kind() === 'series') {
+      return recordName
+        ? $localize`:@@catalogueEditSeriesTitle:Edit series: ${recordName}:RECORD_NAME:`
+        : $localize`:@@catalogueNewSeriesTitle:New series`;
+    }
+    return recordName
+      ? $localize`:@@catalogueEditModelTitle:Edit model: ${recordName}:RECORD_NAME:`
+      : $localize`:@@catalogueNewModelTitle:New model`;
+  }
+
+  protected activeKindTabId(): string {
+    return `catalogue-kind-${this.kind()}`;
+  }
+
+  protected navigateKindTabs(event: KeyboardEvent): void {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const currentIndex = this.kindTabs.indexOf(this.kind());
+    let nextIndex: number;
+    if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = this.kindTabs.length - 1;
+    else if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % this.kindTabs.length;
+    else nextIndex = (currentIndex - 1 + this.kindTabs.length) % this.kindTabs.length;
+    this.switchKind(this.kindTabs[nextIndex]);
+    const tablist = event.currentTarget as HTMLElement;
+    setTimeout(() => {
+      const selected = tablist.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      selected?.focus();
+      selected?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
+    });
+  }
+
+  protected edit(record: AuthoringRecord, reveal = true): void {
     this.selected.set(record);
     this.name = record.name;
     this.displayNameEn = record.display_name_en ?? '';
@@ -156,9 +216,10 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     this.notice.set('');
     this.conflict.set(false);
     this.loadExportPlan(record);
+    if (reveal) this.revealEditor();
   }
 
-  protected newRecord(): void {
+  protected newRecord(reveal = false): void {
     this.selected.set(null);
     this.name = '';
     this.displayNameEn = '';
@@ -188,6 +249,11 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     this.notice.set('');
     this.conflict.set(false);
     this.exportParts.set([]);
+    if (reveal) this.revealEditor();
+  }
+
+  protected returnToRecords(): void {
+    this.scheduleFocus(this.newRecordButton?.nativeElement);
   }
 
   protected save(addNext = false): void {
@@ -212,7 +278,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
           this.manufacturerId = manufacturerId;
           this.seriesId = seriesId;
           this.scaleId = scaleId;
-        } else this.edit(record);
+        } else this.edit(record, false);
         this.loadOverview(false);
       },
       error: (error) => {
@@ -226,7 +292,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     const current = this.selected();
     if (!current) return;
     this.api.get(this.kind(), current.id).subscribe({
-      next: (record) => this.edit(record),
+      next: (record) => this.edit(record, false),
       error: (error) => this.error.set(this.api.errorMessage(error)),
     });
   }
@@ -247,7 +313,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: (record) => {
-          this.edit(record);
+          this.edit(record, false);
           this.notice.set(
             action === 'publish'
               ? $localize`:@@cataloguePublishedNotice:Record published.`
@@ -449,5 +515,19 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
         },
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });
+  }
+
+  private revealEditor(): void {
+    this.scheduleFocus(this.editorHeading?.nativeElement);
+  }
+
+  private scheduleFocus(target: HTMLElement | undefined): void {
+    if (!target) return;
+    if (this.focusTimer) clearTimeout(this.focusTimer);
+    this.focusTimer = setTimeout(() => {
+      this.focusTimer = undefined;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView?.({ block: 'start' });
+    });
   }
 }

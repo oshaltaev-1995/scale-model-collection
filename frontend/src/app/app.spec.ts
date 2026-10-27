@@ -287,7 +287,7 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('a[routerlink="/messages"]')).toBeNull();
   });
 
-  it('hides Catalogue management from collectors and grants it to reviewer or Owner/Admin', () => {
+  it('exposes the exact Catalogue workspace directions allowed for each role', () => {
     user.set({
       id: 'collector-a',
       email: 'collector@example.test',
@@ -301,23 +301,36 @@ describe('App', () => {
     });
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('a[routerlink="/catalogue/media"]')).toBeNull();
-    expect(
-      fixture.nativeElement.querySelector('a[routerlink="/catalogue/contributions"]'),
-    ).toBeNull();
-    expect(
-      fixture.nativeElement.querySelector('a[routerlink="/catalogue/media-review"]'),
-    ).toBeNull();
-    expect(fixture.nativeElement.querySelector('a[routerlink="/catalogue/duplicates"]')).toBeNull();
+    const catalogueLinks = () =>
+      [
+        ...fixture.nativeElement.querySelectorAll(
+          '.app-sidebar .nav-group:nth-of-type(2) a[routerlink]',
+        ),
+      ].map((link: Element) => ({
+        path: link.getAttribute('routerlink'),
+        text: link.textContent?.replace(/\s+/gu, ' ').trim(),
+      }));
 
-    user.set({ ...user()!, is_owner_admin: true });
+    expect(catalogueLinks()).toEqual([{ path: '/catalogue', text: 'Catalogue' }]);
+
+    user.set({ ...user()!, is_catalogue_reviewer: true });
     fixture.detectChanges();
-    expect(
-      fixture.nativeElement.querySelector('a[routerlink="/catalogue/media-review"]'),
-    ).not.toBeNull();
-    expect(
-      fixture.nativeElement.querySelector('a[routerlink="/catalogue/duplicates"]'),
-    ).not.toBeNull();
+    expect(catalogueLinks()).toEqual([
+      { path: '/catalogue', text: 'Catalogue' },
+      { path: '/catalogue/media-review', text: 'Review queue' },
+      { path: '/catalogue/duplicates', text: 'Duplicates' },
+    ]);
+
+    user.set({ ...user()!, is_catalogue_reviewer: false, is_owner_admin: true });
+    fixture.detectChanges();
+    expect(catalogueLinks()).toEqual([
+      { path: '/catalogue', text: 'Catalogue' },
+      { path: '/catalogue/manage', text: 'Catalogue records' },
+      { path: '/catalogue/media', text: 'Images' },
+      { path: '/catalogue/media-review', text: 'Review queue' },
+      { path: '/catalogue/duplicates', text: 'Duplicates' },
+      { path: '/catalogue/logos', text: 'Logos' },
+    ]);
     expect(
       fixture.nativeElement.querySelector('a[routerlink="/catalogue/contributions"]'),
     ).toBeNull();

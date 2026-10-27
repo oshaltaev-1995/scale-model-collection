@@ -166,7 +166,10 @@ export class CatalogueAuthoringService {
   }
 
   isConflict(error: unknown): boolean {
-    return error instanceof HttpErrorResponse && (error.status === 409 || error.status === 412);
+    return (
+      error instanceof HttpErrorResponse &&
+      (error.status === 412 || error.error?.detail?.code === 'CATALOGUE_AUTHORING_VERSION_CONFLICT')
+    );
   }
 
   errorMessage(error: unknown): string {

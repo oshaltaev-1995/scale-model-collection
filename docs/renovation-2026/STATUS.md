@@ -4,12 +4,14 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R1D — complete; acceptance gate `PASS`
+**Current package:** R2A — `PASS`; stop boundary active
 
-**Implementation:** cumulative R1A + R1B + R1C + R1D candidate complete on
-`codex/renovation-r1d`; not merged or deployed
+**Implementation:** cumulative R1A + R1B + R1C + R1D + R2A package on
+`codex/renovation-r2a`; the immutable pushed SHA is recorded by Git closeout because this status
+file belongs to that commit; not merged or deployed
 
-**Next package:** none authorized; R2 is the recommended next bounded package
+**Next package:** none authorized; R2B domain work is stopped pending an Owner decision on proposed
+ADR-R2-001
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -117,6 +119,38 @@ lint/i18n/localized build, a 3/3 real Playwright gate, privacy-safe evidence, an
 review. `OWNER-SOC-001`, `AUD9-001`, and `AUD9-017` are closed at repository/package level only.
 Production remains `NOT TESTED`; the package was not merged, released, or deployed.
 
+## R2A outcome
+
+R2A mapped the current Catalogue administration lifecycle and implemented the authorized workspace
+foundation without changing the backend domain:
+
+- the record, media, suitability, selection and cohort-publication axes are documented separately;
+- the public image predicate is recorded exactly, including why `suitable` alone is insufficient;
+- the existing Records, Images, Review queue, Duplicates and Logos routes now form a role-correct
+  Owner/Reviewer navigation without a second admin application;
+- required Name/manufacturer state, Save-disabled reasons, entity-specific headings and canonical-
+  name guidance are visible in EN/RU before save;
+- New and existing-record selection focus/reveal the editor, mobile can return to records, and the
+  semantic tabs remain discoverable and keyboard-operable without 320 px page overflow;
+- draft creation remains separate from publish, optimistic locking is retained, failed edits are
+  preserved, and stale-record recovery no longer treats every domain 409 as a version conflict;
+- existing R1C guards/roles, Catalogue UUIDs, data, media, provenance, history and public behavior
+  are unchanged.
+
+The package gate passed 89 files / 485 frontend unit tests, lint, 2,876/2,876 i18n parity, RU/EN
+builds, the 5/5 deterministic R2A Playwright matrix with eight inspected before/after pairs,
+17/17 focused route-backed browser regressions, 3/3 R1B browser/API checks against an actual
+isolated backend, and 90/90 direct isolated backend role/security/lifecycle regressions. Four
+real-fixture browser cases remained explicitly environment-gated; representative backend and full
+frontend regressions passed. Independent review found no blocker, and all isolated stacks and the
+detached baseline worktree were removed.
+
+**Package gate:** `PASS` at repository/package level. Production remains `NOT TESTED`; the package
+was not merged, released or deployed.
+
+Proposed ADR-R2-001 records an authoritative terminology/runtime conflict plus unresolved selection,
+cohort, concurrency and merge questions. It accepts no option. R2B domain changes remain stopped.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -144,6 +178,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Owner decisions requested before later packages
 
+- Decide ADR-R2-001 publication terminology, primary-versus-selection semantics, cohort membership,
+  publication concurrency/public validation and merge effects before R2B domain work.
 - Choose the mistaken-entry model in ADR-R4-001.
 - Approve or reject PRD-17 aggregation and specify all-sort, pagination, unavailable states,
   removal, refresh, and navigation; Wishlist remains separate.
@@ -151,11 +187,11 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R1D. R2, redesign, merge, release, and deployment are not authorized.
+Stop after the ordinary R2A commit and normal branch push. R2B-R2D, merge, release and deployment
+are not authorized.
 
-Under the Production Freeze, the cumulative R1A + R1B + R1C + R1D branch is a locally verified
-candidate, not a release candidate and not ready to deploy. A later accumulated gate must bind an
-exact immutable candidate, verify current production SHA, confirm backup/rollback readiness,
-receive explicit gate/deployment authorization, and include post-deploy production smoke. A
-confirmed critical security incident may be proposed separately as a hotfix but cannot bypass
-those explicit approvals.
+Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
+candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,
+verify current production SHA, confirm backup/rollback readiness, receive explicit gate/deployment
+authorization, and include post-deploy production smoke. A confirmed critical security incident
+may be proposed separately as a hotfix but cannot bypass those explicit approvals.

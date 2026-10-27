@@ -58,4 +58,27 @@ describe('SearchablePicker', () => {
     );
     document.documentElement.lang = 'en';
   });
+
+  it('exposes a visible and programmatic required state without invalidating the search query', () => {
+    fixture.componentRef.setInput('required', true);
+    fixture.detectChanges();
+
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(fixture.nativeElement.textContent).toContain('Required');
+    expect(input.getAttribute('aria-required')).toBe('true');
+    expect(input.required).toBe(false);
+  });
+
+  it('does not allow a disabled selection to be cleared', () => {
+    const changes: string[] = [];
+    fixture.componentInstance.valueChange.subscribe((value) => changes.push(value));
+    fixture.componentRef.setInput('value', 'saratov');
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
+
+    const clear = fixture.nativeElement.querySelector('.picker-clear') as HTMLButtonElement;
+    expect(clear.disabled).toBe(true);
+    clear.click();
+    expect(changes).toEqual([]);
+  });
 });

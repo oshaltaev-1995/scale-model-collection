@@ -1,5 +1,10 @@
 <div class="picker">
-  <label [for]="inputId">{{ label }}</label>
+  <label [for]="inputId">
+    <span>{{ label }}</span>
+    @if (required) {
+      <span class="required-label" i18n="@@requiredField">Required</span>
+    }
+  </label>
   <div class="picker-control">
     <input
       #queryInput
@@ -18,11 +23,13 @@
       [attr.aria-expanded]="open()"
       [attr.aria-controls]="listId"
       [attr.aria-activedescendant]="open() ? optionId(activeIndex()) : null"
+      [attr.aria-required]="required ? 'true' : null"
     />
     @if (value) {
       <button
         type="button"
         class="picker-clear"
+        [disabled]="disabled"
         (click)="clear()"
         aria-label="Clear selection"
         i18n-aria-label="@@searchablePickerClear"

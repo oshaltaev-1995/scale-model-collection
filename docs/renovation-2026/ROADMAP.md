@@ -8,17 +8,17 @@ conflict.
 
 ## Programme packages and recurring acceptance
 
-| Package | Objective | Entry gate | Exit evidence |
-|---|---|---|---|
-| R0 — Discovery | Reconcile code, contracts, migrations, owner evidence, and audit history. | Clean canonical repository and supplied evidence available. | Baseline, normalized backlog, decisions, source index, and run report. |
-| R1 — Safety and public entry | Restore continuous guest Catalogue access; settle contribution/reviewer rights; correct and independently verify publication-consent predicates/revocation; close essential navigation/session safety gaps. | R0 accepted; R1 slices explicitly approved. | Focused API/UI/browser tests, two-account privacy evidence where applicable, no private projection regressions. |
-| R2 — Catalogue administration | Consolidate owner Catalogue authoring, review, duplicate, media, and publication work without weakening role enforcement. | Catalogue role contract approved. | Owner/reviewer authorization matrix, audit-history preservation, responsive workflow evidence. |
-| R3 — Item and media workspace | Make the physical item workspace coherent while preserving private media, acquisition, packaging, tags, categories, characteristics, and separate notes. | Item/media privacy contract unchanged or amended by ADR. | Owner-item regression matrix, media priority/fallback tests, mobile/desktop evidence. |
-| R4 — Lifecycle and removal | Unify disposition, archive, restore, and recoverable mistaken-entry removal. | Mistaken-entry ADR approved. | State-transition tests, 30-day recovery evidence, import/export and history invariants. |
-| R5 — Discovery, connections, and Saved | Add opt-in collector discovery, subscriptions/followers presentation, DM initiation policy, social simplification, and an aggregated Saved experience. | Discoverability/DM and Saved ADRs approved. | Multi-account privacy matrix, block/opt-out coverage, data-preserving aggregate Saved UI. |
-| R6 — Shared design and accessibility | Reconcile navigation, theme glyphs, footer, responsive layouts, analytics presentation, localization, and accessibility. | R1–R5 interaction contracts stable enough to avoid rework. | RU/EN responsive matrix, keyboard/focus/screen-reader checks, visual regression evidence. |
-| R7 — Controlled media recovery | Assess and, only after owner approval, repair catalogue illustration gaps under the approved visual and rights standard. | R2 review tooling sufficient; explicit cohort/source approval; backup and dry-run ready. | Candidate manifest, rights/provenance, owner review, bounded mutation log, rollback evidence. |
-| R8 — Independent release acceptance | Gate an explicitly authorized accumulated release candidate and, eventually, the public-launch candidate. | A specific reviewable release candidate and explicit gate/deploy authorization; no blocker for that candidate. | Candidate-scoped backend/frontend/browser/i18n/security gates, backup/rollback proof, production smoke, residual register. |
+| Package                                | Objective                                                                                                                                                                                                   | Entry gate                                                                                                     | Exit evidence                                                                                                              |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| R0 — Discovery                         | Reconcile code, contracts, migrations, owner evidence, and audit history.                                                                                                                                   | Clean canonical repository and supplied evidence available.                                                    | Baseline, normalized backlog, decisions, source index, and run report.                                                     |
+| R1 — Safety and public entry           | Restore continuous guest Catalogue access; settle contribution/reviewer rights; correct and independently verify publication-consent predicates/revocation; close essential navigation/session safety gaps. | R0 accepted; R1 slices explicitly approved.                                                                    | Focused API/UI/browser tests, two-account privacy evidence where applicable, no private projection regressions.            |
+| R2 — Catalogue administration          | Consolidate owner Catalogue authoring, review, duplicate, media, and publication work without weakening role enforcement.                                                                                   | Catalogue role contract approved.                                                                              | Owner/reviewer authorization matrix, audit-history preservation, responsive workflow evidence.                             |
+| R3 — Item and media workspace          | Make the physical item workspace coherent while preserving private media, acquisition, packaging, tags, categories, characteristics, and separate notes.                                                    | Item/media privacy contract unchanged or amended by ADR.                                                       | Owner-item regression matrix, media priority/fallback tests, mobile/desktop evidence.                                      |
+| R4 — Lifecycle and removal             | Unify disposition, archive, restore, and recoverable mistaken-entry removal.                                                                                                                                | Mistaken-entry ADR approved.                                                                                   | State-transition tests, 30-day recovery evidence, import/export and history invariants.                                    |
+| R5 — Discovery, connections, and Saved | Add opt-in collector discovery, subscriptions/followers presentation, DM initiation policy, social simplification, and an aggregated Saved experience.                                                      | Discoverability/DM and Saved ADRs approved.                                                                    | Multi-account privacy matrix, block/opt-out coverage, data-preserving aggregate Saved UI.                                  |
+| R6 — Shared design and accessibility   | Reconcile navigation, theme glyphs, footer, responsive layouts, analytics presentation, localization, and accessibility.                                                                                    | R1–R5 interaction contracts stable enough to avoid rework.                                                     | RU/EN responsive matrix, keyboard/focus/screen-reader checks, visual regression evidence.                                  |
+| R7 — Controlled media recovery         | Assess and, only after owner approval, repair catalogue illustration gaps under the approved visual and rights standard.                                                                                    | R2 review tooling sufficient; explicit cohort/source approval; backup and dry-run ready.                       | Candidate manifest, rights/provenance, owner review, bounded mutation log, rollback evidence.                              |
+| R8 — Independent release acceptance    | Gate an explicitly authorized accumulated release candidate and, eventually, the public-launch candidate.                                                                                                   | A specific reviewable release candidate and explicit gate/deploy authorization; no blocker for that candidate. | Candidate-scoped backend/frontend/browser/i18n/security gates, backup/rollback proof, production smoke, residual register. |
 
 ## R1 decomposition
 
@@ -43,8 +43,29 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    scrolling without weakening session or Community privacy policy.
 
 R1A, R1B, R1C, and R1D are complete work-branch packages with `PASS` package verdicts; none is
-merged or deployed. R2 is the recommended next bounded package but remains unauthorized. No
-package begins automatically after R1D.
+merged or deployed. The Owner authorized R2A on 2026-10-27 from the exact R1D HEAD. R2B-R2D remain
+proposals and no package begins automatically after R2A.
+
+## R2 decomposition
+
+R2 is split around the existing independent editorial, media, suitability, selection and cohort
+publication axes:
+
+1. **R2A — Catalogue Administration Workspace Foundation.** Map the actual lifecycle, establish
+   role-correct navigation over the existing Records, Images, Review queue, Duplicates and Logos
+   routes, and correct required-state/editor discoverability/narrow-tab defects without changing
+   APIs, roles or publication semantics. The work-branch package is complete with `PASS`; evidence
+   is recorded by its run report, and the immutable pushed SHA is recorded by Git closeout.
+2. **R2B — Guided item media flow.** Proposed exact-item journey through rights, processing,
+   technical review, selection, suitability, cohort readiness and public verification. Domain work
+   is stopped until the Owner decides proposed ADR-R2-001.
+3. **R2C — Scalable queue and audit visibility.** Proposed server-paged aggregate queue,
+   Owner-wide processing/failure visibility, durable URL filters and cohort-history projection.
+4. **R2D — Duplicate, logo and provenance integration.** Proposed shared shell and activity
+   history while retaining separate lifecycles and Reviewer-preview/Owner-execute boundaries.
+
+The [R2 blueprint](design/R2-catalogue-workspace-blueprint.md) contains the screen, API, state,
+role, provenance and replacement maps. R2A does not authorize any later slice.
 
 ## Cross-package invariants
 

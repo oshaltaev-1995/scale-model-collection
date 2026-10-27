@@ -14,33 +14,54 @@
       <a routerLink="/catalogue/logos" i18n="@@catalogueOpenLogoManager">Manage logos</a>
     </div>
   </header>
-  <nav
-    class="entity-tabs"
-    aria-label="Catalogue record types"
-    i18n-aria-label="@@catalogueRecordTypes"
+  <div class="entity-navigation">
+    <p
+      id="catalogue-kind-navigation-hint"
+      class="tab-navigation-hint"
+      i18n="@@catalogueRecordTabsHint"
+    >
+      Swipe horizontally or use the arrow keys to view every record type.
+    </p>
+    <nav
+      class="entity-tabs ui-tabs"
+      role="tablist"
+      aria-label="Catalogue record types"
+      i18n-aria-label="@@catalogueRecordTypes"
+      aria-describedby="catalogue-kind-navigation-hint"
+      tabindex="-1"
+      (keydown)="navigateKindTabs($event)"
+    >
+      @for (tab of kindTabs; track tab) {
+        <button
+          [id]="'catalogue-kind-' + tab"
+          type="button"
+          role="tab"
+          [attr.aria-selected]="kind() === tab"
+          [attr.tabindex]="kind() === tab ? 0 : -1"
+          aria-controls="catalogue-record-workspace"
+          (click)="switchKind(tab)"
+        >
+          @switch (tab) {
+            @case ('manufacturers') {
+              <span i18n="@@catalogueManufacturers">Manufacturers</span>
+            }
+            @case ('series') {
+              <span i18n="@@catalogueSeriesTitle">Series</span>
+            }
+            @default {
+              <span i18n="@@catalogueModelsTab">Models</span>
+            }
+          }
+        </button>
+      }
+    </nav>
+  </div>
+  <div
+    id="catalogue-record-workspace"
+    class="manage-layout"
+    role="tabpanel"
+    [attr.aria-labelledby]="activeKindTabId()"
   >
-    @for (tab of ['manufacturers', 'series', 'items']; track tab) {
-      <button
-        type="button"
-        [class.active]="kind() === tab"
-        [attr.aria-current]="kind() === tab ? 'page' : null"
-        (click)="switchKind($any(tab))"
-      >
-        @switch (tab) {
-          @case ('manufacturers') {
-            <span i18n="@@catalogueManufacturers">Manufacturers</span>
-          }
-          @case ('series') {
-            <span i18n="@@catalogueSeriesTitle">Series</span>
-          }
-          @default {
-            <span i18n="@@catalogueRecordsTitle">Catalogue records</span>
-          }
-        }
-      </button>
-    }
-  </nav>
-  <div class="manage-layout">
     <aside class="record-list ui-surface">
       <form (ngSubmit)="search()">
         <label for="manage-search" i18n="@@catalogueManageSearch">Search records</label>
@@ -73,7 +94,13 @@
           />
         }
       </form>
-      <button class="new-record" type="button" (click)="newRecord()" i18n="@@catalogueNewRecord">
+      <button
+        #newRecordButton
+        class="new-record"
+        type="button"
+        (click)="newRecord(true)"
+        i18n="@@catalogueNewRecord"
+      >
         New record
       </button>
       @if (loading()) {
@@ -121,16 +148,20 @@
       }
     </aside>
     <form class="record-editor ui-surface" (ngSubmit)="save()">
+      <button
+        class="mobile-record-return"
+        type="button"
+        (click)="returnToRecords()"
+        i18n="@@catalogueBackToRecords"
+      >
+        Back to records
+      </button>
       <div class="editor-heading">
         <div>
           <p class="ui-eyebrow">
             {{ statusLabel(selected() ? selected()!.editorial_state : 'draft') }}
           </p>
-          @if (selected(); as headingRecord) {
-            <h2>{{ headingRecord.name }}</h2>
-          } @else {
-            <h2 i18n="@@catalogueNewRecordTitle">New Catalogue record</h2>
-          }
+          <h2 #editorHeading tabindex="-1">{{ editorTitle() }}</h2>
         </div>
         @if (selected(); as current) {
           @if (kind() === 'manufacturers' || kind() === 'series') {
@@ -162,20 +193,31 @@
         <p class="success" role="status" aria-live="polite">{{ notice() }}</p>
       }
       <label for="record-name"
-        ><span i18n="@@nameLabel">Name</span
+        ><span class="field-label"
+          ><span i18n="@@nameLabel">Name</span>
+          <span class="required-label" i18n="@@requiredField">Required</span></span
         ><input
           id="record-name"
           name="recordName"
           required
+          aria-describedby="catalogue-canonical-name-note"
           [readonly]="selected() !== null"
           [(ngModel)]="name"
       /></label>
-      @if (selected()) {
-        <p class="field-hint" i18n="@@catalogueCanonicalNameHint">
-          The canonical identity name is immutable after creation. Use the localized display names
-          below for editorial changes.
-        </p>
-      }
+      <div id="catalogue-canonical-name-note" class="canonical-name-note" role="note">
+        <strong i18n="@@catalogueCanonicalNameLabel">Canonical name</strong>
+        @if (selected()) {
+          <span i18n="@@catalogueCanonicalNameHint">
+            The canonical identity name is immutable after creation. Use the localized display names
+            below for editorial changes.
+          </span>
+        } @else {
+          <span i18n="@@catalogueCanonicalNameCreateHint">
+            This name becomes immutable when the record is created. Check the identity and spelling
+            before saving; later wording changes belong in the localized display names.
+          </span>
+        }
+      </div>
       <div class="field-row">
         <label for="record-name-en"
           ><span i18n="@@catalogueDisplayNameEn">Display name (EN)</span
@@ -234,6 +276,7 @@
           [options]="manufacturerOptions()"
           [value]="manufacturerId"
           [disabled]="selected() !== null && kind() === 'series'"
+          [required]="true"
           (valueChange)="manufacturerChanged($event)"
         />
       }
@@ -419,12 +462,26 @@
           <small i18n="@@catalogueAliasesHint">Separate aliases with commas or new lines.</small>
         </label>
       }
+      @if (saveDisabledReason(); as reason) {
+        <p id="catalogue-save-requirement" class="save-requirement" role="status">
+          {{ reason }}
+        </p>
+      }
       <div class="editor-actions">
-        <button class="primary" type="submit" [disabled]="!canSave()" i18n="@@saveAction">
+        <button
+          class="primary"
+          type="submit"
+          [disabled]="!canSave()"
+          [attr.aria-busy]="saving()"
+          [attr.aria-describedby]="saveDisabledReason() ? 'catalogue-save-requirement' : null"
+          i18n="@@saveAction"
+        >
           Save</button
         ><button
           type="button"
           [disabled]="!canSave()"
+          [attr.aria-busy]="saving()"
+          [attr.aria-describedby]="saveDisabledReason() ? 'catalogue-save-requirement' : null"
           (click)="save(true)"
           i18n="@@catalogueSaveAndNext"
         >

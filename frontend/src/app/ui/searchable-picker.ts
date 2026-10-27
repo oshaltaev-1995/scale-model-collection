@@ -33,6 +33,7 @@ export class SearchablePicker {
   @Input() options: SearchablePickerOption[] = [];
   @Input() value = '';
   @Input() disabled = false;
+  @Input() required = false;
   @Output() readonly valueChange = new EventEmitter<string>();
   @ViewChild('queryInput') private queryInput?: ElementRef<HTMLInputElement>;
 

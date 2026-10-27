@@ -1596,7 +1596,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueDuplicates" datatype="html">
-        <source>Duplicate review</source>
+        <source>Duplicates</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
           <context context-type="linenumber">113,116</context>
@@ -6583,7 +6583,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaChooseTargetBody" datatype="html">
-        <source> Open a linked collection item and use “Submit Catalogue image” so the shared target is explicit. </source>
+        <source> Open Catalogue records, select a model, then choose “Review or upload images” so the shared target is explicit. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">202,206</context>
@@ -24103,6 +24103,69 @@
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">654</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="navCatalogueRecords" datatype="html">
+        <source>Catalogue records</source>
+      </trans-unit>
+      <trans-unit id="navCatalogueImages" datatype="html">
+        <source>Images</source>
+      </trans-unit>
+      <trans-unit id="navCatalogueReviewQueue" datatype="html">
+        <source>Review queue</source>
+      </trans-unit>
+      <trans-unit id="navCatalogueLogos" datatype="html">
+        <source>Logos</source>
+      </trans-unit>
+      <trans-unit id="catalogueRecordTabsHint" datatype="html">
+        <source> Swipe horizontally or use the arrow keys to view every record type. </source>
+      </trans-unit>
+      <trans-unit id="catalogueModelsTab" datatype="html">
+        <source>Models</source>
+      </trans-unit>
+      <trans-unit id="catalogueBackToRecords" datatype="html">
+        <source> Back to records </source>
+      </trans-unit>
+      <trans-unit id="requiredField" datatype="html">
+        <source>Required</source>
+      </trans-unit>
+      <trans-unit id="catalogueCanonicalNameLabel" datatype="html">
+        <source>Canonical name</source>
+      </trans-unit>
+      <trans-unit id="catalogueCanonicalNameCreateHint" datatype="html">
+        <source> This name becomes immutable when the record is created. Check the identity and spelling before saving; later wording changes belong in the localized display names. </source>
+      </trans-unit>
+      <trans-unit id="catalogueSaveInProgress" datatype="html">
+        <source>Saving changes…</source>
+      </trans-unit>
+      <trans-unit id="catalogueSaveNameAndManufacturerRequired" datatype="html">
+        <source>Enter a canonical name and choose a manufacturer / publisher to enable saving.</source>
+      </trans-unit>
+      <trans-unit id="catalogueSaveNameRequired" datatype="html">
+        <source>Enter a canonical name to enable saving.</source>
+      </trans-unit>
+      <trans-unit id="catalogueSaveManufacturerRequired" datatype="html">
+        <source>Choose a manufacturer / publisher to enable saving.</source>
+      </trans-unit>
+      <trans-unit id="catalogueNewManufacturerTitle" datatype="html">
+        <source>New manufacturer</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditManufacturerTitle" datatype="html">
+        <source>Edit manufacturer: <x id="RECORD_NAME" equiv-text="recordName"/></source>
+      </trans-unit>
+      <trans-unit id="catalogueNewSeriesTitle" datatype="html">
+        <source>New series</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditSeriesTitle" datatype="html">
+        <source>Edit series: <x id="RECORD_NAME" equiv-text="recordName"/></source>
+      </trans-unit>
+      <trans-unit id="catalogueNewModelTitle" datatype="html">
+        <source>New model</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditModelTitle" datatype="html">
+        <source>Edit model: <x id="RECORD_NAME" equiv-text="recordName"/></source>
+      </trans-unit>
+      <trans-unit id="catalogueMediaOpenRecords" datatype="html">
+        <source>Open Catalogue records</source>
       </trans-unit>
     </body>
   </file>

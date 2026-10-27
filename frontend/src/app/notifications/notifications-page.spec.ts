@@ -1,10 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal, WritableSignal } from '@angular/core';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter, Router, UrlTree } from '@angular/router';
 import { Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
-import { NotificationPageResponse, NotificationService } from '../core/notification.service';
+import {
+  NotificationEntry,
+  NotificationPageResponse,
+  NotificationService,
+} from '../core/notification.service';
 import { NotificationsPage } from './notifications-page';
 
 interface NotificationServiceMock {
@@ -164,7 +168,224 @@ describe('NotificationsPage', () => {
     fixture.detectChanges();
 
     expect(service.markRead).toHaveBeenCalledWith('notification-1');
-    expect(navigate).toHaveBeenCalledWith('/u/owner/items/item-1');
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe('/u/owner/items/item-1');
+  });
+
+  it('keeps the Community discussion fragment out of the post id for read notifications', async () => {
+    const { fixture, service } = await render({
+      notifications: [
+        {
+          kind: 'notification',
+          id: 'notification-community-read',
+          notification_type: 'community_post_comment_created',
+          actor: { handle: 'commenter', display_name: 'Commenter' },
+          source: {
+            item_name: null,
+            post_id: 'post-a',
+            route: '/community/posts/post-a#discussion',
+          },
+          created_at: '2026-10-27T10:00:00Z',
+          read_at: '2026-10-27T10:01:00Z',
+          is_read: true,
+        },
+      ],
+      page: 1,
+      page_size: 20,
+      total: 1,
+    });
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+    const link = fixture.nativeElement.querySelector('.source-link') as HTMLAnchorElement;
+
+    expect(link.getAttribute('href')).toBe('/community/posts/post-a#discussion');
+    expect(link.getAttribute('href')).not.toContain('%23');
+    link.click();
+
+    expect(service.markRead).not.toHaveBeenCalled();
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe(
+      '/community/posts/post-a#discussion',
+    );
+  });
+
+  it('navigates once after a failed unread update and never sends the fragment as path data', async () => {
+    const { fixture, service } = await render(
+      {
+        notifications: [
+          {
+            kind: 'notification',
+            id: 'notification-community-unread',
+            notification_type: 'community_post_comment_created',
+            actor: { handle: 'commenter', display_name: 'Commenter' },
+            source: {
+              item_name: null,
+              post_id: 'post-a',
+              route: '/community/posts/post-a#discussion',
+            },
+            created_at: '2026-10-27T10:00:00Z',
+            read_at: null,
+            is_read: false,
+          },
+        ],
+        page: 1,
+        page_size: 20,
+        total: 1,
+      },
+      { markRead: vi.fn(() => throwError(() => new Error('offline'))) },
+    );
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+    const link = fixture.nativeElement.querySelector('.source-link') as HTMLAnchorElement;
+
+    expect(link.getAttribute('href')).toBe('/community/posts/post-a#discussion');
+    link.click();
+    fixture.detectChanges();
+
+    expect(service.markRead).toHaveBeenCalledOnce();
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe(
+      '/community/posts/post-a#discussion',
+    );
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Unable to update notifications',
+    );
+  });
+
+  it('queues a source destination behind an explicit mark-read request', async () => {
+    const pending = new Subject<{
+      notification_id: string;
+      is_read: true;
+      read_at: string;
+    }>();
+    const { fixture, service } = await render(
+      {
+        notifications: [
+          {
+            kind: 'notification',
+            id: 'notification-pending',
+            notification_type: 'community_post_comment_created',
+            actor: { handle: 'commenter', display_name: 'Commenter' },
+            source: {
+              item_name: null,
+              post_id: 'post-a',
+              route: '/community/posts/post-a#discussion',
+            },
+            created_at: '2026-10-27T10:00:00Z',
+            read_at: null,
+            is_read: false,
+          },
+        ],
+        page: 1,
+        page_size: 20,
+        total: 1,
+      },
+      { markRead: vi.fn(() => pending.asObservable()) },
+    );
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+
+    (fixture.nativeElement.querySelector('.mark-read') as HTMLButtonElement).click();
+    (fixture.nativeElement.querySelector('.source-link') as HTMLAnchorElement).click();
+    expect(service.markRead).toHaveBeenCalledOnce();
+    expect(navigate).not.toHaveBeenCalled();
+
+    pending.next({
+      notification_id: 'notification-pending',
+      is_read: true,
+      read_at: '2026-10-27T10:01:00Z',
+    });
+    pending.complete();
+    fixture.detectChanges();
+
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe(
+      '/community/posts/post-a#discussion',
+    );
+  });
+
+  it('uses the queued source destination when an explicit mark-read request fails', async () => {
+    const pending = new Subject<{
+      notification_id: string;
+      is_read: true;
+      read_at: string;
+    }>();
+    const { fixture, service } = await render(
+      {
+        notifications: [
+          {
+            kind: 'notification',
+            id: 'notification-pending-error',
+            notification_type: 'community_post_comment_created',
+            actor: { handle: 'commenter', display_name: 'Commenter' },
+            source: {
+              item_name: null,
+              post_id: 'post-a',
+              route: '/community/posts/post-a#discussion',
+            },
+            created_at: '2026-10-27T10:00:00Z',
+            read_at: null,
+            is_read: false,
+          },
+        ],
+        page: 1,
+        page_size: 20,
+        total: 1,
+      },
+      { markRead: vi.fn(() => pending.asObservable()) },
+    );
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+
+    (fixture.nativeElement.querySelector('.mark-read') as HTMLButtonElement).click();
+    (fixture.nativeElement.querySelector('.source-link') as HTMLAnchorElement).click();
+    expect(service.markRead).toHaveBeenCalledOnce();
+    pending.error(new Error('offline'));
+    fixture.detectChanges();
+
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe(
+      '/community/posts/post-a#discussion',
+    );
+  });
+
+  it('leaves modified clicks native while starting one background unread update', async () => {
+    const entry: NotificationEntry = {
+      kind: 'notification',
+      id: 'notification-community-unread',
+      notification_type: 'community_post_comment_created',
+      actor: { handle: 'commenter', display_name: 'Commenter' },
+      source: {
+        item_name: null,
+        post_id: 'post-a',
+        route: '/community/posts/post-a#discussion',
+      },
+      created_at: '2026-10-27T10:00:00Z',
+      read_at: null,
+      is_read: false,
+    };
+    const { fixture, service } = await render({
+      notifications: [entry],
+      page: 1,
+      page_size: 20,
+      total: 1,
+    });
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+    const modifiedClick = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      ctrlKey: true,
+    });
+
+    (
+      fixture.componentInstance as unknown as {
+        open(event: MouseEvent, notification: NotificationEntry): void;
+      }
+    ).open(modifiedClick, entry);
+    expect(modifiedClick.defaultPrevented).toBe(false);
+    expect(service.markRead).toHaveBeenCalledOnce();
+    expect(navigate).not.toHaveBeenCalled();
   });
 
   it('distinguishes empty and failure states', async () => {

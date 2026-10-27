@@ -68,11 +68,7 @@
                 }
                 <a [routerLink]="['/u', entry.actor.handle]">{{ entry.actor.display_name }}</a>
               </p>
-              <a
-                class="source-link"
-                [routerLink]="entry.source.route"
-                (click)="open($event, entry)"
-              >
+              <a class="source-link" [href]="sourceHref(entry)" (click)="open($event, entry)">
                 @if (entry.source.post_id) {
                   <span i18n="@@notificationOpenCommunityPost">Open Community post</span>
                 } @else {

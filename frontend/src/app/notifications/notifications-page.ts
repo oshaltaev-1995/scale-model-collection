@@ -1,7 +1,7 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, Location } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, UrlTree } from '@angular/router';
 
 import { NotificationEntry, NotificationService } from '../core/notification.service';
 
@@ -14,6 +14,7 @@ import { NotificationEntry, NotificationService } from '../core/notification.ser
 export class NotificationsPage implements OnInit {
   private readonly notifications = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly location = inject(Location);
   private readonly router = inject(Router);
 
   protected readonly entries = signal<NotificationEntry[]>([]);
@@ -26,6 +27,7 @@ export class NotificationsPage implements OnInit {
   protected readonly error = signal('');
   protected readonly status = signal('');
   protected readonly unreadCount = this.notifications.unreadCount;
+  private readonly pendingDestinations = new Map<string, UrlTree>();
 
   ngOnInit(): void {
     this.load(1, false);
@@ -41,13 +43,29 @@ export class NotificationsPage implements OnInit {
   }
 
   protected open(event: MouseEvent, entry: NotificationEntry): void {
-    if (entry.kind !== 'notification' || entry.is_read) return;
+    if (entry.kind !== 'notification') return;
+    if (!isSameContextNavigation(event)) {
+      if (!entry.is_read) this.markRead(entry);
+      return;
+    }
     event.preventDefault();
-    this.markRead(entry, entry.source.route);
+    const destination = this.sourceUrl(entry);
+    if (entry.is_read) {
+      void this.router.navigateByUrl(destination);
+      return;
+    }
+    this.markRead(entry, destination);
   }
 
-  protected markRead(entry: NotificationEntry, destination?: string): void {
-    if (entry.is_read || this.marking().has(entry.id)) return;
+  protected sourceHref(entry: NotificationEntry): string {
+    if (entry.kind !== 'notification') return '';
+    return this.location.prepareExternalUrl(this.router.serializeUrl(this.sourceUrl(entry)));
+  }
+
+  protected markRead(entry: NotificationEntry, destination?: UrlTree): void {
+    if (entry.is_read) return;
+    if (destination) this.pendingDestinations.set(entry.id, destination);
+    if (this.marking().has(entry.id)) return;
     this.marking.update((current) => new Set(current).add(entry.id));
     this.error.set('');
     this.notifications
@@ -63,12 +81,12 @@ export class NotificationsPage implements OnInit {
             ),
           );
           this.finishMark(entry.id);
-          if (destination) void this.router.navigateByUrl(destination);
+          this.navigateToPendingDestination(entry.id);
         },
         error: () => {
           this.finishMark(entry.id);
           this.error.set(this.notifications.mutationErrorMessage());
-          if (destination) void this.router.navigateByUrl(destination);
+          this.navigateToPendingDestination(entry.id);
         },
       });
   }
@@ -136,4 +154,18 @@ export class NotificationsPage implements OnInit {
       return next;
     });
   }
+
+  private navigateToPendingDestination(id: string): void {
+    const destination = this.pendingDestinations.get(id);
+    this.pendingDestinations.delete(id);
+    if (destination) void this.router.navigateByUrl(destination);
+  }
+
+  private sourceUrl(entry: Extract<NotificationEntry, { kind: 'notification' }>): UrlTree {
+    return this.router.parseUrl(entry.source.route);
+  }
+}
+
+function isSameContextNavigation(event: MouseEvent): boolean {
+  return event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
 }

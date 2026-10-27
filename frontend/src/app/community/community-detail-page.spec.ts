@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, Router, provideRouter } from '@angular/router';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CommunityComment, CommunityPost, CommunityService } from '../core/community.service';
@@ -37,6 +37,8 @@ const comment: CommunityComment = {
 };
 
 describe('CommunityDetailPage', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
   it('renders detail and tombstones only after the owner confirms delete', async () => {
     const get = vi.fn(() => of(post));
     const remove = vi.fn(() => of(undefined));
@@ -83,5 +85,74 @@ describe('CommunityDetailPage', () => {
     expect(navigate).toHaveBeenCalledWith(['/community']);
     expect(confirmation).toHaveBeenCalledOnce();
     confirmation.mockRestore();
+  });
+
+  it('cancels a stale post request when the route parameter changes', async () => {
+    const params = new BehaviorSubject(convertToParamMap({ postId: 'post-a' }));
+    const first = new Subject<CommunityPost>();
+    const second = new Subject<CommunityPost>();
+    const newer = { ...post, id: 'post-b', body: 'New route post body.' };
+    const get = vi.fn((postId: string): Observable<CommunityPost> =>
+      postId === 'post-a' ? first : second,
+    );
+    await TestBed.configureTestingModule({
+      imports: [CommunityDetailPage],
+      providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { paramMap: params } },
+        {
+          provide: CommunityService,
+          useValue: {
+            get,
+            listComments: () => of({ items: [], next_cursor: null }),
+            errorMessage: () => 'Community unavailable',
+          },
+        },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CommunityDetailPage);
+    fixture.detectChanges();
+
+    params.next(convertToParamMap({ postId: 'post-b' }));
+    second.next(newer);
+    second.complete();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('New route post body.');
+
+    first.next(post);
+    first.complete();
+    fixture.detectChanges();
+    expect(get).toHaveBeenNthCalledWith(1, 'post-a');
+    expect(get).toHaveBeenNthCalledWith(2, 'post-b');
+    expect(fixture.nativeElement.textContent).toContain('New route post body.');
+    expect(fixture.nativeElement.textContent).not.toContain('Community detail body.');
+  });
+
+  it('keeps an unavailable post failure neutral', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CommunityDetailPage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: { paramMap: of(convertToParamMap({ postId: 'private-post' })) },
+        },
+        {
+          provide: CommunityService,
+          useValue: {
+            get: () => throwError(() => new Error('PRIVATE AUTHOR DATA')),
+            listComments: () => of({ items: [], next_cursor: null }),
+            errorMessage: () => 'This post is unavailable.',
+          },
+        },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CommunityDetailPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('This post is unavailable.');
+    expect(fixture.nativeElement.textContent).not.toContain('PRIVATE AUTHOR DATA');
   });
 });

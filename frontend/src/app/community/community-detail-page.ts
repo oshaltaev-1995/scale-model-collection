@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
+import { catchError, distinctUntilChanged, finalize, map, of, switchMap, tap } from 'rxjs';
 
 import {
   CommunityComment,
@@ -12,6 +12,8 @@ import {
   CommunityService,
 } from '../core/community.service';
 import { CommunityPostCard } from './community-post-card';
+
+type DetailLoad = { post: CommunityPost; error: null } | { post: null; error: string };
 
 @Component({
   imports: [CommunityPostCard, DatePipe, FormsModule, RouterLink],
@@ -43,32 +45,39 @@ export class CommunityDetailPage implements OnInit {
   protected editBody = '';
   protected reportReason: CommunityReportReason = 'spam';
   protected reportDetails = '';
+  private activePostId: string | null = null;
 
   ngOnInit(): void {
-    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
-      const postId = params.get('postId');
-      this.post.set(null);
-      this.error.set('');
-      this.loading.set(true);
-      if (!postId) {
+    this.route.paramMap
+      .pipe(
+        map((params) => params.get('postId')),
+        distinctUntilChanged(),
+        tap((postId) => this.beginPostLoad(postId)),
+        switchMap((postId) => {
+          if (!postId) {
+            return of<DetailLoad>({
+              post: null,
+              error: $localize`:@@communityPostUnavailable:This post is unavailable.`,
+            });
+          }
+          return this.community.get(postId).pipe(
+            map((post): DetailLoad => ({ post, error: null })),
+            catchError((reason: unknown) =>
+              of<DetailLoad>({ post: null, error: this.community.errorMessage(reason) }),
+            ),
+          );
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((result) => {
         this.loading.set(false);
-        this.error.set($localize`:@@communityPostUnavailable:This post is unavailable.`);
-        return;
-      }
-      this.community
-        .get(postId)
-        .pipe(
-          takeUntilDestroyed(this.destroyRef),
-          finalize(() => this.loading.set(false)),
-        )
-        .subscribe({
-          next: (post) => {
-            this.post.set(post);
-            this.loadComments(post.id, null, false);
-          },
-          error: (reason) => this.error.set(this.community.errorMessage(reason)),
-        });
-    });
+        if (result.post === null) {
+          this.error.set(result.error);
+          return;
+        }
+        this.post.set(result.post);
+        this.loadComments(result.post.id, null, false);
+      });
   }
 
   protected toggleReaction(): void {
@@ -246,15 +255,37 @@ export class CommunityDetailPage implements OnInit {
       .listComments(postId, cursor)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.commentsLoading.set(false)),
+        finalize(() => {
+          if (this.activePostId === postId) this.commentsLoading.set(false);
+        }),
       )
       .subscribe({
         next: (page) => {
+          if (this.activePostId !== postId) return;
           this.comments.update((rows) => (append ? [...rows, ...page.items] : page.items));
           this.commentsCursor.set(page.next_cursor);
         },
-        error: (reason) => this.interactionError.set(this.community.errorMessage(reason)),
+        error: (reason) => {
+          if (this.activePostId === postId) {
+            this.interactionError.set(this.community.errorMessage(reason));
+          }
+        },
       });
+  }
+
+  private beginPostLoad(postId: string | null): void {
+    this.activePostId = postId;
+    this.post.set(null);
+    this.comments.set([]);
+    this.commentsCursor.set(null);
+    this.commentsLoading.set(false);
+    this.replyTo.set(null);
+    this.editing.set(null);
+    this.reportTarget.set(null);
+    this.error.set('');
+    this.interactionError.set('');
+    this.notice.set('');
+    this.loading.set(true);
   }
 
   protected remove(): void {

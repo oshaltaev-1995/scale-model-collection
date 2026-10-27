@@ -1,14 +1,15 @@
 # R2 Catalogue Administration Workspace Blueprint
 
-**Status:** R2A design baseline; current runtime mapped; R2B-R2D are proposals only
+**Status:** R2A baseline plus accepted/implemented R2B.1 publication contract; R2B.2-R2D proposed
 
 **Audit date:** 2026-10-27
 
-**Runtime checkpoint:** `428cda5dcd8da03759fa3ec8e95c85ae76981d37`
+**Runtime checkpoints:** R2A base `c5598b8b06297ea28855534eef9887ff67fe43f2`; R2B.1 commit is
+recorded by Git closeout
 
 **Governance:** [ADR-R1-001](../adr/ADR-R1-001-catalogue-governance.md) remains authoritative for
-roles. [ADR-R2-001](../adr/ADR-R2-001-catalogue-media-publication-boundary.md) is `PROPOSED`; it
-records unresolved publication-contract questions and does not authorize backend changes.
+roles. [ADR-R2-001](../adr/ADR-R2-001-catalogue-media-publication-boundary.md) is `ACCEPTED`; R2B.1
+implements its bounded membership, concurrency and public-projection slice without changing roles.
 
 ## Purpose and boundary
 
@@ -107,18 +108,22 @@ following must be true:
    `complete-reviewed-series-v1`.
 2. That publication's immutable snapshot contains the item.
 3. The snapshot checksum still equals the referenced media checksum.
-4. The snapshot's decision is still the item's active decision and is `suitable`.
-5. The canonical media row (`duplicate_of_id` target or the row itself) is still `approved`.
-6. The exact requested derivative row exists.
-7. Object storage can issue a short-lived read grant for that derivative.
+4. The item is still a current eligible member of the snapshot's named scope.
+5. The snapshot's selection is still the active exact selection with matching fingerprint/checksum.
+6. The snapshot's decision is still the item's active decision and is `suitable`.
+7. The canonical media row (`duplicate_of_id` target or the row itself) is still `approved` and has
+   the matching checksum.
+8. The exact requested derivative row exists.
+9. Object storage can issue a short-lived read grant for that derivative.
 
 If any check fails, the public projection omits the image and the client uses the placeholder. It
 does not expose the private original, storage key, submitter identity, reviewer identity or internal
 rights evidence. Public attribution is included only in the allowlisted image projection.
 
-The public projector validates snapshot checksum, current active decision, approval and requested
-derivative. It does not recompute the whole cohort readiness fingerprint on every Catalogue read.
-That distinction, and the publish-time concurrency question, is deliberately left to ADR-R2-001.
+The public projector validates current membership, selection, decision, checksum, approval and
+requested derivative in bounded item batches. It does not recompute the whole cohort readiness
+fingerprint on every Catalogue read. Publish-time freshness is instead enforced by the mandatory
+Owner-reviewed readiness fingerprint and transactional scope/member locks from ADR-R2-001.
 
 ## Why `suitable` does not always produce a publish action or public image
 
@@ -135,9 +140,9 @@ authorization to publish.
 - The review list currently includes non-merged draft and archived items, while series and
   manufacturer cohort membership mostly uses published, non-merged items. Summary counts can
   therefore differ from cohort readiness counts.
-- `published=true` in the cohort response requires the active publication's item count and readiness
-  fingerprint to equal the currently recomputed cohort. A changed selection or decision makes that
-  response false until the Owner publishes the new complete snapshot.
+- `publication_state=active` and compatibility `published=true` require the active publication's
+  item count and readiness fingerprint to equal the current cohort. Membership/readiness drift
+  produces `update_required`; explicit withdrawal produces `revoked`.
 
 The existing integration test explicitly covers `suitable` remaining publicly withheld until a
 complete cohort is published. R2 should explain the missing cohort prerequisites, not add an
@@ -352,8 +357,9 @@ who have historical rows; ordinary users cannot create new Catalogue media.
 | ----------------------------------------------------------------- | ----------------- | -------------------------------------------------------------------------- |
 | `GET /api/v1/catalogue/review/illustrations/items`, `/items/{id}` | Reviewer or Owner | Item state, selection, decision/public reason and history.                 |
 | `PUT /api/v1/catalogue/review/illustrations/items/{id}/decision`  | Reviewer or Owner | Suitability bound to expected selection fingerprint and item lock version. |
-| `GET /api/v1/catalogue/review/illustrations/cohorts/{kind}/{key}` | Reviewer or Owner | Exact readiness and current matching-publication status.                   |
-| `POST .../cohorts/{kind}/{key}/publish`, `/unpublish`             | Owner             | Existing complete-cohort gate; no item-level bypass.                       |
+| `GET /api/v1/catalogue/review/illustrations/cohorts/{kind}/{key}` | Reviewer or Owner | Exact readiness fingerprint/counts and `active/update_required/revoked/unpublished` state. |
+| `POST .../cohorts/{kind}/{key}/publish`                           | Owner             | Requires `expected_readiness_fingerprint`; stale preview is `409`; no item-level bypass. |
+| `POST .../cohorts/{kind}/{key}/unpublish`                         | Owner             | Explicit reason; preserves immutable publication/member history.           |
 
 ### Duplicates, logos and public verification
 
@@ -413,16 +419,25 @@ vehicle illustration stepper.
 - concise disclosure of technical/legal guidance;
 - no backend/domain/role/publication changes.
 
-### R2B — guided item media flow (requires Owner decision on ADR-R2-001 first)
+### R2B.1 — publication contract and safety (implemented)
+
+- accepted layered fail-closed terminology and active-selection authority;
+- aligned all three cohort membership rules;
+- added mandatory expected readiness fingerprint and transactional scope/member recheck;
+- added bounded current-membership/selection/decision/checksum public validation;
+- added `active`, `update_required`, `revoked`, and `unpublished` management states.
+
+### R2B.2 — guided item media flow (proposed next UI slice)
 
 - item workspace status rail for all five axes;
 - upload/right-evidence/processing/review/select/suitability/cohort guidance using existing APIs;
 - precise blocking reasons and post-action public verification;
 - append-only replacement flow;
-- only the minimal new status/read operation or concurrency token explicitly approved in the ADR.
+- submit the currently displayed readiness fingerprint and reload on stale conflict;
+- use the R2B.1 API contract without a combined mutation or item-level publication bypass.
 
-**Stop:** do not implement R2B domain changes, combined publication mutations, altered cohort rules,
-new Reviewer powers or selection semantics until the Owner accepts a contract.
+**Stop:** R2B.2 must not add combined publication mutations, item-level publication, new Reviewer
+powers or another selection state machine.
 
 ### R2C — scalable queue and audit visibility
 
@@ -442,28 +457,20 @@ new Reviewer powers or selection semantics until the Owner accepts a contract.
 
 ## Known blockers and contract gaps
 
-The existing APIs are sufficient for R2A and a non-mutating R2B prototype, but not for silently
-changing domain semantics.
+R2B.1 resolves the publication boundary. Remaining gaps are UI/scale/merge work, not permission to
+silently change domain semantics.
 
-1. Authoritative docs say CatalogueMedia publication is exactly `approved`, while runtime public
-   projection requires selection, suitability and a cohort snapshot. ADR-R2-001 must resolve terms.
-2. `is_primary` and active selection can diverge after an explicit selection exists. The current
+1. `is_primary` and active selection can diverge after an explicit selection exists. The current
    upload/history page calls `/select` but gates its suitability-review link on `is_primary`;
    `/primary` exists in the service/API but has no Catalogue frontend caller.
-3. Publish has no client-supplied expected readiness fingerprint and does not lock all cohort member
-   state across readiness calculation and snapshot creation. The desired atomicity/fail-closed
-   contract is unresolved.
-4. Presentation-group cohort membership does not filter draft/archived/merged items, while public
-   Catalogue projection does. Series membership filters items but does not validate that the series
-   exists and is published. Manufacturer membership includes every published unmerged item for the
-   manufacturer, including items in series. Owner wording must define the intended rules.
-5. Illustration review summary includes draft/archived items and tests only selection/decision
+2. Illustration review summary includes draft/archived items and tests only selection/decision
    matching; cohort readiness additionally tests approval and all derivatives.
-6. There is no unified workspace DTO, Owner-wide in-flight media queue, cohort history endpoint or
+3. There is no unified workspace DTO, Owner-wide in-flight media queue, cohort history endpoint or
    durable Reviewer-recommendation/countersignature state. The raw media review queue/reject/action
    APIs exist but have no routed Angular surface.
-7. Merge preview/execution does not include selection, suitability and cohort-snapshot rewiring.
-8. Logo history exposes `failed` as a model state but finalize failures do not provide the same
+4. Merge execution remains unchanged. ADR-R2-001 now requires history to stay on original UUIDs,
+   no automatic publication transfer, and a new checkpoint for affected survivor media in R2D.
+5. Logo history exposes `failed` as a model state but finalize failures do not provide the same
    durable processing/history surface as CatalogueMedia; logos remain a separate R2D concern.
 
 ## Source and regression map
@@ -488,9 +495,7 @@ Relevant additive migrations are `20260905_0020_catalogue_media.py`,
 `20261021_0058_catalogue_logos.py`, `20261021_0059_catalogue_logo_own_artwork.py` and
 `20261022_0060_catalogue_placeholders.py`.
 
-## R2A conclusion
+## R2B.1 conclusion
 
-The workspace can be made simpler without simplifying the backend. R2A is unblocked because it can
-preserve every current route, mutation, state and role while improving navigation and record-editing
-clarity. R2B domain work remains blocked on the Owner's explicit decision for ADR-R2-001. Until that
-decision, the current layered, fail-closed public image gate is the behavior the UI must describe.
+R2B.1 resolves the domain decision and hardens the boundary. R2B.2 may now build the compact guided
+UX against this exact API, while R2C scale and R2D merge execution remain separately scoped.

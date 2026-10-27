@@ -220,7 +220,11 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     this.pending.set(true);
     this.error.set('');
     const request = publish
-      ? this.api.publishIllustrationCohort(cohort.scope_kind, cohort.scope_key)
+      ? this.api.publishIllustrationCohort(
+          cohort.scope_kind,
+          cohort.scope_key,
+          cohort.readiness_fingerprint,
+        )
       : this.api.unpublishIllustrationCohort(
           cohort.scope_kind,
           cohort.scope_key,
@@ -231,7 +235,9 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
         this.cohort.set(updated);
         this.notice.set(
           publish
-            ? $localize`:@@catalogueIllustrationCohortPublished:Cohort published.`
+            ? updated.publication_state === 'active'
+              ? $localize`:@@catalogueIllustrationCohortPublished:Cohort published.`
+              : $localize`:@@catalogueIllustrationCohortChangedAfterPublish:The cohort changed after publication. Review the current readiness before publishing again.`
             : $localize`:@@catalogueIllustrationCohortUnpublished:Cohort returned to review.`,
         );
         this.loadItems();

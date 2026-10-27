@@ -104,8 +104,12 @@ until it is reviewed and explicitly republished.
    prototype/colour facts.
 7. Owner publishes only a fully reviewed cohort. The
    publication snapshots exact item, media, checksum, selection and decision
-   rows. Journal series, presentation groups and a real manufacturer catalogue
-   with no series use the same fail-closed policy; no fake series is created.
+   rows. The Owner submits the exact readiness fingerprint just inspected; the
+   server locks/rechecks the scope and members and rejects stale state without a
+   partial snapshot. Series require published Series and Manufacturer parents;
+   manufacturer scope covers every published non-merged item including series
+   members; presentation groups retain only members with a current public parent
+   scope. No fake series is created.
 
 The generated visual standard remains 1536×1024, 3:2, `#F3EAD8`, full vehicle,
 consistent perspective and natural proportions. A 4:3 UI frame uses
@@ -118,8 +122,11 @@ consistent perspective and natural proportions. A 4:3 UI frame uses
 - Originals are retained and are not public application URLs.
 - Reviewers receive short-lived signed grants for the exact authorized object.
 - Public Catalogue cards use eligible thumbnail/gallery/detail WebP derivatives
-  from an explicit immutable publication snapshot. Ineligible items receive the
-  OMA placeholder.
+  from an explicit immutable publication snapshot. Current scope membership,
+  active selection/suitability and checksum are revalidated per requested item;
+  ineligible items receive the OMA placeholder. A cohort may be
+  `update_required` while unchanged members of its previous snapshot remain
+  visible; new, changed or removed members fail closed.
 - Personal photo keys and Catalogue keys are disjoint, and their cleanup jobs
   cannot cross that boundary.
 - Previously issued signed grants can remain usable until their short expiry;

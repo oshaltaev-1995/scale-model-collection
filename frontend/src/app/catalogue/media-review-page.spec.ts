@@ -38,7 +38,9 @@ describe('CatalogueMediaReviewPage', () => {
       getIllustrationReviewItem: vi.fn(() => of(detail())),
       decideIllustration: vi.fn((_item, decision) => of(decisionRecord(decision))),
       getIllustrationCohort: vi.fn(() => of(cohort())),
-      publishIllustrationCohort: vi.fn(() => of(cohort({ published: true }))),
+      publishIllustrationCohort: vi.fn(() =>
+        of(cohort({ published: true, publication_state: 'active' })),
+      ),
       unpublishIllustrationCohort: vi.fn(() => of(cohort())),
       errorMessage: vi.fn(() => 'Review failed'),
     };
@@ -190,7 +192,30 @@ describe('CatalogueMediaReviewPage', () => {
     ) as HTMLButtonElement;
     expect(publish.disabled).toBe(false);
     publish.click();
-    expect(api.publishIllustrationCohort).toHaveBeenCalledWith('series', 'series-a');
+    expect(api.publishIllustrationCohort).toHaveBeenCalledWith(
+      'series',
+      'series-a',
+      'c'.repeat(64),
+    );
+  });
+
+  it('does not claim publication success when the returned cohort already needs an update', () => {
+    authUser.set(user(true));
+    api.publishIllustrationCohort.mockReturnValue(
+      of(cohort({ published: false, publication_state: 'update_required' })),
+    );
+    queryParams.next(convertToParamMap({ item: 'item-a' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const publish = [...root.querySelectorAll('button')].find((button) =>
+      button.textContent?.includes('Publish complete cohort'),
+    ) as HTMLButtonElement;
+    publish.click();
+    fixture.detectChanges();
+    expect(root.textContent).toContain(
+      'The cohort changed after publication. Review the current readiness before publishing again.',
+    );
+    expect(root.textContent).not.toContain('Cohort published.');
   });
 
   it('offers owner selection only for an approved alternative, not the current media', () => {
@@ -369,6 +394,7 @@ function cohort(overrides: Record<string, unknown> = {}) {
     readiness_fingerprint: 'c'.repeat(64),
     ready: true,
     published: false,
+    publication_state: 'unpublished' as const,
     ...overrides,
   };
 }

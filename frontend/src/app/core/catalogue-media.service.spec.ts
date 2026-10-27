@@ -167,11 +167,12 @@ describe('CatalogueMediaService', () => {
   });
 
   it('keeps cohort publication and unpublication on explicit owner endpoints', () => {
-    service.publishIllustrationCohort('series', 'series/a').subscribe();
+    service.publishIllustrationCohort('series', 'series/a', 'a'.repeat(64)).subscribe();
     const publish = http.expectOne(
       '/api/v1/catalogue/review/illustrations/cohorts/series/series%2Fa/publish',
     );
     expect(publish.request.method).toBe('POST');
+    expect(publish.request.body).toEqual({ expected_readiness_fingerprint: 'a'.repeat(64) });
     publish.flush({});
 
     service

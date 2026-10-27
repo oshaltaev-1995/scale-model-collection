@@ -1,254 +1,188 @@
 # ADR-R2-001 — Catalogue Media Publication Boundary
 
-**Status:** proposed
+**Status:** accepted
 
-**Proposal date:** 2026-10-27
+**Accepted:** 2026-10-27 by the Owner
 
-**Decision owner:** Owner Admin / product owner
+**Implemented slice:** R2B.1 on `codex/renovation-r2b1`; no production change
 
-**Scope:** terminology, selection, cohort membership, publication atomicity and post-change behavior
+**Scope:** terminology, active selection, cohort membership, optimistic publication, public
+validation and merge compatibility
 
-**Implementation status:** none; this ADR records a contract conflict and questions for decision
+## Decision
 
-## Context
+OMA VERSTAS uses **Option A — Layered Fail-Closed Publication**. The following five states are
+independent and must never be presented as one status:
 
-R2A mapped the actual Catalogue administration lifecycle before joining its existing screens into a
-clearer workspace. The audit found five independent state axes:
-
-1. Catalogue record editorial state;
-2. CatalogueMedia processing/moderation state;
-3. current illustration selection;
+1. Catalogue editorial state;
+2. `CatalogueMedia` technical moderation state;
+3. active item-media selection;
 4. item suitability decision;
-5. complete-cohort publication snapshot.
+5. cohort publication checkpoint.
 
-The layered runtime is described in the
-[R2 workspace blueprint](../design/R2-catalogue-workspace-blueprint.md). R2A does not need to alter
-it. R2B, however, cannot safely present a new end-to-end publish flow until the Owner decides what
-"approved" and "published" mean and which consistency guarantees the cohort action must provide.
+`CatalogueMedia.approved` means that one rights-documented candidate and its derivatives passed
+technical moderation. It does not make the image public. A public image requires an eligible
+published Catalogue item, the current exact selection, a current matching `suitable` decision, an
+active cohort snapshot containing that exact selection/decision/checksum, approved canonical
+media, and the requested derivative. Any failed predicate withholds the image.
 
-ADR-R1-001 remains accepted and authoritative for roles: only Owner Admin may approve/select shared
-media and publish/unpublish a cohort; a Catalogue Reviewer may inspect, reject, route bounded
-non-publishing illustration actions and record suitability. This proposal does not reopen or expand
-that permission matrix.
+ADR-R1-001 remains authoritative for roles. Only Owner Admin may technically approve, select,
+publish or revoke. A Catalogue Reviewer may inspect, reject, use the bounded non-publishing review
+actions, and record suitability. This ADR grants no new authority to Reviewer or Ordinary User.
 
-## Authoritative wording and runtime conflict
+## Primary and active selection
 
-Two older source-of-truth passages describe `CatalogueMedia.approved` as publication:
+The new administrative workflow treats the append-only active
+`CatalogueItemMediaSelection` as authoritative:
 
-- `docs/DOMAIN_MODEL.md:445-464` says publication is exactly `approved` and all other media states are
-  absent from normal Catalogue projections;
-- `docs/ARCHITECTURE.md:301-304` says a direct approved primary wins and Owner approval remains the
-  media publication decision;
-- ADR-R1-001 relied on that wording when it made media approval Owner-only.
+- `/select` appends a selection and retires the previous active selection and suitability;
+- `/primary` maintains legacy `CatalogueMedia.is_primary` compatibility and is not a synonym for
+  `/select`;
+- before an explicit row exists, the resolver may still fall back to the selected published
+  illustration attempt and then to approved `is_primary` media;
+- publication materializes that resolved legacy choice as an explicit selection without deleting
+  the legacy flag or history;
+- replacing the selection requires a current suitability decision and a new publication
+  checkpoint before the replacement can be public.
 
-The current public runtime is more restrictive:
+Selections, suitability decisions, media rows, moderation evidence and publication snapshots are
+append-only history. Superseded rows remain available for audit.
 
-- `approved` is required for the canonical media row but is not sufficient for public delivery;
-- an exact current selection must have an active matching `suitable` decision;
-- an Owner must publish a complete manufacturer, series or presentation-group cohort;
-- the active immutable publication snapshot must contain that exact item/media/decision/checksum;
-- the requested derivative must still exist, and public projection fails closed if any check fails.
+## Authoritative cohort membership
 
-`docs/CATALOGUE_OWNER_WORKSPACE.md:95-122` already describes this layered gate accurately. The
-conflict is therefore primarily the authoritative meaning of publication, but resolving it may also
-require a runtime decision. R2A must not silently choose which document is correct.
+| Scope | Eligible current membership |
+| --- | --- |
+| `series` | Published, non-merged CatalogueItems whose `series_id` is the requested published Series, and whose Manufacturer is published. |
+| `manufacturer` | Every published, non-merged CatalogueItem of the requested published Manufacturer, including items with `series_id`. This deliberately preserves whole-manufacturer meaning. |
+| `presentation_group` | Published, non-merged CatalogueItems in the requested published group, with a published Manufacturer and, when `series_id` exists, a published Series. |
 
-## Observed runtime contract (not a new decision)
+Unknown, malformed, draft or archived scope roots return `CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN`;
+they are not valid empty cohorts. A valid published scope may be empty, but readiness remains false
+because an empty cohort cannot be published.
 
-At checkpoint `428cda5dcd8da03759fa3ec8e95c85ae76981d37`:
+Membership drift does not mass-revoke a snapshot:
 
-- media state `approved` means the bytes, rights declaration, current review fingerprint and three
-  derivatives passed Owner technical moderation;
-- `is_primary` is a mutable property of approved direct media and is not always the current explicit
-  item selection;
-- current selection resolution prefers a persisted active selection, then a selected attempt of a
-  published illustration job, then an approved primary;
-- suitability is an append-only item decision bound to selection fingerprint, content checksum and
-  item lock version;
-- cohort readiness requires every current member to have selection + matching `suitable` decision +
-  approved canonical media + thumbnail/gallery/detail derivatives;
-- cohort publish appends an Owner-attributed publication and immutable membership snapshot;
-- public Catalogue reads use that snapshot and current active-decision/media checks to issue a
-  signed derivative grant.
+- an unchanged member in the same still-valid scope may continue to use its exact old snapshot;
+- a new member has no snapshot and remains withheld;
+- a changed selection, suitability decision, checksum, approval or derivative fails closed for
+  that member;
+- an item removed from the scope no longer qualifies through the old snapshot;
+- management distinguishes `active`, `update_required`, `revoked`, and never-published
+  `unpublished` state.
 
-This explains why an item can display **Suitable** in review while remaining publicly withheld and
-why a Reviewer does not see an enabled publish action.
+This preserves long-published correct images without allowing changed/new/removed records to borrow
+old authorization.
 
-## Unresolved question 1: terminology and authority boundary
+## Optimistic publication contract
 
-The Owner must choose one contract and update all authoritative documents consistently.
+The Owner publishes the exact readiness preview they inspected:
 
-### Option A — retain the layered runtime and distinguish terms
+```http
+GET /api/v1/catalogue/review/illustrations/cohorts/{kind}/{key}
+-> readiness_fingerprint, ready, publication_state, counts
 
-- `CatalogueMedia.approved` becomes **technical media approval** or **eligible candidate**;
-- `CatalogueItemMediaDecision.suitable` remains **item suitability**;
-- `CatalogueMediaCohortPublication` remains the only **public image publication** checkpoint;
-- public image delivery continues to require all layers.
+POST /api/v1/catalogue/review/illustrations/cohorts/{kind}/{key}/publish
+{ "expected_readiness_fingerprint": "<64 lowercase hex>" }
+```
 
-This option best matches the current fail-closed runtime and complete-cohort behavior, but it changes
-the old written definition rather than treating approval itself as public publication.
+The fingerprint is mandatory. A changed preview returns HTTP `409` with
+`CATALOGUE_ILLUSTRATION_COHORT_STALE`. An unchanged but incomplete cohort returns HTTP `409` with
+`CATALOGUE_ILLUSTRATION_COHORT_NOT_READY`. Validation errors do not revoke the prior publication or
+append a partial snapshot.
 
-### Option B — make media approval directly public
+Within one PostgreSQL transaction the server:
 
-- an approved direct primary or selected approved media could appear without cohort publication;
-- suitability/cohort would need to become advisory, limited to generated illustrations, or be
-  removed from the public projector.
+1. locks and validates the scope root;
+2. resolves membership, locks member CatalogueItems in UUID order, and rereads membership;
+3. materializes any legacy fallback selection, then computes readiness from the locked member
+   state;
+4. compares the mandatory expected fingerprint;
+5. locks the active publication, appends the immutable publication/member rows, and supersedes the
+   old active publication only when the new snapshot is complete.
 
-This matches the oldest wording but weakens the current complete-cohort gate and changes public
-behavior. It requires explicit Owner acceptance, migration/compatibility analysis and security
-regression work; it is not an R2A change.
+Catalogue item edits, merges, selection and media-moderation actions already take item locks. The
+publication item locks therefore establish a coherent commit order without a global queue lock.
+The locked scope FK root prevents new membership phantoms during publication. Overlapping scopes
+share deterministic item-lock order. Repeating publish with the same current fingerprint returns
+the existing active publication and emits no second snapshot.
 
-### Option C — add a durable Reviewer recommendation and Owner countersignature
+The API response uses:
 
-- Reviewer records a recommendation distinct from both technical approval and suitability;
-- Owner countersigns the candidate and later publishes a cohort.
+- `active`: active publication count/fingerprint exactly matches current readiness;
+- `update_required`: an active publication exists, but current membership/readiness differs;
+- `revoked`: matching publication history exists but none is active;
+- `unpublished`: no publication history exists for that scope and policy.
 
-This makes delegation explicit but adds a new state, migration, API, history and UI contract. It was
-deferred by ADR-R1-001 and must be a separate authorized package if selected.
+`published` remains as a compatibility boolean and is true only for `active`.
 
-**Proposed direction for Owner review:** Option A, because it documents the already implemented
-fail-closed boundary without broadening public access or roles. This is a recommendation only; no
-option is accepted by this ADR in `proposed` status.
+## Public-read validation and performance
 
-## Unresolved question 2: primary versus selected candidate
+Public reads do not recompute whole-cohort readiness. They batch-load only active snapshot rows for
+the requested item IDs and verify:
 
-The current resolver intentionally supports legacy/factory fallback, but two Owner actions can
-diverge:
+- current published/non-merged item and published parent eligibility;
+- current membership in the snapshot's named scope;
+- exact active selection row, fingerprint and checksum from the snapshot;
+- exact active `suitable` decision from the snapshot;
+- approved canonical media with the same checksum;
+- the requested derivative.
 
-- `/primary` changes the approved direct-media `is_primary` flag;
-- `/select` appends the authoritative active selection and supersedes suitability for old bytes.
+This bounded item-level validation preserves the established read budget and implements the
+membership-drift contract. Originals, storage keys, submitter/reviewer identities, rights evidence
+and private Collection media remain absent from public DTOs.
 
-Once an explicit selection exists, changing only primary does not replace it. The Owner must decide
-whether the target contract is:
+## Duplicate-merge contract for R2D
 
-1. keep both concepts and label them separately in R2;
-2. make `/select` the only R2 replacement action while retaining primary as compatibility state;
-3. redefine primary/selection together with an explicit migration and compatibility plan.
+R2B.1 does not change merge execution. R2D must implement and test the following accepted policy:
 
-R2A may explain the current distinction. R2B must not combine the actions or infer that one implies
-the other until this is decided.
+- media, selection, suitability and publication history remains attached to its original UUID;
+- publication never transfers automatically from duplicate to survivor;
+- a survivor change significant to image identity requires new suitability and a new publication
+  checkpoint;
+- unaffected historical rows and bytes remain preserved;
+- stale duplicate/survivor projections fail closed.
 
-## Unresolved question 3: authoritative cohort membership
+R2D tests must cover duplicate-only publication, survivor-only publication, overlapping scopes,
+selection on each UUID, survivor fact changes, post-merge public projection, rollback on preview
+staleness, and preservation of both histories. No mass revocation or data migration is implied.
 
-The three runtime scopes do not currently apply identical membership rules:
+## Implementation status
 
-| Scope                | Current membership behavior                                                                                                                                                                                                 | Question requiring Owner decision                                                                                                       |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `series`             | Published, non-merged items whose `series_id` equals the supplied UUID. The service does not first require that the series exists and is itself published; an unknown/draft series can appear as an empty not-ready cohort. | Must a cohort require a published Series row and return unknown for an invalid/draft scope?                                             |
-| `manufacturer`       | Requires a published manufacturer, then includes every published, non-merged item for it, including items that belong to series.                                                                                            | Is this intentionally a whole-manufacturer cohort, or only the no-series manufacturer catalogue described in some Owner-facing wording? |
-| `presentation_group` | Requires a published group, then includes all membership rows in ordinal order without filtering draft/archived/merged items.                                                                                               | Must it use the public eligible membership, or intentionally block publication until every historical membership row is ready?          |
+| Contract part | R2B.1 status |
+| --- | --- |
+| Layered terminology and authoritative docs | Implemented |
+| Explicit active selection with legacy fallback | Existing behavior retained; fallback materialization hardened at publish |
+| Series/manufacturer/presentation-group membership | Implemented and regression-tested |
+| Mandatory optimistic fingerprint | Implemented in backend and current Angular caller |
+| Transactional scope/item locking and repeat publication | Implemented and integration-tested, including concurrent select/publish |
+| Public current-membership/selection/decision/checksum validation | Implemented and regression-tested |
+| Compact management publication state | Implemented in API (`active/update_required/revoked/unpublished`) |
+| Guided five-state item UI | Deferred to R2B.2 |
+| Scalable aggregate queue/history | Deferred to R2C |
+| Merge execution/reconciliation | Deferred to R2D under the accepted policy above |
 
-The public Catalogue list always filters item/Manufacturer editorial state and merge tombstones.
-Therefore cohort readiness and public membership can disagree, especially for presentation groups.
-R2B must not hide that mismatch with client-side filtering. The Owner must choose the membership
-contract, after which backend tests and authoritative wording can be aligned in one reviewable
-package.
+No schema migration, existing-row rewrite, mass revocation, production access, deployment or
+automatic publication is part of R2B.1.
 
-Also unresolved: when a published item is added to or removed from a scope after a cohort snapshot,
-should the previous snapshot remain publicly valid for its original members, fail closed for the
-whole scope, or be explicitly revoked? Current management `published` status becomes false when the
-recomputed count/fingerprint changes, while the public projector evaluates matching snapshot rows
-individually.
+## Consequences
 
-## Unresolved question 4: publish-time concurrency and public validation
+- Technical approval can no longer be described as public publication in authoritative prose.
+- An Owner-facing success state must be derived from `publication_state`, not from approval or
+  suitability alone.
+- Old clients that omit the expected fingerprint receive request validation failure rather than an
+  unsafe best-effort publish. The R2A Angular caller is updated in the same package.
+- A valid old image can remain public while its cohort says `update_required`; this is intentional,
+  because new/changed members are independently withheld.
+- OPS-01 remains active. Acceptance and repository implementation do not authorize production.
 
-`publish_cohort` currently:
+## Evidence
 
-1. calculates readiness without locking all member items, selections, decisions and media;
-2. locks only the existing active publication for the scope;
-3. rereads current selections/decisions while creating snapshot rows;
-4. stores the readiness fingerprint calculated in step 1;
-5. accepts no client-supplied expected readiness fingerprint.
-
-A concurrent selection or suitability change can therefore occur between readiness and snapshot
-creation. Depending on timing it can fail the transaction or create a snapshot whose stored
-readiness fingerprint no longer describes the rows reread for the snapshot. The cohort response
-then recomputes readiness and may report `published=false`; the public projector does not compare
-the cohort readiness fingerprint on every read and may still accept an individually matching
-snapshot row.
-
-This is an audit finding, not a claim of observed production corruption. The Owner must approve the
-desired guarantee before implementation. Candidate contracts are:
-
-### Concurrency option 1 — optimistic publication token
-
-Client submits the exact readiness fingerprint it reviewed. The server locks/rechecks all members
-and rejects with a stale-cohort conflict if the fingerprint changed before snapshot commit.
-
-### Concurrency option 2 — server-serialized publish
-
-The server takes a scope-level lock plus deterministic locks on all relevant member state, computes
-readiness and writes the snapshot in one serialized transaction. The client token may remain
-optional but is weaker evidence of what the Owner saw.
-
-### Concurrency option 3 — retain current write path, strengthen read validation
-
-Public projection recomputes or verifies the publication's whole readiness/count fingerprint before
-serving any member. This fails closed but may add query cost and still gives the Owner no stale-view
-conflict at mutation time.
-
-These options can be combined only after query-cost, deadlock order, retry, overlapping-scope and
-audit requirements are specified. No concurrency option is accepted here.
-
-## Unresolved question 5: merge effects
-
-Duplicate merge preview fingerprints canonical rows and the affected graph, then execution rewires
-media and preserves the duplicate tombstone. The preview fingerprint does not cover active media
-selection, suitability decision or cohort publication rows, and execution does not rewire those
-histories. The Owner must decide whether a merge should:
-
-- leave histories on their original UUIDs and require explicit post-merge re-selection/review/
-  republication;
-- migrate only active state to the survivor while retaining historical ownership;
-- revoke every overlapping cohort publication and force a fresh complete review.
-
-Until decided, R2 should show the existing preview truth and must not promise that merge execution
-automatically resolves public media.
-
-## What R2A may do while this ADR is proposed
-
-R2A is unblocked to:
-
-- provide one navigation shell over the existing routes;
-- improve record-editor visibility, required-field guidance, focus and responsive behavior;
-- label the five observed axes separately;
-- explain current blocking reasons and Owner/Reviewer capabilities;
-- retain the current API calls, route guards and fail-closed public behavior.
-
-R2A must not:
-
-- rename an authoritative backend state or change its semantics;
-- combine approval, primary, selection, suitability and cohort publication into one mutation;
-- add item-level publication or bypass complete-cohort readiness;
-- change cohort membership, public projection or merge rewiring;
-- add a Reviewer recommendation/countersignature state;
-- expand Reviewer or ordinary-user authority.
-
-## Decision and implementation stop
-
-There is **no accepted backend decision in this ADR**. R2A UI work may finish against the observed
-runtime. R2B domain changes are explicitly stopped until the Owner:
-
-1. selects the publication terminology/contract;
-2. selects the primary-versus-selection contract;
-3. defines membership for all three cohort scopes and post-membership-change behavior;
-4. selects the required publish-time concurrency/public-validation guarantee;
-5. defines merge effects on active and historical media-publication state.
-
-After that decision, the ADR status can change to `accepted`, authoritative documents can be updated,
-and any backend work must arrive as a separately tested, reviewable package. Changing this file's
-status must not itself be treated as implementation.
-
-## Evidence map
-
-- media approval and Owner-only guard: `backend/src/scale_model_collection/api/catalogue_media.py:1276-1341`;
-- primary and selection actions: `api/catalogue_media.py:1587-1665`;
-- selection resolution/fingerprint: `backend/src/scale_model_collection/catalogue_media_review.py:63-181`;
-- suitability write and invalidation: `catalogue_media_review.py:200-328`;
-- cohort membership/readiness/publish: `catalogue_media_review.py:331-556`;
-- public snapshot projection: `catalogue_media_review.py:587-660`;
-- cohort response and role guards: `backend/src/scale_model_collection/api/catalogue_illustration_review.py:653-753`;
-- public list/detail image projection: `backend/src/scale_model_collection/api/catalogue.py:640-939`;
-- merge preview/execution: `backend/src/scale_model_collection/catalogue_merges.py:613-1152`;
-- suitability-without-publication regression: `backend/tests/integration/test_catalogue_media.py:320-365`;
-- full cohort publication regression: `backend/tests/integration/test_catalogue_media.py:938-1147`.
+- runtime: `backend/src/scale_model_collection/catalogue_media_review.py`;
+- API: `backend/src/scale_model_collection/api/catalogue_illustration_review.py`;
+- Angular contract: `frontend/src/app/core/catalogue-media.service.ts`;
+- integration/security/concurrency: `backend/tests/integration/test_catalogue_media.py`;
+- focused frontend contract: `frontend/src/app/core/catalogue-media.service.spec.ts` and
+  `frontend/src/app/catalogue/media-review-page.spec.ts`;
+- package and run evidence:
+  [R2B.1 package](../packages/R2B1-media-publication-contract.md) and
+  [R2B.1 report](../reports/2026-10-27-R2B1-media-publication-contract.md).

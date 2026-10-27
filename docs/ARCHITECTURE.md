@@ -271,10 +271,12 @@ Owner/Admin approves, hides/restores, and selects the primary using row locks, a
 audit events, and database constraints. A Catalogue Reviewer may inspect evidence, reject unsuitable
 media, perform the bounded non-publishing review action, and record illustration suitability.
 
-Normal compact downstream projections and P3.3 suggestions batch-load approved primary thumbnails.
-Catalogue Browse instead loads the 960-pixel gallery derivative for high-DPI cards, while Catalogue
-Detail loads the non-upscaled 1600-pixel detail derivative. All issue short-lived read grants; the
-bounded media-gallery endpoint also loads approved gallery derivatives.
+Normal compact downstream projections and P3.3 suggestions batch-load the exact eligible public
+selection, never approval alone. Catalogue Browse loads the 960-pixel gallery derivative for
+high-DPI cards, while Catalogue Detail loads the non-upscaled 1600-pixel detail derivative. The
+bounded projector verifies current scope membership, active selection, matching suitability,
+snapshot checksum, approved canonical media and requested derivative before issuing short-lived
+read grants. It does not recompute an entire cohort on every public read.
 Originals, logical keys, uploader identity, and internal rights evidence never enter these DTOs.
 P3.5's dependency fingerprint and atomic rewire include the new aggregate. No remote fetcher,
 public gallery application, media CDN, search index, or new job platform is introduced.
@@ -298,10 +300,11 @@ URLs remain provenance metadata and their pixels never enter the text-only promp
 This supports either a licensed opposite-angle input plus separate factual verification, or a
 fully text-only packet, without copying ordinary web images into storage or conditioning.
 
-Normal projections continue to query P3.6 only. A direct approved primary wins; otherwise one
-published illustration job may provide a labelled exact/base/family fallback to several distinct
-CatalogueItems. Owner approval remains the media publication decision; Reviewer rejection and
-suitability decisions cannot independently publish bytes. P3.5 merge planning includes the
+Normal projections continue to query P3.6 only. Explicit active selection is authoritative; before
+one exists, a published illustration job and then an approved legacy primary may provide the
+resolution fallback. Owner technical approval, selection, suitability and cohort publication are
+separate gates; Reviewer rejection and suitability decisions cannot independently publish bytes.
+P3.5 merge planning includes the
 Item-to-illustration mapping. The staged assistant supervisor is not another
 queue: it reads deterministically prioritized pending candidates, applies the existing moderation
 transition only under explicit Owner-authorized operator procedures after strict policy validation,

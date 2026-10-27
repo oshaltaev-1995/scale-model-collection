@@ -7238,6 +7238,13 @@
           <context context-type="linenumber">234</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueIllustrationCohortChangedAfterPublish" datatype="html">
+        <source>The cohort changed after publication. Review the current readiness before publishing again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">240</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="catalogueIllustrationCohortUnpublished" datatype="html">
         <source>Cohort returned to review.</source>
         <context-group purpose="location">
@@ -14129,6 +14136,20 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
           <context context-type="linenumber">460</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCohortNotReady" datatype="html">
+        <source>The cohort is not ready for publication yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
+          <context context-type="linenumber">463</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCohortStale" datatype="html">
+        <source>The cohort changed. Reload its current readiness before publishing.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
+          <context context-type="linenumber">464</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPublishForbidden" datatype="html">

@@ -1,5 +1,6 @@
 """P3.6 shared Catalogue-media lifecycle, privacy, and merge coverage."""
 
+import asyncio
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from io import BytesIO
@@ -38,9 +39,13 @@ from scale_model_collection.models import (
     CatalogueItemMediaDecision,
     CatalogueItemMediaSelection,
     CatalogueLogo,
+    CatalogueManufacturer,
     CatalogueMedia,
+    CatalogueMediaCohortPublication,
     CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
+    CataloguePresentationGroup,
+    CataloguePresentationGroupItem,
     Media,
     User,
 )
@@ -68,6 +73,9 @@ async def catalogue_media_context() -> AsyncIterator[
     database = Database(database_url)
     async with database.engine.begin() as connection:
         await connection.execute(
+            text("DELETE FROM catalogue_presentation_groups WHERE key LIKE 'r2b1-test-%'")
+        )
+        await connection.execute(
             text(
                 "TRUNCATE audit_events, background_jobs, users, "
                 "catalogue_manufacturers RESTART IDENTITY CASCADE"
@@ -81,6 +89,9 @@ async def catalogue_media_context() -> AsyncIterator[
     ):
         yield collector, reviewer, database, settings, storage
     async with database.engine.begin() as connection:
+        await connection.execute(
+            text("DELETE FROM catalogue_presentation_groups WHERE key LIKE 'r2b1-test-%'")
+        )
         await connection.execute(
             text(
                 "TRUNCATE audit_events, background_jobs, users, "
@@ -314,6 +325,69 @@ async def _approve_primary(
         json={},
     )
     assert primary.status_code == 200 and primary.json()["is_primary"] is True
+
+
+async def _approve_candidate(
+    reviewer: AsyncClient,
+    reviewer_headers: dict[str, str],
+    media: dict[str, object],
+) -> None:
+    approved = await reviewer.post(
+        f"/api/v1/catalogue/review/media/{media['id']}/approve",
+        headers=reviewer_headers,
+        json={
+            "review_fingerprint": str(media["review_fingerprint"]),
+            "reason": "Rights-complete alternative candidate",
+        },
+    )
+    assert approved.status_code == 200, approved.text
+
+
+async def _ready_series_cohort(
+    collector: AsyncClient,
+    reviewer: AsyncClient,
+    database: Database,
+    settings: Settings,
+    storage: MemoryStorage,
+    collector_headers: dict[str, str],
+    reviewer_headers: dict[str, str],
+    *,
+    name: str,
+    colour: str = "green",
+) -> tuple[UUID, UUID, str]:
+    item_id, series_id = await _catalogue_item_with_series(database, name)
+    media = await _submit(
+        collector,
+        database,
+        settings,
+        storage,
+        collector_headers,
+        item_id,
+        _jpeg(colour),
+    )
+    await _approve_primary(reviewer, reviewer_headers, media)
+    page = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"q": name},
+    )
+    selected = page.json()["items"][0]
+    suitable = await reviewer.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=reviewer_headers,
+        json={
+            "expected_selection_fingerprint": selected["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": selected["item_lock_version"],
+            "decision": "suitable",
+        },
+    )
+    assert suitable.status_code == 200, suitable.text
+    preview = await reviewer.get(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}",
+        headers=reviewer_headers,
+    )
+    assert preview.status_code == 200, preview.text
+    return item_id, series_id, preview.json()["readiness_fingerprint"]
 
 
 @pytest.mark.integration
@@ -969,6 +1043,12 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
         },
     )
     assert suitable.status_code == 200
+    preview = await reviewer.get(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}",
+        headers=reviewer_headers,
+    )
+    assert preview.status_code == 200, preview.text
+    readiness_fingerprint = preview.json()["readiness_fingerprint"]
     async with database.sessions.begin() as session:
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
@@ -976,7 +1056,7 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
     reviewer_publish = await reviewer.post(
         f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
         headers=reviewer_headers,
-        json={},
+        json={"expected_readiness_fingerprint": readiness_fingerprint},
     )
     assert reviewer_publish.status_code == 403
 
@@ -987,7 +1067,7 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
     published = await reviewer.post(
         f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
         headers=reviewer_headers,
-        json={},
+        json={"expected_readiness_fingerprint": readiness_fingerprint},
     )
     assert published.status_code == 200, published.text
     assert published.json()["published"] is True
@@ -1140,11 +1220,312 @@ async def test_manufacturer_cohort_supports_catalogues_without_a_fake_series(
     published = await owner.post(
         f"/api/v1/catalogue/review/illustrations/cohorts/manufacturer/{manufacturer_id}/publish",
         headers=owner_headers,
-        json={},
+        json={"expected_readiness_fingerprint": cohort.json()["readiness_fingerprint"]},
     )
     assert published.status_code == 200, published.text
     gallery = await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
     assert len(gallery.json()["items"]) == 1
+
+
+@pytest.mark.integration
+async def test_cohort_membership_rejects_unpublished_parents_and_filters_group_members(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _reviewer, database, _settings, _storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    group_key = f"r2b1-test-{uuid4()}"
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer = await mutation.resolve_or_create_manufacturer("Scope contract maker")
+        published_series = await mutation.resolve_or_create_series(
+            manufacturer.id, "Published scope"
+        )
+        draft_series = await mutation.resolve_or_create_series(manufacturer.id, "Draft scope")
+        draft_series.editorial_state = "draft"
+        valid = await mutation.create_item(
+            manufacturer_id=manufacturer.id,
+            series_id=published_series.id,
+            name="Valid group member",
+        )
+        draft_item = await mutation.create_item(
+            manufacturer_id=manufacturer.id,
+            series_id=published_series.id,
+            name="Draft group member",
+        )
+        draft_item.editorial_state = "draft"
+        invalid_parent = await mutation.create_item(
+            manufacturer_id=manufacturer.id,
+            series_id=draft_series.id,
+            name="Draft parent member",
+        )
+        group = CataloguePresentationGroup(
+            id=uuid4(),
+            key=group_key,
+            display_name_en="R2B1 membership",
+            display_name_ru="R2B1 membership",
+            editorial_state="published",
+            published_at=utcnow(),
+        )
+        session.add(group)
+        await session.flush()
+        session.add_all(
+            [
+                CataloguePresentationGroupItem(
+                    presentation_group_id=group.id,
+                    catalogue_item_id=item.id,
+                    ordinal=ordinal,
+                )
+                for ordinal, item in enumerate((valid, draft_item, invalid_parent), start=1)
+            ]
+        )
+        draft_series_id = draft_series.id
+        manufacturer_id = manufacturer.id
+
+    group_preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/cohorts/presentation_group/{group_key}",
+        headers=owner_headers,
+    )
+    assert group_preview.status_code == 200, group_preview.text
+    assert group_preview.json()["item_count"] == 1
+    assert group_preview.json()["publication_state"] == "unpublished"
+
+    invalid_series = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{draft_series_id}",
+        headers=owner_headers,
+    )
+    assert invalid_series.status_code == 404
+    assert invalid_series.json()["detail"]["code"] == "CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN"
+
+    async with database.sessions.begin() as session:
+        manufacturer = await session.get(CatalogueManufacturer, manufacturer_id)
+        assert manufacturer is not None
+        manufacturer.editorial_state = "draft"
+    invalid_manufacturer = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/cohorts/manufacturer/{manufacturer_id}",
+        headers=owner_headers,
+    )
+    assert invalid_manufacturer.status_code == 404
+
+
+@pytest.mark.integration
+async def test_public_snapshot_preserves_unchanged_member_but_denies_new_and_removed_members(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, series_id, readiness_fingerprint = await _ready_series_cohort(
+        owner,
+        reviewer,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        reviewer_headers,
+        name="Stable published member",
+    )
+    published = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": readiness_fingerprint},
+    )
+    assert published.status_code == 200, published.text
+    assert published.json()["publication_state"] == "active"
+
+    async with database.sessions.begin() as session:
+        item = await session.get(CatalogueItem, item_id)
+        assert item is not None
+        mutation = CatalogueMutationService(session)
+        new_item = await mutation.create_item(
+            manufacturer_id=item.manufacturer_id,
+            series_id=series_id,
+            name="New unpublished-through-cohort member",
+        )
+        other_series = await mutation.resolve_or_create_series(
+            item.manufacturer_id, "Replacement scope"
+        )
+        new_item_id = new_item.id
+        other_series_id = other_series.id
+
+    changed = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}",
+        headers=owner_headers,
+    )
+    assert changed.status_code == 200, changed.text
+    assert changed.json()["publication_state"] == "update_required"
+    assert changed.json()["published"] is False
+    assert (
+        len((await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()["items"])
+        == 1
+    )
+    assert (await owner.get(f"/api/v1/catalogue/media/items/{new_item_id}/gallery")).json()[
+        "items"
+    ] == []
+
+    async with database.sessions.begin() as session:
+        item = await session.get(CatalogueItem, item_id)
+        assert item is not None
+        item.series_id = other_series_id
+        item.lock_version += 1
+    removed = await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert removed.status_code == 200
+    assert removed.json()["items"] == []
+
+
+@pytest.mark.integration
+async def test_publish_requires_current_fingerprint_and_republication_keeps_history(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, series_id, readiness_fingerprint = await _ready_series_cohort(
+        owner,
+        reviewer,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        reviewer_headers,
+        name="Fingerprint publication member",
+    )
+    stale = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": "0" * 64},
+    )
+    assert stale.status_code == 409
+    assert stale.json()["detail"]["code"] == "CATALOGUE_ILLUSTRATION_COHORT_STALE"
+
+    published = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": readiness_fingerprint},
+    )
+    assert published.status_code == 200, published.text
+    repeated = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": readiness_fingerprint},
+    )
+    assert repeated.status_code == 200
+    async with database.sessions() as session:
+        publications = (
+            await session.scalars(
+                select(CatalogueMediaCohortPublication).where(
+                    CatalogueMediaCohortPublication.scope_kind == "series",
+                    CatalogueMediaCohortPublication.scope_key == str(series_id),
+                )
+            )
+        ).all()
+        assert len(publications) == 1
+
+    revoked = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/unpublish",
+        headers=owner_headers,
+        json={"reason": "Explicit R2B.1 revocation test"},
+    )
+    assert revoked.status_code == 200, revoked.text
+    assert revoked.json()["publication_state"] == "revoked"
+    assert (await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")).json()[
+        "items"
+    ] == []
+
+    republished = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": readiness_fingerprint},
+    )
+    assert republished.status_code == 200, republished.text
+    async with database.sessions() as session:
+        publications = (
+            await session.scalars(
+                select(CatalogueMediaCohortPublication).where(
+                    CatalogueMediaCohortPublication.scope_kind == "series",
+                    CatalogueMediaCohortPublication.scope_key == str(series_id),
+                )
+            )
+        ).all()
+        assert len(publications) == 2
+        assert sum(row.revoked_at is None for row in publications) == 1
+
+
+@pytest.mark.integration
+async def test_parallel_publish_and_selection_never_create_a_partial_or_stale_public_projection(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, series_id, readiness_fingerprint = await _ready_series_cohort(
+        owner,
+        reviewer,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        reviewer_headers,
+        name="Concurrent publication member",
+    )
+    alternative = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        item_id,
+        _jpeg("blue"),
+    )
+    await _approve_candidate(reviewer, reviewer_headers, alternative)
+
+    publish_response, selection_response = await asyncio.gather(
+        owner.post(
+            f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+            headers=owner_headers,
+            json={"expected_readiness_fingerprint": readiness_fingerprint},
+        ),
+        reviewer.post(
+            f"/api/v1/catalogue/review/media/{alternative['id']}/select",
+            headers=reviewer_headers,
+            json={},
+        ),
+    )
+    assert selection_response.status_code == 200, selection_response.text
+    assert publish_response.status_code in {200, 409}, publish_response.text
+    if publish_response.status_code == 409:
+        assert publish_response.json()["detail"]["code"] == "CATALOGUE_ILLUSTRATION_COHORT_STALE"
+
+    async with database.sessions() as session:
+        active_publications = (
+            await session.scalars(
+                select(CatalogueMediaCohortPublication).where(
+                    CatalogueMediaCohortPublication.scope_kind == "series",
+                    CatalogueMediaCohortPublication.scope_key == str(series_id),
+                    CatalogueMediaCohortPublication.revoked_at.is_(None),
+                )
+            )
+        ).all()
+        snapshot_count = await session.scalar(
+            select(func.count()).select_from(CatalogueMediaCohortPublicationItem)
+        )
+        assert len(active_publications) in {0, 1}
+        assert snapshot_count == len(active_publications)
+        active_selection = await session.scalar(
+            select(CatalogueItemMediaSelection).where(
+                CatalogueItemMediaSelection.catalogue_item_id == item_id,
+                CatalogueItemMediaSelection.superseded_at.is_(None),
+            )
+        )
+        assert active_selection is not None
+        assert active_selection.catalogue_media_id == UUID(str(alternative["id"]))
+    gallery = await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert gallery.status_code == 200
+    assert gallery.json()["items"] == []
 
 
 @pytest.mark.integration

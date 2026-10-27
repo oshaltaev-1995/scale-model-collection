@@ -4,14 +4,13 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2A — `PASS`; stop boundary active
+**Current package:** R2B.1 — `PASS`; stop boundary active
 
-**Implementation:** cumulative R1A + R1B + R1C + R1D + R2A package on
-`codex/renovation-r2a`; the immutable pushed SHA is recorded by Git closeout because this status
+**Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 package on
+`codex/renovation-r2b1`; the immutable pushed SHA is recorded by Git closeout because this status
 file belongs to that commit; not merged or deployed
 
-**Next package:** none authorized; R2B domain work is stopped pending an Owner decision on proposed
-ADR-R2-001
+**Next package:** none authorized; R2B.2 is the recommended next bounded UX package
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -148,8 +147,29 @@ detached baseline worktree were removed.
 **Package gate:** `PASS` at repository/package level. Production remains `NOT TESTED`; the package
 was not merged, released or deployed.
 
-Proposed ADR-R2-001 records an authoritative terminology/runtime conflict plus unresolved selection,
-cohort, concurrency and merge questions. It accepts no option. R2B domain changes remain stopped.
+## R2B.1 outcome
+
+The Owner accepted ADR-R2-001 Option A and R2B.1 hardened the media-publication boundary:
+
+- `approved` is now consistently documented as technical approval, not public publication;
+- explicit active selection is authoritative while legacy `is_primary` fallback/history remains;
+- series and presentation-group membership now reject invalid parents and non-public/merged members;
+  manufacturer remains the accepted whole-manufacturer scope;
+- publish requires the exact Owner-reviewed readiness fingerprint and locks/rechecks scope and
+  member items before an all-or-nothing snapshot;
+- stale state returns `409` without revoking the previous publication or appending partial rows;
+- public reads revalidate current scope membership, exact selection/decision/checksum, canonical
+  approval and derivative without recomputing the whole cohort;
+- management distinguishes `active`, `update_required`, `revoked`, and `unpublished`;
+- unchanged old members remain visible after cohort growth, while new, changed and removed members
+  fail closed;
+- duplicate-merge behavior remains unchanged, with the accepted conservative contract deferred to
+  R2D.
+
+**Package gate:** `PASS` at repository/package level after focused backend integration/security/
+concurrency tests, the complete Catalogue-media integration module, focused Angular contract tests,
+static checks and representative R1A/R1B/R1C/R2A regressions. No schema/data migration, production
+access, release gate or deployment occurred.
 
 ## Production Freeze
 
@@ -178,8 +198,6 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Owner decisions requested before later packages
 
-- Decide ADR-R2-001 publication terminology, primary-versus-selection semantics, cohort membership,
-  publication concurrency/public validation and merge effects before R2B domain work.
 - Choose the mistaken-entry model in ADR-R4-001.
 - Approve or reject PRD-17 aggregation and specify all-sort, pagination, unavailable states,
   removal, refresh, and navigation; Wishlist remains separate.
@@ -187,8 +205,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the ordinary R2A commit and normal branch push. R2B-R2D, merge, release and deployment
-are not authorized.
+Stop after the ordinary R2B.1 commit and normal branch push. R2B.2, R2C, R2D, merge, release and
+deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

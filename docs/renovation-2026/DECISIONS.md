@@ -110,6 +110,23 @@ production work, R2, or deployment.
 
 This is package authorization, not an acceptance of ADR-R2-001 and not authorization for R2B.
 
+### R2B.1 — Catalogue Media Publication Contract & Safety
+
+**Decision:** `OWNER-AUTHORIZED` on 2026-10-27 from exact R2A HEAD
+`c5598b8b06297ea28855534eef9887ff67fe43f2`.
+
+- Accept ADR-R2-001 Option A and reconcile authoritative terminology.
+- Use explicit active selection while preserving legacy `is_primary` fallback and all history.
+- Implement the approved scope membership and optimistic expected-readiness contract when it fits a
+  bounded, atomically testable slice.
+- Preserve existing valid published images; withhold new, changed or removed members.
+- Record, but do not implement, the conservative R2D merge contract.
+- Do not build R2B.2 UI, R2C queue, R2D merge changes, image generation, migration or production
+  work.
+
+R2B.1 completed the bounded runtime/documentation slice without schema or data migration. OPS-01
+remains active; no later package starts automatically.
+
 ## Owner-approved programme operations
 
 ### OPS-01 — Renovation Production Freeze
@@ -144,17 +161,22 @@ from canonical and publication mutations. See
 
 ### ADR-R2-001 — Catalogue Media Publication Boundary
 
-**State:** `PROPOSED` on 2026-10-27; no option accepted and no backend implementation.
+**State:** `ACCEPTED` on 2026-10-27; bounded safety implementation completed in R2B.1.
 
-R2A found that the authoritative shorthand “approved media is published” does not describe the
-full fail-closed runtime: the public image also depends on current selection, matching suitability
-and an immutable complete-cohort publication snapshot. The Owner must decide terminology,
-primary-versus-selection behavior, all three cohort membership rules, publish-time concurrency /
-public validation and merge effects before R2B changes this domain. The proposal recommends, but
-does not accept, retaining the layered runtime and naming `approved` as technical approval.
+The Owner selected Option A, Layered Fail-Closed Publication. `CatalogueMedia.approved` is technical
+approval; explicit active selection, current matching suitability and an Owner-authorized cohort
+snapshot remain independent public gates. `/primary` remains legacy compatibility and is not
+`/select`. Series, whole-manufacturer and presentation-group membership now follow the exact ADR
+rules. Publish requires the Owner-reviewed readiness fingerprint and a coherent locked transaction;
+public reads revalidate current item membership and the exact snapshot selection/decision/checksum.
 
-See [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md). Until it is accepted or
-rejected, current runtime behavior remains unchanged and R2B domain work is stopped.
+Membership drift yields `update_required` without mass revocation: unchanged members may continue,
+while new, changed and removed members fail closed. Merge execution is unchanged in R2B.1; R2D must
+preserve original-UUID histories, avoid automatic publication transfer and require new review/
+checkpoint for affected survivor media.
+
+See [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md). Acceptance and R2B.1 do
+not authorize R2B.2, R2C, R2D, production access, release or deployment.
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 

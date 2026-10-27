@@ -100,6 +100,7 @@ export interface CatalogueIllustrationCohort {
   readiness_fingerprint: string;
   ready: boolean;
   published: boolean;
+  publication_state: 'unpublished' | 'active' | 'update_required' | 'revoked';
 }
 
 export type CatalogueMediaRightsBasis =
@@ -308,10 +309,11 @@ export class CatalogueMediaService {
   publishIllustrationCohort(
     scopeKind: CatalogueIllustrationCohort['scope_kind'],
     scopeKey: string,
+    expectedReadinessFingerprint: string,
   ): Observable<CatalogueIllustrationCohort> {
     return this.http.post<CatalogueIllustrationCohort>(
       `${this.apiBase}/catalogue/review/illustrations/cohorts/${scopeKind}/${encodeURIComponent(scopeKey)}/publish`,
-      {},
+      { expected_readiness_fingerprint: expectedReadinessFingerprint },
     );
   }
 
@@ -458,6 +460,8 @@ export class CatalogueMediaService {
       CATALOGUE_ILLUSTRATION_REVIEW_STALE: $localize`:@@catalogueIllustrationDecisionStale:The selected illustration changed. Reload this item before deciding.`,
       CATALOGUE_ILLUSTRATION_ITEM_CHANGED: $localize`:@@catalogueIllustrationDecisionFactsStale:The Catalogue facts changed. Reload and inspect the item again before deciding.`,
       CATALOGUE_ILLUSTRATION_COHORT_INCOMPLETE: $localize`:@@catalogueIllustrationCohortIncomplete:The complete series is not ready for publication yet.`,
+      CATALOGUE_ILLUSTRATION_COHORT_NOT_READY: $localize`:@@catalogueIllustrationCohortNotReady:The cohort is not ready for publication yet.`,
+      CATALOGUE_ILLUSTRATION_COHORT_STALE: $localize`:@@catalogueIllustrationCohortStale:The cohort changed. Reload its current readiness before publishing.`,
       CATALOGUE_ILLUSTRATION_PUBLISH_FORBIDDEN: $localize`:@@catalogueIllustrationPublishForbidden:Only an Owner/Admin can change public Catalogue availability.`,
       CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE: $localize`:@@catalogueIllustrationErrorInactive:This prototype candidate is no longer attached to an active Catalogue plan. Reload the review queue.`,
       CATALOGUE_MEDIA_SUBMISSION_LIMIT_REACHED: $localize`:@@catalogueMediaErrorLimit:Too many image submissions are pending for this Catalogue entry.`,

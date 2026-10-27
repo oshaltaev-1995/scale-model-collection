@@ -163,6 +163,22 @@ class CohortResponse(BaseModel):
     readiness_fingerprint: str
     ready: bool
     published: bool
+    publication_state: Literal["unpublished", "active", "update_required", "revoked"]
+
+
+class CohortPublishRequest(StrictRequest):
+    expected_readiness_fingerprint: str = Field(min_length=64, max_length=64)
+
+    @field_validator("expected_readiness_fingerprint")
+    @classmethod
+    def valid_fingerprint(cls, value: str) -> str:
+        try:
+            decoded = bytes.fromhex(value)
+        except ValueError as exc:
+            raise ValueError("invalid fingerprint") from exc
+        if len(decoded) != 32:
+            raise ValueError("invalid fingerprint")
+        return value.lower()
 
 
 class CohortUnpublishRequest(StrictRequest):
@@ -176,6 +192,7 @@ def _error(exc: CatalogueIllustrationReviewError) -> HTTPException:
         "CATALOGUE_ILLUSTRATION_ITEM_CHANGED": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_SELECTION_INVALID": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_COHORT_NOT_READY": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_COHORT_STALE": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN": status.HTTP_404_NOT_FOUND,
         "CATALOGUE_ILLUSTRATION_COHORT_NOT_PUBLISHED": status.HTTP_404_NOT_FOUND,
     }
@@ -652,16 +669,41 @@ async def decide_item(
 
 async def _cohort_response(session: DBSession, scope_kind: str, scope_key: str) -> CohortResponse:
     readiness = await cohort_readiness(session, scope_kind, scope_key)
-    publication = await session.scalar(
-        select(CatalogueMediaCohortPublication.id).where(
+    active_publication = await session.scalar(
+        select(CatalogueMediaCohortPublication).where(
             CatalogueMediaCohortPublication.scope_kind == scope_kind,
             CatalogueMediaCohortPublication.scope_key == scope_key,
             CatalogueMediaCohortPublication.revoked_at.is_(None),
             CatalogueMediaCohortPublication.policy_version == PUBLIC_MEDIA_POLICY_VERSION,
-            CatalogueMediaCohortPublication.item_count == len(readiness.item_ids),
-            CatalogueMediaCohortPublication.readiness_fingerprint == readiness.fingerprint,
         )
     )
+    exact_publication = (
+        active_publication is not None
+        and active_publication.item_count == len(readiness.item_ids)
+        and active_publication.readiness_fingerprint == readiness.fingerprint
+    )
+    has_history = (
+        active_publication is not None
+        or await session.scalar(
+            select(CatalogueMediaCohortPublication.id)
+            .where(
+                CatalogueMediaCohortPublication.scope_kind == scope_kind,
+                CatalogueMediaCohortPublication.scope_key == scope_key,
+                CatalogueMediaCohortPublication.policy_version == PUBLIC_MEDIA_POLICY_VERSION,
+            )
+            .limit(1)
+        )
+        is not None
+    )
+    publication_state: Literal["unpublished", "active", "update_required", "revoked"]
+    if exact_publication:
+        publication_state = "active"
+    elif active_publication is not None:
+        publication_state = "update_required"
+    elif has_history:
+        publication_state = "revoked"
+    else:
+        publication_state = "unpublished"
     return CohortResponse(
         scope_kind=scope_kind,
         scope_key=scope_key,
@@ -672,7 +714,8 @@ async def _cohort_response(session: DBSession, scope_kind: str, scope_key: str) 
         replacement_required_count=readiness.replacement_required_count,
         readiness_fingerprint=readiness.fingerprint.hex(),
         ready=readiness.ready,
-        published=publication is not None,
+        published=exact_publication,
+        publication_state=publication_state,
     )
 
 
@@ -693,6 +736,7 @@ async def get_cohort(
 async def publish(
     scope_kind: Literal["manufacturer", "series", "presentation_group"],
     scope_key: str,
+    payload: CohortPublishRequest,
     request: Request,
     auth: OwnerAdminUnsafeAuth,
     session: DBSession,
@@ -703,6 +747,9 @@ async def publish(
                 session,
                 scope_kind=scope_kind,
                 scope_key=scope_key,
+                expected_readiness_fingerprint=bytes.fromhex(
+                    payload.expected_readiness_fingerprint
+                ),
                 publisher_user_id=auth.user.id,
             )
             audit(

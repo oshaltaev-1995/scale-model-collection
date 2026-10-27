@@ -254,10 +254,11 @@ async def approved_primary_rows(
 ) -> dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]]:
     """Resolve media permitted by the public complete-cohort policy.
 
-    Membership alone is insufficient: the currently selected immutable illustration attempt
-    must also be approved and match the registry checksum. Keeping both checks at this shared
-    projection boundary covers Catalogue, matching, public collections, feeds, Community links,
-    and Exchange consumers without trusting a mutable primary flag.
+    Snapshot membership alone is insufficient: current scope membership, exact active selection,
+    matching suitability/checksum, approved canonical media, and the requested derivative must all
+    remain valid. Keeping those checks at this shared projection boundary covers Catalogue,
+    matching, public collections, feeds, Community links, and Exchange consumers without trusting
+    a mutable primary flag.
     """
 
     # Import lazily to keep the media-processing worker independent of the review projection.

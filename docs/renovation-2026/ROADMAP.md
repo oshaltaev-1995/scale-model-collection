@@ -42,9 +42,9 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    adds deliberate accessible logout-all confirmation, and coordinates route/history/query/anchor
    scrolling without weakening session or Community privacy policy.
 
-R1A, R1B, R1C, and R1D are complete work-branch packages with `PASS` package verdicts; none is
-merged or deployed. The Owner authorized R2A on 2026-10-27 from the exact R1D HEAD. R2B-R2D remain
-proposals and no package begins automatically after R2A.
+R1A, R1B, R1C, R1D, R2A and R2B.1 are complete work-branch packages with `PASS` package verdicts;
+none is merged or deployed. The Owner authorized R2B.1 on 2026-10-27 from the exact R2A HEAD and
+accepted ADR-R2-001 Option A. R2B.2-R2D remain proposals and no package begins automatically.
 
 ## R2 decomposition
 
@@ -56,13 +56,18 @@ publication axes:
    routes, and correct required-state/editor discoverability/narrow-tab defects without changing
    APIs, roles or publication semantics. The work-branch package is complete with `PASS`; evidence
    is recorded by its run report, and the immutable pushed SHA is recorded by Git closeout.
-2. **R2B — Guided item media flow.** Proposed exact-item journey through rights, processing,
-   technical review, selection, suitability, cohort readiness and public verification. Domain work
-   is stopped until the Owner decides proposed ADR-R2-001.
-3. **R2C — Scalable queue and audit visibility.** Proposed server-paged aggregate queue,
+2. **R2B.1 — Media publication contract and safety.** Accepted Option A, made explicit selection
+   authoritative while preserving legacy fallback, aligned cohort membership, required the
+   Owner-reviewed readiness fingerprint, made snapshot creation transactional, and hardened bounded
+   public validation. Complete with `PASS` on the work branch.
+3. **R2B.2 — Guided item media flow.** Proposed exact-item journey through rights, processing,
+   technical review, selection, suitability, cohort readiness and public verification against the
+   accepted R2B.1 API. Recommended next bounded package; not authorized automatically.
+4. **R2C — Scalable queue and audit visibility.** Proposed server-paged aggregate queue,
    Owner-wide processing/failure visibility, durable URL filters and cohort-history projection.
-4. **R2D — Duplicate, logo and provenance integration.** Proposed shared shell and activity
-   history while retaining separate lifecycles and Reviewer-preview/Owner-execute boundaries.
+5. **R2D — Duplicate, logo and provenance integration.** Proposed shared shell and activity
+   history while retaining separate lifecycles, original-UUID media history, no automatic
+   publication transfer and Reviewer-preview/Owner-execute boundaries.
 
 The [R2 blueprint](design/R2-catalogue-workspace-blueprint.md) contains the screen, API, state,
 role, provenance and replacement maps. R2A does not authorize any later slice.

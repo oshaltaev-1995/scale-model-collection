@@ -442,16 +442,19 @@ created from a private photo through matching, linking, import, or export. Its i
 target retains historical submission intent when the current target is rewired by a Catalogue
 merge.
 
-Lifecycle states separate upload, processing, review, publication, moderation, duplicate, and
-failure. Publication is exactly `approved`; all other states are absent from normal Catalogue
-projections. Rights basis and its versioned declaration/evidence are required before processing can
-reach review. `CatalogueMediaDerivative` owns deterministic thumbnail/gallery/detail display
-objects; the non-public original is storage evidence, not a public DTO field.
+Lifecycle states separate upload, processing, technical review, moderation, duplicate, and failure.
+`approved` is technical approval of a public-eligible candidate, not public publication by itself.
+Rights basis and its versioned declaration/evidence are required before processing can reach
+review. `CatalogueMediaDerivative` owns deterministic thumbnail/gallery/detail display objects; the
+non-public original is storage evidence, not a public DTO field. Public delivery additionally
+requires the exact active selection, current matching suitability, and an Owner-authorized cohort
+snapshot under ADR-R2-001.
 
-At most one approved row is primary per Item. Owner/Admin owns approval, hide/unhide and primary
-selection. A Catalogue Reviewer may inspect the queue, reject unsuitable media, perform the bounded
-non-publishing review action and record illustration suitability, but cannot grant publication or
-restore public eligibility. The server-computed checksum detects exact same-Item bytes;
+At most one approved row has the legacy `is_primary` flag per Item. Owner/Admin owns technical
+approval, hide/unhide, legacy primary and explicit active selection; `/primary` and `/select` are
+not synonyms. A Catalogue Reviewer may inspect the queue, reject unsuitable media, perform the
+bounded non-publishing review action and record illustration suitability, but cannot grant public
+publication or restore public eligibility. The server-computed checksum detects exact same-Item bytes;
 duplicate rows retain their separate rights evidence but cannot be independently published. P3.5
 merge moves media to the survivor, retains original targets, preserves a survivor primary, adopts a
 duplicate-side primary only when needed, and consolidates exact collisions without erasing evidence.
@@ -461,7 +464,8 @@ duplicate-side primary only when needed, and consolidates exact collisions witho
 `CatalogueMedia.content_kind` durably distinguishes an ordinary `photograph` from a generated
 `prototype_illustration`; the latter also requires `prototype_granularity` of
 `exact_modification`, `base_vehicle`, or `vehicle_family`. `generated` is an internal rights basis,
-not a collector-selectable upload declaration. Publication still means P3.6 `approved`.
+not a collector-selectable upload declaration. Technical approval still uses P3.6 `approved`;
+public publication remains the layered ADR-R2-001 cohort checkpoint.
 
 `CatalogueIllustrationJob` is one curated, reusable real-vehicle visual target, not canonical
 Catalogue product identity. `CatalogueIllustrationItemPlan` maps distinct active CatalogueItems to

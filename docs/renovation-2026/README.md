@@ -1,6 +1,6 @@
 # OMA VERSTAS Renovation 2026
 
-**Programme status:** R1A–R2A work-branch packages complete with `PASS`; programme remains
+**Programme status:** R1A–R2B.1 work-branch packages complete with `PASS`; programme remains
 `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
@@ -16,6 +16,7 @@ domain and security documents by itself.
 - R1B package commit: `2808de25cbc36c935b5b97de1d28c7324bce69ef`.
 - R1C package commit: `9d91ef5c68221ddd917fdc848914ed2368d672fb`.
 - R1D package commit: `428cda5dcd8da03759fa3ec8e95c85ae76981d37`.
+- R2A package commit: `c5598b8b06297ea28855534eef9887ff67fe43f2`.
 - Recorded production release and locally inspected matching application tree:
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
@@ -25,13 +26,15 @@ domain and security documents by itself.
 - R1C Owner-Admin-Only Catalogue Governance: work-branch package `PASS`; not merged or deployed.
 - R1D Essential Navigation & Social Reliability: work-branch package `PASS`; not merged or
   deployed.
-- R2A Catalogue Administration Workspace Foundation: work-branch package `PASS` on
-  `codex/renovation-r2a` from the exact R1D HEAD; the final immutable SHA/upstream check is recorded
-  by Git closeout because this index belongs to that commit; not merged or deployed.
+- R2A Catalogue Administration Workspace Foundation: work-branch package `PASS`; not merged or
+  deployed.
+- R2B.1 Catalogue Media Publication Contract & Safety: work-branch package `PASS` on
+  `codex/renovation-r2b1` from exact R2A HEAD; the final immutable SHA/upstream check is recorded by
+  Git closeout because this index belongs to that commit; not merged or deployed.
 - Production Freeze is active: local packages, tests, documentation, commits, and branch pushes
   continue, while the next accumulated release gate and any deployment require separate approval.
-- R2B, R2C and R2D are not authorized. R2B domain work is stopped pending an Owner decision on
-  proposed ADR-R2-001.
+- ADR-R2-001 Option A is accepted and its R2B.1 safety slice is implemented. R2B.2, R2C and R2D are
+  not authorized automatically.
 
 ## Documents
 
@@ -56,10 +59,14 @@ domain and security documents by itself.
   verification record.
 - [R2A package](packages/R2A-catalogue-workspace.md) — Catalogue workspace foundation contract.
 - [R2A run report](reports/2026-10-27-R2A-catalogue-workspace.md) — lifecycle/UI/evidence record.
+- [R2B.1 package](packages/R2B1-media-publication-contract.md) — accepted publication-safety
+  contract.
+- [R2B.1 run report](reports/2026-10-27-R2B1-media-publication-contract.md) — isolated concurrency,
+  membership and compatibility evidence.
 - [R2 workspace blueprint](design/R2-catalogue-workspace-blueprint.md) — current five-axis
   lifecycle and proposed R2B-R2D information architecture.
-- [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md) — proposed, unresolved media
-  publication boundary; no backend decision is accepted.
+- [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md) — accepted layered media
+  publication boundary and implementation status.
 - [Evidence policy](evidence/README.md) — privacy-safe evidence handling and naming.
 
 ## Authority and change control

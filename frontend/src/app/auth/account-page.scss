@@ -98,11 +98,72 @@
   color: var(--smc-danger);
   padding: 0.75rem;
 }
+.logout-dialog-backdrop {
+  align-items: center;
+  background: var(--smc-surface-overlay);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1rem;
+  position: fixed;
+  z-index: 80;
+}
+.logout-dialog {
+  background: var(--smc-paper-raised);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--smc-radius-md);
+  box-shadow: var(--smc-shadow-raised);
+  box-sizing: border-box;
+  display: grid;
+  gap: 1rem;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  width: min(100%, 34rem);
+}
+.logout-dialog h2,
+.logout-dialog p {
+  margin: 0;
+}
+.logout-dialog > p:not(.logout-dialog-error) {
+  color: var(--smc-muted);
+}
+.logout-dialog-error {
+  background: var(--smc-danger-surface);
+  border-radius: var(--smc-radius-sm);
+  color: var(--smc-danger);
+  padding: 0.75rem;
+}
+.logout-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+.logout-dialog button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
 @media (max-width: 42rem) {
   .account-grid {
     grid-template-columns: 1fr;
   }
   .security-card {
     grid-column: auto;
+  }
+}
+@media (max-width: 25rem) {
+  .logout-dialog-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+  .logout-dialog {
+    border-radius: var(--smc-radius-md) var(--smc-radius-md) 0 0;
+    max-height: calc(100dvh - 0.5rem);
+    width: 100%;
+  }
+  .logout-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr;
   }
 }

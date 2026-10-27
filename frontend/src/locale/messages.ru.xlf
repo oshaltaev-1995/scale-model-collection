@@ -688,6 +688,9 @@
       <trans-unit id="accountSecurity" datatype="html"><source>Security</source><target state="final">Безопасность</target></trans-unit>
       <trans-unit id="logoutAllHelp" datatype="html"><source>If a device is lost or unfamiliar, end every active session and sign in again.</source><target state="final">Если устройство потеряно или незнакомо, завершите все активные сеансы и войдите снова.</target></trans-unit>
       <trans-unit id="logoutAllDevices" datatype="html"><source>Log out all devices</source><target state="final">Выйти на всех устройствах</target></trans-unit>
+      <trans-unit id="logoutAllDialogTitle" datatype="html"><source>Log out all devices?</source><target state="final">Выйти на всех устройствах?</target></trans-unit>
+      <trans-unit id="logoutAllDialogDescription" datatype="html"><source>This ends every active OMA VERSTAS session, including the one on this device. You will need to sign in again on every device.</source><target state="final">Это завершит все активные сеансы OMA VERSTAS, включая сеанс на этом устройстве. На каждом устройстве потребуется войти снова.</target></trans-unit>
+      <trans-unit id="logoutAllPending" datatype="html"><source>Logging out…</source><target state="final">Выполняется выход…</target></trans-unit>
       <trans-unit id="stateNavigationHint" datatype="html"><source> Scroll horizontally for more item views. </source><target state="final"> Прокрутите по горизонтали, чтобы увидеть остальные разделы. </target></trans-unit>
       <trans-unit id="noPhoto" datatype="html"><source>No photo</source><target state="final">Нет фото</target></trans-unit>
       <trans-unit id="activeFilters" datatype="html"><source>Active filters</source><target state="final">Активные фильтры</target></trans-unit>

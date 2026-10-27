@@ -137,7 +137,7 @@
           class="danger-action"
           type="button"
           [disabled]="busy()"
-          (click)="logoutAll()"
+          (click)="openLogoutAllConfirmation()"
           i18n="@@logoutAllDevices"
         >
           Log out all devices
@@ -148,6 +148,54 @@
     <div class="account-card ui-surface">
       <p i18n="@@sessionChecking">Checking your secure session…</p>
       <a routerLink="/login" i18n="@@returnLogin">Return to sign in</a>
+    </div>
+  }
+
+  @if (logoutAllConfirmationOpen()) {
+    <div class="logout-dialog-backdrop" role="presentation" (mousedown)="cancelLogoutAll()">
+      <section
+        appDialogFocus
+        class="logout-dialog ui-surface"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="logout-all-dialog-title"
+        aria-describedby="logout-all-dialog-description"
+        [attr.aria-busy]="busy()"
+        (mousedown)="$event.stopPropagation()"
+      >
+        <h2 id="logout-all-dialog-title" i18n="@@logoutAllDialogTitle">Log out all devices?</h2>
+        <p id="logout-all-dialog-description" i18n="@@logoutAllDialogDescription">
+          This ends every active OMA VERSTAS session, including the one on this device. You will
+          need to sign in again on every device.
+        </p>
+        @if (logoutAllError()) {
+          <p class="logout-dialog-error" role="alert">{{ logoutAllError() }}</p>
+        }
+        <div class="logout-dialog-actions">
+          <button
+            class="secondary"
+            data-dialog-initial-focus
+            type="button"
+            [disabled]="busy()"
+            (click)="cancelLogoutAll()"
+            i18n="@@cancelAction"
+          >
+            Cancel
+          </button>
+          <button
+            class="danger"
+            type="button"
+            [attr.aria-disabled]="busy()"
+            (click)="logoutAll($event)"
+          >
+            @if (busy()) {
+              <span i18n="@@logoutAllPending">Logging out…</span>
+            } @else {
+              <span i18n="@@logoutAllDevices">Log out all devices</span>
+            }
+          </button>
+        </div>
+      </section>
     </div>
   }
 </section>

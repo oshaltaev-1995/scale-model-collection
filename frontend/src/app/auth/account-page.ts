@@ -1,14 +1,15 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthService, LegalAcceptanceStatus } from '../core/auth.service';
 import { AppLocale, LocaleService } from '../core/locale.service';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { ThemeSelector } from '../ui/theme-selector';
 
 @Component({
-  imports: [FormsModule, RouterLink, ThemeSelector],
+  imports: [DialogFocusDirective, FormsModule, RouterLink, ThemeSelector],
   selector: 'app-account-page',
   styleUrl: './account-page.scss',
   templateUrl: './account-page.html',
@@ -17,6 +18,8 @@ export class AccountPage implements OnInit {
   protected readonly auth = inject(AuthService);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+  protected readonly logoutAllConfirmationOpen = signal(false);
+  protected readonly logoutAllError = signal('');
   protected readonly locale = inject(LocaleService);
   protected readonly legalAcceptance = signal<LegalAcceptanceStatus | null>(null);
   protected readonly legalLoading = signal(true);
@@ -41,16 +44,34 @@ export class AccountPage implements OnInit {
     return this.auth.user()?.default_collection_name ?? '';
   }
 
-  protected logoutAll(): void {
+  protected openLogoutAllConfirmation(): void {
     if (this.busy()) return;
+    this.logoutAllError.set('');
+    this.logoutAllConfirmationOpen.set(true);
+  }
+
+  protected cancelLogoutAll(): void {
+    if (this.busy()) return;
+    this.logoutAllConfirmationOpen.set(false);
+    this.logoutAllError.set('');
+  }
+
+  protected logoutAll(event?: Event): void {
+    if (this.busy() || !this.logoutAllConfirmationOpen()) return;
     this.busy.set(true);
-    this.error.set('');
+    this.logoutAllError.set('');
+    if (event?.currentTarget instanceof HTMLElement) event.currentTarget.focus();
     this.auth.logoutAll().subscribe({
       error: (error) => {
-        this.error.set(this.auth.handleError(error));
+        this.logoutAllError.set(this.auth.handleError(error));
         this.busy.set(false);
       },
     });
+  }
+
+  @HostListener('document:keydown.escape')
+  protected cancelLogoutAllOnEscape(): void {
+    if (this.logoutAllConfirmationOpen()) this.cancelLogoutAll();
   }
 
   protected acceptLegalDocuments(): void {

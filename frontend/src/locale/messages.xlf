@@ -2578,6 +2578,27 @@
           <context context-type="linenumber">150,153</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="logoutAllDialogTitle" datatype="html">
+        <source>Log out all devices?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">166,167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="logoutAllDialogDescription" datatype="html">
+        <source> This ends every active OMA VERSTAS session, including the one on this device. You will need to sign in again on every device. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">168,171</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="logoutAllPending" datatype="html">
+        <source>Logging out…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">187,189</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="authBrandLine" datatype="html">
         <source>Your collection, your space.</source>
         <context-group purpose="location">

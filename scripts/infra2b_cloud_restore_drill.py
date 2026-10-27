@@ -22,7 +22,7 @@ from uuid import UUID
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
-CURRENT_REVISION = "20261023_0061"
+CURRENT_REVISION = "20261027_0062"
 HISTORICAL_REVISION = "20261004_0041"
 DEFAULT_EVIDENCE = Path("/var/lib/omaverstas/backup-activation/evidence")
 CONFIG = Path("/etc/omaverstas/backup.env")

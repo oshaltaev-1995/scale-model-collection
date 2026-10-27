@@ -1,13 +1,22 @@
 # ADR-R2-001 — Catalogue Media Publication Boundary
 
-**Status:** accepted
+**Status:** accepted for its layered fail-closed foundation; mandatory complete-cohort publication
+unit partially superseded by ADR-R2-002 on 2026-10-27
 
 **Accepted:** 2026-10-27 by the Owner
 
 **Implemented slice:** R2B.1 on `codex/renovation-r2b1`; no production change
 
-**Scope:** terminology, active selection, cohort membership, optimistic publication, public
-validation and merge compatibility
+**Scope:** historical cohort contract, retained layered predicates, active selection, cohort
+compatibility, public validation and merge compatibility
+
+> **R2B.2A amendment.**
+> [ADR-R2-002](ADR-R2-002-independent-item-media-publication.md) makes an independent
+> Owner-authorized per-item checkpoint the normal publication unit. Existing complete-cohort
+> snapshots and endpoints remain immutable compatibility history, but new items no longer wait for
+> full cohort readiness. Where this document says a cohort is required, read it as the historical
+> path for items without a per-item event. ADR-R2-002 governs precedence, item revocation,
+> replacement staging and exact item concurrency.
 
 ## Decision
 
@@ -18,17 +27,19 @@ independent and must never be presented as one status:
 2. `CatalogueMedia` technical moderation state;
 3. active item-media selection;
 4. item suitability decision;
-5. cohort publication checkpoint.
+5. Owner publication checkpoint, historically a complete cohort and now also an independent item
+   under ADR-R2-002.
 
 `CatalogueMedia.approved` means that one rights-documented candidate and its derivatives passed
 technical moderation. It does not make the image public. A public image requires an eligible
 published Catalogue item, the current exact selection, a current matching `suitable` decision, an
-active cohort snapshot containing that exact selection/decision/checksum, approved canonical
+matching Owner checkpoint containing that exact selection/decision/checksum, approved canonical
 media, and the requested derivative. Any failed predicate withholds the image.
 
-ADR-R1-001 remains authoritative for roles. Only Owner Admin may technically approve, select,
-publish or revoke. A Catalogue Reviewer may inspect, reject, use the bounded non-publishing review
-actions, and record suitability. This ADR grants no new authority to Reviewer or Ordinary User.
+ADR-R1-001 remains authoritative for roles. Its R2B.2A amendment reserves every global-media
+mutation—including rejection, illustration actions and suitability—to Owner Admin. A Catalogue
+Reviewer may inspect queues, evidence, readiness and history only. Historical Reviewer decisions
+remain preserved. This ADR grants no authority to Ordinary User.
 
 ## Primary and active selection
 
@@ -43,12 +54,13 @@ The new administrative workflow treats the append-only active
 - publication materializes that resolved legacy choice as an explicit selection without deleting
   the legacy flag or history;
 - replacing the selection requires a current suitability decision and a new publication
-  checkpoint before the replacement can be public.
+  checkpoint before the replacement can be public. ADR-R2-002 lets a valid frozen prior per-item
+  checkpoint remain visible while a different replacement candidate is staged.
 
 Selections, suitability decisions, media rows, moderation evidence and publication snapshots are
 append-only history. Superseded rows remain available for audit.
 
-## Authoritative cohort membership
+## Historical authoritative cohort membership
 
 | Scope | Eligible current membership |
 | --- | --- |
@@ -73,7 +85,7 @@ Membership drift does not mass-revoke a snapshot:
 This preserves long-published correct images without allowing changed/new/removed records to borrow
 old authorization.
 
-## Optimistic publication contract
+## Historical cohort optimistic publication contract
 
 The Owner publishes the exact readiness preview they inspected:
 
@@ -117,8 +129,8 @@ The API response uses:
 
 ## Public-read validation and performance
 
-Public reads do not recompute whole-cohort readiness. They batch-load only active snapshot rows for
-the requested item IDs and verify:
+Public reads do not recompute whole-cohort readiness. They batch-load per-item events first and
+historical cohort snapshot rows only for items without such an event, then verify:
 
 - current published/non-merged item and published parent eligibility;
 - current membership in the snapshot's named scope;
@@ -127,9 +139,10 @@ the requested item IDs and verify:
 - approved canonical media with the same checksum;
 - the requested derivative.
 
-This bounded item-level validation preserves the established read budget and implements the
-membership-drift contract. Originals, storage keys, submitter/reviewer identities, rights evidence
-and private Collection media remain absent from public DTOs.
+An item event takes precedence: a latest revoke or stale item event cannot fall back to a cohort;
+a valid item publication can remain after cohort revocation. This bounded validation preserves the
+established read budget and implements both contracts. Originals, storage keys, submitter/reviewer
+identities, rights evidence and private Collection media remain absent from public DTOs.
 
 ## Duplicate-merge contract for R2D
 
@@ -157,12 +170,15 @@ staleness, and preservation of both histories. No mass revocation or data migrat
 | Transactional scope/item locking and repeat publication | Implemented and integration-tested, including concurrent select/publish |
 | Public current-membership/selection/decision/checksum validation | Implemented and regression-tested |
 | Compact management publication state | Implemented in API (`active/update_required/revoked/unpublished`) |
-| Guided five-state item UI | Deferred to R2B.2 |
+| Independent item checkpoint and item/cohort coexistence | Implemented in R2B.2A under ADR-R2-002 |
+| Reviewer read-only global-media policy | Implemented in R2B.2A under amended ADR-R1-001 |
+| Guided manual Owner UI | Deferred to R2B.2B |
 | Scalable aggregate queue/history | Deferred to R2C |
 | Merge execution/reconciliation | Deferred to R2D under the accepted policy above |
 
-No schema migration, existing-row rewrite, mass revocation, production access, deployment or
-automatic publication is part of R2B.1.
+R2B.1 itself had no schema migration, existing-row rewrite, mass revocation, production access,
+deployment or automatic publication. R2B.2A adds only the item-event table and does not backfill or
+rewrite the cohort history.
 
 ## Consequences
 
@@ -172,7 +188,8 @@ automatic publication is part of R2B.1.
 - Old clients that omit the expected fingerprint receive request validation failure rather than an
   unsafe best-effort publish. The R2A Angular caller is updated in the same package.
 - A valid old image can remain public while its cohort says `update_required`; this is intentional,
-  because new/changed members are independently withheld.
+  because new/changed members are independently withheld. New publication normally uses the
+  per-item checkpoint instead of waiting for that cohort.
 - OPS-01 remains active. Acceptance and repository implementation do not authorize production.
 
 ## Evidence
@@ -185,4 +202,8 @@ automatic publication is part of R2B.1.
   `frontend/src/app/catalogue/media-review-page.spec.ts`;
 - package and run evidence:
   [R2B.1 package](../packages/R2B1-media-publication-contract.md) and
-  [R2B.1 report](../reports/2026-10-27-R2B1-media-publication-contract.md).
+  [R2B.1 report](../reports/2026-10-27-R2B1-media-publication-contract.md);
+- superseding item decision and evidence:
+  [ADR-R2-002](ADR-R2-002-independent-item-media-publication.md),
+  [R2B.2A package](../packages/R2B2A-independent-item-publication.md) and
+  [R2B.2A report](../reports/2026-10-27-R2B2A-independent-item-publication.md).

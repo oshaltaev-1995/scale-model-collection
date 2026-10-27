@@ -8,6 +8,11 @@
 
 **Branch:** `codex/renovation-r2b1`
 
+> **Supersession notice (2026-10-27):** this file records the R2B.1 result. The Revised Owner
+> Contract and ADR-R2-002 subsequently made independent per-item publication the normal path and
+> amended Reviewer global-media access to read-only. Historical cohort behavior remains compatible;
+> use the R2B.2A package for current requirements.
+
 ## Objective
 
 Accept ADR-R2-001 Option A and harden the existing public-media boundary without building the R2B.2

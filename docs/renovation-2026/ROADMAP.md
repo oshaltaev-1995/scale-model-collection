@@ -13,11 +13,11 @@ conflict.
 | R0 — Discovery                         | Reconcile code, contracts, migrations, owner evidence, and audit history.                                                                                                                                   | Clean canonical repository and supplied evidence available.                                                    | Baseline, normalized backlog, decisions, source index, and run report.                                                     |
 | R1 — Safety and public entry           | Restore continuous guest Catalogue access; settle contribution/reviewer rights; correct and independently verify publication-consent predicates/revocation; close essential navigation/session safety gaps. | R0 accepted; R1 slices explicitly approved.                                                                    | Focused API/UI/browser tests, two-account privacy evidence where applicable, no private projection regressions.            |
 | R2 — Catalogue administration          | Consolidate owner Catalogue authoring, review, duplicate, media, and publication work without weakening role enforcement.                                                                                   | Catalogue role contract approved.                                                                              | Owner/reviewer authorization matrix, audit-history preservation, responsive workflow evidence.                             |
-| R3 — Item and media workspace          | Make the physical item workspace coherent while preserving private media, acquisition, packaging, tags, categories, characteristics, and separate notes.                                                    | Item/media privacy contract unchanged or amended by ADR.                                                       | Owner-item regression matrix, media priority/fallback tests, mobile/desktop evidence.                                      |
+| R3 — Item and media workspace          | Make the physical item workspace coherent and implement personal photo → eligible Catalogue fallback → placeholder without copying or exposing private media.                                                 | ADR-R2-002 display contract; item/media privacy unchanged.                                                      | Owner-item regression matrix, set-wise media priority/fallback/privacy tests, web/native mobile/desktop evidence.           |
 | R4 — Lifecycle and removal             | Unify disposition, archive, restore, and recoverable mistaken-entry removal.                                                                                                                                | Mistaken-entry ADR approved.                                                                                   | State-transition tests, 30-day recovery evidence, import/export and history invariants.                                    |
 | R5 — Discovery, connections, and Saved | Add opt-in collector discovery, subscriptions/followers presentation, DM initiation policy, social simplification, and an aggregated Saved experience.                                                      | Discoverability/DM and Saved ADRs approved.                                                                    | Multi-account privacy matrix, block/opt-out coverage, data-preserving aggregate Saved UI.                                  |
 | R6 — Shared design and accessibility   | Reconcile navigation, theme glyphs, footer, responsive layouts, analytics presentation, localization, and accessibility.                                                                                    | R1–R5 interaction contracts stable enough to avoid rework.                                                     | RU/EN responsive matrix, keyboard/focus/screen-reader checks, visual regression evidence.                                  |
-| R7 — Controlled media recovery         | Assess and, only after owner approval, repair catalogue illustration gaps under the approved visual and rights standard.                                                                                    | R2 review tooling sufficient; explicit cohort/source approval; backup and dry-run ready.                       | Candidate manifest, rights/provenance, owner review, bounded mutation log, rollback evidence.                              |
+| R7 — Controlled media recovery         | Integrate optional factory candidate creation/QA/recommendations into the same manual CatalogueMedia workflow; explicit Owner publication remains mandatory.                                                   | R2 review tooling sufficient; narrow operational authority, source/rule/model provenance, backup and dry-run ready. | Candidate manifest, rights/provenance, recommendation evidence, Owner review, bounded mutation log, rollback evidence.      |
 | R8 — Independent release acceptance    | Gate an explicitly authorized accumulated release candidate and, eventually, the public-launch candidate.                                                                                                   | A specific reviewable release candidate and explicit gate/deploy authorization; no blocker for that candidate. | Candidate-scoped backend/frontend/browser/i18n/security gates, backup/rollback proof, production smoke, residual register. |
 
 ## R1 decomposition
@@ -42,14 +42,16 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    adds deliberate accessible logout-all confirmation, and coordinates route/history/query/anchor
    scrolling without weakening session or Community privacy policy.
 
-R1A, R1B, R1C, R1D, R2A and R2B.1 are complete work-branch packages with `PASS` package verdicts;
-none is merged or deployed. The Owner authorized R2B.1 on 2026-10-27 from the exact R2A HEAD and
-accepted ADR-R2-001 Option A. R2B.2-R2D remain proposals and no package begins automatically.
+R1A, R1B, R1C, R1D, R2A, R2B.1 and the bounded R2B.2A foundation are complete work-branch packages
+with `PASS` package verdicts; none is merged or deployed. ADR-R2-002 replaces mandatory complete-
+cohort publication with an independent item checkpoint while retaining ADR-R2-001's layered
+fail-closed basis. Combined R2B.2 remains `PARTIAL`: R2B.2B and R2C-R2D require separate
+authorization and no package begins automatically.
 
 ## R2 decomposition
 
-R2 is split around the existing independent editorial, media, suitability, selection and cohort
-publication axes:
+R2 is split around the existing independent editorial, media, suitability, selection and
+Owner-publication axes:
 
 1. **R2A — Catalogue Administration Workspace Foundation.** Map the actual lifecycle, establish
    role-correct navigation over the existing Records, Images, Review queue, Duplicates and Logos
@@ -60,12 +62,17 @@ publication axes:
    authoritative while preserving legacy fallback, aligned cohort membership, required the
    Owner-reviewed readiness fingerprint, made snapshot creation transactional, and hardened bounded
    public validation. Complete with `PASS` on the work branch.
-3. **R2B.2 — Guided item media flow.** Proposed exact-item journey through rights, processing,
-   technical review, selection, suitability, cohort readiness and public verification against the
-   accepted R2B.1 API. Recommended next bounded package; not authorized automatically.
-4. **R2C — Scalable queue and audit visibility.** Proposed server-paged aggregate queue,
-   Owner-wide processing/failure visibility, durable URL filters and cohort-history projection.
-5. **R2D — Duplicate, logo and provenance integration.** Proposed shared shell and activity
+3. **R2B.2A — Independent item publication foundation.** ADR-R2-002 and implementation add an
+   append-only per-item checkpoint, exact item concurrency, historical cohort compatibility, safe
+   replacement staging and Owner-only global-media writes. Complete with `PASS` at repository level
+   on implementation commit `d6b19b79689e4f306712e3ce12e5cf8bcc9fbad7`.
+4. **R2B.2B — Manual Owner workflow.** Next proposed slice: create draft, upload/replace a manual
+   candidate, review/select/publish one ready item and verify its real public projection in a compact
+   RU/EN interface. Not implemented or authorized automatically.
+5. **R2C — Scalable queue and selective batch publication.** Proposed server-paged aggregate queue,
+   Owner-wide processing/failure visibility, durable URL filters, history and independently
+   revalidated `success/skipped/stale/blocked/failed` item results.
+6. **R2D — Duplicate, logo and provenance integration.** Proposed shared shell and activity
    history while retaining separate lifecycles, original-UUID media history, no automatic
    publication transfer and Reviewer-preview/Owner-execute boundaries.
 
@@ -80,7 +87,11 @@ role, provenance and replacement maps. R2A does not authorize any later slice.
 - Historical records, moderation decisions, rights/provenance, and lifecycle events are preserved.
 - Money keeps amount and currency semantics; imports/exports and portable restore remain intact.
 - Privacy is opt-in and fail-closed; block and revocation must apply to every projection.
-- R7 never means unbounded generation or automatic publication.
+- Manual Catalogue upload never depends on a factory; both sources converge in one protected media
+  and publication history.
+- R7 never means unbounded generation, broad service accounts or automatic publication.
+- Personal owner views resolve a ready private photo before eligible Catalogue fallback and
+  placeholder; this never copies bytes or exposes private media.
 - No package deploys itself. Production change needs an explicitly authorized accumulated release
   candidate, release gate, and deployment.
 
@@ -104,8 +115,8 @@ any technical release control:
 
 ```text
 R0 ── R1 safety/contracts
-       ├─ R2 Catalogue administration ── R7 controlled media batches
-       ├─ R3 item/media workspace ────── R4 lifecycle/removal
+       ├─ R2 Catalogue administration ── R7 optional factory integration
+       ├─ R3 item/media fallback ──────── R4 lifecycle/removal
        └─ R5 discovery/connections/Saved
              └─ R6 shared design/accessibility
 
@@ -114,5 +125,5 @@ Final public-launch candidate ──────────────── R
 ```
 
 R8 runs only for a separately authorized release candidate during the Production Freeze; it does
-not run automatically after each local package. R7 depends primarily on safe R2 review tooling and
-explicit media approval, not on completion of every R6 item.
+not run automatically after each local package. R7 depends primarily on safe R2 review tooling,
+narrow service authorization and explicit Owner publication, not on completion of every R6 item.

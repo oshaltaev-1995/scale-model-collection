@@ -1,6 +1,6 @@
 # Renovation Decision Register
 
-**Status:** R2A record. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
+**Status:** updated through R2B.2A. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap describes a
 prior product agreement. It is planning context, not fresh authorization to implement and not
 proof that the authoritative contract has already changed. `OWNER-APPROVED` records a direct
 decision in the current renovation programme; implementation still requires the relevant package.
@@ -9,10 +9,10 @@ decision in the current renovation programme; implementation still requires the 
 
 | ID     | Direction                                                                                                              | R0 state                                                                                                              | Implementation condition                                                                                                                             |
 | ------ | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PRD-01 | Catalogue authoring is owner-admin only; retire ordinary-user contribution/correction writes while preserving history. | `OWNER-APPROVED` for R1C on 2026-10-27; resolved by ADR-R1-001 and fix-verified on the R1C work branch, not deployed. | Enforce Owner-only canonical/publication mutations; preserve delegated non-publishing review and all historical records.                             |
+| PRD-01 | Catalogue authoring and global-media mutation are owner-admin only; retire ordinary-user contribution/correction writes while preserving history. | `OWNER-APPROVED`; R1C implemented canonical governance and R2B.2A narrowed Reviewer media access to read-only; not deployed. | Enforce Owner-only canonical/media/publication mutations; preserve delegated reads and all historical records. |
 | PRD-02 | Catalogue reference records and physical collection items remain separate.                                             | `BRIEF-RECORDED DIRECTION`, also a current invariant.                                                                 | Preserve throughout every package.                                                                                                                   |
 | PRD-03 | Guests can move continuously from Catalogue list to public detail. Exchange offers remain participant-only.            | `OWNER-APPROVED` for R1B on 2026-10-27; implemented and fix-verified on the R1B work branch, not deployed.            | Preserve anonymous list/detail/navigation and prevent guest Exchange requests. Any public-Exchange policy change requires a separate owner decision. |
-| PRD-04 | Personal item photo has priority; approved Catalogue image is a labelled fallback.                                     | `BRIEF-RECORDED DIRECTION`, partial implementation.                                                                   | Preserve private-media boundary and add consistent card fallback.                                                                                    |
+| PRD-04 | Personal item photo has priority; eligible published Catalogue image is a labelled fallback, then placeholder.          | `OWNER-APPROVED` detailed contract on 2026-10-27; partial implementation only.                                        | R3: private primary/ordering, delete/relink/error semantics, set-wise list/detail/web/native fallback and cross-owner privacy.                         |
 | PRD-05 | `description` and `private_notes` remain distinct.                                                                     | `BRIEF-RECORDED DIRECTION`, also implemented.                                                                         | No schema collapse.                                                                                                                                  |
 | PRD-06 | Acquisition, packaging, tags, categories, and characteristics are retained.                                            | `BRIEF-RECORDED DIRECTION`, core implemented.                                                                         | Regression coverage in R3/R4.                                                                                                                        |
 | PRD-07 | One removal experience covers disposition and mistaken entry; recoverable deletion must not create a foreign item.     | `BRIEF-RECORDED DIRECTION`; `CONFLICT` for an owned mistaken item.                                                    | ADR-R4-001 and package approval before changing lifecycle or deletion rules.                                                                         |
@@ -23,7 +23,7 @@ decision in the current renovation programme; implementation still requires the 
 | PRD-12 | Footer information architecture is improved consistently.                                                              | `BRIEF-RECORDED DIRECTION`, detailed target pending.                                                                  | R6 design spec and responsive checks.                                                                                                                |
 | PRD-13 | Do not introduce avatar upload automatically.                                                                          | `BRIEF-RECORDED CONSTRAINT`.                                                                                          | Any avatar work needs a separate owner decision and privacy/storage design.                                                                          |
 | PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history.                          | `BRIEF-RECORDED DIRECTION`.                                                                                           | R6 presentation-only change plus regression.                                                                                                         |
-| PRD-15 | R7 uses exact approved media style; retired factory/matcher remain off.                                                | `BRIEF-RECORDED CONSTRAINT`.                                                                                          | Explicit cohort, rights, owner review, dry-run, and rollback.                                                                                        |
+| PRD-15 | R7 may prepare/QA/recommend candidates, but manual upload stays equal and Owner explicitly publishes.                    | `OWNER-APPROVED` integration direction on 2026-10-27; factory not run or changed.                                     | One CatalogueMedia system, narrow service authority, source/rule/model evidence, no auto-publication, dry-run and rollback.                           |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                        | `BRIEF-RECORDED DIRECTION`.                                                                                           | R5 interaction map before visual work.                                                                                                               |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.  | `BRIEF-RECORDED PROPOSAL`, pending detailed sign-off.                                                                 | ADR-R5-002 defines aggregation, pagination, unavailable states, removal, refresh, and navigation; Wishlist remains separate.                         |
 
@@ -80,8 +80,9 @@ or Catalogue image work.
   collector's physical `CollectionItem`.
 - Ordinary Users and Catalogue Reviewers cannot create new contribution/correction rows or mutate
   canonical Catalogue records.
-- Catalogue Reviewers retain delegated evidence inspection, queues, previews, suitability work,
-  and negative review decisions that do not grant publication.
+- Catalogue Reviewers retain delegated canonical contribution/duplicate evidence inspection and
+  previews. Global media queues/history/readiness are read-only for Reviewer; rejection,
+  illustration actions and suitability require Owner under the R2B.2A amendment.
 - Only Owner Admin may approve a historical contribution into canonical data, execute a duplicate
   merge, author/edit/publish/archive Catalogue records, or change a Catalogue-media publication
   state.
@@ -127,6 +128,30 @@ This is package authorization, not an acceptance of ADR-R2-001 and not authoriza
 R2B.1 completed the bounded runtime/documentation slice without schema or data migration. OPS-01
 remains active; no later package starts automatically.
 
+### R2B.2 Revised Owner Contract / R2B.2A
+
+**Decision:** `OWNER-AUTHORIZED` on 2026-10-27 from exact R2B.1 HEAD
+`2cd08c83147eda7646a4cf29b533a094df52b5f8`.
+
+- Manual one-model upload and future batch factory input are equal paths into one CatalogueMedia,
+  provenance, selection, suitability and publication system. Manual work has no factory dependency.
+- Every global-media mutation belongs to Owner Admin. Catalogue Reviewer is read-only for media
+  queues, evidence, history and readiness; historical Reviewer decisions remain unchanged.
+- One ready CatalogueItem can be published independently. Complete-cohort readiness is not required;
+  historical cohort snapshots remain immutable compatibility authorization.
+- Item publish uses an exact optimistic token and Owner checkpoint. Batch publication later composes
+  independently revalidated items and reports honest per-item outcomes.
+- A replacement may be staged without removing a still-valid current public image; changed invalid
+  evidence for the published candidate still fails closed.
+- R3 must implement private photo → eligible Catalogue fallback → placeholder without copying
+  bytes, treating a load failure as absence, or disclosing private media.
+- R7 may automate candidate preparation/QA/recommendations with narrow, provenance-rich operations,
+  but autonomous approval/publication remains forbidden.
+
+R2B.2A implemented only the architecture/security/backend foundation and the Reviewer restriction.
+R2B.2B manual UI, R2C batch queue, R3 fallback and R7 factory integration remain separately
+authorized packages. See [ADR-R2-002](adr/ADR-R2-002-independent-item-media-publication.md).
+
 ## Owner-approved programme operations
 
 ### OPS-01 — Renovation Production Freeze
@@ -152,20 +177,21 @@ tests, documentation, small ordinary commits, and pushes of working branches con
 
 ### ADR-R1-001 — Owner-Admin-Only Catalogue Governance
 
-**State:** `ACCEPTED` on 2026-10-27 under PRD-01.
+**State:** `ACCEPTED` on 2026-10-27 under PRD-01; media-role matrix amended in R2B.2A.
 
 The ADR defines the complete Guest / Ordinary User / Catalogue Reviewer / Owner Admin matrix,
-preserves historical workflows without migration, and separates delegated non-publishing review
-from canonical and publication mutations. See
+preserves historical workflows, and now makes global-media review mutation Owner-only while
+retaining Reviewer read-only inspection. See
 [ADR-R1-001](adr/ADR-R1-001-catalogue-governance.md).
 
 ### ADR-R2-001 — Catalogue Media Publication Boundary
 
-**State:** `ACCEPTED` on 2026-10-27; bounded safety implementation completed in R2B.1.
+**State:** `ACCEPTED` on 2026-10-27; layered foundation retained, mandatory complete-cohort unit
+partially superseded by ADR-R2-002 in R2B.2A.
 
 The Owner selected Option A, Layered Fail-Closed Publication. `CatalogueMedia.approved` is technical
-approval; explicit active selection, current matching suitability and an Owner-authorized cohort
-snapshot remain independent public gates. `/primary` remains legacy compatibility and is not
+approval; explicit selection, matching suitability and an Owner-authorized checkpoint remain
+independent public gates. `/primary` remains legacy compatibility and is not
 `/select`. Series, whole-manufacturer and presentation-group membership now follow the exact ADR
 rules. Publish requires the Owner-reviewed readiness fingerprint and a coherent locked transaction;
 public reads revalidate current item membership and the exact snapshot selection/decision/checksum.
@@ -175,8 +201,19 @@ while new, changed and removed members fail closed. Merge execution is unchanged
 preserve original-UUID histories, avoid automatic publication transfer and require new review/
 checkpoint for affected survivor media.
 
-See [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md). Acceptance and R2B.1 do
-not authorize R2B.2, R2C, R2D, production access, release or deployment.
+For items with no per-item event, the historical rules remain. See
+[ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md).
+
+### ADR-R2-002 — Independent Catalogue Item Media Publication
+
+**State:** `ACCEPTED` and repository-implemented in R2B.2A on 2026-10-27; not deployed.
+
+The latest per-item publish/revoke event has priority over historical cohort authorization. Exact
+tokens bind current readiness plus the prior event, replacement staging preserves a still-valid old
+candidate, invalid evidence fails closed, and repeated requests are idempotent. Cohort snapshots are
+not migrated or deleted. The ADR also fixes the future R2C batch, R3 photo fallback and R7 factory
+integration contracts. See
+[ADR-R2-002](adr/ADR-R2-002-independent-item-media-publication.md).
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 

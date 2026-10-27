@@ -267,16 +267,18 @@ Owner/Admin creates a bounded Catalogue upload intent and uploads directly to a 
 key. Finalization captures a validated versioned rights declaration and queues processing. The
 worker promotes the exact validated bytes into a private Catalogue original, creates deterministic
 metadata-free derivatives, computes SHA-256, and leaves the result pending review or exact-duplicate.
-Owner/Admin approves, hides/restores, and selects the primary using row locks, a review fingerprint,
-audit events, and database constraints. A Catalogue Reviewer may inspect evidence, reject unsuitable
-media, perform the bounded non-publishing review action, and record illustration suitability.
+Owner/Admin approves, rejects, hides/restores, selects the primary/active candidate, records
+suitability and publishes/revokes using row locks, exact fingerprints, audit events, and database
+constraints. A Catalogue Reviewer may inspect global-media evidence, readiness and history only.
 
 Normal compact downstream projections and P3.3 suggestions batch-load the exact eligible public
 selection, never approval alone. Catalogue Browse loads the 960-pixel gallery derivative for
 high-DPI cards, while Catalogue Detail loads the non-upscaled 1600-pixel detail derivative. The
-bounded projector verifies current scope membership, active selection, matching suitability,
-snapshot checksum, approved canonical media and requested derivative before issuing short-lived
-read grants. It does not recompute an entire cohort on every public read.
+bounded projector first resolves the latest per-item publication event, then a historical cohort
+snapshot only when the item has no item event. It verifies item/parent eligibility, exact checkpoint
+selection and suitability, checksum, current rights/moderation fingerprints and requested
+derivative before issuing short-lived read grants. An item revoke or invalid item checkpoint cannot
+fall back to a cohort. It does not recompute an entire cohort on every public read.
 Originals, logical keys, uploader identity, and internal rights evidence never enter these DTOs.
 P3.5's dependency fingerprint and atomic rewire include the new aggregate. No remote fetcher,
 public gallery application, media CDN, search index, or new job platform is introduced.
@@ -302,15 +304,22 @@ fully text-only packet, without copying ordinary web images into storage or cond
 
 Normal projections continue to query P3.6 only. Explicit active selection is authoritative; before
 one exists, a published illustration job and then an approved legacy primary may provide the
-resolution fallback. Owner technical approval, selection, suitability and cohort publication are
-separate gates; Reviewer rejection and suitability decisions cannot independently publish bytes.
+resolution fallback. Owner technical approval, selection, suitability and item/cohort publication
+are separate gates. Reviewer is read-only for global media.
 P3.5 merge planning includes the
-Item-to-illustration mapping. The staged assistant supervisor is not another
-queue: it reads deterministically prioritized pending candidates, applies the existing moderation
-transition only under explicit Owner-authorized operator procedures after strict policy validation,
-and appends campaign provenance to `AuditEvent`.
+Item-to-illustration mapping. Future factory automation is not another Catalogue or publication
+system. It may create/assess candidates and append campaign/rule/model provenance only through
+narrow Owner-authorized operational capabilities; it cannot autonomously publish. Manual and
+factory candidates use the same P3.6 processing, rights, selection, suitability and checkpoint
+boundary, and Owner may replace either without rerunning the factory.
 Those events and current job state provide replay-safe checkpoints and a separate deep-research
 queue without changing normal reads.
+
+ADR-R2-002 adds `CatalogueMediaItemPublication`, an append-only per-item publish/revoke event stream.
+The Owner publishes the exact preview token in a transaction locked with the CatalogueItem. A
+different replacement selection may be staged while the frozen prior checkpoint remains valid; a
+change to the published candidate's own suitability, rights, checksum, derivatives or item facts
+fails closed. Existing ADR-R2-001 cohort snapshots remain immutable compatibility history.
 
 The pending reviewer projection correlates generated media back to the selected QA-pass attempt and
 at least one current targeted Item plan. Superseded candidate media remains in the evidence graph

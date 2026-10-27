@@ -2,6 +2,8 @@
 
 > Historical R2A record: its proposed ADR-R2-001 stop was superseded on 2026-10-27 when the Owner
 > accepted Option A and authorized R2B.1. The accepted ADR and R2B.1 report are current policy.
+> ADR-R2-002/R2B.2A later made item checkpoints the normal path and Reviewer global-media access
+> read-only.
 
 ## Run identity
 

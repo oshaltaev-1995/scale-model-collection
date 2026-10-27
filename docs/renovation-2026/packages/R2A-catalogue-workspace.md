@@ -2,6 +2,8 @@
 
 > Historical R2A contract: its unresolved ADR-R2-001 stop was superseded on 2026-10-27 by the
 > Owner-accepted Option A and the separately tested R2B.1 package.
+> ADR-R2-002/R2B.2A later introduced independent item checkpoints and made Catalogue Reviewer
+> read-only for global media; this package remains historical R2A evidence.
 
 **Status:** `PASS` at repository/package level; not merged or deployed
 

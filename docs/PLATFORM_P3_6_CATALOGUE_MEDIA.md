@@ -5,6 +5,12 @@
 > hide/restore, primary selection and publication. Catalogue Reviewers retain delegated inspection,
 > rejection, the bounded non-publishing review action and illustration-suitability decisions. All
 > existing media, rights, provenance and moderation history remain retained.
+>
+> **R2B.2A amendment — 2026-10-27.** ADR-R1-001 now makes Catalogue Reviewer read-only for global
+> media; Owner/Admin alone rejects, routes illustration actions, records suitability, selects and
+> publishes/revokes. ADR-R2-002 makes an independent per-item checkpoint the normal publication
+> basis while preserving historical complete-cohort snapshots. The original lifecycle and metrics
+> below remain historical evidence, not current role/publication authority.
 
 ## Closure status
 

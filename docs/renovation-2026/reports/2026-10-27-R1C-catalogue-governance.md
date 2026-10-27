@@ -1,5 +1,8 @@
 # Run Report — R1C Owner-Admin-Only Catalogue Governance
 
+> **Historical report:** R2B.2A later narrowed Catalogue Reviewer global-media access to read-only.
+> The matrix below remains evidence of the R1C checkpoint, not the current media-role contract.
+
 ## Run identity
 
 | Field | Value |

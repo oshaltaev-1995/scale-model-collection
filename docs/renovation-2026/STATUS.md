@@ -4,13 +4,15 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2B.1 — `PASS`; stop boundary active
+**Current package:** R2B.2A — `PASS`; combined R2B.2 remains `PARTIAL`; stop boundary active
 
-**Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 package on
-`codex/renovation-r2b1`; the immutable pushed SHA is recorded by Git closeout because this status
-file belongs to that commit; not merged or deployed
+**Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A package on
+`codex/renovation-r2b2`; R2B.2A runtime commit
+`d6b19b79689e4f306712e3ce12e5cf8bcc9fbad7`, verification commit
+`cff87f319414bc00f21d1abf90d7975e8aad42ed`; documentation closeout is recorded by final Git handoff;
+not merged or deployed
 
-**Next package:** none authorized; R2B.2 is the recommended next bounded UX package
+**Next package:** none authorized; R2B.2B is the recommended next bounded manual Owner workflow
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -171,6 +173,40 @@ concurrency tests, the complete Catalogue-media integration module, focused Angu
 static checks and representative R1A/R1B/R1C/R2A regressions. No schema/data migration, production
 access, release gate or deployment occurred.
 
+## R2B.2A outcome
+
+The Revised Owner Contract accepted ADR-R2-002 and R2B.2A implemented the bounded publication and
+role foundation:
+
+- a new append-only per-item event records an exact Owner publish or reasoned revoke without
+  rewriting historical cohort snapshots;
+- one ready item can publish independently using a request token that binds current technical
+  readiness and the latest item event;
+- concurrent selection/publication and post-revocation replay serialize or return stale `409`
+  without a partial event; unchanged repeat publication is idempotent;
+- the latest item event has priority, while items without one retain valid historical cohort
+  compatibility;
+- a different replacement candidate can be staged while the still-valid old checkpoint remains
+  public; changed facts, suitability, rights/review, checksum or derivatives for the published
+  candidate fail closed;
+- manual upload/processing/approval/selection/suitability/publication works in isolated integration
+  without factory state;
+- every global-media mutation is now Owner-only; Reviewer retains read-only queue, evidence,
+  history and readiness access, and historical Reviewer decisions remain unchanged;
+- public projection preserves the established bounded query budget and private DTO omissions.
+
+**Package gate:** `PASS` at repository/package level after 48 media/migration integration tests, a
+representative public query-budget test, 62 neighbouring regressions, Ruff/mypy, 17 focused Angular
+tests, lint, 2,882/2,882 i18n parity, localized builds, and 3/3 focused role/responsive/accessibility
+visual cases plus 1/1 real isolated Reviewer login/API/browser case. The visual cases use controlled
+API fixtures; the separate real case verifies EN/RU page access and server-side write denial.
+The complete migration/deploy-safety matrix passed 71/71 after all repository head contracts moved
+to sole head `0062`. Production migration/data/runtime remain `NOT TESTED`.
+
+Combined R2B.2 is `PARTIAL`: the compact R2B.2B create/upload/replace/review/publish interface and
+real browser/API acceptance are not implemented. R2C batch results, R3 personal-photo fallback,
+R7 factory integration and R2D merge work are documented but not started.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -188,6 +224,10 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
+4. R2B.2B must expose the independent item checkpoint through the compact manual Owner workflow and
+   verify actual public availability after asynchronous processing.
+5. R3 must complete private-photo priority → eligible Catalogue fallback → placeholder across
+   lists/detail/web/native without N+1 queries or private-media disclosure.
 
 ## Owner-approved future principle
 
@@ -205,8 +245,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the ordinary R2B.1 commit and normal branch push. R2B.2, R2C, R2D, merge, release and
-deployment are not authorized automatically.
+Stop after R2B.2A ordinary commits and normal branch push. R2B.2B, R2C, R2D, R3, R7, merge, release
+and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

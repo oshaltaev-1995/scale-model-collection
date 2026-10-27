@@ -447,17 +447,28 @@ Lifecycle states separate upload, processing, technical review, moderation, dupl
 Rights basis and its versioned declaration/evidence are required before processing can reach
 review. `CatalogueMediaDerivative` owns deterministic thumbnail/gallery/detail display objects; the
 non-public original is storage evidence, not a public DTO field. Public delivery additionally
-requires the exact active selection, current matching suitability, and an Owner-authorized cohort
-snapshot under ADR-R2-001.
+requires the exact selection, matching suitability, and an Owner-authorized checkpoint. New
+publication uses the append-only per-item event under ADR-R2-002; untouched legacy items may retain
+a valid complete-cohort snapshot under ADR-R2-001.
 
 At most one approved row has the legacy `is_primary` flag per Item. Owner/Admin owns technical
 approval, hide/unhide, legacy primary and explicit active selection; `/primary` and `/select` are
-not synonyms. A Catalogue Reviewer may inspect the queue, reject unsuitable media, perform the
-bounded non-publishing review action and record illustration suitability, but cannot grant public
-publication or restore public eligibility. The server-computed checksum detects exact same-Item bytes;
-duplicate rows retain their separate rights evidence but cannot be independently published. P3.5
-merge moves media to the survivor, retains original targets, preserves a survivor primary, adopts a
-duplicate-side primary only when needed, and consolidates exact collisions without erasing evidence.
+not synonyms. Only Owner/Admin may mutate global media: upload/finalize, technical moderation,
+rejection, illustration action, selection, suitability and publication/revocation. A Catalogue
+Reviewer may inspect the queue, evidence, readiness and history only; historical Reviewer decisions
+remain unchanged. The server-computed checksum detects exact same-Item bytes; duplicate rows retain
+their separate rights evidence but cannot be independently published. P3.5 merge moves media to the
+survivor, retains original targets, preserves a survivor primary, adopts a duplicate-side primary
+only when needed, and consolidates exact collisions without erasing evidence. Publication history
+does not transfer automatically between Catalogue UUIDs.
+
+`CatalogueMediaItemPublication` is an append-only Owner event stream for one CatalogueItem. A
+`published` event freezes the exact media, selection, suitable decision, checksum, current rights/
+moderation and derivative fingerprints, item-facts fingerprint and optimistic request token; a
+`revoked` event records a reason. Its latest event outranks an older cohort basis. A different newly
+selected candidate may be staged without removing a still-valid frozen public candidate; changing
+the published candidate's own facts, rights, suitability, bytes or derivatives fails closed. See
+ADR-R2-002.
 
 ### Prototype illustration production (Platform P3.6B)
 
@@ -465,7 +476,7 @@ duplicate-side primary only when needed, and consolidates exact collisions witho
 `prototype_illustration`; the latter also requires `prototype_granularity` of
 `exact_modification`, `base_vehicle`, or `vehicle_family`. `generated` is an internal rights basis,
 not a collector-selectable upload declaration. Technical approval still uses P3.6 `approved`;
-public publication remains the layered ADR-R2-001 cohort checkpoint.
+public publication remains the layered Owner checkpoint under ADR-R2-001/ADR-R2-002.
 
 `CatalogueIllustrationJob` is one curated, reusable real-vehicle visual target, not canonical
 Catalogue product identity. `CatalogueIllustrationItemPlan` maps distinct active CatalogueItems to
@@ -478,14 +489,12 @@ generation inputs or published assets by accident.
 `CatalogueIllustrationAttempt` retains at most three provider/template/correction/candidate-QA
 attempts and links only the selected candidate to P3.6 moderation.
 
-Routine staged-campaign moderation reuses the same reviewer UUID, fingerprint, reason, timestamp,
-and publication state. Human decisions remain `owner`; delegated decisions additionally require an
-append-only `AuditEvent` carrying `reviewer_type=assistant_campaign`, a stable campaign identifier,
-prototype/attempt, decision, confidence, factual-QA summary, covered Items, and the exact evidence
-fingerprint. The event distinguishes provenance without a parallel role or publication system.
-Delegated campaign approval is trusted host/operator tooling, not application Reviewer authority. It
-is valid only under explicit Owner authorization and when the existing identity, research, geometry,
-variant, retry, technical-QA, factual-QA, derivative, and owner-review gates all pass.
+Future staged-campaign processing may create candidates, record technical/visual QA and append an
+`AuditEvent` carrying a stable campaign identifier, rule/model version, prototype/attempt, decision
+or recommendation, confidence, factual-QA summary, covered Items and exact evidence fingerprint.
+It uses narrow Owner-authorized operational tooling, not application Reviewer authority or an
+ordinary account with Owner permissions. It cannot autonomously publish. Manual upload and factory
+candidates converge in this same aggregate; Owner may replace either without rerunning the factory.
 
 A generated candidate is actionable in the normal moderation queue only while it is the selected
 QA-pass attempt of a `needs_human_review` job with at least one current targeted Item plan. A
@@ -494,7 +503,12 @@ not deleted, rejected, or presented as a current owner decision.
 
 An approved explicit primary Catalogue image outranks an approved reusable illustration fallback.
 Private Item media always remains a separate physical-specimen record and is never copied into this
-graph. See `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
+graph. In authenticated personal owner views, R3 must resolve a ready personal primary/ordered photo
+first, then an eligible published Catalogue photograph or prototype illustration as a labelled
+display fallback, then the placeholder. Removing the last personal photo restores fallback; a load
+error is not absence. No Catalogue byte is copied into the CollectionItem and no private photo enters
+a public Catalogue DTO. See ADR-R2-002 and
+`PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
 
 New illustration attempts require a completed factual research dossier. A selected, assessed,
 licence-qualified generation input enables `licensed_visual_conditioning`, but is preferred rather

@@ -10,6 +10,13 @@
 > authority. Under ADR-R1-001, application canonical/publication mutations are Owner/Admin-only,
 > and any host/operator use requires an explicit Owner-authorized audited procedure. R1C ran no
 > factory, campaign, generation, approval, or image mutation.
+>
+> **R2B.2A amendment — 2026-10-27.** Catalogue Reviewer is now read-only for global media;
+> rejection, suitability, selection and publication require Owner. Future R7 factory tooling is an
+> optional candidate/QA/recommendation source with narrow operational authority and recorded
+> rule/model/evidence, never an ordinary Owner account or autonomous publisher. Manual external
+> upload remains equal and never requires a factory rerun. Historical commands and results below
+> are evidence, not current authorization.
 
 ## Status and reason for insertion
 

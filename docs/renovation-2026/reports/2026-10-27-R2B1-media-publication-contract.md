@@ -8,6 +8,10 @@
 
 **Branch:** `codex/renovation-r2b1`
 
+> **Historical report:** ADR-R2-002 later superseded the mandatory complete-cohort unit and the
+> R2B.2A Reviewer amendment removed global-media mutations from Reviewer. This report remains exact
+> evidence for R2B.1 and is not the current target contract.
+
 **Exact base:** `c5598b8b06297ea28855534eef9887ff67fe43f2`
 
 **R2B.1 commit:** recorded by the ordinary Git closeout and final handoff after this report is

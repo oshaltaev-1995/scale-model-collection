@@ -4,6 +4,11 @@
 > counts below describe the historical 2026-10-21 checkpoint. The Owner-only approval/publication
 > wording in this document is the ADR-R1-001 contract implemented on the unmerged, undeployed R1C
 > work branch; it is not a claim that R1C is live in production.
+>
+> **R2B.2A contract update — 2026-10-27.** The unmerged, undeployed Renovation branch adds
+> independent per-item media checkpoints and makes Catalogue Reviewer read-only for global media.
+> Historical complete-cohort snapshots remain compatible. The compact create/upload/publish UI is
+> deferred to R2B.2B; none of this wording claims production availability.
 
 Status: **DEPLOYED**, 2026-10-21. Application release
 `49a768351c862372c0e69c24b9ba96b135f207d6` and schema `20261021_0058`
@@ -19,19 +24,20 @@ rather than a database/import/deployment operation:
   series and Catalogue records;
 - `/ru/catalogue/media?catalogueItemId=<uuid>` — owner-only manual image upload
   for one stable Catalogue item;
-- `/ru/catalogue/media-review` — the existing item-centric Owner/Reviewer
-  workspace and complete-cohort publication;
+- `/ru/catalogue/media-review` — the existing item-centric Owner workspace and
+  read-only Reviewer preview; R2B.2A adds per-item publication APIs but not the
+  final R2B.2B guided UI;
 - `/ru/catalogue/logos` and `/en/catalogue/logos` — append-only logo source,
   rights and activation management;
 - `/api/v1/catalogue/exports/materials` — bounded Owner-only ZIP export for a
   series, manufacturer, or persistent presentation group.
 
 Backend authorization is authoritative. Owner/Admin alone can author records,
-upload shared Catalogue candidates, approve/hide/restore/select primary media,
-select publication lifecycle actions and download source-material archives. A
-Catalogue Reviewer can inspect evidence, reject unsuitable work, use the bounded
-non-publishing review action and review exact item/media suitability, but cannot
-author records or publish media or a cohort.
+upload shared Catalogue candidates, approve/reject/hide/restore/select media,
+record suitability, publish/revoke item or legacy cohort checkpoints, use
+factory operations and download source-material archives. A Catalogue Reviewer
+can inspect evidence, queues, readiness and history but cannot mutate global
+media or canonical records.
 Community Moderator alone gains no Catalogue permission. Personal
 `CollectionItem` photographs continue to use their separate private-media
 workflow.
@@ -48,7 +54,7 @@ workflow.
 | Continuing-series safety | `COMPLETE` | New drafts are excluded from the active revision and do not invalidate the already published media cohort. |
 | Persistent Saratov historical presentation | `COMPLETE` | The exact 52 UUIDs and their order are migrated into a presentation group without rewriting manufacturers or provenance. |
 | Manual Catalogue image upload | `COMPLETE` | Owner-only PNG/JPEG/WebP uses quarantine, validation, derivatives, rights evidence and idempotent request IDs. Draft items are resolved through the owner authoring endpoint rather than the published read surface. |
-| Review and cohort publication | `COMPLETE` | Owner technical approval, Owner candidate selection, delegated item suitability and Owner cohort publication are separate. Exact selection fingerprints, item lock versions and immutable publication membership fail closed for stale bytes or image-significant facts. Manufacturer scope covers catalogues without `series_id`. |
+| Review and independent publication | `COMPLETE in R2B.2A backend; guided UI deferred` | Owner technical approval, selection, suitability and publication are separate. One ready item can receive an exact append-only checkpoint without waiting for its cohort. Historical cohort snapshots remain compatible; Reviewer is read-only. |
 | Source/derivative export | `COMPLETE` | Real original and selected derivative bytes plus a manifest and integrity hashes; scopes over 500 records are divided into bounded numbered parts with total/part metadata. |
 | Manufacturer/series logo workflow | `COMPLETE mechanism / per-file fallback` | Owner upload, validation, immutable history, disable, public projection and attribution are implemented. None of the 13 current external candidates has sufficient file-specific evidence for activation; see `CATALOGUE_LOGO_SOURCES.md`. |
 | Account-backed onboarding | `COMPLETE` | Home never forces navigation; completed/skipped state follows the account across browsers with local fallback. |
@@ -93,23 +99,30 @@ until it is reviewed and explicitly republished.
    decodes the real bytes, enforces the existing size/pixel/format limits,
    strips metadata, preserves a private original and produces WebP derivatives.
 5. The candidate appears in the existing review workspace. Owner/Admin grants
-   technical approval and explicitly selects which approved candidate represents
-   the item. A Catalogue Reviewer may inspect or reject unsuitable evidence and
-   record the separate item-suitability decision. Selection appends a new row and
-   retires the prior active selection and suitability decision.
+   technical approval, explicitly selects which approved candidate represents
+   the item and records the separate item-suitability decision. A Catalogue
+   Reviewer may inspect the same evidence and readiness but cannot mutate it.
+   Selection appends a new row and retires the prior active administrative
+   selection and suitability decision.
 6. Technical approval or upload alone does not replace the currently published
    image. The exact selected bytes then receive a separate item-suitability
    decision. A decision request carries both the selection fingerprint and the
    item's current lock version, so a stale card cannot approve changed
    prototype/colour facts.
-7. Owner publishes only a fully reviewed cohort. The
-   publication snapshots exact item, media, checksum, selection and decision
-   rows. The Owner submits the exact readiness fingerprint just inspected; the
-   server locks/rechecks the scope and members and rejects stale state without a
-   partial snapshot. Series require published Series and Manufacturer parents;
-   manufacturer scope covers every published non-merged item including series
-   members; presentation groups retain only members with a current public parent
-   scope. No fake series is created.
+7. Owner publishes one ready item using the exact readiness token just inspected.
+   The server locks/rechecks the item and appends a checkpoint containing the
+   exact media, checksum, selection, decision, rights/review, derivatives and
+   image-significant facts. Stale state conflicts without a partial event. A
+   different replacement candidate can be staged while the still-valid frozen
+   public candidate remains visible; the new bytes cut over only after their own
+   approval, suitability and explicit checkpoint.
+
+Manual upload never depends on the illustration factory. Manual and future
+factory candidates converge in the same `CatalogueMedia`, processing, rights,
+selection, suitability and publication history. The R2B.2B target combines
+**Save draft**, **Add/replace image**, and **Review and publish** in one guided
+Owner flow while truthfully displaying asynchronous processing and separate
+record/image results. That compact UI is not implemented by R2B.2A.
 
 The generated visual standard remains 1536×1024, 3:2, `#F3EAD8`, full vehicle,
 consistent perspective and natural proportions. A 4:3 UI frame uses
@@ -120,21 +133,24 @@ consistent perspective and natural proportions. A 4:3 UI frame uses
 - Originals and derivatives live in the existing private object-storage
   boundary under Catalogue-specific keys, never in Git.
 - Originals are retained and are not public application URLs.
-- Reviewers receive short-lived signed grants for the exact authorized object.
+- Authorized Owner/Reviewer inspection receives short-lived signed grants for
+  the exact object; the grant does not confer mutation authority.
 - Public Catalogue cards use eligible thumbnail/gallery/detail WebP derivatives
-  from an explicit immutable publication snapshot. Current scope membership,
-  active selection/suitability and checksum are revalidated per requested item;
-  ineligible items receive the OMA placeholder. A cohort may be
-  `update_required` while unchanged members of its previous snapshot remain
-  visible; new, changed or removed members fail closed.
+  from an explicit immutable checkpoint. A latest per-item event has priority;
+  untouched legacy items may still use a valid cohort snapshot. Item/parent
+  eligibility, exact selection/suitability, checksum, rights/review and
+  derivatives are revalidated per requested item; ineligible items receive the
+  OMA placeholder.
 - Personal photo keys and Catalogue keys are disjoint, and their cleanup jobs
   cannot cross that boundary.
 - Previously issued signed grants can remain usable until their short expiry;
   the application cannot revoke bytes already delivered to a client cache.
 
-Factory artefacts remain external preparation inputs. The factory is not
-restarted automatically, no mass generation is performed, and owner upload
-does not require a provider API key.
+Factory artefacts remain optional preparation inputs. The factory is not
+restarted automatically, no mass generation is performed, and Owner upload does
+not require a provider API key or factory rerun. Future R7 automation may
+recommend candidates through narrow, provenance-recorded operations but cannot
+publish without explicit Owner authorization.
 
 ## Material export
 
@@ -170,10 +186,11 @@ external files remain per-entity text fallbacks for the reasons recorded in
 
 ## Rollback and preservation
 
-Migrations `20261021_0057` and `20261021_0058` are additive. They expand cohort
-scope to real manufacturers and add the isolated logo history; they do not
+Migrations `20261021_0057`, `20261021_0058` and repository-only
+`20261027_0062_catalogue_item_media_publication` are additive. They expand cohort
+scope, add isolated logo history and add append-only per-item publication events; they do not
 rewrite Catalogue UUIDs, aliases, source links, media bytes, factory attempts,
-selection/decision history or active publications. Reconciliation is now
+selection/decision history or cohort publications. Reconciliation is
 conflict-preserving: it adds a missing historical decision but never overwrites
 an existing later human decision and never publishes a cohort as a side effect.
 Production rollout still requires the normal independent backup, schema

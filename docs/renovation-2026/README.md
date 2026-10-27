@@ -1,7 +1,7 @@
 # OMA VERSTAS Renovation 2026
 
-**Programme status:** R1A–R2B.1 work-branch packages complete with `PASS`; programme remains
-`PARTIAL`.
+**Programme status:** R1A–R2B.2A bounded work-branch packages complete with `PASS`; combined R2B.2
+and the programme remain `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -17,10 +17,15 @@ domain and security documents by itself.
 - R1C package commit: `9d91ef5c68221ddd917fdc848914ed2368d672fb`.
 - R1D package commit: `428cda5dcd8da03759fa3ec8e95c85ae76981d37`.
 - R2A package commit: `c5598b8b06297ea28855534eef9887ff67fe43f2`.
+- R2B.1 package commit: `2cd08c83147eda7646a4cf29b533a094df52b5f8`.
+- R2B.2A implementation commit: `d6b19b79689e4f306712e3ce12e5cf8bcc9fbad7`.
+- R2B.2A migration/real-browser verification commit:
+  `cff87f319414bc00f21d1abf90d7975e8aad42ed`.
 - Recorded production release and locally inspected matching application tree:
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
-- Migration head: `20261023_0061` (single head).
+- Repository migration head: `20261027_0062` (single head); not applied to production by this
+  programme.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.
 - R1C Owner-Admin-Only Catalogue Governance: work-branch package `PASS`; not merged or deployed.
@@ -28,13 +33,14 @@ domain and security documents by itself.
   deployed.
 - R2A Catalogue Administration Workspace Foundation: work-branch package `PASS`; not merged or
   deployed.
-- R2B.1 Catalogue Media Publication Contract & Safety: work-branch package `PASS` on
-  `codex/renovation-r2b1` from exact R2A HEAD; the final immutable SHA/upstream check is recorded by
-  Git closeout because this index belongs to that commit; not merged or deployed.
+- R2B.1 Catalogue Media Publication Contract & Safety: work-branch package `PASS`; not merged or
+  deployed.
+- R2B.2A Independent Item Publication: work-branch package `PASS` on
+  `codex/renovation-r2b2`; R2B.2B UI remains unimplemented; not merged or deployed.
 - Production Freeze is active: local packages, tests, documentation, commits, and branch pushes
   continue, while the next accumulated release gate and any deployment require separate approval.
-- ADR-R2-001 Option A is accepted and its R2B.1 safety slice is implemented. R2B.2, R2C and R2D are
-  not authorized automatically.
+- ADR-R2-001's layered basis is retained and ADR-R2-002's per-item foundation is implemented.
+  R2B.2B, R2C, R2D, R3 and R7 are not authorized automatically.
 
 ## Documents
 
@@ -63,10 +69,15 @@ domain and security documents by itself.
   contract.
 - [R2B.1 run report](reports/2026-10-27-R2B1-media-publication-contract.md) — isolated concurrency,
   membership and compatibility evidence.
+- [ADR-R2-002](adr/ADR-R2-002-independent-item-media-publication.md) — independent item checkpoint,
+  precedence, concurrency and future batch/R3/R7 contracts.
+- [R2B.2A package](packages/R2B2A-independent-item-publication.md) — bounded backend/security scope.
+- [R2B.2A run report](reports/2026-10-27-R2B2A-independent-item-publication.md) — isolated
+  security/concurrency/compatibility evidence and limitations.
 - [R2 workspace blueprint](design/R2-catalogue-workspace-blueprint.md) — current five-axis
   lifecycle and proposed R2B-R2D information architecture.
-- [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md) — accepted layered media
-  publication boundary and implementation status.
+- [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md) — retained layered/historical
+  cohort boundary and supersession status.
 - [Evidence policy](evidence/README.md) — privacy-safe evidence handling and naming.
 
 ## Authority and change control

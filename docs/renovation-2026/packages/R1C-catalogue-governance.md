@@ -1,5 +1,9 @@
 # Package R1C — Owner-Admin-Only Catalogue Governance
 
+> **Later amendment:** the Revised R2B.2 Owner Contract makes Catalogue Reviewer read-only for all
+> global-media queues/state. R1C's recorded media rejection/suitability permissions are historical;
+> canonical contribution rejection and duplicate preview retain their separate scopes.
+
 **Run:** `R1C-20261027-01`
 
 **State:** complete

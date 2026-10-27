@@ -114,9 +114,21 @@ basic corrections. Renovation ADR-R1-001 supersedes that product policy: the glo
 centrally administered, so ordinary users and Catalogue Reviewers cannot create new contributions or
 corrections. Historical proposals, evidence, outcomes, provenance and audit records remain intact;
 only Owner/Admin may approve a still-pending historical proposal into canonical data. A Reviewer may
-inspect delegated evidence and reject unsuitable historical work, but cannot create, edit, merge or
-publish canonical Catalogue data. None of these operations links or changes a personal physical
-Item.
+inspect delegated canonical evidence and reject an unsuitable historical contribution, but global
+Catalogue media queues, readiness and history are read-only for that role. Only Owner/Admin changes
+media review, selection, suitability or publication. None of these operations links or changes a
+personal physical Item.
+
+ADR-R2-002 permits Owner/Admin to publish one ready CatalogueItem image independently, without a
+factory run or complete-cohort readiness. Manual and factory candidates share one rights-documented
+CatalogueMedia workflow; technical approval is not publication, and every public image still needs
+exact selection, suitability, derivatives and an explicit Owner checkpoint.
+
+For authenticated personal collection views, PRD-04 requires display resolution in this order: a
+ready personal primary/ordered photo, otherwise an eligible published Catalogue photograph or
+prototype illustration as a truthfully labelled fallback, otherwise the placeholder. This is a
+display lookup, not a copy into CollectionItem. A private-media load error is not absence, and no
+private photo may enter public Catalogue DTOs. The full cross-surface implementation is R3.
 
 ## 4. Primary User Journeys
 

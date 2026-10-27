@@ -166,19 +166,27 @@ original is never a normal read. Short-lived signed derivative URLs are produced
 and are neither persisted nor logged.
 
 Normal users can read only their own historical submission rows and layered public projections.
-The narrow Catalogue Reviewer capability is rechecked server-side for queue inspection, rejection,
-the bounded non-publishing review action and illustration suitability. Approval, hide/unhide and
-primary selection require Owner/Admin; incomplete, duplicate, unready, or stale-fingerprint
-submissions fail closed. Approval records an explicit reason. Only approved media can carry legacy
+The narrow Catalogue Reviewer capability is rechecked server-side for read-only queue, evidence,
+readiness and history inspection. Every global-media mutation—upload/finalize, rejection,
+illustration action, approval, hide/unhide, primary/active selection, suitability and publication/
+revocation—requires Owner/Admin; incomplete, duplicate, unready, or stale-fingerprint submissions
+fail closed. Approval records an explicit reason. Only approved media can carry legacy
 primary, and a partial unique database index enforces one per Item. Public Catalogue DTOs omit storage keys,
 original filename, submitter/reviewer identity,
 internal evidence, and review notes. Technical approval alone never publishes bytes. Public media
-also requires a current exact selection, matching suitability, active cohort snapshot, current
-scope membership, checksum equality and the requested derivative. Cohort publish requires the
-Owner-reviewed readiness fingerprint; scope and members are locked and rechecked in one
-transaction, and stale requests return conflict without a partial snapshot. Audit metadata contains
+also requires exact checkpoint selection/suitability, checksum, current rights/moderation state and
+the requested derivative. New publication uses an Owner-only per-item event; legacy items may retain
+a valid cohort snapshot. Per-item publish binds the latest event plus exact readiness in its request
+fingerprint, locks/rechecks the item in one transaction, and returns conflict without a partial
+event on any concurrent change. A latest per-item revoke or invalid event cannot fall back to a
+cohort. Cohort compatibility publication retains its separate locked readiness contract. Audit
+metadata contains
 identifiers and bounded actions, not
 image bytes, signed URLs, credentials, or private Collection fields.
+
+Factory/background tooling, if authorized in R7, receives narrow operational capability and records
+its source/rule/model/evidence; it is not an ordinary user account with Owner rights and cannot
+autonomously publish. Manual and factory candidates pass the same rights and public checks.
 
 Expiry, processing retries, hiding, withdrawal, and merge consolidation use deterministic per-row
 keys and never content-address across private/Catalogue boundaries. A recoverable processing job is

@@ -5,6 +5,7 @@ import { vi } from 'vitest';
 
 import {
   authenticatedGuard,
+  catalogueItemWorkspaceGuard,
   catalogueManagerGuard,
   communityNetworkGuard,
   communityModeratorGuard,
@@ -387,6 +388,82 @@ describe('catalogueManagerGuard', () => {
     expect(upload?.loadComponent).toBeTypeOf('function');
     const history = routes.find((route) => route.path === 'catalogue/contributions');
     expect(history?.canActivate).toContain(authenticatedGuard);
+  });
+});
+
+describe('catalogueItemWorkspaceGuard', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  function route(itemId: string) {
+    return { paramMap: { get: () => itemId } } as never;
+  }
+
+  it('uses one route for create and resume so item context is retained', () => {
+    const workspace = routes.find(
+      (candidate) => candidate.path === 'catalogue/manage/items/:catalogueItemId',
+    );
+    expect(workspace?.canActivate).toContain(catalogueItemWorkspaceGuard);
+    expect(
+      routes.find((candidate) => candidate.path === 'catalogue/manage/items/new'),
+    ).toBeUndefined();
+  });
+
+  it('allows an Owner to create and resume an item', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: AuthService,
+          useValue: {
+            ensureInitialized: () =>
+              of({ id: 'owner-a', is_catalogue_reviewer: false, is_owner_admin: true }),
+          },
+        },
+        { provide: Router, useValue: { createUrlTree: vi.fn() } },
+      ],
+    });
+
+    for (const itemId of ['new', 'item-a']) {
+      expect(
+        await firstValueFrom(
+          TestBed.runInInjectionContext(() =>
+            catalogueItemWorkspaceGuard(route(itemId), {} as never),
+          ) as Observable<boolean | UrlTree>,
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it('keeps Reviewer access read-only to existing items and blocks creation', async () => {
+    const tree = {} as UrlTree;
+    const router = { createUrlTree: vi.fn(() => tree) };
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: AuthService,
+          useValue: {
+            ensureInitialized: () =>
+              of({ id: 'reviewer-a', is_catalogue_reviewer: true, is_owner_admin: false }),
+          },
+        },
+        { provide: Router, useValue: router },
+      ],
+    });
+
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          catalogueItemWorkspaceGuard(route('item-a'), {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(true);
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          catalogueItemWorkspaceGuard(route('new'), {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(tree);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
   });
 });
 

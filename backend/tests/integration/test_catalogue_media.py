@@ -418,6 +418,7 @@ async def test_item_centric_review_records_exact_selection_and_keeps_public_fail
     assert page.status_code == 200, page.text
     assert page.json()["total"] == 1
     row = page.json()["items"][0]
+    assert row["editorial_state"] == "published"
     assert row["review_state"] == "requires_review"
     assert row["public_state"] == "withheld"
     assert row["selection"]["thumbnail_url"]
@@ -1100,6 +1101,12 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
     )
     assert future_draft.status_code == 201, future_draft.text
     assert future_draft.json()["editorial_state"] == "draft"
+    draft_review = await reviewer.get(
+        f"/api/v1/catalogue/review/illustrations/items/{future_draft.json()['id']}",
+        headers=reviewer_headers,
+    )
+    assert draft_review.status_code == 200, draft_review.text
+    assert draft_review.json()["editorial_state"] == "draft"
     unchanged_gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
     assert len(unchanged_gallery.json()["items"]) == 1
 

@@ -32,6 +32,7 @@ export interface CatalogueIllustrationReviewItem {
   id: string;
   name: string;
   display_name_ru: string | null;
+  editorial_state: 'draft' | 'published' | 'archived';
   issue_number: string | null;
   article_number: string | null;
   manufacturer_id: string;
@@ -56,6 +57,19 @@ export interface CatalogueIllustrationReviewPage {
   cohort: CatalogueIllustrationCohort | null;
 }
 
+export interface CatalogueIllustrationMediaHistoryEntry {
+  source: 'catalogue_media' | 'illustration_attempt';
+  id: string;
+  status?: CatalogueMediaStatus;
+  content_sha256?: string | null;
+  is_primary?: boolean;
+  url?: string | null;
+  created_at?: string;
+  qa_recommendation?: string;
+  attempt_number?: number;
+  illustration_job_id?: string;
+}
+
 export interface CatalogueIllustrationReviewSummary {
   scope_kind: 'catalogue' | 'manufacturer' | 'series' | 'presentation_group';
   scope_key: string | null;
@@ -69,7 +83,7 @@ export interface CatalogueIllustrationReviewSummary {
 }
 
 export interface CatalogueIllustrationReviewDetail extends CatalogueIllustrationReviewItem {
-  media_history: Record<string, unknown>[];
+  media_history: CatalogueIllustrationMediaHistoryEntry[];
   decision_history: CatalogueIllustrationDecision[];
   related_releases: {
     catalogue_item_id: string;
@@ -101,6 +115,21 @@ export interface CatalogueIllustrationCohort {
   ready: boolean;
   published: boolean;
   publication_state: 'unpublished' | 'active' | 'update_required' | 'revoked';
+}
+
+export type CatalogueIllustrationItemPublicationState =
+  'unpublished' | 'legacy_cohort' | 'active' | 'replacement_staged' | 'update_required' | 'revoked';
+
+export interface CatalogueIllustrationItemPublication {
+  item_id: string;
+  ready: boolean;
+  blockers: string[];
+  readiness_fingerprint: string;
+  selected_media_id: string | null;
+  published_media_id: string | null;
+  latest_event_number: number | null;
+  publication_state: CatalogueIllustrationItemPublicationState;
+  public_projection_available: boolean;
 }
 
 export type CatalogueMediaRightsBasis =
@@ -328,6 +357,29 @@ export class CatalogueMediaService {
     );
   }
 
+  getItemPublication(itemId: string): Observable<CatalogueIllustrationItemPublication> {
+    return this.http.get<CatalogueIllustrationItemPublication>(
+      `${this.apiBase}/catalogue/review/illustrations/items/${encodeURIComponent(itemId)}/publication`,
+    );
+  }
+
+  publishItem(
+    itemId: string,
+    expectedReadinessFingerprint: string,
+  ): Observable<CatalogueIllustrationItemPublication> {
+    return this.http.post<CatalogueIllustrationItemPublication>(
+      `${this.apiBase}/catalogue/review/illustrations/items/${encodeURIComponent(itemId)}/publication/publish`,
+      { expected_readiness_fingerprint: expectedReadinessFingerprint },
+    );
+  }
+
+  revokeItem(itemId: string, reason: string): Observable<CatalogueIllustrationItemPublication> {
+    return this.http.post<CatalogueIllustrationItemPublication>(
+      `${this.apiBase}/catalogue/review/illustrations/items/${encodeURIComponent(itemId)}/publication/revoke`,
+      { reason },
+    );
+  }
+
   createUploadIntent(
     catalogueItemId: string,
     filename: string,
@@ -366,6 +418,12 @@ export class CatalogueMediaService {
     return this.http.get<CatalogueMediaPage>(`${this.apiBase}/catalogue/media/submissions`);
   }
 
+  getSubmission(id: string): Observable<CatalogueMediaSubmission> {
+    return this.http.get<CatalogueMediaSubmission>(
+      `${this.apiBase}/catalogue/media/submissions/${encodeURIComponent(id)}`,
+    );
+  }
+
   withdraw(id: string): Observable<CatalogueMediaSubmission> {
     return this.http.post<CatalogueMediaSubmission>(
       `${this.apiBase}/catalogue/media/submissions/${id}/withdraw`,
@@ -389,6 +447,12 @@ export class CatalogueMediaService {
         ...(filters.retryUsed ? { retry_used: true } : {}),
       },
     });
+  }
+
+  getForReview(id: string): Observable<CatalogueMediaSubmission> {
+    return this.http.get<CatalogueMediaSubmission>(
+      `${this.apiBase}/catalogue/review/media/${encodeURIComponent(id)}`,
+    );
   }
 
   approve(row: CatalogueMediaSubmission, reason: string): Observable<CatalogueMediaSubmission> {
@@ -462,6 +526,8 @@ export class CatalogueMediaService {
       CATALOGUE_ILLUSTRATION_COHORT_INCOMPLETE: $localize`:@@catalogueIllustrationCohortIncomplete:The complete series is not ready for publication yet.`,
       CATALOGUE_ILLUSTRATION_COHORT_NOT_READY: $localize`:@@catalogueIllustrationCohortNotReady:The cohort is not ready for publication yet.`,
       CATALOGUE_ILLUSTRATION_COHORT_STALE: $localize`:@@catalogueIllustrationCohortStale:The cohort changed. Reload its current readiness before publishing.`,
+      CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE: $localize`:@@catalogueIllustrationItemPublicationStale:This model changed after you reviewed it. The current state has been reloaded; inspect it before publishing.`,
+      CATALOGUE_ILLUSTRATION_ITEM_NOT_READY: $localize`:@@catalogueIllustrationItemNotReady:This model is not ready for image publication. Review the blocking reason first.`,
       CATALOGUE_ILLUSTRATION_PUBLISH_FORBIDDEN: $localize`:@@catalogueIllustrationPublishForbidden:Only an Owner/Admin can change public Catalogue availability.`,
       CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE: $localize`:@@catalogueIllustrationErrorInactive:This prototype candidate is no longer attached to an active Catalogue plan. Reload the review queue.`,
       CATALOGUE_MEDIA_SUBMISSION_LIMIT_REACHED: $localize`:@@catalogueMediaErrorLimit:Too many image submissions are pending for this Catalogue entry.`,

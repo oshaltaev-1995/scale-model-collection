@@ -1,0 +1,474 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
+import { of, throwError } from 'rxjs';
+import { vi } from 'vitest';
+
+import { AuthService } from '../core/auth.service';
+import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
+import {
+  CatalogueIllustrationItemPublication,
+  CatalogueIllustrationReviewDetail,
+  CatalogueMediaService,
+  CatalogueMediaSubmission,
+} from '../core/catalogue-media.service';
+import { CatalogueService } from '../core/catalogue.service';
+import { CatalogueItemWorkspacePage } from './catalogue-item-workspace-page';
+
+describe('CatalogueItemWorkspacePage', () => {
+  let fixture: ComponentFixture<CatalogueItemWorkspacePage>;
+  let authUser: ReturnType<typeof signal>;
+  let authoring: ReturnType<typeof authoringApi>;
+  let media: ReturnType<typeof mediaApi>;
+  let catalogue: ReturnType<typeof catalogueApi>;
+  let router: { navigate: ReturnType<typeof vi.fn>; navigateByUrl: ReturnType<typeof vi.fn> };
+
+  async function render(options: { owner?: boolean; itemId?: string } = {}): Promise<void> {
+    authUser = signal(user(options.owner ?? true));
+    authoring = authoringApi();
+    media = mediaApi();
+    catalogue = catalogueApi();
+    router = {
+      navigate: vi.fn(() => Promise.resolve(true)),
+      navigateByUrl: vi.fn(() => Promise.resolve(true)),
+    };
+    const itemId = options.itemId === undefined ? 'item-a' : options.itemId;
+    await TestBed.configureTestingModule({
+      imports: [CatalogueItemWorkspacePage],
+      providers: [
+        { provide: AuthService, useValue: { user: authUser } },
+        { provide: CatalogueAuthoringService, useValue: authoring },
+        { provide: CatalogueMediaService, useValue: media },
+        { provide: CatalogueService, useValue: catalogue },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              paramMap: convertToParamMap(itemId ? { catalogueItemId: itemId } : {}),
+              queryParamMap: convertToParamMap({ return: '/catalogue/manage?page=2' }),
+            },
+          },
+        },
+        { provide: Router, useValue: router },
+      ],
+    }).compileComponents();
+    fixture = TestBed.createComponent(CatalogueItemWorkspacePage);
+    fixture.detectChanges();
+  }
+
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('shows five compact states and reuses an existing candidate without forcing re-upload', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.querySelectorAll('.state-summary > div')).toHaveLength(5);
+    expect(root.textContent).toContain('Choose without re-uploading');
+    expect(root.textContent).toContain('Publish this model image');
+    expect(media.getForReview).toHaveBeenCalledWith('media-a');
+    expect(media.createUploadIntent).not.toHaveBeenCalled();
+  });
+
+  it('keeps the Reviewer workspace read-only while preserving the same evidence context', async () => {
+    await render({ owner: false });
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.textContent).toContain('Read-only review');
+    expect(root.textContent).toContain('Rights, history and technical details');
+    expect(root.querySelector('.record-editor')).toBeNull();
+    expect(root.querySelector('.upload-panel')).toBeNull();
+    expect(root.textContent).not.toContain('Review the current blockers');
+    expect(root.textContent).not.toContain('Publish public image');
+    expect(authoring.get).not.toHaveBeenCalled();
+  });
+
+  it('publishes only the exact item fingerprint and does not silently run earlier decisions', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+    const openConfirmation = [...root.querySelectorAll<HTMLButtonElement>('button')].find(
+      (button) => button.textContent?.includes('Publish public image'),
+    );
+    openConfirmation?.click();
+    fixture.detectChanges();
+    const confirm = [...root.querySelectorAll<HTMLButtonElement>('button')].find(
+      (button) => button.textContent?.trim() === 'Publish image',
+    );
+    confirm?.click();
+    fixture.detectChanges();
+
+    expect(media.publishItem).toHaveBeenCalledWith('item-a', 'f'.repeat(64));
+    expect(media.approve).not.toHaveBeenCalled();
+    expect(media.selectCandidate).not.toHaveBeenCalled();
+    expect(media.decideIllustration).not.toHaveBeenCalled();
+  });
+
+  it('reloads a stale publication state without automatically retrying the mutation', async () => {
+    await render();
+    media.publishItem.mockReturnValueOnce(
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 409,
+            error: { detail: { code: 'CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE' } },
+          }),
+      ),
+    );
+    const component = fixture.componentInstance as unknown as {
+      publishImage(): void;
+    };
+    component.publishImage();
+    fixture.detectChanges();
+
+    expect(media.publishItem).toHaveBeenCalledTimes(1);
+    expect(media.getItemPublication).toHaveBeenCalledTimes(2);
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'This model changed after you reviewed it',
+    );
+  });
+
+  it('creates a stable draft and keeps the Owner in the same guided workspace', async () => {
+    await render({ itemId: '' });
+    const component = fixture.componentInstance as unknown as {
+      name: string;
+      manufacturerId: string;
+      saveRecord(): void;
+    };
+    component.name = 'New test model';
+    component.manufacturerId = 'maker-a';
+    component.saveRecord();
+    fixture.detectChanges();
+
+    expect(authoring.create).toHaveBeenCalledWith(
+      'items',
+      expect.objectContaining({ name: 'New test model', manufacturer_id: 'maker-a' }),
+    );
+    expect(router.navigate).toHaveBeenCalledWith(['/catalogue/manage/items', 'item-a'], {
+      queryParams: { return: '/catalogue/manage?page=2' },
+      replaceUrl: true,
+    });
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Draft saved. You can add its image without leaving this workspace.',
+    );
+  });
+
+  it('rejects unsupported files and keeps the rights requirement visible before upload', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.includes('Add / replace image'))
+      ?.click();
+    fixture.detectChanges();
+    const input = root.querySelector<HTMLInputElement>('#workspace-file');
+    expect(input).not.toBeNull();
+
+    Object.defineProperty(input, 'files', {
+      configurable: true,
+      value: [new File(['not an image'], 'candidate.txt', { type: 'text/plain' })],
+    });
+    input?.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(root.textContent).toContain('Choose a JPEG, PNG or WebP image.');
+
+    Object.defineProperty(input, 'files', {
+      configurable: true,
+      value: [new File(['synthetic'], 'candidate.png', { type: 'image/png' })],
+    });
+    input?.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(root.textContent).toContain(
+      'Confirm that you have the right to submit this image to the shared Catalogue.',
+    );
+    expect(
+      [...root.querySelectorAll<HTMLButtonElement>('button')].find((button) =>
+        button.textContent?.includes('Upload candidate'),
+      )?.disabled,
+    ).toBe(true);
+  });
+
+  it('does not duplicate the prepared image once the same media is publicly active', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      publication: { set(value: CatalogueIllustrationItemPublication): void };
+      publicItem: { set(value: ReturnType<typeof publicItemWithImage>): void };
+    };
+    component.publication.set(
+      publication({
+        latest_event_number: 1,
+        publication_state: 'active',
+        public_projection_available: true,
+        published_media_id: 'media-a',
+      }),
+    );
+    component.publicItem.set(publicItemWithImage());
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('.image-stage')).toHaveLength(1);
+  });
+
+  it('reports object-storage failure without claiming that a candidate was created', async () => {
+    await render();
+    media.createUploadIntent.mockReturnValueOnce(
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 503,
+            error: { detail: { code: 'CATALOGUE_MEDIA_STORAGE_UNAVAILABLE' } },
+          }),
+      ),
+    );
+    media.errorMessage.mockReturnValueOnce('Object storage is temporarily unavailable.');
+    const component = fixture.componentInstance as unknown as {
+      selectedFile: File;
+      rightsConfirmed: boolean;
+      uploadCandidate(): Promise<void>;
+    };
+    component.selectedFile = new File(['synthetic'], 'candidate.png', { type: 'image/png' });
+    component.rightsConfirmed = true;
+    await component.uploadCandidate();
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Object storage is temporarily unavailable.',
+    );
+    expect(media.finalize).not.toHaveBeenCalled();
+  });
+});
+
+function user(owner: boolean) {
+  return {
+    id: 'user-a',
+    email: owner ? 'owner@example.com' : 'reviewer@example.com',
+    preferred_locale: 'en' as const,
+    preferred_currency: 'EUR',
+    status: 'active',
+    default_collection_id: 'collection-a',
+    default_collection_name: 'Collection',
+    is_catalogue_reviewer: true,
+    is_owner_admin: owner,
+  };
+}
+
+function record() {
+  return {
+    id: 'item-a',
+    name: 'Guided model',
+    manufacturer_id: 'maker-a',
+    series_id: 'series-a',
+    editorial_state: 'published' as const,
+    lock_version: 4,
+  };
+}
+
+function review(): CatalogueIllustrationReviewDetail {
+  return {
+    id: 'item-a',
+    item_lock_version: 4,
+    name: 'Guided model',
+    display_name_ru: 'Модель',
+    editorial_state: 'published',
+    issue_number: null,
+    article_number: 'TEST-1',
+    manufacturer_id: 'maker-a',
+    manufacturer_name: 'Test manufacturer',
+    series_id: 'series-a',
+    series_name: 'Test series',
+    presentation_group: null,
+    review_state: 'suitable',
+    selection: {
+      media_id: 'media-a',
+      attempt_id: null,
+      content_sha256: 'a'.repeat(64),
+      selection_fingerprint: 's'.repeat(64),
+      processing_status: 'approved',
+      thumbnail_url: '/media/thumbnail.jpg',
+      detail_url: '/media/detail.jpg',
+    },
+    decision: {
+      id: 'decision-a',
+      decision: 'suitable',
+      comment: 'Exact model match',
+      decision_source: 'owner',
+      reviewer_user_id: 'user-a',
+      source_ref: null,
+      selection_fingerprint: 's'.repeat(64),
+    },
+    public_state: 'withheld',
+    public_reason: 'item_checkpoint_missing',
+    media_history: [
+      {
+        source: 'catalogue_media',
+        id: 'media-a',
+        status: 'approved',
+        content_sha256: 'a'.repeat(64),
+        url: '/media/detail.jpg',
+      },
+    ],
+    decision_history: [],
+    related_releases: [],
+  };
+}
+
+function publication(
+  overrides: Partial<CatalogueIllustrationItemPublication> = {},
+): CatalogueIllustrationItemPublication {
+  return {
+    item_id: 'item-a',
+    ready: true,
+    blockers: [],
+    readiness_fingerprint: 'f'.repeat(64),
+    selected_media_id: 'media-a',
+    published_media_id: null,
+    latest_event_number: null,
+    publication_state: 'unpublished',
+    public_projection_available: false,
+    ...overrides,
+  };
+}
+
+function candidate(): CatalogueMediaSubmission {
+  return {
+    id: 'media-a',
+    target: {
+      id: 'item-a',
+      manufacturer: 'Test manufacturer',
+      name: 'Guided model',
+      merged_from_id: null,
+    },
+    original_target_catalogue_item_id: 'item-a',
+    status: 'approved',
+    error_code: null,
+    view_type: null,
+    content_kind: 'photograph',
+    prototype_granularity: null,
+    caption: null,
+    detected_media_type: 'image/jpeg',
+    byte_size: 100,
+    width: 1200,
+    height: 800,
+    checksum_sha256: 'a'.repeat(64),
+    rights_basis: 'own_work',
+    rights_declaration_version: 'catalogue-media-rights-v1',
+    rights_declared_at: '2026-10-27T00:00:00Z',
+    source_url: null,
+    licence_name: null,
+    licence_url: null,
+    permission_reference: null,
+    evidence_note: 'Synthetic test image',
+    attribution_required: false,
+    public_attribution: null,
+    review_fingerprint: 'r'.repeat(64),
+    review_reason: 'Owner approved',
+    reviewed_at: '2026-10-27T00:00:00Z',
+    duplicate_of_id: null,
+    is_primary: false,
+    upload_expires_at: '2026-10-28T00:00:00Z',
+    created_at: '2026-10-27T00:00:00Z',
+    derivatives: [],
+    submitter_email: null,
+    illustration_evidence: null,
+  };
+}
+
+function authoringApi() {
+  return {
+    list: vi.fn((kind: string) =>
+      of(
+        kind === 'manufacturers'
+          ? [
+              {
+                id: 'maker-a',
+                name: 'Test manufacturer',
+                editorial_state: 'published',
+                lock_version: 1,
+              },
+            ]
+          : [
+              {
+                id: 'series-a',
+                name: 'Test series',
+                manufacturer_id: 'maker-a',
+                editorial_state: 'published',
+                lock_version: 1,
+              },
+            ],
+      ),
+    ),
+    get: vi.fn(() => of(record())),
+    create: vi.fn(() => of({ ...record(), editorial_state: 'draft' as const })),
+    update: vi.fn(() => of(record())),
+    action: vi.fn(() => of(record())),
+    isConflict: vi.fn(() => false),
+    errorMessage: vi.fn(() => 'Catalogue authoring failed'),
+  };
+}
+
+function mediaApi() {
+  return {
+    getIllustrationReviewItem: vi.fn(() => of(review())),
+    getItemPublication: vi.fn(() => of(publication())),
+    getForReview: vi.fn(() => of(candidate())),
+    getSubmission: vi.fn(() => of(candidate())),
+    createUploadIntent: vi.fn(),
+    finalize: vi.fn(),
+    approve: vi.fn(() => of(candidate())),
+    selectCandidate: vi.fn(() => of(candidate())),
+    decideIllustration: vi.fn(() => of(review().decision!)),
+    publishItem: vi.fn(() =>
+      of(
+        publication({
+          latest_event_number: 1,
+          publication_state: 'active',
+          public_projection_available: true,
+          published_media_id: 'media-a',
+        }),
+      ),
+    ),
+    revokeItem: vi.fn(() => of(publication({ publication_state: 'revoked' }))),
+    errorMessage: vi.fn((reason: unknown): string =>
+      reason instanceof HttpErrorResponse &&
+      reason.error?.detail?.code === 'CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE'
+        ? 'This model changed after you reviewed it. The current state has been reloaded; inspect it before publishing.'
+        : 'Media action failed',
+    ),
+  };
+}
+
+function catalogueApi() {
+  return {
+    listBrands: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
+    listScales: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
+    getItem: vi.fn(() =>
+      of({
+        id: 'item-a',
+        name: 'Guided model',
+        manufacturer: { id: 'maker-a', name: 'Test manufacturer' },
+        series: null,
+        primary_image: null,
+      }),
+    ),
+  };
+}
+
+function publicItemWithImage() {
+  return {
+    id: 'item-a',
+    name: 'Guided model',
+    manufacturer: { id: 'maker-a', name: 'Test manufacturer' },
+    series: null,
+    primary_image: {
+      media_id: 'media-a',
+      url: '/media/public.jpg',
+      url_expires_at: '2026-10-28T00:00:00Z',
+      media_type: 'image/jpeg',
+      width: 1200,
+      height: 800,
+      view_type: null,
+      content_kind: 'photograph' as const,
+      prototype_granularity: null,
+      alt_text: 'Guided model',
+      attribution_required: false,
+      public_attribution: null,
+    },
+  };
+}

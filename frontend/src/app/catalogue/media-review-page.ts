@@ -6,6 +6,7 @@ import { finalize, forkJoin, Subscription } from 'rxjs';
 import { AuthService } from '../core/auth.service';
 import {
   CatalogueIllustrationCohort,
+  CatalogueIllustrationMediaHistoryEntry,
   CatalogueIllustrationPublicState,
   CatalogueIllustrationReviewDetail,
   CatalogueIllustrationReviewItem,
@@ -167,6 +168,10 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     });
   }
 
+  protected workspaceReturnUrl(): string {
+    return this.router.url;
+  }
+
   protected closeItem(): void {
     void this.router.navigate([], {
       relativeTo: this.route,
@@ -251,22 +256,22 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     return item.selection?.detail_url ?? item.selection?.thumbnail_url ?? '';
   }
 
-  protected mediaHistoryUrl(entry: Record<string, unknown>): string {
-    return typeof entry['url'] === 'string' ? entry['url'] : '';
+  protected mediaHistoryUrl(entry: CatalogueIllustrationMediaHistoryEntry): string {
+    return entry.url ?? '';
   }
 
-  protected canSelectAlternative(entry: Record<string, unknown>): boolean {
+  protected canSelectAlternative(entry: CatalogueIllustrationMediaHistoryEntry): boolean {
     return (
       this.isOwner() &&
-      entry['source'] === 'catalogue_media' &&
-      entry['status'] === 'approved' &&
-      entry['id'] !== this.detail()?.selection?.media_id
+      entry.source === 'catalogue_media' &&
+      entry.status === 'approved' &&
+      entry.id !== this.detail()?.selection?.media_id
     );
   }
 
-  protected selectAlternative(entry: Record<string, unknown>): void {
+  protected selectAlternative(entry: CatalogueIllustrationMediaHistoryEntry): void {
     const item = this.detail();
-    const mediaId = typeof entry['id'] === 'string' ? entry['id'] : '';
+    const mediaId = entry.id;
     if (!item || !mediaId || !this.canSelectAlternative(entry) || this.pending()) return;
     this.pending.set(true);
     this.error.set('');

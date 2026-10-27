@@ -114,7 +114,7 @@ describe('CatalogueManagePage', () => {
     expect(fixture.nativeElement.textContent).toContain('Version 3');
     expect(fixture.nativeElement.textContent).toContain('Publish');
     expect(
-      fixture.nativeElement.querySelector('a[href="/catalogue/media?catalogueItemId=a9"]'),
+      fixture.nativeElement.querySelector('a[href^="/catalogue/manage/items/a9"]'),
     ).not.toBeNull();
   });
 

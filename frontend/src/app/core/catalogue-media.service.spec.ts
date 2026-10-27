@@ -185,6 +185,43 @@ describe('CatalogueMediaService', () => {
     expect(unpublish.request.body).toEqual({ reason: 'Owner review' });
     unpublish.flush({});
   });
+
+  it('keeps exact-item inspection, publication and revocation on explicit endpoints', () => {
+    service.getItemPublication('item/a').subscribe();
+    const readiness = http.expectOne(
+      '/api/v1/catalogue/review/illustrations/items/item%2Fa/publication',
+    );
+    expect(readiness.request.method).toBe('GET');
+    readiness.flush({});
+
+    service.publishItem('item/a', 'f'.repeat(64)).subscribe();
+    const publish = http.expectOne(
+      '/api/v1/catalogue/review/illustrations/items/item%2Fa/publication/publish',
+    );
+    expect(publish.request.method).toBe('POST');
+    expect(publish.request.body).toEqual({ expected_readiness_fingerprint: 'f'.repeat(64) });
+    publish.flush({});
+
+    service.revokeItem('item/a', 'Rights changed').subscribe();
+    const revoke = http.expectOne(
+      '/api/v1/catalogue/review/illustrations/items/item%2Fa/publication/revoke',
+    );
+    expect(revoke.request.method).toBe('POST');
+    expect(revoke.request.body).toEqual({ reason: 'Rights changed' });
+    revoke.flush({});
+  });
+
+  it('uses the exact submission endpoints for bounded polling and owner/reviewer inspection', () => {
+    service.getSubmission('media/a').subscribe();
+    const submission = http.expectOne('/api/v1/catalogue/media/submissions/media%2Fa');
+    expect(submission.request.method).toBe('GET');
+    submission.flush({});
+
+    service.getForReview('media/a').subscribe();
+    const review = http.expectOne('/api/v1/catalogue/review/media/media%2Fa');
+    expect(review.request.method).toBe('GET');
+    review.flush({});
+  });
 });
 
 function reviewItem(): CatalogueIllustrationReviewItem {
@@ -193,6 +230,7 @@ function reviewItem(): CatalogueIllustrationReviewItem {
     item_lock_version: 7,
     name: 'Model',
     display_name_ru: null,
+    editorial_state: 'published',
     manufacturer_id: 'maker-a',
     manufacturer_name: 'Maker',
     series_id: 'series-a',

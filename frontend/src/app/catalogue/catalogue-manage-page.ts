@@ -1,6 +1,6 @@
 import { Component, ElementRef, inject, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin, Subscription } from 'rxjs';
 
 import {
@@ -28,6 +28,8 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   @ViewChild('newRecordButton') private newRecordButton?: ElementRef<HTMLButtonElement>;
   private readonly api = inject(CatalogueAuthoringService);
   private readonly catalogue = inject(CatalogueService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private request?: Subscription;
   private focusTimer?: ReturnType<typeof setTimeout>;
   protected readonly kindTabs: CatalogueAuthoringKind[] = ['manufacturers', 'series', 'items'];
@@ -78,6 +80,20 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   protected aliasesToAdd = '';
 
   ngOnInit(): void {
+    const params = this.route.snapshot.queryParamMap;
+    const requestedKind = params.get('kind');
+    if (
+      requestedKind === 'manufacturers' ||
+      requestedKind === 'series' ||
+      requestedKind === 'items'
+    ) {
+      this.kind.set(requestedKind);
+    }
+    this.query = params.get('q') ?? '';
+    this.listManufacturer = params.get('maker') ?? '';
+    this.listSeries = params.get('series') ?? '';
+    const requestedPage = Number(params.get('page'));
+    if (Number.isInteger(requestedPage) && requestedPage > 0) this.page.set(requestedPage);
     this.loadOverview();
   }
   ngOnDestroy(): void {
@@ -392,6 +408,20 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
       published: $localize`:@@catalogueStatusPublished:Published`,
     };
     return labels[status];
+  }
+
+  protected workspaceReturnUrl(): string {
+    return this.router
+      .createUrlTree(['/catalogue/manage'], {
+        queryParams: {
+          kind: this.kind() === 'items' ? null : this.kind(),
+          q: this.query.trim() || null,
+          maker: this.listManufacturer || null,
+          series: this.listSeries || null,
+          page: this.page() === 1 ? null : this.page(),
+        },
+      })
+      .toString();
   }
 
   protected exportUrl(record: AuthoringRecord, part = 1): string {

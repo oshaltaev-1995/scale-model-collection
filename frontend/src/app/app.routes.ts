@@ -50,6 +50,18 @@ export const catalogueManagerGuard: CanActivateFn = () => {
     );
 };
 
+export const catalogueItemWorkspaceGuard: CanActivateFn = (route) => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  const isCreateRoute = route.paramMap.get('catalogueItemId') === 'new';
+  return auth.ensureInitialized().pipe(
+    map((user) => {
+      const allowed = isCreateRoute ? Boolean(user?.is_owner_admin) : canManageCatalogue(user);
+      return allowed ? true : router.createUrlTree(user ? ['/home'] : ['/login']);
+    }),
+  );
+};
+
 export const ownerAdminGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
@@ -303,6 +315,14 @@ export const routes: Routes = [
     path: 'catalogue/series/:seriesId',
     loadComponent: () =>
       import('./catalogue/series-page').then((module) => module.CatalogueSeriesPage),
+  },
+  {
+    path: 'catalogue/manage/items/:catalogueItemId',
+    canActivate: [catalogueItemWorkspaceGuard],
+    loadComponent: () =>
+      import('./catalogue/catalogue-item-workspace-page').then(
+        (module) => module.CatalogueItemWorkspacePage,
+      ),
   },
   {
     path: 'catalogue/manage',

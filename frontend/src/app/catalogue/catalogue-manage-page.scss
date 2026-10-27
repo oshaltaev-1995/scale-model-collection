@@ -24,6 +24,14 @@
   flex-wrap: wrap;
   gap: var(--ov-space-3);
 }
+.header-actions .primary-link {
+  background: var(--smc-primary);
+  border-radius: var(--ov-radius-sm);
+  color: var(--smc-text-inverse);
+  font-weight: var(--ov-weight-semibold);
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+}
 .ui-page-header p {
   color: var(--smc-text-secondary);
   max-width: 45rem;

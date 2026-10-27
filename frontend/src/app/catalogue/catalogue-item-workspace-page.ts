@@ -1,0 +1,1024 @@
+import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { catchError, finalize, firstValueFrom, forkJoin, of } from 'rxjs';
+
+import { AuthService } from '../core/auth.service';
+import {
+  AuthoringInput,
+  AuthoringRecord,
+  CatalogueAuthoringService,
+} from '../core/catalogue-authoring.service';
+import {
+  CatalogueIllustrationItemPublication,
+  CatalogueIllustrationItemPublicationState,
+  CatalogueIllustrationMediaHistoryEntry,
+  CatalogueIllustrationReviewDetail,
+  CatalogueMediaContentKind,
+  CatalogueMediaPrototypeGranularity,
+  CatalogueMediaRightsBasis,
+  CatalogueMediaService,
+  CatalogueMediaStatus,
+  CatalogueMediaSubmission,
+  CatalogueMediaSubmissionRightsBasis,
+} from '../core/catalogue-media.service';
+import {
+  CatalogueBrand,
+  CatalogueItemReference,
+  CatalogueScale,
+  CatalogueService,
+} from '../core/catalogue.service';
+import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
+
+type WorkspaceAction =
+  | 'save'
+  | 'upload'
+  | 'refresh'
+  | 'approve'
+  | 'select'
+  | 'suitability'
+  | 'publish_record'
+  | 'publish_image'
+  | 'replace'
+  | 'none';
+
+const PROCESSING_STATUSES = new Set<CatalogueMediaStatus>([
+  'awaiting_upload',
+  'quarantined',
+  'processing',
+]);
+const MAX_PROCESSING_POLLS = 18;
+
+@Component({
+  imports: [CatalogueMediaPlaceholder, CommonModule, FormsModule, RouterLink, SearchablePicker],
+  selector: 'app-catalogue-item-workspace-page',
+  styleUrl: './catalogue-item-workspace-page.scss',
+  templateUrl: './catalogue-item-workspace-page.html',
+})
+export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
+  private readonly auth = inject(AuthService);
+  private readonly authoring = inject(CatalogueAuthoringService);
+  private readonly catalogue = inject(CatalogueService);
+  private readonly media = inject(CatalogueMediaService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+
+  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly loading = signal(true);
+  protected readonly busy = signal(false);
+  protected readonly error = signal('');
+  protected readonly notice = signal('');
+  protected readonly record = signal<AuthoringRecord | null>(null);
+  protected readonly review = signal<CatalogueIllustrationReviewDetail | null>(null);
+  protected readonly publication = signal<CatalogueIllustrationItemPublication | null>(null);
+  protected readonly publicItem = signal<CatalogueItemReference | null>(null);
+  protected readonly candidate = signal<CatalogueMediaSubmission | null>(null);
+  protected readonly activeCandidateId = signal('');
+  protected readonly publicImageLoaded = signal(false);
+  protected readonly publicImageFailed = signal(false);
+  protected readonly verificationPending = signal(false);
+  protected readonly showUpload = signal(false);
+  protected readonly uploadStage = signal<'idle' | 'uploading' | 'processing'>('idle');
+  protected readonly confirmRecordPublication = signal(false);
+  protected readonly confirmImagePublication = signal(false);
+  protected readonly showRevoke = signal(false);
+  protected readonly recordConflict = signal(false);
+  protected readonly manufacturers = signal<AuthoringRecord[]>([]);
+  protected readonly series = signal<AuthoringRecord[]>([]);
+  protected readonly brands = signal<CatalogueBrand[]>([]);
+  protected readonly scales = signal<CatalogueScale[]>([]);
+
+  protected itemId = '';
+  protected returnUrl = '/catalogue/manage';
+
+  protected name = '';
+  protected displayNameEn = '';
+  protected displayNameRu = '';
+  protected descriptionEn = '';
+  protected descriptionRu = '';
+  protected manufacturerId = '';
+  protected seriesId = '';
+  protected brandId = '';
+  protected scaleId = '';
+  protected articleNumber = '';
+  protected issueNumber = '';
+  protected prototypeModel = '';
+  protected colourName = '';
+  protected releaseDate = '';
+  protected displayOrder = 0;
+  protected aliasesToAdd = '';
+
+  protected selectedFile: File | null = null;
+  protected filePreviewUrl = '';
+  protected contentKind: CatalogueMediaContentKind = 'photograph';
+  protected prototypeGranularity: CatalogueMediaPrototypeGranularity = 'exact_modification';
+  protected rightsBasis: CatalogueMediaSubmissionRightsBasis = 'own_work';
+  protected sourceUrl = '';
+  protected licenceName = '';
+  protected licenceUrl = '';
+  protected permissionReference = '';
+  protected evidenceNote = '';
+  protected attributionRequired = false;
+  protected publicAttribution = '';
+  protected caption = '';
+  protected rightsConfirmed = false;
+  protected decisionComment = '';
+  protected revokeReason = '';
+
+  private clientRequestId: string | null = null;
+  private pollTimer?: ReturnType<typeof setTimeout>;
+  private pollCount = 0;
+  private destroyed = false;
+
+  ngOnInit(): void {
+    this.returnUrl = this.safeReturnUrl(this.route.snapshot.queryParamMap.get('return'));
+    const routeItemId = this.route.snapshot.paramMap.get('catalogueItemId') ?? '';
+    this.itemId = routeItemId === 'new' ? '' : routeItemId;
+    if (!this.itemId && !this.isOwner()) {
+      this.error.set(
+        $localize`:@@catalogueWorkspaceOwnerCreateOnly:Only an Owner/Admin can create a Catalogue model.`,
+      );
+      this.loading.set(false);
+      return;
+    }
+    if (this.isOwner()) this.loadReferenceData();
+    if (this.itemId) this.loadWorkspace();
+    else this.loading.set(false);
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    if (this.pollTimer) clearTimeout(this.pollTimer);
+    if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
+  }
+
+  protected back(): void {
+    void this.router.navigateByUrl(this.returnUrl);
+  }
+
+  protected isNew(): boolean {
+    return !this.itemId;
+  }
+
+  protected recordState(): 'draft' | 'published' | 'archived' {
+    return this.record()?.editorial_state ?? this.review()?.editorial_state ?? 'draft';
+  }
+
+  protected recordStateLabel(): string {
+    return {
+      archived: $localize`:@@catalogueStatusArchived:Archived`,
+      draft: $localize`:@@catalogueStatusDraft:Draft`,
+      published: $localize`:@@catalogueStatusPublished:Published`,
+    }[this.recordState()];
+  }
+
+  protected title(): string {
+    return (
+      (this.record()?.name ?? this.review()?.name ?? this.name.trim()) ||
+      $localize`:@@catalogueWorkspaceNewModel:New Catalogue model`
+    );
+  }
+
+  protected contextLine(): string {
+    const review = this.review();
+    if (review) {
+      return [review.manufacturer_name, review.series_name, review.article_number]
+        .filter(Boolean)
+        .join(' · ');
+    }
+    const maker = this.manufacturers().find((value) => value.id === this.manufacturerId)?.name;
+    const series = this.series().find((value) => value.id === this.seriesId)?.name;
+    return [maker, series, this.articleNumber.trim()].filter(Boolean).join(' · ');
+  }
+
+  protected canSaveRecord(): boolean {
+    return Boolean(this.isOwner() && this.name.trim() && this.manufacturerId && !this.busy());
+  }
+
+  protected saveDisabledReason(): string {
+    if (this.busy()) return $localize`:@@catalogueSaveInProgress:Saving changes…`;
+    if (!this.name.trim() && !this.manufacturerId) {
+      return $localize`:@@catalogueSaveNameAndManufacturerRequired:Enter a canonical name and choose a manufacturer / publisher to enable saving.`;
+    }
+    if (!this.name.trim()) {
+      return $localize`:@@catalogueSaveNameRequired:Enter a canonical name to enable saving.`;
+    }
+    if (!this.manufacturerId) {
+      return $localize`:@@catalogueSaveManufacturerRequired:Choose a manufacturer / publisher to enable saving.`;
+    }
+    return '';
+  }
+
+  protected saveRecord(): void {
+    if (!this.canSaveRecord()) return;
+    const existing = this.record();
+    this.startMutation();
+    const request = existing
+      ? this.authoring.update('items', existing, this.recordInput())
+      : this.authoring.create('items', this.recordInput());
+    request.pipe(finalize(() => this.busy.set(false))).subscribe({
+      next: (saved) => {
+        const created = !this.itemId;
+        this.itemId = saved.id;
+        this.record.set(saved);
+        this.populateRecordForm(saved);
+        this.recordConflict.set(false);
+        this.notice.set(
+          created
+            ? $localize`:@@catalogueWorkspaceDraftSaved:Draft saved. You can add its image without leaving this workspace.`
+            : $localize`:@@catalogueAuthoringSaved:Catalogue record saved.`,
+        );
+        if (created) {
+          this.showUpload.set(true);
+          void this.router.navigate(['/catalogue/manage/items', saved.id], {
+            queryParams: { return: this.returnUrl },
+            replaceUrl: true,
+          });
+        }
+        this.loadWorkspace(false);
+      },
+      error: (reason) => {
+        this.recordConflict.set(this.authoring.isConflict(reason));
+        this.error.set(this.authoring.errorMessage(reason));
+      },
+    });
+  }
+
+  protected reloadRecord(): void {
+    if (!this.itemId || !this.isOwner()) return;
+    this.busy.set(true);
+    this.authoring
+      .get('items', this.itemId)
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: (record) => {
+          this.record.set(record);
+          this.populateRecordForm(record);
+          this.recordConflict.set(false);
+          this.error.set('');
+        },
+        error: (reason) => this.error.set(this.authoring.errorMessage(reason)),
+      });
+  }
+
+  protected publishRecord(): void {
+    const record = this.record();
+    if (!record || !this.isOwner() || this.busy()) return;
+    this.startMutation();
+    this.authoring
+      .action('items', record, 'publish')
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: (published) => {
+          this.record.set(published);
+          this.populateRecordForm(published);
+          this.confirmRecordPublication.set(false);
+          this.notice.set(
+            $localize`:@@catalogueWorkspaceRecordPublished:The Catalogue record is public. Its image remains a separate publication decision.`,
+          );
+          this.loadWorkspace(false);
+        },
+        error: (reason) => {
+          this.recordConflict.set(this.authoring.isConflict(reason));
+          this.error.set(this.authoring.errorMessage(reason));
+        },
+      });
+  }
+
+  protected manufacturerOptions(): SearchablePickerOption[] {
+    return this.manufacturers()
+      .filter((value) => value.editorial_state !== 'archived')
+      .map((value) => ({ value: value.id, label: value.name }));
+  }
+
+  protected seriesOptions(): SearchablePickerOption[] {
+    return this.series()
+      .filter(
+        (value) =>
+          value.editorial_state !== 'archived' &&
+          (!this.manufacturerId || value.manufacturer_id === this.manufacturerId),
+      )
+      .map((value) => ({ value: value.id, label: value.name }));
+  }
+
+  protected brandOptions(): SearchablePickerOption[] {
+    return this.brands().map((value) => ({ value: value.id, label: value.name }));
+  }
+
+  protected scaleOptions(): SearchablePickerOption[] {
+    return this.scales().map((value) => ({ value: value.id, label: value.display_name }));
+  }
+
+  protected manufacturerChanged(value: string): void {
+    this.manufacturerId = value;
+    if (!this.seriesOptions().some((entry) => entry.value === this.seriesId)) this.seriesId = '';
+  }
+
+  protected mediaEntries(): CatalogueIllustrationMediaHistoryEntry[] {
+    return this.review()?.media_history ?? [];
+  }
+
+  protected manualCandidates(): CatalogueIllustrationMediaHistoryEntry[] {
+    return this.mediaEntries().filter((entry) => entry.source === 'catalogue_media');
+  }
+
+  protected chooseCandidate(entry: CatalogueIllustrationMediaHistoryEntry): void {
+    if (entry.source !== 'catalogue_media' || this.busy()) return;
+    this.activeCandidateId.set(entry.id);
+    this.loadCandidate(entry.id);
+  }
+
+  protected candidateEntry(): CatalogueIllustrationMediaHistoryEntry | null {
+    return this.manualCandidates().find((entry) => entry.id === this.activeCandidateId()) ?? null;
+  }
+
+  protected candidateImageUrl(): string {
+    const derivative = this.candidate()?.derivatives.find((value) => value.kind === 'detail')?.url;
+    return derivative ?? this.candidateEntry()?.url ?? '';
+  }
+
+  protected selectedImageUrl(): string {
+    return this.review()?.selection?.detail_url ?? this.review()?.selection?.thumbnail_url ?? '';
+  }
+
+  protected publicImageUrl(): string {
+    return this.publicItem()?.primary_image?.url ?? '';
+  }
+
+  protected isReplacement(): boolean {
+    const publication = this.publication();
+    return Boolean(
+      this.publicImageUrl() &&
+      this.activeCandidateId() &&
+      publication?.published_media_id &&
+      publication.published_media_id !== this.activeCandidateId(),
+    );
+  }
+
+  protected candidateStatusLabel(status: CatalogueMediaStatus | undefined): string {
+    if (!status) return $localize`:@@catalogueWorkspaceNoCandidate:No candidate`;
+    const labels: Record<CatalogueMediaStatus, string> = {
+      awaiting_upload: $localize`:@@catalogueMediaStatusAwaiting:Awaiting upload`,
+      quarantined: $localize`:@@catalogueMediaStatusQuarantined:Processing queued`,
+      processing: $localize`:@@catalogueMediaStatusProcessing:Processing`,
+      pending_review: $localize`:@@catalogueMediaStatusPending:Pending review`,
+      approved: $localize`:@@catalogueMediaStatusApproved:Approved`,
+      rejected: $localize`:@@catalogueMediaStatusRejected:Rejected`,
+      withdrawn: $localize`:@@catalogueMediaStatusWithdrawn:Withdrawn`,
+      hidden: $localize`:@@catalogueMediaStatusHidden:Hidden / unpublished`,
+      duplicate: $localize`:@@catalogueMediaStatusDuplicate:Exact duplicate`,
+      failed: $localize`:@@catalogueMediaStatusFailed:Processing failed`,
+    };
+    return labels[status];
+  }
+
+  protected reviewStateLabel(): string {
+    const state = this.review()?.review_state;
+    if (!state) return $localize`:@@catalogueIllustrationMissingImage:Missing image`;
+    return {
+      no_image: $localize`:@@catalogueIllustrationMissingImage:Missing image`,
+      requires_review: $localize`:@@catalogueIllustrationRequiresReview:Requires review`,
+      suitable: $localize`:@@catalogueIllustrationSuitable:Suitable`,
+      replacement_required: $localize`:@@catalogueIllustrationReplacementRequired:Replacement required`,
+    }[state];
+  }
+
+  protected decisionLabel(decision: 'suitable' | 'replacement_required'): string {
+    return decision === 'suitable'
+      ? $localize`:@@catalogueIllustrationSuitable:Suitable`
+      : $localize`:@@catalogueIllustrationReplacementRequired:Replacement required`;
+  }
+
+  protected publicationStateLabel(
+    state: CatalogueIllustrationItemPublicationState | undefined,
+  ): string {
+    if (!state) return $localize`:@@catalogueIllustrationNotPublic:Not public`;
+    return {
+      unpublished: $localize`:@@catalogueWorkspacePublicationUnpublished:Withheld`,
+      legacy_cohort: $localize`:@@catalogueWorkspacePublicationLegacy:Published by historical checkpoint`,
+      active: $localize`:@@catalogueWorkspacePublicationActive:Published`,
+      replacement_staged: $localize`:@@catalogueWorkspacePublicationStaged:Replacement staged`,
+      update_required: $localize`:@@catalogueWorkspacePublicationUpdateRequired:Update required`,
+      revoked: $localize`:@@catalogueWorkspacePublicationRevoked:Revoked`,
+    }[state];
+  }
+
+  protected selectionLabel(): string {
+    return this.review()?.selection
+      ? $localize`:@@catalogueWorkspaceSelectionActive:Candidate selected`
+      : $localize`:@@catalogueWorkspaceSelectionMissing:Not selected`;
+  }
+
+  protected mediaSummaryLabel(): string {
+    if (this.uploadStage() === 'uploading') {
+      return $localize`:@@catalogueMediaUploading:Uploading and validating image…`;
+    }
+    if (this.uploadStage() === 'processing') {
+      return $localize`:@@catalogueMediaStatusProcessing:Processing`;
+    }
+    return this.candidateStatusLabel(this.candidate()?.status ?? this.candidateEntry()?.status);
+  }
+
+  protected nextAction(): WorkspaceAction {
+    if (!this.isOwner()) return 'none';
+    if (!this.itemId) return 'save';
+    if (this.uploadStage() !== 'idle') return 'refresh';
+    const candidate = this.candidate();
+    const entries = this.manualCandidates();
+    if (!entries.length && !candidate) return 'upload';
+    if (!candidate) return 'none';
+    if (PROCESSING_STATUSES.has(candidate.status)) return 'refresh';
+    if (candidate.status === 'pending_review') return 'approve';
+    if (candidate.status !== 'approved') return 'upload';
+    if (this.review()?.selection?.media_id !== candidate.id) return 'select';
+    if (this.review()?.review_state !== 'suitable') return 'suitability';
+    if (this.recordState() !== 'published') return 'publish_record';
+    const publication = this.publication();
+    if (
+      publication?.ready &&
+      !['active', 'legacy_cohort'].includes(publication.publication_state)
+    ) {
+      return 'publish_image';
+    }
+    if (
+      publication?.publication_state === 'active' ||
+      publication?.publication_state === 'legacy_cohort'
+    ) {
+      return 'replace';
+    }
+    return 'none';
+  }
+
+  protected nextActionTitle(): string {
+    if (!this.isOwner()) {
+      return $localize`:@@catalogueWorkspaceReadOnlyTitle:Read-only review`;
+    }
+    const labels: Record<WorkspaceAction, string> = {
+      save: $localize`:@@catalogueWorkspaceNextSave:Save this draft first`,
+      upload: $localize`:@@catalogueWorkspaceNextUpload:Add an image candidate`,
+      refresh: $localize`:@@catalogueWorkspaceNextProcessing:Image processing is still running`,
+      approve: $localize`:@@catalogueWorkspaceNextApprove:Complete the technical review`,
+      select: $localize`:@@catalogueWorkspaceNextSelect:Choose this candidate for the model`,
+      suitability: $localize`:@@catalogueWorkspaceNextSuitability:Confirm that the image matches this model`,
+      publish_record: $localize`:@@catalogueWorkspaceNextRecordPublish:Publish the Catalogue record`,
+      publish_image: $localize`:@@catalogueWorkspaceNextImagePublish:Publish this model image`,
+      replace: $localize`:@@catalogueWorkspaceNextComplete:The public image is ready`,
+      none: $localize`:@@catalogueWorkspaceNextReview:Review the current blockers`,
+    };
+    return labels[this.nextAction()];
+  }
+
+  protected nextActionBody(): string {
+    if (!this.isOwner()) {
+      return $localize`:@@catalogueWorkspaceReadOnlyBody:You can inspect candidates, evidence and publication readiness. Only an Owner/Admin can change global Catalogue media.`;
+    }
+    const labels: Record<WorkspaceAction, string> = {
+      save: $localize`:@@catalogueWorkspaceNextSaveBody:Create the stable draft before uploading rights-documented media.`,
+      upload: $localize`:@@catalogueWorkspaceNextUploadBody:Upload a prepared photograph or illustration. The factory is not required.`,
+      refresh: $localize`:@@catalogueWorkspaceNextProcessingBody:The file is transferring or the server is validating bytes and creating derivatives.`,
+      approve: $localize`:@@catalogueWorkspaceNextApproveBody:Inspect the processed candidate and approve its technical result.`,
+      select: $localize`:@@catalogueWorkspaceNextSelectBody:Selection records which exact candidate should represent this model.`,
+      suitability: $localize`:@@catalogueWorkspaceNextSuitabilityBody:Confirm the selected bytes against the current model facts.`,
+      publish_record: $localize`:@@catalogueWorkspaceNextRecordPublishBody:The image is ready, but the Catalogue record itself is still a draft.`,
+      publish_image: $localize`:@@catalogueWorkspaceNextImagePublishBody:All image checks are ready. Publication still requires your explicit confirmation.`,
+      replace: $localize`:@@catalogueWorkspaceNextCompleteBody:The public Catalogue projection contains an eligible image. You can stage a replacement at any time.`,
+      none: this.firstBlocker(),
+    };
+    return labels[this.nextAction()];
+  }
+
+  protected firstBlocker(): string {
+    return this.blockerLabel(this.publication()?.blockers[0]);
+  }
+
+  protected blockerLabel(blocker: string | undefined): string {
+    if (!blocker)
+      return $localize`:@@catalogueWorkspaceNoAction:No action is available for the current state.`;
+    const labels: Record<string, string> = {
+      item_not_published: $localize`:@@catalogueWorkspaceBlockerItemDraft:The Catalogue record must be published first.`,
+      item_merged: $localize`:@@catalogueWorkspaceBlockerMerged:This model was merged and cannot publish media.`,
+      manufacturer_not_published: $localize`:@@catalogueWorkspaceBlockerMaker:The manufacturer must be published first.`,
+      series_not_published: $localize`:@@catalogueWorkspaceBlockerSeries:The series must be published first.`,
+      selection_missing: $localize`:@@catalogueWorkspaceBlockerSelection:Select an approved candidate.`,
+      checksum_missing: $localize`:@@catalogueWorkspaceBlockerChecksum:The candidate checksum is not ready.`,
+      media_review_stale: $localize`:@@catalogueWorkspaceBlockerReviewStale:The technical review is stale. Reload and inspect the candidate.`,
+      media_not_approved: $localize`:@@catalogueWorkspaceBlockerApproval:The selected candidate needs technical approval.`,
+      rights_incomplete: $localize`:@@catalogueWorkspaceBlockerRights:Rights or provenance evidence is incomplete.`,
+      content_kind_invalid: $localize`:@@catalogueWorkspaceBlockerContentKind:The candidate content type is not publishable.`,
+      canonical_media_not_approved: $localize`:@@catalogueWorkspaceBlockerCanonical:The canonical media bytes are not approved.`,
+      canonical_review_stale: $localize`:@@catalogueWorkspaceBlockerCanonicalStale:The canonical media review is stale.`,
+      canonical_media_mismatch: $localize`:@@catalogueWorkspaceBlockerMismatch:The candidate no longer matches its canonical bytes.`,
+      canonical_rights_incomplete: $localize`:@@catalogueWorkspaceBlockerCanonicalRights:The canonical media rights evidence is incomplete.`,
+      derivatives_incomplete: $localize`:@@catalogueWorkspaceBlockerDerivatives:Required display derivatives are not ready.`,
+      suitability_missing: $localize`:@@catalogueWorkspaceBlockerSuitability:Confirm suitability for the selected candidate.`,
+      suitability_stale: $localize`:@@catalogueWorkspaceBlockerSuitabilityStale:Suitability refers to an older selection. Review the current candidate.`,
+      replacement_required: $localize`:@@catalogueWorkspaceBlockerReplacement:A replacement is required before publication.`,
+    };
+    return labels[blocker] ?? blocker.replaceAll('_', ' ');
+  }
+
+  protected selectFile(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0] ?? null;
+    if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
+    this.filePreviewUrl = '';
+    this.selectedFile = null;
+    this.clientRequestId = null;
+    this.error.set('');
+    if (!file) return;
+    try {
+      this.uploadMediaType(file);
+    } catch {
+      this.error.set(
+        $localize`:@@catalogueWorkspaceInvalidFileType:Choose a JPEG, PNG or WebP image.`,
+      );
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      this.error.set($localize`:@@catalogueMediaErrorTooLarge:This image is larger than 20 MiB.`);
+      return;
+    }
+    this.selectedFile = file;
+    this.clientRequestId = crypto.randomUUID();
+    this.filePreviewUrl = URL.createObjectURL(file);
+  }
+
+  protected contentKindChanged(): void {
+    if (this.contentKind === 'prototype_illustration') this.rightsBasis = 'generated';
+    else if (this.rightsBasis === 'generated') this.rightsBasis = 'own_work';
+  }
+
+  protected uploadDisabledReason(): string {
+    if (!this.selectedFile) return $localize`:@@catalogueWorkspaceChooseFile:Choose an image file.`;
+    if (!this.rightsConfirmed) {
+      return $localize`:@@catalogueMediaErrorConfirmation:Confirm that you have the right to submit this image to the shared Catalogue.`;
+    }
+    if (
+      this.rightsBasis === 'licensed' &&
+      (!this.sourceUrl.trim() || !this.licenceName.trim() || !this.licenceUrl.trim())
+    ) {
+      return $localize`:@@catalogueMediaErrorLicence:Provide the source, licence name, and licence URL.`;
+    }
+    if (this.rightsBasis === 'rights_holder_permission' && !this.permissionReference.trim()) {
+      return $localize`:@@catalogueMediaErrorPermission:Provide the rights-holder permission reference.`;
+    }
+    if (
+      this.rightsBasis === 'public_domain' &&
+      (!this.sourceUrl.trim() || !this.evidenceNote.trim())
+    ) {
+      return $localize`:@@catalogueMediaErrorPublicDomain:Provide the source and the basis for the public-domain claim.`;
+    }
+    if (this.contentKind === 'prototype_illustration' && !this.evidenceNote.trim()) {
+      return $localize`:@@catalogueWorkspaceIllustrationEvidence:Describe the illustration source and generation or preparation evidence.`;
+    }
+    if (this.attributionRequired && !this.publicAttribution.trim()) {
+      return $localize`:@@catalogueMediaErrorAttribution:Provide the public attribution required by the licence.`;
+    }
+    return '';
+  }
+
+  protected async uploadCandidate(): Promise<void> {
+    const file = this.selectedFile;
+    if (!file || !this.itemId || this.uploadDisabledReason() || this.busy()) return;
+    this.startMutation();
+    this.uploadStage.set('uploading');
+    try {
+      const intent = await firstValueFrom(
+        this.media.createUploadIntent(this.itemId, file.name, this.uploadMediaType(file), null, {
+          contentKind: this.contentKind,
+          prototypeGranularity:
+            this.contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
+          clientRequestId: this.clientRequestId,
+        }),
+      );
+      const body = new FormData();
+      for (const [key, value] of Object.entries(intent.upload.fields)) body.append(key, value);
+      body.append('file', file, file.name);
+      const upload = await fetch(intent.upload.url, { method: 'POST', body, credentials: 'omit' });
+      if (!upload.ok) throw new Error('CATALOGUE_MEDIA_DIRECT_UPLOAD_FAILED');
+      const finalized = await firstValueFrom(
+        this.media.finalize(intent.submission.id, {
+          rights_basis: this.rightsBasis,
+          rights_confirmed: this.rightsConfirmed,
+          source_url: this.sourceUrl.trim() || undefined,
+          licence_name: this.licenceName.trim() || undefined,
+          licence_url: this.licenceUrl.trim() || undefined,
+          permission_reference: this.permissionReference.trim() || undefined,
+          evidence_note: this.evidenceNote.trim() || undefined,
+          attribution_required: this.attributionRequired,
+          public_attribution: this.publicAttribution.trim() || undefined,
+          caption: this.caption.trim() || undefined,
+        }),
+      );
+      this.candidate.set(finalized);
+      this.activeCandidateId.set(finalized.id);
+      this.uploadStage.set('processing');
+      this.notice.set(
+        $localize`:@@catalogueWorkspaceUploadTransferred:Upload complete. Server processing is still running; nothing has been published.`,
+      );
+      this.resetUploadForm();
+      this.showUpload.set(false);
+      this.pollCount = 0;
+      this.loadWorkspace(false, finalized.id);
+      this.schedulePoll(finalized.id);
+    } catch (reason) {
+      this.uploadStage.set('idle');
+      this.error.set(
+        reason instanceof HttpErrorResponse
+          ? this.media.errorMessage(reason)
+          : $localize`:@@catalogueWorkspaceUploadFailed:The image transfer could not be completed. Check storage availability and try again.`,
+      );
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected refreshProcessing(): void {
+    const id = this.activeCandidateId();
+    if (!id || this.busy()) return;
+    this.pollCount = 0;
+    this.pollSubmission(id, false);
+  }
+
+  protected approveCandidate(): void {
+    const candidate = this.candidate();
+    if (!candidate?.review_fingerprint || !this.isOwner() || this.busy()) return;
+    this.startMutation();
+    this.media
+      .approve(
+        candidate,
+        $localize`:@@catalogueWorkspaceTechnicalApprovalReason:Owner approved the candidate in the guided item workspace.`,
+      )
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: (approved) => {
+          this.candidate.set(approved);
+          this.notice.set(
+            $localize`:@@catalogueWorkspaceCandidateApproved:Technical review complete. The candidate is not selected or public yet.`,
+          );
+          this.loadWorkspace(false, approved.id);
+        },
+        error: (reason) => this.handleMediaError(reason),
+      });
+  }
+
+  protected selectCandidate(): void {
+    const candidate = this.candidate();
+    if (!candidate || !this.isOwner() || this.busy()) return;
+    this.startMutation();
+    this.media
+      .selectCandidate(candidate.id)
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: () => {
+          this.notice.set(
+            $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Suitability review is required for these exact bytes.`,
+          );
+          this.loadWorkspace(false, candidate.id);
+        },
+        error: (reason) => this.handleMediaError(reason),
+      });
+  }
+
+  protected decide(decision: 'suitable' | 'replacement_required'): void {
+    const review = this.review();
+    const comment = this.decisionComment.trim();
+    if (!review?.selection || !this.isOwner() || this.busy()) return;
+    if (decision === 'replacement_required' && !comment) {
+      this.error.set(
+        $localize`:@@catalogueIllustrationReplacementCommentRequired:Explain what must be replaced.`,
+      );
+      return;
+    }
+    this.startMutation();
+    this.media
+      .decideIllustration(review, decision, comment)
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: () => {
+          this.decisionComment = '';
+          this.notice.set(
+            decision === 'suitable'
+              ? $localize`:@@catalogueWorkspaceSuitabilitySaved:Suitability saved for the exact selected image. It is not public yet.`
+              : $localize`:@@catalogueIllustrationReplacementSaved:Replacement requirement saved.`,
+          );
+          this.loadWorkspace(false, review.selection?.media_id);
+        },
+        error: (reason) => this.handleMediaError(reason),
+      });
+  }
+
+  protected publishImage(): void {
+    const publication = this.publication();
+    if (!publication?.ready || !this.isOwner() || this.busy()) return;
+    this.startMutation();
+    this.media
+      .publishItem(this.itemId, publication.readiness_fingerprint)
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.publication.set(updated);
+          this.confirmImagePublication.set(false);
+          this.notice.set(
+            $localize`:@@catalogueWorkspaceCheckpointSaved:Owner checkpoint saved. Verifying the actual public Catalogue image…`,
+          );
+          this.verifyPublicProjection();
+          this.loadWorkspace(false, updated.selected_media_id ?? undefined);
+        },
+        error: (reason) => {
+          this.error.set(this.media.errorMessage(reason));
+          if (this.errorCode(reason) === 'CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE') {
+            this.confirmImagePublication.set(false);
+            this.loadWorkspace(false);
+          }
+        },
+      });
+  }
+
+  protected revokeImage(): void {
+    const reason = this.revokeReason.trim();
+    if (!reason || !this.isOwner() || this.busy()) return;
+    this.startMutation();
+    this.media
+      .revokeItem(this.itemId, reason)
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.publication.set(updated);
+          this.revokeReason = '';
+          this.showRevoke.set(false);
+          this.publicImageLoaded.set(false);
+          this.notice.set(
+            $localize`:@@catalogueWorkspaceImageRevoked:The model image publication was revoked. The Catalogue record remains separate.`,
+          );
+          this.loadWorkspace(false);
+        },
+        error: (reason) => this.handleMediaError(reason),
+      });
+  }
+
+  protected publicImageDidLoad(): void {
+    this.publicImageLoaded.set(true);
+    this.publicImageFailed.set(false);
+    if (this.verificationPending()) {
+      this.verificationPending.set(false);
+      this.notice.set(
+        $localize`:@@catalogueWorkspacePublicVerified:The image is published and loaded from the public Catalogue projection.`,
+      );
+    }
+  }
+
+  protected publicImageDidFail(): void {
+    this.publicImageLoaded.set(false);
+    this.publicImageFailed.set(true);
+    if (this.verificationPending()) {
+      this.verificationPending.set(false);
+      this.error.set(
+        $localize`:@@catalogueWorkspacePublicImageFailed:The checkpoint succeeded, but the public image could not be loaded. Treat publication as unverified and refresh.`,
+      );
+    }
+  }
+
+  protected rightsLabel(basis: CatalogueMediaRightsBasis | null | undefined): string {
+    if (!basis) return '—';
+    return {
+      own_work: $localize`:@@catalogueMediaRightsOwnWork:Own work`,
+      licensed: $localize`:@@catalogueMediaRightsLicensed:Licensed`,
+      rights_holder_permission: $localize`:@@catalogueMediaRightsPermission:Rights-holder permission`,
+      public_domain: $localize`:@@catalogueMediaRightsPublicDomain:Public domain`,
+      generated: $localize`:@@catalogueMediaRightsGenerated:Generated illustration`,
+    }[basis];
+  }
+
+  private loadReferenceData(): void {
+    forkJoin({
+      manufacturers: this.authoring.list('manufacturers'),
+      series: this.authoring.list('series'),
+      brands: this.catalogue.listBrands(),
+      scales: this.catalogue.listScales(),
+    }).subscribe({
+      next: ({ manufacturers, series, brands, scales }) => {
+        this.manufacturers.set(manufacturers);
+        this.series.set(series);
+        this.brands.set(brands.items);
+        this.scales.set(scales.items);
+      },
+      error: (reason) => this.error.set(this.authoring.errorMessage(reason)),
+    });
+  }
+
+  protected loadWorkspace(showLoading = true, preferredCandidateId?: string): void {
+    if (!this.itemId || this.destroyed) return;
+    if (showLoading) this.loading.set(true);
+    const previousCandidate = preferredCandidateId ?? this.activeCandidateId();
+    forkJoin({
+      review: this.media.getIllustrationReviewItem(this.itemId),
+      publication: this.media.getItemPublication(this.itemId),
+      record: this.isOwner()
+        ? this.authoring.get('items', this.itemId)
+        : of<AuthoringRecord | null>(null),
+      publicItem: this.catalogue.getItem(this.itemId).pipe(catchError(() => of(null))),
+    })
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: ({ review, publication, record, publicItem }) => {
+          this.review.set(review);
+          this.publication.set(publication);
+          this.publicItem.set(publicItem);
+          this.publicImageFailed.set(false);
+          if (record) {
+            this.record.set(record);
+            this.populateRecordForm(record);
+          }
+          const candidates = review.media_history.filter(
+            (entry) => entry.source === 'catalogue_media',
+          );
+          const nextCandidate =
+            candidates.find((entry) => entry.id === previousCandidate)?.id ??
+            review.selection?.media_id ??
+            candidates[0]?.id ??
+            '';
+          this.activeCandidateId.set(nextCandidate);
+          if (nextCandidate) this.loadCandidate(nextCandidate);
+          else this.candidate.set(null);
+        },
+        error: (reason) => this.handleMediaError(reason),
+      });
+  }
+
+  private loadCandidate(id: string): void {
+    this.media.getForReview(id).subscribe({
+      next: (candidate) => {
+        if (this.activeCandidateId() === id) this.candidate.set(candidate);
+      },
+      error: (reason) => this.handleMediaError(reason),
+    });
+  }
+
+  private schedulePoll(id: string): void {
+    if (this.destroyed || this.pollCount >= MAX_PROCESSING_POLLS) return;
+    if (this.pollTimer) clearTimeout(this.pollTimer);
+    const delay = Math.min(1500 + this.pollCount * 250, 4000);
+    this.pollTimer = setTimeout(() => this.pollSubmission(id, true), delay);
+  }
+
+  private pollSubmission(id: string, automatic: boolean): void {
+    if (this.destroyed || this.busy()) return;
+    if (!automatic) this.busy.set(true);
+    this.media
+      .getSubmission(id)
+      .pipe(finalize(() => !automatic && this.busy.set(false)))
+      .subscribe({
+        next: (submission) => {
+          this.candidate.set(submission);
+          this.pollCount += 1;
+          if (PROCESSING_STATUSES.has(submission.status)) {
+            this.uploadStage.set('processing');
+            if (automatic && this.pollCount < MAX_PROCESSING_POLLS) this.schedulePoll(id);
+            else if (this.pollCount >= MAX_PROCESSING_POLLS) {
+              this.notice.set(
+                $localize`:@@catalogueWorkspacePollingPaused:Automatic refresh paused. Processing may continue; refresh when you are ready.`,
+              );
+            }
+            return;
+          }
+          this.uploadStage.set('idle');
+          this.notice.set(
+            submission.status === 'pending_review'
+              ? $localize`:@@catalogueWorkspaceProcessingComplete:Processing complete. The candidate is ready for technical review.`
+              : submission.status === 'failed'
+                ? $localize`:@@catalogueWorkspaceProcessingFailed:Processing failed. Review the diagnostic details or upload a replacement.`
+                : $localize`:@@catalogueWorkspaceProcessingUpdated:Candidate processing state updated.`,
+          );
+          this.loadWorkspace(false, id);
+        },
+        error: (reason) => this.handleMediaError(reason),
+      });
+  }
+
+  private verifyPublicProjection(): void {
+    this.verificationPending.set(true);
+    this.publicImageLoaded.set(false);
+    this.publicImageFailed.set(false);
+    this.catalogue.getItem(this.itemId).subscribe({
+      next: (item) => {
+        this.publicItem.set(item);
+        if (!item.primary_image) {
+          this.verificationPending.set(false);
+          this.error.set(
+            $localize`:@@catalogueWorkspacePublicProjectionMissing:The checkpoint succeeded, but the public Catalogue does not expose an image. Publication is not verified.`,
+          );
+        }
+      },
+      error: () => {
+        this.verificationPending.set(false);
+        this.error.set(
+          $localize`:@@catalogueWorkspacePublicProjectionUnavailable:The checkpoint succeeded, but the public Catalogue projection could not be verified. Refresh before reporting success.`,
+        );
+      },
+    });
+  }
+
+  private populateRecordForm(record: AuthoringRecord): void {
+    this.name = record.name;
+    this.displayNameEn = record.display_name_en ?? '';
+    this.displayNameRu = record.display_name_ru ?? '';
+    this.descriptionEn = record.description_en ?? '';
+    this.descriptionRu = record.description_ru ?? '';
+    this.manufacturerId = record.manufacturer_id ?? '';
+    this.seriesId = record.series_id ?? '';
+    this.brandId = record.brand_id ?? '';
+    this.scaleId = record.scale_id ?? '';
+    this.articleNumber = record.article_number ?? '';
+    this.issueNumber = record.issue_number ?? '';
+    this.prototypeModel = record.prototype_model ?? '';
+    this.colourName = record.colour_name ?? '';
+    this.releaseDate = record.release_date ?? '';
+    this.displayOrder = record.display_order ?? 0;
+    this.aliasesToAdd = '';
+  }
+
+  private recordInput(): AuthoringInput {
+    return {
+      name: this.name.trim(),
+      display_name_en: this.displayNameEn.trim() || null,
+      display_name_ru: this.displayNameRu.trim() || null,
+      description_en: this.descriptionEn.trim() || null,
+      description_ru: this.descriptionRu.trim() || null,
+      manufacturer_id: this.manufacturerId || null,
+      series_id: this.seriesId || null,
+      brand_id: this.brandId || null,
+      scale_id: this.scaleId || null,
+      article_number: this.articleNumber.trim() || null,
+      issue_number: this.issueNumber.trim() || null,
+      prototype_model: this.prototypeModel.trim() || null,
+      colour_name: this.colourName.trim() || null,
+      release_date: this.releaseDate || null,
+      display_order: this.displayOrder,
+      aliases: this.aliasesToAdd
+        .split(/[\n,]/)
+        .map((value) => value.trim())
+        .filter(Boolean),
+    };
+  }
+
+  private startMutation(): void {
+    this.busy.set(true);
+    this.error.set('');
+    this.notice.set('');
+    this.recordConflict.set(false);
+  }
+
+  private handleMediaError(reason: unknown): void {
+    this.error.set(this.media.errorMessage(reason));
+  }
+
+  private errorCode(reason: unknown): string {
+    return reason instanceof HttpErrorResponse && typeof reason.error?.detail?.code === 'string'
+      ? reason.error.detail.code
+      : '';
+  }
+
+  private resetUploadForm(): void {
+    if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
+    this.filePreviewUrl = '';
+    this.selectedFile = null;
+    this.clientRequestId = null;
+    this.contentKind = 'photograph';
+    this.prototypeGranularity = 'exact_modification';
+    this.rightsBasis = 'own_work';
+    this.sourceUrl = '';
+    this.licenceName = '';
+    this.licenceUrl = '';
+    this.permissionReference = '';
+    this.evidenceNote = '';
+    this.attributionRequired = false;
+    this.publicAttribution = '';
+    this.caption = '';
+    this.rightsConfirmed = false;
+  }
+
+  private uploadMediaType(file: File): string {
+    const declared = file.type.toLowerCase();
+    if (['image/jpeg', 'image/png', 'image/webp'].includes(declared)) return declared;
+    const extension = file.name.toLowerCase().split('.').pop();
+    const types: Record<string, string> = {
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      png: 'image/png',
+      webp: 'image/webp',
+    };
+    const inferred = extension ? types[extension] : undefined;
+    if (!inferred) throw new Error('MEDIA_TYPE_UNSUPPORTED');
+    return inferred;
+  }
+
+  private safeReturnUrl(value: string | null): string {
+    if (!value || !value.startsWith('/catalogue') || value.startsWith('//')) {
+      return '/catalogue/manage';
+    }
+    return value;
+  }
+}

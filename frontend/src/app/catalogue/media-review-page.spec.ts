@@ -31,7 +31,9 @@ describe('CatalogueMediaReviewPage', () => {
 
   beforeEach(async () => {
     queryParams = new BehaviorSubject(convertToParamMap({}));
-    router = { navigate: vi.fn(() => Promise.resolve(true)) };
+    router = { navigate: vi.fn(() => Promise.resolve(true)), url: '/catalogue/media-review' } as {
+      navigate: ReturnType<typeof vi.fn>;
+    };
     authUser = signal(user(false));
     api = {
       listIllustrationReviewItems: vi.fn(() => of(page([item()]))),
@@ -336,6 +338,7 @@ function item(
     item_lock_version: 1,
     name: 'VAZ-2101 GAI',
     display_name_ru: 'ВАЗ-2101 ГАИ',
+    editorial_state: 'published',
     manufacturer_id: 'maker-a',
     manufacturer_name: 'Saratov',
     series_id: 'series-a',

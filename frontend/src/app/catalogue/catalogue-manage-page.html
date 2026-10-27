@@ -8,6 +8,13 @@
       </p>
     </div>
     <div class="header-actions">
+      <a
+        class="primary-link"
+        routerLink="/catalogue/manage/items/new"
+        [queryParams]="{ return: workspaceReturnUrl() }"
+        i18n="@@catalogueWorkspaceCreateModel"
+        >Create model</a
+      >
       <a routerLink="/catalogue/media-review" i18n="@@catalogueOpenMediaReview"
         >Open image review</a
       >
@@ -521,10 +528,10 @@
               </p>
             </div>
             <a
-              [routerLink]="['/catalogue/media']"
-              [queryParams]="{ catalogueItemId: current.id }"
-              i18n="@@catalogueOpenItemImages"
-              >Review or upload images</a
+              [routerLink]="['/catalogue/manage/items', current.id]"
+              [queryParams]="{ return: workspaceReturnUrl() }"
+              i18n="@@catalogueWorkspaceOpenModel"
+              >Open model workspace</a
             >
           </aside>
         }

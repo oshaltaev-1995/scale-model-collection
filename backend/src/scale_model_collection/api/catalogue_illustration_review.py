@@ -96,6 +96,7 @@ class IllustrationItemResponse(BaseModel):
     id: UUID
     name: str
     display_name_ru: str | None
+    editorial_state: Literal["draft", "published", "archived"]
     article_number: str | None
     issue_number: str | None
     manufacturer_id: UUID
@@ -346,6 +347,7 @@ async def _item_responses(
                 id=item.id,
                 name=catalogue_item_display_name(item, locale),
                 display_name_ru=item.display_name_ru,
+                editorial_state=item.editorial_state,
                 article_number=item.article_number,
                 issue_number=item.issue_number,
                 manufacturer_id=item.manufacturer_id,

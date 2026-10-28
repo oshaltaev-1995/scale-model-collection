@@ -1,6 +1,7 @@
 # R2 Catalogue Administration Workspace Blueprint
 
-**Status:** R2A + R2B.1 + R2B.2A + R2B.2B + Polish + R2B.2C implemented; R2C-R2D proposed
+**Status:** R2A + R2B.1 + R2B.2A + R2B.2B + Polish + R2B.2C + R2C.1 implemented;
+R2C.2-R2D proposed
 
 **Audit date:** 2026-10-28
 
@@ -12,7 +13,8 @@
 `1a188dff775335574adea54834740a1e38a71640`; visual polish
 `8b06547fcf2f6bd3b49e7b3c8f973d928edc0245`; R2B.2C backend
 `a83e21f68e224bcf3671c383a98f6f41d78ae4c8`; workspace
-`958ae32b28de0ca4b847aa1105eb9de21c2c33ad`
+`958ae32b28de0ca4b847aa1105eb9de21c2c33ad`; R2C.1 queue/preview
+`3fa485dfcd62fc06c7b53057a124ddc2faaa2c0a`
 
 **Governance:** [ADR-R1-001](../adr/ADR-R1-001-catalogue-governance.md) remains authoritative for
 roles, including the R2B.2A global-media read-only amendment for Reviewer.
@@ -39,6 +41,9 @@ R2B.2B Polish makes that surface candidate-first and mobile-task-first. R2B.2C i
 ADR-R2-003 Owner-only **Save and publish** intent, orchestrating the same separately evidenced
 operations after processing while **Save as candidate** remains deferred/manual.
 
+R2C.1 adds a server-paged visual queue and exact, bounded, read-only multi-item preview. It does not
+alter any of the five state axes or create a batch publication operation.
+
 This document is a static code-and-contract audit, not evidence that production has the same SHA or
 data. No production data, media, deployment, migration or mass generation was used.
 
@@ -46,13 +51,13 @@ data. No production data, media, deployment, migration or mass generation was us
 
 The word "published" currently appears in more than one domain. UI copy must always name the axis.
 
-| Axis                                    | Durable state / identity                                                                                                                              | Who changes it                                                                                                         | Important transitions and guards                                                                                                                                                                                                                                                                                                                                                          |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Catalogue editorial state            | Manufacturer, Series and CatalogueItem each have `draft`, `published`, `archived` plus `lock_version`                                                 | Owner Admin                                                                                                            | HTTP create starts in `draft`. Every update/publish/archive carries `expected_lock_version`; stale writes fail with 409. Series publication requires a published manufacturer. Item publication requires a published manufacturer and, when present, a published series. A parent with published children cannot be archived. Item publish/archive appends content-revision snapshots.    |
-| 2. CatalogueMedia processing/moderation | `awaiting_upload`, `quarantined`, `processing`, `pending_review`, `approved`, `rejected`, `withdrawn`, `hidden`, `duplicate`, `failed`                | Owner Admin; Reviewer read-only                                                                                         | Finalize freezes the rights declaration and queues durable processing. The worker decodes bytes, strips metadata, writes private original plus thumbnail/gallery/detail derivatives, and detects exact same-item bytes. Only `pending_review` with a current review fingerprint and all three derivatives can become `approved`. `hidden` and non-approved states fail public projection. |
-| 3. Illustration suitability             | Append-only per-item decision history: active `suitable` or `replacement_required`; decision binds the exact selection fingerprint and media checksum | Owner Admin; Reviewer read-only                                                                                         | A decision requires the current item `lock_version` and selection fingerprint. `replacement_required` requires a comment. A new administrative selection or an image-significant item edit supersedes the active decision. Suitability is an editorial assessment, not publication.                                                                                                       |
-| 4. Current candidate selection          | At most one active `CatalogueItemMediaSelection` per item; source `factory`, `manual_upload`, or `migration`                                          | Owner explicitly selects; legacy/factory fallback may be resolved before a row is persisted                            | Resolution order is persisted active selection, then selected attempt of a `published` illustration job, then approved direct `is_primary` media. Fingerprint is SHA-256 over item ID, media ID, attempt ID and content checksum. Explicit selection appends a row and supersedes the previous selection and decision.                                                                    |
-| 5. Item/publication gate                | Latest append-only `CatalogueMediaItemPublication`; historical `CatalogueMediaCohortPublication` fallback only when no item event exists              | Owner Admin publishes/revokes; Reviewer and Owner inspect readiness                                                     | One ready item publishes under `catalogue-media-item-v1` with exact selection/decision/checksum, current rights/review, derivatives and item facts. Latest item revoke/staleness blocks cohort fallback. Untouched legacy cohort members retain `complete-reviewed-series-v1` compatibility.                                                                                                   |
+| Axis                                    | Durable state / identity                                                                                                                              | Who changes it                                                                              | Important transitions and guards                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Catalogue editorial state            | Manufacturer, Series and CatalogueItem each have `draft`, `published`, `archived` plus `lock_version`                                                 | Owner Admin                                                                                 | HTTP create starts in `draft`. Every update/publish/archive carries `expected_lock_version`; stale writes fail with 409. Series publication requires a published manufacturer. Item publication requires a published manufacturer and, when present, a published series. A parent with published children cannot be archived. Item publish/archive appends content-revision snapshots.    |
+| 2. CatalogueMedia processing/moderation | `awaiting_upload`, `quarantined`, `processing`, `pending_review`, `approved`, `rejected`, `withdrawn`, `hidden`, `duplicate`, `failed`                | Owner Admin; Reviewer read-only                                                             | Finalize freezes the rights declaration and queues durable processing. The worker decodes bytes, strips metadata, writes private original plus thumbnail/gallery/detail derivatives, and detects exact same-item bytes. Only `pending_review` with a current review fingerprint and all three derivatives can become `approved`. `hidden` and non-approved states fail public projection. |
+| 3. Illustration suitability             | Append-only per-item decision history: active `suitable` or `replacement_required`; decision binds the exact selection fingerprint and media checksum | Owner Admin; Reviewer read-only                                                             | A decision requires the current item `lock_version` and selection fingerprint. `replacement_required` requires a comment. A new administrative selection or an image-significant item edit supersedes the active decision. Suitability is an editorial assessment, not publication.                                                                                                       |
+| 4. Current candidate selection          | At most one active `CatalogueItemMediaSelection` per item; source `factory`, `manual_upload`, or `migration`                                          | Owner explicitly selects; legacy/factory fallback may be resolved before a row is persisted | Resolution order is persisted active selection, then selected attempt of a `published` illustration job, then approved direct `is_primary` media. Fingerprint is SHA-256 over item ID, media ID, attempt ID and content checksum. Explicit selection appends a row and supersedes the previous selection and decision.                                                                    |
+| 5. Item/publication gate                | Latest append-only `CatalogueMediaItemPublication`; historical `CatalogueMediaCohortPublication` fallback only when no item event exists              | Owner Admin publishes/revokes; Reviewer and Owner inspect readiness                         | One ready item publishes under `catalogue-media-item-v1` with exact selection/decision/checksum, current rights/review, derivatives and item facts. Latest item revoke/staleness blocks cohort fallback. Untouched legacy cohort members retain `complete-reviewed-series-v1` compatibility.                                                                                              |
 
 The derived public image state is not a sixth editable status. It is the result of the public
 projection checks described below. The editorial state controls whether the Catalogue record is
@@ -165,14 +170,14 @@ item checkpoint is the approved publication path, not a bypass of technical or r
 All route examples are locale-prefixed by the application. Existing bookmarks must continue to
 work.
 
-| Route                                     | Current purpose                                                                                                   | Role                                                                                                                    | Current dependency / limitation                                                                                                                                                                                           |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/catalogue/manage`                       | Browse/manage manufacturer, series and item records; open the exact item workspace                                | Owner                                                                                                                   | The legacy master/detail editor remains for compatibility and specialist record work; model create/edit actions now link to the guided workspace.                                                                        |
-| `/catalogue/manage/items/new` and `/catalogue/manage/items/{uuid}` | Create or resume one model through facts, manual media, review, exact publication and public verification | Owner; Reviewer read-only for an existing UUID | This is the R2B.2B primary one-item path. Aggregate queue/history, batch selection and Owner-wide processing remain R2C. |
-| `/catalogue/media?catalogueItemId=<uuid>` | Upload one exact item's candidate, declare rights, show uploader's submission history, approve/select/open review | Owner for new upload/finalize/approve/select; own historical reads/withdraw remain authenticated compatibility behavior | Direct upload plus worker polling; history is scoped to the current user, not all Owner activity. After `/select`, the screen still keys its review link off `is_primary`, although selection does not set primary.       |
-| `/catalogue/media-review`                 | Item-centric illustration grid/detail, history and legacy-cohort controls; link into exact guided item work       | Reviewer read-only; Owner mutations                                                                                    | This is not the raw media moderation queue. R2B.2B adds direct item-workspace continuation; aggregate scaling and raw-queue operational actions remain R2C.                                                               |
-| `/catalogue/duplicates`                   | Discover candidates, compare, preview affected graph and conflicts, execute confirmed merge                       | Reviewer/Owner preview; Owner execute                                                                                   | Preview is fingerprint-protected. It is a separate canonical-identity workflow, not a media cleanup shortcut.                                                                                                             |
-| `/catalogue/logos`                        | Upload rights-documented manufacturer/series/group logo, activate replacement, disable active logo                | Owner                                                                                                                   | Logo activation is immediate and separate from vehicle-image cohort publication.                                                                                                                                          |
+| Route                                                              | Current purpose                                                                                                                | Role                                                                                                                    | Current dependency / limitation                                                                                                                                                                                     |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/catalogue/manage`                                                | Browse/manage manufacturer, series and item records; open the exact item workspace                                             | Owner                                                                                                                   | The legacy master/detail editor remains for compatibility and specialist record work; model create/edit actions now link to the guided workspace.                                                                   |
+| `/catalogue/manage/items/new` and `/catalogue/manage/items/{uuid}` | Create or resume one model through facts, manual media, review, exact publication and public verification                      | Owner; Reviewer read-only for an existing UUID                                                                          | This is the R2B.2B primary one-item path. R2C.1 links here from a context-preserving aggregate queue; Owner-wide processing history remains future work.                                                            |
+| `/catalogue/media?catalogueItemId=<uuid>`                          | Upload one exact item's candidate, declare rights, show uploader's submission history, approve/select/open review              | Owner for new upload/finalize/approve/select; own historical reads/withdraw remain authenticated compatibility behavior | Direct upload plus worker polling; history is scoped to the current user, not all Owner activity. After `/select`, the screen still keys its review link off `is_primary`, although selection does not set primary. |
+| `/catalogue/media-review`                                          | Server-paged candidate-first queue, exact detail/history, bounded read-only batch preview and link into exact guided item work | Reviewer read-only; Owner retains existing exact-item/legacy controls                                                   | R2C.1 stores filters/page/focus/selection in the URL and performs no batch mutation. Owner-wide processing history and selective publication remain separately scoped.                                              |
+| `/catalogue/duplicates`                                            | Discover candidates, compare, preview affected graph and conflicts, execute confirmed merge                                    | Reviewer/Owner preview; Owner execute                                                                                   | Preview is fingerprint-protected. It is a separate canonical-identity workflow, not a media cleanup shortcut.                                                                                                       |
+| `/catalogue/logos`                                                 | Upload rights-documented manufacturer/series/group logo, activate replacement, disable active logo                             | Owner                                                                                                                   | Logo activation is immediate and separate from vehicle-image cohort publication.                                                                                                                                    |
 
 ### Current Owner flow
 
@@ -303,43 +308,47 @@ must not hide a partial result or weaken provenance, transaction or audit bounda
 
 ### Queue at current and larger scale
 
-The media review endpoint is server-paged and prioritizes actionable illustration corrections,
-granularity, plan reuse and canonical name. The illustration item endpoint currently loads all
-matching rows, derives states in memory, then slices to 24. R2B can reuse it for guided work, but R2C
-should define a server-paged aggregate queue before relying on it for materially larger catalogues.
+R2C.1 makes the illustration item endpoint genuinely server-paged. Search, manufacturer, series,
+queue state and trustworthy candidate source become SQL predicates; count/summary/order/offset/
+limit execute before projection. Latest candidates, candidate counts, selection, suitability,
+publication, derivatives and exact readiness are fetched in bounded sets for the page. A 251-item
+regression proves the statement count does not grow one query per card.
 
-The future queue should:
+The queue now:
 
-- filter independently by editorial, media, selection, suitability and public state;
-- expose reason codes and counts, not only colour;
-- retain manufacturer/series/group scope, search and current item in the URL;
-- support previous/next review without losing position;
-- show Owner-only and Reviewer-allowed actions accurately;
-- let Owner select 1, 10 or another bounded count for R2C publication preview while prohibiting
-  implicit batch approval/suitability;
-- show ready/blocked totals, exact replacement effects and one
-  `success/skipped/stale/blocked/failed` result per independently revalidated item;
-- expose owner-wide processing/failure history instead of only the current uploader's submissions;
-- keep media/decision/publication history available from an item detail.
+- exposes reason codes/counts and human state, not only colour;
+- retains manufacturer/series scope, search, state/source filters, page, current item and up to 20
+  selected item IDs in the URL;
+- restores context across reload, Back/Forward and exact workspace continuation;
+- shows Owner-only mutations and Reviewer read-only behavior accurately;
+- lets a protected reader select 1–20 items and request exact publication preview without implicit
+  approval, selection, suitability or publication;
+- shows ready/blocked totals and exact new/replacement/unchanged/withheld effects;
+- keeps media/decision/publication history available from item detail.
+
+R2C.2 still must add an Owner-only durable publication command with one independently revalidated
+`success/skipped/stale/blocked/failed` result per item. Owner-wide processing/failure history also
+remains future work. Neither gap permits a fake aggregate success or a hidden mass editorial
+mutation.
 
 ## Role contract
 
 This is a UI restatement of ADR-R1-001, not a new authorization policy.
 
-| Operation                                           | Guest | Ordinary User | Catalogue Reviewer | Owner Admin |
-| --------------------------------------------------- | ----: | ------------: | -----------------: | ----------: |
-| Read published Catalogue and eligible public image  |   Yes |           Yes |                Yes |         Yes |
-| Create/edit/publish/archive canonical record        |    No |            No |                 No |         Yes |
-| Upload/finalize new shared Catalogue media          |    No |            No |                 No |         Yes |
-| Inspect media/review evidence                       |    No |            No |                Yes |         Yes |
-| Reject / bounded illustration action                |    No |            No |                 No |         Yes |
-| Approve/hide/restore/set primary/select media       |    No |            No |                 No |         Yes |
-| Record suitability                                  |    No |            No |                 No |         Yes |
-| Inspect item/cohort readiness/history               |    No |            No |                Yes |         Yes |
-| Publish/revoke item or legacy cohort                |    No |            No |                 No |         Yes |
-| Preview duplicate merge                             |    No |            No |                Yes |         Yes |
-| Execute duplicate merge                             |    No |            No |                 No |         Yes |
-| Manage logos/material exports                       |    No |            No |                 No |         Yes |
+| Operation                                          | Guest | Ordinary User | Catalogue Reviewer | Owner Admin |
+| -------------------------------------------------- | ----: | ------------: | -----------------: | ----------: |
+| Read published Catalogue and eligible public image |   Yes |           Yes |                Yes |         Yes |
+| Create/edit/publish/archive canonical record       |    No |            No |                 No |         Yes |
+| Upload/finalize new shared Catalogue media         |    No |            No |                 No |         Yes |
+| Inspect media/review evidence                      |    No |            No |                Yes |         Yes |
+| Reject / bounded illustration action               |    No |            No |                 No |         Yes |
+| Approve/hide/restore/set primary/select media      |    No |            No |                 No |         Yes |
+| Record suitability                                 |    No |            No |                 No |         Yes |
+| Inspect item/cohort readiness/history              |    No |            No |                Yes |         Yes |
+| Publish/revoke item or legacy cohort               |    No |            No |                 No |         Yes |
+| Preview duplicate merge                            |    No |            No |                Yes |         Yes |
+| Execute duplicate merge                            |    No |            No |                 No |         Yes |
+| Manage logos/material exports                      |    No |            No |                 No |         Yes |
 
 Existing own-submission read/withdraw endpoints remain compatibility access for authenticated users
 who have historical rows; ordinary users cannot create new Catalogue media.
@@ -373,26 +382,26 @@ who have historical rows; ordinary users cannot create new Catalogue media.
 
 ### Suitability and publication
 
-| API                                                               | Role              | Reuse in R2                                                                |
-| ----------------------------------------------------------------- | ----------------- | -------------------------------------------------------------------------- |
-| `GET /api/v1/catalogue/review/illustrations/items`, `/items/{id}` | Reviewer or Owner | Item state, selection, decision/public reason and history.                 |
-| `PUT /api/v1/catalogue/review/illustrations/items/{id}/decision`  | Owner             | Suitability bound to expected selection fingerprint and item lock version. |
+| API                                                               | Role              | Reuse in R2                                                                                                  |
+| ----------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `GET /api/v1/catalogue/review/illustrations/items`, `/items/{id}` | Reviewer or Owner | Item state, selection, decision/public reason and history.                                                   |
+| `PUT /api/v1/catalogue/review/illustrations/items/{id}/decision`  | Owner             | Suitability bound to expected selection fingerprint and item lock version.                                   |
 | `GET .../items/{id}/publication`                                  | Reviewer or Owner | Exact item blockers/token and `unpublished/legacy_cohort/active/replacement_staged/update_required/revoked`. |
-| `POST .../items/{id}/publication/publish`                         | Owner             | Exact latest-event-bound token; atomic item recheck and idempotent success. |
-| `POST .../items/{id}/publication/revoke`                          | Owner             | Append-only explicit reason; item event has priority over cohort fallback. |
-| `GET /api/v1/catalogue/review/illustrations/cohorts/{kind}/{key}` | Reviewer or Owner | Exact readiness fingerprint/counts and `active/update_required/revoked/unpublished` state. |
-| `POST .../cohorts/{kind}/{key}/publish`                           | Owner             | Transitional complete-cohort compatibility; requires exact readiness fingerprint. |
-| `POST .../cohorts/{kind}/{key}/unpublish`                         | Owner             | Explicit reason; preserves immutable publication/member history.           |
+| `POST .../items/{id}/publication/publish`                         | Owner             | Exact latest-event-bound token; atomic item recheck and idempotent success.                                  |
+| `POST .../items/{id}/publication/revoke`                          | Owner             | Append-only explicit reason; item event has priority over cohort fallback.                                   |
+| `GET /api/v1/catalogue/review/illustrations/cohorts/{kind}/{key}` | Reviewer or Owner | Exact readiness fingerprint/counts and `active/update_required/revoked/unpublished` state.                   |
+| `POST .../cohorts/{kind}/{key}/publish`                           | Owner             | Transitional complete-cohort compatibility; requires exact readiness fingerprint.                            |
+| `POST .../cohorts/{kind}/{key}/unpublish`                         | Owner             | Explicit reason; preserves immutable publication/member history.                                             |
 
 ### Duplicates, logos and public verification
 
-| API                                                           | Role                 | Reuse in R2                                                                                                 |
-| ------------------------------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `GET /api/v1/catalogue-merge-reviews/candidates/{itemId}`     | Reviewer or Owner    | Deterministic duplicate candidates/signals.                                                                 |
-| `POST /api/v1/catalogue-merge-reviews/preview`                | Reviewer or Owner    | Fingerprinted differences, conflicts, affected graph and planned actions.                                   |
-| `POST /api/v1/catalogue-merge-reviews/execute`                | Owner                | Confirmed canonical merge only.                                                                             |
-| `GET /api/v1/catalogue/logos`; upload-intent/finalize/disable | Owner                | Separate rights-documented logo lifecycle.                                                                  |
-| `GET /api/v1/catalogue/items`, `/items/{id}`                  | Optional auth/public | Verify the actual public record/image projection; not an admin-state source.                                |
+| API                                                           | Role                 | Reuse in R2                                                                           |
+| ------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------- |
+| `GET /api/v1/catalogue-merge-reviews/candidates/{itemId}`     | Reviewer or Owner    | Deterministic duplicate candidates/signals.                                           |
+| `POST /api/v1/catalogue-merge-reviews/preview`                | Reviewer or Owner    | Fingerprinted differences, conflicts, affected graph and planned actions.             |
+| `POST /api/v1/catalogue-merge-reviews/execute`                | Owner                | Confirmed canonical merge only.                                                       |
+| `GET /api/v1/catalogue/logos`; upload-intent/finalize/disable | Owner                | Separate rights-documented logo lifecycle.                                            |
+| `GET /api/v1/catalogue/items`, `/items/{id}`                  | Optional auth/public | Verify the actual public record/image projection; not an admin-state source.          |
 | `GET /api/v1/catalogue/media/items/{id}/gallery`              | Authenticated        | Uses the same item-first/cohort-compatible projection; public pages embed image DTOs. |
 
 ## Provenance and history invariants
@@ -507,14 +516,24 @@ job binds accepted bytes, then a narrow fenced worker resumes technical approval
 suitability, optional exact draft publication, item checkpoint and public projection/derivative
 verification. Page reload reads that state; it does not perform the privileged chain.
 
-### R2C — scalable queue and audit visibility
+### R2C.1 — scalable queue and batch preview (implemented)
 
 - server-paged aggregate work queue and counts across independent axes;
-- Owner-wide in-flight/failed/rejected/withdrawn history;
-- item/cohort publication history/read-only audit projection;
-- durable URL filters, previous/next workflow and accessible bulk navigation;
-- bounded selected-item publication preview and one independently revalidated result per item;
-- no mass approval or suitability mutation and no false aggregate success.
+- durable URL filters, page/focus and accessible selection of up to 20 items;
+- exact selected-item publication preview with ready/blocked and
+  new/replacement/unchanged/withheld effects;
+- read-only Reviewer access, direct Ordinary/Guest denial;
+- no mass approval, suitability or publication mutation and no false aggregate success.
+
+### R2C.2 — selective batch publication (proposed, not authorized)
+
+- Owner-only durable command containing exact expected item-publication fingerprints;
+- bounded execution in independent per-item transactions using existing locks/revalidation;
+- idempotent batch identity and append-only linkage to each item publication event;
+- truthful `success/skipped/stale/blocked/failed` per-item and aggregate results;
+- stale/blocked items never rebind automatically and no hidden approval/selection/suitability;
+- Owner-wide in-flight/failure and item/cohort audit projection may be added only with bounded,
+  privacy-safe reads.
 
 ### R2D — duplicate, logo and provenance integration
 
@@ -527,18 +546,19 @@ verification. Page reload reads that state; it does not perform the privileged c
 ## Known blockers and contract gaps
 
 R2B.2A resolves the independent item publication boundary, R2B.2B its bounded manual one-item
-surface, Polish its visual hierarchy and R2B.2C the exact durable one-action path. Remaining gaps
-are aggregate scale/queue and merge integration; neither is permission to weaken the completed
+surface, Polish its visual hierarchy, R2B.2C the exact durable one-action path and R2C.1 the
+server-paged queue/read-only preview. Remaining gaps are selective durable batch execution,
+Owner-wide operational history and merge integration; none permits weakening the completed
 boundary.
 
 1. The compatibility upload/history page still keys one link on legacy `is_primary`, while the
    guided workspace correctly treats explicit selection as authoritative. `/primary` remains a
    separate legacy API and is not an implied step.
-2. There is no unified aggregate workspace DTO, Owner-wide in-flight media queue, item/cohort history endpoint
-   or durable read-only Reviewer-recommendation/countersignature state. The raw media review queue
-   and Owner reject/action APIs have no routed Angular surface.
-3. R2C must add bounded batch preview/results without turning approval or suitability into an
-   implicit mass action.
+2. R2C.1 adds the bounded aggregate item projection, but there is no Owner-wide in-flight media
+   history, item/cohort history endpoint or durable read-only Reviewer recommendation/
+   countersignature state. Raw Owner reject/action APIs still have no aggregate routed surface.
+3. R2C.2 must add durable bounded publication results without turning approval, selection or
+   suitability into an implicit mass action. It is proposed but not implemented or authorized.
 4. Merge execution remains unchanged. ADR-R2-001/ADR-R2-002 require history to stay on original UUIDs,
    no automatic publication transfer, and a new checkpoint for affected survivor media in R2D.
 5. Logo history exposes `failed` as a model state but finalize failures do not provide the same
@@ -549,17 +569,17 @@ boundary.
 The line ranges below identify the audited implementation at the runtime checkpoint; later edits may
 move them.
 
-| Concern                            | Primary implementation                                                                                                                                                                  | Existing regression evidence                                                                                                                                                |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Editorial models and authoring     | `backend/src/scale_model_collection/models.py:1775-2012`; `api/catalogue_authoring.py:324-862`; `catalogue_content_revisions.py:21-118`                                                 | `backend/tests/integration/test_catalogue_authoring.py:15-227`; `test_catalogue_authoring_migration.py:13`                                                                  |
-| Media model, upload and moderation | `models.py:318-328,3870-4051,4508-4520`; `api/catalogue_media.py:730-1665`; `catalogue_media.py:278-624`                                                                                | `backend/tests/integration/test_catalogue_media.py:320-1846`                                                                                                                |
-| Selection, suitability and publication | `models.py`; `catalogue_media_review.py`; `api/catalogue_illustration_review.py`                                                                                                      | media integration suite, including item/cohort, stale/concurrent/repeat/revoke/replacement cases |
-| Durable Quick Publish              | `catalogue_quick_publish.py`; `api/catalogue_quick_publish.py`; `catalogue_media.py`; `jobs.py`; migration `20261028_0063_catalogue_media_quick_publish.py` | Quick Publish integration/migration tests plus real isolated Owner/role/reload/replacement E2E |
-| Public Catalogue projection        | `api/catalogue.py`; `catalogue_media.py`; `catalogue_media_review.py`                                                                                                                   | public-media units plus integration fail-closed/query-budget cases                                             |
-| Illustration factory lineage       | `models.py:4538-4784`; `catalogue_illustration_factory.py:1815-1857`                                                                                                                    | Generated moderation and queue cases in `backend/tests/integration/test_catalogue_media.py`                                                                                 |
-| Duplicate merge                    | `api/catalogue_merges.py:189-264`; `catalogue_merges.py:172-1152`; migration `20260904_0019_catalogue_item_merges.py`                                                                   | `backend/tests/integration/test_catalogue_merges.py:272-732`; media merge cases at `test_catalogue_media.py:1648-1846`                                                      |
-| Logos                              | `models.py:4263-4326`; `api/catalogue_logos.py:51-357`; migrations `20261021_0058_catalogue_logos.py`, `20261021_0059_catalogue_logo_own_artwork.py`                                    | `backend/tests/integration/test_catalogue_media.py:754-908`; `test_catalogue_logo_migration.py:11`                                                                          |
-| Frontend routes/services           | `frontend/src/app/app.routes.ts`; `catalogue/catalogue-item-workspace-page.*`; `core/catalogue-authoring.service.ts`; `core/catalogue-media.service.ts`; `core/catalogue-merge.service.ts`; `core/catalogue-logo.service.ts` | R2A page/component evidence plus R2B.2B unit and real Owner/Reviewer browser/API/storage/worker acceptance. |
+| Concern                                | Primary implementation                                                                                                                                                                                                       | Existing regression evidence                                                                                           |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Editorial models and authoring         | `backend/src/scale_model_collection/models.py:1775-2012`; `api/catalogue_authoring.py:324-862`; `catalogue_content_revisions.py:21-118`                                                                                      | `backend/tests/integration/test_catalogue_authoring.py:15-227`; `test_catalogue_authoring_migration.py:13`             |
+| Media model, upload and moderation     | `models.py:318-328,3870-4051,4508-4520`; `api/catalogue_media.py:730-1665`; `catalogue_media.py:278-624`                                                                                                                     | `backend/tests/integration/test_catalogue_media.py:320-1846`                                                           |
+| Selection, suitability and publication | `models.py`; `catalogue_media_review.py`; `api/catalogue_illustration_review.py`                                                                                                                                             | media integration suite, including item/cohort, stale/concurrent/repeat/revoke/replacement cases                       |
+| Durable Quick Publish                  | `catalogue_quick_publish.py`; `api/catalogue_quick_publish.py`; `catalogue_media.py`; `jobs.py`; migration `20261028_0063_catalogue_media_quick_publish.py`                                                                  | Quick Publish integration/migration tests plus real isolated Owner/role/reload/replacement E2E                         |
+| Public Catalogue projection            | `api/catalogue.py`; `catalogue_media.py`; `catalogue_media_review.py`                                                                                                                                                        | public-media units plus integration fail-closed/query-budget cases                                                     |
+| Illustration factory lineage           | `models.py:4538-4784`; `catalogue_illustration_factory.py:1815-1857`                                                                                                                                                         | Generated moderation and queue cases in `backend/tests/integration/test_catalogue_media.py`                            |
+| Duplicate merge                        | `api/catalogue_merges.py:189-264`; `catalogue_merges.py:172-1152`; migration `20260904_0019_catalogue_item_merges.py`                                                                                                        | `backend/tests/integration/test_catalogue_merges.py:272-732`; media merge cases at `test_catalogue_media.py:1648-1846` |
+| Logos                                  | `models.py:4263-4326`; `api/catalogue_logos.py:51-357`; migrations `20261021_0058_catalogue_logos.py`, `20261021_0059_catalogue_logo_own_artwork.py`                                                                         | `backend/tests/integration/test_catalogue_media.py:754-908`; `test_catalogue_logo_migration.py:11`                     |
+| Frontend routes/services               | `frontend/src/app/app.routes.ts`; `catalogue/catalogue-item-workspace-page.*`; `core/catalogue-authoring.service.ts`; `core/catalogue-media.service.ts`; `core/catalogue-merge.service.ts`; `core/catalogue-logo.service.ts` | R2A page/component evidence plus R2B.2B unit and real Owner/Reviewer browser/API/storage/worker acceptance.            |
 
 Relevant additive migrations are `20260905_0020_catalogue_media.py`,
 `20260913_0021_catalogue_illustration_factory.py`, `20261020_0054_catalogue_review_workflow.py`,
@@ -569,11 +589,12 @@ Relevant additive migrations are `20260905_0020_catalogue_media.py`,
 `20261027_0062_catalogue_item_media_publication.py` and
 `20261028_0063_catalogue_media_quick_publish.py`.
 
-## R2B.2 conclusion
+## R2 through R2C.1 conclusion
 
 R2B.2A provides the independent item checkpoint and Owner-only mutation boundary. R2B.2B exposes it
 through the compact, real-service-verified manual Owner UX while keeping each mutation and public
 verification honest; Polish makes its hierarchy candidate-first. R2B.2C implements ADR-R2-003 as
-an exact durable orchestration without changing the five facts or Reviewer permissions. R2C
-scale/batch, R3 personal-photo fallback, R2D merge execution and R7 factory integration remain
-separately scoped.
+an exact durable orchestration without changing the five facts or Reviewer permissions. R2C.1
+adds bounded server pagination and read-only exact batch preview over those same facts. R2C.2
+mutation/results, R3 personal-collection work, R2D merge execution and R7 factory integration
+remain separately scoped.

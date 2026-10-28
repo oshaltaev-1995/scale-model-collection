@@ -4,16 +4,18 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2B.2C Human-Friendly UX Polish — `PASS`; stop boundary active
+**Current package:** R2C.1 Catalogue Media Review Queue & Batch Preview — `PASS`; stop boundary
+active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
-visual polish, R2B.2C and bounded R2B.2C UX Polish on
-`codex/renovation-r2b2c-ux-polish`; exact polish base
-`4ffa2a8170e3c109895278dcebc3658fd0fa7183`, implementation commit
-`c2acc82f2a4ccd5bcbae011a453f8db2cbdf6a1f`; documentation closeout is recorded by final Git
+visual polish, R2B.2C, bounded R2B.2C UX Polish and R2C.1 on
+`codex/renovation-r2c1`; exact R2C.1 base
+`1c1e8ea187193971e70b9ac74044aae42b1b30b`, residual-polish commit
+`f0d390dc8430ed1e6dabc2ae306da90b822d6eb9`, queue/preview implementation commit
+`3fa485dfcd62fc06c7b53057a124ddc2faaa2c0a`; documentation closeout is recorded by final Git
 handoff; not merged or deployed
 
-**Next package:** none authorized; R2C remains a separate future approval
+**Next package:** none authorized; R2C.2 remains a separate future approval
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -325,6 +327,39 @@ the successful candidate/Quick Publish/replacement/role paths use the real isola
 Production remains `NOT TESTED`; no backend, migration, role, worker, public DTO, real media,
 factory, R2C, merge, release or deployment changed.
 
+## R2C.1 outcome
+
+R2C.1 closes the bounded aggregate review-queue slice without implementing batch publication:
+
+- the media review list now searches, filters, counts, orders and paginates in PostgreSQL instead
+  of loading every matching Catalogue item before slicing;
+- bounded set-wise projection exposes a candidate-first card, human state, public availability,
+  Owner action, candidate source/count and exact item-publication blockers;
+- search, scopes, state/source filters, page, focused item and up to 20 selected models persist in
+  the URL across reload and browser navigation;
+- the protected read-only batch preview returns exact fingerprints and `new`, `replacement`,
+  `unchanged` or `withheld` effects without approving, selecting, deciding suitability or
+  publishing;
+- Owner and Reviewer can inspect; Reviewer has no mutation controls, Ordinary receives `403` and
+  Guest `401` for direct protected calls;
+- independent item publication, historical cohort compatibility, Quick Publish and safe staged
+  replacement remain unchanged;
+- the accepted R2B.2C tails now have an action-sized public link, local-preview-first composition
+  and distinct stale/blocked/failed/verification-failed copy.
+
+**Package gate:** `PASS` after 31 Catalogue-media integration tests, 29 adjacent Quick Publish/
+review regressions, Ruff/mypy, the complete 520-test Angular suite, lint/format, 3,167/3,167 EN/RU
+catalogue parity, localized builds, a 251-item bounded-query regression and 3/3 real isolated
+PostgreSQL/Garage/worker/FastAPI/Angular/Playwright cases. Six SHA-256-indexed viewport captures
+were inspected across EN/RU, Light/Dark and 1440/768/390/320. Alembic remains at
+`20261028_0063`; no schema or public DTO change occurred. Production remains `NOT TESTED`; no real
+media/data, factory, batch mutation, R2D, R3, R7, merge, release or deployment occurred.
+
+R2C.2 is only a documented proposal for an Owner-only durable command with bounded independent
+item fingerprints, idempotency, per-item audit and honest `success/skipped/stale/blocked/failed`
+results. It was not implemented or authorized. PRD-19 records future R3 Personal Collection
+Navigation and Multiple Collection Scope; recording it did not start R3.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -342,10 +377,11 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. R2C must add the scalable server-paged aggregate queue and independently revalidated per-item
-   batch results without weakening the completed one-item workflow.
-5. R3 must complete private-photo priority → eligible Catalogue fallback → placeholder across
-   lists/detail/web/native without N+1 queries or private-media disclosure.
+4. R2C.2 must implement the separately approved durable per-item batch result workflow without
+   weakening the completed R2C.1 preview or one-item publication path.
+5. R3 must begin with a discovery/API/UX audit, then separately address private-photo priority,
+   Collection Navigator and ownership-checked selected-collection browsing/Analytics without N+1,
+   cross-currency totals, private-media or financial disclosure.
 
 ## Owner-approved future principle
 
@@ -363,7 +399,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2B.2C ordinary commits and normal branch push. R2C, R2D, R3, R7,
+Stop after R2C.1 ordinary commits and normal branch push. R2C.2, R2D, R3, R7,
 merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

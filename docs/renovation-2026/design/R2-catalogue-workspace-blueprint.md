@@ -1,7 +1,7 @@
 # R2 Catalogue Administration Workspace Blueprint
 
 **Status:** R2A + R2B.1 + R2B.2A + R2B.2B + Polish + R2B.2C + R2C.1 + R2C.2 +
-R2D.1 implemented; R2D.2 proposed
+R2D.1 + R2D.2A implemented; R2D.2B/C/D proposed
 
 **Audit date:** 2026-10-28
 
@@ -15,7 +15,8 @@ R2D.1 implemented; R2D.2 proposed
 `a83e21f68e224bcf3671c383a98f6f41d78ae4c8`; workspace
 `958ae32b28de0ca4b847aa1105eb9de21c2c33ad`; R2C.1 queue/preview
 `3fa485dfcd62fc06c7b53057a124ddc2faaa2c0a`; R2C.2 backend/migration `da443c2`;
-frontend/acceptance `435329d`; R2D.1 merge safety `ae4b0b4`; Owner/Reviewer UX `b9e5bcf`
+frontend/acceptance `435329d`; R2D.1 merge safety `ae4b0b4`; Owner/Reviewer UX `b9e5bcf`;
+R2D.2A build hygiene `529c11c`; real merge acceptance `2569998`
 
 **Governance:** [ADR-R1-001](../adr/ADR-R1-001-catalogue-governance.md) remains authoritative for
 roles, including the R2B.2A global-media read-only amendment for Reviewer.
@@ -53,6 +54,11 @@ independent result.
 R2D.1 extends exact preview authorization across the canonical graph and all media-publication
 workflows, then presents those consequences as a readable Keep/Merge comparison. It preserves
 original-UUID decision/publication history and never converts moved media into public authority.
+
+R2D.2A restores the real optimized localized web/native build under unchanged budgets and adds one
+guarded current-source browser merge with database verification. Its
+[R2D.2 administration contract](R2D2-catalogue-administration-contract.md) documents, but does not
+implement, the remaining logo, timeline and Owner-wide media-audit slices.
 
 This document is a static code-and-contract audit, not evidence that production has the same SHA or
 data. No production data, media, deployment, migration or mass generation was used.
@@ -559,22 +565,42 @@ verification. Page reload reads that state; it does not perform the privileged c
   UUID-first primary surface while retaining technical disclosure;
 - Reviewer remains preview-only and Owner alone supplies the reason and confirms execution.
 
-### R2D.2 — logos, provenance and administration completion (proposed)
+### R2D.2A — contracts and release build hygiene (implemented)
 
-- audit the existing logo upload/finalize/disable lifecycle, target lookup, active replacement,
-  failure history and per-file rights contract before redesigning its form;
-- define a bounded read-only Owner/Reviewer activity projection across existing authoring, media,
-  selection, decision and publication histories without rewriting those authorities;
-- connect canonical fact evidence, media rights and relevant audit events through readable links;
-- define query/privacy scope for an Owner-wide media audit before implementing a dashboard.
+- real optimized EN/RU web/native builds now pass the unchanged 4/8 kB component-style budgets;
+- cohesive media-review child components replace one 16.18 kB parent style boundary without moving
+  the page to global CSS or changing publication behavior;
+- the guarded real browser path proves Owner merge, stale `409`, Reviewer read-only, public survivor
+  derivative, original-UUID history and transactional private-link preservation;
+- the exact future contracts are recorded in
+  [R2D.2 Catalogue Administration Contract](R2D2-catalogue-administration-contract.md).
+
+### R2D.2B — Logos Administration UX & Reliability (proposed)
+
+- searchable human targets, active-versus-history presentation and conditional rights fields;
+- exact/idempotent activation, honest failure/postcondition state and safe previous-logo cutover;
+- Owner-only mutations; logos remain distinct from vehicle `CatalogueMedia`.
+
+### R2D.2C — Catalogue Provenance & Activity Timeline (proposed)
+
+- bounded keyset-paged Owner/Reviewer read projection across existing authoritative records;
+- no second event store, invented actor or collapse of cohort/per-item/Quick semantics;
+- privacy allowlist, technical disclosure and constant-query enrichment.
+
+### R2D.2D — Owner-wide Catalogue Media Audit (proposed)
+
+- extend `/catalogue/media-review` with Images, Needs attention and History;
+- bounded server filters/cursors and set-wise enrichment over global `CatalogueMedia` only;
+- preserve R2C mutation routes, Reviewer read-only and private personal-media exclusion.
 
 ## Known blockers and contract gaps
 
 R2B.2A resolves the independent item publication boundary, R2B.2B its bounded manual one-item
 surface, Polish its visual hierarchy, R2B.2C the exact durable one-action path, R2C.1 the
-server-paged queue/read-only preview, R2C.2 bounded durable selective execution and R2D.1 safe merge
-integration. Remaining gaps are broader Owner-wide operational history plus logo/provenance
-integration; neither permits weakening the completed boundary.
+server-paged queue/read-only preview, R2C.2 bounded durable selective execution, R2D.1 safe merge
+integration and R2D.2A the optimized-build/real-merge acceptance gap. Remaining runtime gaps are
+broader Owner-wide operational history plus logo/provenance integration; neither permits weakening
+the completed boundary.
 
 1. The compatibility upload/history page still keys one link on legacy `is_primary`, while the
    guided workspace correctly treats explicit selection as authoritative. `/primary` remains a
@@ -615,7 +641,7 @@ Relevant additive migrations are `20260905_0020_catalogue_media.py`,
 `20261028_0063_catalogue_media_quick_publish.py` and
 `20261028_0064_catalogue_media_batch_publication.py`.
 
-## R2 through R2D.1 conclusion
+## R2 through R2D.2A conclusion
 
 R2B.2A provides the independent item checkpoint and Owner-only mutation boundary. R2B.2B exposes it
 through the compact, real-service-verified manual Owner UX while keeping each mutation and public
@@ -624,6 +650,7 @@ an exact durable orchestration without changing the five facts or Reviewer permi
 adds bounded server pagination and read-only exact batch preview over those same facts. R2C.2 adds
 the bounded Owner command, independent exact-item execution and durable honest results without
 changing preparation facts or Reviewer permissions. R2D.1 makes canonical duplicate merge honor
-those facts and provides readable role-correct review without publication transfer. R2D.2
-logo/provenance/admin completion, R3 personal-collection work and R7 factory integration remain
-separately scoped.
+those facts and provides readable role-correct review without publication transfer. R2D.2A closes
+the optimized-build blocker, proves that path through a real browser merge and freezes bounded
+contracts for the remaining work. R2D.2B logo reliability/UX, R2D.2C item history, R2D.2D media
+audit, R3 personal-collection work and R7 factory integration remain separately scoped.

@@ -4,19 +4,18 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2D.1 Duplicate Merge Safety & Owner-Friendly Review — `PASS`; stop boundary
-active
+**Current package:** R2D.2A Catalogue Administration Contracts & Release Build Hygiene — `PASS`;
+stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
-visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2 and R2D.1 on
-`codex/renovation-r2d1`; exact R2D.1 base
-`f7a082b94bbda0fa6188bad033dadf9ed45fab8f`, residual R2C.2 polish
-`ef2d6f47d8f807044d397ecffca24d93e387d9bf`, merge safety
-`ae4b0b4d69470120e98c642378ddd17aaca23b34`, Owner/Reviewer UX
-`b9e5bcfd91d19227807990806ef4110b007e34fb`; documentation closeout is recorded by final Git
-handoff; not merged or deployed
+visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1 and R2D.2A on
+`codex/renovation-r2d2a`; exact R2D.2A base
+`42f9cedd149f90a0b062ebf41ee04aadbdd261f3`, build hygiene `529c11c`, and merge UX/real
+browser acceptance `2569998`; documentation closeout is recorded by final Git handoff; not merged
+or deployed
 
-**Next package:** none authorized; R2D.2 and R3 remain separate future approvals
+**Next package:** none authorized; proposed R2D.2B, R2D.2C, R2D.2D and R3 remain separate future
+approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -419,6 +418,35 @@ visual/accessibility matrix. Browser visuals use controlled API fixtures; runtim
 proved separately against PostgreSQL. Alembic remains at sole head `20261028_0064`; no migration,
 production/real-data merge, media mutation, release or deployment occurred.
 
+## R2D.2A outcome
+
+R2D.2A closes the known optimized Angular production-build blocker, independently exercises merge
+through a real browser stack, and defines the remaining Catalogue-administration packages without
+starting them:
+
+- exact R2D.1 reproduction measured compiled styles at 8.19 kB for the item workspace and 16.18 kB
+  for media review, both above the unchanged 8 kB component error budget;
+- a bounded duplicate-style cleanup plus cohesive media-review child components reduce them to
+  8.00 kB and 7.68 kB; `npm run build` and `npm run build:native` now both produce optimized EN/RU
+  output with code `0` while the 4/8 kB budgets remain unchanged;
+- merge consequences now describe the computed visible-image result; UUID/fingerprint/checkpoint,
+  Quick and batch history stays under technical disclosure;
+- a guarded real PostgreSQL/Garage/worker/FastAPI/Angular/Playwright flow uploads and publishes two
+  synthetic images, executes one Owner merge, verifies the public survivor derivative, tombstone,
+  original-UUID media history and private CollectionItem/Wishlist rewiring, then removes the fixture;
+- an independent edit invalidates the reviewed plan with `409` and no partial merge; Reviewer is
+  UI/API read-only, while Ordinary and Guest are denied;
+- the R2D.2 design contract records the existing logo lifecycle and bounded proposals for R2D.2B
+  logo reliability/UX, R2D.2C read-only item history, and R2D.2D extension of the existing media
+  workspace. No runtime, schema, role, public DTO or authoritative ADR changes implement them.
+
+**Package gate:** `PASS` after the two real optimized builds, focused Angular/Ruff/lint/i18n checks,
+20/20 targeted PostgreSQL merge/media/batch regressions, 3/3 real merge browser scenarios, direct
+fixture verification/cleanup and original-resolution inspection of ten SHA-256-indexed responsive
+captures. Initial bundle size is 667.85 kB and retains its existing warning; no budget was raised.
+Alembic remains at sole head `20261028_0064`. Production, real data/storage, deployment and `main`
+remain untouched.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -456,7 +484,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.1 ordinary commits and normal branch push. R2D.2, R3, R7,
+Stop after R2D.2A ordinary commits and normal branch push. R2D.2B, R2D.2C, R2D.2D, R3, R7,
 merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

@@ -1,6 +1,6 @@
 # Renovation Decision Register
 
-**Status:** updated through implemented R2D.1 and the Owner-approved future R3 personal-collection
+**Status:** updated through implemented R2D.2A and the Owner-approved future R3 personal-collection
 navigation direction.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
@@ -295,6 +295,28 @@ The normative contract is
 [ADR-R2-005](adr/ADR-R2-005-duplicate-merge-publication-safety.md). No schema migration was needed.
 R2D.2 logos/provenance/activity integration, production merge/data access and R3 remain separately
 gated.
+
+### R2D.2A — Catalogue Administration Contracts & Release Build Hygiene
+
+**Decision:** `OWNER-AUTHORIZED` on 2026-10-28 from exact R2D.1 HEAD
+`42f9cedd149f90a0b062ebf41ee04aadbdd261f3`; bounded implementation is complete with
+repository/package `PASS` and is not deployed.
+
+- The real optimized localized Angular build remains the required gate. Existing 4 kB warning and
+  8 kB component-style error budgets are not raised, disabled or replaced by a development build.
+- R2D.2A may improve merge consequence wording and add guarded synthetic real-browser acceptance,
+  but ADR-R2-005 merge/publication/history/role semantics remain unchanged.
+- Existing logo, provenance and media-review runtimes are discovery inputs only. R2D.2B, R2D.2C and
+  R2D.2D are separate implementation packages requiring separate Owner authorization.
+- Future logo replacement must keep the previous active logo until verified cutover and preserve
+  rights/history; Timeline is a read-only projection over authoritative records; Owner-wide media
+  audit extends the existing protected workspace and never includes private `CollectionItem` media.
+- No new ADR is needed because R2D.2A changes no domain policy or architecture decision. The proposed
+  implementation contract is
+  [R2D.2 Catalogue Administration Contract](design/R2D2-catalogue-administration-contract.md).
+
+No schema/public DTO/role change, production access, real merge/media/logo mutation, deployment,
+R2D.2B/C/D implementation or R3 work was authorized.
 
 ## Owner-approved programme operations
 

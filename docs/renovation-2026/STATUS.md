@@ -1,19 +1,19 @@
 # Renovation Programme Status
 
-**As of:** 2026-10-28
+**As of:** 2026-10-29
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2D.2B.1 Logo Recovery Fixes & Simple Owner UX — `PASS`; stop boundary active
+**Current package:** R2D.2C Catalogue Provenance & Activity Timeline — `PASS`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
-implementation base and corrective R2D.2B.1 on `codex/renovation-r2d2b1`; exact B.1 base
-`18907f525751f4f50f0ad3c9d4ea69bf14cd4263`, backend correction `bcfb10c`, and Owner
-UX/recovery/E2E `65e1af8`; documentation closeout is recorded by final Git handoff; not merged or
-deployed
+implementation base, corrective R2D.2B.1, and R2D.2C on `codex/renovation-r2d2c`; exact R2D.2C
+base `20368fd35bab7049543dcd6fe4292c95ac43ead4`, Logos carry-over `9a3ebbd`, and Timeline
+implementation/tests `e603699`; documentation closeout is recorded by final Git handoff; not
+merged or deployed
 
-**Next package:** none authorized; R2D.2C, R2D.2D and R3 remain separate future approvals
+**Next package:** none authorized; R2D.2D and R3 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -507,6 +507,32 @@ non-Owner denial, public derivative/privacy, exact disable and fixture cleanup. 
 component CSS 7.62 kB retain existing warnings/budgets. Alembic remains sole/current
 `20261028_0065`; production and real data remain untouched and `NOT TESTED`.
 
+## R2D.2C outcome
+
+R2D.2C closes the protected per-item traceability gap and the bounded Logos visual/race carry-over:
+
+- Owner/Reviewer receive a read-only six-family Timeline projection over existing authoring,
+  provenance, media, publication, orchestration and merge sources; Ordinary receives `403` and
+  Guest `401`;
+- one SQL/cursor tuple, filter/item-bound opaque cursors, page-before-enrichment, duplicate
+  suppression and tombstone-aware identity preserve bounded truthful history without another event
+  store or backfill;
+- explicit DTO allowlists and an exact ReviewerAuth thumbnail proxy exclude raw payloads, private
+  originals/object keys, signed grants, legal evidence, worker data and private collection media;
+- the existing workspace gains a compact lazy History section with filters, pagination,
+  technical disclosure, protected previews, merge/survivor context, URL state and stale-response
+  fencing;
+- Logos now has a coherent adaptive target selector, stacked mobile fields, compact current state,
+  cleared obsolete success, and generation-fenced Load more pagination.
+
+**Package gate:** `PASS` after Ruff/mypy, 4/4 PostgreSQL Timeline integration tests, 550/550 Angular
+tests, lint, 3,442/3,442 i18n, exact optimized web/native builds, 2/2 real isolated Timeline and 3/3
+final real Logos scenarios, original-resolution inspection of 12 responsive captures, and exact
+fixture/object cleanup. Alembic downgrade/upgrade/current/check pass at sole head
+`20261029_0066`; the measured audit-resource index avoids unrelated global audit scans. Existing
+668.20 kB/component warning budgets remain visible and unchanged. Production and real data remain
+untouched and `NOT TESTED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -544,8 +570,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.2B ordinary commits and normal branch push. R2D.2C, R2D.2D, R3, R7, merge, release
-and deployment are not authorized automatically.
+Stop after R2D.2C ordinary commits and normal branch push. R2D.2D, R3, R7, merge, release and
+deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

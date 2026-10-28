@@ -1,9 +1,9 @@
 # R2D.2 Catalogue Administration Contract
 
-**Status:** R2D.2B implemented with repository/package `PASS`; R2D.2C/D remain proposed and require
-separate authorization
+**Status:** R2D.2B/B.1 and R2D.2C implemented with repository/package `PASS`; R2D.2D remains
+proposed and requires separate authorization
 
-**Date:** 2026-10-28
+**Date:** 2026-10-29
 
 **Authority:** ADR-R1-001 and ADR-R2-001–005 remain normative. This document narrows future UI and
 read-projection work; it does not change Catalogue governance, media publication, merge semantics,
@@ -25,8 +25,9 @@ Reviewer receives protected reads only; Guest and Ordinary User receive no admin
 Catalogue logos remain distinct from `CatalogueMedia`, and both remain distinct from private
 `CollectionItem` media.
 
-R2D.2A implemented none of these three runtime surfaces. R2D.2B now implements only the bounded
-logo API/UI/recovery contract below. R2D.2C/D remain proposals and are not authorized by that work.
+R2D.2A implemented none of these three runtime surfaces. R2D.2B/B.1 implements the bounded logo
+API/UI/recovery contract below, and R2D.2C implements the protected item Timeline. R2D.2D remains a
+proposal and is not authorized by those packages.
 
 ## 2. Logos — pre-R2D.2B baseline
 
@@ -221,11 +222,11 @@ Historical cohort publication, per-item publication, Quick Publish orchestration
 approval, selection, and suitability retain different meanings. The timeline may group related
 events visually, but it must not collapse them into a fictional single approval or publication.
 
-## 5. R2D.2C — proposed read-only Timeline projection
+## 5. R2D.2C — implemented read-only Timeline projection
 
 ### 5.1 API shape
 
-Proposed protected endpoint:
+Implemented protected endpoint:
 
 `GET /api/v1/catalogue/review/items/{catalogue_item_id}/timeline`
 
@@ -239,8 +240,8 @@ Each projected event contains:
   only where one source row proves more than one event;
 - exact `catalogue_item_id`, stable `event_type`, `occurred_at`, and `family`;
 - localization code plus bounded parameters, not a prelocalized persistence string;
-- permitted actor label (`Owner Admin`, `Catalogue Reviewer`, `System`, or another display-safe
-  policy result), never an email/session identity by default;
+- permitted actor label from an active display-safe public profile, never email/session identity,
+  a present-day role, or an invented system actor;
 - source descriptor and related media/publication/merge identity where role policy permits it;
 - a small allowlisted technical-detail object for the disclosure.
 
@@ -273,6 +274,26 @@ Tests must cover every event family, equal timestamps, pagination without duplic
 items, missing/deleted actors, historical cohort versus per-item events, Quick/batch parent-child
 relationships, role denial, privacy omissions, query budgets, RU/EN, responsive layouts, and
 keyboard disclosure behavior.
+
+### 5.4 R2D.2C acceptance result
+
+- all six families are projected from the mapped domain/audit sources without a new event table or
+  backfill;
+- opaque cursors bind the exact item and family context and use the same descending
+  `(occurred_at, source_rank, event_id)` tuple as SQL ordering/comparison;
+- Owner and Reviewer read; Ordinary receives `403` and Guest `401`; Reviewer gains no mutation or
+  Owner evidence endpoint;
+- DTO allowlists exclude raw payloads and private data. Thumbnail previews use a separate
+  ReviewerAuth exact-item/media proxy with `private, no-store`; no object key or presigned URL is
+  emitted;
+- original duplicate and survivor histories retain their own item identities and share only the
+  explicit merge event/context;
+- the compact lazy workspace History supports family filters, keyset Load more, URL state,
+  technical disclosure, RU/EN, Light/Dark, keyboard/focus and responsive layouts;
+- measured plans justified the additive audit-resource index at sole Alembic head
+  `20261029_0066`; no history data was migrated or rewritten.
+
+Package acceptance is repository-local. Production remains unchanged and `NOT TESTED`.
 
 ## 6. Owner-wide Media Audit — current projections
 
@@ -384,8 +405,8 @@ performance task, not a reason to weaken this package's gate.
 ## 10. Sequencing and stop boundary
 
 1. R2D.2B may implement only the logo workflow/reliability contract after separate Owner approval.
-2. R2D.2C may implement only the protected item timeline after its projection/query/privacy contract
-   is reviewed against real source tables.
+2. R2D.2C implemented only the protected item Timeline after its projection/query/privacy contract
+   was mapped and tested against the real source tables; the package is now stopped.
 3. R2D.2D may extend the existing media workspace after representative query plans and response
    contracts are approved.
 

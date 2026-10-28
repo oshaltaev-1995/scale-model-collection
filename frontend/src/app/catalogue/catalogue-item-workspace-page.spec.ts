@@ -725,6 +725,16 @@ function review(): CatalogueIllustrationReviewDetail {
     },
     public_state: 'withheld',
     public_reason: 'item_checkpoint_missing',
+    image_state: 'ready',
+    owner_action_required: true,
+    candidate_media_id: 'media-a',
+    candidate_status: 'approved',
+    candidate_thumbnail_url: '/media/thumbnail.jpg',
+    candidate_source: 'manual_upload',
+    candidate_count: 1,
+    publication_ready: true,
+    publication_blockers: [],
+    publication_state: 'unpublished',
     media_history: [
       {
         source: 'catalogue_media',

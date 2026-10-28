@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import asyncio
-import re
 from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import select
+from sqlalchemy import Integer, case, func, or_, select
+from sqlalchemy.sql import cast as sql_cast
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue_review_auth import ReviewerAuth
@@ -30,6 +30,7 @@ from scale_model_collection.catalogue_media_review import (
     cohort_readiness,
     current_selections,
     item_publication_readiness,
+    item_publication_readiness_many,
     latest_item_publications,
     publish_cohort,
     publish_item,
@@ -54,10 +55,13 @@ from scale_model_collection.models import (
     CatalogueIllustrationJob,
     CatalogueItem,
     CatalogueItemMediaDecision,
+    CatalogueItemMediaSelection,
     CatalogueManufacturer,
     CatalogueMedia,
     CatalogueMediaCohortPublication,
+    CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
+    CatalogueMediaItemPublication,
     CatalogueSeries,
 )
 from scale_model_collection.storage import StorageError
@@ -110,6 +114,31 @@ class IllustrationItemResponse(BaseModel):
     public_state: Literal["published", "withheld"]
     public_reason: str
     item_lock_version: int
+    image_state: Literal[
+        "no_image",
+        "processing",
+        "needs_review",
+        "ready",
+        "published",
+        "replacement",
+        "failed",
+    ]
+    owner_action_required: bool
+    candidate_media_id: UUID | None
+    candidate_status: str | None
+    candidate_thumbnail_url: str | None
+    candidate_source: Literal["manual_upload", "factory", "migration"] | None
+    candidate_count: int
+    publication_ready: bool
+    publication_blockers: list[str]
+    publication_state: Literal[
+        "unpublished",
+        "legacy_cohort",
+        "active",
+        "replacement_staged",
+        "update_required",
+        "revoked",
+    ]
 
 
 class IllustrationReviewSummary(BaseModel):
@@ -209,6 +238,47 @@ class ItemRevokeRequest(StrictRequest):
     reason: str = Field(min_length=1, max_length=1000)
 
 
+class BatchPreviewRequest(StrictRequest):
+    item_ids: list[UUID] = Field(min_length=1, max_length=20)
+
+    @field_validator("item_ids")
+    @classmethod
+    def unique_items(cls, value: list[UUID]) -> list[UUID]:
+        if len(set(value)) != len(value):
+            raise ValueError("duplicate item")
+        return value
+
+
+class BatchPreviewItem(BaseModel):
+    item_id: UUID
+    name: str
+    manufacturer_name: str
+    ready: bool
+    blockers: list[str]
+    readiness_fingerprint: str
+    selected_media_id: UUID | None
+    published_media_id: UUID | None
+    publication_state: Literal[
+        "unpublished",
+        "legacy_cohort",
+        "active",
+        "replacement_staged",
+        "update_required",
+        "revoked",
+    ]
+    public_projection_available: bool
+    effect: Literal["new", "replacement", "unchanged", "withheld"]
+
+
+class BatchPreviewResponse(BaseModel):
+    total: int
+    ready: int
+    blocked: int
+    replacements: int
+    unchanged: int
+    items: list[BatchPreviewItem]
+
+
 class ItemPublicationResponse(BaseModel):
     item_id: UUID
     ready: bool
@@ -248,13 +318,37 @@ def _error(exc: CatalogueIllustrationReviewError) -> HTTPException:
 def _decision_response(row: CatalogueItemMediaDecision) -> IllustrationDecisionResponse:
     return IllustrationDecisionResponse(
         id=row.id,
-        decision=row.decision,
+        decision=cast(Literal["suitable", "replacement_required"], row.decision),
         comment=row.comment,
         decision_source=row.decision_source,
         reviewer_user_id=row.reviewer_user_id,
         source_ref=row.source_ref,
         selection_fingerprint=row.selection_fingerprint.hex(),
     )
+
+
+def _publication_state(
+    readiness: Any,
+    *,
+    public_projection_available: bool,
+) -> Literal[
+    "unpublished",
+    "legacy_cohort",
+    "active",
+    "replacement_staged",
+    "update_required",
+    "revoked",
+]:
+    latest = readiness.latest_publication
+    if latest is None:
+        return "legacy_cohort" if public_projection_available else "unpublished"
+    if latest.event_type == "revoked":
+        return "revoked"
+    if not public_projection_available:
+        return "update_required"
+    if latest.readiness_fingerprint == readiness.fingerprint:
+        return "active"
+    return "replacement_staged"
 
 
 async def _item_responses(
@@ -269,8 +363,87 @@ async def _item_responses(
     decisions = await active_decisions(session, ids)
     item_publications = await latest_item_publications(session, ids)
     public_rows = await approved_primary_rows(session, ids, derivative_kind="thumbnail")
+    readiness_by_item = await item_publication_readiness_many(session, ids)
+    latest_media_rows = (
+        await session.scalars(
+            select(CatalogueMedia)
+            .where(CatalogueMedia.catalogue_item_id.in_(ids))
+            .distinct(CatalogueMedia.catalogue_item_id)
+            .order_by(
+                CatalogueMedia.catalogue_item_id,
+                CatalogueMedia.created_at.desc(),
+                CatalogueMedia.id.desc(),
+            )
+        )
+    ).all()
+    latest_media = {row.catalogue_item_id: row for row in latest_media_rows}
+    candidate_counts = {
+        item_id: count
+        for item_id, count in (
+            await session.execute(
+                select(CatalogueMedia.catalogue_item_id, func.count(CatalogueMedia.id))
+                .where(CatalogueMedia.catalogue_item_id.in_(ids))
+                .group_by(CatalogueMedia.catalogue_item_id)
+            )
+        ).all()
+    }
+    active_selection_sources = {
+        item_id: source
+        for item_id, source in (
+            await session.execute(
+                select(
+                    CatalogueItemMediaSelection.catalogue_item_id,
+                    CatalogueItemMediaSelection.source,
+                ).where(
+                    CatalogueItemMediaSelection.catalogue_item_id.in_(ids),
+                    CatalogueItemMediaSelection.superseded_at.is_(None),
+                )
+            )
+        ).all()
+    }
+    latest_ids = [row.id for row in latest_media_rows]
+    factory_media_ids = set(
+        await session.scalars(
+            select(CatalogueIllustrationAttempt.catalogue_media_id).where(
+                CatalogueIllustrationAttempt.catalogue_media_id.in_(latest_ids)
+            )
+        )
+    )
+
+    media_ids = {
+        selection.media.duplicate_of_id or selection.media.id for selection in selections.values()
+    }
+    media_ids.update(row.duplicate_of_id or row.id for row in latest_media_rows)
+    media_ids.update(media.id for media, _derivative in public_rows.values())
+    derivative_rows = (
+        await session.execute(
+            select(
+                CatalogueMediaDerivative.catalogue_media_id,
+                CatalogueMediaDerivative.kind,
+                CatalogueMediaDerivative.storage_key,
+            ).where(
+                CatalogueMediaDerivative.catalogue_media_id.in_(media_ids),
+                CatalogueMediaDerivative.kind.in_(("thumbnail", "detail")),
+            )
+        )
+    ).all()
     storage = request.app.state.storage
     settings = request.app.state.settings
+    try:
+        grants = await asyncio.gather(
+            *(
+                storage.create_read_grant(
+                    key=storage_key,
+                    expires_seconds=settings.s3_read_grant_seconds,
+                )
+                for _media_id, _kind, storage_key in derivative_rows
+            )
+        )
+    except StorageError as exc:
+        raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
+    derivative_urls: dict[UUID, dict[str, str]] = {}
+    for (media_id, kind, _storage_key), grant in zip(derivative_rows, grants, strict=True):
+        derivative_urls.setdefault(media_id, {})[kind] = grant.url
     group_by_item = {
         item_id: key
         for key, group in CATALOGUE_PRESENTATION_GROUPS.items()
@@ -289,33 +462,7 @@ async def _item_responses(
         thumbnail_url = detail_url = None
         if selection is not None:
             canonical_media_id = selection.media.duplicate_of_id or selection.media.id
-            derivatives = (
-                await session.execute(
-                    select(
-                        CatalogueMediaDerivative.kind, CatalogueMediaDerivative.storage_key
-                    ).where(
-                        CatalogueMediaDerivative.catalogue_media_id == canonical_media_id,
-                        CatalogueMediaDerivative.kind.in_(("thumbnail", "detail")),
-                    )
-                )
-            ).all()
-            try:
-                grants = await asyncio.gather(
-                    *(
-                        storage.create_read_grant(
-                            key=storage_key,
-                            expires_seconds=settings.s3_read_grant_seconds,
-                        )
-                        for _kind, storage_key in derivatives
-                    )
-                )
-            except StorageError as exc:
-                raise auth_error(
-                    "MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE
-                ) from exc
-            urls = {
-                kind: grant.url for (kind, _key), grant in zip(derivatives, grants, strict=True)
-            }
+            urls = derivative_urls.get(canonical_media_id, {})
             thumbnail_url = urls.get("thumbnail")
             detail_url = urls.get("detail")
         public = item.id in public_rows
@@ -342,6 +489,57 @@ async def _item_responses(
             public_reason = "selected_media_not_approved"
         else:
             public_reason = "no_matching_complete_cohort_publication"
+        latest_candidate = latest_media.get(item.id)
+        candidate = latest_candidate or (selection.media if selection is not None else None)
+        candidate_thumbnail_url = None
+        candidate_source: Literal["manual_upload", "factory", "migration"] | None = None
+        if candidate is not None:
+            candidate_thumbnail_url = derivative_urls.get(
+                candidate.duplicate_of_id or candidate.id, {}
+            ).get("thumbnail")
+            if candidate.id in factory_media_ids or (
+                selection is not None
+                and candidate.id == selection.media.id
+                and selection.attempt_id is not None
+            ):
+                candidate_source = "factory"
+            elif selection is not None and candidate.id == selection.media.id:
+                candidate_source = cast(
+                    Literal["manual_upload", "factory", "migration"] | None,
+                    active_selection_sources.get(item.id) or "migration",
+                )
+            elif candidate.submitter_user_id is not None:
+                candidate_source = "manual_upload"
+
+        readiness = readiness_by_item[item.id]
+        publication_state = _publication_state(
+            readiness,
+            public_projection_available=public,
+        )
+        public_media = public_rows.get(item.id)
+        public_media_id = public_media[0].id if public_media is not None else None
+        candidate_is_replacement = bool(
+            public_media_id is not None
+            and candidate is not None
+            and (candidate.duplicate_of_id or candidate.id) != public_media_id
+        )
+        candidate_status = candidate.processing_status if candidate is not None else None
+        if candidate_status in {"awaiting_upload", "quarantined", "processing"}:
+            image_state = "processing"
+        elif public and candidate_is_replacement:
+            image_state = "replacement"
+        elif public:
+            image_state = "published"
+        elif readiness.ready:
+            image_state = "ready"
+        elif review_state == "replacement_required":
+            image_state = "replacement"
+        elif candidate_status in {"failed", "rejected", "duplicate"}:
+            image_state = "failed"
+        elif selection is not None or candidate is not None:
+            image_state = "needs_review"
+        else:
+            image_state = "no_image"
         responses.append(
             IllustrationItemResponse(
                 id=item.id,
@@ -355,7 +553,10 @@ async def _item_responses(
                 series_id=item.series_id,
                 series_name=series_name,
                 presentation_group=group_by_item.get(item.id),
-                review_state=review_state,
+                review_state=cast(
+                    Literal["no_image", "requires_review", "suitable", "replacement_required"],
+                    review_state,
+                ),
                 selection=(
                     IllustrationSelectionResponse(
                         media_id=selection.media.id,
@@ -373,9 +574,250 @@ async def _item_responses(
                 public_state="published" if public else "withheld",
                 public_reason=public_reason,
                 item_lock_version=item.lock_version,
+                image_state=cast(
+                    Literal[
+                        "no_image",
+                        "processing",
+                        "needs_review",
+                        "ready",
+                        "published",
+                        "replacement",
+                        "failed",
+                    ],
+                    image_state,
+                ),
+                owner_action_required=image_state not in {"processing", "published"},
+                candidate_media_id=candidate.id if candidate is not None else None,
+                candidate_status=candidate_status,
+                candidate_thumbnail_url=candidate_thumbnail_url,
+                candidate_source=candidate_source,
+                candidate_count=candidate_counts.get(item.id, 0),
+                publication_ready=readiness.ready,
+                publication_blockers=list(readiness.blockers),
+                publication_state=publication_state,
             )
         )
     return responses
+
+
+def _natural_text_order(value: Any) -> tuple[Any, ...]:
+    cleaned = func.btrim(value)
+    first_number = func.substring(cleaned, r"([0-9]+)")
+    return (
+        case((value.is_(None), 1), else_=0),
+        case((cleaned.op("~")(r"^[0-9]+$"), 0), else_=1),
+        func.lower(func.regexp_replace(cleaned, r"[0-9].*$", "")),
+        sql_cast(func.nullif(first_number, ""), Integer).nulls_last(),
+        func.lower(cleaned),
+    )
+
+
+def _selection_exists() -> ColumnElement[bool]:
+    persisted = (
+        select(CatalogueItemMediaSelection.id)
+        .where(
+            CatalogueItemMediaSelection.catalogue_item_id == CatalogueItem.id,
+            CatalogueItemMediaSelection.superseded_at.is_(None),
+        )
+        .exists()
+    )
+    factory = (
+        select(CatalogueIllustrationAttempt.id)
+        .join(
+            CatalogueIllustrationJob,
+            CatalogueIllustrationJob.id == CatalogueIllustrationAttempt.illustration_job_id,
+        )
+        .join(
+            CatalogueIllustrationItemPlan,
+            CatalogueIllustrationItemPlan.illustration_job_id == CatalogueIllustrationJob.id,
+        )
+        .join(CatalogueMedia, CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id)
+        .where(
+            CatalogueIllustrationItemPlan.catalogue_item_id == CatalogueItem.id,
+            CatalogueIllustrationAttempt.attempt_number
+            == CatalogueIllustrationJob.selected_attempt_number,
+            CatalogueIllustrationJob.status == "published",
+            CatalogueMedia.content_sha256.is_not(None),
+        )
+        .exists()
+    )
+    primary = (
+        select(CatalogueMedia.id)
+        .where(
+            CatalogueMedia.catalogue_item_id == CatalogueItem.id,
+            CatalogueMedia.processing_status == "approved",
+            CatalogueMedia.is_primary.is_(True),
+            CatalogueMedia.content_sha256.is_not(None),
+        )
+        .exists()
+    )
+    return or_(persisted, factory, primary)
+
+
+def _decision_exists(decision: str | None = None) -> ColumnElement[bool]:
+    predicates: list[ColumnElement[bool]] = [
+        CatalogueItemMediaDecision.catalogue_item_id == CatalogueItem.id,
+        CatalogueItemMediaDecision.superseded_at.is_(None),
+    ]
+    if decision is not None:
+        predicates.append(CatalogueItemMediaDecision.decision == decision)
+    return select(CatalogueItemMediaDecision.id).where(*predicates).exists()
+
+
+def _latest_media_id() -> Any:
+    return (
+        select(CatalogueMedia.id)
+        .where(CatalogueMedia.catalogue_item_id == CatalogueItem.id)
+        .order_by(CatalogueMedia.created_at.desc(), CatalogueMedia.id.desc())
+        .limit(1)
+        .correlate(CatalogueItem)
+        .scalar_subquery()
+    )
+
+
+def _latest_media_status(*statuses: str) -> ColumnElement[bool]:
+    return (
+        select(CatalogueMedia.id)
+        .where(
+            CatalogueMedia.id == _latest_media_id(),
+            CatalogueMedia.processing_status.in_(statuses),
+        )
+        .exists()
+    )
+
+
+def _item_publication_exists() -> ColumnElement[bool]:
+    return (
+        select(CatalogueMediaItemPublication.id)
+        .where(CatalogueMediaItemPublication.catalogue_item_id == CatalogueItem.id)
+        .exists()
+    )
+
+
+def _latest_item_publication_id() -> Any:
+    return (
+        select(CatalogueMediaItemPublication.id)
+        .where(CatalogueMediaItemPublication.catalogue_item_id == CatalogueItem.id)
+        .order_by(CatalogueMediaItemPublication.event_number.desc())
+        .limit(1)
+        .correlate(CatalogueItem)
+        .scalar_subquery()
+    )
+
+
+def _public_basis_exists() -> ColumnElement[bool]:
+    current_item = (
+        select(CatalogueMediaItemPublication.id)
+        .where(
+            CatalogueMediaItemPublication.id == _latest_item_publication_id(),
+            CatalogueMediaItemPublication.event_type == "published",
+        )
+        .exists()
+    )
+    legacy = (
+        select(CatalogueMediaCohortPublicationItem.publication_id)
+        .join(
+            CatalogueMediaCohortPublication,
+            CatalogueMediaCohortPublication.id
+            == CatalogueMediaCohortPublicationItem.publication_id,
+        )
+        .where(
+            CatalogueMediaCohortPublicationItem.catalogue_item_id == CatalogueItem.id,
+            CatalogueMediaCohortPublication.revoked_at.is_(None),
+            CatalogueMediaCohortPublication.policy_version == PUBLIC_MEDIA_POLICY_VERSION,
+            ~_item_publication_exists(),
+        )
+        .exists()
+    )
+    return or_(current_item, legacy)
+
+
+def _candidate_source_predicate(source: str) -> ColumnElement[bool]:
+    persisted_for_latest = (
+        select(CatalogueItemMediaSelection.id)
+        .where(
+            CatalogueItemMediaSelection.catalogue_item_id == CatalogueItem.id,
+            CatalogueItemMediaSelection.catalogue_media_id == _latest_media_id(),
+            CatalogueItemMediaSelection.superseded_at.is_(None),
+            CatalogueItemMediaSelection.source == source,
+        )
+        .correlate(CatalogueItem)
+        .exists()
+    )
+    if source == "factory":
+        factory_latest = (
+            select(CatalogueIllustrationAttempt.id)
+            .where(CatalogueIllustrationAttempt.catalogue_media_id == _latest_media_id())
+            .correlate(CatalogueItem)
+            .exists()
+        )
+        return or_(persisted_for_latest, factory_latest)
+    if source == "manual_upload":
+        historical_latest = (
+            select(CatalogueItemMediaSelection.id)
+            .where(
+                CatalogueItemMediaSelection.catalogue_item_id == CatalogueItem.id,
+                CatalogueItemMediaSelection.catalogue_media_id == _latest_media_id(),
+                CatalogueItemMediaSelection.superseded_at.is_(None),
+                CatalogueItemMediaSelection.source == "migration",
+            )
+            .correlate(CatalogueItem)
+            .exists()
+        )
+        manual_latest = (
+            select(CatalogueMedia.id)
+            .where(
+                CatalogueMedia.id == _latest_media_id(),
+                CatalogueMedia.submitter_user_id.is_not(None),
+                ~historical_latest,
+                ~select(CatalogueIllustrationAttempt.id)
+                .where(CatalogueIllustrationAttempt.catalogue_media_id == CatalogueMedia.id)
+                .exists(),
+            )
+            .correlate(CatalogueItem)
+            .exists()
+        )
+        return or_(persisted_for_latest, manual_latest)
+    return persisted_for_latest
+
+
+def _review_state_predicate(state: str) -> ColumnElement[bool]:
+    selection = _selection_exists()
+    suitable = _decision_exists("suitable")
+    replacement = _decision_exists("replacement_required")
+    if state == "no_image":
+        return ~selection
+    if state == "suitable":
+        return suitable
+    if state == "replacement_required":
+        return replacement
+    return selection & ~suitable & ~replacement
+
+
+def _queue_state_predicate(state: str) -> ColumnElement[bool]:
+    selection = _selection_exists()
+    public = _public_basis_exists()
+    processing = _latest_media_status("awaiting_upload", "quarantined", "processing")
+    failed = _latest_media_status("failed", "rejected", "duplicate")
+    pending_review = _latest_media_status("pending_review")
+    suitable = _decision_exists("suitable")
+    replacement = _decision_exists("replacement_required")
+    if state == "no_image":
+        return (
+            ~selection
+            & ~select(CatalogueMedia.id)
+            .where(CatalogueMedia.catalogue_item_id == CatalogueItem.id)
+            .exists()
+        )
+    if state == "processing":
+        return processing
+    if state == "needs_review":
+        return pending_review | failed | (selection & ~suitable & ~replacement)
+    if state == "ready":
+        return suitable & ~public
+    if state == "published":
+        return public
+    return replacement | (public & (pending_review | processing | failed))
 
 
 @router.get("/items", response_model=IllustrationItemPage)
@@ -391,6 +833,11 @@ async def list_items(
     presentation_group: str | None = None,
     review_state: Literal["no_image", "requires_review", "suitable", "replacement_required"]
     | None = None,
+    queue_state: Literal[
+        "no_image", "processing", "needs_review", "ready", "published", "replacement"
+    ]
+    | None = None,
+    candidate_source: Literal["manual_upload", "factory", "migration"] | None = None,
     q: Annotated[str | None, Query(max_length=200)] = None,
 ) -> IllustrationItemPage:
     predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
@@ -429,51 +876,76 @@ async def list_items(
         if group is None:
             raise auth_error("CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN", status.HTTP_404_NOT_FOUND)
         predicates.append(CatalogueItem.id.in_(group.item_ids))
+    summary_predicates = list(predicates)
+    if candidate_source is not None:
+        source_predicate = _candidate_source_predicate(candidate_source)
+        summary_predicates.append(source_predicate)
+        predicates.append(source_predicate)
+    if review_state is not None:
+        predicates.append(_review_state_predicate(review_state))
+    if queue_state is not None:
+        predicates.append(_queue_state_predicate(queue_state))
+
     locale = requested_locale(request, _auth.user.preferred_locale)
+    base_from = (
+        select(CatalogueItem, CatalogueManufacturer.name, CatalogueSeries.name)
+        .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+        .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+    )
+    total = int(
+        await session.scalar(
+            select(func.count()).select_from(base_from.where(*predicates).subquery())
+        )
+        or 0
+    )
+    summary_row = (
+        await session.execute(
+            select(
+                func.count(CatalogueItem.id),
+                func.count(CatalogueItem.id).filter(_review_state_predicate("suitable")),
+                func.count(CatalogueItem.id).filter(_review_state_predicate("requires_review")),
+                func.count(CatalogueItem.id).filter(
+                    _review_state_predicate("replacement_required")
+                ),
+                func.count(CatalogueItem.id).filter(_review_state_predicate("no_image")),
+                func.count(CatalogueItem.id).filter(_public_basis_exists()),
+            )
+            .select_from(CatalogueItem)
+            .join(
+                CatalogueManufacturer,
+                CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+            )
+            .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+            .where(*summary_predicates)
+        )
+    ).one()
+
+    if presentation_group is not None:
+        ordinal = CATALOGUE_PRESENTATION_GROUPS[presentation_group].ordinal_by_item_id
+        order_by: tuple[Any, ...] = (
+            case(ordinal, value=CatalogueItem.id, else_=len(ordinal) + 1),
+            CatalogueItem.id,
+        )
+    else:
+        order_by = (
+            CatalogueManufacturer.normalized_name,
+            case((CatalogueSeries.normalized_name.is_(None), 1), else_=0),
+            CatalogueSeries.normalized_name,
+            *_natural_text_order(CatalogueItem.issue_number),
+            *_natural_text_order(CatalogueItem.article_number),
+            catalogue_item_sort_expression(locale),
+            CatalogueItem.id,
+        )
+
     rows = (
         await session.execute(
-            select(CatalogueItem, CatalogueManufacturer.name, CatalogueSeries.name)
-            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
-            .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
-            .where(*predicates)
-            .order_by(
-                CatalogueManufacturer.name,
-                CatalogueSeries.name,
-                CatalogueItem.issue_number,
-                CatalogueItem.article_number,
-                catalogue_item_sort_expression(locale),
-                CatalogueItem.id,
-            )
+            base_from.where(*predicates)
+            .order_by(*order_by)
+            .offset((page - 1) * page_size)
+            .limit(page_size)
         )
     ).all()
     row_tuples = [tuple(row) for row in rows]
-    if presentation_group is not None:
-        ordinal = CATALOGUE_PRESENTATION_GROUPS[presentation_group].ordinal_by_item_id
-        row_tuples.sort(key=lambda value: ordinal[value[0].id])
-    else:
-
-        def natural_issue_key(value: tuple[Any, ...]) -> tuple[object, ...]:
-            item, manufacturer_name, series_name = value
-            issue = (item.issue_number or "").strip()
-            parts = tuple(
-                (0, int(part)) if part.isdigit() else (1, part.casefold())
-                for part in re.split(r"(\d+)", issue)
-                if part
-            )
-            return (
-                str(manufacturer_name).casefold(),
-                str(series_name or "").casefold(),
-                0 if issue and issue.isdigit() else 1 if issue else 2,
-                parts,
-                (item.article_number or "").casefold(),
-                catalogue_item_display_name(item, locale).casefold(),
-                str(item.id),
-            )
-
-        row_tuples.sort(key=natural_issue_key)
-    summary_ids = [row[0].id for row in row_tuples]
-    states = await _review_states(session, summary_ids)
-    public_rows = await approved_primary_rows(session, summary_ids, derivative_kind="thumbnail")
     scope_kind: Literal["catalogue", "manufacturer", "series", "presentation_group"]
     scope_key: str | None
     if presentation_group is not None:
@@ -490,23 +962,17 @@ async def list_items(
         scope_kind=scope_kind,
         scope_key=scope_key,
         search_applied=search_applied,
-        item_count=len(summary_ids),
-        suitable_count=sum(state == "suitable" for state in states.values()),
-        requires_review_count=sum(state == "requires_review" for state in states.values()),
-        replacement_required_count=sum(
-            state == "replacement_required" for state in states.values()
-        ),
-        no_image_count=sum(state == "no_image" for state in states.values()),
-        published_count=len(public_rows),
+        item_count=int(summary_row[0]),
+        suitable_count=int(summary_row[1]),
+        requires_review_count=int(summary_row[2]),
+        replacement_required_count=int(summary_row[3]),
+        no_image_count=int(summary_row[4]),
+        published_count=int(summary_row[5]),
     )
-    if review_state is not None:
-        row_tuples = [row for row in row_tuples if states[row[0].id] == review_state]
-    total = len(row_tuples)
-    start = (page - 1) * page_size
     projected = await _item_responses(
         request,
         session,
-        row_tuples[start : start + page_size],
+        row_tuples,
         locale=locale,
     )
     cohort = None
@@ -528,24 +994,84 @@ async def list_items(
     )
 
 
-async def _review_states(
-    session: DBSession, item_ids: list[UUID]
-) -> dict[UUID, Literal["no_image", "requires_review", "suitable", "replacement_required"]]:
-    selections = await current_selections(session, item_ids)
-    decisions = await active_decisions(session, item_ids)
-    result: dict[
-        UUID, Literal["no_image", "requires_review", "suitable", "replacement_required"]
-    ] = {}
-    for item_id in item_ids:
-        selection = selections.get(item_id)
-        decision = decisions.get(item_id)
-        if selection is None:
-            result[item_id] = "no_image"
-        elif decision is None or decision.selection_fingerprint != selection.fingerprint:
-            result[item_id] = "requires_review"
+@router.post("/items/batch-preview", response_model=BatchPreviewResponse)
+async def batch_preview(
+    payload: BatchPreviewRequest,
+    request: Request,
+    auth: ReviewerAuth,
+    session: DBSession,
+) -> BatchPreviewResponse:
+    """Return an exact, non-mutating preview for a bounded selection of Catalogue items."""
+
+    readiness_by_item = await item_publication_readiness_many(session, payload.item_ids)
+    if len(readiness_by_item) != len(payload.item_ids):
+        raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    public_rows = await approved_primary_rows(
+        session, payload.item_ids, derivative_kind="thumbnail"
+    )
+    locale = requested_locale(request, auth.user.preferred_locale)
+    item_rows = (
+        await session.execute(
+            select(CatalogueItem, CatalogueManufacturer.name)
+            .join(
+                CatalogueManufacturer,
+                CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+            )
+            .where(CatalogueItem.id.in_(payload.item_ids))
+        )
+    ).all()
+    names = {
+        item.id: (catalogue_item_display_name(item, locale), manufacturer_name)
+        for item, manufacturer_name in item_rows
+    }
+    items: list[BatchPreviewItem] = []
+    for item_id in payload.item_ids:
+        readiness = readiness_by_item[item_id]
+        public = item_id in public_rows
+        publication_state = _publication_state(
+            readiness,
+            public_projection_available=public,
+        )
+        published_media_id = public_rows[item_id][0].id if public else None
+        selected_media_id = readiness.selection.media.id if readiness.selection else None
+        selected_projection_media_id = (
+            readiness.selection.media.duplicate_of_id or readiness.selection.media.id
+            if readiness.selection
+            else None
+        )
+        if readiness.ready:
+            if not public:
+                effect: Literal["new", "replacement", "unchanged", "withheld"] = "new"
+            elif published_media_id == selected_projection_media_id:
+                effect = "unchanged"
+            else:
+                effect = "replacement"
         else:
-            result[item_id] = cast(Literal["suitable", "replacement_required"], decision.decision)
-    return result
+            effect = "unchanged" if public else "withheld"
+        name, manufacturer_name = names[item_id]
+        items.append(
+            BatchPreviewItem(
+                item_id=item_id,
+                name=name,
+                manufacturer_name=manufacturer_name,
+                ready=readiness.ready,
+                blockers=list(readiness.blockers),
+                readiness_fingerprint=readiness.publication_fingerprint.hex(),
+                selected_media_id=selected_media_id,
+                published_media_id=published_media_id,
+                publication_state=publication_state,
+                public_projection_available=public,
+                effect=effect,
+            )
+        )
+    return BatchPreviewResponse(
+        total=len(items),
+        ready=sum(item.ready for item in items),
+        blocked=sum(not item.ready for item in items),
+        replacements=sum(item.effect == "replacement" for item in items),
+        unchanged=sum(item.effect == "unchanged" for item in items),
+        items=items,
+    )
 
 
 @router.get("/items/{item_id}", response_model=IllustrationItemDetail)
@@ -880,7 +1406,7 @@ async def _cohort_response(session: DBSession, scope_kind: str, scope_key: str) 
     else:
         publication_state = "unpublished"
     return CohortResponse(
-        scope_kind=scope_kind,
+        scope_kind=cast(Literal["manufacturer", "series", "presentation_group"], scope_kind),
         scope_key=scope_key,
         item_count=len(readiness.item_ids),
         ready_count=readiness.ready_count,

@@ -1,10 +1,10 @@
 <section class="catalogue-media-review-page">
   <header class="page-header">
-    <p class="eyebrow" i18n="@@catalogueMediaReviewerEyebrow">Catalogue reviewer</p>
-    <h1 i18n="@@catalogueIllustrationReviewTitle">Illustration review</h1>
+    <p class="eyebrow" i18n="@@catalogueMediaReviewerEyebrow">Catalogue administration</p>
+    <h1 i18n="@@catalogueIllustrationReviewTitle">Image review queue</h1>
     <p i18n="@@catalogueIllustrationReviewIntro">
-      Review one Catalogue release at a time. Review suitability and public publication are separate
-      decisions.
+      Find image candidates, check publication readiness, and open only the models that need
+      attention.
     </p>
   </header>
 
@@ -289,17 +289,36 @@
         </select>
       </label>
       <label>
-        <span i18n="@@catalogueIllustrationReviewStatus">Review status</span>
-        <select name="reviewState" [(ngModel)]="reviewState">
-          <option value="" i18n="@@catalogueIllustrationAllReviewStates">All review states</option>
-          <option value="requires_review" i18n="@@catalogueIllustrationRequiresReview">
-            Requires review
+        <span i18n="@@catalogueIllustrationQueueStatusFilter">Image status</span>
+        <select name="queueState" [(ngModel)]="queueState">
+          <option value="" i18n="@@catalogueIllustrationQueueAllStates">All image states</option>
+          <option value="no_image" i18n="@@catalogueIllustrationQueueNoImage">No image</option>
+          <option value="processing" i18n="@@catalogueIllustrationQueueProcessing">
+            Processing
           </option>
-          <option value="suitable" i18n="@@catalogueIllustrationSuitable">Suitable</option>
-          <option value="replacement_required" i18n="@@catalogueIllustrationReplacementRequired">
-            Replacement required
+          <option value="needs_review" i18n="@@catalogueIllustrationQueueNeedsReview">
+            Needs review
           </option>
-          <option value="no_image" i18n="@@catalogueIllustrationMissingImage">Missing image</option>
+          <option value="ready" i18n="@@catalogueIllustrationQueueReady">Ready to publish</option>
+          <option value="published" i18n="@@catalogueIllustrationQueuePublished">Published</option>
+          <option value="replacement" i18n="@@catalogueIllustrationQueueReplacement">
+            Replacement prepared
+          </option>
+        </select>
+      </label>
+      <label>
+        <span i18n="@@catalogueIllustrationSourceFilter">Candidate source</span>
+        <select name="candidateSource" [(ngModel)]="candidateSource">
+          <option value="" i18n="@@catalogueIllustrationSourceAll">All sources</option>
+          <option value="manual_upload" i18n="@@catalogueIllustrationSourceManual">
+            Manual upload
+          </option>
+          <option value="factory" i18n="@@catalogueIllustrationSourceFactory">
+            Factory candidate
+          </option>
+          <option value="migration" i18n="@@catalogueIllustrationSourceMigration">
+            Historical image
+          </option>
         </select>
       </label>
       <div class="filter-actions">
@@ -310,54 +329,140 @@
       </div>
     </form>
 
-    <section
-      class="readiness"
-      id="review-grid-return"
-      tabindex="-1"
-      aria-label="Illustration review readiness"
-      i18n-aria-label="@@catalogueIllustrationReadiness"
-    >
+    <section class="queue-overview" id="review-grid-return" tabindex="-1">
       <p class="readiness-scope">
         <strong>{{ summaryScopeLabel() }}</strong>
-        <span i18n="@@catalogueIllustrationSummaryBeforeStatus">
-          Summary before the review-status filter; the search query is included.
-        </span>
-        @if (!readiness().search_applied) {
-          <span i18n="@@catalogueIllustrationSummaryNoSearch">No search query applied.</span>
-        }
         <span>
           {{ total() }}
-          <span i18n="@@catalogueIllustrationFilteredResults">results after all filters</span>
+          <span i18n="@@catalogueIllustrationQueueResults">models in this view</span>
         </span>
       </p>
-      <div>
-        <strong>{{ readiness().total }}</strong
-        ><span i18n="@@catalogueIllustrationReadinessTotal">Total</span>
-      </div>
-      <div>
-        <strong>{{ readiness().suitable }}</strong
-        ><span i18n="@@catalogueIllustrationSuitable">Suitable</span>
-      </div>
-      <div>
-        <strong>{{ readiness().requires_review }}</strong
-        ><span i18n="@@catalogueIllustrationRequiresReview">Requires review</span>
-      </div>
-      <div>
-        <strong>{{ readiness().replacement_required }}</strong
-        ><span i18n="@@catalogueIllustrationReplacementRequired">Replacement required</span>
-      </div>
-      <div>
-        <strong>{{ readiness().no_image }}</strong
-        ><span i18n="@@catalogueIllustrationMissingImage">Missing image</span>
-      </div>
-      <div class="publication-summary">
-        <strong
-          >{{ readiness().published }}
-          <span i18n="@@catalogueIllustrationPublishedCount">published</span></strong
-        >
-        <span i18n="@@catalogueIllustrationPublishedInSelection">in this selected set</span>
-      </div>
+      <details>
+        <summary i18n="@@catalogueIllustrationQueueSummary">Catalogue summary</summary>
+        <div class="summary-counts">
+          <span
+            ><strong>{{ readiness().total }}</strong>
+            <span i18n="@@catalogueIllustrationReadinessTotal">Total</span></span
+          >
+          <span
+            ><strong>{{ readiness().suitable }}</strong>
+            <span i18n="@@catalogueIllustrationSuitable">Suitable</span></span
+          >
+          <span
+            ><strong>{{ readiness().requires_review }}</strong>
+            <span i18n="@@catalogueIllustrationRequiresReview">Requires review</span></span
+          >
+          <span
+            ><strong>{{ readiness().replacement_required }}</strong>
+            <span i18n="@@catalogueIllustrationReplacementRequired"
+              >Replacement required</span
+            ></span
+          >
+          <span
+            ><strong>{{ readiness().no_image }}</strong>
+            <span i18n="@@catalogueIllustrationMissingImage">Missing image</span></span
+          >
+          <span
+            ><strong>{{ readiness().published }}</strong>
+            <span i18n="@@catalogueIllustrationPublishedCount">published</span></span
+          >
+        </div>
+      </details>
     </section>
+
+    @if (selectedCount()) {
+      <section class="selection-bar" aria-live="polite">
+        <div>
+          <strong>
+            {{ selectedCount() }}
+            <span i18n="@@catalogueIllustrationSelectedModels">models selected</span>
+          </strong>
+          <span i18n="@@catalogueIllustrationBatchPreviewOnly">
+            Preview checks readiness; it does not publish or change any model.
+          </span>
+        </div>
+        <div class="selection-actions">
+          <button
+            type="button"
+            (click)="previewSelection()"
+            [disabled]="batchLoading()"
+            i18n="@@catalogueIllustrationPreviewSelection"
+          >
+            Preview readiness
+          </button>
+          <button
+            class="secondary"
+            type="button"
+            (click)="clearSelection()"
+            i18n="@@catalogueIllustrationClearSelection"
+          >
+            Clear selection
+          </button>
+        </div>
+      </section>
+    }
+
+    @if (batchLoading()) {
+      <p role="status" i18n="@@catalogueIllustrationPreviewLoading">
+        Checking exact publication readiness…
+      </p>
+    }
+
+    @if (batchPreview(); as preview) {
+      <section class="batch-preview" aria-labelledby="batch-preview-title">
+        <header>
+          <div>
+            <p class="eyebrow" i18n="@@catalogueIllustrationReadOnlyPreview">Read-only preview</p>
+            <h2 id="batch-preview-title" i18n="@@catalogueIllustrationPreviewTitle">
+              Selected models
+            </h2>
+          </div>
+          <div class="preview-totals">
+            <span
+              ><strong>{{ preview.ready }}</strong>
+              <span i18n="@@catalogueIllustrationPreviewReady">ready</span></span
+            >
+            <span
+              ><strong>{{ preview.blocked }}</strong>
+              <span i18n="@@catalogueIllustrationPreviewBlocked">blocked</span></span
+            >
+            <span
+              ><strong>{{ preview.replacements }}</strong>
+              <span i18n="@@catalogueIllustrationPreviewReplacements">replacements</span></span
+            >
+            <span
+              ><strong>{{ preview.unchanged }}</strong>
+              <span i18n="@@catalogueIllustrationPreviewUnchanged">unchanged</span></span
+            >
+          </div>
+        </header>
+        <p class="preview-note" i18n="@@catalogueIllustrationPreviewNoMutation">
+          This is an exact check of the current selection, suitability, rights, derivatives and
+          publication checkpoint. No publication action is available in R2C.1.
+        </p>
+        <ol class="preview-list">
+          @for (entry of preview.items; track entry.item_id) {
+            <li [class.blocked]="!entry.ready">
+              <div>
+                <strong>{{ entry.manufacturer_name }} · {{ entry.name }}</strong>
+                <span>{{ effectLabel(entry.effect) }}</span>
+              </div>
+              @if (entry.ready) {
+                <span class="ready-label" i18n="@@catalogueIllustrationPreviewItemReady"
+                  >Ready</span
+                >
+              } @else {
+                <ul>
+                  @for (blocker of entry.blockers; track blocker) {
+                    <li>{{ blockerLabel(blocker) }}</li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ol>
+      </section>
+    }
 
     @if (loading()) {
       <p role="status" i18n="@@catalogueMediaReviewLoading">Loading Catalogue image review…</p>
@@ -371,33 +476,52 @@
     } @else {
       <div class="review-grid">
         @for (item of rows(); track item.id) {
-          <button
-            class="review-card"
-            type="button"
-            [id]="'review-item-' + item.id"
-            (click)="openItem(item)"
-          >
+          <article class="review-card" [class.selected]="isSelected(item.id)">
+            <label class="card-select">
+              <input
+                type="checkbox"
+                [checked]="isSelected(item.id)"
+                (change)="toggleSelection(item.id, $any($event.target).checked)"
+              />
+              <span>
+                <span i18n="@@catalogueIllustrationSelectModel">Select model</span>
+                <span class="sr-only">: {{ item.manufacturer_name }} {{ item.name }}</span>
+              </span>
+            </label>
             <span class="card-media">
-              @if (selectedMediaUrl(item); as imageUrl) {
+              @if (cardMediaUrl(item); as imageUrl) {
                 <img [src]="imageUrl" [alt]="item.manufacturer_name + ' ' + item.name" />
               } @else {
                 <app-catalogue-media-placeholder />
               }
+              <span class="image-state" [attr.data-state]="item.image_state">
+                {{ imageStateLabel(item.image_state) }}
+              </span>
             </span>
             <span class="card-copy">
               <span class="maker">{{ item.manufacturer_name }}</span>
               <strong>{{ item.name }}</strong>
               <span>{{ itemMeta(item) }}</span>
-              <span class="card-statuses">
-                <span [attr.data-state]="item.review_state">{{
-                  reviewLabel(item.review_state)
-                }}</span>
-                <span [attr.data-state]="item.public_state">{{
-                  publicLabel(item.public_state)
-                }}</span>
+              <span class="candidate-meta">
+                {{ candidateSourceLabel(item.candidate_source) }} ·
+                {{ item.candidate_count }}
+                {{ candidateCountNoun(item.candidate_count) }}
               </span>
+              <span class="publication-state">{{
+                publicationStateLabel(item.publication_state)
+              }}</span>
+              <span class="owner-action">{{ ownerActionLabel(item) }}</span>
+              <button
+                class="open-item"
+                type="button"
+                [id]="'review-item-' + item.id"
+                (click)="openItem(item)"
+              >
+                <span i18n="@@catalogueIllustrationOpenReview">Review model</span>
+                <span class="sr-only">: {{ item.manufacturer_name }} {{ item.name }}</span>
+              </button>
             </span>
-          </button>
+          </article>
         }
       </div>
 

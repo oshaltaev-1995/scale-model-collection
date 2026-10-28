@@ -23,7 +23,7 @@
 .review-tools {
   @include data.toolbar;
   display: grid;
-  grid-template-columns: minmax(15rem, 2fr) repeat(3, minmax(11rem, 1fr));
+  grid-template-columns: minmax(15rem, 2fr) repeat(4, minmax(10rem, 1fr));
   align-items: end;
 }
 
@@ -77,13 +77,14 @@ button.danger {
   color: var(--smc-danger);
 }
 
-.readiness {
+.queue-overview {
+  @include data.surface;
   display: grid;
-  grid-template-columns: repeat(5, minmax(7rem, 1fr)) minmax(13rem, 1.7fr);
   gap: 0.65rem;
+  padding-block: 0.85rem;
 }
 
-.readiness:focus-visible {
+.queue-overview:focus-visible {
   outline: 0.2rem solid var(--smc-focus-ring);
   outline-offset: 0.2rem;
 }
@@ -97,22 +98,146 @@ button.danger {
   color: var(--smc-text-muted);
 }
 
-.readiness > div {
-  display: grid;
-  align-content: start;
-  gap: 0.25rem;
-  padding: 0.75rem;
+.queue-overview details,
+.queue-overview summary {
+  min-width: 0;
+}
+
+.queue-overview summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.summary-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.7rem;
+}
+
+.summary-counts > span {
+  display: flex;
+  gap: 0.35rem;
+  align-items: baseline;
+  padding: 0.4rem 0.65rem;
   border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  background: var(--smc-surface-subtle);
+}
+
+.selection-bar {
+  position: sticky;
+  z-index: 4;
+  bottom: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--smc-border-strong);
+  border-radius: var(--ov-radius-lg);
+  background: color-mix(in srgb, var(--smc-surface) 94%, transparent);
+  box-shadow: var(--smc-shadow);
+  backdrop-filter: blur(0.8rem);
+}
+
+.selection-bar > div:first-child {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.selection-bar > div:first-child > span {
+  color: var(--smc-text-muted);
+  font-size: 0.85rem;
+}
+
+.selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.batch-preview {
+  @include data.surface;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.batch-preview > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.batch-preview h2,
+.batch-preview p {
+  margin-block: 0;
+}
+
+.preview-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.preview-totals > span {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  background: var(--smc-surface-subtle);
+}
+
+.preview-note {
+  max-width: 68rem;
+  color: var(--smc-text-muted);
+}
+
+.preview-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preview-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--smc-success-border);
   border-radius: var(--ov-radius-md);
-  background: var(--smc-surface);
+  background: var(--smc-surface-subtle);
 }
 
-.readiness strong {
-  font-size: 1.2rem;
+.preview-list > li.blocked {
+  border-color: var(--smc-warning-border);
 }
 
-.publication-summary strong {
-  font-size: 1rem;
+.preview-list > li > div {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.preview-list > li > div > span,
+.preview-list ul {
+  color: var(--smc-text-muted);
+}
+
+.preview-list ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.ready-label {
+  color: var(--smc-success);
+  font-weight: 700;
 }
 
 .review-grid {
@@ -123,6 +248,7 @@ button.danger {
 
 .review-card {
   display: grid;
+  grid-template-rows: auto auto 1fr;
   min-width: 0;
   overflow: hidden;
   padding: 0;
@@ -137,15 +263,55 @@ button.danger {
 .review-card:hover,
 .review-card:focus-visible {
   border-color: var(--smc-accent);
-  transform: translateY(-1px);
+}
+
+.review-card.selected {
+  border-color: var(--smc-accent);
+  box-shadow: 0 0 0 0.12rem color-mix(in srgb, var(--smc-accent) 38%, transparent);
+}
+
+.card-select {
+  display: flex;
+  grid-template-columns: none;
+  min-height: 2.75rem;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--smc-border);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card-select input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
 }
 
 .card-media {
+  position: relative;
   display: grid;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   place-items: stretch;
   background: var(--smc-surface-subtle);
+}
+
+.image-state {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inset-inline-start: 0.6rem;
+  max-width: calc(100% - 1.2rem);
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--smc-border-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--smc-surface) 92%, transparent);
+  color: var(--smc-text);
+  font-size: 0.78rem;
+  font-weight: 750;
+  backdrop-filter: blur(0.45rem);
 }
 
 .card-media img,
@@ -157,7 +323,25 @@ button.danger {
 }
 
 .card-copy {
+  align-content: start;
   padding: 0.85rem;
+}
+
+.candidate-meta,
+.publication-state {
+  color: var(--smc-text-muted);
+  font-size: 0.84rem;
+}
+
+.owner-action {
+  padding-block-start: 0.35rem;
+  border-block-start: 1px solid var(--smc-border);
+  font-weight: 700;
+}
+
+.open-item {
+  width: 100%;
+  margin-top: 0.2rem;
 }
 
 .maker {
@@ -360,10 +544,6 @@ button.danger {
   .review-tools {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .readiness {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 52rem) {
@@ -384,7 +564,6 @@ button.danger {
   }
 
   .review-tools,
-  .readiness,
   .review-grid,
   .alternative-grid,
   .related-list {
@@ -392,9 +571,23 @@ button.danger {
   }
 
   .filter-actions,
-  .decision-actions {
+  .decision-actions,
+  .selection-actions {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .selection-bar {
+    bottom: 0.25rem;
+    align-items: stretch;
+  }
+
+  .selection-actions button {
+    width: 100%;
+  }
+
+  .preview-list > li {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .technical-details div {

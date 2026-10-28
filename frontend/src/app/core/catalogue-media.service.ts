@@ -7,6 +7,12 @@ import { API_BASE_URL } from './api-base-url';
 export type CatalogueIllustrationReviewState =
   'requires_review' | 'suitable' | 'replacement_required' | 'no_image';
 export type CatalogueIllustrationPublicState = 'published' | 'withheld';
+export type CatalogueIllustrationQueueState =
+  'no_image' | 'processing' | 'needs_review' | 'ready' | 'published' | 'replacement';
+export type CatalogueIllustrationImageState = CatalogueIllustrationQueueState | 'failed';
+export type CatalogueIllustrationCandidateSource = 'manual_upload' | 'factory' | 'migration';
+export type CatalogueIllustrationQueuePublicationState =
+  'unpublished' | 'legacy_cohort' | 'active' | 'replacement_staged' | 'update_required' | 'revoked';
 
 export interface CatalogueIllustrationSelection {
   media_id: string;
@@ -46,6 +52,16 @@ export interface CatalogueIllustrationReviewItem {
   public_state: CatalogueIllustrationPublicState;
   public_reason: string;
   item_lock_version: number;
+  image_state: CatalogueIllustrationImageState;
+  owner_action_required: boolean;
+  candidate_media_id: string | null;
+  candidate_status: string | null;
+  candidate_thumbnail_url: string | null;
+  candidate_source: CatalogueIllustrationCandidateSource | null;
+  candidate_count: number;
+  publication_ready: boolean;
+  publication_blockers: string[];
+  publication_state: CatalogueIllustrationQueuePublicationState;
 }
 
 export interface CatalogueIllustrationReviewPage {
@@ -99,8 +115,33 @@ export interface CatalogueIllustrationReviewQuery {
   seriesId?: string;
   presentationGroup?: string;
   reviewState?: CatalogueIllustrationReviewState;
+  queueState?: CatalogueIllustrationQueueState;
+  candidateSource?: CatalogueIllustrationCandidateSource;
   page?: number;
   pageSize?: number;
+}
+
+export interface CatalogueIllustrationBatchPreviewItem {
+  item_id: string;
+  name: string;
+  manufacturer_name: string;
+  ready: boolean;
+  blockers: string[];
+  readiness_fingerprint: string;
+  selected_media_id: string | null;
+  published_media_id: string | null;
+  publication_state: CatalogueIllustrationQueuePublicationState;
+  public_projection_available: boolean;
+  effect: 'new' | 'replacement' | 'unchanged' | 'withheld';
+}
+
+export interface CatalogueIllustrationBatchPreview {
+  total: number;
+  ready: number;
+  blocked: number;
+  replacements: number;
+  unchanged: number;
+  items: CatalogueIllustrationBatchPreviewItem[];
 }
 
 export interface CatalogueIllustrationCohort {
@@ -342,8 +383,17 @@ export class CatalogueMediaService {
           ...(query.seriesId ? { series_id: query.seriesId } : {}),
           ...(query.presentationGroup ? { presentation_group: query.presentationGroup } : {}),
           ...(query.reviewState ? { review_state: query.reviewState } : {}),
+          ...(query.queueState ? { queue_state: query.queueState } : {}),
+          ...(query.candidateSource ? { candidate_source: query.candidateSource } : {}),
         },
       },
+    );
+  }
+
+  previewIllustrationBatch(itemIds: string[]): Observable<CatalogueIllustrationBatchPreview> {
+    return this.http.post<CatalogueIllustrationBatchPreview>(
+      `${this.apiBase}/catalogue/review/illustrations/items/batch-preview`,
+      { item_ids: itemIds },
     );
   }
 

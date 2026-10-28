@@ -9312,24 +9312,24 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaReviewerEyebrow" datatype="html">
-        <source>Catalogue reviewer</source>
-        <target state="final">Проверяющий каталога</target>
+        <source>Catalogue administration</source>
+        <target state="final">Управление каталогом</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">3,4</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationReviewTitle" datatype="html">
-        <source>Illustration review</source>
-        <target state="final">Проверка изображений</target>
+        <source>Image review queue</source>
+        <target state="final">Очередь изображений</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">4,5</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationReviewIntro" datatype="html">
-        <source> Review one Catalogue release at a time. Review suitability and public publication are separate decisions. </source>
-        <target state="final">Проверяйте каждый выпуск отдельно. Решение о качестве и публичная публикация — разные действия.</target>
+        <source> Find image candidates, check publication readiness, and open only the models that need attention. </source>
+        <target state="final">Находите варианты изображений, проверяйте готовность к публикации и открывайте только модели, которым нужно внимание.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">6,11</context>
@@ -28878,6 +28878,618 @@
       <trans-unit id="catalogueWorkspaceUploadingImage" datatype="html">
         <source>Uploading image…</source>
         <target state="final">Загружаем изображение…</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueStatusFilter" datatype="html">
+        <source>Image status</source>
+        <target state="final">Статус изображения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">292,293</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueAllStates" datatype="html">
+        <source>All image states</source>
+        <target state="final">Все статусы изображений</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">294,295</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueNoImage" datatype="html">
+        <source>No image</source>
+        <target state="final">Нет изображения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">295,296</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">413</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueProcessing" datatype="html">
+        <source> Processing </source>
+        <target state="final">Обрабатывается</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">297,299</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">414</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueNeedsReview" datatype="html">
+        <source> Needs review </source>
+        <target state="final">Требуется проверка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">300,302</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">415</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueReady" datatype="html">
+        <source>Ready to publish</source>
+        <target state="final">Готово к публикации</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">302,303</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">416</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueuePublished" datatype="html">
+        <source>Published</source>
+        <target state="final">Опубликовано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">303,304</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">417</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueReplacement" datatype="html">
+        <source> Replacement prepared </source>
+        <target state="final">Подготовлена замена</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">305,308</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">418</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSourceFilter" datatype="html">
+        <source>Candidate source</source>
+        <target state="final">Источник варианта</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">310,311</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSourceAll" datatype="html">
+        <source>All sources</source>
+        <target state="final">Все источники</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">312,313</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSourceManual" datatype="html">
+        <source> Manual upload </source>
+        <target state="final">Ручная загрузка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">314,316</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">426</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSourceFactory" datatype="html">
+        <source> Factory candidate </source>
+        <target state="final">Кандидат фабрики</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">317,319</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">427</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSourceMigration" datatype="html">
+        <source> Historical image </source>
+        <target state="final">Историческое изображение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">320,323</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">428</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueResults" datatype="html">
+        <source>models in this view</source>
+        <target state="final">моделей в этой выборке</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">337,340</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueSummary" datatype="html">
+        <source>Catalogue summary</source>
+        <target state="final">Сводка каталога</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">341,343</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSelectedModels" datatype="html">
+        <source>models selected</source>
+        <target state="final">моделей выбрано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">377,379</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBatchPreviewOnly" datatype="html">
+        <source> Preview checks readiness; it does not publish or change any model. </source>
+        <target state="final">Проверка показывает готовность и не публикует и не изменяет модели.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">380,383</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPreviewSelection" datatype="html">
+        <source> Preview readiness </source>
+        <target state="final">Проверить готовность</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">390,393</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationClearSelection" datatype="html">
+        <source> Clear selection </source>
+        <target state="final">Снять выбор</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">399,402</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPreviewLoading" datatype="html">
+        <source> Checking exact publication readiness… </source>
+        <target state="final">Проверяем точную готовность к публикации…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">406,410</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationReadOnlyPreview" datatype="html">
+        <source>Read-only preview</source>
+        <target state="final">Предварительная проверка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">414,415</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPreviewTitle" datatype="html">
+        <source> Selected models </source>
+        <target state="final">Выбранные модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">416,418</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPreviewReady" datatype="html">
+        <source>ready</source>
+        <target state="final">готовы</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">422,425</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPreviewBlocked" datatype="html">
+        <source>blocked</source>
+        <target state="final">заблокированы</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">426,429</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPreviewReplacements" datatype="html">
+        <source>replacements</source>
+        <target state="final">замен</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">430,433</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPreviewUnchanged" datatype="html">
+        <source>unchanged</source>
+        <target state="final">без изменений</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">434,437</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPreviewNoMutation" datatype="html">
+        <source> This is an exact check of the current selection, suitability, rights, derivatives and publication checkpoint. No publication action is available in R2C.1. </source>
+        <target state="final">Это точная проверка текущего выбора, пригодности, прав, производных изображений и контрольной точки публикации. В R2C.1 публикация недоступна.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">439,442</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPreviewItemReady" datatype="html">
+        <source>Ready</source>
+        <target state="final">Готово</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">451,454</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSelectModel" datatype="html">
+        <source>Select model</source>
+        <target state="final">Выбрать модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">485,487</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCandidateCount" datatype="html">
+        <source>images</source>
+        <target state="final">изображений</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">438</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCandidateCountOne" datatype="html">
+        <source>image</source>
+        <target state="final">изображение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">433</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCandidateCountFew" datatype="html">
+        <source>images</source>
+        <target state="final">изображения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">436</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationOpenReview" datatype="html">
+        <source>Review model</source>
+        <target state="final">Проверить модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">517,519</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSelectionLimit" datatype="html">
+        <source>Select no more than 20 models for one preview.</source>
+        <target state="final">Выберите не более 20 моделей для одной проверки.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">212</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQueueFailed" datatype="html">
+        <source>Needs attention</source>
+        <target state="final">Требует внимания</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">419</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSourceUnknown" datatype="html">
+        <source>Source not set</source>
+        <target state="final">Источник не указан</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">424</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPublicationUnpublished" datatype="html">
+        <source>Not published</source>
+        <target state="final">Не опубликовано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">434</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPublicationLegacy" datatype="html">
+        <source>Published by historical cohort</source>
+        <target state="final">Опубликовано исторической группой</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">435</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPublicationActive" datatype="html">
+        <source>Current public image</source>
+        <target state="final">Текущее изображение в каталоге</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">436</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPublicationReplacementStaged" datatype="html">
+        <source>Replacement staged</source>
+        <target state="final">Замена подготовлена</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">437</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPublicationUpdateRequired" datatype="html">
+        <source>Publication needs review</source>
+        <target state="final">Публикацию нужно проверить</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">438</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationPublicationRevoked" datatype="html">
+        <source>Publication revoked</source>
+        <target state="final">Публикация отозвана</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">439</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActionWait" datatype="html">
+        <source>Wait for processing</source>
+        <target state="final">Дождаться обработки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">446</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">451</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActionComplete" datatype="html">
+        <source>No action required</source>
+        <target state="final">Действий не требуется</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">447</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">454</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActionAdd" datatype="html">
+        <source>Add an image</source>
+        <target state="final">Добавить изображение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">450</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActionReview" datatype="html">
+        <source>Review candidate</source>
+        <target state="final">Проверить вариант</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">452</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActionPublish" datatype="html">
+        <source>Publish image</source>
+        <target state="final">Опубликовать изображение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">453</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActionReviewReplacement" datatype="html">
+        <source>Review replacement</source>
+        <target state="final">Проверить замену</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">455</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActionResolve" datatype="html">
+        <source>Resolve media issue</source>
+        <target state="final">Устранить проблему с медиафайлом</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">456</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationEffectNew" datatype="html">
+        <source>New public image</source>
+        <target state="final">Новое изображение в каталоге</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">464</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationEffectReplacement" datatype="html">
+        <source>Replace public image</source>
+        <target state="final">Заменить изображение в каталоге</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">465</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationEffectUnchanged" datatype="html">
+        <source>Public image unchanged</source>
+        <target state="final">Изображение в каталоге не изменится</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">466</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationEffectWithheld" datatype="html">
+        <source>Remains unpublished</source>
+        <target state="final">Останется неопубликованным</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">467</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerItemDraft" datatype="html">
+        <source>Model record is not published.</source>
+        <target state="final">Запись модели не опубликована.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">473</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerMerged" datatype="html">
+        <source>Model was merged into another record.</source>
+        <target state="final">Модель объединена с другой записью.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">474</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerManufacturer" datatype="html">
+        <source>Manufacturer is not published.</source>
+        <target state="final">Производитель не опубликован.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">475</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerSeries" datatype="html">
+        <source>Series is not published.</source>
+        <target state="final">Серия не опубликована.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">476</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerSelection" datatype="html">
+        <source>No image is selected.</source>
+        <target state="final">Изображение не выбрано.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerChecksum" datatype="html">
+        <source>Image checksum is missing.</source>
+        <target state="final">Отсутствует контрольная сумма изображения.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">478</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerMediaReview" datatype="html">
+        <source>Technical approval is out of date.</source>
+        <target state="final">Техническое одобрение устарело.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">479</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerApproval" datatype="html">
+        <source>Image is not technically approved.</source>
+        <target state="final">Изображение не прошло техническое одобрение.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">480</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerRights" datatype="html">
+        <source>Rights information is incomplete.</source>
+        <target state="final">Сведения о правах заполнены не полностью.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">481</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerKind" datatype="html">
+        <source>Image type is not allowed for publication.</source>
+        <target state="final">Тип изображения не разрешён для публикации.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">482</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerCanonical" datatype="html">
+        <source>Canonical media is not approved.</source>
+        <target state="final">Канонический медиафайл не одобрен.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">483</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerCanonicalReview" datatype="html">
+        <source>Canonical media approval is out of date.</source>
+        <target state="final">Одобрение канонического медиафайла устарело.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">484</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerMismatch" datatype="html">
+        <source>Selected and canonical bytes do not match.</source>
+        <target state="final">Выбранные и канонические байты не совпадают.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">485</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerCanonicalRights" datatype="html">
+        <source>Canonical media rights are incomplete.</source>
+        <target state="final">Сведения о правах канонического медиафайла заполнены не полностью.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">486</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerDerivatives" datatype="html">
+        <source>Required image sizes are not ready.</source>
+        <target state="final">Не готовы обязательные размеры изображения.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">487</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerSuitability" datatype="html">
+        <source>Suitability has not been confirmed.</source>
+        <target state="final">Пригодность изображения не подтверждена.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">488</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerSuitabilityStale" datatype="html">
+        <source>Suitability confirmation is out of date.</source>
+        <target state="final">Подтверждение пригодности устарело.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">489</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBlockerReplacement" datatype="html">
+        <source>A replacement is required.</source>
+        <target state="final">Требуется замена.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">490</context>
+        </context-group>
       </trans-unit>
     </body>
   </file>

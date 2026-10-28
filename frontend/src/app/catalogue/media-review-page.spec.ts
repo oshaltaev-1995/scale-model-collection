@@ -19,6 +19,7 @@ describe('CatalogueMediaReviewPage', () => {
   let queryParams: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let api: {
     listIllustrationReviewItems: ReturnType<typeof vi.fn>;
+    previewIllustrationBatch: ReturnType<typeof vi.fn>;
     getIllustrationReviewItem: ReturnType<typeof vi.fn>;
     decideIllustration: ReturnType<typeof vi.fn>;
     getIllustrationCohort: ReturnType<typeof vi.fn>;
@@ -37,6 +38,9 @@ describe('CatalogueMediaReviewPage', () => {
     authUser = signal(user(false));
     api = {
       listIllustrationReviewItems: vi.fn(() => of(page([item()]))),
+      previewIllustrationBatch: vi.fn(() =>
+        of({ total: 1, ready: 0, blocked: 1, replacements: 0, unchanged: 0, items: [] }),
+      ),
       getIllustrationReviewItem: vi.fn(() => of(detail())),
       decideIllustration: vi.fn((_item, decision) => of(decisionRecord(decision))),
       getIllustrationCohort: vi.fn(() => of(cohort())),
@@ -76,8 +80,8 @@ describe('CatalogueMediaReviewPage', () => {
     );
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelectorAll('.review-card')).toHaveLength(1);
-    expect(root.textContent).toContain('Requires review');
-    expect(root.textContent).toContain('Not public');
+    expect(root.textContent).toContain('Needs review');
+    expect(root.textContent).toContain('Not published');
   });
 
   it('renders server-wide summary counts instead of recounting the current page', () => {
@@ -97,16 +101,16 @@ describe('CatalogueMediaReviewPage', () => {
     queryParams.next(convertToParamMap({ maker: 'maker-a', page: '2' }));
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('.readiness')?.textContent).toContain('485');
-    expect(root.querySelector('.readiness')?.textContent).toContain('101');
-    expect(root.querySelector('.readiness')?.textContent).toContain(
+    expect(root.querySelector('.queue-overview')?.textContent).toContain('485');
+    expect(root.querySelector('.queue-overview')?.textContent).toContain('101');
+    expect(root.querySelector('.queue-overview')?.textContent).toContain(
       'Selected manufacturer / publisher',
     );
   });
 
   it('preserves filters in URL navigation and opens an item without losing the list state', () => {
     const root = fixture.nativeElement as HTMLElement;
-    root.querySelector<HTMLButtonElement>('.review-card')?.click();
+    root.querySelector<HTMLButtonElement>('.open-item')?.click();
     expect(router.navigate).toHaveBeenCalledWith([], {
       relativeTo: TestBed.inject(ActivatedRoute),
       queryParams: { item: 'item-a', focus: 'item-a' },
@@ -118,7 +122,8 @@ describe('CatalogueMediaReviewPage', () => {
         q: 'GAI',
         maker: 'maker-a',
         series: 'series-a',
-        state: 'suitable',
+        status: 'ready',
+        source: 'manual_upload',
         page: '2',
       }),
     );
@@ -128,7 +133,8 @@ describe('CatalogueMediaReviewPage', () => {
       manufacturerId: 'maker-a',
       presentationGroup: undefined,
       seriesId: 'series-a',
-      reviewState: 'suitable',
+      queueState: 'ready',
+      candidateSource: 'manual_upload',
       page: 2,
       pageSize: 24,
     });
@@ -290,6 +296,76 @@ describe('CatalogueMediaReviewPage', () => {
     component.restoreGridFocus();
     expect(document.activeElement).toBe(search);
   });
+
+  it('restores a bounded cross-page selection from the URL and keeps the candidate image first', () => {
+    const selectedId = '11111111-1111-4111-8111-111111111111';
+    api.listIllustrationReviewItems.mockReturnValue(
+      of(
+        page([
+          item({
+            id: selectedId,
+            candidate_thumbnail_url: '/media/new-candidate.jpg',
+            selection: { ...selection(), thumbnail_url: '/media/old-public.jpg' },
+          }),
+        ]),
+      ),
+    );
+    queryParams.next(convertToParamMap({ selected: selectedId, page: '2' }));
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector<HTMLInputElement>('.card-select input')?.checked).toBe(true);
+    expect(root.querySelector<HTMLImageElement>('.card-media img')?.getAttribute('src')).toBe(
+      '/media/new-candidate.jpg',
+    );
+    expect(root.querySelector('.selection-bar')?.textContent).toContain('1 models selected');
+  });
+
+  it('previews an exact selected subset without offering a batch mutation', () => {
+    const selectedId = '11111111-1111-4111-8111-111111111111';
+    api.listIllustrationReviewItems.mockReturnValue(of(page([item({ id: selectedId })])));
+    api.previewIllustrationBatch.mockReturnValue(
+      of({
+        total: 1,
+        ready: 0,
+        blocked: 1,
+        replacements: 0,
+        unchanged: 0,
+        items: [
+          {
+            item_id: selectedId,
+            name: 'VAZ-2101 GAI',
+            manufacturer_name: 'Saratov',
+            ready: false,
+            blockers: ['suitability_missing'],
+            readiness_fingerprint: 'f'.repeat(64),
+            selected_media_id: 'media-a',
+            published_media_id: null,
+            publication_state: 'unpublished' as const,
+            public_projection_available: false,
+            effect: 'withheld' as const,
+          },
+        ],
+      }),
+    );
+    queryParams.next(convertToParamMap({ selected: selectedId }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const preview = [...root.querySelectorAll('button')].find((button) =>
+      button.textContent?.includes('Preview readiness'),
+    );
+    preview?.click();
+    fixture.detectChanges();
+
+    expect(api.previewIllustrationBatch).toHaveBeenCalledWith([selectedId]);
+    expect(root.querySelector('.batch-preview')?.textContent).toContain(
+      'Suitability has not been confirmed.',
+    );
+    expect(root.querySelector('.batch-preview')?.textContent).toContain(
+      'No publication action is available in R2C.1.',
+    );
+    expect(root.textContent).not.toContain('Publish selected');
+  });
 });
 
 function user(owner: boolean) {
@@ -351,6 +427,16 @@ function item(
     decision: null,
     public_state: 'withheld',
     public_reason: 'no_matching_complete_cohort_publication',
+    image_state: 'needs_review',
+    owner_action_required: true,
+    candidate_media_id: 'media-a',
+    candidate_status: 'approved',
+    candidate_thumbnail_url: '/media/a-thumbnail.jpg',
+    candidate_source: 'factory',
+    candidate_count: 2,
+    publication_ready: false,
+    publication_blockers: ['suitability_missing'],
+    publication_state: 'unpublished',
     ...overrides,
   };
 }

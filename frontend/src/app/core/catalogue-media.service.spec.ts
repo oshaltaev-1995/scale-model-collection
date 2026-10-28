@@ -140,6 +140,8 @@ describe('CatalogueMediaService', () => {
         q: 'GAI',
         presentationGroup: 'saratov-historical-lineage-v1',
         reviewState: 'requires_review',
+        queueState: 'needs_review',
+        candidateSource: 'factory',
         page: 2,
       })
       .subscribe();
@@ -149,6 +151,8 @@ describe('CatalogueMediaService', () => {
     expect(list.request.params.get('q')).toBe('GAI');
     expect(list.request.params.get('presentation_group')).toBe('saratov-historical-lineage-v1');
     expect(list.request.params.get('review_state')).toBe('requires_review');
+    expect(list.request.params.get('queue_state')).toBe('needs_review');
+    expect(list.request.params.get('candidate_source')).toBe('factory');
     expect(list.request.params.get('page')).toBe('2');
     expect(list.request.params.get('page_size')).toBe('24');
     list.flush({ items: [], page: 2, page_size: 24, total: 0, cohort: null });
@@ -164,6 +168,12 @@ describe('CatalogueMediaService', () => {
       comment: 'Matches source',
     });
     decision.flush({});
+
+    service.previewIllustrationBatch(['item-a', 'item-b']).subscribe();
+    const preview = http.expectOne('/api/v1/catalogue/review/illustrations/items/batch-preview');
+    expect(preview.request.method).toBe('POST');
+    expect(preview.request.body).toEqual({ item_ids: ['item-a', 'item-b'] });
+    preview.flush({ total: 2, ready: 1, blocked: 1, replacements: 0, unchanged: 0, items: [] });
   });
 
   it('keeps cohort publication and unpublication on explicit owner endpoints', () => {
@@ -251,6 +261,16 @@ function reviewItem(): CatalogueIllustrationReviewItem {
     decision: null,
     public_state: 'withheld',
     public_reason: 'no_matching_complete_cohort_publication',
+    image_state: 'needs_review',
+    owner_action_required: true,
+    candidate_media_id: 'media-a',
+    candidate_status: 'approved',
+    candidate_thumbnail_url: null,
+    candidate_source: 'manual_upload',
+    candidate_count: 1,
+    publication_ready: false,
+    publication_blockers: ['suitability_missing'],
+    publication_state: 'unpublished',
   };
 }
 

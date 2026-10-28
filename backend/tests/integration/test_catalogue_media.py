@@ -10,7 +10,7 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
-from sqlalchemy import func, select, text
+from sqlalchemy import event, func, select, text
 from tests.destructive_safety import isolated_database_url
 from tests.integration.test_private_media import MemoryStorage, _register_login
 
@@ -532,6 +532,385 @@ async def test_review_summary_spans_all_pages_and_ignores_only_review_state_filt
     )
     assert narrowed.json()["summary"]["item_count"] == 1
     assert narrowed.json()["summary"]["requires_review_count"] == 1
+
+
+@pytest.mark.integration
+async def test_batch_preview_is_exact_bounded_read_only_and_available_to_reviewer(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    ready_id, _media, exact_preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="Batch preview ready model",
+        colour="teal",
+    )
+    blocked_id = await _catalogue_item(database, "Batch preview blocked model")
+    published_id, published_media, published_preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="Batch preview published model",
+        colour="navy",
+    )
+    published = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{published_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": published_preview["readiness_fingerprint"]},
+    )
+    assert published.status_code == 200, published.text
+
+    async def domain_counts() -> tuple[int, int, int]:
+        async with database.sessions() as session:
+            return (
+                int(
+                    await session.scalar(
+                        select(func.count()).select_from(CatalogueItemMediaSelection)
+                    )
+                    or 0
+                ),
+                int(
+                    await session.scalar(
+                        select(func.count()).select_from(CatalogueItemMediaDecision)
+                    )
+                    or 0
+                ),
+                int(
+                    await session.scalar(
+                        select(func.count()).select_from(CatalogueMediaItemPublication)
+                    )
+                    or 0
+                ),
+            )
+
+    before = await domain_counts()
+    owner_preview = await owner.post(
+        "/api/v1/catalogue/review/illustrations/items/batch-preview",
+        headers=owner_headers,
+        json={"item_ids": [str(ready_id), str(blocked_id), str(published_id)]},
+    )
+    assert owner_preview.status_code == 200, owner_preview.text
+    body = owner_preview.json()
+    assert body["total"] == 3
+    assert body["ready"] == 2
+    assert body["blocked"] == 1
+    assert body["replacements"] == 0
+    assert body["unchanged"] == 1
+    rows = {row["item_id"]: row for row in body["items"]}
+    assert rows[str(ready_id)]["ready"] is True
+    assert rows[str(ready_id)]["effect"] == "new"
+    assert rows[str(ready_id)]["readiness_fingerprint"] == exact_preview["readiness_fingerprint"]
+    assert rows[str(blocked_id)]["ready"] is False
+    assert rows[str(blocked_id)]["effect"] == "withheld"
+    assert "selection_missing" in rows[str(blocked_id)]["blockers"]
+    assert rows[str(published_id)]["effect"] == "unchanged"
+    assert rows[str(published_id)]["published_media_id"] == published_media["id"]
+    assert await domain_counts() == before
+
+    replacement_media = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        published_id,
+        _jpeg("purple"),
+    )
+    await _approve_candidate(owner, owner_headers, replacement_media)
+    selected = await owner.post(
+        f"/api/v1/catalogue/review/media/{replacement_media['id']}/select",
+        headers=owner_headers,
+        json={},
+    )
+    assert selected.status_code == 200, selected.text
+    replacement_detail = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{published_id}",
+        headers=owner_headers,
+    )
+    assert replacement_detail.status_code == 200, replacement_detail.text
+    replacement_decision = await owner.put(
+        f"/api/v1/catalogue/review/illustrations/items/{published_id}/decision",
+        headers=owner_headers,
+        json={
+            "expected_selection_fingerprint": replacement_detail.json()["selection"][
+                "selection_fingerprint"
+            ],
+            "expected_item_lock_version": replacement_detail.json()["item_lock_version"],
+            "decision": "suitable",
+        },
+    )
+    assert replacement_decision.status_code == 200, replacement_decision.text
+    before_replacement_preview = await domain_counts()
+    replacement_preview = await owner.post(
+        "/api/v1/catalogue/review/illustrations/items/batch-preview",
+        headers=owner_headers,
+        json={"item_ids": [str(published_id)]},
+    )
+    assert replacement_preview.status_code == 200, replacement_preview.text
+    replacement_body = replacement_preview.json()
+    assert replacement_body["ready"] == 1
+    assert replacement_body["replacements"] == 1
+    assert replacement_body["unchanged"] == 0
+    assert replacement_body["items"][0]["effect"] == "replacement"
+    assert replacement_body["items"][0]["selected_media_id"] == replacement_media["id"]
+    assert replacement_body["items"][0]["published_media_id"] == published_media["id"]
+    assert await domain_counts() == before_replacement_preview
+
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
+        reviewer_user.is_catalogue_reviewer = True
+    reviewer_preview = await reviewer.post(
+        "/api/v1/catalogue/review/illustrations/items/batch-preview",
+        headers=reviewer_headers,
+        json={"item_ids": [str(blocked_id), str(ready_id)]},
+    )
+    assert reviewer_preview.status_code == 200, reviewer_preview.text
+    assert [row["item_id"] for row in reviewer_preview.json()["items"]] == [
+        str(blocked_id),
+        str(ready_id),
+    ]
+    assert await domain_counts() == before_replacement_preview
+
+    duplicate = await owner.post(
+        "/api/v1/catalogue/review/illustrations/items/batch-preview",
+        headers=owner_headers,
+        json={"item_ids": [str(ready_id), str(ready_id)]},
+    )
+    oversized = await owner.post(
+        "/api/v1/catalogue/review/illustrations/items/batch-preview",
+        headers=owner_headers,
+        json={"item_ids": [str(uuid4()) for _index in range(21)]},
+    )
+    assert duplicate.status_code == 422
+    assert oversized.status_code == 422
+
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_catalogue_reviewer = False
+    ordinary = await reviewer.post(
+        "/api/v1/catalogue/review/illustrations/items/batch-preview",
+        headers=reviewer_headers,
+        json={"item_ids": [str(ready_id)]},
+    )
+    assert ordinary.status_code == 403
+    reviewer.cookies.clear()
+    guest = await reviewer.post(
+        "/api/v1/catalogue/review/illustrations/items/batch-preview",
+        json={"item_ids": [str(ready_id)]},
+    )
+    assert guest.status_code == 401
+    assert await domain_counts() == before_replacement_preview
+
+
+@pytest.mark.integration
+async def test_review_queue_db_pagination_query_count_does_not_grow_with_catalogue(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    _owner, reviewer, database, _settings, _storage = catalogue_media_context
+    _owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer = await mutation.resolve_or_create_manufacturer("Large queue publisher")
+        await mutation.create_item(
+            manufacturer_id=manufacturer.id,
+            name="Large queue model 000",
+        )
+
+    statements = 0
+
+    def count_statement(*_args: object) -> None:
+        nonlocal statements
+        statements += 1
+
+    event.listen(database.engine.sync_engine, "before_cursor_execute", count_statement)
+    try:
+        small = await reviewer.get(
+            "/api/v1/catalogue/review/illustrations/items",
+            headers=reviewer_headers,
+            params={"q": "Large queue", "page_size": 24},
+        )
+        assert small.status_code == 200, small.text
+        assert small.json()["total"] == 1
+        small_query_count = statements
+    finally:
+        event.remove(database.engine.sync_engine, "before_cursor_execute", count_statement)
+
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer = await mutation.resolve_or_create_manufacturer("Large queue publisher")
+        for index in range(1, 251):
+            await mutation.create_item(
+                manufacturer_id=manufacturer.id,
+                name=f"Large queue model {index:03d}",
+            )
+
+    statements = 0
+    event.listen(database.engine.sync_engine, "before_cursor_execute", count_statement)
+    try:
+        large = await reviewer.get(
+            "/api/v1/catalogue/review/illustrations/items",
+            headers=reviewer_headers,
+            params={"q": "Large queue", "page": 7, "page_size": 24},
+        )
+        assert large.status_code == 200, large.text
+        assert large.json()["total"] == 251
+        assert len(large.json()["items"]) == 24
+        assert statements <= small_query_count + 2
+    finally:
+        event.remove(database.engine.sync_engine, "before_cursor_execute", count_statement)
+
+
+@pytest.mark.integration
+async def test_review_queue_filters_human_states_and_candidate_sources(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    empty_id = await _catalogue_item(database, "R2C queue no image")
+
+    manual_id = await _catalogue_item(database, "R2C queue manual review")
+    await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        manual_id,
+        _jpeg("orange"),
+    )
+
+    factory_id = await _catalogue_item(database, "R2C queue factory review")
+    factory_media = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        factory_id,
+        _jpeg("blue"),
+    )
+    await _attach_illustration_candidate(
+        database,
+        media_id=UUID(str(factory_media["id"])),
+        item_ids=[factory_id],
+        prototype_key="r2c:factory",
+        canonical_name="R2C factory candidate",
+        granularity="exact_modification",
+    )
+
+    ready_id, _ready_media, _ready_preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="R2C queue ready",
+        colour="green",
+    )
+
+    replacement_id, _old_media, replacement_preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="R2C queue replacement",
+        colour="purple",
+    )
+    published = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{replacement_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": replacement_preview["readiness_fingerprint"]},
+    )
+    assert published.status_code == 200, published.text
+    await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        replacement_id,
+        _jpeg("yellow"),
+    )
+
+    migration_id = await _catalogue_item(database, "R2C queue historical")
+    migration_media = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        migration_id,
+        _jpeg("gray"),
+    )
+    await _approve_primary(owner, owner_headers, migration_media)
+    migration_detail = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{migration_id}",
+        headers=owner_headers,
+    )
+    assert migration_detail.status_code == 200, migration_detail.text
+    migration_decision = await owner.put(
+        f"/api/v1/catalogue/review/illustrations/items/{migration_id}/decision",
+        headers=owner_headers,
+        json={
+            "expected_selection_fingerprint": migration_detail.json()["selection"][
+                "selection_fingerprint"
+            ],
+            "expected_item_lock_version": migration_detail.json()["item_lock_version"],
+            "decision": "suitable",
+        },
+    )
+    assert migration_decision.status_code == 200, migration_decision.text
+    migration_preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{migration_id}/publication",
+        headers=owner_headers,
+    )
+    migration_publish = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{migration_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": migration_preview.json()["readiness_fingerprint"]},
+    )
+    assert migration_publish.status_code == 200, migration_publish.text
+
+    async def filtered(**params: str) -> dict[str, dict[str, object]]:
+        response = await owner.get(
+            "/api/v1/catalogue/review/illustrations/items",
+            headers=owner_headers,
+            params={"q": "R2C queue", "page_size": "24", **params},
+        )
+        assert response.status_code == 200, response.text
+        return {row["id"]: row for row in response.json()["items"]}
+
+    assert set(await filtered(queue_state="no_image")) == {str(empty_id)}
+    assert {str(manual_id), str(factory_id)} <= set(await filtered(queue_state="needs_review"))
+    assert set(await filtered(queue_state="ready")) == {str(ready_id)}
+    assert str(migration_id) in await filtered(queue_state="published")
+    assert set(await filtered(queue_state="replacement")) == {str(replacement_id)}
+
+    factory_rows = await filtered(candidate_source="factory")
+    assert set(factory_rows) == {str(factory_id)}
+    assert factory_rows[str(factory_id)]["candidate_source"] == "factory"
+    migration_rows = await filtered(candidate_source="migration")
+    assert set(migration_rows) == {str(migration_id)}
+    assert migration_rows[str(migration_id)]["candidate_source"] == "migration"
+    manual_rows = await filtered(candidate_source="manual_upload")
+    assert str(manual_id) in manual_rows
+    assert str(migration_id) not in manual_rows
 
 
 @pytest.mark.integration

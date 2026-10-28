@@ -5,9 +5,14 @@ import { finalize, forkJoin, Subscription } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import {
+  CatalogueIllustrationBatchPreview,
+  CatalogueIllustrationCandidateSource,
   CatalogueIllustrationCohort,
+  CatalogueIllustrationImageState,
   CatalogueIllustrationMediaHistoryEntry,
   CatalogueIllustrationPublicState,
+  CatalogueIllustrationQueuePublicationState,
+  CatalogueIllustrationQueueState,
   CatalogueIllustrationReviewDetail,
   CatalogueIllustrationReviewItem,
   CatalogueIllustrationReviewState,
@@ -41,6 +46,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   private detailSubscription?: Subscription;
   private referenceSubscription?: Subscription;
   private cohortSubscription?: Subscription;
+  private batchSubscription?: Subscription;
   private listGeneration = 0;
   private detailGeneration = 0;
   private focusFrame: number | null = null;
@@ -51,9 +57,12 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected readonly series = signal<CatalogueSeries[]>([]);
   protected readonly detail = signal<CatalogueIllustrationReviewDetail | null>(null);
   protected readonly cohort = signal<CatalogueIllustrationCohort | null>(null);
+  protected readonly batchPreview = signal<CatalogueIllustrationBatchPreview | null>(null);
+  protected readonly selectedIds = signal<string[]>([]);
   protected readonly loading = signal(true);
   protected readonly detailLoading = signal(false);
   protected readonly filtersLoading = signal(true);
+  protected readonly batchLoading = signal(false);
   protected readonly pending = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
@@ -76,11 +85,13 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected readonly pageCount = computed(() =>
     Math.max(1, Math.ceil(this.total() / this.pageSize)),
   );
+  protected readonly selectedCount = computed(() => this.selectedIds().length);
 
   protected search = '';
   protected maker = '';
   protected seriesId = '';
-  protected reviewState: '' | CatalogueIllustrationReviewState = '';
+  protected queueState: '' | CatalogueIllustrationQueueState = '';
+  protected candidateSource: '' | CatalogueIllustrationCandidateSource = '';
   protected comment = '';
   protected selectedItemId = '';
   protected focusItemId = '';
@@ -91,10 +102,16 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       this.search = params.get('q') ?? '';
       this.maker = params.get('maker') ?? '';
       this.seriesId = params.get('series') ?? '';
-      this.reviewState = this.validReviewState(params.get('state'));
+      this.queueState = this.validQueueState(params.get('status'));
+      this.candidateSource = this.validCandidateSource(params.get('source'));
       this.page.set(this.validPage(params.get('page')));
       this.selectedItemId = params.get('item') ?? '';
       this.focusItemId = params.get('focus') ?? this.selectedItemId;
+      const selected = this.validSelectedIds(params.get('selected'));
+      if (selected.join(',') !== this.selectedIds().join(',')) {
+        this.selectedIds.set(selected);
+        this.batchPreview.set(null);
+      }
       this.comment = '';
       this.notice.set('');
       this.loadSeries();
@@ -115,6 +132,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     this.detailSubscription?.unsubscribe();
     this.referenceSubscription?.unsubscribe();
     this.cohortSubscription?.unsubscribe();
+    this.batchSubscription?.unsubscribe();
     if (this.focusFrame !== null) window.cancelAnimationFrame(this.focusFrame);
   }
 
@@ -125,7 +143,9 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
         q: this.search.trim() || null,
         maker: this.maker || null,
         series: this.seriesId || null,
-        state: this.reviewState || null,
+        status: this.queueState || null,
+        source: this.candidateSource || null,
+        state: null,
         page: null,
         item: null,
         focus: null,
@@ -138,10 +158,20 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     this.search = '';
     this.maker = '';
     this.seriesId = '';
-    this.reviewState = '';
+    this.queueState = '';
+    this.candidateSource = '';
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { q: null, maker: null, series: null, state: null, page: null, item: null },
+      queryParams: {
+        q: null,
+        maker: null,
+        series: null,
+        status: null,
+        source: null,
+        state: null,
+        page: null,
+        item: null,
+      },
       queryParamsHandling: 'merge',
     });
   }
@@ -166,6 +196,59 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       queryParams: { item: item.id, focus: item.id },
       queryParamsHandling: 'merge',
     });
+  }
+
+  protected isSelected(itemId: string): boolean {
+    return this.selectedIds().includes(itemId);
+  }
+
+  protected toggleSelection(itemId: string, selected: boolean): void {
+    const current = this.selectedIds();
+    let next: string[];
+    if (selected) {
+      if (current.includes(itemId)) return;
+      if (current.length >= 20) {
+        this.error.set(
+          $localize`:@@catalogueIllustrationSelectionLimit:Select no more than 20 models for one preview.`,
+        );
+        return;
+      }
+      next = [...current, itemId];
+    } else {
+      next = current.filter((id) => id !== itemId);
+    }
+    this.batchPreview.set(null);
+    this.error.set('');
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { selected: next.length ? next.join(',') : null },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  protected clearSelection(): void {
+    this.batchPreview.set(null);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { selected: null },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  protected previewSelection(): void {
+    const itemIds = this.selectedIds();
+    if (!itemIds.length || this.batchLoading()) return;
+    this.batchSubscription?.unsubscribe();
+    this.batchLoading.set(true);
+    this.batchPreview.set(null);
+    this.error.set('');
+    this.batchSubscription = this.api
+      .previewIllustrationBatch(itemIds)
+      .pipe(finalize(() => this.batchLoading.set(false)))
+      .subscribe({
+        next: (preview) => this.batchPreview.set(preview),
+        error: (error) => this.error.set(this.api.errorMessage(error)),
+      });
   }
 
   protected workspaceReturnUrl(): string {
@@ -256,6 +339,15 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     return item.selection?.detail_url ?? item.selection?.thumbnail_url ?? '';
   }
 
+  protected cardMediaUrl(item: CatalogueIllustrationReviewItem): string {
+    return (
+      item.candidate_thumbnail_url ??
+      item.selection?.thumbnail_url ??
+      item.selection?.detail_url ??
+      ''
+    );
+  }
+
   protected mediaHistoryUrl(entry: CatalogueIllustrationMediaHistoryEntry): string {
     return entry.url ?? '';
   }
@@ -316,6 +408,103 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     }[state];
   }
 
+  protected imageStateLabel(state: CatalogueIllustrationImageState): string {
+    return {
+      no_image: $localize`:@@catalogueIllustrationQueueNoImage:No image`,
+      processing: $localize`:@@catalogueIllustrationQueueProcessing:Processing`,
+      needs_review: $localize`:@@catalogueIllustrationQueueNeedsReview:Needs review`,
+      ready: $localize`:@@catalogueIllustrationQueueReady:Ready to publish`,
+      published: $localize`:@@catalogueIllustrationQueuePublished:Published`,
+      replacement: $localize`:@@catalogueIllustrationQueueReplacement:Replacement prepared`,
+      failed: $localize`:@@catalogueIllustrationQueueFailed:Needs attention`,
+    }[state];
+  }
+
+  protected candidateSourceLabel(source: CatalogueIllustrationCandidateSource | null): string {
+    if (!source) return $localize`:@@catalogueIllustrationSourceUnknown:Source not set`;
+    return {
+      manual_upload: $localize`:@@catalogueIllustrationSourceManual:Manual upload`,
+      factory: $localize`:@@catalogueIllustrationSourceFactory:Factory candidate`,
+      migration: $localize`:@@catalogueIllustrationSourceMigration:Historical image`,
+    }[source];
+  }
+
+  protected candidateCountNoun(count: number): string {
+    const absolute = Math.abs(count);
+    const remainder100 = absolute % 100;
+    const remainder10 = absolute % 10;
+    if (remainder10 === 1 && remainder100 !== 11) {
+      return $localize`:@@catalogueIllustrationCandidateCountOne:image`;
+    }
+    if (remainder10 >= 2 && remainder10 <= 4 && (remainder100 < 12 || remainder100 > 14)) {
+      return $localize`:@@catalogueIllustrationCandidateCountFew:images`;
+    }
+    return $localize`:@@catalogueIllustrationCandidateCount:images`;
+  }
+
+  protected publicationStateLabel(state: CatalogueIllustrationQueuePublicationState): string {
+    return {
+      unpublished: $localize`:@@catalogueIllustrationPublicationUnpublished:Not published`,
+      legacy_cohort: $localize`:@@catalogueIllustrationPublicationLegacy:Published by historical cohort`,
+      active: $localize`:@@catalogueIllustrationPublicationActive:Current public image`,
+      replacement_staged: $localize`:@@catalogueIllustrationPublicationReplacementStaged:Replacement staged`,
+      update_required: $localize`:@@catalogueIllustrationPublicationUpdateRequired:Publication needs review`,
+      revoked: $localize`:@@catalogueIllustrationPublicationRevoked:Publication revoked`,
+    }[state];
+  }
+
+  protected ownerActionLabel(item: CatalogueIllustrationReviewItem): string {
+    if (!item.owner_action_required) {
+      return item.image_state === 'processing'
+        ? $localize`:@@catalogueIllustrationActionWait:Wait for processing`
+        : $localize`:@@catalogueIllustrationActionComplete:No action required`;
+    }
+    return {
+      no_image: $localize`:@@catalogueIllustrationActionAdd:Add an image`,
+      processing: $localize`:@@catalogueIllustrationActionWait:Wait for processing`,
+      needs_review: $localize`:@@catalogueIllustrationActionReview:Review candidate`,
+      ready: $localize`:@@catalogueIllustrationActionPublish:Publish image`,
+      published: $localize`:@@catalogueIllustrationActionComplete:No action required`,
+      replacement: $localize`:@@catalogueIllustrationActionReviewReplacement:Review replacement`,
+      failed: $localize`:@@catalogueIllustrationActionResolve:Resolve media issue`,
+    }[item.image_state];
+  }
+
+  protected effectLabel(
+    effect: CatalogueIllustrationBatchPreview['items'][number]['effect'],
+  ): string {
+    return {
+      new: $localize`:@@catalogueIllustrationEffectNew:New public image`,
+      replacement: $localize`:@@catalogueIllustrationEffectReplacement:Replace public image`,
+      unchanged: $localize`:@@catalogueIllustrationEffectUnchanged:Public image unchanged`,
+      withheld: $localize`:@@catalogueIllustrationEffectWithheld:Remains unpublished`,
+    }[effect];
+  }
+
+  protected blockerLabel(blocker: string): string {
+    const labels: Record<string, string> = {
+      item_not_published: $localize`:@@catalogueIllustrationBlockerItemDraft:Model record is not published.`,
+      item_merged: $localize`:@@catalogueIllustrationBlockerMerged:Model was merged into another record.`,
+      manufacturer_not_published: $localize`:@@catalogueIllustrationBlockerManufacturer:Manufacturer is not published.`,
+      series_not_published: $localize`:@@catalogueIllustrationBlockerSeries:Series is not published.`,
+      selection_missing: $localize`:@@catalogueIllustrationBlockerSelection:No image is selected.`,
+      checksum_missing: $localize`:@@catalogueIllustrationBlockerChecksum:Image checksum is missing.`,
+      media_review_stale: $localize`:@@catalogueIllustrationBlockerMediaReview:Technical approval is out of date.`,
+      media_not_approved: $localize`:@@catalogueIllustrationBlockerApproval:Image is not technically approved.`,
+      rights_incomplete: $localize`:@@catalogueIllustrationBlockerRights:Rights information is incomplete.`,
+      content_kind_invalid: $localize`:@@catalogueIllustrationBlockerKind:Image type is not allowed for publication.`,
+      canonical_media_not_approved: $localize`:@@catalogueIllustrationBlockerCanonical:Canonical media is not approved.`,
+      canonical_review_stale: $localize`:@@catalogueIllustrationBlockerCanonicalReview:Canonical media approval is out of date.`,
+      canonical_media_mismatch: $localize`:@@catalogueIllustrationBlockerMismatch:Selected and canonical bytes do not match.`,
+      canonical_rights_incomplete: $localize`:@@catalogueIllustrationBlockerCanonicalRights:Canonical media rights are incomplete.`,
+      derivatives_incomplete: $localize`:@@catalogueIllustrationBlockerDerivatives:Required image sizes are not ready.`,
+      suitability_missing: $localize`:@@catalogueIllustrationBlockerSuitability:Suitability has not been confirmed.`,
+      suitability_stale: $localize`:@@catalogueIllustrationBlockerSuitabilityStale:Suitability confirmation is out of date.`,
+      replacement_required: $localize`:@@catalogueIllustrationBlockerReplacement:A replacement is required.`,
+    };
+    return labels[blocker] ?? blocker.replaceAll('_', ' ');
+  }
+
   protected publicReason(reason: string | null): string {
     if (!reason)
       return $localize`:@@catalogueIllustrationNoPublicReason:No publication reason supplied.`;
@@ -356,7 +545,8 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
         presentationGroup:
           this.maker === SARATOV_MAKER_VALUE ? SARATOV_HISTORICAL_LINEAGE_GROUP : undefined,
         seriesId: this.seriesId || undefined,
-        reviewState: this.reviewState || undefined,
+        queueState: this.queueState || undefined,
+        candidateSource: this.candidateSource || undefined,
         page: this.page(),
         pageSize: this.pageSize,
       })
@@ -521,13 +711,25 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
   }
 
-  private validReviewState(value: string | null): '' | CatalogueIllustrationReviewState {
-    return value === 'requires_review' ||
-      value === 'suitable' ||
-      value === 'replacement_required' ||
-      value === 'no_image'
+  private validQueueState(value: string | null): '' | CatalogueIllustrationQueueState {
+    return value === 'no_image' ||
+      value === 'processing' ||
+      value === 'needs_review' ||
+      value === 'ready' ||
+      value === 'published' ||
+      value === 'replacement'
       ? value
       : '';
+  }
+
+  private validCandidateSource(value: string | null): '' | CatalogueIllustrationCandidateSource {
+    return value === 'manual_upload' || value === 'factory' || value === 'migration' ? value : '';
+  }
+
+  private validSelectedIds(value: string | null): string[] {
+    if (!value) return [];
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    return [...new Set(value.split(',').filter((id) => uuid.test(id)))].slice(0, 20);
   }
 
   protected previousItemId(): string | null {

@@ -75,7 +75,7 @@ test('real Owner queue represents five honest states and previews a bounded subs
   await capture(page, '02-owner-batch-preview-en-light-1440.png');
 
   await page.reload();
-  await expect(page.getByText('2 models selected')).toBeVisible();
+  await expect(page.getByText(/Selected:\s*2/u)).toBeVisible();
   await expect(page.locator('.review-card')).toHaveCount(5);
   await page.getByLabel('Appearance').selectOption('dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

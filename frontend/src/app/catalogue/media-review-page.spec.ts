@@ -361,7 +361,7 @@ describe('CatalogueMediaReviewPage', () => {
     expect(root.querySelector<HTMLImageElement>('.card-media img')?.getAttribute('src')).toBe(
       '/media/new-candidate.jpg',
     );
-    expect(root.querySelector('.selection-bar')?.textContent).toContain('1 models selected');
+    expect(root.querySelector('.selection-bar')?.textContent).toContain('Selected: 1');
   });
 
   it('previews an exact selected subset without offering a batch mutation', () => {
@@ -445,7 +445,7 @@ describe('CatalogueMediaReviewPage', () => {
       ?.click();
     fixture.detectChanges();
     const publish = [...root.querySelectorAll('button')].find((button) =>
-      button.textContent?.includes('Publish 1 images'),
+      button.textContent?.includes('Publish: 1'),
     );
     expect(publish).toBeTruthy();
     publish?.click();
@@ -463,6 +463,36 @@ describe('CatalogueMediaReviewPage', () => {
     expect(root.querySelector('.batch-progress')?.textContent).toContain('Batch complete');
     expect(root.querySelector('.batch-progress')?.textContent).toContain('Published');
   });
+
+  it.each([0, 1, 2, 5, 11, 21])(
+    'renders stable batch count labels without English plural fragments for %i',
+    (count) => {
+      authUser.set(user(true));
+      const preview = {
+        total: count,
+        ready: count,
+        blocked: count,
+        replacements: count,
+        unchanged: count,
+        items: [],
+      };
+      api.previewIllustrationBatch.mockReturnValue(of(preview));
+      const component = fixture.componentInstance as unknown as {
+        batchPreview: { set(value: typeof preview): void };
+      };
+      component.batchPreview.set(preview);
+      fixture.detectChanges();
+
+      const text = (fixture.nativeElement as HTMLElement).querySelector(
+        '.batch-preview',
+      )?.textContent;
+      expect(text).toMatch(new RegExp(`Ready:\\s*${count}`, 'u'));
+      expect(text).toMatch(new RegExp(`Blocked:\\s*${count}`, 'u'));
+      expect(text).toMatch(new RegExp(`Replacements:\\s*${count}`, 'u'));
+      expect(text).toMatch(new RegExp(`Already published:\\s*${count}`, 'u'));
+      expect(text).not.toMatch(new RegExp(`${count}\\s+(images|models|ready)`, 'iu'));
+    },
+  );
 });
 
 function user(owner: boolean) {

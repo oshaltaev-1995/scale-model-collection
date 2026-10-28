@@ -29036,8 +29036,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationSelectedModels" datatype="html">
-        <source>models selected</source>
-        <target state="final">моделей выбрано</target>
+        <source>Selected:</source>
+        <target state="final">Выбрано:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">377,379</context>
@@ -29092,32 +29092,32 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewReady" datatype="html">
-        <source>ready</source>
-        <target state="final">готовы</target>
+        <source>Ready:</source>
+        <target state="final">Готово:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">422,425</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewBlocked" datatype="html">
-        <source>blocked</source>
-        <target state="final">заблокированы</target>
+        <source>Blocked:</source>
+        <target state="final">Заблокировано:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">426,429</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewReplacements" datatype="html">
-        <source>replacements</source>
-        <target state="final">замен</target>
+        <source>Replacements:</source>
+        <target state="final">Замены:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">430,433</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewUnchanged" datatype="html">
-        <source>unchanged</source>
-        <target state="final">без изменений</target>
+        <source>Already published:</source>
+        <target state="final">Уже опубликовано:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">434,437</context>
@@ -29556,24 +29556,24 @@
         <target state="final">Результаты пакета</target>
       </trans-unit>
       <trans-unit id="catalogueBatchPublished" datatype="html">
-        <source>published</source>
-        <target state="final">опубликовано</target>
+        <source>Published:</source>
+        <target state="final">Опубликовано:</target>
       </trans-unit>
       <trans-unit id="catalogueBatchSkipped" datatype="html">
-        <source>already current</source>
-        <target state="final">уже актуальны</target>
+        <source>Already current:</source>
+        <target state="final">Уже актуально:</target>
       </trans-unit>
       <trans-unit id="catalogueBatchStale" datatype="html">
-        <source>changed</source>
-        <target state="final">изменились</target>
+        <source>Changed:</source>
+        <target state="final">Изменилось:</target>
       </trans-unit>
       <trans-unit id="catalogueBatchBlocked" datatype="html">
-        <source>blocked</source>
-        <target state="final">заблокировано</target>
+        <source>Blocked:</source>
+        <target state="final">Заблокировано:</target>
       </trans-unit>
       <trans-unit id="catalogueBatchFailed" datatype="html">
-        <source>failed</source>
-        <target state="final">с ошибкой</target>
+        <source>Failed:</source>
+        <target state="final">С ошибкой:</target>
       </trans-unit>
       <trans-unit id="catalogueBatchReviewItem" datatype="html">
         <source>Review model</source>
@@ -29584,8 +29584,8 @@
         <target state="final"> Каждая готовая модель проверяется и публикуется независимо. Заблокированные или изменившиеся модели останутся без изменений и получат отдельный результат. </target>
       </trans-unit>
       <trans-unit id="catalogueBatchPublishCount" datatype="html">
-        <source>Publish <x id="INTERPOLATION" equiv-text="{{ actionableBatchCount() }}"/> images</source>
-        <target state="final">Опубликовать <x id="INTERPOLATION" equiv-text="{{ actionableBatchCount() }}"/> изображений</target>
+        <source>Publish:</source>
+        <target state="final">Опубликовать:</target>
       </trans-unit>
       <trans-unit id="catalogueBatchNothingActionable" datatype="html">
         <source> No selected image needs publication. Resolve blockers or change the selection, then check again. </source>
@@ -29600,16 +29600,24 @@
         <target state="final"> Опубликовать выбранные изображения? </target>
       </trans-unit>
       <trans-unit id="catalogueBatchConfirmReady" datatype="html">
-        <source>ready images will be authorized.</source>
-        <target state="final">готовых изображений получат разрешение на публикацию.</target>
+        <source>Ready:</source>
+        <target state="final">Готово:</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmReadyExplanation" datatype="html">
+        <source> These images will be authorized for publication. </source>
+        <target state="final"> Эти изображения получат разрешение на публикацию. </target>
       </trans-unit>
       <trans-unit id="catalogueBatchConfirmIndependent" datatype="html">
         <source> Every model receives an independent, verified result. </source>
         <target state="final"> Каждая модель получит отдельный проверенный результат. </target>
       </trans-unit>
       <trans-unit id="catalogueBatchConfirmBlocked" datatype="html">
-        <source> blocked models will remain unchanged. </source>
-        <target state="final"> заблокированных моделей останутся без изменений. </target>
+        <source>Blocked:</source>
+        <target state="final">Заблокировано:</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmBlockedExplanation" datatype="html">
+        <source> These models will remain unchanged. </source>
+        <target state="final"> Эти модели останутся без изменений. </target>
       </trans-unit>
       <trans-unit id="catalogueBatchAuthorizing" datatype="html">
         <source>Authorizing…</source>

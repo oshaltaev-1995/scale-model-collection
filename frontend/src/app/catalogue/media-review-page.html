@@ -427,8 +427,8 @@
       <section class="selection-bar" aria-live="polite">
         <div>
           <strong>
+            <span i18n="@@catalogueIllustrationSelectedModels">Selected:</span>
             {{ selectedCount() }}
-            <span i18n="@@catalogueIllustrationSelectedModels">models selected</span>
           </strong>
           <span i18n="@@catalogueIllustrationBatchPreviewOnly">
             Preview checks readiness; it does not publish or change any model.
@@ -492,24 +492,24 @@
           i18n-aria-label="@@catalogueBatchResults"
         >
           <span
-            ><strong>{{ batch.success }}</strong>
-            <span i18n="@@catalogueBatchPublished">published</span></span
+            ><span i18n="@@catalogueBatchPublished">Published:</span>
+            <strong>{{ batch.success }}</strong></span
           >
           <span
-            ><strong>{{ batch.skipped }}</strong>
-            <span i18n="@@catalogueBatchSkipped">already current</span></span
+            ><span i18n="@@catalogueBatchSkipped">Already current:</span>
+            <strong>{{ batch.skipped }}</strong></span
           >
           <span
-            ><strong>{{ batch.stale }}</strong>
-            <span i18n="@@catalogueBatchStale">changed</span></span
+            ><span i18n="@@catalogueBatchStale">Changed:</span>
+            <strong>{{ batch.stale }}</strong></span
           >
           <span
-            ><strong>{{ batch.blocked }}</strong>
-            <span i18n="@@catalogueBatchBlocked">blocked</span></span
+            ><span i18n="@@catalogueBatchBlocked">Blocked:</span>
+            <strong>{{ batch.blocked }}</strong></span
           >
           <span
-            ><strong>{{ batch.failed }}</strong>
-            <span i18n="@@catalogueBatchFailed">failed</span></span
+            ><span i18n="@@catalogueBatchFailed">Failed:</span>
+            <strong>{{ batch.failed }}</strong></span
           >
         </div>
         <ol class="batch-result-list">
@@ -548,20 +548,20 @@
           </div>
           <div class="preview-totals">
             <span
-              ><strong>{{ preview.ready }}</strong>
-              <span i18n="@@catalogueIllustrationPreviewReady">ready</span></span
+              ><span i18n="@@catalogueIllustrationPreviewReady">Ready:</span>
+              <strong>{{ preview.ready }}</strong></span
             >
             <span
-              ><strong>{{ preview.blocked }}</strong>
-              <span i18n="@@catalogueIllustrationPreviewBlocked">blocked</span></span
+              ><span i18n="@@catalogueIllustrationPreviewBlocked">Blocked:</span>
+              <strong>{{ preview.blocked }}</strong></span
             >
             <span
-              ><strong>{{ preview.replacements }}</strong>
-              <span i18n="@@catalogueIllustrationPreviewReplacements">replacements</span></span
+              ><span i18n="@@catalogueIllustrationPreviewReplacements">Replacements:</span>
+              <strong>{{ preview.replacements }}</strong></span
             >
             <span
-              ><strong>{{ preview.unchanged }}</strong>
-              <span i18n="@@catalogueIllustrationPreviewUnchanged">unchanged</span></span
+              ><span i18n="@@catalogueIllustrationPreviewUnchanged">Already published:</span>
+              <strong>{{ preview.unchanged }}</strong></span
             >
           </div>
         </header>
@@ -629,9 +629,8 @@
                 (click)="openBatchConfirmation($event)"
                 [disabled]="batchSubmitting()"
               >
-                <span i18n="@@catalogueBatchPublishCount"
-                  >Publish {{ actionableBatchCount() }} images</span
-                >
+                <span i18n="@@catalogueBatchPublishCount">Publish:</span>
+                {{ actionableBatchCount() }}
               </button>
             </div>
           } @else {
@@ -660,17 +659,21 @@
             Publish selected images?
           </h2>
           <p>
+            <span i18n="@@catalogueBatchConfirmReady">Ready:</span>
             <strong>{{ actionableBatchCount() }}</strong>
-            <span i18n="@@catalogueBatchConfirmReady">ready images will be authorized.</span>
+            <span i18n="@@catalogueBatchConfirmReadyExplanation">
+              These images will be authorized for publication.
+            </span>
             <span i18n="@@catalogueBatchConfirmIndependent">
               Every model receives an independent, verified result.
             </span>
           </p>
           @if ((batchPreview()?.blocked ?? 0) > 0) {
             <p class="warning">
+              <span i18n="@@catalogueBatchConfirmBlocked">Blocked:</span>
               <strong>{{ batchPreview()?.blocked }}</strong>
-              <span i18n="@@catalogueBatchConfirmBlocked">
-                blocked models will remain unchanged.
+              <span i18n="@@catalogueBatchConfirmBlockedExplanation">
+                These models will remain unchanged.
               </span>
             </p>
           }

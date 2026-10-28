@@ -25925,7 +25925,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationSelectedModels" datatype="html">
-        <source>models selected</source>
+        <source>Selected:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">377,379</context>
@@ -25974,28 +25974,28 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewReady" datatype="html">
-        <source>ready</source>
+        <source>Ready:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">422,425</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewBlocked" datatype="html">
-        <source>blocked</source>
+        <source>Blocked:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">426,429</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewReplacements" datatype="html">
-        <source>replacements</source>
+        <source>Replacements:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">430,433</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewUnchanged" datatype="html">
-        <source>unchanged</source>
+        <source>Already published:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">434,437</context>
@@ -26373,19 +26373,19 @@
         <source>Batch results</source>
       </trans-unit>
       <trans-unit id="catalogueBatchPublished" datatype="html">
-        <source>published</source>
+        <source>Published:</source>
       </trans-unit>
       <trans-unit id="catalogueBatchSkipped" datatype="html">
-        <source>already current</source>
+        <source>Already current:</source>
       </trans-unit>
       <trans-unit id="catalogueBatchStale" datatype="html">
-        <source>changed</source>
+        <source>Changed:</source>
       </trans-unit>
       <trans-unit id="catalogueBatchBlocked" datatype="html">
-        <source>blocked</source>
+        <source>Blocked:</source>
       </trans-unit>
       <trans-unit id="catalogueBatchFailed" datatype="html">
-        <source>failed</source>
+        <source>Failed:</source>
       </trans-unit>
       <trans-unit id="catalogueBatchReviewItem" datatype="html">
         <source>Review model</source>
@@ -26394,7 +26394,7 @@
         <source> Each ready model is checked and published independently. Blocked or changed models stay unchanged and receive their own result. </source>
       </trans-unit>
       <trans-unit id="catalogueBatchPublishCount" datatype="html">
-        <source>Publish <x id="INTERPOLATION" equiv-text="{{ actionableBatchCount() }}"/> images</source>
+        <source>Publish:</source>
       </trans-unit>
       <trans-unit id="catalogueBatchNothingActionable" datatype="html">
         <source> No selected image needs publication. Resolve blockers or change the selection, then check again. </source>
@@ -26406,13 +26406,19 @@
         <source> Publish selected images? </source>
       </trans-unit>
       <trans-unit id="catalogueBatchConfirmReady" datatype="html">
-        <source>ready images will be authorized.</source>
+        <source>Ready:</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmReadyExplanation" datatype="html">
+        <source> These images will be authorized for publication. </source>
       </trans-unit>
       <trans-unit id="catalogueBatchConfirmIndependent" datatype="html">
         <source> Every model receives an independent, verified result. </source>
       </trans-unit>
       <trans-unit id="catalogueBatchConfirmBlocked" datatype="html">
-        <source> blocked models will remain unchanged. </source>
+        <source>Blocked:</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmBlockedExplanation" datatype="html">
+        <source> These models will remain unchanged. </source>
       </trans-unit>
       <trans-unit id="catalogueBatchAuthorizing" datatype="html">
         <source>Authorizing…</source>

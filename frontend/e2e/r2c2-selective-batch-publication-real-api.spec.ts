@@ -55,7 +55,7 @@ test('one Owner confirmation survives reload and reports independent mixed resul
   await expect(preview).toContainText(/1\s*blocked/u);
   await expect(preview).toContainText(/1\s*unchanged/u);
   await expect(preview).toContainText('No image is selected.');
-  const publish = preview.getByRole('button', { name: 'Publish 1 images' });
+  const publish = preview.getByRole('button', { name: 'Publish: 1' });
   await expect(publish).toBeVisible();
   await expectNoOverflow(page);
   await capture(page, '01-owner-preview-en-light-1440.png');
@@ -64,7 +64,7 @@ test('one Owner confirmation survives reload and reports independent mixed resul
   await publish.click();
   const confirm = page.getByRole('dialog', { name: 'Publish selected images?' });
   await expect(confirm).toBeVisible();
-  await expect(confirm.getByText(/1 blocked models will remain unchanged/u)).toBeVisible();
+  await expect(confirm.getByText(/Blocked:\s*1\s*These models will remain unchanged/u)).toBeVisible();
   await expect(confirm.getByRole('button', { name: 'Confirm publication' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(publish).toBeFocused();
@@ -96,8 +96,8 @@ test('one Owner confirmation survives reload and reports independent mixed resul
   });
   const result = page.locator('.batch-progress');
   await expect(result).toContainText(/3\s*\/\s*3/u);
-  await expect(result).toContainText(/1\s*published/u);
-  await expect(result).toContainText(/1\s*already current/u);
+  await expect(result).toContainText(/Published:\s*1/u);
+  await expect(result).toContainText(/Already current:\s*1/u);
   await expect(result).toContainText(/1\s*blocked/u);
   await expect(result.getByText('Published', { exact: true })).toHaveCount(1);
   await expect(result.getByText('Already current', { exact: true })).toHaveCount(1);
@@ -225,7 +225,7 @@ test('Reviewer history is read-only and lower roles cannot execute or inspect a 
       `${englishOrigin}/catalogue/media-review?q=R2C2%20Batch&batch=${encodeURIComponent(batchId)}`,
     );
     await expect(page.getByRole('heading', { name: 'Batch complete' })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Publish \d+ images/u })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Publish:\s*\d+/u })).toHaveCount(0);
     await expectNoOverflow(page);
     await page.locator('.batch-progress').scrollIntoViewIfNeeded();
     await capture(page, '11-reviewer-results-read-only-en-light-390.png');

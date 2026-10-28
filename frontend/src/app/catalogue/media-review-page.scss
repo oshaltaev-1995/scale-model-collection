@@ -23,7 +23,7 @@
 .review-tools {
   @include data.toolbar;
   display: grid;
-  grid-template-columns: minmax(20rem, 1.3fr) minmax(30rem, 2fr) auto;
+  grid-template-columns: minmax(22rem, 1fr) minmax(34rem, 1.45fr) auto;
   align-items: end;
 }
 
@@ -35,11 +35,16 @@
 }
 
 .quick-filter-fields {
-  grid-template-columns: minmax(14rem, 1.5fr) minmax(10rem, 1fr);
+  grid-template-columns: minmax(13rem, 1.25fr) minmax(13rem, 1fr);
 }
 
 .advanced-filter-fields {
-  grid-template-columns: repeat(3, minmax(10rem, 1fr));
+  grid-template-columns: minmax(15rem, 1.4fr) repeat(2, minmax(10rem, 1fr));
+}
+
+.quick-filter-fields label > span,
+.advanced-filter-fields label > span {
+  min-block-size: 2.4em;
 }
 
 .advanced-filter-toggle {
@@ -824,6 +829,14 @@ button.danger {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .quick-filter-fields {
+    grid-template-columns: minmax(16rem, 1.2fr) minmax(14rem, 1fr);
+  }
+
+  .advanced-filter-fields {
+    grid-template-columns: minmax(16rem, 1.35fr) repeat(2, minmax(11rem, 1fr));
+  }
+
   .filter-actions {
     justify-content: flex-end;
   }
@@ -869,6 +882,11 @@ button.danger {
   .quick-filter-fields,
   .advanced-filter-fields {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-filter-fields label > span,
+  .advanced-filter-fields label > span {
+    min-block-size: 0;
   }
 
   .advanced-filter-toggle {

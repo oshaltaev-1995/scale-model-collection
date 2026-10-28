@@ -51,7 +51,9 @@ async def _run_until_batch_terminal(
         document = response.json()
         if document["status"] in {"completed", "failed"}:
             return document
-        # A fresh Worker instance models process restarts; the command is not browser-owned.
+        # Reconstructing the in-process Worker proves durable handler re-entry only. It is not
+        # evidence of an OS/container restart; the stopped-worker restart is exercised by the
+        # isolated Compose acceptance run.
         worker = Worker(database.sessions, settings, NullEmail(), storage)
         assert await worker.run_once() is True
     raise AssertionError("batch publication did not reach a durable terminal state")
@@ -264,6 +266,54 @@ async def test_selective_batch_is_owner_only_idempotent_and_reports_mixed_result
             for item_id in (new_item_id, existing_item_id, blocked_item_id)
         }
     assert event_counts == {new_item_id: 1, existing_item_id: 1, blocked_item_id: 0}
+
+
+@pytest.mark.integration
+async def test_batch_preview_reports_ten_selected_eight_ready_and_two_blocked(
+    _catalogue_media_context_fixture: tuple[  # noqa: F811
+        AsyncClient, AsyncClient, Database, Settings, MemoryStorage
+    ],
+) -> None:
+    catalogue_media_context = _catalogue_media_context_fixture
+    owner, _reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    ready_ids: list[UUID] = []
+    colours = ["red", "orange", "gold", "green", "navy", "blue", "purple", "maroon"]
+    for index in range(8):
+        item_id, _media, _preview = await _ready_manual_item_publication(
+            owner,
+            database,
+            settings,
+            storage,
+            owner_headers,
+            name=f"R2C2 readiness matrix {index + 1}",
+            colour=colours[index],
+        )
+        ready_ids.append(item_id)
+    blocked_ids = [
+        await _catalogue_item(database, f"R2C2 blocked matrix {index + 1}") for index in range(2)
+    ]
+
+    preview = await owner.post(
+        "/api/v1/catalogue/review/illustrations/items/batch-preview",
+        headers=owner_headers,
+        json={"item_ids": [str(item_id) for item_id in [*ready_ids, *blocked_ids]]},
+    )
+
+    assert preview.status_code == 200, preview.text
+    document = preview.json()
+    assert {key: document[key] for key in ("total", "ready", "blocked")} == {
+        "total": 10,
+        "ready": 8,
+        "blocked": 2,
+    }
+    assert [row["item_id"] for row in document["items"]] == [
+        str(item_id) for item_id in [*ready_ids, *blocked_ids]
+    ]
+    assert all(row["ready"] for row in document["items"][:8])
+    assert all(not row["ready"] and row["blockers"] for row in document["items"][8:])
 
 
 @pytest.mark.integration

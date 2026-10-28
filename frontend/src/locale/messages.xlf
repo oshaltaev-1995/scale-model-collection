@@ -4309,7 +4309,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceReplacementStagedBody" datatype="html">
-        <source>The previous eligible image remains public until the new candidate receives its own Owner checkpoint.</source>
+        <source>The current image stays visible until you publish the replacement.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">346,349</context>
@@ -4419,14 +4419,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceConfirmImageTitle" datatype="html">
-        <source>Publish these exact image bytes?</source>
+        <source>Publish this image?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">487,489</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceConfirmImageBody" datatype="html">
-        <source> The server will recheck the current selection, suitability, rights and derivatives. </source>
+        <source> We will check the selected image, rights and readiness again before it becomes visible. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">490,492</context>
@@ -4440,14 +4440,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceStageReplacement" datatype="html">
-        <source> Add replacement </source>
+        <source> Replace image </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">522,524</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceOpenPublic" datatype="html">
-        <source> Open in public Catalogue </source>
+        <source> View in Catalogue </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">530,532</context>
@@ -4491,21 +4491,21 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceUploadEyebrow" datatype="html">
-        <source>Manual candidate</source>
+        <source>Image editor</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">564,565</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceUploadTitle" datatype="html">
-        <source> Add or replace the image </source>
+        <source> Model image </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">566,568</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceUploadIntro" datatype="html">
-        <source> Use a prepared file from your computer. No factory run is required. </source>
+        <source> Add a photograph or illustration. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">569,571</context>
@@ -5448,7 +5448,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextUpload" datatype="html">
-        <source>Add an image candidate</source>
+        <source>Add an image</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">444</context>
@@ -5518,14 +5518,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextUploadBody" datatype="html">
-        <source>Upload a prepared photograph or illustration. The factory is not required.</source>
+        <source>Choose a photograph or illustration and add its source information.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">460</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextProcessingBody" datatype="html">
-        <source>The file is transferring or the server is validating bytes and creating derivatives.</source>
+        <source>The image is still being prepared. Check again in a moment.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">461</context>
@@ -5567,7 +5567,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextCompleteBody" datatype="html">
-        <source>The selected image is visible in the Catalogue. A replacement is optional.</source>
+        <source>It is already visible in the Catalogue.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">467</context>
@@ -5891,7 +5891,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspacePublicImageFailed" datatype="html">
-        <source>The checkpoint succeeded, but the public image could not be loaded. Treat publication as unverified and refresh.</source>
+        <source>Publishing finished, but the image could not be loaded from the Catalogue. Check its state before reporting success.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">759</context>
@@ -25535,7 +25535,7 @@
         <source>No image yet</source>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNoImageBody" datatype="html">
-        <source>Add a candidate to begin technical review.</source>
+        <source>Add an image to get started.</source>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceReadOnlyEyebrow" datatype="html">
         <source>Read-only</source>
@@ -25571,13 +25571,13 @@
         <source>Factory-linked candidate</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishRefresh" datatype="html">
-        <source> Refresh Quick Publish status </source>
+        <source> Check status </source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishRetryVerification" datatype="html">
-        <source> Retry public verification </source>
+        <source> Check published image </source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishDraftConfirmation" datatype="html">
-        <source> For “Save and publish”, I also authorize publication of this exact draft model version. Later edits require a new authorization. </source>
+        <source> Also publish this model’s card. </source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishSaveCandidate" datatype="html">
         <source> Save as candidate </source>
@@ -25594,38 +25594,44 @@
       <trans-unit id="catalogueQuickPublishUploadIncomplete" datatype="html">
         <source>File transfer incomplete</source>
       </trans-unit>
+      <trans-unit id="catalogueQuickPublishUploading" datatype="html">
+        <source>Uploading file</source>
+      </trans-unit>
       <trans-unit id="catalogueQuickPublishProcessing" datatype="html">
-        <source>File is being processed</source>
+        <source>Preparing image</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishPublishing" datatype="html">
         <source>Publishing image</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishCompleted" datatype="html">
-        <source>Publication completed</source>
+        <source>Image published</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishReviewRequired" datatype="html">
         <source>Review required</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishUploadInterrupted" datatype="html">
-        <source>The server saved the authorization, but the file transfer was not completed. Choose the file again and start a new Quick Publish intent.</source>
+        <source>The file was not fully uploaded. Choose it again and restart “Save and publish”.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishUploadingBody" datatype="html">
+        <source>Keep this page open until the file transfer finishes. If this is a replacement, the current Catalogue image stays visible.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishProcessingBody" datatype="html">
-        <source>The server is validating the exact uploaded bytes and creating display derivatives. You may close this page.</source>
+        <source>File received. We are checking it and preparing it for the Catalogue. You can close this page—the work will continue.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishPublishingBody" datatype="html">
-        <source>The server is completing the authorized technical review, exact selection, suitability, publication checkpoint and public verification.</source>
+        <source>The image is ready. We are publishing it and checking that it appears in the Catalogue.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishCompletedBody" datatype="html">
-        <source>The exact Owner-approved image is available through the verified public Catalogue projection.</source>
+        <source>It is already visible in the Catalogue.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishDraftConfirmationRequired" datatype="html">
-        <source>Confirm that Quick Publish may make this exact draft model public.</source>
+        <source>Confirm that this model card may be published with its current details.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishAccepted" datatype="html">
         <source>File transferred. The durable Owner authorization is now running on the server; you may close this page.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishVerificationRetried" datatype="html">
-        <source>Public verification was queued again. No publication decision was repeated.</source>
+        <source>We are checking the published image again. The publication itself was not repeated.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishPollingPaused" datatype="html">
         <source>Quick Publish is still running on the server. Automatic refresh paused; its durable work does not depend on this page.</source>
@@ -25634,16 +25640,133 @@
         <source>Publication completed. The server verified the public Catalogue DTO and derivative.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishItemChanged" datatype="html">
-        <source>The model changed after Quick Publish was authorized. Review the current facts and start again.</source>
+        <source>The model details changed after you chose “Save and publish”. Review them and start again.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishSelectionChanged" datatype="html">
-        <source>The selected image changed while Quick Publish was running. Review the current image before trying again.</source>
+        <source>The selected image changed during publishing. Review the current image before trying again.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishPublicationChanged" datatype="html">
-        <source>The public image state changed while Quick Publish was running. Review the current result before trying again.</source>
+        <source>The public image changed during publishing. Review the current result before trying again.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishVerificationFailed" datatype="html">
-        <source>The publication checkpoint was saved, but its public image could not be verified. Retry verification only after storage is available.</source>
+        <source>The image was published, but we could not confirm that it loads in the Catalogue. Check it again after image storage is available.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishPreparingPreview" datatype="html">
+        <source>The image will appear here when it is ready.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishProcessingContinues" datatype="html">
+        <source>Processing continues on the server. You can close this page and check the result later.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishVisibleConsequence" datatype="html">
+        <source> “Save and publish” makes this image public after the required checks. “Save as candidate” keeps it for later review. </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutDraftPublication" datatype="html">
+        <source>About publishing this draft</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutIllustrationMatch" datatype="html">
+        <source>About illustration matching</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutImageSource" datatype="html">
+        <source>About image source</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutImageType" datatype="html">
+        <source>About image type</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutRightsConfirmation" datatype="html">
+        <source>About rights confirmation</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutSourceDetails" datatype="html">
+        <source>About source details</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAttributionRequired" datatype="html">
+        <source>Public attribution is required</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceCaption" datatype="html">
+        <source>Caption</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImageSource" datatype="html">
+        <source>Choose how the image was obtained.</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImageSourceOption" datatype="html">
+        <source> Choose a source </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImageType" datatype="html">
+        <source>Choose whether this is a photograph or an illustration.</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImageTypeOption" datatype="html">
+        <source> Choose a type </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceDraftPublicationHelp" datatype="html">
+        <source> This applies only to “Save and publish” and only to the current draft. “Save as candidate” does not publish the model. </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceIllustrationMatchHelp" datatype="html">
+        <source> Choose how closely the illustration matches this exact model. This stays with the image when it is reviewed later. </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceIllustrationMatchLabel" datatype="html">
+        <source>What does it show?</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceIllustrationOption" datatype="html">
+        <source> Illustration </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceImageSourceHelp" datatype="html">
+        <source> Choose the option that truthfully describes how this image may be used. Only the fields needed for that option will appear. </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceImageSourceLabel" datatype="html">
+        <source>How was the image obtained?</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceImageTypeHelp" datatype="html">
+        <source> Choose Photograph for an image made with a camera. Choose Illustration for a generated or digitally prepared prototype image. This choice does not claim that AI was used. </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceImageTypeLabel" datatype="html">
+        <source>Image type</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceOptionalMediaDetails" datatype="html">
+        <source> Optional caption and attribution </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePermissionDetails" datatype="html">
+        <source>Permission details</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePhotographOption" datatype="html">
+        <source> Photograph </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePublicAttribution" datatype="html">
+        <source>Public attribution</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePublicDomainBasis" datatype="html">
+        <source>Why is it in the public domain?</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRightsConfirmation" datatype="html">
+        <source>I confirm the right to use this image in the Catalogue.</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRightsConfirmationHelp" datatype="html">
+        <source> This confirmation applies to this exact file and the source information entered above. It is required for either save option. </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceDetailsHelp" datatype="html">
+        <source> Record enough information to trace how the image was created or prepared. Name the artist, tool or generator when known; do not claim AI use or authorship that you did not verify. </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceGenerated" datatype="html">
+        <source> Generated or digitally prepared illustration </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceLicensed" datatype="html">
+        <source> Licensed source </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceLink" datatype="html">
+        <source>Source link</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceOfImage" datatype="html">
+        <source>Source of image</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceOwnPhoto" datatype="html">
+        <source> My photograph </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourcePermission" datatype="html">
+        <source> Permission from the rights holder </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourcePublicDomain" datatype="html">
+        <source> Public domain </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceUploadingImage" datatype="html">
+        <source>Uploading image…</source>
       </trans-unit>
     </body>
   </file>

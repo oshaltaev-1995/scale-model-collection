@@ -4756,8 +4756,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceReplacementStagedBody" datatype="html">
-        <source>The previous eligible image remains public until the new candidate receives its own Owner checkpoint.</source>
-        <target state="final">Прежнее допустимое изображение остаётся публичным, пока новый кандидат не получит собственное подтверждение владельца.</target>
+        <source>The current image stays visible until you publish the replacement.</source>
+        <target state="final">Текущее изображение останется видимым, пока вы не опубликуете замену.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">346,349</context>
@@ -4880,16 +4880,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceConfirmImageTitle" datatype="html">
-        <source>Publish these exact image bytes?</source>
-        <target state="final">Опубликовать именно эти байты изображения?</target>
+        <source>Publish this image?</source>
+        <target state="final">Опубликовать это изображение?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">487,489</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceConfirmImageBody" datatype="html">
-        <source> The server will recheck the current selection, suitability, rights and derivatives. </source>
-        <target state="final">Сервер повторно проверит текущий выбор, соответствие, права и производные файлы.</target>
+        <source> We will check the selected image, rights and readiness again before it becomes visible. </source>
+        <target state="final">Перед публикацией мы ещё раз проверим выбранное изображение, права и готовность.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">490,492</context>
@@ -4904,16 +4904,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceStageReplacement" datatype="html">
-        <source> Add replacement </source>
-        <target state="final">Добавить замену</target>
+        <source> Replace image </source>
+        <target state="final">Заменить изображение</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">522,524</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceOpenPublic" datatype="html">
-        <source> Open in public Catalogue </source>
-        <target state="final">Открыть в публичном каталоге</target>
+        <source> View in Catalogue </source>
+        <target state="final">Посмотреть в каталоге</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">530,532</context>
@@ -4960,24 +4960,24 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceUploadEyebrow" datatype="html">
-        <source>Manual candidate</source>
-        <target state="final">Ручной кандидат</target>
+        <source>Image editor</source>
+        <target state="final">Редактор изображения</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">564,565</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceUploadTitle" datatype="html">
-        <source> Add or replace the image </source>
-        <target state="final">Добавить или заменить изображение</target>
+        <source> Model image </source>
+        <target state="final">Изображение модели</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">566,568</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceUploadIntro" datatype="html">
-        <source> Use a prepared file from your computer. No factory run is required. </source>
-        <target state="final">Используйте подготовленный файл с компьютера. Запуск фабрики не требуется.</target>
+        <source> Add a photograph or illustration. </source>
+        <target state="final">Добавьте фотографию или иллюстрацию.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">569,571</context>
@@ -6008,8 +6008,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextUpload" datatype="html">
-        <source>Add an image candidate</source>
-        <target state="final">Добавьте кандида изображения</target>
+        <source>Add an image</source>
+        <target state="final">Добавьте изображение</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">444</context>
@@ -6088,16 +6088,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextUploadBody" datatype="html">
-        <source>Upload a prepared photograph or illustration. The factory is not required.</source>
-        <target state="final">Загрузите подготовленную фотографию или иллюстрацию. Фабрика не требуется.</target>
+        <source>Choose a photograph or illustration and add its source information.</source>
+        <target state="final">Выберите фотографию или иллюстрацию и укажите сведения об источнике.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">460</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextProcessingBody" datatype="html">
-        <source>The file is transferring or the server is validating bytes and creating derivatives.</source>
-        <target state="final">Файл передаётся либо сервер проверяет байты и создаёт производные файлы.</target>
+        <source>The image is still being prepared. Check again in a moment.</source>
+        <target state="final">Изображение ещё подготавливается. Проверьте состояние чуть позже.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">461</context>
@@ -6144,8 +6144,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextCompleteBody" datatype="html">
-        <source>The selected image is visible in the Catalogue. A replacement is optional.</source>
-        <target state="final">Выбранное изображение видно в каталоге. Замена необязательна.</target>
+        <source>It is already visible in the Catalogue.</source>
+        <target state="final">Оно уже видно в каталоге.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">467</context>
@@ -6508,8 +6508,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspacePublicImageFailed" datatype="html">
-        <source>The checkpoint succeeded, but the public image could not be loaded. Treat publication as unverified and refresh.</source>
-        <target state="final">Контрольная точка сохранена, но публичное изображение не загрузилось. Считайте публикацию непроверенной и обновите данные.</target>
+        <source>Publishing finished, but the image could not be loaded from the Catalogue. Check its state before reporting success.</source>
+        <target state="final">Публикация завершилась, но изображение не загрузилось из каталога. Проверьте его состояние, прежде чем считать операцию успешной.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">759</context>
@@ -28548,8 +28548,8 @@
         <target state="final">Изображения пока нет</target>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNoImageBody" datatype="html">
-        <source>Add a candidate to begin technical review.</source>
-        <target state="final">Добавьте кандидат, чтобы начать техническую проверку.</target>
+        <source>Add an image to get started.</source>
+        <target state="final">Добавьте изображение, чтобы начать.</target>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceReadOnlyEyebrow" datatype="html">
         <source>Read-only</source>
@@ -28596,16 +28596,16 @@
         <target state="final">Кандидат из фабричной подготовки</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishRefresh" datatype="html">
-        <source> Refresh Quick Publish status </source>
-        <target state="final">Обновить состояние быстрой публикации</target>
+        <source> Check status </source>
+        <target state="final">Проверить состояние</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishRetryVerification" datatype="html">
-        <source> Retry public verification </source>
-        <target state="final">Повторить проверку публичного изображения</target>
+        <source> Check published image </source>
+        <target state="final">Проверить опубликованное изображение</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishDraftConfirmation" datatype="html">
-        <source> For “Save and publish”, I also authorize publication of this exact draft model version. Later edits require a new authorization. </source>
-        <target state="final">Для действия «Сохранить и опубликовать» я также разрешаю публикацию именно этой версии черновика модели. После изменения данных потребуется новое разрешение.</target>
+        <source> Also publish this model’s card. </source>
+        <target state="final">Также опубликовать карточку этой модели.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishSaveCandidate" datatype="html">
         <source> Save as candidate </source>
@@ -28627,49 +28627,57 @@
         <source>File transfer incomplete</source>
         <target state="final">Передача файла не завершена</target>
       </trans-unit>
+      <trans-unit id="catalogueQuickPublishUploading" datatype="html">
+        <source>Uploading file</source>
+        <target state="final">Загружаем файл</target>
+      </trans-unit>
       <trans-unit id="catalogueQuickPublishProcessing" datatype="html">
-        <source>File is being processed</source>
-        <target state="final">Файл обрабатывается</target>
+        <source>Preparing image</source>
+        <target state="final">Подготавливаем изображение</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishPublishing" datatype="html">
         <source>Publishing image</source>
         <target state="final">Изображение публикуется</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishCompleted" datatype="html">
-        <source>Publication completed</source>
-        <target state="final">Публикация завершена</target>
+        <source>Image published</source>
+        <target state="final">Изображение опубликовано</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishReviewRequired" datatype="html">
         <source>Review required</source>
         <target state="final">Требуется проверка</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishUploadInterrupted" datatype="html">
-        <source>The server saved the authorization, but the file transfer was not completed. Choose the file again and start a new Quick Publish intent.</source>
-        <target state="final">Сервер сохранил разрешение, но передача файла не завершилась. Выберите файл снова и запустите новую быструю публикацию.</target>
+        <source>The file was not fully uploaded. Choose it again and restart “Save and publish”.</source>
+        <target state="final">Файл загрузился не полностью. Выберите его снова и повторите действие «Сохранить и опубликовать».</target>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishUploadingBody" datatype="html">
+        <source>Keep this page open until the file transfer finishes. If this is a replacement, the current Catalogue image stays visible.</source>
+        <target state="final">Не закрывайте страницу до завершения загрузки. Если это замена, текущее изображение остаётся видно в каталоге.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishProcessingBody" datatype="html">
-        <source>The server is validating the exact uploaded bytes and creating display derivatives. You may close this page.</source>
-        <target state="final">Сервер проверяет точные байты загруженного файла и создаёт производные изображения. Эту страницу можно закрыть.</target>
+        <source>File received. We are checking it and preparing it for the Catalogue. You can close this page—the work will continue.</source>
+        <target state="final">Файл получен. Проверяем его и готовим для каталога. Страницу можно закрыть — работа продолжится.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishPublishingBody" datatype="html">
-        <source>The server is completing the authorized technical review, exact selection, suitability, publication checkpoint and public verification.</source>
-        <target state="final">Сервер завершает разрешённые техническую проверку, точный выбор, оценку пригодности, контрольную точку публикации и публичную проверку.</target>
+        <source>The image is ready. We are publishing it and checking that it appears in the Catalogue.</source>
+        <target state="final">Изображение готово. Публикуем его и проверяем, что оно появилось в каталоге.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishCompletedBody" datatype="html">
-        <source>The exact Owner-approved image is available through the verified public Catalogue projection.</source>
-        <target state="final">Именно одобренное владельцем изображение доступно через проверенную публичную проекцию Каталога.</target>
+        <source>It is already visible in the Catalogue.</source>
+        <target state="final">Оно уже видно в каталоге.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishDraftConfirmationRequired" datatype="html">
-        <source>Confirm that Quick Publish may make this exact draft model public.</source>
-        <target state="final">Подтвердите, что быстрая публикация может сделать публичной именно эту версию черновика модели.</target>
+        <source>Confirm that this model card may be published with its current details.</source>
+        <target state="final">Подтвердите, что карточку модели можно опубликовать с текущими данными.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishAccepted" datatype="html">
         <source>File transferred. The durable Owner authorization is now running on the server; you may close this page.</source>
         <target state="final">Файл передан. Сохранённое разрешение владельца выполняется на сервере; эту страницу можно закрыть.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishVerificationRetried" datatype="html">
-        <source>Public verification was queued again. No publication decision was repeated.</source>
-        <target state="final">Повторная публичная проверка поставлена в очередь. Решение о публикации не выполнялось повторно.</target>
+        <source>We are checking the published image again. The publication itself was not repeated.</source>
+        <target state="final">Снова проверяем опубликованное изображение. Сама публикация не выполнялась повторно.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishPollingPaused" datatype="html">
         <source>Quick Publish is still running on the server. Automatic refresh paused; its durable work does not depend on this page.</source>
@@ -28680,20 +28688,176 @@
         <target state="final">Публикация завершена. Сервер проверил публичный ответ Каталога и производное изображение.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishItemChanged" datatype="html">
-        <source>The model changed after Quick Publish was authorized. Review the current facts and start again.</source>
-        <target state="final">После разрешения быстрой публикации данные модели изменились. Проверьте текущие сведения и начните заново.</target>
+        <source>The model details changed after you chose “Save and publish”. Review them and start again.</source>
+        <target state="final">После действия «Сохранить и опубликовать» данные модели изменились. Проверьте их и начните заново.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishSelectionChanged" datatype="html">
-        <source>The selected image changed while Quick Publish was running. Review the current image before trying again.</source>
-        <target state="final">Во время быстрой публикации выбранное изображение изменилось. Перед новой попыткой проверьте текущий вариант.</target>
+        <source>The selected image changed during publishing. Review the current image before trying again.</source>
+        <target state="final">Во время публикации выбранное изображение изменилось. Перед новой попыткой проверьте текущий вариант.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishPublicationChanged" datatype="html">
-        <source>The public image state changed while Quick Publish was running. Review the current result before trying again.</source>
-        <target state="final">Во время быстрой публикации состояние публичного изображения изменилось. Перед новой попыткой проверьте текущий результат.</target>
+        <source>The public image changed during publishing. Review the current result before trying again.</source>
+        <target state="final">Во время публикации публичное изображение изменилось. Перед новой попыткой проверьте текущий результат.</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishVerificationFailed" datatype="html">
-        <source>The publication checkpoint was saved, but its public image could not be verified. Retry verification only after storage is available.</source>
-        <target state="final">Контрольная точка публикации сохранена, но публичное изображение проверить не удалось. Повторяйте только проверку и только после восстановления хранилища.</target>
+        <source>The image was published, but we could not confirm that it loads in the Catalogue. Check it again after image storage is available.</source>
+        <target state="final">Изображение опубликовано, но мы не смогли подтвердить его загрузку в каталоге. Проверьте его снова после восстановления хранилища изображений.</target>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishPreparingPreview" datatype="html">
+        <source>The image will appear here when it is ready.</source>
+        <target state="final">Изображение появится здесь, когда будет готово.</target>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishProcessingContinues" datatype="html">
+        <source>Processing continues on the server. You can close this page and check the result later.</source>
+        <target state="final">Обработка продолжается на сервере. Страницу можно закрыть и проверить результат позже.</target>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishVisibleConsequence" datatype="html">
+        <source> “Save and publish” makes this image public after the required checks. “Save as candidate” keeps it for later review. </source>
+        <target state="final">«Сохранить и опубликовать» сделает изображение публичным после обязательных проверок. «Сохранить как кандидат» оставит его для последующей проверки.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutDraftPublication" datatype="html">
+        <source>About publishing this draft</source>
+        <target state="final">О публикации черновика</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutIllustrationMatch" datatype="html">
+        <source>About illustration matching</source>
+        <target state="final">О соответствии иллюстрации</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutImageSource" datatype="html">
+        <source>About image source</source>
+        <target state="final">Об источнике изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutImageType" datatype="html">
+        <source>About image type</source>
+        <target state="final">О типе изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutRightsConfirmation" datatype="html">
+        <source>About rights confirmation</source>
+        <target state="final">О подтверждении прав</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAboutSourceDetails" datatype="html">
+        <source>About source details</source>
+        <target state="final">О сведениях об источнике</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceAttributionRequired" datatype="html">
+        <source>Public attribution is required</source>
+        <target state="final">Требуется публичная атрибуция</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceCaption" datatype="html">
+        <source>Caption</source>
+        <target state="final">Подпись</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImageSource" datatype="html">
+        <source>Choose how the image was obtained.</source>
+        <target state="final">Укажите, как получено изображение.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImageSourceOption" datatype="html">
+        <source> Choose a source </source>
+        <target state="final">Выберите источник</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImageType" datatype="html">
+        <source>Choose whether this is a photograph or an illustration.</source>
+        <target state="final">Укажите, фотография это или иллюстрация.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImageTypeOption" datatype="html">
+        <source> Choose a type </source>
+        <target state="final">Выберите тип</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceDraftPublicationHelp" datatype="html">
+        <source> This applies only to “Save and publish” and only to the current draft. “Save as candidate” does not publish the model. </source>
+        <target state="final">Это относится только к действию «Сохранить и опубликовать» и только к текущему черновику. «Сохранить как кандидат» не публикует модель.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceIllustrationMatchHelp" datatype="html">
+        <source> Choose how closely the illustration matches this exact model. This stays with the image when it is reviewed later. </source>
+        <target state="final">Укажите, насколько точно иллюстрация соответствует этой модели. Эти сведения сохранятся вместе с изображением для последующей проверки.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceIllustrationMatchLabel" datatype="html">
+        <source>What does it show?</source>
+        <target state="final">Что показано?</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceIllustrationOption" datatype="html">
+        <source> Illustration </source>
+        <target state="final">Иллюстрация</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceImageSourceHelp" datatype="html">
+        <source> Choose the option that truthfully describes how this image may be used. Only the fields needed for that option will appear. </source>
+        <target state="final">Выберите вариант, который правдиво описывает основание использования изображения. После выбора появятся только необходимые поля.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceImageSourceLabel" datatype="html">
+        <source>How was the image obtained?</source>
+        <target state="final">Как получено изображение?</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceImageTypeHelp" datatype="html">
+        <source> Choose Photograph for an image made with a camera. Choose Illustration for a generated or digitally prepared prototype image. This choice does not claim that AI was used. </source>
+        <target state="final">Выберите «Фотография» для снимка, сделанного камерой. Выберите «Иллюстрация» для сгенерированного или подготовленного цифрового изображения прототипа. Сам по себе этот выбор не означает, что использовался ИИ.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceImageTypeLabel" datatype="html">
+        <source>Image type</source>
+        <target state="final">Тип изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceOptionalMediaDetails" datatype="html">
+        <source> Optional caption and attribution </source>
+        <target state="final">Необязательная подпись и атрибуция</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePermissionDetails" datatype="html">
+        <source>Permission details</source>
+        <target state="final">Сведения о разрешении</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePhotographOption" datatype="html">
+        <source> Photograph </source>
+        <target state="final">Фотография</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePublicAttribution" datatype="html">
+        <source>Public attribution</source>
+        <target state="final">Публичная атрибуция</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePublicDomainBasis" datatype="html">
+        <source>Why is it in the public domain?</source>
+        <target state="final">Почему изображение находится в общественном достоянии?</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRightsConfirmation" datatype="html">
+        <source>I confirm the right to use this image in the Catalogue.</source>
+        <target state="final">Подтверждаю право использовать это изображение в каталоге.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRightsConfirmationHelp" datatype="html">
+        <source> This confirmation applies to this exact file and the source information entered above. It is required for either save option. </source>
+        <target state="final">Подтверждение относится к выбранному файлу и указанным выше сведениям об источнике. Оно обязательно для обоих вариантов сохранения.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceDetailsHelp" datatype="html">
+        <source> Record enough information to trace how the image was created or prepared. Name the artist, tool or generator when known; do not claim AI use or authorship that you did not verify. </source>
+        <target state="final">Укажите достаточно сведений, чтобы проследить создание или подготовку изображения. Если известно, назовите автора, инструмент или генератор; не заявляйте об использовании ИИ или авторстве без подтверждения.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceGenerated" datatype="html">
+        <source> Generated or digitally prepared illustration </source>
+        <target state="final">Сгенерированная или подготовленная цифровая иллюстрация</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceLicensed" datatype="html">
+        <source> Licensed source </source>
+        <target state="final">Лицензированный источник</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceLink" datatype="html">
+        <source>Source link</source>
+        <target state="final">Ссылка на источник</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceOfImage" datatype="html">
+        <source>Source of image</source>
+        <target state="final">Источник изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourceOwnPhoto" datatype="html">
+        <source> My photograph </source>
+        <target state="final">Моя фотография</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourcePermission" datatype="html">
+        <source> Permission from the rights holder </source>
+        <target state="final">Разрешение правообладателя</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSourcePublicDomain" datatype="html">
+        <source> Public domain </source>
+        <target state="final">Общественное достояние</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceUploadingImage" datatype="html">
+        <source>Uploading image…</source>
+        <target state="final">Загружаем изображение…</target>
       </trans-unit>
     </body>
   </file>

@@ -318,7 +318,14 @@
                 </figure>
               }
 
-              @if (hasCandidate() && (!publicImageUrl() || isReplacement())) {
+              @if (quickPublishIsRunning() && !candidateImageUrl() && !publicImageUrl()) {
+                <div class="processing-image-state" role="status" aria-live="polite">
+                  <span class="processing-indicator" aria-hidden="true"></span>
+                  <span i18n="@@catalogueQuickPublishPreparingPreview"
+                    >The image will appear here when it is ready.</span
+                  >
+                </div>
+              } @else if (hasCandidate() && (!publicImageUrl() || isReplacement())) {
                 <figure class="image-stage candidate-stage">
                   <figcaption>
                     @if (isReplacement()) {
@@ -357,9 +364,7 @@
               } @else if (!publicImageUrl()) {
                 <div class="empty-image-state" role="status">
                   <strong i18n="@@catalogueWorkspaceNoImageTitle">No image yet</strong>
-                  <span i18n="@@catalogueWorkspaceNoImageBody"
-                    >Add a candidate to begin technical review.</span
-                  >
+                  <span i18n="@@catalogueWorkspaceNoImageBody">Add an image to get started.</span>
                 </div>
               }
             </div>
@@ -370,8 +375,7 @@
                   >Replacement staged.</strong
                 >
                 <span i18n="@@catalogueWorkspaceReplacementStagedBody"
-                  >The previous eligible image remains public until the new candidate receives its
-                  own Owner checkpoint.</span
+                  >The current image stays visible until you publish the replacement.</span
                 >
               </p>
             }
@@ -516,11 +520,11 @@
                     i18n-aria-label="@@catalogueWorkspaceConfirmImageAria"
                   >
                     <strong i18n="@@catalogueWorkspaceConfirmImageTitle"
-                      >Publish these exact image bytes?</strong
+                      >Publish this image?</strong
                     >
                     <p i18n="@@catalogueWorkspaceConfirmImageBody">
-                      The server will recheck the current selection, suitability, rights and
-                      derivatives.
+                      We will check the selected image, rights and readiness again before it becomes
+                      visible.
                     </p>
                     <div>
                       <button
@@ -545,34 +549,39 @@
                 }
               }
               @case ('quick_publish') {
-                <button
-                  class="quiet secondary-action"
-                  type="button"
-                  (click)="refreshProcessing()"
-                  [disabled]="busy()"
-                  i18n="@@catalogueQuickPublishRefresh"
-                >
-                  Refresh Quick Publish status
-                </button>
+                <span class="task-processing-indicator" aria-hidden="true">
+                  <span class="processing-indicator"></span>
+                </span>
+                @if (quickPollingPaused()) {
+                  <button
+                    class="quiet secondary-action"
+                    type="button"
+                    (click)="refreshProcessing()"
+                    [disabled]="busy()"
+                    i18n="@@catalogueQuickPublishRefresh"
+                  >
+                    Check status
+                  </button>
+                }
               }
               @case ('replace') {
+                @if (publicItem()?.primary_image) {
+                  <a
+                    class="primary primary-action public-link"
+                    [routerLink]="['/catalogue/items', itemId]"
+                    i18n="@@catalogueWorkspaceOpenPublic"
+                  >
+                    View in Catalogue
+                  </a>
+                }
                 <button
                   class="quiet secondary-action"
                   type="button"
                   (click)="showUpload.set(true)"
                   i18n="@@catalogueWorkspaceStageReplacement"
                 >
-                  Add replacement
+                  Replace image
                 </button>
-                @if (publicItem()?.primary_image) {
-                  <a
-                    class="public-link"
-                    [routerLink]="['/catalogue/items', itemId]"
-                    i18n="@@catalogueWorkspaceOpenPublic"
-                  >
-                    Open in public Catalogue
-                  </a>
-                }
               }
               @default {
                 @if (relevantQuickIntent()?.can_retry_verification) {
@@ -583,7 +592,7 @@
                     [disabled]="busy()"
                     i18n="@@catalogueQuickPublishRetryVerification"
                   >
-                    Retry public verification
+                    Check published image
                   </button>
                 } @else {
                   <button
@@ -598,12 +607,6 @@
               }
             }
 
-            @if (publication()?.public_projection_available && publicImageLoaded()) {
-              <p class="verified-state" role="status">
-                <span aria-hidden="true">✓</span>
-                <span i18n="@@catalogueWorkspaceVerifiedBadge">Public image verified</span>
-              </p>
-            }
             @if (publicImageFailed()) {
               <p
                 class="verification-error"
@@ -621,13 +624,11 @@
         <section class="ui-surface upload-panel" aria-labelledby="workspace-upload-title">
           <div class="section-heading">
             <div>
-              <p class="eyebrow" i18n="@@catalogueWorkspaceUploadEyebrow">Manual candidate</p>
+              <p class="eyebrow" i18n="@@catalogueWorkspaceUploadEyebrow">Image editor</p>
               <h2 id="workspace-upload-title" i18n="@@catalogueWorkspaceUploadTitle">
-                Add or replace the image
+                Model image
               </h2>
-              <p i18n="@@catalogueWorkspaceUploadIntro">
-                Use a prepared file from your computer. No factory run is required.
-              </p>
+              <p i18n="@@catalogueWorkspaceUploadIntro">Add a photograph or illustration.</p>
             </div>
             <button
               class="quiet"
@@ -668,25 +669,55 @@
             <div class="rights-form">
               <div class="field-pair">
                 <label for="workspace-content-kind">
-                  <span i18n="@@catalogueMediaContentKind">Image type</span>
+                  <span class="field-label-with-help">
+                    <span i18n="@@catalogueWorkspaceImageTypeLabel">Image type</span>
+                    <app-info-disclosure
+                      label="About image type"
+                      i18n-label="@@catalogueWorkspaceAboutImageType"
+                    >
+                      <p i18n="@@catalogueWorkspaceImageTypeHelp">
+                        Choose Photograph for an image made with a camera. Choose Illustration for a
+                        generated or digitally prepared prototype image. This choice does not claim
+                        that AI was used.
+                      </p>
+                    </app-info-disclosure>
+                  </span>
                   <select
                     id="workspace-content-kind"
                     name="workspaceContentKind"
                     [(ngModel)]="contentKind"
                     (ngModelChange)="contentKindChanged()"
                   >
-                    <option value="photograph" i18n="@@catalogueMediaPhotograph">Photograph</option>
+                    <option value="" disabled i18n="@@catalogueWorkspaceChooseImageTypeOption">
+                      Choose a type
+                    </option>
+                    <option value="photograph" i18n="@@catalogueWorkspacePhotographOption">
+                      Photograph
+                    </option>
                     <option
                       value="prototype_illustration"
-                      i18n="@@catalogueMediaPrototypeIllustration"
+                      i18n="@@catalogueWorkspaceIllustrationOption"
                     >
-                      Prototype illustration
+                      Illustration
                     </option>
                   </select>
                 </label>
                 @if (contentKind === 'prototype_illustration') {
                   <label for="workspace-granularity">
-                    <span i18n="@@catalogueMediaGranularity">Illustration granularity</span>
+                    <span class="field-label-with-help">
+                      <span i18n="@@catalogueWorkspaceIllustrationMatchLabel"
+                        >What does it show?</span
+                      >
+                      <app-info-disclosure
+                        label="About illustration matching"
+                        i18n-label="@@catalogueWorkspaceAboutIllustrationMatch"
+                      >
+                        <p i18n="@@catalogueWorkspaceIllustrationMatchHelp">
+                          Choose how closely the illustration matches this exact model. This stays
+                          with the image when it is reviewed later.
+                        </p>
+                      </app-info-disclosure>
+                    </span>
                     <select
                       id="workspace-granularity"
                       name="workspaceGranularity"
@@ -707,34 +738,57 @@
               </div>
 
               <label for="workspace-rights-basis">
-                <span i18n="@@catalogueMediaRightsBasis">Rights basis</span>
+                <span class="field-label-with-help">
+                  <span i18n="@@catalogueWorkspaceImageSourceLabel"
+                    >How was the image obtained?</span
+                  >
+                  <app-info-disclosure
+                    label="About image source"
+                    i18n-label="@@catalogueWorkspaceAboutImageSource"
+                  >
+                    <p i18n="@@catalogueWorkspaceImageSourceHelp">
+                      Choose the option that truthfully describes how this image may be used. Only
+                      the fields needed for that option will appear.
+                    </p>
+                  </app-info-disclosure>
+                </span>
                 <select
                   id="workspace-rights-basis"
                   name="workspaceRightsBasis"
                   [(ngModel)]="rightsBasis"
-                  [disabled]="contentKind === 'prototype_illustration'"
+                  [disabled]="!contentKind"
                 >
-                  <option value="own_work" i18n="@@catalogueMediaRightsOwnWork">Own work</option>
-                  <option value="licensed" i18n="@@catalogueMediaRightsLicensed">Licensed</option>
-                  <option value="rights_holder_permission" i18n="@@catalogueMediaRightsPermission">
-                    Rights-holder permission
+                  <option value="" disabled i18n="@@catalogueWorkspaceChooseImageSourceOption">
+                    Choose a source
                   </option>
-                  <option value="public_domain" i18n="@@catalogueMediaRightsPublicDomain">
-                    Public domain
-                  </option>
-                  <option value="generated" i18n="@@catalogueMediaRightsGenerated">
-                    Generated illustration
-                  </option>
+                  @if (contentKind === 'photograph') {
+                    <option value="own_work" i18n="@@catalogueWorkspaceSourceOwnPhoto">
+                      My photograph
+                    </option>
+                    <option value="licensed" i18n="@@catalogueWorkspaceSourceLicensed">
+                      Licensed source
+                    </option>
+                    <option
+                      value="rights_holder_permission"
+                      i18n="@@catalogueWorkspaceSourcePermission"
+                    >
+                      Permission from the rights holder
+                    </option>
+                    <option value="public_domain" i18n="@@catalogueWorkspaceSourcePublicDomain">
+                      Public domain
+                    </option>
+                  }
+                  @if (contentKind === 'prototype_illustration') {
+                    <option value="generated" i18n="@@catalogueWorkspaceSourceGenerated">
+                      Generated or digitally prepared illustration
+                    </option>
+                  }
                 </select>
               </label>
 
-              @if (
-                rightsBasis === 'licensed' ||
-                rightsBasis === 'public_domain' ||
-                rightsBasis === 'generated'
-              ) {
+              @if (rightsBasis === 'licensed' || rightsBasis === 'public_domain') {
                 <label for="workspace-source-url">
-                  <span i18n="@@catalogueMediaSourceUrl">Source URL</span>
+                  <span i18n="@@catalogueWorkspaceSourceLink">Source link</span>
                   <input
                     id="workspace-source-url"
                     name="workspaceSourceUrl"
@@ -766,7 +820,7 @@
               }
               @if (rightsBasis === 'rights_holder_permission') {
                 <label for="workspace-permission-reference">
-                  <span i18n="@@catalogueMediaPermissionReference">Permission reference</span>
+                  <span i18n="@@catalogueWorkspacePermissionDetails">Permission details</span>
                   <input
                     id="workspace-permission-reference"
                     name="workspacePermissionReference"
@@ -774,66 +828,116 @@
                   />
                 </label>
               }
-              <label for="workspace-evidence-note">
-                <span i18n="@@catalogueMediaEvidenceNote">Rights / provenance note</span>
-                <textarea
-                  id="workspace-evidence-note"
-                  name="workspaceEvidenceNote"
-                  rows="3"
-                  [(ngModel)]="evidenceNote"
-                ></textarea>
-              </label>
-              <label for="workspace-caption">
-                <span i18n="@@catalogueMediaCaption">Caption</span>
-                <input id="workspace-caption" name="workspaceCaption" [(ngModel)]="caption" />
-              </label>
-
-              <label class="check-row">
-                <input
-                  type="checkbox"
-                  name="workspaceAttributionRequired"
-                  [(ngModel)]="attributionRequired"
-                />
-                <span i18n="@@catalogueMediaAttributionRequired"
-                  >Public attribution is required</span
-                >
-              </label>
-              @if (attributionRequired) {
-                <label for="workspace-public-attribution">
-                  <span i18n="@@catalogueMediaPublicAttribution">Public attribution</span>
-                  <input
-                    id="workspace-public-attribution"
-                    name="workspacePublicAttribution"
-                    [(ngModel)]="publicAttribution"
-                  />
+              @if (rightsBasis === 'public_domain' || rightsBasis === 'generated') {
+                <label for="workspace-evidence-note">
+                  <span class="field-label-with-help">
+                    @if (rightsBasis === 'public_domain') {
+                      <span i18n="@@catalogueWorkspacePublicDomainBasis"
+                        >Why is it in the public domain?</span
+                      >
+                    } @else {
+                      <span i18n="@@catalogueWorkspaceSourceOfImage">Source of image</span>
+                    }
+                    <app-info-disclosure
+                      label="About source details"
+                      i18n-label="@@catalogueWorkspaceAboutSourceDetails"
+                    >
+                      <p i18n="@@catalogueWorkspaceSourceDetailsHelp">
+                        Record enough information to trace how the image was created or prepared.
+                        Name the artist, tool or generator when known; do not claim AI use or
+                        authorship that you did not verify.
+                      </p>
+                    </app-info-disclosure>
+                  </span>
+                  <textarea
+                    id="workspace-evidence-note"
+                    name="workspaceEvidenceNote"
+                    rows="3"
+                    [(ngModel)]="evidenceNote"
+                  ></textarea>
                 </label>
               }
-              <label class="check-row rights-confirmation">
-                <input
-                  type="checkbox"
-                  name="workspaceRightsConfirmed"
-                  [(ngModel)]="rightsConfirmed"
-                />
-                <span i18n="@@catalogueMediaRightsConfirmation"
-                  >I confirm that OMA VERSTAS may use this image in the global Catalogue under the
-                  evidence stated above.</span
-                >
-              </label>
 
-              @if (recordState() === 'draft') {
-                <label class="check-row quick-record-confirmation">
+              <details class="optional-media-details">
+                <summary i18n="@@catalogueWorkspaceOptionalMediaDetails">
+                  Optional caption and attribution
+                </summary>
+                <div>
+                  <label for="workspace-caption">
+                    <span i18n="@@catalogueWorkspaceCaption">Caption</span>
+                    <input id="workspace-caption" name="workspaceCaption" [(ngModel)]="caption" />
+                  </label>
+                  <label class="check-row">
+                    <input
+                      type="checkbox"
+                      name="workspaceAttributionRequired"
+                      [(ngModel)]="attributionRequired"
+                    />
+                    <span i18n="@@catalogueWorkspaceAttributionRequired"
+                      >Public attribution is required</span
+                    >
+                  </label>
+                  @if (attributionRequired) {
+                    <label for="workspace-public-attribution">
+                      <span i18n="@@catalogueWorkspacePublicAttribution">Public attribution</span>
+                      <input
+                        id="workspace-public-attribution"
+                        name="workspacePublicAttribution"
+                        [(ngModel)]="publicAttribution"
+                      />
+                    </label>
+                  }
+                </div>
+              </details>
+
+              <div class="confirmation-list">
+                <label class="check-row rights-confirmation">
                   <input
                     type="checkbox"
-                    name="workspaceQuickPublishDraftConfirmed"
-                    [ngModel]="quickPublishDraftConfirmed()"
-                    (ngModelChange)="quickPublishDraftConfirmed.set($event)"
+                    name="workspaceRightsConfirmed"
+                    [(ngModel)]="rightsConfirmed"
                   />
-                  <span i18n="@@catalogueQuickPublishDraftConfirmation">
-                    For “Save and publish”, I also authorize publication of this exact draft model
-                    version. Later edits require a new authorization.
+                  <span class="confirmation-copy">
+                    <span i18n="@@catalogueWorkspaceRightsConfirmation"
+                      >I confirm the right to use this image in the Catalogue.</span
+                    >
+                    <app-info-disclosure
+                      label="About rights confirmation"
+                      i18n-label="@@catalogueWorkspaceAboutRightsConfirmation"
+                    >
+                      <p i18n="@@catalogueWorkspaceRightsConfirmationHelp">
+                        This confirmation applies to this exact file and the source information
+                        entered above. It is required for either save option.
+                      </p>
+                    </app-info-disclosure>
                   </span>
                 </label>
-              }
+
+                @if (recordState() === 'draft') {
+                  <label class="check-row quick-record-confirmation">
+                    <input
+                      type="checkbox"
+                      name="workspaceQuickPublishDraftConfirmed"
+                      [ngModel]="quickPublishDraftConfirmed()"
+                      (ngModelChange)="quickPublishDraftConfirmed.set($event)"
+                    />
+                    <span class="confirmation-copy">
+                      <span i18n="@@catalogueQuickPublishDraftConfirmation">
+                        Also publish this model’s card.
+                      </span>
+                      <app-info-disclosure
+                        label="About publishing this draft"
+                        i18n-label="@@catalogueWorkspaceAboutDraftPublication"
+                      >
+                        <p i18n="@@catalogueWorkspaceDraftPublicationHelp">
+                          This applies only to “Save and publish” and only to the current draft.
+                          “Save as candidate” does not publish the model.
+                        </p>
+                      </app-info-disclosure>
+                    </span>
+                  </label>
+                }
+              </div>
 
               @if (uploadDisabledReason('candidate'); as reason) {
                 <p id="workspace-upload-reason" class="action-reason" role="status">{{ reason }}</p>
@@ -846,44 +950,44 @@
                   {{ quickReason }}
                 </p>
               }
+              <p
+                id="workspace-publish-consequence"
+                class="publish-consequence"
+                i18n="@@catalogueQuickPublishVisibleConsequence"
+              >
+                “Save and publish” makes this image public after the required checks. “Save as
+                candidate” keeps it for later review.
+              </p>
               <div class="upload-actions">
+                <button
+                  class="primary primary-action"
+                  type="button"
+                  (click)="uploadCandidate('quick_publish')"
+                  [disabled]="!!uploadDisabledReason('quick_publish') || busy()"
+                  [attr.aria-describedby]="
+                    uploadDisabledReason('quick_publish')
+                      ? uploadDisabledReason('candidate')
+                        ? 'workspace-upload-reason'
+                        : 'workspace-quick-publish-reason'
+                      : 'workspace-publish-consequence'
+                  "
+                  i18n="@@catalogueQuickPublishSaveAndPublish"
+                >
+                  Save and publish
+                </button>
                 <button
                   class="quiet secondary-action"
                   type="submit"
                   [disabled]="!!uploadDisabledReason('candidate') || busy()"
                   [attr.aria-describedby]="
-                    uploadDisabledReason('candidate') ? 'workspace-upload-reason' : null
+                    uploadDisabledReason('candidate')
+                      ? 'workspace-upload-reason'
+                      : 'workspace-publish-consequence'
                   "
                   i18n="@@catalogueQuickPublishSaveCandidate"
                 >
                   Save as candidate
                 </button>
-                <div class="quick-publish-action">
-                  <button
-                    class="primary primary-action"
-                    type="button"
-                    (click)="uploadCandidate('quick_publish')"
-                    [disabled]="!!uploadDisabledReason('quick_publish') || busy()"
-                    [attr.aria-describedby]="
-                      uploadDisabledReason('quick_publish')
-                        ? uploadDisabledReason('candidate')
-                          ? 'workspace-upload-reason'
-                          : 'workspace-quick-publish-reason'
-                        : 'workspace-quick-publish-explanation'
-                    "
-                    i18n="@@catalogueQuickPublishSaveAndPublish"
-                  >
-                    Save and publish
-                  </button>
-                  <p
-                    id="workspace-quick-publish-explanation"
-                    i18n="@@catalogueQuickPublishExplanation"
-                  >
-                    You confirm that this exact image matches the model. After technical processing,
-                    the server will select, mark suitable, publish and verify it without more
-                    clicks.
-                  </p>
-                </div>
               </div>
             </div>
           </form>

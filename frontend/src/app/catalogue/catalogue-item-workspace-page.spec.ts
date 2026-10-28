@@ -80,9 +80,62 @@ describe('CatalogueItemWorkspacePage', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Save as candidate');
     expect(root.textContent).toContain('Save and publish');
-    expect(root.textContent).toContain(
-      'the server will select, mark suitable, publish and verify it without more clicks',
+    expect(root.textContent).toContain('makes this image public after the required checks');
+    expect(root.textContent).not.toContain('exact selection');
+    expect(root.textContent).not.toContain('display derivatives');
+  });
+
+  it('starts with explicit choices and unselected legal confirmations', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      showUpload: { set(value: boolean): void };
+    };
+    component.showUpload.set(true);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector<HTMLSelectElement>('#workspace-content-kind')?.value).toBe('');
+    expect(root.querySelector<HTMLSelectElement>('#workspace-rights-basis')?.options).toHaveLength(
+      1,
     );
+    expect(root.querySelector<HTMLInputElement>('[name="workspaceRightsConfirmed"]')?.checked).toBe(
+      false,
+    );
+    expect(root.querySelectorAll('app-info-disclosure').length).toBeGreaterThanOrEqual(3);
+
+    const infoButton = root.querySelector<HTMLButtonElement>('app-info-disclosure .info-trigger');
+    infoButton?.click();
+    fixture.detectChanges();
+    expect(root.querySelector('[role="note"]')?.textContent).toContain(
+      'This choice does not claim that AI was used',
+    );
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await Promise.resolve();
+    expect(infoButton?.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(infoButton);
+  });
+
+  it('shows only source fields relevant to the explicit image and rights choices', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      showUpload: { set(value: boolean): void };
+      contentKind: '' | 'photograph' | 'prototype_illustration';
+      rightsBasis: '' | 'own_work' | 'generated';
+    };
+    component.contentKind = 'prototype_illustration';
+    component.rightsBasis = 'generated';
+    component.showUpload.set(true);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const sourceOptions = [
+      ...root.querySelectorAll<HTMLOptionElement>('#workspace-rights-basis option'),
+    ];
+    expect(sourceOptions.map((option) => option.value)).toEqual(['', 'generated']);
+    expect(root.querySelector('#workspace-evidence-note')).not.toBeNull();
+    expect(root.textContent).toContain('Source of image');
+    expect(root.querySelector('#workspace-licence-name')).toBeNull();
   });
 
   it('sends one exact Quick Publish authorization and never chains privileged browser calls', async () => {
@@ -108,12 +161,16 @@ describe('CatalogueItemWorkspacePage', () => {
     );
     const component = fixture.componentInstance as unknown as {
       selectedFile: File;
+      contentKind: 'photograph';
+      rightsBasis: 'own_work';
       rightsConfirmed: boolean;
       uploadCandidate(mode: 'quick_publish'): Promise<void>;
     };
     component.selectedFile = new File(['synthetic'], 'owner-checked.png', {
       type: 'image/png',
     });
+    component.contentKind = 'photograph';
+    component.rightsBasis = 'own_work';
     component.rightsConfirmed = true;
 
     await component.uploadCandidate('quick_publish');
@@ -134,7 +191,7 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(media.selectCandidate).not.toHaveBeenCalled();
     expect(media.decideIllustration).not.toHaveBeenCalled();
     expect(media.publishItem).not.toHaveBeenCalled();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('File is being processed');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Preparing image');
   });
 
   it('requires a separate exact-draft publication confirmation only for Quick Publish', async () => {
@@ -146,6 +203,8 @@ describe('CatalogueItemWorkspacePage', () => {
       review: { set(value: typeof draftReview): void };
       showUpload: { set(value: boolean): void };
       selectedFile: File;
+      contentKind: 'photograph';
+      rightsBasis: 'own_work';
       rightsConfirmed: boolean;
       quickPublishDraftConfirmed: { set(value: boolean): void };
     };
@@ -153,6 +212,8 @@ describe('CatalogueItemWorkspacePage', () => {
     component.review.set(draftReview);
     component.showUpload.set(true);
     component.selectedFile = new File(['synthetic'], 'draft.png', { type: 'image/png' });
+    component.contentKind = 'photograph';
+    component.rightsBasis = 'own_work';
     component.rightsConfirmed = true;
     fixture.detectChanges();
 
@@ -166,7 +227,7 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(candidateButton?.disabled).toBe(false);
     expect(quickButton?.disabled).toBe(true);
     expect((fixture.nativeElement as HTMLElement).textContent).toContain(
-      'may make this exact draft model public',
+      'Also publish this model’s card',
     );
 
     component.quickPublishDraftConfirmed.set(true);
@@ -183,12 +244,69 @@ describe('CatalogueItemWorkspacePage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Publishing image');
-    expect(root.textContent).toContain('server is completing the authorized technical review');
+    expect(root.textContent).toContain('checking that it appears in the Catalogue');
+    expect(root.textContent).not.toContain('publication checkpoint');
+    expect(root.textContent).not.toContain('Check status');
     expect(media.approve).not.toHaveBeenCalled();
     expect(media.selectCandidate).not.toHaveBeenCalled();
     expect(media.decideIllustration).not.toHaveBeenCalled();
     expect(media.publishItem).not.toHaveBeenCalled();
   });
+
+  it('shows an active file transfer as progress instead of an interrupted-upload error', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      quickIntent: { set(value: CatalogueQuickPublishIntent): void };
+      uploadStage: { set(value: 'uploading'): void };
+    };
+    component.quickIntent.set(
+      quickIntent({ status: 'awaiting_upload', current_step: 'awaiting_upload' }),
+    );
+    component.uploadStage.set('uploading');
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Uploading file');
+    expect(root.textContent).toContain('Keep this page open until the file transfer finishes');
+    expect(root.textContent).not.toContain('File transfer incomplete');
+    expect(root.textContent).not.toContain('Refresh');
+  });
+
+  it.each([
+    ['stale', 'CATALOGUE_QUICK_PUBLISH_ITEM_CHANGED', 'model details changed'],
+    ['blocked', 'CATALOGUE_ILLUSTRATION_ITEM_NOT_READY', 'not ready for image publication'],
+    ['failed', 'MEDIA_STORAGE_UNAVAILABLE', 'storage is temporarily unavailable'],
+    [
+      'verification_failed',
+      'CATALOGUE_QUICK_PUBLISH_VERIFICATION_FAILED',
+      'could not confirm that it loads',
+    ],
+  ] as const)(
+    'keeps the %s Quick Publish blocker visible and specific',
+    async (status, code, copy) => {
+      await render();
+      media.errorMessage.mockReturnValueOnce(copy);
+      const component = fixture.componentInstance as unknown as {
+        quickIntent: { set(value: CatalogueQuickPublishIntent): void };
+      };
+      component.quickIntent.set(
+        quickIntent({
+          status,
+          current_step: status,
+          error_code: code,
+          can_retry_verification: status === 'verification_failed',
+        }),
+      );
+      fixture.detectChanges();
+
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.textContent).toContain('Review required');
+      expect(root.textContent).toContain(copy);
+      expect(root.textContent?.includes('Check published image')).toBe(
+        status === 'verification_failed',
+      );
+    },
+  );
 
   it('shows five compact states and reuses an existing candidate without forcing re-upload', async () => {
     await render();
@@ -348,6 +466,8 @@ describe('CatalogueItemWorkspacePage', () => {
     const root = fixture.nativeElement as HTMLElement;
     const component = fixture.componentInstance as unknown as {
       showUpload: { set(value: boolean): void };
+      contentKind: 'photograph';
+      rightsBasis: 'own_work';
     };
     component.showUpload.set(true);
     fixture.detectChanges();
@@ -359,6 +479,8 @@ describe('CatalogueItemWorkspacePage', () => {
       value: [new File(['not an image'], 'candidate.txt', { type: 'text/plain' })],
     });
     input?.dispatchEvent(new Event('change'));
+    component.contentKind = 'photograph';
+    component.rightsBasis = 'own_work';
     fixture.detectChanges();
     expect(root.textContent).toContain('Choose a JPEG, PNG or WebP image.');
 
@@ -417,8 +539,11 @@ describe('CatalogueItemWorkspacePage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Image published');
+    expect(root.textContent).toContain('It is already visible in the Catalogue.');
     expect(root.textContent).not.toContain('Next step');
-    expect(root.textContent?.match(/Add replacement/g)).toHaveLength(1);
+    expect(root.textContent?.match(/Replace image/g)).toHaveLength(1);
+    expect(root.textContent?.match(/View in Catalogue/g)).toHaveLength(1);
+    expect(root.textContent).not.toContain('Public image verified');
     expect(root.querySelector('.task-panel.complete')).not.toBeNull();
   });
 
@@ -500,10 +625,14 @@ describe('CatalogueItemWorkspacePage', () => {
     media.errorMessage.mockReturnValueOnce('Object storage is temporarily unavailable.');
     const component = fixture.componentInstance as unknown as {
       selectedFile: File;
+      contentKind: 'photograph';
+      rightsBasis: 'own_work';
       rightsConfirmed: boolean;
       uploadCandidate(): Promise<void>;
     };
     component.selectedFile = new File(['synthetic'], 'candidate.png', { type: 'image/png' });
+    component.contentKind = 'photograph';
+    component.rightsBasis = 'own_work';
     component.rightsConfirmed = true;
     await component.uploadCandidate();
     fixture.detectChanges();

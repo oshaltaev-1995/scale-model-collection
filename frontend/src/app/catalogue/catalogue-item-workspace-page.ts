@@ -42,6 +42,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 
@@ -72,6 +73,7 @@ const MAX_PROCESSING_POLLS = 18;
     CatalogueMediaPlaceholder,
     CommonModule,
     FormsModule,
+    InfoDisclosure,
     PhotoViewer,
     RouterLink,
     SearchablePicker,
@@ -139,9 +141,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected selectedFile: File | null = null;
   protected filePreviewUrl = '';
-  protected contentKind: CatalogueMediaContentKind = 'photograph';
+  protected contentKind: CatalogueMediaContentKind | '' = '';
   protected prototypeGranularity: CatalogueMediaPrototypeGranularity = 'exact_modification';
-  protected rightsBasis: CatalogueMediaSubmissionRightsBasis = 'own_work';
+  protected rightsBasis: CatalogueMediaSubmissionRightsBasis | '' = '';
   protected sourceUrl = '';
   protected licenceName = '';
   protected licenceUrl = '';
@@ -515,7 +517,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected mediaSummaryLabel(): string {
     if (this.uploadStage() === 'uploading') {
-      return $localize`:@@catalogueMediaUploading:Uploading and validating image…`;
+      return $localize`:@@catalogueWorkspaceUploadingImage:Uploading image…`;
     }
     const quickIntent = this.relevantQuickIntent();
     if (quickIntent) return this.quickPublishStatusLabel(quickIntent);
@@ -527,11 +529,14 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected quickPublishStatusLabel(intent = this.quickIntent()): string {
     if (!intent) return '';
+    if (intent.status === 'awaiting_upload' && this.uploadStage() === 'uploading') {
+      return $localize`:@@catalogueQuickPublishUploading:Uploading file`;
+    }
     return {
       awaiting_upload: $localize`:@@catalogueQuickPublishUploadIncomplete:File transfer incomplete`,
-      processing: $localize`:@@catalogueQuickPublishProcessing:File is being processed`,
+      processing: $localize`:@@catalogueQuickPublishProcessing:Preparing image`,
       advancing: $localize`:@@catalogueQuickPublishPublishing:Publishing image`,
-      published: $localize`:@@catalogueQuickPublishCompleted:Publication completed`,
+      published: $localize`:@@catalogueQuickPublishCompleted:Image published`,
       stale: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
       blocked: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
       failed: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
@@ -543,16 +548,21 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     const intent = this.relevantQuickIntent();
     if (!intent) return '';
     if (intent.status === 'awaiting_upload') {
-      return $localize`:@@catalogueQuickPublishUploadInterrupted:The server saved the authorization, but the file transfer was not completed. Choose the file again and start a new Quick Publish intent.`;
+      if (this.uploadStage() === 'uploading') {
+        return $localize`:@@catalogueQuickPublishUploadingBody:Keep this page open until the file transfer finishes. If this is a replacement, the current Catalogue image stays visible.`;
+      }
+      return $localize`:@@catalogueQuickPublishUploadInterrupted:The file was not fully uploaded. Choose it again and restart “Save and publish”.`;
     }
     if (intent.status === 'processing') {
-      return $localize`:@@catalogueQuickPublishProcessingBody:The server is validating the exact uploaded bytes and creating display derivatives. You may close this page.`;
+      return this.quickPollingPaused()
+        ? $localize`:@@catalogueQuickPublishProcessingContinues:Processing continues on the server. You can close this page and check the result later.`
+        : $localize`:@@catalogueQuickPublishProcessingBody:File received. We are checking it and preparing it for the Catalogue. You can close this page—the work will continue.`;
     }
     if (intent.status === 'advancing') {
-      return $localize`:@@catalogueQuickPublishPublishingBody:The server is completing the authorized technical review, exact selection, suitability, publication checkpoint and public verification.`;
+      return $localize`:@@catalogueQuickPublishPublishingBody:The image is ready. We are publishing it and checking that it appears in the Catalogue.`;
     }
     if (intent.status === 'published') {
-      return $localize`:@@catalogueQuickPublishCompletedBody:The exact Owner-approved image is available through the verified public Catalogue projection.`;
+      return $localize`:@@catalogueQuickPublishCompletedBody:It is already visible in the Catalogue.`;
     }
     return this.media.errorMessage(
       new HttpErrorResponse({
@@ -573,17 +583,31 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected quickPublishNeedsReview(): boolean {
     const status = this.relevantQuickIntent()?.status;
+    if (status === 'awaiting_upload' && this.uploadStage() === 'uploading') return false;
     return Boolean(
       status &&
       ['awaiting_upload', 'stale', 'blocked', 'failed', 'verification_failed'].includes(status),
     );
   }
 
+  protected quickPublishIsRunning(): boolean {
+    const status = this.relevantQuickIntent()?.status;
+    return (
+      (status === 'awaiting_upload' && this.uploadStage() === 'uploading') ||
+      status === 'processing' ||
+      status === 'advancing'
+    );
+  }
+
+  protected quickPollingPaused(): boolean {
+    return this.quickPublishIsRunning() && this.quickPollCount >= MAX_PROCESSING_POLLS;
+  }
+
   protected nextAction(): WorkspaceAction {
     if (!this.isOwner()) return 'none';
     if (!this.itemId) return 'save';
     const quickIntent = this.relevantQuickIntent();
-    if (quickIntent && ['processing', 'advancing'].includes(quickIntent.status)) {
+    if (quickIntent && this.quickPublishIsRunning()) {
       return 'quick_publish';
     }
     if (this.quickPublishNeedsReview()) return 'none';
@@ -622,7 +646,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (this.quickPublishNeedsReview()) return this.quickPublishStatusLabel();
     const labels: Record<WorkspaceAction, string> = {
       save: $localize`:@@catalogueWorkspaceNextSave:Save this draft first`,
-      upload: $localize`:@@catalogueWorkspaceNextUpload:Add an image candidate`,
+      upload: $localize`:@@catalogueWorkspaceNextUpload:Add an image`,
       refresh: $localize`:@@catalogueWorkspaceNextProcessing:Image processing is still running`,
       approve: $localize`:@@catalogueWorkspaceNextApprove:Complete the technical review`,
       select: $localize`:@@catalogueWorkspaceNextSelect:Choose this candidate for the model`,
@@ -643,15 +667,15 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (this.quickPublishNeedsReview()) return this.quickPublishStatusBody();
     const labels: Record<WorkspaceAction, string> = {
       save: $localize`:@@catalogueWorkspaceNextSaveBody:Create the stable draft before uploading rights-documented media.`,
-      upload: $localize`:@@catalogueWorkspaceNextUploadBody:Upload a prepared photograph or illustration. The factory is not required.`,
-      refresh: $localize`:@@catalogueWorkspaceNextProcessingBody:The file is transferring or the server is validating bytes and creating derivatives.`,
+      upload: $localize`:@@catalogueWorkspaceNextUploadBody:Choose a photograph or illustration and add its source information.`,
+      refresh: $localize`:@@catalogueWorkspaceNextProcessingBody:The image is still being prepared. Check again in a moment.`,
       approve: $localize`:@@catalogueWorkspaceNextApproveBody:Inspect the processed candidate and approve its technical result.`,
       select: $localize`:@@catalogueWorkspaceNextSelectBody:Selection records which exact candidate should represent this model.`,
       suitability: $localize`:@@catalogueWorkspaceNextSuitabilityBody:Confirm the selected bytes against the current model facts.`,
       publish_record: $localize`:@@catalogueWorkspaceNextRecordPublishBody:The image is ready, but the Catalogue record itself is still a draft.`,
       publish_image: $localize`:@@catalogueWorkspaceNextImagePublishBody:All image checks are ready. Publication still requires your explicit confirmation.`,
       quick_publish: this.quickPublishStatusBody(),
-      replace: $localize`:@@catalogueWorkspaceNextCompleteBody:The selected image is visible in the Catalogue. A replacement is optional.`,
+      replace: $localize`:@@catalogueWorkspaceNextCompleteBody:It is already visible in the Catalogue.`,
       none: this.firstBlocker(),
     };
     return labels[this.nextAction()];
@@ -713,12 +737,17 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected contentKindChanged(): void {
-    if (this.contentKind === 'prototype_illustration') this.rightsBasis = 'generated';
-    else if (this.rightsBasis === 'generated') this.rightsBasis = 'own_work';
+    this.rightsBasis = '';
   }
 
   protected uploadDisabledReason(mode: UploadMode = 'candidate'): string {
     if (!this.selectedFile) return $localize`:@@catalogueWorkspaceChooseFile:Choose an image file.`;
+    if (!this.contentKind) {
+      return $localize`:@@catalogueWorkspaceChooseImageType:Choose whether this is a photograph or an illustration.`;
+    }
+    if (!this.rightsBasis) {
+      return $localize`:@@catalogueWorkspaceChooseImageSource:Choose how the image was obtained.`;
+    }
     if (!this.rightsConfirmed) {
       return $localize`:@@catalogueMediaErrorConfirmation:Confirm that you have the right to submit this image to the shared Catalogue.`;
     }
@@ -748,14 +777,17 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       this.recordState() === 'draft' &&
       !this.quickPublishDraftConfirmed()
     ) {
-      return $localize`:@@catalogueQuickPublishDraftConfirmationRequired:Confirm that Quick Publish may make this exact draft model public.`;
+      return $localize`:@@catalogueQuickPublishDraftConfirmationRequired:Confirm that this model card may be published with its current details.`;
     }
     return '';
   }
 
   protected async uploadCandidate(mode: UploadMode = 'candidate'): Promise<void> {
     const file = this.selectedFile;
-    if (!file || !this.itemId || this.uploadDisabledReason(mode) || this.busy()) return;
+    const contentKind = this.contentKind;
+    if (!file || !contentKind || !this.itemId || this.uploadDisabledReason(mode) || this.busy()) {
+      return;
+    }
     this.startMutation();
     this.uploadStage.set('uploading');
     try {
@@ -775,11 +807,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
                     this.record()?.lock_version ?? this.review()?.item_lock_version ?? 0,
                   authorizeRecordPublication: this.recordState() === 'draft',
                   idempotencyKey,
-                  contentKind: this.contentKind,
+                  contentKind,
                   prototypeGranularity:
-                    this.contentKind === 'prototype_illustration'
-                      ? this.prototypeGranularity
-                      : null,
+                    contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
                 },
               ),
             )
@@ -793,9 +823,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
               this.uploadMediaType(file),
               null,
               {
-                contentKind: this.contentKind,
+                contentKind,
                 prototypeGranularity:
-                  this.contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
+                  contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
                 clientRequestId: idempotencyKey,
               },
             ),
@@ -821,7 +851,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       this.uploadStage.set('processing');
       this.notice.set(
         mode === 'quick_publish'
-          ? $localize`:@@catalogueQuickPublishAccepted:File transferred. The durable Owner authorization is now running on the server; you may close this page.`
+          ? ''
           : $localize`:@@catalogueWorkspaceUploadTransferred:Upload complete. Server processing is still running; nothing has been published.`,
       );
       this.resetUploadForm();
@@ -857,7 +887,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
         next: (updated) => {
           this.quickIntent.set(updated);
           this.notice.set(
-            $localize`:@@catalogueQuickPublishVerificationRetried:Public verification was queued again. No publication decision was repeated.`,
+            $localize`:@@catalogueQuickPublishVerificationRetried:We are checking the published image again. The publication itself was not repeated.`,
           );
           this.quickPollCount = 0;
           this.scheduleQuickPoll(updated.id);
@@ -1001,9 +1031,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.publicImageFailed.set(false);
     if (this.verificationPending()) {
       this.verificationPending.set(false);
-      this.notice.set(
-        $localize`:@@catalogueWorkspacePublicVerified:The image is published and loaded from the public Catalogue projection.`,
-      );
+      this.notice.set('');
     }
   }
 
@@ -1013,7 +1041,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (this.verificationPending()) {
       this.verificationPending.set(false);
       this.error.set(
-        $localize`:@@catalogueWorkspacePublicImageFailed:The checkpoint succeeded, but the public image could not be loaded. Treat publication as unverified and refresh.`,
+        $localize`:@@catalogueWorkspacePublicImageFailed:Publishing finished, but the image could not be loaded from the Catalogue. Check its state before reporting success.`,
       );
     }
   }
@@ -1144,17 +1172,13 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
             if (automatic && this.quickPollCount < MAX_PROCESSING_POLLS) {
               this.scheduleQuickPoll(id);
             } else if (this.quickPollCount >= MAX_PROCESSING_POLLS) {
-              this.notice.set(
-                $localize`:@@catalogueQuickPublishPollingPaused:Quick Publish is still running on the server. Automatic refresh paused; its durable work does not depend on this page.`,
-              );
+              this.notice.set('');
             }
             return;
           }
           this.uploadStage.set('idle');
           if (intent.status === 'published') {
-            this.notice.set(
-              $localize`:@@catalogueQuickPublishVerified:Publication completed. The server verified the public Catalogue DTO and derivative.`,
-            );
+            this.notice.set('');
           }
           this.loadWorkspace(false, intent.catalogue_media_id);
         },
@@ -1280,6 +1304,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   private mediaDeclaration(): CatalogueMediaDeclaration {
+    if (!this.rightsBasis) throw new Error('CATALOGUE_MEDIA_RIGHTS_BASIS_REQUIRED');
     return {
       rights_basis: this.rightsBasis,
       rights_confirmed: this.rightsConfirmed,
@@ -1299,9 +1324,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.filePreviewUrl = '';
     this.selectedFile = null;
     this.clientRequestId = null;
-    this.contentKind = 'photograph';
+    this.contentKind = '';
     this.prototypeGranularity = 'exact_modification';
-    this.rightsBasis = 'own_work';
+    this.rightsBasis = '';
     this.sourceUrl = '';
     this.licenceName = '';
     this.licenceUrl = '';

@@ -1,7 +1,7 @@
 # R2B.2B — Guided Owner Item Workspace Contract
 
-**Status:** implemented by R2B.2B and refined by R2B.2B Polish; this contract remains the current
-guided-workspace UX baseline
+**Status:** implemented by R2B.2B, refined by R2B.2B Polish and extended by R2B.2C plus its
+Human-Friendly UX Polish; this contract remains the current guided-workspace UX baseline
 
 **Date:** 2026-10-28
 
@@ -131,6 +131,32 @@ Transfer, finalization and server processing are separate visible states. Pollin
 new exact submission, uses bounded attempts, stops on terminal state/route destruction and always
 offers manual refresh. Failure and duplicate are terminal honest states, not success.
 
+## Quick Publish human surface
+
+R2B.2C adds a second Owner path over the same CatalogueMedia form and processing pipeline:
+
+- **Save as candidate** preserves the explicit-step workflow described above and never creates
+  suitability or publication automatically;
+- **Save and publish** records one exact durable Owner intent, after which the server performs the
+  separately audited ADR-R2-003 operations without further browser clicks.
+
+The primary form is an image editor, not a domain-operation log. Type and source basis start blank;
+the user explicitly distinguishes photograph from illustration and sees only the source, licence,
+permission, public-domain or generation/preparation fields required by that choice. No filename or
+format infers own work or AI use. Optional caption/attribution is progressively disclosed.
+
+Rights confirmation and, for a draft, exact model-card publication permission remain separate,
+visible and unchecked. The latter gates only **Save and publish**, never candidate save. Optional
+explanation lives in keyboard/touch accessible `(i)` disclosures with Escape dismissal and focus
+restoration; legal consent, validation, blockers and publication consequences never move behind
+help.
+
+Normal intent states are **Uploading file**, **Preparing image**, **Publishing image** and **Image
+published**. Interrupted, stale, blocked, failed and verification-failed states show their specific
+reason and safe action. Automatic polling has no primary refresh action; after its bounded limit,
+**Check status** becomes secondary. Completion is one result with a public link and optional
+replacement, not a stack of success messages.
+
 ## Candidate, publication and verification
 
 Existing candidates are listed before any upload prompt. Owner may inspect, technically approve,
@@ -157,15 +183,15 @@ publication, checkpoint success and public-byte verification remain separate sta
 
 ## Measurable UX change
 
-| Measure | R2B.2A baseline | R2B.2B target |
-| --- | ---: | ---: |
-| Pages needed after entering one item task | 3 administrative pages, then public page/API unavailable in UI | 1 exact-item workspace plus optional public link |
-| Repeated item searches | At least 1 | 0 |
-| Cross-route transitions for upload → suitability → item publication | At least 2; final step missing | 0 inside the item workspace |
-| Safe-action confirmations | Inconsistent/route-specific | 0 |
-| Risk confirmations | Final item publication absent | 1 inline confirmation per final publish; reasoned revoke |
-| Technical identifiers in primary surface | UUID/SHA/fingerprint visible | 0; retained in details |
-| Public-result truth | Inferred from separate states | Public DTO and loaded image verified explicitly |
+| Measure                                                             |                                                R2B.2A baseline |                                            R2B.2B target |
+| ------------------------------------------------------------------- | -------------------------------------------------------------: | -------------------------------------------------------: |
+| Pages needed after entering one item task                           | 3 administrative pages, then public page/API unavailable in UI |         1 exact-item workspace plus optional public link |
+| Repeated item searches                                              |                                                     At least 1 |                                                        0 |
+| Cross-route transitions for upload → suitability → item publication |                                 At least 2; final step missing |                              0 inside the item workspace |
+| Safe-action confirmations                                           |                                    Inconsistent/route-specific |                                                        0 |
+| Risk confirmations                                                  |                                  Final item publication absent | 1 inline confirmation per final publish; reasoned revoke |
+| Technical identifiers in primary surface                            |                                   UUID/SHA/fingerprint visible |                                   0; retained in details |
+| Public-result truth                                                 |                                  Inferred from separate states |          Public DTO and loaded image verified explicitly |
 
 The target does not minimize clicks by removing legal or security decisions. It removes navigation,
 search and repeated context acquisition while preserving every independent backend mutation.
@@ -179,6 +205,8 @@ worker and browser evidence; before/after measurements; visual hashes; and resid
 recorded in the [R2B.2B report](../reports/2026-10-28-R2B2B-guided-owner-workspace.md) and
 [Polish report](../reports/2026-10-28-R2B2B-visual-ux-polish.md).
 
-This remains the implemented explicit-step interaction. The future one-intent **Save and publish**
-alternative is governed by [ADR-R2-003](../adr/ADR-R2-003-owner-quick-publish.md), proposed for a
-separately authorized R2B.2C. No Quick Publish or R2C implementation is part of Polish.
+The explicit-step interaction and one-intent **Save and publish** alternative now coexist under
+[ADR-R2-003](../adr/ADR-R2-003-owner-quick-publish.md). R2B.2C implementation commit
+`958ae32b28de0ca4b847aa1105eb9de21c2c33ad` supplies the durable workflow; Human-Friendly UX Polish
+commit `c2acc82f2a4ccd5bcbae011a453f8db2cbdf6a1f` supplies the simplified presentation. R2C is not part
+of either package and remains separately authorized.

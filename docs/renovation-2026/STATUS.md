@@ -4,14 +4,14 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2B.2C Owner Quick Publish — `PASS`; stop boundary active
+**Current package:** R2B.2C Human-Friendly UX Polish — `PASS`; stop boundary active
 
-**Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B package
-plus bounded visual polish and R2B.2C on `codex/renovation-r2b2c`; exact R2B.2C base
-`cfd607e9d02617942e195f1eed76161c3df3896a`, backend implementation commit
-`a83e21f68e224bcf3671c383a98f6f41d78ae4c8`, frontend implementation commit
-`958ae32b28de0ca4b847aa1105eb9de21c2c33ad`; documentation closeout is recorded by final
-Git handoff; not merged or deployed
+**Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
+visual polish, R2B.2C and bounded R2B.2C UX Polish on
+`codex/renovation-r2b2c-ux-polish`; exact polish base
+`4ffa2a8170e3c109895278dcebc3658fd0fa7183`, implementation commit
+`c2acc82f2a4ccd5bcbae011a453f8db2cbdf6a1f`; documentation closeout is recorded by final Git
+handoff; not merged or deployed
 
 **Next package:** none authorized; R2C remains a separate future approval
 
@@ -296,6 +296,34 @@ Angular passed 511/511, and i18n parity is 3,050/3,050.
 **Package gate:** `PASS` at repository/package level. Production/runtime migration remain
 `NOT TESTED`; no real media/data, factory, batch queue, Reviewer policy, merge, release or deployment
 changed. R2C was not started.
+
+## R2B.2C UX Polish outcome
+
+The bounded frontend/i18n package closes the independent human-interface audit without changing
+ADR-R2-003 semantics:
+
+- image type and source basis start unselected, preventing an accidental photograph, own-work or
+  AI claim;
+- only basis-relevant rights/provenance fields appear, while legal confirmation and blocking
+  errors remain visible;
+- optional explanations use accessible click/touch/keyboard `(i)` disclosures with Escape and
+  focus restoration at 320/390 px;
+- the image editor presents preview, compact fields, one primary **Save and publish** action and
+  the secondary **Save as candidate** path;
+- active upload, durable preparation/publication, interrupted transfer and terminal recovery
+  states are distinct and human-readable;
+- processing no longer resembles manual review, and completed publication appears once with a
+  public link and optional replacement;
+- the old public image remains visible during replacement transfer; settled Dark controls no
+  longer look disabled.
+
+**Package gate:** `PASS` after 26 focused tests, the complete 518-test Angular suite, format/lint,
+3,091/3,091 i18n parity, localized build, 4/4 isolated real-stack/visual-presentation browser cases,
+Axe/focus/overflow/computed-theme checks and original-resolution inspection of 22 SHA-256-indexed
+captures. Five error-state captures are explicitly classified as simulated presentation evidence;
+the successful candidate/Quick Publish/replacement/role paths use the real isolated stack.
+Production remains `NOT TESTED`; no backend, migration, role, worker, public DTO, real media,
+factory, R2C, merge, release or deployment changed.
 
 ## Production Freeze
 

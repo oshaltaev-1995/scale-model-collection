@@ -42,11 +42,13 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    adds deliberate accessible logout-all confirmation, and coordinates route/history/query/anchor
    scrolling without weakening session or Community privacy policy.
 
-R1A, R1B, R1C, R1D, R2A, R2B.1, R2B.2A and R2B.2B are complete work-branch packages with `PASS`
-package verdicts; none is merged or deployed. ADR-R2-002 replaces mandatory complete-cohort
-publication with an independent item checkpoint while retaining ADR-R2-001's layered fail-closed
-basis, and R2B.2B exposes it through the real guided one-item workflow. Combined R2B.2 is `PASS` on
-the work branch. R2C-R2D require separate authorization and no package begins automatically.
+R1A, R1B, R1C, R1D, R2A, R2B.1, R2B.2A, R2B.2B and R2B.2B Polish are complete work-branch
+packages with `PASS` verdicts; none is merged or deployed. ADR-R2-002 replaces mandatory
+complete-cohort publication with an independent item checkpoint while retaining ADR-R2-001's
+layered fail-closed basis, and R2B.2B exposes it through the real guided one-item workflow. Polish
+makes that workflow candidate-first and mobile-task-first without changing the boundary. Combined
+R2B.2 is `PASS` on the work branch. R2B.2C, R2C and R2D require separate authorization and no
+package begins automatically.
 
 ## R2 decomposition
 
@@ -71,10 +73,21 @@ Owner-publication axes:
    selection and suitability, publishes the record and exact item checkpoint, verifies the public
    DTO/derivative, and stages safe replacement. Complete with `PASS` on implementation commit
    `1a188dff775335574adea54834740a1e38a71640` after real isolated Owner/Reviewer E2E.
-5. **R2C — Scalable queue and selective batch publication.** Proposed server-paged aggregate queue,
+5. **R2B.2B Polish — Candidate-first visual hierarchy.** The real candidate/current action now
+   precedes empty or diagnostic UI, mobile states are disclosed, completed/read-only states are
+   calm, candidate navigation persists, and image enlargement is accessible. Complete with `PASS`
+   on implementation commit `8b06547fcf2f6bd3b49e7b3c8f973d928edc0245`; no backend contract
+   changed.
+6. **R2B.2C — Owner Quick Publish orchestration.** Proposed bounded implementation of
+   [ADR-R2-003](adr/ADR-R2-003-owner-quick-publish.md): one durable Owner authorization for a
+   personally checked manual image, followed by fingerprint-bound server orchestration of the same
+   independently audited steps and real public verification. Keep **Save as candidate**, Reviewer
+   read-only, safe replacement and no factory/batch scope. Separately authorized implementation is
+   required.
+7. **R2C — Scalable queue and selective batch publication.** Proposed server-paged aggregate queue,
    Owner-wide processing/failure visibility, durable URL filters, history and independently
    revalidated `success/skipped/stale/blocked/failed` item results.
-6. **R2D — Duplicate, logo and provenance integration.** Proposed shared shell and activity
+8. **R2D — Duplicate, logo and provenance integration.** Proposed shared shell and activity
    history while retaining separate lifecycles, original-UUID media history, no automatic
    publication transfer and Reviewer-preview/Owner-execute boundaries.
 

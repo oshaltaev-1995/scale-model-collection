@@ -4,15 +4,16 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2B.2B — `PASS`; combined R2B.2 is `PASS`; stop boundary active
+**Current package:** R2B.2B Polish — `PASS`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B package
-on `codex/renovation-r2b2b`; R2B.2B design commit
-`e23b8096d609321191c81c8e7f61e97d76b21f74`, implementation commit
-`1a188dff775335574adea54834740a1e38a71640`; documentation closeout is recorded by final Git
+plus bounded visual polish on `codex/renovation-r2b2b-polish`; exact polish base
+`780bdf445f2990aa958abbecc2b86a4a29d27faf`, implementation commit
+`8b06547fcf2f6bd3b49e7b3c8f973d928edc0245`; documentation closeout is recorded by final Git
 handoff; not merged or deployed
 
-**Next package:** none authorized; R2C is the recommended next bounded queue/batch package
+**Next package:** none authorized; owner-approved Quick Publish is proposed as bounded R2B.2C
+before R2C
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -237,6 +238,34 @@ released or deployed.
 Combined R2B.2 is now `PASS` on the work branch. R2C batch/queue, R2D merge integration, R3
 personal-photo fallback and R7 factory integration remain separately scoped and were not started.
 
+## R2B.2B Polish outcome
+
+The bounded visual polish closes the independent audit findings without changing the R2B.2
+security/publication boundary:
+
+- a real candidate replaces the empty public placeholder when no public image exists;
+- public and prepared replacement images remain visibly distinct when both exist;
+- mobile presents the current task/result and image before collapsed technical state and fact
+  editing, while desktop retains its compact horizontal summary;
+- published state is calm and complete with exactly one optional replacement action;
+- Reviewer receives one neutral read-only explanation and no mutation controls;
+- the candidate strip has a labelled count, explicit navigation, persisted choice and accessible
+  image enlargement;
+- no-candidate, upload, processing, review, approved, replacement and published copy is truthful in
+  RU/EN;
+- the prior large Russian XLIFF diff was semantically audited and the new locale changes were kept
+  minimal.
+
+**Package gate:** `PASS` after 19 focused workspace/viewer tests, the complete 507-test frontend
+suite, format/lint, 3,025/3,025 i18n parity, localized build, 3/3 real isolated browser/API cases,
+axe/focus/overflow checks and original-resolution visual inspection across RU/EN, Light/Dark and
+1440/768/390/320. Production remains `NOT TESTED`; no backend, migration, role, public DTO, real
+media, merge, release or deployment changed.
+
+ADR-R2-003 records the Owner-approved future Quick Publish interaction for a separately authorized
+R2B.2C: one durable Owner intent may orchestrate the same independently audited steps after
+technical processing. It is not implemented in this Polish package. R2C was not started.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -254,9 +283,11 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. R2C must add the scalable server-paged aggregate queue and independently revalidated per-item
+4. R2B.2C should implement the owner-only durable Quick Publish intent defined by ADR-R2-003,
+   subject to separate authorization, without weakening or hiding the underlying domain evidence.
+5. R2C must add the scalable server-paged aggregate queue and independently revalidated per-item
    batch results without weakening the completed one-item workflow.
-5. R3 must complete private-photo priority → eligible Catalogue fallback → placeholder across
+6. R3 must complete private-photo priority → eligible Catalogue fallback → placeholder across
    lists/detail/web/native without N+1 queries or private-media disclosure.
 
 ## Owner-approved future principle
@@ -275,8 +306,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2B.2B ordinary commits and normal branch push. R2C, R2D, R3, R7, merge, release and
-deployment are not authorized automatically.
+Stop after R2B.2B Polish ordinary commits and normal branch push. R2B.2C, R2C, R2D, R3, R7,
+merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

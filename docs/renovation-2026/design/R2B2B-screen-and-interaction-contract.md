@@ -1,6 +1,7 @@
 # R2B.2B — Guided Owner Item Workspace Contract
 
-**Status:** implemented and verified by R2B.2B; this contract remains the UX baseline
+**Status:** implemented by R2B.2B and refined by R2B.2B Polish; this contract remains the current
+guided-workspace UX baseline
 
 **Date:** 2026-10-28
 
@@ -68,9 +69,10 @@ the Owner never searches for the same model merely to continue its workflow.
 
 Desktop uses two semantic columns; tablet/mobile stacks them:
 
-- **Visual side:** current public image and selected/new candidate, clearly labelled. If they
-  differ, both remain visible for replacement comparison. Empty and processing states use the OMA
-  placeholder and plain-language status.
+- **Visual side:** current public image and selected/new candidate, clearly labelled. If no public
+  image exists but a candidate does, that candidate is the primary image and no large empty public
+  placeholder precedes it. If public and prepared images differ, both remain visible for
+  replacement comparison. A truthful text empty state appears only when no candidate exists.
 - **Task side:** the current blocker, one primary next action and subordinate safe actions. The
   primary action is derived from actual server state, not a cosmetic progress sequence.
 
@@ -86,7 +88,8 @@ One responsive row/grid exposes five independently labelled facts:
 
 This is not a progress bar. Record publication and image publication never collapse into “all
 published”. Every withheld state includes the first actionable reason and the complete blocker list
-is available in details.
+is available in details. On 320/390 px the five facts live in one collapsed technical-status
+disclosure after the current task/image; desktop retains the compact horizontal summary.
 
 ### Progressive details
 
@@ -106,7 +109,7 @@ The workspace chooses at most one visual primary action in this order:
 6. selected candidate without current suitability → **Confirm suitability**;
 7. ready image on a draft record → **Publish Catalogue record**;
 8. ready item checkpoint → **Publish public image**;
-9. active and publicly verified → **Add / replace image**.
+9. active and publicly verified → one secondary **Add replacement** action.
 
 Each mutation is one explicit backend action. The workspace never silently chains approval,
 selection, suitability or publication. A completed object upload only enters processing. A `409`
@@ -133,7 +136,9 @@ offers manual refresh. Failure and duplicate are terminal honest states, not suc
 Existing candidates are listed before any upload prompt. Owner may inspect, technically approve,
 select and decide suitability without re-uploading bytes. Selecting another candidate stages it;
 the public image panel continues to show the valid prior image until the new exact checkpoint cuts
-over.
+over. The candidate strip shows a labelled count, explicit previous/next navigation and scroll
+affordance; an explicit choice is carried in the URL across refresh. Public and candidate images
+open the shared keyboard-accessible PhotoViewer with Escape/focus restoration.
 
 Publication sends the preview's exact `expected_readiness_fingerprint`. After a successful response
 the workspace reloads both item readiness and the public Catalogue item. It reports public success
@@ -167,8 +172,13 @@ search and repeated context acquisition while preserving every independent backe
 
 ## Implementation closeout
 
-The target is implemented by commit `1a188dff775335574adea54834740a1e38a71640`. The real isolated
-Owner/Reviewer API, PostgreSQL, Garage, worker and browser evidence; before/after measurements;
-visual hashes; and residual scope are recorded in the
-[R2B.2B run report](../reports/2026-10-28-R2B2B-guided-owner-workspace.md). R2C aggregate queue and
-batch work remains separate and was not started.
+The functional target is implemented by commit `1a188dff775335574adea54834740a1e38a71640`; the
+candidate-first/mobile/completion refinements are implemented by Polish commit
+`8b06547fcf2f6bd3b49e7b3c8f973d928edc0245`. Real isolated Owner/Reviewer API, PostgreSQL, Garage,
+worker and browser evidence; before/after measurements; visual hashes; and residual scope are
+recorded in the [R2B.2B report](../reports/2026-10-28-R2B2B-guided-owner-workspace.md) and
+[Polish report](../reports/2026-10-28-R2B2B-visual-ux-polish.md).
+
+This remains the implemented explicit-step interaction. The future one-intent **Save and publish**
+alternative is governed by [ADR-R2-003](../adr/ADR-R2-003-owner-quick-publish.md), proposed for a
+separately authorized R2B.2C. No Quick Publish or R2C implementation is part of Polish.

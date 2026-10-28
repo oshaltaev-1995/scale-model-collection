@@ -1,6 +1,7 @@
 # Renovation Decision Register
 
-**Status:** updated through R2B.2B. `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
+**Status:** updated through R2B.2B Polish and the R2B.2C Quick Publish contract.
+`BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
 direct decision in the current renovation programme; implementation still requires the relevant
@@ -174,6 +175,45 @@ fallback and R7 factory integration remain separate packages. See
 R2B.2B completed the bounded repository package without a migration. Combined R2B.2 is `PASS` on
 the work branch; OPS-01 remains active and no later package begins automatically.
 
+### R2B.2B Polish — Candidate-first visual hierarchy
+
+**Decision:** `OWNER-AUTHORIZED` on 2026-10-28 from exact R2B.2B HEAD
+`780bdf445f2990aa958abbecc2b86a4a29d27faf`.
+
+- Show a real candidate as the primary image when no public image exists; show public and prepared
+  replacement together when both exist.
+- Put mobile task/result and image before collapsed five-state diagnostics, candidates/history and
+  the closed record editor.
+- Treat published state as complete, retain one optional replacement action and keep Reviewer
+  read-only neutral.
+- Make multiple candidates countable, navigable, persistent and enlargeable without changing
+  public DTOs or permissions.
+- Audit the prior large Russian XLIFF diff and keep new translation changes bounded.
+- Preserve all R2B.2A publication/security guarantees and do not start R2C.
+
+The bounded Polish package is `PASS` on implementation commit
+`8b06547fcf2f6bd3b49e7b3c8f973d928edc0245` after full frontend, real isolated E2E and visual
+inspection. No backend, migration or domain policy changed.
+
+### R2B.2C target — Owner Quick Publish
+
+**Decision:** product/UX contract `OWNER-APPROVED` on 2026-10-28; implementation is not authorized
+inside Polish and requires a separate bounded R2B.2C package.
+
+- Offer **Save and publish** for an image personally prepared/checked by Owner and **Save as
+  candidate** for deferred review.
+- One explicit Owner authorization may allow a durable server workflow to complete technical
+  approval, exact selection, suitability and independent item publication after mandatory file
+  processing.
+- Preserve separate domain evidence and audit for every step, exact rights/fingerprints,
+  idempotency, stale/concurrent-change failure, privacy and the valid old public image during
+  replacement.
+- Claim success only after the real public DTO and allowed derivative agree with the exact media.
+- Keep Reviewer read-only; do not start the factory, batch publication or R2C.
+
+The architecture contract is [ADR-R2-003](adr/ADR-R2-003-owner-quick-publish.md). R2B.2B Polish
+contains no Quick Publish endpoint, migration, worker orchestration or automatic mutation.
+
 ## Owner-approved programme operations
 
 ### OPS-01 — Renovation Production Freeze
@@ -236,6 +276,18 @@ candidate, invalid evidence fails closed, and repeated requests are idempotent. 
 not migrated or deleted. The ADR also fixes the future R2C batch, R3 photo fallback and R7 factory
 integration contracts. See
 [ADR-R2-002](adr/ADR-R2-002-independent-item-media-publication.md).
+
+### ADR-R2-003 — Owner Quick Publish Orchestration
+
+**State:** product/UX contract `ACCEPTED` on 2026-10-28; implementation deferred to separately
+authorized R2B.2C and not deployed.
+
+One durable Owner intent may orchestrate the existing independent media steps after technical
+processing, but only for the exact item/file/provenance and concurrency state the Owner authorized.
+Each step remains independently evidenced and idempotent; stale or failed work stops without false
+success. The contract retains Reviewer read-only, public DTO/privacy rules and safe replacement and
+prohibits factory or batch execution. See
+[ADR-R2-003](adr/ADR-R2-003-owner-quick-publish.md).
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 

@@ -196,6 +196,10 @@ not silently migrated.
 - R2B.2A establishes and tests the backend/security/public-projection foundation.
 - R2B.2B must build the compact Owner workflow for create, upload/replace, review, select, publish
   and real public verification; no such workflow is claimed here.
+- [ADR-R2-003](ADR-R2-003-owner-quick-publish.md) permits one future Owner Quick Publish
+  authorization to orchestrate those same independent operations after technical processing. It
+  does not merge the five layers, weaken fingerprints or authorize implementation inside R2B.2B
+  Polish.
 - R2C implements server-paged queue and honest batch results under the contract above.
 - R3 implements the personal-photo priority/fallback contract.
 - R7 may integrate factory candidates but cannot remove manual upload or explicit Owner publication.

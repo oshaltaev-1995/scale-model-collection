@@ -1,8 +1,8 @@
 import { KeyValuePipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
-import { finalize } from 'rxjs';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { finalize, forkJoin } from 'rxjs';
 
 import {
   CatalogueMergeCandidate,
@@ -13,30 +13,92 @@ import {
 import { AuthService } from '../core/auth.service';
 
 @Component({
-  imports: [FormsModule, KeyValuePipe],
+  imports: [FormsModule, KeyValuePipe, RouterLink],
   selector: 'app-duplicate-review-page',
   styleUrl: './duplicate-review-page.scss',
   templateUrl: './duplicate-review-page.html',
 })
-export class DuplicateReviewPage {
+export class DuplicateReviewPage implements OnInit {
   private readonly api = inject(CatalogueMergeService);
   private readonly route = inject(ActivatedRoute);
   protected readonly auth = inject(AuthService);
 
   protected readonly candidates = signal<CatalogueMergeCandidate[]>([]);
+  protected readonly sourceResults = signal<CatalogueMergeCandidate[]>([]);
+  protected readonly duplicateResults = signal<CatalogueMergeCandidate[]>([]);
+  protected readonly candidatesLoaded = signal(false);
+  protected readonly selectedSource = signal<CatalogueMergeItem | null>(null);
   protected readonly selectedCandidate = signal<CatalogueMergeItem | null>(null);
   protected readonly previewPlan = signal<CatalogueMergePreview | null>(null);
   protected readonly loading = signal(false);
   protected readonly merging = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
+  protected readonly confirmationOpen = signal(false);
 
   protected itemId = this.route.snapshot.queryParamMap.get('catalogueItemId') ?? '';
+  protected sourceQuery = '';
+  protected duplicateQuery = '';
+  protected sourceSearchId = '';
+  protected duplicateSearchId = '';
   protected selectedCandidateId = '';
   protected secondItemId = '';
   protected survivor: 'source' | 'candidate' = 'source';
   protected reason = '';
   protected confirmed = false;
+  private confirmationTrigger: HTMLElement | null = null;
+
+  ngOnInit(): void {
+    if (!this.itemId) return;
+    this.loading.set(true);
+    this.api
+      .item(this.itemId)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (row) => {
+          this.selectedSource.set(row.item);
+          this.sourceQuery = this.itemLabel(row.item);
+        },
+        error: (error) => this.error.set(this.api.errorMessage(error)),
+      });
+  }
+
+  protected searchItems(side: 'source' | 'duplicate'): void {
+    const query = (side === 'source' ? this.sourceQuery : this.duplicateQuery).trim();
+    if (query.length < 2) {
+      this.error.set($localize`:@@catalogueMergeSearchRequired:Enter at least two characters.`);
+      return;
+    }
+    this.loading.set(true);
+    this.error.set('');
+    this.api
+      .search(query)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (rows) => {
+          if (side === 'source') this.sourceResults.set(rows);
+          else this.duplicateResults.set(rows);
+        },
+        error: (error) => this.error.set(this.api.errorMessage(error)),
+      });
+  }
+
+  protected chooseSearchResult(side: 'source' | 'duplicate'): void {
+    const id = side === 'source' ? this.sourceSearchId : this.duplicateSearchId;
+    const rows = side === 'source' ? this.sourceResults() : this.duplicateResults();
+    const row = rows.find((value) => value.item.id === id)?.item ?? null;
+    if (side === 'source') {
+      this.selectedSource.set(row);
+      this.itemId = row?.id ?? '';
+      this.candidates.set([]);
+      this.candidatesLoaded.set(false);
+    } else {
+      this.selectedCandidate.set(row);
+      this.secondItemId = row?.id ?? '';
+    }
+    this.previewPlan.set(null);
+    this.confirmed = false;
+  }
 
   protected discover(): void {
     const itemId = this.itemId.trim();
@@ -49,13 +111,18 @@ export class DuplicateReviewPage {
     this.notice.set('');
     this.previewPlan.set(null);
     this.selectedCandidate.set(null);
+    this.candidatesLoaded.set(false);
     this.selectedCandidateId = '';
     this.secondItemId = '';
-    this.api
-      .candidates(itemId)
+    forkJoin({ source: this.api.item(itemId), candidates: this.api.candidates(itemId) })
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        next: (rows) => this.candidates.set(rows),
+        next: ({ source, candidates }) => {
+          this.selectedSource.set(source.item);
+          this.sourceQuery = this.itemLabel(source.item);
+          this.candidates.set(candidates);
+          this.candidatesLoaded.set(true);
+        },
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });
   }
@@ -117,15 +184,38 @@ export class DuplicateReviewPage {
           );
           this.previewPlan.set(result);
           this.confirmed = false;
+          this.closeConfirmation(false);
         },
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });
+  }
+
+  protected openConfirmation(event: Event): void {
+    if (!this.confirmed || !this.reason.trim()) return;
+    this.confirmationTrigger = event.currentTarget as HTMLElement;
+    this.confirmationOpen.set(true);
+    setTimeout(() => document.querySelector<HTMLElement>('#merge-confirm-action')?.focus());
+  }
+
+  protected closeConfirmation(restoreFocus = true): void {
+    this.confirmationOpen.set(false);
+    if (restoreFocus) setTimeout(() => this.confirmationTrigger?.focus());
   }
 
   protected itemValue(item: CatalogueMergeItem, field: keyof CatalogueMergeItem): string {
     const value = item[field];
     if (Array.isArray(value)) return value.join(', ') || '—';
     return value === null || value === '' ? '—' : String(value);
+  }
+
+  protected itemLabel(item: CatalogueMergeItem): string {
+    return [item.manufacturer, item.name, item.series, item.issue_number, item.article_number]
+      .filter(Boolean)
+      .join(' · ');
+  }
+
+  protected mediaSide(side: 'survivor' | 'duplicate') {
+    return this.previewPlan()?.media[side] ?? null;
   }
 
   protected summaryLabel(key: string): string {
@@ -159,6 +249,12 @@ export class DuplicateReviewPage {
       catalogue_media_historical: $localize`:@@catalogueMergeSummaryMediaHistorical:Hidden or terminal image records`,
       catalogue_media_primaries: $localize`:@@catalogueMergeSummaryMediaPrimaries:Primary images to resolve`,
       catalogue_media_exact_collisions: $localize`:@@catalogueMergeSummaryMediaCollisions:Exact image collisions`,
+      media_selections: $localize`:@@catalogueMergeSummarySelections:Image selection history`,
+      media_decisions: $localize`:@@catalogueMergeSummaryDecisions:Suitability history`,
+      item_publications: $localize`:@@catalogueMergeSummaryItemPublications:Item publication and revocation history`,
+      cohort_publication_memberships: $localize`:@@catalogueMergeSummaryCohortPublications:Cohort publication history`,
+      quick_publish_intents: $localize`:@@catalogueMergeSummaryQuickPublish:Quick Publish history`,
+      batch_publication_items: $localize`:@@catalogueMergeSummaryBatchPublications:Batch publication history`,
       rewire_collection_items: $localize`:@@catalogueMergeActionCollectionItems:Relink personal Items`,
       rewire_source_links: $localize`:@@catalogueMergeActionSourceLinks:Relink active source links`,
       move_aliases: $localize`:@@catalogueMergeActionAliases:Move unique aliases`,
@@ -175,6 +271,12 @@ export class DuplicateReviewPage {
       consolidate_catalogue_media_exact_duplicates: $localize`:@@catalogueMergeActionMediaDuplicates:Consolidate exact image duplicates`,
       retain_catalogue_media_rights_records: $localize`:@@catalogueMergeActionMediaRights:Retain image rights records`,
       resolve_catalogue_media_primary: $localize`:@@catalogueMergeActionMediaPrimary:Resolve the primary image`,
+      retain_media_selection_history: $localize`:@@catalogueMergeActionSelectionHistory:Retain image selection history`,
+      retain_media_decision_history: $localize`:@@catalogueMergeActionDecisionHistory:Retain suitability history`,
+      retain_item_publication_history: $localize`:@@catalogueMergeActionItemPublicationHistory:Retain item publication and revocation history`,
+      retain_cohort_publication_history: $localize`:@@catalogueMergeActionCohortPublicationHistory:Retain cohort publication history`,
+      retain_quick_publish_history: $localize`:@@catalogueMergeActionQuickPublishHistory:Retain Quick Publish history`,
+      retain_batch_publication_history: $localize`:@@catalogueMergeActionBatchPublicationHistory:Retain batch publication history`,
     };
     return labels[key] ?? key.replaceAll('_', ' ');
   }
@@ -191,6 +293,8 @@ export class DuplicateReviewPage {
       incompatible_release_date: $localize`:@@catalogueMergeConflictReleaseDate:Incompatible release dates`,
       insufficient_duplicate_identity: $localize`:@@catalogueMergeConflictIdentity:Insufficient duplicate identity evidence`,
       ambiguous_variant_collision: $localize`:@@catalogueMergeConflictVariant:Ambiguous variant identity`,
+      active_quick_publish: $localize`:@@catalogueMergeConflictActiveQuick:Quick Publish is still active for one of these records`,
+      active_batch_publication: $localize`:@@catalogueMergeConflictActiveBatch:Batch publication is still active for one of these records`,
     };
     return (
       labels[code] ?? $localize`:@@catalogueMergeConflictUnknown:Unrecognized identity conflict`

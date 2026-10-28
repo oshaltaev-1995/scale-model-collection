@@ -8268,24 +8268,24 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeCandidateHeading" datatype="html">
-        <source>Find a duplicate pair</source>
-        <target state="final">Найдите пару дубликатов</target>
+        <source>Choose two records</source>
+        <target state="final">Выберите две записи</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeItemId" datatype="html">
-        <source>Catalogue item ID</source>
-        <target state="final">ID записи каталога</target>
+        <source>First Catalogue item ID</source>
+        <target state="final">ID первой записи каталога</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">21,22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeFind" datatype="html">
-        <source> Find deterministic candidates </source>
-        <target state="final"> Найти точные совпадения </target>
+        <source> Find likely duplicates </source>
+        <target state="final"> Найти возможные дубликаты </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">25,27</context>
@@ -8321,14 +8321,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">48,50</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="catalogueMergeSecondItemHint" datatype="html">
-        <source> Use a known record ID to inspect a pair that was not suggested automatically. </source>
-        <target state="final"> Укажите известный ID записи, чтобы проверить пару, которую система не предложила автоматически. </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
-          <context context-type="linenumber">56,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeComparisonHeading" datatype="html">
@@ -8500,8 +8492,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeConfirmButton" datatype="html">
-        <source> Confirm merge </source>
-        <target state="final"> Подтвердить объединение </target>
+        <source> Review and merge </source>
+        <target state="final"> Проверить и объединить </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">227,229</context>
@@ -29670,6 +29662,214 @@
       <trans-unit id="catalogueBatchResultFailed" datatype="html">
         <source>Needs attention</source>
         <target state="final">Требует внимания</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeCandidateIntro" datatype="html">
+        <source> Search by model, manufacturer, series, issue, or article number. Nothing changes during this comparison. </source>
+        <target state="final"> Ищите по модели, производителю, серии, выпуску или артикулу. Во время сравнения ничего не изменяется. </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSourcePicker" datatype="html">
+        <source>First record</source>
+        <target state="final">Первая запись</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearchSource" datatype="html">
+        <source>Search Catalogue</source>
+        <target state="final">Поиск по каталогу</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearch" datatype="html">
+        <source> Search </source>
+        <target state="final"> Найти </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearchResults" datatype="html">
+        <source>Matching records</source>
+        <target state="final">Подходящие записи</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeChooseRecord" datatype="html">
+        <source>Choose a record</source>
+        <target state="final">Выберите запись</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSelectedRecord" datatype="html">
+        <source>Selected:</source>
+        <target state="final">Выбрано:</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeDuplicatePicker" datatype="html">
+        <source>Second record</source>
+        <target state="final">Вторая запись</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearchDuplicate" datatype="html">
+        <source>Search Catalogue</source>
+        <target state="final">Поиск по каталогу</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeAdvancedSelection" datatype="html">
+        <source>Technical selection by ID</source>
+        <target state="final">Технический выбор по ID</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeKeepLabel" datatype="html">
+        <source>Keep</source>
+        <target state="final">Сохранить</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeMergeLabel" datatype="html">
+        <source>Merge into keeper</source>
+        <target state="final">Объединить с основной</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeNoImage" datatype="html">
+        <source>No image</source>
+        <target state="final">Нет изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeVisibleImage" datatype="html">
+        <source>Visible in the Catalogue</source>
+        <target state="final">Видно в каталоге</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeCandidateImage" datatype="html">
+        <source>Candidate or draft image</source>
+        <target state="final">Кандидат или черновое изображение</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeMediaConsequences" datatype="html">
+        <source> What happens to images </source>
+        <target state="final"> Что произойдёт с изображениями </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSurvivorImagePreserved" datatype="html">
+        <source> The keeper&apos;s current valid public image remains visible. </source>
+        <target state="final"> Текущее корректное публичное изображение основной записи останется видимым. </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSurvivorImageAbsent" datatype="html">
+        <source> The keeper has no valid public image; the merge will not publish one automatically. </source>
+        <target state="final"> У основной записи нет корректного публичного изображения; объединение не опубликует его автоматически. </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeDuplicateImageNotTransferred" datatype="html">
+        <source> The duplicate&apos;s publication is historical and will not transfer to the keeper. </source>
+        <target state="final"> Публикация дубликата останется исторической и не перейдёт к основной записи. </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeMovedCandidates" datatype="html">
+        <source>Moved image candidates:</source>
+        <target state="final">Переносимые кандидаты изображений:</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeMovedCandidatesReview" datatype="html">
+        <source> They require a new selection, suitability decision, and publication checkpoint before replacing the public image. </source>
+        <target state="final"> Для замены публичного изображения потребуются новый выбор, решение о пригодности и checkpoint публикации. </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeHistoryPreserved" datatype="html">
+        <source> Selection, suitability, publication, revocation, Quick Publish, and batch history keeps its original record and event IDs. </source>
+        <target state="final"> История выбора, пригодности, публикации, отзыва, Quick Publish и пакетов сохраняет исходные ID записи и событий. </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeTechnicalDetails" datatype="html">
+        <source>Technical details and IDs</source>
+        <target state="final">Технические подробности и ID</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSurvivorId" datatype="html">
+        <source>Keeper ID</source>
+        <target state="final">ID основной записи</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeDuplicateId" datatype="html">
+        <source>Duplicate ID</source>
+        <target state="final">ID дубликата</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergePreviewHash" datatype="html">
+        <source>Preview fingerprint</source>
+        <target state="final">Отпечаток предварительной проверки</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeResult" datatype="html">
+        <source>Merge result</source>
+        <target state="final">Результат объединения</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeOpenEditor" datatype="html">
+        <source> Open keeper in the model editor </source>
+        <target state="final"> Открыть основную запись в редакторе модели </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeOpenCatalogue" datatype="html">
+        <source> View in the Catalogue </source>
+        <target state="final"> Посмотреть в каталоге </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmTitle" datatype="html">
+        <source>Merge these records?</source>
+        <target state="final">Объединить эти записи?</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmKeeper" datatype="html">
+        <source>Keep:</source>
+        <target state="final">Сохранить:</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmDuplicate" datatype="html">
+        <source>Merge:</source>
+        <target state="final">Объединить:</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmConsequence" datatype="html">
+        <source> The duplicate becomes a tombstone. Historical image decisions and publications do not transfer to the keeper. </source>
+        <target state="final"> Дубликат станет служебной записью-переадресацией. Исторические решения по изображениям и публикации не перейдут к основной записи. </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeExecute" datatype="html">
+        <source> Merge records </source>
+        <target state="final"> Объединить записи </target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearchRequired" datatype="html">
+        <source>Enter at least two characters.</source>
+        <target state="final">Введите не менее двух символов.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummarySelections" datatype="html">
+        <source>Image selection history</source>
+        <target state="final">История выбора изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryDecisions" datatype="html">
+        <source>Suitability history</source>
+        <target state="final">История решений о пригодности</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryItemPublications" datatype="html">
+        <source>Item publication and revocation history</source>
+        <target state="final">История публикации и отзыва модели</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryCohortPublications" datatype="html">
+        <source>Cohort publication history</source>
+        <target state="final">История публикации групп</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryQuickPublish" datatype="html">
+        <source>Quick Publish history</source>
+        <target state="final">История Quick Publish</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryBatchPublications" datatype="html">
+        <source>Batch publication history</source>
+        <target state="final">История пакетных публикаций</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionSelectionHistory" datatype="html">
+        <source>Retain image selection history</source>
+        <target state="final">Сохранить историю выбора изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionDecisionHistory" datatype="html">
+        <source>Retain suitability history</source>
+        <target state="final">Сохранить историю пригодности</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionItemPublicationHistory" datatype="html">
+        <source>Retain item publication and revocation history</source>
+        <target state="final">Сохранить историю публикации и отзыва модели</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionCohortPublicationHistory" datatype="html">
+        <source>Retain cohort publication history</source>
+        <target state="final">Сохранить историю публикации групп</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionQuickPublishHistory" datatype="html">
+        <source>Retain Quick Publish history</source>
+        <target state="final">Сохранить историю Quick Publish</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionBatchPublicationHistory" datatype="html">
+        <source>Retain batch publication history</source>
+        <target state="final">Сохранить историю пакетных публикаций</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictActiveQuick" datatype="html">
+        <source>Quick Publish is still active for one of these records</source>
+        <target state="final">Для одной из записей ещё выполняется Quick Publish</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictActiveBatch" datatype="html">
+        <source>Batch publication is still active for one of these records</source>
+        <target state="final">Для одной из записей ещё выполняется пакетная публикация</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorQuery" datatype="html">
+        <source>Enter at least two searchable characters.</source>
+        <target state="final">Введите не менее двух символов для поиска.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorActiveQuick" datatype="html">
+        <source>A Quick Publish operation is still active for one of these records. Wait for it to finish or resolve it before merging.</source>
+        <target state="final">Для одной из записей ещё выполняется Quick Publish. Дождитесь завершения или устраните проблему перед объединением.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorActiveBatch" datatype="html">
+        <source>A batch publication is still active for one of these records. Wait for its item result before merging.</source>
+        <target state="final">Для одной из записей ещё выполняется пакетная публикация. Дождитесь результата этой модели перед объединением.</target>
       </trans-unit>
     </body>
   </file>

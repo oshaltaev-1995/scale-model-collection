@@ -7476,21 +7476,21 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeCandidateHeading" datatype="html">
-        <source>Find a duplicate pair</source>
+        <source>Choose two records</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeItemId" datatype="html">
-        <source>Catalogue item ID</source>
+        <source>First Catalogue item ID</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">21,22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeFind" datatype="html">
-        <source> Find deterministic candidates </source>
+        <source> Find likely duplicates </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">25,27</context>
@@ -7522,13 +7522,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">48,50</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="catalogueMergeSecondItemHint" datatype="html">
-        <source> Use a known record ID to inspect a pair that was not suggested automatically. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
-          <context context-type="linenumber">56,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeComparisonHeading" datatype="html">
@@ -7679,7 +7672,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeConfirmButton" datatype="html">
-        <source> Confirm merge </source>
+        <source> Review and merge </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">227,229</context>
@@ -26458,6 +26451,162 @@
       </trans-unit>
       <trans-unit id="catalogueBatchResultFailed" datatype="html">
         <source>Needs attention</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeCandidateIntro" datatype="html">
+        <source> Search by model, manufacturer, series, issue, or article number. Nothing changes during this comparison. </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSourcePicker" datatype="html">
+        <source>First record</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearchSource" datatype="html">
+        <source>Search Catalogue</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearch" datatype="html">
+        <source> Search </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearchResults" datatype="html">
+        <source>Matching records</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeChooseRecord" datatype="html">
+        <source>Choose a record</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSelectedRecord" datatype="html">
+        <source>Selected:</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeDuplicatePicker" datatype="html">
+        <source>Second record</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearchDuplicate" datatype="html">
+        <source>Search Catalogue</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeAdvancedSelection" datatype="html">
+        <source>Technical selection by ID</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeKeepLabel" datatype="html">
+        <source>Keep</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeMergeLabel" datatype="html">
+        <source>Merge into keeper</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeNoImage" datatype="html">
+        <source>No image</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeVisibleImage" datatype="html">
+        <source>Visible in the Catalogue</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeCandidateImage" datatype="html">
+        <source>Candidate or draft image</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeMediaConsequences" datatype="html">
+        <source> What happens to images </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSurvivorImagePreserved" datatype="html">
+        <source> The keeper&apos;s current valid public image remains visible. </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSurvivorImageAbsent" datatype="html">
+        <source> The keeper has no valid public image; the merge will not publish one automatically. </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeDuplicateImageNotTransferred" datatype="html">
+        <source> The duplicate&apos;s publication is historical and will not transfer to the keeper. </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeMovedCandidates" datatype="html">
+        <source>Moved image candidates:</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeMovedCandidatesReview" datatype="html">
+        <source> They require a new selection, suitability decision, and publication checkpoint before replacing the public image. </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeHistoryPreserved" datatype="html">
+        <source> Selection, suitability, publication, revocation, Quick Publish, and batch history keeps its original record and event IDs. </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeTechnicalDetails" datatype="html">
+        <source>Technical details and IDs</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSurvivorId" datatype="html">
+        <source>Keeper ID</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeDuplicateId" datatype="html">
+        <source>Duplicate ID</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergePreviewHash" datatype="html">
+        <source>Preview fingerprint</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeResult" datatype="html">
+        <source>Merge result</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeOpenEditor" datatype="html">
+        <source> Open keeper in the model editor </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeOpenCatalogue" datatype="html">
+        <source> View in the Catalogue </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmTitle" datatype="html">
+        <source>Merge these records?</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmKeeper" datatype="html">
+        <source>Keep:</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmDuplicate" datatype="html">
+        <source>Merge:</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmConsequence" datatype="html">
+        <source> The duplicate becomes a tombstone. Historical image decisions and publications do not transfer to the keeper. </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeExecute" datatype="html">
+        <source> Merge records </source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSearchRequired" datatype="html">
+        <source>Enter at least two characters.</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummarySelections" datatype="html">
+        <source>Image selection history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryDecisions" datatype="html">
+        <source>Suitability history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryItemPublications" datatype="html">
+        <source>Item publication and revocation history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryCohortPublications" datatype="html">
+        <source>Cohort publication history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryQuickPublish" datatype="html">
+        <source>Quick Publish history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryBatchPublications" datatype="html">
+        <source>Batch publication history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionSelectionHistory" datatype="html">
+        <source>Retain image selection history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionDecisionHistory" datatype="html">
+        <source>Retain suitability history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionItemPublicationHistory" datatype="html">
+        <source>Retain item publication and revocation history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionCohortPublicationHistory" datatype="html">
+        <source>Retain cohort publication history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionQuickPublishHistory" datatype="html">
+        <source>Retain Quick Publish history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionBatchPublicationHistory" datatype="html">
+        <source>Retain batch publication history</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictActiveQuick" datatype="html">
+        <source>Quick Publish is still active for one of these records</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictActiveBatch" datatype="html">
+        <source>Batch publication is still active for one of these records</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorQuery" datatype="html">
+        <source>Enter at least two searchable characters.</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorActiveQuick" datatype="html">
+        <source>A Quick Publish operation is still active for one of these records. Wait for it to finish or resolve it before merging.</source>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorActiveBatch" datatype="html">
+        <source>A batch publication is still active for one of these records. Wait for its item result before merging.</source>
       </trans-unit>
     </body>
   </file>

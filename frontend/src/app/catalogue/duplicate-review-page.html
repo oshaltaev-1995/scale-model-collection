@@ -16,14 +16,92 @@
   }
 
   <section class="panel" aria-labelledby="candidate-heading">
-    <h2 id="candidate-heading" i18n="@@catalogueMergeCandidateHeading">Find a duplicate pair</h2>
-    <label>
-      <span i18n="@@catalogueMergeItemId">Catalogue item ID</span>
-      <input name="catalogueItemId" [(ngModel)]="itemId" autocomplete="off" />
-    </label>
-    <button type="button" (click)="discover()" [disabled]="loading()" i18n="@@catalogueMergeFind">
-      Find deterministic candidates
-    </button>
+    <h2 id="candidate-heading" i18n="@@catalogueMergeCandidateHeading">Choose two records</h2>
+    <p class="hint" i18n="@@catalogueMergeCandidateIntro">
+      Search by model, manufacturer, series, issue, or article number. Nothing changes during this
+      comparison.
+    </p>
+    <div class="record-pickers">
+      <section aria-labelledby="source-picker-title">
+        <h3 id="source-picker-title" i18n="@@catalogueMergeSourcePicker">First record</h3>
+        <label>
+          <span i18n="@@catalogueMergeSearchSource">Search Catalogue</span>
+          <input name="sourceQuery" [(ngModel)]="sourceQuery" autocomplete="off" />
+        </label>
+        <button
+          class="secondary"
+          type="button"
+          (click)="searchItems('source')"
+          [disabled]="loading()"
+          i18n="@@catalogueMergeSearch"
+        >
+          Search
+        </button>
+        @if (sourceResults().length) {
+          <label>
+            <span i18n="@@catalogueMergeSearchResults">Matching records</span>
+            <select
+              name="sourceSearchResult"
+              [(ngModel)]="sourceSearchId"
+              (ngModelChange)="chooseSearchResult('source')"
+            >
+              <option value="" i18n="@@catalogueMergeChooseRecord">Choose a record</option>
+              @for (result of sourceResults(); track result.item.id) {
+                <option [value]="result.item.id">{{ itemLabel(result.item) }}</option>
+              }
+            </select>
+          </label>
+        }
+        @if (selectedSource(); as item) {
+          <p class="selected-record">
+            <span i18n="@@catalogueMergeSelectedRecord">Selected:</span>
+            <strong>{{ itemLabel(item) }}</strong>
+          </p>
+        }
+      </section>
+      <section aria-labelledby="duplicate-picker-title">
+        <h3 id="duplicate-picker-title" i18n="@@catalogueMergeDuplicatePicker">Second record</h3>
+        <label>
+          <span i18n="@@catalogueMergeSearchDuplicate">Search Catalogue</span>
+          <input name="duplicateQuery" [(ngModel)]="duplicateQuery" autocomplete="off" />
+        </label>
+        <button
+          class="secondary"
+          type="button"
+          (click)="searchItems('duplicate')"
+          [disabled]="loading()"
+          i18n="@@catalogueMergeSearch"
+        >
+          Search
+        </button>
+        @if (duplicateResults().length) {
+          <label>
+            <span i18n="@@catalogueMergeSearchResults">Matching records</span>
+            <select
+              name="duplicateSearchResult"
+              [(ngModel)]="duplicateSearchId"
+              (ngModelChange)="chooseSearchResult('duplicate')"
+            >
+              <option value="" i18n="@@catalogueMergeChooseRecord">Choose a record</option>
+              @for (result of duplicateResults(); track result.item.id) {
+                <option [value]="result.item.id">{{ itemLabel(result.item) }}</option>
+              }
+            </select>
+          </label>
+        }
+        @if (selectedCandidate(); as item) {
+          <p class="selected-record">
+            <span i18n="@@catalogueMergeSelectedRecord">Selected:</span>
+            <strong>{{ itemLabel(item) }}</strong>
+          </p>
+        }
+      </section>
+    </div>
+    @if (itemId.trim()) {
+      <button type="button" (click)="discover()" [disabled]="loading()" i18n="@@catalogueMergeFind">
+        Find likely duplicates
+      </button>
+    }
     @if (candidates().length) {
       <label>
         <span i18n="@@catalogueMergeCandidate">Possible duplicate</span>
@@ -41,21 +119,27 @@
           }
         </select>
       </label>
-    } @else if (!loading() && itemId.trim()) {
+    } @else if (!loading() && candidatesLoaded()) {
       <p class="hint" i18n="@@catalogueMergeNoCandidates">No deterministic candidates found.</p>
     }
-    <label>
-      <span i18n="@@catalogueMergeSecondItemId">Second Catalogue item ID</span>
-      <input
-        name="secondItemId"
-        [(ngModel)]="secondItemId"
-        (ngModelChange)="useDirectPair()"
-        autocomplete="off"
-      />
-      <span class="hint" i18n="@@catalogueMergeSecondItemHint">
-        Use a known record ID to inspect a pair that was not suggested automatically.
-      </span>
-    </label>
+    <details class="technical-disclosure">
+      <summary i18n="@@catalogueMergeAdvancedSelection">Technical selection by ID</summary>
+      <div class="technical-selection">
+        <label>
+          <span i18n="@@catalogueMergeItemId">First Catalogue item ID</span>
+          <input name="catalogueItemId" [(ngModel)]="itemId" autocomplete="off" />
+        </label>
+        <label>
+          <span i18n="@@catalogueMergeSecondItemId">Second Catalogue item ID</span>
+          <input
+            name="secondItemId"
+            [(ngModel)]="secondItemId"
+            (ngModelChange)="useDirectPair()"
+            autocomplete="off"
+          />
+        </label>
+      </div>
+    </details>
   </section>
 
   @if (secondItemId.trim()) {
@@ -69,10 +153,32 @@
             <input type="radio" name="survivor" value="source" [(ngModel)]="survivor" />
             <span i18n="@@catalogueMergeKeepA">Keep Item A</span>
           </label>
-          <h3 i18n="@@catalogueMergeItemA">Item A</h3>
-          <p>
-            <strong>{{ itemId }}</strong>
-          </p>
+          @if (selectedSource(); as item) {
+            <h3>{{ item.manufacturer }} · {{ item.name }}</h3>
+            <dl>
+              <div>
+                <dt i18n="@@catalogueMergeScale">Scale</dt>
+                <dd>{{ item.scale || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMergeSeries">Series</dt>
+                <dd>{{ item.series || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMergeIssue">Issue</dt>
+                <dd>{{ item.issue_number || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMergeArticle">Article</dt>
+                <dd>{{ item.article_number || '—' }}</dd>
+              </div>
+            </dl>
+          } @else {
+            <h3 i18n="@@catalogueMergeItemA">Item A</h3>
+            <p>
+              <strong>{{ itemId }}</strong>
+            </p>
+          }
         </article>
         <article [class.selected]="survivor === 'candidate'">
           <label class="survivor-choice">
@@ -124,7 +230,9 @@
 
   @if (previewPlan(); as plan) {
     <section class="panel" aria-labelledby="preview-heading">
-      <h2 id="preview-heading" i18n="@@catalogueMergePreviewHeading">Reviewed merge plan</h2>
+      <h2 id="preview-heading" tabindex="-1" i18n="@@catalogueMergePreviewHeading">
+        Reviewed merge plan
+      </h2>
       <p class="canonical">
         <span i18n="@@catalogueMergeCanonicalSurvivor">Canonical survivor:</span>
         <strong>{{ plan.survivor.manufacturer }} · {{ plan.survivor.name }}</strong>
@@ -132,6 +240,30 @@
       <div class="comparison details">
         @for (item of [plan.survivor, plan.duplicate]; track item.id) {
           <article>
+            @if ($first) {
+              <p class="record-role keep" i18n="@@catalogueMergeKeepLabel">Keep</p>
+            } @else {
+              <p class="record-role merge" i18n="@@catalogueMergeMergeLabel">Merge into keeper</p>
+            }
+            @if (mediaSide($first ? 'survivor' : 'duplicate'); as media) {
+              <div class="record-image">
+                @if (media.preview_thumbnail_url) {
+                  <img
+                    [src]="media.preview_thumbnail_url"
+                    [alt]="item.manufacturer + ' ' + item.name"
+                  />
+                } @else {
+                  <div class="image-placeholder" i18n="@@catalogueMergeNoImage">No image</div>
+                }
+                <span>
+                  @if (media.public_image_available) {
+                    <span i18n="@@catalogueMergeVisibleImage">Visible in the Catalogue</span>
+                  } @else {
+                    <span i18n="@@catalogueMergeCandidateImage">Candidate or draft image</span>
+                  }
+                </span>
+              </div>
+            }
             <h3>{{ item.manufacturer }} · {{ item.name }}</h3>
             <dl>
               @for (
@@ -183,24 +315,83 @@
         </div>
       }
 
-      <h3 i18n="@@catalogueMergeAffected">Affected records</h3>
-      <dl class="summary-grid">
-        @for (entry of plan.affected | keyvalue; track entry.key) {
+      <section class="media-consequences" aria-labelledby="media-consequences-title">
+        <h3 id="media-consequences-title" i18n="@@catalogueMergeMediaConsequences">
+          What happens to images
+        </h3>
+        <ul>
+          @if (plan.media.survivor_public_image_outcome === 'preserved') {
+            <li i18n="@@catalogueMergeSurvivorImagePreserved">
+              The keeper's current valid public image remains visible.
+            </li>
+          } @else {
+            <li i18n="@@catalogueMergeSurvivorImageAbsent">
+              The keeper has no valid public image; the merge will not publish one automatically.
+            </li>
+          }
+          @if (plan.media.duplicate_public_image_outcome === 'not_transferred') {
+            <li i18n="@@catalogueMergeDuplicateImageNotTransferred">
+              The duplicate's publication is historical and will not transfer to the keeper.
+            </li>
+          }
+          @if (plan.media.moved_duplicate_media_count) {
+            <li class="moved-media">
+              <span i18n="@@catalogueMergeMovedCandidates">Moved image candidates:</span>
+              <strong>{{ plan.media.moved_duplicate_media_count }}</strong>
+              <span i18n="@@catalogueMergeMovedCandidatesReview">
+                They require a new selection, suitability decision, and publication checkpoint
+                before replacing the public image.
+              </span>
+            </li>
+          }
+          <li i18n="@@catalogueMergeHistoryPreserved">
+            Selection, suitability, publication, revocation, Quick Publish, and batch history keeps
+            its original record and event IDs.
+          </li>
+        </ul>
+      </section>
+
+      <details class="technical-disclosure">
+        <summary i18n="@@catalogueMergeTechnicalDetails">Technical details and IDs</summary>
+        <h3 i18n="@@catalogueMergeAffected">Affected records</h3>
+        <dl class="summary-grid">
+          @for (entry of plan.affected | keyvalue; track entry.key) {
+            <div>
+              <dt>{{ summaryLabel(entry.key) }}</dt>
+              <dd>{{ entry.value }}</dd>
+            </div>
+          }
+        </dl>
+        <h3 i18n="@@catalogueMergeActions">Planned actions</h3>
+        <dl class="summary-grid">
+          @for (entry of plan.actions | keyvalue; track entry.key) {
+            <div>
+              <dt>{{ summaryLabel(entry.key) }}</dt>
+              <dd>{{ entry.value }}</dd>
+            </div>
+          }
+        </dl>
+        <dl class="summary-grid ids">
           <div>
-            <dt>{{ summaryLabel(entry.key) }}</dt>
-            <dd>{{ entry.value }}</dd>
+            <dt i18n="@@catalogueMergeSurvivorId">Keeper ID</dt>
+            <dd>
+              <code>{{ plan.survivor.id }}</code>
+            </dd>
           </div>
-        }
-      </dl>
-      <h3 i18n="@@catalogueMergeActions">Planned actions</h3>
-      <dl class="summary-grid">
-        @for (entry of plan.actions | keyvalue; track entry.key) {
           <div>
-            <dt>{{ summaryLabel(entry.key) }}</dt>
-            <dd>{{ entry.value }}</dd>
+            <dt i18n="@@catalogueMergeDuplicateId">Duplicate ID</dt>
+            <dd>
+              <code>{{ plan.duplicate.id }}</code>
+            </dd>
           </div>
-        }
-      </dl>
+          <div>
+            <dt i18n="@@catalogueMergePreviewHash">Preview fingerprint</dt>
+            <dd>
+              <code>{{ plan.preview_sha256 }}</code>
+            </dd>
+          </div>
+        </dl>
+      </details>
       <p class="hint" i18n="@@catalogueMergeHistoryHint">
         Historical source and contribution references remain attached to their original record.
         Personal Collection metadata is never changed.
@@ -220,17 +411,76 @@
         <button
           class="danger"
           type="button"
-          (click)="execute()"
+          (click)="openConfirmation($event)"
           [disabled]="merging() || !confirmed || !reason.trim()"
           i18n="@@catalogueMergeConfirmButton"
         >
-          Confirm merge
+          Review and merge
         </button>
       } @else if (plan.executable && !notice()) {
         <p class="hint" i18n="@@catalogueMergeOwnerConfirmationRequired">
           Your review is read-only. An Owner Admin must make the final canonical merge decision.
         </p>
       }
+      @if (notice()) {
+        <nav
+          class="result-links"
+          aria-label="Merge result"
+          i18n-aria-label="@@catalogueMergeResult"
+        >
+          <a
+            [routerLink]="['/catalogue/manage/items', plan.survivor.id]"
+            i18n="@@catalogueMergeOpenEditor"
+          >
+            Open keeper in the model editor
+          </a>
+          <a
+            [routerLink]="['/catalogue/items', plan.survivor.id]"
+            i18n="@@catalogueMergeOpenCatalogue"
+          >
+            View in the Catalogue
+          </a>
+        </nav>
+      }
     </section>
+  }
+
+  @if (confirmationOpen() && previewPlan(); as plan) {
+    <div class="confirm-backdrop">
+      <section
+        class="merge-confirm"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="merge-confirm-title"
+        (keydown.escape)="closeConfirmation()"
+      >
+        <h2 id="merge-confirm-title" i18n="@@catalogueMergeConfirmTitle">Merge these records?</h2>
+        <p>
+          <span i18n="@@catalogueMergeConfirmKeeper">Keep:</span>
+          <strong>{{ plan.survivor.manufacturer }} · {{ plan.survivor.name }}</strong>
+        </p>
+        <p>
+          <span i18n="@@catalogueMergeConfirmDuplicate">Merge:</span>
+          <strong>{{ plan.duplicate.manufacturer }} · {{ plan.duplicate.name }}</strong>
+        </p>
+        <p i18n="@@catalogueMergeConfirmConsequence">
+          The duplicate becomes a tombstone. Historical image decisions and publications do not
+          transfer to the keeper.
+        </p>
+        <div class="confirm-actions">
+          <button
+            id="merge-confirm-action"
+            class="danger"
+            type="button"
+            (click)="execute()"
+            [disabled]="merging()"
+            i18n="@@catalogueMergeExecute"
+          >
+            Merge records
+          </button>
+          <button type="button" (click)="closeConfirmation()" i18n="@@cancel">Cancel</button>
+        </div>
+      </section>
+    </div>
   }
 </section>

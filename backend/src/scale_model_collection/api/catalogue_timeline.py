@@ -69,6 +69,9 @@ _FAMILIES: tuple[TimelineFamily, ...] = (
     "merge",
 )
 _PREVIEW_MEDIA_TYPES = {"image/jpeg", "image/png", "image/webp"}
+_SOURCE_RANKS = frozenset(
+    {10, 11, 20, 21, 22, 23, 24, 30, 31, 32, 33, 34, 40, 41, 42, 50, 51, 52, 53, 60}
+)
 
 
 class TimelineMessageParameters(BaseModel):
@@ -85,6 +88,7 @@ class TimelineMessageParameters(BaseModel):
     scope_kind: str | None = None
     scope_key: str | None = None
     role: str | None = None
+    outcome: str | None = None
 
 
 class TimelineSource(BaseModel):
@@ -162,6 +166,7 @@ class CatalogueTimelineEvent(BaseModel):
     message_code: str
     parameters: TimelineMessageParameters
     actor_label: str | None
+    actor_relationship: Literal["performed_by", "authorized_by"] = "performed_by"
     source: TimelineSource
     related: TimelineRelated
     technical_details: TimelineTechnicalDetails
@@ -316,7 +321,7 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
         rows.append(
             _event(
                 event_id=_event_id("source_link:", CatalogueItemSourceLink.id),
-                item_id=CatalogueItemSourceLink.catalogue_item_id,
+                item_id=CatalogueSourceRecord.target_catalogue_item_id,
                 event_type=literal("provenance.source_linked"),
                 family="provenance",
                 occurred_at=CatalogueItemSourceLink.created_at,
@@ -332,12 +337,17 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
                     "source_record_id",
                     CatalogueItemSourceLink.first_seen_record_id,
                 ),
-            ).where(CatalogueItemSourceLink.catalogue_item_id == item_id)
+            )
+            .join(
+                CatalogueSourceRecord,
+                CatalogueSourceRecord.id == CatalogueItemSourceLink.first_seen_record_id,
+            )
+            .where(CatalogueSourceRecord.target_catalogue_item_id == item_id)
         )
         rows.append(
             _event(
                 event_id=_event_id("fact_assertion:", CatalogueFactAssertion.id),
-                item_id=CatalogueFactAssertion.catalogue_item_id,
+                item_id=CatalogueFactAssertion.original_catalogue_item_id,
                 event_type=literal("provenance.fact_asserted"),
                 family="provenance",
                 occurred_at=CatalogueFactAssertion.created_at,
@@ -357,7 +367,7 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
                     "original_catalogue_item_id",
                     CatalogueFactAssertion.original_catalogue_item_id,
                 ),
-            ).where(CatalogueFactAssertion.catalogue_item_id == item_id)
+            ).where(CatalogueFactAssertion.original_catalogue_item_id == item_id)
         )
 
     if "media" in families:
@@ -370,7 +380,7 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
         rows.append(
             _event(
                 event_id=_event_id("catalogue_media:", CatalogueMedia.id, ":submitted"),
-                item_id=CatalogueMedia.catalogue_item_id,
+                item_id=CatalogueMedia.original_target_catalogue_item_id,
                 event_type=literal("media.submitted"),
                 family="media",
                 occurred_at=CatalogueMedia.created_at,
@@ -387,20 +397,43 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
                     CatalogueMedia.content_kind,
                     "media_type",
                     CatalogueMedia.media_type,
-                    "state_code",
-                    CatalogueMedia.processing_status,
                     "rights_basis",
                     CatalogueMedia.rights_basis,
                     "rights_complete",
                     rights_complete,
                 ),
-            ).where(CatalogueMedia.catalogue_item_id == item_id)
+            ).where(CatalogueMedia.original_target_catalogue_item_id == item_id)
+        )
+        media_audit_types = {
+            "catalogue_media.approved": "media.approved",
+            "catalogue_media.rejected": "media.rejected",
+            "catalogue_media.hidden": "media.hidden",
+            "catalogue_media.unhidden": "media.unhidden",
+            "catalogue_media.withdrawn": "media.withdrawn",
+        }
+        recorded_moderation = exists(
+            select(AuditEvent.id).where(
+                AuditEvent.resource_type == "catalogue_media",
+                AuditEvent.resource_id == CatalogueMedia.id,
+                AuditEvent.action.in_(tuple(media_audit_types)),
+            )
+        )
+        legacy_review_precedes_merge = exists(
+            select(CatalogueMerge.id).where(
+                CatalogueMerge.duplicate_item_id
+                == CatalogueMedia.original_target_catalogue_item_id,
+                CatalogueMerge.created_at >= CatalogueMedia.reviewed_at,
+            )
+        )
+        legacy_review_types = case(
+            (CatalogueMedia.processing_status == "approved", "media.approved"),
+            else_="media.rejected",
         )
         rows.append(
             _event(
                 event_id=_event_id("catalogue_media:", CatalogueMedia.id, ":reviewed"),
-                item_id=CatalogueMedia.catalogue_item_id,
-                event_type=literal("media.reviewed"),
+                item_id=CatalogueMedia.original_target_catalogue_item_id,
+                event_type=legacy_review_types,
                 family="media",
                 occurred_at=CatalogueMedia.reviewed_at,
                 source_rank=31,
@@ -412,20 +445,25 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
                     CatalogueMedia.id,
                     "state_code",
                     CatalogueMedia.processing_status,
+                    "review_basis",
+                    "legacy_current_state",
                 ),
             ).where(
-                CatalogueMedia.catalogue_item_id == item_id, CatalogueMedia.reviewed_at.is_not(None)
+                CatalogueMedia.original_target_catalogue_item_id == item_id,
+                or_(
+                    CatalogueMedia.catalogue_item_id == item_id,
+                    legacy_review_precedes_merge,
+                ),
+                CatalogueMedia.reviewed_at.is_not(None),
+                CatalogueMedia.processing_status.in_(("approved", "rejected")),
+                ~recorded_moderation,
             )
         )
-        media_audit_types = {
-            "catalogue_media.hidden": "media.hidden",
-            "catalogue_media.unhidden": "media.unhidden",
-            "catalogue_media.withdrawn": "media.withdrawn",
-        }
+        recorded_item_id = AuditEvent.metadata_json["catalogue_item_id"].astext
         rows.append(
             _event(
                 event_id=_event_id("audit_event:", AuditEvent.id),
-                item_id=CatalogueMedia.catalogue_item_id,
+                item_id=literal(item_id, type_=PGUUID(as_uuid=True)),
                 event_type=case(media_audit_types, value=AuditEvent.action),
                 family="media",
                 occurred_at=AuditEvent.created_at,
@@ -442,7 +480,36 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
             )
             .join(CatalogueMedia, CatalogueMedia.id == AuditEvent.resource_id)
             .where(
+                recorded_item_id == str(item_id),
+                AuditEvent.resource_type == "catalogue_media",
+                AuditEvent.action.in_(tuple(media_audit_types)),
+            )
+        )
+        rows.append(
+            _event(
+                event_id=_event_id("audit_event:", AuditEvent.id),
+                item_id=CatalogueMedia.catalogue_item_id,
+                event_type=case(media_audit_types, value=AuditEvent.action),
+                family="media",
+                occurred_at=AuditEvent.created_at,
+                source_rank=32,
+                actor_user_id=AuditEvent.actor_user_id,
+                source_kind="audit_event",
+                source_id=AuditEvent.id,
+                payload=_payload(
+                    "media_id",
+                    CatalogueMedia.id,
+                    "action_code",
+                    AuditEvent.action,
+                    "review_basis",
+                    "legacy_unmoved_audit",
+                ),
+            )
+            .join(CatalogueMedia, CatalogueMedia.id == AuditEvent.resource_id)
+            .where(
                 CatalogueMedia.catalogue_item_id == item_id,
+                CatalogueMedia.original_target_catalogue_item_id == item_id,
+                recorded_item_id.is_(None),
                 AuditEvent.resource_type == "catalogue_media",
                 AuditEvent.action.in_(tuple(media_audit_types)),
             )
@@ -651,6 +718,8 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
                     CatalogueMediaQuickPublishStep.status,
                     "outcome_code",
                     CatalogueMediaQuickPublishStep.outcome_code,
+                    "actor_relationship",
+                    "authorized_by",
                 ),
             )
             .join(
@@ -720,6 +789,8 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
                     CatalogueMediaBatchPublicationItem.result,
                     "outcome_code",
                     CatalogueMediaBatchPublicationItem.outcome_code,
+                    "actor_relationship",
+                    "authorized_by",
                 ),
             )
             .select_from(batch_join)
@@ -778,15 +849,23 @@ def _decode_cursor(
         payload = json.loads(base64.urlsafe_b64decode(value + padding))
         if not isinstance(payload, dict):
             raise ValueError
-        if payload.get("v") != 1 or payload.get("item") != str(item_id):
+        if type(payload.get("v")) is not int or payload.get("v") != 1:
+            raise ValueError
+        if type(payload.get("item")) is not str or payload.get("item") != str(item_id):
             raise ValueError
         if payload.get("families") != list(families):
             raise ValueError
-        occurred_at = datetime.fromisoformat(str(payload["occurred_at"]))
+        if type(payload.get("occurred_at")) is not str:
+            raise ValueError
+        occurred_at = datetime.fromisoformat(payload["occurred_at"])
         if occurred_at.tzinfo is None:
             raise ValueError
-        source_rank = int(payload["source_rank"])
-        event_id = str(payload["event_id"])
+        source_rank = payload.get("source_rank")
+        if type(source_rank) is not int or source_rank not in _SOURCE_RANKS:
+            raise ValueError
+        event_id = payload.get("event_id")
+        if type(event_id) is not str:
+            raise ValueError
         if not event_id or len(event_id) > 200:
             raise ValueError
         return occurred_at, source_rank, event_id
@@ -818,6 +897,13 @@ def _parameters(payload: dict[str, object]) -> TimelineMessageParameters:
         scope_kind=cast(str | None, payload.get("scope_kind")),
         scope_key=cast(str | None, payload.get("scope_key")),
         role=cast(str | None, payload.get("viewed_merge_role")),
+        outcome=cast(
+            str | None,
+            payload.get("outcome_code")
+            or payload.get("result")
+            or payload.get("step_status")
+            or payload.get("decision"),
+        ),
     )
 
 
@@ -893,6 +979,58 @@ async def _actor_labels(session: DBSession, actor_ids: set[UUID]) -> dict[UUID, 
     }
 
 
+def _historical_media_relationship(catalogue_item_id: UUID) -> Any:
+    """Require a recorded, item-scoped relationship to the correlated media row."""
+
+    return or_(
+        CatalogueMedia.catalogue_item_id == catalogue_item_id,
+        CatalogueMedia.original_target_catalogue_item_id == catalogue_item_id,
+        exists(
+            select(CatalogueItemMediaSelection.id).where(
+                CatalogueItemMediaSelection.catalogue_item_id == catalogue_item_id,
+                CatalogueItemMediaSelection.catalogue_media_id == CatalogueMedia.id,
+            )
+        ),
+        exists(
+            select(CatalogueItemMediaDecision.id).where(
+                CatalogueItemMediaDecision.catalogue_item_id == catalogue_item_id,
+                CatalogueItemMediaDecision.catalogue_media_id == CatalogueMedia.id,
+            )
+        ),
+        exists(
+            select(CatalogueMediaItemPublication.id).where(
+                CatalogueMediaItemPublication.catalogue_item_id == catalogue_item_id,
+                CatalogueMediaItemPublication.catalogue_media_id == CatalogueMedia.id,
+            )
+        ),
+        exists(
+            select(CatalogueMediaCohortPublicationItem.publication_id).where(
+                CatalogueMediaCohortPublicationItem.catalogue_item_id == catalogue_item_id,
+                CatalogueMediaCohortPublicationItem.catalogue_media_id == CatalogueMedia.id,
+            )
+        ),
+        exists(
+            select(CatalogueMediaQuickPublishIntent.id).where(
+                CatalogueMediaQuickPublishIntent.catalogue_item_id == catalogue_item_id,
+                CatalogueMediaQuickPublishIntent.catalogue_media_id == CatalogueMedia.id,
+            )
+        ),
+        exists(
+            select(CatalogueMediaBatchPublicationItem.id).where(
+                CatalogueMediaBatchPublicationItem.catalogue_item_id == catalogue_item_id,
+                CatalogueMediaBatchPublicationItem.catalogue_media_id == CatalogueMedia.id,
+            )
+        ),
+        exists(
+            select(AuditEvent.id).where(
+                AuditEvent.resource_type == "catalogue_media",
+                AuditEvent.resource_id == CatalogueMedia.id,
+                AuditEvent.metadata_json["catalogue_item_id"].astext == str(catalogue_item_id),
+            )
+        ),
+    )
+
+
 async def _previews(
     request: Request,
     catalogue_item_id: UUID,
@@ -907,9 +1045,15 @@ async def _previews(
                 CatalogueMediaDerivative.catalogue_media_id,
                 CatalogueMediaDerivative.storage_key,
                 CatalogueMediaDerivative.media_type,
-            ).where(
+            )
+            .join(
+                CatalogueMedia,
+                CatalogueMedia.id == CatalogueMediaDerivative.catalogue_media_id,
+            )
+            .where(
                 CatalogueMediaDerivative.catalogue_media_id.in_(media_ids),
                 CatalogueMediaDerivative.kind == "thumbnail",
+                _historical_media_relationship(catalogue_item_id),
             )
         )
     ).all()
@@ -969,7 +1113,7 @@ async def catalogue_timeline_preview(
             )
             .where(
                 CatalogueMedia.id == catalogue_media_id,
-                CatalogueMedia.catalogue_item_id == catalogue_item_id,
+                _historical_media_relationship(catalogue_item_id),
                 CatalogueMediaDerivative.kind == "thumbnail",
             )
         )
@@ -1097,6 +1241,10 @@ async def catalogue_item_timeline(
                 message_code=f"catalogue.timeline.{row.event_type}",
                 parameters=_parameters(payload),
                 actor_label=labels.get(row.actor_user_id),
+                actor_relationship=cast(
+                    Literal["performed_by", "authorized_by"],
+                    payload.get("actor_relationship") or "performed_by",
+                ),
                 source=TimelineSource(kind=str(row.source_kind), id=str(row.source_id)),
                 related=related,
                 technical_details=_technical(payload),

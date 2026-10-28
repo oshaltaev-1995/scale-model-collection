@@ -1,5 +1,7 @@
 """PostgreSQL acceptance coverage for the bounded Catalogue timeline."""
 
+import base64
+import json
 from datetime import timedelta
 from uuid import UUID, uuid4
 
@@ -8,7 +10,9 @@ from httpx import AsyncClient
 from sqlalchemy import event, func, select
 from tests.integration.test_catalogue import catalogue_context  # noqa: F401
 from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.test_private_media import MemoryStorage
 
+from scale_model_collection.catalogue_merges import build_merge_preview, execute_catalogue_merge
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
@@ -74,6 +78,11 @@ async def _create_item(
     )
     assert response.status_code == 201, response.text
     return UUID(response.json()["id"])
+
+
+def _raw_cursor(payload: dict[str, object]) -> str:
+    raw = json.dumps(payload, separators=(",", ":")).encode()
+    return base64.urlsafe_b64encode(raw).decode().rstrip("=")
 
 
 @pytest.mark.integration
@@ -390,7 +399,7 @@ async def test_all_source_families_are_distinct_safe_and_tombstone_readable(
     families = {event["family"] for event in body["items"]}
     assert families == {"record", "provenance", "media", "publication", "automation", "merge"}
     event_types = [event["event_type"] for event in body["items"]]
-    assert "media.reviewed" in event_types
+    assert "media.reviewed" not in event_types
     assert "media.hidden" in event_types
     assert "publication.item_published" in event_types
     assert "publication.cohort_published" in event_types
@@ -405,6 +414,18 @@ async def test_all_source_families_are_distinct_safe_and_tombstone_readable(
     assert "blockers_json" not in response.text
     media_event = next(event for event in body["items"] if event["event_type"] == "media.submitted")
     assert media_event["preview"] == {"state": "unavailable", "url": None}
+    assert (
+        next(event for event in body["items"] if event["event_type"] == "automation.quick_step")[
+            "actor_relationship"
+        ]
+        == "authorized_by"
+    )
+    assert (
+        next(event for event in body["items"] if event["event_type"] == "automation.batch_result")[
+            "parameters"
+        ]["outcome"]
+        == "rights_changed"
+    )
 
     tombstone = await client.get(
         f"/api/v1/catalogue/review/items/{duplicate_id}/timeline",
@@ -418,6 +439,543 @@ async def test_all_source_families_are_distinct_safe_and_tombstone_readable(
         tombstone.json()["items"][0]["technical_details"]["viewed_merge_role"]
         == "original_duplicate"
     )
+
+
+@pytest.mark.integration
+async def test_real_merge_and_moderation_preserve_event_identity_and_historical_preview(
+    catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
+) -> None:
+    client, database, settings = catalogue_context
+    headers, duplicate_id = await _owner_item(client, database, settings)
+    item_response = await client.get(
+        f"/api/v1/catalogue/authoring/items/{duplicate_id}", headers=headers
+    )
+    assert item_response.status_code == 200
+    manufacturer_id = item_response.json()["manufacturer_id"]
+    survivor_id = await _create_item(client, headers, manufacturer_id, "Timeline vehicle")
+    final_survivor_id = await _create_item(client, headers, manufacturer_id, "Timeline vehicle")
+    now = utcnow()
+    checksum = b"m" * 32
+    review_fingerprint = b"r" * 32
+    selection_fingerprint = b"s" * 32
+    private_sentinel = "R2D2C1-PRIVATE-HISTORY-SENTINEL"
+    media_id = uuid4()
+    rejected_media_id = uuid4()
+    rejected_review_fingerprint = b"j" * 32
+    legacy_media_id = uuid4()
+    source_record_id = uuid4()
+    source_link_id = uuid4()
+    fact_id = uuid4()
+    selection_id = uuid4()
+    decision_id = uuid4()
+    publication_id = uuid4()
+    quick_id = uuid4()
+    quick_step_id = uuid4()
+    batch_id = uuid4()
+    batch_item_id = uuid4()
+    thumbnail_derivative_id = uuid4()
+    derivative_keys = {
+        "thumbnail": f"catalogue/timeline/{media_id}/thumbnail.webp",
+        "gallery": f"catalogue/timeline/{media_id}/gallery.webp",
+        "detail": f"catalogue/timeline/{media_id}/detail.webp",
+    }
+    storage = MemoryStorage()
+    for key in derivative_keys.values():
+        storage.objects[key] = b"synthetic-webp-timeline-preview"
+    app = client._transport.app  # type: ignore[attr-defined]
+    app.state.storage = storage
+
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == "timeline-owner@example.com"))
+        duplicate = await session.get(CatalogueItem, duplicate_id)
+        assert owner is not None and duplicate is not None
+        owner_id = owner.id
+        source = CatalogueSource(
+            id=uuid4(),
+            source_key=f"timeline-merge-{uuid4()}",
+            name="Timeline merge source",
+            source_type="structured_file",
+            adapter_key="timeline-merge-test",
+            enabled=True,
+        )
+        session.add(source)
+        await session.flush()
+        ingestion = CatalogueIngestionBatch(
+            id=uuid4(),
+            source_id=source.id,
+            request_key=f"timeline-merge-{uuid4()}",
+            status="closed",
+            parser_version="test-v1",
+            completed_at=now,
+        )
+        session.add(ingestion)
+        await session.flush()
+        source_record = CatalogueSourceRecord(
+            id=source_record_id,
+            batch_id=ingestion.id,
+            source_id=source.id,
+            source_record_key=f"timeline-merge-record-{uuid4()}",
+            identity_kind="opaque",
+            identity_stability="stable",
+            raw_payload_json={"private": private_sentinel},
+            raw_record_sha256=b"a" * 32,
+            candidate_json={"private": private_sentinel},
+            candidate_sha256=b"b" * 32,
+            status="applied",
+            proposed_action="update",
+            target_catalogue_item_id=duplicate_id,
+            reviewed_at=now + timedelta(seconds=1),
+            applied_at=now + timedelta(seconds=2),
+            review_metadata_json={"private": private_sentinel},
+            applied_change_json={"private": private_sentinel},
+        )
+        session.add(source_record)
+        await session.flush()
+        session.add_all(
+            [
+                CatalogueItemSourceLink(
+                    id=source_link_id,
+                    source_id=source.id,
+                    source_record_key=source_record.source_record_key,
+                    catalogue_item_id=duplicate_id,
+                    first_seen_record_id=source_record_id,
+                    latest_seen_record_id=source_record_id,
+                    last_applied_record_id=source_record_id,
+                ),
+                CatalogueFactAssertion(
+                    id=fact_id,
+                    catalogue_item_id=duplicate_id,
+                    original_catalogue_item_id=duplicate_id,
+                    fact_key="prototype_model",
+                    value_json={"private": private_sentinel},
+                    value_sha256=b"c" * 32,
+                    evidence_origin="operator_curation",
+                    evidence_status="verified",
+                    source_record_id=source_record_id,
+                ),
+                CatalogueMedia(
+                    id=media_id,
+                    catalogue_item_id=duplicate_id,
+                    original_target_catalogue_item_id=duplicate_id,
+                    submitter_user_id=owner_id,
+                    quarantine_storage_key=f"quarantine/{media_id}",
+                    original_storage_key=f"original/{media_id}",
+                    original_filename="merge-history.webp",
+                    declared_media_type="image/webp",
+                    detected_media_type="image/webp",
+                    byte_size=128,
+                    width=640,
+                    height=400,
+                    content_sha256=checksum,
+                    processing_status="pending_review",
+                    media_type="general",
+                    content_kind="photograph",
+                    rights_basis="own_work",
+                    rights_declaration_version="timeline-v1",
+                    rights_declared_at=now,
+                    rights_confirmed=True,
+                    evidence_note=private_sentinel,
+                    attribution_required=False,
+                    review_fingerprint=review_fingerprint,
+                    sort_order=0,
+                    is_primary=False,
+                    upload_expires_at=now + timedelta(days=1),
+                    created_at=now,
+                ),
+                CatalogueMedia(
+                    id=rejected_media_id,
+                    catalogue_item_id=duplicate_id,
+                    original_target_catalogue_item_id=duplicate_id,
+                    submitter_user_id=owner_id,
+                    quarantine_storage_key=f"quarantine/{rejected_media_id}",
+                    original_storage_key=f"original/{rejected_media_id}",
+                    original_filename="rejected-before-merge.webp",
+                    declared_media_type="image/webp",
+                    detected_media_type="image/webp",
+                    byte_size=128,
+                    width=640,
+                    height=400,
+                    content_sha256=b"j" * 32,
+                    processing_status="pending_review",
+                    media_type="general",
+                    content_kind="photograph",
+                    rights_basis="own_work",
+                    rights_declaration_version="timeline-v1",
+                    rights_declared_at=now,
+                    rights_confirmed=True,
+                    attribution_required=False,
+                    review_fingerprint=rejected_review_fingerprint,
+                    sort_order=1,
+                    is_primary=False,
+                    upload_expires_at=now + timedelta(days=1),
+                    created_at=now,
+                ),
+                CatalogueMedia(
+                    id=legacy_media_id,
+                    catalogue_item_id=duplicate_id,
+                    original_target_catalogue_item_id=duplicate_id,
+                    submitter_user_id=owner_id,
+                    reviewer_user_id=owner_id,
+                    quarantine_storage_key=f"quarantine/{legacy_media_id}",
+                    original_storage_key=f"original/{legacy_media_id}",
+                    original_filename="legacy-review.webp",
+                    declared_media_type="image/webp",
+                    detected_media_type="image/webp",
+                    byte_size=128,
+                    width=640,
+                    height=400,
+                    content_sha256=b"l" * 32,
+                    processing_status="approved",
+                    media_type="general",
+                    content_kind="photograph",
+                    rights_basis="own_work",
+                    rights_declaration_version="timeline-v1",
+                    rights_declared_at=now,
+                    rights_confirmed=True,
+                    attribution_required=False,
+                    review_fingerprint=b"f" * 32,
+                    reviewed_at=now - timedelta(seconds=1),
+                    sort_order=2,
+                    is_primary=False,
+                    upload_expires_at=now + timedelta(days=1),
+                    created_at=now,
+                ),
+            ]
+        )
+        await session.flush()
+        session.add_all(
+            [
+                CatalogueMediaDerivative(
+                    id=thumbnail_derivative_id if kind == "thumbnail" else uuid4(),
+                    catalogue_media_id=media_id,
+                    kind=kind,
+                    storage_key=key,
+                    media_type="image/webp",
+                    byte_size=len(storage.objects[key]),
+                    width=320 if kind == "thumbnail" else 640,
+                    height=200 if kind == "thumbnail" else 400,
+                )
+                for kind, key in derivative_keys.items()
+            ]
+        )
+
+    approval = await client.post(
+        f"/api/v1/catalogue/review/media/{media_id}/approve",
+        headers=headers,
+        json={
+            "review_fingerprint": review_fingerprint.hex(),
+            "reason": "Owner approved exact synthetic bytes before merge.",
+        },
+    )
+    assert approval.status_code == 200, approval.text
+    rejection = await client.post(
+        f"/api/v1/catalogue/review/media/{rejected_media_id}/reject",
+        headers=headers,
+        json={
+            "review_fingerprint": rejected_review_fingerprint.hex(),
+            "reason": "Owner rejected exact synthetic bytes before merge.",
+        },
+    )
+    assert rejection.status_code == 200, rejection.text
+
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == "timeline-owner@example.com"))
+        duplicate = await session.get(CatalogueItem, duplicate_id)
+        assert owner is not None and duplicate is not None
+        approval_audit = await session.scalar(
+            select(AuditEvent).where(
+                AuditEvent.resource_id == media_id,
+                AuditEvent.action == "catalogue_media.approved",
+            )
+        )
+        assert approval_audit is not None
+        approval_event_id = f"audit_event:{approval_audit.id}"
+        approval_time = approval_audit.created_at
+        rejection_audit = await session.scalar(
+            select(AuditEvent).where(
+                AuditEvent.resource_id == rejected_media_id,
+                AuditEvent.action == "catalogue_media.rejected",
+            )
+        )
+        assert rejection_audit is not None
+        rejection_event_id = f"audit_event:{rejection_audit.id}"
+        rejection_time = rejection_audit.created_at
+        selection = CatalogueItemMediaSelection(
+            id=selection_id,
+            catalogue_item_id=duplicate_id,
+            catalogue_media_id=media_id,
+            content_sha256=checksum,
+            selection_fingerprint=selection_fingerprint,
+            source="manual_upload",
+            selected_by_user_id=owner.id,
+        )
+        decision = CatalogueItemMediaDecision(
+            id=decision_id,
+            catalogue_item_id=duplicate_id,
+            catalogue_media_id=media_id,
+            content_sha256=checksum,
+            selection_fingerprint=selection_fingerprint,
+            decision="suitable",
+            reviewer_user_id=owner.id,
+            decision_source="owner",
+        )
+        session.add_all([selection, decision])
+        await session.flush()
+        publication = CatalogueMediaItemPublication(
+            id=publication_id,
+            catalogue_item_id=duplicate_id,
+            event_number=1,
+            event_type="published",
+            policy_version="timeline-v1",
+            catalogue_media_id=media_id,
+            decision_id=decision_id,
+            selection_id=selection_id,
+            content_sha256=checksum,
+            selection_fingerprint=selection_fingerprint,
+            media_review_fingerprint=review_fingerprint,
+            canonical_review_fingerprint=b"1" * 32,
+            derivative_manifest_fingerprint=b"2" * 32,
+            item_facts_fingerprint=b"3" * 32,
+            readiness_fingerprint=b"4" * 32,
+            publication_request_fingerprint=b"5" * 32,
+            actor_user_id=owner.id,
+        )
+        quick = CatalogueMediaQuickPublishIntent(
+            id=quick_id,
+            catalogue_item_id=duplicate_id,
+            catalogue_media_id=media_id,
+            owner_user_id=owner.id,
+            idempotency_key=uuid4(),
+            request_fingerprint=b"6" * 32,
+            authorization_fingerprint=b"7" * 32,
+            rights_declaration_fingerprint=b"8" * 32,
+            upload_identity_fingerprint=b"9" * 32,
+            expected_item_lock_version=duplicate.lock_version,
+            effective_item_lock_version=duplicate.lock_version,
+            expected_item_facts_fingerprint=b"a" * 32,
+            initial_editorial_state="draft",
+            authorize_suitability=True,
+            authorize_item_publication=True,
+            authorize_record_publication=True,
+            status="published",
+            current_step="completed",
+            content_sha256=checksum,
+            media_review_fingerprint=review_fingerprint,
+            selection_id=selection_id,
+            selection_fingerprint=selection_fingerprint,
+            decision_id=decision_id,
+            publication_id=publication_id,
+            public_derivative_id=thumbnail_derivative_id,
+            finalized_at=now,
+            completed_at=now + timedelta(seconds=1),
+            verified_at=now + timedelta(seconds=1),
+        )
+        batch = CatalogueMediaBatchPublication(
+            id=batch_id,
+            owner_user_id=owner.id,
+            idempotency_key=uuid4(),
+            request_fingerprint=b"d" * 32,
+            item_count=1,
+            status="completed",
+            success_count=1,
+            skipped_count=0,
+            stale_count=0,
+            blocked_count=0,
+            failed_count=0,
+            started_at=now,
+            completed_at=now + timedelta(seconds=1),
+        )
+        session.add_all([publication, quick, batch])
+        await session.flush()
+        session.add_all(
+            [
+                CatalogueMediaQuickPublishStep(
+                    id=quick_step_id,
+                    intent_id=quick_id,
+                    step_name="public_verification",
+                    attempt_number=1,
+                    status="succeeded",
+                    outcome_code="public_projection_verified",
+                    evidence_json={"private": private_sentinel},
+                ),
+                CatalogueMediaBatchPublicationItem(
+                    id=batch_item_id,
+                    batch_id=batch_id,
+                    catalogue_item_id=duplicate_id,
+                    ordinal=1,
+                    expected_publication_fingerprint=b"e" * 32,
+                    execution_state="completed",
+                    intended_result="success",
+                    result="success",
+                    outcome_code="published",
+                    blockers_json=[private_sentinel],
+                    attempt_count=1,
+                    catalogue_media_id=media_id,
+                    publication_id=publication_id,
+                    public_derivative_id=thumbnail_derivative_id,
+                    started_at=now,
+                    verified_at=now + timedelta(seconds=1),
+                    completed_at=now + timedelta(seconds=1),
+                ),
+            ]
+        )
+
+    async with database.sessions.begin() as session:
+        plan = await build_merge_preview(
+            session,
+            survivor_item_id=survivor_id,
+            duplicate_item_id=duplicate_id,
+        )
+        assert plan.executable is True, plan.conflicts
+        first_merge = await execute_catalogue_merge(
+            session,
+            survivor_item_id=survivor_id,
+            duplicate_item_id=duplicate_id,
+            reviewer_user_id=owner_id,
+            reason="Real timeline attribution regression",
+            expected_preview_sha256=plan.preview_sha256,
+        )
+        first_merge_id = first_merge.merge.id
+
+    hidden = await client.post(
+        f"/api/v1/catalogue/review/media/{media_id}/hide",
+        headers=headers,
+        json={"reason": "Post-merge moderation regression"},
+    )
+    assert hidden.status_code == 200, hidden.text
+    unhidden = await client.post(
+        f"/api/v1/catalogue/review/media/{media_id}/unhide",
+        headers=headers,
+    )
+    assert unhidden.status_code == 200, unhidden.text
+
+    duplicate_history = await client.get(
+        f"/api/v1/catalogue/review/items/{duplicate_id}/timeline",
+        headers=headers,
+        params={"limit": 50},
+    )
+    assert duplicate_history.status_code == 200, duplicate_history.text
+    duplicate_body = duplicate_history.json()
+    duplicate_types = [row["event_type"] for row in duplicate_body["items"]]
+    assert "provenance.source_linked" in duplicate_types
+    assert "provenance.fact_asserted" in duplicate_types
+    assert "media.submitted" in duplicate_types
+    assert "media.approved" in duplicate_types
+    assert "media.rejected" in duplicate_types
+    assert "media.hidden" not in duplicate_types
+    assert "media.unhidden" not in duplicate_types
+    assert "media.selected" in duplicate_types
+    assert "media.suitability_recorded" in duplicate_types
+    assert "publication.item_published" in duplicate_types
+    assert "automation.quick_step" in duplicate_types
+    assert "automation.batch_result" in duplicate_types
+    assert f"catalogue_media:{legacy_media_id}:reviewed" in {
+        row["event_id"] for row in duplicate_body["items"]
+    }
+    approval_event = next(
+        row for row in duplicate_body["items"] if row["event_id"] == approval_event_id
+    )
+    assert approval_event["occurred_at"] == approval_time.isoformat().replace("+00:00", "Z")
+    rejection_event = next(
+        row for row in duplicate_body["items"] if row["event_id"] == rejection_event_id
+    )
+    assert rejection_event["occurred_at"] == rejection_time.isoformat().replace("+00:00", "Z")
+    assert private_sentinel not in duplicate_history.text
+    submitted = next(
+        row
+        for row in duplicate_body["items"]
+        if row["event_type"] == "media.submitted" and row["related"]["media_id"] == str(media_id)
+    )
+    assert submitted["preview"]["state"] == "available"
+    historical_preview_url = submitted["preview"]["url"]
+    assert historical_preview_url is not None
+    owner_preview = await client.get(historical_preview_url, headers=headers)
+    assert owner_preview.status_code == 200
+    assert owner_preview.headers["cache-control"] == "private, no-store"
+    assert owner_preview.headers["x-content-type-options"] == "nosniff"
+    assert owner_preview.content == storage.objects[derivative_keys["thumbnail"]]
+
+    survivor_history = await client.get(
+        f"/api/v1/catalogue/review/items/{survivor_id}/timeline",
+        headers=headers,
+        params={"limit": 50},
+    )
+    assert survivor_history.status_code == 200
+    survivor_body = survivor_history.json()
+    survivor_types = [row["event_type"] for row in survivor_body["items"]]
+    assert survivor_types.count("media.hidden") == 1
+    assert survivor_types.count("media.unhidden") == 1
+    assert "media.approved" not in survivor_types
+    assert "media.rejected" not in survivor_types
+    assert f"catalogue_merge:{first_merge_id}" in {
+        row["event_id"] for row in survivor_body["items"]
+    }
+    unrelated_preview = await client.get(
+        f"/api/v1/catalogue/review/items/{final_survivor_id}/timeline/previews/{media_id}",
+        headers=headers,
+    )
+    assert unrelated_preview.status_code == 404
+
+    async with database.sessions.begin() as session:
+        chain_plan = await build_merge_preview(
+            session,
+            survivor_item_id=final_survivor_id,
+            duplicate_item_id=survivor_id,
+        )
+        assert chain_plan.executable is True, chain_plan.conflicts
+        await execute_catalogue_merge(
+            session,
+            survivor_item_id=final_survivor_id,
+            duplicate_item_id=survivor_id,
+            reviewer_user_id=owner_id,
+            reason="Real chained timeline attribution regression",
+            expected_preview_sha256=chain_plan.preview_sha256,
+        )
+
+    async with database.sessions() as session:
+        moved_media = await session.get(CatalogueMedia, media_id)
+        original = await session.get(CatalogueItem, duplicate_id)
+        approval_after = await session.get(
+            AuditEvent, UUID(approval_event_id.removeprefix("audit_event:"))
+        )
+        assert moved_media is not None and moved_media.catalogue_item_id == final_survivor_id
+        assert moved_media.original_target_catalogue_item_id == duplicate_id
+        assert original is not None and original.merged_into_id == final_survivor_id
+        assert approval_after is not None and approval_after.created_at == approval_time
+
+    chained_original = await client.get(
+        f"/api/v1/catalogue/review/items/{duplicate_id}/timeline",
+        headers=headers,
+        params={"limit": 50},
+    )
+    assert chained_original.status_code == 200
+    assert chained_original.json()["item"]["survivor_item_id"] == str(final_survivor_id)
+    assert approval_event_id in {row["event_id"] for row in chained_original.json()["items"]}
+    chained_preview = await client.get(historical_preview_url, headers=headers)
+    assert chained_preview.status_code == 200
+
+    client.cookies.clear()
+    reviewer_headers = await _register_verify_login(
+        client, database, settings, email="timeline-merge-reviewer@example.com"
+    )
+    async with database.sessions.begin() as session:
+        reviewer = await session.scalar(
+            select(User).where(User.email == "timeline-merge-reviewer@example.com")
+        )
+        assert reviewer is not None
+        reviewer.is_catalogue_reviewer = True
+    reviewer_preview = await client.get(historical_preview_url, headers=reviewer_headers)
+    assert reviewer_preview.status_code == 200
+
+    client.cookies.clear()
+    ordinary_headers = await _register_verify_login(
+        client, database, settings, email="timeline-merge-ordinary@example.com"
+    )
+    ordinary_preview = await client.get(historical_preview_url, headers=ordinary_headers)
+    assert ordinary_preview.status_code == 403
+    client.cookies.clear()
+    guest_preview = await client.get(historical_preview_url)
+    assert guest_preview.status_code == 401
 
 
 @pytest.mark.integration
@@ -483,6 +1041,25 @@ async def test_cursor_ties_terminate_without_gaps_and_bind_filter_context(
         params=[("family", "media"), ("cursor", first_cursor)],
     )
     assert incompatible.status_code == 422
+
+    common_cursor = {
+        "v": 1,
+        "item": str(item_id),
+        "families": ["record"],
+        "occurred_at": tied_at.isoformat(),
+        "event_id": "audit_event:bounded-cursor",
+    }
+    for invalid_rank in (float("inf"), 10**1000):
+        invalid_numeric = await client.get(
+            f"/api/v1/catalogue/review/items/{item_id}/timeline",
+            headers=headers,
+            params={
+                "family": "record",
+                "cursor": _raw_cursor({**common_cursor, "source_rank": invalid_rank}),
+            },
+        )
+        assert invalid_numeric.status_code == 422
+        assert invalid_numeric.json()["detail"]["code"] == "CATALOGUE_TIMELINE_CURSOR_INVALID"
 
     full = await client.get(
         f"/api/v1/catalogue/review/items/{item_id}/timeline",

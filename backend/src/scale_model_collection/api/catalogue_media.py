@@ -1098,6 +1098,7 @@ async def withdraw_catalogue_media_submission(
                     resource_id=row.id,
                     request_id=_request_id(request),
                     actor_user_id=auth.user.id,
+                    metadata={"catalogue_item_id": str(row.catalogue_item_id)},
                 )
         return await _submission_response(row, session, storage, _settings(request))
     except CatalogueMediaError as exc:
@@ -1417,6 +1418,7 @@ async def reject_catalogue_media(
                 resource_id=row.id,
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
+                metadata={"catalogue_item_id": str(row.catalogue_item_id)},
             )
         return await _submission_response(
             row,
@@ -1558,6 +1560,7 @@ async def hide_catalogue_media(
                 resource_id=row.id,
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
+                metadata={"catalogue_item_id": str(row.catalogue_item_id)},
             )
         return await _submission_response(
             row,
@@ -1597,6 +1600,7 @@ async def unhide_catalogue_media(
                 resource_id=row.id,
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
+                metadata={"catalogue_item_id": str(row.catalogue_item_id)},
             )
         return await _submission_response(
             row,

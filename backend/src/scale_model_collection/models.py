@@ -6343,7 +6343,16 @@ class WorkerInstance(Base):
 
 class AuditEvent(Base):
     __tablename__ = "audit_events"
-    __table_args__ = (Index("ix_audit_events_target", "target_user_id", "created_at"),)
+    __table_args__ = (
+        Index("ix_audit_events_target", "target_user_id", "created_at"),
+        Index(
+            "ix_audit_events_resource_created",
+            "resource_type",
+            "resource_id",
+            "created_at",
+            "id",
+        ),
+    )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     actor_user_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))

@@ -1,0 +1,155 @@
+<details class="timeline-panel ui-surface" [open]="open()" (toggle)="toggled($event)">
+  <summary #panelSummary>
+    <span>
+      <strong i18n="@@catalogueTimelineTitle">History</strong>
+      <small i18n="@@catalogueTimelineHint"
+        >Sources, image decisions and publication activity</small
+      >
+    </span>
+    @if (events().length) {
+      <span class="event-count">{{ events().length }}</span>
+    }
+  </summary>
+
+  <div class="timeline-content">
+    @if (itemContext()?.is_tombstone) {
+      <div class="tombstone-note" role="status">
+        <div>
+          <strong i18n="@@catalogueTimelineMergedRecord">Merged duplicate record</strong>
+          <p i18n="@@catalogueTimelineMergedRecordHint">
+            Its original history remains attached to this Catalogue ID.
+          </p>
+        </div>
+        @if (itemContext()?.survivor_item_id; as survivorId) {
+          <a
+            [routerLink]="['/catalogue/manage/items', survivorId]"
+            [queryParams]="{ history: 1 }"
+            i18n="@@catalogueTimelineOpenSurvivor"
+            >Open surviving model</a
+          >
+        }
+      </div>
+    }
+
+    <div
+      class="family-filters"
+      role="group"
+      aria-label="History filters"
+      i18n-aria-label="@@catalogueTimelineFilters"
+    >
+      @for (family of families; track family.value) {
+        <button
+          type="button"
+          [class.active]="activeFamily() === family.value"
+          [attr.aria-pressed]="activeFamily() === family.value"
+          (click)="chooseFamily(family.value)"
+        >
+          {{ family.label }}
+        </button>
+      }
+    </div>
+
+    @if (loading()) {
+      <p class="timeline-state" role="status" aria-live="polite">
+        <span class="loading-mark" aria-hidden="true"></span>
+        <span i18n="@@catalogueTimelineLoading">Loading history…</span>
+      </p>
+    } @else if (error()) {
+      <div class="timeline-state error-state" role="alert">
+        <p>{{ error() }}</p>
+        <button type="button" (click)="retry()" i18n="@@retryAction">Try again</button>
+      </div>
+    } @else if (!events().length) {
+      <p class="timeline-state" i18n="@@catalogueTimelineEmpty">
+        No recorded events match this view.
+      </p>
+    } @else {
+      <ol class="event-list">
+        @for (event of events(); track event.event_id) {
+          <li class="event-card" [attr.data-family]="event.family">
+            @if (event.preview?.state === 'available' && event.preview?.url) {
+              <img class="event-preview" [src]="event.preview!.url" alt="" />
+            } @else if (event.preview?.state === 'unavailable') {
+              <div
+                class="event-preview unavailable"
+                role="img"
+                aria-label="Preview unavailable"
+                i18n-aria-label="@@catalogueTimelinePreviewUnavailable"
+              >
+                <span aria-hidden="true">▧</span>
+              </div>
+            }
+            <div class="event-body">
+              <div class="event-heading">
+                <div>
+                  <span class="family-label">{{ familyLabel(event.family) }}</span>
+                  <h3>{{ title(event) }}</h3>
+                </div>
+                <time [attr.datetime]="event.occurred_at">
+                  {{ event.occurred_at | date: 'medium' }}
+                </time>
+              </div>
+              @if (summary(event)) {
+                <p class="event-summary">{{ summary(event) }}</p>
+              }
+              <p class="actor-line">
+                <span aria-hidden="true">●</span>
+                {{ actorText(event) }}
+              </p>
+
+              @if (
+                event.event_type === 'merge.completed' &&
+                event.related.survivor_catalogue_item_id &&
+                event.related.survivor_catalogue_item_id !== itemId
+              ) {
+                <a
+                  class="related-link"
+                  [routerLink]="[
+                    '/catalogue/manage/items',
+                    event.related.survivor_catalogue_item_id,
+                  ]"
+                  [queryParams]="{ history: 1 }"
+                  i18n="@@catalogueTimelineViewSurvivor"
+                  >View surviving record</a
+                >
+              }
+
+              <details class="event-technical">
+                <summary
+                  (keydown.escape)="closeDetails($event)"
+                  i18n="@@catalogueTimelineTechnicalDetails"
+                >
+                  Technical details
+                </summary>
+                <dl>
+                  @for (row of technicalRows(event); track row.label) {
+                    <div>
+                      <dt>{{ row.label }}</dt>
+                      <dd>
+                        <code>{{ row.value }}</code>
+                      </dd>
+                    </div>
+                  }
+                </dl>
+              </details>
+            </div>
+          </li>
+        }
+      </ol>
+
+      <div class="timeline-footer">
+        @if (nextCursor()) {
+          <button type="button" (click)="loadMore()" [disabled]="loadingMore()">
+            @if (loadingMore()) {
+              <span i18n="@@catalogueTimelineLoadingMore">Loading…</span>
+            } @else {
+              <span i18n="@@catalogueTimelineLoadMore">Load more</span>
+            }
+          </button>
+        } @else {
+          <p i18n="@@catalogueTimelineEnd">End of recorded history</p>
+        }
+      </div>
+    }
+  </div>
+</details>

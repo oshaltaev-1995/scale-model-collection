@@ -37,6 +37,13 @@
       <span i18n="@@catalogueWorkspaceLoading">Loading the model workspace…</span>
     </section>
   } @else {
+    @if (tombstoneTimeline(); as tombstone) {
+      <app-catalogue-timeline-panel
+        [itemId]="itemId"
+        [initialPage]="tombstone"
+        [openInitially]="true"
+      />
+    } @else {
     @if (isOwner()) {
       <details class="ui-surface record-editor" [open]="isNew()">
         <summary>
@@ -1094,14 +1101,20 @@
         </section>
       }
 
-      <details class="ui-surface technical-panel">
+        <app-catalogue-timeline-panel
+          [itemId]="itemId"
+          [initialPage]="initialTimeline()"
+          [openInitially]="openHistoryInitially"
+        />
+
+        <details class="ui-surface technical-panel">
         <summary>
           <span>
             <strong i18n="@@catalogueWorkspaceDetailsTitle"
-              >Rights, history and technical details</strong
+              >Rights and technical details</strong
             >
             <small i18n="@@catalogueWorkspaceDetailsHint"
-              >Evidence, blockers, IDs and previous decisions</small
+              >Evidence, blockers and technical IDs</small
             >
           </span>
         </summary>
@@ -1187,24 +1200,6 @@
           }
 
           <section>
-            <h3 i18n="@@catalogueWorkspaceHistoryTitle">Decision history</h3>
-            @if (review()?.decision_history?.length) {
-              <ol class="history-list">
-                @for (entry of review()!.decision_history; track entry.id) {
-                  <li>
-                    <strong>{{ decisionLabel(entry.decision) }}</strong>
-                    @if (entry.comment) {
-                      <span>{{ entry.comment }}</span>
-                    }
-                  </li>
-                }
-              </ol>
-            } @else {
-              <p i18n="@@catalogueWorkspaceNoHistory">No suitability decisions yet.</p>
-            }
-          </section>
-
-          <section>
             <h3 i18n="@@catalogueWorkspaceTechnicalTitle">Technical identity</h3>
             <dl class="technical-list">
               <div>
@@ -1287,6 +1282,7 @@
           }
         </div>
       </details>
+    }
     }
   }
 

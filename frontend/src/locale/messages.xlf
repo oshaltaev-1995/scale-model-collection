@@ -4894,14 +4894,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceDetailsTitle" datatype="html">
-        <source>Rights, history and technical details</source>
+        <source>Rights and technical details</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">826,828</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceDetailsHint" datatype="html">
-        <source>Evidence, blockers, IDs and previous decisions</source>
+        <source>Evidence, blockers and technical IDs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">829,832</context>
@@ -26910,6 +26910,552 @@
       </trans-unit>
       <trans-unit id="catalogueLogoDetailMismatch" datatype="html">
         <source>The loaded Catalogue target does not match your selection.</source>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineMergedStatus" datatype="html">
+        <source>Merged</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
+          <context context-type="linenumber">220</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineMergedInto" datatype="html">
+        <source>Merged into <x id="PH" equiv-text="tombstone.survivor_name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
+          <context context-type="linenumber">241</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineTitle" datatype="html">
+        <source>History</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineHint" datatype="html">
+        <source>Sources, image decisions and publication activity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">6,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineMergedRecord" datatype="html">
+        <source>Merged duplicate record</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineMergedRecordHint" datatype="html">
+        <source> Its original history remains attached to this Catalogue ID. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">20,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOpenSurvivor" datatype="html">
+        <source>Open surviving model</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">28,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineFilters" datatype="html">
+        <source>History filters</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineLoading" datatype="html">
+        <source>Loading history…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">55,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEmpty" datatype="html">
+        <source> No recorded events match this view. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">64,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelinePreviewUnavailable" datatype="html">
+        <source>Preview unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">76,77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineViewSurvivor" datatype="html">
+        <source>View surviving record</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">113,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineTechnicalDetails" datatype="html">
+        <source>Technical details</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">118,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineLoadingMore" datatype="html">
+        <source>Loading…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">139,141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineLoadMore" datatype="html">
+        <source>Load more</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">141,143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEnd" datatype="html">
+        <source>End of recorded history</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">145,149</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineAll" datatype="html">
+        <source>All</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineRecord" datatype="html">
+        <source>Record</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineProvenance" datatype="html">
+        <source>Sources</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineMedia" datatype="html">
+        <source>Images</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelinePublication" datatype="html">
+        <source>Publication</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineAutomation" datatype="html">
+        <source>Processes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineMerge" datatype="html">
+        <source>Merges</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventRecordCreated" datatype="html">
+        <source>Catalogue record created</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventAuthoringCreated" datatype="html">
+        <source>Catalogue record created</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventRecordUpdated" datatype="html">
+        <source>Catalogue details updated</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventRecordPublished" datatype="html">
+        <source>Catalogue record published</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventRecordArchived" datatype="html">
+        <source>Catalogue record archived</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventSourceObserved" datatype="html">
+        <source>Source record observed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventSourceReviewed" datatype="html">
+        <source>Source record reviewed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">124</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventSourceApplied" datatype="html">
+        <source>Source record applied</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventSourceLinked" datatype="html">
+        <source>Source linked to the model</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventFactAsserted" datatype="html">
+        <source>Catalogue fact supported</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventMediaSubmitted" datatype="html">
+        <source>Image candidate added</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">128</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventMediaReviewed" datatype="html">
+        <source>Image candidate reviewed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventMediaHidden" datatype="html">
+        <source>Image hidden</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventMediaUnhidden" datatype="html">
+        <source>Image restored</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventMediaWithdrawn" datatype="html">
+        <source>Image withdrawn</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventMediaSelected" datatype="html">
+        <source>Active image selected</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventSuitability" datatype="html">
+        <source>Suitability decision recorded</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventItemPublished" datatype="html">
+        <source>Image published for this model</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventItemRevoked" datatype="html">
+        <source>Published image revoked</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventCohortPublished" datatype="html">
+        <source>Published through a historical group</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventCohortRevoked" datatype="html">
+        <source>Historical group publication revoked</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">138</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventQuickAuthorized" datatype="html">
+        <source>Quick Publish authorized</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventQuickStep" datatype="html">
+        <source>Quick Publish step recorded</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventBatchAuthorized" datatype="html">
+        <source>Batch publication authorized</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventBatchResult" datatype="html">
+        <source>Batch item completed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventMerged" datatype="html">
+        <source>Duplicate merge completed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventRecorded" datatype="html">
+        <source>Catalogue event recorded</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">147</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineFactSummary" datatype="html">
+        <source>Fact: <x id="PH" equiv-text="p.fact"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineDecisionSummary" datatype="html">
+        <source>Decision: <x id="PH" equiv-text="p.decision"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineStepSummary" datatype="html">
+        <source>Step <x id="step" equiv-text="p.step"/> — <x id="result" equiv-text="p.result"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineResultSummary" datatype="html">
+        <source>Result: <x id="PH" equiv-text="p.result"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">158</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineScopeSummary" datatype="html">
+        <source>Scope: <x id="PH" equiv-text="p.scope_kind"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineStateSummary" datatype="html">
+        <source>State: <x id="PH" equiv-text="p.state"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">162</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineActionSummary" datatype="html">
+        <source>Action: <x id="PH" equiv-text="p.action"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">163</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOriginalDuplicate" datatype="html">
+        <source>This is the original duplicate record.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineMergeSurvivor" datatype="html">
+        <source>This record survived the merge.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">168</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineNoActorRecorded" datatype="html">
+        <source>No actor was recorded</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">180</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineActorUnavailable" datatype="html">
+        <source>Historical actor unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">182</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventId" datatype="html">
+        <source>Event ID</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">188</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineSourceKind" datatype="html">
+        <source>Source type</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">189</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineSourceId" datatype="html">
+        <source>Source ID</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">190</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineStateCode" datatype="html">
+        <source>State code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">193</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineActionCode" datatype="html">
+        <source>Action code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">194</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineFactKey" datatype="html">
+        <source>Fact</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">195</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEvidenceOrigin" datatype="html">
+        <source>Evidence origin</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">196</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEvidenceStatus" datatype="html">
+        <source>Evidence status</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">197</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineRightsBasis" datatype="html">
+        <source>Rights basis</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">198</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineSelectionSource" datatype="html">
+        <source>Selection source</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">199</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineDecisionSource" datatype="html">
+        <source>Decision source</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">200</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelinePolicyVersion" datatype="html">
+        <source>Policy version</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">201</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOutcomeCode" datatype="html">
+        <source>Outcome code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventNumber" datatype="html">
+        <source>Event number</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">203</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineBatchOrdinal" datatype="html">
+        <source>Batch position</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventParameters" datatype="html">
+        <source>Event parameters</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineLoadError" datatype="html">
+        <source>The history could not be loaded. Try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">247</context>
+        </context-group>
       </trans-unit>
     </body>
   </file>

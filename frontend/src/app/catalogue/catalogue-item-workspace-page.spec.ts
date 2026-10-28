@@ -15,6 +15,10 @@ import {
   CatalogueQuickPublishIntent,
 } from '../core/catalogue-media.service';
 import { CatalogueService } from '../core/catalogue.service';
+import {
+  CatalogueTimelinePage,
+  CatalogueTimelineService,
+} from '../core/catalogue-timeline.service';
 import { CatalogueItemWorkspacePage } from './catalogue-item-workspace-page';
 
 describe('CatalogueItemWorkspacePage', () => {
@@ -30,6 +34,8 @@ describe('CatalogueItemWorkspacePage', () => {
       owner?: boolean;
       itemId?: string;
       mediaOverride?: ReturnType<typeof mediaApi>;
+      history?: boolean;
+      timelinePage?: CatalogueTimelinePage;
     } = {},
   ): Promise<void> {
     authUser = signal(user(options.owner ?? true));
@@ -49,11 +55,20 @@ describe('CatalogueItemWorkspacePage', () => {
         { provide: CatalogueMediaService, useValue: media },
         { provide: CatalogueService, useValue: catalogue },
         {
+          provide: CatalogueTimelineService,
+          useValue: {
+            get: vi.fn(() => of(options.timelinePage ?? timelinePage())),
+          },
+        },
+        {
           provide: ActivatedRoute,
           useValue: {
             snapshot: {
               paramMap: convertToParamMap(itemId ? { catalogueItemId: itemId } : {}),
-              queryParamMap: convertToParamMap({ return: '/catalogue/manage?page=2' }),
+              queryParamMap: convertToParamMap({
+                return: '/catalogue/manage?page=2',
+                ...(options.history ? { history: '1' } : {}),
+              }),
             },
           },
         },
@@ -83,6 +98,30 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.textContent).toContain('makes this image public after the required checks');
     expect(root.textContent).not.toContain('exact selection');
     expect(root.textContent).not.toContain('display derivatives');
+  });
+
+  it('shows a merged record history without loading mutation controls', async () => {
+    const mergedPage = timelinePage({
+      item: {
+        id: 'item-a',
+        name: 'Merged duplicate',
+        editorial_state: 'archived',
+        is_tombstone: true,
+        survivor_item_id: 'item-survivor',
+        survivor_name: 'Surviving model',
+      },
+    });
+    await render({ history: true, timelinePage: mergedPage });
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Merged duplicate');
+    expect(root.textContent).toContain('Merged into Surviving model');
+    expect(root.textContent).toContain('Duplicate merge completed');
+    expect(root.querySelector('.record-editor')).toBeNull();
+    expect(authoring.get).not.toHaveBeenCalled();
+    expect(media.getIllustrationReviewItem).not.toHaveBeenCalled();
   });
 
   it('starts with explicit choices and unselected legal confirmations', async () => {
@@ -374,7 +413,8 @@ describe('CatalogueItemWorkspacePage', () => {
     const root = fixture.nativeElement as HTMLElement;
 
     expect(root.textContent).toContain('Read-only review');
-    expect(root.textContent).toContain('Rights, history and technical details');
+    expect(root.textContent).toContain('History');
+    expect(root.textContent).toContain('Rights and technical details');
     expect(root.querySelector('.record-editor')).toBeNull();
     expect(root.querySelector('.upload-panel')).toBeNull();
     expect(root.textContent).not.toContain('Review the current blockers');
@@ -831,6 +871,91 @@ function quickIntent(
     updated_at: '2026-10-28T09:00:00Z',
     can_retry_verification: false,
     steps: [],
+    ...overrides,
+  };
+}
+
+function timelinePage(overrides: Partial<CatalogueTimelinePage> = {}): CatalogueTimelinePage {
+  return {
+    item: {
+      id: 'item-a',
+      name: 'Guided model',
+      editorial_state: 'published',
+      is_tombstone: false,
+      survivor_item_id: null,
+      survivor_name: null,
+    },
+    items: [
+      {
+        event_id: 'merge:timeline-a',
+        catalogue_item_id: 'item-a',
+        event_type: 'merge.completed',
+        family: 'merge',
+        occurred_at: '2026-10-29T10:00:00Z',
+        message_code: 'catalogue.timeline.merge.completed',
+        parameters: {
+          state: null,
+          fact: null,
+          origin: null,
+          decision: null,
+          source: null,
+          action: null,
+          step: null,
+          result: null,
+          scope_kind: null,
+          scope_key: null,
+          role: 'original_duplicate',
+        },
+        actor_label: 'Owner Example',
+        source: { kind: 'catalogue_item_merge', id: 'timeline-a' },
+        related: {
+          media_id: null,
+          selection_id: null,
+          decision_id: null,
+          publication_id: null,
+          intent_id: null,
+          batch_id: null,
+          merge_id: 'timeline-a',
+          original_catalogue_item_id: 'item-a',
+          survivor_catalogue_item_id: 'item-survivor',
+          duplicate_catalogue_item_id: 'item-a',
+        },
+        technical_details: {
+          state_code: null,
+          action_code: null,
+          source_id: null,
+          source_record_id: null,
+          source_link_id: null,
+          fact_key: null,
+          evidence_origin: null,
+          evidence_status: null,
+          content_kind: null,
+          media_type: null,
+          rights_basis: null,
+          rights_complete: null,
+          decision: null,
+          decision_source: null,
+          selection_source: null,
+          superseded: null,
+          event_number: null,
+          policy_version: null,
+          scope_kind: null,
+          scope_key: null,
+          step_name: null,
+          step_status: null,
+          outcome_code: null,
+          ordinal: null,
+          result: null,
+          initial_editorial_state: null,
+          authorize_record_publication: null,
+          viewed_merge_role: 'original_duplicate',
+          current_status: null,
+          lock_version: null,
+        },
+        preview: null,
+      },
+    ],
+    next_cursor: null,
     ...overrides,
   };
 }

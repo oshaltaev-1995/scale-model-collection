@@ -41,10 +41,15 @@ import {
   CatalogueScale,
   CatalogueService,
 } from '../core/catalogue.service';
+import {
+  CatalogueTimelinePage,
+  CatalogueTimelineService,
+} from '../core/catalogue-timeline.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
+import { CatalogueTimelinePanel } from './catalogue-timeline-panel';
 
 type WorkspaceAction =
   | 'save'
@@ -71,6 +76,7 @@ const MAX_PROCESSING_POLLS = 18;
 @Component({
   imports: [
     CatalogueMediaPlaceholder,
+    CatalogueTimelinePanel,
     CommonModule,
     FormsModule,
     InfoDisclosure,
@@ -87,6 +93,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   private readonly authoring = inject(CatalogueAuthoringService);
   private readonly catalogue = inject(CatalogueService);
   private readonly media = inject(CatalogueMediaService);
+  private readonly timeline = inject(CatalogueTimelineService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -101,6 +108,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected readonly publicItem = signal<CatalogueItemReference | null>(null);
   protected readonly candidate = signal<CatalogueMediaSubmission | null>(null);
   protected readonly quickIntent = signal<CatalogueQuickPublishIntent | null>(null);
+  protected readonly initialTimeline = signal<CatalogueTimelinePage | null>(null);
+  protected readonly tombstoneTimeline = signal<CatalogueTimelinePage | null>(null);
   protected readonly activeCandidateId = signal('');
   protected readonly publicImageLoaded = signal(false);
   protected readonly publicImageFailed = signal(false);
@@ -121,6 +130,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected itemId = '';
   protected returnUrl = '/catalogue/manage';
+  protected openHistoryInitially = false;
 
   protected name = '';
   protected displayNameEn = '';
@@ -166,6 +176,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.returnUrl = this.safeReturnUrl(this.route.snapshot.queryParamMap.get('return'));
     const routeItemId = this.route.snapshot.paramMap.get('catalogueItemId') ?? '';
     this.itemId = routeItemId === 'new' ? '' : routeItemId;
+    this.openHistoryInitially = this.route.snapshot.queryParamMap.get('history') === '1';
     if (!this.itemId && !this.isOwner()) {
       this.error.set(
         $localize`:@@catalogueWorkspaceOwnerCreateOnly:Only an Owner/Admin can create a Catalogue model.`,
@@ -175,7 +186,11 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     }
     if (this.isOwner()) this.loadReferenceData();
     if (this.itemId) {
-      this.loadWorkspace(true, this.route.snapshot.queryParamMap.get('candidate') ?? undefined);
+      if (this.openHistoryInitially) {
+        this.loadHistoryEntry(this.route.snapshot.queryParamMap.get('candidate') ?? undefined);
+      } else {
+        this.loadWorkspace(true, this.route.snapshot.queryParamMap.get('candidate') ?? undefined);
+      }
     } else this.loading.set(false);
   }
 
@@ -194,10 +209,16 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected recordState(): 'draft' | 'published' | 'archived' {
-    return this.record()?.editorial_state ?? this.review()?.editorial_state ?? 'draft';
+    return (
+      this.tombstoneTimeline()?.item.editorial_state ??
+      this.record()?.editorial_state ??
+      this.review()?.editorial_state ??
+      'draft'
+    );
   }
 
   protected recordStateLabel(): string {
+    if (this.tombstoneTimeline()) return $localize`:@@catalogueTimelineMergedStatus:Merged`;
     return {
       archived: $localize`:@@catalogueStatusArchived:Archived`,
       draft: $localize`:@@catalogueStatusDraft:Draft`,
@@ -207,12 +228,19 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected title(): string {
     return (
-      (this.record()?.name ?? this.review()?.name ?? this.name.trim()) ||
+      (this.tombstoneTimeline()?.item.name ??
+        this.record()?.name ??
+        this.review()?.name ??
+        this.name.trim()) ||
       $localize`:@@catalogueWorkspaceNewModel:New Catalogue model`
     );
   }
 
   protected contextLine(): string {
+    const tombstone = this.tombstoneTimeline()?.item;
+    if (tombstone?.survivor_name) {
+      return $localize`:@@catalogueTimelineMergedInto:Merged into ${tombstone.survivor_name}`;
+    }
     const review = this.review();
     if (review) {
       return [review.manufacturer_name, review.series_name, review.article_number]
@@ -1071,6 +1099,25 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
         this.scales.set(scales.items);
       },
       error: (reason) => this.error.set(this.authoring.errorMessage(reason)),
+    });
+  }
+
+  private loadHistoryEntry(preferredCandidateId?: string): void {
+    this.loading.set(true);
+    this.timeline.get(this.itemId, { limit: 25 }).subscribe({
+      next: (page) => {
+        this.initialTimeline.set(page);
+        if (page.item.is_tombstone) {
+          this.tombstoneTimeline.set(page);
+          this.loading.set(false);
+          return;
+        }
+        this.loadWorkspace(true, preferredCandidateId);
+      },
+      error: (reason) => {
+        this.loading.set(false);
+        this.handleMediaError(reason);
+      },
     });
   }
 

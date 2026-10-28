@@ -1546,3 +1546,25 @@ no Catalogue or vehicle fields. All derived rows may be deleted and deterministi
 Collection/Post source data never depends on them. User erasure cascades private signals, while
 Post deletion cascades Post terms. See
 [`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md).
+
+## 49. Catalogue logo operations
+
+`CatalogueLogo` is an append-only rights/provenance-bearing asset for exactly one manufacturer,
+series or configured public manufacturer-group key. It is not `CatalogueMedia`, a personal photo,
+or a publication checkpoint. At most one row is active for one `(target_kind, target_key)`; disabled,
+failed and superseded rows and their evidence remain history. Absence, disable or unavailable
+display bytes resolves to localized text and never blocks Catalogue publication.
+
+`CatalogueLogoOperation` is the durable Owner command/result for one exact activation or disable.
+It binds Owner, idempotency key, command fingerprint, target, logo, explicitly expected active logo
+and (for activation) the exact expected content checksum. Operation states distinguish upload,
+processing, database activation, verified success, verified success with unavailable preview,
+bounded failure and stale precondition. Repeating the same Owner/key/fingerprint returns the same
+operation; changing the command conflicts. A stale operation never extends authorization to a
+newer active logo or different bytes.
+
+Activation validates rights and bytes, writes safe original/display objects, then atomically
+disables the observed old active row and activates the new row under target serialization. Failure
+before commit preserves the old active row. Preview availability is not the source of truth for
+activation. Quarantine remains referenced by its `CatalogueLogo`; original/display keys are owned
+by the operation and reconciliation can remove only its exact unreferenced partial writes.

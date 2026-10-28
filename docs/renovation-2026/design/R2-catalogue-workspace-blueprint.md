@@ -1,7 +1,7 @@
 # R2 Catalogue Administration Workspace Blueprint
 
 **Status:** R2A + R2B.1 + R2B.2A + R2B.2B + Polish + R2B.2C + R2C.1 + R2C.2 +
-R2D.1 + R2D.2A implemented; R2D.2B/C/D proposed
+R2D.1 + R2D.2A + R2D.2B implemented; R2D.2C/D proposed
 
 **Audit date:** 2026-10-28
 
@@ -575,11 +575,14 @@ verification. Page reload reads that state; it does not perform the privileged c
 - the exact future contracts are recorded in
   [R2D.2 Catalogue Administration Contract](R2D2-catalogue-administration-contract.md).
 
-### R2D.2B — Logos Administration UX & Reliability (proposed)
+### R2D.2B — Logos Administration UX & Reliability (implemented)
 
-- searchable human targets, active-versus-history presentation and conditional rights fields;
-- exact/idempotent activation, honest failure/postcondition state and safe previous-logo cutover;
-- Owner-only mutations; logos remain distinct from vehicle `CatalogueMedia`.
+- bounded human target search for manufacturer, series and existing manufacturer-group keys;
+- active-versus-proposed/history presentation and conditional rights fields;
+- exact durable idempotent activation/disable, target-level serialization, honest authoritative
+  postcondition state and safe previous-logo cutover;
+- Owner-only reads/evidence/mutations; logos remain distinct from vehicle `CatalogueMedia`;
+- additive migration `20261028_0065`; no public DTO expansion or historical rewrite.
 
 ### R2D.2C — Catalogue Provenance & Activity Timeline (proposed)
 
@@ -608,8 +611,8 @@ the completed boundary.
 2. R2C.1 adds the bounded aggregate item projection, but there is no Owner-wide in-flight media
    history, item/cohort history endpoint or durable read-only Reviewer recommendation/
    countersignature state. Raw Owner reject/action APIs still have no aggregate routed surface.
-3. Logo history exposes `failed` as a model state but finalize failures do not provide the same
-   durable processing/history surface as CatalogueMedia; logos remain a separate R2D concern.
+3. Logo operations now provide durable bounded processing/result/failure state and operation-scoped
+   reconciliation. Broader item activity correlation remains the separate R2D.2C concern.
 4. Fact provenance is publicly projected per Catalogue item and domain audit events exist, but
    there is no bounded unified administrative activity contract joining these histories by links
    while preserving their separate authority and privacy rules.
@@ -629,7 +632,7 @@ move them.
 | Public Catalogue projection            | `api/catalogue.py`; `catalogue_media.py`; `catalogue_media_review.py`                                                                                                                                                        | public-media units plus integration fail-closed/query-budget cases                                                |
 | Illustration factory lineage           | `models.py:4538-4784`; `catalogue_illustration_factory.py:1815-1857`                                                                                                                                                         | Generated moderation and queue cases in `backend/tests/integration/test_catalogue_media.py`                       |
 | Duplicate merge                        | `api/catalogue_merges.py`; `catalogue_merges.py`; migration `20260904_0019_catalogue_item_merges.py`; `frontend/src/app/catalogue/duplicate-review-page.*`                                                                   | `test_catalogue_merges.py`; `test_catalogue_merge_publication_safety.py`; R2D.1 focused Angular and visual matrix |
-| Logos                                  | `models.py:4263-4326`; `api/catalogue_logos.py:51-357`; migrations `20261021_0058_catalogue_logos.py`, `20261021_0059_catalogue_logo_own_artwork.py`                                                                         | `backend/tests/integration/test_catalogue_media.py:754-908`; `test_catalogue_logo_migration.py:11`                |
+| Logos                                  | `models.py`; `api/catalogue_logos.py`; migrations `20261021_0058_catalogue_logos.py`, `20261021_0059_catalogue_logo_own_artwork.py`, `20261028_0065_catalogue_logo_operations.py`; `frontend/src/app/catalogue/catalogue-logo-page.*` | focused logo integration/migration tests plus real isolated Owner/role/public-fallback E2E                       |
 | Frontend routes/services               | `frontend/src/app/app.routes.ts`; `catalogue/catalogue-item-workspace-page.*`; `core/catalogue-authoring.service.ts`; `core/catalogue-media.service.ts`; `core/catalogue-merge.service.ts`; `core/catalogue-logo.service.ts` | R2A page/component evidence plus R2B.2B unit and real Owner/Reviewer browser/API/storage/worker acceptance.       |
 
 Relevant additive migrations are `20260905_0020_catalogue_media.py`,
@@ -638,10 +641,11 @@ Relevant additive migrations are `20260905_0020_catalogue_media.py`,
 `20261021_0058_catalogue_logos.py`, `20261021_0059_catalogue_logo_own_artwork.py`,
 `20261022_0060_catalogue_placeholders.py` and
 `20261027_0062_catalogue_item_media_publication.py` and
-`20261028_0063_catalogue_media_quick_publish.py` and
-`20261028_0064_catalogue_media_batch_publication.py`.
+`20261028_0063_catalogue_media_quick_publish.py`,
+`20261028_0064_catalogue_media_batch_publication.py` and
+`20261028_0065_catalogue_logo_operations.py`.
 
-## R2 through R2D.2A conclusion
+## R2 through R2D.2B conclusion
 
 R2B.2A provides the independent item checkpoint and Owner-only mutation boundary. R2B.2B exposes it
 through the compact, real-service-verified manual Owner UX while keeping each mutation and public
@@ -652,5 +656,7 @@ the bounded Owner command, independent exact-item execution and durable honest r
 changing preparation facts or Reviewer permissions. R2D.1 makes canonical duplicate merge honor
 those facts and provides readable role-correct review without publication transfer. R2D.2A closes
 the optimized-build blocker, proves that path through a real browser merge and freezes bounded
-contracts for the remaining work. R2D.2B logo reliability/UX, R2D.2C item history, R2D.2D media
-audit, R3 personal-collection work and R7 factory integration remain separately scoped.
+contracts for the remaining work. R2D.2B now completes the existing Owner logo surface with exact
+commands and recovery while keeping public DTO and media domains separate. R2D.2C item history,
+R2D.2D media audit, R3 personal-collection work and R7 factory integration remain separately
+scoped.

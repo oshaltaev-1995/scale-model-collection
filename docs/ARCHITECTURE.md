@@ -1392,6 +1392,29 @@ version and is never uploaded implicitly. Connectivity is confirmed against unca
 `/health/live`, and the UI reports unavailable server features while retaining the local workspace.
 New shell versions require an explicit ready-version activation and reload.
 
+## 18.59 Catalogue logo operation boundary (Renovation R2D.2B)
+
+`CatalogueLogo` remains a separate append-only domain from vehicle `CatalogueMedia`, Quick
+Publish, factory jobs and private `CollectionItem` media. Logo targets are exactly manufacturer,
+series and the fixed `PUBLIC_MANUFACTURER_GROUPS` keys. Owner target search and per-target history
+are cursor-bounded (20/50 and 10/25 default/maximum respectively), page before enrichment and query
+only the exact requested target's active logo.
+
+Additive migration `20261028_0065` introduces `CatalogueLogoOperation`, a durable exact Owner
+command/result for activation and disable. Owner plus idempotency key is unique; the request
+fingerprint binds command kind, target, logo, expected checksum, immutable rights request and the
+explicit expected active logo. Expected `null` means the Owner observed no active row. A stable
+target-derived PostgreSQL advisory transaction lock serializes first activation, replacement and
+disable; the partial unique active-target index remains an independent invariant.
+
+Image validation and operation-specific original/display writes precede compare-and-activate, so a
+failed replacement leaves the prior active logo public. Authoritative status is persisted and can
+report successful activation even if a signed preview grant is temporarily unavailable. Quarantine
+is owned by the historical logo row. Reconciliation is repeatable and may delete only the exact
+unreferenced original/display keys owned by that failed operation; it performs no bucket scan and
+cannot touch active/historical logo objects, vehicle media or private personal media. Public
+projection and localized text fallback semantics are unchanged.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

@@ -447,6 +447,39 @@ captures. Initial bundle size is 667.85 kB and retains its existing warning; no 
 Alembic remains at sole head `20261028_0064`. Production, real data/storage, deployment and `main`
 remain untouched.
 
+## R2D.2B outcome
+
+R2D.2B completes the bounded Owner logo workflow and its recovery boundary without treating logos
+as vehicle media:
+
+- Owner searches a server-paged human target across exactly `manufacturer`, `series`, and the
+  existing `PUBLIC_MANUFACTURER_GROUPS` keys, sees the current public logo separately from a
+  proposed replacement, supplies only rights-relevant evidence, and performs one **Save and
+  activate** action;
+- protected target/detail/history/status/evidence reads and all mutations are Owner-only;
+  Reviewer and Ordinary receive `403`, Guest receives `401`, while the existing narrow public logo
+  projection and text fallback remain public;
+- additive migration `20261028_0065` records exact activate/disable operations, owner-scoped
+  idempotency, an explicit expected active logo (including meaningful `null`), bounded result and
+  failure states, retry/reconciliation metadata, and operation-owned object keys;
+- target-level PostgreSQL advisory serialization covers first activation, replacement, and disable;
+  the existing partial unique index remains a second invariant. Stale commands cannot replace or
+  disable a logo the Owner did not review;
+- the previous active logo survives validation, processing, storage, or pre-commit failure. A
+  committed activation has authoritative status independent of preview-grant availability, and
+  scoped reconciliation never scans or broadly deletes the bucket;
+- target search defaults to 20 and caps at 50; per-target history defaults to 10 and caps at 25,
+  with opaque filter-bound cursors and page-before-enrichment behavior.
+
+**Package gate:** `PASS` after focused Ruff/mypy, PostgreSQL migration/API/security/concurrency/
+storage regressions, Angular unit/lint/i18n checks, exact optimized web/native builds, and a real
+isolated PostgreSQL/Garage/FastAPI/Angular/Playwright Owner flow covering first activation,
+replacement, authoritative reload, exact disable, public bytes/fallback and denied non-Owner
+access. Seven original-resolution responsive captures were inspected and SHA-256 indexed. The
+existing initial-bundle warning and logo component warning remain visible without weakening the
+unchanged budgets. Alembic has one head, `20261028_0065`; no production migration, real logo/data
+mutation, release, deployment, `main` merge or PR occurred.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -484,8 +517,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.2A ordinary commits and normal branch push. R2D.2B, R2D.2C, R2D.2D, R3, R7,
-merge, release and deployment are not authorized automatically.
+Stop after R2D.2B ordinary commits and normal branch push. R2D.2C, R2D.2D, R3, R7, merge, release
+and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

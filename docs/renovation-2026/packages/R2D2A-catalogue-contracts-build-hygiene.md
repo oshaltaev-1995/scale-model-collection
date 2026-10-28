@@ -90,7 +90,9 @@ Post-run API and direct PostgreSQL assertions proved:
 - both media rows remain with original-target identities, while administrative target is reconciled;
 - duplicate selection, suitability and publication history remain on the original UUID;
 - synthetic `CollectionItem` and Wishlist links move transactionally while their private metadata
-  remains unchanged and absent from public DTOs.
+  remains unchanged in PostgreSQL. The successful-path public item request used the Owner context
+  and did not separately assert a private sentinel's absence; that public DTO assertion was not
+  independently proved by this R2D.2A scenario.
 
 An independent Owner session changed the duplicate after preview. Execute returned `409`, the UI
 required a new preview, neither item was merged, and no merge record appeared. Reviewer could search,
@@ -155,6 +157,20 @@ media. Existing R2C mutation/publication routes remain authoritative and separat
 
 The final report records the last Markdown-link, diff, and Git checks. No full accumulated
 production release gate was run.
+
+### Independent-review reconciliation
+
+The later independent reviewer accepted source and screenshots but did not rerun this local suite;
+all R2D.2A counts and exit codes above remain Codex-run report evidence, not reviewer rerun evidence.
+The reusable `make r2d2a-real-e2e` target calls `npm run build:low-memory`. That target's registry
+refresh stalled and was interrupted before seed; the accepted fallback report says current optimized
+Angular output was served after separate `npm run build` / `npm run build:native` successes, but no
+complete raw fallback launch/build log exists in the retained R2D.2A artifact directory. It must not
+be represented as independently reconstructed evidence.
+
+Two non-blocking visual follow-ups are retained: restore an intentional success-color distinction
+for **Published** in `catalogue-media-review-grid.scss`, and review the low-contrast light-theme
+sidebar **Appearance** label during R6 shared-shell work. Neither changes R2D.2A merge/media runtime.
 
 ## 6. Evidence
 

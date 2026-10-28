@@ -318,6 +318,37 @@ repository/package `PASS` and is not deployed.
 No schema/public DTO/role change, production access, real merge/media/logo mutation, deployment,
 R2D.2B/C/D implementation or R3 work was authorized.
 
+### R2D.2B — Logos Administration UX & Reliability
+
+**Decision:** `OWNER-AUTHORIZED` on 2026-10-28 from exact R2D.2A HEAD
+`182d218ae20934ffe7141d2b0a2022b9ddf3f36d`; backend commit
+`6195f9c0c8dcaa19af3d1ce38016982bafc16660`, Owner UI/E2E commit
+`73e807ded3a08049fcb1427b6c0be6c801d58eba` and complete implementation/test source
+`47d1c3f3d765f9eb1ca3a07511299faa60ad7884` have repository/package `PASS` and are not deployed.
+
+- Logo targets remain exactly `manufacturer`, `series`, and `manufacturer_group` using existing
+  `PUBLIC_MANUFACTURER_GROUPS` keys. The earlier “presentation groups” wording did not authorize a
+  `CataloguePresentationGroup` target.
+- Logo administration, including protected search, detail, history, evidence, operation status,
+  upload, activation, verification retry and disable, is Owner-only. Catalogue Reviewer receives no
+  logo-administration read permission.
+- One exact command binds Owner, target, logo bytes/checksum, immutable rights request,
+  idempotency key, and the expected active version. An explicitly supplied `null` means the Owner
+  reviewed an empty target; it is not a missing precondition.
+- Target-level serialization governs first activation, replacement, and disable. The old active
+  logo remains public until the new bytes and derivatives exist and the compare-and-activate
+  transaction commits. Exact stale commands do not mutate a newer version.
+- Authoritative operation success is independent of a signed preview grant. Preview outage is a
+  successful activation with temporarily unavailable preview, not a failed activation.
+- Operation-specific original/display objects may be reconciled only when that operation did not
+  commit them into referenced logo history. Quarantine remains owned by its `CatalogueLogo`; active
+  and historical logo objects, vehicle media, and private personal media are never broad-cleaned.
+- Public logo DTO semantics and localized text fallback remain unchanged. Additive migration
+  `20261028_0065` stores durable operation evidence; no existing logo or history is rewritten.
+
+No new ADR is required: this implements the already approved R2D.2 contract without changing logo
+product policy, Catalogue-media publication, governance roles, or public visibility.
+
 ## Owner-approved programme operations
 
 ### OPS-01 — Renovation Production Freeze

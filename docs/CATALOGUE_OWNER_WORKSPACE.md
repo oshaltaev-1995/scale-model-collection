@@ -226,12 +226,29 @@ exception, and identified rightsholder for licence/permission bases. Current
 external files remain per-entity text fallbacks for the reasons recorded in
 `CATALOGUE_LOGO_SOURCES.md`; missing logos never block publication.
 
+The supported targets are exactly manufacturer, series and the existing
+`PUBLIC_MANUFACTURER_GROUPS` keys. Protected target search (20 default, 50
+maximum) and per-target history (10 default, 25 maximum) use opaque,
+filter-bound cursors; no browser preload of all records/history is required.
+Logo administration reads, evidence, status and writes are Owner-only.
+
+Migration `20261028_0065_catalogue_logo_operations` records an exact durable
+activate or disable command. Owner-scoped idempotency binds the target, logo,
+checksum, rights request and explicitly observed active logo; `null` means an
+observed empty target. A PostgreSQL target advisory lock serializes first
+activation, replacement and disable, with the partial unique active-logo index
+retained as a second invariant. Authoritative success does not depend on
+creating a preview grant. Quarantine remains owned by its historical logo row;
+reconciliation may touch only deterministic original/display keys owned by the
+specific failed operation and never active/historical, vehicle or private media.
+
 ## Rollback and preservation
 
 Migrations `20261021_0057`, `20261021_0058`, repository-only
 `20261027_0062_catalogue_item_media_publication` and
 `20261028_0063_catalogue_media_quick_publish`, plus
-`20261028_0064_catalogue_media_batch_publication`, are additive. They expand cohort
+`20261028_0064_catalogue_media_batch_publication` and
+`20261028_0065_catalogue_logo_operations`, are additive. They expand cohort
 scope, add isolated logo history, append-only per-item publication events and durable exact Owner
 intents/step/batch evidence; they do not
 rewrite Catalogue UUIDs, aliases, source links, media bytes, factory attempts,

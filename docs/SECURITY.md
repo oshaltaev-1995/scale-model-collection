@@ -1319,6 +1319,30 @@ verified email. Invitation emails are normalized and HMACed server-side; accepte
 immutable. All successful changes append safe before/after metadata to `AuditEvent`. The host
 recovery path refuses to revoke the last active non-deleted Owner/Admin.
 
+## 17.43 Catalogue logo administration security boundary (Renovation R2D.2B)
+
+All logo-administration search, detail, bounded history, evidence, operation status, upload,
+activation, verification retry and disable endpoints require Owner Admin and normal app-managed
+session/CSRF enforcement. Catalogue Reviewer has no read exception on this surface: Reviewer and
+Ordinary receive `403`, Guest receives `401`. The existing public projection remains narrow and may
+return only the active display derivative and allowed public attribution; private originals, object
+keys, legal notes, rights-holder evidence, operation payloads and actor/session material remain
+protected.
+
+The server trims required and conditional rights evidence before minimum/maximum validation;
+whitespace cannot satisfy author, rightsholder, attribution, usage-context or legal-note rules. It
+does not infer a rights basis or official status. Exact content checksum, target, expected active
+version and owner-scoped idempotency prevent a retry from authorizing changed bytes/state. A
+target-level advisory lock gives deterministic stale rejection even for two first activations;
+the unique active-target index remains defense in depth. Exact disable cannot affect a later
+replacement.
+
+Operation status is authoritative without generating a signed grant. Storage reconciliation uses
+persisted operation-owned keys only and refuses referenced objects; it never scans by filename or
+crosses into vehicle/private media. The isolated R2D.2B acceptance fixture uses only synthetic
+actors/targets and exact test keys, verifies public non-disclosure, then separately verifies database
+and object cleanup.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

@@ -43,7 +43,7 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    scrolling without weakening session or Community privacy policy.
 
 R1A, R1B, R1C, R1D, R2A, R2B.1, R2B.2A, R2B.2B, R2B.2B Polish, R2B.2C, R2B.2C UX Polish,
-R2C.1, R2C.2, R2D.1 and R2D.2A are complete work-branch packages with `PASS` verdicts; none is
+R2C.1, R2C.2, R2D.1, R2D.2A and R2D.2B are complete work-branch packages with `PASS` verdicts; none is
 merged or deployed.
 ADR-R2-002 replaces mandatory complete-cohort publication with an independent item checkpoint while
 retaining ADR-R2-001's layered fail-closed basis, and R2B.2B exposes it through the real guided
@@ -122,10 +122,12 @@ Owner-publication axes:
     lifecycle, a bounded read-only item timeline and an Owner-wide media audit. Complete with
     repository/package `PASS` on build commit `529c11c` and merge acceptance commit `2569998`; no
     schema, role, public DTO or production change.
-12. **R2D.2B — Logos Administration UX & Reliability.** Proposed searchable human target workflow,
-    current/history presentation, conditional rights fields, exact/idempotent activation, honest
-    failure/postcondition reporting and safe replacement around the existing Owner-only logo API.
-    Separately gated; not implemented.
+12. **R2D.2B — Logos Administration UX & Reliability.** Implemented a bounded human target picker
+    across the three existing target kinds, current/replacement/history presentation, conditional
+    rights evidence, exact durable activate/disable commands, authoritative status, safe cutover and
+    operation-scoped reconciliation. Complete with repository/package `PASS`; additive migration
+    `20261028_0065`, backend commit `6195f9c`, complete implementation/test source `47d1c3f`, preserved
+    public DTO semantics and Owner-only governance; production is `NOT TESTED`.
 13. **R2D.2C — Catalogue Provenance & Activity Timeline.** Proposed bounded protected read-only
     projection over authoritative canonical/source/media/selection/decision/publication/Quick/batch/
     merge records, with stable keyset ordering and privacy allowlists. Separately gated; not

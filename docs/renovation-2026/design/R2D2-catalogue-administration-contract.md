@@ -1,6 +1,7 @@
 # R2D.2 Catalogue Administration Contract
 
-**Status:** `PROPOSED` by R2D.2A discovery; no R2D.2B/C/D runtime is implemented or authorized
+**Status:** R2D.2B implemented with repository/package `PASS`; R2D.2C/D remain proposed and require
+separate authorization
 
 **Date:** 2026-10-28
 
@@ -24,12 +25,12 @@ Reviewer receives protected reads only; Guest and Ordinary User receive no admin
 Catalogue logos remain distinct from `CatalogueMedia`, and both remain distinct from private
 `CollectionItem` media.
 
-R2D.2A implements none of these three runtime surfaces. It records current behavior, gaps, bounded
-API/UI contracts, and acceptance plans so each later package can be approved independently.
+R2D.2A implemented none of these three runtime surfaces. R2D.2B now implements only the bounded
+logo API/UI/recovery contract below. R2D.2C/D remain proposals and are not authorized by that work.
 
-## 2. Logos — current contract
+## 2. Logos — pre-R2D.2B baseline
 
-### 2.1 Existing lifecycle and API
+### 2.1 Lifecycle and API at the R2D.2A checkpoint
 
 `CatalogueLogo` is an append-only, rights-documented asset with one of four states:
 `awaiting_upload`, `active`, `disabled`, or `failed`. A partial unique PostgreSQL index allows at
@@ -73,7 +74,7 @@ failure before that transaction therefore leaves the previous active logo in pla
 active-target index closes concurrent double activation at the database boundary. Historical rows
 are retained.
 
-The following gaps are real but are not critical defects requiring an R2D.2A runtime change:
+The following gaps were present at the accepted R2D.2A checkpoint and are closed by R2D.2B:
 
 1. image rejection and storage failure currently return an error while the row can remain
    `awaiting_upload`; the model has `failed`, but finalize does not record a bounded failure code;
@@ -87,9 +88,9 @@ The following gaps are real but are not critical defects requiring an R2D.2A run
 5. the list endpoint returns the entire history and creates active display grants row by row; this
    is not an acceptable unbounded future history/audit API.
 
-### 2.4 Current frontend gaps
+### 2.4 Frontend gaps at the R2D.2A checkpoint
 
-The current `/catalogue/logos` page loads all target options and exposes a select rather than a
+Before R2D.2B, `/catalogue/logos` loaded all target options and exposed a select rather than a
 bounded search. It shows one large form with rights fields regardless of basis, then a flat history
 whose primary identifiers are raw target kind/key, status, checksum, and URL. It does not group
 current and previous versions by a human target label, distinguish pending/failure recovery well,
@@ -99,14 +100,15 @@ The flow is functionally Owner-only and the backend remains authoritative, but i
 target experience: **choose target → see active logo → upload replacement → provide relevant rights
 evidence → preview → save and activate → see verified result**.
 
-## 3. R2D.2B — proposed Logos UX and reliability slice
+## 3. R2D.2B — implemented Logos UX and reliability slice
 
 ### 3.1 Simple surface
 
 Use the existing Catalogue administration shell and one logo editor, not a second logo system.
 
-1. A compact, server-bounded target search covers manufacturer, series, and named presentation
-   groups. Results show type and parent context, not UUID as the primary label.
+1. A compact, server-bounded target search covers manufacturer, series, and the existing named
+   `PUBLIC_MANUFACTURER_GROUPS` keys. It does not add `CataloguePresentationGroup` as a logo target.
+   Results show type and parent context, not UUID as the primary label.
 2. The selected target shows one active logo or a truthful **No logo** state.
 3. **Replace** reveals file selection, preview, rights basis, and only the conditional evidence
    fields required by that basis. Optional explanations use accessible `(i)` disclosures; legal
@@ -120,28 +122,39 @@ The screen must retain selected target and return context in the URL, work in RU
 fit 320/390/768/1440 px without horizontal scrolling, and preserve keyboard focus across upload,
 error, retry, activation, and disclosure actions.
 
-### 3.2 Bounded API changes proposed for approval
+### 3.2 Implemented bounded API and operation contract
 
-R2D.2B should prefer narrow additions rather than changing public DTOs:
+R2D.2B adds narrow protected projections without changing public DTO semantics:
 
-- a protected target-search projection with `q`, `target_kind`, an opaque cursor, and a hard limit;
-- a protected target-detail/history projection returning human labels, current active row, bounded
-  historical rows, and an opaque history cursor;
-- an exact finalize/activation command with an idempotency key and `expected_active_logo_id` (null is
-  meaningful), returning an authoritative operation/result identity;
-- a protected status read by logo/operation ID so browser reload does not convert a committed
-  activation into an apparent failure;
-- bounded failure code/state recording and a reconciliation path for objects written before a
-  failed transaction;
-- a public-projection verification result that confirms the active target/display derivative after
-  commit without exposing the private original or storage key.
+- `GET /api/v1/catalogue/logos/targets` accepts `q`, optional `target_kind`, opaque filter-bound
+  cursor and limit (default 20, maximum 50);
+- `GET /api/v1/catalogue/logos/targets/{kind}/{key}` returns human target context, current active
+  row, history (default 10, maximum 25), opaque cursor and latest Owner operation;
+- protected operation status and per-logo evidence reads separate bounded history from legal/private
+  evidence and do not require a signed image grant to report success;
+- upload intent persists an operation before returning a grant and requires an idempotency key,
+  exact expected checksum and explicitly present `expected_active_logo_id`; `null` means the Owner
+  observed no active logo;
+- finalize verifies the uploaded bytes, creates deterministic operation-specific original/display
+  keys and compares the exact expected active version under target-level PostgreSQL advisory lock;
+- disable is an exact idempotent command over one observed active logo under the same target lock;
+- retry verification can recover a committed result without repeating activation. Bounded
+  operation states distinguish stale, failed, retryable, successful and successful-with-preview-
+  unavailable outcomes.
 
-Whether processing remains synchronous or becomes a durable job is an implementation decision for
-R2D.2B. Either choice must preserve exact Owner authorization, safe retry, the prior active logo
-until successful cutover, and honest postcondition reporting. It must not reuse Quick Publish
-credentials or treat a logo as vehicle `CatalogueMedia`.
+Processing remains synchronous, but the exact command and result are durable. A short execution
+lease/token prevents concurrent duplicate finalize work, while owner-scoped idempotency makes an
+exact retry return the same operation and changed payload conflict. The prior active logo remains
+until successful cutover. No Quick Publish credential or vehicle `CatalogueMedia` path is reused.
 
-### 3.3 R2D.2B acceptance matrix
+Quarantine is owned by the append-only `CatalogueLogo` row and remains referenced for history even
+when processing fails or becomes stale. Original/display objects are deterministically owned by the
+operation and become referenced by that row only on successful processing. Reconciliation is
+repeatable and limited to those exact operation keys after an uncommitted/partial storage outcome;
+it never scans by filename and never deletes active/historical logo objects, vehicle media or
+private personal media.
+
+### 3.3 R2D.2B acceptance result
 
 - Owner can search each target kind, activate first logo, replace it, disable it, and inspect history;
 - Reviewer, Ordinary, and Guest cannot list protected evidence or mutate a logo;
@@ -155,6 +168,10 @@ credentials or treat a logo as vehicle `CatalogueMedia`.
   no/disabled/unavailable logo;
 - history is append-only, paginated, and contains no storage keys or closed evidence;
 - RU/EN, Light/Dark, keyboard/focus, 1440/768/390/320, and no-overflow evidence is inspected.
+
+All items above passed in the isolated R2D.2B package. The public path was verified from a fresh
+Guest context with nonempty derivative bytes and text fallback after exact disable. Reviewer and
+Ordinary protected requests return `403`; Guest returns `401`. Production remains `NOT TESTED`.
 
 ## 4. Provenance & Activity — authoritative sources
 

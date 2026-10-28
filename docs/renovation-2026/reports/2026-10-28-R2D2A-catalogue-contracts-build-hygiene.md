@@ -118,7 +118,9 @@ confirmed the irreversible action and received the success result. API and Postg
 - duplicate selection, suitability and item publication remain on the duplicate UUID;
 - no duplicate publication became keeper authorization;
 - `CollectionItem` and Wishlist links moved to the keeper, while private description/notes remained
-  unchanged and never entered the public DTO.
+  unchanged in PostgreSQL. The successful public item request used the Owner context and did not
+  explicitly assert that a private sentinel was absent, so this scenario did not independently
+  prove that additional public DTO non-disclosure assertion.
 
 ### Stale plan
 
@@ -144,6 +146,19 @@ PostgreSQL/Garage/worker and launched FastAPI from the current source in a one-o
 and Playwright used the current build. Thus the accepted test is a real current-source E2E, not a
 mock or an old backend image. Database verification and cleanup passed, and the one-off backend was
 stopped.
+
+The reusable Make target invokes `npm run build:low-memory`; it is not itself proof of an optimized
+build. The accepted report separately recorded successful `npm run build` and `npm run build:native`
+and says that current optimized output was used by the fallback, but the retained R2D.2A artifact
+directory contains screenshots plus their manifest, not a complete raw fallback launch/build log.
+The independent reviewer inspected source/screenshots and did not rerun the local build/E2E suite;
+the counts and exit codes in this report are therefore Codex-run evidence, not reviewer rerun
+evidence.
+
+Two non-blocking visual observations remain: the **Published** state lost its dedicated success color
+when `catalogue-media-review-grid.scss` was extracted, and the light-theme sidebar **Appearance**
+label has low contrast. They are tracked for bounded media-grid polish and R6 shared-shell review;
+neither warrants an unrelated R2D.2B merge/media refactor.
 
 ## 5. Future contracts (proposed, not implemented)
 

@@ -1,6 +1,6 @@
 # OMA VERSTAS Renovation 2026
 
-**Programme status:** R1A–R2C.2 work-branch packages complete with `PASS`; the wider programme
+**Programme status:** R1A–R2D.2B work-branch packages complete with `PASS`; the wider programme
 remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
@@ -34,10 +34,15 @@ domain and security documents by itself.
 - R2C.1 queue/preview implementation commit: `3fa485dfcd62fc06c7b53057a124ddc2faaa2c0a`.
 - R2C.2 durable batch backend/migration commit: `da443c2`.
 - R2C.2 selective publication UI/acceptance commit: `435329d`.
+- R2D.2B exact logo backend/migration commit:
+  `6195f9c0c8dcaa19af3d1ce38016982bafc16660`.
+- R2D.2B Owner UI/E2E commit: `73e807ded3a08049fcb1427b6c0be6c801d58eba`.
+- R2D.2B complete implementation/test source commit:
+  `47d1c3f3d765f9eb1ca3a07511299faa60ad7884`.
 - Recorded production release and locally inspected matching application tree:
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
-- Repository migration head: `20261028_0064` (single head); not applied to production by this
+- Repository migration head: `20261028_0065` (single head); not applied to production by this
   programme.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.
@@ -62,6 +67,12 @@ domain and security documents by itself.
   `codex/renovation-r2c1`; not merged or deployed.
 - R2C.2 Selective Owner Batch Publication: work-branch package `PASS` on
   `codex/renovation-r2c2`; not merged or deployed.
+- R2D.1 Duplicate Merge Safety & Owner-Friendly Review: work-branch package `PASS` on
+  `codex/renovation-r2d1`; not merged or deployed.
+- R2D.2A Catalogue Administration Contracts & Release Build Hygiene: work-branch package `PASS` on
+  `codex/renovation-r2d2a`; not merged or deployed.
+- R2D.2B Logos Administration UX & Reliability: work-branch package `PASS` on
+  `codex/renovation-r2d2b`; not merged or deployed.
 - Production Freeze is active: local packages, tests, documentation, commits, and branch pushes
   continue, while the next accumulated release gate and any deployment require separate approval.
 - ADR-R2-001's layered basis is retained, ADR-R2-002's per-item foundation is implemented, and the

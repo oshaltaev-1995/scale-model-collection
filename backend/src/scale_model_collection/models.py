@@ -4905,6 +4905,104 @@ class CatalogueLogo(TimestampMixin, Base):
     )
 
 
+class CatalogueLogoOperation(TimestampMixin, Base):
+    """Durable exact Owner command for one Catalogue-logo activation or disable."""
+
+    __tablename__ = "catalogue_logo_operations"
+    __table_args__ = (
+        UniqueConstraint(
+            "owner_user_id",
+            "idempotency_key",
+            name="uq_catalogue_logo_operations_owner_key",
+        ),
+        CheckConstraint(
+            "operation_kind IN ('activate', 'disable')",
+            name="ck_catalogue_logo_operations_kind",
+        ),
+        CheckConstraint(
+            "status IN ('awaiting_upload', 'processing', 'activated', 'succeeded', "
+            "'succeeded_preview_unavailable', 'failed', 'stale')",
+            name="ck_catalogue_logo_operations_status",
+        ),
+        CheckConstraint(
+            "octet_length(request_fingerprint) = 32",
+            name="ck_catalogue_logo_operations_request_fp",
+        ),
+        CheckConstraint(
+            "expected_content_sha256 IS NULL OR octet_length(expected_content_sha256) = 32",
+            name="ck_catalogue_logo_operations_expected_checksum",
+        ),
+        CheckConstraint(
+            "(operation_kind = 'activate' AND expected_content_sha256 IS NOT NULL) OR "
+            "(operation_kind = 'disable' AND expected_content_sha256 IS NULL)",
+            name="ck_catalogue_logo_operations_command_shape",
+        ),
+        CheckConstraint(
+            "status NOT IN ('succeeded', 'succeeded_preview_unavailable') OR "
+            "completed_at IS NOT NULL",
+            name="ck_catalogue_logo_operations_completion",
+        ),
+        Index(
+            "ix_catalogue_logo_operations_target_created",
+            "target_kind",
+            "target_key",
+            "created_at",
+        ),
+        Index(
+            "ix_catalogue_logo_operations_status_updated",
+            "status",
+            "updated_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_catalogue_logo_operations_owner",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    operation_kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    request_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    target_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    target_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    logo_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_logos.id",
+            name="fk_catalogue_logo_operations_logo",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    expected_active_logo_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_logos.id",
+            name="fk_catalogue_logo_operations_expected_active",
+            ondelete="RESTRICT",
+        ),
+    )
+    expected_content_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    status: Mapped[str] = mapped_column(String(40), nullable=False)
+    result_code: Mapped[str | None] = mapped_column(String(100))
+    failure_code: Mapped[str | None] = mapped_column(String(100))
+    retryable: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    reconciliation_required: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    original_storage_key: Mapped[str | None] = mapped_column(String(500))
+    display_storage_key: Mapped[str | None] = mapped_column(String(500))
+    execution_token: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    processing_lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    attempt_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    activated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class CataloguePresentationGroup(TimestampMixin, Base):
     """Persistent editorial grouping without rewriting source taxonomy."""
 

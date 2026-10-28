@@ -1,6 +1,7 @@
 """P3.6 shared Catalogue-media lifecycle, privacy, and merge coverage."""
 
 import asyncio
+import hashlib
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from io import BytesIO
@@ -1228,6 +1229,7 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
         item.editorial_state = "published"
         manufacturer_id = manufacturer.id
 
+    first_body = _jpeg("red")
     payload = {
         "target_kind": "manufacturer",
         "target_key": str(manufacturer_id),
@@ -1239,6 +1241,10 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
         "usage_context": "Small factual identity mark beside the matching Catalogue entity.",
         "legal_note": "File-specific exception assessment recorded for the exact display context.",
         "public_attribution": "Source: example.test official identity page",
+        "rights_confirmed": True,
+        "idempotency_key": str(uuid4()),
+        "expected_active_logo_id": None,
+        "expected_content_sha256": hashlib.sha256(first_body).hexdigest(),
     }
     incomplete_exception = await owner.post(
         "/api/v1/catalogue/logos/upload-intent",
@@ -1256,25 +1262,36 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
     )
     assert first_intent.status_code == 201, first_intent.text
     first = first_intent.json()
-    storage.objects[first["upload"]["fields"]["key"]] = _jpeg("red")
+    assert first["upload"] is not None
+    storage.objects[first["upload"]["fields"]["key"]] = first_body
     first_final = await owner.post(
-        f"/api/v1/catalogue/logos/{first['logo']['id']}/finalize", headers=owner_headers
+        f"/api/v1/catalogue/logos/operations/{first['operation']['id']}/finalize",
+        headers=owner_headers,
     )
     assert first_final.status_code == 200, first_final.text
-    assert first_final.json()["status"] == "active"
-    assert first_final.json()["url"].startswith("https://storage.test/read/catalogue-logos/")
+    assert first_final.json()["status"] == "succeeded"
 
-    second_payload = {**payload, "filename": "identity-replacement.jpg"}
+    second_body = _jpeg("blue")
+    second_payload = {
+        **payload,
+        "filename": "identity-replacement.jpg",
+        "idempotency_key": str(uuid4()),
+        "expected_active_logo_id": first["logo"]["id"],
+        "expected_content_sha256": hashlib.sha256(second_body).hexdigest(),
+    }
     second_intent = await owner.post(
         "/api/v1/catalogue/logos/upload-intent", headers=owner_headers, json=second_payload
     )
     assert second_intent.status_code == 201, second_intent.text
     second = second_intent.json()
-    storage.objects[second["upload"]["fields"]["key"]] = _jpeg("blue")
+    assert second["upload"] is not None
+    storage.objects[second["upload"]["fields"]["key"]] = second_body
     second_final = await owner.post(
-        f"/api/v1/catalogue/logos/{second['logo']['id']}/finalize", headers=owner_headers
+        f"/api/v1/catalogue/logos/operations/{second['operation']['id']}/finalize",
+        headers=owner_headers,
     )
     assert second_final.status_code == 200, second_final.text
+    assert second_final.json()["status"] == "succeeded"
 
     grouped_navigation = await owner.get("/api/v1/catalogue/manufacturer-groups")
     assert grouped_navigation.status_code == 200, grouped_navigation.text
@@ -1282,7 +1299,9 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
         row for row in grouped_navigation.json()["items"] if row["key"] == "deagostini"
     )
     assert deagostini_group["landing_manufacturer_id"] == str(manufacturer_id)
-    assert deagostini_group["logo_url"] == second_final.json()["url"]
+    assert deagostini_group["logo_url"].startswith(
+        "https://storage.test/read/catalogue-logos/operations/"
+    )
 
     async with database.sessions() as session:
         history = list(
@@ -1328,6 +1347,7 @@ async def test_generated_navigation_artwork_needs_no_invented_external_source(
         assert item is not None
         manufacturer_id = item.manufacturer_id
 
+    body = _jpeg("ivory")
     intent = await owner.post(
         "/api/v1/catalogue/logos/upload-intent",
         headers=owner_headers,
@@ -1340,17 +1360,29 @@ async def test_generated_navigation_artwork_needs_no_invented_external_source(
             "source_url": None,
             "usage_context": "Original OMA navigation cover shown with a separate text label.",
             "legal_note": "Generated specifically for OMA navigation; not an official logo.",
+            "rights_confirmed": True,
+            "idempotency_key": str(uuid4()),
+            "expected_active_logo_id": None,
+            "expected_content_sha256": hashlib.sha256(body).hexdigest(),
         },
     )
     assert intent.status_code == 201, intent.text
     payload = intent.json()
-    storage.objects[payload["upload"]["fields"]["key"]] = _jpeg("ivory")
+    assert payload["upload"] is not None
+    storage.objects[payload["upload"]["fields"]["key"]] = body
     finalized = await owner.post(
-        f"/api/v1/catalogue/logos/{payload['logo']['id']}/finalize", headers=owner_headers
+        f"/api/v1/catalogue/logos/operations/{payload['operation']['id']}/finalize",
+        headers=owner_headers,
     )
     assert finalized.status_code == 200, finalized.text
-    assert finalized.json()["source_url"] is None
-    assert finalized.json()["rights_basis"] == "generated"
+    assert finalized.json()["status"] == "succeeded"
+
+    evidence = await owner.get(
+        f"/api/v1/catalogue/logos/{payload['logo']['id']}/evidence", headers=owner_headers
+    )
+    assert evidence.status_code == 200, evidence.text
+    assert evidence.json()["source_url"] is None
+    assert evidence.json()["rights_basis"] == "generated"
 
     async with database.sessions() as session:
         row = await session.get(CatalogueLogo, UUID(payload["logo"]["id"]))

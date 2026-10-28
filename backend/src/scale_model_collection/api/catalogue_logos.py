@@ -3,17 +3,30 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import hashlib
+import json
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Annotated, Literal, cast
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, Request, status
-from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import select, update
+from fastapi import APIRouter, Depends, Query, Request, status
+from pydantic import (
+    AnyHttpUrl,
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+    model_validator,
+)
+from sqlalchemy import String, and_, func, or_, select, text, tuple_
+from sqlalchemy import cast as sql_cast
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
+from scale_model_collection.catalogue_display_names import requested_locale
 from scale_model_collection.catalogue_presentation_groups import PUBLIC_MANUFACTURER_GROUPS
 from scale_model_collection.config import Settings
 from scale_model_collection.media_processing import (
@@ -21,9 +34,14 @@ from scale_model_collection.media_processing import (
     normalize_logo_derivative,
     process_image,
 )
-from scale_model_collection.models import CatalogueLogo, CatalogueManufacturer, CatalogueSeries
+from scale_model_collection.models import (
+    CatalogueLogo,
+    CatalogueLogoOperation,
+    CatalogueManufacturer,
+    CatalogueSeries,
+)
 from scale_model_collection.security import utcnow
-from scale_model_collection.storage import ObjectStorage, StorageError
+from scale_model_collection.storage import ObjectStorage, StorageError, StorageNotFound
 
 router = APIRouter(prefix="/api/v1/catalogue/logos", tags=["catalogue-logos"])
 LogoTargetKind = Literal["manufacturer", "series", "manufacturer_group"]
@@ -35,6 +53,27 @@ LogoRightsBasis = Literal[
     "public_domain",
     "statutory_exception",
 ]
+LogoOperationStatus = Literal[
+    "awaiting_upload",
+    "processing",
+    "activated",
+    "succeeded",
+    "succeeded_preview_unavailable",
+    "failed",
+    "stale",
+]
+
+_TARGET_KIND_RANK: dict[str, int] = {
+    "manufacturer_group": 0,
+    "manufacturer": 1,
+    "series": 2,
+}
+_GROUP_LABELS: dict[str, tuple[str, str]] = {
+    "deagostini": ("DeAgostini", "DeAgostini"),
+    "nash-avtoprom": ("Our Autoprom", "Наш автопром"),
+    "saratov-lineage": ("Saratov line", "Саратовская линия"),
+}
+_PROCESSING_LEASE = timedelta(minutes=5)
 
 
 def _storage(request: Request) -> ObjectStorage:
@@ -60,6 +99,29 @@ class LogoUploadIntentRequest(StrictRequest):
     usage_context: str = Field(min_length=10, max_length=2000)
     legal_note: str = Field(min_length=10, max_length=4000)
     public_attribution: str | None = Field(default=None, max_length=1000)
+    rights_confirmed: Literal[True]
+    idempotency_key: UUID
+    expected_active_logo_id: UUID | None = Field(...)
+    expected_content_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+    @field_validator("target_key", "filename", "usage_context", "legal_note", mode="before")
+    @classmethod
+    def trim_required_text(cls, value: object) -> object:
+        return value.strip() if isinstance(value, str) else value
+
+    @field_validator("source_url", mode="before")
+    @classmethod
+    def trim_source_url(cls, value: object) -> object:
+        if isinstance(value, str):
+            return value.strip() or None
+        return value
+
+    @field_validator("rights_holder", "author", "public_attribution", mode="before")
+    @classmethod
+    def trim_optional_text(cls, value: object) -> object:
+        if isinstance(value, str):
+            return value.strip() or None
+        return value
 
     @model_validator(mode="after")
     def validate_rights_evidence(self) -> LogoUploadIntentRequest:
@@ -78,6 +140,11 @@ class LogoUploadIntentRequest(StrictRequest):
         return self
 
 
+class LogoDisableRequest(StrictRequest):
+    idempotency_key: UUID
+    expected_active_logo_id: UUID
+
+
 class LogoUploadGrant(BaseModel):
     url: str
     fields: dict[str, str]
@@ -86,6 +153,99 @@ class LogoUploadGrant(BaseModel):
 
 
 class LogoResponse(BaseModel):
+    """Internal public-navigation logo projection; never an admin history DTO."""
+
+    id: UUID
+    target_kind: LogoTargetKind
+    target_key: str
+    status: str
+    rights_basis: LogoRightsBasis
+    source_url: str | None
+    public_attribution: str | None
+    content_sha256: str | None
+    width: int | None
+    height: int | None
+    url: str | None
+    url_expires_at: datetime | None
+    created_at: datetime
+
+
+class LogoTargetResponse(BaseModel):
+    kind: LogoTargetKind
+    key: str
+    label: str
+    parent_label: str | None
+    editorial_state: str | None
+
+
+class LogoTargetSearchResponse(BaseModel):
+    items: list[LogoTargetResponse]
+    next_cursor: str | None
+    limit: int
+
+
+class LogoTechnicalSummary(BaseModel):
+    logo_id: UUID
+    content_sha256: str | None
+    width: int | None
+    height: int | None
+
+
+class LogoHistoryResponse(BaseModel):
+    id: UUID
+    status: str
+    original_filename: str
+    rights_basis: LogoRightsBasis
+    public_attribution: str | None
+    actor_label: str
+    result_code: str | None
+    failure_code: str | None
+    created_at: datetime
+    disabled_at: datetime | None
+    technical: LogoTechnicalSummary
+
+
+class ActiveLogoResponse(BaseModel):
+    id: UUID
+    status: str
+    original_filename: str
+    rights_basis: LogoRightsBasis
+    public_attribution: str | None
+    preview_state: Literal["available", "temporarily_unavailable", "unavailable"]
+    preview_url: str | None
+    preview_expires_at: datetime | None
+    created_at: datetime
+    technical: LogoTechnicalSummary
+
+
+class LogoOperationResponse(BaseModel):
+    id: UUID
+    operation_kind: Literal["activate", "disable"]
+    target_kind: LogoTargetKind
+    target_key: str
+    logo_id: UUID
+    expected_active_logo_id: UUID | None
+    status: LogoOperationStatus
+    result_code: str | None
+    failure_code: str | None
+    retryable: bool
+    reconciliation_required: bool
+    activated_at: datetime | None
+    verified_at: datetime | None
+    completed_at: datetime | None
+    created_at: datetime
+    updated_at: datetime
+
+
+class LogoTargetDetailResponse(BaseModel):
+    target: LogoTargetResponse
+    active: ActiveLogoResponse | None
+    history: list[LogoHistoryResponse]
+    history_next_cursor: str | None
+    latest_operation: LogoOperationResponse | None
+
+
+class LogoEvidenceResponse(BaseModel):
     id: UUID
     target_kind: LogoTargetKind
     target_key: str
@@ -98,34 +258,204 @@ class LogoResponse(BaseModel):
     usage_context: str
     legal_note: str
     public_attribution: str | None
-    content_sha256: str | None
-    width: int | None
-    height: int | None
-    url: str | None
-    url_expires_at: datetime | None
     created_at: datetime
 
 
 class LogoUploadIntentResponse(BaseModel):
-    logo: LogoResponse
-    upload: LogoUploadGrant
+    logo: LogoEvidenceResponse
+    operation: LogoOperationResponse
+    upload: LogoUploadGrant | None
 
 
-async def _validate_target(session: DBSession, kind: str, key: str) -> None:
+@dataclass(frozen=True, slots=True)
+class _Target:
+    kind: LogoTargetKind
+    key: str
+    label: str
+    parent_label: str | None
+    editorial_state: str | None
+
+
+def _target_response(target: _Target) -> LogoTargetResponse:
+    return LogoTargetResponse(
+        kind=target.kind,
+        key=target.key,
+        label=target.label,
+        parent_label=target.parent_label,
+        editorial_state=target.editorial_state,
+    )
+
+
+def _manufacturer_label(row: CatalogueManufacturer, locale: str) -> str:
+    localized = row.display_name_ru if locale == "ru" else row.display_name_en
+    return localized or row.name
+
+
+def _series_label(row: CatalogueSeries, locale: str) -> str:
+    localized = row.display_name_ru if locale == "ru" else row.display_name_en
+    return localized or row.name
+
+
+def _group_label(key: str, locale: str) -> str:
+    labels = _GROUP_LABELS.get(key, (key, key))
+    return labels[1] if locale == "ru" else labels[0]
+
+
+async def _validate_target(session: DBSession, kind: str, key: str, locale: str) -> _Target:
     if kind == "manufacturer_group":
         if key not in PUBLIC_MANUFACTURER_GROUPS:
             raise auth_error("CATALOGUE_LOGO_TARGET_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-        return
+        return _Target("manufacturer_group", key, _group_label(key, locale), None, None)
     try:
         target_id = UUID(key)
     except ValueError as exc:
         raise auth_error("CATALOGUE_LOGO_TARGET_NOT_FOUND", status.HTTP_404_NOT_FOUND) from exc
-    model = CatalogueManufacturer if kind == "manufacturer" else CatalogueSeries
-    if await session.get(model, target_id) is None:
+    if kind == "manufacturer":
+        row = await session.get(CatalogueManufacturer, target_id)
+        if row is None:
+            raise auth_error("CATALOGUE_LOGO_TARGET_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        return _Target(
+            "manufacturer",
+            str(row.id),
+            _manufacturer_label(row, locale),
+            None,
+            row.editorial_state,
+        )
+    if kind != "series":
         raise auth_error("CATALOGUE_LOGO_TARGET_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    result = (
+        await session.execute(
+            select(CatalogueSeries, CatalogueManufacturer)
+            .join(
+                CatalogueManufacturer,
+                CatalogueManufacturer.id == CatalogueSeries.manufacturer_id,
+            )
+            .where(CatalogueSeries.id == target_id)
+        )
+    ).one_or_none()
+    if result is None:
+        raise auth_error("CATALOGUE_LOGO_TARGET_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    series, manufacturer = result
+    return _Target(
+        "series",
+        str(series.id),
+        _series_label(series, locale),
+        _manufacturer_label(manufacturer, locale),
+        series.editorial_state,
+    )
 
 
-async def _response(row: CatalogueLogo, storage: ObjectStorage, settings: Settings) -> LogoResponse:
+def _request_fingerprint(kind: str, payload: dict[str, object]) -> bytes:
+    body = json.dumps(
+        {"schema": "catalogue-logo-command-v1", "kind": kind, **payload},
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return hashlib.sha256(body).digest()
+
+
+def _cursor(payload: dict[str, object]) -> str:
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+
+
+def _decode_cursor(value: str, *, expected: dict[str, object]) -> dict[str, object]:
+    try:
+        padding = "=" * (-len(value) % 4)
+        payload = json.loads(base64.urlsafe_b64decode(value + padding))
+    except (ValueError, TypeError, json.JSONDecodeError) as exc:
+        raise auth_error(
+            "CATALOGUE_LOGO_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from exc
+    if not isinstance(payload, dict) or any(
+        payload.get(key) != item for key, item in expected.items()
+    ):
+        raise auth_error("CATALOGUE_LOGO_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+    return cast(dict[str, object], payload)
+
+
+def _search_pattern(value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+def _target_lock_key(kind: str, key: str) -> int:
+    digest = hashlib.sha256(f"catalogue-logo\0{kind}\0{key}".encode()).digest()
+    return int.from_bytes(digest[:8], "big", signed=True)
+
+
+async def _lock_target(session: DBSession, kind: str, key: str) -> None:
+    await session.execute(
+        text("SELECT pg_advisory_xact_lock(:lock_key)"),
+        {"lock_key": _target_lock_key(kind, key)},
+    )
+
+
+async def _active_logo(
+    session: DBSession, kind: str, key: str, *, for_update: bool = False
+) -> CatalogueLogo | None:
+    statement = select(CatalogueLogo).where(
+        CatalogueLogo.target_kind == kind,
+        CatalogueLogo.target_key == key,
+        CatalogueLogo.status == "active",
+    )
+    if for_update:
+        statement = statement.with_for_update()
+    return cast(CatalogueLogo | None, await session.scalar(statement))
+
+
+def _technical(row: CatalogueLogo) -> LogoTechnicalSummary:
+    return LogoTechnicalSummary(
+        logo_id=row.id,
+        content_sha256=row.content_sha256.hex() if row.content_sha256 else None,
+        width=row.width,
+        height=row.height,
+    )
+
+
+def _evidence(row: CatalogueLogo) -> LogoEvidenceResponse:
+    return LogoEvidenceResponse(
+        id=row.id,
+        target_kind=cast(LogoTargetKind, row.target_kind),
+        target_key=row.target_key,
+        status=row.status,
+        original_filename=row.original_filename,
+        rights_basis=cast(LogoRightsBasis, row.rights_basis),
+        source_url=row.source_url,
+        rights_holder=row.rights_holder,
+        author=row.author,
+        usage_context=row.usage_context,
+        legal_note=row.legal_note,
+        public_attribution=row.public_attribution,
+        created_at=row.created_at,
+    )
+
+
+def _operation(row: CatalogueLogoOperation) -> LogoOperationResponse:
+    return LogoOperationResponse(
+        id=row.id,
+        operation_kind=cast(Literal["activate", "disable"], row.operation_kind),
+        target_kind=cast(LogoTargetKind, row.target_kind),
+        target_key=row.target_key,
+        logo_id=row.logo_id,
+        expected_active_logo_id=row.expected_active_logo_id,
+        status=cast(LogoOperationStatus, row.status),
+        result_code=row.result_code,
+        failure_code=row.failure_code,
+        retryable=row.retryable,
+        reconciliation_required=row.reconciliation_required,
+        activated_at=row.activated_at,
+        verified_at=row.verified_at,
+        completed_at=row.completed_at,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+    )
+
+
+async def _public_response(
+    row: CatalogueLogo, storage: ObjectStorage, settings: Settings
+) -> LogoResponse:
     url = None
     expires_at = None
     if row.status == "active" and row.display_storage_key:
@@ -138,13 +468,8 @@ async def _response(row: CatalogueLogo, storage: ObjectStorage, settings: Settin
         target_kind=cast(LogoTargetKind, row.target_kind),
         target_key=row.target_key,
         status=row.status,
-        original_filename=row.original_filename,
         rights_basis=cast(LogoRightsBasis, row.rights_basis),
         source_url=row.source_url,
-        rights_holder=row.rights_holder,
-        author=row.author,
-        usage_context=row.usage_context,
-        legal_note=row.legal_note,
         public_attribution=row.public_attribution,
         content_sha256=row.content_sha256.hex() if row.content_sha256 else None,
         width=row.width,
@@ -161,43 +486,417 @@ async def active_logo_projection(
     settings: Settings,
     targets: list[tuple[str, str]],
 ) -> dict[tuple[str, str], LogoResponse]:
-    if not targets:
+    exact_targets = list(dict.fromkeys(targets))
+    if not exact_targets:
         return {}
-    rows = (
+    rows = list(
         await session.scalars(
             select(CatalogueLogo).where(
                 CatalogueLogo.status == "active",
-                CatalogueLogo.target_kind.in_({kind for kind, _key in targets}),
+                tuple_(CatalogueLogo.target_kind, CatalogueLogo.target_key).in_(exact_targets),
             )
         )
-    ).all()
-    wanted = set(targets)
-    matching = [row for row in rows if (row.target_kind, row.target_key) in wanted]
+    )
     try:
-        projected = await asyncio.gather(*(_response(row, storage, settings) for row in matching))
+        projected = await asyncio.gather(
+            *(_public_response(row, storage, settings) for row in rows)
+        )
     except StorageError:
-        # Logos are optional presentation. A grant outage retains localized text
-        # fallback rather than taking down the Catalogue read surface.
         return {}
     return {
-        (row.target_kind, row.target_key): value
-        for row, value in zip(matching, projected, strict=True)
+        (row.target_kind, row.target_key): value for row, value in zip(rows, projected, strict=True)
     }
 
 
-@router.get("", response_model=list[LogoResponse])
-async def list_logos(
-    request: Request, _auth: OwnerAdminAuth, session: DBSession, storage: Storage
-) -> list[LogoResponse]:
-    rows = (
-        await session.scalars(
-            select(CatalogueLogo).order_by(
-                CatalogueLogo.target_kind, CatalogueLogo.target_key, CatalogueLogo.created_at.desc()
+@router.get("/targets", response_model=LogoTargetSearchResponse)
+async def search_logo_targets(
+    request: Request,
+    auth: OwnerAdminAuth,
+    session: DBSession,
+    q: Annotated[str, Query(max_length=100)] = "",
+    target_kind: Annotated[LogoTargetKind | None, Query()] = None,
+    limit: Annotated[int, Query(ge=1, le=50)] = 20,
+    cursor: str | None = None,
+) -> LogoTargetSearchResponse:
+    locale = requested_locale(request, auth.user.preferred_locale)
+    normalized_q = q.strip().casefold()
+    expected: dict[str, object] = {
+        "v": 1,
+        "q": normalized_q,
+        "kind": target_kind,
+        "locale": locale,
+    }
+    after: tuple[int, str, str] | None = None
+    if cursor:
+        decoded = _decode_cursor(cursor, expected=expected)
+        try:
+            after = (
+                int(str(decoded["rank"])),
+                str(decoded["label"]),
+                str(decoded["key"]),
+            )
+        except (KeyError, TypeError, ValueError) as exc:
+            raise auth_error(
+                "CATALOGUE_LOGO_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+            ) from exc
+
+    candidates: list[tuple[int, str, str, _Target]] = []
+    requested_kinds = [target_kind] if target_kind else list(_TARGET_KIND_RANK)
+    pattern = _search_pattern(q.strip()) if q.strip() else None
+
+    if "manufacturer_group" in requested_kinds:
+        rank = _TARGET_KIND_RANK["manufacturer_group"]
+        for key in PUBLIC_MANUFACTURER_GROUPS:
+            label = _group_label(key, locale)
+            sortable = label.casefold()
+            if normalized_q and normalized_q not in f"{label} {key}".casefold():
+                continue
+            if after and (rank, sortable, key) <= after:
+                continue
+            candidates.append(
+                (rank, sortable, key, _Target("manufacturer_group", key, label, None, None))
+            )
+
+    if "manufacturer" in requested_kinds:
+        rank = _TARGET_KIND_RANK["manufacturer"]
+        localized = (
+            func.coalesce(
+                CatalogueManufacturer.display_name_ru,
+                CatalogueManufacturer.display_name_en,
+                CatalogueManufacturer.name,
+            )
+            if locale == "ru"
+            else func.coalesce(
+                CatalogueManufacturer.display_name_en,
+                CatalogueManufacturer.display_name_ru,
+                CatalogueManufacturer.name,
             )
         )
-    ).all()
-    settings = cast(Settings, request.app.state.settings)
-    return list(await asyncio.gather(*(_response(row, storage, settings) for row in rows)))
+        sort_label = func.lower(localized)
+        manufacturer_statement = select(CatalogueManufacturer).where(
+            CatalogueManufacturer.editorial_state != "archived"
+        )
+        if pattern:
+            manufacturer_statement = manufacturer_statement.where(
+                or_(
+                    CatalogueManufacturer.name.ilike(pattern, escape="\\"),
+                    CatalogueManufacturer.display_name_en.ilike(pattern, escape="\\"),
+                    CatalogueManufacturer.display_name_ru.ilike(pattern, escape="\\"),
+                )
+            )
+        if after:
+            after_rank, after_label, after_key = after
+            if rank < after_rank:
+                manufacturer_statement = manufacturer_statement.where(text("false"))
+            elif rank == after_rank:
+                manufacturer_statement = manufacturer_statement.where(
+                    or_(
+                        sort_label > after_label,
+                        and_(
+                            sort_label == after_label,
+                            sql_cast(CatalogueManufacturer.id, String) > after_key,
+                        ),
+                    )
+                )
+        rows = list(
+            await session.scalars(
+                manufacturer_statement.order_by(sort_label, CatalogueManufacturer.id).limit(
+                    limit + 1
+                )
+            )
+        )
+        for row in rows:
+            label = _manufacturer_label(row, locale)
+            candidates.append(
+                (
+                    rank,
+                    label.casefold(),
+                    str(row.id),
+                    _Target("manufacturer", str(row.id), label, None, row.editorial_state),
+                )
+            )
+
+    if "series" in requested_kinds:
+        rank = _TARGET_KIND_RANK["series"]
+        localized = (
+            func.coalesce(
+                CatalogueSeries.display_name_ru,
+                CatalogueSeries.display_name_en,
+                CatalogueSeries.name,
+            )
+            if locale == "ru"
+            else func.coalesce(
+                CatalogueSeries.display_name_en,
+                CatalogueSeries.display_name_ru,
+                CatalogueSeries.name,
+            )
+        )
+        parent = (
+            func.coalesce(
+                CatalogueManufacturer.display_name_ru,
+                CatalogueManufacturer.display_name_en,
+                CatalogueManufacturer.name,
+            )
+            if locale == "ru"
+            else func.coalesce(
+                CatalogueManufacturer.display_name_en,
+                CatalogueManufacturer.display_name_ru,
+                CatalogueManufacturer.name,
+            )
+        )
+        sort_label = func.lower(localized)
+        series_statement = (
+            select(CatalogueSeries, CatalogueManufacturer)
+            .join(
+                CatalogueManufacturer,
+                CatalogueManufacturer.id == CatalogueSeries.manufacturer_id,
+            )
+            .where(CatalogueSeries.editorial_state != "archived")
+        )
+        if pattern:
+            series_statement = series_statement.where(
+                or_(
+                    CatalogueSeries.name.ilike(pattern, escape="\\"),
+                    CatalogueSeries.display_name_en.ilike(pattern, escape="\\"),
+                    CatalogueSeries.display_name_ru.ilike(pattern, escape="\\"),
+                    parent.ilike(pattern, escape="\\"),
+                )
+            )
+        if after:
+            after_rank, after_label, after_key = after
+            if rank < after_rank:
+                series_statement = series_statement.where(text("false"))
+            elif rank == after_rank:
+                series_statement = series_statement.where(
+                    or_(
+                        sort_label > after_label,
+                        and_(
+                            sort_label == after_label,
+                            sql_cast(CatalogueSeries.id, String) > after_key,
+                        ),
+                    )
+                )
+        results = (
+            await session.execute(
+                series_statement.order_by(sort_label, CatalogueSeries.id).limit(limit + 1)
+            )
+        ).all()
+        for row, manufacturer in results:
+            label = _series_label(row, locale)
+            candidates.append(
+                (
+                    rank,
+                    label.casefold(),
+                    str(row.id),
+                    _Target(
+                        "series",
+                        str(row.id),
+                        label,
+                        _manufacturer_label(manufacturer, locale),
+                        row.editorial_state,
+                    ),
+                )
+            )
+
+    candidates.sort(key=lambda value: value[:3])
+    has_more = len(candidates) > limit
+    page = candidates[:limit]
+    next_cursor = None
+    if has_more and page:
+        rank, label, key, _target = page[-1]
+        next_cursor = _cursor({**expected, "rank": rank, "label": label, "key": key})
+    return LogoTargetSearchResponse(
+        items=[_target_response(target) for _rank, _label, _key, target in page],
+        next_cursor=next_cursor,
+        limit=limit,
+    )
+
+
+async def _active_admin_response(
+    row: CatalogueLogo | None, storage: ObjectStorage, settings: Settings
+) -> ActiveLogoResponse | None:
+    if row is None:
+        return None
+    url = None
+    expires_at = None
+    preview_state: Literal["available", "temporarily_unavailable", "unavailable"] = "unavailable"
+    if row.display_storage_key:
+        try:
+            grant = await storage.create_read_grant(
+                key=row.display_storage_key,
+                expires_seconds=settings.s3_read_grant_seconds,
+            )
+            url, expires_at, preview_state = grant.url, grant.expires_at, "available"
+        except StorageError:
+            preview_state = "temporarily_unavailable"
+    return ActiveLogoResponse(
+        id=row.id,
+        status=row.status,
+        original_filename=row.original_filename,
+        rights_basis=cast(LogoRightsBasis, row.rights_basis),
+        public_attribution=row.public_attribution,
+        preview_state=preview_state,
+        preview_url=url,
+        preview_expires_at=expires_at,
+        created_at=row.created_at,
+        technical=_technical(row),
+    )
+
+
+@router.get("/targets/{target_kind}/{target_key}", response_model=LogoTargetDetailResponse)
+async def get_logo_target(
+    target_kind: LogoTargetKind,
+    target_key: str,
+    request: Request,
+    auth: OwnerAdminAuth,
+    session: DBSession,
+    storage: Storage,
+    history_limit: Annotated[int, Query(ge=1, le=25)] = 10,
+    history_cursor: str | None = None,
+) -> LogoTargetDetailResponse:
+    locale = requested_locale(request, auth.user.preferred_locale)
+    target = await _validate_target(session, target_kind, target_key, locale)
+    active = await _active_logo(session, target_kind, target_key)
+    statement = select(CatalogueLogo).where(
+        CatalogueLogo.target_kind == target_kind,
+        CatalogueLogo.target_key == target_key,
+    )
+    expected: dict[str, object] = {"v": 1, "kind": target_kind, "key": target_key}
+    if history_cursor:
+        decoded = _decode_cursor(history_cursor, expected=expected)
+        try:
+            before_at = datetime.fromisoformat(str(decoded["created_at"]))
+            before_id = str(UUID(str(decoded["id"])))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise auth_error(
+                "CATALOGUE_LOGO_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+            ) from exc
+        statement = statement.where(
+            or_(
+                CatalogueLogo.created_at < before_at,
+                and_(
+                    CatalogueLogo.created_at == before_at,
+                    sql_cast(CatalogueLogo.id, String) < before_id,
+                ),
+            )
+        )
+    rows = list(
+        await session.scalars(
+            statement.order_by(CatalogueLogo.created_at.desc(), CatalogueLogo.id.desc()).limit(
+                history_limit + 1
+            )
+        )
+    )
+    has_more = len(rows) > history_limit
+    rows = rows[:history_limit]
+    operations: dict[UUID, CatalogueLogoOperation] = {}
+    if rows:
+        operation_rows = list(
+            await session.scalars(
+                select(CatalogueLogoOperation)
+                .where(CatalogueLogoOperation.logo_id.in_([row.id for row in rows]))
+                .order_by(
+                    CatalogueLogoOperation.created_at.desc(), CatalogueLogoOperation.id.desc()
+                )
+            )
+        )
+        for operation in operation_rows:
+            operations.setdefault(operation.logo_id, operation)
+    latest_operation = await session.scalar(
+        select(CatalogueLogoOperation)
+        .where(
+            CatalogueLogoOperation.owner_user_id == auth.user.id,
+            CatalogueLogoOperation.target_kind == target_kind,
+            CatalogueLogoOperation.target_key == target_key,
+        )
+        .order_by(CatalogueLogoOperation.created_at.desc(), CatalogueLogoOperation.id.desc())
+        .limit(1)
+    )
+    next_cursor = None
+    if has_more and rows:
+        next_cursor = _cursor(
+            {
+                **expected,
+                "created_at": rows[-1].created_at.isoformat(),
+                "id": str(rows[-1].id),
+            }
+        )
+    return LogoTargetDetailResponse(
+        target=_target_response(target),
+        active=await _active_admin_response(
+            active, storage, cast(Settings, request.app.state.settings)
+        ),
+        history=[
+            LogoHistoryResponse(
+                id=row.id,
+                status=row.status,
+                original_filename=row.original_filename,
+                rights_basis=cast(LogoRightsBasis, row.rights_basis),
+                public_attribution=row.public_attribution,
+                actor_label="Owner Admin" if row.uploaded_by_user_id else "System",
+                result_code=operations[row.id].result_code if row.id in operations else None,
+                failure_code=operations[row.id].failure_code if row.id in operations else None,
+                created_at=row.created_at,
+                disabled_at=row.disabled_at,
+                technical=_technical(row),
+            )
+            for row in rows
+        ],
+        history_next_cursor=next_cursor,
+        latest_operation=_operation(latest_operation) if latest_operation else None,
+    )
+
+
+@router.get("/operations/{operation_id}", response_model=LogoOperationResponse)
+async def get_logo_operation(
+    operation_id: UUID, auth: OwnerAdminAuth, session: DBSession
+) -> LogoOperationResponse:
+    operation = await session.get(CatalogueLogoOperation, operation_id)
+    if operation is None or operation.owner_user_id != auth.user.id:
+        raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return _operation(operation)
+
+
+@router.get("/{logo_id}/evidence", response_model=LogoEvidenceResponse)
+async def get_logo_evidence(
+    logo_id: UUID, _auth: OwnerAdminAuth, session: DBSession
+) -> LogoEvidenceResponse:
+    row = await session.get(CatalogueLogo, logo_id)
+    if row is None:
+        raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return _evidence(row)
+
+
+async def _upload_intent_response(
+    operation: CatalogueLogoOperation,
+    row: CatalogueLogo,
+    request: Request,
+    storage: ObjectStorage,
+) -> LogoUploadIntentResponse:
+    upload = None
+    if operation.status in {"awaiting_upload", "failed"} and (
+        operation.status != "failed" or operation.retryable
+    ):
+        settings = cast(Settings, request.app.state.settings)
+        try:
+            grant = await storage.create_upload_grant(
+                key=row.quarantine_storage_key,
+                max_bytes=settings.media_max_input_bytes,
+                expires_seconds=settings.s3_upload_grant_seconds,
+            )
+        except StorageError as exc:
+            raise auth_error(
+                "MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE
+            ) from exc
+        upload = LogoUploadGrant(
+            url=grant.url,
+            fields=grant.fields,
+            expires_at=grant.expires_at,
+            maximum_bytes=settings.media_max_input_bytes,
+        )
+    return LogoUploadIntentResponse(
+        logo=_evidence(row), operation=_operation(operation), upload=upload
+    )
 
 
 @router.post("/upload-intent", response_model=LogoUploadIntentResponse, status_code=201)
@@ -208,150 +907,582 @@ async def create_logo_upload_intent(
     session: DBSession,
     storage: Storage,
 ) -> LogoUploadIntentResponse:
-    settings = cast(Settings, request.app.state.settings)
-    logo_id = uuid4()
-    key = f"catalogue-logos/quarantine/{logo_id}"
-    expiry = utcnow() + timedelta(seconds=settings.s3_upload_grant_seconds)
+    owner_id = auth.user.id
+    locale = requested_locale(request, auth.user.preferred_locale)
+    fingerprint = _request_fingerprint("activate", payload.model_dump(mode="json"))
+    operation: CatalogueLogoOperation | None = None
+    row: CatalogueLogo | None = None
+    try:
+        async with session.begin():
+            await _lock_target(session, payload.target_kind, payload.target_key)
+            operation = await session.scalar(
+                select(CatalogueLogoOperation).where(
+                    CatalogueLogoOperation.owner_user_id == owner_id,
+                    CatalogueLogoOperation.idempotency_key == payload.idempotency_key,
+                )
+            )
+            if operation is not None:
+                if operation.request_fingerprint != fingerprint:
+                    raise auth_error(
+                        "CATALOGUE_LOGO_IDEMPOTENCY_CONFLICT", status.HTTP_409_CONFLICT
+                    )
+                row = await session.get(CatalogueLogo, operation.logo_id)
+            else:
+                await _validate_target(session, payload.target_kind, payload.target_key, locale)
+                active = await _active_logo(
+                    session, payload.target_kind, payload.target_key, for_update=True
+                )
+                if (active.id if active else None) != payload.expected_active_logo_id:
+                    raise auth_error("CATALOGUE_LOGO_ACTIVE_STALE", status.HTTP_409_CONFLICT)
+                logo_id = uuid4()
+                row = CatalogueLogo(
+                    id=logo_id,
+                    target_kind=payload.target_kind,
+                    target_key=payload.target_key,
+                    status="awaiting_upload",
+                    original_filename=payload.filename,
+                    declared_media_type=payload.media_type,
+                    quarantine_storage_key=f"catalogue-logos/quarantine/{logo_id}",
+                    rights_basis=payload.rights_basis,
+                    source_url=str(payload.source_url) if payload.source_url is not None else None,
+                    rights_holder=payload.rights_holder,
+                    author=payload.author,
+                    usage_context=payload.usage_context,
+                    legal_note=payload.legal_note,
+                    public_attribution=payload.public_attribution,
+                    uploaded_by_user_id=owner_id,
+                )
+                operation = CatalogueLogoOperation(
+                    id=uuid4(),
+                    owner_user_id=owner_id,
+                    idempotency_key=payload.idempotency_key,
+                    operation_kind="activate",
+                    request_fingerprint=fingerprint,
+                    target_kind=payload.target_kind,
+                    target_key=payload.target_key,
+                    logo_id=logo_id,
+                    expected_active_logo_id=payload.expected_active_logo_id,
+                    expected_content_sha256=bytes.fromhex(payload.expected_content_sha256),
+                    status="awaiting_upload",
+                )
+                session.add_all([row, operation])
+                await session.flush()
+                audit(
+                    session,
+                    action="catalogue.logo_activation_authorized",
+                    actor_user_id=owner_id,
+                    target_user_id=None,
+                    resource_type="catalogue_logo_operation",
+                    resource_id=operation.id,
+                    request_id=getattr(request.state, "request_id", None),
+                    metadata={
+                        "target_kind": payload.target_kind,
+                        "target_key": payload.target_key,
+                        "logo_id": str(logo_id),
+                    },
+                )
+    except IntegrityError:
+        await session.rollback()
+        operation = await session.scalar(
+            select(CatalogueLogoOperation).where(
+                CatalogueLogoOperation.owner_user_id == owner_id,
+                CatalogueLogoOperation.idempotency_key == payload.idempotency_key,
+            )
+        )
+        if operation is None or operation.request_fingerprint != fingerprint:
+            raise auth_error(
+                "CATALOGUE_LOGO_IDEMPOTENCY_CONFLICT", status.HTTP_409_CONFLICT
+            ) from None
+        row = await session.get(CatalogueLogo, operation.logo_id)
+    if operation is None or row is None:  # pragma: no cover - guarded above
+        raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return await _upload_intent_response(operation, row, request, storage)
+
+
+async def _record_failure(
+    session: DBSession,
+    operation_id: UUID,
+    *,
+    code: str,
+    retryable: bool,
+    execution_token: UUID | None = None,
+) -> CatalogueLogoOperation:
     async with session.begin():
-        await _validate_target(session, payload.target_kind, payload.target_key)
-        row = CatalogueLogo(
-            id=logo_id,
-            target_kind=payload.target_kind,
-            target_key=payload.target_key,
-            status="awaiting_upload",
-            original_filename=payload.filename,
-            declared_media_type=payload.media_type,
-            quarantine_storage_key=key,
-            rights_basis=payload.rights_basis,
-            source_url=str(payload.source_url) if payload.source_url is not None else None,
-            rights_holder=payload.rights_holder,
-            author=payload.author,
-            usage_context=payload.usage_context,
-            legal_note=payload.legal_note,
-            public_attribution=payload.public_attribution,
-            uploaded_by_user_id=auth.user.id,
+        operation = await session.scalar(
+            select(CatalogueLogoOperation)
+            .where(CatalogueLogoOperation.id == operation_id)
+            .with_for_update()
         )
-        session.add(row)
-        audit(
+        if operation is None:
+            raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        if execution_token is not None and operation.execution_token != execution_token:
+            return operation
+        operation.status = "failed"
+        operation.failure_code = code
+        operation.result_code = None
+        operation.retryable = retryable
+        operation.execution_token = None
+        operation.processing_lease_expires_at = None
+        if not retryable:
+            operation.completed_at = utcnow()
+            logo = await session.get(CatalogueLogo, operation.logo_id)
+            if logo is not None and logo.status == "awaiting_upload":
+                logo.status = "failed"
+    return operation
+
+
+async def _reconcile_operation_storage(
+    session: DBSession, storage: ObjectStorage, operation_id: UUID
+) -> bool:
+    async with session.begin():
+        locked = await session.scalar(
+            select(CatalogueLogoOperation)
+            .where(CatalogueLogoOperation.id == operation_id)
+            .with_for_update()
+        )
+        if locked is None:
+            return False
+        # A retry takes the same row lock before assigning a new execution token.
+        # Keep it for the reference check and exact deletes so reconciliation
+        # cannot race a resumed operation that reuses these deterministic keys.
+        if locked.status not in {"failed", "stale"} or locked.execution_token is not None:
+            return False
+        keys = [
+            key
+            for key in (locked.original_storage_key, locked.display_storage_key)
+            if key is not None
+        ]
+        if not keys:
+            locked.reconciliation_required = False
+            return True
+        referenced = int(
+            (
+                await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueLogo)
+                    .where(
+                        or_(
+                            CatalogueLogo.original_storage_key.in_(keys),
+                            CatalogueLogo.display_storage_key.in_(keys),
+                        )
+                    )
+                )
+            )
+            or 0
+        )
+        if referenced:
+            locked.reconciliation_required = False
+            return True
+        try:
+            for key in keys:
+                await storage.delete(key=key)
+        except StorageError:
+            locked.reconciliation_required = True
+            return False
+        locked.original_storage_key = None
+        locked.display_storage_key = None
+        locked.reconciliation_required = False
+        return True
+
+
+async def _verify_activation(
+    session: DBSession, storage: ObjectStorage, operation_id: UUID
+) -> CatalogueLogoOperation:
+    operation = await session.get(CatalogueLogoOperation, operation_id)
+    if operation is None:
+        raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    logo = await session.get(CatalogueLogo, operation.logo_id)
+    if logo is None or operation.activated_at is None or not logo.display_storage_key:
+        await session.rollback()
+        return await _record_failure(
             session,
-            action="catalogue.logo_upload_intent_created",
-            actor_user_id=auth.user.id,
-            target_user_id=None,
-            resource_type="catalogue_logo",
-            resource_id=row.id,
-            request_id=getattr(request.state, "request_id", None),
-            metadata={"target_kind": payload.target_kind, "target_key": payload.target_key},
+            operation_id,
+            code="CATALOGUE_LOGO_ACTIVATION_POSTCONDITION_FAILED",
+            retryable=False,
         )
-    grant = await storage.create_upload_grant(
-        key=key,
-        max_bytes=settings.media_max_input_bytes,
-        expires_seconds=settings.s3_upload_grant_seconds,
-    )
-    return LogoUploadIntentResponse(
-        logo=await _response(row, storage, settings),
-        upload=LogoUploadGrant(
-            url=grant.url,
-            fields=grant.fields,
-            expires_at=expiry,
-            maximum_bytes=settings.media_max_input_bytes,
-        ),
-    )
+    try:
+        metadata = await storage.head(key=logo.display_storage_key)
+        if metadata.byte_size <= 0:
+            raise StorageNotFound("empty derivative")
+    except StorageError:
+        await session.rollback()
+        async with session.begin():
+            operation = await session.scalar(
+                select(CatalogueLogoOperation)
+                .where(CatalogueLogoOperation.id == operation_id)
+                .with_for_update()
+            )
+            if operation is None:
+                raise auth_error(
+                    "CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND
+                ) from None
+            operation.status = "succeeded_preview_unavailable"
+            operation.result_code = "CATALOGUE_LOGO_ACTIVATED_PREVIEW_UNAVAILABLE"
+            operation.failure_code = "CATALOGUE_LOGO_PREVIEW_UNAVAILABLE"
+            operation.retryable = True
+            operation.completed_at = utcnow()
+        return cast(CatalogueLogoOperation, operation)
+    await session.rollback()
+    async with session.begin():
+        operation = await session.scalar(
+            select(CatalogueLogoOperation)
+            .where(CatalogueLogoOperation.id == operation_id)
+            .with_for_update()
+        )
+        if operation is None:
+            raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        operation.status = "succeeded"
+        operation.result_code = (
+            "CATALOGUE_LOGO_ACTIVATED"
+            if logo.status == "active"
+            else "CATALOGUE_LOGO_ACTIVATED_THEN_SUPERSEDED"
+        )
+        operation.failure_code = None
+        operation.retryable = False
+        operation.verified_at = utcnow()
+        operation.completed_at = operation.verified_at
+    return cast(CatalogueLogoOperation, operation)
 
 
-@router.post("/{logo_id}/finalize", response_model=LogoResponse)
-async def finalize_logo(
-    logo_id: UUID,
+@router.post("/operations/{operation_id}/finalize", response_model=LogoOperationResponse)
+async def finalize_logo_operation(
+    operation_id: UUID,
     request: Request,
     auth: OwnerAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
-) -> LogoResponse:
-    settings = cast(Settings, request.app.state.settings)
+) -> LogoOperationResponse:
+    owner_id = auth.user.id
+    operation = await session.get(CatalogueLogoOperation, operation_id)
+    if (
+        operation is None
+        or operation.owner_user_id != owner_id
+        or operation.operation_kind != "activate"
+    ):
+        raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    if operation.status in {"succeeded", "succeeded_preview_unavailable", "stale"}:
+        return _operation(operation)
+    if operation.status == "failed" and not operation.retryable:
+        return _operation(operation)
+    if operation.status == "activated":
+        await session.rollback()
+        return _operation(await _verify_activation(session, storage, operation.id))
+
+    await session.rollback()
+    execution_token = uuid4()
     async with session.begin():
-        row = await session.get(CatalogueLogo, logo_id)
-        if row is None or row.status != "awaiting_upload":
-            raise auth_error("CATALOGUE_LOGO_NOT_PENDING", status.HTTP_409_CONFLICT)
+        operation = await session.scalar(
+            select(CatalogueLogoOperation)
+            .where(CatalogueLogoOperation.id == operation_id)
+            .with_for_update()
+        )
+        if operation is None or operation.owner_user_id != owner_id:
+            raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        if operation.status == "processing" and (
+            operation.processing_lease_expires_at is not None
+            and operation.processing_lease_expires_at > utcnow()
+        ):
+            return _operation(operation)
+        if operation.status not in {"awaiting_upload", "processing", "failed"}:
+            return _operation(operation)
+        if operation.status == "failed" and not operation.retryable:
+            return _operation(operation)
+        operation.status = "processing"
+        operation.failure_code = None
+        operation.result_code = None
+        operation.retryable = False
+        operation.completed_at = None
+        operation.execution_token = execution_token
+        operation.processing_lease_expires_at = utcnow() + _PROCESSING_LEASE
+        operation.attempt_count += 1
+        logo = await session.get(CatalogueLogo, operation.logo_id)
+        if logo is None:
+            raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+
+    settings = cast(Settings, request.app.state.settings)
     try:
-        body = await storage.get(key=row.quarantine_storage_key)
-        processed = await asyncio.to_thread(process_image, body, row.declared_media_type, settings)
+        body = await storage.get(key=logo.quarantine_storage_key)
+        digest = hashlib.sha256(body).digest()
+        if digest != operation.expected_content_sha256:
+            failed = await _record_failure(
+                session,
+                operation.id,
+                code="CATALOGUE_LOGO_CONTENT_CHANGED",
+                retryable=False,
+                execution_token=execution_token,
+            )
+            return _operation(failed)
+        processed = await asyncio.to_thread(process_image, body, logo.declared_media_type, settings)
         display = await asyncio.to_thread(
             normalize_logo_derivative,
             next(value for value in processed.derivatives if value.kind == "gallery"),
         )
     except ImageRejected as exc:
-        raise auth_error(exc.code, status.HTTP_422_UNPROCESSABLE_CONTENT) from exc
-    except StorageError as exc:
-        raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
-    digest = hashlib.sha256(body).digest()
+        failed = await _record_failure(
+            session,
+            operation.id,
+            code=exc.code,
+            retryable=False,
+            execution_token=execution_token,
+        )
+        return _operation(failed)
+    except StorageError:
+        failed = await _record_failure(
+            session,
+            operation.id,
+            code="MEDIA_STORAGE_UNAVAILABLE",
+            retryable=True,
+            execution_token=execution_token,
+        )
+        return _operation(failed)
+
     suffix = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}[
         processed.detected_media_type
     ]
-    original_key = f"catalogue-logos/{logo_id}/original.{suffix}"
-    display_key = f"catalogue-logos/{logo_id}/display.webp"
-    await storage.put(key=original_key, body=body, content_type=processed.detected_media_type)
-    await storage.put(key=display_key, body=display.body, content_type=display.media_type)
+    original_key = f"catalogue-logos/operations/{operation.id}/original.{suffix}"
+    display_key = f"catalogue-logos/operations/{operation.id}/display.webp"
     async with session.begin():
-        row = await session.scalar(
-            select(CatalogueLogo).where(CatalogueLogo.id == logo_id).with_for_update()
+        locked = await session.scalar(
+            select(CatalogueLogoOperation)
+            .where(CatalogueLogoOperation.id == operation.id)
+            .with_for_update()
         )
-        if row is None or row.status != "awaiting_upload":
-            raise auth_error("CATALOGUE_LOGO_NOT_PENDING", status.HTTP_409_CONFLICT)
-        await session.execute(
-            update(CatalogueLogo)
-            .where(
-                CatalogueLogo.target_kind == row.target_kind,
-                CatalogueLogo.target_key == row.target_key,
-                CatalogueLogo.status == "active",
-                CatalogueLogo.id != row.id,
-            )
-            .values(status="disabled", disabled_at=utcnow(), disabled_by_user_id=auth.user.id)
-        )
-        row.status = "active"
-        row.detected_media_type = processed.detected_media_type
-        row.original_storage_key = original_key
-        row.display_storage_key = display_key
-        row.byte_size = processed.byte_size
-        row.width = processed.width
-        row.height = processed.height
-        row.content_sha256 = digest
-        audit(
+        if locked is None:
+            raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        if locked.execution_token != execution_token:
+            return _operation(locked)
+        locked.original_storage_key = original_key
+        locked.display_storage_key = display_key
+        locked.processing_lease_expires_at = utcnow() + _PROCESSING_LEASE
+    try:
+        await storage.put(key=original_key, body=body, content_type=processed.detected_media_type)
+        await storage.put(key=display_key, body=display.body, content_type=display.media_type)
+    except StorageError:
+        failed = await _record_failure(
             session,
-            action="catalogue.logo_activated",
-            actor_user_id=auth.user.id,
-            target_user_id=None,
-            resource_type="catalogue_logo",
-            resource_id=row.id,
-            request_id=getattr(request.state, "request_id", None),
-            metadata={"target_kind": row.target_kind, "target_key": row.target_key},
+            operation.id,
+            code="MEDIA_STORAGE_UNAVAILABLE",
+            retryable=True,
+            execution_token=execution_token,
         )
-    return await _response(row, storage, settings)
+        if failed.status == "failed":
+            await _reconcile_operation_storage(session, storage, operation.id)
+        return _operation(failed)
+
+    stale = False
+    try:
+        async with session.begin():
+            await _lock_target(session, operation.target_kind, operation.target_key)
+            operation = await session.scalar(
+                select(CatalogueLogoOperation)
+                .where(CatalogueLogoOperation.id == operation.id)
+                .with_for_update()
+            )
+            if operation is None or operation.owner_user_id != owner_id:
+                raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+            if operation.execution_token != execution_token:
+                return _operation(operation)
+            logo = await session.scalar(
+                select(CatalogueLogo).where(CatalogueLogo.id == operation.logo_id).with_for_update()
+            )
+            current = await _active_logo(
+                session, operation.target_kind, operation.target_key, for_update=True
+            )
+            if logo is None:
+                raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+            if (current.id if current else None) != operation.expected_active_logo_id:
+                operation.status = "stale"
+                operation.result_code = "CATALOGUE_LOGO_ACTIVE_STALE"
+                operation.failure_code = "CATALOGUE_LOGO_ACTIVE_STALE"
+                operation.retryable = False
+                operation.execution_token = None
+                operation.processing_lease_expires_at = None
+                operation.completed_at = utcnow()
+                logo.status = "failed"
+                stale = True
+            else:
+                if current is not None and current.id != logo.id:
+                    current.status = "disabled"
+                    current.disabled_at = utcnow()
+                    current.disabled_by_user_id = owner_id
+                    # The partial unique index is an additional invariant. Flush the
+                    # old version first so ORM statement ordering cannot transiently
+                    # produce two active rows inside this serialized cutover.
+                    await session.flush()
+                logo.status = "active"
+                logo.detected_media_type = processed.detected_media_type
+                logo.original_storage_key = original_key
+                logo.display_storage_key = display_key
+                logo.byte_size = processed.byte_size
+                logo.width = processed.width
+                logo.height = processed.height
+                logo.content_sha256 = digest
+                operation.status = "activated"
+                operation.result_code = "CATALOGUE_LOGO_ACTIVATED"
+                operation.failure_code = None
+                operation.retryable = True
+                operation.execution_token = None
+                operation.processing_lease_expires_at = None
+                operation.activated_at = utcnow()
+                audit(
+                    session,
+                    action="catalogue.logo_activated",
+                    actor_user_id=owner_id,
+                    target_user_id=None,
+                    resource_type="catalogue_logo_operation",
+                    resource_id=operation.id,
+                    request_id=getattr(request.state, "request_id", None),
+                    metadata={
+                        "target_kind": logo.target_kind,
+                        "target_key": logo.target_key,
+                        "logo_id": str(logo.id),
+                    },
+                )
+    except SQLAlchemyError:
+        await session.rollback()
+        failed = await _record_failure(
+            session,
+            operation_id,
+            code="CATALOGUE_LOGO_ACTIVATION_TRANSACTION_FAILED",
+            retryable=True,
+            execution_token=execution_token,
+        )
+        if failed.status == "failed":
+            await _reconcile_operation_storage(session, storage, operation_id)
+        return _operation(failed)
+    if stale:
+        await _reconcile_operation_storage(session, storage, operation.id)
+        refreshed = await session.get(CatalogueLogoOperation, operation.id)
+        return _operation(refreshed or operation)
+    return _operation(await _verify_activation(session, storage, operation.id))
 
 
-@router.post("/{logo_id}/disable", response_model=LogoResponse)
-async def disable_logo(
-    logo_id: UUID,
-    request: Request,
+@router.post("/operations/{operation_id}/retry-verification", response_model=LogoOperationResponse)
+async def retry_logo_verification(
+    operation_id: UUID,
     auth: OwnerAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
-) -> LogoResponse:
-    async with session.begin():
-        row = await session.scalar(
-            select(CatalogueLogo).where(CatalogueLogo.id == logo_id).with_for_update()
+) -> LogoOperationResponse:
+    owner_id = auth.user.id
+    operation = await session.get(CatalogueLogoOperation, operation_id)
+    if operation is None or operation.owner_user_id != owner_id:
+        raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    if operation.status not in {"activated", "succeeded_preview_unavailable", "succeeded"}:
+        raise auth_error("CATALOGUE_LOGO_VERIFICATION_RETRY_INVALID", status.HTTP_409_CONFLICT)
+    if operation.status == "succeeded":
+        return _operation(operation)
+    await session.rollback()
+    return _operation(await _verify_activation(session, storage, operation.id))
+
+
+@router.post("/{logo_id}/disable", response_model=LogoOperationResponse)
+async def disable_logo(
+    logo_id: UUID,
+    payload: LogoDisableRequest,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+) -> LogoOperationResponse:
+    owner_id = auth.user.id
+    if payload.expected_active_logo_id != logo_id:
+        raise auth_error("CATALOGUE_LOGO_DISABLE_STALE", status.HTTP_409_CONFLICT)
+    fingerprint = _request_fingerprint(
+        "disable",
+        {
+            "logo_id": str(logo_id),
+            "expected_active_logo_id": str(payload.expected_active_logo_id),
+            "idempotency_key": str(payload.idempotency_key),
+        },
+    )
+    existing = await session.scalar(
+        select(CatalogueLogoOperation).where(
+            CatalogueLogoOperation.owner_user_id == owner_id,
+            CatalogueLogoOperation.idempotency_key == payload.idempotency_key,
         )
-        if row is None:
-            raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-        if row.status == "active":
-            row.status = "disabled"
-            row.disabled_at = utcnow()
-            row.disabled_by_user_id = auth.user.id
-            audit(
-                session,
-                action="catalogue.logo_disabled",
-                actor_user_id=auth.user.id,
-                target_user_id=None,
-                resource_type="catalogue_logo",
-                resource_id=row.id,
-                request_id=getattr(request.state, "request_id", None),
+    )
+    if existing is not None:
+        if existing.request_fingerprint != fingerprint:
+            raise auth_error("CATALOGUE_LOGO_IDEMPOTENCY_CONFLICT", status.HTTP_409_CONFLICT)
+        return _operation(existing)
+    await session.rollback()
+    try:
+        async with session.begin():
+            logo = await session.get(CatalogueLogo, logo_id)
+            if logo is None:
+                raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+            await _lock_target(session, logo.target_kind, logo.target_key)
+            existing = await session.scalar(
+                select(CatalogueLogoOperation).where(
+                    CatalogueLogoOperation.owner_user_id == owner_id,
+                    CatalogueLogoOperation.idempotency_key == payload.idempotency_key,
+                )
             )
-    return await _response(row, storage, cast(Settings, request.app.state.settings))
+            if existing is not None:
+                if existing.request_fingerprint != fingerprint:
+                    raise auth_error(
+                        "CATALOGUE_LOGO_IDEMPOTENCY_CONFLICT", status.HTTP_409_CONFLICT
+                    )
+                operation = existing
+            else:
+                logo = await session.scalar(
+                    select(CatalogueLogo).where(CatalogueLogo.id == logo_id).with_for_update()
+                )
+                if logo is None:
+                    raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+                current = await _active_logo(
+                    session, logo.target_kind, logo.target_key, for_update=True
+                )
+                now = utcnow()
+                operation = CatalogueLogoOperation(
+                    id=uuid4(),
+                    owner_user_id=owner_id,
+                    idempotency_key=payload.idempotency_key,
+                    operation_kind="disable",
+                    request_fingerprint=fingerprint,
+                    target_kind=logo.target_kind,
+                    target_key=logo.target_key,
+                    logo_id=logo.id,
+                    expected_active_logo_id=logo.id,
+                    expected_content_sha256=None,
+                    status="succeeded",
+                    completed_at=now,
+                )
+                if current is not None and current.id == logo.id:
+                    logo.status = "disabled"
+                    logo.disabled_at = now
+                    logo.disabled_by_user_id = owner_id
+                    operation.result_code = "CATALOGUE_LOGO_DISABLED"
+                    operation.verified_at = now
+                    audit(
+                        session,
+                        action="catalogue.logo_disabled",
+                        actor_user_id=owner_id,
+                        target_user_id=None,
+                        resource_type="catalogue_logo_operation",
+                        resource_id=operation.id,
+                        request_id=getattr(request.state, "request_id", None),
+                        metadata={"logo_id": str(logo.id)},
+                    )
+                elif current is None and logo.status == "disabled":
+                    operation.result_code = "CATALOGUE_LOGO_ALREADY_DISABLED"
+                    operation.verified_at = now
+                else:
+                    operation.status = "stale"
+                    operation.result_code = "CATALOGUE_LOGO_DISABLE_STALE"
+                    operation.failure_code = "CATALOGUE_LOGO_DISABLE_STALE"
+                session.add(operation)
+                await session.flush()
+    except IntegrityError:
+        await session.rollback()
+        operation = await session.scalar(
+            select(CatalogueLogoOperation).where(
+                CatalogueLogoOperation.owner_user_id == owner_id,
+                CatalogueLogoOperation.idempotency_key == payload.idempotency_key,
+            )
+        )
+        if operation is None or operation.request_fingerprint != fingerprint:
+            raise auth_error(
+                "CATALOGUE_LOGO_IDEMPOTENCY_CONFLICT", status.HTTP_409_CONFLICT
+            ) from None
+    return _operation(operation)

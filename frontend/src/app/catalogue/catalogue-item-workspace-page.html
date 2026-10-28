@@ -260,7 +260,9 @@
               [attr.data-state]="
                 uploadStage() !== 'idle'
                   ? uploadStage()
-                  : (candidate()?.status ?? candidateEntry()?.status ?? 'missing')
+                  : relevantQuickIntent()?.status
+                    ? relevantQuickIntent()!.status
+                    : (candidate()?.status ?? candidateEntry()?.status ?? 'missing')
               "
             >
               <span i18n="@@catalogueWorkspaceStateMedia">Media</span>
@@ -542,6 +544,17 @@
                   </div>
                 }
               }
+              @case ('quick_publish') {
+                <button
+                  class="quiet secondary-action"
+                  type="button"
+                  (click)="refreshProcessing()"
+                  [disabled]="busy()"
+                  i18n="@@catalogueQuickPublishRefresh"
+                >
+                  Refresh Quick Publish status
+                </button>
+              }
               @case ('replace') {
                 <button
                   class="quiet secondary-action"
@@ -562,14 +575,26 @@
                 }
               }
               @default {
-                <button
-                  class="quiet"
-                  type="button"
-                  (click)="loadWorkspace(false)"
-                  i18n="@@refreshAction"
-                >
-                  Refresh
-                </button>
+                @if (relevantQuickIntent()?.can_retry_verification) {
+                  <button
+                    class="primary primary-action"
+                    type="button"
+                    (click)="retryQuickPublishVerification()"
+                    [disabled]="busy()"
+                    i18n="@@catalogueQuickPublishRetryVerification"
+                  >
+                    Retry public verification
+                  </button>
+                } @else {
+                  <button
+                    class="quiet"
+                    type="button"
+                    (click)="loadWorkspace(false)"
+                    i18n="@@refreshAction"
+                  >
+                    Refresh
+                  </button>
+                }
               }
             }
 
@@ -614,7 +639,7 @@
             </button>
           </div>
 
-          <form class="upload-form" (ngSubmit)="uploadCandidate()">
+          <form class="upload-form" (ngSubmit)="uploadCandidate('candidate')">
             <div class="file-preview">
               <div class="image-frame">
                 @if (filePreviewUrl) {
@@ -795,21 +820,71 @@
                 >
               </label>
 
-              @if (uploadDisabledReason(); as reason) {
+              @if (recordState() === 'draft') {
+                <label class="check-row quick-record-confirmation">
+                  <input
+                    type="checkbox"
+                    name="workspaceQuickPublishDraftConfirmed"
+                    [ngModel]="quickPublishDraftConfirmed()"
+                    (ngModelChange)="quickPublishDraftConfirmed.set($event)"
+                  />
+                  <span i18n="@@catalogueQuickPublishDraftConfirmation">
+                    For “Save and publish”, I also authorize publication of this exact draft model
+                    version. Later edits require a new authorization.
+                  </span>
+                </label>
+              }
+
+              @if (uploadDisabledReason('candidate'); as reason) {
                 <p id="workspace-upload-reason" class="action-reason" role="status">{{ reason }}</p>
               }
-              <button
-                class="primary primary-action"
-                type="submit"
-                [disabled]="!!uploadDisabledReason() || busy()"
-                [attr.aria-describedby]="uploadDisabledReason() ? 'workspace-upload-reason' : null"
-              >
-                @if (uploadStage() === 'uploading') {
-                  <span i18n="@@catalogueMediaUploading">Uploading and validating image…</span>
-                } @else {
-                  <span i18n="@@catalogueWorkspaceUploadCandidate">Upload candidate</span>
-                }
-              </button>
+              @if (
+                !uploadDisabledReason('candidate') && uploadDisabledReason('quick_publish');
+                as quickReason
+              ) {
+                <p id="workspace-quick-publish-reason" class="action-reason" role="status">
+                  {{ quickReason }}
+                </p>
+              }
+              <div class="upload-actions">
+                <button
+                  class="quiet secondary-action"
+                  type="submit"
+                  [disabled]="!!uploadDisabledReason('candidate') || busy()"
+                  [attr.aria-describedby]="
+                    uploadDisabledReason('candidate') ? 'workspace-upload-reason' : null
+                  "
+                  i18n="@@catalogueQuickPublishSaveCandidate"
+                >
+                  Save as candidate
+                </button>
+                <div class="quick-publish-action">
+                  <button
+                    class="primary primary-action"
+                    type="button"
+                    (click)="uploadCandidate('quick_publish')"
+                    [disabled]="!!uploadDisabledReason('quick_publish') || busy()"
+                    [attr.aria-describedby]="
+                      uploadDisabledReason('quick_publish')
+                        ? uploadDisabledReason('candidate')
+                          ? 'workspace-upload-reason'
+                          : 'workspace-quick-publish-reason'
+                        : 'workspace-quick-publish-explanation'
+                    "
+                    i18n="@@catalogueQuickPublishSaveAndPublish"
+                  >
+                    Save and publish
+                  </button>
+                  <p
+                    id="workspace-quick-publish-explanation"
+                    i18n="@@catalogueQuickPublishExplanation"
+                  >
+                    You confirm that this exact image matches the model. After technical processing,
+                    the server will select, mark suitable, publish and verify it without more
+                    clicks.
+                  </p>
+                </div>
+              </div>
             </div>
           </form>
         </section>

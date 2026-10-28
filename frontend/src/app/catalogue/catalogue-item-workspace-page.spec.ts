@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
@@ -12,6 +12,7 @@ import {
   CatalogueIllustrationReviewDetail,
   CatalogueMediaService,
   CatalogueMediaSubmission,
+  CatalogueQuickPublishIntent,
 } from '../core/catalogue-media.service';
 import { CatalogueService } from '../core/catalogue.service';
 import { CatalogueItemWorkspacePage } from './catalogue-item-workspace-page';
@@ -24,10 +25,16 @@ describe('CatalogueItemWorkspacePage', () => {
   let catalogue: ReturnType<typeof catalogueApi>;
   let router: { navigate: ReturnType<typeof vi.fn>; navigateByUrl: ReturnType<typeof vi.fn> };
 
-  async function render(options: { owner?: boolean; itemId?: string } = {}): Promise<void> {
+  async function render(
+    options: {
+      owner?: boolean;
+      itemId?: string;
+      mediaOverride?: ReturnType<typeof mediaApi>;
+    } = {},
+  ): Promise<void> {
     authUser = signal(user(options.owner ?? true));
     authoring = authoringApi();
-    media = mediaApi();
+    media = options.mediaOverride ?? mediaApi();
     catalogue = catalogueApi();
     router = {
       navigate: vi.fn(() => Promise.resolve(true)),
@@ -57,7 +64,131 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
   }
 
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    TestBed.resetTestingModule();
+  });
+
+  it('offers one deferred action and one explicit Owner Quick Publish action', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      showUpload: { set(value: boolean): void };
+    };
+    component.showUpload.set(true);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Save as candidate');
+    expect(root.textContent).toContain('Save and publish');
+    expect(root.textContent).toContain(
+      'the server will select, mark suitable, publish and verify it without more clicks',
+    );
+  });
+
+  it('sends one exact Quick Publish authorization and never chains privileged browser calls', async () => {
+    await render();
+    const intent = quickIntent({ status: 'processing', current_step: 'processing' });
+    media.createQuickPublishIntent.mockReturnValueOnce(
+      of({
+        submission: { ...candidate(), status: 'awaiting_upload' as const },
+        upload: {
+          url: 'https://storage.test/upload',
+          fields: { key: 'quarantine/key' },
+          expires_at: '2026-10-28T12:00:00Z',
+          maximum_bytes: 20 * 1024 * 1024,
+        },
+        intent,
+      }),
+    );
+    media.finalize.mockReturnValueOnce(of({ ...candidate(), status: 'quarantined' as const }));
+    media.getLatestQuickPublishIntent.mockReturnValue(of(intent));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve({ ok: true })),
+    );
+    const component = fixture.componentInstance as unknown as {
+      selectedFile: File;
+      rightsConfirmed: boolean;
+      uploadCandidate(mode: 'quick_publish'): Promise<void>;
+    };
+    component.selectedFile = new File(['synthetic'], 'owner-checked.png', {
+      type: 'image/png',
+    });
+    component.rightsConfirmed = true;
+
+    await component.uploadCandidate('quick_publish');
+    fixture.detectChanges();
+
+    expect(media.createQuickPublishIntent).toHaveBeenCalledWith(
+      'item-a',
+      'owner-checked.png',
+      'image/png',
+      expect.objectContaining({ rights_basis: 'own_work', rights_confirmed: true }),
+      expect.objectContaining({
+        expectedItemLockVersion: 4,
+        authorizeRecordPublication: false,
+      }),
+    );
+    expect(media.finalize).toHaveBeenCalledTimes(1);
+    expect(media.approve).not.toHaveBeenCalled();
+    expect(media.selectCandidate).not.toHaveBeenCalled();
+    expect(media.decideIllustration).not.toHaveBeenCalled();
+    expect(media.publishItem).not.toHaveBeenCalled();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('File is being processed');
+  });
+
+  it('requires a separate exact-draft publication confirmation only for Quick Publish', async () => {
+    await render();
+    const draftRecord = { ...record(), editorial_state: 'draft' as const };
+    const draftReview = { ...review(), editorial_state: 'draft' as const };
+    const component = fixture.componentInstance as unknown as {
+      record: { set(value: typeof draftRecord): void };
+      review: { set(value: typeof draftReview): void };
+      showUpload: { set(value: boolean): void };
+      selectedFile: File;
+      rightsConfirmed: boolean;
+      quickPublishDraftConfirmed: { set(value: boolean): void };
+    };
+    component.record.set(draftRecord);
+    component.review.set(draftReview);
+    component.showUpload.set(true);
+    component.selectedFile = new File(['synthetic'], 'draft.png', { type: 'image/png' });
+    component.rightsConfirmed = true;
+    fixture.detectChanges();
+
+    const buttons = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('button'),
+    ];
+    const candidateButton = buttons.find((button) =>
+      button.textContent?.includes('Save as candidate'),
+    );
+    const quickButton = buttons.find((button) => button.textContent?.includes('Save and publish'));
+    expect(candidateButton?.disabled).toBe(false);
+    expect(quickButton?.disabled).toBe(true);
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'may make this exact draft model public',
+    );
+
+    component.quickPublishDraftConfirmed.set(true);
+    fixture.detectChanges();
+    expect(quickButton?.disabled).toBe(false);
+  });
+
+  it('restores a durable publishing state after reload without repeating domain mutations', async () => {
+    const durableMedia = mediaApi();
+    durableMedia.getLatestQuickPublishIntent.mockReturnValue(
+      of(quickIntent({ status: 'advancing', current_step: 'image_publication' })),
+    );
+    await render({ mediaOverride: durableMedia });
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Publishing image');
+    expect(root.textContent).toContain('server is completing the authorized technical review');
+    expect(media.approve).not.toHaveBeenCalled();
+    expect(media.selectCandidate).not.toHaveBeenCalled();
+    expect(media.decideIllustration).not.toHaveBeenCalled();
+    expect(media.publishItem).not.toHaveBeenCalled();
+  });
 
   it('shows five compact states and reuses an existing candidate without forcing re-upload', async () => {
     await render();
@@ -242,7 +373,7 @@ describe('CatalogueItemWorkspacePage', () => {
     );
     expect(
       [...root.querySelectorAll<HTMLButtonElement>('button')].find((button) =>
-        button.textContent?.includes('Upload candidate'),
+        button.textContent?.includes('Save as candidate'),
       )?.disabled,
     ).toBe(true);
   });
@@ -519,6 +650,31 @@ function candidate(): CatalogueMediaSubmission {
   };
 }
 
+function quickIntent(
+  overrides: Partial<CatalogueQuickPublishIntent> = {},
+): CatalogueQuickPublishIntent {
+  return {
+    id: 'quick-intent-a',
+    catalogue_item_id: 'item-a',
+    catalogue_media_id: 'media-a',
+    status: 'processing',
+    current_step: 'processing',
+    error_code: null,
+    initial_editorial_state: 'published',
+    authorize_record_publication: false,
+    publication_id: null,
+    public_derivative_id: null,
+    finalized_at: '2026-10-28T09:00:00Z',
+    verified_at: null,
+    completed_at: null,
+    created_at: '2026-10-28T09:00:00Z',
+    updated_at: '2026-10-28T09:00:00Z',
+    can_retry_verification: false,
+    steps: [],
+    ...overrides,
+  };
+}
+
 function authoringApi() {
   return {
     list: vi.fn((kind: string) =>
@@ -558,6 +714,19 @@ function mediaApi() {
     getItemPublication: vi.fn(() => of(publication())),
     getForReview: vi.fn(() => of(candidate())),
     getSubmission: vi.fn(() => of(candidate())),
+    getLatestQuickPublishIntent: vi.fn(
+      () =>
+        throwError(
+          () =>
+            new HttpErrorResponse({
+              status: 404,
+              error: { detail: { code: 'CATALOGUE_QUICK_PUBLISH_NOT_FOUND' } },
+            }),
+        ) as Observable<CatalogueQuickPublishIntent>,
+    ),
+    getQuickPublishIntent: vi.fn(),
+    retryQuickPublishVerification: vi.fn(),
+    createQuickPublishIntent: vi.fn(),
     createUploadIntent: vi.fn(),
     finalize: vi.fn(),
     approve: vi.fn(() => of(candidate())),

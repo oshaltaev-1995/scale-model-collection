@@ -263,6 +263,52 @@ export interface CatalogueMediaUploadIntent {
   };
 }
 
+export type CatalogueQuickPublishStatus =
+  | 'awaiting_upload'
+  | 'processing'
+  | 'advancing'
+  | 'stale'
+  | 'blocked'
+  | 'failed'
+  | 'verification_failed'
+  | 'published';
+
+export interface CatalogueQuickPublishStep {
+  step_name: string;
+  attempt_number: number;
+  status: string;
+  outcome_code: string;
+  domain_resource_type: string | null;
+  domain_resource_id: string | null;
+  created_at: string;
+}
+
+export interface CatalogueQuickPublishIntent {
+  id: string;
+  catalogue_item_id: string;
+  catalogue_media_id: string;
+  status: CatalogueQuickPublishStatus;
+  current_step: string;
+  error_code: string | null;
+  initial_editorial_state: 'draft' | 'published';
+  authorize_record_publication: boolean;
+  publication_id: string | null;
+  public_derivative_id: string | null;
+  finalized_at: string | null;
+  verified_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  can_retry_verification: boolean;
+  steps: CatalogueQuickPublishStep[];
+}
+
+export interface CatalogueQuickPublishUploadIntent {
+  submission: CatalogueMediaSubmission;
+  upload: CatalogueMediaUploadIntent['upload'] | null;
+  intent: CatalogueQuickPublishIntent;
+}
+
 export interface CatalogueMediaDeclaration {
   rights_basis: CatalogueMediaSubmissionRightsBasis;
   rights_confirmed: boolean;
@@ -404,6 +450,58 @@ export class CatalogueMediaService {
     );
   }
 
+  createQuickPublishIntent(
+    catalogueItemId: string,
+    filename: string,
+    mediaType: string,
+    declaration: CatalogueMediaDeclaration,
+    options: {
+      expectedItemLockVersion: number;
+      authorizeRecordPublication: boolean;
+      idempotencyKey: string;
+      contentKind?: CatalogueMediaContentKind;
+      prototypeGranularity?: CatalogueMediaPrototypeGranularity | null;
+      viewType?: string | null;
+    },
+  ): Observable<CatalogueQuickPublishUploadIntent> {
+    return this.http.post<CatalogueQuickPublishUploadIntent>(
+      `${this.apiBase}/catalogue/media/items/${encodeURIComponent(catalogueItemId)}/quick-publish-intents`,
+      {
+        upload: {
+          filename,
+          media_type: mediaType,
+          view_type: options.viewType ?? null,
+          content_kind: options.contentKind ?? 'photograph',
+          prototype_granularity: options.prototypeGranularity ?? null,
+          client_request_id: options.idempotencyKey,
+        },
+        declaration,
+        expected_item_lock_version: options.expectedItemLockVersion,
+        authorize_record_publication: options.authorizeRecordPublication,
+        idempotency_key: options.idempotencyKey,
+      },
+    );
+  }
+
+  getLatestQuickPublishIntent(itemId: string): Observable<CatalogueQuickPublishIntent> {
+    return this.http.get<CatalogueQuickPublishIntent>(
+      `${this.apiBase}/catalogue/media/items/${encodeURIComponent(itemId)}/quick-publish-intent`,
+    );
+  }
+
+  getQuickPublishIntent(intentId: string): Observable<CatalogueQuickPublishIntent> {
+    return this.http.get<CatalogueQuickPublishIntent>(
+      `${this.apiBase}/catalogue/media/quick-publish-intents/${encodeURIComponent(intentId)}`,
+    );
+  }
+
+  retryQuickPublishVerification(intentId: string): Observable<CatalogueQuickPublishIntent> {
+    return this.http.post<CatalogueQuickPublishIntent>(
+      `${this.apiBase}/catalogue/media/quick-publish-intents/${encodeURIComponent(intentId)}/retry-verification`,
+      { idempotency_key: crypto.randomUUID() },
+    );
+  }
+
   finalize(
     id: string,
     declaration: CatalogueMediaDeclaration,
@@ -527,6 +625,10 @@ export class CatalogueMediaService {
       CATALOGUE_ILLUSTRATION_COHORT_NOT_READY: $localize`:@@catalogueIllustrationCohortNotReady:The cohort is not ready for publication yet.`,
       CATALOGUE_ILLUSTRATION_COHORT_STALE: $localize`:@@catalogueIllustrationCohortStale:The cohort changed. Reload its current readiness before publishing.`,
       CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE: $localize`:@@catalogueIllustrationItemPublicationStale:This model changed after you reviewed it. The current state has been reloaded; inspect it before publishing.`,
+      CATALOGUE_QUICK_PUBLISH_ITEM_CHANGED: $localize`:@@catalogueQuickPublishItemChanged:The model changed after Quick Publish was authorized. Review the current facts and start again.`,
+      CATALOGUE_QUICK_PUBLISH_SELECTION_CHANGED: $localize`:@@catalogueQuickPublishSelectionChanged:The selected image changed while Quick Publish was running. Review the current image before trying again.`,
+      CATALOGUE_QUICK_PUBLISH_PUBLICATION_CHANGED: $localize`:@@catalogueQuickPublishPublicationChanged:The public image state changed while Quick Publish was running. Review the current result before trying again.`,
+      CATALOGUE_QUICK_PUBLISH_VERIFICATION_FAILED: $localize`:@@catalogueQuickPublishVerificationFailed:The publication checkpoint was saved, but its public image could not be verified. Retry verification only after storage is available.`,
       CATALOGUE_ILLUSTRATION_ITEM_NOT_READY: $localize`:@@catalogueIllustrationItemNotReady:This model is not ready for image publication. Review the blocking reason first.`,
       CATALOGUE_ILLUSTRATION_PUBLISH_FORBIDDEN: $localize`:@@catalogueIllustrationPublishForbidden:Only an Owner/Admin can change public Catalogue availability.`,
       CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE: $localize`:@@catalogueIllustrationErrorInactive:This prototype candidate is no longer attached to an active Catalogue plan. Reload the review queue.`,

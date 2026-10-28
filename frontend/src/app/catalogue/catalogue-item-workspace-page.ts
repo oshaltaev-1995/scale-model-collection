@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, finalize, firstValueFrom, forkJoin, of } from 'rxjs';
+import { catchError, finalize, firstValueFrom, forkJoin, of, throwError } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import {
@@ -26,7 +26,9 @@ import {
   CatalogueIllustrationMediaHistoryEntry,
   CatalogueIllustrationReviewDetail,
   CatalogueMediaContentKind,
+  CatalogueMediaDeclaration,
   CatalogueMediaPrototypeGranularity,
+  CatalogueQuickPublishIntent,
   CatalogueMediaRightsBasis,
   CatalogueMediaService,
   CatalogueMediaStatus,
@@ -52,8 +54,11 @@ type WorkspaceAction =
   | 'suitability'
   | 'publish_record'
   | 'publish_image'
+  | 'quick_publish'
   | 'replace'
   | 'none';
+
+type UploadMode = 'candidate' | 'quick_publish';
 
 const PROCESSING_STATUSES = new Set<CatalogueMediaStatus>([
   'awaiting_upload',
@@ -93,12 +98,14 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected readonly publication = signal<CatalogueIllustrationItemPublication | null>(null);
   protected readonly publicItem = signal<CatalogueItemReference | null>(null);
   protected readonly candidate = signal<CatalogueMediaSubmission | null>(null);
+  protected readonly quickIntent = signal<CatalogueQuickPublishIntent | null>(null);
   protected readonly activeCandidateId = signal('');
   protected readonly publicImageLoaded = signal(false);
   protected readonly publicImageFailed = signal(false);
   protected readonly verificationPending = signal(false);
   protected readonly showUpload = signal(false);
   protected readonly uploadStage = signal<'idle' | 'uploading' | 'processing'>('idle');
+  protected readonly quickPublishDraftConfirmed = signal(false);
   protected readonly confirmRecordPublication = signal(false);
   protected readonly confirmImagePublication = signal(false);
   protected readonly showRevoke = signal(false);
@@ -150,6 +157,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   private clientRequestId: string | null = null;
   private pollTimer?: ReturnType<typeof setTimeout>;
   private pollCount = 0;
+  private quickPollCount = 0;
   private destroyed = false;
 
   ngOnInit(): void {
@@ -425,6 +433,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected taskEyebrow(): string {
     if (!this.isOwner()) return $localize`:@@catalogueWorkspaceReadOnlyEyebrow:Read-only`;
+    if (this.nextAction() === 'quick_publish' || this.quickPublishNeedsReview()) {
+      return $localize`:@@catalogueQuickPublishEyebrow:Quick Publish`;
+    }
     if (this.nextAction() === 'replace') {
       return $localize`:@@catalogueWorkspacePublishedEyebrow:Published`;
     }
@@ -506,15 +517,76 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (this.uploadStage() === 'uploading') {
       return $localize`:@@catalogueMediaUploading:Uploading and validating image…`;
     }
+    const quickIntent = this.relevantQuickIntent();
+    if (quickIntent) return this.quickPublishStatusLabel(quickIntent);
     if (this.uploadStage() === 'processing') {
       return $localize`:@@catalogueMediaStatusProcessing:Processing`;
     }
     return this.candidateStatusLabel(this.candidate()?.status ?? this.candidateEntry()?.status);
   }
 
+  protected quickPublishStatusLabel(intent = this.quickIntent()): string {
+    if (!intent) return '';
+    return {
+      awaiting_upload: $localize`:@@catalogueQuickPublishUploadIncomplete:File transfer incomplete`,
+      processing: $localize`:@@catalogueQuickPublishProcessing:File is being processed`,
+      advancing: $localize`:@@catalogueQuickPublishPublishing:Publishing image`,
+      published: $localize`:@@catalogueQuickPublishCompleted:Publication completed`,
+      stale: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
+      blocked: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
+      failed: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
+      verification_failed: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
+    }[intent.status];
+  }
+
+  protected quickPublishStatusBody(): string {
+    const intent = this.relevantQuickIntent();
+    if (!intent) return '';
+    if (intent.status === 'awaiting_upload') {
+      return $localize`:@@catalogueQuickPublishUploadInterrupted:The server saved the authorization, but the file transfer was not completed. Choose the file again and start a new Quick Publish intent.`;
+    }
+    if (intent.status === 'processing') {
+      return $localize`:@@catalogueQuickPublishProcessingBody:The server is validating the exact uploaded bytes and creating display derivatives. You may close this page.`;
+    }
+    if (intent.status === 'advancing') {
+      return $localize`:@@catalogueQuickPublishPublishingBody:The server is completing the authorized technical review, exact selection, suitability, publication checkpoint and public verification.`;
+    }
+    if (intent.status === 'published') {
+      return $localize`:@@catalogueQuickPublishCompletedBody:The exact Owner-approved image is available through the verified public Catalogue projection.`;
+    }
+    return this.media.errorMessage(
+      new HttpErrorResponse({
+        status: 409,
+        error: { detail: { code: intent.error_code ?? 'CATALOGUE_MEDIA_UNAVAILABLE' } },
+      }),
+    );
+  }
+
+  protected relevantQuickIntent(): CatalogueQuickPublishIntent | null {
+    const intent = this.quickIntent();
+    if (!intent) return null;
+    if (['awaiting_upload', 'processing', 'advancing'].includes(intent.status)) return intent;
+    return !this.activeCandidateId() || this.activeCandidateId() === intent.catalogue_media_id
+      ? intent
+      : null;
+  }
+
+  protected quickPublishNeedsReview(): boolean {
+    const status = this.relevantQuickIntent()?.status;
+    return Boolean(
+      status &&
+      ['awaiting_upload', 'stale', 'blocked', 'failed', 'verification_failed'].includes(status),
+    );
+  }
+
   protected nextAction(): WorkspaceAction {
     if (!this.isOwner()) return 'none';
     if (!this.itemId) return 'save';
+    const quickIntent = this.relevantQuickIntent();
+    if (quickIntent && ['processing', 'advancing'].includes(quickIntent.status)) {
+      return 'quick_publish';
+    }
+    if (this.quickPublishNeedsReview()) return 'none';
     if (this.uploadStage() !== 'idle') return 'refresh';
     const candidate = this.candidate();
     const entries = this.catalogueCandidates();
@@ -547,6 +619,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (!this.isOwner()) {
       return $localize`:@@catalogueWorkspaceReadOnlyTitle:Read-only review`;
     }
+    if (this.quickPublishNeedsReview()) return this.quickPublishStatusLabel();
     const labels: Record<WorkspaceAction, string> = {
       save: $localize`:@@catalogueWorkspaceNextSave:Save this draft first`,
       upload: $localize`:@@catalogueWorkspaceNextUpload:Add an image candidate`,
@@ -556,6 +629,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       suitability: $localize`:@@catalogueWorkspaceNextSuitability:Confirm that the image matches this model`,
       publish_record: $localize`:@@catalogueWorkspaceNextRecordPublish:Publish the Catalogue record`,
       publish_image: $localize`:@@catalogueWorkspaceNextImagePublish:Publish this model image`,
+      quick_publish: this.quickPublishStatusLabel(),
       replace: $localize`:@@catalogueWorkspaceNextComplete:Image published`,
       none: $localize`:@@catalogueWorkspaceNextReview:Review the current blockers`,
     };
@@ -566,6 +640,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (!this.isOwner()) {
       return $localize`:@@catalogueWorkspaceReadOnlyBody:You can inspect candidates, evidence and publication readiness. Only an Owner/Admin can change global Catalogue media.`;
     }
+    if (this.quickPublishNeedsReview()) return this.quickPublishStatusBody();
     const labels: Record<WorkspaceAction, string> = {
       save: $localize`:@@catalogueWorkspaceNextSaveBody:Create the stable draft before uploading rights-documented media.`,
       upload: $localize`:@@catalogueWorkspaceNextUploadBody:Upload a prepared photograph or illustration. The factory is not required.`,
@@ -575,6 +650,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       suitability: $localize`:@@catalogueWorkspaceNextSuitabilityBody:Confirm the selected bytes against the current model facts.`,
       publish_record: $localize`:@@catalogueWorkspaceNextRecordPublishBody:The image is ready, but the Catalogue record itself is still a draft.`,
       publish_image: $localize`:@@catalogueWorkspaceNextImagePublishBody:All image checks are ready. Publication still requires your explicit confirmation.`,
+      quick_publish: this.quickPublishStatusBody(),
       replace: $localize`:@@catalogueWorkspaceNextCompleteBody:The selected image is visible in the Catalogue. A replacement is optional.`,
       none: this.firstBlocker(),
     };
@@ -641,7 +717,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     else if (this.rightsBasis === 'generated') this.rightsBasis = 'own_work';
   }
 
-  protected uploadDisabledReason(): string {
+  protected uploadDisabledReason(mode: UploadMode = 'candidate'): string {
     if (!this.selectedFile) return $localize`:@@catalogueWorkspaceChooseFile:Choose an image file.`;
     if (!this.rightsConfirmed) {
       return $localize`:@@catalogueMediaErrorConfirmation:Confirm that you have the right to submit this image to the shared Catalogue.`;
@@ -667,53 +743,97 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (this.attributionRequired && !this.publicAttribution.trim()) {
       return $localize`:@@catalogueMediaErrorAttribution:Provide the public attribution required by the licence.`;
     }
+    if (
+      mode === 'quick_publish' &&
+      this.recordState() === 'draft' &&
+      !this.quickPublishDraftConfirmed()
+    ) {
+      return $localize`:@@catalogueQuickPublishDraftConfirmationRequired:Confirm that Quick Publish may make this exact draft model public.`;
+    }
     return '';
   }
 
-  protected async uploadCandidate(): Promise<void> {
+  protected async uploadCandidate(mode: UploadMode = 'candidate'): Promise<void> {
     const file = this.selectedFile;
-    if (!file || !this.itemId || this.uploadDisabledReason() || this.busy()) return;
+    if (!file || !this.itemId || this.uploadDisabledReason(mode) || this.busy()) return;
     this.startMutation();
     this.uploadStage.set('uploading');
     try {
-      const intent = await firstValueFrom(
-        this.media.createUploadIntent(this.itemId, file.name, this.uploadMediaType(file), null, {
-          contentKind: this.contentKind,
-          prototypeGranularity:
-            this.contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
-          clientRequestId: this.clientRequestId,
-        }),
-      );
+      const idempotencyKey = this.clientRequestId ?? crypto.randomUUID();
+      this.clientRequestId = idempotencyKey;
+      const declaration = this.mediaDeclaration();
+      const quick =
+        mode === 'quick_publish'
+          ? await firstValueFrom(
+              this.media.createQuickPublishIntent(
+                this.itemId,
+                file.name,
+                this.uploadMediaType(file),
+                declaration,
+                {
+                  expectedItemLockVersion:
+                    this.record()?.lock_version ?? this.review()?.item_lock_version ?? 0,
+                  authorizeRecordPublication: this.recordState() === 'draft',
+                  idempotencyKey,
+                  contentKind: this.contentKind,
+                  prototypeGranularity:
+                    this.contentKind === 'prototype_illustration'
+                      ? this.prototypeGranularity
+                      : null,
+                },
+              ),
+            )
+          : null;
+      const standard = quick
+        ? null
+        : await firstValueFrom(
+            this.media.createUploadIntent(
+              this.itemId,
+              file.name,
+              this.uploadMediaType(file),
+              null,
+              {
+                contentKind: this.contentKind,
+                prototypeGranularity:
+                  this.contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
+                clientRequestId: idempotencyKey,
+              },
+            ),
+          );
+      const uploadIntent = quick ?? standard;
+      if (!uploadIntent?.upload) throw new Error('CATALOGUE_MEDIA_UPLOAD_GRANT_MISSING');
+      if (quick) this.quickIntent.set(quick.intent);
       const body = new FormData();
-      for (const [key, value] of Object.entries(intent.upload.fields)) body.append(key, value);
+      for (const [key, value] of Object.entries(uploadIntent.upload.fields))
+        body.append(key, value);
       body.append('file', file, file.name);
-      const upload = await fetch(intent.upload.url, { method: 'POST', body, credentials: 'omit' });
+      const upload = await fetch(uploadIntent.upload.url, {
+        method: 'POST',
+        body,
+        credentials: 'omit',
+      });
       if (!upload.ok) throw new Error('CATALOGUE_MEDIA_DIRECT_UPLOAD_FAILED');
       const finalized = await firstValueFrom(
-        this.media.finalize(intent.submission.id, {
-          rights_basis: this.rightsBasis,
-          rights_confirmed: this.rightsConfirmed,
-          source_url: this.sourceUrl.trim() || undefined,
-          licence_name: this.licenceName.trim() || undefined,
-          licence_url: this.licenceUrl.trim() || undefined,
-          permission_reference: this.permissionReference.trim() || undefined,
-          evidence_note: this.evidenceNote.trim() || undefined,
-          attribution_required: this.attributionRequired,
-          public_attribution: this.publicAttribution.trim() || undefined,
-          caption: this.caption.trim() || undefined,
-        }),
+        this.media.finalize(uploadIntent.submission.id, declaration),
       );
       this.candidate.set(finalized);
       this.activeCandidateId.set(finalized.id);
       this.uploadStage.set('processing');
       this.notice.set(
-        $localize`:@@catalogueWorkspaceUploadTransferred:Upload complete. Server processing is still running; nothing has been published.`,
+        mode === 'quick_publish'
+          ? $localize`:@@catalogueQuickPublishAccepted:File transferred. The durable Owner authorization is now running on the server; you may close this page.`
+          : $localize`:@@catalogueWorkspaceUploadTransferred:Upload complete. Server processing is still running; nothing has been published.`,
       );
       this.resetUploadForm();
       this.showUpload.set(false);
-      this.pollCount = 0;
       this.loadWorkspace(false, finalized.id);
-      this.schedulePoll(finalized.id);
+      if (quick) {
+        this.quickPollCount = 0;
+        this.scheduleQuickPoll(quick.intent.id);
+      } else {
+        this.pollCount = 0;
+        this.schedulePoll(finalized.id);
+      }
     } catch (reason) {
       this.uploadStage.set('idle');
       this.error.set(
@@ -726,7 +846,33 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     }
   }
 
+  protected retryQuickPublishVerification(): void {
+    const intent = this.relevantQuickIntent();
+    if (!intent?.can_retry_verification || this.busy()) return;
+    this.startMutation();
+    this.media
+      .retryQuickPublishVerification(intent.id)
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.quickIntent.set(updated);
+          this.notice.set(
+            $localize`:@@catalogueQuickPublishVerificationRetried:Public verification was queued again. No publication decision was repeated.`,
+          );
+          this.quickPollCount = 0;
+          this.scheduleQuickPoll(updated.id);
+        },
+        error: (reason) => this.handleMediaError(reason),
+      });
+  }
+
   protected refreshProcessing(): void {
+    const quickIntent = this.relevantQuickIntent();
+    if (quickIntent && ['processing', 'advancing'].includes(quickIntent.status)) {
+      this.quickPollCount = 0;
+      this.pollQuickIntent(quickIntent.id, false);
+      return;
+    }
     const id = this.activeCandidateId();
     if (!id || this.busy()) return;
     this.pollCount = 0;
@@ -911,13 +1057,25 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
         ? this.authoring.get('items', this.itemId)
         : of<AuthoringRecord | null>(null),
       publicItem: this.catalogue.getItem(this.itemId).pipe(catchError(() => of(null))),
+      quickIntent: this.isOwner()
+        ? this.media
+            .getLatestQuickPublishIntent(this.itemId)
+            .pipe(
+              catchError((reason: unknown) =>
+                reason instanceof HttpErrorResponse && reason.status === 404
+                  ? of<CatalogueQuickPublishIntent | null>(null)
+                  : throwError(() => reason),
+              ),
+            )
+        : of<CatalogueQuickPublishIntent | null>(null),
     })
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        next: ({ review, publication, record, publicItem }) => {
+        next: ({ review, publication, record, publicItem, quickIntent }) => {
           this.review.set(review);
           this.publication.set(publication);
           this.publicItem.set(publicItem);
+          this.quickIntent.set(quickIntent);
           this.publicImageFailed.set(false);
           if (record) {
             this.record.set(record);
@@ -928,12 +1086,21 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           );
           const nextCandidate =
             candidates.find((entry) => entry.id === previousCandidate)?.id ??
+            candidates.find((entry) => entry.id === quickIntent?.catalogue_media_id)?.id ??
             review.selection?.media_id ??
             candidates[0]?.id ??
             '';
           this.activeCandidateId.set(nextCandidate);
           if (nextCandidate) this.loadCandidate(nextCandidate);
           else this.candidate.set(null);
+          if (
+            quickIntent &&
+            ['processing', 'advancing'].includes(quickIntent.status) &&
+            !this.pollTimer
+          ) {
+            this.quickPollCount = 0;
+            this.scheduleQuickPoll(quickIntent.id);
+          }
         },
         error: (reason) => this.handleMediaError(reason),
       });
@@ -953,6 +1120,46 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (this.pollTimer) clearTimeout(this.pollTimer);
     const delay = Math.min(1500 + this.pollCount * 250, 4000);
     this.pollTimer = setTimeout(() => this.pollSubmission(id, true), delay);
+  }
+
+  private scheduleQuickPoll(id: string): void {
+    if (this.destroyed || this.quickPollCount >= MAX_PROCESSING_POLLS) return;
+    if (this.pollTimer) clearTimeout(this.pollTimer);
+    const delay = Math.min(1500 + this.quickPollCount * 250, 4000);
+    this.pollTimer = setTimeout(() => this.pollQuickIntent(id, true), delay);
+  }
+
+  private pollQuickIntent(id: string, automatic: boolean): void {
+    if (this.destroyed || this.busy()) return;
+    if (!automatic) this.busy.set(true);
+    this.media
+      .getQuickPublishIntent(id)
+      .pipe(finalize(() => !automatic && this.busy.set(false)))
+      .subscribe({
+        next: (intent) => {
+          this.quickIntent.set(intent);
+          this.quickPollCount += 1;
+          if (['processing', 'advancing'].includes(intent.status)) {
+            this.uploadStage.set(intent.status === 'processing' ? 'processing' : 'idle');
+            if (automatic && this.quickPollCount < MAX_PROCESSING_POLLS) {
+              this.scheduleQuickPoll(id);
+            } else if (this.quickPollCount >= MAX_PROCESSING_POLLS) {
+              this.notice.set(
+                $localize`:@@catalogueQuickPublishPollingPaused:Quick Publish is still running on the server. Automatic refresh paused; its durable work does not depend on this page.`,
+              );
+            }
+            return;
+          }
+          this.uploadStage.set('idle');
+          if (intent.status === 'published') {
+            this.notice.set(
+              $localize`:@@catalogueQuickPublishVerified:Publication completed. The server verified the public Catalogue DTO and derivative.`,
+            );
+          }
+          this.loadWorkspace(false, intent.catalogue_media_id);
+        },
+        error: (reason) => this.handleMediaError(reason),
+      });
   }
 
   private pollSubmission(id: string, automatic: boolean): void {
@@ -1072,6 +1279,21 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       : '';
   }
 
+  private mediaDeclaration(): CatalogueMediaDeclaration {
+    return {
+      rights_basis: this.rightsBasis,
+      rights_confirmed: this.rightsConfirmed,
+      source_url: this.sourceUrl.trim() || undefined,
+      licence_name: this.licenceName.trim() || undefined,
+      licence_url: this.licenceUrl.trim() || undefined,
+      permission_reference: this.permissionReference.trim() || undefined,
+      evidence_note: this.evidenceNote.trim() || undefined,
+      attribution_required: this.attributionRequired,
+      public_attribution: this.publicAttribution.trim() || undefined,
+      caption: this.caption.trim() || undefined,
+    };
+  }
+
   private resetUploadForm(): void {
     if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
     this.filePreviewUrl = '';
@@ -1089,6 +1311,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.publicAttribution = '';
     this.caption = '';
     this.rightsConfirmed = false;
+    this.quickPublishDraftConfirmed.set(false);
   }
 
   private uploadMediaType(file: File): string {

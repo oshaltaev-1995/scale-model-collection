@@ -204,6 +204,8 @@
 .state-summary
   :is(
     [data-state='processing'],
+    [data-state='advancing'],
+    [data-state='awaiting_upload'],
     [data-state='quarantined'],
     [data-state='pending_review'],
     [data-state='requires_review'],
@@ -215,6 +217,9 @@
 .state-summary
   :is(
     [data-state='failed'],
+    [data-state='blocked'],
+    [data-state='stale'],
+    [data-state='verification_failed'],
     [data-state='replacement_required'],
     [data-state='update_required'],
     [data-state='revoked']
@@ -306,12 +311,6 @@
   height: 100%;
   width: 100%;
 }
-.lineage-note {
-  color: var(--smc-muted);
-  font-size: var(--ov-text-sm);
-  margin: 0;
-}
-
 .task-panel {
   background: var(--smc-accent-soft);
   position: sticky;
@@ -374,150 +373,11 @@
   gap: 0.9rem;
   min-width: 0;
 }
-.file-preview input[type='file'] {
-  max-width: 100%;
-}
 .field-pair {
   display: grid;
   gap: 0.8rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.check-row {
-  align-items: start;
-  display: grid !important;
-  gap: 0.65rem !important;
-  grid-template-columns: auto minmax(0, 1fr);
-}
-.check-row input {
-  margin-top: 0.2rem;
-}
-.rights-confirmation {
-  background: var(--ov-warning-surface);
-  border: 1px solid var(--ov-warning);
-  padding: 0.85rem;
-}
-
-.candidate-count {
-  color: var(--smc-muted);
-  white-space: nowrap;
-}
-.candidate-carousel {
-  min-width: 0;
-  position: relative;
-}
-.candidate-strip {
-  display: flex;
-  gap: 0.8rem;
-  max-width: 100%;
-  overflow-x: auto;
-  padding: 0.2rem 0.25rem 0.65rem;
-  scroll-padding-inline: 0.25rem;
-  scroll-snap-type: inline proximity;
-}
-.candidate-card {
-  background: var(--smc-surface-subtle);
-  color: var(--smc-text);
-  flex: 0 0 14rem;
-  overflow: hidden;
-  padding: 0;
-  scroll-snap-align: start;
-  text-align: start;
-}
-.candidate-card.active {
-  border-color: var(--smc-accent);
-}
-.candidate-thumb {
-  aspect-ratio: 4 / 3;
-  background: var(--smc-surface);
-  display: grid;
-  overflow: hidden;
-}
-.candidate-thumb-empty {
-  align-self: center;
-  color: var(--smc-muted);
-  font-size: 1.5rem;
-  justify-self: center;
-}
-.candidate-copy {
-  display: grid;
-  gap: 0.2rem;
-  padding: 0.7rem;
-}
-.candidate-copy span {
-  color: var(--smc-muted);
-  font-size: var(--ov-text-sm);
-}
-.candidate-nav {
-  align-items: center;
-  background: color-mix(in srgb, var(--smc-surface) 88%, transparent);
-  border-radius: 50%;
-  display: inline-flex;
-  font-size: 1.7rem;
-  height: 2.75rem;
-  justify-content: center;
-  padding: 0;
-  position: absolute;
-  top: 38%;
-  transform: translateY(-50%);
-  width: 2.75rem;
-  z-index: 2;
-}
-.candidate-nav.previous {
-  left: 0.45rem;
-}
-.candidate-nav.next {
-  right: 0.45rem;
-}
-
-.technical-panel[open] > summary {
-  border-bottom: 1px solid var(--smc-border);
-  margin-bottom: 1rem;
-}
-.detail-sections {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.detail-sections > section {
-  background: var(--smc-surface-subtle);
-  display: grid;
-  gap: 0.7rem;
-  min-width: 0;
-  padding: 1rem;
-}
-.detail-sections :is(h3, p) {
-  margin: 0;
-}
-:is(.detail-list, .technical-list) {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0;
-}
-:is(.detail-list, .technical-list) > div {
-  display: grid;
-}
-:is(.detail-list, .technical-list) dt {
-  color: var(--smc-muted);
-  font-size: var(--ov-text-xs);
-}
-:is(.detail-list, .technical-list) dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-.technical-list code {
-  font-size: 0.78rem;
-  word-break: break-all;
-}
-:is(.blocker-list, .history-list) {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding-inline-start: 1.25rem;
-}
-.danger-zone {
-  border: 1px solid var(--smc-danger-border);
-}
-
 @media (max-width: 54rem) {
   .record-editor:not([open]) {
     order: 5;
@@ -534,7 +394,7 @@
   .technical-panel {
     order: 4;
   }
-  :is(.workspace-main, .upload-form, .detail-sections) {
+  :is(.workspace-main, .upload-form) {
     grid-template-columns: minmax(0, 1fr);
   }
   .task-panel {
@@ -590,9 +450,6 @@
   .back-link {
     width: 100%;
   }
-  .candidate-card {
-    flex-basis: calc(100% - 2rem);
-  }
 }
 
 @media (max-width: 23rem) {
@@ -608,8 +465,5 @@
     .technical-panel
   ) {
     padding: 0.85rem;
-  }
-  .candidate-card {
-    flex-basis: calc(100vw - 3.8rem);
   }
 }

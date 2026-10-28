@@ -25570,6 +25570,81 @@
       <trans-unit id="catalogueWorkspaceFactoryLinkedCandidate" datatype="html">
         <source>Factory-linked candidate</source>
       </trans-unit>
+      <trans-unit id="catalogueQuickPublishRefresh" datatype="html">
+        <source> Refresh Quick Publish status </source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishRetryVerification" datatype="html">
+        <source> Retry public verification </source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishDraftConfirmation" datatype="html">
+        <source> For “Save and publish”, I also authorize publication of this exact draft model version. Later edits require a new authorization. </source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishSaveCandidate" datatype="html">
+        <source> Save as candidate </source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishSaveAndPublish" datatype="html">
+        <source> Save and publish </source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishExplanation" datatype="html">
+        <source> You confirm that this exact image matches the model. After technical processing, the server will select, mark suitable, publish and verify it without more clicks. </source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishEyebrow" datatype="html">
+        <source>Quick Publish</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishUploadIncomplete" datatype="html">
+        <source>File transfer incomplete</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishProcessing" datatype="html">
+        <source>File is being processed</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishPublishing" datatype="html">
+        <source>Publishing image</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishCompleted" datatype="html">
+        <source>Publication completed</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishReviewRequired" datatype="html">
+        <source>Review required</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishUploadInterrupted" datatype="html">
+        <source>The server saved the authorization, but the file transfer was not completed. Choose the file again and start a new Quick Publish intent.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishProcessingBody" datatype="html">
+        <source>The server is validating the exact uploaded bytes and creating display derivatives. You may close this page.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishPublishingBody" datatype="html">
+        <source>The server is completing the authorized technical review, exact selection, suitability, publication checkpoint and public verification.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishCompletedBody" datatype="html">
+        <source>The exact Owner-approved image is available through the verified public Catalogue projection.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishDraftConfirmationRequired" datatype="html">
+        <source>Confirm that Quick Publish may make this exact draft model public.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishAccepted" datatype="html">
+        <source>File transferred. The durable Owner authorization is now running on the server; you may close this page.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishVerificationRetried" datatype="html">
+        <source>Public verification was queued again. No publication decision was repeated.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishPollingPaused" datatype="html">
+        <source>Quick Publish is still running on the server. Automatic refresh paused; its durable work does not depend on this page.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishVerified" datatype="html">
+        <source>Publication completed. The server verified the public Catalogue DTO and derivative.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishItemChanged" datatype="html">
+        <source>The model changed after Quick Publish was authorized. Review the current facts and start again.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishSelectionChanged" datatype="html">
+        <source>The selected image changed while Quick Publish was running. Review the current image before trying again.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishPublicationChanged" datatype="html">
+        <source>The public image state changed while Quick Publish was running. Review the current result before trying again.</source>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishVerificationFailed" datatype="html">
+        <source>The publication checkpoint was saved, but its public image could not be verified. Retry verification only after storage is available.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

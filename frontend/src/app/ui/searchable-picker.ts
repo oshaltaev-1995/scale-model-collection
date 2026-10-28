@@ -34,7 +34,12 @@ export class SearchablePicker {
   @Input() value = '';
   @Input() disabled = false;
   @Input() required = false;
+  @Input() remote = false;
+  @Input() loading = false;
+  @Input() hasMore = false;
   @Output() readonly valueChange = new EventEmitter<string>();
+  @Output() readonly queryChange = new EventEmitter<string>();
+  @Output() readonly loadMore = new EventEmitter<void>();
   @ViewChild('queryInput') private queryInput?: ElementRef<HTMLInputElement>;
 
   protected readonly open = signal(false);
@@ -49,6 +54,7 @@ export class SearchablePicker {
   }
 
   protected filteredOptions(): SearchablePickerOption[] {
+    if (this.remote) return this.options;
     const query = this.query.trim().toLocaleLowerCase();
     if (!query) return this.options;
     return this.options.filter((option) =>
@@ -71,6 +77,19 @@ export class SearchablePicker {
       ),
     );
     this.open.set(true);
+    if (this.remote) this.queryChange.emit(this.query);
+  }
+
+  protected updateQuery(): void {
+    this.open.set(true);
+    this.activeIndex.set(0);
+    if (this.remote) this.queryChange.emit(this.query);
+  }
+
+  protected requestMore(event: MouseEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.loadMore.emit();
   }
 
   protected select(option: SearchablePickerOption): void {

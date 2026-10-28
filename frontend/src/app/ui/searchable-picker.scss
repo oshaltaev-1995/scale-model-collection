@@ -90,3 +90,18 @@ small {
   color: var(--smc-muted);
   cursor: default;
 }
+.picker-progress {
+  color: var(--smc-muted);
+  font-size: var(--ov-text-sm);
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+}
+.picker-more {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--smc-border);
+  border-radius: 0;
+  color: var(--brand-link);
+  min-height: 2.75rem;
+  width: 100%;
+}

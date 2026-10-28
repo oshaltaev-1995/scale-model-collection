@@ -1,142 +1,477 @@
 <section class="logo-page">
-  <nav>
-    <a routerLink="/catalogue/manage" i18n="@@catalogueBackToWorkspace"
-      >Back to Catalogue workspace</a
-    >
+  <nav class="breadcrumb">
+    <a [routerLink]="returnTo" i18n="@@catalogueBackToWorkspace">Back to Catalogue workspace</a>
   </nav>
-  <header class="ui-page-header">
+
+  <header class="ui-page-header page-heading">
     <div>
       <p class="ui-eyebrow" i18n="@@catalogueLogoEyebrow">Catalogue identity assets</p>
-      <h1 i18n="@@catalogueLogoTitle">Series and manufacturer logos</h1>
+      <h1 i18n="@@catalogueLogoTitle">Logo editor</h1>
       <p i18n="@@catalogueLogoIntro">
-        Navigation artwork is separate from vehicle media. Each active file keeps its provenance,
-        checksum, usage context and legal basis. Original OMA artwork is not presented as an
-        official manufacturer logo.
+        Find a manufacturer, series or Catalogue section, then review and activate one exact logo.
       </p>
     </div>
+    <app-info-disclosure label="About Catalogue logos" i18n-label="@@catalogueLogoAboutLabel">
+      <p i18n="@@catalogueLogoAbout">
+        Logos are navigation identity assets, separate from vehicle images and personal collection
+        photos. OMA VERSTAS-created artwork is identified as artwork, not as an official mark.
+      </p>
+    </app-info-disclosure>
   </header>
+
   @if (error()) {
-    <p class="inline-error" role="alert">{{ error() }}</p>
+    <p #errorAlert class="inline-error" role="alert" tabindex="-1">{{ error() }}</p>
   }
   @if (notice()) {
-    <p class="success" role="status">{{ notice() }}</p>
+    <p #successStatus class="success" role="status" tabindex="-1">{{ notice() }}</p>
   }
-  <form class="ui-surface logo-form" (ngSubmit)="upload()">
-    <label
-      ><span i18n="@@catalogueLogoTargetType">Target type</span
-      ><select name="logoTargetKind" [(ngModel)]="targetKind" (ngModelChange)="targetKey = ''">
-        <option value="manufacturer_group" i18n="@@catalogueLogoCatalogueSection">
-          Catalogue section
-        </option>
-        <option value="manufacturer" i18n="@@manufacturerLabel">Manufacturer</option>
-        <option value="series" i18n="@@series">Series</option>
-      </select></label
-    >
-    <label
-      ><span i18n="@@catalogueLogoTarget">Exact target</span
-      ><select name="logoTarget" [(ngModel)]="targetKey" required>
-        <option value="" i18n="@@chooseAction">Choose</option>
-        @for (target of availableTargets(); track target.kind + target.key) {
-          <option [value]="target.key">{{ target.label }}</option>
+
+  <section class="ui-surface target-surface" aria-labelledby="logo-target-title">
+    <div class="section-heading">
+      <div>
+        <p class="ui-eyebrow" i18n="@@catalogueLogoStepTarget">1 · Catalogue target</p>
+        <h2 id="logo-target-title" i18n="@@catalogueLogoChooseTarget">
+          Choose where the logo appears
+        </h2>
+      </div>
+    </div>
+    <div class="target-controls">
+      <label>
+        <span i18n="@@catalogueLogoTargetType">Target type</span>
+        <select name="logoTargetKind" [(ngModel)]="targetKind" (ngModelChange)="changeTargetKind()">
+          <option value="manufacturer" i18n="@@manufacturerLabel">Manufacturer</option>
+          <option value="series" i18n="@@series">Series</option>
+          <option value="manufacturer_group" i18n="@@catalogueLogoCatalogueSection">
+            Catalogue section
+          </option>
+        </select>
+      </label>
+      <app-searchable-picker
+        class="target-picker"
+        [label]="targetPickerLabel"
+        [placeholder]="targetPickerPlaceholder"
+        [emptyLabel]="targetPickerEmpty"
+        [options]="pickerOptions()"
+        [value]="targetKey"
+        [loading]="targetLoading()"
+        [hasMore]="!!targetNextCursor()"
+        [remote]="true"
+        [required]="true"
+        (queryChange)="searchTargets($event)"
+        (loadMore)="loadMoreTargets()"
+        (valueChange)="selectTarget($event)"
+      />
+    </div>
+  </section>
+
+  @if (detail(); as targetDetail) {
+    <header class="target-heading">
+      <div>
+        <p class="ui-eyebrow">{{ targetTypeLabel(targetDetail.target.kind) }}</p>
+        <h2>{{ targetDetail.target.label }}</h2>
+        @if (targetDetail.target.parent_label) {
+          <p>{{ targetDetail.target.parent_label }}</p>
         }
-      </select></label
-    >
-    <label
-      ><span i18n="@@catalogueLogoFile">Logo file</span
-      ><input
-        type="file"
-        accept="image/png,image/jpeg,image/webp"
-        (change)="chooseFile($event)"
-        required
-    /></label>
-    <label
-      ><span i18n="@@catalogueMediaRightsBasis">Rights basis</span
-      ><select name="logoRights" [(ngModel)]="rightsBasis">
-        <option value="" i18n="@@catalogueLogoChooseRights">Choose a documented basis</option>
-        <option value="statutory_exception" i18n="@@catalogueLogoStatutoryException">
-          Information use under a documented statutory exception
-        </option>
-        <option value="licensed" i18n="@@catalogueMediaRightsLicensed">Licensed</option>
-        <option value="rights_holder_permission" i18n="@@catalogueMediaRightsPermission">
-          Rights-holder permission
-        </option>
-        <option value="public_domain" i18n="@@catalogueMediaRightsPublicDomain">
-          Public domain
-        </option>
-        <option value="own_work" i18n="@@catalogueMediaRightsOwnWork">Own work</option>
-        <option value="generated" i18n="@@catalogueLogoGeneratedArtwork">
-          Original generated OMA navigation artwork
-        </option>
-      </select></label
-    >
-    <label class="wide"
-      ><span i18n="@@catalogueMediaSourceUrl">Original source URL</span>
-      <input type="url" name="logoSource" [(ngModel)]="sourceUrl" [required]="!localArtwork()" />
-      @if (localArtwork()) {
-        <small i18n="@@catalogueLogoLocalSourceHint">
-          Optional for original local artwork. Record authorship or generation details below instead
-          of inventing an external URL.
-        </small>
+      </div>
+      @if (targetDetail.active) {
+        <span class="status-chip active" i18n="@@catalogueLogoActiveNow">Logo active</span>
+      } @else {
+        <span class="status-chip neutral" i18n="@@catalogueLogoNoLogo">No logo</span>
       }
-    </label>
-    <label
-      ><span i18n="@@catalogueLogoRightsHolder">Rights holder (if established)</span
-      ><input name="logoRightsHolder" [(ngModel)]="rightsHolder"
-    /></label>
-    <label
-      ><span i18n="@@catalogueLogoAuthor">Author (if established)</span
-      ><input name="logoAuthor" [(ngModel)]="author"
-    /></label>
-    <label class="wide"
-      ><span i18n="@@catalogueLogoUsageContext">Allowed display context</span
-      ><textarea name="logoUsage" [(ngModel)]="usageContext" required></textarea>
-    </label>
-    <label class="wide"
-      ><span i18n="@@catalogueLogoLegalNote">File-specific legal note</span
-      ><textarea name="logoLegal" [(ngModel)]="legalNote" required></textarea>
-    </label>
-    <label class="wide"
-      ><span i18n="@@catalogueMediaPublicAttribution">Public attribution text</span
-      ><textarea name="logoAttribution" [(ngModel)]="publicAttribution"></textarea>
-    </label>
-    <button
-      class="primary"
-      type="submit"
-      [disabled]="busy() || !selectedFile || !targetKey || !legalNote || !hasRightsEvidence()"
-      i18n="@@catalogueLogoActivate"
-    >
-      Validate and activate logo
-    </button>
-  </form>
-  <ul class="logo-list">
-    @for (row of logos(); track row.id) {
-      <li class="ui-surface">
-        @if (row.url) {
-          <img [src]="row.url" [alt]="row.target_key" />
-        }
+    </header>
+
+    @if (operation(); as currentOperation) {
+      <section
+        class="operation-banner"
+        [class.attention]="
+          currentOperation.status === 'failed' || currentOperation.status === 'stale'
+        "
+        aria-live="polite"
+      >
         <div>
-          <strong>{{ row.target_kind }} · {{ row.target_key }}</strong>
-          <span>{{ row.status }} · {{ row.rights_basis }}</span>
-          <code>{{ row.content_sha256 || 'pending' }}</code>
-          @if (row.source_url) {
-            <a [href]="row.source_url" target="_blank" rel="noopener noreferrer">{{
-              row.source_url
-            }}</a>
-          } @else {
-            <span i18n="@@catalogueLogoLocalOriginal">Local original; no external source URL</span>
+          <strong>{{ operationTitle(currentOperation) }}</strong>
+          @if (currentOperation.status === 'stale') {
+            <span i18n="@@catalogueLogoStaleExplanation">
+              The public version was preserved. Review the current logo before starting again.
+            </span>
+          } @else if (currentOperation.status === 'processing') {
+            <span i18n="@@catalogueLogoProcessingExplanation">
+              This exact operation is durable; reloading the page will not create another
+              activation.
+            </span>
+          } @else if (currentOperation.status === 'succeeded_preview_unavailable') {
+            <span i18n="@@catalogueLogoPreviewUnavailableExplanation">
+              Activation is recorded. Only the temporary preview is unavailable.
+            </span>
           }
         </div>
-        @if (row.status === 'active') {
-          <button
-            type="button"
-            (click)="disable(row)"
-            [disabled]="busy()"
-            i18n="@@catalogueLogoDisable"
-          >
-            Disable
-          </button>
-        }
-      </li>
+        <div class="operation-actions">
+          @if (operationCanResume(currentOperation)) {
+            <button type="button" (click)="resumeOperation()" [disabled]="busy()">
+              <span i18n="@@catalogueLogoCheckResume">Check or resume</span>
+            </button>
+          } @else {
+            <button type="button" (click)="refreshOperation()" [disabled]="busy()">
+              <span i18n="@@refreshStatus">Refresh status</span>
+            </button>
+          }
+          <details class="technical-inline">
+            <summary i18n="@@technicalDetails">Technical details</summary>
+            <dl>
+              <div>
+                <dt i18n="@@catalogueLogoTechnicalId">ID</dt>
+                <dd>{{ currentOperation.id }}</dd>
+              </div>
+              @if (currentOperation.failure_code) {
+                <div>
+                  <dt i18n="@@catalogueLogoFailureCode">Failure code</dt>
+                  <dd>{{ currentOperation.failure_code }}</dd>
+                </div>
+              }
+            </dl>
+          </details>
+        </div>
+      </section>
     }
-  </ul>
+
+    <form class="logo-workspace" (ngSubmit)="saveAndActivate()">
+      <section class="image-comparison" aria-labelledby="logo-images-title">
+        <div class="section-heading full-span">
+          <div>
+            <p class="ui-eyebrow" i18n="@@catalogueLogoStepFile">2 · Image</p>
+            <h2 id="logo-images-title" i18n="@@catalogueLogoImages">Current and proposed logo</h2>
+          </div>
+        </div>
+
+        <article class="image-card current-card">
+          <div class="card-heading">
+            <h3 i18n="@@catalogueLogoCurrent">Current public logo</h3>
+            @if (targetDetail.active) {
+              <span class="status-chip active" i18n="@@catalogueLogoStatusActive">Active</span>
+            }
+          </div>
+          @if (targetDetail.active; as active) {
+            <div class="image-stage">
+              @if (active.preview_url) {
+                <img [src]="active.preview_url" [alt]="targetDetail.target.label" />
+              } @else if (active.preview_state === 'temporarily_unavailable') {
+                <div class="image-empty warning">
+                  <strong i18n="@@catalogueLogoPreviewTemporarilyUnavailable">
+                    Preview temporarily unavailable
+                  </strong>
+                  <span i18n="@@catalogueLogoStillActive">The active logo remains recorded.</span>
+                </div>
+              } @else {
+                <div class="image-empty">
+                  <span i18n="@@catalogueLogoPreviewUnavailable">Preview unavailable</span>
+                </div>
+              }
+            </div>
+            <p class="image-meta">
+              {{ active.original_filename }} · {{ rightsLabel(active.rights_basis) }}
+            </p>
+          } @else {
+            <div class="image-stage image-empty">
+              <strong i18n="@@catalogueLogoNoLogo">No logo</strong>
+              <span i18n="@@catalogueLogoTextFallbackActive">
+                Public navigation currently uses the text name.
+              </span>
+            </div>
+          }
+        </article>
+
+        <article class="image-card proposed-card">
+          <div class="card-heading">
+            <h3 i18n="@@catalogueLogoProposed">Proposed replacement</h3>
+            @if (selectedFile) {
+              <span class="status-chip proposed" i18n="@@catalogueLogoNotActiveYet">
+                Not active yet
+              </span>
+            }
+          </div>
+          <label class="file-picker">
+            <span i18n="@@catalogueLogoFile">Logo file</span>
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              (change)="chooseFile($event)"
+              required
+            />
+            <small i18n="@@catalogueLogoFileHint">JPEG, PNG or WebP · safe logo processing</small>
+          </label>
+          @if (previewUrl()) {
+            <div class="image-stage proposed-preview">
+              <img [src]="previewUrl()" [alt]="selectedFile?.name || targetDetail.target.label" />
+            </div>
+            <p class="image-meta">{{ selectedFile?.name }}</p>
+          } @else {
+            <div class="image-stage image-empty compact">
+              <span i18n="@@catalogueLogoChooseFilePreview">
+                Choose a file to review it here before activation.
+              </span>
+            </div>
+          }
+        </article>
+      </section>
+
+      <section class="ui-surface rights-surface" aria-labelledby="logo-rights-title">
+        <div class="section-heading full-span">
+          <div>
+            <p class="ui-eyebrow" i18n="@@catalogueLogoStepRights">3 · Rights and source</p>
+            <h2 id="logo-rights-title" i18n="@@catalogueLogoRightsTitle">
+              Document this exact file
+            </h2>
+          </div>
+        </div>
+
+        <label>
+          <span class="label-with-info">
+            <span i18n="@@catalogueMediaRightsBasis">Rights basis</span>
+            <app-info-disclosure
+              label="About rights basis"
+              i18n-label="@@catalogueLogoRightsInfoLabel"
+            >
+              <p i18n="@@catalogueLogoRightsInfo">
+                Choose the basis that actually applies to this file. The system does not infer
+                rights from an image or URL.
+              </p>
+            </app-info-disclosure>
+          </span>
+          <select name="logoRights" [(ngModel)]="rightsBasis" required>
+            <option value="" i18n="@@catalogueLogoChooseRights">Choose a documented basis</option>
+            <option value="own_work" i18n="@@catalogueMediaRightsOwnWork">Own work</option>
+            <option value="generated" i18n="@@catalogueLogoGeneratedArtwork">
+              Original generated OMA navigation artwork
+            </option>
+            <option value="licensed" i18n="@@catalogueMediaRightsLicensed">Licensed</option>
+            <option value="rights_holder_permission" i18n="@@catalogueMediaRightsPermission">
+              Rights-holder permission
+            </option>
+            <option value="public_domain" i18n="@@catalogueMediaRightsPublicDomain">
+              Public domain
+            </option>
+            <option value="statutory_exception" i18n="@@catalogueLogoStatutoryException">
+              Information use under a documented statutory exception
+            </option>
+          </select>
+        </label>
+
+        @if (requiresExternalSource()) {
+          <label>
+            <span i18n="@@catalogueMediaSourceUrl">Original source URL</span>
+            <input type="url" name="logoSource" [(ngModel)]="sourceUrl" required />
+          </label>
+        }
+        @if (requiresRightsHolder()) {
+          <label>
+            <span i18n="@@catalogueLogoRightsHolder">Rights holder</span>
+            <input name="logoRightsHolder" [(ngModel)]="rightsHolder" maxlength="300" required />
+          </label>
+        }
+        @if (requiresAuthor()) {
+          <label>
+            <span i18n="@@catalogueLogoAuthor">Author</span>
+            <input name="logoAuthor" [(ngModel)]="author" maxlength="300" required />
+          </label>
+        }
+        @if (showsPublicAttribution()) {
+          <label class="wide">
+            <span i18n="@@catalogueMediaPublicAttribution">Public attribution text</span>
+            <textarea
+              name="logoAttribution"
+              [(ngModel)]="publicAttribution"
+              maxlength="1000"
+              [required]="rightsBasis === 'statutory_exception'"
+            ></textarea>
+          </label>
+        }
+
+        <label class="wide">
+          <span class="label-with-info">
+            <span i18n="@@catalogueLogoUsageContext">Allowed display context</span>
+            <app-info-disclosure
+              label="About display context"
+              i18n-label="@@catalogueLogoUsageInfoLabel"
+            >
+              <p i18n="@@catalogueLogoUsageInfo">
+                Describe where and how this exact file may appear in Catalogue navigation.
+              </p>
+            </app-info-disclosure>
+          </span>
+          <textarea
+            name="logoUsage"
+            [(ngModel)]="usageContext"
+            minlength="10"
+            maxlength="2000"
+            required
+          ></textarea>
+        </label>
+        <label class="wide">
+          <span class="label-with-info">
+            <span i18n="@@catalogueLogoLegalNote">File-specific legal note</span>
+            <app-info-disclosure
+              label="About the legal note"
+              i18n-label="@@catalogueLogoLegalInfoLabel"
+            >
+              <p i18n="@@catalogueLogoLegalInfo">
+                Record the review or permission that applies to this exact file and use. This note
+                remains protected from public Catalogue responses.
+              </p>
+            </app-info-disclosure>
+          </span>
+          <textarea
+            name="logoLegal"
+            [(ngModel)]="legalNote"
+            minlength="10"
+            maxlength="4000"
+            required
+          ></textarea>
+        </label>
+
+        <label class="legal-confirmation wide">
+          <input
+            type="checkbox"
+            name="logoRightsConfirmed"
+            [(ngModel)]="rightsConfirmed"
+            required
+          />
+          <span i18n="@@catalogueLogoRightsConfirmation">
+            I confirm that the documented basis permits this exact image to be used for this
+            Catalogue target.
+          </span>
+        </label>
+
+        <div class="activation-actions wide">
+          <p i18n="@@catalogueLogoActivationConsequence">
+            On success this version replaces the current public logo. The previous version and its
+            history are preserved.
+          </p>
+          <button class="primary" type="submit" [disabled]="!canSubmit()">
+            @if (busy()) {
+              <span i18n="@@catalogueLogoActivating">Saving and activating…</span>
+            } @else {
+              <span i18n="@@catalogueLogoSaveActivate">Save and activate</span>
+            }
+          </button>
+        </div>
+      </section>
+    </form>
+
+    <section class="history-section" aria-labelledby="logo-history-title">
+      <details>
+        <summary>
+          <span id="logo-history-title" i18n="@@catalogueLogoHistory">Logo history</span>
+          <span class="history-count">{{ history().length }}</span>
+        </summary>
+        <div class="history-list">
+          @for (row of history(); track row.id) {
+            <article class="history-row">
+              <div>
+                <strong>{{ row.original_filename }}</strong>
+                <span>
+                  {{ logoStatusLabel(row.status) }} · {{ rightsLabel(row.rights_basis) }}
+                </span>
+                <span>{{ row.actor_label }} · {{ row.created_at | date: 'medium' }}</span>
+                @if (row.public_attribution) {
+                  <span>{{ row.public_attribution }}</span>
+                }
+              </div>
+              <details class="technical-inline">
+                <summary i18n="@@technicalDetails">Technical details</summary>
+                <dl>
+                  <div>
+                    <dt i18n="@@catalogueLogoTechnicalId">ID</dt>
+                    <dd>{{ row.id }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@catalogueLogoChecksumLabel">SHA-256</dt>
+                    <dd>{{ row.technical.content_sha256 || '—' }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@dimensions">Dimensions</dt>
+                    <dd>{{ row.technical.width || '—' }} × {{ row.technical.height || '—' }}</dd>
+                  </div>
+                </dl>
+              </details>
+            </article>
+          } @empty {
+            <p class="empty-state" i18n="@@catalogueLogoNoHistory">
+              No logo versions have been recorded for this target.
+            </p>
+          }
+          @if (historyNextCursor()) {
+            <button type="button" (click)="loadMoreHistory()" [disabled]="busy()">
+              <span i18n="@@loadMore">Load more</span>
+            </button>
+          }
+        </div>
+      </details>
+    </section>
+
+    @if (targetDetail.active) {
+      <section class="disable-section">
+        <div>
+          <h2 i18n="@@catalogueLogoDisableTitle">Disable the current logo</h2>
+          <p i18n="@@catalogueLogoDisableIntro">
+            Public Catalogue navigation will return to its text label. History remains available.
+          </p>
+        </div>
+        <button type="button" class="danger-secondary" (click)="openDisableDialog()">
+          <span i18n="@@catalogueLogoDisable">Disable logo</span>
+        </button>
+      </section>
+    }
+  } @else {
+    <section class="ui-surface initial-empty">
+      <h2 i18n="@@catalogueLogoStartTitle">Choose a Catalogue target to begin</h2>
+      <p i18n="@@catalogueLogoStartText">
+        Search results are loaded in small pages; the browser does not preload the full Catalogue.
+      </p>
+    </section>
+  }
 </section>
+
+@if (disableDialogOpen() && detail()?.active; as active) {
+  <div class="dialog-backdrop">
+    <button
+      type="button"
+      class="dialog-backdrop-dismiss"
+      aria-label="Close"
+      i18n-aria-label="@@closeDialog"
+      tabindex="-1"
+      (click)="closeDisableDialog()"
+    ></button>
+    <section
+      appDialogFocus
+      class="confirm-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="disable-logo-dialog-title"
+      (keydown.escape)="closeDisableDialog()"
+    >
+      <h2 id="disable-logo-dialog-title" i18n="@@catalogueLogoDisableConfirmTitle">
+        Disable this exact logo?
+      </h2>
+      <p>
+        <strong>{{ detail()?.target?.label }}</strong>
+      </p>
+      <p i18n="@@catalogueLogoDisableConfirmText">
+        The public Catalogue will use the text label. A newer replacement will not be disabled by
+        this command.
+      </p>
+      <div class="dialog-actions">
+        <button type="button" (click)="closeDisableDialog()" i18n="@@cancel">Cancel</button>
+        <button
+          type="button"
+          class="danger"
+          data-dialog-initial-focus
+          (click)="confirmDisable()"
+          [disabled]="busy() || !active"
+          i18n="@@catalogueLogoDisableConfirm"
+        >
+          Disable current logo
+        </button>
+      </div>
+    </section>
+  </div>
+}

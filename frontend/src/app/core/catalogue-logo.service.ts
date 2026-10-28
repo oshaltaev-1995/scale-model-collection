@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -12,8 +12,91 @@ export type CatalogueLogoRightsBasis =
   | 'rights_holder_permission'
   | 'public_domain'
   | 'statutory_exception';
+export type CatalogueLogoOperationStatus =
+  | 'awaiting_upload'
+  | 'processing'
+  | 'activated'
+  | 'succeeded'
+  | 'succeeded_preview_unavailable'
+  | 'failed'
+  | 'stale';
 
-export interface CatalogueLogo {
+export interface CatalogueLogoTarget {
+  kind: CatalogueLogoTargetKind;
+  key: string;
+  label: string;
+  parent_label: string | null;
+  editorial_state: string | null;
+}
+
+export interface CatalogueLogoTargetSearch {
+  items: CatalogueLogoTarget[];
+  next_cursor: string | null;
+  limit: number;
+}
+
+export interface CatalogueLogoTechnicalSummary {
+  logo_id: string;
+  content_sha256: string | null;
+  width: number | null;
+  height: number | null;
+}
+
+export interface CatalogueLogoActive {
+  id: string;
+  status: string;
+  original_filename: string;
+  rights_basis: CatalogueLogoRightsBasis;
+  public_attribution: string | null;
+  preview_state: 'available' | 'temporarily_unavailable' | 'unavailable';
+  preview_url: string | null;
+  preview_expires_at: string | null;
+  created_at: string;
+  technical: CatalogueLogoTechnicalSummary;
+}
+
+export interface CatalogueLogoHistoryItem {
+  id: string;
+  status: string;
+  original_filename: string;
+  rights_basis: CatalogueLogoRightsBasis;
+  public_attribution: string | null;
+  actor_label: string;
+  result_code: string | null;
+  failure_code: string | null;
+  created_at: string;
+  disabled_at: string | null;
+  technical: CatalogueLogoTechnicalSummary;
+}
+
+export interface CatalogueLogoOperation {
+  id: string;
+  operation_kind: 'activate' | 'disable';
+  target_kind: CatalogueLogoTargetKind;
+  target_key: string;
+  logo_id: string;
+  expected_active_logo_id: string | null;
+  status: CatalogueLogoOperationStatus;
+  result_code: string | null;
+  failure_code: string | null;
+  retryable: boolean;
+  reconciliation_required: boolean;
+  activated_at: string | null;
+  verified_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CatalogueLogoTargetDetail {
+  target: CatalogueLogoTarget;
+  active: CatalogueLogoActive | null;
+  history: CatalogueLogoHistoryItem[];
+  history_next_cursor: string | null;
+  latest_operation: CatalogueLogoOperation | null;
+}
+
+export interface CatalogueLogoEvidence {
   id: string;
   target_kind: CatalogueLogoTargetKind;
   target_key: string;
@@ -26,22 +109,36 @@ export interface CatalogueLogo {
   usage_context: string;
   legal_note: string;
   public_attribution: string | null;
-  content_sha256: string | null;
-  width: number | null;
-  height: number | null;
-  url: string | null;
-  url_expires_at: string | null;
   created_at: string;
 }
 
 export interface CatalogueLogoUploadIntent {
-  logo: CatalogueLogo;
+  logo: CatalogueLogoEvidence;
+  operation: CatalogueLogoOperation;
   upload: {
     url: string;
     fields: Record<string, string>;
     expires_at: string;
     maximum_bytes: number;
-  };
+  } | null;
+}
+
+export interface CatalogueLogoUploadCommand {
+  target_kind: CatalogueLogoTargetKind;
+  target_key: string;
+  filename: string;
+  media_type: 'image/jpeg' | 'image/png' | 'image/webp';
+  rights_basis: CatalogueLogoRightsBasis;
+  source_url: string | null;
+  rights_holder: string | null;
+  author: string | null;
+  usage_context: string;
+  legal_note: string;
+  public_attribution: string | null;
+  rights_confirmed: true;
+  idempotency_key: string;
+  expected_active_logo_id: string | null;
+  expected_content_sha256: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -49,28 +146,64 @@ export class CatalogueLogoService {
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
 
-  list(): Observable<CatalogueLogo[]> {
-    return this.http.get<CatalogueLogo[]>(`${this.apiBase}/catalogue/logos`);
+  searchTargets(input: {
+    q?: string;
+    targetKind?: CatalogueLogoTargetKind;
+    limit?: number;
+    cursor?: string;
+  }): Observable<CatalogueLogoTargetSearch> {
+    let params = new HttpParams().set('q', input.q ?? '').set('limit', String(input.limit ?? 20));
+    if (input.targetKind) params = params.set('target_kind', input.targetKind);
+    if (input.cursor) params = params.set('cursor', input.cursor);
+    return this.http.get<CatalogueLogoTargetSearch>(`${this.apiBase}/catalogue/logos/targets`, {
+      params,
+    });
   }
 
-  createUploadIntent(input: Record<string, unknown>): Observable<CatalogueLogoUploadIntent> {
+  getTarget(
+    kind: CatalogueLogoTargetKind,
+    key: string,
+    historyCursor?: string,
+  ): Observable<CatalogueLogoTargetDetail> {
+    let params = new HttpParams().set('history_limit', '10');
+    if (historyCursor) params = params.set('history_cursor', historyCursor);
+    return this.http.get<CatalogueLogoTargetDetail>(
+      `${this.apiBase}/catalogue/logos/targets/${encodeURIComponent(kind)}/${encodeURIComponent(key)}`,
+      { params },
+    );
+  }
+
+  getOperation(id: string): Observable<CatalogueLogoOperation> {
+    return this.http.get<CatalogueLogoOperation>(
+      `${this.apiBase}/catalogue/logos/operations/${encodeURIComponent(id)}`,
+    );
+  }
+
+  createUploadIntent(input: CatalogueLogoUploadCommand): Observable<CatalogueLogoUploadIntent> {
     return this.http.post<CatalogueLogoUploadIntent>(
       `${this.apiBase}/catalogue/logos/upload-intent`,
       input,
     );
   }
 
-  finalize(id: string): Observable<CatalogueLogo> {
-    return this.http.post<CatalogueLogo>(
-      `${this.apiBase}/catalogue/logos/${encodeURIComponent(id)}/finalize`,
+  finalizeOperation(id: string): Observable<CatalogueLogoOperation> {
+    return this.http.post<CatalogueLogoOperation>(
+      `${this.apiBase}/catalogue/logos/operations/${encodeURIComponent(id)}/finalize`,
       {},
     );
   }
 
-  disable(id: string): Observable<CatalogueLogo> {
-    return this.http.post<CatalogueLogo>(
-      `${this.apiBase}/catalogue/logos/${encodeURIComponent(id)}/disable`,
+  retryVerification(id: string): Observable<CatalogueLogoOperation> {
+    return this.http.post<CatalogueLogoOperation>(
+      `${this.apiBase}/catalogue/logos/operations/${encodeURIComponent(id)}/retry-verification`,
       {},
+    );
+  }
+
+  disable(id: string, idempotencyKey: string): Observable<CatalogueLogoOperation> {
+    return this.http.post<CatalogueLogoOperation>(
+      `${this.apiBase}/catalogue/logos/${encodeURIComponent(id)}/disable`,
+      { idempotency_key: idempotencyKey, expected_active_logo_id: id },
     );
   }
 }

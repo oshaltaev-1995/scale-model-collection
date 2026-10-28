@@ -6580,16 +6580,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoTitle" datatype="html">
-        <source>Series and manufacturer logos</source>
-        <target state="final">Логотипы серий и изготовителей</target>
+        <source>Logo editor</source>
+        <target state="final">Редактор логотипов</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">10,11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoIntro" datatype="html">
-        <source> Navigation artwork is separate from vehicle media. Each active file keeps its provenance, checksum, usage context and legal basis. Original OMA artwork is not presented as an official manufacturer logo. </source>
-        <target state="final"> Оформление навигации отделено от изображений моделей. Для каждого активного файла сохраняются происхождение, контрольная сумма, контекст использования и правовое основание. Собственное оформление OMA не выдаётся за официальный логотип производителя. </target>
+        <source> Find a manufacturer, series or Catalogue section, then review and activate one exact logo. </source>
+        <target state="final"> Найдите производителя, серию или раздел каталога, затем проверьте и активируйте один конкретный логотип. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">12,15</context>
@@ -6648,8 +6648,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoTarget" datatype="html">
-        <source>Exact target</source>
-        <target state="final">Точное назначение</target>
+        <source>Catalogue target</source>
+        <target state="final">Раздел каталога</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">36,37</context>
@@ -6704,16 +6704,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoRightsHolder" datatype="html">
-        <source>Rights holder (if established)</source>
-        <target state="final">Правообладатель (если установлен)</target>
+        <source>Rights holder</source>
+        <target state="final">Правообладатель</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">83,84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoAuthor" datatype="html">
-        <source>Author (if established)</source>
-        <target state="final">Автор (если установлен)</target>
+        <source>Author</source>
+        <target state="final">Автор</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">87,88</context>
@@ -6752,32 +6752,32 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoDisable" datatype="html">
-        <source> Disable </source>
-        <target state="final">Отключить</target>
+        <source>Disable logo</source>
+        <target state="final">Отключить логотип</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">136,138</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoActivated" datatype="html">
-        <source>Logo activated. The previous active version, if any, was preserved and disabled.</source>
-        <target state="final">Логотип активирован. Предыдущая активная версия сохранена в истории и отключена.</target>
+        <source>Logo saved and activated.</source>
+        <target state="final">Логотип сохранён и активирован.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.ts</context>
           <context context-type="linenumber">117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoUploadError" datatype="html">
-        <source>Could not validate and activate the logo.</source>
-        <target state="final">Не удалось проверить и активировать логотип.</target>
+        <source>Could not complete this exact activation. Your file and form are still available.</source>
+        <target state="final">Не удалось завершить эту активацию. Файл и данные формы сохранены.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.ts</context>
           <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoDisableError" datatype="html">
-        <source>Could not disable the logo.</source>
-        <target state="final">Не удалось отключить логотип.</target>
+        <source>Could not disable the exact active logo. Refresh and try again.</source>
+        <target state="final">Не удалось отключить именно активный логотип. Обновите страницу и повторите попытку.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.ts</context>
           <context context-type="linenumber">139</context>
@@ -29870,6 +29870,306 @@
       <trans-unit id="catalogueMergeErrorActiveBatch" datatype="html">
         <source>A batch publication is still active for one of these records. Wait for its item result before merging.</source>
         <target state="final">Для одной из записей ещё выполняется пакетная публикация. Дождитесь результата этой модели перед объединением.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAboutLabel" datatype="html">
+        <source>About Catalogue logos</source>
+        <target state="final">О логотипах каталога</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAbout" datatype="html">
+        <source>Logos are navigation identity assets, separate from vehicle images and personal collection photos. OMA VERSTAS-created artwork is identified as artwork, not as an official mark.</source>
+        <target state="final">Логотипы — элементы навигации каталога, отдельные от изображений моделей и личных фотографий коллекций. Оформление OMA VERSTAS обозначается как авторское оформление, а не как официальный знак.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStepTarget" datatype="html">
+        <source>1 · Catalogue target</source>
+        <target state="final">1 · Раздел каталога</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChooseTarget" datatype="html">
+        <source>Choose where the logo appears</source>
+        <target state="final">Выберите, где будет показан логотип</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActiveNow" datatype="html">
+        <source>Logo active</source>
+        <target state="final">Логотип активен</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNoLogo" datatype="html">
+        <source>No logo</source>
+        <target state="final">Логотипа нет</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStaleExplanation" datatype="html">
+        <source>The public version was preserved. Review the current logo before starting again.</source>
+        <target state="final">Публичная версия сохранена. Перед новой попыткой проверьте текущий логотип.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProcessingExplanation" datatype="html">
+        <source>This exact operation is durable; reloading the page will not create another activation.</source>
+        <target state="final">Эта операция сохранена на сервере: обновление страницы не создаст повторную активацию.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoPreviewUnavailableExplanation" datatype="html">
+        <source>Activation is recorded. Only the temporary preview is unavailable.</source>
+        <target state="final">Активация зафиксирована. Временно недоступен только предпросмотр.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCheckResume" datatype="html">
+        <source>Check or resume</source>
+        <target state="final">Проверить или продолжить</target>
+      </trans-unit>
+      <trans-unit id="refreshStatus" datatype="html">
+        <source>Refresh status</source>
+        <target state="final">Обновить статус</target>
+      </trans-unit>
+      <trans-unit id="technicalDetails" datatype="html">
+        <source>Technical details</source>
+        <target state="final">Технические сведения</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTechnicalId" datatype="html">
+        <source>ID</source>
+        <target state="final">ID</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoFailureCode" datatype="html">
+        <source>Failure code</source>
+        <target state="final">Код ошибки</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStepFile" datatype="html">
+        <source>2 · Image</source>
+        <target state="final">2 · Изображение</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoImages" datatype="html">
+        <source>Current and proposed logo</source>
+        <target state="final">Текущий и новый логотип</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCurrent" datatype="html">
+        <source>Current public logo</source>
+        <target state="final">Текущий публичный логотип</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusActive" datatype="html">
+        <source>Active</source>
+        <target state="final">Активен</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoPreviewTemporarilyUnavailable" datatype="html">
+        <source>Preview temporarily unavailable</source>
+        <target state="final">Предпросмотр временно недоступен</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStillActive" datatype="html">
+        <source>The active logo remains recorded.</source>
+        <target state="final">Активный логотип по-прежнему зафиксирован.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoPreviewUnavailable" datatype="html">
+        <source>Preview unavailable</source>
+        <target state="final">Предпросмотр недоступен</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTextFallbackActive" datatype="html">
+        <source>Public navigation currently uses the text name.</source>
+        <target state="final">В публичной навигации сейчас используется текстовое название.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProposed" datatype="html">
+        <source>Proposed replacement</source>
+        <target state="final">Предлагаемая замена</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNotActiveYet" datatype="html">
+        <source>Not active yet</source>
+        <target state="final">Ещё не активен</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoFileHint" datatype="html">
+        <source>JPEG, PNG or WebP · safe logo processing</source>
+        <target state="final">JPEG, PNG или WebP · безопасная обработка логотипа</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChooseFilePreview" datatype="html">
+        <source>Choose a file to review it here before activation.</source>
+        <target state="final">Выберите файл, чтобы проверить его здесь до активации.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStepRights" datatype="html">
+        <source>3 · Rights and source</source>
+        <target state="final">3 · Права и источник</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsTitle" datatype="html">
+        <source>Document this exact file</source>
+        <target state="final">Зафиксируйте сведения об этом файле</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsInfoLabel" datatype="html">
+        <source>About rights basis</source>
+        <target state="final">О правовом основании</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsInfo" datatype="html">
+        <source>Choose the basis that actually applies to this file. The system does not infer rights from an image or URL.</source>
+        <target state="final">Выберите основание, которое действительно относится к этому файлу. Система не определяет права по изображению или ссылке.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoUsageInfoLabel" datatype="html">
+        <source>About display context</source>
+        <target state="final">О контексте показа</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoUsageInfo" datatype="html">
+        <source>Describe where and how this exact file may appear in Catalogue navigation.</source>
+        <target state="final">Опишите, где и как этот файл может использоваться в навигации каталога.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLegalInfoLabel" datatype="html">
+        <source>About the legal note</source>
+        <target state="final">О правовом примечании</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLegalInfo" datatype="html">
+        <source>Record the review or permission that applies to this exact file and use. This note remains protected from public Catalogue responses.</source>
+        <target state="final">Зафиксируйте проверку или разрешение, относящиеся именно к этому файлу и способу использования. Примечание не попадает в публичные ответы каталога.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsConfirmation" datatype="html">
+        <source>I confirm that the documented basis permits this exact image to be used for this Catalogue target.</source>
+        <target state="final">Подтверждаю, что указанное основание разрешает использовать именно это изображение для выбранного раздела каталога.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivationConsequence" datatype="html">
+        <source>On success this version replaces the current public logo. The previous version and its history are preserved.</source>
+        <target state="final">После успешной активации эта версия заменит текущий публичный логотип. Предыдущая версия и её история сохранятся.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivating" datatype="html">
+        <source>Saving and activating…</source>
+        <target state="final">Сохранение и активация…</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSaveActivate" datatype="html">
+        <source>Save and activate</source>
+        <target state="final">Сохранить и активировать</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoHistory" datatype="html">
+        <source>Logo history</source>
+        <target state="final">История логотипа</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChecksumLabel" datatype="html">
+        <source>SHA-256</source>
+        <target state="final">SHA-256</target>
+      </trans-unit>
+      <trans-unit id="dimensions" datatype="html">
+        <source>Dimensions</source>
+        <target state="final">Размеры</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNoHistory" datatype="html">
+        <source>No logo versions have been recorded for this target.</source>
+        <target state="final">Для этого раздела ещё нет сохранённых версий логотипа.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableTitle" datatype="html">
+        <source>Disable the current logo</source>
+        <target state="final">Отключить текущий логотип</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableIntro" datatype="html">
+        <source>Public Catalogue navigation will return to its text label. History remains available.</source>
+        <target state="final">Публичная навигация каталога вернётся к текстовому названию. История сохранится.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStartTitle" datatype="html">
+        <source>Choose a Catalogue target to begin</source>
+        <target state="final">Выберите раздел каталога</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStartText" datatype="html">
+        <source>Search results are loaded in small pages; the browser does not preload the full Catalogue.</source>
+        <target state="final">Результаты поиска загружаются небольшими страницами; браузер не загружает весь каталог заранее.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableConfirmTitle" datatype="html">
+        <source>Disable this exact logo?</source>
+        <target state="final">Отключить именно этот логотип?</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableConfirmText" datatype="html">
+        <source>The public Catalogue will use the text label. A newer replacement will not be disabled by this command.</source>
+        <target state="final">В публичном каталоге будет показано текстовое название. Более новая замена этой командой отключена не будет.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableConfirm" datatype="html">
+        <source>Disable current logo</source>
+        <target state="final">Отключить текущий логотип</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTargetSearchPlaceholder" datatype="html">
+        <source>Search by name</source>
+        <target state="final">Поиск по названию</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTargetSearchEmpty" datatype="html">
+        <source>No matching targets</source>
+        <target state="final">Подходящие разделы не найдены</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTargetSearchError" datatype="html">
+        <source>Could not search Catalogue targets.</source>
+        <target state="final">Не удалось выполнить поиск по разделам каталога.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoFileTypeError" datatype="html">
+        <source>Choose a JPEG, PNG or WebP image.</source>
+        <target state="final">Выберите изображение JPEG, PNG или WebP.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCompleteRequired" datatype="html">
+        <source>Complete the required rights information before activation.</source>
+        <target state="final">Перед активацией заполните обязательные сведения о правах.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivatedPreviewUnavailable" datatype="html">
+        <source>Logo activated. Its preview is temporarily unavailable.</source>
+        <target state="final">Логотип активирован. Его предпросмотр временно недоступен.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProcessing" datatype="html">
+        <source>Logo processing is still in progress. You can safely check its status.</source>
+        <target state="final">Обработка логотипа ещё продолжается. Можно безопасно проверить её статус.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoVerified" datatype="html">
+        <source>Activation is verified.</source>
+        <target state="final">Активация подтверждена.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStillProcessing" datatype="html">
+        <source>This exact operation is still processing.</source>
+        <target state="final">Эта операция ещё выполняется.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusError" datatype="html">
+        <source>Could not check this activation right now.</source>
+        <target state="final">Сейчас не удалось проверить эту активацию.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisabled" datatype="html">
+        <source>Logo disabled. The public Catalogue now uses its text fallback.</source>
+        <target state="final">Логотип отключён. В публичном каталоге теперь используется текстовое название.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoHistoryError" datatype="html">
+        <source>Could not load more logo history.</source>
+        <target state="final">Не удалось загрузить продолжение истории логотипа.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusDisabled" datatype="html">
+        <source>Disabled</source>
+        <target state="final">Отключён</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusFailed" datatype="html">
+        <source>Failed</source>
+        <target state="final">Ошибка</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusPending" datatype="html">
+        <source>Pending</source>
+        <target state="final">Ожидает</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisabledShort" datatype="html">
+        <source>Logo disabled</source>
+        <target state="final">Логотип отключён</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivatedShort" datatype="html">
+        <source>Logo activated</source>
+        <target state="final">Логотип активирован</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivatedPreviewUnavailableShort" datatype="html">
+        <source>Activated; preview temporarily unavailable</source>
+        <target state="final">Активирован; предпросмотр временно недоступен</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProcessingShort" datatype="html">
+        <source>Activation in progress</source>
+        <target state="final">Выполняется активация</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAwaitingUpload" datatype="html">
+        <source>Waiting for the exact file</source>
+        <target state="final">Ожидается указанный файл</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStaleShort" datatype="html">
+        <source>Catalogue changed before activation</source>
+        <target state="final">Каталог изменился до активации</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNeedsAttention" datatype="html">
+        <source>Activation needs attention</source>
+        <target state="final">Активация требует внимания</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDetailError" datatype="html">
+        <source>Could not load this Catalogue target.</source>
+        <target state="final">Не удалось загрузить этот раздел каталога.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStaleError" datatype="html">
+        <source>The active logo changed before this operation completed. The reviewed replacement was not activated.</source>
+        <target state="final">Активный логотип изменился до завершения операции. Проверенная замена не была активирована.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRetryableError" datatype="html">
+        <source>A temporary error interrupted this exact activation. It can be retried safely.</source>
+        <target state="final">Временная ошибка прервала эту активацию. Её можно безопасно повторить.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNewIntentError" datatype="html">
+        <source>This file could not be activated. Review the file and start a new attempt.</source>
+        <target state="final">Не удалось активировать этот файл. Проверьте его и начните новую попытку.</target>
       </trans-unit>
     </body>
   </file>

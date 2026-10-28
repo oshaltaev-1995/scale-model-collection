@@ -78,8 +78,45 @@ function preview(): CatalogueMergePreview {
     conflicts: [],
     affected: {},
     actions: {},
+    media: mergeMedia(),
     preview_sha256: 'a'.repeat(64),
     executable: true,
+  };
+}
+
+function mergeMedia(): CatalogueMergePreview['media'] {
+  const emptySide = {
+    catalogue_media_count: 0,
+    selection_history_count: 0,
+    decision_history_count: 0,
+    item_publication_history_count: 0,
+    cohort_publication_history_count: 0,
+    quick_publish_history_count: 0,
+    batch_publication_history_count: 0,
+    active_selection_id: null,
+    active_selection_media_id: null,
+    active_decision_id: null,
+    latest_item_publication_id: null,
+    latest_item_publication_event: null,
+    current_public_media_id: null,
+    preview_media_id: null,
+    preview_thumbnail_url: null,
+    public_image_available: false,
+    active_quick_publish_count: 0,
+    active_batch_publication_count: 0,
+  };
+  return {
+    survivor: emptySide,
+    duplicate: { ...emptySide },
+    survivor_public_image_outcome: 'remains_unpublished',
+    duplicate_public_image_outcome: 'none',
+    moved_duplicate_media_count: 0,
+    moved_media_requires_new_selection: false,
+    moved_media_requires_new_suitability: false,
+    moved_media_requires_new_publication: false,
+    history_policy: 'retained_on_original_item_ids',
+    active_quick_publish_count: 0,
+    active_batch_publication_count: 0,
   };
 }
 

@@ -18,7 +18,7 @@
       [(ngModel)]="query"
       [ngModelOptions]="{ standalone: true }"
       (focus)="show()"
-      (input)="open.set(true); activeIndex.set(0)"
+      (input)="updateQuery()"
       (keydown)="keydown($event)"
       [attr.aria-expanded]="open()"
       [attr.aria-controls]="listId"
@@ -67,6 +67,19 @@
           <li class="empty" aria-disabled="true">{{ emptyLabel }}</li>
         }
       </ul>
+      @if (loading) {
+        <p class="picker-progress" role="status" i18n="@@loading">Loading…</p>
+      } @else if (hasMore) {
+        <button
+          type="button"
+          class="picker-more"
+          (mousedown)="$event.preventDefault()"
+          (click)="requestMore($event)"
+          i18n="@@loadMore"
+        >
+          Load more
+        </button>
+      }
     </div>
   }
 </div>

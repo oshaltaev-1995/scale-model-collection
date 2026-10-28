@@ -81,4 +81,25 @@ describe('SearchablePicker', () => {
     clear.click();
     expect(changes).toEqual([]);
   });
+
+  it('emits remote queries and bounded load-more requests without filtering server results', () => {
+    const queries: string[] = [];
+    let more = 0;
+    fixture.componentInstance.queryChange.subscribe((value) => queries.push(value));
+    fixture.componentInstance.loadMore.subscribe(() => more++);
+    fixture.componentRef.setInput('remote', true);
+    fixture.componentRef.setInput('hasMore', true);
+    fixture.detectChanges();
+
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    input.dispatchEvent(new FocusEvent('focus'));
+    input.value = 'server search';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(queries).toEqual(['', 'server search']);
+    expect(fixture.nativeElement.querySelectorAll('[role="option"]')).toHaveLength(2);
+    (fixture.nativeElement.querySelector('.picker-more') as HTMLButtonElement).click();
+    expect(more).toBe(1);
+  });
 });

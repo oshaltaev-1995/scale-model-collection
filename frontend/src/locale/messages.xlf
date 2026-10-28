@@ -5954,14 +5954,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoTitle" datatype="html">
-        <source>Series and manufacturer logos</source>
+        <source>Logo editor</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">10,11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoIntro" datatype="html">
-        <source> Navigation artwork is separate from vehicle media. Each active file keeps its provenance, checksum, usage context and legal basis. Original OMA artwork is not presented as an official manufacturer logo. </source>
+        <source> Find a manufacturer, series or Catalogue section, then review and activate one exact logo. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">12,15</context>
@@ -6016,7 +6016,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoTarget" datatype="html">
-        <source>Exact target</source>
+        <source>Catalogue target</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">36,37</context>
@@ -6065,14 +6065,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoRightsHolder" datatype="html">
-        <source>Rights holder (if established)</source>
+        <source>Rights holder</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">83,84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoAuthor" datatype="html">
-        <source>Author (if established)</source>
+        <source>Author</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">87,88</context>
@@ -6107,28 +6107,28 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoDisable" datatype="html">
-        <source> Disable </source>
+        <source>Disable logo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">136,138</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoActivated" datatype="html">
-        <source>Logo activated. The previous active version, if any, was preserved and disabled.</source>
+        <source>Logo saved and activated.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.ts</context>
           <context context-type="linenumber">117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoUploadError" datatype="html">
-        <source>Could not validate and activate the logo.</source>
+        <source>Could not complete this exact activation. Your file and form are still available.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.ts</context>
           <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoDisableError" datatype="html">
-        <source>Could not disable the logo.</source>
+        <source>Could not disable the exact active logo. Refresh and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.ts</context>
           <context context-type="linenumber">139</context>
@@ -26607,6 +26607,231 @@
       </trans-unit>
       <trans-unit id="catalogueMergeErrorActiveBatch" datatype="html">
         <source>A batch publication is still active for one of these records. Wait for its item result before merging.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAboutLabel" datatype="html">
+        <source>About Catalogue logos</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAbout" datatype="html">
+        <source>Logos are navigation identity assets, separate from vehicle images and personal collection photos. OMA VERSTAS-created artwork is identified as artwork, not as an official mark.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStepTarget" datatype="html">
+        <source>1 · Catalogue target</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChooseTarget" datatype="html">
+        <source>Choose where the logo appears</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActiveNow" datatype="html">
+        <source>Logo active</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNoLogo" datatype="html">
+        <source>No logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStaleExplanation" datatype="html">
+        <source>The public version was preserved. Review the current logo before starting again.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProcessingExplanation" datatype="html">
+        <source>This exact operation is durable; reloading the page will not create another activation.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoPreviewUnavailableExplanation" datatype="html">
+        <source>Activation is recorded. Only the temporary preview is unavailable.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCheckResume" datatype="html">
+        <source>Check or resume</source>
+      </trans-unit>
+      <trans-unit id="refreshStatus" datatype="html">
+        <source>Refresh status</source>
+      </trans-unit>
+      <trans-unit id="technicalDetails" datatype="html">
+        <source>Technical details</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTechnicalId" datatype="html">
+        <source>ID</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoFailureCode" datatype="html">
+        <source>Failure code</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStepFile" datatype="html">
+        <source>2 · Image</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoImages" datatype="html">
+        <source>Current and proposed logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCurrent" datatype="html">
+        <source>Current public logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusActive" datatype="html">
+        <source>Active</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoPreviewTemporarilyUnavailable" datatype="html">
+        <source>Preview temporarily unavailable</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStillActive" datatype="html">
+        <source>The active logo remains recorded.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoPreviewUnavailable" datatype="html">
+        <source>Preview unavailable</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTextFallbackActive" datatype="html">
+        <source>Public navigation currently uses the text name.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProposed" datatype="html">
+        <source>Proposed replacement</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNotActiveYet" datatype="html">
+        <source>Not active yet</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoFileHint" datatype="html">
+        <source>JPEG, PNG or WebP · safe logo processing</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChooseFilePreview" datatype="html">
+        <source>Choose a file to review it here before activation.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStepRights" datatype="html">
+        <source>3 · Rights and source</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsTitle" datatype="html">
+        <source>Document this exact file</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsInfoLabel" datatype="html">
+        <source>About rights basis</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsInfo" datatype="html">
+        <source>Choose the basis that actually applies to this file. The system does not infer rights from an image or URL.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoUsageInfoLabel" datatype="html">
+        <source>About display context</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoUsageInfo" datatype="html">
+        <source>Describe where and how this exact file may appear in Catalogue navigation.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLegalInfoLabel" datatype="html">
+        <source>About the legal note</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLegalInfo" datatype="html">
+        <source>Record the review or permission that applies to this exact file and use. This note remains protected from public Catalogue responses.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsConfirmation" datatype="html">
+        <source>I confirm that the documented basis permits this exact image to be used for this Catalogue target.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivationConsequence" datatype="html">
+        <source>On success this version replaces the current public logo. The previous version and its history are preserved.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivating" datatype="html">
+        <source>Saving and activating…</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSaveActivate" datatype="html">
+        <source>Save and activate</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoHistory" datatype="html">
+        <source>Logo history</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChecksumLabel" datatype="html">
+        <source>SHA-256</source>
+      </trans-unit>
+      <trans-unit id="dimensions" datatype="html">
+        <source>Dimensions</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNoHistory" datatype="html">
+        <source>No logo versions have been recorded for this target.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableTitle" datatype="html">
+        <source>Disable the current logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableIntro" datatype="html">
+        <source>Public Catalogue navigation will return to its text label. History remains available.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStartTitle" datatype="html">
+        <source>Choose a Catalogue target to begin</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStartText" datatype="html">
+        <source>Search results are loaded in small pages; the browser does not preload the full Catalogue.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableConfirmTitle" datatype="html">
+        <source>Disable this exact logo?</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableConfirmText" datatype="html">
+        <source>The public Catalogue will use the text label. A newer replacement will not be disabled by this command.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisableConfirm" datatype="html">
+        <source>Disable current logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTargetSearchPlaceholder" datatype="html">
+        <source>Search by name</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTargetSearchEmpty" datatype="html">
+        <source>No matching targets</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoTargetSearchError" datatype="html">
+        <source>Could not search Catalogue targets.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoFileTypeError" datatype="html">
+        <source>Choose a JPEG, PNG or WebP image.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCompleteRequired" datatype="html">
+        <source>Complete the required rights information before activation.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivatedPreviewUnavailable" datatype="html">
+        <source>Logo activated. Its preview is temporarily unavailable.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProcessing" datatype="html">
+        <source>Logo processing is still in progress. You can safely check its status.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoVerified" datatype="html">
+        <source>Activation is verified.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStillProcessing" datatype="html">
+        <source>This exact operation is still processing.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusError" datatype="html">
+        <source>Could not check this activation right now.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisabled" datatype="html">
+        <source>Logo disabled. The public Catalogue now uses its text fallback.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoHistoryError" datatype="html">
+        <source>Could not load more logo history.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusDisabled" datatype="html">
+        <source>Disabled</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusFailed" datatype="html">
+        <source>Failed</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusPending" datatype="html">
+        <source>Pending</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisabledShort" datatype="html">
+        <source>Logo disabled</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivatedShort" datatype="html">
+        <source>Logo activated</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoActivatedPreviewUnavailableShort" datatype="html">
+        <source>Activated; preview temporarily unavailable</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProcessingShort" datatype="html">
+        <source>Activation in progress</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAwaitingUpload" datatype="html">
+        <source>Waiting for the exact file</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStaleShort" datatype="html">
+        <source>Catalogue changed before activation</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNeedsAttention" datatype="html">
+        <source>Activation needs attention</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDetailError" datatype="html">
+        <source>Could not load this Catalogue target.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStaleError" datatype="html">
+        <source>The active logo changed before this operation completed. The reviewed replacement was not activated.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRetryableError" datatype="html">
+        <source>A temporary error interrupted this exact activation. It can be retried safely.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNewIntentError" datatype="html">
+        <source>This file could not be activated. Review the file and start a new attempt.</source>
       </trans-unit>
     </body>
   </file>

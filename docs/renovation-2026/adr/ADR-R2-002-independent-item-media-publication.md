@@ -141,8 +141,9 @@ independently and reports one of `success`, `skipped`, `stale`, `blocked` or `fa
 
 Retries use stable request identities and per-item idempotency. Ready items may succeed while other
 selected items remain blocked, but a batch response must not claim aggregate success or silently
-approve media. R2C must define bounded transaction/chunk behavior and durable result/audit
-projection before implementation.
+approve media. R2C.1 implemented bounded exact preview; R2C.2 and
+[ADR-R2-004](ADR-R2-004-durable-selective-batch-publication.md) implement the durable Owner command,
+independent transactions/recovery and sanitized result/history projection.
 
 ## Manual and factory convergence
 
@@ -200,7 +201,8 @@ not silently migrated.
   authorization to orchestrate those same independent operations after technical processing. It
   does not merge the five layers, weaken fingerprints or authorize implementation inside R2B.2B
   Polish.
-- R2C implements server-paged queue and honest batch results under the contract above.
+- R2C.1/R2C.2 implement the server-paged queue, exact preview and honest durable batch results under
+  the contract above and ADR-R2-004.
 - R3 implements the personal-photo priority/fallback contract.
 - R7 may integrate factory candidates but cannot remove manual upload or explicit Owner publication.
 - OPS-01 remains active: this decision and repository implementation do not authorize production

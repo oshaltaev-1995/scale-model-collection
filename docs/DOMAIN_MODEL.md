@@ -480,6 +480,17 @@ publication, rights/review fingerprint or checksum terminates the intent without
 Only a final public-projection and derivative check marks the intent `published`. Reviewer, Guest
 and Ordinary User cannot create, execute or retry it.
 
+`CatalogueMediaBatchPublication` is the durable Owner authorization for one ordered selection of
+1–20 exact CatalogueItem publication fingerprints under ADR-R2-004. Its per-item rows preserve
+original order, expected fingerprint, independent execution/result, bounded attempt state and
+links to the ordinary item-publication/derivative evidence. A batch does not create technical
+approval, selection or suitability; each member rebuilds the ADR-R2-002 readiness contract under
+the existing item/publication locks and terminates as `success`, `skipped`, `stale`, `blocked` or
+`failed`. The aggregate never hides an individual result. A committed checkpoint remains
+`verifying` until the real public projector and derivative object agree, so restart cannot blindly
+publish it again. Reviewer can inspect sanitized status read-only; only Owner can authorize a
+batch.
+
 ### Prototype illustration production (Platform P3.6B)
 
 `CatalogueMedia.content_kind` durably distinguishes an ordinary `photograph` from a generated
@@ -546,12 +557,12 @@ illustration-generation provenance remain specialized authoritative structures.
 
 These are independent dimensions:
 
-| Dimension | Meaning | Values/state |
-|---|---|---|
-| lifecycle | ownership outcome | `owned`, `sold`, `exchanged`, `gifted`, `lost`, `disposed` |
-| holding role | whether an owned item counts in the curated collection | `collection`, `duplicate` |
-| archive | normal visibility | active or `archived_at` set |
-| deletion | recovery/purge state | active, soft-deleted, purged |
+| Dimension    | Meaning                                                | Values/state                                               |
+| ------------ | ------------------------------------------------------ | ---------------------------------------------------------- |
+| lifecycle    | ownership outcome                                      | `owned`, `sold`, `exchanged`, `gifted`, `lost`, `disposed` |
+| holding role | whether an owned item counts in the curated collection | `collection`, `duplicate`                                  |
+| archive      | normal visibility                                      | active or `archived_at` set                                |
+| deletion     | recovery/purge state                                   | active, soft-deleted, purged                               |
 
 Rules:
 

@@ -332,6 +332,15 @@ real derivative storage grant/head check. The Angular route polls sanitized dura
 replays the privileged Owner endpoints. A verification-only retry cannot append another
 publication. The ordinary candidate path bypasses this intent and remains deferred/manual.
 
+ADR-R2-004 adds a separate narrow orchestration for an ordered selection of already prepared
+items. One Owner POST stores `CatalogueMediaBatchPublication` plus 1–20 exact per-item fingerprints
+and queues a stable `catalogue_media_batch_publication` job whose encrypted payload contains only
+the batch UUID. The worker uses short independent transactions and the existing item/publication
+locks; it revalidates readiness immediately before each normal `publish_item` call. A member can
+finish without waiting for failed/stale/blocked siblings. Durable `verifying` state separates a
+committed checkpoint from confirmed public DTO/derivative availability and makes restart
+idempotent. Angular only polls sanitized status and never executes a browser-side item loop.
+
 The pending reviewer projection correlates generated media back to the selected QA-pass attempt and
 at least one current targeted Item plan. Superseded candidate media remains in the evidence graph
 but is absent from the normal queue. The same relationship is checked under locks at decision time,
@@ -487,6 +496,12 @@ only the intent ID and a bounded verification-only flag; Owner cookies/tokens an
 are never worker payload. Transactional intent steps make a process restart recoverable, and final
 job exhaustion settles the protected intent to a sanitized failure state without deleting prior
 domain evidence or the still-valid old public image.
+
+Selective batch publication also reuses the queue with one stable job per batch. Its payload is
+only a batch UUID; the stored Owner authorization contains exact item fingerprints and each member
+has independent durable state. A retry skips completed rows, resumes checkpoint verification
+without republishing, and continues later members even when one storage operation needs another
+bounded attempt. Exhaustion fails only unfinished rows and preserves completed item events.
 
 ## 14. Email, Admin, and Audit
 

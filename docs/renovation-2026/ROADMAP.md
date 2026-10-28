@@ -42,16 +42,17 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    adds deliberate accessible logout-all confirmation, and coordinates route/history/query/anchor
    scrolling without weakening session or Community privacy policy.
 
-R1A, R1B, R1C, R1D, R2A, R2B.1, R2B.2A, R2B.2B, R2B.2B Polish, R2B.2C, R2B.2C UX Polish and
-R2C.1 are complete work-branch packages with `PASS` verdicts; none is merged or deployed.
+R1A, R1B, R1C, R1D, R2A, R2B.1, R2B.2A, R2B.2B, R2B.2B Polish, R2B.2C, R2B.2C UX Polish,
+R2C.1 and R2C.2 are complete work-branch packages with `PASS` verdicts; none is merged or deployed.
 ADR-R2-002 replaces mandatory complete-cohort publication with an independent item checkpoint while
 retaining ADR-R2-001's layered fail-closed basis, and R2B.2B exposes it through the real guided
 one-item workflow. Polish makes that workflow candidate-first and mobile-task-first without changing
 the boundary; R2B.2C adds the exact durable one-action alternative, and its UX Polish presents it as
 a compact image editor with explicit rights choices and contextual help. R2C.1 adds the server-paged
-visual media queue and exact read-only batch preview. Combined R2B.2 is `PASS` on the work branch.
-R2C.2, R2D and every R3 implementation slice require separate authorization; no package begins
-automatically.
+visual media queue and exact read-only batch preview. R2C.2 adds the bounded Owner-only durable
+command and honest independent results without mass approval/selection/suitability. Combined R2B.2
+and R2C are `PASS` on their work branches. R2D and every R3 implementation slice require separate
+authorization; no package begins automatically.
 
 ## R2 decomposition
 
@@ -97,10 +98,13 @@ Owner-publication axes:
    preview for up to 20 independently evaluated items. Complete with repository/package `PASS` on
    implementation commit `3fa485dfcd62fc06c7b53057a124ddc2faaa2c0a`; no batch mutation or
    migration was added.
-9. **R2C.2 — Selective batch publication.** Proposed Owner-only durable command with independent
-   expected item fingerprints, bounded per-item execution, idempotency and honest
-   `success/skipped/stale/blocked/failed` results. It must not imply mass approval, selection or
-   suitability and requires separate authorization.
+9. **R2C.2 — Selective batch publication.** Implemented
+   [ADR-R2-004](adr/ADR-R2-004-durable-selective-batch-publication.md): one Owner command stores an
+   ordered set of up to 20 exact item fingerprints, executes each item independently through the
+   existing locks/checkpoint, survives browser/worker interruption and returns honest
+   `success/skipped/stale/blocked/failed` results. It does not mass-approve, select, create
+   suitability, publish drafts or run the factory. Complete with repository/package `PASS` on
+   backend commit `da443c2` and frontend commit `435329d`; production `NOT TESTED`.
 10. **R2D — Duplicate, logo and provenance integration.** Proposed shared shell and activity
     history while retaining separate lifecycles, original-UUID media history, no automatic
     publication transfer and Reviewer-preview/Owner-execute boundaries.

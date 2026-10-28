@@ -124,6 +124,12 @@ factory run or complete-cohort readiness. Manual and factory candidates share on
 CatalogueMedia workflow; technical approval is not publication, and every public image still needs
 exact selection, suitability, derivatives and an explicit Owner checkpoint.
 
+ADR-R2-004 lets Owner authorize a bounded selection of already prepared images with one command.
+Every item still uses the same independent checkpoint and exact preview fingerprint; unchanged,
+stale, blocked or failed members receive honest individual results. The batch cannot approve,
+select, create suitability, publish a draft record or invoke the factory. Reviewer may inspect the
+protected result read-only but cannot execute it.
+
 For authenticated personal collection views, PRD-04 requires display resolution in this order: a
 ready personal primary/ordered photo, otherwise an eligible published Catalogue photograph or
 prototype illustration as a truthfully labelled fallback, otherwise the placeholder. This is a

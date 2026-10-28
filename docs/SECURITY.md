@@ -301,6 +301,15 @@ revalidated stepwise; changed facts terminate rather than silently refreshing au
 Protected status omits storage keys, private originals, rights evidence and job payloads. Guest,
 Ordinary User and Catalogue Reviewer receive no create/read/retry access to the intent.
 
+Selective Catalogue publication under ADR-R2-004 is a different Owner-only mutation. The command
+contains 1–20 exact preview fingerprints and a UUID idempotency key; the server freezes the ordered
+payload before a narrow worker runs. Reviewer may read sanitized protected results, while Ordinary
+User and Guest cannot inspect them. Worker payload contains only the batch UUID. Every item
+rechecks Owner authority, ADR-R2-002 readiness, selection/suitability, checksum/rights, derivative
+and prior publication under existing locks. Public success requires real projector and object
+verification. Responses omit request hashes, object keys, originals, rights evidence, actor/session
+data and job payloads.
+
 ## 10. Private Object Storage
 
 - Use a private S3-compatible bucket/container.
@@ -337,6 +346,9 @@ See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
   state. Restart resumes only proven-safe steps; duplicate submission does not duplicate selection,
   suitability or publication events. Verification retry checks the existing checkpoint and cannot
   republish blindly.
+- Selective publication adds a stable Owner/key/request fingerprint and independent per-item
+  execution records. A storage interruption leaves a committed checkpoint in verification state,
+  allows unrelated members to continue and resumes without a duplicate publication event.
 - A stale worker cannot acknowledge/fail work after losing its lease.
 - Lease renewal also requires an unexpired current fence. Loss cancels the local coroutine where
   possible and its return value is discarded; deterministic external operations and database
@@ -510,8 +522,7 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   contains no user/resource identifier; PostgreSQL and audits retain no plaintext token.
 - SHA-256 lookup is appropriate because the input has cryptographic entropy. Digest and partial
   active-target unique indexes prevent scans and multiple simultaneous capabilities per target.
-- Unknown, malformed, revoked, disabled-owner, archived and deleted targets use the same neutral
-  404. Account/resource state is evaluated on every read; visibility changes are independent.
+- Unknown, malformed, revoked, disabled-owner, archived and deleted targets use the same neutral 404. Account/resource state is evaluated on every read; visibility changes are independent.
 - Owner management is tenant-scoped and unsafe create/revoke/regenerate calls keep existing
   session, origin/CSRF, lock, stale-state and audit controls. Audits never contain the raw URL.
 - The anonymous response is a dedicated allowlist. It cannot invoke owner mutations, mint personal

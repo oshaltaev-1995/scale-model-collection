@@ -4,18 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2C.1 Catalogue Media Review Queue & Batch Preview — `PASS`; stop boundary
+**Current package:** R2C.2 Selective Owner Batch Publication — `PASS`; stop boundary
 active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
-visual polish, R2B.2C, bounded R2B.2C UX Polish and R2C.1 on
-`codex/renovation-r2c1`; exact R2C.1 base
-`1c1e8ea187193971e70b9ac74044aae42b1b30b`, residual-polish commit
-`f0d390dc8430ed1e6dabc2ae306da90b822d6eb9`, queue/preview implementation commit
-`3fa485dfcd62fc06c7b53057a124ddc2faaa2c0a`; documentation closeout is recorded by final Git
-handoff; not merged or deployed
+visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1 and R2C.2 on
+`codex/renovation-r2c2`; exact R2C.2 base
+`5b632955fbb8eb5dae9e9188511996fddb8c8dfd`, residual R2C.1 polish commit `4c4e70b`,
+batch backend/migration commit `da443c2`, frontend/acceptance commit `435329d`; documentation
+closeout is recorded by final Git handoff; not merged or deployed
 
-**Next package:** none authorized; R2C.2 remains a separate future approval
+**Next package:** none authorized; R2D and R3 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -355,10 +354,37 @@ were inspected across EN/RU, Light/Dark and 1440/768/390/320. Alembic remains at
 `20261028_0063`; no schema or public DTO change occurred. Production remains `NOT TESTED`; no real
 media/data, factory, batch mutation, R2D, R3, R7, merge, release or deployment occurred.
 
-R2C.2 is only a documented proposal for an Owner-only durable command with bounded independent
-item fingerprints, idempotency, per-item audit and honest `success/skipped/stale/blocked/failed`
-results. It was not implemented or authorized. PRD-19 records future R3 Personal Collection
-Navigation and Multiple Collection Scope; recording it did not start R3.
+## R2C.2 outcome
+
+R2C.2 completes the approved bounded selective-publication slice:
+
+- one Owner confirmation stores a durable ordered command for 1–20 exact preview fingerprints;
+- a narrow BackgroundJob receives only the batch UUID and runs each model in independent short
+  transactions through the existing ADR-R2-002 locks and publication operation;
+- same-key/same-payload replay is idempotent; changed payload conflicts; stale facts never rebind
+  themselves to a newer fingerprint;
+- per-item `success`, `skipped`, `stale`, `blocked` and `failed` remain visible instead of being
+  collapsed into a false aggregate success;
+- public success requires the real projected media/derivative and storage object; a committed
+  checkpoint resumes verification without another publication;
+- one storage interruption does not stop later members, and safe replacement preserves the valid
+  old image for stale/blocked/failed attempts;
+- Reviewer sees protected history/results read-only while Ordinary/Guest remain denied and only
+  Owner can authorize execution;
+- Angular sends one command, persists the batch UUID in route state and restores durable results
+  after reload without a browser-side item loop;
+- the accepted R2C.1 mobile/disclosure/contrast copy polish and the public Catalogue Wishlist
+  icon/text CSS-gap micro-fix are included without changing behavior.
+
+**Package gate:** `PASS` after Ruff/mypy, 4 focused backend integration/migration tests, 33 focused
+Angular tests, lint, 3,210/3,210 EN/RU parity, localized builds and 2/2 real isolated PostgreSQL/
+Garage/FastAPI/worker/Angular/Playwright cases. Eleven SHA-256 captures were inspected across
+Owner/Reviewer, preview/confirmation/result, EN/RU, Light/Dark, 1440/768/390/320 and Wishlist
+neutral/active states. Alembic sole head is `20261028_0064`. Production remains `NOT TESTED`; no
+real media/data, factory, R2D, R3, merge, release or deployment occurred.
+
+PRD-19 still records future R3 Personal Collection Navigation and Multiple Collection Scope;
+recording it did not start R3 or alter the global Catalogue batch boundary.
 
 ## Production Freeze
 
@@ -377,9 +403,7 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. R2C.2 must implement the separately approved durable per-item batch result workflow without
-   weakening the completed R2C.1 preview or one-item publication path.
-5. R3 must begin with a discovery/API/UX audit, then separately address private-photo priority,
+4. R3 must begin with a discovery/API/UX audit, then separately address private-photo priority,
    Collection Navigator and ownership-checked selected-collection browsing/Analytics without N+1,
    cross-currency totals, private-media or financial disclosure.
 
@@ -399,7 +423,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2C.1 ordinary commits and normal branch push. R2C.2, R2D, R3, R7,
+Stop after R2C.2 ordinary commits and normal branch push. R2D, R3, R7,
 merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

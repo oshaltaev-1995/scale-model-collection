@@ -1,6 +1,6 @@
 # Renovation Decision Register
 
-**Status:** updated through implemented R2C.1 and the Owner-approved future R3 personal-collection
+**Status:** updated through implemented R2C.2 and the Owner-approved future R3 personal-collection
 navigation direction.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
@@ -86,7 +86,7 @@ authorized by this record.
   personal media information.
 
 R3 must begin with discovery/API/UX audit and then be split into small testable packages. Recording
-PRD-19 does not start R3 and does not change the active R2C.1 implementation.
+PRD-19 does not start R3 and did not change the completed R2C.1/R2C.2 implementation.
 
 ### PRD-03 — Guest Catalogue continuity with protected Exchange
 
@@ -249,6 +249,29 @@ Owner-only intent/status/retry-verification endpoints, additive migration `20261
 worker orchestration and the two adjacent upload choices. R2B.2B Polish remains unchanged as its
 accepted visual baseline. No factory/batch execution or Reviewer mutation was added.
 
+### R2C.2 — Selective Owner Batch Publication
+
+**Decision:** `OWNER-AUTHORIZED` on 2026-10-28 from exact R2C.1 HEAD
+`5b632955fbb8eb5dae9e9188511996fddb8c8dfd`; bounded implementation is complete with
+repository/package `PASS` and is not deployed.
+
+- Owner may select 1–20 Catalogue items, preview exact readiness and authorize one durable ordered
+  batch using the fingerprints shown in that preview.
+- Every model is revalidated and committed independently through ADR-R2-002; stale/blocked/failed
+  members do not roll back valid siblings or bind to newer facts.
+- Already-current media is `skipped` without another publication event; new/replacement success
+  additionally requires real public projection and derivative verification.
+- Browser reload is display-only recovery. A fenced worker receives only the batch UUID, preserves
+  exact authorization/idempotency and resumes verification without blind republish.
+- Reviewer may inspect protected preview/history/results read-only; only Owner can create a batch.
+- Batch publication never approves media, selects candidates, writes suitability, publishes a
+  draft record, runs the factory or extends Quick Publish authorization.
+
+The normative contract is
+[ADR-R2-004](adr/ADR-R2-004-durable-selective-batch-publication.md). Migration `20261028_0064` is
+additive and local-test-only under OPS-01. No production data, real Catalogue media, R2D or R3 work
+was authorized.
+
 ## Owner-approved programme operations
 
 ### OPS-01 — Renovation Production Freeze
@@ -324,6 +347,18 @@ prohibits factory or batch execution. The implementation uses a durable intent p
 step evidence, the existing fenced PostgreSQL job queue and a verification-only recovery action;
 success is withheld until public projection and derivative storage agree. See
 [ADR-R2-003](adr/ADR-R2-003-owner-quick-publish.md).
+
+### ADR-R2-004 — Durable Selective Catalogue Publication
+
+**State:** `ACCEPTED` and implemented by bounded R2C.2 on 2026-10-28; not deployed.
+
+One exact Owner command freezes up to 20 ordered item publication fingerprints and delegates only
+that batch UUID to the existing fenced worker. Each model uses independent transactions and the
+ADR-R2-002 locks/readiness/checkpoint, records one honest terminal result and verifies the public
+projection/derivative before success. Owner/key/payload replay is idempotent, changed payload is a
+conflict, and committed verification resumes without duplicate publication. Reviewer remains
+read-only and batch execution cannot approve/select/decide suitability or run the factory. See
+[ADR-R2-004](adr/ADR-R2-004-durable-selective-batch-publication.md).
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 

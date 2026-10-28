@@ -750,6 +750,55 @@ async def test_logo_target_and_history_reads_are_bounded_stable_and_cursor_scope
         {item["key"] for item in first.json()["items"]}
         & {item["key"] for item in second.json()["items"]}
     )
+    series_only = await owner.get(
+        "/api/v1/catalogue/logos/targets",
+        headers=owner_headers,
+        params={"q": "same label", "target_kind": "series", "limit": 5},
+    )
+    assert series_only.status_code == 200
+    assert series_only.json()["items"]
+    assert all(item["kind"] == "series" for item in series_only.json()["items"])
+    assert all(item["parent_label"] for item in series_only.json()["items"])
+
+    manufacturer_only = await owner.get(
+        "/api/v1/catalogue/logos/targets",
+        headers=owner_headers,
+        params={"q": "same label", "target_kind": "manufacturer", "limit": 5},
+    )
+    assert manufacturer_only.status_code == 200
+    assert manufacturer_only.json()["items"] == [
+        {
+            "kind": "manufacturer",
+            "key": str(target_id),
+            "label": "Same label",
+            "parent_label": None,
+            "editorial_state": "published",
+        }
+    ]
+
+    group_only = await owner.get(
+        "/api/v1/catalogue/logos/targets",
+        headers=owner_headers,
+        params={"q": "deagostini", "target_kind": "manufacturer_group", "limit": 5},
+    )
+    assert group_only.status_code == 200
+    assert group_only.json()["items"] == [
+        {
+            "kind": "manufacturer_group",
+            "key": "deagostini",
+            "label": "DeAgostini",
+            "parent_label": None,
+            "editorial_state": None,
+        }
+    ]
+    group_detail = await owner.get(
+        "/api/v1/catalogue/logos/targets/manufacturer_group/deagostini",
+        headers=owner_headers,
+    )
+    assert group_detail.status_code == 200
+    assert group_detail.json()["target"]["key"] == "deagostini"
+    assert group_detail.json()["active"] is None
+
     mismatched = await owner.get(
         "/api/v1/catalogue/logos/targets",
         headers=owner_headers,

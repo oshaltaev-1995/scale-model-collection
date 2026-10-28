@@ -11,7 +11,10 @@ from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
-from scale_model_collection.catalogue_content_revisions import publish_scope_revision
+from scale_model_collection.catalogue_content_revisions import (
+    publish_item_scope_revisions,
+    publish_scope_revision,
+)
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_presentation_groups import (
     PUBLIC_MANUFACTURER_GROUPS,
@@ -27,8 +30,6 @@ from scale_model_collection.models import (
     CatalogueItem,
     CatalogueItemMediaDecision,
     CatalogueManufacturer,
-    CataloguePresentationGroup,
-    CataloguePresentationGroupItem,
     CatalogueScale,
     CatalogueSeries,
 )
@@ -265,25 +266,7 @@ def _audit(
 
 
 async def _publish_revision(session: DBSession, item: CatalogueItem, actor_id: UUID) -> None:
-    await publish_scope_revision(
-        session,
-        "series" if item.series_id else "manufacturer",
-        str(item.series_id or item.manufacturer_id),
-        actor_id,
-    )
-    group_keys = list(
-        await session.scalars(
-            select(CataloguePresentationGroup.key)
-            .join(CataloguePresentationGroupItem)
-            .where(
-                CataloguePresentationGroupItem.catalogue_item_id == item.id,
-                CataloguePresentationGroup.editorial_state == "published",
-            )
-            .order_by(CataloguePresentationGroup.key)
-        )
-    )
-    for key in group_keys:
-        await publish_scope_revision(session, "presentation_group", key, actor_id)
+    await publish_item_scope_revisions(session, item, actor_id)
 
 
 async def _append_aliases(session: DBSession, item_id: UUID, aliases: list[str]) -> list[str]:

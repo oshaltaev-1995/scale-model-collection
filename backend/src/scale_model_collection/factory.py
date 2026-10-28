@@ -31,6 +31,9 @@ from scale_model_collection.api.catalogue_media import (
     reviewer_router as catalogue_media_reviewer_router,
 )
 from scale_model_collection.api.catalogue_merges import router as catalogue_merges_router
+from scale_model_collection.api.catalogue_quick_publish import (
+    router as catalogue_quick_publish_router,
+)
 from scale_model_collection.api.closed_alpha_auth import require_alpha_participant
 from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.comments import comment_router
@@ -183,6 +186,7 @@ def create_app(
     app.include_router(catalogue_illustration_review_router)
     app.include_router(catalogue_media_collector_router)
     app.include_router(catalogue_media_reviewer_router)
+    app.include_router(catalogue_quick_publish_router)
     app.include_router(catalogue_merges_router)
     app.include_router(analytics_router)
     app.include_router(collections_router)

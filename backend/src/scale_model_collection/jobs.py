@@ -27,6 +27,11 @@ from scale_model_collection.catalogue_media import (
     expire_catalogue_media_upload,
     process_catalogue_media,
 )
+from scale_model_collection.catalogue_quick_publish import (
+    execute_quick_publish,
+    mark_quick_publish_terminal,
+    mark_quick_publish_worker_failure,
+)
 from scale_model_collection.community_media import (
     PostMediaError,
     delete_post_media_objects,
@@ -60,6 +65,7 @@ from scale_model_collection.import_service import (
 from scale_model_collection.media_processing import ImageRejected, process_image
 from scale_model_collection.models import (
     BackgroundJob,
+    CatalogueMediaQuickPublishIntent,
     CollectionItem,
     JobStatus,
     Media,
@@ -465,6 +471,18 @@ class Worker:
                         submitter_user_id=submitter_user_id,
                     ),
                 )
+            elif job.kind == "catalogue_media_quick_publish":
+                intent_id, verify_only = self._quick_publish_payload(payload)
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    execute_quick_publish(
+                        self.sessions,
+                        self.storage,
+                        self.settings,
+                        intent_id=intent_id,
+                        verify_only=verify_only,
+                    ),
+                )
             elif job.kind == "expire_catalogue_media_upload":
                 media_id, submitter_user_id = self._catalogue_media_payload(payload)
                 try:
@@ -820,6 +838,17 @@ class Worker:
             )
         except (KeyError, TypeError, ValueError) as exc:
             raise PermanentEmailError("invalid Catalogue media job payload") from exc
+
+    @staticmethod
+    def _quick_publish_payload(payload: dict[str, Any]) -> tuple[UUID, bool]:
+        try:
+            intent_id = UUID(str(payload["intent_id"]))
+            verify_only = payload.get("verify_only", False)
+            if not isinstance(verify_only, bool):
+                raise ValueError("invalid verify_only")
+            return intent_id, verify_only
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid Quick Publish job payload") from exc
 
     @staticmethod
     def _post_media_payload(payload: dict[str, Any]) -> tuple[UUID, UUID]:
@@ -1248,6 +1277,8 @@ class Worker:
         export_identity: tuple[UUID, UUID] | None = None
         restore_identity: tuple[UUID, UUID] | None = None
         catalogue_identity: UUID | None = None
+        quick_publish_identity: UUID | None = None
+        quick_publish_media_identity: UUID | None = None
         if terminal and job.kind in {"parse_import", "preview_import", "apply_import"}:
             try:
                 payload = decrypt_job_payload(
@@ -1297,6 +1328,22 @@ class Worker:
                 catalogue_identity = UUID(str(payload[resource_key]))
             except InvalidTag, KeyError, TypeError, ValueError:
                 catalogue_identity = None
+        if terminal and job.kind == "catalogue_media_quick_publish":
+            try:
+                payload = decrypt_job_payload(
+                    job.payload_encrypted, job_id=str(job.id), settings=self.settings
+                )
+                quick_publish_identity = UUID(str(payload["intent_id"]))
+            except InvalidTag, KeyError, TypeError, ValueError:
+                quick_publish_identity = None
+        if terminal and job.kind == "process_catalogue_media":
+            try:
+                payload = decrypt_job_payload(
+                    job.payload_encrypted, job_id=str(job.id), settings=self.settings
+                )
+                quick_publish_media_identity = UUID(str(payload["catalogue_media_id"]))
+            except InvalidTag, KeyError, TypeError, ValueError:
+                quick_publish_media_identity = None
         artifact_to_delete: str | None = None
         async with self.sessions.begin() as session:
             updated = await fail_job(
@@ -1334,6 +1381,27 @@ class Worker:
                     session,
                     job_kind=job.kind,
                     resource_id=catalogue_identity,
+                )
+            if updated and terminal and quick_publish_media_identity is not None:
+                quick_publish_identity = await session.scalar(
+                    select(CatalogueMediaQuickPublishIntent.id).where(
+                        CatalogueMediaQuickPublishIntent.catalogue_media_id
+                        == quick_publish_media_identity
+                    )
+                )
+        if updated and terminal and quick_publish_identity is not None:
+            if job.kind == "process_catalogue_media":
+                await mark_quick_publish_terminal(
+                    self.sessions,
+                    intent_id=quick_publish_identity,
+                    status="failed",
+                    error_code="CATALOGUE_QUICK_PUBLISH_PROCESSING_RETRIES_EXHAUSTED",
+                )
+            else:
+                await mark_quick_publish_worker_failure(
+                    self.sessions,
+                    intent_id=quick_publish_identity,
+                    error_code="CATALOGUE_QUICK_PUBLISH_WORKER_RETRIES_EXHAUSTED",
                 )
         if artifact_to_delete is not None:
             try:

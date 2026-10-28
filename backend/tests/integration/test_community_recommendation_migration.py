@@ -73,6 +73,6 @@ async def test_recommendation_feedback_upgrade_downgrade_and_reupgrade() -> None
 
         assert (await _alembic(database_url, "upgrade", "head")).returncode == 0
         heads = await _alembic(database_url, "heads")
-        assert heads.stdout.strip() == "20261027_0062 (head)"
+        assert heads.stdout.strip() == "20261028_0063 (head)"
         check = await _alembic(database_url, "check")
         assert check.returncode == 0, check.stderr

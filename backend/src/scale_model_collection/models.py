@@ -4326,6 +4326,255 @@ class CatalogueMediaItemPublication(TimestampMixin, Base):
     reason: Mapped[str | None] = mapped_column(String(1000))
 
 
+class CatalogueMediaQuickPublishIntent(TimestampMixin, Base):
+    """Durable, exact Owner authorization for one manual Catalogue image."""
+
+    __tablename__ = "catalogue_media_quick_publish_intents"
+    __table_args__ = (
+        UniqueConstraint("catalogue_media_id", name="uq_catalogue_media_quick_publish_media"),
+        UniqueConstraint("idempotency_key", name="uq_catalogue_media_quick_publish_key"),
+        CheckConstraint(
+            "status IN ('awaiting_upload', 'processing', 'advancing', 'stale', "
+            "'blocked', 'failed', 'verification_failed', 'published')",
+            name="ck_catalogue_media_quick_publish_status",
+        ),
+        CheckConstraint(
+            "current_step IN ('upload', 'processing', 'technical_approval', 'selection', "
+            "'suitability', 'record_publication', 'image_publication', "
+            "'public_verification', 'completed')",
+            name="ck_catalogue_media_quick_publish_step",
+        ),
+        CheckConstraint(
+            "initial_editorial_state IN ('draft', 'published')",
+            name="ck_catalogue_media_quick_publish_editorial",
+        ),
+        CheckConstraint(
+            "expected_item_lock_version >= 1 AND effective_item_lock_version >= 1",
+            name="ck_catalogue_media_quick_publish_versions",
+        ),
+        CheckConstraint(
+            "octet_length(request_fingerprint) = 32 AND "
+            "octet_length(authorization_fingerprint) = 32 AND "
+            "octet_length(rights_declaration_fingerprint) = 32 AND "
+            "octet_length(upload_identity_fingerprint) = 32 AND "
+            "octet_length(expected_item_facts_fingerprint) = 32",
+            name="ck_catalogue_media_quick_publish_required_fps",
+        ),
+        CheckConstraint(
+            "expected_selection_fingerprint IS NULL OR "
+            "octet_length(expected_selection_fingerprint) = 32",
+            name="ck_catalogue_media_quick_publish_expected_selection_fp",
+        ),
+        CheckConstraint(
+            "media_review_fingerprint IS NULL OR octet_length(media_review_fingerprint) = 32",
+            name="ck_catalogue_media_quick_publish_review_fp",
+        ),
+        CheckConstraint(
+            "selection_fingerprint IS NULL OR octet_length(selection_fingerprint) = 32",
+            name="ck_catalogue_media_quick_publish_selection_fp",
+        ),
+        CheckConstraint(
+            "content_sha256 IS NULL OR octet_length(content_sha256) = 32",
+            name="ck_catalogue_media_quick_publish_checksum",
+        ),
+        CheckConstraint(
+            "(expected_selection_media_id IS NULL AND "
+            "expected_selection_fingerprint IS NULL AND expected_selection_id IS NULL) OR "
+            "(expected_selection_media_id IS NOT NULL AND "
+            "expected_selection_fingerprint IS NOT NULL)",
+            name="ck_catalogue_media_quick_publish_expected_selection",
+        ),
+        CheckConstraint(
+            "(expected_publication_id IS NULL AND expected_publication_event_number IS NULL) OR "
+            "(expected_publication_id IS NOT NULL AND expected_publication_event_number IS NOT NULL "
+            "AND expected_publication_event_number > 0)",
+            name="ck_catalogue_media_quick_publish_expected_publication",
+        ),
+        CheckConstraint(
+            "authorize_suitability AND authorize_item_publication",
+            name="ck_catalogue_media_quick_publish_authority",
+        ),
+        CheckConstraint(
+            "initial_editorial_state <> 'draft' OR authorize_record_publication",
+            name="ck_catalogue_media_quick_publish_draft_authority",
+        ),
+        CheckConstraint(
+            "status <> 'published' OR (publication_id IS NOT NULL AND "
+            "public_derivative_id IS NOT NULL AND verified_at IS NOT NULL AND "
+            "completed_at IS NOT NULL)",
+            name="ck_catalogue_media_quick_publish_published_shape",
+        ),
+        Index(
+            "ix_catalogue_media_quick_publish_item_created",
+            "catalogue_item_id",
+            "created_at",
+        ),
+        Index(
+            "ix_catalogue_media_quick_publish_status_updated",
+            "status",
+            "updated_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_media_quick_publish_item",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    catalogue_media_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media.id",
+            name="fk_catalogue_media_quick_publish_media",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_catalogue_media_quick_publish_owner",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    request_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    authorization_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    rights_declaration_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    upload_identity_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    expected_item_lock_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    effective_item_lock_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    expected_item_facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    expected_selection_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_item_media_selections.id",
+            name="fk_catalogue_media_quick_publish_expected_selection",
+            ondelete="RESTRICT",
+        ),
+    )
+    expected_selection_media_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media.id",
+            name="fk_catalogue_media_quick_publish_expected_media",
+            ondelete="RESTRICT",
+        ),
+    )
+    expected_selection_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    expected_publication_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media_item_publications.id",
+            name="fk_catalogue_media_quick_publish_expected_publication",
+            ondelete="RESTRICT",
+        ),
+    )
+    expected_publication_event_number: Mapped[int | None] = mapped_column(Integer)
+    initial_editorial_state: Mapped[str] = mapped_column(String(16), nullable=False)
+    authorize_suitability: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    authorize_item_publication: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    authorize_record_publication: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    status: Mapped[str] = mapped_column(String(24), nullable=False)
+    current_step: Mapped[str] = mapped_column(String(32), nullable=False)
+    error_code: Mapped[str | None] = mapped_column(String(100))
+    content_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    media_review_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    selection_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_item_media_selections.id",
+            name="fk_catalogue_media_quick_publish_selection",
+            ondelete="RESTRICT",
+        ),
+    )
+    selection_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    decision_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_item_media_decisions.id",
+            name="fk_catalogue_media_quick_publish_decision",
+            ondelete="RESTRICT",
+        ),
+    )
+    publication_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media_item_publications.id",
+            name="fk_catalogue_media_quick_publish_publication",
+            ondelete="RESTRICT",
+        ),
+    )
+    public_derivative_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media_derivatives.id",
+            name="fk_catalogue_media_quick_publish_derivative",
+            ondelete="RESTRICT",
+        ),
+    )
+    finalized_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CatalogueMediaQuickPublishStep(Base):
+    """Append-only result of one narrow Quick Publish orchestration attempt."""
+
+    __tablename__ = "catalogue_media_quick_publish_steps"
+    __table_args__ = (
+        UniqueConstraint(
+            "intent_id",
+            "step_name",
+            "attempt_number",
+            name="uq_catalogue_media_quick_publish_step_attempt",
+        ),
+        CheckConstraint("attempt_number > 0", name="ck_quick_publish_step_attempt"),
+        CheckConstraint(
+            "step_name IN ('processing', 'technical_approval', 'selection', 'suitability', "
+            "'record_publication', 'image_publication', 'public_verification')",
+            name="ck_quick_publish_step_name",
+        ),
+        CheckConstraint(
+            "status IN ('succeeded', 'skipped', 'retryable', 'failed')",
+            name="ck_quick_publish_step_status",
+        ),
+        CheckConstraint(
+            "char_length(btrim(outcome_code)) > 0",
+            name="ck_quick_publish_step_outcome",
+        ),
+        Index("ix_quick_publish_steps_intent_created", "intent_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    intent_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media_quick_publish_intents.id",
+            name="fk_quick_publish_steps_intent",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    step_name: Mapped[str] = mapped_column(String(32), nullable=False)
+    attempt_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    outcome_code: Mapped[str] = mapped_column(String(100), nullable=False)
+    domain_resource_type: Mapped[str | None] = mapped_column(String(80))
+    domain_resource_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    evidence_json: Mapped[dict[str, object]] = mapped_column(JSONB, default=dict, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
 class CatalogueMediaCohortPublication(TimestampMixin, Base):
     """Owner-authorized complete-cohort publication checkpoint."""
 

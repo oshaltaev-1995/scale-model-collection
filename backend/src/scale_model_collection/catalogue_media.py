@@ -7,7 +7,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 from datetime import datetime
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -26,10 +26,12 @@ from scale_model_collection.models import (
     CatalogueItem,
     CatalogueMedia,
     CatalogueMediaDerivative,
+    CatalogueMediaQuickPublishIntent,
+    CatalogueMediaQuickPublishStep,
     CatalogueMediaStatus,
     JobStatus,
 )
-from scale_model_collection.security import utcnow
+from scale_model_collection.security import encrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage
 
 RIGHTS_DECLARATION_VERSION = "catalogue-media-rights-v1"
@@ -117,6 +119,18 @@ def declaration_payload(declaration: RightsDeclaration) -> dict[str, object]:
         "public_attribution": declaration.public_attribution,
         "caption": declaration.caption,
     }
+
+
+def rights_declaration_fingerprint(declaration: RightsDeclaration) -> bytes:
+    """Bind a Quick Publish authorization to one normalized rights declaration."""
+
+    payload = {
+        "declaration_version": RIGHTS_DECLARATION_VERSION,
+        "declaration": declaration_payload(declaration),
+    }
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    ).digest()
 
 
 def stored_declaration_payload(row: CatalogueMedia) -> dict[str, object]:
@@ -307,6 +321,7 @@ async def process_catalogue_media(
             CatalogueMediaStatus.DUPLICATE,
             CatalogueMediaStatus.FAILED,
         }:
+            await _settle_quick_publish_processing(session, row, settings)
             return f"catalogue-media-{row.processing_status}"
         if row.processing_status == CatalogueMediaStatus.WITHDRAWN:
             cleanup_only = True
@@ -354,6 +369,7 @@ async def process_catalogue_media(
                     )
                     if illustration is not None:
                         illustration.status = CatalogueIllustrationStatus.QA_FAILED
+                await _settle_quick_publish_processing(session, row, settings)
         return f"rejected:{exc.code}"
 
     checksum = hashlib.sha256(data).digest()
@@ -392,6 +408,11 @@ async def process_catalogue_media(
         ):
             remove_generated = True
             completion = "catalogue-media-target-changed"
+            if row is not None:
+                if row.processing_status != CatalogueMediaStatus.WITHDRAWN:
+                    row.processing_status = CatalogueMediaStatus.FAILED
+                    row.error_code = "CATALOGUE_MEDIA_TARGET_CHANGED"
+                await _settle_quick_publish_processing(session, row, settings)
         else:
             existing = {
                 derivative.kind: derivative
@@ -460,9 +481,118 @@ async def process_catalogue_media(
                     illustration.status = CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW
             if duplicate is not None:
                 completion = "catalogue-media-exact-duplicate"
+            await _settle_quick_publish_processing(session, row, settings)
     if remove_generated:
         await _delete_keys(storage, [original_key, *derivative_keys.values()])
     return completion
+
+
+async def _settle_quick_publish_processing(
+    session: AsyncSession, media: CatalogueMedia, settings: Settings
+) -> None:
+    """Atomically bridge media processing to its narrow durable orchestration job."""
+
+    intent = await session.scalar(
+        select(CatalogueMediaQuickPublishIntent)
+        .where(CatalogueMediaQuickPublishIntent.catalogue_media_id == media.id)
+        .with_for_update()
+    )
+    if intent is None or intent.status in {
+        "stale",
+        "blocked",
+        "failed",
+        "verification_failed",
+        "published",
+    }:
+        return
+
+    outcome: tuple[str, str] | None = None
+    if media.processing_status == CatalogueMediaStatus.DUPLICATE:
+        intent.status = "blocked"
+        intent.error_code = "CATALOGUE_MEDIA_EXACT_DUPLICATE"
+        intent.completed_at = utcnow()
+        outcome = ("failed", "CATALOGUE_MEDIA_EXACT_DUPLICATE")
+    elif media.processing_status == CatalogueMediaStatus.FAILED:
+        intent.status = "failed"
+        intent.error_code = media.error_code or "CATALOGUE_MEDIA_PROCESSING_FAILED"
+        intent.completed_at = utcnow()
+        outcome = ("failed", intent.error_code)
+    elif media.processing_status == CatalogueMediaStatus.WITHDRAWN:
+        intent.status = "stale"
+        intent.error_code = "CATALOGUE_MEDIA_WITHDRAWN"
+        intent.completed_at = utcnow()
+        outcome = ("failed", "CATALOGUE_MEDIA_WITHDRAWN")
+    elif media.processing_status == CatalogueMediaStatus.PENDING_REVIEW:
+        if media.content_sha256 is None or media.review_fingerprint is None:
+            intent.status = "failed"
+            intent.error_code = "CATALOGUE_MEDIA_PROCESSED_METADATA_MISSING"
+            intent.completed_at = utcnow()
+            outcome = ("failed", "CATALOGUE_MEDIA_PROCESSED_METADATA_MISSING")
+        else:
+            intent.content_sha256 = media.content_sha256
+            intent.media_review_fingerprint = media.review_fingerprint
+            intent.status = "advancing"
+            intent.current_step = "technical_approval"
+            intent.error_code = None
+            outcome = ("succeeded", "CATALOGUE_QUICK_PUBLISH_PROCESSING_COMPLETE")
+
+    if outcome is not None and not await session.scalar(
+        select(CatalogueMediaQuickPublishStep.id)
+        .where(
+            CatalogueMediaQuickPublishStep.intent_id == intent.id,
+            CatalogueMediaQuickPublishStep.step_name == "processing",
+        )
+        .limit(1)
+    ):
+        session.add(
+            CatalogueMediaQuickPublishStep(
+                id=uuid4(),
+                intent_id=intent.id,
+                step_name="processing",
+                attempt_number=1,
+                status=outcome[0],
+                outcome_code=outcome[1],
+                domain_resource_type="catalogue_media",
+                domain_resource_id=media.id,
+                evidence_json={
+                    "content_sha256": (
+                        media.content_sha256.hex() if media.content_sha256 else None
+                    ),
+                    "processing_status": media.processing_status,
+                    "review_fingerprint": (
+                        media.review_fingerprint.hex() if media.review_fingerprint else None
+                    ),
+                },
+            )
+        )
+
+    if intent.status != "advancing":
+        return
+    idempotency_key = f"catalogue-media-quick-publish:{intent.id}"
+    if await session.scalar(
+        select(BackgroundJob.id).where(
+            BackgroundJob.kind == "catalogue_media_quick_publish",
+            BackgroundJob.idempotency_key == idempotency_key,
+        )
+    ):
+        return
+    job_id = uuid4()
+    session.add(
+        BackgroundJob(
+            id=job_id,
+            kind="catalogue_media_quick_publish",
+            payload_encrypted=encrypt_job_payload(
+                {"intent_id": str(intent.id), "verify_only": False},
+                job_id=str(job_id),
+                settings=settings,
+            ),
+            idempotency_key=idempotency_key,
+            status=JobStatus.QUEUED,
+            attempts=0,
+            max_attempts=settings.worker_max_attempts,
+            run_after=utcnow(),
+        )
+    )
 
 
 async def expire_catalogue_media_upload(

@@ -31,6 +31,7 @@ from scale_model_collection.catalogue_media import (
     declarations_match,
     promote_primary_fallback,
     review_row,
+    rights_declaration_fingerprint,
     set_primary,
     validate_rights,
 )
@@ -51,6 +52,7 @@ from scale_model_collection.models import (
     CatalogueManufacturer,
     CatalogueMedia,
     CatalogueMediaDerivative,
+    CatalogueMediaQuickPublishIntent,
     CatalogueMediaStatus,
     JobStatus,
     User,
@@ -308,6 +310,7 @@ def _media_error(error: CatalogueMediaError) -> Exception:
         "CATALOGUE_MEDIA_NOT_APPROVED": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_RETRY_LIMIT": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE": status.HTTP_409_CONFLICT,
+        "CATALOGUE_QUICK_PUBLISH_RIGHTS_CHANGED": status.HTTP_409_CONFLICT,
     }
     return auth_error(error.code, statuses.get(error.code, status.HTTP_409_CONFLICT))
 
@@ -927,6 +930,17 @@ async def finalize_catalogue_media(
             row = await _owned_submission(
                 session, media_id=media_id, submitter_user_id=auth.user.id, lock=True
             )
+            quick_intent = await session.scalar(
+                select(CatalogueMediaQuickPublishIntent)
+                .where(CatalogueMediaQuickPublishIntent.catalogue_media_id == row.id)
+                .with_for_update()
+            )
+            if (
+                quick_intent is not None
+                and quick_intent.rights_declaration_fingerprint
+                != rights_declaration_fingerprint(declaration)
+            ):
+                raise CatalogueMediaError("CATALOGUE_QUICK_PUBLISH_RIGHTS_CHANGED")
             if (row.content_kind == "prototype_illustration") != (
                 declaration.rights_basis == "generated"
             ):
@@ -938,6 +952,10 @@ async def finalize_catalogue_media(
             elif row.upload_expires_at <= database_time:
                 row.processing_status = CatalogueMediaStatus.FAILED
                 row.error_code = "CATALOGUE_MEDIA_UPLOAD_EXPIRED"
+                if quick_intent is not None:
+                    quick_intent.status = "failed"
+                    quick_intent.error_code = "CATALOGUE_MEDIA_UPLOAD_EXPIRED"
+                    quick_intent.completed_at = database_time
                 rejection = ("CATALOGUE_MEDIA_UPLOAD_EXPIRED", status.HTTP_410_GONE)
             else:
                 try:
@@ -949,12 +967,21 @@ async def finalize_catalogue_media(
                 if metadata.byte_size > settings.media_max_input_bytes:
                     row.processing_status = CatalogueMediaStatus.FAILED
                     row.error_code = "MEDIA_FILE_TOO_LARGE"
+                    if quick_intent is not None:
+                        quick_intent.status = "failed"
+                        quick_intent.error_code = "MEDIA_FILE_TOO_LARGE"
+                        quick_intent.completed_at = database_time
                     rejection = ("MEDIA_FILE_TOO_LARGE", status.HTTP_413_CONTENT_TOO_LARGE)
                 else:
                     apply_declaration(row, declaration, database_time)
                     row.byte_size = metadata.byte_size
                     row.processing_status = CatalogueMediaStatus.QUARANTINED
                     row.error_code = None
+                    if quick_intent is not None:
+                        quick_intent.status = "processing"
+                        quick_intent.current_step = "processing"
+                        quick_intent.error_code = None
+                        quick_intent.finalized_at = database_time
                     _enqueue_job(
                         session,
                         kind="process_catalogue_media",

@@ -116,3 +116,29 @@ async def publish_scope_revision(
             )
         )
     return revision
+
+
+async def publish_item_scope_revisions(
+    session: AsyncSession, item: CatalogueItem, actor_id: UUID
+) -> None:
+    """Publish every current membership projection affected by one Catalogue item."""
+
+    await publish_scope_revision(
+        session,
+        "series" if item.series_id else "manufacturer",
+        str(item.series_id or item.manufacturer_id),
+        actor_id,
+    )
+    group_keys = list(
+        await session.scalars(
+            select(CataloguePresentationGroup.key)
+            .join(CataloguePresentationGroupItem)
+            .where(
+                CataloguePresentationGroupItem.catalogue_item_id == item.id,
+                CataloguePresentationGroup.editorial_state == "published",
+            )
+            .order_by(CataloguePresentationGroup.key)
+        )
+    )
+    for key in group_keys:
+        await publish_scope_revision(session, "presentation_group", key, actor_id)

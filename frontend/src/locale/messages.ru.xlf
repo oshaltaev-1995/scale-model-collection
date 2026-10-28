@@ -29124,8 +29124,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewNoMutation" datatype="html">
-        <source> This is an exact check of the current selection, suitability, rights, derivatives and publication checkpoint. No publication action is available in R2C.1. </source>
-        <target state="final">Это точная проверка текущего выбора, пригодности, прав, производных изображений и контрольной точки публикации. В R2C.1 публикация недоступна.</target>
+        <source> We checked the selected models. This action has not published their images yet. </source>
+        <target state="final">Проверили выбранные модели. Этим действием изображения ещё не опубликованы.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">439,442</context>
@@ -29490,6 +29490,50 @@
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
           <context context-type="linenumber">490</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActiveSearch" datatype="html">
+        <source>Search: <x id="PH" equiv-text="filters.q"/></source>
+        <target state="final">Поиск: <x id="PH" equiv-text="filters.q"/></target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSelectedSeries" datatype="html">
+        <source>Selected series</source>
+        <target state="final">Выбранная серия</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSelectedManufacturer" datatype="html">
+        <source>Selected manufacturer</source>
+        <target state="final">Выбранный производитель</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationTechnicalDetails" datatype="html">
+        <source>Technical details</source>
+        <target state="final">Технические подробности</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCatalogueItemId" datatype="html">
+        <source>Catalogue item ID</source>
+        <target state="final">ID модели каталога</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationHistoricalWorkflow" datatype="html">
+        <source>Historical workflow</source>
+        <target state="final">Исторический сценарий</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCohortAdvancedTitle" datatype="html">
+        <source>Complete-cohort publication (advanced)</source>
+        <target state="final">Публикация всей группы (расширенный режим)</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCohortCompatibility" datatype="html">
+        <source> Kept for compatibility with historical publication snapshots. New work normally publishes individual prepared models. </source>
+        <target state="final">Сохранено для совместимости с историческими снимками публикации. Новые подготовленные модели обычно публикуются по отдельности.</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationOpenRelatedModel" datatype="html">
+        <source>Open related model</source>
+        <target state="final">Открыть связанную модель</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationAllFilters" datatype="html">
+        <source>All filters</source>
+        <target state="final">Все фильтры</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationReadinessFingerprint" datatype="html">
+        <source> Publication fingerprint </source>
+        <target state="final"> Отпечаток публикации </target>
       </trans-unit>
     </body>
   </file>

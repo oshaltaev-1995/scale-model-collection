@@ -26002,7 +26002,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewNoMutation" datatype="html">
-        <source> This is an exact check of the current selection, suitability, rights, derivatives and publication checkpoint. No publication action is available in R2C.1. </source>
+        <source> We checked the selected models. This action has not published their images yet. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">439,442</context>
@@ -26323,6 +26323,39 @@
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
           <context context-type="linenumber">490</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActiveSearch" datatype="html">
+        <source>Search: <x id="PH" equiv-text="filters.q"/></source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSelectedSeries" datatype="html">
+        <source>Selected series</source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationSelectedManufacturer" datatype="html">
+        <source>Selected manufacturer</source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationTechnicalDetails" datatype="html">
+        <source>Technical details</source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCatalogueItemId" datatype="html">
+        <source>Catalogue item ID</source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationHistoricalWorkflow" datatype="html">
+        <source>Historical workflow</source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCohortAdvancedTitle" datatype="html">
+        <source>Complete-cohort publication (advanced)</source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCohortCompatibility" datatype="html">
+        <source> Kept for compatibility with historical publication snapshots. New work normally publishes individual prepared models. </source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationOpenRelatedModel" datatype="html">
+        <source>Open related model</source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationAllFilters" datatype="html">
+        <source>All filters</source>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationReadinessFingerprint" datatype="html">
+        <source> Publication fingerprint </source>
       </trans-unit>
     </body>
   </file>

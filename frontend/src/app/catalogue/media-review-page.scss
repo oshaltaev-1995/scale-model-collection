@@ -23,8 +23,27 @@
 .review-tools {
   @include data.toolbar;
   display: grid;
-  grid-template-columns: minmax(15rem, 2fr) repeat(4, minmax(10rem, 1fr));
+  grid-template-columns: minmax(20rem, 1.3fr) minmax(30rem, 2fr) auto;
   align-items: end;
+}
+
+.quick-filter-fields,
+.advanced-filter-fields {
+  display: grid;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.quick-filter-fields {
+  grid-template-columns: minmax(14rem, 1.5fr) minmax(10rem, 1fr);
+}
+
+.advanced-filter-fields {
+  grid-template-columns: repeat(3, minmax(10rem, 1fr));
+}
+
+.advanced-filter-toggle {
+  display: none;
 }
 
 label,
@@ -69,6 +88,33 @@ button {
 button.secondary,
 .back-link {
   background: transparent;
+  color: var(--smc-text);
+}
+
+.filter-actions button.primary:not(:disabled),
+.selection-actions button.primary:not(:disabled) {
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
+  color: var(--smc-text-inverse);
+}
+
+.filter-actions button.secondary:not(:disabled),
+.selection-actions button.secondary:not(:disabled),
+.advanced-filter-toggle:not(:disabled) {
+  background: var(--smc-control-background);
+  border-color: var(--smc-brass);
+  color: var(--smc-text);
+  opacity: 1;
+}
+
+.active-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.active-filter-chips > span {
+  @include data.status-chip;
   color: var(--smc-text);
 }
 
@@ -228,6 +274,37 @@ button.danger {
 .preview-list > li > div > span,
 .preview-list ul {
   color: var(--smc-text-muted);
+}
+
+.preview-technical {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.preview-technical summary,
+.technical-disclosure summary,
+.inline-technical summary,
+.historical-cohort summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.preview-technical dl {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.65rem 0 0;
+}
+
+.preview-technical dl > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.3fr) 1fr;
+  gap: 0.65rem;
+}
+
+.preview-technical dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
 }
 
 .preview-list ul {
@@ -428,6 +505,18 @@ button.danger {
   border-top: 1px solid var(--smc-border);
 }
 
+.technical-disclosure {
+  margin-top: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--smc-border);
+}
+
+.technical-disclosure .technical-details {
+  margin-top: 0.75rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .technical-details div {
   display: grid;
   grid-template-columns: minmax(8rem, 0.35fr) 1fr;
@@ -447,11 +536,30 @@ button.danger {
 }
 
 .cohort-panel {
+  display: block;
+}
+
+.historical-cohort summary {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.historical-cohort summary::marker {
+  color: var(--smc-accent);
+}
+
+.cohort-body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding-top: 0.9rem;
+}
+
+.cohort-body p:first-child {
+  max-width: 48rem;
+  color: var(--smc-text-muted);
 }
 
 .cohort-panel.warning {
@@ -482,6 +590,15 @@ button.danger {
 
 .alternative-grid code {
   overflow-wrap: anywhere;
+}
+
+.inline-technical {
+  min-width: 0;
+}
+
+.inline-technical code {
+  display: block;
+  padding-top: 0.35rem;
 }
 
 .related-list {
@@ -542,7 +659,11 @@ button.danger {
   }
 
   .review-tools {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filter-actions {
+    justify-content: flex-end;
   }
 }
 
@@ -570,6 +691,39 @@ button.danger {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .page-header {
+    gap: 0.25rem;
+  }
+
+  .page-header .eyebrow,
+  .page-header > p:last-child {
+    display: none;
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.65rem, 9vw, 2.2rem);
+  }
+
+  .quick-filter-fields,
+  .advanced-filter-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .advanced-filter-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .advanced-filter-fields {
+    display: none;
+  }
+
+  .advanced-filter-fields.open {
+    display: grid;
+  }
+
   .filter-actions,
   .decision-actions,
   .selection-actions {
@@ -591,6 +745,10 @@ button.danger {
   }
 
   .technical-details div {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-technical dl > div {
     grid-template-columns: 1fr;
   }
 }

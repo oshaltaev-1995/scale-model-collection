@@ -33,9 +33,6 @@
         <p class="media-technical">
           @if (item.selection; as selection) {
             <span>{{ selection.processing_status }}</span>
-            <span
-              ><code>{{ selection.media_id }}</code></span
-            >
           } @else {
             <span i18n="@@catalogueIllustrationNoSelectedMedia">No selected illustration</span>
           }
@@ -96,80 +93,103 @@
           </div>
         }
 
-        <dl class="technical-details">
-          <div>
-            <dt i18n="@@catalogueIllustrationAlternatives">Alternatives</dt>
-            <dd>{{ item.media_history.length }}</dd>
-          </div>
-          <div>
-            <dt i18n="@@catalogueIllustrationSelectionFingerprint">Selection fingerprint</dt>
-            <dd>
-              <code>{{ item.selection?.selection_fingerprint }}</code>
-            </dd>
-          </div>
-          @if (item.selection; as selection) {
+        <details class="technical-disclosure">
+          <summary i18n="@@catalogueIllustrationTechnicalDetails">Technical details</summary>
+          <dl class="technical-details">
             <div>
-              <dt i18n="@@catalogueIllustrationMediaId">Media ID</dt>
+              <dt i18n="@@catalogueIllustrationCatalogueItemId">Catalogue item ID</dt>
               <dd>
-                <code>{{ selection.media_id }}</code>
+                <code>{{ item.id }}</code>
               </dd>
             </div>
             <div>
-              <dt i18n="@@catalogueIllustrationChecksum">Checksum</dt>
+              <dt i18n="@@catalogueIllustrationAlternatives">Alternatives</dt>
+              <dd>{{ item.media_history.length }}</dd>
+            </div>
+            <div>
+              <dt i18n="@@catalogueIllustrationSelectionFingerprint">Selection fingerprint</dt>
               <dd>
-                <code>{{ selection.content_sha256 }}</code>
+                <code>{{ item.selection?.selection_fingerprint }}</code>
               </dd>
             </div>
-          }
-        </dl>
+            @if (item.selection; as selection) {
+              <div>
+                <dt i18n="@@catalogueIllustrationMediaId">Media ID</dt>
+                <dd>
+                  <code>{{ selection.media_id }}</code>
+                </dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueIllustrationChecksum">Checksum</dt>
+                <dd>
+                  <code>{{ selection.content_sha256 }}</code>
+                </dd>
+              </div>
+            }
+          </dl>
+        </details>
       </section>
     </article>
 
     @if (cohort(); as activeCohort) {
-      <section class="cohort-panel" aria-labelledby="cohort-title">
-        <div>
-          <p class="eyebrow" i18n="@@catalogueIllustrationPublicationGate">Publication gate</p>
-          <h2 id="cohort-title" i18n="@@catalogueIllustrationCohortTitle">Complete cohort</h2>
-          <p>
-            {{ activeCohort.ready_count }} / {{ activeCohort.item_count }}
-            <span i18n="@@catalogueIllustrationCohortSuitable">releases marked suitable</span>
-          </p>
-          @if (!activeCohort.ready) {
-            <ul>
-              <li>
-                {{ activeCohort.missing_count }}
-                <span i18n="@@catalogueIllustrationCohortMissingCount">missing images</span>
-              </li>
-              <li>
-                {{ activeCohort.requires_review_count }}
-                <span i18n="@@catalogueIllustrationCohortReviewCount">require review</span>
-              </li>
-              <li>
-                {{ activeCohort.replacement_required_count }}
-                <span i18n="@@catalogueIllustrationCohortReplacementCount"
-                  >require replacement</span
-                >
-              </li>
-            </ul>
-          }
-        </div>
-        @if (isOwner()) {
-          <div class="cohort-actions">
-            @if (activeCohort.published) {
-              <button type="button" (click)="publishCohort(false)" [disabled]="pending()">
-                <span i18n="@@catalogueIllustrationUnpublishCohort">Unpublish cohort</span>
-              </button>
-            } @else {
-              <button
-                type="button"
-                (click)="publishCohort(true)"
-                [disabled]="pending() || !activeCohort.ready"
-              >
-                <span i18n="@@catalogueIllustrationPublishCohort">Publish complete cohort</span>
-              </button>
+      <section class="cohort-panel historical-cohort" aria-labelledby="cohort-title">
+        <details>
+          <summary>
+            <span class="eyebrow" i18n="@@catalogueIllustrationHistoricalWorkflow"
+              >Historical workflow</span
+            >
+            <strong id="cohort-title" i18n="@@catalogueIllustrationCohortAdvancedTitle"
+              >Complete-cohort publication (advanced)</strong
+            >
+          </summary>
+          <div class="cohort-body">
+            <div>
+              <p i18n="@@catalogueIllustrationCohortCompatibility">
+                Kept for compatibility with historical publication snapshots. New work normally
+                publishes individual prepared models.
+              </p>
+              <p>
+                {{ activeCohort.ready_count }} / {{ activeCohort.item_count }}
+                <span i18n="@@catalogueIllustrationCohortSuitable">releases marked suitable</span>
+              </p>
+              @if (!activeCohort.ready) {
+                <ul>
+                  <li>
+                    {{ activeCohort.missing_count }}
+                    <span i18n="@@catalogueIllustrationCohortMissingCount">missing images</span>
+                  </li>
+                  <li>
+                    {{ activeCohort.requires_review_count }}
+                    <span i18n="@@catalogueIllustrationCohortReviewCount">require review</span>
+                  </li>
+                  <li>
+                    {{ activeCohort.replacement_required_count }}
+                    <span i18n="@@catalogueIllustrationCohortReplacementCount"
+                      >require replacement</span
+                    >
+                  </li>
+                </ul>
+              }
+            </div>
+            @if (isOwner()) {
+              <div class="cohort-actions">
+                @if (activeCohort.published) {
+                  <button type="button" (click)="publishCohort(false)" [disabled]="pending()">
+                    <span i18n="@@catalogueIllustrationUnpublishCohort">Unpublish cohort</span>
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    (click)="publishCohort(true)"
+                    [disabled]="pending() || !activeCohort.ready"
+                  >
+                    <span i18n="@@catalogueIllustrationPublishCohort">Publish complete cohort</span>
+                  </button>
+                }
+              </div>
             }
           </div>
-        }
+        </details>
       </section>
     }
 
@@ -187,7 +207,10 @@
                 <app-catalogue-media-placeholder />
               }
               <p>{{ media['source'] }} · {{ media['status'] ?? media['qa_recommendation'] }}</p>
-              <code>{{ media['id'] }}</code>
+              <details class="inline-technical">
+                <summary i18n="@@catalogueIllustrationTechnicalDetails">Technical details</summary>
+                <code>{{ media['id'] }}</code>
+              </details>
               @if (canSelectAlternative(media)) {
                 <button
                   type="button"
@@ -211,9 +234,7 @@
           @for (related of item.related_releases; track related.catalogue_item_id) {
             <button type="button" (click)="navigateDetail(related.catalogue_item_id)">
               <strong>{{ related.name }}</strong>
-              <span
-                ><code>{{ related.illustration_job_id }}</code></span
-              >
+              <span i18n="@@catalogueIllustrationOpenRelatedModel">Open related model</span>
             </button>
           }
         </div>
@@ -257,77 +278,109 @@
     </nav>
   } @else {
     <form class="review-tools" (ngSubmit)="applyFilters()">
-      <label class="search-field">
-        <span i18n="@@catalogueSearchLabel">Search the Catalogue</span>
-        <input
-          name="search"
-          type="search"
-          [(ngModel)]="search"
-          placeholder="Model, article or issue number"
-          i18n-placeholder="@@catalogueIllustrationSearchPlaceholder"
-        />
-      </label>
-      <label>
-        <span i18n="@@catalogueIllustrationMakerFilter">Manufacturer / publisher</span>
-        <select name="maker" [(ngModel)]="maker" (ngModelChange)="makerChanged()">
-          <option value="" i18n="@@allManufacturers">All manufacturers</option>
-          @for (group of manufacturerGroups(); track group.key) {
-            <option [value]="'group:' + group.key">{{ groupLabel(group) }}</option>
-          }
-          @for (manufacturer of manufacturers(); track manufacturer.id) {
-            <option [value]="'manufacturer:' + manufacturer.id">{{ manufacturer.name }}</option>
-          }
-        </select>
-      </label>
-      <label>
-        <span i18n="@@series">Series</span>
-        <select name="series" [(ngModel)]="seriesId" [disabled]="filtersLoading()">
-          <option value="" i18n="@@allSeries">All series</option>
-          @for (entry of series(); track entry.id) {
-            <option [value]="entry.id">{{ entry.name }}</option>
-          }
-        </select>
-      </label>
-      <label>
-        <span i18n="@@catalogueIllustrationQueueStatusFilter">Image status</span>
-        <select name="queueState" [(ngModel)]="queueState">
-          <option value="" i18n="@@catalogueIllustrationQueueAllStates">All image states</option>
-          <option value="no_image" i18n="@@catalogueIllustrationQueueNoImage">No image</option>
-          <option value="processing" i18n="@@catalogueIllustrationQueueProcessing">
-            Processing
-          </option>
-          <option value="needs_review" i18n="@@catalogueIllustrationQueueNeedsReview">
-            Needs review
-          </option>
-          <option value="ready" i18n="@@catalogueIllustrationQueueReady">Ready to publish</option>
-          <option value="published" i18n="@@catalogueIllustrationQueuePublished">Published</option>
-          <option value="replacement" i18n="@@catalogueIllustrationQueueReplacement">
-            Replacement prepared
-          </option>
-        </select>
-      </label>
-      <label>
-        <span i18n="@@catalogueIllustrationSourceFilter">Candidate source</span>
-        <select name="candidateSource" [(ngModel)]="candidateSource">
-          <option value="" i18n="@@catalogueIllustrationSourceAll">All sources</option>
-          <option value="manual_upload" i18n="@@catalogueIllustrationSourceManual">
-            Manual upload
-          </option>
-          <option value="factory" i18n="@@catalogueIllustrationSourceFactory">
-            Factory candidate
-          </option>
-          <option value="migration" i18n="@@catalogueIllustrationSourceMigration">
-            Historical image
-          </option>
-        </select>
-      </label>
+      <div class="quick-filter-fields">
+        <label class="search-field">
+          <span i18n="@@catalogueSearchLabel">Search the Catalogue</span>
+          <input
+            name="search"
+            type="search"
+            [(ngModel)]="search"
+            placeholder="Model, article or issue number"
+            i18n-placeholder="@@catalogueIllustrationSearchPlaceholder"
+          />
+        </label>
+        <label>
+          <span i18n="@@catalogueIllustrationQueueStatusFilter">Image status</span>
+          <select name="queueState" [(ngModel)]="queueState">
+            <option value="" i18n="@@catalogueIllustrationQueueAllStates">All image states</option>
+            <option value="no_image" i18n="@@catalogueIllustrationQueueNoImage">No image</option>
+            <option value="processing" i18n="@@catalogueIllustrationQueueProcessing">
+              Processing
+            </option>
+            <option value="needs_review" i18n="@@catalogueIllustrationQueueNeedsReview">
+              Needs review
+            </option>
+            <option value="ready" i18n="@@catalogueIllustrationQueueReady">Ready to publish</option>
+            <option value="published" i18n="@@catalogueIllustrationQueuePublished">
+              Published
+            </option>
+            <option value="replacement" i18n="@@catalogueIllustrationQueueReplacement">
+              Replacement prepared
+            </option>
+          </select>
+        </label>
+      </div>
+      <button
+        class="advanced-filter-toggle secondary"
+        type="button"
+        aria-controls="catalogue-advanced-filters"
+        [attr.aria-expanded]="advancedFiltersOpen()"
+        (click)="toggleAdvancedFilters()"
+      >
+        <span i18n="@@catalogueIllustrationAllFilters">All filters</span>
+        <span aria-hidden="true">{{ advancedFiltersOpen() ? '−' : '+' }}</span>
+      </button>
+      <div
+        class="advanced-filter-fields"
+        id="catalogue-advanced-filters"
+        [class.open]="advancedFiltersOpen()"
+      >
+        <label>
+          <span i18n="@@catalogueIllustrationMakerFilter">Manufacturer / publisher</span>
+          <select name="maker" [(ngModel)]="maker" (ngModelChange)="makerChanged()">
+            <option value="" i18n="@@allManufacturers">All manufacturers</option>
+            @for (group of manufacturerGroups(); track group.key) {
+              <option [value]="'group:' + group.key">{{ groupLabel(group) }}</option>
+            }
+            @for (manufacturer of manufacturers(); track manufacturer.id) {
+              <option [value]="'manufacturer:' + manufacturer.id">{{ manufacturer.name }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span i18n="@@series">Series</span>
+          <select name="series" [(ngModel)]="seriesId" [disabled]="filtersLoading()">
+            <option value="" i18n="@@allSeries">All series</option>
+            @for (entry of series(); track entry.id) {
+              <option [value]="entry.id">{{ entry.name }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span i18n="@@catalogueIllustrationSourceFilter">Candidate source</span>
+          <select name="candidateSource" [(ngModel)]="candidateSource">
+            <option value="" i18n="@@catalogueIllustrationSourceAll">All sources</option>
+            <option value="manual_upload" i18n="@@catalogueIllustrationSourceManual">
+              Manual upload
+            </option>
+            <option value="factory" i18n="@@catalogueIllustrationSourceFactory">
+              Factory candidate
+            </option>
+            <option value="migration" i18n="@@catalogueIllustrationSourceMigration">
+              Historical image
+            </option>
+          </select>
+        </label>
+      </div>
       <div class="filter-actions">
-        <button type="submit" i18n="@@applyFilters">Apply filters</button>
+        <button class="primary" type="submit" i18n="@@applyFilters">Apply filters</button>
         <button type="button" class="secondary" (click)="clearFilters()" i18n="@@clearFilters">
           Clear filters
         </button>
       </div>
     </form>
+
+    @if (activeFilterChips().length) {
+      <div
+        class="active-filter-chips"
+        aria-label="Active filters"
+        i18n-aria-label="@@activeFilters"
+      >
+        @for (chip of activeFilterChips(); track chip) {
+          <span>{{ chip }}</span>
+        }
+      </div>
+    }
 
     <section class="queue-overview" id="review-grid-return" tabindex="-1">
       <p class="readiness-scope">
@@ -383,6 +436,7 @@
         </div>
         <div class="selection-actions">
           <button
+            class="primary"
             type="button"
             (click)="previewSelection()"
             [disabled]="batchLoading()"
@@ -437,8 +491,7 @@
           </div>
         </header>
         <p class="preview-note" i18n="@@catalogueIllustrationPreviewNoMutation">
-          This is an exact check of the current selection, suitability, rights, derivatives and
-          publication checkpoint. No publication action is available in R2C.1.
+          We checked the selected models. This action has not published their images yet.
         </p>
         <ol class="preview-list">
           @for (entry of preview.items; track entry.item_id) {
@@ -458,6 +511,33 @@
                   }
                 </ul>
               }
+              <details class="preview-technical">
+                <summary i18n="@@catalogueIllustrationTechnicalDetails">Technical details</summary>
+                <dl>
+                  <div>
+                    <dt i18n="@@catalogueIllustrationCatalogueItemId">Catalogue item ID</dt>
+                    <dd>
+                      <code>{{ entry.item_id }}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@catalogueIllustrationReadinessFingerprint">
+                      Publication fingerprint
+                    </dt>
+                    <dd>
+                      <code>{{ entry.readiness_fingerprint }}</code>
+                    </dd>
+                  </div>
+                  @if (entry.selected_media_id) {
+                    <div>
+                      <dt i18n="@@catalogueIllustrationMediaId">Media ID</dt>
+                      <dd>
+                        <code>{{ entry.selected_media_id }}</code>
+                      </dd>
+                    </div>
+                  }
+                </dl>
+              </details>
             </li>
           }
         </ol>

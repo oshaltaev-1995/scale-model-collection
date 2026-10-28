@@ -63,6 +63,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected readonly detailLoading = signal(false);
   protected readonly filtersLoading = signal(true);
   protected readonly batchLoading = signal(false);
+  protected readonly advancedFiltersOpen = signal(false);
   protected readonly pending = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
@@ -86,6 +87,36 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     Math.max(1, Math.ceil(this.total() / this.pageSize)),
   );
   protected readonly selectedCount = computed(() => this.selectedIds().length);
+  private readonly appliedFilters = signal({
+    q: '',
+    maker: '',
+    series: '',
+    status: '' as '' | CatalogueIllustrationQueueState,
+    source: '' as '' | CatalogueIllustrationCandidateSource,
+  });
+  protected readonly activeFilterChips = computed(() => {
+    const filters = this.appliedFilters();
+    const chips: string[] = [];
+    if (filters.q) {
+      chips.push($localize`:@@catalogueIllustrationActiveSearch:Search: ${filters.q}`);
+    }
+    if (filters.status) {
+      chips.push(this.imageStateLabel(filters.status));
+    }
+    if (filters.maker) {
+      chips.push(this.makerFilterLabel(filters.maker));
+    }
+    if (filters.series) {
+      chips.push(
+        this.series().find((entry) => entry.id === filters.series)?.name ??
+          $localize`:@@catalogueIllustrationSelectedSeries:Selected series`,
+      );
+    }
+    if (filters.source) {
+      chips.push(this.candidateSourceLabel(filters.source));
+    }
+    return chips;
+  });
 
   protected search = '';
   protected maker = '';
@@ -104,6 +135,13 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       this.seriesId = params.get('series') ?? '';
       this.queueState = this.validQueueState(params.get('status'));
       this.candidateSource = this.validCandidateSource(params.get('source'));
+      this.appliedFilters.set({
+        q: this.search,
+        maker: this.maker,
+        series: this.seriesId,
+        status: this.queueState,
+        source: this.candidateSource,
+      });
       this.page.set(this.validPage(params.get('page')));
       this.selectedItemId = params.get('item') ?? '';
       this.focusItemId = params.get('focus') ?? this.selectedItemId;
@@ -179,6 +217,10 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected makerChanged(): void {
     this.seriesId = '';
     this.loadSeries();
+  }
+
+  protected toggleAdvancedFilters(): void {
+    this.advancedFiltersOpen.update((open) => !open);
   }
 
   protected goToPage(nextPage: number): void {
@@ -669,6 +711,22 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       'saratov-lineage': $localize`:@@cataloguePublicMakerSaratov:Saratov line`,
     };
     return group.display_name || group.name || labels[group.key] || group.key;
+  }
+
+  private makerFilterLabel(value: string): string {
+    if (value === SARATOV_MAKER_VALUE) {
+      return $localize`:@@cataloguePublicMakerSaratov:Saratov line`;
+    }
+    if (value.startsWith('group:')) {
+      const key = value.slice(6);
+      const group = this.manufacturerGroups().find((entry) => entry.key === key);
+      return group ? this.groupLabel(group) : key;
+    }
+    const manufacturerId = value.startsWith('manufacturer:') ? value.slice(13) : value;
+    return (
+      this.manufacturers().find((entry) => entry.id === manufacturerId)?.name ??
+      $localize`:@@catalogueIllustrationSelectedManufacturer:Selected manufacturer`
+    );
   }
 
   private scheduleGridFocusRestore(): void {

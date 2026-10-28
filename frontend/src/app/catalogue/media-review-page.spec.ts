@@ -138,6 +138,34 @@ describe('CatalogueMediaReviewPage', () => {
       page: 2,
       pageSize: 24,
     });
+    const rootAfterFilters = fixture.nativeElement as HTMLElement;
+    expect(rootAfterFilters.querySelector('.active-filter-chips')?.textContent).toContain(
+      'Search: GAI',
+    );
+    expect(rootAfterFilters.querySelector('.active-filter-chips')?.textContent).toContain(
+      'Ready to publish',
+    );
+  });
+
+  it('keeps advanced filters behind an accessible mobile disclosure without losing their values', () => {
+    queryParams.next(
+      convertToParamMap({ maker: 'manufacturer:maker-a', series: 'series-a', source: 'factory' }),
+    );
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const toggle = root.querySelector<HTMLButtonElement>('.advanced-filter-toggle');
+    const advanced = root.querySelector<HTMLElement>('.advanced-filter-fields');
+    expect(toggle?.getAttribute('aria-controls')).toBe('catalogue-advanced-filters');
+    expect(toggle?.getAttribute('aria-expanded')).toBe('false');
+    expect(advanced?.classList.contains('open')).toBe(false);
+    toggle?.click();
+    fixture.detectChanges();
+    expect(toggle?.getAttribute('aria-expanded')).toBe('true');
+    expect(advanced?.classList.contains('open')).toBe(true);
+    expect((fixture.componentInstance as unknown as { maker: string }).maker).toBe(
+      'manufacturer:maker-a',
+    );
+    expect(root.querySelector<HTMLButtonElement>('.filter-actions .primary')?.disabled).toBe(false);
   });
 
   it('uses the real manufacturer cohort for a missing-series item without inventing a series', () => {
@@ -195,6 +223,13 @@ describe('CatalogueMediaReviewPage', () => {
     expect(root.textContent).not.toContain('Mark suitable');
     expect(root.textContent).not.toContain('Require replacement');
     expect(root.textContent).not.toContain('Select this candidate');
+    expect(root.querySelector('.media-technical code')).toBeNull();
+    expect(root.querySelector('.technical-disclosure summary')?.textContent).toContain(
+      'Technical details',
+    );
+    expect(root.querySelector('.historical-cohort summary')?.textContent).toContain(
+      'Complete-cohort publication (advanced)',
+    );
   });
 
   it('offers cohort publication only to Owner/Admin', () => {
@@ -362,8 +397,9 @@ describe('CatalogueMediaReviewPage', () => {
       'Suitability has not been confirmed.',
     );
     expect(root.querySelector('.batch-preview')?.textContent).toContain(
-      'No publication action is available in R2C.1.',
+      'We checked the selected models. This action has not published their images yet.',
     );
+    expect(root.querySelector('.batch-preview .preview-technical')).not.toBeNull();
     expect(root.textContent).not.toContain('Publish selected');
   });
 });

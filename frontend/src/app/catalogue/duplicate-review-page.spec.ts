@@ -98,7 +98,9 @@ describe('DuplicateReviewPage', () => {
     expect(root.textContent).toContain('Personal Collection links');
     expect(root.textContent).toContain('2');
     expect(root.textContent).toContain('Historical source and contribution references remain');
-    expect(root.textContent).toContain("The keeper's current valid public image remains visible");
+    expect(root.textContent).toContain(
+      'The image currently visible for the keeper will remain visible after this merge.',
+    );
     expect(root.querySelectorAll('.record-image img')).toHaveLength(2);
   });
 

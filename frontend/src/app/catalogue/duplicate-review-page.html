@@ -322,37 +322,38 @@
         <ul>
           @if (plan.media.survivor_public_image_outcome === 'preserved') {
             <li i18n="@@catalogueMergeSurvivorImagePreserved">
-              The keeper's current valid public image remains visible.
+              The image currently visible for the keeper will remain visible after this merge.
             </li>
           } @else {
             <li i18n="@@catalogueMergeSurvivorImageAbsent">
-              The keeper has no valid public image; the merge will not publish one automatically.
+              The keeper will have no public image after the merge. Nothing from the duplicate is
+              published automatically.
             </li>
           }
           @if (plan.media.duplicate_public_image_outcome === 'not_transferred') {
             <li i18n="@@catalogueMergeDuplicateImageNotTransferred">
-              The duplicate's publication is historical and will not transfer to the keeper.
+              The image published for the duplicate will not become the keeper's public image.
             </li>
           }
           @if (plan.media.moved_duplicate_media_count) {
             <li class="moved-media">
-              <span i18n="@@catalogueMergeMovedCandidates">Moved image candidates:</span>
+              <span i18n="@@catalogueMergeMovedCandidates">Other image candidates:</span>
               <strong>{{ plan.media.moved_duplicate_media_count }}</strong>
               <span i18n="@@catalogueMergeMovedCandidatesReview">
-                They require a new selection, suitability decision, and publication checkpoint
-                before replacing the public image.
+                They stay available for later review. An Owner must review and publish one
+                separately before it can replace the public image.
               </span>
             </li>
           }
-          <li i18n="@@catalogueMergeHistoryPreserved">
-            Selection, suitability, publication, revocation, Quick Publish, and batch history keeps
-            its original record and event IDs.
-          </li>
         </ul>
       </section>
 
       <details class="technical-disclosure">
         <summary i18n="@@catalogueMergeTechnicalDetails">Technical details and IDs</summary>
+        <p i18n="@@catalogueMergeHistoryPreserved">
+          Selection, suitability, publication, revocation, Quick Publish, and batch history keeps
+          its original record and event IDs.
+        </p>
         <h3 i18n="@@catalogueMergeAffected">Affected records</h3>
         <dl class="summary-grid">
           @for (entry of plan.affected | keyvalue; track entry.key) {

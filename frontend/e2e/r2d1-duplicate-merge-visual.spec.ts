@@ -64,8 +64,8 @@ test('Owner and Reviewer get a responsive, readable duplicate comparison', async
       await expect(preview.locator('.record-image img')).toHaveCount(2);
       await expect(preview).toContainText(
         scenario.locale === 'ru'
-          ? 'Публикация дубликата останется исторической'
-          : "The duplicate's publication is historical",
+          ? 'Опубликованное изображение дубликата не станет публичным изображением основной записи'
+          : "The image published for the duplicate will not become the keeper's public image",
       );
       await expect(preview.locator('.technical-disclosure')).not.toHaveAttribute('open', '');
       await expectNoOverflow(page);

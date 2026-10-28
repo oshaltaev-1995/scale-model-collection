@@ -29728,24 +29728,24 @@
         <target state="final"> Что произойдёт с изображениями </target>
       </trans-unit>
       <trans-unit id="catalogueMergeSurvivorImagePreserved" datatype="html">
-        <source> The keeper&apos;s current valid public image remains visible. </source>
-        <target state="final"> Текущее корректное публичное изображение основной записи останется видимым. </target>
+        <source> The image currently visible for the keeper will remain visible after this merge. </source>
+        <target state="final"> Изображение, которое сейчас видно у основной записи, останется видимым после объединения. </target>
       </trans-unit>
       <trans-unit id="catalogueMergeSurvivorImageAbsent" datatype="html">
-        <source> The keeper has no valid public image; the merge will not publish one automatically. </source>
-        <target state="final"> У основной записи нет корректного публичного изображения; объединение не опубликует его автоматически. </target>
+        <source> The keeper will have no public image after the merge. Nothing from the duplicate is published automatically. </source>
+        <target state="final"> После объединения у основной записи не будет публичного изображения. Изображение дубликата не публикуется автоматически. </target>
       </trans-unit>
       <trans-unit id="catalogueMergeDuplicateImageNotTransferred" datatype="html">
-        <source> The duplicate&apos;s publication is historical and will not transfer to the keeper. </source>
-        <target state="final"> Публикация дубликата останется исторической и не перейдёт к основной записи. </target>
+        <source> The image published for the duplicate will not become the keeper&apos;s public image. </source>
+        <target state="final"> Опубликованное изображение дубликата не станет публичным изображением основной записи. </target>
       </trans-unit>
       <trans-unit id="catalogueMergeMovedCandidates" datatype="html">
-        <source>Moved image candidates:</source>
-        <target state="final">Переносимые кандидаты изображений:</target>
+        <source>Other image candidates:</source>
+        <target state="final">Другие варианты изображения:</target>
       </trans-unit>
       <trans-unit id="catalogueMergeMovedCandidatesReview" datatype="html">
-        <source> They require a new selection, suitability decision, and publication checkpoint before replacing the public image. </source>
-        <target state="final"> Для замены публичного изображения потребуются новый выбор, решение о пригодности и checkpoint публикации. </target>
+        <source> They stay available for later review. An Owner must review and publish one separately before it can replace the public image. </source>
+        <target state="final"> Они останутся доступными для последующей проверки. Чтобы заменить публичное изображение, владелец должен отдельно проверить и опубликовать выбранный вариант. </target>
       </trans-unit>
       <trans-unit id="catalogueMergeHistoryPreserved" datatype="html">
         <source> Selection, suitability, publication, revocation, Quick Publish, and batch history keeps its original record and event IDs. </source>

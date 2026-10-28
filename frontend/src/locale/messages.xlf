@@ -26501,19 +26501,19 @@
         <source> What happens to images </source>
       </trans-unit>
       <trans-unit id="catalogueMergeSurvivorImagePreserved" datatype="html">
-        <source> The keeper&apos;s current valid public image remains visible. </source>
+        <source> The image currently visible for the keeper will remain visible after this merge. </source>
       </trans-unit>
       <trans-unit id="catalogueMergeSurvivorImageAbsent" datatype="html">
-        <source> The keeper has no valid public image; the merge will not publish one automatically. </source>
+        <source> The keeper will have no public image after the merge. Nothing from the duplicate is published automatically. </source>
       </trans-unit>
       <trans-unit id="catalogueMergeDuplicateImageNotTransferred" datatype="html">
-        <source> The duplicate&apos;s publication is historical and will not transfer to the keeper. </source>
+        <source> The image published for the duplicate will not become the keeper&apos;s public image. </source>
       </trans-unit>
       <trans-unit id="catalogueMergeMovedCandidates" datatype="html">
-        <source>Moved image candidates:</source>
+        <source>Other image candidates:</source>
       </trans-unit>
       <trans-unit id="catalogueMergeMovedCandidatesReview" datatype="html">
-        <source> They require a new selection, suitability decision, and publication checkpoint before replacing the public image. </source>
+        <source> They stay available for later review. An Owner must review and publish one separately before it can replace the public image. </source>
       </trans-unit>
       <trans-unit id="catalogueMergeHistoryPreserved" datatype="html">
         <source> Selection, suitability, publication, revocation, Quick Publish, and batch history keeps its original record and event IDs. </source>

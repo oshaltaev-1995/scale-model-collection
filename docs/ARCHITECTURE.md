@@ -321,6 +321,17 @@ different replacement selection may be staged while the frozen prior checkpoint 
 change to the published candidate's own suitability, rights, checksum, derivatives or item facts
 fails closed. Existing ADR-R2-001 cohort snapshots remain immutable compatibility history.
 
+ADR-R2-003 adds a narrow durable orchestration above those same operations, not another publication
+path. One Owner request creates an exact `CatalogueMediaQuickPublishIntent` before upload and the
+ordinary media-processing transaction binds its accepted checksum/review fingerprint and queues a
+fenced `catalogue_media_quick_publish` job. The worker receives only the intent identity, resumes
+idempotent step transactions, and rechecks the frozen item/selection/publication/rights state before
+technical approval, explicit selection, Owner suitability, optional draft-record publication and
+the ADR-R2-002 item checkpoint. Success additionally requires the normal public projector and a
+real derivative storage grant/head check. The Angular route polls sanitized durable state but never
+replays the privileged Owner endpoints. A verification-only retry cannot append another
+publication. The ordinary candidate path bypasses this intent and remains deferred/manual.
+
 The pending reviewer projection correlates generated media back to the selected QA-pass attempt and
 at least one current targeted Item plan. Superseded candidate media remains in the evidence graph
 but is absent from the normal queue. The same relationship is checked under locks at decision time,
@@ -470,6 +481,12 @@ crashes recoverable through lease expiry. Read-only operator tooling exposes agg
 and sanitised dead-job metadata without payloads. Audited recovery/retry remains P7.15 work. Add
 another broker only if measurement proves PostgreSQL insufficient. See
 `PLATFORM_P7_10_WORKER_RELIABILITY.md`.
+
+Owner Quick Publish reuses this queue with one stable job per intent. The encrypted payload carries
+only the intent ID and a bounded verification-only flag; Owner cookies/tokens and rights evidence
+are never worker payload. Transactional intent steps make a process restart recoverable, and final
+job exhaustion settles the protected intent to a sanitized failure state without deleting prior
+domain evidence or the still-valid old public image.
 
 ## 14. Email, Admin, and Audit
 

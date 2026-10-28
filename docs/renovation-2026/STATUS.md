@@ -4,16 +4,16 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2B.2B Polish — `PASS`; stop boundary active
+**Current package:** R2B.2C Owner Quick Publish — `PASS`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B package
-plus bounded visual polish on `codex/renovation-r2b2b-polish`; exact polish base
-`780bdf445f2990aa958abbecc2b86a4a29d27faf`, implementation commit
-`8b06547fcf2f6bd3b49e7b3c8f973d928edc0245`; documentation closeout is recorded by final Git
-handoff; not merged or deployed
+plus bounded visual polish and R2B.2C on `codex/renovation-r2b2c`; exact R2B.2C base
+`cfd607e9d02617942e195f1eed76161c3df3896a`, backend implementation commit
+`a83e21f68e224bcf3671c383a98f6f41d78ae4c8`, frontend implementation commit
+`958ae32b28de0ca4b847aa1105eb9de21c2c33ad`; documentation closeout is recorded by final
+Git handoff; not merged or deployed
 
-**Next package:** none authorized; owner-approved Quick Publish is proposed as bounded R2B.2C
-before R2C
+**Next package:** none authorized; R2C remains a separate future approval
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -262,9 +262,40 @@ axe/focus/overflow checks and original-resolution visual inspection across RU/EN
 1440/768/390/320. Production remains `NOT TESTED`; no backend, migration, role, public DTO, real
 media, merge, release or deployment changed.
 
-ADR-R2-003 records the Owner-approved future Quick Publish interaction for a separately authorized
-R2B.2C: one durable Owner intent may orchestrate the same independently audited steps after
-technical processing. It is not implemented in this Polish package. R2C was not started.
+Polish recorded ADR-R2-003 for the then-separate R2B.2C authorization and did not itself implement
+Quick Publish. The R2B.2C result below now closes that bounded implementation; R2C was not started.
+
+## R2B.2C outcome
+
+The bounded package implements ADR-R2-003 for one manually uploaded, personally checked image:
+
+- **Save as candidate** retains the deferred workflow and creates no automatic suitability or
+  publication;
+- **Save and publish** creates one Owner-only durable intent before upload and records exact
+  item/media/rights/upload/selection/publication authorization fingerprints;
+- ordinary validation and derivative processing remain mandatory; a narrow worker then resumes
+  independently evidenced technical approval, exact selection, Owner suitability, optional
+  explicitly authorized draft-record publication, per-item checkpoint and public verification;
+- browser close/reload does not drive or stop execution, and the editor restores sanitized durable
+  states from upload through verified completion;
+- stable intent/job/step keys and stored domain IDs make double submit, worker restart and
+  partial-step recovery idempotent;
+- changed item facts, selection, publication, rights/review fingerprint or bytes stop fail-closed;
+  a stale intent is never rebound to new state;
+- during replacement the prior valid image remains public until the new exact checkpoint succeeds;
+- Guest, Ordinary User and Reviewer cannot create/read/retry an intent, and public DTOs expose none
+  of its evidence, storage keys or actor/job data.
+
+Migration `20261028_0063` is additive and was exercised only in the isolated automation database.
+The real acceptance used PostgreSQL, Garage, FastAPI, the actual worker and localized Angular: 3/3
+Playwright cases passed for ordinary candidate, Quick Publish with reload and real public
+DTO/derivative, draft publication, replacement cutover and direct role denials across RU/EN,
+Light/Dark and 1440/768/390/320. Focused backend/media passed 54/54, migration chains 20/20,
+Angular passed 511/511, and i18n parity is 3,050/3,050.
+
+**Package gate:** `PASS` at repository/package level. Production/runtime migration remain
+`NOT TESTED`; no real media/data, factory, batch queue, Reviewer policy, merge, release or deployment
+changed. R2C was not started.
 
 ## Production Freeze
 
@@ -283,11 +314,9 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. R2B.2C should implement the owner-only durable Quick Publish intent defined by ADR-R2-003,
-   subject to separate authorization, without weakening or hiding the underlying domain evidence.
-5. R2C must add the scalable server-paged aggregate queue and independently revalidated per-item
+4. R2C must add the scalable server-paged aggregate queue and independently revalidated per-item
    batch results without weakening the completed one-item workflow.
-6. R3 must complete private-photo priority → eligible Catalogue fallback → placeholder across
+5. R3 must complete private-photo priority → eligible Catalogue fallback → placeholder across
    lists/detail/web/native without N+1 queries or private-media disclosure.
 
 ## Owner-approved future principle
@@ -306,7 +335,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2B.2B Polish ordinary commits and normal branch push. R2B.2C, R2C, R2D, R3, R7,
+Stop after R2B.2C ordinary commits and normal branch push. R2C, R2D, R3, R7,
 merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

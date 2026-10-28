@@ -293,6 +293,14 @@ removes the quarantine key even if media has already become ready, failed, or lo
 That settled-state sweep never removes a ready original or derivative and does not change media
 state.
 
+Catalogue Owner Quick Publish uses the same untrusted-file pipeline and limits. Its Owner-only
+intent is persisted before upload and binds the exact media submission, rights declaration, item
+facts/version and prior selection/publication state. The worker has no Owner credential and may act
+only on that intent. Checksum/review, selection, suitability, publication and public derivative are
+revalidated stepwise; changed facts terminate rather than silently refreshing authorization.
+Protected status omits storage keys, private originals, rights evidence and job payloads. Guest,
+Ordinary User and Catalogue Reviewer receive no create/read/retry access to the intent.
+
 ## 10. Private Object Storage
 
 - Use a private S3-compatible bucket/container.
@@ -325,6 +333,10 @@ See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 - Export authorisation and manifest/photo selection are owner-scoped at execution and download. Portable `data.json`, the convenience workbook, and every original photo remain inside the same private granted archive. Internal storage keys are absent from both structured outputs and the public API, exports never contain derivatives in place of originals, and a missing or changed expected original fails the job before publication.
 - Export text is written as literal strings with formula/URL auto-conversion disabled. Portable `data.json` preserves complete valid text while XLSX overflow is explicitly marked; no cell-writer truncation is accepted silently. The manifest hashes exact archived bytes for JSON, workbook, and photos. ZIPs remain private, use a fresh short read grant, and expire after 24 hours without deleting source records or photos.
 - PostgreSQL jobs are at-least-once with `FOR UPDATE SKIP LOCKED`, renewable leases, an ownership/fencing token, bounded exponential-style backoff, explicit `dead` state, and idempotent handlers.
+- Quick Publish adds append-only per-step evidence and stable intent/job keys above the coarse queue
+  state. Restart resumes only proven-safe steps; duplicate submission does not duplicate selection,
+  suitability or publication events. Verification retry checks the existing checkpoint and cannot
+  republish blindly.
 - A stale worker cannot acknowledge/fail work after losing its lease.
 - Lease renewal also requires an unexpired current fence. Loss cancels the local coroutine where
   possible and its return value is discarded; deterministic external operations and database

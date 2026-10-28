@@ -1,7 +1,7 @@
 # OMA VERSTAS Renovation 2026
 
-**Programme status:** R1A–R2B.2B plus bounded R2B.2B Polish work-branch packages complete with
-`PASS`; the wider programme remains `PARTIAL`.
+**Programme status:** R1A–R2B.2C work-branch packages complete with `PASS`; the wider programme
+remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -25,10 +25,14 @@ domain and security documents by itself.
 - R2B.2B guided workspace implementation commit:
   `1a188dff775335574adea54834740a1e38a71640`.
 - R2B.2B Polish implementation commit: `8b06547fcf2f6bd3b49e7b3c8f973d928edc0245`.
+- R2B.2C durable backend implementation commit:
+  `a83e21f68e224bcf3671c383a98f6f41d78ae4c8`.
+- R2B.2C guided workspace implementation commit:
+  `958ae32b28de0ca4b847aa1105eb9de21c2c33ad`.
 - Recorded production release and locally inspected matching application tree:
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
-- Repository migration head: `20261027_0062` (single head); not applied to production by this
+- Repository migration head: `20261028_0063` (single head); not applied to production by this
   programme.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.
@@ -45,11 +49,13 @@ domain and security documents by itself.
   `codex/renovation-r2b2b`; combined R2B.2 is `PASS`; not merged or deployed.
 - R2B.2B Visual UX Polish: work-branch package `PASS` on
   `codex/renovation-r2b2b-polish`; not merged or deployed.
+- R2B.2C Owner Quick Publish: work-branch package `PASS` on
+  `codex/renovation-r2b2c`; not merged or deployed.
 - Production Freeze is active: local packages, tests, documentation, commits, and branch pushes
   continue, while the next accumulated release gate and any deployment require separate approval.
 - ADR-R2-001's layered basis is retained, ADR-R2-002's per-item foundation is implemented, and the
-  polished one-item Owner workspace consumes it. ADR-R2-003 records the future Quick Publish
-  contract only; R2B.2C, R2C, R2D, R3 and R7 are not authorized automatically.
+  polished one-item Owner workspace consumes it. ADR-R2-003's bounded durable Quick Publish is now
+  implemented; R2C, R2D, R3 and R7 are not authorized automatically.
 
 ## Documents
 
@@ -93,8 +99,12 @@ domain and security documents by itself.
   completion/read-only states, candidate navigation and localization audit.
 - [R2B.2B Polish report](reports/2026-10-28-R2B2B-visual-ux-polish.md) — full frontend and real
   isolated regression results plus inspected viewport evidence hashes.
-- [ADR-R2-003](adr/ADR-R2-003-owner-quick-publish.md) — Owner-approved future one-intent Quick
-  Publish orchestration, proposed for separately authorized R2B.2C and not implemented by Polish.
+- [ADR-R2-003](adr/ADR-R2-003-owner-quick-publish.md) — implemented Owner-only exact one-intent
+  Quick Publish orchestration and recovery contract.
+- [R2B.2C package](packages/R2B2C-owner-quick-publish.md) — durable intent, worker, UI and stop
+  boundary.
+- [R2B.2C run report](reports/2026-10-28-R2B2C-owner-quick-publish.md) — integration, security,
+  browser and visual evidence.
 - [R2 workspace blueprint](design/R2-catalogue-workspace-blueprint.md) — current five-axis
   lifecycle and proposed R2B-R2D information architecture.
 - [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md) — retained layered/historical

@@ -117,12 +117,25 @@ until it is reviewed and explicitly republished.
    public candidate remains visible; the new bytes cut over only after their own
    approval, suitability and explicit checkpoint.
 
+For an image personally prepared and checked by Owner, the same editor also offers
+**Save and publish** beside **Save as candidate**. The candidate option follows the
+separate workflow above and makes no automatic editorial decision. Quick Publish
+stores one exact durable Owner intent before upload; after ordinary processing, a
+narrow worker records the same technical approval, selection, Owner suitability
+and per-item checkpoint as separate auditable facts. A draft requires a separate
+visible opt-in bound to its current lock version before the record itself may be
+published. Changed item/rights/selection/publication state stops the intent, and a
+replacement does not displace the old eligible public image until its own
+checkpoint and public derivative verification succeed. Closing the tab does not
+stop accepted work; reloading restores its sanitized durable status.
+
 Manual upload never depends on the illustration factory. Manual and future
 factory candidates converge in the same `CatalogueMedia`, processing, rights,
-selection, suitability and publication history. The R2B.2B target combines
+selection, suitability and publication history. The R2B.2B workspace combines
 **Save draft**, **Add/replace image**, and **Review and publish** in one guided
 Owner flow while truthfully displaying asynchronous processing and separate
-record/image results. That compact UI is not implemented by R2B.2A.
+record/image results. R2B.2C adds the bounded one-action Quick Publish alternative
+without changing the five underlying states or invoking the factory.
 
 The generated visual standard remains 1536×1024, 3:2, `#F3EAD8`, full vehicle,
 consistent perspective and natural proportions. A 4:3 UI frame uses
@@ -186,9 +199,11 @@ external files remain per-entity text fallbacks for the reasons recorded in
 
 ## Rollback and preservation
 
-Migrations `20261021_0057`, `20261021_0058` and repository-only
-`20261027_0062_catalogue_item_media_publication` are additive. They expand cohort
-scope, add isolated logo history and add append-only per-item publication events; they do not
+Migrations `20261021_0057`, `20261021_0058`, repository-only
+`20261027_0062_catalogue_item_media_publication` and
+`20261028_0063_catalogue_media_quick_publish` are additive. They expand cohort
+scope, add isolated logo history, append-only per-item publication events and durable exact Owner
+intents/step evidence; they do not
 rewrite Catalogue UUIDs, aliases, source links, media bytes, factory attempts,
 selection/decision history or cohort publications. Reconciliation is
 conflict-preserving: it adds a missing historical decision but never overwrites

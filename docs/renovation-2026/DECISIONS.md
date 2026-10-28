@@ -1,6 +1,6 @@
 # Renovation Decision Register
 
-**Status:** updated through R2B.2B Polish and the R2B.2C Quick Publish contract.
+**Status:** updated through implemented R2B.2C Owner Quick Publish.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -197,8 +197,8 @@ inspection. No backend, migration or domain policy changed.
 
 ### R2B.2C target — Owner Quick Publish
 
-**Decision:** product/UX contract `OWNER-APPROVED` on 2026-10-28; implementation is not authorized
-inside Polish and requires a separate bounded R2B.2C package.
+**Decision:** product/UX contract `OWNER-APPROVED` on 2026-10-28; bounded R2B.2C implementation is
+complete with repository/package `PASS` and is not deployed.
 
 - Offer **Save and publish** for an image personally prepared/checked by Owner and **Save as
   candidate** for deferred review.
@@ -211,8 +211,10 @@ inside Polish and requires a separate bounded R2B.2C package.
 - Claim success only after the real public DTO and allowed derivative agree with the exact media.
 - Keep Reviewer read-only; do not start the factory, batch publication or R2C.
 
-The architecture contract is [ADR-R2-003](adr/ADR-R2-003-owner-quick-publish.md). R2B.2B Polish
-contains no Quick Publish endpoint, migration, worker orchestration or automatic mutation.
+The architecture contract is [ADR-R2-003](adr/ADR-R2-003-owner-quick-publish.md). R2B.2C adds the
+Owner-only intent/status/retry-verification endpoints, additive migration `20261028_0063`, narrow
+worker orchestration and the two adjacent upload choices. R2B.2B Polish remains unchanged as its
+accepted visual baseline. No factory/batch execution or Reviewer mutation was added.
 
 ## Owner-approved programme operations
 
@@ -279,14 +281,15 @@ integration contracts. See
 
 ### ADR-R2-003 — Owner Quick Publish Orchestration
 
-**State:** product/UX contract `ACCEPTED` on 2026-10-28; implementation deferred to separately
-authorized R2B.2C and not deployed.
+**State:** `ACCEPTED` and implemented by bounded R2B.2C on 2026-10-28; not deployed.
 
 One durable Owner intent may orchestrate the existing independent media steps after technical
 processing, but only for the exact item/file/provenance and concurrency state the Owner authorized.
 Each step remains independently evidenced and idempotent; stale or failed work stops without false
 success. The contract retains Reviewer read-only, public DTO/privacy rules and safe replacement and
-prohibits factory or batch execution. See
+prohibits factory or batch execution. The implementation uses a durable intent plus append-only
+step evidence, the existing fenced PostgreSQL job queue and a verification-only recovery action;
+success is withheld until public projection and derivative storage agree. See
 [ADR-R2-003](adr/ADR-R2-003-owner-quick-publish.md).
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion

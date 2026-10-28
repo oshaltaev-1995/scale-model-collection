@@ -1,6 +1,6 @@
 # R2 Catalogue Administration Workspace Blueprint
 
-**Status:** R2A + R2B.1 + R2B.2A + R2B.2B + R2B.2B Polish implemented; R2B.2C-R2D proposed
+**Status:** R2A + R2B.1 + R2B.2A + R2B.2B + Polish + R2B.2C implemented; R2C-R2D proposed
 
 **Audit date:** 2026-10-28
 
@@ -10,15 +10,17 @@
 `cff87f319414bc00f21d1abf90d7975e8aad42ed`; R2B.2B design
 `e23b8096d609321191c81c8e7f61e97d76b21f74`; guided workspace
 `1a188dff775335574adea54834740a1e38a71640`; visual polish
-`8b06547fcf2f6bd3b49e7b3c8f973d928edc0245`
+`8b06547fcf2f6bd3b49e7b3c8f973d928edc0245`; R2B.2C backend
+`a83e21f68e224bcf3671c383a98f6f41d78ae4c8`; workspace
+`958ae32b28de0ca4b847aa1105eb9de21c2c33ad`
 
 **Governance:** [ADR-R1-001](../adr/ADR-R1-001-catalogue-governance.md) remains authoritative for
 roles, including the R2B.2A global-media read-only amendment for Reviewer.
 [ADR-R2-001](../adr/ADR-R2-001-catalogue-media-publication-boundary.md) retains the five-layer and
 historical cohort contract; [ADR-R2-002](../adr/ADR-R2-002-independent-item-media-publication.md)
-defines the normal independent item checkpoint and compatibility precedence. The future one-intent
-alternative is bounded by [ADR-R2-003](../adr/ADR-R2-003-owner-quick-publish.md) and is not yet
-implemented.
+defines the normal independent item checkpoint and compatibility precedence. The implemented
+one-intent alternative is bounded by
+[ADR-R2-003](../adr/ADR-R2-003-owner-quick-publish.md).
 
 ## Purpose and boundary
 
@@ -33,9 +35,9 @@ axis from mandatory complete-cohort publication to a normal per-item checkpoint 
 compatibility and narrows global-media mutations to Owner. R2B.2B now presents the five axes as one
 guided Owner surface without flattening them or chaining independent mutations.
 
-R2B.2B Polish makes that surface candidate-first and mobile-task-first. ADR-R2-003 permits a future
-Owner-only **Save and publish** intent to orchestrate the same separately evidenced operations
-after processing; no such orchestration is implemented in Polish.
+R2B.2B Polish makes that surface candidate-first and mobile-task-first. R2B.2C implements the
+ADR-R2-003 Owner-only **Save and publish** intent, orchestrating the same separately evidenced
+operations after processing while **Save as candidate** remains deferred/manual.
 
 This document is a static code-and-contract audit, not evidence that production has the same SHA or
 data. No production data, media, deployment, migration or mass generation was used.
@@ -490,7 +492,7 @@ success, adding Reviewer writes, invoking the factory or touching real candidate
 - candidate count/navigation, persisted choice and accessible enlargement;
 - truthful RU/EN empty, processing, review, replacement and completion copy.
 
-### R2B.2C — Owner Quick Publish (proposed, separately authorized)
+### R2B.2C — Owner Quick Publish (implemented)
 
 - **Save and publish** stores one durable exact-item Owner authorization;
 - after technical processing, a narrow worker performs independently audited approval, selection,
@@ -499,6 +501,11 @@ success, adding Reviewer writes, invoking the factory or touching real candidate
 - stale/failure stops honestly, the valid old public replacement remains, and success requires
   public DTO/derivative verification;
 - no factory, batch queue, Reviewer mutation or production scope.
+
+The durable intent records exact authorization and status before upload. The ordinary processing
+job binds accepted bytes, then a narrow fenced worker resumes technical approval, selection,
+suitability, optional exact draft publication, item checkpoint and public projection/derivative
+verification. Page reload reads that state; it does not perform the privileged chain.
 
 ### R2C — scalable queue and audit visibility
 
@@ -519,10 +526,10 @@ success, adding Reviewer writes, invoking the factory or touching real candidate
 
 ## Known blockers and contract gaps
 
-R2B.2A resolves the independent item publication boundary, R2B.2B resolves its bounded manual
-one-item surface and Polish resolves its current visual hierarchy. Remaining gaps include the
-separately authorized R2B.2C durable Quick Publish orchestration, aggregate scale/queue and merge
-integration; none is permission to weaken the completed boundary.
+R2B.2A resolves the independent item publication boundary, R2B.2B its bounded manual one-item
+surface, Polish its visual hierarchy and R2B.2C the exact durable one-action path. Remaining gaps
+are aggregate scale/queue and merge integration; neither is permission to weaken the completed
+boundary.
 
 1. The compatibility upload/history page still keys one link on legacy `is_primary`, while the
    guided workspace correctly treats explicit selection as authoritative. `/primary` remains a
@@ -547,6 +554,7 @@ move them.
 | Editorial models and authoring     | `backend/src/scale_model_collection/models.py:1775-2012`; `api/catalogue_authoring.py:324-862`; `catalogue_content_revisions.py:21-118`                                                 | `backend/tests/integration/test_catalogue_authoring.py:15-227`; `test_catalogue_authoring_migration.py:13`                                                                  |
 | Media model, upload and moderation | `models.py:318-328,3870-4051,4508-4520`; `api/catalogue_media.py:730-1665`; `catalogue_media.py:278-624`                                                                                | `backend/tests/integration/test_catalogue_media.py:320-1846`                                                                                                                |
 | Selection, suitability and publication | `models.py`; `catalogue_media_review.py`; `api/catalogue_illustration_review.py`                                                                                                      | media integration suite, including item/cohort, stale/concurrent/repeat/revoke/replacement cases |
+| Durable Quick Publish              | `catalogue_quick_publish.py`; `api/catalogue_quick_publish.py`; `catalogue_media.py`; `jobs.py`; migration `20261028_0063_catalogue_media_quick_publish.py` | Quick Publish integration/migration tests plus real isolated Owner/role/reload/replacement E2E |
 | Public Catalogue projection        | `api/catalogue.py`; `catalogue_media.py`; `catalogue_media_review.py`                                                                                                                   | public-media units plus integration fail-closed/query-budget cases                                             |
 | Illustration factory lineage       | `models.py:4538-4784`; `catalogue_illustration_factory.py:1815-1857`                                                                                                                    | Generated moderation and queue cases in `backend/tests/integration/test_catalogue_media.py`                                                                                 |
 | Duplicate merge                    | `api/catalogue_merges.py:189-264`; `catalogue_merges.py:172-1152`; migration `20260904_0019_catalogue_item_merges.py`                                                                   | `backend/tests/integration/test_catalogue_merges.py:272-732`; media merge cases at `test_catalogue_media.py:1648-1846`                                                      |
@@ -558,13 +566,14 @@ Relevant additive migrations are `20260905_0020_catalogue_media.py`,
 `20261021_0055_catalogue_authoring.py`, `20261021_0057_catalogue_media_manufacturer_scope.py`,
 `20261021_0058_catalogue_logos.py`, `20261021_0059_catalogue_logo_own_artwork.py`,
 `20261022_0060_catalogue_placeholders.py` and
-`20261027_0062_catalogue_item_media_publication.py`.
+`20261027_0062_catalogue_item_media_publication.py` and
+`20261028_0063_catalogue_media_quick_publish.py`.
 
 ## R2B.2 conclusion
 
 R2B.2A provides the independent item checkpoint and Owner-only mutation boundary. R2B.2B exposes it
 through the compact, real-service-verified manual Owner UX while keeping each mutation and public
-verification honest; Polish makes its hierarchy candidate-first without changing those guarantees.
-ADR-R2-003 defines but does not implement the next bounded R2B.2C one-intent alternative. R2C
+verification honest; Polish makes its hierarchy candidate-first. R2B.2C implements ADR-R2-003 as
+an exact durable orchestration without changing the five facts or Reviewer permissions. R2C
 scale/batch, R3 personal-photo fallback, R2D merge execution and R7 factory integration remain
 separately scoped.

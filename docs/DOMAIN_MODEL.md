@@ -470,6 +470,16 @@ selected candidate may be staged without removing a still-valid frozen public ca
 the published candidate's own facts, rights, suitability, bytes or derivatives fails closed. See
 ADR-R2-002.
 
+`CatalogueMediaQuickPublishIntent` is the durable, single-use Owner authorization for one manually
+uploaded image and one exact CatalogueItem version under ADR-R2-003. It freezes the Owner, media
+submission, rights/upload/facts fingerprints, prior selection/publication state and separate
+permission to record suitability, publish the image and, for a visible draft opt-in, publish the
+record itself. Append-only step rows reference the ordinary technical approval, selection,
+suitability and per-item publication facts; they do not replace them. A stale item, selection,
+publication, rights/review fingerprint or checksum terminates the intent without broadening it.
+Only a final public-projection and derivative check marks the intent `published`. Reviewer, Guest
+and Ordinary User cannot create, execute or retry it.
+
 ### Prototype illustration production (Platform P3.6B)
 
 `CatalogueMedia.content_kind` durably distinguishes an ordinary `photograph` from a generated

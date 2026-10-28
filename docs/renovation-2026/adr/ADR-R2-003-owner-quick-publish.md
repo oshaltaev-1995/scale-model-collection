@@ -1,7 +1,7 @@
 # ADR-R2-003 — Owner Quick Publish Orchestration
 
-**Status:** Owner-approved target contract; implementation proposed for a separately authorized
-R2B.2C package and not implemented by R2B.2B Polish
+**Status:** Accepted and implemented by the bounded R2B.2C repository package; production
+`NOT TESTED`, migration not applied outside isolated automation
 
 **Decision date:** 2026-10-28
 
@@ -50,7 +50,7 @@ changed model facts merely because an image intent exists.
 
 ## Durable authorization boundary
 
-The browser must not remain open and must not replay Owner endpoints on a timer. R2B.2C should add a
+The browser must not remain open and must not replay Owner endpoints on a timer. R2B.2C adds a
 durable, item-scoped intent with at least:
 
 - intent ID, Owner actor ID, Catalogue item ID and media submission ID;
@@ -60,15 +60,39 @@ durable, item-scoped intent with at least:
 - idempotency/request key, current orchestration state and bounded failure code;
 - one append-only result per attempted domain step and the final public-verification result.
 
-The existing `BackgroundJob` lease/idempotency machinery can execute the work, but its encrypted
+The existing `BackgroundJob` lease/idempotency machinery executes the work, but its encrypted
 payload and coarse job status are not by themselves a user-visible authorization/history model.
-R2B.2C must decide whether to add an intent table plus step records or an equivalently durable
-projection before implementation. Any schema change is additive and local-test-only until a future
-release is separately authorized under OPS-01.
+Migration `20261028_0063_catalogue_media_quick_publish` therefore adds
+`CatalogueMediaQuickPublishIntent` plus append-only `CatalogueMediaQuickPublishStep` records. The
+intent stores the exact item/media/Owner identities, request and authorization fingerprints,
+rights declaration, upload identity, item facts/version, prior selection/publication state,
+separate suitability/item/record-publication authorizations and bounded result state. Processing
+then binds the intent to the accepted checksum and media-review fingerprint. The schema change is
+additive and remains local-test-only until a future release is separately authorized under OPS-01.
 
-A worker acts only on one valid pending intent. It receives no general Owner session or broad
-Catalogue authority. Domain events identify the Owner who authorized the intent and the narrow
-system executor that performed the step.
+A worker acts only on one valid pending intent. Its encrypted job payload contains the intent ID
+and verification-only flag, not an Owner session or broad Catalogue credential. Domain and audit
+events retain the authorizing Owner; the existing fenced BackgroundJob lease/history identifies the
+narrow executor separately.
+
+## Implemented API and execution contract
+
+The protected API is Owner-only and exposes only sanitized intent/step state:
+
+- `POST /api/v1/catalogue/media/items/{item_id}/quick-publish-intents` creates or idempotently
+  returns the exact intent and ordinary upload grant;
+- `GET /api/v1/catalogue/media/items/{item_id}/quick-publish-intent` and
+  `GET /api/v1/catalogue/media/quick-publish-intents/{intent_id}` restore durable status;
+- `POST /api/v1/catalogue/media/quick-publish-intents/{intent_id}/retry-verification` retries only
+  the already-authorized public postcondition, never publication or a stale decision.
+
+Finalize continues through the ordinary `CatalogueMedia` processing job. When exact bytes and all
+three derivatives reach `pending_review`, that same transaction binds checksum/review evidence and
+queues one idempotent `catalogue_media_quick_publish` job. The worker resumes separate transactions
+for technical approval, selection, Owner suitability, optional exact draft-record publication,
+per-item image checkpoint and public projection/storage verification. A succeeded step is not
+re-appended after restart; selection, decision and publication IDs are retained on the intent and
+rechecked before later steps.
 
 ## Concurrency, retries and failure
 
@@ -117,9 +141,9 @@ verification, not another blind publication.
 - Personal `CollectionItem` photos remain outside this workflow.
 - No factory endpoint, generation job, auto-approval policy or autonomous publication is involved.
 
-## Proposed bounded R2B.2C
+## Bounded R2B.2C result
 
-R2B.2C should implement only the single-item manual-upload case:
+R2B.2C implements only the single-item manual-upload case:
 
 - the two Owner choices and truthful asynchronous status in the existing model editor;
 - durable Owner intent, narrow worker orchestration, exact locking/fingerprints and audit evidence;
@@ -128,6 +152,6 @@ R2B.2C should implement only the single-item manual-upload case:
 - one real isolated upload → worker → public DTO/derivative browser/API acceptance in RU/EN and
   supported narrow viewports.
 
-It must not add batch selection, start R2C, run the factory, change Reviewer rights, mutate real
-Catalogue data or deploy. R2B.2B Polish records this contract only; it contains no Quick Publish
-code, endpoint, migration or automatic mutation.
+It adds no batch selection, R2C work, factory execution, Reviewer mutation, real Catalogue-data
+mutation or deployment. **Save as candidate** remains the unchanged deferred path and creates no
+Quick Publish intent. The accepted R2B.2B Polish baseline remains the visual foundation.

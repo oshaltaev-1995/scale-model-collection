@@ -4575,6 +4575,198 @@ class CatalogueMediaQuickPublishStep(Base):
     )
 
 
+class CatalogueMediaBatchPublication(TimestampMixin, Base):
+    """Durable exact Owner authorization for a bounded item-publication batch."""
+
+    __tablename__ = "catalogue_media_batch_publications"
+    __table_args__ = (
+        UniqueConstraint(
+            "owner_user_id",
+            "idempotency_key",
+            name="uq_catalogue_media_batch_publication_owner_key",
+        ),
+        CheckConstraint(
+            "status IN ('queued', 'running', 'completed', 'failed')",
+            name="ck_catalogue_media_batch_publication_status",
+        ),
+        CheckConstraint(
+            "item_count BETWEEN 1 AND 20",
+            name="ck_catalogue_media_batch_publication_item_count",
+        ),
+        CheckConstraint(
+            "octet_length(request_fingerprint) = 32",
+            name="ck_catalogue_media_batch_publication_request_fp",
+        ),
+        CheckConstraint(
+            "success_count >= 0 AND skipped_count >= 0 AND stale_count >= 0 AND "
+            "blocked_count >= 0 AND failed_count >= 0 AND "
+            "success_count + skipped_count + stale_count + blocked_count + failed_count "
+            "<= item_count",
+            name="ck_catalogue_media_batch_publication_counts",
+        ),
+        CheckConstraint(
+            "status <> 'completed' OR "
+            "(completed_at IS NOT NULL AND success_count + skipped_count + stale_count + "
+            "blocked_count + failed_count = item_count)",
+            name="ck_catalogue_media_batch_publication_completed",
+        ),
+        Index(
+            "ix_catalogue_media_batch_publication_owner_created",
+            "owner_user_id",
+            "created_at",
+        ),
+        Index(
+            "ix_catalogue_media_batch_publication_status_created",
+            "status",
+            "created_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_catalogue_media_batch_publication_owner",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    request_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    item_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    success_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    skipped_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    stale_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    blocked_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    failed_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    failure_code: Mapped[str | None] = mapped_column(String(100))
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CatalogueMediaBatchPublicationItem(TimestampMixin, Base):
+    """Durable independent execution and verification result for one batch member."""
+
+    __tablename__ = "catalogue_media_batch_publication_items"
+    __table_args__ = (
+        UniqueConstraint(
+            "batch_id",
+            "catalogue_item_id",
+            name="uq_catalogue_media_batch_publication_item",
+        ),
+        UniqueConstraint(
+            "batch_id",
+            "ordinal",
+            name="uq_catalogue_media_batch_publication_ordinal",
+        ),
+        CheckConstraint(
+            "ordinal BETWEEN 1 AND 20",
+            name="ck_catalogue_media_batch_publication_item_ordinal",
+        ),
+        CheckConstraint(
+            "execution_state IN ('queued', 'running', 'verifying', 'completed')",
+            name="ck_catalogue_media_batch_publication_item_state",
+        ),
+        CheckConstraint(
+            "result IS NULL OR result IN ('success', 'skipped', 'stale', 'blocked', 'failed')",
+            name="ck_catalogue_media_batch_publication_item_result",
+        ),
+        CheckConstraint(
+            "intended_result IS NULL OR intended_result IN ('success', 'skipped')",
+            name="ck_catalogue_media_batch_publication_item_intended",
+        ),
+        CheckConstraint(
+            "octet_length(expected_publication_fingerprint) = 32",
+            name="ck_catalogue_media_batch_publication_item_expected_fp",
+        ),
+        CheckConstraint(
+            "attempt_count >= 0",
+            name="ck_catalogue_media_batch_publication_item_attempts",
+        ),
+        CheckConstraint(
+            "(execution_state = 'completed' AND result IS NOT NULL AND completed_at IS NOT NULL) "
+            "OR (execution_state <> 'completed' AND result IS NULL AND completed_at IS NULL)",
+            name="ck_catalogue_media_batch_publication_item_terminal",
+        ),
+        CheckConstraint(
+            "result <> 'success' OR (publication_id IS NOT NULL AND "
+            "public_derivative_id IS NOT NULL AND verified_at IS NOT NULL)",
+            name="ck_catalogue_media_batch_publication_item_success",
+        ),
+        CheckConstraint(
+            "result <> 'skipped' OR (public_derivative_id IS NOT NULL AND verified_at IS NOT NULL)",
+            name="ck_catalogue_media_batch_publication_item_skipped",
+        ),
+        Index(
+            "ix_catalogue_media_batch_publication_items_batch_ordinal",
+            "batch_id",
+            "ordinal",
+        ),
+        Index(
+            "ix_catalogue_media_batch_publication_items_state",
+            "execution_state",
+            "updated_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    batch_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media_batch_publications.id",
+            name="fk_catalogue_media_batch_publication_items_batch",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_media_batch_publication_items_item",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+    expected_publication_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    execution_state: Mapped[str] = mapped_column(String(16), nullable=False)
+    intended_result: Mapped[str | None] = mapped_column(String(16))
+    result: Mapped[str | None] = mapped_column(String(16))
+    outcome_code: Mapped[str | None] = mapped_column(String(100))
+    blockers_json: Mapped[list[str]] = mapped_column(JSONB, default=list, nullable=False)
+    attempt_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    catalogue_media_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media.id",
+            name="fk_catalogue_media_batch_publication_items_media",
+            ondelete="RESTRICT",
+        ),
+    )
+    publication_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media_item_publications.id",
+            name="fk_catalogue_media_batch_publication_items_publication",
+            ondelete="RESTRICT",
+        ),
+    )
+    public_derivative_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media_derivatives.id",
+            name="fk_catalogue_media_batch_publication_items_derivative",
+            ondelete="RESTRICT",
+        ),
+    )
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class CatalogueMediaCohortPublication(TimestampMixin, Base):
     """Owner-authorized complete-cohort publication checkpoint."""
 

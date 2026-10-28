@@ -24,6 +24,8 @@ from scale_model_collection.models import (
     CatalogueItemMediaSelection,
     CatalogueManufacturer,
     CatalogueMedia,
+    CatalogueMediaBatchPublication,
+    CatalogueMediaBatchPublicationItem,
     CatalogueMediaDerivative,
     CatalogueMediaItemPublication,
     CatalogueMediaQuickPublishIntent,
@@ -34,6 +36,7 @@ from scale_model_collection.models import (
     LegalAcceptance,
     User,
     UserStatus,
+    WishlistItem,
 )
 from scale_model_collection.security import hash_password, token_digest, utcnow
 
@@ -89,10 +92,18 @@ async def _remove_fixture(database: Database) -> None:
                 )
             )
         )
+        batch_ids = list(
+            await session.scalars(
+                select(CatalogueMediaBatchPublicationItem.batch_id).where(
+                    CatalogueMediaBatchPublicationItem.catalogue_item_id.in_(item_ids)
+                )
+            )
+        )
         job_keys = [
             *(f"catalogue-media-process:{media_id}" for media_id in media_ids),
             *(f"catalogue-media-expire:{media_id}" for media_id in media_ids),
             *(f"catalogue-media-quick-publish:{intent_id}" for intent_id in intent_ids),
+            *(f"catalogue-media-batch-publication:{batch_id}" for batch_id in batch_ids),
         ]
         if job_keys or intent_ids:
             await session.execute(
@@ -117,6 +128,19 @@ async def _remove_fixture(database: Database) -> None:
             delete(CatalogueMediaQuickPublishIntent).where(
                 CatalogueMediaQuickPublishIntent.id.in_(intent_ids)
             )
+        )
+        await session.execute(
+            delete(CatalogueMediaBatchPublicationItem).where(
+                CatalogueMediaBatchPublicationItem.batch_id.in_(batch_ids)
+            )
+        )
+        await session.execute(
+            delete(CatalogueMediaBatchPublication).where(
+                CatalogueMediaBatchPublication.id.in_(batch_ids)
+            )
+        )
+        await session.execute(
+            delete(WishlistItem).where(WishlistItem.catalogue_item_id.in_(item_ids))
         )
         revision_ids = list(
             await session.scalars(

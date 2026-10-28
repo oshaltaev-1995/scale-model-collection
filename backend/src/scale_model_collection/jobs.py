@@ -15,6 +15,11 @@ from sqlalchemy import CursorResult, and_, delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.catalogue_batch_publication import (
+    BATCH_PUBLICATION_JOB_KIND,
+    execute_batch_publication,
+    mark_batch_publication_worker_failure,
+)
 from scale_model_collection.catalogue_ingestion import (
     CatalogueIngestionError,
     apply_catalogue_record,
@@ -483,6 +488,17 @@ class Worker:
                         verify_only=verify_only,
                     ),
                 )
+            elif job.kind == BATCH_PUBLICATION_JOB_KIND:
+                batch_id = self._batch_publication_payload(payload)
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    execute_batch_publication(
+                        self.sessions,
+                        self.storage,
+                        self.settings,
+                        batch_id=batch_id,
+                    ),
+                )
             elif job.kind == "expire_catalogue_media_upload":
                 media_id, submitter_user_id = self._catalogue_media_payload(payload)
                 try:
@@ -849,6 +865,13 @@ class Worker:
             return intent_id, verify_only
         except (KeyError, TypeError, ValueError) as exc:
             raise PermanentEmailError("invalid Quick Publish job payload") from exc
+
+    @staticmethod
+    def _batch_publication_payload(payload: dict[str, Any]) -> UUID:
+        try:
+            return UUID(str(payload["batch_id"]))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid Catalogue batch publication payload") from exc
 
     @staticmethod
     def _post_media_payload(payload: dict[str, Any]) -> tuple[UUID, UUID]:
@@ -1279,6 +1302,7 @@ class Worker:
         catalogue_identity: UUID | None = None
         quick_publish_identity: UUID | None = None
         quick_publish_media_identity: UUID | None = None
+        batch_publication_identity: UUID | None = None
         if terminal and job.kind in {"parse_import", "preview_import", "apply_import"}:
             try:
                 payload = decrypt_job_payload(
@@ -1344,6 +1368,14 @@ class Worker:
                 quick_publish_media_identity = UUID(str(payload["catalogue_media_id"]))
             except InvalidTag, KeyError, TypeError, ValueError:
                 quick_publish_media_identity = None
+        if terminal and job.kind == BATCH_PUBLICATION_JOB_KIND:
+            try:
+                payload = decrypt_job_payload(
+                    job.payload_encrypted, job_id=str(job.id), settings=self.settings
+                )
+                batch_publication_identity = UUID(str(payload["batch_id"]))
+            except InvalidTag, KeyError, TypeError, ValueError:
+                batch_publication_identity = None
         artifact_to_delete: str | None = None
         async with self.sessions.begin() as session:
             updated = await fail_job(
@@ -1403,6 +1435,12 @@ class Worker:
                     intent_id=quick_publish_identity,
                     error_code="CATALOGUE_QUICK_PUBLISH_WORKER_RETRIES_EXHAUSTED",
                 )
+        if updated and terminal and batch_publication_identity is not None:
+            await mark_batch_publication_worker_failure(
+                self.sessions,
+                batch_id=batch_publication_identity,
+                error_code="CATALOGUE_BATCH_WORKER_RETRIES_EXHAUSTED",
+            )
         if artifact_to_delete is not None:
             try:
                 await self.storage.delete(key=artifact_to_delete)

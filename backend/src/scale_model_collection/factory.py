@@ -12,6 +12,9 @@ from scale_model_collection.api.analytics import router as analytics_router
 from scale_model_collection.api.auth import router as auth_router
 from scale_model_collection.api.catalogue import router as catalogue_router
 from scale_model_collection.api.catalogue_authoring import router as catalogue_authoring_router
+from scale_model_collection.api.catalogue_batch_publication import (
+    router as catalogue_batch_publication_router,
+)
 from scale_model_collection.api.catalogue_contributions import (
     contributor_router as catalogue_contributor_router,
 )
@@ -183,6 +186,8 @@ def create_app(
     app.include_router(catalogue_reviewer_router)
     app.include_router(catalogue_matching_router)
     app.include_router(catalogue_logos_router)
+    # Keep the fixed batch-publication path ahead of the item-detail UUID route.
+    app.include_router(catalogue_batch_publication_router)
     app.include_router(catalogue_illustration_review_router)
     app.include_router(catalogue_media_collector_router)
     app.include_router(catalogue_media_reviewer_router)

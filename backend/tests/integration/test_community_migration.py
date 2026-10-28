@@ -96,6 +96,6 @@ async def test_community_migration_constraints_fk_actions_and_downgrade() -> Non
         assert reupgrade.returncode == 0, reupgrade.stderr
         heads = await _alembic(database_url, "heads")
         assert heads.returncode == 0
-        assert heads.stdout.strip() == "20261028_0063 (head)"
+        assert heads.stdout.strip() == "20261028_0064 (head)"
         check = await _alembic(database_url, "check")
         assert check.returncode == 0, check.stderr

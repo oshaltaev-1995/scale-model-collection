@@ -34,7 +34,7 @@ domain and security documents by itself.
 - Recorded production release and locally inspected matching application tree:
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
-- Repository migration head: `20261028_0063` (single head); not applied to production by this
+- Repository migration head: `20261028_0064` (single head); not applied to production by this
   programme.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.

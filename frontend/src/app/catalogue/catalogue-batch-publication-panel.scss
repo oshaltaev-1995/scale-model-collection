@@ -1,0 +1,302 @@
+@use '../data-workspace' as data;
+
+:host {
+  display: contents;
+}
+
+button {
+  min-height: 2.75rem;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--smc-text);
+}
+
+button.primary:not(:disabled) {
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
+  color: var(--smc-text-inverse);
+}
+
+button.secondary:not(:disabled) {
+  background: var(--smc-control-background);
+  border-color: var(--smc-brass);
+  color: var(--smc-text);
+  opacity: 1;
+}
+
+.eyebrow {
+  @include data.eyebrow;
+}
+
+:is(.selection-actions, .batch-confirm-actions, .preview-totals, .batch-progress-copy) {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.selection-bar {
+  align-items: center;
+  backdrop-filter: blur(0.8rem);
+  background: color-mix(in srgb, var(--smc-surface) 94%, transparent);
+  border: 1px solid var(--smc-border-strong);
+  border-radius: var(--ov-radius-lg);
+  bottom: 0.6rem;
+  box-shadow: var(--smc-shadow);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  position: sticky;
+  z-index: 4;
+}
+
+.selection-bar > div:first-child {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.selection-bar > div:first-child > span,
+.preview-note,
+.batch-progress-copy,
+.batch-result-list > li > div > span,
+.batch-result-list ul,
+.preview-list > li > div > span,
+.preview-list ul {
+  color: var(--smc-text-muted);
+}
+
+.selection-bar > div:first-child > span {
+  font-size: 0.85rem;
+}
+
+.selection-actions,
+.batch-confirm-actions {
+  gap: 0.6rem;
+}
+
+:is(.batch-preview, .batch-progress, .batch-history) {
+  @include data.surface;
+}
+
+:is(.batch-preview, .batch-progress) {
+  display: grid;
+  gap: 0.9rem;
+}
+
+:is(.batch-preview, .batch-progress) > header {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: space-between;
+}
+
+:is(.batch-preview, .batch-progress) :is(h2, p) {
+  margin-block: 0;
+}
+
+.preview-totals {
+  gap: 0.45rem;
+}
+
+.preview-totals > span {
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.preview-note {
+  max-width: 68rem;
+}
+
+:is(.preview-list, .batch-result-list, .batch-history ol) {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.preview-list > li,
+.batch-result-list > li {
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-success-border);
+  border-radius: var(--ov-radius-md);
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 0.75rem;
+}
+
+.preview-list > li.blocked,
+.batch-result-list [data-result='stale'],
+.batch-result-list [data-result='blocked'],
+.batch-result-list [data-result='failed'] {
+  border-color: var(--smc-warning-border);
+}
+
+:is(.preview-list, .batch-result-list) > li > div {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+:is(.preview-list, .batch-result-list) ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.preview-technical,
+.batch-result-list ul {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.preview-technical summary,
+.batch-history > summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.preview-technical dl {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.65rem 0 0;
+}
+
+.preview-technical dl > div {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: minmax(9rem, 0.3fr) 1fr;
+}
+
+.preview-technical dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ready-label {
+  color: var(--smc-success);
+  font-weight: 700;
+}
+
+.batch-publish-action {
+  align-items: center;
+  border-top: 1px solid var(--smc-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+}
+
+.batch-publish-action p {
+  color: var(--smc-text-muted);
+  margin: 0;
+  max-width: 48rem;
+}
+
+.batch-progress {
+  gap: 0.85rem;
+}
+
+.batch-progress-copy {
+  gap: 0.35rem;
+}
+
+.batch-progress progress {
+  accent-color: var(--smc-accent);
+  height: 0.55rem;
+  width: 100%;
+}
+
+.batch-result-list > li {
+  align-items: center;
+  border-color: var(--smc-border);
+  padding: 0.7rem;
+}
+
+.batch-result-list [data-result='success'],
+.batch-result-list [data-result='skipped'] {
+  border-color: var(--smc-success-border);
+}
+
+.batch-confirm-backdrop {
+  background: rgb(0 0 0 / 48%);
+  display: grid;
+  inset: 0;
+  padding: 1rem;
+  place-items: center;
+  position: fixed;
+  z-index: 30;
+}
+
+.batch-confirm {
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border-strong);
+  border-radius: var(--ov-radius-lg);
+  box-shadow: var(--smc-shadow);
+  display: grid;
+  gap: 1rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  width: min(34rem, 100%);
+}
+
+.batch-confirm :is(h2, p) {
+  margin: 0;
+}
+
+.batch-confirm .warning {
+  background: var(--smc-warning-surface);
+  border: 1px solid var(--smc-warning-border);
+  border-radius: var(--ov-radius-md);
+  padding: 0.75rem;
+}
+
+.batch-history ol {
+  margin-top: 0.8rem;
+}
+
+.history-link {
+  align-items: center;
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-md);
+  color: var(--smc-text);
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+  padding: 0.65rem 0.75rem;
+  text-align: start;
+  width: 100%;
+}
+
+@media (max-width: 36rem) {
+  :is(.selection-actions, .batch-publish-action, .batch-progress > header, .batch-confirm-actions) {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .selection-bar {
+    align-items: stretch;
+    bottom: 0.25rem;
+  }
+
+  :is(.selection-actions, .batch-publish-action, .batch-confirm-actions) button,
+  .batch-result-list > li > button {
+    width: 100%;
+  }
+
+  :is(.preview-list, .batch-result-list) > li,
+  .preview-technical dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

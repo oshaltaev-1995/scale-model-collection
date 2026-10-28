@@ -1,0 +1,53 @@
+@use '../data-workspace' as data;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.queue-overview {
+  @include data.surface;
+  display: grid;
+  gap: 0.65rem;
+  padding-block: 0.85rem;
+}
+
+.queue-overview:focus-visible {
+  outline: 0.2rem solid var(--smc-focus-ring);
+  outline-offset: 0.2rem;
+}
+
+.readiness-scope {
+  color: var(--smc-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  grid-column: 1 / -1;
+  margin: 0 0 0.2rem;
+}
+
+:is(.queue-overview details, .queue-overview summary) {
+  min-width: 0;
+}
+
+.queue-overview summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.summary-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.7rem;
+}
+
+.summary-counts > span {
+  align-items: baseline;
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.4rem 0.65rem;
+}

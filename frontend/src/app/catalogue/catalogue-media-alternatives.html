@@ -1,0 +1,26 @@
+<div class="alternative-grid">
+  @for (media of entries; track media.id) {
+    <article>
+      @if (mediaUrl(media); as alternativeUrl) {
+        <img [src]="alternativeUrl" alt="" />
+      } @else {
+        <app-catalogue-media-placeholder />
+      }
+      <p>{{ media.source }} · {{ media.status ?? media.qa_recommendation }}</p>
+      <details class="inline-technical">
+        <summary i18n="@@catalogueIllustrationTechnicalDetails">Technical details</summary>
+        <code>{{ media.id }}</code>
+      </details>
+      @if (canSelect(media)) {
+        <button
+          type="button"
+          (click)="candidateSelected.emit(media)"
+          [disabled]="pending"
+          i18n="@@catalogueMediaSelectCandidate"
+        >
+          Select this candidate
+        </button>
+      }
+    </article>
+  }
+</div>

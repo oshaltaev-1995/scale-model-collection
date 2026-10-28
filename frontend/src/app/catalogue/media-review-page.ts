@@ -21,7 +21,6 @@ import {
   CatalogueIllustrationImageState,
   CatalogueIllustrationMediaHistoryEntry,
   CatalogueIllustrationPublicState,
-  CatalogueIllustrationQueuePublicationState,
   CatalogueIllustrationQueueState,
   CatalogueIllustrationReviewDetail,
   CatalogueIllustrationReviewItem,
@@ -36,11 +35,23 @@ import {
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { CatalogueBatchPublicationPanel } from './catalogue-batch-publication-panel';
+import { CatalogueMediaAlternatives } from './catalogue-media-alternatives';
+import { CatalogueMediaQueueSummary } from './catalogue-media-queue-summary';
+import { CatalogueMediaReviewGrid } from './catalogue-media-review-grid';
 
 const SARATOV_MAKER_VALUE = 'group:saratov-lineage';
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
+  imports: [
+    CatalogueBatchPublicationPanel,
+    CatalogueMediaAlternatives,
+    CatalogueMediaPlaceholder,
+    CatalogueMediaQueueSummary,
+    CatalogueMediaReviewGrid,
+    FormsModule,
+    RouterLink,
+  ],
   selector: 'app-catalogue-media-review-page',
   styleUrl: './media-review-page.scss',
   templateUrl: './media-review-page.html',
@@ -498,15 +509,6 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     return item.selection?.detail_url ?? item.selection?.thumbnail_url ?? '';
   }
 
-  protected cardMediaUrl(item: CatalogueIllustrationReviewItem): string {
-    return (
-      item.candidate_thumbnail_url ??
-      item.selection?.thumbnail_url ??
-      item.selection?.detail_url ??
-      ''
-    );
-  }
-
   protected mediaHistoryUrl(entry: CatalogueIllustrationMediaHistoryEntry): string {
     return entry.url ?? '';
   }
@@ -586,106 +588,6 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       factory: $localize`:@@catalogueIllustrationSourceFactory:Factory candidate`,
       migration: $localize`:@@catalogueIllustrationSourceMigration:Historical image`,
     }[source];
-  }
-
-  protected candidateCountNoun(count: number): string {
-    const absolute = Math.abs(count);
-    const remainder100 = absolute % 100;
-    const remainder10 = absolute % 10;
-    if (remainder10 === 1 && remainder100 !== 11) {
-      return $localize`:@@catalogueIllustrationCandidateCountOne:image`;
-    }
-    if (remainder10 >= 2 && remainder10 <= 4 && (remainder100 < 12 || remainder100 > 14)) {
-      return $localize`:@@catalogueIllustrationCandidateCountFew:images`;
-    }
-    return $localize`:@@catalogueIllustrationCandidateCount:images`;
-  }
-
-  protected publicationStateLabel(state: CatalogueIllustrationQueuePublicationState): string {
-    return {
-      unpublished: $localize`:@@catalogueIllustrationPublicationUnpublished:Not published`,
-      legacy_cohort: $localize`:@@catalogueIllustrationPublicationLegacy:Published by historical cohort`,
-      active: $localize`:@@catalogueIllustrationPublicationActive:Current public image`,
-      replacement_staged: $localize`:@@catalogueIllustrationPublicationReplacementStaged:Replacement staged`,
-      update_required: $localize`:@@catalogueIllustrationPublicationUpdateRequired:Publication needs review`,
-      revoked: $localize`:@@catalogueIllustrationPublicationRevoked:Publication revoked`,
-    }[state];
-  }
-
-  protected ownerActionLabel(item: CatalogueIllustrationReviewItem): string {
-    if (!item.owner_action_required) {
-      return item.image_state === 'processing'
-        ? $localize`:@@catalogueIllustrationActionWait:Wait for processing`
-        : $localize`:@@catalogueIllustrationActionComplete:No action required`;
-    }
-    return {
-      no_image: $localize`:@@catalogueIllustrationActionAdd:Add an image`,
-      processing: $localize`:@@catalogueIllustrationActionWait:Wait for processing`,
-      needs_review: $localize`:@@catalogueIllustrationActionReview:Review candidate`,
-      ready: $localize`:@@catalogueIllustrationActionPublish:Publish image`,
-      published: $localize`:@@catalogueIllustrationActionComplete:No action required`,
-      replacement: $localize`:@@catalogueIllustrationActionReviewReplacement:Review replacement`,
-      failed: $localize`:@@catalogueIllustrationActionResolve:Resolve media issue`,
-    }[item.image_state];
-  }
-
-  protected effectLabel(
-    effect: CatalogueIllustrationBatchPreview['items'][number]['effect'],
-  ): string {
-    return {
-      new: $localize`:@@catalogueIllustrationEffectNew:New public image`,
-      replacement: $localize`:@@catalogueIllustrationEffectReplacement:Replace public image`,
-      unchanged: $localize`:@@catalogueIllustrationEffectUnchanged:Public image unchanged`,
-      withheld: $localize`:@@catalogueIllustrationEffectWithheld:Remains unpublished`,
-    }[effect];
-  }
-
-  protected batchStatusLabel(status: CatalogueBatchPublication['status']): string {
-    return {
-      queued: $localize`:@@catalogueBatchStatusQueued:Waiting to start`,
-      running: $localize`:@@catalogueBatchStatusRunning:Publishing selected images`,
-      completed: $localize`:@@catalogueBatchStatusCompleted:Batch complete`,
-      failed: $localize`:@@catalogueBatchStatusFailed:Batch stopped`,
-    }[status];
-  }
-
-  protected batchResultLabel(result: CatalogueBatchPublicationItem['result']): string {
-    if (!result) return $localize`:@@catalogueBatchResultPending:Pending`;
-    return {
-      success: $localize`:@@catalogueBatchResultSuccess:Published`,
-      skipped: $localize`:@@catalogueBatchResultSkipped:Already current`,
-      stale: $localize`:@@catalogueBatchResultStale:Changed — check again`,
-      blocked: $localize`:@@catalogueBatchResultBlocked:Blocked`,
-      failed: $localize`:@@catalogueBatchResultFailed:Needs attention`,
-    }[result];
-  }
-
-  protected batchItemNeedsAction(item: CatalogueBatchPublicationItem): boolean {
-    return item.result === 'stale' || item.result === 'blocked' || item.result === 'failed';
-  }
-
-  protected blockerLabel(blocker: string): string {
-    const labels: Record<string, string> = {
-      item_not_published: $localize`:@@catalogueIllustrationBlockerItemDraft:Model record is not published.`,
-      item_merged: $localize`:@@catalogueIllustrationBlockerMerged:Model was merged into another record.`,
-      manufacturer_not_published: $localize`:@@catalogueIllustrationBlockerManufacturer:Manufacturer is not published.`,
-      series_not_published: $localize`:@@catalogueIllustrationBlockerSeries:Series is not published.`,
-      selection_missing: $localize`:@@catalogueIllustrationBlockerSelection:No image is selected.`,
-      checksum_missing: $localize`:@@catalogueIllustrationBlockerChecksum:Image checksum is missing.`,
-      media_review_stale: $localize`:@@catalogueIllustrationBlockerMediaReview:Technical approval is out of date.`,
-      media_not_approved: $localize`:@@catalogueIllustrationBlockerApproval:Image is not technically approved.`,
-      rights_incomplete: $localize`:@@catalogueIllustrationBlockerRights:Rights information is incomplete.`,
-      content_kind_invalid: $localize`:@@catalogueIllustrationBlockerKind:Image type is not allowed for publication.`,
-      canonical_media_not_approved: $localize`:@@catalogueIllustrationBlockerCanonical:Canonical media is not approved.`,
-      canonical_review_stale: $localize`:@@catalogueIllustrationBlockerCanonicalReview:Canonical media approval is out of date.`,
-      canonical_media_mismatch: $localize`:@@catalogueIllustrationBlockerMismatch:Selected and canonical bytes do not match.`,
-      canonical_rights_incomplete: $localize`:@@catalogueIllustrationBlockerCanonicalRights:Canonical media rights are incomplete.`,
-      derivatives_incomplete: $localize`:@@catalogueIllustrationBlockerDerivatives:Required image sizes are not ready.`,
-      suitability_missing: $localize`:@@catalogueIllustrationBlockerSuitability:Suitability has not been confirmed.`,
-      suitability_stale: $localize`:@@catalogueIllustrationBlockerSuitabilityStale:Suitability confirmation is out of date.`,
-      replacement_required: $localize`:@@catalogueIllustrationBlockerReplacement:A replacement is required.`,
-    };
-    return labels[blocker] ?? blocker.replaceAll('_', ' ');
   }
 
   protected publicReason(reason: string | null): string {

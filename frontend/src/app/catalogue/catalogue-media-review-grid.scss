@@ -1,0 +1,131 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.review-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.review-card {
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-lg);
+  box-shadow: var(--smc-shadow);
+  color: var(--smc-text);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  text-align: start;
+}
+
+.review-card:is(:hover, :focus-visible, .selected) {
+  border-color: var(--smc-accent);
+}
+
+.review-card.selected {
+  box-shadow: 0 0 0 0.12rem color-mix(in srgb, var(--smc-accent) 38%, transparent);
+}
+
+.card-select {
+  align-items: center;
+  border-bottom: 1px solid var(--smc-border);
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  font-size: 0.85rem;
+  font-weight: 700;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.card-select input {
+  height: 1.15rem;
+  margin: 0;
+  width: 1.15rem;
+}
+
+.card-media {
+  aspect-ratio: 4 / 3;
+  background: var(--smc-surface-subtle);
+  display: grid;
+  overflow: hidden;
+  place-items: stretch;
+  position: relative;
+}
+
+.card-media img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.image-state {
+  backdrop-filter: blur(0.45rem);
+  background: color-mix(in srgb, var(--smc-surface) 92%, transparent);
+  border: 1px solid var(--smc-border-strong);
+  border-radius: 999px;
+  color: var(--smc-text);
+  font-size: 0.78rem;
+  font-weight: 750;
+  inset-block-end: 0.6rem;
+  inset-inline-start: 0.6rem;
+  max-width: calc(100% - 1.2rem);
+  padding: 0.3rem 0.55rem;
+  position: absolute;
+}
+
+.card-copy {
+  align-content: start;
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.85rem;
+}
+
+:is(.candidate-meta, .publication-state) {
+  color: var(--smc-text-muted);
+  font-size: 0.84rem;
+}
+
+.owner-action {
+  border-block-start: 1px solid var(--smc-border);
+  font-weight: 700;
+  padding-block-start: 0.35rem;
+}
+
+.open-item {
+  margin-top: 0.2rem;
+  width: 100%;
+}
+
+.maker {
+  color: var(--smc-text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 72rem) {
+  .review-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 52rem) {
+  .review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .review-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

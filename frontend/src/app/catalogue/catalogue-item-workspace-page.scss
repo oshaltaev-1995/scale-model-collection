@@ -2,7 +2,6 @@
 
 :host {
   display: block;
-  min-width: 0;
 }
 .item-workspace {
   @include data.page-shell(92rem);
@@ -44,6 +43,7 @@
 .context-line,
 .feedback,
 .feedback p,
+.replacement-note,
 :is(.section-heading, .task-panel) :is(h2, p) {
   margin: 0;
 }
@@ -58,12 +58,6 @@
   background: var(--ov-warning-surface);
   color: var(--ov-warning);
 }
-.replacement-note {
-  display: grid;
-  gap: 0.25rem;
-  margin: 0;
-}
-
 .loading-card {
   align-items: center;
   display: flex;
@@ -326,14 +320,12 @@
   font-size: clamp(1.45rem, 3vw, 2rem);
   line-height: 1.1;
 }
-.primary-action {
+:is(.primary-action, .secondary-action) {
   justify-content: center;
-  overflow-wrap: anywhere;
   width: 100%;
 }
-.secondary-action {
-  justify-content: center;
-  width: 100%;
+.primary-action {
+  overflow-wrap: anywhere;
 }
 .public-link {
   align-items: center;
@@ -359,17 +351,11 @@
 .inline-confirm p {
   margin: 0;
 }
-:is(.verified-state, .verification-error) {
+.verification-error {
+  color: var(--ov-error);
   display: flex;
   gap: 0.45rem;
   margin: 0;
-}
-.verified-state {
-  color: var(--ov-success);
-  font-weight: var(--ov-weight-semibold);
-}
-.verification-error {
-  color: var(--ov-error);
 }
 
 .upload-form {
@@ -412,8 +398,6 @@
   }
   .workspace-main {
     grid-template-areas: 'task' 'visual';
-  }
-  .workspace-main {
     order: 1;
   }
   .readiness-details {

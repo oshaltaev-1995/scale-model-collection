@@ -1,0 +1,38 @@
+<section class="queue-overview" id="review-grid-return" tabindex="-1">
+  <p class="readiness-scope">
+    <strong>{{ scopeLabel }}</strong>
+    <span>
+      {{ total }}
+      <span i18n="@@catalogueIllustrationQueueResults">models in this view</span>
+    </span>
+  </p>
+  <details>
+    <summary i18n="@@catalogueIllustrationQueueSummary">Catalogue summary</summary>
+    <div class="summary-counts">
+      <span
+        ><strong>{{ counts.total }}</strong>
+        <span i18n="@@catalogueIllustrationReadinessTotal">Total</span></span
+      >
+      <span
+        ><strong>{{ counts.suitable }}</strong>
+        <span i18n="@@catalogueIllustrationSuitable">Suitable</span></span
+      >
+      <span
+        ><strong>{{ counts.requires_review }}</strong>
+        <span i18n="@@catalogueIllustrationRequiresReview">Requires review</span></span
+      >
+      <span
+        ><strong>{{ counts.replacement_required }}</strong>
+        <span i18n="@@catalogueIllustrationReplacementRequired">Replacement required</span></span
+      >
+      <span
+        ><strong>{{ counts.no_image }}</strong>
+        <span i18n="@@catalogueIllustrationMissingImage">Missing image</span></span
+      >
+      <span
+        ><strong>{{ counts.published }}</strong>
+        <span i18n="@@catalogueIllustrationPublishedCount">published</span></span
+      >
+    </div>
+  </details>
+</section>

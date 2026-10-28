@@ -1,0 +1,288 @@
+@if (selectedCount) {
+  <section class="selection-bar" aria-live="polite">
+    <div>
+      <strong>
+        <span i18n="@@catalogueIllustrationSelectedModels">Selected:</span>
+        {{ selectedCount }}
+      </strong>
+      <span i18n="@@catalogueIllustrationBatchPreviewOnly">
+        Preview checks readiness; it does not publish or change any model.
+      </span>
+    </div>
+    <div class="selection-actions">
+      <button
+        class="primary"
+        type="button"
+        (click)="previewRequested.emit()"
+        [disabled]="loading"
+        i18n="@@catalogueIllustrationPreviewSelection"
+      >
+        Preview readiness
+      </button>
+      <button
+        class="secondary"
+        type="button"
+        (click)="selectionCleared.emit()"
+        i18n="@@catalogueIllustrationClearSelection"
+      >
+        Clear selection
+      </button>
+    </div>
+  </section>
+}
+
+@if (loading) {
+  <p role="status" i18n="@@catalogueIllustrationPreviewLoading">
+    Checking exact publication readiness…
+  </p>
+}
+
+@if (publication; as batch) {
+  <section class="batch-progress" aria-labelledby="batch-progress-title" aria-live="polite">
+    <header>
+      <div>
+        <p class="eyebrow" i18n="@@catalogueBatchPublicationEyebrow">Selective publication</p>
+        <h2 id="batch-progress-title">{{ batchStatusLabel(batch.status) }}</h2>
+      </div>
+      <button
+        class="secondary"
+        type="button"
+        (click)="resultClosed.emit()"
+        i18n="@@catalogueBatchCloseResult"
+      >
+        Close
+      </button>
+    </header>
+    <p class="batch-progress-copy">
+      <span i18n="@@catalogueBatchCheckedProgress">Checked</span>
+      <strong>{{ batch.completed_items }} / {{ batch.item_count }}</strong>
+      <span i18n="@@catalogueBatchModelsProgress">models</span>
+    </p>
+    <progress [value]="batch.completed_items" [max]="batch.item_count">
+      {{ batch.completed_items }} / {{ batch.item_count }}
+    </progress>
+    <div
+      class="preview-totals"
+      aria-label="Batch results"
+      i18n-aria-label="@@catalogueBatchResults"
+    >
+      <span
+        ><span i18n="@@catalogueBatchPublished">Published:</span>
+        <strong>{{ batch.success }}</strong></span
+      >
+      <span
+        ><span i18n="@@catalogueBatchSkipped">Already current:</span>
+        <strong>{{ batch.skipped }}</strong></span
+      >
+      <span
+        ><span i18n="@@catalogueBatchStale">Changed:</span> <strong>{{ batch.stale }}</strong></span
+      >
+      <span
+        ><span i18n="@@catalogueBatchBlocked">Blocked:</span>
+        <strong>{{ batch.blocked }}</strong></span
+      >
+      <span
+        ><span i18n="@@catalogueBatchFailed">Failed:</span>
+        <strong>{{ batch.failed }}</strong></span
+      >
+    </div>
+    <ol class="batch-result-list">
+      @for (item of batch.items; track item.item_id) {
+        <li [attr.data-result]="item.result ?? item.execution_state">
+          <div>
+            <strong>{{ item.manufacturer_name }} · {{ item.name }}</strong>
+            <span>{{ batchResultLabel(item.result) }}</span>
+          </div>
+          @if (item.blockers.length) {
+            <ul>
+              @for (blocker of item.blockers; track blocker) {
+                <li>{{ blockerLabel(blocker) }}</li>
+              }
+            </ul>
+          }
+          @if (batchItemNeedsAction(item)) {
+            <button class="secondary" type="button" (click)="itemOpened.emit(item)">
+              <span i18n="@@catalogueBatchReviewItem">Review model</span>
+            </button>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+}
+
+@if (preview; as currentPreview) {
+  <section class="batch-preview" aria-labelledby="batch-preview-title">
+    <header>
+      <div>
+        <p class="eyebrow" i18n="@@catalogueIllustrationReadOnlyPreview">Read-only preview</p>
+        <h2 id="batch-preview-title" i18n="@@catalogueIllustrationPreviewTitle">Selected models</h2>
+      </div>
+      <div class="preview-totals">
+        <span
+          ><span i18n="@@catalogueIllustrationPreviewReady">Ready:</span>
+          <strong>{{ currentPreview.ready }}</strong></span
+        >
+        <span
+          ><span i18n="@@catalogueIllustrationPreviewBlocked">Blocked:</span>
+          <strong>{{ currentPreview.blocked }}</strong></span
+        >
+        <span
+          ><span i18n="@@catalogueIllustrationPreviewReplacements">Replacements:</span>
+          <strong>{{ currentPreview.replacements }}</strong></span
+        >
+        <span
+          ><span i18n="@@catalogueIllustrationPreviewUnchanged">Already published:</span>
+          <strong>{{ currentPreview.unchanged }}</strong></span
+        >
+      </div>
+    </header>
+    <p class="preview-note" i18n="@@catalogueIllustrationPreviewNoMutation">
+      We checked the selected models. This action has not published their images yet.
+    </p>
+    <ol class="preview-list">
+      @for (entry of currentPreview.items; track entry.item_id) {
+        <li [class.blocked]="!entry.ready">
+          <div>
+            <strong>{{ entry.manufacturer_name }} · {{ entry.name }}</strong>
+            <span>{{ effectLabel(entry.effect) }}</span>
+          </div>
+          @if (entry.ready) {
+            <span class="ready-label" i18n="@@catalogueIllustrationPreviewItemReady">Ready</span>
+          } @else {
+            <ul>
+              @for (blocker of entry.blockers; track blocker) {
+                <li>{{ blockerLabel(blocker) }}</li>
+              }
+            </ul>
+          }
+          <details class="preview-technical">
+            <summary i18n="@@catalogueIllustrationTechnicalDetails">Technical details</summary>
+            <dl>
+              <div>
+                <dt i18n="@@catalogueIllustrationCatalogueItemId">Catalogue item ID</dt>
+                <dd>
+                  <code>{{ entry.item_id }}</code>
+                </dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueIllustrationReadinessFingerprint">Publication fingerprint</dt>
+                <dd>
+                  <code>{{ entry.readiness_fingerprint }}</code>
+                </dd>
+              </div>
+              @if (entry.selected_media_id) {
+                <div>
+                  <dt i18n="@@catalogueIllustrationMediaId">Media ID</dt>
+                  <dd>
+                    <code>{{ entry.selected_media_id }}</code>
+                  </dd>
+                </div>
+              }
+            </dl>
+          </details>
+        </li>
+      }
+    </ol>
+    @if (owner) {
+      @if (actionableCount) {
+        <div class="batch-publish-action">
+          <p i18n="@@catalogueBatchPublishExplanation">
+            Each ready model is checked and published independently. Blocked or changed models stay
+            unchanged and receive their own result.
+          </p>
+          <button
+            class="primary"
+            type="button"
+            (click)="confirmationRequested.emit($event)"
+            [disabled]="submitting"
+          >
+            <span i18n="@@catalogueBatchPublishCount">Publish:</span>
+            {{ actionableCount }}
+          </button>
+        </div>
+      } @else {
+        <p class="preview-note" i18n="@@catalogueBatchNothingActionable">
+          No selected image needs publication. Resolve blockers or change the selection, then check
+          again.
+        </p>
+      }
+    } @else {
+      <p class="preview-note" i18n="@@catalogueBatchReviewerReadOnly">
+        You can inspect readiness and batch history. Only the Owner can authorize publication.
+      </p>
+    }
+  </section>
+}
+
+@if (confirming) {
+  <div class="batch-confirm-backdrop">
+    <section
+      class="batch-confirm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="batch-confirm-title"
+    >
+      <h2 id="batch-confirm-title" i18n="@@catalogueBatchConfirmTitle">Publish selected images?</h2>
+      <p>
+        <span i18n="@@catalogueBatchConfirmReady">Ready:</span>
+        <strong>{{ actionableCount }}</strong>
+        <span i18n="@@catalogueBatchConfirmReadyExplanation">
+          These images will be authorized for publication.
+        </span>
+        <span i18n="@@catalogueBatchConfirmIndependent">
+          Every model receives an independent, verified result.
+        </span>
+      </p>
+      @if ((preview?.blocked ?? 0) > 0) {
+        <p class="warning">
+          <span i18n="@@catalogueBatchConfirmBlocked">Blocked:</span>
+          <strong>{{ preview?.blocked }}</strong>
+          <span i18n="@@catalogueBatchConfirmBlockedExplanation">
+            These models will remain unchanged.
+          </span>
+        </p>
+      }
+      <div class="batch-confirm-actions">
+        <button
+          id="batch-confirm-publish"
+          class="primary"
+          type="button"
+          (click)="publicationConfirmed.emit()"
+          [disabled]="submitting"
+        >
+          @if (submitting) {
+            <span i18n="@@catalogueBatchAuthorizing">Authorizing…</span>
+          } @else {
+            <span i18n="@@catalogueBatchConfirmPublish">Confirm publication</span>
+          }
+        </button>
+        <button
+          class="secondary"
+          type="button"
+          (click)="confirmationClosed.emit()"
+          [disabled]="submitting"
+          i18n="@@cancel"
+        >
+          Cancel
+        </button>
+      </div>
+    </section>
+  </div>
+}
+
+@if (history.length) {
+  <details class="batch-history">
+    <summary i18n="@@catalogueBatchHistoryTitle">Batch history</summary>
+    <ol>
+      @for (batch of history; track batch.id) {
+        <li>
+          <button class="history-link" type="button" (click)="historyOpened.emit(batch)">
+            <span>{{ batchStatusLabel(batch.status) }}</span>
+            <span>{{ batch.success }} / {{ batch.item_count }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+  </details>
+}

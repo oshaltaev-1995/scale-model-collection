@@ -323,6 +323,23 @@ async def test_merge_preview_is_reviewer_only_non_mutating_and_requires_identity
     assert (
         await normal.get(f"/api/v1/catalogue-merge-reviews/candidates/{ids['survivor']}")
     ).status_code == 403
+    search = await reviewer.get(
+        "/api/v1/catalogue-merge-reviews/search",
+        headers=reviewer_headers,
+        params={"q": "Shared model"},
+    )
+    assert search.status_code == 200, search.text
+    assert {row["item"]["id"] for row in search.json()} >= {
+        str(ids["survivor"]),
+        str(ids["duplicate"]),
+    }
+    assert (
+        await normal.get(
+            "/api/v1/catalogue-merge-reviews/search",
+            headers=normal_headers,
+            params={"q": "Shared model"},
+        )
+    ).status_code == 403
 
     preview = await reviewer.post(
         "/api/v1/catalogue-merge-reviews/preview",
@@ -333,6 +350,8 @@ async def test_merge_preview_is_reviewer_only_non_mutating_and_requires_identity
     assert preview.json()["executable"] is True
     assert preview.json()["actions"]["move_variants"] == 1
     assert preview.json()["actions"]["deduplicate_aliases"] == 1
+    assert preview.json()["media"]["history_policy"] == "retained_on_original_item_ids"
+    assert "storage_key" not in str(preview.json())
     swapped = await reviewer.post(
         "/api/v1/catalogue-merge-reviews/execute",
         headers=reviewer_headers,

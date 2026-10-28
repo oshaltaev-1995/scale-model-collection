@@ -14,7 +14,11 @@ from sqlalchemy.orm import aliased
 
 from scale_model_collection.catalogue_content_revisions import publish_scope_revision
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
-from scale_model_collection.catalogue_media import review_fingerprint
+from scale_model_collection.catalogue_media import approved_primary_rows, review_fingerprint
+from scale_model_collection.catalogue_search import (
+    catalogue_search_predicate,
+    normalize_catalogue_search_text,
+)
 from scale_model_collection.models import (
     CatalogueAlias,
     CatalogueArticleAssignment,
@@ -24,11 +28,19 @@ from scale_model_collection.models import (
     CatalogueFactAssertion,
     CatalogueIllustrationItemPlan,
     CatalogueItem,
+    CatalogueItemMediaDecision,
+    CatalogueItemMediaSelection,
     CatalogueItemSourceLink,
     CatalogueManufacturer,
     CatalogueMatchDismissal,
     CatalogueMedia,
+    CatalogueMediaBatchPublication,
+    CatalogueMediaBatchPublicationItem,
+    CatalogueMediaCohortPublication,
+    CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
+    CatalogueMediaItemPublication,
+    CatalogueMediaQuickPublishIntent,
     CatalogueMediaStatus,
     CatalogueMerge,
     CataloguePresentationGroup,
@@ -68,6 +80,7 @@ class CatalogueMergePlan:
     conflicts: tuple[dict[str, str], ...]
     affected: dict[str, int]
     actions: dict[str, int]
+    media: dict[str, object]
     preview_sha256: bytes
     executable: bool
 
@@ -240,6 +253,64 @@ async def duplicate_candidates(
         )
     )
     return candidates[:limit]
+
+
+async def merge_item(session: AsyncSession, *, item_id: UUID) -> CatalogueMergeCandidate:
+    context = await _context(session, item_id)
+    if context is None or context[0].merged_into_id is not None:
+        raise CatalogueMergeError("CATALOGUE_MERGE_ITEM_UNAVAILABLE")
+    item, manufacturer, brand, series, scale = context
+    aliases = await _aliases_by_item(session, [item.id])
+    return CatalogueMergeCandidate(
+        item=item,
+        manufacturer=manufacturer,
+        brand=brand,
+        series=series,
+        scale=scale,
+        aliases=tuple(alias.value for alias in aliases[item.id]),
+        signals=(),
+    )
+
+
+async def search_merge_items(
+    session: AsyncSession, *, query: str, limit: int = 20
+) -> list[CatalogueMergeCandidate]:
+    """Search active Catalogue records for the human-facing duplicate picker."""
+
+    normalized = normalize_catalogue_search_text(query)
+    rows = cast(
+        list[CatalogueContext],
+        list(
+            (
+                await session.execute(
+                    _context_statement()
+                    .where(
+                        CatalogueItem.merged_into_id.is_(None),
+                        catalogue_search_predicate(normalized),
+                    )
+                    .order_by(
+                        CatalogueManufacturer.name,
+                        CatalogueItem.normalized_name,
+                        CatalogueItem.id,
+                    )
+                    .limit(limit)
+                )
+            ).all()
+        ),
+    )
+    aliases = await _aliases_by_item(session, [row[0].id for row in rows])
+    return [
+        CatalogueMergeCandidate(
+            item=item,
+            manufacturer=manufacturer,
+            brand=brand,
+            series=series,
+            scale=scale,
+            aliases=tuple(alias.value for alias in aliases[item.id]),
+            signals=(),
+        )
+        for item, manufacturer, brand, series, scale in rows
+    ]
 
 
 def _item_values(context: CatalogueContext, aliases: list[CatalogueAlias]) -> dict[str, object]:
@@ -588,6 +659,175 @@ async def _relation_rows(
                 )
             ).all()
         ),
+        "media_selections": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueItemMediaSelection.id,
+                        CatalogueItemMediaSelection.catalogue_item_id,
+                        CatalogueItemMediaSelection.catalogue_media_id,
+                        CatalogueItemMediaSelection.content_sha256,
+                        CatalogueItemMediaSelection.selection_fingerprint,
+                        CatalogueItemMediaSelection.source,
+                        CatalogueItemMediaSelection.superseded_at,
+                        CatalogueItemMediaSelection.created_at,
+                        CatalogueItemMediaSelection.updated_at,
+                    )
+                    .where(CatalogueItemMediaSelection.catalogue_item_id.in_(pair))
+                    .order_by(
+                        CatalogueItemMediaSelection.catalogue_item_id,
+                        CatalogueItemMediaSelection.created_at,
+                        CatalogueItemMediaSelection.id,
+                    )
+                )
+            ).all()
+        ),
+        "media_decisions": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueItemMediaDecision.id,
+                        CatalogueItemMediaDecision.catalogue_item_id,
+                        CatalogueItemMediaDecision.catalogue_media_id,
+                        CatalogueItemMediaDecision.content_sha256,
+                        CatalogueItemMediaDecision.selection_fingerprint,
+                        CatalogueItemMediaDecision.decision,
+                        CatalogueItemMediaDecision.decision_source,
+                        CatalogueItemMediaDecision.superseded_at,
+                        CatalogueItemMediaDecision.created_at,
+                        CatalogueItemMediaDecision.updated_at,
+                    )
+                    .where(CatalogueItemMediaDecision.catalogue_item_id.in_(pair))
+                    .order_by(
+                        CatalogueItemMediaDecision.catalogue_item_id,
+                        CatalogueItemMediaDecision.created_at,
+                        CatalogueItemMediaDecision.id,
+                    )
+                )
+            ).all()
+        ),
+        "item_publications": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueMediaItemPublication.id,
+                        CatalogueMediaItemPublication.catalogue_item_id,
+                        CatalogueMediaItemPublication.event_number,
+                        CatalogueMediaItemPublication.event_type,
+                        CatalogueMediaItemPublication.catalogue_media_id,
+                        CatalogueMediaItemPublication.decision_id,
+                        CatalogueMediaItemPublication.selection_id,
+                        CatalogueMediaItemPublication.content_sha256,
+                        CatalogueMediaItemPublication.selection_fingerprint,
+                        CatalogueMediaItemPublication.media_review_fingerprint,
+                        CatalogueMediaItemPublication.canonical_review_fingerprint,
+                        CatalogueMediaItemPublication.derivative_manifest_fingerprint,
+                        CatalogueMediaItemPublication.item_facts_fingerprint,
+                        CatalogueMediaItemPublication.readiness_fingerprint,
+                        CatalogueMediaItemPublication.publication_request_fingerprint,
+                        CatalogueMediaItemPublication.created_at,
+                        CatalogueMediaItemPublication.updated_at,
+                    )
+                    .where(CatalogueMediaItemPublication.catalogue_item_id.in_(pair))
+                    .order_by(
+                        CatalogueMediaItemPublication.catalogue_item_id,
+                        CatalogueMediaItemPublication.event_number,
+                    )
+                )
+            ).all()
+        ),
+        "cohort_publication_memberships": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueMediaCohortPublication.id,
+                        CatalogueMediaCohortPublication.scope_kind,
+                        CatalogueMediaCohortPublication.scope_key,
+                        CatalogueMediaCohortPublication.readiness_fingerprint,
+                        CatalogueMediaCohortPublication.revoked_at,
+                        CatalogueMediaCohortPublicationItem.catalogue_item_id,
+                        CatalogueMediaCohortPublicationItem.catalogue_media_id,
+                        CatalogueMediaCohortPublicationItem.decision_id,
+                        CatalogueMediaCohortPublicationItem.selection_id,
+                        CatalogueMediaCohortPublicationItem.content_sha256,
+                        CatalogueMediaCohortPublicationItem.selection_fingerprint,
+                    )
+                    .join(
+                        CatalogueMediaCohortPublicationItem,
+                        CatalogueMediaCohortPublicationItem.publication_id
+                        == CatalogueMediaCohortPublication.id,
+                    )
+                    .where(CatalogueMediaCohortPublicationItem.catalogue_item_id.in_(pair))
+                    .order_by(
+                        CatalogueMediaCohortPublicationItem.catalogue_item_id,
+                        CatalogueMediaCohortPublication.published_at,
+                        CatalogueMediaCohortPublication.id,
+                    )
+                )
+            ).all()
+        ),
+        "quick_publish_intents": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueMediaQuickPublishIntent.id,
+                        CatalogueMediaQuickPublishIntent.catalogue_item_id,
+                        CatalogueMediaQuickPublishIntent.catalogue_media_id,
+                        CatalogueMediaQuickPublishIntent.status,
+                        CatalogueMediaQuickPublishIntent.current_step,
+                        CatalogueMediaQuickPublishIntent.expected_item_facts_fingerprint,
+                        CatalogueMediaQuickPublishIntent.expected_selection_id,
+                        CatalogueMediaQuickPublishIntent.expected_selection_media_id,
+                        CatalogueMediaQuickPublishIntent.expected_selection_fingerprint,
+                        CatalogueMediaQuickPublishIntent.expected_publication_id,
+                        CatalogueMediaQuickPublishIntent.expected_publication_event_number,
+                        CatalogueMediaQuickPublishIntent.content_sha256,
+                        CatalogueMediaQuickPublishIntent.media_review_fingerprint,
+                        CatalogueMediaQuickPublishIntent.selection_id,
+                        CatalogueMediaQuickPublishIntent.selection_fingerprint,
+                        CatalogueMediaQuickPublishIntent.decision_id,
+                        CatalogueMediaQuickPublishIntent.publication_id,
+                        CatalogueMediaQuickPublishIntent.updated_at,
+                    )
+                    .where(CatalogueMediaQuickPublishIntent.catalogue_item_id.in_(pair))
+                    .order_by(
+                        CatalogueMediaQuickPublishIntent.catalogue_item_id,
+                        CatalogueMediaQuickPublishIntent.created_at,
+                        CatalogueMediaQuickPublishIntent.id,
+                    )
+                )
+            ).all()
+        ),
+        "batch_publication_items": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueMediaBatchPublicationItem.id,
+                        CatalogueMediaBatchPublicationItem.batch_id,
+                        CatalogueMediaBatchPublicationItem.catalogue_item_id,
+                        CatalogueMediaBatchPublicationItem.execution_state,
+                        CatalogueMediaBatchPublicationItem.result,
+                        CatalogueMediaBatchPublicationItem.expected_publication_fingerprint,
+                        CatalogueMediaBatchPublicationItem.catalogue_media_id,
+                        CatalogueMediaBatchPublicationItem.publication_id,
+                        CatalogueMediaBatchPublication.status,
+                        CatalogueMediaBatchPublication.request_fingerprint,
+                        CatalogueMediaBatchPublicationItem.updated_at,
+                    )
+                    .join(
+                        CatalogueMediaBatchPublication,
+                        CatalogueMediaBatchPublication.id
+                        == CatalogueMediaBatchPublicationItem.batch_id,
+                    )
+                    .where(CatalogueMediaBatchPublicationItem.catalogue_item_id.in_(pair))
+                    .order_by(
+                        CatalogueMediaBatchPublicationItem.catalogue_item_id,
+                        CatalogueMediaBatchPublication.created_at,
+                        CatalogueMediaBatchPublicationItem.ordinal,
+                    )
+                )
+            ).all()
+        ),
     }
 
 
@@ -607,6 +847,106 @@ def _json_relation_rows(rows: dict[str, list[Any]]) -> dict[str, object]:
             for row in values
         ]
         for key, values in rows.items()
+    }
+
+
+_ACTIVE_QUICK_PUBLISH_STATUSES = {
+    "awaiting_upload",
+    "processing",
+    "advancing",
+    "verification_failed",
+}
+_ACTIVE_BATCH_STATUSES = {"queued", "running"}
+
+
+async def _merge_media_summary(
+    session: AsyncSession,
+    *,
+    survivor_item_id: UUID,
+    duplicate_item_id: UUID,
+    rows: dict[str, list[Any]],
+) -> dict[str, object]:
+    pair = [survivor_item_id, duplicate_item_id]
+    public_rows = await approved_primary_rows(session, pair, derivative_kind="thumbnail")
+
+    def side(item_id: UUID) -> dict[str, object]:
+        media = [row for row in rows["catalogue_media"] if row[1] == item_id]
+        selections = [row for row in rows["media_selections"] if row[1] == item_id]
+        decisions = [row for row in rows["media_decisions"] if row[1] == item_id]
+        publications = [row for row in rows["item_publications"] if row[1] == item_id]
+        cohort_memberships = [
+            row for row in rows["cohort_publication_memberships"] if row[5] == item_id
+        ]
+        quick_intents = [row for row in rows["quick_publish_intents"] if row[1] == item_id]
+        batch_items = [row for row in rows["batch_publication_items"] if row[2] == item_id]
+        active_selection = next(
+            (row for row in reversed(selections) if row[6] is None),
+            None,
+        )
+        active_decision = next(
+            (row for row in reversed(decisions) if row[7] is None),
+            None,
+        )
+        latest_publication = publications[-1] if publications else None
+        public = public_rows.get(item_id)
+        public_media_id = public[0].id if public is not None else None
+        preview_media_id = (
+            public_media_id
+            or (active_selection[2] if active_selection is not None else None)
+            or next(
+                (row[0] for row in media if row[3] == CatalogueMediaStatus.APPROVED),
+                None,
+            )
+        )
+        return {
+            "catalogue_media_count": len(media),
+            "selection_history_count": len(selections),
+            "decision_history_count": len(decisions),
+            "item_publication_history_count": len(publications),
+            "cohort_publication_history_count": len(cohort_memberships),
+            "quick_publish_history_count": len(quick_intents),
+            "batch_publication_history_count": len(batch_items),
+            "active_selection_id": str(active_selection[0]) if active_selection else None,
+            "active_selection_media_id": str(active_selection[2]) if active_selection else None,
+            "active_decision_id": str(active_decision[0]) if active_decision else None,
+            "latest_item_publication_id": (
+                str(latest_publication[0]) if latest_publication else None
+            ),
+            "latest_item_publication_event": (
+                latest_publication[3] if latest_publication else None
+            ),
+            "current_public_media_id": str(public_media_id) if public_media_id else None,
+            "preview_media_id": str(preview_media_id) if preview_media_id else None,
+            "public_image_available": public is not None,
+            "active_quick_publish_count": sum(
+                row[3] in _ACTIVE_QUICK_PUBLISH_STATUSES for row in quick_intents
+            ),
+            "active_batch_publication_count": sum(
+                row[8] in _ACTIVE_BATCH_STATUSES and row[3] != "completed" for row in batch_items
+            ),
+        }
+
+    survivor = side(survivor_item_id)
+    duplicate = side(duplicate_item_id)
+    survivor_public = bool(survivor["public_image_available"])
+    duplicate_public = bool(duplicate["public_image_available"])
+    duplicate_media_count = cast(int, duplicate["catalogue_media_count"])
+    return {
+        "survivor": survivor,
+        "duplicate": duplicate,
+        "survivor_public_image_outcome": (
+            "preserved" if survivor_public else "remains_unpublished"
+        ),
+        "duplicate_public_image_outcome": ("not_transferred" if duplicate_public else "none"),
+        "moved_duplicate_media_count": duplicate_media_count,
+        "moved_media_requires_new_selection": duplicate_media_count > 0,
+        "moved_media_requires_new_suitability": duplicate_media_count > 0,
+        "moved_media_requires_new_publication": duplicate_media_count > 0,
+        "history_policy": "retained_on_original_item_ids",
+        "active_quick_publish_count": cast(int, survivor["active_quick_publish_count"])
+        + cast(int, duplicate["active_quick_publish_count"]),
+        "active_batch_publication_count": cast(int, survivor["active_batch_publication_count"])
+        + cast(int, duplicate["active_batch_publication_count"]),
     }
 
 
@@ -657,6 +997,22 @@ async def build_merge_preview(
             {"field": "identity", "code": "insufficient_duplicate_identity"},
         )
     relation_rows = await _relation_rows(session, survivor_item_id, duplicate_item_id)
+    media_summary = await _merge_media_summary(
+        session,
+        survivor_item_id=survivor_item_id,
+        duplicate_item_id=duplicate_item_id,
+        rows=relation_rows,
+    )
+    if media_summary["active_quick_publish_count"]:
+        conflicts = (
+            *conflicts,
+            {"field": "media_workflow", "code": "active_quick_publish"},
+        )
+    if media_summary["active_batch_publication_count"]:
+        conflicts = (
+            *conflicts,
+            {"field": "media_workflow", "code": "active_batch_publication"},
+        )
 
     survivor_variant_keys = {
         (row[2], row[3])
@@ -761,6 +1117,12 @@ async def build_merge_preview(
             row[1] == duplicate_item_id and row[4] for row in media_rows
         ),
         "catalogue_media_exact_collisions": media_checksum_collisions,
+        "media_selections": len(relation_rows["media_selections"]),
+        "media_decisions": len(relation_rows["media_decisions"]),
+        "item_publications": len(relation_rows["item_publications"]),
+        "cohort_publication_memberships": len(relation_rows["cohort_publication_memberships"]),
+        "quick_publish_intents": len(relation_rows["quick_publish_intents"]),
+        "batch_publication_items": len(relation_rows["batch_publication_items"]),
     }
     actions = {
         "rewire_collection_items": affected["collection_items"],
@@ -784,12 +1146,19 @@ async def build_merge_preview(
         "consolidate_catalogue_media_exact_duplicates": media_checksum_collisions,
         "retain_catalogue_media_rights_records": affected["catalogue_media"],
         "resolve_catalogue_media_primary": affected["catalogue_media_primaries"],
+        "retain_media_selection_history": affected["media_selections"],
+        "retain_media_decision_history": affected["media_decisions"],
+        "retain_item_publication_history": affected["item_publications"],
+        "retain_cohort_publication_history": affected["cohort_publication_memberships"],
+        "retain_quick_publish_history": affected["quick_publish_intents"],
+        "retain_batch_publication_history": affected["batch_publication_items"],
     }
     fingerprint_payload: dict[str, object] = {
         "survivor": survivor,
         "duplicate": duplicate,
         "relations": _json_relation_rows(relation_rows),
         "actions": actions,
+        "media": media_summary,
         "conflicts": list(conflicts),
     }
     return CatalogueMergePlan(
@@ -799,6 +1168,7 @@ async def build_merge_preview(
         conflicts=conflicts,
         affected=affected,
         actions=actions,
+        media=media_summary,
         preview_sha256=_fingerprint(fingerprint_payload),
         executable=not conflicts,
     )
@@ -1138,6 +1508,7 @@ async def execute_catalogue_merge(
             "duplicate_item_id": str(duplicate_item_id),
             "affected": plan.affected,
             "actions": plan.actions,
+            "media": plan.media,
             "differences": list(plan.differences),
         },
         created_at=now,
@@ -1164,6 +1535,7 @@ async def _stored_plan(
     affected_value = summary.get("affected", {})
     actions_value = summary.get("actions", {})
     differences_value = summary.get("differences", [])
+    media_value = summary.get("media", {})
     affected = affected_value if isinstance(affected_value, dict) else {}
     actions = actions_value if isinstance(actions_value, dict) else {}
     differences = differences_value if isinstance(differences_value, list) else []
@@ -1174,6 +1546,7 @@ async def _stored_plan(
         conflicts=(),
         affected={str(key): int(value) for key, value in affected.items()},
         actions={str(key): int(value) for key, value in actions.items()},
+        media=media_value if isinstance(media_value, dict) else {},
         preview_sha256=merge.preview_sha256,
         executable=True,
     )

@@ -1,11 +1,14 @@
 """Reviewer-only Catalogue duplicate discovery, preview, and merge API."""
 
+import asyncio
+from copy import deepcopy
 from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from sqlalchemy import select
 
 from scale_model_collection.api.catalogue_review_auth import (
     ReviewerAuth,
@@ -20,7 +23,11 @@ from scale_model_collection.catalogue_merges import (
     build_merge_preview,
     duplicate_candidates,
     execute_catalogue_merge,
+    merge_item,
+    search_merge_items,
 )
+from scale_model_collection.models import CatalogueMediaDerivative
+from scale_model_collection.storage import StorageError
 
 router = APIRouter(
     prefix="/api/v1/catalogue-merge-reviews",
@@ -90,6 +97,7 @@ class MergePreviewResponse(BaseModel):
     conflicts: list[MergeConflictResponse]
     affected: dict[str, int]
     actions: dict[str, int]
+    media: dict[str, object]
     preview_sha256: str
     executable: bool
 
@@ -173,14 +181,72 @@ def _item_from_plan(values: dict[str, object]) -> MergeItemResponse:
     )
 
 
-def _preview_response(plan: CatalogueMergePlan) -> MergePreviewResponse:
+async def _preview_response(
+    request: Request,
+    session: DBSession,
+    plan: CatalogueMergePlan,
+) -> MergePreviewResponse:
+    media = deepcopy(plan.media)
+    media_ids: dict[str, UUID] = {}
+    for side_name in ("survivor", "duplicate"):
+        side = media.get(side_name)
+        if not isinstance(side, dict):
+            continue
+        value = side.get("preview_media_id")
+        if isinstance(value, str):
+            media_ids[side_name] = UUID(value)
+        side["preview_thumbnail_url"] = None
+    if media_ids:
+        derivative_rows = (
+            await session.execute(
+                select(
+                    CatalogueMediaDerivative.catalogue_media_id,
+                    CatalogueMediaDerivative.storage_key,
+                ).where(
+                    CatalogueMediaDerivative.catalogue_media_id.in_(media_ids.values()),
+                    CatalogueMediaDerivative.kind == "thumbnail",
+                )
+            )
+        ).all()
+        storage = request.app.state.storage
+        settings = request.app.state.settings
+        try:
+            grants = await asyncio.gather(
+                *(
+                    storage.create_read_grant(
+                        key=storage_key,
+                        expires_seconds=settings.s3_read_grant_seconds,
+                    )
+                    for _media_id, storage_key in derivative_rows
+                )
+            )
+        except StorageError as exc:
+            raise auth_error(
+                "MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE
+            ) from exc
+        urls = {
+            media_id: grant.url
+            for (media_id, _storage_key), grant in zip(derivative_rows, grants, strict=True)
+        }
+        for side_name, media_id in media_ids.items():
+            side = media.get(side_name)
+            if isinstance(side, dict):
+                side["preview_thumbnail_url"] = urls.get(media_id)
     return MergePreviewResponse(
         survivor=_item_from_plan(plan.survivor),
         duplicate=_item_from_plan(plan.duplicate),
-        differences=[MergeDifferenceResponse(**value) for value in plan.differences],
+        differences=[
+            MergeDifferenceResponse(
+                field=str(value["field"]),
+                survivor=value.get("survivor"),
+                duplicate=value.get("duplicate"),
+            )
+            for value in plan.differences
+        ],
         conflicts=[MergeConflictResponse(**value) for value in plan.conflicts],
         affected=plan.affected,
         actions=plan.actions,
+        media=media,
         preview_sha256=plan.preview_sha256.hex(),
         executable=plan.executable,
     )
@@ -200,9 +266,37 @@ async def list_duplicate_candidates(
     return [_candidate_response(candidate) for candidate in candidates]
 
 
+@router.get("/items/{catalogue_item_id}")
+async def get_catalogue_merge_item(
+    catalogue_item_id: UUID,
+    _auth: ReviewerAuth,
+    session: DBSession,
+) -> MergeCandidateResponse:
+    try:
+        row = await merge_item(session, item_id=catalogue_item_id)
+    except CatalogueMergeError as exc:
+        raise _merge_error(exc) from exc
+    return _candidate_response(row)
+
+
+@router.get("/search")
+async def search_catalogue_merge_items(
+    _auth: ReviewerAuth,
+    session: DBSession,
+    q: str = Query(min_length=2, max_length=200),
+    limit: int = Query(default=20, ge=1, le=100),
+) -> list[MergeCandidateResponse]:
+    try:
+        rows = await search_merge_items(session, query=q, limit=limit)
+    except ValueError as exc:
+        raise auth_error("CATALOGUE_QUERY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from exc
+    return [_candidate_response(row) for row in rows]
+
+
 @router.post("/preview")
 async def preview_catalogue_merge(
     payload: MergePair,
+    request: Request,
     _auth: ReviewerUnsafeAuth,
     session: DBSession,
 ) -> MergePreviewResponse:
@@ -214,7 +308,7 @@ async def preview_catalogue_merge(
         )
     except CatalogueMergeError as exc:
         raise _merge_error(exc) from exc
-    return _preview_response(plan)
+    return await _preview_response(request, session, plan)
 
 
 @router.post("/execute")
@@ -252,11 +346,11 @@ async def execute_merge(
                 )
     except CatalogueMergeError as exc:
         raise _merge_error(exc) from exc
-    preview = _preview_response(result.plan)
+    preview = await _preview_response(request, session, result.plan)
     return MergeResultResponse(
         **preview.model_dump(),
         merge_id=result.merge.id,
-        reviewer_user_id=result.merge.reviewer_user_id,
+        reviewer_user_id=UUID(str(result.merge.reviewer_user_id)),
         merged_at=result.merge.created_at,
         reason=result.merge.reason,
         canonical_survivor_id=result.canonical_survivor_id,

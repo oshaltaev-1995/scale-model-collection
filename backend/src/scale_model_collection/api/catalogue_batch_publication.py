@@ -241,14 +241,17 @@ async def create_batch_publication(
                         status.HTTP_409_CONFLICT,
                     )
             else:
-                found = set(
+                locked_items = list(
                     await session.scalars(
-                        select(CatalogueItem.id).where(
-                            CatalogueItem.id.in_([item.item_id for item in requested])
-                        )
+                        select(CatalogueItem)
+                        .where(CatalogueItem.id.in_([item.item_id for item in requested]))
+                        .order_by(CatalogueItem.id)
+                        .with_for_update()
                     )
                 )
-                if len(found) != len(requested):
+                if len(locked_items) != len(requested) or any(
+                    item.merged_into_id is not None for item in locked_items
+                ):
                     raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
                 batch = CatalogueMediaBatchPublication(
                     id=uuid4(),

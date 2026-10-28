@@ -1,11 +1,21 @@
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  HostListener,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, forkJoin, Subscription } from 'rxjs';
+import { finalize, forkJoin, Subscription, switchMap, takeWhile, timer } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import {
   CatalogueIllustrationBatchPreview,
+  CatalogueBatchPublication,
+  CatalogueBatchPublicationItem,
   CatalogueIllustrationCandidateSource,
   CatalogueIllustrationCohort,
   CatalogueIllustrationImageState,
@@ -47,6 +57,8 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   private referenceSubscription?: Subscription;
   private cohortSubscription?: Subscription;
   private batchSubscription?: Subscription;
+  private batchCommandSubscription?: Subscription;
+  private batchHistorySubscription?: Subscription;
   private listGeneration = 0;
   private detailGeneration = 0;
   private focusFrame: number | null = null;
@@ -58,11 +70,16 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected readonly detail = signal<CatalogueIllustrationReviewDetail | null>(null);
   protected readonly cohort = signal<CatalogueIllustrationCohort | null>(null);
   protected readonly batchPreview = signal<CatalogueIllustrationBatchPreview | null>(null);
+  protected readonly batchPublication = signal<CatalogueBatchPublication | null>(null);
+  protected readonly batchHistory = signal<CatalogueBatchPublication[]>([]);
   protected readonly selectedIds = signal<string[]>([]);
   protected readonly loading = signal(true);
   protected readonly detailLoading = signal(false);
   protected readonly filtersLoading = signal(true);
   protected readonly batchLoading = signal(false);
+  protected readonly batchStatusLoading = signal(false);
+  protected readonly batchSubmitting = signal(false);
+  protected readonly batchConfirming = signal(false);
   protected readonly advancedFiltersOpen = signal(false);
   protected readonly pending = signal(false);
   protected readonly error = signal('');
@@ -87,6 +104,12 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     Math.max(1, Math.ceil(this.total() / this.pageSize)),
   );
   protected readonly selectedCount = computed(() => this.selectedIds().length);
+  protected readonly actionableBatchCount = computed(
+    () =>
+      this.batchPreview()?.items.filter(
+        (item) => item.ready && (item.effect === 'new' || item.effect === 'replacement'),
+      ).length ?? 0,
+  );
   private readonly appliedFilters = signal({
     q: '',
     maker: '',
@@ -126,9 +149,13 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected comment = '';
   protected selectedItemId = '';
   protected focusItemId = '';
+  private activeBatchId = '';
+  private batchIdempotencyKey = '';
+  private batchConfirmationTrigger: HTMLElement | null = null;
 
   ngOnInit(): void {
     this.loadManufacturers();
+    this.loadBatchHistory();
     this.routeSubscription = this.route.queryParamMap.subscribe((params) => {
       this.search = params.get('q') ?? '';
       this.maker = params.get('maker') ?? '';
@@ -149,6 +176,13 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       if (selected.join(',') !== this.selectedIds().join(',')) {
         this.selectedIds.set(selected);
         this.batchPreview.set(null);
+      }
+      const batchId = params.get('batch') ?? '';
+      if (batchId && batchId !== this.activeBatchId) this.watchBatchPublication(batchId);
+      else if (!batchId && this.activeBatchId) {
+        this.batchCommandSubscription?.unsubscribe();
+        this.activeBatchId = '';
+        this.batchPublication.set(null);
       }
       this.comment = '';
       this.notice.set('');
@@ -171,6 +205,8 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     this.referenceSubscription?.unsubscribe();
     this.cohortSubscription?.unsubscribe();
     this.batchSubscription?.unsubscribe();
+    this.batchCommandSubscription?.unsubscribe();
+    this.batchHistorySubscription?.unsubscribe();
     if (this.focusFrame !== null) window.cancelAnimationFrame(this.focusFrame);
   }
 
@@ -260,6 +296,8 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       next = current.filter((id) => id !== itemId);
     }
     this.batchPreview.set(null);
+    this.batchConfirming.set(false);
+    this.batchIdempotencyKey = '';
     this.error.set('');
     void this.router.navigate([], {
       relativeTo: this.route,
@@ -270,6 +308,8 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
 
   protected clearSelection(): void {
     this.batchPreview.set(null);
+    this.batchConfirming.set(false);
+    this.batchIdempotencyKey = '';
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { selected: null },
@@ -283,6 +323,8 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     this.batchSubscription?.unsubscribe();
     this.batchLoading.set(true);
     this.batchPreview.set(null);
+    this.batchConfirming.set(false);
+    this.batchIdempotencyKey = '';
     this.error.set('');
     this.batchSubscription = this.api
       .previewIllustrationBatch(itemIds)
@@ -291,6 +333,81 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
         next: (preview) => this.batchPreview.set(preview),
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });
+  }
+
+  protected openBatchConfirmation(event: Event): void {
+    if (!this.isOwner() || !this.actionableBatchCount() || this.batchSubmitting()) return;
+    this.batchConfirmationTrigger = event.currentTarget as HTMLElement;
+    this.batchIdempotencyKey ||= crypto.randomUUID();
+    this.batchConfirming.set(true);
+    window.requestAnimationFrame(() => document.getElementById('batch-confirm-publish')?.focus());
+  }
+
+  protected closeBatchConfirmation(): void {
+    if (this.batchSubmitting()) return;
+    this.batchConfirming.set(false);
+    window.requestAnimationFrame(() => this.batchConfirmationTrigger?.focus());
+  }
+
+  @HostListener('document:keydown.escape')
+  protected closeBatchConfirmationWithEscape(): void {
+    if (this.batchConfirming()) this.closeBatchConfirmation();
+  }
+
+  protected confirmBatchPublication(): void {
+    const preview = this.batchPreview();
+    if (!this.isOwner() || !preview || !this.actionableBatchCount() || this.batchSubmitting())
+      return;
+    this.batchIdempotencyKey ||= crypto.randomUUID();
+    this.batchSubmitting.set(true);
+    this.error.set('');
+    this.batchCommandSubscription?.unsubscribe();
+    this.batchCommandSubscription = this.api
+      .createIllustrationBatchPublication(preview, this.batchIdempotencyKey)
+      .pipe(finalize(() => this.batchSubmitting.set(false)))
+      .subscribe({
+        next: (batch) => {
+          this.batchConfirming.set(false);
+          this.batchPublication.set(batch);
+          this.activeBatchId = batch.id;
+          void this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: { batch: batch.id },
+            queryParamsHandling: 'merge',
+          });
+          this.watchBatchPublication(batch.id);
+          this.loadBatchHistory();
+        },
+        error: (error) => this.error.set(this.api.errorMessage(error)),
+      });
+  }
+
+  protected closeBatchResult(): void {
+    this.batchCommandSubscription?.unsubscribe();
+    this.activeBatchId = '';
+    this.batchPublication.set(null);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { batch: null },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  protected openBatchItem(item: CatalogueBatchPublicationItem): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { item: item.item_id, focus: item.item_id },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  protected openBatchHistory(batch: CatalogueBatchPublication): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { batch: batch.id },
+      queryParamsHandling: 'merge',
+    });
+    if (batch.id !== this.activeBatchId) this.watchBatchPublication(batch.id);
   }
 
   protected workspaceReturnUrl(): string {
@@ -523,6 +640,30 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     }[effect];
   }
 
+  protected batchStatusLabel(status: CatalogueBatchPublication['status']): string {
+    return {
+      queued: $localize`:@@catalogueBatchStatusQueued:Waiting to start`,
+      running: $localize`:@@catalogueBatchStatusRunning:Publishing selected images`,
+      completed: $localize`:@@catalogueBatchStatusCompleted:Batch complete`,
+      failed: $localize`:@@catalogueBatchStatusFailed:Batch stopped`,
+    }[status];
+  }
+
+  protected batchResultLabel(result: CatalogueBatchPublicationItem['result']): string {
+    if (!result) return $localize`:@@catalogueBatchResultPending:Pending`;
+    return {
+      success: $localize`:@@catalogueBatchResultSuccess:Published`,
+      skipped: $localize`:@@catalogueBatchResultSkipped:Already current`,
+      stale: $localize`:@@catalogueBatchResultStale:Changed — check again`,
+      blocked: $localize`:@@catalogueBatchResultBlocked:Blocked`,
+      failed: $localize`:@@catalogueBatchResultFailed:Needs attention`,
+    }[result];
+  }
+
+  protected batchItemNeedsAction(item: CatalogueBatchPublicationItem): boolean {
+    return item.result === 'stale' || item.result === 'blocked' || item.result === 'failed';
+  }
+
   protected blockerLabel(blocker: string): string {
     const labels: Record<string, string> = {
       item_not_published: $localize`:@@catalogueIllustrationBlockerItemDraft:Model record is not published.`,
@@ -623,6 +764,36 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
           if (generation === this.listGeneration) this.error.set(this.api.errorMessage(error));
         },
       });
+  }
+
+  private watchBatchPublication(batchId: string): void {
+    this.batchCommandSubscription?.unsubscribe();
+    this.activeBatchId = batchId;
+    this.batchStatusLoading.set(true);
+    this.batchCommandSubscription = timer(0, 1200)
+      .pipe(
+        switchMap(() => this.api.getIllustrationBatchPublication(batchId)),
+        takeWhile((batch) => batch.status !== 'completed' && batch.status !== 'failed', true),
+        finalize(() => this.batchStatusLoading.set(false)),
+      )
+      .subscribe({
+        next: (batch) => {
+          this.batchPublication.set(batch);
+          if (batch.status === 'completed' || batch.status === 'failed') {
+            this.loadItems();
+            this.loadBatchHistory();
+          }
+        },
+        error: (error) => this.error.set(this.api.errorMessage(error)),
+      });
+  }
+
+  private loadBatchHistory(): void {
+    this.batchHistorySubscription?.unsubscribe();
+    this.batchHistorySubscription = this.api.listIllustrationBatchPublications(1, 10).subscribe({
+      next: (history) => this.batchHistory.set(history.items),
+      error: (error) => this.error.set(this.api.errorMessage(error)),
+    });
   }
 
   private loadDetail(itemId: string): void {

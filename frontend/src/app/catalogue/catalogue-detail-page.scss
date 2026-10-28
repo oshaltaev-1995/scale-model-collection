@@ -107,9 +107,24 @@
   margin-top: 1rem;
 }
 
+.detail-actions button {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.45rem;
+  justify-content: center;
+}
+
+.detail-actions button > span[aria-hidden='true'] {
+  color: var(--smc-muted);
+  line-height: 1;
+}
+
 .detail-actions button.active {
-  border-color: var(--smc-terracotta);
-  color: var(--smc-terracotta);
+  border-color: var(--smc-accent);
+}
+
+.detail-actions button.active > span[aria-hidden='true'] {
+  color: var(--smc-accent-strong);
 }
 
 .detail-columns {

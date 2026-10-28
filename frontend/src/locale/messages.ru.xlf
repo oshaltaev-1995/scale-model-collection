@@ -29535,6 +29535,134 @@
         <source> Publication fingerprint </source>
         <target state="final"> Отпечаток публикации </target>
       </trans-unit>
+      <trans-unit id="catalogueBatchPublicationEyebrow" datatype="html">
+        <source>Selective publication</source>
+        <target state="final">Выборочная публикация</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchCloseResult" datatype="html">
+        <source> Close </source>
+        <target state="final"> Закрыть </target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchCheckedProgress" datatype="html">
+        <source>Checked</source>
+        <target state="final">Проверено</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchModelsProgress" datatype="html">
+        <source>models</source>
+        <target state="final">моделей</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResults" datatype="html">
+        <source>Batch results</source>
+        <target state="final">Результаты пакета</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchPublished" datatype="html">
+        <source>published</source>
+        <target state="final">опубликовано</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchSkipped" datatype="html">
+        <source>already current</source>
+        <target state="final">уже актуальны</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStale" datatype="html">
+        <source>changed</source>
+        <target state="final">изменились</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchBlocked" datatype="html">
+        <source>blocked</source>
+        <target state="final">заблокировано</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchFailed" datatype="html">
+        <source>failed</source>
+        <target state="final">с ошибкой</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchReviewItem" datatype="html">
+        <source>Review model</source>
+        <target state="final">Проверить модель</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchPublishExplanation" datatype="html">
+        <source> Each ready model is checked and published independently. Blocked or changed models stay unchanged and receive their own result. </source>
+        <target state="final"> Каждая готовая модель проверяется и публикуется независимо. Заблокированные или изменившиеся модели останутся без изменений и получат отдельный результат. </target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchPublishCount" datatype="html">
+        <source>Publish <x id="INTERPOLATION" equiv-text="{{ actionableBatchCount() }}"/> images</source>
+        <target state="final">Опубликовать <x id="INTERPOLATION" equiv-text="{{ actionableBatchCount() }}"/> изображений</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchNothingActionable" datatype="html">
+        <source> No selected image needs publication. Resolve blockers or change the selection, then check again. </source>
+        <target state="final"> Ни одно выбранное изображение не требует публикации. Устраните причины блокировки или измените выбор и проверьте снова. </target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchReviewerReadOnly" datatype="html">
+        <source> You can inspect readiness and batch history. Only the Owner can authorize publication. </source>
+        <target state="final"> Можно просматривать готовность и историю пакетов. Разрешить публикацию может только владелец. </target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmTitle" datatype="html">
+        <source> Publish selected images? </source>
+        <target state="final"> Опубликовать выбранные изображения? </target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmReady" datatype="html">
+        <source>ready images will be authorized.</source>
+        <target state="final">готовых изображений получат разрешение на публикацию.</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmIndependent" datatype="html">
+        <source> Every model receives an independent, verified result. </source>
+        <target state="final"> Каждая модель получит отдельный проверенный результат. </target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmBlocked" datatype="html">
+        <source> blocked models will remain unchanged. </source>
+        <target state="final"> заблокированных моделей останутся без изменений. </target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchAuthorizing" datatype="html">
+        <source>Authorizing…</source>
+        <target state="final">Подтверждаем…</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmPublish" datatype="html">
+        <source>Confirm publication</source>
+        <target state="final">Подтвердить публикацию</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchHistoryTitle" datatype="html">
+        <source>Batch history</source>
+        <target state="final">История пакетов</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStatusQueued" datatype="html">
+        <source>Waiting to start</source>
+        <target state="final">Ожидает запуска</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStatusRunning" datatype="html">
+        <source>Publishing selected images</source>
+        <target state="final">Публикуем выбранные изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStatusCompleted" datatype="html">
+        <source>Batch complete</source>
+        <target state="final">Пакет завершён</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStatusFailed" datatype="html">
+        <source>Batch stopped</source>
+        <target state="final">Пакет остановлен</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultPending" datatype="html">
+        <source>Pending</source>
+        <target state="final">Ожидает</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultSuccess" datatype="html">
+        <source>Published</source>
+        <target state="final">Опубликовано</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultSkipped" datatype="html">
+        <source>Already current</source>
+        <target state="final">Уже актуально</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultStale" datatype="html">
+        <source>Changed — check again</source>
+        <target state="final">Изменилось — проверьте снова</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultBlocked" datatype="html">
+        <source>Blocked</source>
+        <target state="final">Заблокировано</target>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultFailed" datatype="html">
+        <source>Needs attention</source>
+        <target state="final">Требует внимания</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

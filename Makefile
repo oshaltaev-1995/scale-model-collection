@@ -9,7 +9,7 @@ BACKEND_TEST_REPO_MOUNTS = -v ./backend:/backend:ro -v ./reference:/reference:ro
 VISUAL_ENV = SMC_AUTOMATION_POSTGRES_DB=smc_visual_test SMC_AUTOMATION_S3_BUCKET=smc-visual-private-media-test SMC_AUTOMATION_POSTGRES_PORT=55433 SMC_AUTOMATION_GARAGE_PORT=23900 SMC_AUTOMATION_BACKEND_PORT=28100 SMC_AUTOMATION_MAILPIT_SMTP_PORT=21025 SMC_AUTOMATION_MAILPIT_UI_PORT=28025 SMC_AUTOMATION_PUBLIC_APP_URL=http://127.0.0.1:24300
 VISUAL_COMPOSE = $(VISUAL_ENV) docker compose -p scale-model-collection-visual -f compose.automation.yaml
 
-.PHONY: help up stop low-memory-build low-memory-dev dev-reset logs migrate worker-once automation-infra automation-build automation-migrate automation-up automation-down automation-reset backend-test backend-check mail-test frontend-test frontend-check e2e r2b2a-real-e2e r2b2b-real-e2e r2b2c-real-e2e r2c1-real-e2e visual-review-up visual-review-check visual-review-down visual-review-reset check
+.PHONY: help up stop low-memory-build low-memory-dev dev-reset logs migrate worker-once automation-infra automation-build automation-migrate automation-up automation-down automation-reset backend-test backend-check mail-test frontend-test frontend-check e2e r2b2a-real-e2e r2b2b-real-e2e r2b2c-real-e2e r2c1-real-e2e r2c2-real-e2e visual-review-up visual-review-check visual-review-down visual-review-reset check
 
 help:
 	@echo "Manual local development:"
@@ -27,6 +27,7 @@ help:
 	@echo "  make r2b2b-real-e2e              Real Owner guided media publication regression"
 	@echo "  make r2b2c-real-e2e              Real Owner durable Quick Publish regression"
 	@echo "  make r2c1-real-e2e               Real Catalogue media queue + batch preview regression"
+	@echo "  make r2c2-real-e2e               Real durable selective publication regression"
 	@echo "  make mail-test                   Durable verification/reset -> Mailpit"
 	@echo "  make visual-review-up            Start isolated visual-review stack"
 	@echo "  make visual-review-check         Playwright against visual stack"
@@ -135,6 +136,14 @@ r2c1-real-e2e: automation-up
 		cleanup() { $(R2C1_E2E_FIXTURE) cleanup; }; \
 		trap cleanup EXIT HUP INT TERM; \
 		SMC_R2C1_REAL_QUEUE=1 SMC_R2C1_EVIDENCE_DIR=$(CURDIR)/artifacts/renovation-2026/R2C1-20261028-01/browser/real SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e -- e2e/r2c1-media-review-queue-real-api.spec.ts
+
+r2c2-real-e2e: automation-up
+	npm --prefix frontend run build:low-memory
+	$(R2C1_E2E_FIXTURE) seed
+	@set -eu; \
+		cleanup() { $(R2C1_E2E_FIXTURE) cleanup; }; \
+		trap cleanup EXIT HUP INT TERM; \
+		SMC_R2C2_REAL_BATCH=1 SMC_R2C2_EVIDENCE_DIR=$(CURDIR)/artifacts/renovation-2026/R2C2-20261028-01/browser/real SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e -- e2e/r2c2-selective-batch-publication-real-api.spec.ts
 
 visual-review-up:
 	$(VISUAL_COMPOSE) up --detach --wait postgres garage mailpit

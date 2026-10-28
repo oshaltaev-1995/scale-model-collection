@@ -20,6 +20,9 @@ describe('CatalogueMediaReviewPage', () => {
   let api: {
     listIllustrationReviewItems: ReturnType<typeof vi.fn>;
     previewIllustrationBatch: ReturnType<typeof vi.fn>;
+    createIllustrationBatchPublication: ReturnType<typeof vi.fn>;
+    getIllustrationBatchPublication: ReturnType<typeof vi.fn>;
+    listIllustrationBatchPublications: ReturnType<typeof vi.fn>;
     getIllustrationReviewItem: ReturnType<typeof vi.fn>;
     decideIllustration: ReturnType<typeof vi.fn>;
     getIllustrationCohort: ReturnType<typeof vi.fn>;
@@ -40,6 +43,11 @@ describe('CatalogueMediaReviewPage', () => {
       listIllustrationReviewItems: vi.fn(() => of(page([item()]))),
       previewIllustrationBatch: vi.fn(() =>
         of({ total: 1, ready: 0, blocked: 1, replacements: 0, unchanged: 0, items: [] }),
+      ),
+      createIllustrationBatchPublication: vi.fn(() => of(batchPublication())),
+      getIllustrationBatchPublication: vi.fn(() => of(batchPublication())),
+      listIllustrationBatchPublications: vi.fn(() =>
+        of({ items: [], page: 1, page_size: 10, total: 0 }),
       ),
       getIllustrationReviewItem: vi.fn(() => of(detail())),
       decideIllustration: vi.fn((_item, decision) => of(decisionRecord(decision))),
@@ -402,6 +410,59 @@ describe('CatalogueMediaReviewPage', () => {
     expect(root.querySelector('.batch-preview .preview-technical')).not.toBeNull();
     expect(root.textContent).not.toContain('Publish selected');
   });
+
+  it('gives the Owner one confirmation and renders an independently verified result', () => {
+    authUser.set(user(true));
+    const selectedId = '11111111-1111-4111-8111-111111111111';
+    const preview = {
+      total: 1,
+      ready: 1,
+      blocked: 0,
+      replacements: 0,
+      unchanged: 0,
+      items: [
+        {
+          item_id: selectedId,
+          name: 'VAZ-2101 GAI',
+          manufacturer_name: 'Saratov',
+          ready: true,
+          blockers: [],
+          readiness_fingerprint: 'f'.repeat(64),
+          selected_media_id: 'media-a',
+          published_media_id: null,
+          publication_state: 'unpublished' as const,
+          public_projection_available: false,
+          effect: 'new' as const,
+        },
+      ],
+    };
+    api.previewIllustrationBatch.mockReturnValue(of(preview));
+    queryParams.next(convertToParamMap({ selected: selectedId }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    [...root.querySelectorAll('button')]
+      .find((button) => button.textContent?.includes('Preview readiness'))
+      ?.click();
+    fixture.detectChanges();
+    const publish = [...root.querySelectorAll('button')].find((button) =>
+      button.textContent?.includes('Publish 1 images'),
+    );
+    expect(publish).toBeTruthy();
+    publish?.click();
+    fixture.detectChanges();
+    expect(root.querySelector('[role="dialog"]')?.textContent).toContain(
+      'Every model receives an independent, verified result.',
+    );
+    root.querySelector<HTMLButtonElement>('#batch-confirm-publish')?.click();
+    fixture.detectChanges();
+
+    expect(api.createIllustrationBatchPublication).toHaveBeenCalledWith(
+      preview,
+      expect.any(String),
+    );
+    expect(root.querySelector('.batch-progress')?.textContent).toContain('Batch complete');
+    expect(root.querySelector('.batch-progress')?.textContent).toContain('Published');
+  });
 });
 
 function user(owner: boolean) {
@@ -439,6 +500,39 @@ function selection() {
     processing_status: 'approved',
     thumbnail_url: '/media/a-thumbnail.jpg',
     detail_url: '/media/a.jpg',
+  };
+}
+
+function batchPublication() {
+  return {
+    id: 'batch-a',
+    status: 'completed' as const,
+    item_count: 1,
+    completed_items: 1,
+    success: 1,
+    skipped: 0,
+    stale: 0,
+    blocked: 0,
+    failed: 0,
+    failure_code: null,
+    created_at: '2026-10-28T12:00:00Z',
+    started_at: '2026-10-28T12:00:01Z',
+    completed_at: '2026-10-28T12:00:02Z',
+    items: [
+      {
+        item_id: '11111111-1111-4111-8111-111111111111',
+        ordinal: 1,
+        name: 'VAZ-2101 GAI',
+        manufacturer_name: 'Saratov',
+        execution_state: 'completed' as const,
+        result: 'success' as const,
+        outcome_code: 'CATALOGUE_BATCH_ITEM_PUBLISHED',
+        blockers: [],
+        attempt_count: 1,
+        publication_id: 'publication-a',
+        verified: true,
+      },
+    ],
   };
 }
 

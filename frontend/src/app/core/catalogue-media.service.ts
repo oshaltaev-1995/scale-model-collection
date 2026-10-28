@@ -144,6 +144,47 @@ export interface CatalogueIllustrationBatchPreview {
   items: CatalogueIllustrationBatchPreviewItem[];
 }
 
+export type CatalogueBatchPublicationResult =
+  'success' | 'skipped' | 'stale' | 'blocked' | 'failed';
+
+export interface CatalogueBatchPublicationItem {
+  item_id: string;
+  ordinal: number;
+  name: string;
+  manufacturer_name: string;
+  execution_state: 'queued' | 'running' | 'verifying' | 'completed';
+  result: CatalogueBatchPublicationResult | null;
+  outcome_code: string | null;
+  blockers: string[];
+  attempt_count: number;
+  publication_id: string | null;
+  verified: boolean;
+}
+
+export interface CatalogueBatchPublication {
+  id: string;
+  status: 'queued' | 'running' | 'completed' | 'failed';
+  item_count: number;
+  completed_items: number;
+  success: number;
+  skipped: number;
+  stale: number;
+  blocked: number;
+  failed: number;
+  failure_code: string | null;
+  created_at: string;
+  started_at: string | null;
+  completed_at: string | null;
+  items: CatalogueBatchPublicationItem[];
+}
+
+export interface CatalogueBatchPublicationHistory {
+  items: CatalogueBatchPublication[];
+  page: number;
+  page_size: number;
+  total: number;
+}
+
 export interface CatalogueIllustrationCohort {
   scope_kind: 'manufacturer' | 'series' | 'presentation_group';
   scope_key: string;
@@ -394,6 +435,38 @@ export class CatalogueMediaService {
     return this.http.post<CatalogueIllustrationBatchPreview>(
       `${this.apiBase}/catalogue/review/illustrations/items/batch-preview`,
       { item_ids: itemIds },
+    );
+  }
+
+  createIllustrationBatchPublication(
+    preview: CatalogueIllustrationBatchPreview,
+    idempotencyKey: string,
+  ): Observable<CatalogueBatchPublication> {
+    return this.http.post<CatalogueBatchPublication>(
+      `${this.apiBase}/catalogue/review/illustrations/items/batch-publications`,
+      {
+        idempotency_key: idempotencyKey,
+        items: preview.items.map((item) => ({
+          item_id: item.item_id,
+          expected_publication_fingerprint: item.readiness_fingerprint,
+        })),
+      },
+    );
+  }
+
+  getIllustrationBatchPublication(id: string): Observable<CatalogueBatchPublication> {
+    return this.http.get<CatalogueBatchPublication>(
+      `${this.apiBase}/catalogue/review/illustrations/items/batch-publications/${encodeURIComponent(id)}`,
+    );
+  }
+
+  listIllustrationBatchPublications(
+    page = 1,
+    pageSize = 10,
+  ): Observable<CatalogueBatchPublicationHistory> {
+    return this.http.get<CatalogueBatchPublicationHistory>(
+      `${this.apiBase}/catalogue/review/illustrations/items/batch-publications`,
+      { params: { page, page_size: pageSize } },
     );
   }
 

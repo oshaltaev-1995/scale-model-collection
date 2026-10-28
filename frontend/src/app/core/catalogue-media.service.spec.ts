@@ -196,6 +196,63 @@ describe('CatalogueMediaService', () => {
     unpublish.flush({});
   });
 
+  it('uses a durable exact command and read-only endpoints for selective batches', () => {
+    const preview = {
+      total: 1,
+      ready: 1,
+      blocked: 0,
+      replacements: 0,
+      unchanged: 0,
+      items: [
+        {
+          item_id: 'item-a',
+          name: 'Model A',
+          manufacturer_name: 'Maker',
+          ready: true,
+          blockers: [],
+          readiness_fingerprint: 'f'.repeat(64),
+          selected_media_id: 'media-a',
+          published_media_id: null,
+          publication_state: 'unpublished' as const,
+          public_projection_available: false,
+          effect: 'new' as const,
+        },
+      ],
+    };
+    service.createIllustrationBatchPublication(preview, 'intent-a').subscribe();
+    const create = http.expectOne(
+      '/api/v1/catalogue/review/illustrations/items/batch-publications',
+    );
+    expect(create.request.method).toBe('POST');
+    expect(create.request.body).toEqual({
+      idempotency_key: 'intent-a',
+      items: [
+        {
+          item_id: 'item-a',
+          expected_publication_fingerprint: 'f'.repeat(64),
+        },
+      ],
+    });
+    create.flush({});
+
+    service.getIllustrationBatchPublication('batch/a').subscribe();
+    const statusRequest = http.expectOne(
+      '/api/v1/catalogue/review/illustrations/items/batch-publications/batch%2Fa',
+    );
+    expect(statusRequest.request.method).toBe('GET');
+    statusRequest.flush({});
+
+    service.listIllustrationBatchPublications(2, 10).subscribe();
+    const history = http.expectOne(
+      (request) =>
+        request.url === '/api/v1/catalogue/review/illustrations/items/batch-publications',
+    );
+    expect(history.request.method).toBe('GET');
+    expect(history.request.params.get('page')).toBe('2');
+    expect(history.request.params.get('page_size')).toBe('10');
+    history.flush({ items: [], page: 2, page_size: 10, total: 0 });
+  });
+
   it('keeps exact-item inspection, publication and revocation on explicit endpoints', () => {
     service.getItemPublication('item/a').subscribe();
     const readiness = http.expectOne(

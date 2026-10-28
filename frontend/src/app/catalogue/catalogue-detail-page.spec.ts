@@ -198,6 +198,31 @@ describe('CatalogueDetailPage', () => {
     ).not.toBeNull();
   });
 
+  it('keeps the Wishlist heart separate from its label in neutral and active states', async () => {
+    await configure(record);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const button = [...root.querySelectorAll('.detail-actions button')].find((candidate) =>
+      candidate.textContent?.includes('Add to Wishlist'),
+    ) as HTMLButtonElement;
+    expect(button).toBeTruthy();
+    expect(button.querySelectorAll(':scope > span')).toHaveLength(2);
+    expect(button.querySelector('span[aria-hidden="true"]')?.textContent).toBe('♡');
+    expect(button.classList.contains('active')).toBe(false);
+
+    button.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(button.querySelector('span[aria-hidden="true"]')?.textContent).toBe('♥');
+    expect(button.textContent).toContain('In Wishlist');
+    expect(button.classList.contains('active')).toBe(true);
+  });
+
   it('loads a guest detail without private profile calls and offers sign-in actions', async () => {
     await configure(record);
     const auth = TestBed.inject(AuthService) as unknown as {

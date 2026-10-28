@@ -26357,6 +26357,102 @@
       <trans-unit id="catalogueIllustrationReadinessFingerprint" datatype="html">
         <source> Publication fingerprint </source>
       </trans-unit>
+      <trans-unit id="catalogueBatchPublicationEyebrow" datatype="html">
+        <source>Selective publication</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchCloseResult" datatype="html">
+        <source> Close </source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchCheckedProgress" datatype="html">
+        <source>Checked</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchModelsProgress" datatype="html">
+        <source>models</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResults" datatype="html">
+        <source>Batch results</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchPublished" datatype="html">
+        <source>published</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchSkipped" datatype="html">
+        <source>already current</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStale" datatype="html">
+        <source>changed</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchBlocked" datatype="html">
+        <source>blocked</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchFailed" datatype="html">
+        <source>failed</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchReviewItem" datatype="html">
+        <source>Review model</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchPublishExplanation" datatype="html">
+        <source> Each ready model is checked and published independently. Blocked or changed models stay unchanged and receive their own result. </source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchPublishCount" datatype="html">
+        <source>Publish <x id="INTERPOLATION" equiv-text="{{ actionableBatchCount() }}"/> images</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchNothingActionable" datatype="html">
+        <source> No selected image needs publication. Resolve blockers or change the selection, then check again. </source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchReviewerReadOnly" datatype="html">
+        <source> You can inspect readiness and batch history. Only the Owner can authorize publication. </source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmTitle" datatype="html">
+        <source> Publish selected images? </source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmReady" datatype="html">
+        <source>ready images will be authorized.</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmIndependent" datatype="html">
+        <source> Every model receives an independent, verified result. </source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmBlocked" datatype="html">
+        <source> blocked models will remain unchanged. </source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchAuthorizing" datatype="html">
+        <source>Authorizing…</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchConfirmPublish" datatype="html">
+        <source>Confirm publication</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchHistoryTitle" datatype="html">
+        <source>Batch history</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStatusQueued" datatype="html">
+        <source>Waiting to start</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStatusRunning" datatype="html">
+        <source>Publishing selected images</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStatusCompleted" datatype="html">
+        <source>Batch complete</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchStatusFailed" datatype="html">
+        <source>Batch stopped</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultPending" datatype="html">
+        <source>Pending</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultSuccess" datatype="html">
+        <source>Published</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultSkipped" datatype="html">
+        <source>Already current</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultStale" datatype="html">
+        <source>Changed — check again</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultBlocked" datatype="html">
+        <source>Blocked</source>
+      </trans-unit>
+      <trans-unit id="catalogueBatchResultFailed" datatype="html">
+        <source>Needs attention</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

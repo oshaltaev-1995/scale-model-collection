@@ -23,6 +23,7 @@
       [attr.aria-expanded]="open()"
       [attr.aria-controls]="listId"
       [attr.aria-activedescendant]="open() ? optionId(activeIndex()) : null"
+      [attr.aria-describedby]="selectedLabel() ? selectionId : null"
       [attr.aria-required]="required ? 'true' : null"
     />
     @if (value) {
@@ -39,7 +40,9 @@
     }
   </div>
   @if (selectedLabel()) {
-    <p class="picker-selection">{{ selectedLabel() }}</p>
+    <p [id]="selectionId" class="picker-selection" [class.sr-only]="!showSelectedSummary">
+      {{ selectedLabel() }}
+    </p>
   }
   @if (open()) {
     <div class="picker-popover">

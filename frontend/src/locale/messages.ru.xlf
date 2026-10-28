@@ -6596,8 +6596,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoTargetType" datatype="html">
-        <source>Target type</source>
-        <target state="final">Тип назначения</target>
+        <source>Category</source>
+        <target state="final">Категория</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">26,27</context>

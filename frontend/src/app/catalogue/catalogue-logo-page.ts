@@ -17,9 +17,9 @@ import {
   Subject,
   catchError,
   debounceTime,
-  distinctUntilChanged,
   finalize,
   firstValueFrom,
+  map,
   of,
   switchMap,
 } from 'rxjs';
@@ -47,6 +47,12 @@ interface ReviewedLogoCommand {
   payload: Omit<CatalogueLogoUploadCommand, 'expected_content_sha256'>;
 }
 
+interface TargetSearchRequest {
+  query: string;
+  kind: CatalogueLogoTargetKind;
+  generation: number;
+}
+
 @Component({
   imports: [
     CommonModule,
@@ -65,10 +71,11 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly searches = new Subject<{ query: string; kind: CatalogueLogoTargetKind }>();
+  private readonly searches = new Subject<TargetSearchRequest>();
   private previewObjectUrl: string | null = null;
   private targetLoadVersion = 0;
   private operationLoadVersion = 0;
+  private targetSearchGeneration = 0;
 
   @ViewChild('errorAlert') private errorAlert?: ElementRef<HTMLElement>;
   @ViewChild('successStatus') private successStatus?: ElementRef<HTMLElement>;
@@ -88,7 +95,6 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   protected readonly disableDialogOpen = signal(false);
   protected readonly editing = signal(false);
   protected readonly newAttemptRequired = signal(false);
-  protected readonly targetPickerLabel = $localize`:@@catalogueLogoTarget:Catalogue target`;
   protected readonly targetPickerPlaceholder = $localize`:@@catalogueLogoTargetSearchPlaceholder:Search by name`;
   protected readonly targetPickerEmpty = $localize`:@@catalogueLogoTargetSearchEmpty:No matching targets`;
 
@@ -121,24 +127,31 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     this.searches
       .pipe(
         debounceTime(180),
-        distinctUntilChanged(
-          (left, right) => left.query === right.query && left.kind === right.kind,
-        ),
-        switchMap(({ query, kind }) => {
-          this.targetLoading.set(true);
-          return this.api.searchTargets({ q: query, targetKind: kind, limit: 20 }).pipe(
-            catchError(() => {
-              this.showError(
-                $localize`:@@catalogueLogoTargetSearchError:Could not search Catalogue targets.`,
-              );
-              return of<CatalogueLogoTargetSearch>({ items: [], next_cursor: null, limit: 20 });
-            }),
-            finalize(() => this.targetLoading.set(false)),
-          );
+        switchMap((request) => {
+          return this.api
+            .searchTargets({ q: request.query, targetKind: request.kind, limit: 20 })
+            .pipe(
+              map((result) => ({ request, result })),
+              catchError(() => {
+                if (this.isCurrentTargetSearch(request)) {
+                  this.showError(
+                    $localize`:@@catalogueLogoTargetSearchError:Could not search Catalogue targets.`,
+                  );
+                }
+                return of({
+                  request,
+                  result: { items: [], next_cursor: null, limit: 20 } as CatalogueLogoTargetSearch,
+                });
+              }),
+              finalize(() => {
+                if (this.isCurrentTargetSearch(request)) this.targetLoading.set(false);
+              }),
+            );
         }),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe((result) => {
+      .subscribe(({ request, result }) => {
+        if (!this.isCurrentTargetSearch(request)) return;
         this.targets.set(result.items);
         this.targetNextCursor.set(result.next_cursor);
       });
@@ -149,34 +162,40 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     const requestedReturn = params.get('returnTo');
     if (requestedReturn?.startsWith('/catalogue/')) this.returnTo = requestedReturn;
     this.targetKey = params.get('target') ?? '';
-    this.searches.next({ query: '', kind: this.targetKind });
+    this.queueTargetSearch('');
     if (this.targetKey) void this.loadTarget();
     const operationId = params.get('operation');
     if (operationId) void this.loadOperation(operationId);
   }
 
   ngOnDestroy(): void {
+    this.targetSearchGeneration += 1;
     this.revokePreview();
   }
 
   protected searchTargets(query: string): void {
-    this.targetQuery = query;
-    this.searches.next({ query, kind: this.targetKind });
+    this.queueTargetSearch(query);
   }
 
   protected async loadMoreTargets(): Promise<void> {
     const cursor = this.targetNextCursor();
     if (!cursor || this.targetLoading()) return;
+    const request: TargetSearchRequest = {
+      query: this.targetQuery,
+      kind: this.targetKind,
+      generation: this.targetSearchGeneration,
+    };
     this.targetLoading.set(true);
     try {
       const result = await firstValueFrom(
         this.api.searchTargets({
-          q: this.targetQuery,
-          targetKind: this.targetKind,
+          q: request.query,
+          targetKind: request.kind,
           limit: 20,
           cursor,
         }),
       );
+      if (!this.isCurrentTargetSearch(request) || this.targetNextCursor() !== cursor) return;
       const known = new Set(this.targets().map((target) => target.key));
       this.targets.update((targets) => [
         ...targets,
@@ -184,11 +203,13 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
       ]);
       this.targetNextCursor.set(result.next_cursor);
     } catch {
-      this.showError(
-        $localize`:@@catalogueLogoTargetSearchError:Could not search Catalogue targets.`,
-      );
+      if (this.isCurrentTargetSearch(request) && this.targetNextCursor() === cursor) {
+        this.showError(
+          $localize`:@@catalogueLogoTargetSearchError:Could not search Catalogue targets.`,
+        );
+      }
     } finally {
-      this.targetLoading.set(false);
+      if (this.isCurrentTargetSearch(request)) this.targetLoading.set(false);
     }
   }
 
@@ -204,8 +225,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     this.newAttemptRequired.set(false);
     this.clearSelectedFile();
     this.invalidateReview();
-    this.targetQuery = '';
-    this.searches.next({ query: '', kind: this.targetKind });
+    this.queueTargetSearch('');
     void this.updateUrl(null);
   }
 
@@ -235,6 +255,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     if (this.busy()) return;
     const file = (event.target as HTMLInputElement).files?.[0] ?? null;
     this.error.set('');
+    this.notice.set('');
     if (file && !this.isSupportedMediaType(file.type)) {
       this.clearSelectedFile();
       this.showError($localize`:@@catalogueLogoFileTypeError:Choose a JPEG, PNG or WebP image.`);
@@ -257,6 +278,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
 
   protected chooseLogo(): void {
     if (this.busy()) return;
+    this.notice.set('');
     this.editing.set(true);
     queueMicrotask(() => this.fileInput?.nativeElement.click());
   }
@@ -544,6 +566,10 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     return $localize`:@@catalogueLogoCatalogueSection:Catalogue section`;
   }
 
+  protected get targetPickerLabel(): string {
+    return this.targetTypeLabel(this.targetKind);
+  }
+
   protected rightsLabel(basis: CatalogueLogoRightsBasis): string {
     const labels: Record<CatalogueLogoRightsBasis, string> = {
       own_work: $localize`:@@catalogueMediaRightsOwnWork:Own work`,
@@ -679,7 +705,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
       if (!this.targetKey) {
         this.targetKind = result.target_kind;
         this.targetKey = result.target_key;
-        this.searches.next({ query: '', kind: this.targetKind });
+        this.queueTargetSearch('');
         await this.loadTarget();
       }
       if (version !== this.operationLoadVersion || !this.operationMatchesTarget(result)) return;
@@ -813,5 +839,25 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
 
   private isTargetKind(value: string | null): value is CatalogueLogoTargetKind {
     return value === 'manufacturer' || value === 'series' || value === 'manufacturer_group';
+  }
+
+  private queueTargetSearch(query: string): void {
+    this.targetQuery = query;
+    this.targetSearchGeneration += 1;
+    this.targetNextCursor.set(null);
+    this.targetLoading.set(true);
+    this.searches.next({
+      query,
+      kind: this.targetKind,
+      generation: this.targetSearchGeneration,
+    });
+  }
+
+  private isCurrentTargetSearch(request: TargetSearchRequest): boolean {
+    return (
+      request.generation === this.targetSearchGeneration &&
+      request.query === this.targetQuery &&
+      request.kind === this.targetKind
+    );
   }
 }

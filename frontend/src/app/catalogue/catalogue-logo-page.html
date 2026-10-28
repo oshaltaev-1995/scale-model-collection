@@ -4,18 +4,16 @@
   </nav>
 
   <header class="page-heading">
-    <div>
+    <div class="page-title-line">
       <h1 i18n="@@catalogueLogoSimpleTitle">Logos</h1>
-      <p i18n="@@catalogueLogoSimpleIntro">
-        Add or replace the logo shown beside a Catalogue name.
-      </p>
+      <app-info-disclosure label="About Catalogue logos" i18n-label="@@catalogueLogoAboutLabel">
+        <p i18n="@@catalogueLogoAbout">
+          Logos are navigation identity assets, separate from vehicle images and personal collection
+          photos. OMA VERSTAS-created artwork is identified as artwork, not as an official mark.
+        </p>
+      </app-info-disclosure>
     </div>
-    <app-info-disclosure label="About Catalogue logos" i18n-label="@@catalogueLogoAboutLabel">
-      <p i18n="@@catalogueLogoAbout">
-        Logos are navigation identity assets, separate from vehicle images and personal collection
-        photos. OMA VERSTAS-created artwork is identified as artwork, not as an official mark.
-      </p>
-    </app-info-disclosure>
+    <p i18n="@@catalogueLogoSimpleIntro">Add or replace the logo shown beside a Catalogue name.</p>
   </header>
 
   @if (error()) {
@@ -31,7 +29,7 @@
     i18n-aria-label="@@catalogueLogoTarget"
   >
     <label>
-      <span i18n="@@catalogueLogoTargetType">Target type</span>
+      <span i18n="@@catalogueLogoTargetType">Category</span>
       <select
         name="logoTargetKind"
         [(ngModel)]="targetKind"
@@ -56,6 +54,7 @@
       [hasMore]="!!targetNextCursor()"
       [remote]="true"
       [disabled]="busy()"
+      [showSelectedSummary]="false"
       (queryChange)="searchTargets($event)"
       (loadMore)="loadMoreTargets()"
       (valueChange)="selectTarget($event)"
@@ -136,7 +135,7 @@
               }
             </button>
             @if (targetDetail.active) {
-              <button type="button" class="text-danger" (click)="openDisableDialog()">
+              <button type="button" class="secondary disable-action" (click)="openDisableDialog()">
                 <span i18n="@@catalogueLogoDisable">Disable logo</span>
               </button>
             }

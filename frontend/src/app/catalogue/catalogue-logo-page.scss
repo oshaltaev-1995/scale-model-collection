@@ -23,7 +23,6 @@
   font-size: var(--ov-text-sm);
 }
 
-.page-heading,
 .target-heading,
 .editor-heading,
 .recovery-panel,
@@ -34,9 +33,21 @@
   justify-content: space-between;
 }
 
+.page-heading {
+  display: grid;
+  gap: var(--ov-space-1);
+  justify-items: start;
+}
+
+.page-title-line {
+  align-items: center;
+  display: flex;
+  gap: var(--ov-space-2);
+}
+
 .page-heading h1 {
   font-size: clamp(2rem, 5vw, 3rem);
-  margin: 0 0 var(--ov-space-1);
+  margin: 0;
 }
 
 .page-heading p,
@@ -59,6 +70,12 @@
   gap: var(--ov-space-3);
   grid-template-columns: minmax(10rem, 0.34fr) minmax(0, 1fr);
   padding: var(--ov-space-3);
+}
+
+.target-controls > label > span {
+  align-items: end;
+  display: flex;
+  min-block-size: 2.4em;
 }
 
 label {
@@ -99,6 +116,7 @@ input.sr-file {
 }
 
 .target-heading {
+  align-items: flex-start;
   border-bottom: 1px solid var(--smc-border);
   padding-bottom: var(--ov-space-3);
 }
@@ -176,13 +194,11 @@ input.sr-file {
   display: grid;
   gap: var(--ov-space-2);
   justify-items: start;
+  min-width: 0;
 }
 
-.text-danger {
-  background: transparent;
-  border-color: transparent;
+.disable-action {
   color: var(--smc-danger);
-  padding-inline: 0;
 }
 
 .recovery-panel {
@@ -442,14 +458,18 @@ input.sr-file {
   }
 
   .target-controls {
-    grid-template-columns: minmax(7rem, 0.42fr) minmax(0, 1fr);
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .target-controls > label > span {
+    min-block-size: 0;
   }
 
   .page-heading p {
     display: none;
   }
 
-  .page-heading,
   .target-heading,
   .editor-heading,
   .recovery-panel,
@@ -459,18 +479,22 @@ input.sr-file {
   }
 
   .target-heading {
+    align-items: flex-start;
     flex-direction: row;
   }
 
-  .current-layout {
-    gap: var(--ov-space-3);
+  .status-chip {
+    align-self: flex-start;
   }
 
-  .current-actions {
-    order: -1;
+  .current-layout {
+    align-items: start;
+    gap: var(--ov-space-3);
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
   }
 
   .current-actions .primary,
+  .current-actions .secondary,
   .activation-actions .primary,
   .editor-heading button {
     width: 100%;
@@ -479,6 +503,11 @@ input.sr-file {
   .image-stage,
   .file-action {
     min-height: 7.5rem;
+  }
+
+  .image-stage.current-stage {
+    min-height: 0;
+    min-width: 0;
   }
 
   .history-row {

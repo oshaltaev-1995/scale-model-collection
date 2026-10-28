@@ -37,6 +37,7 @@ export class SearchablePicker {
   @Input() remote = false;
   @Input() loading = false;
   @Input() hasMore = false;
+  @Input() showSelectedSummary = true;
   @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly queryChange = new EventEmitter<string>();
   @Output() readonly loadMore = new EventEmitter<void>();
@@ -48,6 +49,7 @@ export class SearchablePicker {
   private readonly uid = `picker-${crypto.randomUUID()}`;
   protected readonly inputId = `${this.uid}-input`;
   protected readonly listId = `${this.uid}-list`;
+  protected readonly selectionId = `${this.uid}-selection`;
 
   protected selectedLabel(): string {
     return this.options.find((option) => option.value === this.value)?.label ?? '';

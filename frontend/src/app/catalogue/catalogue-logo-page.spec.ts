@@ -6,7 +6,9 @@ import { afterEach, vi } from 'vitest';
 import {
   CatalogueLogoOperation,
   CatalogueLogoService,
+  CatalogueLogoTarget,
   CatalogueLogoTargetDetail,
+  CatalogueLogoTargetSearch,
 } from '../core/catalogue-logo.service';
 import { CatalogueLogoPage } from './catalogue-logo-page';
 
@@ -22,6 +24,12 @@ const TARGET_B = {
   ...TARGET,
   key: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
   label: 'Second manufacturer',
+};
+
+const TARGET_A2: CatalogueLogoTarget = {
+  ...TARGET,
+  key: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+  label: 'Old Alpha result',
 };
 
 const OPERATION: CatalogueLogoOperation = {
@@ -79,7 +87,10 @@ const DETAIL_B: CatalogueLogoTargetDetail = {
 
 interface PageHarness {
   selectTarget(key: string): void;
+  searchTargets(query: string): void;
+  loadMoreTargets(): Promise<void>;
   chooseFile(event: Event): void;
+  chooseLogo(): void;
   saveAndActivate(): Promise<void>;
   resumeOperation(): Promise<void>;
   startNewAttempt(): void;
@@ -93,6 +104,9 @@ interface PageHarness {
   busy: () => boolean;
   error: () => string;
   notice: () => string;
+  targets: () => CatalogueLogoTarget[];
+  targetNextCursor: () => string | null;
+  targetLoading: () => boolean;
   targetKey: string;
   targetKind: 'manufacturer' | 'series' | 'manufacturer_group';
   selectedFile: File | null;
@@ -217,6 +231,52 @@ describe('CatalogueLogoPage', () => {
     expect(root.textContent).toContain('Replace logo');
     expect(root.querySelector('.logo-editor')).toBeNull();
     expect(root.textContent).not.toContain('Refresh status');
+    expect(root.textContent).toContain('Category');
+    expect(root.textContent).toContain('Manufacturer');
+    expect(root.querySelector('.picker-selection:not(.sr-only)')).toBeNull();
+  });
+
+  it('discards an obsolete load-more page after the query changes', async () => {
+    const oldLoadMore = new Subject<CatalogueLogoTargetSearch>();
+    api.searchTargets.mockImplementation(({ q, cursor }: { q: string; cursor?: string | null }) => {
+      if (cursor === 'alpha-next') return oldLoadMore;
+      if (q === 'Alpha') {
+        return of({ items: [TARGET], next_cursor: 'alpha-next', limit: 20 });
+      }
+      if (q === 'Beta') {
+        return of({ items: [TARGET_B], next_cursor: 'beta-next', limit: 20 });
+      }
+      return of({ items: [TARGET, TARGET_B], next_cursor: null, limit: 20 });
+    });
+
+    page().searchTargets('Alpha');
+    await vi.waitFor(() => expect(page().targetNextCursor()).toBe('alpha-next'));
+    const oldRequest = page().loadMoreTargets();
+    await vi.waitFor(() => expect(page().targetLoading()).toBe(true));
+
+    page().searchTargets('Beta');
+    await vi.waitFor(() => {
+      expect(
+        page()
+          .targets()
+          .map((target) => target.key),
+      ).toEqual([TARGET_B.key]);
+      expect(page().targetNextCursor()).toBe('beta-next');
+      expect(page().targetLoading()).toBe(false);
+    });
+
+    oldLoadMore.next({ items: [TARGET_A2], next_cursor: 'alpha-third', limit: 20 });
+    oldLoadMore.complete();
+    await oldRequest;
+
+    expect(
+      page()
+        .targets()
+        .map((target) => target.key),
+    ).toEqual([TARGET_B.key]);
+    expect(page().targetNextCursor()).toBe('beta-next');
+    expect(page().targetLoading()).toBe(false);
+    expect(page().error()).toBe('');
   });
 
   it('keeps legal confirmation explicit and shows only conditional statutory fields', async () => {
@@ -261,6 +321,23 @@ describe('CatalogueLogoPage', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain(
       'Logo saved and activated',
     );
+  });
+
+  it('clears an obsolete terminal success when a new edit or file starts', async () => {
+    await selectTarget(ACTIVE_DETAIL);
+    const noticeSignal = (
+      fixture.componentInstance as unknown as {
+        notice: { set(value: string): void };
+      }
+    ).notice;
+    noticeSignal.set('Logo activated');
+
+    page().chooseLogo();
+    expect(page().notice()).toBe('');
+
+    noticeSignal.set('Logo activated');
+    selectFile(pngFile('replacement.png'));
+    expect(page().notice()).toBe('');
   });
 
   it('ignores an obsolete target detail response that arrives last', async () => {
@@ -409,7 +486,7 @@ describe('CatalogueLogoPage', () => {
   it('disables only the exact active version after confirmation', async () => {
     await selectTarget(ACTIVE_DETAIL);
     const root = fixture.nativeElement as HTMLElement;
-    root.querySelector<HTMLButtonElement>('.text-danger')!.click();
+    root.querySelector<HTMLButtonElement>('.disable-action')!.click();
     fixture.detectChanges();
     root
       .querySelector<HTMLElement>('[role="dialog"]')!

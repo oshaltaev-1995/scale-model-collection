@@ -28,6 +28,8 @@ from scale_model_collection.models import (
     AuditEvent,
     CatalogueLogo,
     CatalogueLogoOperation,
+    CatalogueManufacturer,
+    CatalogueSeries,
     User,
 )
 from scale_model_collection.security import utcnow
@@ -190,6 +192,58 @@ async def test_logo_admin_role_csrf_and_private_projection_boundaries(
             or 0
         )
     assert actor_actions == 1
+
+
+@pytest.mark.integration
+async def test_logo_upload_resume_is_owner_only_exact_and_status_bounded(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    target_id = await _manufacturer(database, "Resume boundary maker")
+    body = _jpeg("magenta")
+    created = await _intent(owner, owner_headers, storage, _payload(target_id, body), body)
+    operation_id = created["operation"]["id"]
+    route = f"/api/v1/catalogue/logos/operations/{operation_id}/resume-upload"
+
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
+        reviewer_user.is_catalogue_reviewer = True
+    assert (await reviewer.post(route, headers=reviewer_headers)).status_code == 403
+
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_catalogue_reviewer = False
+    assert (await reviewer.post(route, headers=reviewer_headers)).status_code == 403
+
+    app = create_app(settings=settings, database=database, storage=storage)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as guest:
+        assert (await guest.post(route)).status_code == 401
+
+    # A valid Owner session without the unsafe-request proof is still rejected.
+    assert (await owner.post(route)).status_code == 403
+    resumed = await owner.post(route, headers=owner_headers)
+    assert resumed.status_code == 200, resumed.text
+    result = resumed.json()
+    assert result["operation"]["id"] == operation_id
+    assert result["operation"]["status"] == "awaiting_upload"
+    assert result["logo"]["id"] == created["logo"]["id"]
+    assert result["expected_content_sha256"] == hashlib.sha256(body).hexdigest()
+    assert result["upload"] is not None
+    assert result["upload"]["fields"]["key"] == created["upload"]["fields"]["key"]
+
+    async with database.sessions.begin() as session:
+        operation = await session.get(CatalogueLogoOperation, UUID(operation_id))
+        assert operation is not None
+        operation.status = "processing"
+    invalid = await owner.post(route, headers=owner_headers)
+    assert invalid.status_code == 409
+    assert invalid.json()["detail"]["code"] == "CATALOGUE_LOGO_UPLOAD_RESUME_INVALID"
 
 
 @pytest.mark.integration
@@ -371,6 +425,176 @@ async def test_logo_exact_idempotency_double_submit_and_changed_command_conflict
             )
             or 0
         )
+    assert activation_audits == 1
+
+
+@pytest.mark.integration
+async def test_logo_fresh_request_recovers_activated_and_preview_unavailable_once(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _reviewer, database, _settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    target_id = await _manufacturer(database, "Fresh recovery maker")
+    created, _completed = await _activate(owner, owner_headers, storage, target_id, _jpeg("teal"))
+    operation_id = UUID(created["operation"]["id"])
+    logo_id = UUID(created["logo"]["id"])
+
+    async with database.sessions.begin() as session:
+        operation = await session.get(CatalogueLogoOperation, operation_id)
+        assert operation is not None
+        operation.status = "activated"
+        operation.result_code = "CATALOGUE_LOGO_ACTIVATED"
+        operation.failure_code = None
+        operation.retryable = True
+        operation.verified_at = None
+        operation.completed_at = None
+
+    # A new HTTP request owns a new AsyncSession. Recovery must not dereference
+    # rollback-expired ORM attributes or repeat the activation side effect.
+    recovered = await owner.post(
+        f"/api/v1/catalogue/logos/operations/{operation_id}/finalize",
+        headers=owner_headers,
+    )
+    assert recovered.status_code == 200, recovered.text
+    assert recovered.json()["status"] == "succeeded"
+
+    async with database.sessions.begin() as session:
+        operation = await session.get(CatalogueLogoOperation, operation_id)
+        logo = await session.get(CatalogueLogo, logo_id)
+        assert operation is not None and logo is not None
+        assert logo.display_storage_key is not None
+        display_key = logo.display_storage_key
+        operation.status = "succeeded_preview_unavailable"
+        operation.result_code = "CATALOGUE_LOGO_ACTIVATED_PREVIEW_UNAVAILABLE"
+        operation.failure_code = "CATALOGUE_LOGO_PREVIEW_UNAVAILABLE"
+        operation.retryable = True
+        operation.verified_at = None
+        operation.completed_at = utcnow()
+    display_body = storage.objects.pop(display_key)
+
+    unavailable = await owner.post(
+        f"/api/v1/catalogue/logos/operations/{operation_id}/retry-verification",
+        headers=owner_headers,
+    )
+    assert unavailable.status_code == 200, unavailable.text
+    assert unavailable.json()["status"] == "succeeded_preview_unavailable"
+
+    storage.objects[display_key] = display_body
+    verified = await owner.post(
+        f"/api/v1/catalogue/logos/operations/{operation_id}/retry-verification",
+        headers=owner_headers,
+    )
+    assert verified.status_code == 200, verified.text
+    assert verified.json()["status"] == "succeeded"
+
+    async with database.sessions() as session:
+        active_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueLogo)
+                .where(
+                    CatalogueLogo.target_kind == "manufacturer",
+                    CatalogueLogo.target_key == str(target_id),
+                    CatalogueLogo.status == "active",
+                )
+            )
+            or 0
+        )
+        activation_audits = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(AuditEvent)
+                .where(
+                    AuditEvent.actor_user_id == owner_id,
+                    AuditEvent.action == "catalogue.logo_activated",
+                    AuditEvent.resource_id == operation_id,
+                )
+            )
+            or 0
+        )
+    assert active_count == 1
+    assert activation_audits == 1
+
+
+@pytest.mark.integration
+async def test_logo_expired_lease_takeover_fences_the_old_attempt(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    owner, _reviewer, database, _settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    target_id = await _manufacturer(database, "Lease fencing maker")
+    body = _jpeg("olive")
+    created = await _intent(owner, owner_headers, storage, _payload(target_id, body), body)
+    operation_id = UUID(created["operation"]["id"])
+    path = f"/api/v1/catalogue/logos/operations/{operation_id}/finalize"
+
+    first_read_started = asyncio.Event()
+    resume_first_read = asyncio.Event()
+    original_get = storage.get
+    calls = 0
+
+    async def pause_first_get(*, key: str) -> bytes:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            first_read_started.set()
+            await resume_first_read.wait()
+        return await original_get(key=key)
+
+    monkeypatch.setattr(storage, "get", pause_first_get)
+    attempt_a = asyncio.create_task(owner.post(path, headers=owner_headers))
+    await asyncio.wait_for(first_read_started.wait(), timeout=5)
+
+    async with database.sessions.begin() as session:
+        operation = await session.get(CatalogueLogoOperation, operation_id)
+        assert operation is not None
+        operation.processing_lease_expires_at = utcnow() - timedelta(seconds=1)
+
+    attempt_b = await owner.post(path, headers=owner_headers)
+    assert attempt_b.status_code == 200, attempt_b.text
+    assert attempt_b.json()["status"] == "succeeded"
+
+    resume_first_read.set()
+    result_a = await asyncio.wait_for(attempt_a, timeout=5)
+    assert result_a.status_code == 200, result_a.text
+    assert result_a.json()["status"] == "succeeded"
+    assert result_a.json()["id"] == attempt_b.json()["id"]
+
+    async with database.sessions() as session:
+        operation = await session.get(CatalogueLogoOperation, operation_id)
+        assert operation is not None
+        assert operation.attempt_count == 2
+        assert operation.execution_token is None
+        active_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueLogo)
+                .where(
+                    CatalogueLogo.target_kind == "manufacturer",
+                    CatalogueLogo.target_key == str(target_id),
+                    CatalogueLogo.status == "active",
+                )
+            )
+            or 0
+        )
+        activation_audits = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(AuditEvent)
+                .where(
+                    AuditEvent.actor_user_id == owner_id,
+                    AuditEvent.action == "catalogue.logo_activated",
+                    AuditEvent.resource_id == operation_id,
+                )
+            )
+            or 0
+        )
+    assert active_count == 1
     assert activation_audits == 1
 
 
@@ -677,6 +901,105 @@ async def test_logo_precommit_failures_preserve_old_and_reconcile_only_operation
 
 
 @pytest.mark.integration
+async def test_logo_target_cursor_uses_the_same_effective_label_as_the_response(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _reviewer, database, _settings, _storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+
+    expected: dict[tuple[str, str], set[str]] = {}
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer_rows: list[CatalogueManufacturer] = []
+        for name, en, ru in (
+            ("Alpha cursor-en", None, "Zulu"),
+            ("Beta cursor-en", "Beta", None),
+            ("Gamma cursor-en", "Duplicate", "Гамма"),
+            ("Delta cursor-en", "Duplicate", "Дельта"),
+        ):
+            row = await mutation.resolve_or_create_manufacturer(name)
+            row.editorial_state = "published"
+            row.display_name_en = en
+            row.display_name_ru = ru
+            manufacturer_rows.append(row)
+        expected[("manufacturer", "cursor-en")] = {str(row.id) for row in manufacturer_rows}
+
+        ru_rows: list[CatalogueManufacturer] = []
+        for name, ru in (
+            ("One cursor-ru", "Ёж"),
+            ("Two cursor-ru", "Якорь"),
+            ("Three cursor-ru", "Ёж"),
+        ):
+            row = await mutation.resolve_or_create_manufacturer(name)
+            row.editorial_state = "published"
+            row.display_name_en = None
+            row.display_name_ru = ru
+            ru_rows.append(row)
+        expected[("manufacturer", "cursor-ru")] = {str(row.id) for row in ru_rows}
+
+        parent = await mutation.resolve_or_create_manufacturer("Cursor series parent")
+        parent.editorial_state = "published"
+        series_rows: list[CatalogueSeries] = []
+        for name, en, ru in (
+            ("Alpha cursor-series", None, "Zulu"),
+            ("Beta cursor-series", "Beta", "Бета"),
+            ("Gamma cursor-series", "Duplicate", "Ёж"),
+            ("Delta cursor-series", "Duplicate", "Ёж"),
+        ):
+            row = await mutation.resolve_or_create_series(parent.id, name)
+            row.editorial_state = "published"
+            row.display_name_en = en
+            row.display_name_ru = ru
+            series_rows.append(row)
+        expected[("series", "cursor-series")] = {str(row.id) for row in series_rows}
+
+    async def read_every_page(kind: str, query: str, language: str) -> list[dict[str, Any]]:
+        cursor: str | None = None
+        seen_cursors: set[str] = set()
+        items: list[dict[str, Any]] = []
+        for _ in range(20):
+            params = {"q": query, "target_kind": kind, "limit": 1}
+            if cursor:
+                params["cursor"] = cursor
+            response = await owner.get(
+                "/api/v1/catalogue/logos/targets",
+                headers={**owner_headers, "X-OMA-Locale": language},
+                params=params,
+            )
+            assert response.status_code == 200, response.text
+            page = response.json()
+            items.extend(page["items"])
+            cursor = page["next_cursor"]
+            if cursor is None:
+                return items
+            assert cursor not in seen_cursors
+            seen_cursors.add(cursor)
+        pytest.fail("target pagination did not terminate")
+
+    en_manufacturers = await read_every_page("manufacturer", "cursor-en", "en")
+    ru_manufacturers = await read_every_page("manufacturer", "cursor-ru", "ru")
+    en_series = await read_every_page("series", "cursor-series", "en")
+
+    for kind, query, items in (
+        ("manufacturer", "cursor-en", en_manufacturers),
+        ("manufacturer", "cursor-ru", ru_manufacturers),
+        ("series", "cursor-series", en_series),
+    ):
+        keys = [item["key"] for item in items]
+        assert set(keys) == expected[(kind, query)]
+        assert len(keys) == len(set(keys))
+
+    assert [item["label"] for item in en_manufacturers[:2]] == [
+        "Alpha cursor-en",
+        "Beta",
+    ]
+    assert sorted(item["label"] for item in ru_manufacturers) == ["Ёж", "Ёж", "Якорь"]
+    assert all(item["parent_label"] == "Cursor series parent" for item in en_series)
+
+
+@pytest.mark.integration
 async def test_logo_target_and_history_reads_are_bounded_stable_and_cursor_scoped(
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
@@ -686,6 +1009,7 @@ async def test_logo_target_and_history_reads_are_bounded_stable_and_cursor_scope
     )
     target_id = await _manufacturer(database, "Same label")
     now = utcnow()
+    operation_count = 0
     async with database.sessions.begin() as session:
         mutation = CatalogueMutationService(session)
         for index in range(35):
@@ -696,24 +1020,50 @@ async def test_logo_target_and_history_reads_are_bounded_stable_and_cursor_scope
             series = await mutation.resolve_or_create_series(manufacturer.id, "Same label")
             series.editorial_state = "published"
         for index in range(13):
-            session.add(
-                CatalogueLogo(
-                    id=uuid4(),
-                    target_kind="manufacturer",
-                    target_key=str(target_id),
-                    status="disabled",
-                    original_filename=f"history-{index:02d}.png",
-                    declared_media_type="image/png",
-                    quarantine_storage_key=f"catalogue-logos/quarantine/history-{uuid4()}",
-                    rights_basis="generated",
-                    usage_context="Synthetic bounded-history context.",
-                    legal_note="Synthetic isolated integration evidence.",
-                    uploaded_by_user_id=owner_id,
-                    disabled_at=now - timedelta(minutes=index),
-                    created_at=now - timedelta(minutes=index),
-                    updated_at=now - timedelta(minutes=index),
-                )
+            logo = CatalogueLogo(
+                id=uuid4(),
+                target_kind="manufacturer",
+                target_key=str(target_id),
+                status="disabled",
+                original_filename=f"history-{index:02d}.png",
+                declared_media_type="image/png",
+                quarantine_storage_key=f"catalogue-logos/quarantine/history-{uuid4()}",
+                rights_basis="generated",
+                usage_context="Synthetic bounded-history context.",
+                legal_note="Synthetic isolated integration evidence.",
+                uploaded_by_user_id=owner_id,
+                disabled_at=now - timedelta(minutes=index),
+                created_at=now - timedelta(minutes=index),
+                updated_at=now - timedelta(minutes=index),
             )
+            session.add(logo)
+            for attempt in range(7):
+                created_at = logo.created_at + timedelta(seconds=attempt)
+                session.add(
+                    CatalogueLogoOperation(
+                        id=uuid4(),
+                        owner_user_id=owner_id,
+                        idempotency_key=uuid4(),
+                        operation_kind="activate",
+                        request_fingerprint=hashlib.sha256(
+                            f"history-{index}-{attempt}".encode()
+                        ).digest(),
+                        target_kind="manufacturer",
+                        target_key=str(target_id),
+                        logo_id=logo.id,
+                        expected_active_logo_id=None,
+                        expected_content_sha256=hashlib.sha256(
+                            f"content-{index}-{attempt}".encode()
+                        ).digest(),
+                        status="succeeded",
+                        result_code=f"LATEST-{index}-{attempt}",
+                        retryable=False,
+                        completed_at=created_at,
+                        created_at=created_at,
+                        updated_at=created_at,
+                    )
+                )
+                operation_count += 1
 
     query_count = 0
 
@@ -810,14 +1160,29 @@ async def test_logo_target_and_history_reads_are_bounded_stable_and_cursor_scope
     )
     assert mismatched.status_code == 422
 
-    history = await owner.get(
-        f"/api/v1/catalogue/logos/targets/manufacturer/{target_id}",
-        headers=owner_headers,
-        params={"history_limit": 5},
-    )
+    history_query_count = 0
+
+    def count_history_query(*_args: object, **_kwargs: object) -> None:
+        nonlocal history_query_count
+        history_query_count += 1
+
+    event.listen(database.engine.sync_engine, "before_cursor_execute", count_history_query)
+    try:
+        history = await owner.get(
+            f"/api/v1/catalogue/logos/targets/manufacturer/{target_id}",
+            headers=owner_headers,
+            params={"history_limit": 5},
+        )
+    finally:
+        event.remove(database.engine.sync_engine, "before_cursor_execute", count_history_query)
     assert history.status_code == 200, history.text
     assert len(history.json()["history"]) == 5
     assert history.json()["history_next_cursor"] is not None
+    assert history_query_count <= 6
+    assert all(
+        item["result_code"] is not None and item["result_code"].startswith("LATEST-")
+        for item in history.json()["history"]
+    )
     older = await owner.get(
         f"/api/v1/catalogue/logos/targets/manufacturer/{target_id}",
         headers=owner_headers,
@@ -836,4 +1201,4 @@ async def test_logo_target_and_history_reads_are_bounded_stable_and_cursor_scope
         operations = int(
             await session.scalar(select(func.count()).select_from(CatalogueLogoOperation)) or 0
         )
-    assert operations == 0
+    assert operations == operation_count

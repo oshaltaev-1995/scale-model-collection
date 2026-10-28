@@ -267,6 +267,10 @@ class LogoUploadIntentResponse(BaseModel):
     upload: LogoUploadGrant | None
 
 
+class LogoUploadResumeResponse(LogoUploadIntentResponse):
+    expected_content_sha256: str
+
+
 @dataclass(frozen=True, slots=True)
 class _Target:
     kind: LogoTargetKind
@@ -405,6 +409,20 @@ async def _active_logo(
     return cast(CatalogueLogo | None, await session.scalar(statement))
 
 
+async def _locked_operation(
+    session: DBSession, operation_id: UUID
+) -> CatalogueLogoOperation | None:
+    """Lock and refresh one operation even when this session already mapped it."""
+
+    statement = (
+        select(CatalogueLogoOperation)
+        .where(CatalogueLogoOperation.id == operation_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    return cast(CatalogueLogoOperation | None, await session.scalar(statement))
+
+
 def _technical(row: CatalogueLogo) -> LogoTechnicalSummary:
     return LogoTechnicalSummary(
         logo_id=row.id,
@@ -521,7 +539,7 @@ async def search_logo_targets(
     locale = requested_locale(request, auth.user.preferred_locale)
     normalized_q = q.strip().casefold()
     expected: dict[str, object] = {
-        "v": 1,
+        "v": 2,
         "q": normalized_q,
         "kind": target_kind,
         "locale": locale,
@@ -541,112 +559,104 @@ async def search_logo_targets(
             ) from exc
 
     candidates: list[tuple[int, str, str, _Target]] = []
-    requested_kinds = [target_kind] if target_kind else list(_TARGET_KIND_RANK)
+    requested_kinds = sorted(
+        [target_kind] if target_kind else list(_TARGET_KIND_RANK),
+        key=lambda kind: _TARGET_KIND_RANK[kind],
+    )
     pattern = _search_pattern(q.strip()) if q.strip() else None
 
-    if "manufacturer_group" in requested_kinds:
-        rank = _TARGET_KIND_RANK["manufacturer_group"]
-        for key in PUBLIC_MANUFACTURER_GROUPS:
-            label = _group_label(key, locale)
-            sortable = label.casefold()
-            if normalized_q and normalized_q not in f"{label} {key}".casefold():
-                continue
-            if after and (rank, sortable, key) <= after:
-                continue
-            candidates.append(
-                (rank, sortable, key, _Target("manufacturer_group", key, label, None, None))
-            )
+    for kind in requested_kinds:
+        remaining = limit + 1 - len(candidates)
+        if remaining <= 0:
+            break
+        rank = _TARGET_KIND_RANK[kind]
+        if after and rank < after[0]:
+            continue
 
-    if "manufacturer" in requested_kinds:
-        rank = _TARGET_KIND_RANK["manufacturer"]
-        localized = (
-            func.coalesce(
-                CatalogueManufacturer.display_name_ru,
-                CatalogueManufacturer.display_name_en,
-                CatalogueManufacturer.name,
-            )
-            if locale == "ru"
-            else func.coalesce(
-                CatalogueManufacturer.display_name_en,
-                CatalogueManufacturer.display_name_ru,
-                CatalogueManufacturer.name,
-            )
-        )
-        sort_label = func.lower(localized)
-        manufacturer_statement = select(CatalogueManufacturer).where(
-            CatalogueManufacturer.editorial_state != "archived"
-        )
-        if pattern:
-            manufacturer_statement = manufacturer_statement.where(
-                or_(
-                    CatalogueManufacturer.name.ilike(pattern, escape="\\"),
-                    CatalogueManufacturer.display_name_en.ilike(pattern, escape="\\"),
-                    CatalogueManufacturer.display_name_ru.ilike(pattern, escape="\\"),
+        if kind == "manufacturer_group":
+            groups: list[tuple[int, str, str, _Target]] = []
+            for key in PUBLIC_MANUFACTURER_GROUPS:
+                label = _group_label(key, locale)
+                sortable = label.casefold()
+                if normalized_q and normalized_q not in f"{label} {key}".casefold():
+                    continue
+                if after and rank == after[0] and (sortable, key) <= (after[1], after[2]):
+                    continue
+                groups.append(
+                    (
+                        rank,
+                        sortable,
+                        key,
+                        _Target("manufacturer_group", key, label, None, None),
+                    )
                 )
+            groups.sort(key=lambda value: value[1:3])
+            candidates.extend(groups[:remaining])
+            continue
+
+        if kind == "manufacturer":
+            effective_label = func.coalesce(
+                CatalogueManufacturer.display_name_ru
+                if locale == "ru"
+                else CatalogueManufacturer.display_name_en,
+                CatalogueManufacturer.name,
             )
-        if after:
-            after_rank, after_label, after_key = after
-            if rank < after_rank:
-                manufacturer_statement = manufacturer_statement.where(text("false"))
-            elif rank == after_rank:
+            sort_label = func.lower(effective_label).collate("C")
+            sort_key = sql_cast(CatalogueManufacturer.id, String).collate("C")
+            manufacturer_statement = select(
+                CatalogueManufacturer, sort_label.label("cursor_label")
+            ).where(CatalogueManufacturer.editorial_state != "archived")
+            if pattern:
                 manufacturer_statement = manufacturer_statement.where(
                     or_(
-                        sort_label > after_label,
-                        and_(
-                            sort_label == after_label,
-                            sql_cast(CatalogueManufacturer.id, String) > after_key,
+                        CatalogueManufacturer.name.ilike(pattern, escape="\\"),
+                        CatalogueManufacturer.display_name_en.ilike(pattern, escape="\\"),
+                        CatalogueManufacturer.display_name_ru.ilike(pattern, escape="\\"),
+                    )
+                )
+            if after and rank == after[0]:
+                manufacturer_statement = manufacturer_statement.where(
+                    or_(
+                        sort_label > after[1],
+                        and_(sort_label == after[1], sort_key > after[2]),
+                    )
+                )
+            manufacturer_results = (
+                await session.execute(
+                    manufacturer_statement.order_by(sort_label, sort_key).limit(remaining)
+                )
+            ).all()
+            for row, cursor_label in manufacturer_results:
+                candidates.append(
+                    (
+                        rank,
+                        str(cursor_label),
+                        str(row.id),
+                        _Target(
+                            "manufacturer",
+                            str(row.id),
+                            _manufacturer_label(row, locale),
+                            None,
+                            row.editorial_state,
                         ),
                     )
                 )
-        rows = list(
-            await session.scalars(
-                manufacturer_statement.order_by(sort_label, CatalogueManufacturer.id).limit(
-                    limit + 1
-                )
-            )
-        )
-        for row in rows:
-            label = _manufacturer_label(row, locale)
-            candidates.append(
-                (
-                    rank,
-                    label.casefold(),
-                    str(row.id),
-                    _Target("manufacturer", str(row.id), label, None, row.editorial_state),
-                )
-            )
+            continue
 
-    if "series" in requested_kinds:
-        rank = _TARGET_KIND_RANK["series"]
-        localized = (
-            func.coalesce(
-                CatalogueSeries.display_name_ru,
-                CatalogueSeries.display_name_en,
-                CatalogueSeries.name,
-            )
-            if locale == "ru"
-            else func.coalesce(
-                CatalogueSeries.display_name_en,
-                CatalogueSeries.display_name_ru,
-                CatalogueSeries.name,
-            )
+        effective_label = func.coalesce(
+            CatalogueSeries.display_name_ru if locale == "ru" else CatalogueSeries.display_name_en,
+            CatalogueSeries.name,
         )
-        parent = (
-            func.coalesce(
-                CatalogueManufacturer.display_name_ru,
-                CatalogueManufacturer.display_name_en,
-                CatalogueManufacturer.name,
-            )
+        effective_parent = func.coalesce(
+            CatalogueManufacturer.display_name_ru
             if locale == "ru"
-            else func.coalesce(
-                CatalogueManufacturer.display_name_en,
-                CatalogueManufacturer.display_name_ru,
-                CatalogueManufacturer.name,
-            )
+            else CatalogueManufacturer.display_name_en,
+            CatalogueManufacturer.name,
         )
-        sort_label = func.lower(localized)
+        sort_label = func.lower(effective_label).collate("C")
+        sort_key = sql_cast(CatalogueSeries.id, String).collate("C")
         series_statement = (
-            select(CatalogueSeries, CatalogueManufacturer)
+            select(CatalogueSeries, CatalogueManufacturer, sort_label.label("cursor_label"))
             .join(
                 CatalogueManufacturer,
                 CatalogueManufacturer.id == CatalogueSeries.manufacturer_id,
@@ -659,46 +669,35 @@ async def search_logo_targets(
                     CatalogueSeries.name.ilike(pattern, escape="\\"),
                     CatalogueSeries.display_name_en.ilike(pattern, escape="\\"),
                     CatalogueSeries.display_name_ru.ilike(pattern, escape="\\"),
-                    parent.ilike(pattern, escape="\\"),
+                    effective_parent.ilike(pattern, escape="\\"),
                 )
             )
-        if after:
-            after_rank, after_label, after_key = after
-            if rank < after_rank:
-                series_statement = series_statement.where(text("false"))
-            elif rank == after_rank:
-                series_statement = series_statement.where(
-                    or_(
-                        sort_label > after_label,
-                        and_(
-                            sort_label == after_label,
-                            sql_cast(CatalogueSeries.id, String) > after_key,
-                        ),
-                    )
+        if after and rank == after[0]:
+            series_statement = series_statement.where(
+                or_(
+                    sort_label > after[1],
+                    and_(sort_label == after[1], sort_key > after[2]),
                 )
-        results = (
-            await session.execute(
-                series_statement.order_by(sort_label, CatalogueSeries.id).limit(limit + 1)
             )
+        series_results = (
+            await session.execute(series_statement.order_by(sort_label, sort_key).limit(remaining))
         ).all()
-        for row, manufacturer in results:
-            label = _series_label(row, locale)
+        for row, manufacturer, cursor_label in series_results:
             candidates.append(
                 (
                     rank,
-                    label.casefold(),
+                    str(cursor_label),
                     str(row.id),
                     _Target(
                         "series",
                         str(row.id),
-                        label,
+                        _series_label(row, locale),
                         _manufacturer_label(manufacturer, locale),
                         row.editorial_state,
                     ),
                 )
             )
 
-    candidates.sort(key=lambda value: value[:3])
     has_more = len(candidates) > limit
     page = candidates[:limit]
     next_cursor = None
@@ -791,17 +790,34 @@ async def get_logo_target(
     rows = rows[:history_limit]
     operations: dict[UUID, CatalogueLogoOperation] = {}
     if rows:
+        ranked_operations = (
+            select(
+                CatalogueLogoOperation.id.label("operation_id"),
+                func.row_number()
+                .over(
+                    partition_by=CatalogueLogoOperation.logo_id,
+                    order_by=(
+                        CatalogueLogoOperation.created_at.desc(),
+                        CatalogueLogoOperation.id.desc(),
+                    ),
+                )
+                .label("operation_rank"),
+            )
+            .where(CatalogueLogoOperation.logo_id.in_([row.id for row in rows]))
+            .subquery()
+        )
         operation_rows = list(
             await session.scalars(
                 select(CatalogueLogoOperation)
-                .where(CatalogueLogoOperation.logo_id.in_([row.id for row in rows]))
-                .order_by(
-                    CatalogueLogoOperation.created_at.desc(), CatalogueLogoOperation.id.desc()
+                .join(
+                    ranked_operations,
+                    ranked_operations.c.operation_id == CatalogueLogoOperation.id,
                 )
+                .where(ranked_operations.c.operation_rank == 1)
             )
         )
         for operation in operation_rows:
-            operations.setdefault(operation.logo_id, operation)
+            operations[operation.logo_id] = operation
     latest_operation = await session.scalar(
         select(CatalogueLogoOperation)
         .where(
@@ -855,6 +871,40 @@ async def get_logo_operation(
     if operation is None or operation.owner_user_id != auth.user.id:
         raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
     return _operation(operation)
+
+
+@router.post(
+    "/operations/{operation_id}/resume-upload",
+    response_model=LogoUploadResumeResponse,
+)
+async def resume_logo_upload(
+    operation_id: UUID,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> LogoUploadResumeResponse:
+    operation = await session.get(CatalogueLogoOperation, operation_id)
+    if (
+        operation is None
+        or operation.owner_user_id != auth.user.id
+        or operation.operation_kind != "activate"
+        or operation.expected_content_sha256 is None
+    ):
+        raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    if operation.status not in {"awaiting_upload", "failed"} or (
+        operation.status == "failed" and not operation.retryable
+    ):
+        raise auth_error("CATALOGUE_LOGO_UPLOAD_RESUME_INVALID", status.HTTP_409_CONFLICT)
+    expected_content_sha256 = operation.expected_content_sha256.hex()
+    logo_id = operation.logo_id
+    row = await session.get(CatalogueLogo, logo_id)
+    if row is None:
+        raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    response = await _upload_intent_response(operation, row, request, storage)
+    return LogoUploadResumeResponse(
+        **response.model_dump(), expected_content_sha256=expected_content_sha256
+    )
 
 
 @router.get("/{logo_id}/evidence", response_model=LogoEvidenceResponse)
@@ -1008,11 +1058,7 @@ async def _record_failure(
     execution_token: UUID | None = None,
 ) -> CatalogueLogoOperation:
     async with session.begin():
-        operation = await session.scalar(
-            select(CatalogueLogoOperation)
-            .where(CatalogueLogoOperation.id == operation_id)
-            .with_for_update()
-        )
+        operation = await _locked_operation(session, operation_id)
         if operation is None:
             raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
         if execution_token is not None and operation.execution_token != execution_token:
@@ -1035,11 +1081,7 @@ async def _reconcile_operation_storage(
     session: DBSession, storage: ObjectStorage, operation_id: UUID
 ) -> bool:
     async with session.begin():
-        locked = await session.scalar(
-            select(CatalogueLogoOperation)
-            .where(CatalogueLogoOperation.id == operation_id)
-            .with_for_update()
-        )
+        locked = await _locked_operation(session, operation_id)
         if locked is None:
             return False
         # A retry takes the same row lock before assigning a new execution token.
@@ -1091,8 +1133,11 @@ async def _verify_activation(
     operation = await session.get(CatalogueLogoOperation, operation_id)
     if operation is None:
         raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-    logo = await session.get(CatalogueLogo, operation.logo_id)
-    if logo is None or operation.activated_at is None or not logo.display_storage_key:
+    logo_id = operation.logo_id
+    activated_at = operation.activated_at
+    logo = await session.get(CatalogueLogo, logo_id)
+    display_storage_key = logo.display_storage_key if logo is not None else None
+    if logo is None or activated_at is None or not display_storage_key:
         await session.rollback()
         return await _record_failure(
             session,
@@ -1101,47 +1146,50 @@ async def _verify_activation(
             retryable=False,
         )
     try:
-        metadata = await storage.head(key=logo.display_storage_key)
+        metadata = await storage.head(key=display_storage_key)
         if metadata.byte_size <= 0:
             raise StorageNotFound("empty derivative")
     except StorageError:
         await session.rollback()
         async with session.begin():
-            operation = await session.scalar(
-                select(CatalogueLogoOperation)
-                .where(CatalogueLogoOperation.id == operation_id)
-                .with_for_update()
-            )
+            operation = await _locked_operation(session, operation_id)
             if operation is None:
                 raise auth_error(
                     "CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND
                 ) from None
+            if operation.status == "succeeded":
+                return operation
+            if operation.status not in {"activated", "succeeded_preview_unavailable"}:
+                return operation
             operation.status = "succeeded_preview_unavailable"
             operation.result_code = "CATALOGUE_LOGO_ACTIVATED_PREVIEW_UNAVAILABLE"
             operation.failure_code = "CATALOGUE_LOGO_PREVIEW_UNAVAILABLE"
             operation.retryable = True
             operation.completed_at = utcnow()
-        return cast(CatalogueLogoOperation, operation)
+        return operation
     await session.rollback()
     async with session.begin():
-        operation = await session.scalar(
-            select(CatalogueLogoOperation)
-            .where(CatalogueLogoOperation.id == operation_id)
-            .with_for_update()
-        )
+        operation = await _locked_operation(session, operation_id)
         if operation is None:
             raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        if operation.status == "succeeded":
+            return operation
+        if operation.status not in {"activated", "succeeded_preview_unavailable"}:
+            return operation
+        logo_status = await session.scalar(
+            select(CatalogueLogo.status).where(CatalogueLogo.id == logo_id)
+        )
         operation.status = "succeeded"
         operation.result_code = (
             "CATALOGUE_LOGO_ACTIVATED"
-            if logo.status == "active"
+            if logo_status == "active"
             else "CATALOGUE_LOGO_ACTIVATED_THEN_SUPERSEDED"
         )
         operation.failure_code = None
         operation.retryable = False
         operation.verified_at = utcnow()
         operation.completed_at = operation.verified_at
-    return cast(CatalogueLogoOperation, operation)
+    return operation
 
 
 @router.post("/operations/{operation_id}/finalize", response_model=LogoOperationResponse)
@@ -1166,16 +1214,12 @@ async def finalize_logo_operation(
         return _operation(operation)
     if operation.status == "activated":
         await session.rollback()
-        return _operation(await _verify_activation(session, storage, operation.id))
+        return _operation(await _verify_activation(session, storage, operation_id))
 
     await session.rollback()
     execution_token = uuid4()
     async with session.begin():
-        operation = await session.scalar(
-            select(CatalogueLogoOperation)
-            .where(CatalogueLogoOperation.id == operation_id)
-            .with_for_update()
-        )
+        operation = await _locked_operation(session, operation_id)
         if operation is None or operation.owner_user_id != owner_id:
             raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
         if operation.status == "processing" and (
@@ -1195,24 +1239,30 @@ async def finalize_logo_operation(
         operation.execution_token = execution_token
         operation.processing_lease_expires_at = utcnow() + _PROCESSING_LEASE
         operation.attempt_count += 1
-        logo = await session.get(CatalogueLogo, operation.logo_id)
+        logo_id = operation.logo_id
+        expected_content_sha256 = operation.expected_content_sha256
+        target_kind = operation.target_kind
+        target_key = operation.target_key
+        logo = await session.get(CatalogueLogo, logo_id)
         if logo is None:
             raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        quarantine_storage_key = logo.quarantine_storage_key
+        declared_media_type = logo.declared_media_type
 
     settings = cast(Settings, request.app.state.settings)
     try:
-        body = await storage.get(key=logo.quarantine_storage_key)
+        body = await storage.get(key=quarantine_storage_key)
         digest = hashlib.sha256(body).digest()
-        if digest != operation.expected_content_sha256:
+        if digest != expected_content_sha256:
             failed = await _record_failure(
                 session,
-                operation.id,
+                operation_id,
                 code="CATALOGUE_LOGO_CONTENT_CHANGED",
                 retryable=False,
                 execution_token=execution_token,
             )
             return _operation(failed)
-        processed = await asyncio.to_thread(process_image, body, logo.declared_media_type, settings)
+        processed = await asyncio.to_thread(process_image, body, declared_media_type, settings)
         display = await asyncio.to_thread(
             normalize_logo_derivative,
             next(value for value in processed.derivatives if value.kind == "gallery"),
@@ -1220,7 +1270,7 @@ async def finalize_logo_operation(
     except ImageRejected as exc:
         failed = await _record_failure(
             session,
-            operation.id,
+            operation_id,
             code=exc.code,
             retryable=False,
             execution_token=execution_token,
@@ -1229,7 +1279,7 @@ async def finalize_logo_operation(
     except StorageError:
         failed = await _record_failure(
             session,
-            operation.id,
+            operation_id,
             code="MEDIA_STORAGE_UNAVAILABLE",
             retryable=True,
             execution_token=execution_token,
@@ -1239,14 +1289,10 @@ async def finalize_logo_operation(
     suffix = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}[
         processed.detected_media_type
     ]
-    original_key = f"catalogue-logos/operations/{operation.id}/original.{suffix}"
-    display_key = f"catalogue-logos/operations/{operation.id}/display.webp"
+    original_key = f"catalogue-logos/operations/{operation_id}/original.{suffix}"
+    display_key = f"catalogue-logos/operations/{operation_id}/display.webp"
     async with session.begin():
-        locked = await session.scalar(
-            select(CatalogueLogoOperation)
-            .where(CatalogueLogoOperation.id == operation.id)
-            .with_for_update()
-        )
+        locked = await _locked_operation(session, operation_id)
         if locked is None:
             raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
         if locked.execution_token != execution_token:
@@ -1260,24 +1306,20 @@ async def finalize_logo_operation(
     except StorageError:
         failed = await _record_failure(
             session,
-            operation.id,
+            operation_id,
             code="MEDIA_STORAGE_UNAVAILABLE",
             retryable=True,
             execution_token=execution_token,
         )
         if failed.status == "failed":
-            await _reconcile_operation_storage(session, storage, operation.id)
+            await _reconcile_operation_storage(session, storage, operation_id)
         return _operation(failed)
 
     stale = False
     try:
         async with session.begin():
-            await _lock_target(session, operation.target_kind, operation.target_key)
-            operation = await session.scalar(
-                select(CatalogueLogoOperation)
-                .where(CatalogueLogoOperation.id == operation.id)
-                .with_for_update()
-            )
+            await _lock_target(session, target_kind, target_key)
+            operation = await _locked_operation(session, operation_id)
             if operation is None or operation.owner_user_id != owner_id:
                 raise auth_error("CATALOGUE_LOGO_OPERATION_NOT_FOUND", status.HTTP_404_NOT_FOUND)
             if operation.execution_token != execution_token:
@@ -1351,10 +1393,10 @@ async def finalize_logo_operation(
             await _reconcile_operation_storage(session, storage, operation_id)
         return _operation(failed)
     if stale:
-        await _reconcile_operation_storage(session, storage, operation.id)
-        refreshed = await session.get(CatalogueLogoOperation, operation.id)
+        await _reconcile_operation_storage(session, storage, operation_id)
+        refreshed = await session.get(CatalogueLogoOperation, operation_id)
         return _operation(refreshed or operation)
-    return _operation(await _verify_activation(session, storage, operation.id))
+    return _operation(await _verify_activation(session, storage, operation_id))
 
 
 @router.post("/operations/{operation_id}/retry-verification", response_model=LogoOperationResponse)
@@ -1373,7 +1415,7 @@ async def retry_logo_verification(
     if operation.status == "succeeded":
         return _operation(operation)
     await session.rollback()
-    return _operation(await _verify_activation(session, storage, operation.id))
+    return _operation(await _verify_activation(session, storage, operation_id))
 
 
 @router.post("/{logo_id}/disable", response_model=LogoOperationResponse)

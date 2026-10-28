@@ -336,8 +336,18 @@
   width: 100%;
 }
 .public-link {
+  align-items: center;
+  border: 1px solid var(--smc-primary);
+  border-radius: var(--ov-radius-md);
+  display: inline-flex;
   font-weight: var(--ov-weight-semibold);
+  min-height: var(--ov-control-height);
+  padding: 0.6rem 0.9rem;
   text-align: center;
+  text-decoration: none;
+}
+.public-link:hover {
+  text-decoration: none;
 }
 .inline-confirm {
   background: var(--ov-warning-surface);

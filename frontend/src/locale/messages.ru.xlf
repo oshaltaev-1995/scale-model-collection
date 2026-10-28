@@ -28531,6 +28531,14 @@
         <source>Prepared candidate</source>
         <target state="final">Подготовленный кандидат</target>
       </trans-unit>
+      <trans-unit id="catalogueWorkspaceSelectedLocalFile" datatype="html">
+        <source>Selected file</source>
+        <target state="final">Выбранный файл</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceLocalFileNotPublished" datatype="html">
+        <source>Not published yet</source>
+        <target state="final">Ещё не опубликовано</target>
+      </trans-unit>
       <trans-unit id="catalogueWorkspaceEnlargePublic" datatype="html">
         <source>Enlarge the image visible in the Catalogue</source>
         <target state="final">Увеличить изображение, видимое в каталоге</target>
@@ -28643,9 +28651,21 @@
         <source>Image published</source>
         <target state="final">Изображение опубликовано</target>
       </trans-unit>
-      <trans-unit id="catalogueQuickPublishReviewRequired" datatype="html">
-        <source>Review required</source>
-        <target state="final">Требуется проверка</target>
+      <trans-unit id="catalogueQuickPublishStaleTitle" datatype="html">
+        <source>Model data changed</source>
+        <target state="final">Данные модели изменились</target>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishBlockedTitle" datatype="html">
+        <source>Publication blocked</source>
+        <target state="final">Публикация заблокирована</target>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishFailedTitle" datatype="html">
+        <source>Image processing failed</source>
+        <target state="final">Не удалось обработать изображение</target>
+      </trans-unit>
+      <trans-unit id="catalogueQuickPublishVerificationFailedTitle" datatype="html">
+        <source>Publication verification failed</source>
+        <target state="final">Не удалось проверить публикацию</target>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishUploadInterrupted" datatype="html">
         <source>The file was not fully uploaded. Choose it again and restart “Save and publish”.</source>

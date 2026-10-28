@@ -537,10 +537,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       processing: $localize`:@@catalogueQuickPublishProcessing:Preparing image`,
       advancing: $localize`:@@catalogueQuickPublishPublishing:Publishing image`,
       published: $localize`:@@catalogueQuickPublishCompleted:Image published`,
-      stale: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
-      blocked: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
-      failed: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
-      verification_failed: $localize`:@@catalogueQuickPublishReviewRequired:Review required`,
+      stale: $localize`:@@catalogueQuickPublishStaleTitle:Model data changed`,
+      blocked: $localize`:@@catalogueQuickPublishBlockedTitle:Publication blocked`,
+      failed: $localize`:@@catalogueQuickPublishFailedTitle:Image processing failed`,
+      verification_failed: $localize`:@@catalogueQuickPublishVerificationFailedTitle:Publication verification failed`,
     }[intent.status];
   }
 

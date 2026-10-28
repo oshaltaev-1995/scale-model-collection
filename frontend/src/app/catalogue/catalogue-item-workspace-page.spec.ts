@@ -273,17 +273,33 @@ describe('CatalogueItemWorkspacePage', () => {
   });
 
   it.each([
-    ['stale', 'CATALOGUE_QUICK_PUBLISH_ITEM_CHANGED', 'model details changed'],
-    ['blocked', 'CATALOGUE_ILLUSTRATION_ITEM_NOT_READY', 'not ready for image publication'],
-    ['failed', 'MEDIA_STORAGE_UNAVAILABLE', 'storage is temporarily unavailable'],
+    [
+      'stale',
+      'CATALOGUE_QUICK_PUBLISH_ITEM_CHANGED',
+      'model details changed',
+      'Model data changed',
+    ],
+    [
+      'blocked',
+      'CATALOGUE_ILLUSTRATION_ITEM_NOT_READY',
+      'not ready for image publication',
+      'Publication blocked',
+    ],
+    [
+      'failed',
+      'MEDIA_STORAGE_UNAVAILABLE',
+      'storage is temporarily unavailable',
+      'Image processing failed',
+    ],
     [
       'verification_failed',
       'CATALOGUE_QUICK_PUBLISH_VERIFICATION_FAILED',
       'could not confirm that it loads',
+      'Publication verification failed',
     ],
   ] as const)(
     'keeps the %s Quick Publish blocker visible and specific',
-    async (status, code, copy) => {
+    async (status, code, copy, title) => {
       await render();
       media.errorMessage.mockReturnValueOnce(copy);
       const component = fixture.componentInstance as unknown as {
@@ -300,7 +316,8 @@ describe('CatalogueItemWorkspacePage', () => {
       fixture.detectChanges();
 
       const root = fixture.nativeElement as HTMLElement;
-      expect(root.textContent).toContain('Review required');
+      expect(root.textContent).toContain(title);
+      expect(root.textContent).not.toContain('Review required');
       expect(root.textContent).toContain(copy);
       expect(root.textContent?.includes('Check published image')).toBe(
         status === 'verification_failed',
@@ -490,6 +507,9 @@ describe('CatalogueItemWorkspacePage', () => {
     });
     input?.dispatchEvent(new Event('change'));
     fixture.detectChanges();
+    expect(root.querySelector('.visual-panel .local-preview-stage img')).not.toBeNull();
+    expect(root.querySelector('.visual-panel .empty-image-state')).toBeNull();
+    expect(root.textContent).toContain('Not published yet');
     expect(root.textContent).toContain(
       'Confirm that you have the right to submit this image to the shared Catalogue.',
     );
@@ -543,6 +563,7 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.textContent).not.toContain('Next step');
     expect(root.textContent?.match(/Replace image/g)).toHaveLength(1);
     expect(root.textContent?.match(/View in Catalogue/g)).toHaveLength(1);
+    expect(root.querySelector('a.public-link.primary-action')).not.toBeNull();
     expect(root.textContent).not.toContain('Public image verified');
     expect(root.querySelector('.task-panel.complete')).not.toBeNull();
   });

@@ -294,7 +294,10 @@
               </div>
             </div>
 
-            <div class="image-comparison" [class.has-replacement]="isReplacement()">
+            <div
+              class="image-comparison"
+              [class.has-replacement]="isReplacement() || (!!filePreviewUrl && !!publicImageUrl())"
+            >
               @if (publicImageUrl(); as imageUrl) {
                 <figure class="image-stage public-stage">
                   <figcaption>
@@ -318,7 +321,17 @@
                 </figure>
               }
 
-              @if (quickPublishIsRunning() && !candidateImageUrl() && !publicImageUrl()) {
+              @if (filePreviewUrl) {
+                <figure class="image-stage local-preview-stage">
+                  <figcaption>
+                    <strong i18n="@@catalogueWorkspaceSelectedLocalFile">Selected file</strong>
+                    <span i18n="@@catalogueWorkspaceLocalFileNotPublished">Not published yet</span>
+                  </figcaption>
+                  <div class="image-frame">
+                    <img [src]="filePreviewUrl" [alt]="title()" />
+                  </div>
+                </figure>
+              } @else if (quickPublishIsRunning() && !candidateImageUrl() && !publicImageUrl()) {
                 <div class="processing-image-state" role="status" aria-live="polite">
                   <span class="processing-indicator" aria-hidden="true"></span>
                   <span i18n="@@catalogueQuickPublishPreparingPreview"

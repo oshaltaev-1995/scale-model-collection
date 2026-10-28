@@ -33,6 +33,7 @@ import {
   CatalogueLogoTargetDetail,
   CatalogueLogoTargetKind,
   CatalogueLogoTargetSearch,
+  CatalogueLogoUploadCommand,
   CatalogueLogoUploadIntent,
 } from '../core/catalogue-logo.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
@@ -40,6 +41,11 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 
 type SupportedMediaType = 'image/jpeg' | 'image/png' | 'image/webp';
+
+interface ReviewedLogoCommand {
+  file: File;
+  payload: Omit<CatalogueLogoUploadCommand, 'expected_content_sha256'>;
+}
 
 @Component({
   imports: [
@@ -61,9 +67,12 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   private readonly destroyRef = inject(DestroyRef);
   private readonly searches = new Subject<{ query: string; kind: CatalogueLogoTargetKind }>();
   private previewObjectUrl: string | null = null;
+  private targetLoadVersion = 0;
+  private operationLoadVersion = 0;
 
   @ViewChild('errorAlert') private errorAlert?: ElementRef<HTMLElement>;
   @ViewChild('successStatus') private successStatus?: ElementRef<HTMLElement>;
+  @ViewChild('fileInput') private fileInput?: ElementRef<HTMLInputElement>;
 
   protected readonly targets = signal<CatalogueLogoTarget[]>([]);
   protected readonly targetLoading = signal(false);
@@ -77,6 +86,8 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   protected readonly operation = signal<CatalogueLogoOperation | null>(null);
   protected readonly previewUrl = signal<string | null>(null);
   protected readonly disableDialogOpen = signal(false);
+  protected readonly editing = signal(false);
+  protected readonly newAttemptRequired = signal(false);
   protected readonly targetPickerLabel = $localize`:@@catalogueLogoTarget:Catalogue target`;
   protected readonly targetPickerPlaceholder = $localize`:@@catalogueLogoTargetSearchPlaceholder:Search by name`;
   protected readonly targetPickerEmpty = $localize`:@@catalogueLogoTargetSearchEmpty:No matching targets`;
@@ -182,23 +193,37 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected changeTargetKind(): void {
+    if (this.busy()) return;
+    this.targetLoadVersion += 1;
+    this.operationLoadVersion += 1;
     this.targetKey = '';
     this.detail.set(null);
     this.history.set([]);
     this.operation.set(null);
+    this.editing.set(false);
+    this.newAttemptRequired.set(false);
+    this.clearSelectedFile();
+    this.invalidateReview();
     this.targetQuery = '';
     this.searches.next({ query: '', kind: this.targetKind });
     void this.updateUrl(null);
   }
 
   protected selectTarget(key: string): void {
+    if (this.busy() || key === this.targetKey) return;
+    this.targetLoadVersion += 1;
+    this.operationLoadVersion += 1;
     this.targetKey = key;
+    this.detail.set(null);
+    this.history.set([]);
     this.operation.set(null);
+    this.editing.set(false);
+    this.newAttemptRequired.set(false);
+    this.clearSelectedFile();
+    this.invalidateReview();
     this.error.set('');
     this.notice.set('');
     if (!key) {
-      this.detail.set(null);
-      this.history.set([]);
       void this.updateUrl(null);
       return;
     }
@@ -207,16 +232,22 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected chooseFile(event: Event): void {
+    if (this.busy()) return;
     const file = (event.target as HTMLInputElement).files?.[0] ?? null;
     this.error.set('');
     if (file && !this.isSupportedMediaType(file.type)) {
-      this.selectedFile = null;
-      this.revokePreview();
+      this.clearSelectedFile();
       this.showError($localize`:@@catalogueLogoFileTypeError:Choose a JPEG, PNG or WebP image.`);
       return;
     }
     this.selectedFile = file;
-    this.commandKey = crypto.randomUUID();
+    this.editing.set(Boolean(file));
+    const currentOperation = this.operation();
+    if (file && currentOperation && this.operationIsSuccess(currentOperation)) {
+      this.operation.set(null);
+      void this.updateUrl(null);
+    }
+    this.invalidateReview();
     this.revokePreview();
     if (file) {
       this.previewObjectUrl = URL.createObjectURL(file);
@@ -224,10 +255,43 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     }
   }
 
+  protected chooseLogo(): void {
+    if (this.busy()) return;
+    this.editing.set(true);
+    queueMicrotask(() => this.fileInput?.nativeElement.click());
+  }
+
+  protected cancelEditing(): void {
+    if (this.busy()) return;
+    this.editing.set(false);
+    this.newAttemptRequired.set(false);
+    this.clearSelectedFile();
+    this.rightsConfirmed = false;
+    if (this.operation()?.status === 'stale') this.operation.set(null);
+    void this.updateUrl(this.operation()?.id ?? null);
+  }
+
+  protected invalidateReview(): void {
+    this.rightsConfirmed = false;
+    this.commandKey = crypto.randomUUID();
+  }
+
+  protected startNewAttempt(): void {
+    if (this.busy()) return;
+    this.operation.set(null);
+    this.newAttemptRequired.set(false);
+    this.editing.set(true);
+    this.invalidateReview();
+    this.error.set('');
+    this.notice.set(
+      $localize`:@@catalogueLogoReviewAgain:Review the current logo and confirm the replacement again before saving.`,
+    );
+    void this.updateUrl(null);
+  }
+
   protected async saveAndActivate(): Promise<void> {
-    const file = this.selectedFile;
-    const basis = this.rightsBasis;
-    if (!file || !basis || !this.canSubmit()) {
+    const command = this.captureCommand();
+    if (!command) {
       this.showError(
         $localize`:@@catalogueLogoCompleteRequired:Complete the required rights information before activation.`,
       );
@@ -237,32 +301,19 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     this.error.set('');
     this.notice.set('');
     try {
-      const checksum = await this.sha256(file);
+      const checksum = await this.sha256(command.file);
       const intent = await firstValueFrom(
         this.api.createUploadIntent({
-          target_kind: this.targetKind,
-          target_key: this.targetKey,
-          filename: file.name,
-          media_type: file.type as SupportedMediaType,
-          rights_basis: basis,
-          source_url: this.sourceUrl.trim() || null,
-          rights_holder: this.rightsHolder.trim() || null,
-          author: this.author.trim() || null,
-          usage_context: this.usageContext.trim(),
-          legal_note: this.legalNote.trim(),
-          public_attribution: this.publicAttribution.trim() || null,
-          rights_confirmed: true,
-          idempotency_key: this.commandKey,
-          expected_active_logo_id: this.detail()?.active?.id ?? null,
+          ...command.payload,
           expected_content_sha256: checksum,
         }),
       );
       this.operation.set(intent.operation);
       await this.updateUrl(intent.operation.id);
-      if (intent.upload) await this.uploadFile(intent.upload, file);
+      if (intent.upload) await this.uploadFile(intent.upload, command.file);
       const operation = await firstValueFrom(this.api.finalizeOperation(intent.operation.id));
       this.operation.set(operation);
-      await this.loadTarget();
+      await this.loadTarget(command.payload.target_kind, command.payload.target_key);
       if (operation.status === 'succeeded') {
         this.notice.set($localize`:@@catalogueLogoActivated:Logo saved and activated.`);
         this.resetFormAfterSuccess();
@@ -290,23 +341,69 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected async resumeOperation(): Promise<void> {
-    const current = this.operation();
-    if (!current || this.busy()) return;
+    const selected = this.operation();
+    if (!selected || this.busy()) return;
     this.busy.set(true);
     this.error.set('');
     try {
-      const result =
-        current.status === 'succeeded_preview_unavailable'
-          ? await firstValueFrom(this.api.retryVerification(current.id))
-          : await firstValueFrom(this.api.finalizeOperation(current.id));
+      const current = await firstValueFrom(this.api.getOperation(selected.id));
+      if (!this.operationMatchesTarget(current)) {
+        this.showError(
+          $localize`:@@catalogueLogoOperationTargetMismatch:This saved operation belongs to another Catalogue target.`,
+        );
+        return;
+      }
+      this.operation.set(current);
+      let result = current;
+      if (
+        current.status === 'awaiting_upload' ||
+        (current.status === 'failed' && current.retryable)
+      ) {
+        const file = this.selectedFile;
+        if (!file) {
+          this.editing.set(true);
+          this.showError(
+            $localize`:@@catalogueLogoSelectOriginalFile:Select the same local file again to continue this saved upload.`,
+          );
+          return;
+        }
+        const resume = await firstValueFrom(this.api.resumeUpload(current.id));
+        const checksum = await this.sha256(file);
+        if (checksum !== resume.expected_content_sha256) {
+          this.showError(
+            $localize`:@@catalogueLogoRecoveryFileMismatch:The selected file does not match the file authorized for this operation.`,
+          );
+          return;
+        }
+        if (!resume.upload) {
+          this.operation.set(resume.operation);
+          this.showError(
+            $localize`:@@catalogueLogoStatusChanged:The saved operation changed. Check its current status before continuing.`,
+          );
+          return;
+        }
+        await this.uploadFile(resume.upload, file);
+        result = await firstValueFrom(this.api.finalizeOperation(current.id));
+      } else if (current.status === 'succeeded_preview_unavailable') {
+        result = await firstValueFrom(this.api.retryVerification(current.id));
+      } else if (current.status === 'processing' || current.status === 'activated') {
+        result = await firstValueFrom(this.api.finalizeOperation(current.id));
+      }
       this.operation.set(result);
       await this.loadTarget();
       if (result.status === 'succeeded') {
         this.notice.set($localize`:@@catalogueLogoVerified:Activation is verified.`);
+        this.resetFormAfterSuccess();
+        queueMicrotask(() => this.successStatus?.nativeElement.focus());
+      } else if (result.status === 'succeeded_preview_unavailable') {
+        this.notice.set(
+          $localize`:@@catalogueLogoActivatedPreviewUnavailable:Logo activated. Its preview is temporarily unavailable.`,
+        );
+        this.resetFormAfterSuccess();
         queueMicrotask(() => this.successStatus?.nativeElement.focus());
       } else if (result.status === 'processing') {
         this.notice.set(
-          $localize`:@@catalogueLogoStillProcessing:This exact operation is still processing.`,
+          $localize`:@@catalogueLogoStillProcessing:Logo processing is still in progress.`,
         );
       } else {
         this.showOperationFailure(result);
@@ -372,11 +469,12 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   protected async loadMoreHistory(): Promise<void> {
     const cursor = this.historyNextCursor();
     if (!cursor || !this.targetKey || this.busy()) return;
+    const kind = this.targetKind;
+    const key = this.targetKey;
     this.busy.set(true);
     try {
-      const page = await firstValueFrom(
-        this.api.getTarget(this.targetKind, this.targetKey, cursor),
-      );
+      const page = await firstValueFrom(this.api.getTarget(kind, key, cursor));
+      if (this.targetKind !== kind || this.targetKey !== key) return;
       const known = new Set(this.history().map((row) => row.id));
       this.history.update((rows) => [...rows, ...page.history.filter((row) => !known.has(row.id))]);
       this.historyNextCursor.set(page.history_next_cursor);
@@ -388,14 +486,27 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected canSubmit(): boolean {
+    const loaded = this.detail();
+    const currentOperation = this.operation();
     if (
       this.busy() ||
+      !this.editing() ||
+      this.newAttemptRequired() ||
       !this.targetKey ||
+      !loaded ||
+      loaded.target.kind !== this.targetKind ||
+      loaded.target.key !== this.targetKey ||
       !this.selectedFile ||
       !this.rightsBasis ||
       !this.rightsConfirmed ||
       this.usageContext.trim().length < 10 ||
       this.legalNote.trim().length < 10
+    ) {
+      return false;
+    }
+    if (
+      currentOperation &&
+      !['succeeded', 'succeeded_preview_unavailable'].includes(currentOperation.status)
     ) {
       return false;
     }
@@ -486,39 +597,110 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     );
   }
 
-  private async loadTarget(): Promise<void> {
-    if (!this.targetKey) return;
+  protected operationNeedsFile(operation: CatalogueLogoOperation): boolean {
+    return (
+      operation.status === 'awaiting_upload' ||
+      (operation.status === 'failed' && operation.retryable)
+    );
+  }
+
+  protected operationIsSuccess(operation: CatalogueLogoOperation): boolean {
+    return operation.status === 'succeeded' || operation.status === 'succeeded_preview_unavailable';
+  }
+
+  protected canEditRights(): boolean {
+    const current = this.operation();
+    return !current || this.operationIsSuccess(current);
+  }
+
+  private async loadTarget(
+    kind: CatalogueLogoTargetKind = this.targetKind,
+    key: string = this.targetKey,
+  ): Promise<void> {
+    if (!key) return;
+    const version = ++this.targetLoadVersion;
     this.targetLoading.set(true);
     try {
-      const result = await firstValueFrom(this.api.getTarget(this.targetKind, this.targetKey));
+      const result = await firstValueFrom(this.api.getTarget(kind, key));
+      if (
+        version !== this.targetLoadVersion ||
+        this.targetKind !== kind ||
+        this.targetKey !== key
+      ) {
+        return;
+      }
+      if (result.target.kind !== kind || result.target.key !== key) {
+        this.detail.set(null);
+        this.showError(
+          $localize`:@@catalogueLogoDetailMismatch:The Catalogue target response did not match the selected target.`,
+        );
+        return;
+      }
       this.detail.set(result);
       this.history.set(result.history);
       this.historyNextCursor.set(result.history_next_cursor);
       const existing = this.targets().some((target) => target.key === result.target.key);
       if (!existing) this.targets.update((targets) => [result.target, ...targets]);
-      if (!this.operation() && result.latest_operation) this.operation.set(result.latest_operation);
+      if (
+        !this.operation() &&
+        result.latest_operation &&
+        result.latest_operation.target_kind === kind &&
+        result.latest_operation.target_key === key
+      ) {
+        this.operation.set(result.latest_operation);
+      }
     } catch {
-      this.detail.set(null);
-      this.showError($localize`:@@catalogueLogoDetailError:Could not load this Catalogue target.`);
+      if (
+        version === this.targetLoadVersion &&
+        this.targetKind === kind &&
+        this.targetKey === key
+      ) {
+        this.detail.set(null);
+        this.showError(
+          $localize`:@@catalogueLogoDetailError:Could not load this Catalogue target.`,
+        );
+      }
     } finally {
-      this.targetLoading.set(false);
+      if (version === this.targetLoadVersion) this.targetLoading.set(false);
     }
   }
 
   private async loadOperation(operationId: string): Promise<void> {
+    const version = ++this.operationLoadVersion;
     try {
       const result = await firstValueFrom(this.api.getOperation(operationId));
-      this.operation.set(result);
+      if (version !== this.operationLoadVersion) return;
+      if (this.targetKey && !this.operationMatchesTarget(result)) {
+        this.showError(
+          $localize`:@@catalogueLogoOperationTargetMismatch:This saved operation belongs to another Catalogue target.`,
+        );
+        return;
+      }
       if (!this.targetKey) {
         this.targetKind = result.target_kind;
         this.targetKey = result.target_key;
         this.searches.next({ query: '', kind: this.targetKind });
         await this.loadTarget();
       }
+      if (version !== this.operationLoadVersion || !this.operationMatchesTarget(result)) return;
+      this.operation.set(result);
+      if (result.status === 'succeeded') {
+        this.notice.set($localize`:@@catalogueLogoActivatedShort:Logo activated`);
+        this.resetFormAfterSuccess();
+      } else if (result.status === 'succeeded_preview_unavailable') {
+        this.notice.set(
+          $localize`:@@catalogueLogoActivatedPreviewUnavailable:Logo activated. Its preview is temporarily unavailable.`,
+        );
+        this.resetFormAfterSuccess();
+      } else if (this.operationNeedsFile(result)) {
+        this.editing.set(true);
+      }
     } catch {
-      this.showError(
-        $localize`:@@catalogueLogoStatusError:Could not check this activation right now.`,
-      );
+      if (version === this.operationLoadVersion) {
+        this.showError(
+          $localize`:@@catalogueLogoStatusError:Could not check this activation right now.`,
+        );
+      }
     }
   }
 
@@ -535,11 +717,14 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
 
   private showOperationFailure(operation: CatalogueLogoOperation): void {
     if (operation.status === 'stale') {
+      this.newAttemptRequired.set(true);
+      this.editing.set(Boolean(this.selectedFile));
       this.showError(
         $localize`:@@catalogueLogoStaleError:The active logo changed before this operation completed. The reviewed replacement was not activated.`,
       );
       return;
     }
+    if (!operation.retryable) this.newAttemptRequired.set(true);
     this.showError(
       operation.retryable
         ? $localize`:@@catalogueLogoRetryableError:A temporary error interrupted this exact activation. It can be retried safely.`
@@ -554,10 +739,47 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   private resetFormAfterSuccess(): void {
-    this.selectedFile = null;
+    this.editing.set(false);
+    this.newAttemptRequired.set(false);
+    this.clearSelectedFile();
     this.rightsConfirmed = false;
     this.commandKey = crypto.randomUUID();
+  }
+
+  private captureCommand(): ReviewedLogoCommand | null {
+    const file = this.selectedFile;
+    const basis = this.rightsBasis;
+    const target = this.detail()?.target;
+    if (!file || !basis || !target || !this.canSubmit()) return null;
+    return {
+      file,
+      payload: {
+        target_kind: target.kind,
+        target_key: target.key,
+        filename: file.name,
+        media_type: file.type as SupportedMediaType,
+        rights_basis: basis,
+        source_url: this.sourceUrl.trim() || null,
+        rights_holder: this.rightsHolder.trim() || null,
+        author: this.author.trim() || null,
+        usage_context: this.usageContext.trim(),
+        legal_note: this.legalNote.trim(),
+        public_attribution: this.publicAttribution.trim() || null,
+        rights_confirmed: true,
+        idempotency_key: this.commandKey,
+        expected_active_logo_id: this.detail()?.active?.id ?? null,
+      },
+    };
+  }
+
+  private operationMatchesTarget(operation: CatalogueLogoOperation): boolean {
+    return operation.target_kind === this.targetKind && operation.target_key === this.targetKey;
+  }
+
+  private clearSelectedFile(): void {
+    this.selectedFile = null;
     this.revokePreview();
+    if (this.fileInput) this.fileInput.nativeElement.value = '';
   }
 
   private revokePreview(): void {

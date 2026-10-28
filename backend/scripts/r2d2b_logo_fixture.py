@@ -15,16 +15,23 @@ from r2b2c_owner_fixture import (
     _remove_fixture,
     _seed_fixture,
 )
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.engine import make_url
 
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
-from scale_model_collection.models import AuditEvent, CatalogueLogo, CatalogueLogoOperation
+from scale_model_collection.models import (
+    AuditEvent,
+    CatalogueLogo,
+    CatalogueLogoOperation,
+    CatalogueManufacturer,
+)
 from scale_model_collection.storage import ObjectStorage, build_object_storage
 
 TARGET_KIND = "manufacturer"
 TARGET_KEY = str(MANUFACTURER_ID)
+TARGET_NAME_EN = "Nordic Heritage Model Works — Archive Edition"
+TARGET_NAME_RU = "Мануфактура исторических моделей «Северное наследие»"
 
 
 def _isolated_database_url() -> str:
@@ -111,21 +118,36 @@ async def _seed_r2d2b_fixture(database: Database, storage: ObjectStorage) -> Non
     await _remove_logo_fixture(database, storage)
     await _remove_fixture(database)
     await _seed_fixture(database)
+    async with database.sessions.begin() as session:
+        await session.execute(
+            update(CatalogueManufacturer)
+            .where(CatalogueManufacturer.id == MANUFACTURER_ID)
+            .values(
+                name=TARGET_NAME_EN,
+                normalized_name=TARGET_NAME_EN.casefold(),
+                display_name_en=TARGET_NAME_EN,
+                display_name_ru=TARGET_NAME_RU,
+            )
+        )
 
 
 async def _verify_r2d2b_fixture(database: Database, storage: ObjectStorage) -> None:
     logos, operations = await _fixture_rows(database)
-    assert len(logos) == 2
-    assert {row.status for row in logos} == {"disabled"}
+    assert len(logos) == 5
+    assert [row.status for row in logos].count("disabled") == 4
+    assert [row.status for row in logos].count("failed") == 1
+    completed_logos = [row for row in logos if row.status == "disabled"]
     assert all(
-        row.content_sha256 and row.original_storage_key and row.display_storage_key for row in logos
+        row.content_sha256 and row.original_storage_key and row.display_storage_key
+        for row in completed_logos
     )
-    assert len({row.content_sha256 for row in logos}) == 2
+    assert len({row.content_sha256 for row in completed_logos}) == 4
 
     activate = [row for row in operations if row.operation_kind == "activate"]
     disable = [row for row in operations if row.operation_kind == "disable"]
-    assert len(activate) == 2
-    assert all(row.status == "succeeded" and row.verified_at for row in activate)
+    assert len(activate) == 5
+    assert len([row for row in activate if row.status == "succeeded" and row.verified_at]) == 4
+    assert len([row for row in activate if row.status == "stale"]) == 1
     assert len(disable) == 1
     assert disable[0].status == "succeeded"
     assert disable[0].result_code == "CATALOGUE_LOGO_DISABLED"
@@ -141,15 +163,19 @@ async def _verify_r2d2b_fixture(database: Database, storage: ObjectStorage) -> N
             )
             == 0
         )
-        assert (
-            await session.scalar(
-                select(func.count(AuditEvent.id)).where(
+        activation_audits = list(
+            await session.scalars(
+                select(AuditEvent).where(
                     AuditEvent.resource_id.in_([row.id for row in operations]),
                     AuditEvent.action == "catalogue.logo_activated",
                 )
             )
-            == 2
         )
+        assert len(activation_audits) == 4
+        assert len({row.resource_id for row in activation_audits}) == 4
+        assert {row.id for row in activate if row.status == "succeeded"} == {
+            row.resource_id for row in activation_audits
+        }
         assert (
             await session.scalar(
                 select(func.count(AuditEvent.id)).where(
@@ -160,13 +186,13 @@ async def _verify_r2d2b_fixture(database: Database, storage: ObjectStorage) -> N
             == 1
         )
 
-    for row in logos:
+    for row in completed_logos:
         original = await storage.head(key=row.original_storage_key or "")
         derivative = await storage.head(key=row.display_storage_key or "")
         assert original.byte_size > 0
         assert derivative.byte_size > 0
         assert derivative.content_type == "image/webp"
-    print("PASS R2D.2B logo fixture verified", flush=True)
+    print("PASS R2D.2B.1 logo fixture verified", flush=True)
 
 
 async def _run(command: str) -> None:

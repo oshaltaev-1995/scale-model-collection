@@ -123,6 +123,10 @@ export interface CatalogueLogoUploadIntent {
   } | null;
 }
 
+export interface CatalogueLogoUploadResume extends CatalogueLogoUploadIntent {
+  expected_content_sha256: string;
+}
+
 export interface CatalogueLogoUploadCommand {
   target_kind: CatalogueLogoTargetKind;
   target_key: string;
@@ -189,6 +193,13 @@ export class CatalogueLogoService {
   finalizeOperation(id: string): Observable<CatalogueLogoOperation> {
     return this.http.post<CatalogueLogoOperation>(
       `${this.apiBase}/catalogue/logos/operations/${encodeURIComponent(id)}/finalize`,
+      {},
+    );
+  }
+
+  resumeUpload(id: string): Observable<CatalogueLogoUploadResume> {
+    return this.http.post<CatalogueLogoUploadResume>(
+      `${this.apiBase}/catalogue/logos/operations/${encodeURIComponent(id)}/resume-upload`,
       {},
     );
   }

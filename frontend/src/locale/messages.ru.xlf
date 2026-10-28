@@ -29897,7 +29897,7 @@
       </trans-unit>
       <trans-unit id="catalogueLogoStaleExplanation" datatype="html">
         <source>The public version was preserved. Review the current logo before starting again.</source>
-        <target state="final">Публичная версия сохранена. Перед новой попыткой проверьте текущий логотип.</target>
+        <target state="final">Текущий публичный логотип сохранён. Проверьте его перед новой попыткой.</target>
       </trans-unit>
       <trans-unit id="catalogueLogoProcessingExplanation" datatype="html">
         <source>This exact operation is durable; reloading the page will not create another activation.</source>
@@ -29937,7 +29937,7 @@
       </trans-unit>
       <trans-unit id="catalogueLogoCurrent" datatype="html">
         <source>Current public logo</source>
-        <target state="final">Текущий публичный логотип</target>
+        <target state="final">Текущий логотип</target>
       </trans-unit>
       <trans-unit id="catalogueLogoStatusActive" datatype="html">
         <source>Active</source>
@@ -29957,7 +29957,7 @@
       </trans-unit>
       <trans-unit id="catalogueLogoTextFallbackActive" datatype="html">
         <source>Public navigation currently uses the text name.</source>
-        <target state="final">В публичной навигации сейчас используется текстовое название.</target>
+        <target state="final">Сейчас каталог использует текстовое название.</target>
       </trans-unit>
       <trans-unit id="catalogueLogoProposed" datatype="html">
         <source>Proposed replacement</source>
@@ -29989,7 +29989,7 @@
       </trans-unit>
       <trans-unit id="catalogueLogoRightsInfo" datatype="html">
         <source>Choose the basis that actually applies to this file. The system does not infer rights from an image or URL.</source>
-        <target state="final">Выберите основание, которое действительно относится к этому файлу. Система не определяет права по изображению или ссылке.</target>
+        <target state="final">Выберите основание, которое действительно относится к файлу. Система не определяет права автоматически.</target>
       </trans-unit>
       <trans-unit id="catalogueLogoUsageInfoLabel" datatype="html">
         <source>About display context</source>
@@ -30005,15 +30005,15 @@
       </trans-unit>
       <trans-unit id="catalogueLogoLegalInfo" datatype="html">
         <source>Record the review or permission that applies to this exact file and use. This note remains protected from public Catalogue responses.</source>
-        <target state="final">Зафиксируйте проверку или разрешение, относящиеся именно к этому файлу и способу использования. Примечание не попадает в публичные ответы каталога.</target>
+        <target state="final">Зафиксируйте проверку или разрешение для файла. Примечание остаётся закрытым.</target>
       </trans-unit>
       <trans-unit id="catalogueLogoRightsConfirmation" datatype="html">
         <source>I confirm that the documented basis permits this exact image to be used for this Catalogue target.</source>
-        <target state="final">Подтверждаю, что указанное основание разрешает использовать именно это изображение для выбранного раздела каталога.</target>
+        <target state="final">Подтверждаю, что указанное основание разрешает использовать это изображение для выбранного объекта каталога.</target>
       </trans-unit>
       <trans-unit id="catalogueLogoActivationConsequence" datatype="html">
         <source>On success this version replaces the current public logo. The previous version and its history are preserved.</source>
-        <target state="final">После успешной активации эта версия заменит текущий публичный логотип. Предыдущая версия и её история сохранятся.</target>
+        <target state="final">После активации новый логотип заменит публичную версию. Предыдущие версии останутся в истории.</target>
       </trans-unit>
       <trans-unit id="catalogueLogoActivating" datatype="html">
         <source>Saving and activating…</source>
@@ -30170,6 +30170,110 @@
       <trans-unit id="catalogueLogoNewIntentError" datatype="html">
         <source>This file could not be activated. Review the file and start a new attempt.</source>
         <target state="final">Не удалось активировать этот файл. Проверьте его и начните новую попытку.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSimpleTitle" datatype="html">
+        <source>Logos</source>
+        <target state="final">Логотипы</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSimpleIntro" datatype="html">
+        <source>Add or replace the logo shown beside a Catalogue name.</source>
+        <target state="final">Добавьте или замените логотип рядом с названием в каталоге.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAddFirstHint" datatype="html">
+        <source>Choose a transparent PNG, JPEG or WebP file when it is ready.</source>
+        <target state="final">Выберите готовый PNG с прозрачностью, JPEG или WebP.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoReplace" datatype="html">
+        <source>Replace logo</source>
+        <target state="final">Заменить логотип</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAdd" datatype="html">
+        <source>Add logo</source>
+        <target state="final">Добавить логотип</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCheckPreview" datatype="html">
+        <source>Check preview</source>
+        <target state="final">Проверить предпросмотр</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRecoveryChooseFile" datatype="html">
+        <source>Select the same local file again. It will be checked against the saved checksum.</source>
+        <target state="final">Снова выберите тот же файл. Система сверит его с сохранённой контрольной суммой.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProcessingExplanationSimple" datatype="html">
+        <source>The saved operation can be checked without creating another activation.</source>
+        <target state="final">Сохранённую операцию можно проверить без создания новой активации.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStartReviewedAttempt" datatype="html">
+        <source>Review and try again</source>
+        <target state="final">Проверить и повторить</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSelectSameFile" datatype="html">
+        <source>Select the same file</source>
+        <target state="final">Выбрать тот же файл</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRetryUpload" datatype="html">
+        <source>Retry upload</source>
+        <target state="final">Повторить загрузку</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCheckProgress" datatype="html">
+        <source>Check progress</source>
+        <target state="final">Проверить состояние</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoEditorHint" datatype="html">
+        <source>Review the image and document its permitted use.</source>
+        <target state="final">Проверьте изображение и укажите разрешённый способ использования.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNewImage" datatype="html">
+        <source>New logo</source>
+        <target state="final">Новый логотип</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChooseAnotherFile" datatype="html">
+        <source>Choose another file</source>
+        <target state="final">Выбрать другой файл</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChooseFile" datatype="html">
+        <source>Choose a logo file</source>
+        <target state="final">Выбрать файл логотипа</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoFileHintSimple" datatype="html">
+        <source>PNG, JPEG or WebP · up to 20 MB</source>
+        <target state="final">PNG, JPEG или WebP · до 20 МБ</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsTitleSimple" datatype="html">
+        <source>Rights and source</source>
+        <target state="final">Права и источник</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLatestOperation" datatype="html">
+        <source>Latest operation</source>
+        <target state="final">Последняя операция</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStartTextSimple" datatype="html">
+        <source>Choose a Catalogue target to see its current logo.</source>
+        <target state="final">Выберите объект каталога, чтобы увидеть его текущий логотип.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoReviewAgain" datatype="html">
+        <source>Review the current logo and confirm the replacement again before saving.</source>
+        <target state="final">Проверьте текущий логотип и заново подтвердите замену перед сохранением.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSelectOriginalFile" datatype="html">
+        <source>Select the same local file again to continue this saved upload.</source>
+        <target state="final">Снова выберите тот же локальный файл, чтобы продолжить сохранённую загрузку.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRecoveryFileMismatch" datatype="html">
+        <source>The selected file does not match the file authorized for this operation.</source>
+        <target state="final">Выбранный файл не совпадает с файлом, разрешённым для этой операции.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusChanged" datatype="html">
+        <source>The saved operation changed. Check its current status before continuing.</source>
+        <target state="final">Состояние сохранённой операции изменилось. Проверьте его перед продолжением.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoOperationTargetMismatch" datatype="html">
+        <source>This saved operation belongs to another Catalogue target.</source>
+        <target state="final">Эта сохранённая операция относится к другому объекту каталога.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDetailMismatch" datatype="html">
+        <source>The loaded Catalogue target does not match your selection.</source>
+        <target state="final">Загруженный объект каталога не совпадает с выбранным.</target>
       </trans-unit>
     </body>
   </file>

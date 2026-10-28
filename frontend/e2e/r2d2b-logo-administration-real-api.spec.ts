@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
-import { Browser, BrowserContext, expect, Page, test } from '@playwright/test';
+import { Browser, BrowserContext, expect, Locator, Page, Route, test } from '@playwright/test';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -11,21 +12,21 @@ const reviewerEmail = 'r2b2c-reviewer@example.com';
 const ordinaryEmail = 'r2b2c-ordinary@example.com';
 const password = 'bounded R2B2C browser passphrase';
 const manufacturerId = '72b2c000-0000-4000-8000-000000000003';
-const manufacturerName = 'R2B2C Browser Fixture Maker';
-const privateLegalSentinel = 'R2D2B-PRIVATE-LEGAL-SENTINEL exact Owner evidence.';
+const manufacturerNameEn = 'Nordic Heritage Model Works — Archive Edition';
+const manufacturerNameRu = 'Мануфактура исторических моделей «Северное наследие»';
+const privateLegalSentinel = 'R2D2B1-PRIVATE-LEGAL-SENTINEL exact Owner evidence.';
 const evidenceDirectory = process.env['SMC_R2D2B_EVIDENCE_DIR'];
 
-let firstLogoId = '';
-let replacementLogoId = '';
-let replacementOperationId = '';
+let finalLogoId = '';
+let lostResponseOperationId = '';
 
 test.describe.configure({ mode: 'serial' });
 test.skip(
   process.env['SMC_R2D2B_REAL_LOGOS'] !== '1',
-  'requires the guarded R2D.2B isolated real-API fixture',
+  'requires the guarded R2D.2B.1 isolated real-API fixture',
 );
 
-test('Owner uses bounded target search while other roles cannot open logo administration', async ({
+test('compact Owner target view is searchable and administration remains Owner-only', async ({
   browser,
 }) => {
   test.setTimeout(120_000);
@@ -33,48 +34,49 @@ test('Owner uses bounded target search while other roles cannot open logo admini
   try {
     await login(owner, ownerEmail);
     const response = await owner.request.get(
-      `${gatewayOrigin}/api/v1/catalogue/logos/targets?q=R2B2C&target_kind=manufacturer&limit=1`,
+      `${gatewayOrigin}/api/v1/catalogue/logos/targets?q=Heritage&target_kind=manufacturer&limit=1`,
+      { headers: { 'X-OMA-Locale': 'en' } },
     );
     expect(response.status()).toBe(200);
     const body = (await response.json()) as {
-      items: Array<{ key: string; kind: string; label: string; parent_label: string | null }>;
+      items: { key: string; kind: string; label: string; parent_label: string | null }[];
       limit: number;
-      next_cursor: string | null;
     };
     expect(body.limit).toBe(1);
-    expect(body.items).toHaveLength(1);
-    expect(body.items[0]).toMatchObject({
-      key: manufacturerId,
-      kind: 'manufacturer',
-      label: manufacturerName,
-      parent_label: null,
-    });
+    expect(body.items).toEqual([
+      {
+        key: manufacturerId,
+        kind: 'manufacturer',
+        label: manufacturerNameEn,
+        parent_label: null,
+        editorial_state: 'published',
+      },
+    ]);
 
     const page = await owner.newPage();
     await page.goto(`${englishOrigin}/catalogue/logos?returnTo=%2Fcatalogue%2Fmanage`);
     const picker = page.locator('app-searchable-picker input[role="combobox"]');
-    await picker.fill('R2B2C Browser');
-    await page.getByRole('option').filter({ hasText: manufacturerName }).click();
+    await picker.fill('Heritage');
+    await page.getByRole('option').filter({ hasText: manufacturerNameEn }).click();
     await expect(page).toHaveURL(new RegExp(`target=${manufacturerId}`, 'u'));
-    await expect(page.getByRole('heading', { name: manufacturerName })).toBeVisible();
+    await expect(page.getByRole('heading', { name: manufacturerNameEn })).toBeVisible();
     await expect(page.getByText('No logo', { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Add logo' })).toBeVisible();
+    await expectUsefulActionInViewport(page, page.getByRole('button', { name: 'Add logo' }));
     await expectNoOverflow(page);
-    await capture(page, '01-owner-target-search-en-light-1440.png');
+    await capture(page, '01-compact-empty-en-light-1440.png');
   } finally {
     await owner.close();
   }
 
-  for (const [email, expected] of [
-    [reviewerEmail, 403],
-    [ordinaryEmail, 403],
-  ] as const) {
+  for (const email of [reviewerEmail, ordinaryEmail]) {
     const context = await browser.newContext();
     try {
       await login(context, email);
       const response = await context.request.get(
-        `${gatewayOrigin}/api/v1/catalogue/logos/targets?q=R2B2C`,
+        `${gatewayOrigin}/api/v1/catalogue/logos/targets?q=Heritage`,
       );
-      expect(response.status()).toBe(expected);
+      expect(response.status()).toBe(403);
     } finally {
       await context.close();
     }
@@ -82,43 +84,39 @@ test('Owner uses bounded target search while other roles cannot open logo admini
 
   const guest = await browser.newContext();
   try {
-    const response = await guest.request.get(
-      `${gatewayOrigin}/api/v1/catalogue/logos/targets?q=R2B2C`,
-    );
-    expect(response.status()).toBe(401);
+    expect(
+      (
+        await guest.request.get(`${gatewayOrigin}/api/v1/catalogue/logos/targets?q=Heritage`)
+      ).status(),
+    ).toBe(401);
   } finally {
     await guest.close();
   }
 });
 
-test('Owner activates, replaces, reloads, and disables exact real logo versions', async ({
+test('real stale conflict, reviewed retry and lost-response recovery preserve exact intent', async ({
   browser,
   context,
   page,
 }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(420_000);
   await login(context, ownerEmail);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(
     `${englishOrigin}/catalogue/logos?kind=manufacturer&target=${manufacturerId}&returnTo=%2Fcatalogue%2Fmanage`,
   );
-  await expect(page.getByRole('heading', { name: manufacturerName })).toBeVisible();
+  await expect(page.getByRole('heading', { name: manufacturerNameEn })).toBeVisible();
 
-  await prepareGeneratedLogo(
-    page,
-    await syntheticLogo(page, 'OMA FIRST', '#3d3328', '#d99c62'),
-    'r2d2b-first-logo.png',
-  );
+  const firstBytes = await syntheticLogo(page, 'NORDIC', '#3d3328', '#d99c62');
+  await openEditorWithGeneratedLogo(page, firstBytes, 'nordic-first.png', 'Add logo');
   await expect(page.getByRole('button', { name: 'Save and activate' })).toBeEnabled();
   await expectNoOverflow(page);
-  await capture(page, '02-first-logo-ready-en-light-1440.png');
+  await capture(page, '02-complete-editor-en-light-1440.png', true);
   await saveAndActivate(page, 'Logo saved and activated.');
 
   let detail = await ownerTarget(context);
-  firstLogoId = detail.active?.id ?? '';
+  const firstLogoId = detail.active?.id ?? '';
   expect(firstLogoId).not.toBe('');
-  const firstOperationId = detail.latest_operation?.id ?? '';
-  expect(firstOperationId).not.toBe('');
   const firstPublic = await publicManufacturer(browser);
   expect(firstPublic.manufacturer.logo_url).toBeTruthy();
   expect(firstPublic.serialized).not.toContain(privateLegalSentinel);
@@ -129,120 +127,157 @@ test('Owner activates, replaces, reloads, and disables exact real logo versions'
 
   await page.getByLabel('Appearance').selectOption('dark');
   await page.setViewportSize({ width: 768, height: 1024 });
-  await prepareGeneratedLogo(
+  const reviewedReplacement = await syntheticLogo(page, 'REVIEWED', '#233d48', '#a6c3bf');
+  await openEditorWithGeneratedLogo(
     page,
-    await syntheticLogo(page, 'OMA REPLACEMENT', '#233d48', '#a6c3bf'),
-    'r2d2b-replacement-logo.png',
+    reviewedReplacement,
+    'nordic-reviewed-replacement.png',
+    'Replace logo',
   );
-  await expect(page.locator('.current-card img')).toBeVisible();
-  await expect(page.locator('.proposed-card img')).toBeVisible();
+  await expect(page.locator('.image-card img')).toHaveCount(2);
   await expectNoOverflow(page);
-  await page.locator('.image-comparison').scrollIntoViewIfNeeded();
-  await capture(page, '03-current-and-replacement-en-dark-768.png');
+  await capture(page, '03-bounded-comparison-en-dark-768.png', true);
+
+  let releaseFirstFinalize!: () => void;
+  const finalizeRelease = new Promise<void>((resolve) => {
+    releaseFirstFinalize = resolve;
+  });
+  let firstFinalizeReached!: () => void;
+  const finalizeReached = new Promise<void>((resolve) => {
+    firstFinalizeReached = resolve;
+  });
+  await page.route(
+    '**/api/v1/catalogue/logos/operations/*/finalize',
+    async (route) => {
+      firstFinalizeReached();
+      await finalizeRelease;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+
+  await page.getByRole('button', { name: 'Save and activate' }).click();
+  await finalizeReached;
+  const competingSession = await browser.newContext();
+  try {
+    await login(competingSession, ownerEmail);
+    const competingBytes = await syntheticLogo(page, 'SECOND SESSION', '#553044', '#ddb484');
+    const competitor = await activateViaApi(competingSession, competingBytes, firstLogoId);
+    expect(competitor.status).toBe('succeeded');
+  } finally {
+    await competingSession.close();
+  }
+  releaseFirstFinalize();
+
+  await expect(page.getByRole('alert')).toContainText(
+    'The active logo changed before this operation completed',
+  );
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.locator('.recovery-panel').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('button', { name: 'Review and try again' })).toBeVisible();
+  await expectNoOverflow(page);
+  await capture(page, '04-real-stale-recovery-en-dark-320.png');
+
+  await page.getByRole('button', { name: 'Review and try again' }).click();
+  const renewedConfirmation = page.locator('input[name="logoRightsConfirmed"]');
+  await expect(renewedConfirmation).not.toBeChecked();
+  await renewedConfirmation.check();
   await saveAndActivate(page, 'Logo saved and activated.');
 
   detail = await ownerTarget(context);
-  replacementLogoId = detail.active?.id ?? '';
-  replacementOperationId = detail.latest_operation?.id ?? '';
-  expect(replacementLogoId).not.toBe('');
-  expect(replacementLogoId).not.toBe(firstLogoId);
-  expect(replacementOperationId).not.toBe(firstOperationId);
-  expect(detail.history.map((row) => row.id)).toEqual(
-    expect.arrayContaining([firstLogoId, replacementLogoId]),
-  );
-
-  const replacementPublic = await publicManufacturer(browser);
-  expect(replacementPublic.manufacturer.logo_url).toBeTruthy();
-  expect(replacementPublic.manufacturer.logo_url).not.toBe(firstPublic.manufacturer.logo_url);
-  expect(replacementPublic.serialized).not.toContain(privateLegalSentinel);
-  await expectImageBytes(replacementPublic.context, replacementPublic.manufacturer.logo_url ?? '');
-  await replacementPublic.context.close();
-
-  const operationStatus = await context.request.get(
-    `${gatewayOrigin}/api/v1/catalogue/logos/operations/${replacementOperationId}`,
-  );
-  expect(operationStatus.status()).toBe(200);
-  const operationStatusBody = (await operationStatus.json()) as Record<string, unknown>;
-  expect(operationStatusBody).toMatchObject({
-    id: replacementOperationId,
-    logo_id: replacementLogoId,
-    status: 'succeeded',
-  });
-  expect(JSON.stringify(operationStatusBody)).not.toContain('preview_url');
-
-  await page.reload();
-  await expect(page.getByText('Logo activated', { exact: true })).toBeVisible();
-  await expect(page.locator('.current-card img')).toBeVisible();
+  const reviewedLogoId = detail.active?.id ?? '';
+  const reviewedOperationId = detail.latest_operation?.id ?? '';
+  expect(reviewedLogoId).not.toBe('');
+  expect(reviewedOperationId).not.toBe('');
+  const reviewedHash = createHash('sha256').update(reviewedReplacement).digest('hex');
+  expect(
+    detail.history.filter((row) => row.technical.content_sha256 === reviewedHash),
+  ).toHaveLength(1);
 
   await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'light'));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(
-    `${russianOrigin}/catalogue/logos?kind=manufacturer&target=${manufacturerId}&operation=${replacementOperationId}&returnTo=%2Fcatalogue%2Fmanage`,
+    `${russianOrigin}/catalogue/logos?kind=manufacturer&target=${manufacturerId}&operation=${reviewedOperationId}&returnTo=%2Fcatalogue%2Fmanage`,
   );
-  await expect(page.getByText('Логотип активирован', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: manufacturerNameRu })).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('Логотип активирован');
+  await expect(page.locator('.current-stage img')).toBeVisible();
+  await expectUsefulActionInViewport(page, page.getByRole('button', { name: 'Заменить логотип' }));
   await expectNoOverflow(page);
-  await capture(page, '04-reloaded-operation-ru-light-390.png');
+  await capture(page, '05-calm-success-ru-light-390.png');
 
-  await page.setViewportSize({ width: 320, height: 760 });
-  await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await prepareGeneratedLogo(
+  await page.evaluate(() => {
+    localStorage.setItem('oma-verstas.theme', 'dark');
+    document.documentElement.setAttribute('data-theme', 'dark');
+  });
+  const lostResponseBytes = await syntheticLogo(page, 'RECOVERED', '#402e58', '#d3a1b8');
+  await openEditorWithGeneratedLogo(
     page,
-    await syntheticLogo(page, 'STALE VISUAL', '#4a2430', '#be765e'),
-    'r2d2b-controlled-stale.png',
+    lostResponseBytes,
+    'nordic-lost-response.png',
+    'Заменить логотип',
   );
+  await page.locator('.activation-actions').scrollIntoViewIfNeeded();
+  await expectNoOverflow(page);
+  await capture(page, '06-mobile-editor-ru-dark-390.png', true);
+
+  let lostResponseHandled!: () => void;
+  const finalizeWasLost = new Promise<void>((resolve) => {
+    lostResponseHandled = resolve;
+  });
   await page.route(
-    '**/api/v1/catalogue/logos/upload-intent',
-    (route) =>
-      route.fulfill({
-        status: 409,
-        contentType: 'application/json',
-        body: JSON.stringify({ detail: { code: 'CATALOGUE_LOGO_ACTIVE_STALE' } }),
-      }),
+    '**/api/v1/catalogue/logos/operations/*/finalize',
+    async (route: Route) => {
+      const serverResponse = await route.fetch();
+      expect(serverResponse.status()).toBe(200);
+      const result = (await serverResponse.json()) as { id: string; status: string };
+      expect(result.status).toBe('succeeded');
+      lostResponseOperationId = result.id;
+      lostResponseHandled();
+      await route.abort('failed');
+    },
     { times: 1 },
   );
   await page.getByRole('button', { name: 'Сохранить и активировать' }).click();
+  await finalizeWasLost;
   await expect(page.getByRole('alert')).toContainText('Не удалось завершить эту активацию');
-  await expect(page.locator('.proposed-card img')).toBeVisible();
-  await expectNoOverflow(page);
-  await page.getByRole('alert').scrollIntoViewIfNeeded();
-  await capture(page, '05-controlled-stale-file-preserved-ru-dark-320.png');
-  await page.unroute('**/api/v1/catalogue/logos/upload-intent');
+  expect(lostResponseOperationId).not.toBe('');
+  await expect(page).toHaveURL(new RegExp(`operation=${lostResponseOperationId}`, 'u'));
 
   await page.reload();
-  await expect(page.getByText('Логотип активирован', { exact: true })).toBeVisible();
-  await expect(page.locator('.current-card img')).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('Логотип активирован');
+  await expect(page.locator('.current-stage img')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Заменить логотип' })).toBeVisible();
   await expectNoOverflow(page);
-  await page.locator('.operation-banner').scrollIntoViewIfNeeded();
-  await capture(page, '06-authoritative-recovery-ru-dark-320.png');
+  await capture(page, '07-lost-response-reconciled-ru-dark-390.png');
 
+  const recovered = await ownerTarget(context);
+  finalLogoId = recovered.active?.id ?? '';
+  expect(finalLogoId).not.toBe('');
+  expect(recovered.latest_operation?.id).toBe(lostResponseOperationId);
+  expect(recovered.latest_operation?.status).toBe('succeeded');
+  const recoveredHash = createHash('sha256').update(lostResponseBytes).digest('hex');
+  expect(recovered.active?.technical.content_sha256).toBe(recoveredHash);
+
+  const recoveredPublic = await publicManufacturer(browser);
+  expect(recoveredPublic.manufacturer.logo_url).toBeTruthy();
+  expect(recoveredPublic.serialized).not.toContain(privateLegalSentinel);
+  await expectImageBytes(recoveredPublic.context, recoveredPublic.manufacturer.logo_url ?? '');
+  await recoveredPublic.context.close();
+
+  await page.setViewportSize({ width: 320, height: 760 });
   const disableButton = page.getByRole('button', { name: 'Отключить логотип' });
   await disableButton.click();
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Отключить текущий логотип' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(disableButton).toBeFocused();
   await disableButton.click();
-  const disabled = page.waitForResponse(
-    (response) =>
-      response.request().method() === 'POST' &&
-      response.url().endsWith(`/api/v1/catalogue/logos/${replacementLogoId}/disable`) &&
-      response.status() === 200,
-  );
-  await page
-    .getByRole('dialog')
-    .getByRole('button', {
-      name: 'Отключить текущий логотип',
-    })
-    .click();
-  await disabled;
+  await page.getByRole('dialog').getByRole('button', { name: 'Отключить текущий логотип' }).click();
   await expect(page.getByText(/Логотип отключён/u).first()).toBeVisible();
   await expect(page.getByText('Логотипа нет', { exact: true }).first()).toBeVisible();
   await expectNoOverflow(page);
-  await page.getByRole('status').scrollIntoViewIfNeeded();
-  await capture(page, '07-disabled-text-fallback-ru-dark-320.png');
+  await capture(page, '08-disabled-text-fallback-ru-dark-320.png');
 
   const fallbackPublic = await publicManufacturer(browser);
   expect(fallbackPublic.manufacturer.logo_url).toBeNull();
@@ -257,18 +292,18 @@ test('Owner activates, replaces, reloads, and disables exact real logo versions'
   ).toEqual([]);
 });
 
-test('evidence and authoritative status remain Owner-only after public disable', async ({
+test('private evidence, operation recovery and resume grants remain Owner-only', async ({
   browser,
 }) => {
   test.setTimeout(90_000);
-  expect(replacementLogoId).not.toBe('');
-  expect(replacementOperationId).not.toBe('');
+  expect(finalLogoId).not.toBe('');
+  expect(lostResponseOperationId).not.toBe('');
 
   const owner = await browser.newContext();
   try {
     await login(owner, ownerEmail);
     const evidence = await owner.request.get(
-      `${gatewayOrigin}/api/v1/catalogue/logos/${replacementLogoId}/evidence`,
+      `${gatewayOrigin}/api/v1/catalogue/logos/${finalLogoId}/evidence`,
     );
     expect(evidence.status()).toBe(200);
     expect((await evidence.json()).legal_note).toBe(privateLegalSentinel);
@@ -276,27 +311,27 @@ test('evidence and authoritative status remain Owner-only after public disable',
     await owner.close();
   }
 
-  for (const [email, expected] of [
-    [reviewerEmail, 403],
-    [ordinaryEmail, 403],
-  ] as const) {
+  const operationRoute = `${gatewayOrigin}/api/v1/catalogue/logos/operations/${lostResponseOperationId}`;
+  for (const email of [reviewerEmail, ordinaryEmail]) {
     const context = await browser.newContext();
     try {
       await login(context, email);
+      expect((await context.request.get(operationRoute)).status()).toBe(403);
+      expect(
+        (
+          await context.request.post(`${operationRoute}/resume-upload`, {
+            headers: await unsafeHeaders(context),
+            data: {},
+          })
+        ).status(),
+      ).toBe(403);
       expect(
         (
           await context.request.get(
-            `${gatewayOrigin}/api/v1/catalogue/logos/${replacementLogoId}/evidence`,
+            `${gatewayOrigin}/api/v1/catalogue/logos/${finalLogoId}/evidence`,
           )
         ).status(),
-      ).toBe(expected);
-      expect(
-        (
-          await context.request.get(
-            `${gatewayOrigin}/api/v1/catalogue/logos/operations/${replacementOperationId}`,
-          )
-        ).status(),
-      ).toBe(expected);
+      ).toBe(403);
     } finally {
       await context.close();
     }
@@ -304,38 +339,33 @@ test('evidence and authoritative status remain Owner-only after public disable',
 
   const guest = await browser.newContext();
   try {
+    expect((await guest.request.get(operationRoute)).status()).toBe(401);
     expect(
-      (
-        await guest.request.get(
-          `${gatewayOrigin}/api/v1/catalogue/logos/${replacementLogoId}/evidence`,
-        )
-      ).status(),
-    ).toBe(401);
-    expect(
-      (
-        await guest.request.get(
-          `${gatewayOrigin}/api/v1/catalogue/logos/operations/${replacementOperationId}`,
-        )
-      ).status(),
+      (await guest.request.post(`${operationRoute}/resume-upload`, { data: {} })).status(),
     ).toBe(401);
   } finally {
     await guest.close();
   }
 });
 
-async function prepareGeneratedLogo(page: Page, buffer: Buffer, filename: string): Promise<void> {
-  await page.locator('input[type="file"]').setInputFiles({
-    name: filename,
-    mimeType: 'image/png',
-    buffer,
-  });
+async function openEditorWithGeneratedLogo(
+  page: Page,
+  buffer: Buffer,
+  filename: string,
+  actionName: string,
+): Promise<void> {
+  const chooserPromise = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: actionName, exact: true }).first().click();
+  const chooser = await chooserPromise;
+  await chooser.setFiles({ name: filename, mimeType: 'image/png', buffer });
   await page.locator('select[name="logoRights"]').selectOption('generated');
   await page
     .locator('textarea[name="logoUsage"]')
     .fill('Catalogue navigation for this exact synthetic manufacturer target.');
   await page.locator('textarea[name="logoLegal"]').fill(privateLegalSentinel);
   const confirmation = page.locator('input[name="logoRightsConfirmed"]');
-  if (!(await confirmation.isChecked())) await confirmation.check();
+  await expect(confirmation).not.toBeChecked();
+  await confirmation.check();
 }
 
 async function saveAndActivate(page: Page, successText: string): Promise<void> {
@@ -350,10 +380,64 @@ async function saveAndActivate(page: Page, successText: string): Promise<void> {
   await expect(page.getByText(successText, { exact: true })).toBeVisible({ timeout: 60_000 });
 }
 
+async function activateViaApi(
+  context: BrowserContext,
+  buffer: Buffer,
+  expectedActiveLogoId: string | null,
+): Promise<{ id: string; logo_id: string; status: string }> {
+  const payload = {
+    target_kind: 'manufacturer',
+    target_key: manufacturerId,
+    filename: 'second-session-competitor.png',
+    media_type: 'image/png',
+    rights_basis: 'generated',
+    source_url: null,
+    rights_holder: null,
+    author: null,
+    usage_context: 'Synthetic second-session stale-conflict acceptance.',
+    legal_note: privateLegalSentinel,
+    public_attribution: null,
+    rights_confirmed: true,
+    idempotency_key: randomUUID(),
+    expected_active_logo_id: expectedActiveLogoId,
+    expected_content_sha256: createHash('sha256').update(buffer).digest('hex'),
+  };
+  const intentResponse = await context.request.post(
+    `${gatewayOrigin}/api/v1/catalogue/logos/upload-intent`,
+    { headers: await unsafeHeaders(context), data: payload },
+  );
+  expect(intentResponse.status()).toBe(201);
+  const intent = (await intentResponse.json()) as {
+    operation: { id: string };
+    upload: {
+      url: string;
+      fields: Record<string, string>;
+    };
+  };
+  expect(intent.upload).toBeTruthy();
+  const upload = await context.request.post(intent.upload.url, {
+    multipart: {
+      ...intent.upload.fields,
+      file: { name: payload.filename, mimeType: payload.media_type, buffer },
+    },
+  });
+  expect(upload.status()).toBeGreaterThanOrEqual(200);
+  expect(upload.status()).toBeLessThan(300);
+  const finalized = await context.request.post(
+    `${gatewayOrigin}/api/v1/catalogue/logos/operations/${intent.operation.id}/finalize`,
+    { headers: await unsafeHeaders(context), data: {} },
+  );
+  expect(finalized.status()).toBe(200);
+  return finalized.json();
+}
+
 async function ownerTarget(context: BrowserContext): Promise<{
-  active: { id: string } | null;
-  history: Array<{ id: string }>;
-  latest_operation: { id: string } | null;
+  active: {
+    id: string;
+    technical: { content_sha256: string | null };
+  } | null;
+  history: { id: string; technical: { content_sha256: string | null } }[];
+  latest_operation: { id: string; status: string } | null;
 }> {
   const response = await context.request.get(
     `${gatewayOrigin}/api/v1/catalogue/logos/targets/manufacturer/${manufacturerId}`,
@@ -367,19 +451,15 @@ async function publicManufacturer(browser: Browser): Promise<{
   manufacturer: { logo_url: string | null; [key: string]: unknown };
   serialized: string;
 }> {
-  const context: BrowserContext = await browser.newContext();
+  const context = await browser.newContext();
   const response = await context.request.get(
     `${gatewayOrigin}/api/v1/catalogue/manufacturers/${manufacturerId}`,
   );
   expect(response.status()).toBe(200);
-  const manufacturer = (await response.json()) as {
+  const body = (await response.json()) as {
     manufacturer: { logo_url: string | null; [key: string]: unknown };
   };
-  return {
-    context,
-    manufacturer: manufacturer.manufacturer,
-    serialized: JSON.stringify(manufacturer),
-  };
+  return { context, manufacturer: body.manufacturer, serialized: JSON.stringify(body) };
 }
 
 async function expectImageBytes(context: BrowserContext, url: string): Promise<void> {
@@ -430,11 +510,11 @@ async function syntheticLogo(
       context.lineWidth = 12;
       context.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
       context.fillStyle = '#fff9ed';
-      context.font = 'bold 72px sans-serif';
+      context.font = 'bold 64px sans-serif';
       context.textAlign = 'center';
       context.fillText(imageLabel, canvas.width / 2, canvas.height / 2);
       context.font = '30px sans-serif';
-      context.fillText('isolated R2D.2B logo', canvas.width / 2, canvas.height / 2 + 62);
+      context.fillText('isolated R2D.2B.1 logo', canvas.width / 2, canvas.height / 2 + 62);
       return canvas.toDataURL('image/png');
     },
     { imageLabel: label, start: startColour, end: endColour },
@@ -442,7 +522,7 @@ async function syntheticLogo(
   return Buffer.from(dataUrl.split(',')[1] ?? '', 'base64');
 }
 
-async function capture(page: Page, filename: string): Promise<void> {
+async function capture(page: Page, filename: string, fullPage = false): Promise<void> {
   if (!evidenceDirectory) return;
   await mkdir(evidenceDirectory, { recursive: true });
   await page.evaluate(() => {
@@ -450,7 +530,7 @@ async function capture(page: Page, filename: string): Promise<void> {
     document.querySelector<HTMLElement>('.skip-link')?.style.setProperty('visibility', 'hidden');
   });
   try {
-    await page.screenshot({ path: join(evidenceDirectory, filename), fullPage: false });
+    await page.screenshot({ path: join(evidenceDirectory, filename), fullPage });
   } finally {
     await page.evaluate(() =>
       document.querySelector<HTMLElement>('.skip-link')?.style.removeProperty('visibility'),
@@ -459,9 +539,34 @@ async function capture(page: Page, filename: string): Promise<void> {
 }
 
 async function expectNoOverflow(page: Page): Promise<void> {
-  const widths = await page.evaluate(() => ({
+  const result = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
     scroll: document.documentElement.scrollWidth,
+    offenders: [...document.querySelectorAll<HTMLElement>('body *')]
+      .filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return (
+          rect.right > document.documentElement.clientWidth + 1 ||
+          element.scrollWidth > element.clientWidth + 1
+        );
+      })
+      .slice(0, 8)
+      .map((element) => ({
+        node: `${element.tagName.toLowerCase()}.${element.className}`,
+        client: element.clientWidth,
+        scroll: element.scrollWidth,
+        right: Math.round(element.getBoundingClientRect().right),
+      })),
   }));
-  expect(widths.scroll).toBeLessThanOrEqual(widths.client + 1);
+  expect(result.scroll, JSON.stringify(result.offenders)).toBeLessThanOrEqual(result.client + 1);
+}
+
+async function expectUsefulActionInViewport(page: Page, action: Locator): Promise<void> {
+  const box = await action.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box).not.toBeNull();
+  expect(viewport).not.toBeNull();
+  expect((box?.y ?? Number.POSITIVE_INFINITY) + (box?.height ?? 0)).toBeLessThanOrEqual(
+    viewport?.height ?? 0,
+  );
 }

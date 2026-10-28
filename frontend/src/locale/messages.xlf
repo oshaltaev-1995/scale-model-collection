@@ -26833,6 +26833,84 @@
       <trans-unit id="catalogueLogoNewIntentError" datatype="html">
         <source>This file could not be activated. Review the file and start a new attempt.</source>
       </trans-unit>
+      <trans-unit id="catalogueLogoSimpleTitle" datatype="html">
+        <source>Logos</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSimpleIntro" datatype="html">
+        <source>Add or replace the logo shown beside a Catalogue name.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAddFirstHint" datatype="html">
+        <source>Choose a transparent PNG, JPEG or WebP file when it is ready.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoReplace" datatype="html">
+        <source>Replace logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAdd" datatype="html">
+        <source>Add logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCheckPreview" datatype="html">
+        <source>Check preview</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRecoveryChooseFile" datatype="html">
+        <source>Select the same local file again. It will be checked against the saved checksum.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProcessingExplanationSimple" datatype="html">
+        <source>The saved operation can be checked without creating another activation.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStartReviewedAttempt" datatype="html">
+        <source>Review and try again</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSelectSameFile" datatype="html">
+        <source>Select the same file</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRetryUpload" datatype="html">
+        <source>Retry upload</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCheckProgress" datatype="html">
+        <source>Check progress</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoEditorHint" datatype="html">
+        <source>Review the image and document its permitted use.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoNewImage" datatype="html">
+        <source>New logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChooseAnotherFile" datatype="html">
+        <source>Choose another file</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoChooseFile" datatype="html">
+        <source>Choose a logo file</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoFileHintSimple" datatype="html">
+        <source>PNG, JPEG or WebP · up to 20 MB</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRightsTitleSimple" datatype="html">
+        <source>Rights and source</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLatestOperation" datatype="html">
+        <source>Latest operation</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStartTextSimple" datatype="html">
+        <source>Choose a Catalogue target to see its current logo.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoReviewAgain" datatype="html">
+        <source>Review the current logo and confirm the replacement again before saving.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSelectOriginalFile" datatype="html">
+        <source>Select the same local file again to continue this saved upload.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoRecoveryFileMismatch" datatype="html">
+        <source>The selected file does not match the file authorized for this operation.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoStatusChanged" datatype="html">
+        <source>The saved operation changed. Check its current status before continuing.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoOperationTargetMismatch" datatype="html">
+        <source>This saved operation belongs to another Catalogue target.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDetailMismatch" datatype="html">
+        <source>The loaded Catalogue target does not match your selection.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -14,19 +14,25 @@
 
 **Complete implementation/test source SHA:** `47d1c3f3d765f9eb1ca3a07511299faa60ad7884`
 
+> Historical status notice (2026-10-28): this document preserves the package author's original
+> local `PASS`. A later independent review classified R2D.2B as `NEEDS FIX`; fresh-session recovery,
+> pagination, frontend intent races, exact interrupted-upload recovery and visual hierarchy were not
+> proven by the evidence recorded below. R2D.2B is therefore an implementation base, not the last
+> independently accepted package. Corrective package R2D.2B.1 resolves and re-tests those findings.
+
 ## Scope and classification
 
 R2D.2B changes only the existing global Catalogue-logo administration path. `CatalogueLogo`
 remains distinct from vehicle `CatalogueMedia`, Quick Publish, factory output and private
 `CollectionItem` media.
 
-| Requested capability | Before R2D.2B | Package result |
-| --- | --- | --- |
-| Separate safe logo processing, six rights bases, Owner-only writes, one-active invariant, public text fallback | Existing | Preserved |
-| Replacement keeps the old active logo before cutover | Partial: safe happy-path order existed | Exact and concurrency-tested |
-| Human target selection and current/history UI | Partial: flat all-row preload and UUID/key-first presentation | Server-bounded human picker and per-target editor |
-| Exact retry/concurrency/status | Missing | Durable operation, idempotency, explicit expected active, target lock, authoritative status |
-| Failure recovery and storage reconciliation | Missing/ambiguous | Bounded failure codes and operation-owned reconciliation |
+| Requested capability                                                                                           | Before R2D.2B                                                 | Package result                                                                              |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Separate safe logo processing, six rights bases, Owner-only writes, one-active invariant, public text fallback | Existing                                                      | Preserved                                                                                   |
+| Replacement keeps the old active logo before cutover                                                           | Partial: safe happy-path order existed                        | Exact and concurrency-tested                                                                |
+| Human target selection and current/history UI                                                                  | Partial: flat all-row preload and UUID/key-first presentation | Server-bounded human picker and per-target editor                                           |
+| Exact retry/concurrency/status                                                                                 | Missing                                                       | Durable operation, idempotency, explicit expected active, target lock, authoritative status |
+| Failure recovery and storage reconciliation                                                                    | Missing/ambiguous                                             | Bounded failure codes and operation-owned reconciliation                                    |
 
 The supported target kinds are exactly:
 
@@ -57,16 +63,16 @@ responsive 1440/768/390/320 layouts. It does not impose vehicle-image compositio
 
 ## Protected API contract
 
-| Endpoint | Contract |
-| --- | --- |
-| `GET /api/v1/catalogue/logos/targets` | Owner-only search; `q`, optional kind, default/max 20/50 and opaque filter-bound cursor |
-| `GET /api/v1/catalogue/logos/targets/{kind}/{key}` | Owner-only current version, default/max 10/25 history, latest operation and opaque history cursor |
-| `GET /api/v1/catalogue/logos/operations/{id}` | Owner-scoped authoritative operation result; no signed preview dependency |
-| `GET /api/v1/catalogue/logos/{id}/evidence` | Owner-only full rights evidence; not included in broad history/public DTOs |
-| `POST /api/v1/catalogue/logos/upload-intent` | Exact durable Owner authorization created before upload grant |
-| `POST /api/v1/catalogue/logos/operations/{id}/finalize` | Validates exact bytes, processes, stores and compare-and-activates |
-| `POST /api/v1/catalogue/logos/operations/{id}/retry-verification` | Rechecks a committed exact result without repeating activation |
-| `POST /api/v1/catalogue/logos/{id}/disable` | Exact idempotent disable of the observed active version |
+| Endpoint                                                          | Contract                                                                                          |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/catalogue/logos/targets`                             | Owner-only search; `q`, optional kind, default/max 20/50 and opaque filter-bound cursor           |
+| `GET /api/v1/catalogue/logos/targets/{kind}/{key}`                | Owner-only current version, default/max 10/25 history, latest operation and opaque history cursor |
+| `GET /api/v1/catalogue/logos/operations/{id}`                     | Owner-scoped authoritative operation result; no signed preview dependency                         |
+| `GET /api/v1/catalogue/logos/{id}/evidence`                       | Owner-only full rights evidence; not included in broad history/public DTOs                        |
+| `POST /api/v1/catalogue/logos/upload-intent`                      | Exact durable Owner authorization created before upload grant                                     |
+| `POST /api/v1/catalogue/logos/operations/{id}/finalize`           | Validates exact bytes, processes, stores and compare-and-activates                                |
+| `POST /api/v1/catalogue/logos/operations/{id}/retry-verification` | Rechecks a committed exact result without repeating activation                                    |
+| `POST /api/v1/catalogue/logos/{id}/disable`                       | Exact idempotent disable of the observed active version                                           |
 
 Every route above is Owner-only. Reviewer and Ordinary receive `403`; Guest receives `401`.
 Existing public Catalogue navigation/logo access is unchanged.
@@ -110,21 +116,21 @@ personal media.
 
 ## Verification
 
-| Check | Result |
-| --- | --- |
-| Backend Ruff format/check | `PASS` — 449 files / no findings |
-| Backend mypy | `PASS` — 172 source files |
-| Focused PostgreSQL API/security/concurrency/storage + migration | `PASS` — 9/9 |
-| Existing logo/generated-artwork regressions | `PASS` — 2/2 selected |
-| Focused Angular logo/picker | `PASS` — 12/12 |
-| Full Angular unit suite | `PASS` — 535/535 across 90 files |
-| Frontend lint / focused Prettier | `PASS` |
-| i18n parity | `PASS` — 3,338 EN / 3,338 RU |
-| Exact `npm run build` | `PASS`, exit 0; 668.20 kB initial; EN/RU |
-| Exact `npm run build:native` | `PASS`, exit 0; 668.20 kB initial; EN/RU |
-| Real PostgreSQL/Garage/FastAPI/Angular/Playwright | `PASS` — 3/3 |
-| Alembic heads/current/check | `PASS` — sole/current `20261028_0065`; no missing operations |
-| Original-resolution screenshot inspection | `PASS` — 7/7 SHA-256-indexed captures |
+| Check                                                           | Result                                                       |
+| --------------------------------------------------------------- | ------------------------------------------------------------ |
+| Backend Ruff format/check                                       | `PASS` — 449 files / no findings                             |
+| Backend mypy                                                    | `PASS` — 172 source files                                    |
+| Focused PostgreSQL API/security/concurrency/storage + migration | `PASS` — 9/9                                                 |
+| Existing logo/generated-artwork regressions                     | `PASS` — 2/2 selected                                        |
+| Focused Angular logo/picker                                     | `PASS` — 12/12                                               |
+| Full Angular unit suite                                         | `PASS` — 535/535 across 90 files                             |
+| Frontend lint / focused Prettier                                | `PASS`                                                       |
+| i18n parity                                                     | `PASS` — 3,338 EN / 3,338 RU                                 |
+| Exact `npm run build`                                           | `PASS`, exit 0; 668.20 kB initial; EN/RU                     |
+| Exact `npm run build:native`                                    | `PASS`, exit 0; 668.20 kB initial; EN/RU                     |
+| Real PostgreSQL/Garage/FastAPI/Angular/Playwright               | `PASS` — 3/3                                                 |
+| Alembic heads/current/check                                     | `PASS` — sole/current `20261028_0065`; no missing operations |
+| Original-resolution screenshot inspection                       | `PASS` — 7/7 SHA-256-indexed captures                        |
 
 The unchanged 500 kB initial warning remains. `catalogue-logo-page.scss` is 7.95 kB: above the 4 kB
 warning but below the unchanged 8 kB error budget. No budget was raised or moved to global CSS.
@@ -165,3 +171,11 @@ R2D.2B also records the accepted independent-review notes without changing merge
 Production data, storage and schema were not accessed or changed. Production is `NOT TESTED`; no
 deployment, `main` merge, PR, real logo mutation, factory work, release preparation or R8 gate ran.
 R2D.2C, R2D.2D, R3 and R7 require separate Owner authorization.
+
+## Independent review addendum
+
+The later `NEEDS FIX` review found concrete behavior outside this original matrix: rollback-expired
+ORM attributes in fresh recovery requests, incompatible SQL/Python pagination keys, stale response
+and mutable-command races in the Angular component, and recovery labels that did not retransmit the
+authorized bytes. Those paths must not be read as previously passed. See
+`R2D2B1-logo-recovery-simple-owner-ux.md` for the bounded correction and new evidence.

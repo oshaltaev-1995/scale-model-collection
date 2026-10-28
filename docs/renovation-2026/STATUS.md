@@ -4,18 +4,16 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2D.2A Catalogue Administration Contracts & Release Build Hygiene — `PASS`;
-stop boundary active
+**Current package:** R2D.2B.1 Logo Recovery Fixes & Simple Owner UX — `PASS`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
-visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1 and R2D.2A on
-`codex/renovation-r2d2a`; exact R2D.2A base
-`42f9cedd149f90a0b062ebf41ee04aadbdd261f3`, build hygiene `529c11c`, and merge UX/real
-browser acceptance `2569998`; documentation closeout is recorded by final Git handoff; not merged
-or deployed
+visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
+implementation base and corrective R2D.2B.1 on `codex/renovation-r2d2b1`; exact B.1 base
+`18907f525751f4f50f0ad3c9d4ea69bf14cd4263`, backend correction `bcfb10c`, and Owner
+UX/recovery/E2E `65e1af8`; documentation closeout is recorded by final Git handoff; not merged or
+deployed
 
-**Next package:** none authorized; proposed R2D.2B, R2D.2C, R2D.2D and R3 remain separate future
-approvals
+**Next package:** none authorized; R2D.2C, R2D.2D and R3 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -471,7 +469,7 @@ as vehicle media:
 - target search defaults to 20 and caps at 50; per-target history defaults to 10 and caps at 25,
   with opaque filter-bound cursors and page-before-enrichment behavior.
 
-**Package gate:** `PASS` after focused Ruff/mypy, PostgreSQL migration/API/security/concurrency/
+**Historical package-local gate:** originally reported `PASS` after focused Ruff/mypy, PostgreSQL migration/API/security/concurrency/
 storage regressions, Angular unit/lint/i18n checks, exact optimized web/native builds, and a real
 isolated PostgreSQL/Garage/FastAPI/Angular/Playwright Owner flow covering first activation,
 replacement, authoritative reload, exact disable, public bytes/fallback and denied non-Owner
@@ -479,6 +477,35 @@ access. Seven original-resolution responsive captures were inspected and SHA-256
 existing initial-bundle warning and logo component warning remain visible without weakening the
 unchanged budgets. Alembic has one head, `20261028_0065`; no production migration, real logo/data
 mutation, release, deployment, `main` merge or PR occurred.
+
+Independent review later classified R2D.2B `NEEDS FIX`: the original matrix did not prove
+fresh-request rollback recovery, consistent missing-translation pagination, exact interrupted upload
+retransmission or frontend race safety. R2D.2B is retained as the implementation base rather than
+described as independently accepted.
+
+## R2D.2B.1 outcome
+
+R2D.2B.1 closes the independent findings without a new schema or logo system:
+
+- fresh persisted state and immutable scalar IDs make activated/preview-unavailable recovery safe
+  across rollback/commit without duplicate activation, active row or audit;
+- one SQL label/order/cursor definition prevents repeated/missing manufacturer and series results;
+- ranked SQL enrichment returns only the latest operation per paged logo, and fresh locked lease
+  state fences a paused superseded attempt;
+- the new protected resume grant retransmits only the checksum-matched bytes of the same persisted
+  intent; it cannot widen target, file, rights or active-version authorization;
+- Angular freezes the reviewed command, fences obsolete responses, invalidates changed
+  confirmations and separates exact retry from an explicitly authorized post-stale new attempt;
+- the compact Owner page exposes current logo/action first, bounded comparison and conditional
+  rights while editing, calm success, state-specific recovery and collapsed history/diagnostics.
+
+**Package gate:** `PASS` after 11/11 Catalogue-logo integration tests, 540/540 Angular tests, Ruff,
+mypy, lint, 3,364/3,364 i18n, exact optimized web/native builds, and 3/3 real isolated scenarios
+covering two-Owner stale conflict, same-file new attempt, server-success/lost-response reload,
+non-Owner denial, public derivative/privacy, exact disable and fixture cleanup. Eight original
+1440/768/390/320 RU/EN Light/Dark captures were manually inspected. Initial bundle 668.20 kB and
+component CSS 7.62 kB retain existing warnings/budgets. Alembic remains sole/current
+`20261028_0065`; production and real data remain untouched and `NOT TESTED`.
 
 ## Production Freeze
 

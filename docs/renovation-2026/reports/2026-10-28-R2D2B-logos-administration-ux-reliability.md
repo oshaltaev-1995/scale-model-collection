@@ -16,6 +16,12 @@
 
 **Complete implementation/test source SHA:** `47d1c3f3d765f9eb1ca3a07511299faa60ad7884`
 
+> Historical status notice (2026-10-28): this report preserves the original local `PASS`. A later
+> independent review set R2D.2B to `NEEDS FIX`; the report's original tests did not establish
+> fresh-session rollback recovery, stable missing-translation pagination, exact same-intent upload
+> retransmission, or frontend race safety. Corrective package R2D.2B.1 records the fixes and new
+> acceptance evidence without relabelling those paths as previously passed.
+
 ## 1. Outcome
 
 The Owner can now search one human-labelled manufacturer, series or configured manufacturer group,
@@ -98,23 +104,23 @@ exact fixture objects.
 
 ## 5. Commands and results
 
-| Command/check | Result |
-| --- | --- |
-| `uv run ruff format --check .` | `PASS`; 449 files |
-| `uv run ruff check .` | `PASS` |
-| `uv run mypy` | `PASS`; 172 source files |
-| focused PostgreSQL logo + migration suite | `PASS`; 9/9 |
-| legacy logo/generated artwork selection | `PASS`; 2/2 selected |
-| focused Angular logo + picker | `PASS`; 12/12 |
-| `npm test` | `PASS`; 535/535, 90 files |
-| `npm run lint` | `PASS` |
-| focused Prettier | `PASS` |
-| `npm run i18n:check` | `PASS`; 3,338/3,338 |
-| `npm run build` | `PASS`, exit 0; 668.20 kB initial |
-| `npm run build:native` | `PASS`, exit 0; 668.20 kB initial |
-| `make r2d2b-real-e2e` | `PASS`; 3/3; fixture verify/cleanup `PASS` |
-| Alembic heads/current/check | `PASS`; sole/current `20261028_0065`; no new ops |
-| screenshot visual inspection | `PASS`; 7/7 |
+| Command/check                             | Result                                           |
+| ----------------------------------------- | ------------------------------------------------ |
+| `uv run ruff format --check .`            | `PASS`; 449 files                                |
+| `uv run ruff check .`                     | `PASS`                                           |
+| `uv run mypy`                             | `PASS`; 172 source files                         |
+| focused PostgreSQL logo + migration suite | `PASS`; 9/9                                      |
+| legacy logo/generated artwork selection   | `PASS`; 2/2 selected                             |
+| focused Angular logo + picker             | `PASS`; 12/12                                    |
+| `npm test`                                | `PASS`; 535/535, 90 files                        |
+| `npm run lint`                            | `PASS`                                           |
+| focused Prettier                          | `PASS`                                           |
+| `npm run i18n:check`                      | `PASS`; 3,338/3,338                              |
+| `npm run build`                           | `PASS`, exit 0; 668.20 kB initial                |
+| `npm run build:native`                    | `PASS`, exit 0; 668.20 kB initial                |
+| `make r2d2b-real-e2e`                     | `PASS`; 3/3; fixture verify/cleanup `PASS`       |
+| Alembic heads/current/check               | `PASS`; sole/current `20261028_0065`; no new ops |
+| screenshot visual inspection              | `PASS`; 7/7                                      |
 
 Both exact optimized builds produced EN/RU output. The unchanged 500 kB initial warning is present.
 `catalogue-logo-page.scss` is 7.95 kB: 3.95 kB above the 4 kB warning and below the unchanged 8 kB
@@ -124,15 +130,15 @@ error. No production threshold, optimization or locale setting was weakened.
 
 Ignored root: `artifacts/renovation-2026/R2D2B-20261028-01/browser/real/`.
 
-| Capture | SHA-256 |
-| --- | --- |
-| `01-owner-target-search-en-light-1440.png` | `fb3e3be9eb44efc47820239551fcfa99ae39e65dda77b906ecae0e6d5d50974e` |
-| `02-first-logo-ready-en-light-1440.png` | `64009c48519dbb56773b09654eeb9936fd9d672554c8b870319cc73ad2e18a4a` |
-| `03-current-and-replacement-en-dark-768.png` | `3ba37c4cad72016fd842a31a441bec634e622cac23bd51a81851b501fb7e622a` |
-| `04-reloaded-operation-ru-light-390.png` | `f9137fe1414b12b1e4e64ae3a8163b5a762b7086ed050d7b90db9ab5c70db9fc` |
+| Capture                                              | SHA-256                                                            |
+| ---------------------------------------------------- | ------------------------------------------------------------------ |
+| `01-owner-target-search-en-light-1440.png`           | `fb3e3be9eb44efc47820239551fcfa99ae39e65dda77b906ecae0e6d5d50974e` |
+| `02-first-logo-ready-en-light-1440.png`              | `64009c48519dbb56773b09654eeb9936fd9d672554c8b870319cc73ad2e18a4a` |
+| `03-current-and-replacement-en-dark-768.png`         | `3ba37c4cad72016fd842a31a441bec634e622cac23bd51a81851b501fb7e622a` |
+| `04-reloaded-operation-ru-light-390.png`             | `f9137fe1414b12b1e4e64ae3a8163b5a762b7086ed050d7b90db9ab5c70db9fc` |
 | `05-controlled-stale-file-preserved-ru-dark-320.png` | `d2156c280a24bb4e9d6e41065975d642714dab9c932494a5121cf3e41522ad79` |
-| `06-authoritative-recovery-ru-dark-320.png` | `a745d0ca0c3c6fe2b66f1ba1f978efa732fbd53a2e6d51c4f82c47587b96bc37` |
-| `07-disabled-text-fallback-ru-dark-320.png` | `71daa064b1ebe8ba28c2a8218a32dee34445ac06a738b228b141292358b5aaf1` |
+| `06-authoritative-recovery-ru-dark-320.png`          | `a745d0ca0c3c6fe2b66f1ba1f978efa732fbd53a2e6d51c4f82c47587b96bc37` |
+| `07-disabled-text-fallback-ru-dark-320.png`          | `71daa064b1ebe8ba28c2a8218a32dee34445ac06a738b228b141292358b5aaf1` |
 
 All seven original-resolution images were inspected. The 320 px controlled error is readable and
 retains the selected file; recovery and disabled fallback are explicit. The 768 px image comparison
@@ -179,3 +185,10 @@ R2D.2B did not alter those surfaces.
   started.
 
 The package stops at R2D.2B under OPS-01.
+
+## 10. Independent review resolution pointer
+
+R2D.2B remains the code base for its additive operation model and Owner workflow, but is not the
+last independently accepted package. The follow-up run report
+`2026-10-28-R2D2B1-logo-recovery-simple-owner-ux.md` records the reproduced failures, exact fixes,
+real two-Owner stale conflict, lost-response recovery, responsive screenshots and final B.1 gate.

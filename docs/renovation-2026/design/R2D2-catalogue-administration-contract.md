@@ -169,9 +169,31 @@ private personal media.
 - history is append-only, paginated, and contains no storage keys or closed evidence;
 - RU/EN, Light/Dark, keyboard/focus, 1440/768/390/320, and no-overflow evidence is inspected.
 
-All items above passed in the isolated R2D.2B package. The public path was verified from a fresh
-Guest context with nonempty derivative bytes and text fallback after exact disable. Reviewer and
-Ordinary protected requests return `403`; Guest returns `401`. Production remains `NOT TESTED`.
+The R2D.2B package originally reported all items above as locally passed. Independent review later
+classified that evidence `NEEDS FIX`; the implementation remained the correction base. R2D.2B.1
+then added the missing fresh-session, pagination, fencing, race and interruption coverage described
+below. Production remains `NOT TESTED`.
+
+### 3.4 R2D.2B.1 corrective recovery contract
+
+- Recovery decisions use immutable IDs across rollback/commit and reload fresh locked state; a
+  committed activation or preview-unavailable result cannot repeat activation/audit work.
+- Target label emission, database order and cursor use the same requested-locale effective label,
+  collation and UUID tie-break. A limited SQL page is not reordered by a different Python key.
+- Latest-operation history enrichment is one ranked SQL row per paged logo.
+- Execution-lease takeover compares freshly locked persisted token/status and fences the old actor.
+- `POST /api/v1/catalogue/logos/operations/{id}/resume-upload` is Owner-only and CSRF protected. It
+  may issue a fresh grant only for the exact existing awaiting/retryable intent and returns the
+  persisted checksum; it cannot change bytes identity, target, rights or expected active version.
+- The browser freezes one reviewed command before asynchronous hashing/upload, fences obsolete
+  responses, invalidates confirmation when reviewed facts change, keeps exact retry distinct from
+  an explicit post-stale new attempt, and reconciles a lost response from persisted status.
+- Default, editing, completed and recovery UI states use one compact Owner flow; legal confirmation,
+  error causes and publication consequences remain visible while optional diagnostics are collapsed.
+
+R2D.2B.1 passed fresh Guest public derivative/private-sentinel checks and direct protected role
+denials, including the new resume grant. Reviewer and Ordinary receive `403`; Guest receives `401`.
+No migration or public DTO change was required.
 
 ## 4. Provenance & Activity — authoritative sources
 

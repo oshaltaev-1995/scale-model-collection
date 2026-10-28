@@ -9,6 +9,11 @@
 > independent per-item media checkpoints and makes Catalogue Reviewer read-only for global media.
 > Historical complete-cohort snapshots remain compatible. The compact create/upload/publish UI is
 > deferred to R2B.2B; none of this wording claims production availability.
+>
+> **R2D.1 contract update — 2026-10-28.** The unmerged, undeployed Renovation branch binds
+> duplicate-merge preview to the current selection/suitability/publication/Quick/batch state and
+> provides a readable Reviewer/Owner comparison. Publication history never transfers between
+> Catalogue UUIDs. This is not a claim that R2D.1 is live in production.
 
 Status: **DEPLOYED**, 2026-10-21. Application release
 `49a768351c862372c0e69c24b9ba96b135f207d6` and schema `20261021_0058`
@@ -29,6 +34,8 @@ rather than a database/import/deployment operation:
   final R2B.2B guided UI;
 - `/ru/catalogue/logos` and `/en/catalogue/logos` — append-only logo source,
   rights and activation management;
+- `/ru/catalogue/duplicates` and `/en/catalogue/duplicates` — readable Reviewer/Owner duplicate
+  comparison; Owner alone may execute the exact reviewed plan;
 - `/api/v1/catalogue/exports/materials` — bounded Owner-only ZIP export for a
   series, manufacturer, or persistent presentation group.
 
@@ -44,22 +51,22 @@ workflow.
 
 ## Requirement checkpoint
 
-| Requirement | State in Wave A | Notes |
-|---|---|---|
-| Owner creates manufacturers, series and models | `COMPLETE` | New records always begin as drafts. |
-| RU/EN descriptions, series lifecycle/completeness, evidence and dates | `COMPLETE` | Dates support unknown, year and exact-day precision; no import timestamp is presented as a release date. |
-| Stable identity and aliases | `COMPLETE` | Canonical source name and UUID stay immutable; display names and additive aliases are editable. |
-| Optimistic concurrency and audit | `COMPLETE` | Every mutation requires `expected_lock_version`; conflicts return 409 and all actions emit an audit event. |
-| Draft/published/archived content | `COMPLETE` | Publication is an explicit Owner action and creates a new immutable membership revision. |
-| Continuing-series safety | `COMPLETE` | New drafts are excluded from the active revision and do not invalidate the already published media cohort. |
-| Persistent Saratov historical presentation | `COMPLETE` | The exact 52 UUIDs and their order are migrated into a presentation group without rewriting manufacturers or provenance. |
-| Manual Catalogue image upload | `COMPLETE` | Owner-only PNG/JPEG/WebP uses quarantine, validation, derivatives, rights evidence and idempotent request IDs. Draft items are resolved through the owner authoring endpoint rather than the published read surface. |
-| Review and independent publication | `COMPLETE in R2B.2A backend; guided UI deferred` | Owner technical approval, selection, suitability and publication are separate. One ready item can receive an exact append-only checkpoint without waiting for its cohort. Historical cohort snapshots remain compatible; Reviewer is read-only. |
-| Source/derivative export | `COMPLETE` | Real original and selected derivative bytes plus a manifest and integrity hashes; scopes over 500 records are divided into bounded numbered parts with total/part metadata. |
-| Manufacturer/series logo workflow | `COMPLETE mechanism / per-file fallback` | Owner upload, validation, immutable history, disable, public projection and attribution are implemented. None of the 13 current external candidates has sufficient file-specific evidence for activation; see `CATALOGUE_LOGO_SOURCES.md`. |
-| Account-backed onboarding | `COMPLETE` | Home never forces navigation; completed/skipped state follows the account across browsers with local fallback. |
-| Wishlist, progress and daily Home aggregates | `COMPLETE` | Wave B is deployed; this candidate closes cross-surface Add actions, payload fields and formerly bounded selectors. |
-| Better Stack heartbeat delivery from Selectel | `CONFLICT` outside application | App health is normal; Selectel reaches TCP/443 but the external TLS exchange times out. See `BETTER_STACK_HEARTBEAT_SELECTEL_2026-10-21.md`. |
+| Requirement                                                           | State in Wave A                                  | Notes                                                                                                                                                                                                                                           |
+| --------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Owner creates manufacturers, series and models                        | `COMPLETE`                                       | New records always begin as drafts.                                                                                                                                                                                                             |
+| RU/EN descriptions, series lifecycle/completeness, evidence and dates | `COMPLETE`                                       | Dates support unknown, year and exact-day precision; no import timestamp is presented as a release date.                                                                                                                                        |
+| Stable identity and aliases                                           | `COMPLETE`                                       | Canonical source name and UUID stay immutable; display names and additive aliases are editable.                                                                                                                                                 |
+| Optimistic concurrency and audit                                      | `COMPLETE`                                       | Every mutation requires `expected_lock_version`; conflicts return 409 and all actions emit an audit event.                                                                                                                                      |
+| Draft/published/archived content                                      | `COMPLETE`                                       | Publication is an explicit Owner action and creates a new immutable membership revision.                                                                                                                                                        |
+| Continuing-series safety                                              | `COMPLETE`                                       | New drafts are excluded from the active revision and do not invalidate the already published media cohort.                                                                                                                                      |
+| Persistent Saratov historical presentation                            | `COMPLETE`                                       | The exact 52 UUIDs and their order are migrated into a presentation group without rewriting manufacturers or provenance.                                                                                                                        |
+| Manual Catalogue image upload                                         | `COMPLETE`                                       | Owner-only PNG/JPEG/WebP uses quarantine, validation, derivatives, rights evidence and idempotent request IDs. Draft items are resolved through the owner authoring endpoint rather than the published read surface.                            |
+| Review and independent publication                                    | `COMPLETE in R2B.2A backend; guided UI deferred` | Owner technical approval, selection, suitability and publication are separate. One ready item can receive an exact append-only checkpoint without waiting for its cohort. Historical cohort snapshots remain compatible; Reviewer is read-only. |
+| Source/derivative export                                              | `COMPLETE`                                       | Real original and selected derivative bytes plus a manifest and integrity hashes; scopes over 500 records are divided into bounded numbered parts with total/part metadata.                                                                     |
+| Manufacturer/series logo workflow                                     | `COMPLETE mechanism / per-file fallback`         | Owner upload, validation, immutable history, disable, public projection and attribution are implemented. None of the 13 current external candidates has sufficient file-specific evidence for activation; see `CATALOGUE_LOGO_SOURCES.md`.      |
+| Account-backed onboarding                                             | `COMPLETE`                                       | Home never forces navigation; completed/skipped state follows the account across browsers with local fallback.                                                                                                                                  |
+| Wishlist, progress and daily Home aggregates                          | `COMPLETE`                                       | Wave B is deployed; this candidate closes cross-surface Add actions, payload fields and formerly bounded selectors.                                                                                                                             |
+| Better Stack heartbeat delivery from Selectel                         | `CONFLICT` outside application                   | App health is normal; Selectel reaches TCP/443 but the external TLS exchange times out. See `BETTER_STACK_HEARTBEAT_SELECTEL_2026-10-21.md`.                                                                                                    |
 
 ## Authoring workflow
 
@@ -141,6 +148,28 @@ The generated visual standard remains 1536×1024, 3:2, `#F3EAD8`, full vehicle,
 consistent perspective and natural proportions. A 4:3 UI frame uses
 `object-fit: contain`; it does not crop or stretch the canonical canvas.
 
+## Duplicate merge workflow
+
+1. Search active Catalogue records by readable name/manufacturer/series/article/issue and choose
+   the record to keep and the record to merge. UUID entry remains an advanced option.
+2. Preview compares both records and images and reports real relationship counts, current public
+   image outcomes, retained history, re-review needs and blockers.
+3. The preview SHA-256 binds media/derivatives, explicit selection, suitability, per-item and cohort
+   publication, Quick Publish and selective batch state as well as the older canonical graph.
+4. Active Quick Publish or unfinished active batch membership blocks execution. Owner resolves that
+   workflow and obtains a new preview; no changed plan is accepted automatically.
+5. Owner supplies a reason and confirms. The server locks both CatalogueItems in UUID order,
+   rebuilds the plan, requires the exact hash and commits all rewiring/tombstone/audit changes
+   atomically. Reviewer remains read-only.
+6. Moved media retains its original target, rights and provenance. Selection, suitability,
+   publication/revocation, cohort, Quick Publish and batch event IDs stay on their original UUIDs.
+   The duplicate's image is not published for the survivor; a moved candidate requires a new
+   selection, suitability and checkpoint. An unchanged valid survivor image remains eligible.
+
+Personal CollectionItem links and Wishlist history are reconciled transactionally without loading
+private fields into the plan or response. Protected preview thumbnails are short-lived derivative
+grants and expose no original/storage key. See ADR-R2-005.
+
 ## Storage and browser delivery
 
 - Originals and derivatives live in the existing private object-storage
@@ -201,9 +230,10 @@ external files remain per-entity text fallbacks for the reasons recorded in
 
 Migrations `20261021_0057`, `20261021_0058`, repository-only
 `20261027_0062_catalogue_item_media_publication` and
-`20261028_0063_catalogue_media_quick_publish` are additive. They expand cohort
+`20261028_0063_catalogue_media_quick_publish`, plus
+`20261028_0064_catalogue_media_batch_publication`, are additive. They expand cohort
 scope, add isolated logo history, append-only per-item publication events and durable exact Owner
-intents/step evidence; they do not
+intents/step/batch evidence; they do not
 rewrite Catalogue UUIDs, aliases, source links, media bytes, factory attempts,
 selection/decision history or cohort publications. Reconciliation is
 conflict-preserving: it adds a missing historical decision but never overwrites

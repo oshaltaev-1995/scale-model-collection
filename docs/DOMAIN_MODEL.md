@@ -423,16 +423,26 @@ canonicalization, not deletion or ordinary field editing.
 
 Preview is non-mutating and may be built by a Catalogue Reviewer or Owner/Admin. It includes
 canonical differences, blocking conflicts, active references, historical references, dismissal
-effects, and deterministic actions. Its fingerprint covers the
-Item snapshots and relationships. Only Owner/Admin may execute: execution locks both Items, rebuilds
-the preview, requires the exact fingerprint, and changes the graph in one transaction. It never
-chooses a survivor or a canonical field value for the operator.
+effects, deterministic actions and current public-image consequences. Its fingerprint covers the
+Item snapshots and all merge-relevant relationships, including media/derivatives, explicit
+selection, suitability, per-item publish/revoke events, cohort memberships, Quick Publish intents
+and selective batch members. Only Owner/Admin may execute: execution locks both Items in UUID order,
+rebuilds the preview, requires the exact fingerprint, and changes the graph in one transaction. An
+active Quick Publish or unfinished active batch member blocks merge. It never chooses a survivor or
+a canonical field value for the operator.
 
 Active CollectionItem relationships, SourceLinks, unique Aliases, Variants, ArticleAssignments,
 PriceEvidence, and ProductionAssignments move to the survivor. Historical SourceRecord and
 Contribution references do not move. Pending corrections to a tombstone conflict. Obsolete-candidate
 match dismissals are removed; survivor dismissals remain. CollectionItem personal fields and all
 personal child aggregates are outside the merge operation.
+
+Media rows may move to the survivor while retaining their immutable original target and rights
+history. Selection, suitability, item/cohort publication, Quick Publish and batch event identities
+remain attached to their original CatalogueItem UUIDs. A duplicate publication never grants the
+survivor a public image; moved media needs a new explicit selection, current suitability and item
+checkpoint. An unchanged valid survivor checkpoint remains eligible. Legacy `is_primary` is an
+administrative fallback, not publication authorization. See ADR-R2-005.
 
 ## 6.7 Catalogue media (Platform P3.6)
 

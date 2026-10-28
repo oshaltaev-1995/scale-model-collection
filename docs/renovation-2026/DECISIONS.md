@@ -1,6 +1,6 @@
 # Renovation Decision Register
 
-**Status:** updated through implemented R2C.2 and the Owner-approved future R3 personal-collection
+**Status:** updated through implemented R2D.1 and the Owner-approved future R3 personal-collection
 navigation direction.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
@@ -272,6 +272,30 @@ The normative contract is
 additive and local-test-only under OPS-01. No production data, real Catalogue media, R2D or R3 work
 was authorized.
 
+### R2D.1 — Duplicate Merge Safety & Owner-Friendly Review
+
+**Decision:** `OWNER-AUTHORIZED` on 2026-10-28 from exact R2C.2 HEAD
+`f7a082b94bbda0fa6188bad033dadf9ed45fab8f`; bounded implementation is complete with
+repository/package `PASS` and is not deployed.
+
+- Merge preview must bind every current state that can change canonical rewiring or public image
+  consequences, including selection, suitability, item/cohort publication, Quick Publish and batch
+  membership.
+- Execute must deterministically lock/rebuild and reject stale authorization with `409`; an active
+  Quick Publish or unfinished active batch member blocks merge.
+- Media may be administratively rewired, but selection/suitability/publication histories keep their
+  original CatalogueItem identities and duplicate publication never transfers to the survivor.
+- An unchanged valid survivor publication remains eligible. A moved candidate needs a new explicit
+  selection, suitability and independent checkpoint.
+- Reviewer may search/compare/preview; only Owner may provide a reason and execute. Protected image
+  comparison cannot expose storage keys, originals, rights evidence or personal media.
+- R2D.1 also closes bounded R2C.2 count/filter/evidence tails without changing ADR-R2-004.
+
+The normative contract is
+[ADR-R2-005](adr/ADR-R2-005-duplicate-merge-publication-safety.md). No schema migration was needed.
+R2D.2 logos/provenance/activity integration, production merge/data access and R3 remain separately
+gated.
+
 ## Owner-approved programme operations
 
 ### OPS-01 — Renovation Production Freeze
@@ -317,9 +341,9 @@ rules. Publish requires the Owner-reviewed readiness fingerprint and a coherent 
 public reads revalidate current item membership and the exact snapshot selection/decision/checksum.
 
 Membership drift yields `update_required` without mass revocation: unchanged members may continue,
-while new, changed and removed members fail closed. Merge execution is unchanged in R2B.1; R2D must
-preserve original-UUID histories, avoid automatic publication transfer and require new review/
-checkpoint for affected survivor media.
+while new, changed and removed members fail closed. R2D.1 now implements the accepted merge clause
+through ADR-R2-005: original-UUID histories are preserved, publication never transfers
+automatically and affected moved media needs a new review/checkpoint.
 
 For items with no per-item event, the historical rules remain. See
 [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md).
@@ -359,6 +383,18 @@ projection/derivative before success. Owner/key/payload replay is idempotent, ch
 conflict, and committed verification resumes without duplicate publication. Reviewer remains
 read-only and batch execution cannot approve/select/decide suitability or run the factory. See
 [ADR-R2-004](adr/ADR-R2-004-durable-selective-batch-publication.md).
+
+### ADR-R2-005 — Duplicate Merge Publication Safety
+
+**State:** `ACCEPTED` and implemented by bounded R2D.1 on 2026-10-28; not deployed.
+
+The exact preview hash covers the canonical graph plus media/derivatives, selection, suitability,
+item/cohort publication, Quick Publish and batch state. Execute locks item UUIDs deterministically,
+rebuilds the plan and fails stale/active-workflow conflicts without partial mutation. Publication
+and decision events retain original item identities: moving media is not publication transfer, and
+an unchanged valid survivor checkpoint remains eligible. Reviewer has read-only protected
+comparison; Owner alone executes. See
+[ADR-R2-005](adr/ADR-R2-005-duplicate-merge-publication-safety.md).
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 

@@ -62,11 +62,11 @@ append-only history. Superseded rows remain available for audit.
 
 ## Historical authoritative cohort membership
 
-| Scope | Eligible current membership |
-| --- | --- |
-| `series` | Published, non-merged CatalogueItems whose `series_id` is the requested published Series, and whose Manufacturer is published. |
-| `manufacturer` | Every published, non-merged CatalogueItem of the requested published Manufacturer, including items with `series_id`. This deliberately preserves whole-manufacturer meaning. |
-| `presentation_group` | Published, non-merged CatalogueItems in the requested published group, with a published Manufacturer and, when `series_id` exists, a published Series. |
+| Scope                | Eligible current membership                                                                                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `series`             | Published, non-merged CatalogueItems whose `series_id` is the requested published Series, and whose Manufacturer is published.                                               |
+| `manufacturer`       | Every published, non-merged CatalogueItem of the requested published Manufacturer, including items with `series_id`. This deliberately preserves whole-manufacturer meaning. |
+| `presentation_group` | Published, non-merged CatalogueItems in the requested published group, with a published Manufacturer and, when `series_id` exists, a published Series.                       |
 
 Unknown, malformed, draft or archived scope roots return `CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN`;
 they are not valid empty cohorts. A valid published scope may be empty, but readiness remains false
@@ -144,9 +144,10 @@ a valid item publication can remain after cohort revocation. This bounded valida
 established read budget and implements both contracts. Originals, storage keys, submitter/reviewer
 identities, rights evidence and private Collection media remain absent from public DTOs.
 
-## Duplicate-merge contract for R2D
+## Duplicate-merge contract implemented by R2D.1
 
-R2B.1 does not change merge execution. R2D must implement and test the following accepted policy:
+R2B.1 did not change merge execution. R2D.1 subsequently implements and tests the following
+accepted policy under ADR-R2-005:
 
 - media, selection, suitability and publication history remains attached to its original UUID;
 - publication never transfers automatically from duplicate to survivor;
@@ -155,26 +156,26 @@ R2B.1 does not change merge execution. R2D must implement and test the following
 - unaffected historical rows and bytes remain preserved;
 - stale duplicate/survivor projections fail closed.
 
-R2D tests must cover duplicate-only publication, survivor-only publication, overlapping scopes,
+R2D.1 tests cover duplicate-only publication, survivor-only publication, overlapping scopes,
 selection on each UUID, survivor fact changes, post-merge public projection, rollback on preview
 staleness, and preservation of both histories. No mass revocation or data migration is implied.
 
 ## Implementation status
 
-| Contract part | R2B.1 status |
-| --- | --- |
-| Layered terminology and authoritative docs | Implemented |
-| Explicit active selection with legacy fallback | Existing behavior retained; fallback materialization hardened at publish |
-| Series/manufacturer/presentation-group membership | Implemented and regression-tested |
-| Mandatory optimistic fingerprint | Implemented in backend and current Angular caller |
-| Transactional scope/item locking and repeat publication | Implemented and integration-tested, including concurrent select/publish |
-| Public current-membership/selection/decision/checksum validation | Implemented and regression-tested |
-| Compact management publication state | Implemented in API (`active/update_required/revoked/unpublished`) |
-| Independent item checkpoint and item/cohort coexistence | Implemented in R2B.2A under ADR-R2-002 |
-| Reviewer read-only global-media policy | Implemented in R2B.2A under amended ADR-R1-001 |
-| Guided manual Owner UI | Deferred to R2B.2B |
-| Scalable aggregate queue/history | Deferred to R2C |
-| Merge execution/reconciliation | Deferred to R2D under the accepted policy above |
+| Contract part                                                    | R2B.1 status                                                                |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Layered terminology and authoritative docs                       | Implemented                                                                 |
+| Explicit active selection with legacy fallback                   | Existing behavior retained; fallback materialization hardened at publish    |
+| Series/manufacturer/presentation-group membership                | Implemented and regression-tested                                           |
+| Mandatory optimistic fingerprint                                 | Implemented in backend and current Angular caller                           |
+| Transactional scope/item locking and repeat publication          | Implemented and integration-tested, including concurrent select/publish     |
+| Public current-membership/selection/decision/checksum validation | Implemented and regression-tested                                           |
+| Compact management publication state                             | Implemented in API (`active/update_required/revoked/unpublished`)           |
+| Independent item checkpoint and item/cohort coexistence          | Implemented in R2B.2A under ADR-R2-002                                      |
+| Reviewer read-only global-media policy                           | Implemented in R2B.2A under amended ADR-R1-001                              |
+| Guided manual Owner UI                                           | Deferred to R2B.2B                                                          |
+| Scalable aggregate queue/history                                 | Deferred to R2C                                                             |
+| Merge execution/reconciliation                                   | Implemented in R2D.1 under ADR-R2-005; no publication transfer or migration |
 
 R2B.1 itself had no schema migration, existing-row rewrite, mass revocation, production access,
 deployment or automatic publication. R2B.2A adds only the item-event table and does not backfill or

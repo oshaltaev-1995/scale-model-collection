@@ -244,8 +244,10 @@ Owner-only. There is no generic admin console, notification platform, or communi
 P3.5 adds a small `catalogue_merges` domain/service and review API to the modular monolith. Exact
 candidate discovery only narrows review. A Reviewer or Owner/Admin may inspect candidates and build
 a preview over the full known CatalogueItem dependency graph, hashing Item snapshots, references,
-actions, and conflicts. Owner-only execution locks the explicitly ordered pair, recomputes the plan,
-defers only the four Item-local composite evidence constraints,
+actions, conflicts, media/derivatives, selections, suitability, item/cohort publications, Quick
+Publish intents and selective batch membership. Owner-only execution locks the pair in ascending
+UUID order, recomputes the plan, requires the exact reviewed hash, defers only the four Item-local
+composite evidence constraints,
 then rewires all active relationships and records the tombstone, merge decision, and audit in one
 transaction.
 
@@ -255,6 +257,14 @@ The shared canonical resolver is used at personal link and narrowly at ingestion
 ID resolves to its active survivor without turning ingestion into automatic deduplication. The
 Angular review route is capability-gated for navigation but server authorization remains decisive.
 There is no background merge worker, search index, generic admin framework, or physical delete.
+
+ADR-R2-005 keeps publication evidence bound to its original CatalogueItem UUID. Moving a media row
+does not move selection, suitability or publication authorization; a duplicate checkpoint never
+becomes a survivor checkpoint. The survivor's unchanged valid public checkpoint remains eligible.
+Active Quick Publish or unfinished active batch membership makes preview non-executable. Batch
+command admission now locks requested CatalogueItems in ascending UUID order and rejects tombstones,
+so merge and batch creation cannot admit conflicting work. Merge reads workflow state without
+locking workflow rows, avoiding an inverse item/workflow lock cycle and any global Catalogue lock.
 
 ### Catalogue media
 

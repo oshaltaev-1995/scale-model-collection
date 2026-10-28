@@ -43,7 +43,8 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    scrolling without weakening session or Community privacy policy.
 
 R1A, R1B, R1C, R1D, R2A, R2B.1, R2B.2A, R2B.2B, R2B.2B Polish, R2B.2C, R2B.2C UX Polish,
-R2C.1 and R2C.2 are complete work-branch packages with `PASS` verdicts; none is merged or deployed.
+R2C.1, R2C.2 and R2D.1 are complete work-branch packages with `PASS` verdicts; none is merged or
+deployed.
 ADR-R2-002 replaces mandatory complete-cohort publication with an independent item checkpoint while
 retaining ADR-R2-001's layered fail-closed basis, and R2B.2B exposes it through the real guided
 one-item workflow. Polish makes that workflow candidate-first and mobile-task-first without changing
@@ -51,8 +52,8 @@ the boundary; R2B.2C adds the exact durable one-action alternative, and its UX P
 a compact image editor with explicit rights choices and contextual help. R2C.1 adds the server-paged
 visual media queue and exact read-only batch preview. R2C.2 adds the bounded Owner-only durable
 command and honest independent results without mass approval/selection/suitability. Combined R2B.2
-and R2C are `PASS` on their work branches. R2D and every R3 implementation slice require separate
-authorization; no package begins automatically.
+R2C and the bounded R2D.1 merge-safety slice are `PASS` on their work branches. R2D.2 and every R3
+implementation slice require separate authorization; no package begins automatically.
 
 ## R2 decomposition
 
@@ -105,9 +106,19 @@ Owner-publication axes:
    `success/skipped/stale/blocked/failed` results. It does not mass-approve, select, create
    suitability, publish drafts or run the factory. Complete with repository/package `PASS` on
    backend commit `da443c2` and frontend commit `435329d`; production `NOT TESTED`.
-10. **R2D — Duplicate, logo and provenance integration.** Proposed shared shell and activity
-    history while retaining separate lifecycles, original-UUID media history, no automatic
-    publication transfer and Reviewer-preview/Owner-execute boundaries.
+10. **R2D.1 — Duplicate Merge Safety & Owner-Friendly Review.** Accepted
+    [ADR-R2-005](adr/ADR-R2-005-duplicate-merge-publication-safety.md), expanded the exact preview
+    fingerprint across selection/suitability/item/cohort publication/Quick/batch state, blocks
+    active workflows, closes the merge-versus-batch admission race and exposes readable
+    Reviewer-preview/Owner-execute comparison. Original-UUID media decision/publication history is
+    retained and duplicate publication never transfers. Complete with repository/package `PASS`
+    on safety commit `ae4b0b4` and Owner/Reviewer UI commit `b9e5bcf`; no migration or production
+    change.
+11. **R2D.2 — Logos, Provenance & Catalogue Administration Completion.** Proposed bounded audit and
+    integration of the existing logo upload/finalize/disable route, fact/media provenance and
+    scattered administrative activity into readable, role-correct surfaces. It may define a
+    bounded read-only activity contract and Owner-wide media-audit scope, but logo-form redesign,
+    unified timeline implementation and audit dashboard require separate authorization.
 
 The [R2 blueprint](design/R2-catalogue-workspace-blueprint.md) contains the screen, API, state,
 role, provenance and replacement maps. R2A does not authorize any later slice.

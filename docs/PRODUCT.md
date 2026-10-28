@@ -130,6 +130,12 @@ stale, blocked or failed members receive honest individual results. The batch ca
 select, create suitability, publish a draft record or invoke the factory. Reviewer may inspect the
 protected result read-only but cannot execute it.
 
+ADR-R2-005 makes Catalogue duplicate merge compatible with those publication workflows. Owner
+chooses the survivor and executes an exact reviewed plan; Reviewer may compare and preview only.
+Selections, suitability and publication history retain their original CatalogueItem identities.
+Moving a duplicate's media never publishes it for the survivor, while an unchanged valid survivor
+image remains available. Active Quick Publish or batch work blocks merge until resolved.
+
 For authenticated personal collection views, PRD-04 requires display resolution in this order: a
 ready personal primary/ordered photo, otherwise an eligible published Catalogue photograph or
 prototype illustration as a truthfully labelled fallback, otherwise the placeholder. This is a

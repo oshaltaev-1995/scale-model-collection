@@ -175,10 +175,11 @@ denial; R2B.2A changes none of those projections.
 
 ## Duplicate merge compatibility
 
-ADR-R2-001's R2D contract remains unchanged. Per-item events stay attached to the original UUID;
+ADR-R2-001's merge contract remains unchanged. Per-item events stay attached to the original UUID;
 publication never transfers automatically from duplicate to survivor. Merge-significant survivor
-changes require a new review and checkpoint, and stale projections fail closed. R2B.2A does not
-change merge execution or migrate publication history.
+changes require a new review and checkpoint, and stale projections fail closed. R2B.2A itself did
+not change merge execution or migrate publication history; R2D.1 later implements the contract under
+ADR-R2-005 without rewriting this event stream.
 
 ## Schema, migration and compatibility
 

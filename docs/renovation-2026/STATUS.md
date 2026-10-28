@@ -4,17 +4,19 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2C.2 Selective Owner Batch Publication — `PASS`; stop boundary
+**Current package:** R2D.1 Duplicate Merge Safety & Owner-Friendly Review — `PASS`; stop boundary
 active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
-visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1 and R2C.2 on
-`codex/renovation-r2c2`; exact R2C.2 base
-`5b632955fbb8eb5dae9e9188511996fddb8c8dfd`, residual R2C.1 polish commit `4c4e70b`,
-batch backend/migration commit `da443c2`, frontend/acceptance commit `435329d`; documentation
-closeout is recorded by final Git handoff; not merged or deployed
+visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2 and R2D.1 on
+`codex/renovation-r2d1`; exact R2D.1 base
+`f7a082b94bbda0fa6188bad033dadf9ed45fab8f`, residual R2C.2 polish
+`ef2d6f47d8f807044d397ecffca24d93e387d9bf`, merge safety
+`ae4b0b4d69470120e98c642378ddd17aaca23b34`, Owner/Reviewer UX
+`b9e5bcfd91d19227807990806ef4110b007e34fb`; documentation closeout is recorded by final Git
+handoff; not merged or deployed
 
-**Next package:** none authorized; R2D and R3 remain separate future approvals
+**Next package:** none authorized; R2D.2 and R3 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -386,6 +388,37 @@ real media/data, factory, R2D, R3, merge, release or deployment occurred.
 PRD-19 still records future R3 Personal Collection Navigation and Multiple Collection Scope;
 recording it did not start R3 or alter the global Catalogue batch boundary.
 
+## R2D.1 outcome
+
+R2D.1 closes the publication-safety gap in the historical duplicate-merge workflow and makes its
+review surface understandable without requiring UUID/SHA inspection:
+
+- ADR-R2-005 now binds the exact merge preview to media/derivatives, explicit selections,
+  suitability, per-item publish/revoke events, cohort memberships, Quick Publish intents and
+  selective batch state as well as the existing canonical graph;
+- Owner-only execute locks both CatalogueItems in deterministic UUID order, rebuilds the plan and
+  returns `409` for a changed preview or active conflict without partial rewiring;
+- active Quick Publish and unfinished queued/running batch membership block merge; batch command
+  creation now locks requested items in the same order and rejects tombstones;
+- moved media retains original target, rights and provenance while selection, decision,
+  publication/revocation, cohort, Quick and batch history remains on original UUIDs;
+- duplicate publication never authorizes survivor media; moved candidates require new selection,
+  suitability and publication, while an unchanged valid survivor checkpoint remains eligible;
+- CollectionItem links and Wishlist history are transactionally preserved without private-data
+  projection, and public Catalogue DTOs remain unchanged;
+- `/catalogue/duplicates` now provides readable search, explicit Keep/Merge selection, protected
+  image comparison, real calculated consequences, technical disclosure and accessible Owner
+  confirmation; Reviewer has the same evidence read-only and no execute control;
+- the first commit also closes accepted R2C.2 count grammar, desktop filter geometry and the real
+  10-selected/8-ready/2-blocked preview coverage without changing batch semantics.
+
+**Package gate:** `PASS` after 18 isolated PostgreSQL merge/media/batch integration tests, focused
+Ruff/mypy, 6 duplicate-review and 21 R2C.2 Angular tests, lint, 3,263/3,263 EN/RU parity, localized
+development builds and an inspected 20-capture Owner/Reviewer EN/RU Light/Dark 1440/768/390/320
+visual/accessibility matrix. Browser visuals use controlled API fixtures; runtime integrity is
+proved separately against PostgreSQL. Alembic remains at sole head `20261028_0064`; no migration,
+production/real-data merge, media mutation, release or deployment occurred.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -423,7 +456,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2C.2 ordinary commits and normal branch push. R2D, R3, R7,
+Stop after R2D.1 ordinary commits and normal branch push. R2D.2, R3, R7,
 merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

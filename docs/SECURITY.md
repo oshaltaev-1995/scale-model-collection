@@ -144,13 +144,23 @@ typed payloads accept only the two Item IDs, reviewed SHA-256, bounded reason, a
 confirmation. The server never trusts
 frontend route visibility, candidate membership, or client-supplied affected counts. It locks and
 reloads both records, independently rebuilds the complete plan, blocks identity conflicts,
-self/cycle/obsolete destinations, and rejects stale fingerprints before mutation.
+self/cycle/obsolete destinations, active Quick Publish/unfinished batch work, and rejects stale
+fingerprints before mutation. The fingerprint includes media/derivatives, exact selections,
+suitability, per-item publication/revocation, cohort membership, Quick Publish and selective batch
+state. Neither a changed plan nor a moved media row is accepted as publication authority.
 
 The atomic operation changes only global Catalogue relationships and the nullable Catalogue FK on
 affected personal Items. It does not load personal fields into merge/audit payloads and cannot alter
 personal metadata or child aggregates. Normal Catalogue DTOs expose tombstone redirect state but not
 reviewer identity, reason, plan summary, contribution evidence, or ingestion payloads. Repeat-safe
 execution returns the existing decision and emits no second audit event.
+
+Protected merge search/item/preview responses may include short-lived derivative grants for
+Reviewer/Owner comparison, but never storage keys, originals, rights evidence, personal Item media,
+actor/session material or private CollectionItem fields. Guest and Ordinary User cannot use those
+privileged reads. Selection, suitability and publication histories retain their original item IDs;
+only a new explicit survivor checkpoint can authorize moved media. Wishlist collision handling
+preserves history and does not expose another user's rows.
 
 P3.6 shared Catalogue media is a separate authorization and storage domain from private Item media.
 Linking, importing, exporting, matching, or choosing a private primary never copies or publishes a

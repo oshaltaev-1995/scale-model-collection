@@ -70,6 +70,39 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(media.createUploadIntent).not.toHaveBeenCalled();
   });
 
+  it('promotes the prepared candidate instead of rendering an empty public placeholder', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.querySelector('.public-stage')).toBeNull();
+    expect(root.querySelector('.candidate-stage img')).not.toBeNull();
+    expect(root.textContent).toContain('Prepared candidate');
+    expect(root.textContent).not.toContain('Catalogue image under review');
+  });
+
+  it('shows the public image and a staged replacement with unambiguous labels', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      publication: { set(value: CatalogueIllustrationItemPublication): void };
+      publicItem: { set(value: ReturnType<typeof publicItemWithImage>): void };
+    };
+    component.publication.set(
+      publication({
+        latest_event_number: 1,
+        publication_state: 'replacement_staged',
+        public_projection_available: true,
+        published_media_id: 'media-old',
+      }),
+    );
+    component.publicItem.set(publicItemWithImage('media-old'));
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelectorAll('.image-stage')).toHaveLength(2);
+    expect(root.textContent).toContain('Visible in Catalogue');
+    expect(root.textContent).toContain('Prepared replacement');
+  });
+
   it('keeps the Reviewer workspace read-only while preserving the same evidence context', async () => {
     await render({ owner: false });
     const root = fixture.nativeElement as HTMLElement;
@@ -80,7 +113,34 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector('.upload-panel')).toBeNull();
     expect(root.textContent).not.toContain('Review the current blockers');
     expect(root.textContent).not.toContain('Publish public image');
+    expect(root.textContent?.match(/Read-only review/g)).toHaveLength(1);
+    expect(root.querySelector('.task-panel.read-only')).not.toBeNull();
     expect(authoring.get).not.toHaveBeenCalled();
+  });
+
+  it('treats a factory-linked canonical selection as an existing candidate', async () => {
+    await render();
+    const factoryReview = review();
+    factoryReview.selection = { ...factoryReview.selection!, attempt_id: 'attempt-a' };
+    factoryReview.media_history.push({
+      source: 'illustration_attempt',
+      id: 'attempt-a',
+      attempt_number: 2,
+      illustration_job_id: 'job-a',
+      qa_recommendation: 'approve',
+      url: '/media/factory-attempt.jpg',
+    });
+    const component = fixture.componentInstance as unknown as {
+      review: { set(value: CatalogueIllustrationReviewDetail): void };
+      nextAction(): string;
+    };
+    component.review.set(factoryReview);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(component.nextAction()).toBe('publish_image');
+    expect(root.textContent).toContain('Selected from the factory lineage');
+    expect(root.textContent).not.toContain('Add image');
   });
 
   it('publishes only the exact item fingerprint and does not silently run earlier decisions', async () => {
@@ -155,9 +215,10 @@ describe('CatalogueItemWorkspacePage', () => {
   it('rejects unsupported files and keeps the rights requirement visible before upload', async () => {
     await render();
     const root = fixture.nativeElement as HTMLElement;
-    [...root.querySelectorAll<HTMLButtonElement>('button')]
-      .find((button) => button.textContent?.includes('Add / replace image'))
-      ?.click();
+    const component = fixture.componentInstance as unknown as {
+      showUpload: { set(value: boolean): void };
+    };
+    component.showUpload.set(true);
     fixture.detectChanges();
     const input = root.querySelector<HTMLInputElement>('#workspace-file');
     expect(input).not.toBeNull();
@@ -204,6 +265,94 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
 
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('.image-stage')).toHaveLength(1);
+  });
+
+  it('presents publication as complete with one optional replacement action', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      publication: { set(value: CatalogueIllustrationItemPublication): void };
+      publicItem: { set(value: ReturnType<typeof publicItemWithImage>): void };
+    };
+    component.publication.set(
+      publication({
+        latest_event_number: 1,
+        publication_state: 'active',
+        public_projection_available: true,
+        published_media_id: 'media-a',
+      }),
+    );
+    component.publicItem.set(publicItemWithImage());
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Image published');
+    expect(root.textContent).not.toContain('Next step');
+    expect(root.textContent?.match(/Add replacement/g)).toHaveLength(1);
+    expect(root.querySelector('.task-panel.complete')).not.toBeNull();
+  });
+
+  it('keeps image options discoverable and remembers an explicit candidate choice', async () => {
+    await render();
+    const second = {
+      source: 'catalogue_media' as const,
+      id: 'media-b',
+      status: 'approved' as const,
+      content_sha256: 'b'.repeat(64),
+      url: '/media/second.jpg',
+    };
+    const updatedReview = review();
+    updatedReview.media_history.push(second);
+    const component = fixture.componentInstance as unknown as {
+      review: { set(value: CatalogueIllustrationReviewDetail): void };
+    };
+    component.review.set(updatedReview);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Images: 2');
+    const options = root.querySelectorAll<HTMLButtonElement>('.candidate-card');
+    options[1]?.click();
+    fixture.detectChanges();
+
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: expect.anything(),
+      queryParams: { candidate: 'media-b' },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+    expect(root.querySelectorAll('.candidate-nav')).toHaveLength(2);
+  });
+
+  it('opens the existing accessible photo viewer for the candidate', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('.candidate-stage .image-open')?.click();
+    fixture.detectChanges();
+
+    expect(root.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(root.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Photo viewer');
+  });
+
+  it('uses a truthful empty state when no candidate exists', async () => {
+    await render();
+    const emptyReview = review();
+    emptyReview.selection = null;
+    emptyReview.decision = null;
+    emptyReview.review_state = 'no_image';
+    emptyReview.media_history = [];
+    const component = fixture.componentInstance as unknown as {
+      review: { set(value: CatalogueIllustrationReviewDetail): void };
+      candidate: { set(value: null): void };
+      activeCandidateId: { set(value: string): void };
+    };
+    component.review.set(emptyReview);
+    component.candidate.set(null);
+    component.activeCandidateId.set('');
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('No image yet');
+    expect(root.textContent).not.toContain('Catalogue image under review');
   });
 
   it('reports object-storage failure without claiming that a candidate was created', async () => {
@@ -450,14 +599,14 @@ function catalogueApi() {
   };
 }
 
-function publicItemWithImage() {
+function publicItemWithImage(mediaId = 'media-a') {
   return {
     id: 'item-a',
     name: 'Guided model',
     manufacturer: { id: 'maker-a', name: 'Test manufacturer' },
     series: null,
     primary_image: {
-      media_id: 'media-a',
+      media_id: mediaId,
       url: '/media/public.jpg',
       url_expires_at: '2026-10-28T00:00:00Z',
       media_type: 'image/jpeg',

@@ -4184,8 +4184,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceEyebrow" datatype="html">
-        <source>Catalogue item workspace</source>
-        <target state="final">Рабочая область модели каталога</target>
+        <source>Model editor</source>
+        <target state="final">Редактор модели</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">9,11</context>
@@ -4700,8 +4700,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceVisualTitle" datatype="html">
-        <source> Public and prepared image </source>
-        <target state="final">Публичное и подготовленное изображение</target>
+        <source> Model images </source>
+        <target state="final">Изображения модели</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">285,287</context>
@@ -4904,8 +4904,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceStageReplacement" datatype="html">
-        <source> Add a replacement candidate </source>
-        <target state="final">Добавить кандидат на замену</target>
+        <source> Add replacement </source>
+        <target state="final">Добавить замену</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">522,524</context>
@@ -5364,8 +5364,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceCandidatesEyebrow" datatype="html">
-        <source>Existing media</source>
-        <target state="final">Существующие медиафайлы</target>
+        <source>Image options</source>
+        <target state="final">Варианты изображения</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">782,783</context>
@@ -6064,8 +6064,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextComplete" datatype="html">
-        <source>The public image is ready</source>
-        <target state="final">Публичное изображение готово</target>
+        <source>Image published</source>
+        <target state="final">Изображение опубликовано</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">451</context>
@@ -6144,8 +6144,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextCompleteBody" datatype="html">
-        <source>The public Catalogue projection contains an eligible image. You can stage a replacement at any time.</source>
-        <target state="final">Публичная проекция каталога содержит допустимое изображение. Вы можете в любой момент подготовить замену.</target>
+        <source>The selected image is visible in the Catalogue. A replacement is optional.</source>
+        <target state="final">Выбранное изображение видно в каталоге. Замена необязательна.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">467</context>
@@ -28518,6 +28518,82 @@
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">654</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceVisibleInCatalogue" datatype="html">
+        <source>Visible in Catalogue</source>
+        <target state="final">Видно в каталоге</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePreparedReplacement" datatype="html">
+        <source>Prepared replacement</source>
+        <target state="final">Подготовленная замена</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePreparedCandidate" datatype="html">
+        <source>Prepared candidate</source>
+        <target state="final">Подготовленный кандидат</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceEnlargePublic" datatype="html">
+        <source>Enlarge the image visible in the Catalogue</source>
+        <target state="final">Увеличить изображение, видимое в каталоге</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceFactoryLineage" datatype="html">
+        <source>Selected from the factory lineage; reviewed as canonical Catalogue media.</source>
+        <target state="final">Выбрано из фабричной истории; проверяется как каноническое медиа каталога.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceEnlargeCandidate" datatype="html">
+        <source>Enlarge the prepared candidate</source>
+        <target state="final">Увеличить подготовленный кандидат</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceNoImageTitle" datatype="html">
+        <source>No image yet</source>
+        <target state="final">Изображения пока нет</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceNoImageBody" datatype="html">
+        <source>Add a candidate to begin technical review.</source>
+        <target state="final">Добавьте кандидат, чтобы начать техническую проверку.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReadOnlyEyebrow" datatype="html">
+        <source>Read-only</source>
+        <target state="final">Только просмотр</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePublishedEyebrow" datatype="html">
+        <source>Published</source>
+        <target state="final">Опубликовано</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceCurrentStep" datatype="html">
+        <source>Current step</source>
+        <target state="final">Текущий шаг</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImagePreview" datatype="html">
+        <source>Choose an image</source>
+        <target state="final">Выберите изображение</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceChooseImagePreviewHint" datatype="html">
+        <source>A local preview will appear here.</source>
+        <target state="final">Здесь появится локальный предпросмотр.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceImageCount" datatype="html">
+        <source>Images:</source>
+        <target state="final">Изображения:</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePreviousCandidate" datatype="html">
+        <source>Previous image option</source>
+        <target state="final">Предыдущий вариант изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceCandidateStrip" datatype="html">
+        <source>Image options</source>
+        <target state="final">Варианты изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceNextCandidate" datatype="html">
+        <source>Next image option</source>
+        <target state="final">Следующий вариант изображения</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReadinessDetails" datatype="html">
+        <source>Technical status</source>
+        <target state="final">Технические состояния</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceFactoryLinkedCandidate" datatype="html">
+        <source>Factory-linked candidate</source>
+        <target state="final">Кандидат из фабричной подготовки</target>
       </trans-unit>
     </body>
   </file>

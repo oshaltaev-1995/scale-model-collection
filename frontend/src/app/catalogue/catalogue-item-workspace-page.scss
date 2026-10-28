@@ -58,7 +58,7 @@
   background: var(--ov-warning-surface);
   color: var(--ov-warning);
 }
-:is(.read-only-note, .replacement-note) {
+.replacement-note {
   display: grid;
   gap: 0.25rem;
   margin: 0;
@@ -125,6 +125,8 @@
 .canonical-note {
   background: var(--smc-surface-subtle);
   border-inline-start: 0.2rem solid var(--smc-accent);
+  display: grid;
+  gap: 0.3rem;
   margin: 0;
   padding: 0.8rem 1rem;
 }
@@ -148,6 +150,25 @@
   gap: 0.65rem;
 }
 
+.workspace-flow,
+.readiness-details {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.readiness-details > summary {
+  align-items: center;
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-md);
+  cursor: pointer;
+  gap: 0.75rem;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+}
+.readiness-details > summary span {
+  color: var(--smc-muted);
+}
 .state-summary {
   display: grid;
   gap: 0.55rem;
@@ -206,6 +227,13 @@
   display: grid;
   gap: 1rem;
   grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.75fr);
+  grid-template-areas: 'visual task';
+}
+.visual-panel {
+  grid-area: visual;
+}
+.task-panel {
+  grid-area: task;
 }
 :is(.visual-panel, .task-panel, .upload-panel, .candidate-panel) {
   display: grid;
@@ -244,17 +272,56 @@
   display: grid;
   overflow: hidden;
 }
+.image-open {
+  color: inherit;
+  cursor: zoom-in;
+  padding: 0;
+  width: 100%;
+}
+.image-open:disabled {
+  cursor: default;
+}
 .image-frame :is(img, app-catalogue-media-placeholder),
 .candidate-thumb :is(img, app-catalogue-media-placeholder) {
   height: 100%;
   object-fit: contain;
   width: 100%;
 }
+.empty-image-state {
+  align-content: center;
+  aspect-ratio: 4 / 3;
+  background: var(--smc-surface-subtle);
+  border: 1px dashed var(--smc-border-strong);
+  border-radius: var(--ov-radius-lg);
+  color: var(--smc-muted);
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+.empty-image-state.compact {
+  border: 0;
+  border-radius: 0;
+  height: 100%;
+  width: 100%;
+}
+.lineage-note {
+  color: var(--smc-muted);
+  font-size: var(--ov-text-sm);
+  margin: 0;
+}
 
 .task-panel {
   background: var(--smc-accent-soft);
   position: sticky;
   top: 1rem;
+}
+.task-panel:is(.complete, .read-only) {
+  background: var(--smc-surface-subtle);
+}
+.task-panel.complete {
+  border-color: var(--ov-success);
 }
 .task-panel h2 {
   font-size: clamp(1.45rem, 3vw, 2rem);
@@ -263,6 +330,10 @@
 .primary-action {
   justify-content: center;
   overflow-wrap: anywhere;
+  width: 100%;
+}
+.secondary-action {
+  justify-content: center;
   width: 100%;
 }
 .public-link {
@@ -326,12 +397,22 @@
   padding: 0.85rem;
 }
 
+.candidate-count {
+  color: var(--smc-muted);
+  white-space: nowrap;
+}
+.candidate-carousel {
+  min-width: 0;
+  position: relative;
+}
 .candidate-strip {
   display: flex;
   gap: 0.8rem;
   max-width: 100%;
   overflow-x: auto;
-  padding-bottom: 0.5rem;
+  padding: 0.2rem 0.25rem 0.65rem;
+  scroll-padding-inline: 0.25rem;
+  scroll-snap-type: inline proximity;
 }
 .candidate-card {
   background: var(--smc-surface-subtle);
@@ -339,6 +420,7 @@
   flex: 0 0 14rem;
   overflow: hidden;
   padding: 0;
+  scroll-snap-align: start;
   text-align: start;
 }
 .candidate-card.active {
@@ -350,6 +432,12 @@
   display: grid;
   overflow: hidden;
 }
+.candidate-thumb-empty {
+  align-self: center;
+  color: var(--smc-muted);
+  font-size: 1.5rem;
+  justify-self: center;
+}
 .candidate-copy {
   display: grid;
   gap: 0.2rem;
@@ -358,6 +446,27 @@
 .candidate-copy span {
   color: var(--smc-muted);
   font-size: var(--ov-text-sm);
+}
+.candidate-nav {
+  align-items: center;
+  background: color-mix(in srgb, var(--smc-surface) 88%, transparent);
+  border-radius: 50%;
+  display: inline-flex;
+  font-size: 1.7rem;
+  height: 2.75rem;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  top: 38%;
+  transform: translateY(-50%);
+  width: 2.75rem;
+  z-index: 2;
+}
+.candidate-nav.previous {
+  left: 0.45rem;
+}
+.candidate-nav.next {
+  right: 0.45rem;
 }
 
 .technical-panel[open] > summary {
@@ -410,14 +519,53 @@
 }
 
 @media (max-width: 54rem) {
+  .record-editor:not([open]) {
+    order: 5;
+  }
+  .workspace-flow {
+    order: 1;
+  }
+  .upload-panel {
+    order: 2;
+  }
+  .candidate-panel {
+    order: 3;
+  }
+  .technical-panel {
+    order: 4;
+  }
   :is(.workspace-main, .upload-form, .detail-sections) {
     grid-template-columns: minmax(0, 1fr);
   }
   .task-panel {
     position: static;
   }
+  .workspace-main {
+    grid-template-areas: 'task' 'visual';
+  }
+  .workspace-main {
+    order: 1;
+  }
+  .readiness-details {
+    order: 2;
+  }
+  .readiness-details > summary {
+    display: flex;
+  }
+  .readiness-details:not([open]) > .state-summary {
+    display: none;
+  }
   .state-summary {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 54.01rem) {
+  .readiness-details > summary {
+    display: none;
+  }
+  .readiness-details:not([open]) > .state-summary {
+    display: grid;
   }
 }
 
@@ -441,6 +589,9 @@
   :is(.record-actions, .detail-actions, .inline-confirm, .section-heading) button,
   .back-link {
     width: 100%;
+  }
+  .candidate-card {
+    flex-basis: calc(100% - 2rem);
   }
 }
 

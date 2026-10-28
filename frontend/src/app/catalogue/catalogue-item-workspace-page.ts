@@ -1,6 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, finalize, firstValueFrom, forkJoin, of } from 'rxjs';
@@ -31,6 +40,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 
 type WorkspaceAction =
@@ -53,7 +63,14 @@ const PROCESSING_STATUSES = new Set<CatalogueMediaStatus>([
 const MAX_PROCESSING_POLLS = 18;
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, CommonModule, FormsModule, RouterLink, SearchablePicker],
+  imports: [
+    CatalogueMediaPlaceholder,
+    CommonModule,
+    FormsModule,
+    PhotoViewer,
+    RouterLink,
+    SearchablePicker,
+  ],
   selector: 'app-catalogue-item-workspace-page',
   styleUrl: './catalogue-item-workspace-page.scss',
   templateUrl: './catalogue-item-workspace-page.html',
@@ -85,11 +102,13 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected readonly confirmRecordPublication = signal(false);
   protected readonly confirmImagePublication = signal(false);
   protected readonly showRevoke = signal(false);
+  protected readonly viewerInitialId = signal('');
   protected readonly recordConflict = signal(false);
   protected readonly manufacturers = signal<AuthoringRecord[]>([]);
   protected readonly series = signal<AuthoringRecord[]>([]);
   protected readonly brands = signal<CatalogueBrand[]>([]);
   protected readonly scales = signal<CatalogueScale[]>([]);
+  @ViewChild('candidateStrip') private candidateStrip?: ElementRef<HTMLElement>;
 
   protected itemId = '';
   protected returnUrl = '/catalogue/manage';
@@ -145,8 +164,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       return;
     }
     if (this.isOwner()) this.loadReferenceData();
-    if (this.itemId) this.loadWorkspace();
-    else this.loading.set(false);
+    if (this.itemId) {
+      this.loadWorkspace(true, this.route.snapshot.queryParamMap.get('candidate') ?? undefined);
+    } else this.loading.set(false);
   }
 
   ngOnDestroy(): void {
@@ -321,7 +341,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     return this.review()?.media_history ?? [];
   }
 
-  protected manualCandidates(): CatalogueIllustrationMediaHistoryEntry[] {
+  protected catalogueCandidates(): CatalogueIllustrationMediaHistoryEntry[] {
     return this.mediaEntries().filter((entry) => entry.source === 'catalogue_media');
   }
 
@@ -329,10 +349,18 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (entry.source !== 'catalogue_media' || this.busy()) return;
     this.activeCandidateId.set(entry.id);
     this.loadCandidate(entry.id);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { candidate: entry.id },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
   protected candidateEntry(): CatalogueIllustrationMediaHistoryEntry | null {
-    return this.manualCandidates().find((entry) => entry.id === this.activeCandidateId()) ?? null;
+    return (
+      this.catalogueCandidates().find((entry) => entry.id === this.activeCandidateId()) ?? null
+    );
   }
 
   protected candidateImageUrl(): string {
@@ -346,6 +374,68 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected publicImageUrl(): string {
     return this.publicItem()?.primary_image?.url ?? '';
+  }
+
+  protected hasCandidate(): boolean {
+    return Boolean(this.candidateImageUrl() || this.candidate() || this.candidateEntry());
+  }
+
+  protected viewerImages(): PhotoViewerImage[] {
+    const images: PhotoViewerImage[] = [];
+    const publicUrl = this.publicImageUrl();
+    const candidateUrl = this.candidateImageUrl();
+    if (publicUrl) {
+      images.push({
+        id: 'public',
+        src: publicUrl,
+        alt: this.title(),
+        caption: $localize`:@@catalogueWorkspaceVisibleInCatalogue:Visible in Catalogue`,
+      });
+    }
+    if (candidateUrl && (!publicUrl || this.isReplacement())) {
+      images.push({
+        id: 'candidate',
+        src: candidateUrl,
+        alt: this.title(),
+        caption: this.isReplacement()
+          ? $localize`:@@catalogueWorkspacePreparedReplacement:Prepared replacement`
+          : $localize`:@@catalogueWorkspacePreparedCandidate:Prepared candidate`,
+      });
+    }
+    return images;
+  }
+
+  protected openViewer(id: 'public' | 'candidate'): void {
+    if (!this.viewerImages().some((image) => image.id === id)) return;
+    this.viewerInitialId.set(id);
+  }
+
+  protected closeViewer(): void {
+    this.viewerInitialId.set('');
+  }
+
+  protected scrollCandidates(direction: -1 | 1): void {
+    const strip = this.candidateStrip?.nativeElement;
+    if (!strip) return;
+    strip.scrollBy({
+      left: direction * Math.max(220, strip.clientWidth * 0.8),
+      behavior: 'smooth',
+    });
+  }
+
+  protected taskEyebrow(): string {
+    if (!this.isOwner()) return $localize`:@@catalogueWorkspaceReadOnlyEyebrow:Read-only`;
+    if (this.nextAction() === 'replace') {
+      return $localize`:@@catalogueWorkspacePublishedEyebrow:Published`;
+    }
+    return $localize`:@@catalogueWorkspaceCurrentStep:Current step`;
+  }
+
+  protected factoryLineageSelected(): boolean {
+    return Boolean(
+      this.review()?.selection?.attempt_id &&
+      this.review()?.selection?.media_id === this.activeCandidateId(),
+    );
   }
 
   protected isReplacement(): boolean {
@@ -427,7 +517,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (!this.itemId) return 'save';
     if (this.uploadStage() !== 'idle') return 'refresh';
     const candidate = this.candidate();
-    const entries = this.manualCandidates();
+    const entries = this.catalogueCandidates();
+    if (!candidate && this.review()?.selection) return 'refresh';
     if (!entries.length && !candidate) return 'upload';
     if (!candidate) return 'none';
     if (PROCESSING_STATUSES.has(candidate.status)) return 'refresh';
@@ -465,7 +556,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       suitability: $localize`:@@catalogueWorkspaceNextSuitability:Confirm that the image matches this model`,
       publish_record: $localize`:@@catalogueWorkspaceNextRecordPublish:Publish the Catalogue record`,
       publish_image: $localize`:@@catalogueWorkspaceNextImagePublish:Publish this model image`,
-      replace: $localize`:@@catalogueWorkspaceNextComplete:The public image is ready`,
+      replace: $localize`:@@catalogueWorkspaceNextComplete:Image published`,
       none: $localize`:@@catalogueWorkspaceNextReview:Review the current blockers`,
     };
     return labels[this.nextAction()];
@@ -484,7 +575,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       suitability: $localize`:@@catalogueWorkspaceNextSuitabilityBody:Confirm the selected bytes against the current model facts.`,
       publish_record: $localize`:@@catalogueWorkspaceNextRecordPublishBody:The image is ready, but the Catalogue record itself is still a draft.`,
       publish_image: $localize`:@@catalogueWorkspaceNextImagePublishBody:All image checks are ready. Publication still requires your explicit confirmation.`,
-      replace: $localize`:@@catalogueWorkspaceNextCompleteBody:The public Catalogue projection contains an eligible image. You can stage a replacement at any time.`,
+      replace: $localize`:@@catalogueWorkspaceNextCompleteBody:The selected image is visible in the Catalogue. A replacement is optional.`,
       none: this.firstBlocker(),
     };
     return labels[this.nextAction()];

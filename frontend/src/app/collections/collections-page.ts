@@ -359,7 +359,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
     const key = this.returnContexts.createKey();
     this.returnContextKey.set(key);
     this.pendingReturnContext = restored;
-    if (restored) this.applyReturnContext(restored);
+    if (restored) {
+      this.applyReturnContext(restored);
+      this.returnContexts.save(key, { ...restored, savedAt: Date.now() });
+    }
     const url = this.router.serializeUrl(
       this.router.createUrlTree([], {
         relativeTo: this.route,

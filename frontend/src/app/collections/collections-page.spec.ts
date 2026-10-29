@@ -464,11 +464,12 @@ describe('CollectionsPage collection management', () => {
     page = fixture.componentInstance as unknown as PageHarness;
     fixture.detectChanges();
     await new Promise((resolve) => setTimeout(resolve));
+    expect(page.returnContextKey()).not.toBe(firstKey);
+    expect(contexts.read(page.returnContextKey(), 'collector-a')?.search).toBe('First visit');
     page.search = 'Second visit';
     page.applySearch();
     page.rememberItemReturn('item-second');
 
-    expect(page.returnContextKey()).not.toBe(firstKey);
     expect(contexts.read(firstKey, 'collector-a')?.search).toBe('First visit');
     expect(contexts.read(page.returnContextKey(), 'collector-a')?.search).toBe('Second visit');
   });

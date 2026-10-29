@@ -4,8 +4,8 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3C Physical-item and Photo Workspace Continuity — local
-repository/package `PASS`, independent acceptance pending; stop boundary active
+**Current package:** R3C.1 Drafts, Photo State and Return History — local repository/package
+`PASS`, independent acceptance pending; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -23,7 +23,9 @@ closed bounded retry/upload/fixture findings, and R3B.3 isolates Home occurrence
 `2a29b22949a45b6704579e7239e193b6c81f45d6`; cumulative R3B independently accepted at
 `57fda5ac552df68854d4a9d5d69e7469307451e4`; R3C adds route/edit/list-return/server-photo/local-photo
 continuity on `codex/renovation-r3c`, with tested application code
-`cfb7ae77b9ddb085cadf8b7a90b12cd809b58dee`; not merged or deployed
+`cfb7ae77b9ddb085cadf8b7a90b12cd809b58dee`; independent review required the bounded R3C.1
+correction on `codex/renovation-r3c1`, with tested application code
+`04241a42b848666d4e789d584639d5f7e8edc7fd`; not merged or deployed
 
 **Next package:** none authorized; R3D is the recommended next bounded slice, while R3E–R3F, R6
 and R7 remain separate future approvals
@@ -828,6 +830,36 @@ Tested application code is `cfb7ae77b9ddb085cadf8b7a90b12cd809b58dee`; final bro
 is `b3f52b011f31bb56f5c471afdce700077698d709`. Production and real user/Catalogue/media data remain
 unchanged and `NOT TESTED`.
 
+## R3C.1 corrective outcome
+
+Independent review preserved R3C's successful original evidence but found draft, asynchronous
+state, return-history and delete-refresh defects. R3C.1 is local repository/package `PASS`, pending
+independent acceptance:
+
+- unrelated item mutations and older save responses no longer replace newer unsaved overview
+  fields; each section baseline is advanced only for the captured draft version;
+- local item/Collection reads and photo operations are identity/generation fenced before state,
+  object-URL, feedback, loading or finalizer effects, while completed writes retain their original
+  target;
+- saved return state beats a stale originating `section` query, and every restored list visit gets
+  an immediately usable fresh immutable key. Retention remains account-scoped, 24-hour and bounded
+  to 32 contexts;
+- confirmed media deletion immediately removes the exact card, selection, viewer/grant and action
+  state. A failed subsequent list read shows error/Retry but cannot resurrect the deleted row;
+- Portable ZIP v1.3 now has explicit regression proof that order `[A, B, C]` and primary `C` survive
+  independently with original bytes.
+
+The required-candidate baseline recorded `7 failed / 117 passed`; final evidence records `136/136`
+focused and `632/632` full Angular tests, lint/format, optimized localized web/native builds, one
+real isolated server path and one real IndexedDB/offline path. The single new 320 px recovery
+capture was inspected; R3C's other eight originals are inherited because layout/copy did not
+change. Exact cleanup removed two synthetic private-media rows, completed `16/16` object deletions
+and stopped the temporary stack. Sole/current Alembic head remains `20261029_0067` with no drift.
+
+Tested application code is `04241a42b848666d4e789d584639d5f7e8edc7fd`; final browser harness is
+`cd9b15bdde4df024b915534c02137a116bb6eace`. Production and real
+user/Catalogue/media data remain unchanged and `NOT TESTED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -845,10 +877,10 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. Cumulative R3B is independently accepted. R3C physical-item/photo continuity is locally
-   complete and pending independent acceptance. Separately authorized packages must address the
-   Collection Navigator and ownership-checked selected-collection browsing/Analytics without N+1,
-   cross-currency totals, private-media or financial disclosure.
+4. Cumulative R3B is independently accepted. R3C physical-item/photo continuity and its R3C.1
+   correction are locally complete and pending independent acceptance. Separately authorized
+   packages must address the Collection Navigator and ownership-checked selected-collection
+   browsing/Analytics without N+1, cross-currency totals, private-media or financial disclosure.
 
 ## Owner-approved future principle
 
@@ -866,8 +898,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the R3C documentation commit and normal branch push. R3D–R3F, R4, R5, R6, R7, merge,
-release and deployment are not authorized automatically.
+Stop after the R3C.1 documentation commit and normal branch push. R3D–R3F, R4, R5, R6, R7,
+merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

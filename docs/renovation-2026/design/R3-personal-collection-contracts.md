@@ -4,7 +4,7 @@
 
 **Status:** R3A source-verified contract and implementation plan; cumulative R3B independently
 accepted at `57fda5ac552df68854d4a9d5d69e7469307451e4`; R3C physical-item/photo workspace
-continuity is local `PASS` pending independent acceptance
+continuity plus its bounded R3C.1 correction are local `PASS` pending independent acceptance
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -22,7 +22,9 @@ through media polls and completes active-attempt upload accounting. R3B.3 keeps 
 shared while isolating Home's visible failure state by Recent/Search occurrence, generation and
 transport. Independent acceptance closed cumulative R3B at `57fda5a...`. R3C subsequently
 implemented the separately authorized physical-item/photo workspace continuity slice described in
-section 8. R3D and later work still require separate authorization.
+section 8. Independent review then required R3C.1 to preserve drafts through unrelated mutations,
+fence local A/B async state, make return snapshots immutable and retain exact deletion truth after
+a refresh failure. R3D and later work still require separate authorization.
 
 The following labels are used throughout:
 
@@ -468,6 +470,30 @@ or IndexedDB version changed.
   one real PostgreSQL/Garage/worker/API/browser path, one real IndexedDB offline path, `3,609` EN
   and `3,609` RU i18n units, optimized web/native builds and eight inspected originals. Production
   is unchanged and `NOT TESTED`.
+
+### R3C.1 — Corrective continuity contract
+
+**Current state:** local repository/package `PASS` on `codex/renovation-r3c1`; tested application
+code `04241a42b848666d4e789d584639d5f7e8edc7fd`; independent acceptance pending. No backend,
+server schema, IndexedDB version, localization or style changed.
+
+- A response from Catalogue link/unlink, holding-role, lifecycle or reload may update authoritative
+  non-draft state but must not replace unsaved overview fields. A save response updates only the
+  baseline for the draft version it captured and cannot erase later edits.
+- Item and Collection async work is bound to its captured identity/generation. Applicability is
+  checked before state, object-URL, feedback, focus, loading and finalizer changes. A completed
+  write stays on its original target; only obsolete view effects are discarded.
+- A valid saved return context represents the list actually left and wins over a stale originating
+  `section` query. A restored list visit immediately receives a fresh immutable UUID snapshot;
+  account retention remains bounded to 32 entries and 24 hours.
+- After successful private-media DELETE, the exact media ID is immediately absent from cards,
+  selection, viewer, grants and actions. A failed list refresh retains error/Retry but cannot
+  restore known-deleted state or fabricate promotion/fallback.
+- Portable ZIP v1.3 order and primary are independent: `[A, B, C]` may retain `C` as primary
+  without reordering it. Original bytes remain unchanged.
+- **Evidence:** candidate red `7 failed / 117 passed`; final `136` focused / `632` full Angular,
+  real isolated server `1/1`, real IndexedDB/offline `1/1`, lint/format, optimized web/native,
+  unchanged i18n `3,609 / 3,609`, sole Alembic `20261029_0067` and one inspected recovery capture.
 
 ### R3D — Single-scope Collection Navigator
 

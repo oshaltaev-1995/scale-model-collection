@@ -13,6 +13,7 @@ from fastapi import APIRouter, Query, Request
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import String, and_, case, exists, func, literal, or_, select, text, union_all
 from sqlalchemy import cast as sql_cast
+from sqlalchemy.dialects.postgresql import aggregate_order_by
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql import Select
 from sqlalchemy.sql.elements import ColumnElement
@@ -51,6 +52,8 @@ from scale_model_collection.models import (
     CatalogueMediaQuickPublishIntent,
     CatalogueMediaQuickPublishStep,
     CatalogueMerge,
+    CataloguePresentationGroup,
+    CataloguePresentationGroupItem,
     CatalogueSeries,
     PublicProfile,
 )
@@ -258,11 +261,22 @@ def _aware_timestamp(value: object) -> datetime:
         raise auth_error("CATALOGUE_MEDIA_AUDIT_CURSOR_INVALID", 422)
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except ValueError as exc:
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            raise ValueError
+        return parsed.astimezone(UTC)
+    except (OverflowError, ValueError) as exc:
         raise auth_error("CATALOGUE_MEDIA_AUDIT_CURSOR_INVALID", 422) from exc
-    if parsed.tzinfo is None or parsed.utcoffset() is None:
-        raise auth_error("CATALOGUE_MEDIA_AUDIT_CURSOR_INVALID", 422)
-    return parsed.astimezone(UTC)
+
+
+def _utc_query_timestamp(value: datetime | None) -> datetime | None:
+    if value is None:
+        return None
+    try:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError
+        return value.astimezone(UTC)
+    except (OverflowError, ValueError) as exc:
+        raise auth_error("CATALOGUE_MEDIA_AUDIT_DATE_INVALID", 422) from exc
 
 
 def _cursor_uuid(value: object) -> UUID:
@@ -315,10 +329,13 @@ def _decode_history_cursor(value: str, *, filter_digest: str) -> tuple[datetime,
 
 
 def _validate_dates(date_from: datetime | None, date_to: datetime | None) -> None:
-    for value in (date_from, date_to):
-        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
-            raise auth_error("CATALOGUE_MEDIA_AUDIT_DATE_INVALID", 422)
-    if date_from is not None and date_to is not None and date_from > date_to:
+    normalized_from = _utc_query_timestamp(date_from)
+    normalized_to = _utc_query_timestamp(date_to)
+    if (
+        normalized_from is not None
+        and normalized_to is not None
+        and normalized_from > normalized_to
+    ):
         raise auth_error("CATALOGUE_MEDIA_AUDIT_DATE_INVALID", 422)
 
 
@@ -375,11 +392,159 @@ def _rights_complete_value(media: CatalogueMedia) -> bool:
     return False
 
 
+def _json_scalar(value: Any) -> Any:
+    """Render one PostgreSQL value with Python canonical-JSON scalar semantics."""
+
+    return func.coalesce(sql_cast(func.to_jsonb(value), String), literal("null"))
+
+
+def _sha256_payload(*parts: Any) -> Any:
+    return func.sha256(func.convert_to(func.concat(*parts), literal("UTF8")))
+
+
+def _item_facts_fingerprint_expression(item: Any = CatalogueItem) -> Any:
+    """Match catalogue_media_review.item_facts_fingerprint inside bounded SQL reads."""
+
+    return _sha256_payload(
+        literal('{"article_number":'),
+        _json_scalar(item.article_number),
+        literal(',"brand_id":'),
+        _json_scalar(sql_cast(item.brand_id, String)),
+        literal(',"colour_name":'),
+        _json_scalar(item.colour_name),
+        literal(',"display_name_en":'),
+        _json_scalar(item.display_name_en),
+        literal(',"display_name_ru":'),
+        _json_scalar(item.display_name_ru),
+        literal(',"issue_number":'),
+        _json_scalar(item.issue_number),
+        literal(',"manufacturer_id":'),
+        _json_scalar(sql_cast(item.manufacturer_id, String)),
+        literal(',"name":'),
+        _json_scalar(item.name),
+        literal(',"prototype_model":'),
+        _json_scalar(item.prototype_model),
+        literal(',"release_date":'),
+        _json_scalar(item.release_date),
+        literal(',"scale_id":'),
+        _json_scalar(sql_cast(item.scale_id, String)),
+        literal(',"series_id":'),
+        _json_scalar(sql_cast(item.series_id, String)),
+        literal("}"),
+    )
+
+
+def _media_review_fingerprint_expression(media: Any = CatalogueMedia) -> Any:
+    """Match catalogue_media.review_fingerprint without exposing declaration evidence."""
+
+    declaration = func.concat(
+        literal('{"attribution_required":'),
+        _json_scalar(media.attribution_required),
+        literal(',"caption":'),
+        _json_scalar(media.caption),
+        literal(',"confirmed":'),
+        _json_scalar(media.rights_confirmed),
+        literal(',"evidence_note":'),
+        _json_scalar(media.evidence_note),
+        literal(',"licence_name":'),
+        _json_scalar(media.licence_name),
+        literal(',"licence_url":'),
+        _json_scalar(media.licence_url),
+        literal(',"permission_reference":'),
+        _json_scalar(media.permission_reference),
+        literal(',"public_attribution":'),
+        _json_scalar(media.public_attribution),
+        literal(',"rights_basis":'),
+        _json_scalar(media.rights_basis),
+        literal(',"source_url":'),
+        _json_scalar(media.source_url),
+        literal("}"),
+    )
+    return _sha256_payload(
+        literal('{"byte_size":'),
+        _json_scalar(media.byte_size),
+        literal(',"catalogue_item_id":'),
+        _json_scalar(sql_cast(media.catalogue_item_id, String)),
+        literal(',"content_kind":'),
+        _json_scalar(media.content_kind),
+        literal(',"content_sha256":'),
+        _json_scalar(func.encode(media.content_sha256, literal("hex"))),
+        literal(',"declaration":'),
+        declaration,
+        literal(',"declaration_version":'),
+        _json_scalar(media.rights_declaration_version),
+        literal(',"declared_media_type":'),
+        _json_scalar(media.declared_media_type),
+        literal(',"detected_media_type":'),
+        _json_scalar(media.detected_media_type),
+        literal(',"height":'),
+        _json_scalar(media.height),
+        literal(',"id":'),
+        _json_scalar(sql_cast(media.id, String)),
+        literal(',"media_type":'),
+        _json_scalar(media.media_type),
+        literal(',"prototype_granularity":'),
+        _json_scalar(media.prototype_granularity),
+        literal(',"width":'),
+        _json_scalar(media.width),
+        literal("}"),
+    )
+
+
+def _derivative_manifest_fingerprint_expression(media_id: Any) -> Any:
+    derivative = aliased(CatalogueMediaDerivative)
+    entry = func.concat(
+        literal('{"byte_size":'),
+        _json_scalar(derivative.byte_size),
+        literal(',"height":'),
+        _json_scalar(derivative.height),
+        literal(',"id":'),
+        _json_scalar(sql_cast(derivative.id, String)),
+        literal(',"kind":'),
+        _json_scalar(derivative.kind),
+        literal(',"media_type":'),
+        _json_scalar(derivative.media_type),
+        literal(',"storage_key":'),
+        _json_scalar(derivative.storage_key),
+        literal(',"width":'),
+        _json_scalar(derivative.width),
+        literal("}"),
+    )
+    manifest = (
+        select(
+            func.concat(
+                literal("["),
+                func.coalesce(
+                    func.string_agg(
+                        entry,
+                        aggregate_order_by(literal(","), derivative.kind),
+                    ),
+                    literal(""),
+                ),
+                literal("]"),
+            )
+        )
+        .where(derivative.catalogue_media_id == media_id)
+        .correlate_except(derivative)
+        .scalar_subquery()
+    )
+    return func.sha256(func.convert_to(manifest, literal("UTF8")))
+
+
 def _active_selection() -> ColumnElement[bool]:
     return exists(
         select(CatalogueItemMediaSelection.id).where(
             CatalogueItemMediaSelection.catalogue_item_id == CatalogueMedia.catalogue_item_id,
             CatalogueItemMediaSelection.catalogue_media_id == CatalogueMedia.id,
+            CatalogueItemMediaSelection.superseded_at.is_(None),
+        )
+    )
+
+
+def _item_has_active_selection() -> ColumnElement[bool]:
+    return exists(
+        select(CatalogueItemMediaSelection.id).where(
+            CatalogueItemMediaSelection.catalogue_item_id == CatalogueMedia.catalogue_item_id,
             CatalogueItemMediaSelection.superseded_at.is_(None),
         )
     )
@@ -404,6 +569,7 @@ def _current_decision(decision: str | None = None) -> ColumnElement[bool]:
         CatalogueItemMediaDecision.selection_fingerprint
         == CatalogueItemMediaSelection.selection_fingerprint,
         CatalogueItemMediaDecision.content_sha256 == CatalogueItemMediaSelection.content_sha256,
+        CatalogueMedia.content_sha256 == CatalogueItemMediaSelection.content_sha256,
     ]
     if decision is not None:
         predicates.append(CatalogueItemMediaDecision.decision == decision)
@@ -460,6 +626,114 @@ def _latest_item_publication_for_media() -> ColumnElement[bool]:
     )
 
 
+def _valid_latest_item_publication_for_media() -> ColumnElement[bool]:
+    publication = aliased(CatalogueMediaItemPublication)
+    selection = aliased(CatalogueItemMediaSelection)
+    decision = aliased(CatalogueItemMediaDecision)
+    canonical_media = aliased(CatalogueMedia)
+    canonical_id = func.coalesce(CatalogueMedia.duplicate_of_id, CatalogueMedia.id)
+    return exists(
+        select(publication.id)
+        .join(selection, selection.id == publication.selection_id)
+        .join(decision, decision.id == publication.decision_id)
+        .join(canonical_media, canonical_media.id == canonical_id)
+        .where(
+            publication.catalogue_item_id == CatalogueMedia.catalogue_item_id,
+            publication.event_number == _latest_item_publication_number(),
+            publication.event_type == "published",
+            publication.policy_version == ITEM_PUBLICATION_POLICY_VERSION,
+            publication.catalogue_media_id == CatalogueMedia.id,
+            publication.content_sha256 == CatalogueMedia.content_sha256,
+            publication.media_review_fingerprint == CatalogueMedia.review_fingerprint,
+            CatalogueMedia.review_fingerprint == _media_review_fingerprint_expression(),
+            publication.item_facts_fingerprint == _item_facts_fingerprint_expression(CatalogueItem),
+            selection.catalogue_item_id == publication.catalogue_item_id,
+            selection.catalogue_media_id == publication.catalogue_media_id,
+            selection.selection_fingerprint == publication.selection_fingerprint,
+            selection.content_sha256 == publication.content_sha256,
+            decision.catalogue_item_id == publication.catalogue_item_id,
+            decision.catalogue_media_id == publication.catalogue_media_id,
+            decision.selection_fingerprint == publication.selection_fingerprint,
+            decision.content_sha256 == publication.content_sha256,
+            decision.decision == "suitable",
+            or_(selection.superseded_at.is_not(None), decision.superseded_at.is_(None)),
+            canonical_media.processing_status == "approved",
+            _rights_complete(canonical_media),
+            canonical_media.content_sha256 == publication.content_sha256,
+            canonical_media.review_fingerprint
+            == _media_review_fingerprint_expression(canonical_media),
+            canonical_media.review_fingerprint == publication.canonical_review_fingerprint,
+            publication.derivative_manifest_fingerprint
+            == _derivative_manifest_fingerprint_expression(canonical_media.id),
+            exists(
+                select(CatalogueMediaDerivative.id).where(
+                    CatalogueMediaDerivative.catalogue_media_id == canonical_media.id,
+                    CatalogueMediaDerivative.kind == "thumbnail",
+                )
+            ),
+        )
+    )
+
+
+def _item_has_valid_item_publication() -> ColumnElement[bool]:
+    publication = aliased(CatalogueMediaItemPublication)
+    selected_media = aliased(CatalogueMedia)
+    canonical_media = aliased(CatalogueMedia)
+    selection = aliased(CatalogueItemMediaSelection)
+    decision = aliased(CatalogueItemMediaDecision)
+    latest_number = (
+        select(func.max(CatalogueMediaItemPublication.event_number))
+        .where(CatalogueMediaItemPublication.catalogue_item_id == CatalogueMedia.catalogue_item_id)
+        .correlate(CatalogueMedia)
+        .scalar_subquery()
+    )
+    return exists(
+        select(publication.id)
+        .join(selected_media, selected_media.id == publication.catalogue_media_id)
+        .join(
+            canonical_media,
+            canonical_media.id == func.coalesce(selected_media.duplicate_of_id, selected_media.id),
+        )
+        .join(selection, selection.id == publication.selection_id)
+        .join(decision, decision.id == publication.decision_id)
+        .where(
+            publication.catalogue_item_id == CatalogueMedia.catalogue_item_id,
+            publication.event_number == latest_number,
+            publication.event_type == "published",
+            publication.policy_version == ITEM_PUBLICATION_POLICY_VERSION,
+            publication.content_sha256 == selected_media.content_sha256,
+            publication.media_review_fingerprint == selected_media.review_fingerprint,
+            selected_media.review_fingerprint
+            == _media_review_fingerprint_expression(selected_media),
+            publication.item_facts_fingerprint == _item_facts_fingerprint_expression(CatalogueItem),
+            selection.catalogue_item_id == publication.catalogue_item_id,
+            selection.catalogue_media_id == publication.catalogue_media_id,
+            selection.selection_fingerprint == publication.selection_fingerprint,
+            selection.content_sha256 == publication.content_sha256,
+            decision.catalogue_item_id == publication.catalogue_item_id,
+            decision.catalogue_media_id == publication.catalogue_media_id,
+            decision.selection_fingerprint == publication.selection_fingerprint,
+            decision.content_sha256 == publication.content_sha256,
+            decision.decision == "suitable",
+            or_(selection.superseded_at.is_not(None), decision.superseded_at.is_(None)),
+            canonical_media.processing_status == "approved",
+            _rights_complete(canonical_media),
+            canonical_media.content_sha256 == publication.content_sha256,
+            canonical_media.review_fingerprint
+            == _media_review_fingerprint_expression(canonical_media),
+            canonical_media.review_fingerprint == publication.canonical_review_fingerprint,
+            publication.derivative_manifest_fingerprint
+            == _derivative_manifest_fingerprint_expression(canonical_media.id),
+            exists(
+                select(CatalogueMediaDerivative.id).where(
+                    CatalogueMediaDerivative.catalogue_media_id == canonical_media.id,
+                    CatalogueMediaDerivative.kind == "thumbnail",
+                )
+            ),
+        )
+    )
+
+
 def _active_cohort_for_media() -> ColumnElement[bool]:
     item_event = exists(
         select(CatalogueMediaItemPublication.id).where(
@@ -481,6 +755,92 @@ def _active_cohort_for_media() -> ColumnElement[bool]:
                 CatalogueMediaCohortPublicationItem.catalogue_media_id == CatalogueMedia.id,
                 CatalogueMediaCohortPublication.revoked_at.is_(None),
                 CatalogueMediaCohortPublication.policy_version == PUBLIC_MEDIA_POLICY_VERSION,
+            )
+        ),
+    )
+
+
+def _valid_active_cohort_for_media() -> ColumnElement[bool]:
+    member = aliased(CatalogueMediaCohortPublicationItem)
+    publication = aliased(CatalogueMediaCohortPublication)
+    selection = aliased(CatalogueItemMediaSelection)
+    decision = aliased(CatalogueItemMediaDecision)
+    canonical_media = aliased(CatalogueMedia)
+    canonical_id = func.coalesce(CatalogueMedia.duplicate_of_id, CatalogueMedia.id)
+    item_event = exists(
+        select(CatalogueMediaItemPublication.id).where(
+            CatalogueMediaItemPublication.catalogue_item_id == CatalogueMedia.catalogue_item_id
+        )
+    )
+    in_scope = or_(
+        and_(
+            publication.scope_kind == "manufacturer",
+            publication.scope_key == sql_cast(CatalogueItem.manufacturer_id, String),
+        ),
+        and_(
+            publication.scope_kind == "series",
+            CatalogueItem.series_id.is_not(None),
+            publication.scope_key == sql_cast(CatalogueItem.series_id, String),
+            CatalogueSeries.editorial_state == "published",
+        ),
+        and_(
+            publication.scope_kind == "presentation_group",
+            exists(
+                select(CataloguePresentationGroupItem.catalogue_item_id)
+                .join(
+                    CataloguePresentationGroup,
+                    CataloguePresentationGroup.id
+                    == CataloguePresentationGroupItem.presentation_group_id,
+                )
+                .where(
+                    CataloguePresentationGroup.key == publication.scope_key,
+                    CataloguePresentationGroup.editorial_state == "published",
+                    CataloguePresentationGroupItem.catalogue_item_id == CatalogueItem.id,
+                )
+            ),
+            or_(CatalogueItem.series_id.is_(None), CatalogueSeries.editorial_state == "published"),
+        ),
+    )
+    return and_(
+        ~item_event,
+        exists(
+            select(member.publication_id)
+            .join(publication, publication.id == member.publication_id)
+            .join(selection, selection.id == member.selection_id)
+            .join(decision, decision.id == member.decision_id)
+            .join(canonical_media, canonical_media.id == canonical_id)
+            .where(
+                member.catalogue_item_id == CatalogueMedia.catalogue_item_id,
+                member.catalogue_media_id == CatalogueMedia.id,
+                publication.revoked_at.is_(None),
+                publication.policy_version == PUBLIC_MEDIA_POLICY_VERSION,
+                in_scope,
+                member.content_sha256 == CatalogueMedia.content_sha256,
+                selection.superseded_at.is_(None),
+                selection.catalogue_item_id == member.catalogue_item_id,
+                selection.catalogue_media_id == member.catalogue_media_id,
+                selection.selection_fingerprint == member.selection_fingerprint,
+                selection.content_sha256 == member.content_sha256,
+                decision.superseded_at.is_(None),
+                decision.decision == "suitable",
+                decision.catalogue_item_id == member.catalogue_item_id,
+                decision.catalogue_media_id == member.catalogue_media_id,
+                decision.selection_fingerprint == member.selection_fingerprint,
+                decision.content_sha256 == member.content_sha256,
+                CatalogueMedia.processing_status == "approved",
+                _rights_complete(),
+                CatalogueMedia.review_fingerprint == _media_review_fingerprint_expression(),
+                canonical_media.processing_status == "approved",
+                _rights_complete(canonical_media),
+                canonical_media.content_sha256 == member.content_sha256,
+                canonical_media.review_fingerprint
+                == _media_review_fingerprint_expression(canonical_media),
+                exists(
+                    select(CatalogueMediaDerivative.id).where(
+                        CatalogueMediaDerivative.catalogue_media_id == canonical_media.id,
+                        CatalogueMediaDerivative.kind == "thumbnail",
+                    )
+                ),
             )
         ),
     )
@@ -564,11 +924,10 @@ def _recorded_public_basis() -> ColumnElement[bool]:
 
 def _relational_public_current() -> ColumnElement[bool]:
     return and_(
-        _recorded_public_basis(),
-        CatalogueMedia.processing_status == "approved",
-        _rights_complete(),
-        _derivatives_complete(),
-        CatalogueMedia.content_sha256.is_not(None),
+        or_(
+            _valid_latest_item_publication_for_media(),
+            _valid_active_cohort_for_media(),
+        ),
         CatalogueItem.editorial_state == "published",
         CatalogueItem.merged_into_id.is_(None),
         CatalogueManufacturer.editorial_state == "published",
@@ -622,35 +981,36 @@ def _quick_state(statuses: tuple[str, ...]) -> ColumnElement[bool]:
 
 
 def _batch_state(*, pending: bool) -> ColumnElement[bool]:
+    latest_member_id = (
+        select(CatalogueMediaBatchPublicationItem.id)
+        .where(CatalogueMediaBatchPublicationItem.catalogue_media_id == CatalogueMedia.id)
+        .order_by(
+            CatalogueMediaBatchPublicationItem.created_at.desc(),
+            CatalogueMediaBatchPublicationItem.id.desc(),
+        )
+        .limit(1)
+        .correlate(CatalogueMedia)
+        .scalar_subquery()
+    )
     predicates: list[ColumnElement[bool]] = [
-        CatalogueMediaBatchPublicationItem.catalogue_media_id == CatalogueMedia.id
+        CatalogueMediaBatchPublicationItem.id == latest_member_id,
     ]
     if pending:
         predicates.append(
-            or_(
-                CatalogueMediaBatchPublicationItem.execution_state.in_(
-                    ("queued", "running", "verifying")
-                ),
-                CatalogueMediaBatchPublication.status.in_(("queued", "running")),
+            CatalogueMediaBatchPublicationItem.execution_state.in_(
+                ("queued", "running", "verifying")
             )
         )
     else:
         predicates.append(
             CatalogueMediaBatchPublicationItem.result.in_(("stale", "blocked", "failed"))
         )
-    return exists(
-        select(CatalogueMediaBatchPublicationItem.id)
-        .join(
-            CatalogueMediaBatchPublication,
-            CatalogueMediaBatchPublication.id == CatalogueMediaBatchPublicationItem.batch_id,
-        )
-        .where(*predicates)
-    )
+    return exists(select(CatalogueMediaBatchPublicationItem.id).where(*predicates))
 
 
 def _attention_expressions() -> dict[AttentionReason, ColumnElement[bool]]:
     active_selection = _active_selection()
-    has_public_basis = _publication_history()
+    has_valid_publication = _item_has_valid_item_publication()
     return {
         "processing_failed": CatalogueMedia.processing_status == "failed",
         "rights_incomplete": and_(
@@ -661,7 +1021,7 @@ def _attention_expressions() -> dict[AttentionReason, ColumnElement[bool]]:
         "missing_active_selection": and_(
             CatalogueMedia.processing_status == "approved",
             _latest_media(),
-            ~active_selection,
+            ~_item_has_active_selection(),
         ),
         "stale_suitability": and_(
             active_selection,
@@ -673,7 +1033,7 @@ def _attention_expressions() -> dict[AttentionReason, ColumnElement[bool]]:
             and_(
                 CatalogueMedia.processing_status == "rejected",
                 _latest_media(),
-                ~has_public_basis,
+                ~has_valid_publication,
             ),
         ),
         "stale_publication": and_(
@@ -890,8 +1250,12 @@ def _history_selects() -> list[Select[Any]]:
     rows.extend(
         [
             _history_event(
-                event_id=_event_id(
-                    "cohort_publication:", CatalogueMediaCohortPublication.id, ":published"
+                event_id=func.concat(
+                    "cohort_publication:",
+                    sql_cast(CatalogueMediaCohortPublication.id, String),
+                    ":item:",
+                    sql_cast(CatalogueMediaCohortPublicationItem.catalogue_item_id, String),
+                    ":published",
                 ),
                 item_id=CatalogueMediaCohortPublicationItem.catalogue_item_id,
                 media_id=CatalogueMediaCohortPublicationItem.catalogue_media_id,
@@ -904,8 +1268,12 @@ def _history_selects() -> list[Select[Any]]:
                 outcome=literal("published"),
             ).select_from(cohort_join),
             _history_event(
-                event_id=_event_id(
-                    "cohort_publication:", CatalogueMediaCohortPublication.id, ":revoked"
+                event_id=func.concat(
+                    "cohort_publication:",
+                    sql_cast(CatalogueMediaCohortPublication.id, String),
+                    ":item:",
+                    sql_cast(CatalogueMediaCohortPublicationItem.catalogue_item_id, String),
+                    ":revoked",
                 ),
                 item_id=CatalogueMediaCohortPublicationItem.catalogue_item_id,
                 media_id=CatalogueMediaCohortPublicationItem.catalogue_media_id,
@@ -1026,6 +1394,7 @@ def _suitability_state_for(
         and active_decision.catalogue_media_id == media.id
         and active_decision.selection_fingerprint == active_selection.selection_fingerprint
         and active_decision.content_sha256 == active_selection.content_sha256
+        and media.content_sha256 == active_selection.content_sha256
     ):
         return cast(SuitabilityState, active_decision.decision), active_decision.id
     if history or (
@@ -1088,7 +1457,7 @@ def _publication_state_for(
         None,
     )
     if active_cohort is not None:
-        return "stale", active_cohort.id
+        return ("historical" if item_events else "stale"), active_cohort.id
     revoked_cohort = next(
         (
             publication
@@ -1160,6 +1529,8 @@ async def catalogue_media_audit(
     date_to: datetime | None = None,
 ) -> MediaAuditPage:
     _validate_dates(date_from, date_to)
+    date_from_utc = _utc_query_timestamp(date_from)
+    date_to_utc = _utc_query_timestamp(date_to)
     if view == "images" and attention_reason is not None:
         raise auth_error("CATALOGUE_MEDIA_AUDIT_FILTER_INCOMPATIBLE", 422)
 
@@ -1184,8 +1555,8 @@ async def catalogue_media_audit(
         "publication": publication,
         "attention_reason": attention_reason,
         "orchestration": orchestration,
-        "date_from": date_from.astimezone(UTC).isoformat() if date_from else None,
-        "date_to": date_to.astimezone(UTC).isoformat() if date_to else None,
+        "date_from": date_from_utc.isoformat() if date_from_utc else None,
+        "date_to": date_to_utc.isoformat() if date_to_utc else None,
     }
     context_digest = _filter_digest(view, filter_values)
 
@@ -1263,10 +1634,10 @@ async def catalogue_media_audit(
                 "none": and_(~quick_pending, ~quick_failed, ~batch_pending, ~batch_failed),
             }[orchestration]
         )
-    if date_from is not None:
-        predicates.append(CatalogueMedia.created_at >= date_from.astimezone(UTC))
-    if date_to is not None:
-        predicates.append(CatalogueMedia.created_at <= date_to.astimezone(UTC))
+    if date_from_utc is not None:
+        predicates.append(CatalogueMedia.created_at >= date_from_utc)
+    if date_to_utc is not None:
+        predicates.append(CatalogueMedia.created_at <= date_to_utc)
     if view == "attention":
         predicates.append(or_(*(attention.values())))
         if attention_reason is not None:
@@ -1453,7 +1824,7 @@ async def catalogue_media_audit(
             .where(CatalogueMediaBatchPublicationItem.catalogue_media_id.in_(media_ids))
             .order_by(
                 CatalogueMediaBatchPublicationItem.catalogue_media_id,
-                CatalogueMediaBatchPublicationItem.updated_at.desc(),
+                CatalogueMediaBatchPublicationItem.created_at.desc(),
                 CatalogueMediaBatchPublicationItem.id.desc(),
             )
         )
@@ -1496,9 +1867,7 @@ async def catalogue_media_audit(
         manufacturer_name = cast(str, raw[2])
         series_name = cast(str | None, raw[3])
         mapping = raw._mapping
-        original_loaded = context_by_item.get(media.original_target_catalogue_item_id)
-        if original_loaded is None:
-            continue
+        original_loaded = context_by_item[media.original_target_catalogue_item_id]
         original_item, original_manufacturer, original_series = original_loaded
         original_model = _model_context(
             original_item,
@@ -1539,8 +1908,6 @@ async def catalogue_media_audit(
             )
             if publication_state == "current":
                 publication_state = "historical"
-        if publication is not None and publication_state != publication:
-            continue
         quick = quick_by_media.get(media.id)
         batch_pair = batch_by_media.get(media.id)
         attention_reasons = [
@@ -1654,6 +2021,8 @@ async def catalogue_media_audit_history(
     orchestration: OrchestrationState | None = None,
 ) -> MediaAuditHistoryPage:
     _validate_dates(date_from, date_to)
+    date_from_utc = _utc_query_timestamp(date_from)
+    date_to_utc = _utc_query_timestamp(date_to)
     if any(
         value is not None
         for value in (
@@ -1684,8 +2053,8 @@ async def catalogue_media_audit_history(
         "media_id": str(media_id) if media_id else None,
         "source": source,
         "event_type": sorted(requested_types),
-        "date_from": date_from.astimezone(UTC).isoformat() if date_from else None,
-        "date_to": date_to.astimezone(UTC).isoformat() if date_to else None,
+        "date_from": date_from_utc.isoformat() if date_from_utc else None,
+        "date_to": date_to_utc.isoformat() if date_to_utc else None,
     }
     context_digest = _filter_digest("history", filter_values)
     events = union_all(*_history_selects()).subquery("media_audit_history")
@@ -1702,10 +2071,10 @@ async def catalogue_media_audit_history(
         predicates.append(events.c.media_id == media_id)
     if requested_types:
         predicates.append(events.c.event_type.in_(requested_types))
-    if date_from is not None:
-        predicates.append(events.c.occurred_at >= date_from.astimezone(UTC))
-    if date_to is not None:
-        predicates.append(events.c.occurred_at <= date_to.astimezone(UTC))
+    if date_from_utc is not None:
+        predicates.append(events.c.occurred_at >= date_from_utc)
+    if date_to_utc is not None:
+        predicates.append(events.c.occurred_at <= date_to_utc)
     if source is not None:
         predicates.append(
             exists(

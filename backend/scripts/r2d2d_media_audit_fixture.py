@@ -39,17 +39,23 @@ from scale_model_collection.api.catalogue_media_audit import (
     _attention_expressions,
     _history_selects,
     _primary_attention_rank,
+    _recorded_public_basis,
+    _relational_public_current,
 )
+from scale_model_collection.catalogue_media import PUBLIC_MEDIA_POLICY_VERSION
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
 from scale_model_collection.models import (
     CatalogueItem,
+    CatalogueItemMediaDecision,
     CatalogueItemMediaSelection,
     CatalogueManufacturer,
     CatalogueMedia,
     CatalogueMediaBatchPublication,
     CatalogueMediaBatchPublicationItem,
+    CatalogueMediaCohortPublication,
+    CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
     CatalogueMediaQuickPublishIntent,
     CatalogueMediaQuickPublishStep,
@@ -68,6 +74,11 @@ FAILED_QUICK_INTENT_ID = UUID("72d2d000-0000-4000-8000-000000000007")
 PENDING_BATCH_ID = UUID("72d2d000-0000-4000-8000-000000000008")
 PENDING_BATCH_ITEM_ID = UUID("72d2d000-0000-4000-8000-000000000009")
 NO_MEDIA_ITEM_ID = UUID("72d2d000-0000-4000-8000-000000000010")
+PAGINATION_ITEM_ID = UUID("72d2d000-0000-4000-8000-000000000011")
+PAGINATION_MEDIA_IDS = tuple(UUID(f"72d2d300-0000-4000-8000-{index:012x}") for index in range(28))
+HISTORY_COHORT_ID = UUID("72d2d000-0000-4000-8000-000000000012")
+HISTORY_ITEM_IDS = tuple(UUID(f"72d2d400-0000-4000-8000-{index:012x}") for index in range(3))
+HISTORY_MEDIA_IDS = tuple(UUID(f"72d2d500-0000-4000-8000-{index:012x}") for index in range(3))
 PERFORMANCE_MANUFACTURER_ID = UUID("72d2d000-0000-4000-8000-000000000100")
 ALTERNATIVE_THUMBNAIL_KEY = "catalogue/r2d2d/alternative-thumbnail.webp"
 
@@ -131,6 +142,29 @@ async def _remove_performance_fixture(database: Database) -> int:
 async def _remove_audit_fixture(database: Database, storage: ObjectStorage) -> None:
     await _remove_performance_fixture(database)
     async with database.sessions() as session, session.begin():
+        await session.execute(
+            delete(CatalogueMediaCohortPublication).where(
+                CatalogueMediaCohortPublication.id == HISTORY_COHORT_ID
+            )
+        )
+        await session.execute(
+            delete(CatalogueItemMediaDecision).where(
+                CatalogueItemMediaDecision.catalogue_item_id.in_(HISTORY_ITEM_IDS)
+            )
+        )
+        await session.execute(
+            delete(CatalogueItemMediaSelection).where(
+                CatalogueItemMediaSelection.catalogue_item_id.in_(HISTORY_ITEM_IDS)
+            )
+        )
+        await session.execute(
+            delete(CatalogueMedia).where(CatalogueMedia.id.in_(HISTORY_MEDIA_IDS))
+        )
+        await session.execute(delete(CatalogueItem).where(CatalogueItem.id.in_(HISTORY_ITEM_IDS)))
+        await session.execute(
+            delete(CatalogueMedia).where(CatalogueMedia.id.in_(PAGINATION_MEDIA_IDS))
+        )
+        await session.execute(delete(CatalogueItem).where(CatalogueItem.id == PAGINATION_ITEM_ID))
         await session.execute(
             delete(CatalogueMediaBatchPublicationItem).where(
                 CatalogueMediaBatchPublicationItem.id == PENDING_BATCH_ITEM_ID
@@ -272,7 +306,146 @@ async def _seed_audit_fixture(database: Database, storage: ObjectStorage) -> Non
                 created_at=now - timedelta(days=1),
             )
         )
+        session.add(
+            CatalogueItem(
+                id=PAGINATION_ITEM_ID,
+                manufacturer_id=MANUFACTURER_ID,
+                series_id=SERIES_ID,
+                scale_id=SCALE_ID,
+                name="Pagination fixture model",
+                normalized_name="pagination fixture model",
+                display_name_en="Pagination fixture model",
+                display_name_ru="Модель для проверки страниц",
+                normalized_display_name_ru="модель для проверки страниц",
+                editorial_state="published",
+                published_at=now - timedelta(days=1),
+                lock_version=1,
+                article_number="R2D2D-PAGING",
+                created_at=now - timedelta(days=1),
+            )
+        )
+        for index, history_item_id in enumerate(HISTORY_ITEM_IDS, 1):
+            session.add(
+                CatalogueItem(
+                    id=history_item_id,
+                    manufacturer_id=MANUFACTURER_ID,
+                    series_id=SERIES_ID,
+                    scale_id=SCALE_ID,
+                    name=f"Cohort history member {index}",
+                    normalized_name=f"cohort history member {index}",
+                    display_name_en=f"Cohort history member {index}",
+                    display_name_ru=f"Участник истории группы {index}",
+                    normalized_display_name_ru=f"участник истории группы {index}",
+                    editorial_state="published",
+                    published_at=now - timedelta(days=1),
+                    lock_version=1,
+                    article_number=f"R2D2D-HISTORY-{index}",
+                    created_at=now - timedelta(days=1),
+                )
+            )
         await session.flush()
+        session.add_all(
+            [
+                CatalogueMedia(
+                    id=media_id,
+                    catalogue_item_id=PAGINATION_ITEM_ID,
+                    original_target_catalogue_item_id=PAGINATION_ITEM_ID,
+                    submitter_user_id=OWNER_USER_ID,
+                    quarantine_storage_key=f"catalogue/r2d2d/pagination/{media_id}",
+                    original_filename=f"pagination-{index:02d}.webp",
+                    declared_media_type="image/webp",
+                    processing_status="awaiting_upload",
+                    content_kind="photograph",
+                    upload_expires_at=now + timedelta(days=1),
+                    created_at=now - timedelta(hours=2) + timedelta(seconds=index),
+                )
+                for index, media_id in enumerate(PAGINATION_MEDIA_IDS)
+            ]
+        )
+        history_media: list[CatalogueMedia] = []
+        history_selections: list[CatalogueItemMediaSelection] = []
+        history_decisions: list[CatalogueItemMediaDecision] = []
+        for index, (history_item_id, history_media_id) in enumerate(
+            zip(HISTORY_ITEM_IDS, HISTORY_MEDIA_IDS, strict=True),
+            1,
+        ):
+            checksum = bytes([index]) * 32
+            media = _processed_media(
+                media_id=history_media_id,
+                item_id=history_item_id,
+                status="approved",
+                checksum=checksum,
+                created_at=now - timedelta(minutes=70 - index),
+            )
+            selection = CatalogueItemMediaSelection(
+                id=uuid4(),
+                catalogue_item_id=history_item_id,
+                catalogue_media_id=history_media_id,
+                content_sha256=checksum,
+                selection_fingerprint=hashlib.sha256(checksum + b"selection").digest(),
+                source="manual_upload",
+                selected_by_user_id=OWNER_USER_ID,
+                created_at=now - timedelta(minutes=60),
+            )
+            decision = CatalogueItemMediaDecision(
+                id=uuid4(),
+                catalogue_item_id=history_item_id,
+                catalogue_media_id=history_media_id,
+                content_sha256=checksum,
+                selection_fingerprint=selection.selection_fingerprint,
+                decision="suitable",
+                reviewer_user_id=OWNER_USER_ID,
+                decision_source="owner",
+                created_at=now - timedelta(minutes=59),
+            )
+            history_media.append(media)
+            history_selections.append(selection)
+            history_decisions.append(decision)
+        session.add_all(history_media)
+        await session.flush()
+        session.add_all(history_selections)
+        await session.flush()
+        session.add_all(history_decisions)
+        await session.flush()
+        history_cohort = CatalogueMediaCohortPublication(
+            id=HISTORY_COHORT_ID,
+            scope_kind="series",
+            scope_key=str(SERIES_ID),
+            policy_version=PUBLIC_MEDIA_POLICY_VERSION,
+            item_count=len(HISTORY_ITEM_IDS),
+            readiness_fingerprint=b"h" * 32,
+            published_by_user_id=OWNER_USER_ID,
+            published_at=now - timedelta(minutes=55),
+            revoked_by_user_id=OWNER_USER_ID,
+            revoked_at=now - timedelta(minutes=50),
+            revocation_reason="Synthetic multi-member history navigation fixture",
+        )
+        session.add(history_cohort)
+        await session.flush()
+        session.add_all(
+            [
+                CatalogueMediaCohortPublicationItem(
+                    publication_id=history_cohort.id,
+                    catalogue_item_id=item_id,
+                    catalogue_media_id=media_id,
+                    decision_id=decision.id,
+                    selection_id=selection.id,
+                    ordinal=index,
+                    content_sha256=selection.content_sha256,
+                    selection_fingerprint=selection.selection_fingerprint,
+                )
+                for index, (item_id, media_id, selection, decision) in enumerate(
+                    zip(
+                        HISTORY_ITEM_IDS,
+                        HISTORY_MEDIA_IDS,
+                        history_selections,
+                        history_decisions,
+                        strict=True,
+                    ),
+                    1,
+                )
+            ]
+        )
         alternative = _processed_media(
             media_id=ALTERNATIVE_MEDIA_ID,
             item_id=LIVE_ITEM_ID,
@@ -607,6 +780,22 @@ async def _explain_plans(database: Database) -> dict[str, list[str]]:
         .order_by(CatalogueMedia.created_at.desc(), CatalogueMedia.id.desc())
         .limit(26)
     )
+    stale_publication = (
+        select(CatalogueMedia.id, CatalogueMedia.created_at)
+        .join(CatalogueItem, CatalogueItem.id == CatalogueMedia.catalogue_item_id)
+        .join(
+            CatalogueManufacturer,
+            CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+        )
+        .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+        .where(
+            CatalogueItem.id == LIVE_ITEM_ID,
+            _recorded_public_basis(),
+            ~_relational_public_current(),
+        )
+        .order_by(CatalogueMedia.created_at.desc(), CatalogueMedia.id.desc())
+        .limit(26)
+    )
     events = union_all(*_history_selects()).subquery("media_audit_history")
     history = (
         select(events.c.event_id, events.c.occurred_at)
@@ -631,6 +820,7 @@ async def _explain_plans(database: Database) -> dict[str, list[str]]:
             ("attention", needs_attention),
             ("history", history),
             ("manufacturer_approved", filtered),
+            ("stale_publication", stale_publication),
         ):
             compiled = statement.compile(
                 dialect=dialect,
@@ -681,6 +871,20 @@ async def _performance(database: Database, storage: ObjectStorage) -> None:
             f"&manufacturer_id={PERFORMANCE_MANUFACTURER_ID}&technical_state=approved",
             headers,
         )
+        stale_publication = await _measure_request(
+            client,
+            database,
+            "/api/v1/catalogue/review/media/audit?limit=25"
+            f"&item_id={LIVE_ITEM_ID}&publication=stale",
+            headers,
+        )
+        stale_attention = await _measure_request(
+            client,
+            database,
+            "/api/v1/catalogue/review/media/audit?view=attention&limit=25"
+            f"&item_id={LIVE_ITEM_ID}&attention_reason=stale_publication",
+            headers,
+        )
         plans = await _explain_plans(database)
     async with database.sessions() as session:
         media_count = int(
@@ -701,6 +905,8 @@ async def _performance(database: Database, storage: ObjectStorage) -> None:
     assert large_default["response_bytes"] < 150_000
     assert large_default["latency_ms"] < 3000
     assert large_attention["latency_ms"] < 3000
+    assert stale_publication["latency_ms"] < 3000
+    assert stale_attention["latency_ms"] < 3000
     result = {
         "fixture_media_rows": media_count,
         "page_size": 25,
@@ -709,10 +915,21 @@ async def _performance(database: Database, storage: ObjectStorage) -> None:
         "large_attention": large_attention,
         "large_history": large_history,
         "filtered": filtered,
+        "stale_publication": stale_publication,
+        "stale_attention": stale_attention,
         "plans": plans,
         "private_sentinel_absent": PRIVATE_SENTINEL
         not in json.dumps(
-            [small, large_default, large_attention, large_history, filtered, plans],
+            [
+                small,
+                large_default,
+                large_attention,
+                large_history,
+                filtered,
+                stale_publication,
+                stale_attention,
+                plans,
+            ],
             ensure_ascii=False,
         ),
     }
@@ -768,6 +985,16 @@ async def _verify_audit_fixture(database: Database, storage: ObjectStorage) -> N
             )
             == "queued"
         )
+        assert await session.scalar(
+            select(text("count(*)"))
+            .select_from(CatalogueMedia)
+            .where(CatalogueMedia.catalogue_item_id == PAGINATION_ITEM_ID)
+        ) == len(PAGINATION_MEDIA_IDS)
+        assert await session.scalar(
+            select(text("count(*)"))
+            .select_from(CatalogueMediaCohortPublicationItem)
+            .where(CatalogueMediaCohortPublicationItem.publication_id == HISTORY_COHORT_ID)
+        ) == len(HISTORY_ITEM_IDS)
     assert (await storage.head(key=ALTERNATIVE_THUMBNAIL_KEY)).byte_size > 0
     print("PASS R2D.2D media-audit fixture verified", flush=True)
 

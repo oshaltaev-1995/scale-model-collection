@@ -336,6 +336,135 @@ describe('LocalCollectionsPage native shell', () => {
     ).toEqual(['photo-b']);
   });
 
+  it('removes item A gallery and viewer while item B photo membership is pending', async () => {
+    const itemA = localItem('item-a', 'Item A');
+    const itemB = localItem('item-b', 'Item B');
+    const photoA = localPhoto('photo-a', itemA.id, true);
+    const photoB = localPhoto('photo-b', itemB.id, true);
+    const photosB = deferred<LocalPhoto[]>();
+    let editorPhase = false;
+    storage.listCollections.mockResolvedValue([
+      { id: 'collection-a', name: 'A', description: '', createdAt: '', updatedAt: '' },
+    ]);
+    storage.listItems.mockResolvedValue([itemA, itemB]);
+    storage.stats.mockResolvedValue({
+      total: 2,
+      current: 2,
+      duplicate: 0,
+      former: 0,
+      knownPrices: {},
+      unknownPrices: 2,
+    });
+    storage.listPhotos.mockImplementation((itemId: string) => {
+      if (!editorPhase) return Promise.resolve([]);
+      return itemId === itemA.id ? Promise.resolve([photoA]) : photosB.promise;
+    });
+    storage.photoBlob.mockResolvedValue(new Blob([new Uint8Array([1])], { type: 'image/jpeg' }));
+    vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:${Math.random()}`);
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    editorPhase = true;
+    await localPage(fixture).editItem(itemA);
+    fixture.detectChanges();
+    (
+      (fixture.nativeElement as HTMLElement).querySelector('.local-photo-open') as HTMLButtonElement
+    ).click();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-photo-viewer')).not.toBeNull();
+
+    const loadingB = localPage(fixture).editItem(itemB);
+    fixture.detectChanges();
+    const editorWhilePending = (fixture.nativeElement as HTMLElement).querySelector(
+      '.photo-editor',
+    ) as HTMLElement;
+    const pendingText = editorWhilePending.textContent ?? '';
+    const pendingPhotoText = [...editorWhilePending.querySelectorAll('figure')].map(
+      (row) => row.textContent ?? '',
+    );
+    const viewerWhilePending = (fixture.nativeElement as HTMLElement).querySelector(
+      'app-photo-viewer',
+    );
+
+    photosB.resolve([photoB]);
+    await loadingB;
+    fixture.detectChanges();
+
+    expect(localPage(fixture).selectedItem()?.id).toBe(itemB.id);
+    expect(pendingPhotoText.join(' ')).not.toContain('photo-a.jpg');
+    expect(viewerWhilePending).toBeNull();
+    expect(pendingText).toContain('Loading…');
+    expect(pendingText).not.toContain('No photos yet.');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('photo-b.jpg');
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('photo-a.jpg');
+  });
+
+  it('shows a scoped retry after item B photo membership fails without restoring item A', async () => {
+    const itemA = localItem('item-a', 'Item A');
+    const itemB = localItem('item-b', 'Item B');
+    const photoA = localPhoto('photo-a', itemA.id, true);
+    const photoB = localPhoto('photo-b', itemB.id, true);
+    const failedPhotosB = deferred<LocalPhoto[]>();
+    let editorPhase = false;
+    let itemBReads = 0;
+    storage.listCollections.mockResolvedValue([
+      { id: 'collection-a', name: 'A', description: '', createdAt: '', updatedAt: '' },
+    ]);
+    storage.listItems.mockResolvedValue([itemA, itemB]);
+    storage.stats.mockResolvedValue({
+      total: 2,
+      current: 2,
+      duplicate: 0,
+      former: 0,
+      knownPrices: {},
+      unknownPrices: 2,
+    });
+    storage.listPhotos.mockImplementation((itemId: string) => {
+      if (!editorPhase) return Promise.resolve([]);
+      if (itemId === itemA.id) return Promise.resolve([photoA]);
+      itemBReads += 1;
+      return itemBReads === 1 ? failedPhotosB.promise : Promise.resolve([photoB]);
+    });
+    storage.photoBlob.mockResolvedValue(new Blob([new Uint8Array([1])], { type: 'image/jpeg' }));
+    vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:${Math.random()}`);
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    editorPhase = true;
+    await localPage(fixture).editItem(itemA);
+    fixture.detectChanges();
+
+    const loadingB = localPage(fixture).editItem(itemB);
+    failedPhotosB.reject(new Error('synthetic item B photo-list failure'));
+    const rejected = await loadingB.then(
+      () => false,
+      () => true,
+    );
+    fixture.detectChanges();
+    const editorAfterFailure = (fixture.nativeElement as HTMLElement).querySelector(
+      '.photo-editor',
+    ) as HTMLElement;
+    const failureText = editorAfterFailure.textContent ?? '';
+    const retry = [...editorAfterFailure.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Retry',
+    ) as HTMLButtonElement | undefined;
+    retry?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(rejected).toBe(false);
+    expect(failureText).toContain('local operation could not be completed');
+    expect(failureText).not.toContain('photo-a.jpg');
+    expect(failureText).not.toContain('No photos yet.');
+    expect(retry).toBeDefined();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('photo-b.jpg');
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('photo-a.jpg');
+  });
+
   it('does not let a completed photo command for item A clear item B state', async () => {
     const itemA = localItem('item-a', 'Item A');
     const itemB = localItem('item-b', 'Item B');

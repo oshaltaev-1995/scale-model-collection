@@ -1,9 +1,24 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  NavigationEnd,
+  provideRouter,
+  Router,
+} from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
+import {
+  BehaviorSubject,
+  filter,
+  firstValueFrom,
+  Observable,
+  of,
+  Subject,
+  take,
+  throwError,
+} from 'rxjs';
 import { vi } from 'vitest';
 
 import {
@@ -21,8 +36,13 @@ import {
   Valuation,
 } from '../core/collection.service';
 import { CatalogueService } from '../core/catalogue.service';
+import { AuthService } from '../core/auth.service';
+import { CollectionReturnContextService } from '../core/collection-return-context.service';
 import { ExchangeService } from '../core/exchange.service';
+import { NavigationScrollService } from '../core/navigation-scroll.service';
+import { OnboardingService } from '../core/onboarding.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
+import { CollectionsPage } from './collections-page';
 import { ItemPage } from './item-page';
 import { pendingChangesGuard } from '../app.routes';
 
@@ -3464,7 +3484,10 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
 });
 
 describe('ItemPage real router continuity', () => {
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    sessionStorage.clear();
+    TestBed.resetTestingModule();
+  });
 
   it('reuses the route safely and blocks a dirty departure until the collector decides', async () => {
     const api = makeApi(baseItem, false, false, false, null);
@@ -3542,5 +3565,152 @@ describe('ItemPage real router continuity', () => {
     page.discardUnsavedChanges();
     expect(await leaveNavigation).toBe(true);
     expect(harness.routeNativeElement?.textContent).toContain('Collection list');
+  });
+
+  it('opens the current Collection section explicitly while ordinary return restores its origin', async () => {
+    let currentItem = { ...baseItem };
+    const api = makeApi(currentItem, false, false, false, null);
+    const listItems = vi.fn(
+      (_collectionId: string, options: { role?: string; q?: string; page: number }) => {
+        const matchesRole = options.role === currentItem.holding_role;
+        return of({
+          items: matchesRole ? [currentItem] : [],
+          page: options.page,
+          page_size: 24,
+          total: matchesRole ? 1 : 0,
+        });
+      },
+    );
+    Object.assign(api, {
+      getItem: vi.fn(() => of(currentItem)),
+      listCollections: vi.fn(() => of([{ ...collectionSummary, is_default: true }])),
+      listItems,
+      setHoldingRole: vi.fn(() => {
+        currentItem = { ...currentItem, holding_role: 'duplicate' };
+        return of(currentItem);
+      }),
+    });
+    await TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'items/:itemId', component: ItemPage },
+          { path: 'collections', component: CollectionsPage },
+        ]),
+        { provide: CollectionService, useValue: api },
+        {
+          provide: CatalogueService,
+          useValue: {
+            getItem: api.getCatalogueItem,
+            getProvenance: api.getCatalogueItemProvenance,
+            listItems: (query: { q?: string }) => api.searchCatalogueItems(query.q ?? ''),
+          },
+        },
+        {
+          provide: ExchangeService,
+          useValue: {
+            getOwnerState: vi.fn(() =>
+              of({ offered: false, effectively_public: false, reason: 'no_offer', offer: null }),
+            ),
+            offer: vi.fn(),
+            withdraw: vi.fn(),
+            ownerErrorMessage: () => 'Exchange unavailable',
+          },
+        },
+        {
+          provide: RuntimeCapabilityService,
+          useValue: { messagingExchangeEnabled: signal(false), load: () => of(false) },
+        },
+        { provide: AuthService, useValue: { user: () => ({ id: 'collector-a' }) } },
+        { provide: OnboardingService, useValue: { complete: vi.fn() } },
+        { provide: NavigationScrollService, useValue: { restorePosition: vi.fn() } },
+      ],
+    }).compileComponents();
+
+    const contexts = TestBed.inject(CollectionReturnContextService);
+    const originKey = contexts.createKey();
+    contexts.save(originKey, {
+      version: 1,
+      userId: 'collector-a',
+      savedAt: Date.now(),
+      collectionId: collectionSummary.id,
+      section: 'collection',
+      view: 'gallery',
+      page: 1,
+      pageSize: 24,
+      search: 'Origin shelf',
+      sortBy: 'created_at',
+      sortDirection: 'desc',
+      filters: {},
+      tagIds: [],
+      scrollY: 0,
+      focusItemId: currentItem.id,
+    });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(`/items/${currentItem.id}?returnContext=${originKey}`, ItemPage);
+    const router = TestBed.inject(Router);
+
+    (
+      harness.routeNativeElement?.querySelector(
+        'button[aria-label="More item actions"]',
+      ) as HTMLButtonElement
+    ).click();
+    harness.detectChanges();
+    const move = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Move to duplicates',
+    ) as HTMLButtonElement;
+    move.click();
+    harness.detectChanges();
+
+    const collectionLink = [...(harness.routeNativeElement?.querySelectorAll('a') ?? [])].find(
+      (link) => link.textContent?.trim() === collectionSummary.name,
+    ) as HTMLAnchorElement;
+    const explicitUrl = new URL(collectionLink.href);
+    expect(explicitUrl.searchParams.get('collectionId')).toBe(collectionSummary.id);
+    expect(explicitUrl.searchParams.get('section')).toBe('duplicate');
+    expect(explicitUrl.searchParams.has('returnContext')).toBe(false);
+    const explicitNavigation = firstValueFrom(
+      router.events.pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        take(1),
+      ),
+    );
+    collectionLink.click();
+    await explicitNavigation;
+    harness.detectChanges();
+
+    const explicitPage = harness.routeDebugElement
+      ?.componentInstance as CollectionsPage as unknown as {
+      section: () => string;
+      appliedSearch: string;
+    };
+    expect(explicitPage.section()).toBe('duplicate');
+    expect(explicitPage.appliedSearch).toBe('');
+    expect(listItems).toHaveBeenLastCalledWith(
+      collectionSummary.id,
+      expect.objectContaining({ role: 'duplicate', q: '' }),
+    );
+
+    await harness.navigateByUrl(`/items/${currentItem.id}?returnContext=${originKey}`, ItemPage);
+    const returnNavigation = firstValueFrom(
+      router.events.pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        take(1),
+      ),
+    );
+    (harness.routeNativeElement?.querySelector('a.back') as HTMLAnchorElement).click();
+    await returnNavigation;
+    harness.detectChanges();
+
+    const returnedPage = harness.routeDebugElement
+      ?.componentInstance as CollectionsPage as unknown as {
+      section: () => string;
+      appliedSearch: string;
+    };
+    expect(returnedPage.section()).toBe('collection');
+    expect(returnedPage.appliedSearch).toBe('Origin shelf');
+    expect(listItems).toHaveBeenLastCalledWith(
+      collectionSummary.id,
+      expect.objectContaining({ role: 'collection', q: 'Origin shelf' }),
+    );
   });
 });

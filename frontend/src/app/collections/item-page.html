@@ -316,12 +316,10 @@
               <dd>
                 <a
                   routerLink="/collections"
-                  [queryParams]="
-                    collectionReturnQuery({
-                      collectionId: collection.id,
-                      section: collectionSection(current),
-                    })
-                  "
+                  [queryParams]="{
+                    collectionId: collection.id,
+                    section: collectionSection(current),
+                  }"
                   >{{ collection.name }}</a
                 >
               </dd>

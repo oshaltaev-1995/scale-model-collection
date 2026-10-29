@@ -474,13 +474,22 @@
                     type="file"
                     accept="image/*"
                     multiple
-                    [disabled]="busy()"
+                    [disabled]="busy() || photoLoadPending() || !!photoLoadError()"
                     (change)="addPhotos($event)"
                   />
                   <span i18n="@@addPhotos">Add photos</span>
                 </label>
               </div>
-              <div class="photo-grid">
+              @if (photoLoadPending()) {
+                <p class="operation-status" role="status" i18n="@@loading">Loading…</p>
+              }
+              @if (photoLoadError()) {
+                <div class="alert error" role="alert">
+                  <span>{{ photoLoadError() }}</span>
+                  <button type="button" (click)="retryPhotos()" i18n="@@retry">Retry</button>
+                </div>
+              }
+              <div class="photo-grid" [attr.aria-busy]="photoLoadPending()">
                 @for (photo of photos(); track photo.id) {
                   <figure [attr.data-local-photo-id]="photo.id">
                     <button
@@ -501,7 +510,12 @@
                     <div class="local-photo-actions">
                       <button
                         type="button"
-                        [disabled]="busy() || !canMovePhoto(photo, -1)"
+                        [disabled]="
+                          busy() ||
+                          photoLoadPending() ||
+                          !!photoLoadError() ||
+                          !canMovePhoto(photo, -1)
+                        "
                         (click)="movePhoto(photo, -1)"
                         [attr.aria-label]="movePhotoLeftLabel(photo.filename)"
                       >
@@ -509,7 +523,12 @@
                       </button>
                       <button
                         type="button"
-                        [disabled]="busy() || !canMovePhoto(photo, 1)"
+                        [disabled]="
+                          busy() ||
+                          photoLoadPending() ||
+                          !!photoLoadError() ||
+                          !canMovePhoto(photo, 1)
+                        "
                         (click)="movePhoto(photo, 1)"
                         [attr.aria-label]="movePhotoRightLabel(photo.filename)"
                       >
@@ -518,7 +537,7 @@
                       @if (!photo.isPrimary) {
                         <button
                           type="button"
-                          [disabled]="busy()"
+                          [disabled]="busy() || photoLoadPending() || !!photoLoadError()"
                           (click)="makePhotoPrimary(photo)"
                           [attr.aria-label]="makePhotoPrimaryLabel(photo.filename)"
                           i18n="@@makePrimaryPhoto"
@@ -530,6 +549,7 @@
                     <button
                       class="photo-delete"
                       type="button"
+                      [disabled]="busy() || photoLoadPending() || !!photoLoadError()"
                       (click)="deletePhoto(photo)"
                       [attr.aria-label]="deletePhotoLabel(photo.filename)"
                     >
@@ -537,7 +557,9 @@
                     </button>
                   </figure>
                 } @empty {
-                  <p class="photo-empty" i18n="@@localNoPhotos">No photos yet.</p>
+                  @if (!photoLoadPending() && !photoLoadError()) {
+                    <p class="photo-empty" i18n="@@localNoPhotos">No photos yet.</p>
+                  }
                 }
               </div>
             </section>

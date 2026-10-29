@@ -29,6 +29,8 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected readonly items = signal<LocalCollectionItem[]>([]);
   protected readonly selectedItem = signal<LocalCollectionItem | null>(null);
   protected readonly photos = signal<(LocalPhoto & { url: string })[]>([]);
+  protected readonly photoLoadPending = signal(false);
+  protected readonly photoLoadError = signal('');
   protected readonly photoViewerId = signal('');
   protected readonly photoViewerImages = computed<PhotoViewerImage[]>(() =>
     this.photos().map((photo) => ({
@@ -97,9 +99,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
 
   protected async selectCollection(value: string): Promise<void> {
     this.resetOperationContext();
-    this.editorPhotoGeneration += 1;
-    this.revokeEditorPhotoUrls();
-    this.photos.set([]);
+    this.resetEditorPhotoBoundary();
     this.selectedId.set(value);
     this.persistSelectedCollection(value);
     this.selectedItem.set(null);
@@ -126,6 +126,8 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   protected startNewItem(): void {
+    this.resetOperationContext();
+    this.resetEditorPhotoBoundary();
     this.selectedItem.set(null);
     this.itemDraft = this.blankItem();
     this.showItemForm.set(true);
@@ -133,6 +135,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
 
   protected async editItem(item: LocalCollectionItem): Promise<void> {
     this.resetOperationContext();
+    if (this.selectedItem()?.id !== item.id) this.resetEditorPhotoBoundary();
     this.selectedItem.set(item);
     this.itemDraft = { ...item, characteristics: { ...item.characteristics } };
     this.showItemForm.set(true);
@@ -141,11 +144,15 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
 
   protected cancelItem(): void {
     this.resetOperationContext();
-    this.editorPhotoGeneration += 1;
+    this.resetEditorPhotoBoundary();
     this.selectedItem.set(null);
     this.showItemForm.set(false);
-    this.revokeEditorPhotoUrls();
-    this.photos.set([]);
+  }
+
+  protected async retryPhotos(): Promise<void> {
+    const item = this.selectedItem();
+    if (!item || this.photoLoadPending()) return;
+    await this.loadPhotos(item.id);
   }
 
   protected async saveItem(): Promise<void> {
@@ -447,31 +454,60 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   private async loadPhotos(itemId: string): Promise<void> {
     if (this.destroyed || this.selectedItem()?.id !== itemId || !this.showItemForm()) return;
     const generation = ++this.editorPhotoGeneration;
+    this.photoLoadPending.set(true);
+    this.photoLoadError.set('');
     const result: (LocalPhoto & { url: string })[] = [];
     let unavailable = false;
-    for (const photo of await this.storage.listPhotos(itemId)) {
+    let rows: LocalPhoto[];
+    try {
+      rows = await this.storage.listPhotos(itemId);
+    } catch (error) {
+      if (this.isCurrentPhotoLoad(itemId, generation)) {
+        this.photoLoadPending.set(false);
+        this.photoLoadError.set(localError(error));
+      }
+      return;
+    }
+    for (const photo of rows) {
       try {
         result.push({ ...photo, url: URL.createObjectURL(await this.storage.photoBlob(photo)) });
       } catch {
         unavailable = true;
       }
     }
-    if (
-      generation !== this.editorPhotoGeneration ||
-      this.selectedItem()?.id !== itemId ||
-      !this.showItemForm()
-    ) {
+    if (!this.isCurrentPhotoLoad(itemId, generation)) {
       for (const photo of result) URL.revokeObjectURL(photo.url);
       return;
     }
     this.revokeEditorPhotoUrls();
     this.photos.set(result);
+    this.photoLoadPending.set(false);
+    this.photoLoadError.set('');
     if (unavailable) {
       this.error.set(
         $localize`:@@localPhotoUnavailable:One or more local photos could not be opened. Your item data was not changed.`,
       );
     }
     this.restorePhotoFocus();
+  }
+
+  private isCurrentPhotoLoad(itemId: string, generation: number): boolean {
+    return (
+      !this.destroyed &&
+      generation === this.editorPhotoGeneration &&
+      this.selectedItem()?.id === itemId &&
+      this.showItemForm()
+    );
+  }
+
+  private resetEditorPhotoBoundary(): void {
+    this.editorPhotoGeneration += 1;
+    this.photoFocusAfterRefresh = '';
+    this.photoViewerId.set('');
+    this.photoLoadPending.set(false);
+    this.photoLoadError.set('');
+    this.revokeEditorPhotoUrls();
+    this.photos.set([]);
   }
 
   private revokeEditorPhotoUrls(): void {

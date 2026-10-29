@@ -310,7 +310,10 @@ or an independently eligible public Catalogue derivative and returns a short-liv
 reference. DTO allowlists omit object keys, originals, rights evidence and operation payloads;
 public profile, ShareLink and public Catalogue DTOs never receive private Media. A known selected
 source with delivery failure remains explicitly unavailable and is not silently treated as absence
-or replaced by a lower-priority image.
+or replaced by a lower-priority image. The personal owner projection may return only the existing
+allowlisted `public_attribution` when the exact Catalogue media explicitly requires it. It does not
+return research/reference URLs, generation prompts or notes, rights basis/evidence, review workflow
+or other administrative authoring provenance.
 
 Catalogue Owner Quick Publish uses the same untrusted-file pipeline and limits. Its Owner-only
 intent is persisted before upload and binds the exact media submission, rights declaration, item

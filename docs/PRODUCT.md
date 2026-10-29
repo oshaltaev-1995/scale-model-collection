@@ -138,7 +138,10 @@ image remains available. Active Quick Publish or batch work blocks merge until r
 
 For authenticated personal collection views, PRD-04 requires display resolution in this order: a
 ready personal primary/ordered photo, otherwise an eligible published Catalogue photograph or
-prototype illustration as a truthfully labelled fallback, otherwise the placeholder. This is a
+prototype illustration as a truthfully indicated fallback, otherwise the placeholder. Item detail
+quietly identifies a Catalogue fallback; ordinary list/search cards need not repeat the source.
+Only an image with an explicit public-credit requirement renders its allowlisted attribution.
+Internal illustration research, generation and rights provenance remains administrative. This is a
 display lookup, not a copy into CollectionItem. A private-media load error is not absence, and no
 private photo may enter public Catalogue DTOs. The full cross-surface implementation is R3.
 

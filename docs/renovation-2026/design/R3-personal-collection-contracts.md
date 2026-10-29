@@ -3,7 +3,8 @@
 **Discovery date:** 2026-10-29
 
 **Status:** R3A source-verified contract and implementation plan; R3B owner-image vertical slice
-implemented and verified at repository/package level
+implemented; R3B.1 corrective continuity/presentation package is local `PASS`, pending independent
+acceptance
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -14,8 +15,9 @@ implemented and verified at repository/package level
 
 R3A reconciled the approved PRD-04, PRD-18 and PRD-19 directions with the personal-collection
 application at the baseline. R3B subsequently implemented only the separately authorized
-owner-image vertical slice recorded below. The remaining sequence is still a planning contract and
-does not authorize R3C or later work.
+owner-image vertical slice recorded below; R3B.1 corrects independently found continuity/recovery
+defects and applies the Owner's simplified collector-image presentation. The remaining sequence is
+still a planning contract and does not authorize R3C or later work.
 
 The following labels are used throughout:
 
@@ -170,8 +172,17 @@ personal_media_summary  independent ready/processing/failed counts
 ```
 
 This prevents the frontend from guessing source from a URL or treating a delivery failure as
-absence. `public_attribution` remains only the already allowlisted Catalogue attribution. Storage
-keys, originals, rights evidence and private operational data are never returned.
+absence. `public_attribution` remains only the already allowlisted Catalogue attribution and is
+rendered only when the exact media records `attribution_required=true`. Research/reference URLs,
+generation prompts/notes, rights evidence and review workflow stay administrative and are not part
+of the owner image DTO. Storage keys, originals and private operational data are never returned.
+
+R3B.1's presentation rule is deliberately quieter than R3B's initial universal source captions:
+Collection/Home/search cards show the image without repeated “Your photo / Catalogue photograph /
+Catalogue illustration” text. Item detail uses **From Catalogue / Из каталога** plus an accessible
+optional explanation that this is a shared model reference rather than the collector's physical
+item. An explicit required public credit remains visible beside the displayed image and is never
+hidden inside that disclosure.
 
 For a list page, PostgreSQL must select/paginate items first, then batch-load/rank personal media,
 linked Catalogue context and eligible publication state for only that page. SQL query count must be
@@ -372,10 +383,12 @@ contract. Combining local and server records or synchronizing them is outside ap
 
 Every package below needs separate authorization and stops after its own evidence/report.
 
-### R3B — Owner personal-image resolver and Collection-card vertical slice
+### R3B/R3B.1 — Owner personal-image resolver and corrective continuity slice
 
-**Completed:** repository/package `PASS` on `codex/renovation-r3b`; tested application code
-`470ae2073eaf1dbf325c537bafaeff69197023b9`; production `NOT TESTED` and `NOT DEPLOYED`.
+**Current state:** R3B repository/package `PASS` on `codex/renovation-r3b`; R3B.1 local
+repository/package `PASS` on `codex/renovation-r3b1`, tested application code
+`9006e012b081c96d9da3ff196ace07b2788a3ecb`, pending independent acceptance. Production remains
+`NOT TESTED` and `NOT DEPLOYED`.
 
 - **Outcome:** server Collection cards and item detail use ready personal photo -> eligible
   Catalogue photograph/illustration -> placeholder with truthful source/error state.
@@ -405,6 +418,11 @@ Every package below needs separate authorization and stops after its own evidenc
   PostgreSQL + Garage + worker + browser flow passed. The real flow covered Catalogue fallback,
   ready private replacement, delete-last restoration, failed upload, publication revocation and
   Guest/foreign-owner denial. Public and bearer-share DTOs remain unchanged.
+- **R3B.1 correction:** mutation responses preserve the authoritative projection; confirmed source
+  deletion cannot revive stale media after a failed refresh; list/Home recovery is request- and
+  source-revision-fenced; duplicate Home occurrences share recovery; upload feedback is exact to
+  the current media IDs. Collector presentation hides administrative illustration provenance,
+  keeps cards quiet and renders only an explicit required public credit.
 
 ### R3C — Physical-item and photo workspace continuity
 

@@ -536,7 +536,10 @@ An approved explicit primary Catalogue image outranks an approved reusable illus
 Private Item media always remains a separate physical-specimen record and is never copied into this
 graph. R3B implements the authenticated personal-owner display projection: a ready private primary
 or ordered photo wins; otherwise the authoritative eligible published Catalogue photograph or
-prototype illustration is a labelled fallback; otherwise the caller renders the placeholder.
+prototype illustration is the fallback; otherwise the caller renders the placeholder. R3B.1 keeps
+ordinary cards free of universal source captions and quietly identifies the fallback on item detail.
+Only explicit `attribution_required=true` renders the allowlisted `public_attribution`; illustration
+research/reference URLs, prompts, rights evidence and authoring workflow remain administrative.
 Removing the last ready private photo restores the fallback. Selection/delivery truth and private
 processing truth remain separate, so a known source that cannot be delivered is unavailable rather
 than absent. The additive owner DTO exposes the selected source plus bounded private-media counts;

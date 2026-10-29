@@ -451,11 +451,14 @@ R3B adds one owner-private display-image projection to the existing paged Collec
 personal search and physical-item detail reads. It pages authorized physical Items first, then
 batch-loads private Media/derivatives and the authoritative Catalogue publication projection for
 only that bounded set. The fixed query shape does not issue per-item SQL; delivery grants are
-deduplicated for the exact selected derivatives. Ready private primary/ordered media wins over a
-labelled eligible Catalogue photograph or prototype illustration. Source identity, delivery state
-and private processing counts remain independent, and an expected storage failure affects only the
-selected image rather than the Item metadata or unrelated rows. Public/profile/share projections,
-local/offline collections and Catalogue publication policy remain unchanged.
+deduplicated for the exact selected derivatives. Ready private primary/ordered media wins over an
+eligible Catalogue photograph or prototype illustration. Source identity, delivery state and
+private processing counts remain independent, and an expected storage failure affects only the
+selected image rather than the Item metadata or unrelated rows. Personal cards do not repeat source
+captions; detail gives a quiet Catalogue indication and optional accessible explanation. The owner
+projection exposes only an explicitly required public credit, never internal illustration sources,
+prompts, rights evidence or authoring workflow. Public/profile/share projections, local/offline
+collections and Catalogue publication policy remain unchanged.
 
 ## 11. Import and Export
 

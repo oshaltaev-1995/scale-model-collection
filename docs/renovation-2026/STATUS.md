@@ -4,8 +4,8 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3B Personal Image Priority & Catalogue Fallback — repository/package `PASS`;
-stop boundary active
+**Current package:** R3B.1 Personal Image Continuity, Recovery & Truthful Feedback — local
+repository/package `PASS`, independent acceptance pending; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -16,9 +16,10 @@ R2D.2D.1/D.2/D.3 on `codex/renovation-r2d2d3`; exact D.3 base
 `eaede0aa2956c87c366df6463e502dd30482c536`, final tested code
 `e8cd4ba441ec1d8ca18421fe5e89a6fcbfe33bd9` and inherited frontend application
 `53fc20001e8d7b1420c7066d48b53656b0987c0d`; independently accepted cumulative R2 HEAD
-`0ed81f5664c197c67a7f59f31a6ca457ec846c86`; R3A added contracts/documentation and R3B adds the
-bounded owner-image implementation on `codex/renovation-r3b`, with tested application code
-`470ae2073eaf1dbf325c537bafaeff69197023b9`; not merged or deployed
+`0ed81f5664c197c67a7f59f31a6ca457ec846c86`; R3A added contracts/documentation, R3B added the
+bounded owner-image implementation, and R3B.1 corrects its continuity/recovery/presentation on
+`codex/renovation-r3b1`, with tested application code
+`9006e012b081c96d9da3ff196ace07b2788a3ecb`; not merged or deployed
 
 **Next package:** none authorized; R3C is the recommended next bounded slice, while R3D–R3F, R6 and
 R7 remain separate future approvals
@@ -723,6 +724,30 @@ fallback, ready private replacement, delete-last restoration, failed processing,
 revocation and cross-owner denial. Sole Alembic head remains `20261029_0067`; no migration or drift.
 Production and real user data remain `NOT TESTED`.
 
+## R3B.1 corrective outcome
+
+Independent review of R3B found four existing frontend continuity/feedback defects plus an overly
+technical source presentation. R3B.1 now has a local repository/package `PASS`, pending independent
+acceptance:
+
+- create/link/overview/holding-role/archive/unarchive/delete/restore mutation responses resolve the
+  authoritative owner image projection instead of serializing an uncomputed null;
+- confirmed deletion or a link/source change invalidates the old source immediately; refresh
+  failure shows a truthful bounded Retry and cannot revive deleted media;
+- Collection/Home delivery recovery is fenced by request and exact source revision; duplicate Home
+  occurrences share one in-flight result and late failures cannot hide a newer URL;
+- upload feedback is tied to the current attempt's exact media IDs, so retained historical failure
+  remains visible without falsely failing a new ready upload;
+- ordinary cards no longer repeat process-oriented source captions. Detail quietly says
+  **From Catalogue / Из каталога** with an accessible optional explanation. Internal generation,
+  rights and research provenance remains administrative; only an explicit required public credit
+  is rendered.
+
+The focused baseline reproduced `4 failed / 96 passed`. Final evidence includes `5` focused and
+`32` affected PostgreSQL tests, `594` Angular tests, optimized web/native builds and a real isolated
+PostgreSQL + Garage + worker + API + browser path. Sole Alembic head remains `20261029_0067`; no
+migration or drift. Production and real user/Catalogue data remain `NOT TESTED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -740,10 +765,10 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. R3B private-photo priority is complete at repository/package level. Separately authorized
-   packages must address physical-item/photo-workspace continuity, Collection Navigator and
-   ownership-checked selected-collection browsing/Analytics without N+1, cross-currency totals,
-   private-media or financial disclosure.
+4. R3B private-photo priority plus the R3B.1 correction are locally complete; R3B.1 independent
+   acceptance remains pending. Separately authorized packages must address physical-item/photo-
+   workspace continuity, Collection Navigator and ownership-checked selected-collection browsing/
+   Analytics without N+1, cross-currency totals, private-media or financial disclosure.
 
 ## Owner-approved future principle
 
@@ -761,7 +786,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the R3B documentation commit and normal branch push. R3C–R3F, R4, R5, R6, R7, merge,
+Stop after the R3B.1 documentation commit and normal branch push. R3C–R3F, R4, R5, R6, R7, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

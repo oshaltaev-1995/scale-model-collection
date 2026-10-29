@@ -317,6 +317,77 @@ describe('CatalogueMediaAuditPanel', () => {
     }
   });
 
+  it('round-trips a Unicode filter context through the bounded page path', () => {
+    api.listMediaAudit.mockReturnValue(
+      of({ ...page([candidate()]), next_cursor: 'unicode-page-cursor' }),
+    );
+    queryParams.next(
+      convertToParamMap({
+        view: 'images',
+        q: 'Москвич «Турист» café',
+        maker: '10000000-0000-4000-8000-000000000011',
+      }),
+    );
+    fixture.detectChanges();
+
+    expect(() =>
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLButtonElement>('.cursor-navigation button:last-child')
+        ?.click(),
+    ).not.toThrow();
+    const navigation = router.navigate.mock.calls.at(-1)?.[1];
+    const encodedPath = navigation?.queryParams?.audit_path;
+    expect(encodedPath).toEqual(expect.any(String));
+
+    router.navigate.mockClear();
+    queryParams.next(
+      convertToParamMap({
+        view: 'images',
+        q: 'Москвич «Турист» café',
+        maker: '10000000-0000-4000-8000-000000000011',
+        cursor: 'unicode-page-cursor',
+        audit_page: '2',
+        audit_path: encodedPath,
+      }),
+    );
+    fixture.detectChanges();
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.cursor-navigation button:first-child')
+      ?.click();
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: {
+        cursor: null,
+        audit_page: null,
+        audit_path: null,
+        audit_focus: null,
+      },
+      queryParamsHandling: 'merge',
+    });
+  });
+
+  it('rejects an oversized page path without crashing or trusting its cursors', () => {
+    router.navigate.mockClear();
+    expect(() => {
+      queryParams.next(
+        convertToParamMap({
+          view: 'images',
+          q: 'Москвич',
+          cursor: 'opaque-page-cursor',
+          audit_page: '2',
+          audit_path: 'a'.repeat(40_001),
+        }),
+      );
+      fixture.detectChanges();
+    }).not.toThrow();
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: { audit_path: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  });
+
   it('fences a delayed response after the view or filter changes', () => {
     const oldRequest = new Subject<CatalogueMediaAuditPage>();
     const newRequest = new Subject<CatalogueMediaAuditPage>();

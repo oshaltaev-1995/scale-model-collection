@@ -21,6 +21,7 @@ import {
 
 type AuditWorkspaceView = 'images' | 'attention' | 'history';
 const AUDIT_PAGE_PATH_LIMIT = 12;
+const AUDIT_PAGE_PATH_ENCODED_LIMIT = 40_000;
 
 @Component({
   imports: [DatePipe, FormsModule, RouterLink],
@@ -619,19 +620,25 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
   }
 
   private encodePagePath(path: string[]): string {
-    return window
-      .btoa(JSON.stringify({ context: this.paginationContext(this.view()), cursors: path }))
-      .replaceAll('+', '-')
-      .replaceAll('/', '_')
-      .replace(/=+$/u, '');
+    const payload = JSON.stringify({
+      context: this.paginationContext(this.view()),
+      cursors: path,
+    });
+    const bytes = new TextEncoder().encode(payload);
+    let binary = '';
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    return window.btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/u, '');
   }
 
   private decodePagePath(value: string | null, expectedContext: string): string[] | null {
     if (!value) return [];
+    if (value.length > AUDIT_PAGE_PATH_ENCODED_LIMIT) return null;
     try {
       const normalized = value.replaceAll('-', '+').replaceAll('_', '/');
       const padding = '='.repeat((4 - (normalized.length % 4)) % 4);
-      const parsed: unknown = JSON.parse(window.atob(`${normalized}${padding}`));
+      const binary = window.atob(`${normalized}${padding}`);
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+      const parsed: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
       if (
         !parsed ||
         typeof parsed !== 'object' ||

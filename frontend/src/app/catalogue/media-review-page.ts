@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin, Subscription, switchMap, takeWhile, timer } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
@@ -76,6 +76,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   private detailGeneration = 0;
   private focusFrame: number | null = null;
   private batchHistoryLoaded = false;
+  private currentQueryParams: ParamMap | null = null;
 
   protected readonly rows = signal<CatalogueIllustrationReviewItem[]>([]);
   protected readonly workspaceView = signal<'models' | 'images' | 'attention' | 'history'>(
@@ -173,6 +174,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.loadManufacturers();
     this.routeSubscription = this.route.queryParamMap.subscribe((params) => {
+      this.currentQueryParams = params;
       this.workspaceView.set(this.validWorkspaceView(params.get('view')));
       this.search = params.get('q') ?? '';
       this.maker = params.get('maker') ?? '';
@@ -263,28 +265,71 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
 
   protected setWorkspaceView(view: 'models' | 'images' | 'attention' | 'history'): void {
     if (view === this.workspaceView()) return;
+    const params = this.currentQueryParams;
+    const queryParams: Record<string, string | null> = {
+      view: view === 'models' ? null : view,
+      item: null,
+      focus: null,
+      page: null,
+      cursor: null,
+      audit_page: null,
+      audit_path: null,
+      audit_focus: null,
+    };
+
+    const maker = params?.get('maker') ?? '';
+    if (view === 'models') {
+      if (this.isUuid(maker)) queryParams['maker'] = `manufacturer:${maker}`;
+      else if (maker && !maker.startsWith('manufacturer:') && !maker.startsWith('group:')) {
+        queryParams['maker'] = null;
+      }
+      if (params?.get('source') === 'unknown') queryParams['source'] = null;
+      for (const key of [
+        'technical',
+        'rights',
+        'selected_state',
+        'suitability',
+        'publication',
+        'reason',
+        'orchestration',
+        'event',
+        'audit_item',
+        'audit_media',
+        'from',
+        'to',
+      ]) {
+        queryParams[key] = null;
+      }
+    } else {
+      queryParams['selected'] = null;
+      queryParams['batch'] = null;
+      queryParams['status'] = null;
+      if (maker.startsWith('manufacturer:') && this.isUuid(maker.slice(13))) {
+        queryParams['maker'] = maker.slice(13);
+      } else if (maker.startsWith('group:') || (maker && !this.isUuid(maker))) {
+        queryParams['maker'] = null;
+      }
+
+      if (view === 'history') {
+        for (const key of [
+          'technical',
+          'rights',
+          'selected_state',
+          'suitability',
+          'publication',
+          'reason',
+          'orchestration',
+        ]) {
+          queryParams[key] = null;
+        }
+      } else {
+        queryParams['event'] = null;
+        if (view === 'images') queryParams['reason'] = null;
+      }
+    }
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: {
-        view: view === 'models' ? null : view,
-        item: null,
-        focus: null,
-        page: null,
-        cursor: null,
-        audit_page: null,
-        audit_path: null,
-        audit_focus: null,
-        selected: view === 'models' ? undefined : null,
-        batch: view === 'models' ? undefined : null,
-        technical: view === 'images' || view === 'attention' ? undefined : null,
-        rights: view === 'images' || view === 'attention' ? undefined : null,
-        selected_state: view === 'images' || view === 'attention' ? undefined : null,
-        suitability: view === 'images' || view === 'attention' ? undefined : null,
-        publication: view === 'images' || view === 'attention' ? undefined : null,
-        reason: view === 'attention' ? undefined : null,
-        orchestration: view === 'images' || view === 'attention' ? undefined : null,
-        event: view === 'history' ? undefined : null,
-      },
+      queryParams,
       queryParamsHandling: 'merge',
     });
   }
@@ -915,6 +960,10 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     if (!value) return [];
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
     return [...new Set(value.split(',').filter((id) => uuid.test(id)))].slice(0, 20);
+  }
+
+  private isUuid(value: string): boolean {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
   }
 
   protected previousItemId(): string | null {

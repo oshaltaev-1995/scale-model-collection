@@ -14,6 +14,8 @@ const liveItemId = '72d2c000-0000-4000-8000-000000000001';
 const duplicateItemId = '72d2c000-0000-4000-8000-000000000002';
 const emptyItemId = '72d2c000-0000-4000-8000-000000000003';
 const mediaId = '72d2c000-0000-4000-8000-000000000004';
+const manufacturerId = '72b2c000-0000-4000-8000-000000000003';
+const seriesId = '72b2c000-0000-4000-8000-000000000004';
 const alternativeMediaId = '72d2d000-0000-4000-8000-000000000001';
 const failedMediaId = '72d2d000-0000-4000-8000-000000000003';
 const noMediaItemId = '72d2d000-0000-4000-8000-000000000010';
@@ -42,13 +44,13 @@ interface AuditPage {
 }
 
 interface HistoryPage {
-  items: Array<{
+  items: {
     event_id: string;
     event_type: string;
     media_id: string | null;
     actor_relationship: 'performed_by' | 'authorized_by';
     outcome: string | null;
-  }>;
+  }[];
   returned_count: number;
 }
 
@@ -224,7 +226,9 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await expect(page).toHaveURL(/catalogue\/media-review.*audit_focus=/u);
     await expect(alternativeCard).toBeFocused();
 
-    await page.goto(`${englishOrigin}/catalogue/media-review?view=images&q=Pagination%20fixture`);
+    await page.goto(
+      `${englishOrigin}/catalogue/media-review?view=images&q=${encodeURIComponent('Модель для проверки страниц')}`,
+    );
     await expect(page.locator('.candidate-card')).toHaveCount(25);
     await page.getByRole('button', { name: 'Next' }).click();
     await expect(page).toHaveURL(/audit_page=2/u);
@@ -236,21 +240,47 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await expect(page).toHaveURL(/catalogue\/manage\/items\/72d2d000-0000-4000-8000-000000000011/u);
     await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
     await expect(page).toHaveURL(/audit_page=2/u);
+    await page.reload();
+    await expect(page).toHaveURL(/audit_page=2/u);
+    await expect(page.getByText('Page 2')).toBeVisible();
     const returnedPageTwoCard = page.locator(`#${pageTwoCardId}`);
     await expect(returnedPageTwoCard).toBeFocused();
     await page.setViewportSize({ width: 390, height: 844 });
     await setTheme(page, 'dark');
     await expectNoOverflow(page);
-    await captureAt(page, returnedPageTwoCard, '02-pagination-return-en-dark-390.png');
+    await captureAt(page, returnedPageTwoCard, '02-unicode-pagination-return-en-dark-390.png');
     await page.getByRole('button', { name: 'Previous' }).click();
     await expect(page).not.toHaveURL(/audit_page=/u);
     await expect(page.getByText('Page 1')).toBeVisible();
+
+    await page.goto(
+      `${englishOrigin}/catalogue/media-review?q=${encodeURIComponent('Москвич')}` +
+        `&maker=manufacturer:${manufacturerId}&series=${seriesId}` +
+        '&status=published&source=manual_upload&technical=approved&publication=stale',
+    );
+    await page.getByRole('button', { name: 'Images' }).click();
+    await expect(page).toHaveURL(/view=images/u);
+    const imagesUrl = new URL(page.url());
+    expect(imagesUrl.searchParams.get('q')).toBe('Москвич');
+    expect(imagesUrl.searchParams.get('maker')).toBe(manufacturerId);
+    expect(imagesUrl.searchParams.get('series')).toBe(seriesId);
+    expect(imagesUrl.searchParams.get('source')).toBe('manual_upload');
+    expect(imagesUrl.searchParams.get('technical')).toBe('approved');
+    expect(imagesUrl.searchParams.get('publication')).toBe('stale');
+    expect(imagesUrl.searchParams.has('status')).toBe(false);
 
     await page.getByRole('button', { name: 'Needs attention' }).click();
     await expect(
       page.getByRole('heading', { level: 1, name: 'Images needing attention' }),
     ).toBeVisible();
-    await expect(page.locator('.attention-list').first()).toBeVisible();
+    const attentionUrl = new URL(page.url());
+    expect(attentionUrl.searchParams.get('q')).toBe('Москвич');
+    expect(attentionUrl.searchParams.get('maker')).toBe(manufacturerId);
+    expect(attentionUrl.searchParams.get('technical')).toBe('approved');
+    expect(attentionUrl.searchParams.get('publication')).toBe('stale');
+    await expect(page.getByLabel('Active filters')).toContainText('Technically approved');
+    await expect(page.getByLabel('Active filters')).toContainText('Publication needs update');
+    await expect(page.getByText('Loading Catalogue image audit…')).toHaveCount(0);
     await expectNoOverflow(page);
     await page.goBack();
     await expect(page.getByRole('heading', { level: 1, name: 'Catalogue images' })).toBeVisible();
@@ -258,6 +288,31 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await expect(
       page.getByRole('heading', { level: 1, name: 'Images needing attention' }),
     ).toBeVisible();
+    await page.getByRole('button', { name: 'History' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Image history' })).toBeVisible();
+    const historyTransitionUrl = new URL(page.url());
+    expect(historyTransitionUrl.searchParams.get('q')).toBe('Москвич');
+    expect(historyTransitionUrl.searchParams.get('maker')).toBe(manufacturerId);
+    expect(historyTransitionUrl.searchParams.get('source')).toBe('manual_upload');
+    expect(historyTransitionUrl.searchParams.has('technical')).toBe(false);
+    expect(historyTransitionUrl.searchParams.has('publication')).toBe(false);
+    await page.goBack();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Images needing attention' }),
+    ).toBeVisible();
+    await page.goForward();
+    await expect(page.getByRole('heading', { level: 1, name: 'Image history' })).toBeVisible();
+    await page.getByRole('button', { name: 'Models' }).click();
+    const modelsUrl = new URL(page.url());
+    expect(modelsUrl.searchParams.get('maker')).toBe(`manufacturer:${manufacturerId}`);
+    expect(modelsUrl.searchParams.get('q')).toBe('Москвич');
+    expect(modelsUrl.searchParams.get('source')).toBe('manual_upload');
+
+    await page.goto(
+      `${englishOrigin}/catalogue/media-review?q=Саратов&maker=group:saratov-lineage&source=migration`,
+    );
+    await page.getByRole('button', { name: 'Images' }).click();
+    expect(new URL(page.url()).searchParams.has('maker')).toBe(false);
 
     await page.goto(
       `${russianOrigin}/catalogue/media-review?view=attention&reason=processing_failed`,
@@ -270,22 +325,26 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await capture(page, '03-attention-reason-ru-dark-390.png');
 
     await page.setViewportSize({ width: 768, height: 1024 });
-    await page.goto(
-      `${englishOrigin}/catalogue/media-review?view=history&q=Cohort%20history&event=publication.cohort_published`,
-    );
+    await page.goto(`${englishOrigin}/catalogue/media-review?view=history&audit_media=${mediaId}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Image history' })).toBeVisible();
-    await expect(page.locator('.history-card')).toHaveCount(3);
+    await expect(page.locator('.history-card').nth(1)).toBeVisible();
     const secondHistoryEvent = page.locator('.history-card').nth(1);
     const secondHistoryId = await secondHistoryEvent.getAttribute('id');
-    expect(secondHistoryId).toMatch(/^media-audit-event-cohort_publication:/u);
+    expect(secondHistoryId).toMatch(/^media-audit-event-/u);
     await secondHistoryEvent.getByRole('link', { name: 'Open model history' }).click();
-    await expect(page).toHaveURL(/catalogue\/manage\/items\/72d2d400-/u);
+    await expect(page).toHaveURL(/catalogue\/manage\/items\/72d2c000-/u);
     await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
     await expect(page).toHaveURL(/audit_focus=event/u);
     const returnedHistoryEvent = page.locator(`[id="${secondHistoryId}"]`);
     await expect(returnedHistoryEvent).toBeFocused();
     await expectNoOverflow(page);
-    await captureAt(page, returnedHistoryEvent, '04-cohort-history-return-en-dark-768.png');
+    await captureAt(page, returnedHistoryEvent, '04-same-media-history-return-en-dark-768.png');
+    const accessibility = await new AxeBuilder({ page }).analyze();
+    expect(
+      accessibility.violations.filter((violation) =>
+        ['serious', 'critical'].includes(violation.impact ?? ''),
+      ),
+    ).toEqual([]);
 
     await page.setViewportSize({ width: 320, height: 760 });
     await setTheme(page, 'light');
@@ -317,15 +376,7 @@ test('Owner navigates the three views and returns to an exact candidate without 
     );
     await expect(selectedNoImageCard).toBeVisible();
     await expectNoOverflow(page);
-    await captureAt(page, selectedNoImageCard, '06-models-no-image-selection-en-light-1440.png');
-
     expect(writes).toEqual([]);
-    const accessibility = await new AxeBuilder({ page }).analyze();
-    expect(
-      accessibility.violations.filter((violation) =>
-        ['serious', 'critical'].includes(violation.impact ?? ''),
-      ),
-    ).toEqual([]);
   } finally {
     await owner.close();
   }
@@ -347,7 +398,7 @@ test('Reviewer gets a compact read-only audit and filter/empty states remain tru
       0,
     );
     await expectNoOverflow(page);
-    await capture(page, '07-reviewer-readonly-ru-dark-320.png');
+    await capture(page, '06-reviewer-readonly-ru-dark-320.png');
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(
@@ -359,7 +410,6 @@ test('Reviewer gets a compact read-only audit and filter/empty states remain tru
     ).toBeVisible();
     await expect(page.getByLabel('Active filters')).toContainText('definitely-no-such-model');
     await expectNoOverflow(page);
-    await capture(page, '08-empty-active-filter-en-light-390.png');
 
     await page.goto(`${englishOrigin}/catalogue/media-review?view=history&event=media.approved`);
     await setTheme(page, 'light');

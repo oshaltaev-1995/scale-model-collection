@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { convertToParamMap } from '@angular/router';
+import { convertToParamMap, provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { BehaviorSubject, of } from 'rxjs';
 import { signal } from '@angular/core';
 import { vi } from 'vitest';
@@ -684,3 +685,134 @@ function cohort(overrides: Record<string, unknown> = {}) {
     ...overrides,
   };
 }
+
+describe('CatalogueMediaReviewPage routing contract', () => {
+  const manufacturerId = '10000000-0000-4000-8000-000000000011';
+  const seriesId = '10000000-0000-4000-8000-000000000012';
+
+  beforeEach(async () => {
+    const routingApi = {
+      listIllustrationReviewItems: vi.fn(() => of(page([item()]))),
+      previewIllustrationBatch: vi.fn(() =>
+        of({ total: 0, ready: 0, blocked: 0, replacements: 0, unchanged: 0, items: [] }),
+      ),
+      createIllustrationBatchPublication: vi.fn(() => of(batchPublication())),
+      getIllustrationBatchPublication: vi.fn(() => of(batchPublication())),
+      listIllustrationBatchPublications: vi.fn(() =>
+        of({ items: [], page: 1, page_size: 10, total: 0 }),
+      ),
+      getIllustrationReviewItem: vi.fn(() => of(detail())),
+      decideIllustration: vi.fn(() => of(decisionRecord('suitable'))),
+      getIllustrationCohort: vi.fn(() => of(cohort())),
+      publishIllustrationCohort: vi.fn(() => of(cohort())),
+      unpublishIllustrationCohort: vi.fn(() => of(cohort())),
+      listMediaAudit: vi.fn(() =>
+        of({ view: 'images', items: [], next_cursor: null, returned_count: 0 }),
+      ),
+      listMediaAuditHistory: vi.fn(() => of({ items: [], next_cursor: null, returned_count: 0 })),
+      errorMessage: vi.fn(() => 'Review failed'),
+    };
+    await TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: 'catalogue/media-review', component: CatalogueMediaReviewPage }]),
+        { provide: CatalogueMediaService, useValue: routingApi },
+        {
+          provide: CatalogueService,
+          useValue: {
+            listManufacturers: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
+            listManufacturerGroups: vi.fn(() => of({ items: [], total: 0 })),
+            listSeries: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
+            errorMessage: vi.fn(() => 'Catalogue failed'),
+          },
+        },
+        { provide: AuthService, useValue: { user: signal(user(true)) } },
+      ],
+    }).compileComponents();
+  });
+
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('preserves shared filters and normalizes manufacturer scope across real view links', async () => {
+    const harness = await RouterTestingHarness.create(
+      `/catalogue/media-review?q=${encodeURIComponent('Москвич 408')}` +
+        `&maker=manufacturer:${manufacturerId}&series=${seriesId}` +
+        '&status=no_image&source=factory&selected=10000000-0000-4000-8000-000000000099' +
+        '&technical=approved&publication=current',
+    );
+    const router = TestBed.inject(Router);
+    const clickView = async (label: string, expectedView: string | null): Promise<void> => {
+      harness.detectChanges();
+      const button = [
+        ...(harness.routeNativeElement?.querySelectorAll<HTMLButtonElement>(
+          '.workspace-views button',
+        ) ?? []),
+      ].find((candidate) => candidate.textContent?.trim() === label);
+      expect(button).toBeTruthy();
+      button?.click();
+      await vi.waitFor(() => {
+        const view = router.parseUrl(router.url).queryParams['view'] ?? null;
+        expect(view).toBe(expectedView);
+      });
+      harness.detectChanges();
+    };
+
+    await clickView('Images', 'images');
+    let params = router.parseUrl(router.url).queryParams;
+    expect(params).toEqual(
+      expect.objectContaining({
+        q: 'Москвич 408',
+        maker: manufacturerId,
+        series: seriesId,
+        source: 'factory',
+        technical: 'approved',
+        publication: 'current',
+      }),
+    );
+    expect(params['status']).toBeUndefined();
+    expect(params['selected']).toBeUndefined();
+
+    await clickView('Needs attention', 'attention');
+    params = router.parseUrl(router.url).queryParams;
+    expect(params['technical']).toBe('approved');
+    expect(params['publication']).toBe('current');
+
+    await clickView('History', 'history');
+    params = router.parseUrl(router.url).queryParams;
+    expect(params).toEqual(
+      expect.objectContaining({
+        q: 'Москвич 408',
+        maker: manufacturerId,
+        series: seriesId,
+        source: 'factory',
+      }),
+    );
+    expect(params['technical']).toBeUndefined();
+    expect(params['publication']).toBeUndefined();
+
+    await clickView('Models', null);
+    params = router.parseUrl(router.url).queryParams;
+    expect(params['maker']).toBe(`manufacturer:${manufacturerId}`);
+    expect(params['q']).toBe('Москвич 408');
+    expect(params['series']).toBe(seriesId);
+    expect(params['source']).toBe('factory');
+  });
+
+  it('clears an unsupported manufacturer group when entering the audit', async () => {
+    const harness = await RouterTestingHarness.create(
+      '/catalogue/media-review?q=Саратов&maker=group:saratov-lineage&source=migration',
+    );
+    const router = TestBed.inject(Router);
+    harness.detectChanges();
+    const images = [
+      ...(harness.routeNativeElement?.querySelectorAll<HTMLButtonElement>(
+        '.workspace-views button',
+      ) ?? []),
+    ].find((button) => button.textContent?.trim() === 'Images');
+    images?.click();
+    await vi.waitFor(() => expect(router.parseUrl(router.url).queryParams['view']).toBe('images'));
+    const params = router.parseUrl(router.url).queryParams;
+    expect(params['maker']).toBeUndefined();
+    expect(params['q']).toBe('Саратов');
+    expect(params['source']).toBe('migration');
+  });
+});

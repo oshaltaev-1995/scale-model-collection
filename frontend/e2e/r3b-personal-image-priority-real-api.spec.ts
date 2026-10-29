@@ -178,19 +178,50 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
   await page.setViewportSize({ width: 390, height: 844 });
   await expectNoOverflow(page);
 
+  const heroImage = page.locator('.prototype-hero-image');
+  const initialDeliveryUrl = await heroImage.getAttribute('src');
+  expect(initialDeliveryUrl).toBeTruthy();
+  const initialDeliveryAbsoluteUrl = new URL(initialDeliveryUrl!, page.url()).toString();
+  const deliveryPath = new URL(initialDeliveryAbsoluteUrl).pathname;
+  const failedDeliveryUrls: string[] = [];
+  let detailRefreshRequests = 0;
+  const countDetailRefresh = (request: { method(): string; url(): string }) => {
+    const url = new URL(request.url());
+    if (
+      request.method() === 'GET' &&
+      url.pathname === `/api/v1/items/${itemId}` &&
+      url.searchParams.get('image_kind') === 'detail'
+    ) {
+      detailRefreshRequests += 1;
+    }
+  };
+  page.on('request', countDetailRefresh);
   await page.route(
-    new RegExp(`/api/v1/items/${itemId}\\?image_kind=detail`),
-    (route) => route.fulfill({ status: 503, body: 'synthetic delivery recovery outage' }),
-    { times: 1 },
+    (url) => url.pathname === deliveryPath,
+    (route) => {
+      failedDeliveryUrls.push(route.request().url());
+      return route.abort('failed');
+    },
+    { times: 2 },
   );
-  await page
-    .locator('.prototype-hero-image')
-    .evaluate((node) => node.dispatchEvent(new Event('error')));
+  await page.waitForTimeout(1100);
+  await heroImage.evaluate(async (node) => {
+    const image = node as HTMLImageElement;
+    const source = image.src;
+    image.removeAttribute('src');
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    image.src = source;
+  });
   await expect(page.getByText('Image temporarily unavailable.', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
+  expect(failedDeliveryUrls).toHaveLength(2);
+  expect(failedDeliveryUrls[1]).not.toBe(initialDeliveryAbsoluteUrl);
+  expect(detailRefreshRequests).toBe(1);
   await capture(page, '03-injected-unavailable-en-light-390.png');
   await page.getByRole('button', { name: 'Retry' }).click();
+  expect(detailRefreshRequests).toBe(2);
   await expectLoadedImage(page.locator('.media-hero'));
+  page.off('request', countDetailRefresh);
 
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.getByRole('button', { name: 'Add a photo of your model' }).click();

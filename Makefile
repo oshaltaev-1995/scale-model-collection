@@ -8,12 +8,13 @@ R2D2A_E2E_FIXTURE = $(AUTOMATION_COMPOSE) run --rm -v ./backend/scripts/r2d2a_me
 R2D2B_E2E_FIXTURE = $(AUTOMATION_COMPOSE) run --rm -v ./backend/scripts/r2d2b_logo_fixture.py:/app/scripts/r2d2b_logo_fixture.py:ro -e SMC_RUN_DATABASE_TESTS=1 -e SMC_R2D2B_REAL_LOGOS=1 backend uv run python scripts/r2d2b_logo_fixture.py
 R2D2C_E2E_FIXTURE = $(AUTOMATION_COMPOSE) run --rm -v ./backend/scripts/r2d2c_timeline_fixture.py:/app/scripts/r2d2c_timeline_fixture.py:ro -e SMC_RUN_DATABASE_TESTS=1 -e SMC_R2D2C_REAL_TIMELINE=1 backend uv run python scripts/r2d2c_timeline_fixture.py
 R2D2D_E2E_FIXTURE = $(AUTOMATION_COMPOSE) run --rm -v ./backend/scripts/r2d2d_media_audit_fixture.py:/app/scripts/r2d2d_media_audit_fixture.py:ro -v ./artifacts:/artifacts -e SMC_RUN_DATABASE_TESTS=1 -e SMC_R2D2D_REAL_AUDIT=1 -e SMC_R2D2C_REAL_TIMELINE=1 -e SMC_R2D2D_EVIDENCE_DIR=/artifacts/renovation-2026/R2D2D-20261029-01 backend uv run python scripts/r2d2d_media_audit_fixture.py
+R2D2D2_E2E_FIXTURE = $(AUTOMATION_COMPOSE) run --rm -v ./backend/scripts/r2d2d_media_audit_fixture.py:/app/scripts/r2d2d_media_audit_fixture.py:ro -v ./artifacts:/artifacts -e SMC_RUN_DATABASE_TESTS=1 -e SMC_R2D2D_REAL_AUDIT=1 -e SMC_R2D2C_REAL_TIMELINE=1 -e SMC_R2D2D_EVIDENCE_DIR=/artifacts/renovation-2026/R2D2D2-20261029-01 backend uv run python scripts/r2d2d_media_audit_fixture.py
 HERMETIC_TEST_ENV = env -u SMC_PUBLIC_APP_LOCALE_PATH_EN -u SMC_PUBLIC_APP_LOCALE_PATH_RU -u SMC_SESSION_COOKIE_NAME -u SMC_CSRF_SIGNING_SECRET -u SMC_EMAIL_PROVIDER -u SMC_EMAIL_PAYLOAD_KEY -u SMC_EMAIL_SENDER_ADDRESS -u SMC_EMAIL_SENDER_NAME -u SMC_EMAIL_SMTP_HOST -u SMC_EMAIL_SMTP_PORT -u SMC_EMAIL_SMTP_TIMEOUT_SECONDS -u SMC_S3_MANAGE_BUCKET -u SMC_MESSAGING_EXCHANGE_ENABLED -u SMC_COMMUNITY_NETWORK_ENABLED
 BACKEND_TEST_REPO_MOUNTS = -v ./backend:/backend:ro -v ./reference:/reference:ro -v ./artifacts:/artifacts:ro -v ./scripts:/scripts:ro -v ./infra:/infra:ro -v ./.env.production.example:/.env.production.example:ro -v ./compose.automation.yaml:/compose.automation.yaml:ro -v ./compose.postgres.contract.yaml:/compose.postgres.contract.yaml:ro -v ./compose.secrets.contract.yaml:/compose.secrets.contract.yaml:ro -v ./compose.production.yaml:/compose.production.yaml:ro -v ./compose.backup.contract.yaml:/compose.backup.contract.yaml:ro
 VISUAL_ENV = SMC_AUTOMATION_POSTGRES_DB=smc_visual_test SMC_AUTOMATION_S3_BUCKET=smc-visual-private-media-test SMC_AUTOMATION_POSTGRES_PORT=55433 SMC_AUTOMATION_GARAGE_PORT=23900 SMC_AUTOMATION_BACKEND_PORT=28100 SMC_AUTOMATION_MAILPIT_SMTP_PORT=21025 SMC_AUTOMATION_MAILPIT_UI_PORT=28025 SMC_AUTOMATION_PUBLIC_APP_URL=http://127.0.0.1:24300
 VISUAL_COMPOSE = $(VISUAL_ENV) docker compose -p scale-model-collection-visual -f compose.automation.yaml
 
-.PHONY: help up stop low-memory-build low-memory-dev dev-reset logs migrate worker-once automation-infra automation-build automation-migrate automation-up automation-down automation-reset backend-test backend-check mail-test frontend-test frontend-check e2e r2b2a-real-e2e r2b2b-real-e2e r2b2c-real-e2e r2c1-real-e2e r2c2-real-e2e r2d2a-real-e2e r2d2b-real-e2e r2d2b1-real-e2e r2d2c-real-e2e r2d2c1-real-e2e r2d2c2-real-e2e r2d2d-real-e2e visual-review-up visual-review-check visual-review-down visual-review-reset check
+.PHONY: help up stop low-memory-build low-memory-dev dev-reset logs migrate worker-once automation-infra automation-build automation-migrate automation-up automation-down automation-reset backend-test backend-check mail-test frontend-test frontend-check e2e r2b2a-real-e2e r2b2b-real-e2e r2b2c-real-e2e r2c1-real-e2e r2c2-real-e2e r2d2a-real-e2e r2d2b-real-e2e r2d2b1-real-e2e r2d2c-real-e2e r2d2c1-real-e2e r2d2c2-real-e2e r2d2d-real-e2e r2d2d2-real-e2e visual-review-up visual-review-check visual-review-down visual-review-reset check
 
 help:
 	@echo "Manual local development:"
@@ -224,6 +225,17 @@ r2d2d-real-e2e: automation-up
 		$(R2D2D_E2E_FIXTURE) performance; \
 		SMC_R2D2D_REAL_AUDIT=1 SMC_R2D2D_EVIDENCE_DIR=$(CURDIR)/artifacts/renovation-2026/R2D2D-20261029-01/browser/real PLAYWRIGHT_JSON_OUTPUT_FILE=$(CURDIR)/artifacts/renovation-2026/R2D2D-20261029-01/metadata/playwright-results.json SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e -- e2e/r2d2d-media-audit-real-api.spec.ts --reporter=line,json; \
 		$(R2D2D_E2E_FIXTURE) verify
+
+r2d2d2-real-e2e: automation-up
+	npm --prefix frontend run build
+	$(R2D2D2_E2E_FIXTURE) seed
+	@set -eu; \
+		cleanup() { $(R2D2D2_E2E_FIXTURE) cleanup; }; \
+		trap cleanup EXIT HUP INT TERM; \
+		mkdir -p $(CURDIR)/artifacts/renovation-2026/R2D2D2-20261029-01/metadata; \
+		$(R2D2D2_E2E_FIXTURE) performance; \
+		SMC_R2D2D_REAL_AUDIT=1 SMC_R2D2D_EVIDENCE_DIR=$(CURDIR)/artifacts/renovation-2026/R2D2D2-20261029-01/browser/real PLAYWRIGHT_JSON_OUTPUT_FILE=$(CURDIR)/artifacts/renovation-2026/R2D2D2-20261029-01/metadata/playwright-results.json SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e -- e2e/r2d2d-media-audit-real-api.spec.ts --reporter=line,json; \
+		$(R2D2D2_E2E_FIXTURE) verify
 
 visual-review-up:
 	$(VISUAL_COMPOSE) up --detach --wait postgres garage mailpit

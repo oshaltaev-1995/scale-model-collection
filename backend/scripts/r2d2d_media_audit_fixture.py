@@ -13,18 +13,23 @@ import os
 from datetime import timedelta
 from pathlib import Path
 from time import perf_counter
+from typing import TypedDict
 from uuid import UUID, uuid4
 
 from httpx import ASGITransport, AsyncClient
-from r2b2c_owner_fixture import OWNER_EMAIL, OWNER_USER_ID, PASSWORD
+from r2b2c_owner_fixture import (
+    MANUFACTURER_ID,
+    OWNER_EMAIL,
+    OWNER_USER_ID,
+    PASSWORD,
+    SCALE_ID,
+    SERIES_ID,
+)
 from r2d2c_timeline_fixture import (
     EMPTY_ITEM_ID,
     LIVE_ITEM_ID,
-    MANUFACTURER_ID,
     MEDIA_ID,
     PRIVATE_SENTINEL,
-    SCALE_ID,
-    SERIES_ID,
     _remove_timeline_fixture,
     _seed_timeline_fixture,
     _thumbnail,
@@ -37,12 +42,19 @@ from sqlalchemy.engine import make_url
 
 from scale_model_collection.api.catalogue_media_audit import (
     _attention_expressions,
+    _effective_publication_expressions,
     _history_selects,
     _primary_attention_rank,
-    _recorded_public_basis,
-    _relational_public_current,
 )
-from scale_model_collection.catalogue_media import PUBLIC_MEDIA_POLICY_VERSION
+from scale_model_collection.catalogue_media import (
+    PUBLIC_MEDIA_POLICY_VERSION,
+    review_fingerprint,
+)
+from scale_model_collection.catalogue_media_review import (
+    ITEM_PUBLICATION_POLICY_VERSION,
+    _derivative_manifest_fingerprint,
+    item_facts_fingerprint,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
@@ -57,6 +69,7 @@ from scale_model_collection.models import (
     CatalogueMediaCohortPublication,
     CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
+    CatalogueMediaItemPublication,
     CatalogueMediaQuickPublishIntent,
     CatalogueMediaQuickPublishStep,
     CatalogueSeries,
@@ -81,6 +94,16 @@ HISTORY_ITEM_IDS = tuple(UUID(f"72d2d400-0000-4000-8000-{index:012x}") for index
 HISTORY_MEDIA_IDS = tuple(UUID(f"72d2d500-0000-4000-8000-{index:012x}") for index in range(3))
 PERFORMANCE_MANUFACTURER_ID = UUID("72d2d000-0000-4000-8000-000000000100")
 ALTERNATIVE_THUMBNAIL_KEY = "catalogue/r2d2d/alternative-thumbnail.webp"
+
+
+class PerformanceMeasurement(TypedDict):
+    url: str
+    status: int
+    query_count: int
+    latency_ms: float
+    response_bytes: int
+    returned_count: int
+    has_next_cursor: bool
 
 
 def _isolated_database_url() -> str:
@@ -116,6 +139,16 @@ async def _remove_performance_fixture(database: Database) -> int:
         media_ids = list(
             await session.scalars(
                 select(CatalogueMedia.id).where(CatalogueMedia.catalogue_item_id.in_(item_ids))
+            )
+        )
+        await session.execute(
+            delete(CatalogueMediaItemPublication).where(
+                CatalogueMediaItemPublication.catalogue_item_id.in_(item_ids)
+            )
+        )
+        await session.execute(
+            delete(CatalogueItemMediaDecision).where(
+                CatalogueItemMediaDecision.catalogue_item_id.in_(item_ids)
             )
         )
         await session.execute(
@@ -569,8 +602,22 @@ async def _seed_performance_rows(database: Database) -> None:
                 {
                     "id": item_id,
                     "manufacturer_id": PERFORMANCE_MANUFACTURER_ID,
-                    "name": f"Performance vehicle {index:04d}",
-                    "normalized_name": f"performance vehicle {index:04d}",
+                    "name": (
+                        f"Тест производительности {index + 1}"
+                        if index < 3
+                        else f"Performance vehicle {index:04d}"
+                    ),
+                    "normalized_name": (
+                        f"тест производительности {index + 1}"
+                        if index < 3
+                        else f"performance vehicle {index:04d}"
+                    ),
+                    "display_name_ru": (
+                        f"Модель производительности {index + 1}" if index < 3 else None
+                    ),
+                    "normalized_display_name_ru": (
+                        f"модель производительности {index + 1}" if index < 3 else None
+                    ),
                     "editorial_state": "published",
                     "published_at": now,
                     "lock_version": 1,
@@ -667,10 +714,95 @@ async def _seed_performance_rows(database: Database) -> None:
                             "created_at": created,
                         }
                     )
+                if item_index < 3 and candidate_index == 4:
+                    derivatives.extend(
+                        {
+                            "id": uuid4(),
+                            "catalogue_media_id": media_id,
+                            "kind": kind,
+                            "storage_key": (f"catalogue/r2d2d/performance/{kind}/{media_id}.webp"),
+                            "media_type": "image/webp",
+                            "byte_size": 2048,
+                            "width": 640 if kind == "gallery" else 1200,
+                            "height": 400 if kind == "gallery" else 750,
+                            "created_at": created,
+                        }
+                        for kind in ("gallery", "detail")
+                    )
         await session.execute(insert(CatalogueMedia), media_rows)
         await session.execute(insert(CatalogueItemMediaSelection), selections)
         if derivatives:
             await session.execute(insert(CatalogueMediaDerivative), derivatives)
+
+        for item_index in range(3):
+            item_id = item_ids[item_index]
+            media_id = UUID(f"72d2d200-0000-4000-8000-{item_index * 10 + 4:012x}")
+            item = await session.get(CatalogueItem, item_id)
+            media = await session.get(CatalogueMedia, media_id)
+            selection = await session.scalar(
+                select(CatalogueItemMediaSelection).where(
+                    CatalogueItemMediaSelection.catalogue_item_id == item_id,
+                    CatalogueItemMediaSelection.catalogue_media_id == media_id,
+                )
+            )
+            assert item is not None and media is not None and selection is not None
+            media.review_fingerprint = review_fingerprint(media)
+            decision = CatalogueItemMediaDecision(
+                id=uuid4(),
+                catalogue_item_id=item_id,
+                catalogue_media_id=media_id,
+                content_sha256=selection.content_sha256,
+                selection_fingerprint=selection.selection_fingerprint,
+                decision="suitable",
+                reviewer_user_id=OWNER_USER_ID,
+                decision_source="owner",
+                created_at=selection.created_at + timedelta(milliseconds=1),
+            )
+            session.add(decision)
+            await session.flush()
+            media_derivatives = list(
+                await session.scalars(
+                    select(CatalogueMediaDerivative).where(
+                        CatalogueMediaDerivative.catalogue_media_id == media_id
+                    )
+                )
+            )
+            publication = CatalogueMediaItemPublication(
+                id=uuid4(),
+                catalogue_item_id=item_id,
+                event_number=1,
+                event_type="published",
+                policy_version=ITEM_PUBLICATION_POLICY_VERSION,
+                catalogue_media_id=media_id,
+                decision_id=decision.id,
+                selection_id=selection.id,
+                content_sha256=media.content_sha256,
+                selection_fingerprint=selection.selection_fingerprint,
+                media_review_fingerprint=media.review_fingerprint,
+                canonical_review_fingerprint=media.review_fingerprint,
+                derivative_manifest_fingerprint=_derivative_manifest_fingerprint(media_derivatives),
+                item_facts_fingerprint=item_facts_fingerprint(item),
+                readiness_fingerprint=hashlib.sha256(item_id.bytes + b"readiness").digest(),
+                publication_request_fingerprint=hashlib.sha256(item_id.bytes + b"request").digest(),
+                actor_user_id=OWNER_USER_ID,
+                created_at=selection.created_at + timedelta(milliseconds=2),
+            )
+            session.add(publication)
+            if item_index == 1:
+                item.colour_name = "изменено после публикации"
+            elif item_index == 2:
+                session.add(
+                    CatalogueMediaItemPublication(
+                        id=uuid4(),
+                        catalogue_item_id=item_id,
+                        event_number=2,
+                        event_type="revoked",
+                        policy_version=ITEM_PUBLICATION_POLICY_VERSION,
+                        actor_user_id=OWNER_USER_ID,
+                        reason="Synthetic performance revocation",
+                        created_at=selection.created_at + timedelta(milliseconds=3),
+                    )
+                )
 
 
 async def _analyze_performance_tables(database: Database) -> None:
@@ -714,7 +846,7 @@ async def _login(client: AsyncClient, origin: str) -> dict[str, str]:
 
 async def _measure_request(
     client: AsyncClient, database: Database, url: str, headers: dict[str, str]
-) -> dict[str, object]:
+) -> PerformanceMeasurement:
     statements = 0
 
     def count_statement(*_args: object, **_kwargs: object) -> None:
@@ -780,6 +912,7 @@ async def _explain_plans(database: Database) -> dict[str, list[str]]:
         .order_by(CatalogueMedia.created_at.desc(), CatalogueMedia.id.desc())
         .limit(26)
     )
+    publication = _effective_publication_expressions()
     stale_publication = (
         select(CatalogueMedia.id, CatalogueMedia.created_at)
         .join(CatalogueItem, CatalogueItem.id == CatalogueMedia.catalogue_item_id)
@@ -790,8 +923,7 @@ async def _explain_plans(database: Database) -> dict[str, list[str]]:
         .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
         .where(
             CatalogueItem.id == LIVE_ITEM_ID,
-            _recorded_public_basis(),
-            ~_relational_public_current(),
+            publication["stale"],
         )
         .order_by(CatalogueMedia.created_at.desc(), CatalogueMedia.id.desc())
         .limit(26)
@@ -885,6 +1017,34 @@ async def _performance(database: Database, storage: ObjectStorage) -> None:
             f"&item_id={LIVE_ITEM_ID}&attention_reason=stale_publication",
             headers,
         )
+        unicode_filter = await _measure_request(
+            client,
+            database,
+            "/api/v1/catalogue/review/media/audit?limit=25&q=Модель%20производительности"
+            f"&manufacturer_id={PERFORMANCE_MANUFACTURER_ID}",
+            headers,
+        )
+        current_publication = await _measure_request(
+            client,
+            database,
+            "/api/v1/catalogue/review/media/audit?limit=25&publication=current"
+            f"&manufacturer_id={PERFORMANCE_MANUFACTURER_ID}",
+            headers,
+        )
+        performance_stale = await _measure_request(
+            client,
+            database,
+            "/api/v1/catalogue/review/media/audit?limit=25&publication=stale"
+            f"&manufacturer_id={PERFORMANCE_MANUFACTURER_ID}",
+            headers,
+        )
+        revoked_publication = await _measure_request(
+            client,
+            database,
+            "/api/v1/catalogue/review/media/audit?limit=25&publication=revoked"
+            f"&manufacturer_id={PERFORMANCE_MANUFACTURER_ID}",
+            headers,
+        )
         plans = await _explain_plans(database)
     async with database.sessions() as session:
         media_count = int(
@@ -907,6 +1067,13 @@ async def _performance(database: Database, storage: ObjectStorage) -> None:
     assert large_attention["latency_ms"] < 3000
     assert stale_publication["latency_ms"] < 3000
     assert stale_attention["latency_ms"] < 3000
+    assert unicode_filter["returned_count"] > 0
+    assert current_publication["returned_count"] > 0
+    assert performance_stale["returned_count"] > 0
+    assert revoked_publication["returned_count"] > 0
+    assert current_publication["latency_ms"] < 3000
+    assert performance_stale["latency_ms"] < 3000
+    assert revoked_publication["latency_ms"] < 3000
     result = {
         "fixture_media_rows": media_count,
         "page_size": 25,
@@ -917,6 +1084,10 @@ async def _performance(database: Database, storage: ObjectStorage) -> None:
         "filtered": filtered,
         "stale_publication": stale_publication,
         "stale_attention": stale_attention,
+        "unicode_filter": unicode_filter,
+        "current_publication": current_publication,
+        "performance_stale": performance_stale,
+        "revoked_publication": revoked_publication,
         "plans": plans,
         "private_sentinel_absent": PRIVATE_SENTINEL
         not in json.dumps(
@@ -928,6 +1099,10 @@ async def _performance(database: Database, storage: ObjectStorage) -> None:
                 filtered,
                 stale_publication,
                 stale_attention,
+                unicode_filter,
+                current_publication,
+                performance_stale,
+                revoked_publication,
                 plans,
             ],
             ensure_ascii=False,

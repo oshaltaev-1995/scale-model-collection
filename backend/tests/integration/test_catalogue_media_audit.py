@@ -2,7 +2,7 @@
 
 import base64
 import json
-from datetime import timedelta
+from datetime import date, timedelta
 from uuid import UUID, uuid4
 
 import pytest
@@ -22,9 +22,24 @@ from tests.integration.test_catalogue_media import (
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_private_media import MemoryStorage
 
-from scale_model_collection.catalogue_domain import CatalogueMutationService
-from scale_model_collection.catalogue_media import PUBLIC_MEDIA_POLICY_VERSION
-from scale_model_collection.catalogue_media_review import ITEM_PUBLICATION_POLICY_VERSION
+from scale_model_collection.api.catalogue_media_audit import (
+    _derivative_manifest_fingerprint_expression,
+    _item_facts_fingerprint_expression,
+    _media_review_fingerprint_expression,
+)
+from scale_model_collection.catalogue_domain import (
+    CatalogueMutationService,
+    normalize_catalogue_name,
+)
+from scale_model_collection.catalogue_media import (
+    PUBLIC_MEDIA_POLICY_VERSION,
+    review_fingerprint,
+)
+from scale_model_collection.catalogue_media_review import (
+    ITEM_PUBLICATION_POLICY_VERSION,
+    _derivative_manifest_fingerprint,
+    item_facts_fingerprint,
+)
 from scale_model_collection.catalogue_merges import build_merge_preview, execute_catalogue_merge
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
@@ -1118,7 +1133,7 @@ async def test_media_audit_uses_latest_exact_batch_attempt_for_attention_but_kee
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("page_size", [1, 2])
+@pytest.mark.parametrize("page_size", [1, 2, 25])
 async def test_media_audit_cohort_history_has_member_unique_events_across_pages(
     catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
     page_size: int,
@@ -1227,3 +1242,332 @@ async def test_media_audit_cohort_history_has_member_unique_events_across_pages(
     assert {entry["catalogue_item"]["id"] for entry in seen} == {
         str(item_id) for item_id in item_ids
     }
+
+
+@pytest.mark.integration
+async def test_media_audit_sql_fingerprints_match_python_for_ascii_and_unicode(
+    catalogue_media_context: tuple[  # noqa: F811
+        AsyncClient,
+        AsyncClient,
+        Database,
+        Settings,
+        MemoryStorage,
+    ],
+) -> None:
+    owner, _reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, media, _preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="Fingerprint model",
+        colour="navy",
+    )
+    media_id = UUID(str(media["id"]))
+
+    variants = (
+        {
+            "name": 'ASCII "quoted" model',
+            "display_name_ru": "ASCII model",
+            "display_name_en": "ASCII model",
+            "colour_name": "deep blue",
+            "prototype_model": "Prototype A\\B",
+            "article_number": None,
+            "release_date": date(2026, 10, 29),
+            "caption": 'Owner caption "A"',
+            "evidence_note": "ASCII evidence",
+            "storage_prefix": "ascii",
+        },
+        {
+            "name": "Москвич «Турист» 🚙",
+            "display_name_ru": 'Модель "А2/А20"',
+            "display_name_en": "Moskvitch café",
+            "colour_name": "тёмно-синий",
+            "prototype_model": "Прототип № 1",
+            "article_number": "АРТ-42",
+            "release_date": date(1967, 5, 1),
+            "caption": "Фото владельца — Москва",
+            "evidence_note": "Права подтверждены владельцем",
+            "storage_prefix": "кириллица/вариант",
+        },
+    )
+    async with database.sessions.begin() as session:
+        item = await session.get(CatalogueItem, item_id)
+        media_row = await session.get(CatalogueMedia, media_id)
+        assert item is not None and media_row is not None
+        derivatives = list(
+            await session.scalars(
+                select(CatalogueMediaDerivative).where(
+                    CatalogueMediaDerivative.catalogue_media_id == media_id
+                )
+            )
+        )
+        assert derivatives
+
+        for variant in variants:
+            item.name, item.normalized_name = normalize_catalogue_name(str(variant["name"]))
+            item.display_name_ru, item.normalized_display_name_ru = normalize_catalogue_name(
+                str(variant["display_name_ru"])
+            )
+            for field in (
+                "display_name_en",
+                "colour_name",
+                "prototype_model",
+                "article_number",
+                "release_date",
+            ):
+                setattr(item, field, variant[field])
+            media_row.caption = str(variant["caption"])
+            media_row.evidence_note = str(variant["evidence_note"])
+            for derivative in derivatives:
+                derivative.storage_key = (
+                    f"catalogue-media/derivatives/{variant['storage_prefix']}/"
+                    f"{media_id}/{derivative.kind}.webp"
+                )
+            media_row.review_fingerprint = review_fingerprint(media_row)
+            await session.flush()
+
+            sql_item, sql_review, sql_derivatives = (
+                await session.execute(
+                    select(
+                        _item_facts_fingerprint_expression(CatalogueItem),
+                        _media_review_fingerprint_expression(CatalogueMedia),
+                        _derivative_manifest_fingerprint_expression(CatalogueMedia.id),
+                    )
+                    .select_from(CatalogueMedia)
+                    .join(CatalogueItem, CatalogueItem.id == CatalogueMedia.catalogue_item_id)
+                    .where(CatalogueMedia.id == media_id)
+                )
+            ).one()
+            assert sql_item == item_facts_fingerprint(item)
+            assert sql_review == review_fingerprint(media_row)
+            assert sql_derivatives == _derivative_manifest_fingerprint(derivatives)
+
+
+@pytest.mark.integration
+async def test_unicode_item_publication_is_current_then_stale_after_supported_fact_edit(
+    catalogue_media_context: tuple[  # noqa: F811
+        AsyncClient,
+        AsyncClient,
+        Database,
+        Settings,
+        MemoryStorage,
+    ],
+) -> None:
+    owner, _reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, media, preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="Москвич-408 «Турист»",
+        colour="red",
+    )
+    published = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": preview["readiness_fingerprint"]},
+    )
+    assert published.status_code == 200, published.text
+
+    current = await owner.get(
+        "/api/v1/catalogue/review/media/audit",
+        headers=owner_headers,
+        params={"item_id": str(item_id), "publication": "current"},
+    )
+    assert current.status_code == 200, current.text
+    assert [row["media_id"] for row in current.json()["items"]] == [str(media["id"])]
+    stale_before_edit = await owner.get(
+        "/api/v1/catalogue/review/media/audit",
+        headers=owner_headers,
+        params={"item_id": str(item_id), "publication": "stale"},
+    )
+    assert stale_before_edit.status_code == 200
+    assert stale_before_edit.json()["items"] == []
+
+    async with database.sessions.begin() as session:
+        item = await session.get(CatalogueItem, item_id)
+        assert item is not None
+        await CatalogueMutationService(session).update_item_allowlisted(
+            item,
+            {"colour_name": "тёмно-красный"},
+        )
+
+    stale = await owner.get(
+        "/api/v1/catalogue/review/media/audit",
+        headers=owner_headers,
+        params={"item_id": str(item_id), "publication": "stale"},
+    )
+    assert stale.status_code == 200, stale.text
+    assert [row["media_id"] for row in stale.json()["items"]] == [str(media["id"])]
+
+
+@pytest.mark.integration
+async def test_rejected_alternative_respects_valid_cohort_publication_fallback(
+    catalogue_media_context: tuple[  # noqa: F811
+        AsyncClient,
+        AsyncClient,
+        Database,
+        Settings,
+        MemoryStorage,
+    ],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, series_id, cohort_fingerprint = await _ready_series_cohort(
+        owner,
+        reviewer,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        reviewer_headers,
+        name="Cohort fallback model",
+        colour="green",
+    )
+    published = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": cohort_fingerprint},
+    )
+    assert published.status_code == 200, published.text
+
+    alternative = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        item_id,
+        _jpeg("orange"),
+    )
+    rejected = await owner.post(
+        f"/api/v1/catalogue/review/media/{alternative['id']}/reject",
+        headers=owner_headers,
+        json={
+            "review_fingerprint": alternative["review_fingerprint"],
+            "reason": "Synthetic rejected alternative",
+        },
+    )
+    assert rejected.status_code == 200, rejected.text
+
+    healthy_fallback = await owner.get(
+        "/api/v1/catalogue/review/media/audit",
+        headers=owner_headers,
+        params={
+            "view": "attention",
+            "item_id": str(item_id),
+            "attention_reason": "rejected_replacement",
+        },
+    )
+    assert healthy_fallback.status_code == 200, healthy_fallback.text
+    assert healthy_fallback.json()["items"] == []
+
+    revoked = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/unpublish",
+        headers=owner_headers,
+        json={"reason": "Remove synthetic fallback"},
+    )
+    assert revoked.status_code == 200, revoked.text
+    without_fallback = await owner.get(
+        "/api/v1/catalogue/review/media/audit",
+        headers=owner_headers,
+        params={
+            "view": "attention",
+            "item_id": str(item_id),
+            "attention_reason": "rejected_replacement",
+        },
+    )
+    assert without_fallback.status_code == 200, without_fallback.text
+    assert [row["media_id"] for row in without_fallback.json()["items"]] == [str(alternative["id"])]
+
+
+@pytest.mark.integration
+async def test_independent_item_publication_outranks_revoked_cohort_for_same_media(
+    catalogue_media_context: tuple[  # noqa: F811
+        AsyncClient,
+        AsyncClient,
+        Database,
+        Settings,
+        MemoryStorage,
+    ],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, series_id, cohort_fingerprint = await _ready_series_cohort(
+        owner,
+        reviewer,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        reviewer_headers,
+        name="Publication precedence model",
+        colour="blue",
+    )
+    cohort_publish = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": cohort_fingerprint},
+    )
+    assert cohort_publish.status_code == 200, cohort_publish.text
+    cohort_revoke = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/unpublish",
+        headers=owner_headers,
+        json={"reason": "Historical cohort withdrawal"},
+    )
+    assert cohort_revoke.status_code == 200, cohort_revoke.text
+
+    item_preview = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
+        headers=owner_headers,
+    )
+    assert item_preview.status_code == 200, item_preview.text
+    item_publish = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": item_preview.json()["readiness_fingerprint"]},
+    )
+    assert item_publish.status_code == 200, item_publish.text
+
+    current = await owner.get(
+        "/api/v1/catalogue/review/media/audit",
+        headers=owner_headers,
+        params={"item_id": str(item_id), "publication": "current"},
+    )
+    assert current.status_code == 200, current.text
+    assert len(current.json()["items"]) == 1
+    current_media_id = current.json()["items"][0]["media_id"]
+    revoked_overlap = await owner.get(
+        "/api/v1/catalogue/review/media/audit",
+        headers=owner_headers,
+        params={"item_id": str(item_id), "publication": "revoked"},
+    )
+    assert revoked_overlap.status_code == 200, revoked_overlap.text
+    assert revoked_overlap.json()["items"] == []
+
+    item_revoke = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/revoke",
+        headers=owner_headers,
+        json={"reason": "Explicit independent publication withdrawal"},
+    )
+    assert item_revoke.status_code == 200, item_revoke.text
+    revoked = await owner.get(
+        "/api/v1/catalogue/review/media/audit",
+        headers=owner_headers,
+        params={"item_id": str(item_id), "publication": "revoked"},
+    )
+    assert revoked.status_code == 200, revoked.text
+    assert [row["media_id"] for row in revoked.json()["items"]] == [current_media_id]

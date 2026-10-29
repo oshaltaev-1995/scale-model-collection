@@ -33,6 +33,7 @@ from scale_model_collection.api.catalogue_media import (
 from scale_model_collection.api.catalogue_media import (
     reviewer_router as catalogue_media_reviewer_router,
 )
+from scale_model_collection.api.catalogue_media_audit import router as catalogue_media_audit_router
 from scale_model_collection.api.catalogue_merges import router as catalogue_merges_router
 from scale_model_collection.api.catalogue_quick_publish import (
     router as catalogue_quick_publish_router,
@@ -191,6 +192,8 @@ def create_app(
     app.include_router(catalogue_batch_publication_router)
     app.include_router(catalogue_illustration_review_router)
     app.include_router(catalogue_media_collector_router)
+    # Keep the fixed audit paths ahead of the legacy /review/media/{media_id} route.
+    app.include_router(catalogue_media_audit_router)
     app.include_router(catalogue_media_reviewer_router)
     app.include_router(catalogue_quick_publish_router)
     app.include_router(catalogue_timeline_router)

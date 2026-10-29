@@ -3978,6 +3978,12 @@ class CatalogueMedia(TimestampMixin, Base):
             "created_at",
         ),
         Index("ix_catalogue_media_review_queue", "processing_status", "created_at", "id"),
+        Index(
+            "ix_catalogue_media_item_created_id",
+            "catalogue_item_id",
+            "created_at",
+            "id",
+        ),
         Index("ix_catalogue_media_checksum", "catalogue_item_id", "content_sha256"),
         Index("ix_catalogue_media_upload_expiry", "processing_status", "upload_expires_at"),
         Index("ix_catalogue_media_duplicate_of", "duplicate_of_id"),

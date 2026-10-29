@@ -17,17 +17,13 @@
 }
 
 .workspace-views {
-  border-bottom: 1px solid var(--smc-border);
-  display: flex;
-  gap: 0.25rem;
-  overflow-x: auto;
-  padding: 0.3rem 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
 }
 
 .workspace-views button {
   background: transparent;
   color: var(--smc-text-muted);
-  flex: 0 0 auto;
 }
 
 .workspace-views button[aria-current='page'] {
@@ -377,6 +373,10 @@ button.danger {
 
   .page-header h1 {
     font-size: clamp(1.65rem, 9vw, 2.2rem);
+  }
+
+  .workspace-views {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .quick-filter-fields,

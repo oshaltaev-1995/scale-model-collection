@@ -155,6 +155,31 @@ describe('CatalogueMediaReviewPage', () => {
     );
   });
 
+  it('clears incompatible audit parameters atomically when changing workspace views', () => {
+    router.navigate.mockClear();
+    const root = fixture.nativeElement as HTMLElement;
+    const history = [...root.querySelectorAll<HTMLButtonElement>('.workspace-views button')].find(
+      (button) => button.textContent?.includes('History'),
+    );
+    history?.click();
+
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: expect.objectContaining({
+        view: 'history',
+        technical: null,
+        rights: null,
+        selected_state: null,
+        suitability: null,
+        publication: null,
+        reason: null,
+        orchestration: null,
+        audit_path: null,
+      }),
+      queryParamsHandling: 'merge',
+    });
+  });
+
   it('keeps advanced filters behind an accessible mobile disclosure without losing their values', () => {
     queryParams.next(
       convertToParamMap({ maker: 'manufacturer:maker-a', series: 'series-a', source: 'factory' }),

@@ -120,6 +120,168 @@ describe('CatalogueMediaAuditPanel', () => {
     );
   });
 
+  it('keeps applied filter chips stable while the next filter draft is being edited', () => {
+    queryParams.next(convertToParamMap({ view: 'images', q: 'applied model' }));
+    fixture.detectChanges();
+
+    const component = fixture.componentInstance as unknown as { search: string };
+    component.search = 'unsubmitted draft';
+    fixture.detectChanges();
+
+    const chips = (fixture.nativeElement as HTMLElement).querySelector('.filter-chips');
+    expect(chips?.textContent).toContain('Search: applied model');
+    expect(chips?.textContent).not.toContain('unsubmitted draft');
+  });
+
+  it('keeps URL requests and chips aligned through apply clear back and forward', () => {
+    queryParams.next(convertToParamMap({ view: 'images' }));
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.filter-chips')).toBeNull();
+
+    const component = fixture.componentInstance as unknown as { search: string };
+    component.search = 'first filter';
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLFormElement>('.audit-toolbar')
+      ?.dispatchEvent(new Event('submit'));
+    expect(router.navigate).toHaveBeenLastCalledWith(
+      [],
+      expect.objectContaining({
+        queryParams: expect.objectContaining({ q: 'first filter', audit_path: null }),
+      }),
+    );
+
+    queryParams.next(convertToParamMap({ view: 'images', q: 'first filter' }));
+    fixture.detectChanges();
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.filter-chips')?.textContent,
+    ).toContain('Search: first filter');
+    queryParams.next(convertToParamMap({ view: 'images', q: 'second filter' }));
+    fixture.detectChanges();
+    expect(api.listMediaAudit).toHaveBeenLastCalledWith(
+      expect.objectContaining({ q: 'second filter' }),
+    );
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.filter-chips')?.textContent,
+    ).toContain('Search: second filter');
+
+    (fixture.nativeElement as HTMLElement)
+      .querySelectorAll<HTMLButtonElement>('.filter-actions button')[1]
+      ?.click();
+    expect(router.navigate).toHaveBeenLastCalledWith(
+      [],
+      expect.objectContaining({ queryParams: expect.objectContaining({ q: null }) }),
+    );
+    queryParams.next(convertToParamMap({ view: 'images' }));
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.filter-chips')).toBeNull();
+
+    queryParams.next(convertToParamMap({ view: 'images', q: 'second filter' }));
+    fixture.detectChanges();
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.filter-chips')?.textContent,
+    ).toContain('Search: second filter');
+    queryParams.next(convertToParamMap({ view: 'images' }));
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.filter-chips')).toBeNull();
+  });
+
+  it('returns an incomplete or context-mismatched later-page deep link to page one', () => {
+    router.navigate.mockClear();
+    queryParams.next(
+      convertToParamMap({ view: 'images', q: 'changed', cursor: 'opaque', audit_page: '2' }),
+    );
+    fixture.detectChanges();
+
+    expect(api.listMediaAudit).toHaveBeenLastCalledWith(
+      expect.objectContaining({ q: 'changed', cursor: undefined }),
+    );
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: expect.objectContaining({
+        cursor: null,
+        audit_page: null,
+        audit_path: null,
+      }),
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  });
+
+  it('canonicalizes filters that are incompatible with the selected audit view', () => {
+    router.navigate.mockClear();
+    queryParams.next(
+      convertToParamMap({
+        view: 'history',
+        event: 'media.approved',
+        reason: 'review_needed',
+        technical: 'approved',
+        publication: 'current',
+      }),
+    );
+    fixture.detectChanges();
+
+    expect(api.listMediaAuditHistory).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        eventTypes: ['media.approved'],
+        attentionReason: undefined,
+        technicalState: undefined,
+        publication: undefined,
+      }),
+    );
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: expect.objectContaining({
+        reason: null,
+        technical: null,
+        publication: null,
+      }),
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  });
+
+  it('uses a bounded explicit cursor path for next and previous pages', () => {
+    api.listMediaAudit.mockReturnValue(
+      of({ ...page([candidate()]), next_cursor: 'cursor-for-page-2' }),
+    );
+    router.navigate.mockClear();
+    queryParams.next(convertToParamMap({ view: 'images' }));
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('.cursor-navigation button:last-child')?.click();
+    const nextNavigation = router.navigate.mock.calls.at(-1)?.[1];
+    expect(nextNavigation?.queryParams).toEqual(
+      expect.objectContaining({
+        cursor: 'cursor-for-page-2',
+        audit_page: 2,
+        audit_path: expect.any(String),
+      }),
+    );
+
+    router.navigate.mockClear();
+    queryParams.next(
+      convertToParamMap({
+        view: 'images',
+        cursor: 'cursor-for-page-2',
+        audit_page: '2',
+        audit_path: nextNavigation?.queryParams?.audit_path,
+      }),
+    );
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('.cursor-navigation button:first-child')?.click();
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: {
+        cursor: null,
+        audit_page: null,
+        audit_path: null,
+        audit_focus: null,
+      },
+      queryParamsHandling: 'merge',
+    });
+  });
+
   it('fences a delayed response after the view or filter changes', () => {
     const oldRequest = new Subject<CatalogueMediaAuditPage>();
     const newRequest = new Subject<CatalogueMediaAuditPage>();
@@ -142,6 +304,42 @@ describe('CatalogueMediaAuditPanel', () => {
     expect(root.textContent).toContain('Failed');
     expect(root.textContent).toContain('Authorized by');
     expect(api.listMediaAuditHistory).toHaveBeenCalled();
+  });
+
+  it('uses event identity for history focus even when events share one media candidate', () => {
+    const baseEvent = {
+      event_type: 'media.approved',
+      occurred_at: '2026-10-29T08:00:00Z',
+      catalogue_item: candidate().current_item,
+      media_id: 'media-a',
+      source_kind: 'media_audit',
+      source_id: 'source-a',
+      outcome: 'approved',
+      actor_label: 'Owner',
+      actor_relationship: 'performed_by' as const,
+      legacy_review_basis: null,
+      preview: { state: 'missing' as const, url: null },
+    };
+    api.listMediaAuditHistory.mockReturnValue(
+      of({
+        items: [
+          { ...baseEvent, event_id: 'event-approval' },
+          { ...baseEvent, event_id: 'event-hide', event_type: 'media.hidden', outcome: 'hidden' },
+        ],
+        next_cursor: null,
+        returned_count: 2,
+      }),
+    );
+    queryParams.next(convertToParamMap({ view: 'history', audit_focus: 'event:event-hide' }));
+    fixture.detectChanges();
+
+    const cards = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.history-card'),
+    ];
+    expect(cards.map((card) => card.id)).toEqual([
+      'media-audit-event-event-approval',
+      'media-audit-event-event-hide',
+    ]);
   });
 
   it('replaces a failed protected preview with a readable fallback', () => {

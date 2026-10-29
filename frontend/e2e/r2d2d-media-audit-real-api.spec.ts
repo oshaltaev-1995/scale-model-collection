@@ -205,8 +205,8 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await search.fill('Moskvich');
     await page.getByRole('button', { name: 'Apply filters' }).click();
     await expect(page).toHaveURL(/view=images.*q=Moskvich|q=Moskvich.*view=images/u);
-    const historicalCard = page.locator(`#media-audit-${mediaId}`);
-    const alternativeCard = page.locator(`#media-audit-${alternativeMediaId}`);
+    const historicalCard = page.locator(`#media-audit-media-${mediaId}`);
+    const alternativeCard = page.locator(`#media-audit-media-${alternativeMediaId}`);
     await expect(historicalCard).toContainText('Publication needs update');
     await expect(historicalCard).toContainText('Selected previously');
     await expect(alternativeCard).toContainText('Never published');
@@ -223,10 +223,28 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
     await expect(page).toHaveURL(/catalogue\/media-review.*audit_focus=/u);
     await expect(alternativeCard).toBeFocused();
+
+    await page.goto(`${englishOrigin}/catalogue/media-review?view=images&q=Pagination%20fixture`);
+    await expect(page.locator('.candidate-card')).toHaveCount(25);
+    await page.getByRole('button', { name: 'Next' }).click();
+    await expect(page).toHaveURL(/audit_page=2/u);
+    await expect(page.getByText('Page 2')).toBeVisible();
+    const pageTwoCard = page.locator('.candidate-card').first();
+    const pageTwoCardId = await pageTwoCard.getAttribute('id');
+    expect(pageTwoCardId).toMatch(/^media-audit-media-/u);
+    await pageTwoCard.getByRole('link', { name: 'Open this image' }).click();
+    await expect(page).toHaveURL(/catalogue\/manage\/items\/72d2d000-0000-4000-8000-000000000011/u);
+    await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
+    await expect(page).toHaveURL(/audit_page=2/u);
+    const returnedPageTwoCard = page.locator(`#${pageTwoCardId}`);
+    await expect(returnedPageTwoCard).toBeFocused();
     await page.setViewportSize({ width: 390, height: 844 });
     await setTheme(page, 'dark');
     await expectNoOverflow(page);
-    await captureAt(page, alternativeCard, '02-return-context-en-dark-390.png');
+    await captureAt(page, returnedPageTwoCard, '02-pagination-return-en-dark-390.png');
+    await page.getByRole('button', { name: 'Previous' }).click();
+    await expect(page).not.toHaveURL(/audit_page=/u);
+    await expect(page.getByText('Page 1')).toBeVisible();
 
     await page.getByRole('button', { name: 'Needs attention' }).click();
     await expect(
@@ -234,6 +252,12 @@ test('Owner navigates the three views and returns to an exact candidate without 
     ).toBeVisible();
     await expect(page.locator('.attention-list').first()).toBeVisible();
     await expectNoOverflow(page);
+    await page.goBack();
+    await expect(page.getByRole('heading', { level: 1, name: 'Catalogue images' })).toBeVisible();
+    await page.goForward();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Images needing attention' }),
+    ).toBeVisible();
 
     await page.goto(
       `${russianOrigin}/catalogue/media-review?view=attention&reason=processing_failed`,
@@ -246,20 +270,29 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await capture(page, '03-attention-reason-ru-dark-390.png');
 
     await page.setViewportSize({ width: 768, height: 1024 });
-    await page.goto(`${englishOrigin}/catalogue/media-review?view=history&q=Moskvich`);
+    await page.goto(
+      `${englishOrigin}/catalogue/media-review?view=history&q=Cohort%20history&event=publication.cohort_published`,
+    );
     await expect(page.getByRole('heading', { level: 1, name: 'Image history' })).toBeVisible();
-    await expect(page.locator('.history-card').first()).toBeVisible();
-    await expect(page.getByText('Authorized by').first()).toBeVisible();
-    await expect(page.getByText(/Succeeded|Blocked|Failed/u).first()).toBeVisible();
+    await expect(page.locator('.history-card')).toHaveCount(3);
+    const secondHistoryEvent = page.locator('.history-card').nth(1);
+    const secondHistoryId = await secondHistoryEvent.getAttribute('id');
+    expect(secondHistoryId).toMatch(/^media-audit-event-cohort_publication:/u);
+    await secondHistoryEvent.getByRole('link', { name: 'Open model history' }).click();
+    await expect(page).toHaveURL(/catalogue\/manage\/items\/72d2d400-/u);
+    await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
+    await expect(page).toHaveURL(/audit_focus=event/u);
+    const returnedHistoryEvent = page.locator(`[id="${secondHistoryId}"]`);
+    await expect(returnedHistoryEvent).toBeFocused();
     await expectNoOverflow(page);
-    await capture(page, '04-history-outcomes-en-dark-768.png');
+    await captureAt(page, returnedHistoryEvent, '04-cohort-history-return-en-dark-768.png');
 
     await page.setViewportSize({ width: 320, height: 760 });
     await setTheme(page, 'light');
     await page.goto(
       `${russianOrigin}/catalogue/media-review?view=images&audit_media=${failedMediaId}`,
     );
-    const unavailable = page.locator(`#media-audit-${failedMediaId}`);
+    const unavailable = page.locator(`#media-audit-media-${failedMediaId}`);
     await expect(unavailable.getByText('Предпросмотр недоступен')).toBeVisible();
     await expectNoOverflow(page);
     await captureAt(page, unavailable, '05-unavailable-preview-ru-light-320.png');
@@ -279,7 +312,9 @@ test('Owner navigates the three views and returns to an exact candidate without 
       .locator('app-catalogue-media-review-grid .review-card')
       .filter({ hasText: 'Lada Niva — no image fixture' });
     await expect(selectedNoImageCard.getByRole('checkbox')).toBeChecked();
-    expect(await page.locator('.review-card input:checked').count()).toBe(1);
+    await expect(page.locator('app-catalogue-media-review-grid .review-card.selected')).toHaveCount(
+      1,
+    );
     await expect(selectedNoImageCard).toBeVisible();
     await expectNoOverflow(page);
     await captureAt(page, selectedNoImageCard, '06-models-no-image-selection-en-light-1440.png');
@@ -331,7 +366,6 @@ test('Reviewer gets a compact read-only audit and filter/empty states remain tru
     await expect(page.locator('.history-card').first()).toBeVisible();
     await expect(page.getByLabel('Active filters')).toContainText('Image approved');
     await expectNoOverflow(page);
-    await capture(page, '09-history-filter-reviewer-en-light-390.png');
   } finally {
     await reviewer.close();
   }

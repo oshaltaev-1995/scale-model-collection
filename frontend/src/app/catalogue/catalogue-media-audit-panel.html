@@ -304,11 +304,7 @@
     } @else {
       <ol class="history-feed">
         @for (event of events(); track event.event_id) {
-          <li
-            class="history-card"
-            [id]="'media-audit-' + (event.media_id ?? event.event_id)"
-            tabindex="-1"
-          >
+          <li class="history-card" [id]="'media-audit-event-' + event.event_id" tabindex="-1">
             <div class="history-preview">
               @if (
                 event.preview &&
@@ -361,7 +357,7 @@
                   [queryParams]="{
                     history: 1,
                     candidate: event.media_id,
-                    return: candidateReturnUrl(event.media_id ?? event.event_id),
+                    return: candidateReturnUrl(event.event_id, 'event'),
                   }"
                   i18n="@@catalogueMediaAuditOpenHistory"
                   >Open model history</a
@@ -408,7 +404,7 @@
   } @else {
     <div class="candidate-grid">
       @for (row of candidates(); track row.media_id) {
-        <article class="candidate-card" [id]="'media-audit-' + row.media_id" tabindex="-1">
+        <article class="candidate-card" [id]="'media-audit-media-' + row.media_id" tabindex="-1">
           <div class="candidate-preview">
             @if (previewAvailable(row.media_id, row.preview.state, row.preview.url)) {
               <img
@@ -534,7 +530,7 @@
         <span i18n="@@previous">Previous</span>
       </button>
       <span><span i18n="@@page">Page</span> {{ pageNumber() }}</span>
-      <button type="button" (click)="nextPage()" [disabled]="!nextCursor()">
+      <button type="button" (click)="nextPage()" [disabled]="!nextCursor() || pageNumber() > 12">
         <span i18n="@@next">Next</span>
         <span aria-hidden="true">→</span>
       </button>

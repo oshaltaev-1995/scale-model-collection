@@ -20,6 +20,7 @@ import {
 } from '../core/catalogue.service';
 
 type AuditWorkspaceView = 'images' | 'attention' | 'history';
+const AUDIT_PAGE_PATH_LIMIT = 12;
 
 @Component({
   imports: [DatePipe, FormsModule, RouterLink],
@@ -53,6 +54,24 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
   protected readonly pageNumber = signal(1);
   protected readonly brokenPreviews = signal<ReadonlySet<string>>(new Set());
   protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  private readonly appliedFilters = signal({
+    search: '',
+    manufacturerId: '',
+    seriesId: '',
+    source: '' as '' | CatalogueMediaAuditLineage,
+    technicalState: '',
+    rights: '',
+    selected: '',
+    suitability: '',
+    publication: '',
+    attentionReason: '' as '' | CatalogueMediaAuditAttentionReason,
+    orchestration: '',
+    itemId: '',
+    mediaId: '',
+    dateFrom: '',
+    dateTo: '',
+    eventType: '',
+  });
 
   protected search = '';
   protected manufacturerId = '';
@@ -71,36 +90,39 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
   protected dateTo = '';
   protected eventType = '';
   private cursor = '';
-  private focusMediaId = '';
+  private pagePath: string[] = [];
+  private focusIdentity = '';
 
   protected readonly activeFilterChips = computed(() => {
+    const filters = this.appliedFilters();
     const chips: string[] = [];
-    if (this.search) chips.push($localize`:@@catalogueMediaAuditChipSearch:Search: ${this.search}`);
-    if (this.manufacturerId) {
+    if (filters.search)
+      chips.push($localize`:@@catalogueMediaAuditChipSearch:Search: ${filters.search}`);
+    if (filters.manufacturerId) {
       chips.push(
-        this.manufacturers().find((row) => row.id === this.manufacturerId)?.name ??
+        this.manufacturers().find((row) => row.id === filters.manufacturerId)?.name ??
           $localize`:@@catalogueMediaAuditSelectedManufacturer:Selected manufacturer`,
       );
     }
-    if (this.seriesId) {
+    if (filters.seriesId) {
       chips.push(
-        this.series().find((row) => row.id === this.seriesId)?.name ??
+        this.series().find((row) => row.id === filters.seriesId)?.name ??
           $localize`:@@catalogueMediaAuditSelectedSeries:Selected series`,
       );
     }
-    if (this.source) chips.push(this.lineageLabel(this.source));
-    if (this.technicalState) chips.push(this.technicalLabel(this.technicalState));
-    if (this.rights) chips.push(this.rightsLabel(this.rights));
-    if (this.selected) chips.push(this.selectionLabel(this.selected));
-    if (this.suitability) chips.push(this.suitabilityLabel(this.suitability));
-    if (this.publication) chips.push(this.publicationLabel(this.publication));
-    if (this.attentionReason) chips.push(this.attentionLabel(this.attentionReason));
-    if (this.orchestration) chips.push(this.orchestrationLabel(this.orchestration));
-    if (this.itemId) chips.push($localize`:@@catalogueMediaAuditExactModel:Exact model`);
-    if (this.mediaId) chips.push($localize`:@@catalogueMediaAuditExactMedia:Exact image`);
-    if (this.dateFrom || this.dateTo)
+    if (filters.source) chips.push(this.lineageLabel(filters.source));
+    if (filters.technicalState) chips.push(this.technicalLabel(filters.technicalState));
+    if (filters.rights) chips.push(this.rightsLabel(filters.rights));
+    if (filters.selected) chips.push(this.selectionLabel(filters.selected));
+    if (filters.suitability) chips.push(this.suitabilityLabel(filters.suitability));
+    if (filters.publication) chips.push(this.publicationLabel(filters.publication));
+    if (filters.attentionReason) chips.push(this.attentionLabel(filters.attentionReason));
+    if (filters.orchestration) chips.push(this.orchestrationLabel(filters.orchestration));
+    if (filters.itemId) chips.push($localize`:@@catalogueMediaAuditExactModel:Exact model`);
+    if (filters.mediaId) chips.push($localize`:@@catalogueMediaAuditExactMedia:Exact image`);
+    if (filters.dateFrom || filters.dateTo)
       chips.push($localize`:@@catalogueMediaAuditDateRange:Date range`);
-    if (this.eventType) chips.push(this.eventLabel(this.eventType));
+    if (filters.eventType) chips.push(this.eventLabel(filters.eventType));
     return chips;
   });
 
@@ -108,26 +130,96 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
     this.loadReferences();
     this.routeSubscription = this.route.queryParamMap.subscribe((params) => {
       const routeView = params.get('view');
-      this.view.set(routeView === 'attention' || routeView === 'history' ? routeView : 'images');
+      const view = routeView === 'attention' || routeView === 'history' ? routeView : 'images';
+      const canonicalPatch: Record<string, null> = {};
+      this.view.set(view);
       this.search = params.get('q') ?? '';
       this.manufacturerId = this.validUuid(params.get('maker'));
       this.seriesId = this.validUuid(params.get('series'));
       this.source = this.validSource(params.get('source'));
-      this.technicalState = params.get('technical') ?? '';
-      this.rights = params.get('rights') ?? '';
-      this.selected = params.get('selected_state') ?? '';
-      this.suitability = params.get('suitability') ?? '';
-      this.publication = params.get('publication') ?? '';
-      this.attentionReason = this.validAttentionReason(params.get('reason'));
-      this.orchestration = params.get('orchestration') ?? '';
+      this.technicalState = view === 'history' ? '' : (params.get('technical') ?? '');
+      this.rights = view === 'history' ? '' : (params.get('rights') ?? '');
+      this.selected = view === 'history' ? '' : (params.get('selected_state') ?? '');
+      this.suitability = view === 'history' ? '' : (params.get('suitability') ?? '');
+      this.publication = view === 'history' ? '' : (params.get('publication') ?? '');
+      this.attentionReason =
+        view === 'attention' ? this.validAttentionReason(params.get('reason')) : '';
+      this.orchestration = view === 'history' ? '' : (params.get('orchestration') ?? '');
       this.itemId = this.validUuid(params.get('audit_item'));
       this.mediaId = this.validUuid(params.get('audit_media'));
       this.dateFrom = params.get('from') ?? '';
       this.dateTo = params.get('to') ?? '';
-      this.eventType = params.get('event') ?? '';
-      this.cursor = params.get('cursor') ?? '';
-      this.pageNumber.set(this.validPage(params.get('audit_page')));
-      this.focusMediaId = params.get('audit_focus') ?? '';
+      this.eventType = view === 'history' ? (params.get('event') ?? '') : '';
+
+      if (view === 'history') {
+        for (const key of [
+          'technical',
+          'rights',
+          'selected_state',
+          'suitability',
+          'publication',
+          'reason',
+          'orchestration',
+        ]) {
+          if (params.has(key)) canonicalPatch[key] = null;
+        }
+      } else {
+        if (params.has('event')) canonicalPatch['event'] = null;
+        if (view === 'images' && params.has('reason')) canonicalPatch['reason'] = null;
+      }
+
+      this.appliedFilters.set({
+        search: this.search,
+        manufacturerId: this.manufacturerId,
+        seriesId: this.seriesId,
+        source: this.source,
+        technicalState: this.technicalState,
+        rights: this.rights,
+        selected: this.selected,
+        suitability: this.suitability,
+        publication: this.publication,
+        attentionReason: this.attentionReason,
+        orchestration: this.orchestration,
+        itemId: this.itemId,
+        mediaId: this.mediaId,
+        dateFrom: this.dateFrom,
+        dateTo: this.dateTo,
+        eventType: this.eventType,
+      });
+
+      const requestedPage = this.validPage(params.get('audit_page'));
+      const requestedCursor = params.get('cursor') ?? '';
+      const requestedPath = this.decodePagePath(
+        params.get('audit_path'),
+        this.paginationContext(view),
+      );
+      if (
+        (requestedPage === 1 && (requestedCursor || params.has('audit_path'))) ||
+        (requestedPage > 1 &&
+          (!requestedCursor ||
+            requestedPath === null ||
+            requestedPath.length !== requestedPage - 1))
+      ) {
+        this.cursor = '';
+        this.pagePath = [];
+        this.pageNumber.set(1);
+        canonicalPatch['cursor'] = null;
+        canonicalPatch['audit_page'] = null;
+        canonicalPatch['audit_path'] = null;
+      } else {
+        this.cursor = requestedCursor;
+        this.pagePath = requestedPath ?? [];
+        this.pageNumber.set(requestedPage);
+      }
+      this.focusIdentity = this.validFocusIdentity(params.get('audit_focus'), view);
+      if (Object.keys(canonicalPatch).length) {
+        void this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: canonicalPatch,
+          queryParamsHandling: 'merge',
+          replaceUrl: true,
+        });
+      }
       this.brokenPreviews.set(new Set());
       this.loadSeries();
       this.load();
@@ -166,6 +258,7 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
         event: history ? this.eventType || null : null,
         cursor: null,
         audit_page: null,
+        audit_path: null,
         audit_focus: null,
       },
       queryParamsHandling: 'merge',
@@ -194,6 +287,7 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
         event: null,
         cursor: null,
         audit_page: null,
+        audit_path: null,
         audit_focus: null,
       },
       queryParamsHandling: 'merge',
@@ -206,12 +300,15 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
   }
 
   protected nextPage(): void {
-    if (!this.nextCursor() || this.loading()) return;
+    if (!this.nextCursor() || this.loading() || this.pagePath.length >= AUDIT_PAGE_PATH_LIMIT)
+      return;
+    const nextPath = [...this.pagePath, this.cursor];
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
         cursor: this.nextCursor(),
         audit_page: this.pageNumber() + 1,
+        audit_path: this.encodePagePath(nextPath),
         audit_focus: null,
       },
       queryParamsHandling: 'merge',
@@ -220,12 +317,24 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
 
   protected previousPage(): void {
     if (this.pageNumber() <= 1 || this.loading()) return;
-    window.history.back();
+    const previousPath = this.pagePath.slice(0, -1);
+    const previousCursor = this.pagePath.at(-1) ?? '';
+    const previousPage = this.pageNumber() - 1;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        cursor: previousCursor || null,
+        audit_page: previousPage > 1 ? previousPage : null,
+        audit_path: previousPath.length ? this.encodePagePath(previousPath) : null,
+        audit_focus: null,
+      },
+      queryParamsHandling: 'merge',
+    });
   }
 
-  protected candidateReturnUrl(mediaId: string): string {
+  protected candidateReturnUrl(identity: string, kind: 'media' | 'event' = 'media'): string {
     const tree = this.router.parseUrl(this.router.url);
-    tree.queryParams['audit_focus'] = mediaId;
+    tree.queryParams['audit_focus'] = `${kind}:${identity}`;
     return this.router.serializeUrl(tree);
   }
 
@@ -428,26 +537,27 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
   }
 
   private filters(): CatalogueMediaAuditFilters {
+    const filters = this.appliedFilters();
     return {
       view: this.view() === 'attention' ? 'attention' : 'images',
       cursor: this.cursor || undefined,
       limit: 25,
-      q: this.search.trim() || undefined,
-      manufacturerId: this.manufacturerId || undefined,
-      seriesId: this.seriesId || undefined,
-      itemId: this.itemId || undefined,
-      mediaId: this.mediaId || undefined,
-      source: this.source || undefined,
-      technicalState: this.technicalState || undefined,
-      rights: (this.rights || undefined) as CatalogueMediaAuditFilters['rights'],
-      selected: (this.selected || undefined) as CatalogueMediaAuditFilters['selected'],
-      suitability: (this.suitability || undefined) as CatalogueMediaAuditFilters['suitability'],
-      publication: (this.publication || undefined) as CatalogueMediaAuditFilters['publication'],
-      attentionReason: this.attentionReason || undefined,
-      orchestration: this.orchestration || undefined,
-      dateFrom: this.dateFrom ? `${this.dateFrom}T00:00:00Z` : undefined,
-      dateTo: this.dateTo ? `${this.dateTo}T23:59:59.999Z` : undefined,
-      eventTypes: this.eventType ? [this.eventType] : undefined,
+      q: filters.search.trim() || undefined,
+      manufacturerId: filters.manufacturerId || undefined,
+      seriesId: filters.seriesId || undefined,
+      itemId: filters.itemId || undefined,
+      mediaId: filters.mediaId || undefined,
+      source: filters.source || undefined,
+      technicalState: filters.technicalState || undefined,
+      rights: (filters.rights || undefined) as CatalogueMediaAuditFilters['rights'],
+      selected: (filters.selected || undefined) as CatalogueMediaAuditFilters['selected'],
+      suitability: (filters.suitability || undefined) as CatalogueMediaAuditFilters['suitability'],
+      publication: (filters.publication || undefined) as CatalogueMediaAuditFilters['publication'],
+      attentionReason: filters.attentionReason || undefined,
+      orchestration: filters.orchestration || undefined,
+      dateFrom: filters.dateFrom ? `${filters.dateFrom}T00:00:00Z` : undefined,
+      dateTo: filters.dateTo ? `${filters.dateTo}T23:59:59.999Z` : undefined,
+      eventTypes: filters.eventType ? [filters.eventType] : undefined,
     };
   }
 
@@ -473,14 +583,88 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
   }
 
   private scheduleFocusRestore(): void {
-    if (!this.focusMediaId) return;
+    if (!this.focusIdentity) return;
     if (this.focusFrame !== null) window.cancelAnimationFrame(this.focusFrame);
-    this.focusFrame = window.requestAnimationFrame(() => {
-      this.focusFrame = null;
-      const target = document.getElementById(`media-audit-${this.focusMediaId}`);
-      target?.focus({ preventScroll: true });
-      target?.scrollIntoView({ block: 'center' });
+    const expectedIdentity = this.focusIdentity;
+    const restore = (attempt: number): void => {
+      this.focusFrame = window.requestAnimationFrame(() => {
+        this.focusFrame = null;
+        if (this.focusIdentity !== expectedIdentity) return;
+        const [kind, ...identityParts] = expectedIdentity.split(':');
+        const identity = identityParts.join(':');
+        const target = document.getElementById(`media-audit-${kind}-${identity}`);
+        if (!target && attempt < 2) {
+          restore(attempt + 1);
+          return;
+        }
+        target?.focus({ preventScroll: true });
+        target?.scrollIntoView({ block: 'center' });
+      });
+    };
+    restore(0);
+  }
+
+  private encodePagePath(path: string[]): string {
+    return window
+      .btoa(JSON.stringify({ context: this.paginationContext(this.view()), cursors: path }))
+      .replaceAll('+', '-')
+      .replaceAll('/', '_')
+      .replace(/=+$/u, '');
+  }
+
+  private decodePagePath(value: string | null, expectedContext: string): string[] | null {
+    if (!value) return [];
+    try {
+      const normalized = value.replaceAll('-', '+').replaceAll('_', '/');
+      const padding = '='.repeat((4 - (normalized.length % 4)) % 4);
+      const parsed: unknown = JSON.parse(window.atob(`${normalized}${padding}`));
+      if (
+        !parsed ||
+        typeof parsed !== 'object' ||
+        !('context' in parsed) ||
+        !('cursors' in parsed) ||
+        parsed.context !== expectedContext ||
+        !Array.isArray(parsed.cursors) ||
+        parsed.cursors.length > AUDIT_PAGE_PATH_LIMIT ||
+        parsed.cursors.some((entry) => typeof entry !== 'string' || entry.length > 2048)
+      ) {
+        return null;
+      }
+      return parsed.cursors as string[];
+    } catch {
+      return null;
+    }
+  }
+
+  private paginationContext(view: AuditWorkspaceView): string {
+    const filters = this.appliedFilters();
+    return JSON.stringify({
+      view,
+      q: filters.search.trim(),
+      maker: filters.manufacturerId,
+      series: filters.seriesId,
+      source: filters.source,
+      technical: filters.technicalState,
+      rights: filters.rights,
+      selected: filters.selected,
+      suitability: filters.suitability,
+      publication: filters.publication,
+      reason: filters.attentionReason,
+      orchestration: filters.orchestration,
+      item: filters.itemId,
+      media: filters.mediaId,
+      from: filters.dateFrom,
+      to: filters.dateTo,
+      event: filters.eventType,
     });
+  }
+
+  private validFocusIdentity(value: string | null, view: AuditWorkspaceView): string {
+    if (!value) return '';
+    if (view === 'history' && value.startsWith('event:') && value.length > 6) return value;
+    if (view !== 'history' && value.startsWith('media:') && value.length > 6) return value;
+    if (view !== 'history' && !value.includes(':')) return `media:${value}`;
+    return '';
   }
 
   private validUuid(value: string | null): string {

@@ -23,6 +23,7 @@
 
 .timeline-panel > summary small,
 .event-summary,
+.event-evidence,
 .actor-line,
 .timeline-footer p,
 .tombstone-note p {
@@ -170,6 +171,7 @@
 
 .event-summary,
 .event-outcome,
+.event-evidence,
 .actor-line {
   margin: var(--ov-space-2) 0 0;
 }
@@ -177,6 +179,12 @@
 .event-outcome {
   color: var(--smc-text);
   font-weight: 700;
+}
+
+.event-evidence {
+  color: var(--smc-text-muted);
+  font-size: var(--ov-text-sm);
+  font-style: italic;
 }
 
 .actor-line {

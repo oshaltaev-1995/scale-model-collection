@@ -15,12 +15,17 @@ const duplicateItemId = '72d2c000-0000-4000-8000-000000000002';
 const emptyItemId = '72d2c000-0000-4000-8000-000000000003';
 const mediaId = '72d2c000-0000-4000-8000-000000000004';
 const unavailableMediaId = '72d2c000-0000-4000-8000-000000000018';
+const legacyMediaId = '72d2c000-0000-4000-8000-00000000001b';
 const liveNameEn = 'Moskvich 408 — Provenance Edition';
 const duplicateNameEn = 'Moskvich 408 — duplicate archive';
 const duplicateNameRu = 'Москвич-408 — архивный дубликат';
 const privateSentinel = 'R2D2C-PRIVATE-EVIDENCE-STORAGE-SENTINEL';
+const routeCreatedName = 'R2D2C2 route-created model';
+const c2EvidenceDirectory = process.env['SMC_R2D2C2_EVIDENCE_DIR'];
 const evidenceDirectory =
-  process.env['SMC_R2D2C1_EVIDENCE_DIR'] ?? process.env['SMC_R2D2C_EVIDENCE_DIR'];
+  c2EvidenceDirectory ??
+  process.env['SMC_R2D2C1_EVIDENCE_DIR'] ??
+  process.env['SMC_R2D2C_EVIDENCE_DIR'];
 
 interface TimelineEvent {
   event_id: string;
@@ -29,7 +34,11 @@ interface TimelineEvent {
   occurred_at: string;
   actor_label: string | null;
   actor_relationship: 'performed_by' | 'authorized_by';
-  parameters: { result: string | null; outcome: string | null };
+  parameters: {
+    result: string | null;
+    outcome: string | null;
+    review_basis: 'legacy_current_state' | 'legacy_unmoved_audit' | null;
+  };
   related: { media_id: string | null };
   preview: { state: string; url: string | null } | null;
 }
@@ -121,6 +130,11 @@ test('real API records an authoring event and enforces the protected bounded con
     );
     expect(approvalAfter?.event_id).toBe(approvalBefore?.event_id);
     expect(approvalAfter?.occurred_at).toBe(approvalBefore?.occurred_at);
+    expect(approvalAfter?.parameters.review_basis).toBeNull();
+    const legacyCurrentState = complete.items.find(
+      (event) => event.related.media_id === legacyMediaId && event.event_type === 'media.approved',
+    );
+    expect(legacyCurrentState?.parameters.review_basis).toBe('legacy_current_state');
     expect(complete.items.some((event) => event.event_type === 'media.hidden')).toBe(false);
     expect(complete.items.some((event) => event.event_type === 'media.unhidden')).toBe(false);
     const postMerge = await timeline(owner, liveItemId, { limit: '50' });
@@ -364,13 +378,129 @@ test('actual links update the reused workspace through merge history, Back and F
     await page.goto(`${englishOrigin}/catalogue/manage/items/${duplicateItemId}?history=1`);
     await expectWorkspaceIdentity(page, duplicateItemId, /duplicate archive/u);
     const panel = page.locator('app-catalogue-timeline-panel');
-    await expect(panel.getByText('Image candidate approved')).toBeVisible();
+    await expect(panel.getByText('Image candidate approved').first()).toBeVisible();
     expect(await page.locator('.record-editor, .upload-panel, .danger-zone').count()).toBe(0);
     await expectImagesLoaded(panel);
     await expectNoOverflow(page);
     await captureAt(page, panel, '10-reviewer-original-history-en-dark-768.png');
   } finally {
     await reviewer.close();
+  }
+});
+
+test('history jump to the create route clears A and creates a distinct B with POST only', async ({
+  browser,
+}) => {
+  test.setTimeout(180_000);
+  const owner = await browser.newContext({ viewport: { width: 1440, height: 960 } });
+  try {
+    await login(owner, ownerEmail);
+    const page = await owner.newPage();
+    const writes: { method: string; url: string }[] = [];
+    page.on('request', (request) => {
+      if (/\/api\/v1\/catalogue\/authoring\/items(?:\/|$)/u.test(request.url())) {
+        writes.push({ method: request.method(), url: request.url() });
+      }
+    });
+
+    const aBeforeResponse = await owner.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/authoring/items/${liveItemId}`,
+    );
+    expect(aBeforeResponse.status()).toBe(200);
+    const aBefore = (await aBeforeResponse.json()) as {
+      id: string;
+      name: string;
+      lock_version: number;
+      description_en: string | null;
+    };
+
+    await page.goto(
+      `${englishOrigin}/catalogue/manage/items/${liveItemId}?history=1&return=%2Fcatalogue%2Fmanage`,
+    );
+    await expectWorkspaceIdentity(page, liveItemId, liveNameEn);
+    await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
+    await expect(page).toHaveURL(/\/en\/catalogue\/manage(?:\?|$)/u);
+    await page.getByRole('link', { name: 'Create model' }).click();
+    await expect(page).toHaveURL(/\/en\/catalogue\/manage\/items\/new/u);
+
+    await page.evaluate(() => history.go(-2));
+    await expectWorkspaceIdentity(page, liveItemId, liveNameEn);
+    await page.evaluate(() => history.go(2));
+    await expect(page).toHaveURL(/\/en\/catalogue\/manage\/items\/new/u);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'New Catalogue model' }),
+    ).toBeVisible();
+    await expect(page.locator('#workspace-name')).toHaveValue('');
+    await expect(page.locator('#workspace-name')).not.toHaveAttribute('readonly');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expectNoOverflow(page);
+    await capture(page, 'c2-01-empty-new-after-history-jump-en-light-390.png');
+
+    await page.locator('#workspace-name').fill(routeCreatedName);
+    const manufacturer = page.getByRole('combobox', { name: 'Manufacturer / publisher' });
+    await manufacturer.fill('R2B2C Browser Fixture Maker');
+    await manufacturer.press('Enter');
+    await page.getByRole('button', { name: 'Save draft' }).first().click();
+    await expect(page).toHaveURL(/\/en\/catalogue\/manage\/items\/[0-9a-f-]+/u);
+    const createdItemId = page.url().match(/\/items\/([0-9a-f-]+)/u)?.[1] ?? '';
+    expect(createdItemId).not.toBe('');
+    expect(createdItemId).not.toBe(liveItemId);
+    await expect(page.getByRole('heading', { level: 1, name: routeCreatedName })).toBeVisible();
+    await expect(
+      page.getByText('Draft saved. You can add its image without leaving this workspace.'),
+    ).toBeVisible();
+
+    const aAfterResponse = await owner.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/authoring/items/${liveItemId}`,
+    );
+    expect(aAfterResponse.status()).toBe(200);
+    const aAfter = (await aAfterResponse.json()) as typeof aBefore;
+    expect(aAfter).toMatchObject(aBefore);
+    const bResponse = await owner.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/authoring/items/${createdItemId}`,
+    );
+    expect(bResponse.status()).toBe(200);
+    expect(await bResponse.json()).toMatchObject({ id: createdItemId, name: routeCreatedName });
+    expect(
+      writes.filter(
+        (request) =>
+          request.method === 'POST' && /\/api\/v1\/catalogue\/authoring\/items$/u.test(request.url),
+      ),
+    ).toHaveLength(1);
+    expect(
+      writes.filter(
+        (request) => request.method === 'PATCH' && request.url.includes(`/items/${liveItemId}`),
+      ),
+    ).toHaveLength(0);
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expectNoOverflow(page);
+    await capture(page, 'c2-02-distinct-b-created-en-light-1440.png');
+
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await setTheme(page, 'dark');
+    await page.goto(`${englishOrigin}/catalogue/manage/items/${duplicateItemId}?history=1`);
+    const englishPanel = page.locator('app-catalogue-timeline-panel');
+    await englishPanel.getByRole('button', { name: 'Images', exact: true }).click();
+    const englishLegacyLabel = englishPanel.getByText(
+      'Legacy review state; no separate action record.',
+    );
+    await expect(englishLegacyLabel).toBeVisible();
+    await expectNoOverflow(page);
+    await captureAt(page, englishLegacyLabel, 'c2-03-legacy-review-label-en-dark-768.png');
+
+    await page.setViewportSize({ width: 320, height: 760 });
+    await page.goto(`${russianOrigin}/catalogue/manage/items/${duplicateItemId}?history=1`);
+    const russianPanel = page.locator('app-catalogue-timeline-panel');
+    await russianPanel.getByRole('button', { name: 'Изображения', exact: true }).click();
+    const russianLegacyLabel = russianPanel.getByText(
+      'Сохранённый статус проверки; отдельной записи о действии нет.',
+    );
+    await expect(russianLegacyLabel).toBeVisible();
+    await expectNoOverflow(page);
+    await captureAt(page, russianLegacyLabel, 'c2-04-legacy-review-label-ru-dark-320.png');
+  } finally {
+    await owner.close();
   }
 });
 
@@ -453,6 +583,7 @@ async function captureAt(page: Page, locator: Locator, filename: string): Promis
 
 async function capture(page: Page, filename: string): Promise<void> {
   if (!evidenceDirectory) return;
+  if (c2EvidenceDirectory && !filename.startsWith('c2-')) return;
   await mkdir(evidenceDirectory, { recursive: true });
   await page.evaluate(() => {
     document.querySelector<HTMLElement>('.skip-link')?.style.setProperty('visibility', 'hidden');

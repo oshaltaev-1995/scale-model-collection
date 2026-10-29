@@ -1,12 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
-import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
+import { AuthoringRecord, CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import {
   CatalogueIllustrationItemPublication,
   CatalogueIllustrationReviewDetail,
@@ -208,6 +209,139 @@ describe('CatalogueItemWorkspacePage', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('Second routed model');
     expect(text).not.toContain('Guided model');
+  });
+
+  it('resets an existing record when the reused route moves to the create workspace', async () => {
+    await render();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector<HTMLInputElement>('#workspace-name')?.value).toBe('Guided model');
+
+    routeParams.next(convertToParamMap({ catalogueItemId: 'new' }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const nameInput = root.querySelector<HTMLInputElement>('#workspace-name');
+    expect(nameInput?.value).toBe('');
+    expect(nameInput?.readOnly).toBe(false);
+
+    nameInput!.value = 'Fresh Catalogue model';
+    nameInput!.dispatchEvent(new Event('input'));
+    const component = fixture.componentInstance as unknown as {
+      manufacturerId: string;
+    };
+    component.manufacturerId = 'maker-a';
+    fixture.detectChanges();
+    root
+      .querySelector<HTMLFormElement>('#catalogue-workspace-record-form')!
+      .dispatchEvent(new Event('submit'));
+
+    expect(authoring.create).toHaveBeenCalledTimes(1);
+    expect(authoring.update).not.toHaveBeenCalled();
+  });
+
+  it('preserves a newly saved draft across the real reused-route transition to its ID', async () => {
+    const actualAuthUser = signal(user(true));
+    const actualAuthoring = authoringApi();
+    const actualMedia = mediaApi();
+    const actualCatalogue = catalogueApi();
+    const saved = {
+      ...record(),
+      id: 'item-created',
+      name: 'Fresh Catalogue model',
+      editorial_state: 'draft' as const,
+    };
+    actualAuthoring.create.mockReturnValue(of(saved));
+    actualAuthoring.get.mockImplementation((_kind: string, itemId: string) =>
+      of(itemId === saved.id ? saved : record()),
+    );
+
+    await TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          {
+            path: 'catalogue/manage/items/:catalogueItemId',
+            component: CatalogueItemWorkspacePage,
+          },
+        ]),
+        { provide: AuthService, useValue: { user: actualAuthUser } },
+        { provide: CatalogueAuthoringService, useValue: actualAuthoring },
+        { provide: CatalogueMediaService, useValue: actualMedia },
+        { provide: CatalogueService, useValue: actualCatalogue },
+        {
+          provide: CatalogueTimelineService,
+          useValue: { get: vi.fn(() => of(timelinePage())) },
+        },
+      ],
+    }).compileComponents();
+    const harness = await RouterTestingHarness.create(
+      '/catalogue/manage/items/item-a?return=%2Fcatalogue%2Fmanage',
+    );
+    await vi.waitFor(() => {
+      harness.detectChanges();
+      expect(harness.routeNativeElement?.textContent).toContain('Guided model');
+    });
+
+    await harness.navigateByUrl(
+      '/catalogue/manage/items/new?return=%2Fcatalogue%2Fmanage',
+      CatalogueItemWorkspacePage,
+    );
+    harness.detectChanges();
+    const createRoot = harness.routeNativeElement!;
+    expect(createRoot.querySelector<HTMLInputElement>('#workspace-name')?.value).toBe('');
+
+    const component = harness.routeDebugElement!.componentInstance as {
+      name: string;
+      manufacturerId: string;
+      saveRecord(): void;
+    };
+    component.name = saved.name;
+    component.manufacturerId = 'maker-a';
+    component.saveRecord();
+
+    const actualRouter = TestBed.inject(Router);
+    await vi.waitFor(() =>
+      expect(actualRouter.url).toContain('/catalogue/manage/items/item-created'),
+    );
+    harness.detectChanges();
+
+    expect(actualAuthoring.create).toHaveBeenCalledTimes(1);
+    expect(actualAuthoring.update).not.toHaveBeenCalled();
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'Draft saved. You can add its image without leaving this workspace.',
+    );
+    expect(
+      harness.routeNativeElement?.querySelector<HTMLInputElement>('#workspace-name')?.value,
+    ).toBe(saved.name);
+  });
+
+  it('clears a merged tombstone when the reused route moves to the create workspace', async () => {
+    const mergedPage = timelinePage({
+      item: {
+        id: 'item-a',
+        name: 'Merged duplicate',
+        editorial_state: 'archived',
+        is_tombstone: true,
+        survivor_item_id: 'item-survivor',
+        survivor_name: 'Surviving model',
+      },
+    });
+    await render({ history: true, timelinePage: mergedPage });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Merged duplicate');
+
+    routeParams.next(convertToParamMap({ catalogueItemId: 'new' }));
+    routeQuery.next(convertToParamMap({ return: '/catalogue/manage?page=2' }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).not.toContain('Merged duplicate record');
+    expect(root.textContent).toContain('Create a Catalogue model');
+    expect(root.querySelector<HTMLInputElement>('#workspace-name')?.value).toBe('');
   });
 
   it('starts with explicit choices and unselected legal confirmations', async () => {
@@ -805,7 +939,7 @@ function user(owner: boolean) {
   };
 }
 
-function record() {
+function record(): AuthoringRecord {
   return {
     id: 'item-a',
     name: 'Guided model',
@@ -992,6 +1126,7 @@ function timelinePage(overrides: Partial<CatalogueTimelinePage> = {}): Catalogue
           scope_key: null,
           role: 'original_duplicate',
           outcome: null,
+          review_basis: null,
         },
         actor_label: 'Owner Example',
         actor_relationship: 'performed_by',
@@ -1039,6 +1174,7 @@ function timelinePage(overrides: Partial<CatalogueTimelinePage> = {}): Catalogue
           viewed_merge_role: 'original_duplicate',
           current_status: null,
           lock_version: null,
+          review_basis: null,
         },
         preview: null,
       },

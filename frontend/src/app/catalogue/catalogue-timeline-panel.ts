@@ -221,6 +221,13 @@ export class CatalogueTimelinePanel implements OnChanges, OnDestroy {
     return '';
   }
 
+  protected evidenceQualification(event: CatalogueTimelineEvent): string {
+    if (event.parameters.review_basis === 'legacy_current_state') {
+      return $localize`:@@catalogueTimelineLegacyCurrentState:Legacy review state; no separate action record.`;
+    }
+    return '';
+  }
+
   protected previewFailed(eventId: string): boolean {
     return this.failedPreviews().has(eventId);
   }
@@ -256,6 +263,7 @@ export class CatalogueTimelinePanel implements OnChanges, OnDestroy {
       [$localize`:@@catalogueTimelineRightsBasis:Rights basis`, details.rights_basis],
       [$localize`:@@catalogueTimelineSelectionSource:Selection source`, details.selection_source],
       [$localize`:@@catalogueTimelineDecisionSource:Decision source`, details.decision_source],
+      [$localize`:@@catalogueTimelineReviewBasis:Review evidence`, details.review_basis],
       [$localize`:@@catalogueTimelinePolicyVersion:Policy version`, details.policy_version],
       [$localize`:@@catalogueTimelineOutcomeCode:Outcome code`, details.outcome_code],
       [$localize`:@@catalogueTimelineEventNumber:Event number`, details.event_number],

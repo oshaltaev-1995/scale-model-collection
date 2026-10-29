@@ -30859,6 +30859,14 @@
           <context context-type="linenumber">235</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueTimelineLegacyCurrentState" datatype="html">
+        <source>Legacy review state; no separate action record.</source>
+        <target state="final">Сохранённый статус проверки; отдельной записи о действии нет.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">244</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="catalogueTimelineEventId" datatype="html">
         <source>Event ID</source>
         <target state="final">ID события</target>
@@ -30945,6 +30953,14 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
           <context context-type="linenumber">200</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineReviewBasis" datatype="html">
+        <source>Review evidence</source>
+        <target state="final">Основание записи</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">285</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueTimelinePolicyVersion" datatype="html">

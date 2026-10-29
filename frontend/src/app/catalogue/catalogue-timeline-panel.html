@@ -104,6 +104,9 @@
               @if (outcomeText(event)) {
                 <p class="event-outcome">{{ outcomeText(event) }}</p>
               }
+              @if (evidenceQualification(event)) {
+                <p class="event-evidence">{{ evidenceQualification(event) }}</p>
+              }
               <p class="actor-line">
                 <span aria-hidden="true">●</span>
                 {{ actorText(event) }}

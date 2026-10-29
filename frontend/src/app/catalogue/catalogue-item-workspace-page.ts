@@ -184,7 +184,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   private destroyed = false;
   private viewGeneration = 0;
   private routeIdentity: string | null = null;
-  private transitioningCreatedItemId = '';
+  private transitioningCreatedItemId: string | null = null;
   private readonly subscriptions = new Subscription();
 
   ngOnInit(): void {
@@ -1218,8 +1218,11 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       return;
     }
 
-    const createdTransition = state.itemId === this.transitioningCreatedItemId;
-    this.transitioningCreatedItemId = '';
+    const createdTransition =
+      this.transitioningCreatedItemId !== null &&
+      state.itemId !== '' &&
+      state.itemId === this.transitioningCreatedItemId;
+    this.transitioningCreatedItemId = null;
     this.routeIdentity = state.itemId;
     this.itemId = state.itemId;
     if (!createdTransition) this.resetItemView();

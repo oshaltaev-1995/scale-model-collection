@@ -34,6 +34,7 @@ function timelineEvent(overrides: Partial<CatalogueTimelineEvent> = {}): Catalog
       scope_key: null,
       role: null,
       outcome: null,
+      review_basis: null,
     },
     actor_label: 'Owner Example',
     actor_relationship: 'performed_by',
@@ -81,6 +82,7 @@ function timelineEvent(overrides: Partial<CatalogueTimelineEvent> = {}): Catalog
       viewed_merge_role: null,
       current_status: null,
       lock_version: null,
+      review_basis: null,
     },
     preview: null,
     ...overrides,
@@ -323,6 +325,53 @@ describe('CatalogueTimelinePanel', () => {
     expect(text).toContain('Completed successfully.');
     expect(text).toContain('Replacement required.');
     expect(text).not.toContain('System');
+  });
+
+  it('qualifies a row-state legacy review without relabelling recorded audit evidence', async () => {
+    const fallback = timelineEvent({
+      event_id: 'catalogue_media:33333333-3333-4333-8333-333333333333:reviewed',
+      event_type: 'media.approved',
+      family: 'media',
+      parameters: {
+        ...timelineEvent().parameters,
+        review_basis: 'legacy_current_state',
+      },
+      technical_details: {
+        ...timelineEvent().technical_details,
+        review_basis: 'legacy_current_state',
+      },
+    });
+    const legacyAudit = timelineEvent({
+      event_id: 'audit:44444444-4444-4444-8444-444444444444',
+      event_type: 'media.approved',
+      family: 'media',
+      parameters: {
+        ...timelineEvent().parameters,
+        review_basis: 'legacy_unmoved_audit',
+      },
+      technical_details: {
+        ...timelineEvent().technical_details,
+        review_basis: 'legacy_unmoved_audit',
+      },
+    });
+    const recordedAudit = timelineEvent({
+      event_id: 'audit:55555555-5555-4555-8555-555555555555',
+      event_type: 'media.approved',
+      family: 'media',
+    });
+    await render({
+      openInitially: true,
+      initialPage: page([fallback, legacyAudit, recordedAudit]),
+    });
+
+    const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('.event-card');
+    expect(cards[0]?.querySelector('.event-evidence')?.textContent).toContain(
+      'Legacy review state; no separate action record.',
+    );
+    expect(cards[1]?.querySelector('.event-evidence')).toBeNull();
+    expect(cards[2]?.querySelector('.event-evidence')).toBeNull();
+    expect(cards[0]?.textContent).toContain('review_basis=legacy_current_state');
+    expect(cards[1]?.textContent).toContain('review_basis=legacy_unmoved_audit');
   });
 
   it('links a survivor merge event back to the original duplicate history', async () => {

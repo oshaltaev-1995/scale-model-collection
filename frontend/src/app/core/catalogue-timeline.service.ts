@@ -20,6 +20,7 @@ export interface CatalogueTimelineMessageParameters {
   scope_key: string | null;
   role: string | null;
   outcome: string | null;
+  review_basis: 'legacy_current_state' | 'legacy_unmoved_audit' | null;
 }
 
 export interface CatalogueTimelineRelated {
@@ -66,6 +67,7 @@ export interface CatalogueTimelineTechnicalDetails {
   viewed_merge_role: string | null;
   current_status: string | null;
   lock_version: number | null;
+  review_basis: 'legacy_current_state' | 'legacy_unmoved_audit' | null;
 }
 
 export interface CatalogueTimelineEvent {

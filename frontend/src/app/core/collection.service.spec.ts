@@ -215,6 +215,23 @@ describe('CollectionService', () => {
     dismissed.flush(null);
   });
 
+  it('requests the authoritative owner image size needed by each consumer', () => {
+    service.getItem('item-a').subscribe();
+    const detail = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/items/item-a' && candidate.params.get('image_kind') === 'detail',
+    );
+    detail.flush({});
+
+    service.getItem('item-a', 'thumbnail').subscribe();
+    const thumbnail = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/items/item-a' &&
+        candidate.params.get('image_kind') === 'thumbnail',
+    );
+    thumbnail.flush({});
+  });
+
   it('uses append, correction, and explicit void endpoints for valuations', () => {
     service.addValuation('item-a', { amount: '100.00', currency: 'EUR' }).subscribe();
     const add = http.expectOne('/api/v1/items/item-a/valuations');

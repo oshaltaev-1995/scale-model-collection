@@ -99,15 +99,22 @@
       <div class="home-card-list">
         @for (item of recentItems(); track item.id) {
           <a [routerLink]="['/items', item.id]">
-            @if (item.primary_thumbnail_url) {
-              <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+            @if (imageUrl(item); as image) {
+              <img
+                [src]="image"
+                [alt]="item.display_image?.alt_text || item.name"
+                (error)="recoverImage(item, 'recent')"
+              />
             } @else {
               <span class="mini-placeholder" aria-hidden="true"></span>
             }
             <span
               ><strong>{{ item.name }}</strong
-              ><small>{{ item.collection_name }}</small></span
-            >
+              ><small>{{ item.collection_name }}</small>
+              @if (item.display_image) {
+                <small class="owner-image-source">{{ imageLabel(item) }}</small>
+              }
+            </span>
           </a>
         } @empty {
           <p i18n="@@homeRecentEmpty">Your newly added models will appear here.</p>
@@ -297,14 +304,21 @@
     <div class="result-grid">
       @for (item of results(); track item.id) {
         <a class="result" [routerLink]="['/items', item.id]">
-          @if (item.primary_thumbnail_url) {
-            <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+          @if (imageUrl(item); as image) {
+            <img
+              [src]="image"
+              [alt]="item.display_image?.alt_text || item.name"
+              (error)="recoverImage(item, 'results')"
+            />
           } @else {
             <div class="placeholder" aria-hidden="true"><span></span></div>
           }
           <div>
             <h3>{{ item.name }}</h3>
             <p>{{ item.collection_name }} · {{ context(item) }}</p>
+            @if (item.display_image) {
+              <small class="owner-image-source">{{ imageLabel(item) }}</small>
+            }
             @if (item.model_manufacturer || item.scale) {
               <small
                 >{{ item.model_manufacturer }}{{ item.model_manufacturer && item.scale ? ' · ' : ''

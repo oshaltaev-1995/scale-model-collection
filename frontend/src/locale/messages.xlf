@@ -13728,6 +13728,20 @@
           <context context-type="linenumber">1031</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="mediaProcessingFinished" datatype="html">
+        <source>Upload complete. The private photo is ready.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">914</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="mediaProcessingFinishedWithError" datatype="html">
+        <source>Upload complete, but photo processing failed. Your current display image has not changed.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">909</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="mediaTooLarge" datatype="html">
         <source>This photo is larger than 20 MiB.</source>
         <context-group purpose="location">
@@ -28635,6 +28649,33 @@
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">68,72</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="ownerImagePersonalPhoto" datatype="html">
+        <source>Your photo</source>
+      </trans-unit>
+      <trans-unit id="ownerImageCataloguePhoto" datatype="html">
+        <source>Catalogue photograph</source>
+      </trans-unit>
+      <trans-unit id="ownerImageCatalogueIllustration" datatype="html">
+        <source>Catalogue illustration</source>
+      </trans-unit>
+      <trans-unit id="ownerImageUnavailable" datatype="html">
+        <source>Image unavailable</source>
+      </trans-unit>
+      <trans-unit id="ownerImageTemporarilyUnavailable" datatype="html">
+        <source>Image temporarily unavailable.</source>
+      </trans-unit>
+      <trans-unit id="personalPhotoProcessingWithFallback" datatype="html">
+        <source> Your photo is processing. The Catalogue image remains visible for now. </source>
+      </trans-unit>
+      <trans-unit id="ownerImagePersonalExplanation" datatype="html">
+        <source>Photo of this collection item</source>
+      </trans-unit>
+      <trans-unit id="ownerImageCataloguePhotoExplanation" datatype="html">
+        <source>Catalogue reference — not a photo of your item</source>
+      </trans-unit>
+      <trans-unit id="ownerImageCatalogueIllustrationExplanation" datatype="html">
+        <source>Catalogue artwork — not a photo of your item</source>
       </trans-unit>
     </body>
   </file>

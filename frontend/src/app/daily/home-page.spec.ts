@@ -32,6 +32,7 @@ function searchResult(id: string, name: string): PersonalSearchResult {
   return {
     id,
     collection_id: defaultCollection.id,
+    catalogue_item_id: null,
     collection_name: defaultCollection.name,
     name,
     model_manufacturer: 'Example Works',
@@ -43,6 +44,10 @@ function searchResult(id: string, name: string): PersonalSearchResult {
     archived_at: null,
     primary_thumbnail_url: null,
     primary_thumbnail_expires_at: null,
+    display_image: null,
+    display_delivery_state: 'none',
+    personal_media_state: 'none',
+    personal_media_summary: { ready_count: 0, processing_count: 0, failed_count: 0 },
   };
 }
 
@@ -83,6 +88,7 @@ describe('HomePage personal search', () => {
     listCollections: ReturnType<typeof vi.fn>;
     personalSearch: ReturnType<typeof vi.fn>;
     listTags: ReturnType<typeof vi.fn>;
+    getItem: ReturnType<typeof vi.fn>;
   };
   let onboarding: {
     loadState: ReturnType<typeof vi.fn>;
@@ -103,6 +109,13 @@ describe('HomePage personal search', () => {
             usage_count: 2,
           },
         ]),
+      ),
+      getItem: vi.fn((id: string) =>
+        of({
+          ...searchResult(id, 'Refreshed result'),
+          display_image: null,
+          display_delivery_state: 'none',
+        }),
       ),
     };
     onboarding = { loadState: vi.fn(() => of({ outcome: 'completed' })), dismiss: vi.fn() };
@@ -210,6 +223,46 @@ describe('HomePage personal search', () => {
     expect(page.searchLoading()).toBe(false);
     expect(page.searchError()).toBe('');
     expect(page.results().map((item) => item.name)).toEqual(['Newest result']);
+  });
+
+  it('shows the Catalogue source and refreshes an expired search thumbnail once', () => {
+    const result: PersonalSearchResult = {
+      ...searchResult('catalogue-result', 'Catalogue fallback'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-a',
+        content_kind: 'prototype_illustration',
+        url: '/expired-catalogue.webp',
+        url_expires_at: '2026-10-29T18:00:00Z',
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Catalogue illustration',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    const refreshed = {
+      ...result,
+      display_image: { ...result.display_image!, url: '/fresh-catalogue.webp' },
+    };
+    api.personalSearch.mockReturnValueOnce(of(searchPage([result], 1, 1)));
+    api.getItem.mockReturnValueOnce(of(refreshed));
+    page.loadSearch();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Catalogue illustration');
+
+    (fixture.nativeElement.querySelector('.result img') as HTMLImageElement).dispatchEvent(
+      new Event('error'),
+    );
+    fixture.detectChanges();
+    expect(api.getItem).toHaveBeenCalledWith('catalogue-result', 'thumbnail');
+    expect(
+      (fixture.nativeElement.querySelector('.result img') as HTMLImageElement).getAttribute('src'),
+    ).toBe('/fresh-catalogue.webp');
   });
 
   it('renders loading, recoverable error, empty, and result-count states', () => {

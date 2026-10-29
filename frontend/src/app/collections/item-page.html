@@ -44,7 +44,10 @@
 
     <section class="item-hero" [class.editing]="editing()" aria-labelledby="item-title">
       <div class="hero-gallery">
-        <div class="media-hero" [class.prototype-fallback]="catalogueHeroImage()">
+        <div
+          class="media-hero"
+          [class.prototype-fallback]="ownerHeroImage()?.source === 'catalogue'"
+        >
           @if (mediaLoading()) {
             <div class="media-placeholder" role="status">
               <span class="no-photo-icon" aria-hidden="true"></span>
@@ -80,20 +83,21 @@
               <span class="no-photo-icon" aria-hidden="true"></span>
               <strong i18n="@@mediaPhotoUnavailable">Photo unavailable</strong>
             </div>
-          } @else if (hasProcessingMedia()) {
-            <div class="media-placeholder" role="status">
-              <span class="no-photo-icon" aria-hidden="true"></span>
-              <strong i18n="@@mediaProcessing">Processing</strong>
-            </div>
-          } @else if (catalogueHeroImage(); as prototype) {
-            <img class="prototype-hero-image" [src]="prototype.url" [alt]="prototype.alt_text" />
+          } @else if (ownerHeroImage(); as displayImage) {
+            <img
+              class="prototype-hero-image"
+              [src]="displayImage.url"
+              [alt]="displayImage.alt_text"
+              (error)="recoverOwnerImage()"
+            />
             <div class="prototype-hero-label">
-              <span i18n="@@cataloguePrototypeIllustration">Prototype illustration</span>
-              <small i18n="@@cataloguePrototypeHeroExplanation"
-                >Catalogue artwork — not a photo of your model</small
-              >
+              <span>{{ ownerImageLabel(displayImage) }}</span>
+              <small>{{ ownerImageExplanation(displayImage) }}</small>
+              @if (displayImage.attribution_required && displayImage.public_attribution) {
+                <small>{{ displayImage.public_attribution }}</small>
+              }
             </div>
-            @if (!current.deleted_at && !editing()) {
+            @if (displayImage.source === 'catalogue' && !current.deleted_at && !editing()) {
               <button
                 class="prototype-add-photo"
                 type="button"
@@ -103,6 +107,18 @@
                 Add a photo of your model
               </button>
             }
+          } @else if (ownerHeroUnavailable(); as unavailableImage) {
+            <div class="media-placeholder media-load-fallback" role="status">
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <strong>{{ ownerImageLabel(unavailableImage) }}</strong>
+              <span i18n="@@ownerImageTemporarilyUnavailable">Image temporarily unavailable.</span>
+              <button type="button" (click)="retryOwnerImage()" i18n="@@retry">Retry</button>
+            </div>
+          } @else if (hasProcessingMedia()) {
+            <div class="media-placeholder" role="status">
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <strong i18n="@@mediaProcessing">Processing</strong>
+            </div>
           } @else {
             <div
               class="media-placeholder empty-media"
@@ -126,6 +142,17 @@
             </div>
           }
         </div>
+        @if (
+          current.personal_media_state === 'processing' && ownerHeroImage()?.source === 'catalogue'
+        ) {
+          <p
+            class="operation-status compact"
+            role="status"
+            i18n="@@personalPhotoProcessingWithFallback"
+          >
+            Your photo is processing. The Catalogue image remains visible for now.
+          </p>
+        }
         @if (media().length) {
           <div
             class="hero-thumbnails"

@@ -34,6 +34,8 @@ export class HomePage implements OnInit, OnDestroy {
   private readonly onboarding = inject(OnboardingService);
   private searchRequest?: Subscription;
   private searchRequestGeneration = 0;
+  private dashboardRequestGeneration = 0;
+  private readonly imageRecoveryAttempts = new Set<string>();
   private onboardingChecked = false;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly collectionsLoading = signal(true);
@@ -49,6 +51,7 @@ export class HomePage implements OnInit, OnDestroy {
   protected readonly page = signal(1);
   protected readonly showIntroduction = signal(false);
   protected readonly recentItems = signal<PersonalSearchResult[]>([]);
+  protected readonly failedImages = signal<Record<string, true>>({});
   protected readonly seriesProgress = signal<CatalogueProgress[]>([]);
   protected readonly catalogueNews = signal<CatalogueItemReference[]>([]);
   protected readonly communityItems = signal<FeedItem[]>([]);
@@ -110,6 +113,9 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
   protected loadDashboard(): void {
+    const dashboardGeneration = ++this.dashboardRequestGeneration;
+    this.imageRecoveryAttempts.clear();
+    this.failedImages.set({});
     this.dashboardLoading.set(true);
     forkJoin({
       recent: this.api
@@ -127,6 +133,7 @@ export class HomePage implements OnInit, OnDestroy {
     })
       .pipe(finalize(() => this.dashboardLoading.set(false)))
       .subscribe(({ recent, progress, catalogue, community }) => {
+        if (dashboardGeneration !== this.dashboardRequestGeneration) return;
         this.recentItems.set(recent.items);
         this.seriesProgress.set(progress.items);
         this.catalogueNews.set(catalogue.items);
@@ -184,6 +191,8 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected loadSearch(): void {
     const requestGeneration = ++this.searchRequestGeneration;
+    this.imageRecoveryAttempts.clear();
+    this.failedImages.set({});
     this.searchRequest?.unsubscribe();
     this.results.set([]);
     this.total.set(0);
@@ -247,5 +256,68 @@ export class HomePage implements OnInit, OnDestroy {
     if (result.lifecycle_status !== 'owned') return $localize`:@@formerItems:Former Items`;
     if (result.holding_role === 'duplicate') return $localize`:@@duplicates:Duplicates`;
     return $localize`:@@currentCollection:Collection`;
+  }
+
+  protected imageUrl(item: PersonalSearchResult): string | null {
+    const image = item.display_image;
+    if (!image?.url || item.display_delivery_state !== 'ready') return null;
+    return this.failedImages()[this.imageKey(item)] ? null : image.url;
+  }
+
+  protected imageLabel(item: PersonalSearchResult): string {
+    const kind = item.display_image?.content_kind;
+    if (kind === 'personal_photo') return $localize`:@@ownerImagePersonalPhoto:Your photo`;
+    if (kind === 'photograph') return $localize`:@@ownerImageCataloguePhoto:Catalogue photograph`;
+    if (kind === 'prototype_illustration') {
+      return $localize`:@@ownerImageCatalogueIllustration:Catalogue illustration`;
+    }
+    if (item.display_image) return $localize`:@@ownerImageUnavailable:Image unavailable`;
+    return $localize`:@@noPhoto:No photo`;
+  }
+
+  protected recoverImage(item: PersonalSearchResult, target: 'recent' | 'results'): void {
+    const key = this.imageKey(item);
+    if (this.imageRecoveryAttempts.has(key)) {
+      this.failedImages.update((failures) => ({ ...failures, [key]: true }));
+      return;
+    }
+    this.imageRecoveryAttempts.add(key);
+    const generation =
+      target === 'recent' ? this.dashboardRequestGeneration : this.searchRequestGeneration;
+    const catalogueItemId = item.catalogue_item_id;
+    const mediaId = item.display_image?.media_id ?? null;
+    this.api.getItem(item.id, 'thumbnail').subscribe({
+      next: (updated) => {
+        const currentGeneration =
+          target === 'recent' ? this.dashboardRequestGeneration : this.searchRequestGeneration;
+        if (generation !== currentGeneration) return;
+        const targetSignal = target === 'recent' ? this.recentItems : this.results;
+        targetSignal.update((rows) =>
+          rows.map((row) => {
+            if (
+              row.id !== item.id ||
+              row.catalogue_item_id !== catalogueItemId ||
+              (row.display_image?.media_id ?? null) !== mediaId
+            ) {
+              return row;
+            }
+            return {
+              ...row,
+              display_image: updated.display_image,
+              display_delivery_state: updated.display_delivery_state,
+              personal_media_state: updated.personal_media_state,
+              personal_media_summary: updated.personal_media_summary,
+              primary_thumbnail_url: updated.primary_thumbnail_url,
+              primary_thumbnail_expires_at: updated.primary_thumbnail_expires_at,
+            };
+          }),
+        );
+      },
+      error: () => this.failedImages.update((failures) => ({ ...failures, [key]: true })),
+    });
+  }
+
+  private imageKey(item: PersonalSearchResult): string {
+    return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${item.display_image?.source ?? 'none'}:${item.display_image?.media_id ?? 'none'}`;
   }
 }

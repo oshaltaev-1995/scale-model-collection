@@ -15191,6 +15191,22 @@
           <context context-type="linenumber">1031</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="mediaProcessingFinished" datatype="html">
+        <source>Upload complete. The private photo is ready.</source>
+        <target state="final">Загрузка завершена. Личная фотография готова.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">914</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="mediaProcessingFinishedWithError" datatype="html">
+        <source>Upload complete, but photo processing failed. Your current display image has not changed.</source>
+        <target state="final">Загрузка завершена, но обработать фотографию не удалось. Текущее отображаемое изображение не изменилось.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">909</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="mediaTooLarge" datatype="html">
         <source>This photo is larger than 20 MiB.</source>
         <target state="final">Размер фотографии превышает 20 МиБ.</target>
@@ -32214,6 +32230,42 @@
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">68,72</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="ownerImagePersonalPhoto" datatype="html">
+        <source>Your photo</source>
+        <target state="final">Ваше фото</target>
+      </trans-unit>
+      <trans-unit id="ownerImageCataloguePhoto" datatype="html">
+        <source>Catalogue photograph</source>
+        <target state="final">Фотография из каталога</target>
+      </trans-unit>
+      <trans-unit id="ownerImageCatalogueIllustration" datatype="html">
+        <source>Catalogue illustration</source>
+        <target state="final">Иллюстрация из каталога</target>
+      </trans-unit>
+      <trans-unit id="ownerImageUnavailable" datatype="html">
+        <source>Image unavailable</source>
+        <target state="final">Изображение недоступно</target>
+      </trans-unit>
+      <trans-unit id="ownerImageTemporarilyUnavailable" datatype="html">
+        <source>Image temporarily unavailable.</source>
+        <target state="final">Изображение временно недоступно.</target>
+      </trans-unit>
+      <trans-unit id="personalPhotoProcessingWithFallback" datatype="html">
+        <source> Your photo is processing. The Catalogue image remains visible for now. </source>
+        <target state="final">Ваше фото обрабатывается. Пока отображается изображение из каталога.</target>
+      </trans-unit>
+      <trans-unit id="ownerImagePersonalExplanation" datatype="html">
+        <source>Photo of this collection item</source>
+        <target state="final">Фотография этого экземпляра</target>
+      </trans-unit>
+      <trans-unit id="ownerImageCataloguePhotoExplanation" datatype="html">
+        <source>Catalogue reference — not a photo of your item</source>
+        <target state="final">Изображение из каталога — не фотография вашего экземпляра</target>
+      </trans-unit>
+      <trans-unit id="ownerImageCatalogueIllustrationExplanation" datatype="html">
+        <source>Catalogue artwork — not a photo of your item</source>
+        <target state="final">Иллюстрация из каталога — не фотография вашего экземпляра</target>
       </trans-unit>
     </body>
   </file>

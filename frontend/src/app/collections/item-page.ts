@@ -30,6 +30,7 @@ import {
   AcquisitionRecord,
   ItemMedia,
   MediaDerivative,
+  OwnerDisplayImage,
   PackagingRecord,
   PackagingInput,
   PhotoType,
@@ -193,6 +194,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly mediaReorderPending = signal(false);
   private readonly mediaPendingOperations = signal<Record<string, MediaOperation>>({});
   private readonly failedMediaImages = signal<Record<string, boolean>>({});
+  private readonly failedOwnerImage = signal(false);
   protected readonly mediaAnyRowPending = computed(
     () => Object.keys(this.mediaPendingOperations()).length > 0,
   );
@@ -233,17 +235,21 @@ export class ItemPage implements OnInit, OnDestroy {
           : [];
       }),
   );
-  protected readonly catalogueHeroImage = computed(() => {
-    if (
-      this.mediaLoading() ||
-      this.mediaLoadError() ||
-      this.selectedMedia() ||
-      this.hasProcessingMedia()
-    ) {
-      return null;
-    }
-    const image = this.catalogueReference()?.primary_image;
-    return image?.content_kind === 'prototype_illustration' ? image : null;
+  protected readonly ownerHeroImage = computed(() => {
+    if (this.mediaLoading() || this.mediaLoadError() || this.selectedMedia()) return null;
+    const current = this.item();
+    const image = current?.display_image;
+    return image?.url && current?.display_delivery_state === 'ready' && !this.failedOwnerImage()
+      ? image
+      : null;
+  });
+  protected readonly ownerHeroUnavailable = computed(() => {
+    if (this.mediaLoading() || this.mediaLoadError() || this.selectedMedia()) return null;
+    const current = this.item();
+    return current?.display_image &&
+      (current.display_delivery_state === 'unavailable' || this.failedOwnerImage())
+      ? current.display_image
+      : null;
   });
   protected readonly currentValuations = computed(() =>
     this.valuations().filter((row) => row.is_current && !row.voided_at),
@@ -256,8 +262,11 @@ export class ItemPage implements OnInit, OnDestroy {
   );
   private mediaPoll: ReturnType<typeof setTimeout> | undefined;
   private mediaLoadGeneration = 0;
+  private mediaUploadFeedbackActive = false;
   private mediaPollAttempt = 0;
   private readonly mediaImageRecoveryAttempts = new Set<string>();
+  private ownerImageRecoveryKey = '';
+  private ownerImageRefreshGeneration = 0;
   private mediaFocusAfterRefresh: string | null = null;
   protected productionPrecision = '';
   protected productionStart = '';
@@ -786,6 +795,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.saved.set($localize`:@@catalogueLinked:Catalogue reference linked.`);
           this.loadCatalogueReference(updated);
           this.loadExchangeState(updated.id);
+          this.refreshOwnerImageProjection(updated.id, this.mediaLoadGeneration);
         },
         error: () =>
           this.catalogueError.set(
@@ -845,6 +855,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.saved.set($localize`:@@catalogueUnlinked:Catalogue reference unlinked.`);
           this.loadCatalogueReference(updated);
           this.loadExchangeState(updated.id);
+          this.refreshOwnerImageProjection(updated.id, this.mediaLoadGeneration);
         },
         error: () =>
           this.catalogueError.set(
@@ -878,6 +889,7 @@ export class ItemPage implements OnInit, OnDestroy {
         this.mediaLoading.set(false);
         this.mediaLoadError.set(false);
         this.media.set(rows);
+        this.refreshOwnerImageProjection(itemId, generation);
         const current = this.selectedMediaId();
         if (!rows.some((row) => row.id === current && row.processing_status === 'ready')) {
           this.selectedMediaId.set(
@@ -890,6 +902,19 @@ export class ItemPage implements OnInit, OnDestroy {
         const unsettled = rows.some((row) => this.mediaIsProcessing(row));
         if (!unsettled) {
           this.mediaStillProcessing.set(false);
+          if (this.mediaUploadFeedbackActive) {
+            this.mediaUploadFeedbackActive = false;
+            if (rows.some((row) => row.processing_status === 'failed')) {
+              this.mediaMessage.set('');
+              this.mediaActionError.set(
+                $localize`:@@mediaProcessingFinishedWithError:Upload complete, but photo processing failed. Your current display image has not changed.`,
+              );
+            } else {
+              this.mediaMessage.set(
+                $localize`:@@mediaProcessingFinished:Upload complete. The private photo is ready.`,
+              );
+            }
+          }
           return;
         }
         const delay = MEDIA_POLL_DELAYS_MS[this.mediaPollAttempt];
@@ -954,6 +979,107 @@ export class ItemPage implements OnInit, OnDestroy {
         ),
       error: () => this.failedMediaImages.update((failures) => ({ ...failures, [key]: true })),
     });
+  }
+
+  protected ownerImageLabel(image: OwnerDisplayImage): string {
+    if (image.content_kind === 'personal_photo') {
+      return $localize`:@@ownerImagePersonalPhoto:Your photo`;
+    }
+    if (image.content_kind === 'photograph') {
+      return $localize`:@@ownerImageCataloguePhoto:Catalogue photograph`;
+    }
+    return $localize`:@@ownerImageCatalogueIllustration:Catalogue illustration`;
+  }
+
+  protected ownerImageExplanation(image: OwnerDisplayImage): string {
+    if (image.content_kind === 'personal_photo') {
+      return $localize`:@@ownerImagePersonalExplanation:Photo of this collection item`;
+    }
+    if (image.content_kind === 'photograph') {
+      return $localize`:@@ownerImageCataloguePhotoExplanation:Catalogue reference — not a photo of your item`;
+    }
+    return $localize`:@@ownerImageCatalogueIllustrationExplanation:Catalogue artwork — not a photo of your item`;
+  }
+
+  protected recoverOwnerImage(): void {
+    const current = this.item();
+    const image = current?.display_image;
+    if (!current || !image) return;
+    const key = `${current.id}:${current.catalogue_item_id ?? 'unlinked'}:${image.source}:${image.media_id}`;
+    if (this.ownerImageRecoveryKey === key) {
+      this.failedOwnerImage.set(true);
+      return;
+    }
+    this.ownerImageRecoveryKey = key;
+    const generation = this.mediaLoadGeneration;
+    const refreshGeneration = ++this.ownerImageRefreshGeneration;
+    const catalogueItemId = current.catalogue_item_id;
+    this.api.getItem(current.id, 'detail').subscribe({
+      next: (updated) => {
+        const active = this.item();
+        if (
+          generation !== this.mediaLoadGeneration ||
+          refreshGeneration !== this.ownerImageRefreshGeneration ||
+          active?.id !== current.id ||
+          active.catalogue_item_id !== catalogueItemId ||
+          active.display_image?.media_id !== image.media_id ||
+          active.display_image.source !== image.source
+        ) {
+          return;
+        }
+        this.applyOwnerImageProjection(updated);
+        this.failedOwnerImage.set(false);
+      },
+      error: () => {
+        if (refreshGeneration === this.ownerImageRefreshGeneration) {
+          this.failedOwnerImage.set(true);
+        }
+      },
+    });
+  }
+
+  protected retryOwnerImage(): void {
+    this.ownerImageRecoveryKey = '';
+    this.failedOwnerImage.set(false);
+    this.recoverOwnerImage();
+  }
+
+  private refreshOwnerImageProjection(itemId: string, generation: number): void {
+    const current = this.item();
+    if (!current || current.id !== itemId) return;
+    const refreshGeneration = ++this.ownerImageRefreshGeneration;
+    const catalogueItemId = current.catalogue_item_id;
+    this.api.getItem(itemId, 'detail').subscribe({
+      next: (updated) => {
+        const active = this.item();
+        if (
+          generation !== this.mediaLoadGeneration ||
+          refreshGeneration !== this.ownerImageRefreshGeneration ||
+          active?.id !== itemId ||
+          active.catalogue_item_id !== catalogueItemId
+        ) {
+          return;
+        }
+        this.applyOwnerImageProjection(updated);
+        this.ownerImageRecoveryKey = '';
+        this.failedOwnerImage.set(false);
+      },
+      error: () => undefined,
+    });
+  }
+
+  private applyOwnerImageProjection(updated: CollectionItem): void {
+    const projection = {
+      display_image: updated.display_image,
+      display_delivery_state: updated.display_delivery_state,
+      personal_media_state: updated.personal_media_state,
+      personal_media_summary: updated.personal_media_summary,
+      primary_media_id: updated.primary_media_id,
+      primary_thumbnail_url: updated.primary_thumbnail_url,
+      primary_thumbnail_expires_at: updated.primary_thumbnail_expires_at,
+    };
+    this.item.update((current) => (current ? { ...current, ...projection } : current));
+    this.draft.update((current) => (current ? { ...current, ...projection } : current));
   }
 
   private mediaImageKey(mediaId: string, kind: MediaDerivative['kind']): string {
@@ -1030,6 +1156,7 @@ export class ItemPage implements OnInit, OnDestroy {
       this.mediaMessage.set(
         $localize`:@@mediaProcessingMessage:Upload complete. Private derivatives are processing.`,
       );
+      this.mediaUploadFeedbackActive = true;
       this.refreshMedia(item.id);
     } finally {
       this.uploading.set(false);
@@ -1141,6 +1268,7 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private clearMediaFeedback(): void {
+    this.mediaUploadFeedbackActive = false;
     this.mediaActionError.set('');
     this.mediaMessage.set('');
   }
@@ -1198,11 +1326,13 @@ export class ItemPage implements OnInit, OnDestroy {
       )
       .pipe(finalize(() => this.mediaReorderPending.set(false)))
       .subscribe({
-        next: (result) =>
+        next: (result) => {
           this.media.set([
             ...result,
             ...this.media().filter((candidate) => candidate.processing_status === 'failed'),
-          ]),
+          ]);
+          this.refreshOwnerImageProjection(item.id, this.mediaLoadGeneration);
+        },
         error: () => {
           this.mediaActionError.set($localize`:@@mediaOrderError:Could not reorder photos.`);
           this.refreshMedia(item.id);

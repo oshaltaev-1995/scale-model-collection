@@ -897,8 +897,12 @@
       <div class="mobile-item-list">
         @for (item of items(); track item.id) {
           <article class="mobile-item-row ui-surface">
-            @if (item.primary_thumbnail_url) {
-              <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+            @if (itemImageUrl(item); as imageUrl) {
+              <img
+                [src]="imageUrl"
+                [alt]="item.display_image?.alt_text || item.name"
+                (error)="recoverItemImage(item)"
+              />
             } @else {
               <div
                 class="mobile-photo-placeholder no-photo-placeholder"
@@ -907,7 +911,7 @@
                 i18n-aria-label="@@noPhoto"
               >
                 <span class="no-photo-icon" aria-hidden="true"></span>
-                <small i18n="@@noPhoto">No photo</small>
+                <small>{{ itemImageLabel(item) }}</small>
               </div>
             }
             <div class="mobile-item-copy">
@@ -922,6 +926,9 @@
                   }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
                   }}{{ item.model_number }}
                 </small>
+              }
+              @if (item.display_image) {
+                <small class="owner-image-source">{{ itemImageLabel(item) }}</small>
               }
               <div class="mobile-item-meta">
                 @if (item.colour || item.colour_hex) {
@@ -985,10 +992,14 @@
       <div class="gallery-grid">
         @for (item of items(); track item.id) {
           <article class="item-card">
-            @if (item.primary_thumbnail_url) {
-              @if (section() === 'deleted') {
+            @if (itemImageUrl(item); as imageUrl) {
+              @if (section() === 'deleted' || item.display_image?.source !== 'personal') {
                 <div class="card-photo">
-                  <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+                  <img
+                    [src]="imageUrl"
+                    [alt]="item.display_image?.alt_text || item.name"
+                    (error)="recoverItemImage(item)"
+                  />
                 </div>
               } @else {
                 <button
@@ -998,7 +1009,11 @@
                   aria-label="Open photo full screen"
                   i18n-aria-label="@@openPhotoFullscreen"
                 >
-                  <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+                  <img
+                    [src]="imageUrl"
+                    [alt]="item.display_image?.alt_text || item.name"
+                    (error)="recoverItemImage(item)"
+                  />
                 </button>
               }
             } @else {
@@ -1009,10 +1024,13 @@
                 i18n-aria-label="@@noPhoto"
               >
                 <span class="no-photo-icon" aria-hidden="true"></span>
-                <span i18n="@@noPhoto">No photo</span>
+                <span>{{ itemImageLabel(item) }}</span>
               </div>
             }
             <div class="card-content">
+              @if (item.display_image) {
+                <small class="owner-image-source">{{ itemImageLabel(item) }}</small>
+              }
               <div class="card-heading">
                 <h2>
                   @if (section() === 'deleted') {

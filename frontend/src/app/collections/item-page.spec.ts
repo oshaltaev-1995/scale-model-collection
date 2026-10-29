@@ -52,6 +52,10 @@ const baseItem: CollectionItem = {
   primary_media_id: 'media-a',
   primary_thumbnail_url: null,
   primary_thumbnail_expires_at: null,
+  display_image: null,
+  display_delivery_state: 'none',
+  personal_media_state: 'none',
+  personal_media_summary: { ready_count: 0, processing_count: 0, failed_count: 0 },
 };
 
 const acquisitionRecord: AcquisitionRecord = {
@@ -1561,16 +1565,92 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
   });
 
   it('shows labelled Catalogue artwork only as a no-personal-photo fallback', async () => {
-    const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
+    const linked: CollectionItem = {
+      ...baseItem,
+      catalogue_item_id: catalogueReference.id,
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-a',
+        content_kind: 'prototype_illustration',
+        url: '/prototype-a.webp',
+        url_expires_at: '2026-08-28T13:00:00Z',
+        media_type: 'image/webp',
+        width: 1200,
+        height: 800,
+        alt_text: 'Illustration of Moskvich 407 prototype',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
     const { fixture } = await render(linked, false);
     const hero = fixture.nativeElement.querySelector('.prototype-hero-image') as HTMLImageElement;
     expect(hero.getAttribute('src')).toBe('/prototype-a.webp');
     expect(hero.getAttribute('alt')).toBe('Illustration of Moskvich 407 prototype');
     expect(fixture.nativeElement.querySelector('.prototype-hero-label').textContent).toContain(
-      'not a photo of your model',
+      'not a photo of your item',
     );
     expect(fixture.nativeElement.querySelector('.prototype-add-photo')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.hero-thumbnails')).toBeNull();
+  });
+
+  it('keeps a Catalogue photograph visible while a personal upload is processing', async () => {
+    const linked: CollectionItem = {
+      ...baseItem,
+      catalogue_item_id: catalogueReference.id,
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-photo-a',
+        content_kind: 'photograph',
+        url: '/catalogue-photo.webp',
+        url_expires_at: '2026-10-29T20:00:00Z',
+        media_type: 'image/webp',
+        width: 1200,
+        height: 800,
+        alt_text: 'Published Catalogue photograph',
+        public_attribution: 'OMA VERSTAS fixture',
+        attribution_required: true,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+      personal_media_state: 'processing',
+      personal_media_summary: { ready_count: 0, processing_count: 1, failed_count: 0 },
+    };
+    const { fixture } = await render(linked, false);
+    expect(
+      (fixture.nativeElement.querySelector('.prototype-hero-image') as HTMLImageElement).src,
+    ).toContain('/catalogue-photo.webp');
+    expect(fixture.nativeElement.textContent).toContain('Catalogue photograph');
+    expect(fixture.nativeElement.textContent).toContain('not a photo of your item');
+    expect(fixture.nativeElement.textContent).toContain('remains visible for now');
+    expect(fixture.nativeElement.textContent).toContain('OMA VERSTAS fixture');
+  });
+
+  it('keeps a known but unavailable Catalogue source distinct from no image', async () => {
+    const linked: CollectionItem = {
+      ...baseItem,
+      catalogue_item_id: catalogueReference.id,
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-photo-a',
+        content_kind: 'photograph',
+        url: null,
+        url_expires_at: null,
+        media_type: 'image/webp',
+        width: 1200,
+        height: 800,
+        alt_text: 'Published Catalogue photograph',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'unavailable',
+    };
+    const { fixture } = await render(linked, false);
+    expect(fixture.nativeElement.textContent).toContain('Catalogue photograph');
+    expect(fixture.nativeElement.textContent).toContain('Image temporarily unavailable');
+    expect(fixture.nativeElement.querySelector('.empty-media')).toBeNull();
   });
 
   it('uses the intentional empty-media state when neither media source exists', async () => {
@@ -1815,6 +1895,37 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(
       fixture.nativeElement.querySelector('.media-feedback[role="status"]').textContent,
     ).toContain('Upload complete');
+  });
+
+  it('replaces upload-processing feedback with the truthful terminal worker failure', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
+    const failed: ItemMedia = {
+      ...media[0],
+      id: 'media-failed-after-upload',
+      processing_status: 'failed',
+      error_code: 'MEDIA_CORRUPT',
+      is_primary: false,
+      derivatives: [],
+    };
+    const { fixture } = await render(baseItem, false, true, false, null, {
+      listMedia: vi.fn(() => of([failed])),
+    });
+    click(fixture, 'Add photo');
+    const input = fixture.nativeElement.querySelector('input[type="file"]') as HTMLInputElement;
+    Object.defineProperty(input, 'files', {
+      configurable: true,
+      value: [new File(['bad'], 'corrupt.jpg', { type: 'image/jpeg' })],
+    });
+
+    await (fixture.componentInstance as unknown as MediaHarness).uploadFiles({
+      target: input,
+    } as unknown as Event);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain(
+      'photo processing failed',
+    );
+    expect(fixture.nativeElement.textContent).not.toContain('Private derivatives are processing');
   });
 
   it('finalizes an ambiguously accepted direct upload instead of deleting it', async () => {

@@ -72,7 +72,38 @@ export type SortDirection = 'asc' | 'desc';
 export type ConditionValue =
   'mint' | 'excellent' | 'good' | 'fair' | 'poor' | 'damaged' | 'unknown' | 'other';
 
-export interface CollectionItem {
+export type OwnerDisplayImageContentKind =
+  'personal_photo' | 'photograph' | 'prototype_illustration';
+
+export interface OwnerDisplayImage {
+  source: 'personal' | 'catalogue';
+  media_id: string;
+  content_kind: OwnerDisplayImageContentKind;
+  url: string | null;
+  url_expires_at: string | null;
+  media_type: string | null;
+  width: number | null;
+  height: number | null;
+  alt_text: string;
+  public_attribution: string | null;
+  attribution_required: boolean;
+  is_primary: boolean | null;
+}
+
+export interface OwnerPersonalMediaSummary {
+  ready_count: number;
+  processing_count: number;
+  failed_count: number;
+}
+
+export interface OwnerImageProjection {
+  display_image: OwnerDisplayImage | null;
+  display_delivery_state: 'ready' | 'unavailable' | 'none';
+  personal_media_state: 'ready' | 'processing' | 'failed' | 'none';
+  personal_media_summary: OwnerPersonalMediaSummary;
+}
+
+export interface CollectionItem extends OwnerImageProjection {
   id: string;
   collection_id: string;
   catalogue_item_id: string | null;
@@ -415,9 +446,10 @@ export interface WishlistConversion {
   already_fulfilled: boolean;
 }
 
-export interface PersonalSearchResult {
+export interface PersonalSearchResult extends OwnerImageProjection {
   id: string;
   collection_id: string;
+  catalogue_item_id: string | null;
   collection_name: string;
   name: string;
   model_manufacturer: string | null;
@@ -589,8 +621,10 @@ export class CollectionService {
     });
   }
 
-  getItem(id: string): Observable<CollectionItem> {
-    return this.http.get<CollectionItem>(`${this.apiBase}/items/${id}`);
+  getItem(id: string, imageKind: 'thumbnail' | 'detail' = 'detail'): Observable<CollectionItem> {
+    return this.http.get<CollectionItem>(`${this.apiBase}/items/${id}`, {
+      params: { image_kind: imageKind },
+    });
   }
 
   setCatalogueLink(id: string, catalogueItemId: string | null): Observable<CollectionItem> {

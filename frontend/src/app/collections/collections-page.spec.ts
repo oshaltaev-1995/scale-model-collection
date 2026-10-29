@@ -63,6 +63,10 @@ function createdItem(id = 'item-created'): CollectionItem {
     primary_media_id: null,
     primary_thumbnail_url: null,
     primary_thumbnail_expires_at: null,
+    display_image: null,
+    display_delivery_state: 'none',
+    personal_media_state: 'none',
+    personal_media_summary: { ready_count: 0, processing_count: 0, failed_count: 0 },
   };
 }
 
@@ -144,6 +148,7 @@ describe('CollectionsPage collection management', () => {
   let api: {
     listCollections: ReturnType<typeof vi.fn>;
     listItems: ReturnType<typeof vi.fn>;
+    getItem: ReturnType<typeof vi.fn>;
     listCategories: ReturnType<typeof vi.fn>;
     listDefinitions: ReturnType<typeof vi.fn>;
     listTags: ReturnType<typeof vi.fn>;
@@ -181,6 +186,7 @@ describe('CollectionsPage collection management', () => {
     api = {
       listCollections: vi.fn(() => of(rows)),
       listItems: vi.fn(() => of({ items: [], page: 1, page_size: 24, total: 0 })),
+      getItem: vi.fn((id: string) => of(createdItem(id))),
       listCategories: vi.fn(() => of([])),
       listDefinitions: vi.fn(() => of([])),
       listTags: vi.fn(() =>
@@ -378,6 +384,77 @@ describe('CollectionsPage collection management', () => {
     page.resetFilters();
     expect(page.filterTagIds).toEqual([]);
     expect(page.appliedFilterTagIds).toEqual([]);
+  });
+
+  it('renders a typed Catalogue fallback without treating it as a private gallery photo', () => {
+    const fallback: CollectionItem = {
+      ...createdItem('fallback-item'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-a',
+        content_kind: 'photograph',
+        url: '/catalogue-thumbnail.webp',
+        url_expires_at: '2026-10-29T20:00:00Z',
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Catalogue reference for New model',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    api.listItems.mockReturnValueOnce(of({ items: [fallback], page: 1, page_size: 24, total: 1 }));
+    page.loadItems();
+    fixture.detectChanges();
+
+    const image = fixture.nativeElement.querySelector('.item-card img') as HTMLImageElement;
+    expect(image.getAttribute('src')).toBe('/catalogue-thumbnail.webp');
+    expect(fixture.nativeElement.textContent).toContain('Catalogue photograph');
+    expect(fixture.nativeElement.querySelector('.card-photo')?.tagName).toBe('DIV');
+  });
+
+  it('refreshes one failed image with item, link, media, and request-generation fencing', () => {
+    const first: CollectionItem = {
+      ...createdItem('recover-item'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-a',
+        content_kind: 'prototype_illustration',
+        url: '/expired.webp',
+        url_expires_at: '2026-10-29T18:00:00Z',
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Catalogue illustration',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    const refreshed = {
+      ...first,
+      display_image: { ...first.display_image!, url: '/refreshed.webp' },
+    };
+    api.listItems.mockReturnValueOnce(of({ items: [first], page: 1, page_size: 24, total: 1 }));
+    api.getItem.mockReturnValueOnce(of(refreshed));
+    page.loadItems();
+    fixture.detectChanges();
+    (fixture.nativeElement.querySelector('.item-card img') as HTMLImageElement).dispatchEvent(
+      new Event('error'),
+    );
+    fixture.detectChanges();
+
+    expect(api.getItem).toHaveBeenCalledWith('recover-item', 'thumbnail');
+    expect(
+      (fixture.nativeElement.querySelector('.item-card img') as HTMLImageElement).getAttribute(
+        'src',
+      ),
+    ).toBe('/refreshed.webp');
   });
 
   it('saves authoritative edit drafts, maps empty descriptions to null, and cancels stale edits', () => {

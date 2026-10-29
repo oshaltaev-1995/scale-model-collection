@@ -546,6 +546,72 @@ describe('CollectionsPage collection management', () => {
     ).toBe('/refreshed.webp');
   });
 
+  it('bounds automatic recovery across a renewed grant and leaves an explicit retry', () => {
+    const first: CollectionItem = {
+      ...createdItem('bounded-recovery-item'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-a',
+        content_kind: 'prototype_illustration',
+        url: '/bounded-expired.webp',
+        url_expires_at: '2026-10-29T18:00:00Z',
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Catalogue illustration',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    const renewed: CollectionItem = {
+      ...first,
+      display_image: {
+        ...first.display_image!,
+        url: '/bounded-renewed.webp',
+        url_expires_at: '2026-10-29T19:00:00Z',
+      },
+    };
+    const retried: CollectionItem = {
+      ...first,
+      display_image: {
+        ...first.display_image!,
+        url: '/bounded-manual-retry.webp',
+        url_expires_at: '2026-10-29T20:00:00Z',
+      },
+    };
+    api.listItems.mockReturnValueOnce(of({ items: [first], page: 1, page_size: 24, total: 1 }));
+    api.getItem.mockReturnValueOnce(of(renewed)).mockReturnValueOnce(of(retried));
+    page.loadItems();
+    fixture.detectChanges();
+
+    (fixture.nativeElement.querySelector('.item-card img') as HTMLImageElement).dispatchEvent(
+      new Event('error'),
+    );
+    fixture.detectChanges();
+    const renewedImage = fixture.nativeElement.querySelector(
+      'img[src="/bounded-renewed.webp"]',
+    ) as HTMLImageElement;
+    expect(renewedImage).not.toBeNull();
+
+    renewedImage.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(api.getItem).toHaveBeenCalledTimes(1);
+    const unavailable = fixture.nativeElement.querySelector(
+      '.gallery-grid .photo-placeholder',
+    ) as HTMLElement;
+    expect(unavailable.textContent).toContain('Image unavailable');
+
+    (unavailable.querySelector('button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(api.getItem).toHaveBeenCalledTimes(2);
+    expect(
+      fixture.nativeElement.querySelector('img[src="/bounded-manual-retry.webp"]'),
+    ).not.toBeNull();
+  });
+
   it('ignores a late recovery failure after a newer URL for the same media is loaded', () => {
     const expired: CollectionItem = {
       ...createdItem('recover-race-item'),

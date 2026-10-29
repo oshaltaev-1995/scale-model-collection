@@ -261,14 +261,14 @@ export class HomePage implements OnInit, OnDestroy {
   protected imageUrl(item: PersonalSearchResult): string | null {
     const image = item.display_image;
     if (!image?.url || item.display_delivery_state !== 'ready') return null;
-    return this.failedImages()[this.imageKey(item)] ? null : image.url;
+    return this.failedImages()[this.imageIdentityKey(item)] ? null : image.url;
   }
 
   protected imageLabel(item: PersonalSearchResult): string {
     if (
       item.display_image &&
       (item.display_delivery_state === 'unavailable' ||
-        Boolean(this.failedImages()[this.imageKey(item)]))
+        Boolean(this.failedImages()[this.imageIdentityKey(item)]))
     ) {
       return $localize`:@@ownerImageUnavailable:Image unavailable`;
     }
@@ -292,20 +292,33 @@ export class HomePage implements OnInit, OnDestroy {
   protected imageUnavailable(item: PersonalSearchResult): boolean {
     return Boolean(
       item.display_image &&
-      (item.display_delivery_state === 'unavailable' || this.failedImages()[this.imageKey(item)]),
+      (item.display_delivery_state === 'unavailable' ||
+        this.failedImages()[this.imageIdentityKey(item)]),
     );
   }
 
   protected recoverImage(item: PersonalSearchResult, target: 'recent' | 'results'): void {
     void target;
-    const key = this.imageKey(item);
-    const state = this.imageRecoveryStates.get(key);
+    const identityKey = this.imageIdentityKey(item);
+    const dashboardTransportKey = this.recentItems().find(
+      (row) => this.imageIdentityKey(row) === identityKey,
+    );
+    const searchTransportKey = this.results().find(
+      (row) => this.imageIdentityKey(row) === identityKey,
+    );
+    const expectedDashboardTransport = dashboardTransportKey
+      ? this.imageTransportKey(dashboardTransportKey)
+      : null;
+    const expectedSearchTransport = searchTransportKey
+      ? this.imageTransportKey(searchTransportKey)
+      : null;
+    const state = this.imageRecoveryStates.get(identityKey);
     if (state === 'in-flight') return;
     if (state === 'completed' || state === 'exhausted') {
-      this.failedImages.update((failures) => ({ ...failures, [key]: true }));
+      this.failedImages.update((failures) => ({ ...failures, [identityKey]: true }));
       return;
     }
-    this.imageRecoveryStates.set(key, 'in-flight');
+    this.imageRecoveryStates.set(identityKey, 'in-flight');
     const dashboardGeneration = this.dashboardRequestGeneration;
     const searchGeneration = this.searchRequestGeneration;
     const catalogueItemId = item.catalogue_item_id;
@@ -317,6 +330,7 @@ export class HomePage implements OnInit, OnDestroy {
           rows: PersonalSearchResult[],
           currentGeneration: number,
           expectedGeneration: number,
+          expectedTransport: string | null,
         ): PersonalSearchResult[] =>
           rows.map((row) => {
             if (
@@ -324,7 +338,9 @@ export class HomePage implements OnInit, OnDestroy {
               row.id !== item.id ||
               row.catalogue_item_id !== catalogueItemId ||
               (row.display_image?.media_id ?? null) !== mediaId ||
-              this.imageKey(row) !== key
+              this.imageIdentityKey(row) !== identityKey ||
+              expectedTransport === null ||
+              this.imageTransportKey(row) !== expectedTransport
             ) {
               return row;
             }
@@ -340,48 +356,69 @@ export class HomePage implements OnInit, OnDestroy {
             };
           });
         this.recentItems.update((rows) =>
-          apply(rows, this.dashboardRequestGeneration, dashboardGeneration),
+          apply(
+            rows,
+            this.dashboardRequestGeneration,
+            dashboardGeneration,
+            expectedDashboardTransport,
+          ),
         );
-        this.results.update((rows) => apply(rows, this.searchRequestGeneration, searchGeneration));
+        this.results.update((rows) =>
+          apply(rows, this.searchRequestGeneration, searchGeneration, expectedSearchTransport),
+        );
         if (!applied) {
-          this.imageRecoveryStates.delete(key);
+          this.imageRecoveryStates.delete(identityKey);
           return;
         }
-        this.imageRecoveryStates.set(key, 'completed');
+        this.imageRecoveryStates.set(identityKey, 'completed');
         this.failedImages.update((failures) => {
           const next = { ...failures };
-          delete next[key];
+          delete next[identityKey];
           return next;
         });
       },
       error: () => {
         const stillCurrent =
           (dashboardGeneration === this.dashboardRequestGeneration &&
-            this.recentItems().some((row) => this.imageKey(row) === key)) ||
+            this.recentItems().some(
+              (row) =>
+                this.imageIdentityKey(row) === identityKey &&
+                expectedDashboardTransport !== null &&
+                this.imageTransportKey(row) === expectedDashboardTransport,
+            )) ||
           (searchGeneration === this.searchRequestGeneration &&
-            this.results().some((row) => this.imageKey(row) === key));
+            this.results().some(
+              (row) =>
+                this.imageIdentityKey(row) === identityKey &&
+                expectedSearchTransport !== null &&
+                this.imageTransportKey(row) === expectedSearchTransport,
+            ));
         if (!stillCurrent) {
-          this.imageRecoveryStates.delete(key);
+          this.imageRecoveryStates.delete(identityKey);
           return;
         }
-        this.imageRecoveryStates.set(key, 'exhausted');
-        this.failedImages.update((failures) => ({ ...failures, [key]: true }));
+        this.imageRecoveryStates.set(identityKey, 'exhausted');
+        this.failedImages.update((failures) => ({ ...failures, [identityKey]: true }));
       },
     });
   }
 
   protected retryImage(item: PersonalSearchResult, target: 'recent' | 'results'): void {
-    const key = this.imageKey(item);
-    this.imageRecoveryStates.delete(key);
+    const identityKey = this.imageIdentityKey(item);
+    this.imageRecoveryStates.delete(identityKey);
     this.failedImages.update((failures) => {
       const next = { ...failures };
-      delete next[key];
+      delete next[identityKey];
       return next;
     });
     this.recoverImage(item, target);
   }
 
-  private imageKey(item: PersonalSearchResult): string {
+  private imageIdentityKey(item: PersonalSearchResult): string {
+    return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${item.display_image?.source ?? 'none'}:${item.display_image?.media_id ?? 'none'}`;
+  }
+
+  private imageTransportKey(item: PersonalSearchResult): string {
     return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${item.display_image?.source ?? 'none'}:${item.display_image?.media_id ?? 'none'}:${item.display_image?.url ?? 'none'}:${item.display_image?.url_expires_at ?? 'none'}`;
   }
 }

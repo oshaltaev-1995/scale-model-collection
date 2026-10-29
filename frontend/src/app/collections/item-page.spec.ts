@@ -784,6 +784,8 @@ interface MediaHarness {
   item: () => CollectionItem | null;
   mediaMessage: () => string;
   mediaActionError: () => string;
+  ownerProjectionPending: () => boolean;
+  ownerProjectionError: () => boolean;
   changePhotoType: (row: ItemMedia, photoType: ItemMedia['photo_type']) => void;
   movePhoto: (row: ItemMedia, offset: -1 | 1) => void;
   removePhoto: (row: ItemMedia) => void;
@@ -1179,6 +1181,71 @@ describe('ItemPage collector view and edit modes', () => {
     expect(editor(fixture).item()?.catalogue_item_id).toBeNull();
     expect(editor(fixture).item()?.display_image).toBeNull();
     expect(fixture.nativeElement.querySelector('img[src^="/catalogue-old"]')).toBeNull();
+  });
+
+  it('bounds detail-image recovery across a renewed grant and requires an explicit retry', async () => {
+    const linked: CollectionItem = {
+      ...baseItem,
+      catalogue_item_id: catalogueReference.id,
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-bounded-source',
+        content_kind: 'prototype_illustration',
+        url: '/detail-bounded-expired.webp',
+        url_expires_at: '2026-10-29T18:00:00Z',
+        media_type: 'image/webp',
+        width: 1200,
+        height: 800,
+        alt_text: 'Bounded Catalogue source',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    const renewed: CollectionItem = {
+      ...linked,
+      display_image: {
+        ...linked.display_image!,
+        url: '/detail-bounded-renewed.webp',
+        url_expires_at: '2026-10-29T19:00:00Z',
+      },
+    };
+    const retried: CollectionItem = {
+      ...linked,
+      display_image: {
+        ...linked.display_image!,
+        url: '/detail-bounded-manual.webp',
+        url_expires_at: '2026-10-29T20:00:00Z',
+      },
+    };
+    const getItem = vi
+      .fn()
+      .mockReturnValueOnce(of(linked))
+      .mockReturnValueOnce(of(linked))
+      .mockReturnValueOnce(of(renewed))
+      .mockReturnValueOnce(of(retried));
+    const { fixture } = await render(linked, false, false, false, null, { getItem });
+
+    (
+      fixture.nativeElement.querySelector('.prototype-hero-image') as HTMLImageElement
+    ).dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    const renewedImage = fixture.nativeElement.querySelector(
+      'img[src="/detail-bounded-renewed.webp"]',
+    ) as HTMLImageElement;
+    expect(renewedImage).not.toBeNull();
+
+    renewedImage.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(getItem).toHaveBeenCalledTimes(3);
+    expect(fixture.nativeElement.textContent).toContain('Image temporarily unavailable');
+
+    click(fixture, 'Retry');
+    expect(getItem).toHaveBeenCalledTimes(4);
+    expect(
+      fixture.nativeElement.querySelector('img[src="/detail-bounded-manual.webp"]'),
+    ).not.toBeNull();
   });
 
   it('opens in read-only View mode and omits empty optional cards', async () => {
@@ -2224,6 +2291,105 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     ).not.toBeNull();
   });
 
+  it('keeps a required replacement refresh through an overlapping media poll', async () => {
+    vi.useFakeTimers();
+    try {
+      const personalItem: CollectionItem = {
+        ...baseItem,
+        catalogue_item_id: catalogueReference.id,
+        display_image: {
+          source: 'personal',
+          media_id: 'media-a',
+          content_kind: 'personal_photo',
+          url: '/detail-a',
+          url_expires_at: '2026-10-29T20:00:00Z',
+          media_type: 'image/webp',
+          width: 1200,
+          height: 900,
+          alt_text: 'Personal model photo',
+          public_attribution: null,
+          attribution_required: false,
+          is_primary: true,
+        },
+        display_delivery_state: 'ready',
+        personal_media_state: 'ready',
+        personal_media_summary: { ready_count: 1, processing_count: 0, failed_count: 0 },
+      };
+      const processing: ItemMedia = {
+        ...media[1],
+        id: 'media-processing',
+        processing_status: 'processing',
+        is_primary: false,
+        derivatives: [],
+      };
+      const requiredRefresh = new Subject<CollectionItem>();
+      const pollRefresh = new Subject<CollectionItem>();
+      const restored: CollectionItem = {
+        ...personalItem,
+        display_image: {
+          source: 'catalogue',
+          media_id: 'catalogue-restored-after-poll',
+          content_kind: 'prototype_illustration',
+          url: '/catalogue-restored-after-poll.webp',
+          url_expires_at: '2026-10-29T21:00:00Z',
+          media_type: 'image/webp',
+          width: 1200,
+          height: 800,
+          alt_text: 'Restored Catalogue fallback',
+          public_attribution: null,
+          attribution_required: false,
+          is_primary: null,
+        },
+        display_delivery_state: 'ready',
+        personal_media_state: 'processing',
+        personal_media_summary: { ready_count: 0, processing_count: 1, failed_count: 0 },
+      };
+      const listMedia = vi
+        .fn()
+        .mockReturnValueOnce(of([media[0], processing]))
+        .mockReturnValueOnce(of([processing]))
+        .mockReturnValueOnce(of([processing]));
+      const getItem = vi
+        .fn()
+        .mockReturnValueOnce(of(personalItem))
+        .mockReturnValueOnce(of(personalItem))
+        .mockReturnValueOnce(requiredRefresh)
+        .mockReturnValueOnce(pollRefresh)
+        .mockReturnValueOnce(of(restored));
+      const { fixture } = await render(personalItem, true, true, false, null, {
+        listMedia,
+        getItem,
+        deleteMedia: vi.fn(() => of(undefined)),
+      });
+      vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+      const page = fixture.componentInstance as unknown as MediaHarness;
+
+      page.removePhoto(media[0]);
+      fixture.detectChanges();
+      expect(page.ownerProjectionPending()).toBe(true);
+      expect(fixture.nativeElement.querySelector('img[src="/detail-a"]')).toBeNull();
+
+      await vi.advanceTimersByTimeAsync(1500);
+      fixture.detectChanges();
+      requiredRefresh.error(new Error('superseded required refresh failure'));
+      pollRefresh.error(new Error('current polling refresh failure'));
+      fixture.detectChanges();
+
+      expect(page.ownerProjectionPending()).toBe(false);
+      expect(page.ownerProjectionError()).toBe(true);
+      expect(fixture.nativeElement.textContent).toContain('Could not update the display image');
+      expect(fixture.nativeElement.querySelector('img[src="/detail-a"]')).toBeNull();
+
+      click(fixture, 'Retry');
+      expect(page.ownerProjectionError()).toBe(false);
+      expect(
+        fixture.nativeElement.querySelector('img[src="/catalogue-restored-after-poll.webp"]'),
+      ).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('reports the current upload attempt independently from an older failed row', async () => {
     const oldFailure: ItemMedia = {
       ...media[0],
@@ -2311,6 +2477,74 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
 
     expect(page.mediaMessage()).toBe('');
     expect(page.mediaActionError()).toContain('1 ready; 1 failed; 0 not uploaded');
+    vi.unstubAllGlobals();
+  });
+
+  it('includes a validation failure without a media ID in the settled upload outcome', async () => {
+    const readyUpload: ItemMedia = {
+      ...media[0],
+      id: 'upload-valid.png',
+      original_filename: 'valid.png',
+      processing_status: 'ready',
+    };
+    const listMedia = vi
+      .fn()
+      .mockReturnValueOnce(of([]))
+      .mockReturnValueOnce(of([readyUpload]));
+    const { fixture } = await render(baseItem, false, true, false, null, { listMedia });
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(null, { status: 204 })),
+    );
+    const oversized = new File(['x'], 'too-large.jpg', { type: 'image/jpeg' });
+    Object.defineProperty(oversized, 'size', { value: 20 * 1024 * 1024 + 1 });
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', {
+      value: [new File(['valid bytes'], 'valid.png', { type: 'image/png' }), oversized],
+    });
+
+    await page.uploadFiles({ target: input } as unknown as Event);
+    fixture.detectChanges();
+
+    expect(page.mediaMessage()).toBe('');
+    expect(page.mediaActionError()).toContain('1 ready; 1 failed; 0 not uploaded');
+    vi.unstubAllGlobals();
+  });
+
+  it('accounts for a direct-upload failure without a retained ID and later skipped files', async () => {
+    const readyUpload: ItemMedia = {
+      ...media[0],
+      id: 'upload-ready.png',
+      original_filename: 'ready.png',
+      processing_status: 'ready',
+    };
+    const listMedia = vi
+      .fn()
+      .mockReturnValueOnce(of([]))
+      .mockReturnValueOnce(of([readyUpload]));
+    const { fixture, api } = await render(baseItem, false, true, false, null, { listMedia });
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
+      .mockResolvedValueOnce(new Response(null, { status: 500 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', {
+      value: [
+        new File(['ready bytes'], 'ready.png', { type: 'image/png' }),
+        new File(['failed bytes'], 'failed.png', { type: 'image/png' }),
+        new File(['skipped bytes'], 'skipped.png', { type: 'image/png' }),
+      ],
+    });
+
+    await page.uploadFiles({ target: input } as unknown as Event);
+    fixture.detectChanges();
+
+    expect(api.deleteMedia).toHaveBeenCalledWith('upload-failed.png');
+    expect(page.mediaMessage()).toBe('');
+    expect(page.mediaActionError()).toContain('1 ready; 1 failed; 1 not uploaded');
     vi.unstubAllGlobals();
   });
 

@@ -266,10 +266,15 @@ export class ItemPage implements OnInit, OnDestroy {
   );
   private mediaPoll: ReturnType<typeof setTimeout> | undefined;
   private mediaLoadGeneration = 0;
-  private mediaUploadAttempt: { mediaIds: Set<string>; skipped: number } | null = null;
+  private mediaUploadAttempt: {
+    mediaIds: Set<string>;
+    failedWithoutMediaId: number;
+    skipped: number;
+  } | null = null;
   private mediaPollAttempt = 0;
   private readonly mediaImageRecoveryAttempts = new Set<string>();
   private ownerImageRecoveryKey = '';
+  private ownerProjectionRequired = false;
   private ownerImageRefreshGeneration = 0;
   private mediaFocusAfterRefresh: string | null = null;
   protected productionPrecision = '';
@@ -985,12 +990,13 @@ export class ItemPage implements OnInit, OnDestroy {
     const current = this.item();
     const image = current?.display_image;
     if (!current || !image) return;
-    const key = this.ownerImageKey(current, image);
-    if (this.ownerImageRecoveryKey === key) {
+    const identityKey = this.ownerImageIdentityKey(current, image);
+    const transportKey = this.ownerImageTransportKey(current, image);
+    if (this.ownerImageRecoveryKey === identityKey) {
       this.failedOwnerImage.set(true);
       return;
     }
-    this.ownerImageRecoveryKey = key;
+    this.ownerImageRecoveryKey = identityKey;
     const generation = this.mediaLoadGeneration;
     const refreshGeneration = ++this.ownerImageRefreshGeneration;
     const catalogueItemId = current.catalogue_item_id;
@@ -1003,7 +1009,8 @@ export class ItemPage implements OnInit, OnDestroy {
           active?.id !== current.id ||
           active.catalogue_item_id !== catalogueItemId ||
           !active.display_image ||
-          this.ownerImageKey(active, active.display_image) !== key
+          this.ownerImageIdentityKey(active, active.display_image) !== identityKey ||
+          this.ownerImageTransportKey(active, active.display_image) !== transportKey
         ) {
           return;
         }
@@ -1016,7 +1023,8 @@ export class ItemPage implements OnInit, OnDestroy {
           generation !== this.mediaLoadGeneration ||
           refreshGeneration !== this.ownerImageRefreshGeneration ||
           !active?.display_image ||
-          this.ownerImageKey(active, active.display_image) !== key
+          this.ownerImageIdentityKey(active, active.display_image) !== identityKey ||
+          this.ownerImageTransportKey(active, active.display_image) !== transportKey
         )
           return;
         this.failedOwnerImage.set(true);
@@ -1037,7 +1045,8 @@ export class ItemPage implements OnInit, OnDestroy {
   ): void {
     const current = this.item();
     if (!current || current.id !== itemId) return;
-    if (projectionRequired) {
+    if (projectionRequired) this.ownerProjectionRequired = true;
+    if (this.ownerProjectionRequired) {
       this.ownerProjectionPending.set(true);
       this.ownerProjectionError.set(false);
     }
@@ -1055,15 +1064,15 @@ export class ItemPage implements OnInit, OnDestroy {
           return;
         }
         this.applyOwnerImageProjection(updated);
-        this.ownerImageRecoveryKey = '';
         this.failedOwnerImage.set(false);
+        this.ownerProjectionRequired = false;
         this.ownerProjectionPending.set(false);
         this.ownerProjectionError.set(false);
       },
       error: () => {
         const active = this.item();
         if (
-          !projectionRequired ||
+          !this.ownerProjectionRequired ||
           generation !== this.mediaLoadGeneration ||
           refreshGeneration !== this.ownerImageRefreshGeneration ||
           active?.id !== itemId ||
@@ -1120,12 +1129,20 @@ export class ItemPage implements OnInit, OnDestroy {
     this.draft.update((value) => (value ? { ...value, ...cleared } : value));
     this.ownerImageRecoveryKey = '';
     this.failedOwnerImage.set(false);
+    this.ownerProjectionRequired = true;
     this.ownerProjectionPending.set(true);
     this.ownerProjectionError.set(false);
     return true;
   }
 
   private applyOwnerImageProjection(updated: CollectionItem): void {
+    const previous = this.item();
+    const previousIdentity = previous?.display_image
+      ? this.ownerImageIdentityKey(previous, previous.display_image)
+      : '';
+    const updatedIdentity = updated.display_image
+      ? this.ownerImageIdentityKey(updated, updated.display_image)
+      : '';
     const projection = {
       display_image: updated.display_image,
       display_delivery_state: updated.display_delivery_state,
@@ -1137,13 +1154,21 @@ export class ItemPage implements OnInit, OnDestroy {
     };
     this.item.update((current) => (current ? { ...current, ...projection } : current));
     this.draft.update((current) => (current ? { ...current, ...projection } : current));
+    if (previousIdentity !== updatedIdentity) {
+      this.ownerImageRecoveryKey = '';
+      this.failedOwnerImage.set(false);
+    }
   }
 
   private mediaImageKey(mediaId: string, kind: MediaDerivative['kind']): string {
     return `${mediaId}:${kind}`;
   }
 
-  private ownerImageKey(item: CollectionItem, image: OwnerDisplayImage): string {
+  private ownerImageIdentityKey(item: CollectionItem, image: OwnerDisplayImage): string {
+    return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${image.source}:${image.media_id}`;
+  }
+
+  private ownerImageTransportKey(item: CollectionItem, image: OwnerDisplayImage): string {
     return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${image.source}:${image.media_id}:${image.url ?? 'none'}:${image.url_expires_at ?? 'none'}`;
   }
 
@@ -1212,9 +1237,11 @@ export class ItemPage implements OnInit, OnDestroy {
           this.mediaActionError.set(
             this.mediaBatchFailure(failure, completed, files.length - index - 1),
           );
-          this.mediaUploadAttempt = mediaIds.length
-            ? { mediaIds: new Set(mediaIds), skipped: files.length - index - 1 }
-            : null;
+          this.mediaUploadAttempt = {
+            mediaIds: new Set(mediaIds),
+            failedWithoutMediaId: failure.mediaId ? 0 : 1,
+            skipped: files.length - index - 1,
+          };
           this.refreshMedia(item.id);
           return;
         }
@@ -1222,7 +1249,11 @@ export class ItemPage implements OnInit, OnDestroy {
       this.mediaMessage.set(
         $localize`:@@mediaProcessingMessage:Upload complete. Private derivatives are processing.`,
       );
-      this.mediaUploadAttempt = { mediaIds: new Set(mediaIds), skipped: 0 };
+      this.mediaUploadAttempt = {
+        mediaIds: new Set(mediaIds),
+        failedWithoutMediaId: 0,
+        skipped: 0,
+      };
       this.refreshMedia(item.id);
     } finally {
       this.uploading.set(false);
@@ -1357,7 +1388,7 @@ export class ItemPage implements OnInit, OnDestroy {
     }
     this.mediaUploadAttempt = null;
     const ready = currentRows.filter((row) => row.processing_status === 'ready').length;
-    const failed = attempt.mediaIds.size - ready;
+    const failed = attempt.mediaIds.size - ready + attempt.failedWithoutMediaId;
     if (failed === 0 && attempt.skipped === 0) {
       this.mediaActionError.set('');
       this.mediaMessage.set(

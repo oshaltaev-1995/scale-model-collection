@@ -382,6 +382,75 @@ describe('HomePage personal search', () => {
     expect(fixture.nativeElement.querySelectorAll('img[src="/shared-fresh.webp"]')).toHaveLength(2);
   });
 
+  it('bounds one automatic recovery across duplicate Home occurrences after grant renewal', () => {
+    const duplicated: PersonalSearchResult = {
+      ...searchResult('bounded-home-result', 'Bounded Home result'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-a',
+        content_kind: 'prototype_illustration',
+        url: '/bounded-home-expired.webp',
+        url_expires_at: '2026-10-29T18:00:00Z',
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Catalogue illustration',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    const renewed: PersonalSearchResult = {
+      ...duplicated,
+      display_image: {
+        ...duplicated.display_image!,
+        url: '/bounded-home-renewed.webp',
+        url_expires_at: '2026-10-29T19:00:00Z',
+      },
+    };
+    const secondOccurrence: PersonalSearchResult = {
+      ...duplicated,
+      display_image: {
+        ...duplicated.display_image!,
+        url: '/bounded-home-other-transport.webp',
+        url_expires_at: '2026-10-29T18:05:00Z',
+      },
+    };
+    api.personalSearch
+      .mockReturnValueOnce(of(searchPage([duplicated], 1, 1)))
+      .mockReturnValueOnce(of(searchPage([secondOccurrence], 1, 1)));
+    api.getItem.mockReturnValueOnce(of(renewed as unknown as CollectionItem));
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+
+    const initialImage = fixture.nativeElement.querySelector(
+      'img[src="/bounded-home-expired.webp"]',
+    ) as HTMLImageElement;
+    expect(initialImage).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('img[src="/bounded-home-other-transport.webp"]'),
+    ).not.toBeNull();
+    initialImage.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    const renewedImages = fixture.nativeElement.querySelectorAll(
+      'img[src="/bounded-home-renewed.webp"]',
+    ) as NodeListOf<HTMLImageElement>;
+    expect(renewedImages).toHaveLength(2);
+    renewedImages[0].dispatchEvent(new Event('error'));
+    renewedImages[1].dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(api.getItem).toHaveBeenCalledTimes(1);
+    expect(fixture.nativeElement.querySelectorAll('[aria-label="Image unavailable"]')).toHaveLength(
+      2,
+    );
+  });
+
   it('renders loading, recoverable error, empty, and result-count states', () => {
     const pending = new Subject<PersonalSearchPage>();
     api.personalSearch.mockReturnValueOnce(pending.asObservable());

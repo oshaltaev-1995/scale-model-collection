@@ -148,14 +148,14 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected itemImageUrl(item: CollectionItem): string | null {
     const image = item.display_image;
     if (!image?.url || item.display_delivery_state !== 'ready') return null;
-    return this.failedItemImages()[this.itemImageKey(item)] ? null : image.url;
+    return this.failedItemImages()[this.itemImageIdentityKey(item)] ? null : image.url;
   }
 
   protected itemImageLabel(item: CollectionItem): string {
     if (
       item.display_image &&
       (item.display_delivery_state === 'unavailable' ||
-        Boolean(this.failedItemImages()[this.itemImageKey(item)]))
+        Boolean(this.failedItemImages()[this.itemImageIdentityKey(item)]))
     ) {
       return $localize`:@@ownerImageUnavailable:Image unavailable`;
     }
@@ -180,19 +180,20 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return Boolean(
       item.display_image &&
       (item.display_delivery_state === 'unavailable' ||
-        this.failedItemImages()[this.itemImageKey(item)]),
+        this.failedItemImages()[this.itemImageIdentityKey(item)]),
     );
   }
 
   protected recoverItemImage(item: CollectionItem): void {
-    const key = this.itemImageKey(item);
-    const state = this.itemImageRecoveryStates.get(key);
+    const identityKey = this.itemImageIdentityKey(item);
+    const transportKey = this.itemImageTransportKey(item);
+    const state = this.itemImageRecoveryStates.get(identityKey);
     if (state === 'in-flight') return;
     if (state === 'completed' || state === 'exhausted') {
-      this.failedItemImages.update((failures) => ({ ...failures, [key]: true }));
+      this.failedItemImages.update((failures) => ({ ...failures, [identityKey]: true }));
       return;
     }
-    this.itemImageRecoveryStates.set(key, 'in-flight');
+    this.itemImageRecoveryStates.set(identityKey, 'in-flight');
     const generation = this.itemRequestGeneration;
     const catalogueItemId = item.catalogue_item_id;
     const mediaId = item.display_image?.media_id ?? null;
@@ -206,7 +207,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
               row.id !== item.id ||
               row.catalogue_item_id !== catalogueItemId ||
               (row.display_image?.media_id ?? null) !== mediaId ||
-              this.itemImageKey(row) !== key
+              this.itemImageIdentityKey(row) !== identityKey ||
+              this.itemImageTransportKey(row) !== transportKey
             ) {
               return row;
             }
@@ -215,41 +217,49 @@ export class CollectionsPage implements OnInit, OnDestroy {
           }),
         );
         if (applied) {
-          this.itemImageRecoveryStates.set(key, 'completed');
+          this.itemImageRecoveryStates.set(identityKey, 'completed');
           this.failedItemImages.update((failures) => {
             const next = { ...failures };
-            delete next[key];
+            delete next[identityKey];
             return next;
           });
         } else {
-          this.itemImageRecoveryStates.delete(key);
+          this.itemImageRecoveryStates.delete(identityKey);
         }
       },
       error: () => {
         if (generation !== this.itemRequestGeneration) return;
         const current = this.items().find((row) => row.id === item.id);
-        if (!current || this.itemImageKey(current) !== key) {
-          this.itemImageRecoveryStates.delete(key);
+        if (
+          !current ||
+          this.itemImageIdentityKey(current) !== identityKey ||
+          this.itemImageTransportKey(current) !== transportKey
+        ) {
+          this.itemImageRecoveryStates.delete(identityKey);
           return;
         }
-        this.itemImageRecoveryStates.set(key, 'exhausted');
-        this.failedItemImages.update((failures) => ({ ...failures, [key]: true }));
+        this.itemImageRecoveryStates.set(identityKey, 'exhausted');
+        this.failedItemImages.update((failures) => ({ ...failures, [identityKey]: true }));
       },
     });
   }
 
   protected retryItemImage(item: CollectionItem): void {
-    const key = this.itemImageKey(item);
-    this.itemImageRecoveryStates.delete(key);
+    const identityKey = this.itemImageIdentityKey(item);
+    this.itemImageRecoveryStates.delete(identityKey);
     this.failedItemImages.update((failures) => {
       const next = { ...failures };
-      delete next[key];
+      delete next[identityKey];
       return next;
     });
     this.recoverItemImage(item);
   }
 
-  private itemImageKey(item: CollectionItem): string {
+  private itemImageIdentityKey(item: CollectionItem): string {
+    return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${item.display_image?.source ?? 'none'}:${item.display_image?.media_id ?? 'none'}`;
+  }
+
+  private itemImageTransportKey(item: CollectionItem): string {
     return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${item.display_image?.source ?? 'none'}:${item.display_image?.media_id ?? 'none'}:${item.display_image?.url ?? 'none'}:${item.display_image?.url_expires_at ?? 'none'}`;
   }
 

@@ -4,7 +4,7 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3B.1 Personal Image Continuity, Recovery & Truthful Feedback — local
+**Current package:** R3B.2 Bounded Image Recovery & Complete Upload Outcomes — local
 repository/package `PASS`, independent acceptance pending; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
@@ -17,9 +17,9 @@ R2D.2D.1/D.2/D.3 on `codex/renovation-r2d2d3`; exact D.3 base
 `e8cd4ba441ec1d8ca18421fe5e89a6fcbfe33bd9` and inherited frontend application
 `53fc20001e8d7b1420c7066d48b53656b0987c0d`; independently accepted cumulative R2 HEAD
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`; R3A added contracts/documentation, R3B added the
-bounded owner-image implementation, and R3B.1 corrects its continuity/recovery/presentation on
-`codex/renovation-r3b1`, with tested application code
-`9006e012b081c96d9da3ff196ace07b2788a3ecb`; not merged or deployed
+bounded owner-image implementation, R3B.1 corrected its continuity/recovery/presentation, and
+R3B.2 closes bounded retry/upload/fixture findings on `codex/renovation-r3b2`, with tested
+application code `68723561ca602e8200be023a09e74dbf7314e979`; not merged or deployed
 
 **Next package:** none authorized; R3C is the recommended next bounded slice, while R3D–R3F, R6 and
 R7 remain separate future approvals
@@ -748,6 +748,28 @@ The focused baseline reproduced `4 failed / 96 passed`. Final evidence includes 
 PostgreSQL + Garage + worker + API + browser path. Sole Alembic head remains `20261029_0067`; no
 migration or drift. Production and real user/Catalogue data remain `NOT TESTED`.
 
+## R3B.2 corrective outcome
+
+Independent review accepted R3B.1's backend projection, presentation and successful real-stack
+path, then reproduced three frontend edge cases plus the assigned fixture-cleanup gap. R3B.2 closes
+those findings locally:
+
+- one automatic recovery is bound to logical item/link/source/media identity; renewed URL/expiry
+  remains an exact stale-callback fence but cannot create another automatic allowance;
+- a required replacement survives overlapping media polling, so the latest applicable failure ends
+  pending and exposes a working Retry without reviving deleted media;
+- current upload accounting includes the failing file even when validation, upload intent or direct
+  storage failure leaves no retained media ID, as well as later skipped files;
+- isolated fixture cleanup attempts every exact key, reports precise retry targets, exits nonzero on
+  incomplete storage cleanup and prevents seed from continuing.
+
+The baseline records `6 failed / 106 passed` Angular and `1 failed / 1 passed` cleanup tests. Final
+evidence includes `112` focused and `600` full Angular tests, `3` cleanup tests, optimized web/native
+builds and a real isolated path proving two derivative failures stop after one automatic metadata
+refresh and recover only after explicit Retry. Exact cleanup completed `17/17`; sole Alembic head
+remains `20261029_0067` with no drift. Application backend checks are inherited from R3B.1 because
+no application-backend file changed. Production and real user/Catalogue data remain `NOT TESTED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -765,10 +787,10 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. R3B private-photo priority plus the R3B.1 correction are locally complete; R3B.1 independent
-   acceptance remains pending. Separately authorized packages must address physical-item/photo-
-   workspace continuity, Collection Navigator and ownership-checked selected-collection browsing/
-   Analytics without N+1, cross-currency totals, private-media or financial disclosure.
+4. R3B private-photo priority plus the R3B.1/R3B.2 corrections are locally complete; R3B.2
+   independent acceptance remains pending. Separately authorized packages must address physical-item
+   and photo-workspace continuity, Collection Navigator and ownership-checked selected-collection
+   browsing/Analytics without N+1, cross-currency totals, private-media or financial disclosure.
 
 ## Owner-approved future principle
 
@@ -786,7 +808,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the R3B.1 documentation commit and normal branch push. R3C–R3F, R4, R5, R6, R7, merge,
+Stop after the R3B.2 documentation commit and normal branch push. R3C–R3F, R4, R5, R6, R7, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

@@ -16,6 +16,25 @@
   max-width: 56rem;
 }
 
+.workspace-views {
+  border-bottom: 1px solid var(--smc-border);
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.3rem 0;
+}
+
+.workspace-views button {
+  background: transparent;
+  color: var(--smc-text-muted);
+  flex: 0 0 auto;
+}
+
+.workspace-views button[aria-current='page'] {
+  background: var(--smc-surface-subtle);
+  color: var(--smc-text);
+}
+
 .eyebrow {
   @include data.eyebrow;
 }

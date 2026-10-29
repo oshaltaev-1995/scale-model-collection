@@ -36,6 +36,7 @@ import {
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { CatalogueBatchPublicationPanel } from './catalogue-batch-publication-panel';
+import { CatalogueMediaAuditPanel } from './catalogue-media-audit-panel';
 import { CatalogueMediaAlternatives } from './catalogue-media-alternatives';
 import { CatalogueMediaQueueSummary } from './catalogue-media-queue-summary';
 import { CatalogueMediaReviewGrid } from './catalogue-media-review-grid';
@@ -45,6 +46,7 @@ const SARATOV_MAKER_VALUE = 'group:saratov-lineage';
 @Component({
   imports: [
     CatalogueBatchPublicationPanel,
+    CatalogueMediaAuditPanel,
     CatalogueMediaAlternatives,
     CatalogueMediaPlaceholder,
     CatalogueMediaQueueSummary,
@@ -73,8 +75,12 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   private listGeneration = 0;
   private detailGeneration = 0;
   private focusFrame: number | null = null;
+  private batchHistoryLoaded = false;
 
   protected readonly rows = signal<CatalogueIllustrationReviewItem[]>([]);
+  protected readonly workspaceView = signal<'models' | 'images' | 'attention' | 'history'>(
+    'models',
+  );
   protected readonly manufacturers = signal<CatalogueManufacturer[]>([]);
   protected readonly manufacturerGroups = signal<CatalogueManufacturerGroup[]>([]);
   protected readonly series = signal<CatalogueSeries[]>([]);
@@ -166,8 +172,8 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadManufacturers();
-    this.loadBatchHistory();
     this.routeSubscription = this.route.queryParamMap.subscribe((params) => {
+      this.workspaceView.set(this.validWorkspaceView(params.get('view')));
       this.search = params.get('q') ?? '';
       this.maker = params.get('maker') ?? '';
       this.seriesId = params.get('series') ?? '';
@@ -197,10 +203,26 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       }
       this.comment = '';
       this.notice.set('');
-      this.loadSeries();
-      this.loadItems();
-      if (this.selectedItemId) this.loadDetail(this.selectedItemId);
-      else {
+      if (this.workspaceView() === 'models') {
+        if (!this.batchHistoryLoaded) {
+          this.batchHistoryLoaded = true;
+          this.loadBatchHistory();
+        }
+        this.loadSeries();
+        this.loadItems();
+        if (this.selectedItemId) this.loadDetail(this.selectedItemId);
+        else {
+          this.detail.set(null);
+          this.cohort.set(null);
+        }
+      } else {
+        this.listGeneration += 1;
+        this.detailGeneration += 1;
+        this.listSubscription?.unsubscribe();
+        this.detailSubscription?.unsubscribe();
+        this.cohortSubscription?.unsubscribe();
+        this.loading.set(false);
+        this.detailLoading.set(false);
         this.detail.set(null);
         this.cohort.set(null);
       }
@@ -234,6 +256,25 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
         page: null,
         item: null,
         focus: null,
+      },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  protected setWorkspaceView(view: 'models' | 'images' | 'attention' | 'history'): void {
+    if (view === this.workspaceView()) return;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        view: view === 'models' ? null : view,
+        item: null,
+        focus: null,
+        page: null,
+        cursor: null,
+        audit_page: null,
+        audit_focus: null,
+        selected: view === 'models' ? undefined : null,
+        batch: view === 'models' ? undefined : null,
       },
       queryParamsHandling: 'merge',
     });
@@ -840,6 +881,10 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   private validPage(value: string | null): number {
     const parsed = Number(value);
     return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
+  }
+
+  private validWorkspaceView(value: string | null): 'models' | 'images' | 'attention' | 'history' {
+    return value === 'images' || value === 'attention' || value === 'history' ? value : 'models';
   }
 
   private validQueueState(value: string | null): '' | CatalogueIllustrationQueueState {

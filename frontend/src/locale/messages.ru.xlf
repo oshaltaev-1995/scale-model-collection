@@ -31011,6 +31011,1202 @@
           <context context-type="linenumber">247</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueMediaAuditReviewerNote" datatype="html">
+        <source> Read-only review: you can inspect images and history. Catalogue changes remain available only to the Owner. </source>
+        <target state="final">Режим просмотра: можно изучать изображения и историю. Изменять каталог может только владелец.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">4,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSearch" datatype="html">
+        <source>Search models and images</source>
+        <target state="final">Поиск моделей и изображений</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSearchPlaceholder" datatype="html">
+        <source>Model, manufacturer, article or issue</source>
+        <target state="final">Модель, производитель, артикул или выпуск</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditManufacturer" datatype="html">
+        <source>Manufacturer / publisher</source>
+        <target state="final">Производитель / издатель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditReason" datatype="html">
+        <source>Reason for attention</source>
+        <target state="final">Причина внимания</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAllReasons" datatype="html">
+        <source>All reasons</source>
+        <target state="final">Все причины</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionProcessingFailed" datatype="html">
+        <source> Processing failed </source>
+        <target state="final">Ошибка обработки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">39,41</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">247</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionRights" datatype="html">
+        <source> Rights information is incomplete </source>
+        <target state="final">Не заполнены сведения о правах</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">42,44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">248</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionReview" datatype="html">
+        <source> Review is required </source>
+        <target state="final">Нужна проверка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">45,47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">249</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionSelection" datatype="html">
+        <source> No active image is selected </source>
+        <target state="final">Не выбрано активное изображение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">48,50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">250</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionSuitability" datatype="html">
+        <source> Suitability must be checked again </source>
+        <target state="final">Нужно повторно проверить соответствие</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">51,53</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">251</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionReplacement" datatype="html">
+        <source> The prepared replacement was rejected </source>
+        <target state="final">Подготовленная замена отклонена</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">54,56</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">252</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionPublication" datatype="html">
+        <source> Publication is out of date </source>
+        <target state="final">Публикация устарела</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">57,59</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">253</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionQuickPending" datatype="html">
+        <source> Quick Publish is still running </source>
+        <target state="final">Быстрая публикация ещё выполняется</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">254</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionQuickFailed" datatype="html">
+        <source> Quick Publish needs review </source>
+        <target state="final">Быстрая публикация требует проверки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">63,65</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">255</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionBatchPending" datatype="html">
+        <source> Batch publication is still running </source>
+        <target state="final">Пакетная публикация ещё выполняется</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">66,68</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">256</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionBatchFailed" datatype="html">
+        <source> Batch publication needs review </source>
+        <target state="final">Пакетная публикация требует проверки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">69,72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">257</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventType" datatype="html">
+        <source>Recorded action</source>
+        <target state="final">Записанное действие</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">75,76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAllEvents" datatype="html">
+        <source>All recorded actions</source>
+        <target state="final">Все записанные действия</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">77,78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventSubmitted" datatype="html">
+        <source> Image submitted </source>
+        <target state="final">Изображение добавлено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">79,81</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">341</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventApproved" datatype="html">
+        <source> Image approved </source>
+        <target state="final">Изображение одобрено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">82,84</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">342</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventRejected" datatype="html">
+        <source> Image rejected </source>
+        <target state="final">Изображение отклонено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">85,87</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">343</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventSelection" datatype="html">
+        <source> Active image changed </source>
+        <target state="final">Активное изображение изменено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">88,90</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">347</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventSuitability" datatype="html">
+        <source> Suitability decided </source>
+        <target state="final">Соответствие проверено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">91,93</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">348</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventPublished" datatype="html">
+        <source> Image published </source>
+        <target state="final">Изображение опубликовано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">94,96</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">349</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventRevoked" datatype="html">
+        <source> Publication revoked </source>
+        <target state="final">Публикация отозвана</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">97,99</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">350</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventQuick" datatype="html">
+        <source> Quick Publish step </source>
+        <target state="final">Шаг быстрой публикации</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">100,102</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">353</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventBatch" datatype="html">
+        <source> Batch publication result </source>
+        <target state="final">Результат пакетной публикации</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">103,105</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">354</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditTechnicalState" datatype="html">
+        <source>Technical state</source>
+        <target state="final">Техническое состояние</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">109,110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAllTechnicalStates" datatype="html">
+        <source>All states</source>
+        <target state="final">Все состояния</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">111,112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAwaitingUpload" datatype="html">
+        <source> Awaiting upload </source>
+        <target state="final">Ожидает загрузки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">113,115</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">264</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditProcessing" datatype="html">
+        <source>Processing</source>
+        <target state="final">Обрабатывается</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">115,116</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">266</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPendingReview" datatype="html">
+        <source> Awaiting review </source>
+        <target state="final">Ожидает проверки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">117,119</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">267</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditApproved" datatype="html">
+        <source> Technically approved </source>
+        <target state="final">Технически одобрено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">120,122</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">268</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">367</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">369</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditRejected" datatype="html">
+        <source>Rejected</source>
+        <target state="final">Отклонено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">122,123</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">269</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">368</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">370</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditWithdrawn" datatype="html">
+        <source>Withdrawn</source>
+        <target state="final">Отозвано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">123,124</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">270</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">373</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditHidden" datatype="html">
+        <source>Hidden</source>
+        <target state="final">Скрыто</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">124,125</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">271</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">371</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditDuplicate" datatype="html">
+        <source> Duplicate candidate </source>
+        <target state="final">Дубликат кандидата</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">126,128</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">272</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditFailed" datatype="html">
+        <source>Processing failed</source>
+        <target state="final">Ошибка обработки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">128,130</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">273</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSourceUnknown" datatype="html">
+        <source> Source not evidenced </source>
+        <target state="final">Источник не подтверждён</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">168,170</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">284</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditRights" datatype="html">
+        <source>Rights</source>
+        <target state="final">Права</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">174,175</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">488,489</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAllRights" datatype="html">
+        <source>All rights states</source>
+        <target state="final">Любые сведения о правах</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">176,177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditRightsComplete" datatype="html">
+        <source> Rights recorded </source>
+        <target state="final">Права указаны</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">178,180</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">291</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditRightsIncomplete" datatype="html">
+        <source> Rights incomplete </source>
+        <target state="final">Права не заполнены</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">181,183</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">292</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSelection" datatype="html">
+        <source>Selection</source>
+        <target state="final">Выбор</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">186,187</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAllSelections" datatype="html">
+        <source>Any selection</source>
+        <target state="final">Любой выбор</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">188,189</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSelectionActive" datatype="html">
+        <source>Selected now</source>
+        <target state="final">Выбрано сейчас</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">189,190</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">298</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSelectionHistorical" datatype="html">
+        <source> Selected previously </source>
+        <target state="final">Выбиралось ранее</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">191,193</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">299</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSelectionNone" datatype="html">
+        <source> Never selected </source>
+        <target state="final">Никогда не выбиралось</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">194,196</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSuitability" datatype="html">
+        <source>Suitability</source>
+        <target state="final">Соответствие</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">199,200</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">492,493</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAllSuitability" datatype="html">
+        <source>Any assessment</source>
+        <target state="final">Любая оценка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">201,202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSuitabilityStale" datatype="html">
+        <source> Suitability is out of date </source>
+        <target state="final">Оценка соответствия устарела</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">207,209</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">310</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSuitabilityNone" datatype="html">
+        <source>Not assessed</source>
+        <target state="final">Не оценено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">209,212</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">311</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPublication" datatype="html">
+        <source>Publication</source>
+        <target state="final">Публикация</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">213,214</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAllPublications" datatype="html">
+        <source>Any publication</source>
+        <target state="final">Любая публикация</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">215,216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPublicationCurrent" datatype="html">
+        <source> Visible in the Catalogue </source>
+        <target state="final">Видно в каталоге</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">217,219</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">319</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPublicationHistorical" datatype="html">
+        <source> Published previously </source>
+        <target state="final">Публиковалось ранее</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">220,222</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">320</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPublicationStale" datatype="html">
+        <source> Publication needs update </source>
+        <target state="final">Публикацию нужно обновить</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">223,225</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">321</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPublicationRevoked" datatype="html">
+        <source> Publication revoked </source>
+        <target state="final">Публикация отозвана</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">226,228</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">322</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">375</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPublicationNever" datatype="html">
+        <source> Never published </source>
+        <target state="final">Никогда не публиковалось</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">229,231</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">323</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAutomation" datatype="html">
+        <source>Quick / batch work</source>
+        <target state="final">Быстрая / пакетная работа</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">234,235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAnyAutomation" datatype="html">
+        <source>Any state</source>
+        <target state="final">Любое состояние</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">236,237</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditQuickPending" datatype="html">
+        <source> Quick Publish pending </source>
+        <target state="final">Быстрая публикация ожидает завершения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">238,240</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">331</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditQuickFailed" datatype="html">
+        <source> Quick Publish failed </source>
+        <target state="final">Ошибка быстрой публикации</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">241,243</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">332</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditBatchPending" datatype="html">
+        <source> Batch pending </source>
+        <target state="final">Пакет ожидает завершения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">244,246</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">333</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditBatchFailed" datatype="html">
+        <source> Batch failed </source>
+        <target state="final">Ошибка пакетной публикации</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">247,249</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">334</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditDateFrom" datatype="html">
+        <source>From date</source>
+        <target state="final">Дата от</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">253,254</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditDateTo" datatype="html">
+        <source>To date</source>
+        <target state="final">Дата до</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">257,258</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditExactItemId" datatype="html">
+        <source>Exact model ID</source>
+        <target state="final">Точный ID модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">261,262</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditExactMediaId" datatype="html">
+        <source>Exact image ID</source>
+        <target state="final">Точный ID изображения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">265,266</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditErrorTitle" datatype="html">
+        <source>The media audit could not be loaded</source>
+        <target state="final">Не удалось загрузить аудит изображений</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">288,290</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditLoading" datatype="html">
+        <source> Loading Catalogue images… </source>
+        <target state="final">Загружаем изображения каталога…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">294,296</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditHistoryEmptyTitle" datatype="html">
+        <source>No recorded actions match</source>
+        <target state="final">Подходящих записанных действий нет</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">299,300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditHistoryEmptyBody" datatype="html">
+        <source> Change the filters to inspect another part of the image history. </source>
+        <target state="final">Измените фильтры, чтобы посмотреть другую часть истории изображений.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">301,304</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAuthorizedBy" datatype="html">
+        <source>Authorized by</source>
+        <target state="final">Авторизовано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">345,347</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPerformedBy" datatype="html">
+        <source>Recorded for</source>
+        <target state="final">Записано для</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">347,349</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditLegacyQualified" datatype="html">
+        <source> Qualified legacy evidence; the historical association is limited to what the retained record proves. </source>
+        <target state="final">Ограниченные исторические данные: связь подтверждена только в пределах сохранившейся записи.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">354,356</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOpenHistory" datatype="html">
+        <source>Open model history</source>
+        <target state="final">Открыть историю модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">367,370</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventId" datatype="html">
+        <source>Event ID</source>
+        <target state="final">ID события</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">374,376</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSourceRecord" datatype="html">
+        <source>Recorded source</source>
+        <target state="final">Записанный источник</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">388,390</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEmptyTitle" datatype="html">
+        <source>No images match these filters</source>
+        <target state="final">Нет изображений по этим фильтрам</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">402,403</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEmptyBody" datatype="html">
+        <source> Clear a filter or choose another Catalogue scope. Models without images remain available in the Models view. </source>
+        <target state="final">Сбросьте фильтр или выберите другую область каталога. Модели без изображений доступны в разделе «Модели».</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">404,408</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPreviewUnavailable" datatype="html">
+        <source>Preview unavailable</source>
+        <target state="final">Предпросмотр недоступен</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">422,425</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditMovedAfterMerge" datatype="html">
+        <source> This image is now attached to the surviving model; its original model history is preserved separately. </source>
+        <target state="final">Теперь изображение связано с моделью-победителем; история исходной модели сохранена отдельно.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">452,454</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOpenCandidate" datatype="html">
+        <source>Open this image</source>
+        <target state="final">Открыть это изображение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">464,466</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOpenOriginalHistory" datatype="html">
+        <source>Original model history</source>
+        <target state="final">История исходной модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">476,479</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditMoreFacts" datatype="html">
+        <source>Image facts</source>
+        <target state="final">Сведения об изображении</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">481,483</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditQuickPublish" datatype="html">
+        <source>Quick Publish</source>
+        <target state="final">Быстрая публикация</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">497,498</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditBatch" datatype="html">
+        <source>Batch publication</source>
+        <target state="final">Пакетная публикация</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">503,505</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditPages" datatype="html">
+        <source>Audit pages</source>
+        <target state="final">Страницы аудита</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
+          <context context-type="linenumber">529,530</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditChipSearch" datatype="html">
+        <source>Search: <x id="PH" equiv-text="this.search"/></source>
+        <target state="final">Поиск: <x id="PH" equiv-text="this.search"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSelectedManufacturer" datatype="html">
+        <source>Selected manufacturer</source>
+        <target state="final">Выбранный производитель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditSelectedSeries" datatype="html">
+        <source>Selected series</source>
+        <target state="final">Выбранная серия</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditExactModel" datatype="html">
+        <source>Exact model</source>
+        <target state="final">Точная модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditExactMedia" datatype="html">
+        <source>Exact image</source>
+        <target state="final">Точное изображение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditDateRange" datatype="html">
+        <source>Date range</source>
+        <target state="final">Диапазон дат</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditQuarantined" datatype="html">
+        <source>Queued for processing</source>
+        <target state="final">В очереди на обработку</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">265</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventHidden" datatype="html">
+        <source>Image hidden</source>
+        <target state="final">Изображение скрыто</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">344</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventUnhidden" datatype="html">
+        <source>Image restored</source>
+        <target state="final">Изображение восстановлено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">345</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventWithdrawn" datatype="html">
+        <source>Image withdrawn</source>
+        <target state="final">Изображение отозвано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">346</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventCohortPublished" datatype="html">
+        <source>Historical cohort published</source>
+        <target state="final">Историческая группа опубликована</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">351</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditEventCohortRevoked" datatype="html">
+        <source>Historical cohort revoked</source>
+        <target state="final">Публикация исторической группы отозвана</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">352</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOutcomeSubmitted" datatype="html">
+        <source>Submitted</source>
+        <target state="final">Добавлено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">365</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOutcomeSelected" datatype="html">
+        <source>Selected</source>
+        <target state="final">Выбрано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">366</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOutcomeRestored" datatype="html">
+        <source>Restored</source>
+        <target state="final">Восстановлено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">372</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOutcomeSucceeded" datatype="html">
+        <source>Succeeded</source>
+        <target state="final">Успешно</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">376</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOutcomeSkipped" datatype="html">
+        <source>Skipped</source>
+        <target state="final">Пропущено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">377</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOutcomeFailed" datatype="html">
+        <source>Failed</source>
+        <target state="final">Ошибка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">378</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOutcomeRetryable" datatype="html">
+        <source>Will retry safely</source>
+        <target state="final">Можно безопасно повторить</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">379</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOutcomeStale" datatype="html">
+        <source>Stopped because data changed</source>
+        <target state="final">Остановлено из-за изменения данных</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">380</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditOutcomeBlocked" datatype="html">
+        <source>Blocked</source>
+        <target state="final">Заблокировано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
+          <context context-type="linenumber">381</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditImagesTitle" datatype="html">
+        <source>Catalogue images</source>
+        <target state="final">Изображения каталога</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditImagesIntro" datatype="html">
+        <source> Inspect every current and historical image candidate without changing it. </source>
+        <target state="final">Просматривайте все текущие и исторические варианты изображений без изменений.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">8,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionTitle" datatype="html">
+        <source>Images needing attention</source>
+        <target state="final">Изображения, требующие внимания</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionIntro" datatype="html">
+        <source> See the exact image and the server-derived reason that requires an Owner decision. </source>
+        <target state="final">Посмотрите конкретное изображение и серверную причину, требующую решения владельца.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">14,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditHistoryTitle" datatype="html">
+        <source>Image history</source>
+        <target state="final">История изображений</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditHistoryIntro" datatype="html">
+        <source> Read recorded moderation, suitability, publication and automation outcomes. </source>
+        <target state="final">Просматривайте записанные результаты проверки, соответствия, публикации и автоматизации.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">20,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditViews" datatype="html">
+        <source>Catalogue media workspace views</source>
+        <target state="final">Разделы рабочей области изображений каталога</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditModelsView" datatype="html">
+        <source> Models </source>
+        <target state="final">Модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">44,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditImagesView" datatype="html">
+        <source> Images </source>
+        <target state="final">Изображения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">52,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditAttentionView" datatype="html">
+        <source> Needs attention </source>
+        <target state="final">Требует внимания</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">60,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAuditHistoryView" datatype="html">
+        <source> History </source>
+        <target state="final">История</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">68,72</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

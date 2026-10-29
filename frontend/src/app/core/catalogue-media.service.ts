@@ -335,6 +335,120 @@ export interface CatalogueMediaReviewFilters {
   retryUsed?: boolean;
 }
 
+export type CatalogueMediaAuditView = 'images' | 'attention';
+export type CatalogueMediaAuditLineage = 'manual_upload' | 'factory' | 'migration' | 'unknown';
+export type CatalogueMediaAuditAttentionReason =
+  | 'processing_failed'
+  | 'rights_incomplete'
+  | 'review_needed'
+  | 'missing_active_selection'
+  | 'stale_suitability'
+  | 'rejected_replacement'
+  | 'stale_publication'
+  | 'quick_publish_pending'
+  | 'quick_publish_failed'
+  | 'batch_pending'
+  | 'batch_failed';
+
+export interface CatalogueMediaAuditModelContext {
+  id: string;
+  name: string;
+  manufacturer_id: string;
+  manufacturer_name: string;
+  series_id: string | null;
+  series_name: string | null;
+  editorial_state: string;
+  is_tombstone: boolean;
+  survivor_item_id: string | null;
+}
+
+export interface CatalogueMediaAuditItem {
+  media_id: string;
+  current_item: CatalogueMediaAuditModelContext;
+  original_item: {
+    id: string;
+    name: string;
+    is_tombstone: boolean;
+    survivor_item_id: string | null;
+  };
+  moved_after_merge: boolean;
+  created_at: string;
+  updated_at: string;
+  technical_state: string;
+  error_code: string | null;
+  content_kind: string;
+  media_type: string | null;
+  width: number | null;
+  height: number | null;
+  duplicate_of_id: string | null;
+  lineage: CatalogueMediaAuditLineage;
+  rights_state: 'complete' | 'incomplete';
+  relationship: {
+    selection_state: 'active' | 'historical' | 'unselected';
+    selection_id: string | null;
+    suitability_state: 'suitable' | 'replacement_required' | 'stale' | 'none';
+    decision_id: string | null;
+    publication_state: 'current' | 'historical' | 'stale' | 'revoked' | 'never';
+    publication_id: string | null;
+    currently_public: boolean;
+    quick_publish_state: string | null;
+    batch_state: string | null;
+    batch_result: string | null;
+  };
+  attention_reasons: CatalogueMediaAuditAttentionReason[];
+  preview: { state: 'available' | 'missing'; url: string | null };
+}
+
+export interface CatalogueMediaAuditPage {
+  view: CatalogueMediaAuditView;
+  items: CatalogueMediaAuditItem[];
+  next_cursor: string | null;
+  returned_count: number;
+}
+
+export interface CatalogueMediaAuditHistoryItem {
+  event_id: string;
+  event_type: string;
+  occurred_at: string;
+  catalogue_item: CatalogueMediaAuditModelContext;
+  media_id: string | null;
+  source_kind: string;
+  source_id: string;
+  outcome: string | null;
+  actor_label: string | null;
+  actor_relationship: 'performed_by' | 'authorized_by';
+  legacy_review_basis: 'legacy_current_state' | 'legacy_unmoved_audit' | null;
+  preview: { state: 'available' | 'missing'; url: string | null } | null;
+}
+
+export interface CatalogueMediaAuditHistoryPage {
+  items: CatalogueMediaAuditHistoryItem[];
+  next_cursor: string | null;
+  returned_count: number;
+}
+
+export interface CatalogueMediaAuditFilters {
+  view?: CatalogueMediaAuditView;
+  cursor?: string;
+  limit?: number;
+  q?: string;
+  manufacturerId?: string;
+  seriesId?: string;
+  itemId?: string;
+  mediaId?: string;
+  source?: CatalogueMediaAuditLineage;
+  technicalState?: string;
+  rights?: 'complete' | 'incomplete';
+  selected?: 'active' | 'historical' | 'unselected';
+  suitability?: 'suitable' | 'replacement_required' | 'stale' | 'none';
+  publication?: 'current' | 'historical' | 'stale' | 'revoked' | 'never';
+  attentionReason?: CatalogueMediaAuditAttentionReason;
+  orchestration?: string;
+  dateFrom?: string;
+  dateTo?: string;
+  eventTypes?: string[];
+}
+
 export interface CatalogueMediaUploadIntent {
   submission: CatalogueMediaSubmission;
   upload: {
@@ -670,6 +784,21 @@ export class CatalogueMediaService {
     });
   }
 
+  listMediaAudit(filters: CatalogueMediaAuditFilters = {}): Observable<CatalogueMediaAuditPage> {
+    return this.http.get<CatalogueMediaAuditPage>(`${this.apiBase}/catalogue/review/media/audit`, {
+      params: this.mediaAuditParams(filters, true),
+    });
+  }
+
+  listMediaAuditHistory(
+    filters: CatalogueMediaAuditFilters = {},
+  ): Observable<CatalogueMediaAuditHistoryPage> {
+    return this.http.get<CatalogueMediaAuditHistoryPage>(
+      `${this.apiBase}/catalogue/review/media/audit/history`,
+      { params: this.mediaAuditParams(filters, false) },
+    );
+  }
+
   getForReview(id: string): Observable<CatalogueMediaSubmission> {
     return this.http.get<CatalogueMediaSubmission>(
       `${this.apiBase}/catalogue/review/media/${encodeURIComponent(id)}`,
@@ -727,6 +856,40 @@ export class CatalogueMediaService {
       `${this.apiBase}/catalogue/review/media/${row.id}/illustration-action`,
       { action, reason, review_fingerprint: row.review_fingerprint },
     );
+  }
+
+  private mediaAuditParams(
+    filters: CatalogueMediaAuditFilters,
+    includeCandidateFilters: boolean,
+  ): Record<string, string | number | readonly string[]> {
+    const params: Record<string, string | number | readonly string[]> = {
+      limit: filters.limit ?? 25,
+    };
+    const add = (key: string, value: string | undefined): void => {
+      if (value) params[key] = value;
+    };
+    if (includeCandidateFilters) add('view', filters.view);
+    add('cursor', filters.cursor);
+    add('q', filters.q);
+    add('manufacturer_id', filters.manufacturerId);
+    add('series_id', filters.seriesId);
+    add('item_id', filters.itemId);
+    add('media_id', filters.mediaId);
+    add('source', filters.source);
+    add('date_from', filters.dateFrom);
+    add('date_to', filters.dateTo);
+    if (includeCandidateFilters) {
+      add('technical_state', filters.technicalState);
+      add('rights', filters.rights);
+      add('selected', filters.selected);
+      add('suitability', filters.suitability);
+      add('publication', filters.publication);
+      add('attention_reason', filters.attentionReason);
+      add('orchestration', filters.orchestration);
+    } else if (filters.eventTypes?.length) {
+      params['event_type'] = filters.eventTypes;
+    }
+    return params;
   }
 
   errorMessage(error: unknown): string {

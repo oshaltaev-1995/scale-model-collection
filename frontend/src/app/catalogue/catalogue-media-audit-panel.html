@@ -1,0 +1,543 @@
+<section class="media-audit" [attr.data-view]="view()">
+  @if (!isOwner()) {
+    <p class="reviewer-note" role="note" i18n="@@catalogueMediaAuditReviewerNote">
+      Read-only review: you can inspect images and history. Catalogue changes remain available only
+      to the Owner.
+    </p>
+  }
+
+  <form class="audit-toolbar" (ngSubmit)="applyFilters()">
+    <label class="search-field">
+      <span i18n="@@catalogueMediaAuditSearch">Search models and images</span>
+      <input
+        name="auditSearch"
+        type="search"
+        [(ngModel)]="search"
+        placeholder="Model, manufacturer, article or issue"
+        i18n-placeholder="@@catalogueMediaAuditSearchPlaceholder"
+      />
+    </label>
+    <label>
+      <span i18n="@@catalogueMediaAuditManufacturer">Manufacturer / publisher</span>
+      <select
+        name="auditManufacturer"
+        [(ngModel)]="manufacturerId"
+        (ngModelChange)="manufacturerChanged()"
+      >
+        <option value="" i18n="@@allManufacturers">All manufacturers</option>
+        @for (manufacturer of manufacturers(); track manufacturer.id) {
+          <option [value]="manufacturer.id">{{ manufacturer.name }}</option>
+        }
+      </select>
+    </label>
+    @if (view() === 'attention') {
+      <label>
+        <span i18n="@@catalogueMediaAuditReason">Reason for attention</span>
+        <select name="auditReason" [(ngModel)]="attentionReason">
+          <option value="" i18n="@@catalogueMediaAuditAllReasons">All reasons</option>
+          <option value="processing_failed" i18n="@@catalogueMediaAuditAttentionProcessingFailed">
+            Processing failed
+          </option>
+          <option value="rights_incomplete" i18n="@@catalogueMediaAuditAttentionRights">
+            Rights information is incomplete
+          </option>
+          <option value="review_needed" i18n="@@catalogueMediaAuditAttentionReview">
+            Review is required
+          </option>
+          <option value="missing_active_selection" i18n="@@catalogueMediaAuditAttentionSelection">
+            No active image is selected
+          </option>
+          <option value="stale_suitability" i18n="@@catalogueMediaAuditAttentionSuitability">
+            Suitability must be checked again
+          </option>
+          <option value="rejected_replacement" i18n="@@catalogueMediaAuditAttentionReplacement">
+            The prepared replacement was rejected
+          </option>
+          <option value="stale_publication" i18n="@@catalogueMediaAuditAttentionPublication">
+            Publication is out of date
+          </option>
+          <option value="quick_publish_pending" i18n="@@catalogueMediaAuditAttentionQuickPending">
+            Quick Publish is still running
+          </option>
+          <option value="quick_publish_failed" i18n="@@catalogueMediaAuditAttentionQuickFailed">
+            Quick Publish needs review
+          </option>
+          <option value="batch_pending" i18n="@@catalogueMediaAuditAttentionBatchPending">
+            Batch publication is still running
+          </option>
+          <option value="batch_failed" i18n="@@catalogueMediaAuditAttentionBatchFailed">
+            Batch publication needs review
+          </option>
+        </select>
+      </label>
+    } @else if (view() === 'history') {
+      <label>
+        <span i18n="@@catalogueMediaAuditEventType">Recorded action</span>
+        <select name="auditEvent" [(ngModel)]="eventType">
+          <option value="" i18n="@@catalogueMediaAuditAllEvents">All recorded actions</option>
+          <option value="media.submitted" i18n="@@catalogueMediaAuditEventSubmitted">
+            Image submitted
+          </option>
+          <option value="media.approved" i18n="@@catalogueMediaAuditEventApproved">
+            Image approved
+          </option>
+          <option value="media.rejected" i18n="@@catalogueMediaAuditEventRejected">
+            Image rejected
+          </option>
+          <option value="media.selected" i18n="@@catalogueMediaAuditEventSelection">
+            Active image changed
+          </option>
+          <option value="media.suitability_recorded" i18n="@@catalogueMediaAuditEventSuitability">
+            Suitability decided
+          </option>
+          <option value="publication.item_published" i18n="@@catalogueMediaAuditEventPublished">
+            Image published
+          </option>
+          <option value="publication.item_revoked" i18n="@@catalogueMediaAuditEventRevoked">
+            Publication revoked
+          </option>
+          <option value="automation.quick_step" i18n="@@catalogueMediaAuditEventQuick">
+            Quick Publish step
+          </option>
+          <option value="automation.batch_result" i18n="@@catalogueMediaAuditEventBatch">
+            Batch publication result
+          </option>
+        </select>
+      </label>
+    } @else {
+      <label>
+        <span i18n="@@catalogueMediaAuditTechnicalState">Technical state</span>
+        <select name="auditTechnical" [(ngModel)]="technicalState">
+          <option value="" i18n="@@catalogueMediaAuditAllTechnicalStates">All states</option>
+          <option value="awaiting_upload" i18n="@@catalogueMediaAuditAwaitingUpload">
+            Awaiting upload
+          </option>
+          <option value="processing" i18n="@@catalogueMediaAuditProcessing">Processing</option>
+          <option value="pending_review" i18n="@@catalogueMediaAuditPendingReview">
+            Awaiting review
+          </option>
+          <option value="approved" i18n="@@catalogueMediaAuditApproved">
+            Technically approved
+          </option>
+          <option value="rejected" i18n="@@catalogueMediaAuditRejected">Rejected</option>
+          <option value="withdrawn" i18n="@@catalogueMediaAuditWithdrawn">Withdrawn</option>
+          <option value="hidden" i18n="@@catalogueMediaAuditHidden">Hidden</option>
+          <option value="duplicate" i18n="@@catalogueMediaAuditDuplicate">
+            Duplicate candidate
+          </option>
+          <option value="failed" i18n="@@catalogueMediaAuditFailed">Processing failed</option>
+        </select>
+      </label>
+    }
+
+    <button
+      class="advanced-toggle secondary"
+      type="button"
+      aria-controls="media-audit-advanced"
+      [attr.aria-expanded]="advancedOpen()"
+      (click)="toggleAdvancedFilters()"
+    >
+      <span i18n="@@catalogueIllustrationAllFilters">All filters</span>
+      <span aria-hidden="true">{{ advancedOpen() ? '−' : '+' }}</span>
+    </button>
+
+    <div id="media-audit-advanced" class="advanced-filters" [class.open]="advancedOpen()">
+      <label>
+        <span i18n="@@series">Series</span>
+        <select name="auditSeries" [(ngModel)]="seriesId" [disabled]="filtersLoading()">
+          <option value="" i18n="@@allSeries">All series</option>
+          @for (entry of series(); track entry.id) {
+            <option [value]="entry.id">{{ entry.name }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        <span i18n="@@catalogueIllustrationSourceFilter">Candidate source</span>
+        <select name="auditSource" [(ngModel)]="source">
+          <option value="" i18n="@@catalogueIllustrationSourceAll">All sources</option>
+          <option value="manual_upload" i18n="@@catalogueIllustrationSourceManual">
+            Manual upload
+          </option>
+          <option value="factory" i18n="@@catalogueIllustrationSourceFactory">
+            Factory candidate
+          </option>
+          <option value="migration" i18n="@@catalogueIllustrationSourceMigration">
+            Historical image
+          </option>
+          <option value="unknown" i18n="@@catalogueMediaAuditSourceUnknown">
+            Source not evidenced
+          </option>
+        </select>
+      </label>
+      @if (view() !== 'history') {
+        <label>
+          <span i18n="@@catalogueMediaAuditRights">Rights</span>
+          <select name="auditRights" [(ngModel)]="rights">
+            <option value="" i18n="@@catalogueMediaAuditAllRights">All rights states</option>
+            <option value="complete" i18n="@@catalogueMediaAuditRightsComplete">
+              Rights recorded
+            </option>
+            <option value="incomplete" i18n="@@catalogueMediaAuditRightsIncomplete">
+              Rights incomplete
+            </option>
+          </select>
+        </label>
+        <label>
+          <span i18n="@@catalogueMediaAuditSelection">Selection</span>
+          <select name="auditSelected" [(ngModel)]="selected">
+            <option value="" i18n="@@catalogueMediaAuditAllSelections">Any selection</option>
+            <option value="active" i18n="@@catalogueMediaAuditSelectionActive">Selected now</option>
+            <option value="historical" i18n="@@catalogueMediaAuditSelectionHistorical">
+              Selected previously
+            </option>
+            <option value="unselected" i18n="@@catalogueMediaAuditSelectionNone">
+              Never selected
+            </option>
+          </select>
+        </label>
+        <label>
+          <span i18n="@@catalogueMediaAuditSuitability">Suitability</span>
+          <select name="auditSuitability" [(ngModel)]="suitability">
+            <option value="" i18n="@@catalogueMediaAuditAllSuitability">Any assessment</option>
+            <option value="suitable" i18n="@@catalogueIllustrationSuitable">Suitable</option>
+            <option value="replacement_required" i18n="@@catalogueIllustrationReplacementRequired">
+              Replacement required
+            </option>
+            <option value="stale" i18n="@@catalogueMediaAuditSuitabilityStale">
+              Suitability is out of date
+            </option>
+            <option value="none" i18n="@@catalogueMediaAuditSuitabilityNone">Not assessed</option>
+          </select>
+        </label>
+        <label>
+          <span i18n="@@catalogueMediaAuditPublication">Publication</span>
+          <select name="auditPublication" [(ngModel)]="publication">
+            <option value="" i18n="@@catalogueMediaAuditAllPublications">Any publication</option>
+            <option value="current" i18n="@@catalogueMediaAuditPublicationCurrent">
+              Visible in the Catalogue
+            </option>
+            <option value="historical" i18n="@@catalogueMediaAuditPublicationHistorical">
+              Published previously
+            </option>
+            <option value="stale" i18n="@@catalogueMediaAuditPublicationStale">
+              Publication needs update
+            </option>
+            <option value="revoked" i18n="@@catalogueMediaAuditPublicationRevoked">
+              Publication revoked
+            </option>
+            <option value="never" i18n="@@catalogueMediaAuditPublicationNever">
+              Never published
+            </option>
+          </select>
+        </label>
+        <label>
+          <span i18n="@@catalogueMediaAuditAutomation">Quick / batch work</span>
+          <select name="auditOrchestration" [(ngModel)]="orchestration">
+            <option value="" i18n="@@catalogueMediaAuditAnyAutomation">Any state</option>
+            <option value="quick_publish_pending" i18n="@@catalogueMediaAuditQuickPending">
+              Quick Publish pending
+            </option>
+            <option value="quick_publish_failed" i18n="@@catalogueMediaAuditQuickFailed">
+              Quick Publish failed
+            </option>
+            <option value="batch_pending" i18n="@@catalogueMediaAuditBatchPending">
+              Batch pending
+            </option>
+            <option value="batch_failed" i18n="@@catalogueMediaAuditBatchFailed">
+              Batch failed
+            </option>
+          </select>
+        </label>
+      }
+      <label>
+        <span i18n="@@catalogueMediaAuditDateFrom">From date</span>
+        <input name="auditFrom" type="date" [(ngModel)]="dateFrom" />
+      </label>
+      <label>
+        <span i18n="@@catalogueMediaAuditDateTo">To date</span>
+        <input name="auditTo" type="date" [(ngModel)]="dateTo" />
+      </label>
+      <label>
+        <span i18n="@@catalogueMediaAuditExactItemId">Exact model ID</span>
+        <input name="auditItemId" [(ngModel)]="itemId" inputmode="text" />
+      </label>
+      <label>
+        <span i18n="@@catalogueMediaAuditExactMediaId">Exact image ID</span>
+        <input name="auditMediaId" [(ngModel)]="mediaId" inputmode="text" />
+      </label>
+    </div>
+
+    <div class="filter-actions">
+      <button class="primary" type="submit" i18n="@@applyFilters">Apply filters</button>
+      <button class="secondary" type="button" (click)="clearFilters()" i18n="@@clearFilters">
+        Clear filters
+      </button>
+    </div>
+  </form>
+
+  @if (activeFilterChips().length) {
+    <div class="filter-chips" aria-label="Active filters" i18n-aria-label="@@activeFilters">
+      @for (chip of activeFilterChips(); track chip) {
+        <span>{{ chip }}</span>
+      }
+    </div>
+  }
+
+  @if (error()) {
+    <section class="audit-state error-state" role="alert">
+      <h2 i18n="@@catalogueMediaAuditErrorTitle">The media audit could not be loaded</h2>
+      <p>{{ error() }}</p>
+      <button type="button" (click)="applyFilters()" i18n="@@tryAgain">Try again</button>
+    </section>
+  } @else if (loading()) {
+    <p class="audit-state" role="status" i18n="@@catalogueMediaAuditLoading">
+      Loading Catalogue images…
+    </p>
+  } @else if (view() === 'history') {
+    @if (!events().length) {
+      <section class="audit-state empty-state">
+        <h2 i18n="@@catalogueMediaAuditHistoryEmptyTitle">No recorded actions match</h2>
+        <p i18n="@@catalogueMediaAuditHistoryEmptyBody">
+          Change the filters to inspect another part of the image history.
+        </p>
+      </section>
+    } @else {
+      <ol class="history-feed">
+        @for (event of events(); track event.event_id) {
+          <li
+            class="history-card"
+            [id]="'media-audit-' + (event.media_id ?? event.event_id)"
+            tabindex="-1"
+          >
+            <div class="history-preview">
+              @if (
+                event.preview &&
+                previewAvailable(event.event_id, event.preview.state, event.preview.url)
+              ) {
+                <img
+                  [src]="event.preview.url"
+                  alt=""
+                  (error)="markPreviewUnavailable(event.event_id)"
+                />
+              } @else {
+                <span aria-hidden="true">◇</span>
+              }
+            </div>
+            <div class="history-copy">
+              <div class="history-heading">
+                <div>
+                  <p class="eyebrow">{{ event.catalogue_item.manufacturer_name }}</p>
+                  <h2>{{ event.catalogue_item.name }}</h2>
+                </div>
+                <time [attr.datetime]="event.occurred_at">{{
+                  event.occurred_at | date: 'medium'
+                }}</time>
+              </div>
+              <p class="event-title">{{ eventLabel(event.event_type) }}</p>
+              @if (event.outcome) {
+                <p class="event-outcome" [attr.data-outcome]="event.outcome">
+                  {{ outcomeLabel(event.outcome) }}
+                </p>
+              }
+              @if (event.actor_label) {
+                <p class="actor-copy">
+                  @if (event.actor_relationship === 'authorized_by') {
+                    <span i18n="@@catalogueMediaAuditAuthorizedBy">Authorized by</span>
+                  } @else {
+                    <span i18n="@@catalogueMediaAuditPerformedBy">Recorded for</span>
+                  }
+                  {{ event.actor_label }}
+                </p>
+              }
+              @if (event.legacy_review_basis) {
+                <p class="legacy-note" i18n="@@catalogueMediaAuditLegacyQualified">
+                  Qualified legacy evidence; the historical association is limited to what the
+                  retained record proves.
+                </p>
+              }
+              <div class="card-actions">
+                <a
+                  [routerLink]="['/catalogue/manage/items', event.catalogue_item.id]"
+                  [queryParams]="{
+                    history: 1,
+                    candidate: event.media_id,
+                    return: candidateReturnUrl(event.media_id ?? event.event_id),
+                  }"
+                  i18n="@@catalogueMediaAuditOpenHistory"
+                  >Open model history</a
+                >
+              </div>
+              <details class="technical-details">
+                <summary i18n="@@catalogueIllustrationTechnicalDetails">Technical details</summary>
+                <dl>
+                  <div>
+                    <dt i18n="@@catalogueMediaAuditEventId">Event ID</dt>
+                    <dd>
+                      <code>{{ event.event_id }}</code>
+                    </dd>
+                  </div>
+                  @if (event.media_id) {
+                    <div>
+                      <dt i18n="@@catalogueIllustrationMediaId">Media ID</dt>
+                      <dd>
+                        <code>{{ event.media_id }}</code>
+                      </dd>
+                    </div>
+                  }
+                  <div>
+                    <dt i18n="@@catalogueMediaAuditSourceRecord">Recorded source</dt>
+                    <dd>
+                      {{ event.source_kind }} · <code>{{ event.source_id }}</code>
+                    </dd>
+                  </div>
+                </dl>
+              </details>
+            </div>
+          </li>
+        }
+      </ol>
+    }
+  } @else if (!candidates().length) {
+    <section class="audit-state empty-state">
+      <h2 i18n="@@catalogueMediaAuditEmptyTitle">No images match these filters</h2>
+      <p i18n="@@catalogueMediaAuditEmptyBody">
+        Clear a filter or choose another Catalogue scope. Models without images remain available in
+        the Models view.
+      </p>
+    </section>
+  } @else {
+    <div class="candidate-grid">
+      @for (row of candidates(); track row.media_id) {
+        <article class="candidate-card" [id]="'media-audit-' + row.media_id" tabindex="-1">
+          <div class="candidate-preview">
+            @if (previewAvailable(row.media_id, row.preview.state, row.preview.url)) {
+              <img
+                [src]="row.preview.url"
+                [alt]="row.current_item.manufacturer_name + ' ' + row.current_item.name"
+                (error)="markPreviewUnavailable(row.media_id)"
+              />
+            } @else {
+              <div class="preview-fallback">
+                <span aria-hidden="true">◇</span>
+                <span i18n="@@catalogueMediaAuditPreviewUnavailable">Preview unavailable</span>
+              </div>
+            }
+          </div>
+          <div class="candidate-copy">
+            <p class="eyebrow">{{ row.current_item.manufacturer_name }}</p>
+            <h2>{{ row.current_item.name }}</h2>
+            @if (row.current_item.series_name) {
+              <p class="model-context">{{ row.current_item.series_name }}</p>
+            }
+            <div class="primary-statuses">
+              <span [attr.data-state]="row.technical_state">{{
+                technicalLabel(row.technical_state)
+              }}</span>
+              <span [attr.data-state]="row.relationship.selection_state">{{
+                selectionLabel(row.relationship.selection_state)
+              }}</span>
+              <span [attr.data-state]="row.relationship.publication_state">{{
+                publicationLabel(row.relationship.publication_state)
+              }}</span>
+            </div>
+            @if (view() === 'attention' && row.attention_reasons.length) {
+              <ul class="attention-list">
+                @for (reason of row.attention_reasons; track reason) {
+                  <li>{{ attentionLabel(reason) }}</li>
+                }
+              </ul>
+            }
+            @if (row.moved_after_merge) {
+              <p class="merge-context" i18n="@@catalogueMediaAuditMovedAfterMerge">
+                This image is now attached to the surviving model; its original model history is
+                preserved separately.
+              </p>
+            }
+            <div class="card-actions">
+              <a
+                [routerLink]="['/catalogue/manage/items', row.current_item.id]"
+                [queryParams]="{
+                  candidate: row.media_id,
+                  return: candidateReturnUrl(row.media_id),
+                }"
+                i18n="@@catalogueMediaAuditOpenCandidate"
+                >Open this image</a
+              >
+              @if (row.moved_after_merge) {
+                <a
+                  class="secondary-link"
+                  [routerLink]="['/catalogue/manage/items', row.original_item.id]"
+                  [queryParams]="{
+                    history: 1,
+                    candidate: row.media_id,
+                    return: candidateReturnUrl(row.media_id),
+                  }"
+                  i18n="@@catalogueMediaAuditOpenOriginalHistory"
+                  >Original model history</a
+                >
+              }
+            </div>
+            <details class="technical-details">
+              <summary i18n="@@catalogueMediaAuditMoreFacts">Image facts</summary>
+              <dl>
+                <div>
+                  <dt i18n="@@catalogueIllustrationSourceFilter">Candidate source</dt>
+                  <dd>{{ lineageLabel(row.lineage) }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@catalogueMediaAuditRights">Rights</dt>
+                  <dd>{{ rightsLabel(row.rights_state) }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@catalogueMediaAuditSuitability">Suitability</dt>
+                  <dd>{{ suitabilityLabel(row.relationship.suitability_state) }}</dd>
+                </div>
+                @if (row.relationship.quick_publish_state) {
+                  <div>
+                    <dt i18n="@@catalogueMediaAuditQuickPublish">Quick Publish</dt>
+                    <dd>{{ row.relationship.quick_publish_state }}</dd>
+                  </div>
+                }
+                @if (row.relationship.batch_state) {
+                  <div>
+                    <dt i18n="@@catalogueMediaAuditBatch">Batch publication</dt>
+                    <dd>
+                      {{ row.relationship.batch_state }}
+                      @if (row.relationship.batch_result) {
+                        · {{ outcomeLabel(row.relationship.batch_result) }}
+                      }
+                    </dd>
+                  </div>
+                }
+                <div>
+                  <dt i18n="@@catalogueIllustrationMediaId">Media ID</dt>
+                  <dd>
+                    <code>{{ row.media_id }}</code>
+                  </dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  @if (!loading() && !error() && (candidates().length || events().length)) {
+    <nav
+      class="cursor-navigation"
+      aria-label="Audit pages"
+      i18n-aria-label="@@catalogueMediaAuditPages"
+    >
+      <button type="button" (click)="previousPage()" [disabled]="pageNumber() <= 1">
+        <span aria-hidden="true">←</span>
+        <span i18n="@@previous">Previous</span>
+      </button>
+      <span><span i18n="@@page">Page</span> {{ pageNumber() }}</span>
+      <button type="button" (click)="nextPage()" [disabled]="!nextCursor()">
+        <span i18n="@@next">Next</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </nav>
+  }
+</section>

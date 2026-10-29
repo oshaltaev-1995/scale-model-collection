@@ -21,6 +21,7 @@ const failedMediaId = '72d2d000-0000-4000-8000-000000000003';
 const noMediaItemId = '72d2d000-0000-4000-8000-000000000010';
 const privateSentinel = 'R2D2C-PRIVATE-EVIDENCE-STORAGE-SENTINEL';
 const evidenceDirectory = process.env['SMC_R2D2D_EVIDENCE_DIR'];
+const captureScreenshots = process.env['SMC_R2D2D_CAPTURE_SCREENSHOTS'] !== '0';
 
 interface AuditCandidate {
   media_id: string;
@@ -205,7 +206,16 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await expect(page.getByRole('heading', { level: 1, name: 'Catalogue images' })).toBeVisible();
     const search = page.getByRole('searchbox', { name: 'Search models and images' });
     await search.fill('Moskvich');
+    const initialFilteredResponse = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === '/api/v1/catalogue/review/media/audit' &&
+        url.searchParams.get('view') === 'images' &&
+        url.searchParams.get('q') === 'Moskvich'
+      );
+    });
     await page.getByRole('button', { name: 'Apply filters' }).click();
+    expect((await initialFilteredResponse).status()).toBe(200);
     await expect(page).toHaveURL(/view=images.*q=Moskvich|q=Moskvich.*view=images/u);
     const historicalCard = page.locator(`#media-audit-media-${mediaId}`);
     const alternativeCard = page.locator(`#media-audit-media-${alternativeMediaId}`);
@@ -217,7 +227,10 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await expectNoOverflow(page);
     await capture(page, '01-images-exact-facts-en-light-1440.png');
 
-    await alternativeCard.getByRole('link', { name: 'Open this image' }).click();
+    const openAlternative = alternativeCard.getByRole('link', { name: 'Open this image' });
+    await openAlternative.focus();
+    await expect(openAlternative).toBeFocused();
+    await openAlternative.press('Enter');
     await expect(page).toHaveURL(
       new RegExp(`/catalogue/manage/items/${liveItemId}.*candidate=${alternativeMediaId}`, 'u'),
     );
@@ -225,6 +238,63 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
     await expect(page).toHaveURL(/catalogue\/media-review.*audit_focus=/u);
     await expect(alternativeCard).toBeFocused();
+
+    await search.fill('Модель для проверки страниц');
+    const changedFilterResponse = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === '/api/v1/catalogue/review/media/audit' &&
+        url.searchParams.get('q') === 'Модель для проверки страниц'
+      );
+    });
+    await page.getByRole('button', { name: 'Apply filters' }).click();
+    expect((await changedFilterResponse).status()).toBe(200);
+    await expect(page.locator('.candidate-card')).toHaveCount(25);
+    await expect(page.getByLabel('Active filters')).toContainText('Модель для проверки страниц');
+
+    const clearedFilterResponse = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return url.pathname === '/api/v1/catalogue/review/media/audit' && !url.searchParams.has('q');
+    });
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    expect((await clearedFilterResponse).status()).toBe(200);
+    await expect(page).not.toHaveURL(/(?:\?|&)q=/u);
+    await expect(page.getByLabel('Active filters')).toHaveCount(0);
+
+    const backToChangedResponse = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === '/api/v1/catalogue/review/media/audit' &&
+        url.searchParams.get('q') === 'Модель для проверки страниц'
+      );
+    });
+    await page.goBack();
+    expect((await backToChangedResponse).status()).toBe(200);
+    await expect(page.getByLabel('Active filters')).toContainText('Модель для проверки страниц');
+    await expect(page.locator('.candidate-card')).toHaveCount(25);
+
+    const backToInitialResponse = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === '/api/v1/catalogue/review/media/audit' &&
+        url.searchParams.get('q') === 'Moskvich'
+      );
+    });
+    await page.goBack();
+    expect((await backToInitialResponse).status()).toBe(200);
+    await expect(page.getByLabel('Active filters')).toContainText('Moskvich');
+    await expect(page.locator(`#media-audit-media-${alternativeMediaId}`)).toBeVisible();
+
+    const forwardToChangedResponse = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === '/api/v1/catalogue/review/media/audit' &&
+        url.searchParams.get('q') === 'Модель для проверки страниц'
+      );
+    });
+    await page.goForward();
+    expect((await forwardToChangedResponse).status()).toBe(200);
+    await expect(page.getByLabel('Active filters')).toContainText('Модель для проверки страниц');
 
     await page.goto(
       `${englishOrigin}/catalogue/media-review?view=images&q=${encodeURIComponent('Модель для проверки страниц')}`,
@@ -324,7 +394,42 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await expectNoOverflow(page);
     await capture(page, '03-attention-reason-ru-dark-390.png');
 
+    const imagesFromAttentionResponse = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === '/api/v1/catalogue/review/media/audit' &&
+        url.searchParams.get('view') === 'images' &&
+        !url.searchParams.has('attention_reason')
+      );
+    });
+    const imagesView = page.getByRole('button', { name: 'Изображения' });
+    await imagesView.focus();
+    await expect(imagesView).toBeFocused();
+    await imagesView.press('Enter');
+    expect((await imagesFromAttentionResponse).status()).toBe(200);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Изображения каталога' }),
+    ).toBeVisible();
+    expect(new URL(page.url()).searchParams.has('reason')).toBe(false);
+
     await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto(
+      `${englishOrigin}/catalogue/media-review?view=history&event=media.approved&audit_media=${mediaId}`,
+    );
+    await expect(page.locator('.history-card').first()).toBeVisible();
+    const imagesFromHistoryResponse = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === '/api/v1/catalogue/review/media/audit' &&
+        url.searchParams.get('view') === 'images' &&
+        !url.searchParams.has('event_type')
+      );
+    });
+    await page.getByRole('button', { name: 'Images' }).click();
+    expect((await imagesFromHistoryResponse).status()).toBe(200);
+    await expect(page.locator(`#media-audit-media-${mediaId}`)).toBeVisible();
+    expect(new URL(page.url()).searchParams.has('event')).toBe(false);
+
     await page.goto(`${englishOrigin}/catalogue/media-review?view=history&audit_media=${mediaId}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Image history' })).toBeVisible();
     await expect(page.locator('.history-card').nth(1)).toBeVisible();
@@ -499,7 +604,7 @@ async function captureAt(page: Page, locator: Locator, filename: string): Promis
 }
 
 async function capture(page: Page, filename: string): Promise<void> {
-  if (!evidenceDirectory) return;
+  if (!evidenceDirectory || !captureScreenshots) return;
   await mkdir(evidenceDirectory, { recursive: true });
   await page.evaluate(() => {
     document.querySelector<HTMLElement>('.skip-link')?.style.setProperty('visibility', 'hidden');

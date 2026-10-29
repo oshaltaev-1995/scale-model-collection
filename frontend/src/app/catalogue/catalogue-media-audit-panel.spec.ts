@@ -245,6 +245,66 @@ describe('CatalogueMediaAuditPanel', () => {
     });
   });
 
+  it('clears attention and history-only filters before issuing an Images request', () => {
+    queryParams.next(
+      convertToParamMap({ view: 'attention', reason: 'processing_failed', q: 'failed model' }),
+    );
+    fixture.detectChanges();
+    expect(api.listMediaAudit).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        view: 'attention',
+        q: 'failed model',
+        attentionReason: 'processing_failed',
+      }),
+    );
+
+    router.navigate.mockClear();
+    queryParams.next(
+      convertToParamMap({ view: 'images', reason: 'processing_failed', q: 'failed model' }),
+    );
+    fixture.detectChanges();
+    expect(api.listMediaAudit).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        view: 'images',
+        q: 'failed model',
+        attentionReason: undefined,
+      }),
+    );
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: expect.objectContaining({ reason: null }),
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+
+    queryParams.next(
+      convertToParamMap({ view: 'history', event: 'media.approved', q: 'approved model' }),
+    );
+    fixture.detectChanges();
+    expect(api.listMediaAuditHistory).toHaveBeenLastCalledWith(
+      expect.objectContaining({ q: 'approved model', eventTypes: ['media.approved'] }),
+    );
+
+    router.navigate.mockClear();
+    queryParams.next(
+      convertToParamMap({ view: 'images', event: 'media.approved', q: 'approved model' }),
+    );
+    fixture.detectChanges();
+    expect(api.listMediaAudit).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        view: 'images',
+        q: 'approved model',
+        eventTypes: undefined,
+      }),
+    );
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: expect.objectContaining({ event: null }),
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  });
+
   it('uses a bounded explicit cursor path for next and previous pages', () => {
     api.listMediaAudit.mockReturnValue(
       of({ ...page([candidate()]), next_cursor: 'cursor-for-page-2' }),

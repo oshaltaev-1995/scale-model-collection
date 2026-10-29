@@ -79,8 +79,13 @@ describe('LocalCollectionService', () => {
     const original = new File([new Uint8Array([1, 2, 3, 4, 5])], 'same-name.jpg', {
       type: 'image/jpeg',
     });
-    await service.addPhoto(firstItemId, original);
-    await service.addPhoto(firstItemId, original);
+    const firstPhoto = await service.addPhoto(firstItemId, original);
+    const secondPhoto = await service.addPhoto(
+      firstItemId,
+      new File([new Uint8Array([5, 4, 3, 2, 1])], 'other.jpg', { type: 'image/jpeg' }),
+    );
+    await service.reorderPhotos(firstItemId, [secondPhoto.id, firstPhoto.id]);
+    await service.setPrimaryPhoto(firstItemId, secondPhoto.id);
 
     expect((await service.listItems(source.id)).length).toBe(100);
     const reopened = new LocalCollectionService();
@@ -108,7 +113,9 @@ describe('LocalCollectionService', () => {
     const restoredFirst = restoredItems.find((row) => row.price === '1250.50')!;
     expect(restoredFirst.catalogueItemId).toBe('b5cab3c2-412e-460e-accf-e8378aa629f2');
     const photos = await service.listPhotos(restoredFirst.id);
-    expect(photos.map((photo) => photo.filename)).toEqual(['same-name.jpg', 'same-name.jpg']);
+    expect(photos.map((photo) => photo.filename)).toEqual(['other.jpg', 'same-name.jpg']);
+    expect(photos.map((photo) => photo.isPrimary)).toEqual([true, false]);
+    expect(photos.map((photo) => photo.sortOrder)).toEqual([0, 1]);
     expect(
       await Promise.all(
         photos.map(async (photo) => [
@@ -116,7 +123,7 @@ describe('LocalCollectionService', () => {
         ]),
       ),
     ).toEqual([
-      [1, 2, 3, 4, 5],
+      [5, 4, 3, 2, 1],
       [1, 2, 3, 4, 5],
     ]);
 
@@ -127,6 +134,43 @@ describe('LocalCollectionService', () => {
     });
     expect(await service.listCollections()).toHaveLength(3);
   }, 30_000);
+
+  it('keeps photo commands item-scoped and promotes a deterministic primary after deletion', async () => {
+    const collection = await service.createCollection('Photo commands');
+    const firstItem = await service.saveItem(collection.id, { name: 'First item' });
+    const secondItem = await service.saveItem(collection.id, { name: 'Second item' });
+    const first = await service.addPhoto(
+      firstItem.id,
+      new File([new Uint8Array([1])], 'first.jpg', { type: 'image/jpeg' }),
+    );
+    const second = await service.addPhoto(
+      firstItem.id,
+      new File([new Uint8Array([2])], 'second.jpg', { type: 'image/jpeg' }),
+    );
+    const unrelated = await service.addPhoto(
+      secondItem.id,
+      new File([new Uint8Array([3])], 'unrelated.jpg', { type: 'image/jpeg' }),
+    );
+
+    await expect(service.setPrimaryPhoto(firstItem.id, unrelated.id)).rejects.toThrow(
+      'LOCAL_PHOTO_SCOPE',
+    );
+    await expect(service.reorderPhotos(firstItem.id, [first.id, unrelated.id])).rejects.toThrow(
+      'LOCAL_PHOTO_SCOPE',
+    );
+    await expect(service.deletePhoto({ ...unrelated, itemId: firstItem.id })).rejects.toThrow(
+      'LOCAL_PHOTO_SCOPE',
+    );
+
+    await service.setPrimaryPhoto(firstItem.id, second.id);
+    await service.deletePhoto(second);
+    expect(await service.listPhotos(firstItem.id)).toMatchObject([
+      { id: first.id, sortOrder: 0, isPrimary: true },
+    ]);
+    expect(await service.listPhotos(secondItem.id)).toMatchObject([
+      { id: unrelated.id, sortOrder: 0, isPrimary: true },
+    ]);
+  });
 
   it('rejects unsafe paths before creating local data', async () => {
     const collection = await service.createCollection('Security source');

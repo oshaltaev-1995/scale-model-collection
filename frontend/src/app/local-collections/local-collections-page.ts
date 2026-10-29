@@ -48,6 +48,9 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected readonly restorePreview = signal<LocalRestorePreview | null>(null);
   protected readonly restoreFilename = signal('');
   protected readonly showItemForm = signal(false);
+  private editorPhotoGeneration = 0;
+  private itemPhotoGeneration = 0;
+  private photoFocusAfterRefresh = '';
   protected newCollectionName = '';
   protected search = '';
   protected restoreFile: File | null = null;
@@ -61,6 +64,8 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.editorPhotoGeneration += 1;
+    this.itemPhotoGeneration += 1;
     this.revokeEditorPhotoUrls();
     this.revokeItemPhotoUrls();
   }
@@ -124,6 +129,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   protected cancelItem(): void {
+    this.editorPhotoGeneration += 1;
     this.selectedItem.set(null);
     this.showItemForm.set(false);
     this.revokeEditorPhotoUrls();
@@ -170,12 +176,44 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected async deletePhoto(photo: LocalPhoto): Promise<void> {
     if (!confirm($localize`:@@localDeletePhotoConfirm:Delete this local photo?`)) return;
     await this.run(async () => {
+      const rows = this.photos();
+      const index = rows.findIndex((row) => row.id === photo.id);
+      this.photoFocusAfterRefresh = rows[index + 1]?.id ?? rows[index - 1]?.id ?? '';
       await this.storage.deletePhoto(photo);
       const item = this.selectedItem();
       if (item) await this.loadPhotos(item.id);
       await this.refreshItemPhotos(this.items());
       await this.updateEstimate();
     });
+  }
+
+  protected async makePhotoPrimary(photo: LocalPhoto): Promise<void> {
+    const item = this.selectedItem();
+    if (!item || photo.itemId !== item.id || photo.isPrimary) return;
+    await this.run(async () => {
+      this.photoFocusAfterRefresh = photo.id;
+      await this.storage.setPrimaryPhoto(item.id, photo.id);
+      await this.loadPhotos(item.id);
+      await this.refreshItemPhotos(this.items());
+      this.status.set($localize`:@@localPhotoPrimarySaved:Primary photo updated.`);
+    });
+  }
+
+  protected async movePhoto(photo: LocalPhoto, offset: -1 | 1): Promise<void> {
+    const item = this.selectedItem();
+    if (!item || photo.itemId !== item.id || !this.canMovePhoto(photo, offset)) return;
+    await this.run(async () => {
+      this.photoFocusAfterRefresh = photo.id;
+      await this.storage.movePhoto(item.id, photo.id, offset);
+      await this.loadPhotos(item.id);
+      await this.refreshItemPhotos(this.items());
+      this.status.set($localize`:@@localPhotoOrderSaved:Photo order updated.`);
+    });
+  }
+
+  protected canMovePhoto(photo: LocalPhoto, offset: -1 | 1): boolean {
+    const index = this.photos().findIndex((row) => row.id === photo.id);
+    return index >= 0 && index + offset >= 0 && index + offset < this.photos().length;
   }
 
   protected async applySearch(): Promise<void> {
@@ -295,6 +333,18 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     return $localize`:@@deleteLocalPhotoNamed:Delete photo ${filename}:PHOTO_NAME:`;
   }
 
+  protected makePhotoPrimaryLabel(filename: string): string {
+    return $localize`:@@makeLocalPhotoPrimaryNamed:Make ${filename}:PHOTO_NAME: the primary photo`;
+  }
+
+  protected movePhotoLeftLabel(filename: string): string {
+    return $localize`:@@moveLocalPhotoLeftNamed:Move ${filename}:PHOTO_NAME: earlier`;
+  }
+
+  protected movePhotoRightLabel(filename: string): string {
+    return $localize`:@@moveLocalPhotoRightNamed:Move ${filename}:PHOTO_NAME: later`;
+  }
+
   protected openPhotoViewer(photo: LocalPhoto): void {
     this.photoViewerId.set(photo.id);
   }
@@ -351,12 +401,33 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   private async loadPhotos(itemId: string): Promise<void> {
+    const generation = ++this.editorPhotoGeneration;
     this.revokeEditorPhotoUrls();
-    const result = [];
+    this.photos.set([]);
+    const result: (LocalPhoto & { url: string })[] = [];
+    let unavailable = false;
     for (const photo of await this.storage.listPhotos(itemId)) {
-      result.push({ ...photo, url: URL.createObjectURL(await this.storage.photoBlob(photo)) });
+      try {
+        result.push({ ...photo, url: URL.createObjectURL(await this.storage.photoBlob(photo)) });
+      } catch {
+        unavailable = true;
+      }
+    }
+    if (
+      generation !== this.editorPhotoGeneration ||
+      this.selectedItem()?.id !== itemId ||
+      !this.showItemForm()
+    ) {
+      for (const photo of result) URL.revokeObjectURL(photo.url);
+      return;
     }
     this.photos.set(result);
+    if (unavailable) {
+      this.error.set(
+        $localize`:@@localPhotoUnavailable:One or more local photos could not be opened. Your item data was not changed.`,
+      );
+    }
+    this.restorePhotoFocus();
   }
 
   private revokeEditorPhotoUrls(): void {
@@ -364,19 +435,46 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   private async refreshItemPhotos(items: LocalCollectionItem[]): Promise<void> {
+    const generation = ++this.itemPhotoGeneration;
     this.revokeItemPhotoUrls();
     const urls: Record<string, string> = {};
     await Promise.all(
       items.map(async (item) => {
         try {
-          const first = (await this.storage.listPhotos(item.id))[0];
-          if (first) urls[item.id] = URL.createObjectURL(await this.storage.photoBlob(first));
+          const photos = await this.storage.listPhotos(item.id);
+          const primary = photos.find((photo) => photo.isPrimary) ?? photos[0];
+          if (primary) urls[item.id] = URL.createObjectURL(await this.storage.photoBlob(primary));
         } catch {
           // A missing local photo must not make the rest of the collection unreadable.
         }
       }),
     );
+    if (generation !== this.itemPhotoGeneration) {
+      for (const url of Object.values(urls)) URL.revokeObjectURL(url);
+      return;
+    }
     this.itemPhotoUrls.set(urls);
+  }
+
+  private restorePhotoFocus(): void {
+    const mediaId = this.photoFocusAfterRefresh;
+    if (!mediaId) return;
+    const itemId = this.selectedItem()?.id;
+    const generation = this.editorPhotoGeneration;
+    this.photoFocusAfterRefresh = '';
+    setTimeout(() => {
+      if (
+        generation !== this.editorPhotoGeneration ||
+        !itemId ||
+        this.selectedItem()?.id !== itemId
+      ) {
+        return;
+      }
+      const card = [...document.querySelectorAll<HTMLElement>('[data-local-photo-id]')].find(
+        (element) => element.dataset['localPhotoId'] === mediaId,
+      );
+      card?.querySelector<HTMLElement>('button')?.focus();
+    });
   }
 
   private revokeItemPhotoUrls(): void {

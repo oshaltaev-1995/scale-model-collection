@@ -215,6 +215,7 @@ export class LocalCollectionService {
 
   async addPhoto(itemId: string, file: File): Promise<LocalPhoto> {
     if (!file.type.startsWith('image/')) throw new Error('LOCAL_PHOTO_TYPE');
+    if (!(await this.getItem(itemId))) throw new Error('LOCAL_ITEM_SCOPE');
     const existing = await this.listPhotos(itemId);
     const photo: LocalPhoto = {
       id: crypto.randomUUID(),
@@ -244,7 +245,40 @@ export class LocalCollectionService {
 
   async listPhotos(itemId: string): Promise<LocalPhoto[]> {
     const photos = await this.byIndex<LocalPhoto>('photos', 'itemId', itemId);
-    return photos.sort((left, right) => left.sortOrder - right.sortOrder);
+    return normalizePhotos(photos);
+  }
+
+  async setPrimaryPhoto(itemId: string, photoId: string): Promise<LocalPhoto[]> {
+    return this.mutatePhotos(itemId, (photos) => {
+      if (!photos.some((photo) => photo.id === photoId)) throw new Error('LOCAL_PHOTO_SCOPE');
+      return photos.map((photo) => ({ ...photo, isPrimary: photo.id === photoId }));
+    });
+  }
+
+  async reorderPhotos(itemId: string, orderedPhotoIds: string[]): Promise<LocalPhoto[]> {
+    return this.mutatePhotos(itemId, (photos) => {
+      if (
+        orderedPhotoIds.length !== photos.length ||
+        new Set(orderedPhotoIds).size !== photos.length ||
+        orderedPhotoIds.some((id) => !photos.some((photo) => photo.id === id))
+      ) {
+        throw new Error('LOCAL_PHOTO_SCOPE');
+      }
+      const order = new Map(orderedPhotoIds.map((id, index) => [id, index]));
+      return [...photos].sort((left, right) => order.get(left.id)! - order.get(right.id)!);
+    });
+  }
+
+  async movePhoto(itemId: string, photoId: string, offset: -1 | 1): Promise<LocalPhoto[]> {
+    return this.mutatePhotos(itemId, (photos) => {
+      const index = photos.findIndex((photo) => photo.id === photoId);
+      const target = index + offset;
+      if (index < 0) throw new Error('LOCAL_PHOTO_SCOPE');
+      if (target < 0 || target >= photos.length) return photos;
+      const ordered = [...photos];
+      [ordered[index], ordered[target]] = [ordered[target], ordered[index]];
+      return ordered;
+    });
   }
 
   async photoBlob(photo: LocalPhoto): Promise<Blob> {
@@ -262,8 +296,8 @@ export class LocalCollectionService {
   }
 
   async deletePhoto(photo: LocalPhoto): Promise<void> {
-    await this.remove('photos', photo.id);
-    if (photo.storage === 'opfs') await this.deleteOpfs(photo.id);
+    const removed = await this.deletePhotoRecord(photo.itemId, photo.id);
+    if (removed.storage === 'opfs') await this.deleteOpfs(removed.id);
   }
 
   async stats(collectionId: string): Promise<LocalCollectionStats> {
@@ -368,7 +402,11 @@ export class LocalCollectionService {
         itemMap.set(sourceId, item.id);
         createdItems.push(item.id);
       }
-      for (const source of tables.Media) {
+      const importedPhotos = new Map<
+        string,
+        { photo: LocalPhoto; source: JsonRecord; sourceIndex: number }[]
+      >();
+      for (const [sourceIndex, source] of tables.Media.entries()) {
         const targetItem = itemMap.get(String(source['collection_item_id']));
         const path = String(source['archive_path'] ?? '');
         const body = archive.files[path];
@@ -388,6 +426,22 @@ export class LocalCollectionService {
           ),
         );
         createdPhotos.push(photo);
+        const group = importedPhotos.get(targetItem) ?? [];
+        group.push({ photo, source, sourceIndex });
+        importedPhotos.set(targetItem, group);
+      }
+      for (const [targetItem, group] of importedPhotos) {
+        const ordered = [...group].sort((left, right) => {
+          const leftOrder = portablePhotoOrder(left.source['sort_order'], left.sourceIndex);
+          const rightOrder = portablePhotoOrder(right.source['sort_order'], right.sourceIndex);
+          return leftOrder - rightOrder || left.sourceIndex - right.sourceIndex;
+        });
+        await this.reorderPhotos(
+          targetItem,
+          ordered.map(({ photo }) => photo.id),
+        );
+        const primary = ordered.find(({ source }) => source['is_primary'] === true) ?? ordered[0];
+        if (primary) await this.setPrimaryPhoto(targetItem, primary.photo.id);
       }
       return {
         collections: createdCollections.length,
@@ -595,6 +649,70 @@ export class LocalCollectionService {
   private async byIndex<T>(store: string, index: string, key: IDBValidKey): Promise<T[]> {
     const db = await this.open();
     return requestResult<T[]>(db.transaction(store).objectStore(store).index(index).getAll(key));
+  }
+
+  private async mutatePhotos(
+    itemId: string,
+    mutation: (photos: LocalPhoto[]) => LocalPhoto[],
+  ): Promise<LocalPhoto[]> {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction('photos', 'readwrite');
+      const store = transaction.objectStore('photos');
+      const request = store.index('itemId').getAll(itemId);
+      let result: LocalPhoto[] = [];
+      request.onsuccess = () => {
+        try {
+          const current = normalizePhotos(request.result as LocalPhoto[]);
+          result = normalizePhotos(
+            mutation(current).map((photo, sortOrder) => ({ ...photo, sortOrder })),
+          );
+          if (
+            result.length !== current.length ||
+            new Set(result.map((photo) => photo.id)).size !== current.length ||
+            result.some((photo) => photo.itemId !== itemId)
+          ) {
+            throw new Error('LOCAL_PHOTO_SCOPE');
+          }
+          for (const photo of result) store.put(photo);
+        } catch (error) {
+          transaction.abort();
+          reject(error);
+        }
+      };
+      request.onerror = () => reject(request.error);
+      transaction.oncomplete = () => resolve(result);
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error ?? new Error('LOCAL_DATABASE_ABORTED'));
+    });
+  }
+
+  private async deletePhotoRecord(itemId: string, photoId: string): Promise<LocalPhoto> {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction('photos', 'readwrite');
+      const store = transaction.objectStore('photos');
+      const request = store.index('itemId').getAll(itemId);
+      let removed: LocalPhoto | undefined;
+      request.onsuccess = () => {
+        try {
+          const photos = normalizePhotos(request.result as LocalPhoto[]);
+          removed = photos.find((photo) => photo.id === photoId);
+          if (!removed) throw new Error('LOCAL_PHOTO_SCOPE');
+          store.delete(photoId);
+          for (const photo of normalizePhotos(photos.filter((row) => row.id !== photoId))) {
+            store.put(photo);
+          }
+        } catch (error) {
+          transaction.abort();
+          reject(error);
+        }
+      };
+      request.onerror = () => reject(request.error);
+      transaction.oncomplete = () => resolve(removed!);
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error ?? new Error('LOCAL_DATABASE_ABORTED'));
+    });
   }
 
   private async opfsRoot(): Promise<FileSystemDirectoryHandle | null> {
@@ -863,6 +981,36 @@ function normalizeCurrency(value: string | null | undefined): string | null {
   const normalized = value.trim().toUpperCase();
   if (!/^[A-Z]{3}$/.test(normalized)) throw new Error('LOCAL_CURRENCY_INVALID');
   return normalized;
+}
+
+function normalizePhotos(photos: LocalPhoto[]): LocalPhoto[] {
+  const ordered = photos
+    .map((photo, sourceIndex) => ({ photo, sourceIndex }))
+    .sort((left, right) => {
+      const leftOrder = validPhotoOrder(left.photo.sortOrder) ?? Number.MAX_SAFE_INTEGER;
+      const rightOrder = validPhotoOrder(right.photo.sortOrder) ?? Number.MAX_SAFE_INTEGER;
+      return (
+        leftOrder - rightOrder ||
+        left.photo.createdAt.localeCompare(right.photo.createdAt) ||
+        left.photo.id.localeCompare(right.photo.id) ||
+        left.sourceIndex - right.sourceIndex
+      );
+    })
+    .map(({ photo }) => photo);
+  const primaryId = ordered.find((photo) => photo.isPrimary)?.id ?? ordered[0]?.id;
+  return ordered.map((photo, sortOrder) => ({
+    ...photo,
+    sortOrder,
+    isPrimary: photo.id === primaryId,
+  }));
+}
+
+function validPhotoOrder(value: unknown): number | null {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
+}
+
+function portablePhotoOrder(value: unknown, fallback: number): number {
+  return validPhotoOrder(value) ?? fallback;
 }
 
 function safeFilename(value: string): string {

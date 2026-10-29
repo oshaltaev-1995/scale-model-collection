@@ -628,11 +628,37 @@ app-local-collections-page {
 }
 
 .photo-grid figcaption {
+  display: grid;
   font-size: var(--ov-text-xs);
-  overflow: hidden;
+  gap: 0.12rem;
   padding: 0.3rem 0.15rem;
+}
+
+.photo-grid figcaption > span {
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.photo-grid figcaption small {
+  color: var(--smc-accent-strong);
+  font-weight: 700;
+}
+
+.local-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-inline: 0.1rem;
+}
+
+.local-photo-actions button {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.55rem;
+}
+
+.local-photo-actions button:last-child {
+  flex: 1 1 auto;
 }
 
 .photo-delete {

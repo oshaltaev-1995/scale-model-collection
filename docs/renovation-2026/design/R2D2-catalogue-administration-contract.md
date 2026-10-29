@@ -1,7 +1,7 @@
 # R2D.2 Catalogue Administration Contract
 
-**Status:** R2D.2B/B.1 and R2D.2C implemented with repository/package `PASS`; R2D.2D remains
-proposed and requires separate authorization
+**Status:** R2D.2B/B.1, R2D.2C/C.1/C.2 and R2D.2D implemented with repository/package `PASS`;
+independent R2D.2D acceptance pending
 
 **Date:** 2026-10-29
 
@@ -26,8 +26,8 @@ Catalogue logos remain distinct from `CatalogueMedia`, and both remain distinct 
 `CollectionItem` media.
 
 R2D.2A implemented none of these three runtime surfaces. R2D.2B/B.1 implements the bounded logo
-API/UI/recovery contract below, and R2D.2C implements the protected item Timeline. R2D.2D remains a
-proposal and is not authorized by those packages.
+API/UI/recovery contract below, R2D.2C/C.1/C.2 implements the protected item Timeline, and R2D.2D
+implements the bounded global media audit in the same media workspace.
 
 ## 2. Logos — pre-R2D.2B baseline
 
@@ -295,7 +295,7 @@ keyboard disclosure behavior.
 
 Package acceptance is repository-local. Production remains unchanged and `NOT TESTED`.
 
-## 6. Owner-wide Media Audit — current projections
+## 6. Owner-wide Media Audit — pre-R2D.2D projections
 
 The current item-oriented endpoint
 `GET /api/v1/catalogue/review/illustrations/items` already provides Reviewer/Owner protected reads,
@@ -308,7 +308,7 @@ The older media-oriented `GET /api/v1/catalogue/review/media/queue` is bounded (
 and can show review/approved/hidden subsets with QA filters, but it is not a complete all-media audit
 projection and its per-row enrichment is not the proven item-list query contract.
 
-Missing from one coherent Owner-wide audit are:
+At the pre-R2D.2D checkpoint, one coherent Owner-wide audit was missing:
 
 - every current and historical `CatalogueMedia` state, including awaiting, processing, failed,
   rejected, withdrawn, duplicate, and superseded candidates;
@@ -318,11 +318,10 @@ Missing from one coherent Owner-wide audit are:
 - date ranges, exact item/media lookup, stable source lineage, and explicit attention reason codes;
 - keyset pagination stable enough for changing queues and a separate completed-history view.
 
-No new persistent state is justified merely for these filters; attention/readiness codes should be
-derived from the authoritative rows unless a later package proves that a durable command state is
-required.
+R2D.2D closes these read-projection gaps without new audit/queue state. Attention/readiness codes
+are derived from authoritative rows; the only schema change is the measured bounded-read index.
 
-## 7. R2D.2D — proposed Owner-wide Media Audit
+## 7. R2D.2D — implemented Owner-wide Media Audit
 
 ### 7.1 One workspace, three views
 
@@ -342,29 +341,38 @@ authorized workflow; the audit does not silently approve, select, decide suitabi
 
 ### 7.2 Read API contract
 
-Add or evolve a dedicated protected read projection rather than returning the mutation DTO. A
-candidate shape is `GET /api/v1/catalogue/review/media/audit` plus a bounded history projection.
+The implemented protected read projections are:
+
+- `GET /api/v1/catalogue/review/media/audit` for Images and Needs attention;
+- `GET /api/v1/catalogue/review/media/audit/history` for recorded outcomes.
 
 Server filters are enumerated and combinable only within measured budgets: target/manufacturer/
-series, exact item/media, source (`manual_upload`, `factory`, `migration`), processing/technical
-state, rights completeness, selected state, suitability/currentness, publication state, attention
-code, Quick/batch state, and date range. Maximum page size is 50. Prefer opaque keyset cursors such
-as `(attention_rank, updated_at, id)` for attention and `(created_at, id)` for images/history, with
-documented snapshot semantics.
+series, exact item/media, source (`manual_upload`, `factory`, `migration`, `unknown`),
+processing/technical state, rights completeness, selected state, suitability/currentness,
+publication state, attention code, Quick/batch state, and date range. Maximum page size is 50.
+Opaque filter-bound cursors use `(created_at DESC, media_id DESC)` for Images,
+`(attention_rank ASC, created_at DESC, media_id DESC)` for Needs attention and
+`(occurred_at DESC, source_rank DESC, event_id DESC)` for History. They document live rather than
+snapshot queue semantics.
 
-Page before enrichment; batch-load items, public-safe derivative grants, selections, decisions,
-publication and orchestration summaries. No per-row database or object-grant loop. Add indexes only
-after representative PostgreSQL plans prove a need. Acceptance includes constant query count and a
-10,000-row synthetic dataset, bounded response size/latency, cursor mutation tests, and no browser
-full-Catalogue load.
+The implementation pages before enrichment and batch-loads items, derivative existence,
+selections, decisions, publication and orchestration summaries. It returns the accepted protected
+exact item/media proxy path instead of creating grants or storage calls in the list. Static cursor
+ties, changing membership and malformed/context-mismatched cursors are covered. A 10,000-row run
+demonstrates fixed query counts and bounded response sizes; its plan justified additive index
+`(catalogue_item_id, created_at, id)` at sole Alembic head `20261029_0067`.
 
 Owner and Reviewer can read; only Owner retains current mutation endpoints. The projection contains
 global `CatalogueMedia` only. It must never join or expose private `Media`/`CollectionItem` photos,
 private originals, object keys, closed rights evidence, worker payloads, or collector data.
 
+Exact predicates, source qualification, live-cursor semantics and measured results are recorded in
+`R2D2D-media-audit-source-filter-map.md` and the R2D.2D package/report. Models with no media remain in
+the preserved R2C Models view; the audit never fabricates a media row.
+
 ## 8. Shared UI contract
 
-All three future packages use existing OMA VERSTAS tokens and components:
+All three runtime packages use existing OMA VERSTAS tokens and components:
 
 - calm, airy hierarchy and one obvious primary action where a mutation exists;
 - short labels understandable without opening help;
@@ -407,8 +415,8 @@ performance task, not a reason to weaken this package's gate.
 1. R2D.2B may implement only the logo workflow/reliability contract after separate Owner approval.
 2. R2D.2C implemented only the protected item Timeline after its projection/query/privacy contract
    was mapped and tested against the real source tables; the package is now stopped.
-3. R2D.2D may extend the existing media workspace after representative query plans and response
-   contracts are approved.
+3. R2D.2D implements the authorized extension of the existing media workspace and is stopped for
+   independent acceptance. Later optimization or visual work does not start automatically.
 
 No package starts automatically, and none authorizes production access, a production migration,
 real logo/media mutation, factory work, Reviewer mutation, or R3.

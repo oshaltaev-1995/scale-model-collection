@@ -4,18 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2D.2C.1 Timeline History Integrity & Navigation — `PASS`; stop boundary active
+**Current package:** R2D.2D Owner-wide Catalogue Media Audit — `PASS`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
-implementation base, corrective R2D.2B.1, R2D.2C, and corrective R2D.2C.1 on
-`codex/renovation-r2d2c1`; exact C.1 base
-`cacceb74a582a4196ee742819cd599ffced242fa`, backend integrity
-`11c1c2efc91678c6ff7495ce696097893f082bef`, and tested code
-`68148f92e0d766b915ec6694c51fdf527da67b9f`; documentation closeout is recorded by final Git
+implementation base, corrective R2D.2B.1, R2D.2C/C.1/C.2, and R2D.2D on
+`codex/renovation-r2d2d`; exact D base
+`a765310d92b823a443ca528fd0de530764c033c6` and tested code
+`ab17b2df3e3663d388aecc3218dbb7c971cb1bc4`; documentation closeout is recorded by final Git
 handoff; not merged or deployed
 
-**Next package:** none authorized; R2D.2D and R3 remain separate future approvals
+**Next package:** none authorized; R3, R6 and R7 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -558,6 +557,36 @@ browser scenarios plus 1/1 corrected evidence recapture, manual inspection of fo
 exact synthetic cleanup. Alembic remains sole/current `20261029_0066`; no migration. Production
 and real data remain untouched and `NOT TESTED`.
 
+## R2D.2D outcome
+
+R2D.2D extends the existing `/catalogue/media-review` route rather than creating another admin
+system. The established R2C **Models** readiness/no-image/selective-batch flow remains intact beside
+three new protected read views:
+
+- **Images** shows every real current/historical `CatalogueMedia` candidate with exact candidate
+  state, rights completeness, lineage, selection, suitability, publication and protected preview;
+- **Needs attention** derives eleven explicit candidate-scoped reason codes in PostgreSQL, keeping
+  pending work distinct from failed work and avoiding item-wide warnings on every alternative;
+- **History** globally pages the accepted immutable moderation, selection, suitability,
+  item/cohort publication, Quick Publish and batch sources without per-item Timeline calls.
+
+Owner and Reviewer can read; Reviewer has no mutation controls, Ordinary receives `403` and Guest
+`401`. Strict DTO allowlists exclude private personal media, originals, storage keys, rights
+evidence, raw payloads, tokens and collector data. Exact event-time/original identity remains
+distinct from current attachment through merge history. Listing creates no grants or storage calls;
+visible thumbnails use the existing protected exact item/media proxy and a local unavailable-image
+fallback.
+
+**Package gate:** `PASS` after Ruff/mypy; 71/71 affected PostgreSQL tests; 93 Angular files / 564
+tests; lint; 3,578/3,578 i18n; exact optimized web/native builds; 3/3 real isolated
+PostgreSQL/Garage/worker/API/browser scenarios; manual review of nine responsive originals; and
+exact fixture/object cleanup. The 10,000-row run measured fixed 12-query Images, 13-query Attention
+and 4-query History pages with 25-row responses of 22–30 kB. Plans justified additive index
+`(catalogue_item_id, created_at, id)`; local downgrade/upgrade and drift checks leave sole Alembic
+head `20261029_0067`. The inherited 668.20 kB initial warning remains; audit CSS is 5.97 kB and the
+parent workspace 7.98 kB under the unchanged 8 kB error limit. Production and real data remain
+untouched and `NOT TESTED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -595,8 +624,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.2C.2 ordinary commits and normal branch push. R2D.2D, R3, R7, merge, release and
-deployment are not authorized automatically.
+Stop after R2D.2D ordinary commits and normal branch push. R3, R6, R7, merge, release and deployment
+are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

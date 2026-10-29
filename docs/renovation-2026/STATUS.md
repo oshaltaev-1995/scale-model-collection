@@ -509,7 +509,7 @@ non-Owner denial, public derivative/privacy, exact disable and fixture cleanup. 
 component CSS 7.62 kB retain existing warnings/budgets. Alembic remains sole/current
 `20261028_0065`; production and real data remain untouched and `NOT TESTED`.
 
-## R2D.2C and R2D.2C.1 outcome
+## R2D.2C, R2D.2C.1 and R2D.2C.2 outcome
 
 R2D.2C introduced the protected per-item traceability projection and bounded Logos carry-over.
 Independent acceptance did not accept C as complete: real merge rewiring could relabel or hide
@@ -540,6 +540,23 @@ scenarios, visual inspection of ten original responsive captures, and exact fixt
 Alembic remains sole/current `20261029_0066` with no drift. Existing 668.20 kB initial, 7.98 kB
 Logos and 8.00 kB workspace warnings/budgets remain visible and unchanged. Production and real data
 remain untouched and `NOT TESTED`.
+
+R2D.2C.2 closes the bounded follow-up findings without widening the Timeline or workspace:
+
+- reused existing/tombstone → `new` navigation always clears item-specific state, while a real
+  successful `new` → saved-ID transition preserves the newly created draft and continuation;
+- Save on `new` is proven to POST a distinct B and never PATCH retained A state, including a real
+  A → list → new → history back/forward acceptance path;
+- the protected DTO now carries an allowlisted legacy review evidence basis; row-only current state
+  receives an explicit RU/EN qualification while genuine audits remain normal;
+- legacy audit identity without item metadata is usable only before a move, and unresolved
+  first-seen source links are omitted generally rather than guessed.
+
+**C.2 corrective gate:** `PASS` after 50/50 affected PostgreSQL tests, 40/40 focused and 559/559
+complete Angular tests, Ruff/mypy/lint/i18n/Prettier, exact optimized web/native builds, 3/3 real
+browser scenarios plus 1/1 corrected evidence recapture, manual inspection of four originals and
+exact synthetic cleanup. Alembic remains sole/current `20261029_0066`; no migration. Production
+and real data remain untouched and `NOT TESTED`.
 
 ## Production Freeze
 
@@ -578,7 +595,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.2C.1 ordinary commits and normal branch push. R2D.2D, R3, R7, merge, release and
+Stop after R2D.2C.2 ordinary commits and normal branch push. R2D.2D, R3, R7, merge, release and
 deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

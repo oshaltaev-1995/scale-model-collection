@@ -1,6 +1,6 @@
 # R2D.2C Catalogue Timeline Source Map
 
-**Status:** corrected implementation contract after R2D.2C.1 independent acceptance
+**Status:** corrected implementation contract after R2D.2C.1 and R2D.2C.2 acceptance
 
 **Date:** 2026-10-29
 
@@ -20,6 +20,7 @@ the response.
 | provenance | `provenance.fact_asserted` | `CatalogueFactAssertion.created_at` | authoritative `original_catalogue_item_id` | none recorded | fact key, evidence origin/status, original-item ID; no asserted value body |
 | media | `media.submitted` | `CatalogueMedia.created_at` | authoritative `original_target_catalogue_item_id` | `submitter_user_id` | media ID, content kind/type, rights basis/completeness and original-item context; no filename, evidence, original or key |
 | media | `media.approved`, `media.rejected`, `media.hidden`, `media.unhidden`, `media.withdrawn` | immutable allowlisted `AuditEvent.created_at` for the exact `CatalogueMedia` resource | exact `metadata_json.catalogue_item_id` recorded by current handlers | `actor_user_id` | action and media ID only; no review reason or raw metadata |
+| media | legacy audit `media.approved`, `media.rejected`, `media.hidden`, `media.unhidden`, `media.withdrawn` | immutable allowlisted `AuditEvent.created_at` without recorded item metadata | current `CatalogueMedia.catalogue_item_id` only while current and original item identity still agree; suppressed after a move | `actor_user_id` | action/media ID and explicit `legacy_unmoved_audit` basis; no inferred historical attachment |
 | media | legacy `media.approved` or `media.rejected` fallback | `CatalogueMedia.reviewed_at` only when no allowlisted moderation audit exists | `original_target_catalogue_item_id`, but only while unmoved or when the review timestamp demonstrably precedes its merge | `reviewer_user_id` | current approved/rejected row state, media ID and explicit `legacy_current_state` basis; no inferred transitions |
 | media | `media.selected` | `CatalogueItemMediaSelection.created_at` | `catalogue_item_id` | `selected_by_user_id` | selection/media IDs, source, superseded flag |
 | media | `media.suitability_recorded` | `CatalogueItemMediaDecision.created_at` | `catalogue_item_id` | `reviewer_user_id` | decision/media IDs, decision source, superseded flag; no comment/source reference |
@@ -49,10 +50,11 @@ the response.
 - The merge event is emitted once in each related history. Immutable selection, suitability,
   publication, Quick Publish and batch rows remain attributed to their own recorded item UUID even
   after `D -> S -> T`; current media/source/fact attachment changes do not rewrite those rows.
-- A legacy source link without a resolvable `first_seen_record_id` has no authoritative historical
-  item identity and can remain silent after a move. A legacy moderation audit without recorded item
-  metadata is accepted only while media current/original identity is unchanged. Unknown identity is
-  never silently claimed as a survivor action.
+- A legacy source link without a resolvable `first_seen_record_id -> CatalogueSourceRecord` target
+  has no authoritative event-time item identity and is omitted from every item history, whether or
+  not a later merge is known. A legacy moderation audit without recorded item metadata is accepted
+  only while media current/original identity is unchanged. Unknown identity is never silently
+  claimed as a survivor action.
 - Historical rows predating these sources can therefore remain incomplete. Current selection,
   mutable review status, `updated_at`, and a present-day user role are never expanded into
   unsupported history.

@@ -4,15 +4,15 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2D.2D.1 Truthful Media Audit, Complete History & Reliable Navigation —
-`PASS` locally; independent acceptance pending; stop boundary active
+**Current package:** R2D.2D.2 Unicode-Safe Audit, Publication-State Parity & Preserved Filter
+Context — `PASS` locally; independent acceptance pending; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
-implementation base, corrective R2D.2B.1, R2D.2C/C.1/C.2, R2D.2D and corrective R2D.2D.1 on
-`codex/renovation-r2d2d1`; exact D.1 base
-`463aa2c8e926a6fbc675fdfd7781afb649211462` and tested application
-`860fef1ff18d5be1fe4d1a3e056ed02e8bd4109e`; documentation closeout is recorded by final Git
+implementation base, corrective R2D.2B.1, R2D.2C/C.1/C.2, R2D.2D and corrective R2D.2D.1/D.2 on
+`codex/renovation-r2d2d2`; exact D.2 base
+`8b053451158a70bd37859f0c4ee696a5ccc5bf3b` and tested application
+`53fc20001e8d7b1420c7066d48b53656b0987c0d`; documentation closeout is recorded by final Git
 handoff; not merged or deployed
 
 **Next package:** none authorized; R3, R6 and R7 remain separate future approvals
@@ -610,6 +610,31 @@ eight RU/EN Light/Dark responsive originals. Alembic remains sole/current `20261
 migration. Production and real data remain untouched and `NOT TESTED`. Independent acceptance is
 pending.
 
+Independent review accepted those D.1 corrections but found six remaining defects and authorized
+R2D.2D.2. The second corrective package:
+
+- preserves the established Unicode byte contracts by matching Python's ASCII-escaped item and
+  derivative JSON in PostgreSQL while keeping media-review JSON intentionally raw Unicode;
+- makes a Cyrillic publication agree across the public projector, `current`/`stale` filters, DTO
+  and `stale_publication` attention before and after a supported facts edit;
+- recognizes valid cohort and independent item fallbacks before raising `rejected_replacement`;
+- applies effective item-over-cohort precedence so an old cohort revocation cannot overlap a later
+  current item publication, while immutable History remains complete;
+- makes the bounded cursor return path UTF-8 safe without dropping Unicode search or weakening its
+  rolling 12-cursor/context validation;
+- preserves compatible filters and manufacturer scope across real Models/Images/Needs
+  attention/History route transitions, normalizing prefixed/bare UUID representations and clearing
+  unsupported group scope truthfully.
+
+**D.2 corrective gate:** `PASS` locally. Exact-baseline regressions first reproduced 4/4 backend
+and 3/3 frontend failures; the same cases pass 4/4 and 3/3 after correction. Final gates include
+24/24 focused and 101/101 affected PostgreSQL tests, Ruff/mypy, 576/576 complete Angular tests,
+lint/Prettier, 3,579/3,579 i18n, optimized web/native builds, 3/3 real-stack E2E, a 10,000-row
+non-empty Unicode/current/stale/revoked performance run and manual inspection of six RU/EN
+Light/Dark originals. Alembic remains sole/current `20261029_0067`, with no drift and no D.2
+migration. Production and real data remain untouched and `NOT TESTED`; independent acceptance is
+pending.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -647,7 +672,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.2D.1 ordinary commits and normal branch push. R3, R6, R7, merge, release and
+Stop after R2D.2D.2 ordinary commits and normal branch push. R3, R6, R7, merge, release and
 deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

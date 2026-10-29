@@ -1,7 +1,7 @@
 # R2D.2D Media Audit Source, Filter and Attention Map
 
-**Status:** implemented in R2D.2D and corrected/verified by R2D.2D.1 on 2026-10-29;
-independent acceptance pending
+**Status:** implemented in R2D.2D and corrected/verified by R2D.2D.1 and R2D.2D.2 on
+2026-10-29; independent acceptance pending
 
 **Normative context:** ADR-R1-001, ADR-R2-001–005,
 `R2D2-catalogue-administration-contract.md` and `R2D2C-timeline-source-map.md`.
@@ -17,6 +17,21 @@ The projection excludes `CatalogueLogo`, private `Media`/`CollectionItem`, origi
 signed grants, legal evidence bodies, raw audit/worker payloads, tokens and collector data. A
 protected exact item/media thumbnail path is the only media URL returned.
 
+## Fingerprint compatibility
+
+The audit SQL preserves the existing persisted byte contracts rather than defining a fourth
+serializer:
+
+- `item_facts_fingerprint` and the derivative manifest use sorted compact Python JSON with default
+  `ensure_ascii=True`;
+- the media-review fingerprint intentionally uses sorted compact JSON with `ensure_ascii=False`.
+
+The PostgreSQL item/derivative expressions therefore ASCII-escape Unicode exactly as Python does,
+including paired surrogate escapes for supplementary-plane code points. The media-review expression
+continues to hash raw UTF-8 JSON. Direct SQL-expression versus actual Python-oracle tests cover
+ASCII, Cyrillic, accented Latin, Unicode punctuation, supplementary Unicode, JSON escapes,
+null/empty and dates. Filtering remains in PostgreSQL before order and `LIMIT + 1`.
+
 ## Source map
 
 | Meaning             | Authoritative records                                                                    | Projection rule                                                                                                                                                                                |
@@ -26,7 +41,7 @@ protected exact item/media thumbnail path is the only media URL returned.
 | selection           | `CatalogueItemMediaSelection`                                                            | active only when non-superseded for the current attachment and exact media; older rows are historical                                                                                          |
 | suitability         | `CatalogueItemMediaDecision` + exact selection + current media row                       | current only when item/media/checksum/selection fingerprint agree with each other and the row's current bytes; mismatches are stale                                                            |
 | public image        | existing fail-closed public projector plus the equivalent bounded SQL evidence predicate | current only when the projector returns this exact media UUID and current item facts, review/derivative fingerprints, selection, decision, checksum, canonical media and parent scope validate |
-| publication history | item and cohort publication/member rows                                                  | a superseded cohort basis is historical after a later item checkpoint; recorded invalid current basis is stale; revoked and never remain distinct                                              |
+| publication history | item and cohort publication/member rows                                                  | an item event takes precedence over older cohort state; a superseded cohort basis is historical; recorded invalid effective basis is stale; effective revoked and never remain distinct        |
 | lineage             | exact attempt, selection source, Quick intent and submitter evidence                     | `manual_upload`, `factory`, `migration`, otherwise `unknown`                                                                                                                                   |
 | orchestration       | exact Quick intent/step and batch member/result                                          | pending and terminal failure remain distinct; item-only work is not copied to arbitrary candidates                                                                                             |
 | historical action   | accepted R2D.2C immutable sources                                                        | one global SQL union; authorizer is not labelled executor; legacy basis remains qualified                                                                                                      |
@@ -58,6 +73,34 @@ truthfully offers **First page**. Applied filter chips and requests derive from 
 edits do not change them until Apply. Candidate focus uses `media:<UUID>` and History focus uses
 `event:<event_id>`.
 
+The page-path JSON is encoded as UTF-8 bytes before URL-safe Base64 and decoded symmetrically.
+Cyrillic, accented Latin and Unicode punctuation remain exact. The encoded path is limited to
+40,000 characters in addition to the existing per-field/cursor and 12-entry bounds. Malformed,
+oversized or context-mismatched paths are discarded without weakening the server cursor.
+
+Workspace transitions preserve compatible `q`, manufacturer, series and source. Models'
+`manufacturer:<UUID>` is normalized to the audit API's bare UUID and restored on return. Candidate
+filters survive Images <-> Needs attention; `reason` is removed when leaving Needs attention;
+candidate-only filters are removed on History; `event` is removed on candidate views. Unsupported
+Models group scope is cleared on entry to audit rather than represented by a misleading URL/chip.
+Every incompatible transition clears cursor/page/path/focus/item/batch context atomically.
+
+## Effective publication precedence
+
+On a static projection, the five states are mutually exclusive and cover the intended candidate
+set:
+
+1. `current`: valid effective item publication, or valid active cohort only when no item event has
+   taken precedence;
+2. `stale`: the effective recorded basis exists but current fail-closed evidence is invalid;
+3. `revoked`: effective item revocation, or cohort revocation before any item event supersedes it;
+4. `historical`: publication history exists but is not the effective current/stale/revoked basis;
+5. `never`: no item or cohort publication history exists.
+
+History keeps every immutable source event regardless of the effective candidate state. Thus a
+cohort publish -> cohort revoke -> valid item publish for the same media is `current` in Images,
+excluded from `revoked`/`stale`, and still shows the cohort revocation in History.
+
 ## Attention map
 
 | Reason                     | Candidate-local predicate                                                                                                                                                                                          |
@@ -67,7 +110,7 @@ edits do not change them until Apply. Candidate focus uses `media:<UUID>` and Hi
 | `review_needed`            | exact row is pending review or duplicate awaiting decision                                                                                                                                                         |
 | `missing_active_selection` | exact row is newest approved candidate and the item has no active selection; an unselected alternative does not copy this item-wide absence                                                                        |
 | `stale_suitability`        | exact active selection has no current exact suitable/replacement decision                                                                                                                                          |
-| `rejected_replacement`     | exact active decision requires replacement, or newest rejected candidate lacks a valid exact current public fallback                                                                                               |
+| `rejected_replacement`     | exact active decision requires replacement, or newest rejected candidate lacks a valid fail-closed item/cohort public fallback; an unselected rejected alternative does not break valid published A                |
 | `stale_publication`        | exact recorded current basis exists but current item facts, selection, suitability, media review/checksum, rights, derivative, scope or public projection disagrees; superseded cohort media is historical instead |
 | `quick_publish_pending`    | exact intent is awaiting upload, processing or advancing                                                                                                                                                           |
 | `quick_publish_failed`     | exact intent is stale, blocked, failed or verification failed                                                                                                                                                      |
@@ -98,7 +141,8 @@ page IDs. Listing performs no storage `HEAD`, original fetch or grant generation
 proxy independently revalidates a current or recorded historical item/media relationship and only
 serves the permitted thumbnail derivative with private/no-store and nosniff behavior.
 
-The corrected 10,000-row run is recorded in the R2D.2D.1 package report and evidence JSON, including
-combined stale-publication filter plans. The existing measured index and sole Alembic head remain
-`20261029_0067`; R2D.2D.1 adds no migration. No history backfill, new event store, queue table or
+The final R2D.2D.2 10,000-row run records non-empty Unicode, current, stale and revoked samples in
+addition to default/attention/history plans. It retains 12-query Images, 13-query Attention and
+4-query History page profiles. The existing measured index and sole Alembic head remain
+`20261029_0067`; D.2 adds no migration. No history backfill, new event store, queue table or
 production migration was introduced.

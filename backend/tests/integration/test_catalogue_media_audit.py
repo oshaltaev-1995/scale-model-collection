@@ -1368,7 +1368,7 @@ async def test_media_audit_sql_fingerprints_match_python_for_ascii_and_unicode(
         {
             "name": "Москвич «Турист» 🚙",
             "display_name_ru": 'Модель "А2/А20"',
-            "display_name_en": "Moskvitch café",
+            "display_name_en": "Moskvitch café \u007f",
             "colour_name": "тёмно-синий",
             "prototype_model": "Прототип № 1",
             "article_number": "АРТ-42",

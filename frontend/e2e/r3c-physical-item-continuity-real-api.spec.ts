@@ -8,6 +8,7 @@ const gatewayOrigin = new URL(englishOrigin).origin;
 const ownerEmail = 'r3b-owner@example.com';
 const password = 'bounded R3B browser passphrase';
 const evidenceDirectory = process.env['SMC_R3C_EVIDENCE_DIR'];
+const recoveryEvidenceOnly = process.env['SMC_R3C1_RECOVERY_EVIDENCE_ONLY'] === '1';
 
 test.describe.configure({ mode: 'serial' });
 test.skip(
@@ -185,11 +186,16 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
     .click();
   await expect(cards).toHaveCount(1);
   await expect(page.locator(`[data-media-id="${secondMediaId}"]`)).toHaveCount(0);
-  await expect(page.getByText('Could not load private photos.', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
+  const photoManager = page.getByLabel('Manage photos', { exact: true });
+  await expect(
+    photoManager.getByText('Could not load private photos.', { exact: true }),
+  ).toBeVisible();
+  await expect(photoManager.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
   await capture(page, '09-delete-refresh-failure-en-dark-320.png');
-  await page.getByRole('button', { name: 'Retry', exact: true }).click();
-  await expect(page.getByText('Could not load private photos.', { exact: true })).toHaveCount(0);
+  await photoManager.getByRole('button', { name: 'Retry', exact: true }).click();
+  await expect(
+    photoManager.getByText('Could not load private photos.', { exact: true }),
+  ).toHaveCount(0);
   await expect(cards.nth(0).getByText('Primary', { exact: true })).toBeVisible();
   await expect(cards.nth(0).getByRole('combobox')).toBeFocused();
 
@@ -295,6 +301,7 @@ async function expectNoOverflow(page: Page): Promise<void> {
 
 async function capture(page: Page, filename: string): Promise<void> {
   if (!evidenceDirectory) return;
+  if (recoveryEvidenceOnly && !filename.startsWith('09-')) return;
   await mkdir(evidenceDirectory, { recursive: true });
   await page.screenshot({ path: join(evidenceDirectory, filename), fullPage: false });
 }

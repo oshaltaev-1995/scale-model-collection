@@ -4,14 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2D.2D.2 Unicode-Safe Audit, Publication-State Parity & Preserved Filter
-Context — `PASS` locally; independent acceptance pending; stop boundary active
+**Current package:** R2D.2D.3 Publication Scope Parity & Final Audit Acceptance — `PASS` locally;
+final independent acceptance pending; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
-implementation base, corrective R2D.2B.1, R2D.2C/C.1/C.2, R2D.2D and corrective R2D.2D.1/D.2 on
-`codex/renovation-r2d2d2`; exact D.2 base
-`8b053451158a70bd37859f0c4ee696a5ccc5bf3b` and tested application
+implementation base, corrective R2D.2B.1, R2D.2C/C.1/C.2, R2D.2D and corrective
+R2D.2D.1/D.2/D.3 on `codex/renovation-r2d2d3`; exact D.3 base
+`9d4dcc75763be2ba957f998514fff4369cdf2bb6`, backend correction
+`c8db2f291e8347e4f4fb535ec51acf7a3c4781bc`, navigation acceptance
+`eaede0aa2956c87c366df6463e502dd30482c536`, final tested code
+`e8cd4ba441ec1d8ca18421fe5e89a6fcbfe33bd9` and inherited frontend application
 `53fc20001e8d7b1420c7066d48b53656b0987c0d`; documentation closeout is recorded by final Git
 handoff; not merged or deployed
 
@@ -635,6 +638,31 @@ Light/Dark originals. Alembic remains sole/current `20261029_0067`, with no drif
 migration. Production and real data remain untouched and `NOT TESTED`; independent acceptance is
 pending.
 
+Independent review accepted the six D.2 corrections but found the final source-specific parent
+eligibility mismatch, DEL serialization edge and incomplete long-History acceptance evidence.
+R2D.2D.3:
+
+- matches the authoritative public projector's distinct parent rules for independent item,
+  manufacturer, series and presentation-group publication sources;
+- proves through the real Owner authoring path that manufacturer cohort A remains public/current
+  after a later draft-Series reparent, suppresses false replacement attention and becomes revoked
+  only after a real cohort withdrawal;
+- makes the Python-compatible SQL renderer escape DEL (`U+007F`) in both its walker and fast path,
+  while preserving all established fingerprint contracts and stored checkpoints;
+- expands History to 28 members / 140 mixed events with tied timestamps and complete deterministic
+  traversal at limits 1, 2 and 25;
+- strengthens actual Router/API/keyboard acceptance without changing frontend application code;
+- reruns the exact non-empty current/stale/revoked 10,000-row plans with `jit=off` and records the
+  slower revoked predicate honestly.
+
+**D.3 corrective gate:** `PASS` locally after `103/103` affected PostgreSQL tests, Ruff/mypy,
+`39/39` focused Angular tests, lint/Prettier, `3,579/3,579` i18n, `3/3` real-stack E2E, exact fixture
+cleanup and stopped automation stack. Full Angular `576/576` and optimized web/native builds are
+inherited from unchanged application SHA `53fc200...`, not rerun. Sole/current Alembic head remains
+`20261029_0067` with no drift or D.3 migration. No new screenshot was generated because the visible
+application is unchanged. Production and real data remain untouched and `NOT TESTED`; final
+independent acceptance is pending.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -672,7 +700,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.2D.2 ordinary commits and normal branch push. R3, R6, R7, merge, release and
+Stop after R2D.2D.3 ordinary commits and normal branch push. R3, R6, R7, merge, release and
 deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

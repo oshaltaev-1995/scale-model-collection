@@ -18,6 +18,12 @@
 
 ## Result
 
+> **Post-review coverage correction (R2D.2D.3):** the historical D.2 run and its `101/101`
+> result are unchanged, but the cohort-history fixture contained only three members (six cohort
+> publication/revocation events). Supplying `limit=25` therefore did not prove traversal beyond a
+> normal page, and the mixed-feed claim was broader than the evidence. D.3 adds the promised
+> 28-member, 140-event mixed and cohort-filtered traversal at page sizes 1, 2 and 25.
+
 R2D.2D.2 closes the six independently confirmed defects while preserving every accepted D.1
 correction. SQL filter membership, displayed publication state and the established public projector
 now agree for Unicode facts and overlapping historical publication sources. Unicode pagination no

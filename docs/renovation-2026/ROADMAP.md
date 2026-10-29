@@ -138,7 +138,11 @@ Owner-publication axes:
     constant-query enrichment while preserving R2C Models/batch work. Independent review required
     R2D.2D.1: exact publication/suitability/filter parity, unique cohort member History identities,
     truthful attention, reactive compatible URL state, explicit bounded return navigation and a
-    compact responsive audit surface. D.1 is local `PASS` with independent acceptance pending; sole
+    compact responsive audit surface. D.2 closed Unicode fingerprint/path, effective publication
+    precedence and filter-context defects. D.3 now matches source-specific parent eligibility,
+    escapes DEL in the established Python-compatible serializer, completes the 28-member/140-event
+    History traversal and strengthens actual request/Router/keyboard acceptance without changing
+    the frontend application. D.3 is local `PASS` with final independent acceptance pending; sole
     head remains `20261029_0067`; production `NOT TESTED`.
 
 The [R2 blueprint](design/R2-catalogue-workspace-blueprint.md) contains the screen, API, state,

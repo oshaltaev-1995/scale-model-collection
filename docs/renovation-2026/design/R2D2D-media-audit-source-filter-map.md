@@ -1,7 +1,7 @@
 # R2D.2D Media Audit Source, Filter and Attention Map
 
-**Status:** implemented in R2D.2D and corrected/verified by R2D.2D.1 and R2D.2D.2 on
-2026-10-29; independent acceptance pending
+**Status:** implemented in R2D.2D and corrected/verified by R2D.2D.1–D.3 on 2026-10-29;
+final independent acceptance pending
 
 **Normative context:** ADR-R1-001, ADR-R2-001–005,
 `R2D2-catalogue-administration-contract.md` and `R2D2C-timeline-source-map.md`.
@@ -27,25 +27,26 @@ serializer:
 - the media-review fingerprint intentionally uses sorted compact JSON with `ensure_ascii=False`.
 
 The PostgreSQL item/derivative expressions therefore ASCII-escape Unicode exactly as Python does,
-including paired surrogate escapes for supplementary-plane code points. The media-review expression
-continues to hash raw UTF-8 JSON. Direct SQL-expression versus actual Python-oracle tests cover
-ASCII, Cyrillic, accented Latin, Unicode punctuation, supplementary Unicode, JSON escapes,
-null/empty and dates. Filtering remains in PostgreSQL before order and `LIMIT + 1`.
+including DEL (`U+007F`) and paired surrogate escapes for supplementary-plane code points. The
+media-review expression continues to hash raw UTF-8 JSON. Direct SQL-expression versus actual
+Python-oracle tests cover ASCII and Unicode text containing DEL, Cyrillic, accented Latin, Unicode
+punctuation, supplementary Unicode, JSON escapes, null/empty and dates. Filtering remains in
+PostgreSQL before order and `LIMIT + 1`.
 
 ## Source map
 
-| Meaning             | Authoritative records                                                                    | Projection rule                                                                                                                                                                                |
-| ------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| candidate state     | `CatalogueMedia`                                                                         | exact row UUID; processing, relationship and historical use remain separate                                                                                                                    |
-| rights completeness | allowlisted `CatalogueMedia` declaration fields                                          | same basis-specific minimum used by publication; evidence values are not returned                                                                                                              |
-| selection           | `CatalogueItemMediaSelection`                                                            | active only when non-superseded for the current attachment and exact media; older rows are historical                                                                                          |
-| suitability         | `CatalogueItemMediaDecision` + exact selection + current media row                       | current only when item/media/checksum/selection fingerprint agree with each other and the row's current bytes; mismatches are stale                                                            |
-| public image        | existing fail-closed public projector plus the equivalent bounded SQL evidence predicate | current only when the projector returns this exact media UUID and current item facts, review/derivative fingerprints, selection, decision, checksum, canonical media and parent scope validate |
-| publication history | item and cohort publication/member rows                                                  | an item event takes precedence over older cohort state; a superseded cohort basis is historical; recorded invalid effective basis is stale; effective revoked and never remain distinct        |
-| lineage             | exact attempt, selection source, Quick intent and submitter evidence                     | `manual_upload`, `factory`, `migration`, otherwise `unknown`                                                                                                                                   |
-| orchestration       | exact Quick intent/step and batch member/result                                          | pending and terminal failure remain distinct; item-only work is not copied to arbitrary candidates                                                                                             |
-| historical action   | accepted R2D.2C immutable sources                                                        | one global SQL union; authorizer is not labelled executor; legacy basis remains qualified                                                                                                      |
-| merge identity      | current item ID + immutable original target/event item                                   | current workspace and original/tombstone history stay distinct through `D -> S -> T`                                                                                                           |
+| Meaning             | Authoritative records                                                                    | Projection rule                                                                                                                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| candidate state     | `CatalogueMedia`                                                                         | exact row UUID; processing, relationship and historical use remain separate                                                                                                                                    |
+| rights completeness | allowlisted `CatalogueMedia` declaration fields                                          | same basis-specific minimum used by publication; evidence values are not returned                                                                                                                              |
+| selection           | `CatalogueItemMediaSelection`                                                            | active only when non-superseded for the current attachment and exact media; older rows are historical                                                                                                          |
+| suitability         | `CatalogueItemMediaDecision` + exact selection + current media row                       | current only when item/media/checksum/selection fingerprint agree with each other and the row's current bytes; mismatches are stale                                                                            |
+| public image        | existing fail-closed public projector plus the equivalent bounded SQL evidence predicate | current only when the projector returns this exact media UUID and current item facts, review/derivative fingerprints, selection, decision, checksum, canonical media and source-specific parent scope validate |
+| publication history | item and cohort publication/member rows                                                  | an item event takes precedence over older cohort state; a superseded cohort basis is historical; recorded invalid effective basis is stale; effective revoked and never remain distinct                        |
+| lineage             | exact attempt, selection source, Quick intent and submitter evidence                     | `manual_upload`, `factory`, `migration`, otherwise `unknown`                                                                                                                                                   |
+| orchestration       | exact Quick intent/step and batch member/result                                          | pending and terminal failure remain distinct; item-only work is not copied to arbitrary candidates                                                                                                             |
+| historical action   | accepted R2D.2C immutable sources                                                        | one global SQL union; authorizer is not labelled executor; legacy basis remains qualified                                                                                                                      |
+| merge identity      | current item ID + immutable original target/event item                                   | current workspace and original/tombstone history stay distinct through `D -> S -> T`                                                                                                                           |
 
 ## Filter map
 
@@ -101,6 +102,21 @@ History keeps every immutable source event regardless of the effective candidate
 cohort publish -> cohort revoke -> valid item publish for the same media is `current` in Images,
 excluded from `revoked`/`stale`, and still shows the cohort revocation in History.
 
+Parent eligibility is source-specific and matches the established public projector:
+
+- every source requires a published, non-merged item and published manufacturer;
+- independent item publication additionally requires no linked series or a published linked
+  series;
+- a manufacturer cohort retains its whole-manufacturer meaning and does not become stale solely
+  because the item is later linked to a draft series under that same manufacturer;
+- a series cohort requires the exact current published series;
+- a presentation-group cohort requires current membership in the published group and no linked
+  series or a published linked series.
+
+Item-event precedence, exact selection/suitability, rights, checksums, review and derivative
+evidence remain unchanged. This is read-projection parity, not a change to publication execution or
+authoring policy.
+
 ## Attention map
 
 | Reason                     | Candidate-local predicate                                                                                                                                                                                          |
@@ -127,9 +143,12 @@ created.
 
 The stable cursor tuple is unique per projected member. Cohort events keep the source publication
 UUID but use `cohort_publication:<publication>:item:<item>:published|revoked` as event identity.
-Angular tracks and restores this event identity, not merely the shared media UUID. Publication and
-revocation cohorts with tied timestamps traverse completely at page sizes 1 and 2. Accepted
-event-time/original merge identity and C.2 legacy qualifications are unchanged.
+Angular tracks and restores this event identity, not merely the shared media UUID. A 28-member
+cohort now exercises 140 interleaved submitted/selection/suitability/published/revoked events,
+including tied timestamps, at page sizes 1, 2 and 25. Both mixed and cohort-filtered traversal assert
+the complete expected event identity sets, stable order, exact item/media/source attribution, no
+duplicates or omissions, and termination. Accepted event-time/original merge identity and C.2
+legacy qualifications are unchanged.
 
 ## Query and preview contract
 
@@ -141,8 +160,8 @@ page IDs. Listing performs no storage `HEAD`, original fetch or grant generation
 proxy independently revalidates a current or recorded historical item/media relationship and only
 serves the permitted thumbnail derivative with private/no-store and nosniff behavior.
 
-The final R2D.2D.2 10,000-row run records non-empty Unicode, current, stale and revoked samples in
-addition to default/attention/history plans. It retains 12-query Images, 13-query Attention and
-4-query History page profiles. The existing measured index and sole Alembic head remain
-`20261029_0067`; D.2 adds no migration. No history backfill, new event store, queue table or
-production migration was introduced.
+The final R2D.2D.3 10,000-row run records non-empty Unicode, current, stale and revoked samples in
+addition to default/attention/history plans. The exact current/stale/revoked predicates are planned
+with the endpoint's `SET LOCAL jit = off` transaction setting. The existing measured index and sole
+Alembic head remain `20261029_0067`; D.3 adds no migration. No history backfill, new event store,
+queue table or production migration was introduced.

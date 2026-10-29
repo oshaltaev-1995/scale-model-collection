@@ -4,14 +4,15 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2D.2D Owner-wide Catalogue Media Audit — `PASS`; stop boundary active
+**Current package:** R2D.2D.1 Truthful Media Audit, Complete History & Reliable Navigation —
+`PASS` locally; independent acceptance pending; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
-implementation base, corrective R2D.2B.1, R2D.2C/C.1/C.2, and R2D.2D on
-`codex/renovation-r2d2d`; exact D base
-`a765310d92b823a443ca528fd0de530764c033c6` and tested code
-`ab17b2df3e3663d388aecc3218dbb7c971cb1bc4`; documentation closeout is recorded by final Git
+implementation base, corrective R2D.2B.1, R2D.2C/C.1/C.2, R2D.2D and corrective R2D.2D.1 on
+`codex/renovation-r2d2d1`; exact D.1 base
+`463aa2c8e926a6fbc675fdfd7781afb649211462` and tested application
+`860fef1ff18d5be1fe4d1a3e056ed02e8bd4109e`; documentation closeout is recorded by final Git
 handoff; not merged or deployed
 
 **Next package:** none authorized; R3, R6 and R7 remain separate future approvals
@@ -587,6 +588,28 @@ head `20261029_0067`. The inherited 668.20 kB initial warning remains; audit CSS
 parent workspace 7.98 kB under the unchanged 8 kB error limit. Production and real data remain
 untouched and `NOT TESTED`.
 
+Independent review did not accept D as complete and authorized R2D.2D.1. The corrective package:
+
+- aligns SQL publication/currentness filters with exact item/media/checksum/fingerprint,
+  derivative and parent-scope evidence used by the fail-closed public projection;
+- removes post-`LIMIT` row dropping and makes current/historical/revoked/stale/never agree across
+  filters, DTOs and attention;
+- prevents approved/rejected alternatives and sibling/old batch attempts from creating false
+  item-wide reasons;
+- gives every cohort publication/revocation member a unique stable event ID and restores exact
+  event focus;
+- makes applied filters reactive, view query state compatible and Previous cursor-driven, with an
+  unlimited forward path plus a bounded 12-cursor return window and truthful First-page fallback;
+- handles UTC normalization overflow with bounded `422` and compacts the audit layout, including
+  non-overlapping RU actions at 320 px.
+
+**D.1 corrective gate:** `PASS` locally after 13/13 focused and 96/96 affected PostgreSQL tests,
+Ruff/mypy, 34/34 focused and 572/572 complete Angular tests, lint, 3,579/3,579 i18n, exact optimized
+web/native builds, 3/3 clean real-stack E2E, final 10,000-row measurements and manual inspection of
+eight RU/EN Light/Dark responsive originals. Alembic remains sole/current `20261029_0067`; no new
+migration. Production and real data remain untouched and `NOT TESTED`. Independent acceptance is
+pending.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -624,8 +647,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.2D ordinary commits and normal branch push. R3, R6, R7, merge, release and deployment
-are not authorized automatically.
+Stop after R2D.2D.1 ordinary commits and normal branch push. R3, R6, R7, merge, release and
+deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

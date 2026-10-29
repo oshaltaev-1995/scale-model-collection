@@ -128,14 +128,18 @@ Owner-publication axes:
     operation-scoped reconciliation. Complete with repository/package `PASS`; additive migration
     `20261028_0065`, backend commit `6195f9c`, complete implementation/test source `47d1c3f`, preserved
     public DTO semantics and Owner-only governance; production is `NOT TESTED`.
-13. **R2D.2C — Catalogue Provenance & Activity Timeline.** Proposed bounded protected read-only
+13. **R2D.2C — Catalogue Provenance & Activity Timeline.** Implemented bounded protected read-only
     projection over authoritative canonical/source/media/selection/decision/publication/Quick/batch/
-    merge records, with stable keyset ordering and privacy allowlists. Separately gated; not
-    implemented.
-14. **R2D.2D — Owner-wide Catalogue Media Audit.** Proposed extension of the existing media review
-    workspace with Images, Needs attention and History views, server filters/keyset pagination and
-    constant-query enrichment. R2C publication remains authoritative. Separately gated; not
-    implemented.
+    merge records. C.1 preserves event identity/previews through real merges and route-driven
+    navigation; C.2 closes create-route reuse and visibly qualifies legacy row-only review evidence.
+    Complete through repository/package `PASS`; sole head `20261029_0066`; production `NOT TESTED`.
+14. **R2D.2D — Owner-wide Catalogue Media Audit.** Implemented Images, Needs attention and History
+    in the existing media-review workspace with protected server filters/keyset pagination and
+    constant-query enrichment while preserving R2C Models/batch work. Independent review required
+    R2D.2D.1: exact publication/suitability/filter parity, unique cohort member History identities,
+    truthful attention, reactive compatible URL state, explicit bounded return navigation and a
+    compact responsive audit surface. D.1 is local `PASS` with independent acceptance pending; sole
+    head remains `20261029_0067`; production `NOT TESTED`.
 
 The [R2 blueprint](design/R2-catalogue-workspace-blueprint.md) contains the screen, API, state,
 role, provenance and replacement maps. R2A does not authorize any later slice.

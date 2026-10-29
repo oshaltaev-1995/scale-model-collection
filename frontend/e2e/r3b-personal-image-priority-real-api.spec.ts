@@ -13,9 +13,11 @@ const password = 'bounded R3B browser passphrase';
 const itemId = '73b00000-0000-4000-8000-00000000000c';
 const catalogueItemId = '73b00000-0000-4000-8000-00000000000a';
 const catalogueMediaId = '73b00000-0000-4000-8000-00000000000b';
+const creditItemId = '73b00000-0000-4000-8000-00000000000f';
 const evidenceDirectory = process.env['SMC_R3B_EVIDENCE_DIR'];
 
 interface OwnerProjection {
+  id: string;
   catalogue_item_id: string | null;
   display_image: {
     source: 'personal' | 'catalogue';
@@ -23,6 +25,8 @@ interface OwnerProjection {
     content_kind: 'personal_photo' | 'photograph' | 'prototype_illustration';
     url: string | null;
     is_primary: boolean | null;
+    attribution_required?: boolean;
+    public_attribution?: string | null;
   } | null;
   display_delivery_state: 'ready' | 'unavailable' | 'none';
   personal_media_state: 'ready' | 'processing' | 'failed' | 'none';
@@ -76,24 +80,47 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.goto(`${englishOrigin}/collections`);
   const initialCard = page.locator('.item-card').filter({ hasText: 'My R3B physical model' });
-  await expect(initialCard).toContainText('Catalogue photograph');
+  await expect(initialCard).not.toContainText('Catalogue illustration');
+  await expect(initialCard).not.toContainText('Synthetic R3B');
   await expectLoadedImage(initialCard);
   await expect(initialCard.locator('button.card-photo')).toHaveCount(0);
-  await initialCard.scrollIntoViewIfNeeded();
   await expectNoOverflow(page);
-  await capture(page, '01-collection-catalogue-fallback-en-light-1440.png');
 
   await setTheme(page, 'dark');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${russianOrigin}/items/${itemId}`);
-  await expect(page.getByText('Фотография из каталога', { exact: true })).toBeVisible();
-  await expect(page.getByText(/не фотография вашего экземпляра/u)).toBeVisible();
+  await expect(page.getByText('Из каталога', { exact: true })).toBeVisible();
+  await expect(page.getByText(/не фотография вашего физического экземпляра/u)).toHaveCount(0);
   await expectLoadedImage(page.locator('.media-hero'));
   await expectNoOverflow(page);
-  await capture(page, '02-detail-catalogue-fallback-ru-dark-390.png');
+  await capture(page, '01-detail-catalogue-fallback-ru-dark-390.png');
+  const catalogueInfo = page.getByRole('button', { name: 'Об этом изображении' });
+  await catalogueInfo.click();
+  await expect(page.getByText(/не фотография вашего физического экземпляра/u)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(catalogueInfo).toBeFocused();
+
+  await page.setViewportSize({ width: 768, height: 900 });
+  await setTheme(page, 'light');
+  await page.goto(`${englishOrigin}/items/${creditItemId}`);
+  await expect(page.getByText('Artwork © R3B Named Artist', { exact: true })).toBeVisible();
+  await expect(page.getByText('From Catalogue', { exact: true })).toBeVisible();
+  await expectLoadedImage(page.locator('.media-hero'));
+  expect(JSON.stringify(await ownerProjection(context, 'detail', creditItemId))).not.toMatch(
+    /rights_basis|evidence_note|permission_reference|generation/u,
+  );
+  await expectNoOverflow(page);
+  await capture(page, '02-explicit-credit-en-light-768.png');
 
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.goto(`${englishOrigin}/items/${itemId}`);
+  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByLabel('Colour', { exact: true }).fill('Terracotta red');
+  await page.getByRole('button', { name: 'Save item information' }).click();
+  await expect(page.getByRole('status')).toContainText('Overview saved');
+  await expectLoadedImage(page.locator('.media-hero'));
+  expectCatalogue(await ownerProjection(context, 'detail'));
+  await page.locator('.edit-workspace > .section-heading button').click();
   await page.getByRole('button', { name: 'Add a photo of your model' }).click();
   const validFinalize = page.waitForResponse(
     (response) =>
@@ -127,20 +154,13 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
   expect(personalDetail.primary_media_id).toBe(personalDetail.display_image?.media_id);
   expect(personalDetail.display_image?.is_primary).toBe(true);
 
-  await setTheme(page, 'dark');
-  await page.setViewportSize({ width: 768, height: 1024 });
-  await expectNoOverflow(page);
-  await capture(page, '03-detail-private-ready-en-dark-768.png');
-
   await setTheme(page, 'light');
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto(`${russianOrigin}/collections`);
   const privateRow = page.locator('.item-card').filter({ hasText: 'My R3B physical model' });
-  await expect(privateRow).toContainText('Ваше фото');
+  await expect(privateRow).not.toContainText('Ваше фото');
   await expectLoadedImage(privateRow);
-  await privateRow.scrollIntoViewIfNeeded();
   await expectNoOverflow(page);
-  await capture(page, '04-collection-private-ready-ru-light-320.png');
 
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.goto(`${englishOrigin}/items/${itemId}`);
@@ -153,11 +173,24 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
     })
     .toBe('catalogue');
   await page.getByRole('button', { name: 'Done managing' }).click();
-  await expect(page.getByText('Catalogue photograph', { exact: true })).toBeVisible();
+  await expect(page.getByText('From Catalogue', { exact: true })).toBeVisible();
   await expectLoadedImage(page.locator('.media-hero'));
   await page.setViewportSize({ width: 390, height: 844 });
   await expectNoOverflow(page);
-  await capture(page, '05-detail-fallback-restored-en-light-390.png');
+
+  await page.route(
+    new RegExp(`/api/v1/items/${itemId}\\?image_kind=detail`),
+    (route) => route.fulfill({ status: 503, body: 'synthetic delivery recovery outage' }),
+    { times: 1 },
+  );
+  await page
+    .locator('.prototype-hero-image')
+    .evaluate((node) => node.dispatchEvent(new Event('error')));
+  await expect(page.getByText('Image temporarily unavailable.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
+  await capture(page, '03-injected-unavailable-en-light-390.png');
+  await page.getByRole('button', { name: 'Retry' }).click();
+  await expectLoadedImage(page.locator('.media-hero'));
 
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.getByRole('button', { name: 'Add a photo of your model' }).click();
@@ -179,19 +212,63 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
       .getByLabel('Manage photos', { exact: true })
       .getByText('The photo file is corrupt.', { exact: true }),
   ).toBeVisible({ timeout: 90_000 });
+  const recoveredFinalize = page.waitForResponse(
+    (response) =>
+      /\/api\/v1\/media\/[0-9a-f-]+\/finalize$/u.test(response.url()) &&
+      response.request().method() === 'POST' &&
+      response.status() === 200,
+  );
+  await page.locator('.photo-management input[type="file"]').setInputFiles({
+    name: 'r3b-recovered-model.png',
+    mimeType: 'image/png',
+    buffer: await syntheticPng(page, 'RECOVERED MODEL PHOTO', '#384b2f', '#ce7a51'),
+  });
+  await recoveredFinalize;
+  await expect
+    .poll(async () => (await ownerProjection(context, 'detail')).display_image?.source, {
+      timeout: 90_000,
+    })
+    .toBe('personal');
+  await expect(
+    page.getByText('Upload complete. The private photo is ready.', { exact: true }),
+  ).toBeVisible({ timeout: 90_000 });
+  await expectLoadedImage(page.locator('.photo-management'));
   await setTheme(page, 'dark');
   await page.setViewportSize({ width: 320, height: 760 });
+  await page
+    .getByText('Upload complete. The private photo is ready.', { exact: true })
+    .scrollIntoViewIfNeeded();
   await expectNoOverflow(page);
-  await capture(page, '06-failed-upload-en-dark-320.png');
+  await capture(page, '04-current-upload-success-with-old-failure-en-dark-320.png');
   await expectNoSeriousAxeViolations(page, '.photo-management');
-  await page.getByRole('button', { name: 'Done managing' }).click();
-  const afterFailure = await ownerProjection(context, 'detail');
-  expectCatalogue(afterFailure);
-  expect(afterFailure.personal_media_summary).toEqual({
-    ready_count: 0,
+  const afterRecovery = await ownerProjection(context, 'detail');
+  expect(afterRecovery.display_image?.source).toBe('personal');
+  expect(afterRecovery.personal_media_summary).toEqual({
+    ready_count: 1,
     processing_count: 0,
     failed_count: 1,
   });
+  const readyPersonalMediaId = afterRecovery.display_image?.media_id;
+  expect(readyPersonalMediaId).toBeTruthy();
+  const foreignAfterReady = await browser.newContext();
+  try {
+    await login(foreignAfterReady, intruderEmail);
+    const denied = await foreignAfterReady.request.get(
+      `${gatewayOrigin}/api/v1/media/${readyPersonalMediaId}/read-grant?kind=detail`,
+    );
+    expect(denied.status()).toBe(404);
+  } finally {
+    await foreignAfterReady.close();
+  }
+  const deletedRecovered = await context.request.delete(
+    `${gatewayOrigin}/api/v1/media/${readyPersonalMediaId}`,
+    { headers: await unsafeHeaders(context), data: {} },
+  );
+  expect(deletedRecovered.status()).toBe(204);
+  await expect
+    .poll(async () => (await ownerProjection(context, 'detail')).display_image?.source)
+    .toBe('catalogue');
+  await page.getByRole('button', { name: 'Done managing' }).click();
 
   const admin = await browser.newContext();
   try {
@@ -233,9 +310,10 @@ async function expectNoSeriousAxeViolations(page: Page, selector: string): Promi
 async function ownerProjection(
   context: BrowserContext,
   imageKind: 'thumbnail' | 'detail',
+  targetItemId = itemId,
 ): Promise<OwnerProjection> {
   const response = await context.request.get(
-    `${gatewayOrigin}/api/v1/items/${itemId}?image_kind=${imageKind}`,
+    `${gatewayOrigin}/api/v1/items/${targetItemId}?image_kind=${imageKind}`,
   );
   expect(response.status()).toBe(200);
   return response.json();
@@ -254,8 +332,9 @@ async function ownerList(context: BrowserContext, collectionId: string): Promise
   );
   expect(response.status()).toBe(200);
   const payload = (await response.json()) as { items: OwnerProjection[] };
-  expect(payload.items).toHaveLength(1);
-  return payload.items[0];
+  const item = payload.items.find((row) => row.id === itemId);
+  expect(item).toBeTruthy();
+  return item!;
 }
 
 async function ownerSearch(context: BrowserContext, query: string): Promise<OwnerProjection> {
@@ -264,16 +343,19 @@ async function ownerSearch(context: BrowserContext, query: string): Promise<Owne
   );
   expect(response.status()).toBe(200);
   const payload = (await response.json()) as { items: OwnerProjection[] };
-  expect(payload.items).toHaveLength(1);
-  return payload.items[0];
+  const item = payload.items.find((row) => row.id === itemId);
+  expect(item).toBeTruthy();
+  return item!;
 }
 
 function expectCatalogue(payload: OwnerProjection): void {
   expect(payload.catalogue_item_id).toBe(catalogueItemId);
   expect(payload.display_image?.source).toBe('catalogue');
-  expect(payload.display_image?.content_kind).toBe('photograph');
+  expect(payload.display_image?.content_kind).toBe('prototype_illustration');
   expect(payload.display_image?.media_id).toBe(catalogueMediaId);
   expect(payload.display_image?.is_primary).toBeNull();
+  expect(payload.display_image?.attribution_required).toBe(false);
+  expect(payload.display_image?.public_attribution).toBeNull();
   expect(payload.display_delivery_state).toBe('ready');
   expect(payload.primary_media_id ?? null).toBeNull();
   expect(payload.primary_thumbnail_url ?? null).toBeNull();

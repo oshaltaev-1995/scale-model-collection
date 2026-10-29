@@ -401,10 +401,16 @@ p {
   margin-bottom: 0;
 }
 
-.owner-image-source {
+.owner-image-attribution,
+.image-unavailable {
   display: block;
   font-size: var(--ov-text-xs);
   line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.image-unavailable {
+  color: var(--smc-danger);
 }
 
 .empty {

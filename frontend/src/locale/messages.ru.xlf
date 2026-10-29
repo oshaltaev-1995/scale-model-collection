@@ -15359,6 +15359,13 @@
           <context context-type="linenumber">1136</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="mediaBatchOutcome" datatype="html">
+        <source>Upload result: <x id="ready" equiv-text="ready"/> ready; <x id="failed" equiv-text="failed"/> failed; <x id="skipped" equiv-text="attempt.skipped"/> not uploaded.</source>
+        <target state="final">Результат загрузки: готово — <x id="ready" equiv-text="ready"/>; с ошибкой — <x id="failed" equiv-text="failed"/>; не загружено — <x id="skipped" equiv-text="attempt.skipped"/>.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="mediaPrimaryError" datatype="html">
         <source>Could not set the primary photo.</source>
         <target state="final">Не удалось назначить основную фотографию.</target>
@@ -32266,6 +32273,26 @@
       <trans-unit id="ownerImageCatalogueIllustrationExplanation" datatype="html">
         <source>Catalogue artwork — not a photo of your item</source>
         <target state="final">Иллюстрация из каталога — не фотография вашего экземпляра</target>
+      </trans-unit>
+      <trans-unit id="ownerImageRefreshing" datatype="html">
+        <source>Updating image…</source>
+        <target state="final">Обновляем изображение…</target>
+      </trans-unit>
+      <trans-unit id="ownerImageRefreshError" datatype="html">
+        <source>Could not update the display image.</source>
+        <target state="final">Не удалось обновить изображение.</target>
+      </trans-unit>
+      <trans-unit id="ownerImageFromCatalogue" datatype="html">
+        <source>From Catalogue</source>
+        <target state="final">Из каталога</target>
+      </trans-unit>
+      <trans-unit id="ownerImageAboutCatalogue" datatype="html">
+        <source>About this image</source>
+        <target state="final">Об этом изображении</target>
+      </trans-unit>
+      <trans-unit id="ownerImageCatalogueExplanation" datatype="html">
+        <source> This is the shared Catalogue image for the model, not a photo of your physical item. </source>
+        <target state="final">Это общее изображение модели из каталога, а не фотография вашего физического экземпляра.</target>
       </trans-unit>
     </body>
   </file>

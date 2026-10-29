@@ -210,61 +210,40 @@ app-item-page {
     margin-top: 0.4rem;
   }
 
-  .prototype-fallback::after {
-    background: linear-gradient(to top, rgba(17, 39, 34, 0.48), transparent 42%);
-    content: '';
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-  }
-
   .prototype-hero-image {
     background: var(--smc-surface-subtle);
   }
 
-  .prototype-hero-label {
-    bottom: 1rem;
-    color: white;
-    display: grid;
-    gap: 0.1rem;
-    left: 1rem;
-    max-width: calc(100% - 2rem);
-    position: absolute;
-    overflow-wrap: anywhere;
-    z-index: 1;
+  .catalogue-image-context {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    min-width: 0;
   }
 
-  .prototype-hero-label span {
+  .catalogue-image-copy {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.45rem;
+    min-width: 0;
+  }
+
+  .catalogue-image-label,
+  .catalogue-image-attribution {
+    color: var(--smc-muted);
     font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    line-height: 1.35;
   }
 
-  .prototype-hero-label small {
-    color: inherit;
-    opacity: 0.88;
+  .catalogue-image-attribution {
+    flex-basis: 100%;
+    overflow-wrap: anywhere;
   }
 
   .prototype-add-photo {
-    background: color-mix(in srgb, var(--smc-surface) 94%, transparent);
-    bottom: 1rem;
-    box-shadow: var(--smc-shadow);
-    color: var(--smc-primary);
-    opacity: 0;
-    position: absolute;
-    right: 1rem;
-    transform: translateY(0.35rem);
-    transition:
-      opacity 160ms ease,
-      transform 160ms ease;
-    z-index: 2;
-  }
-
-  .prototype-fallback:hover .prototype-add-photo,
-  .prototype-add-photo:focus-visible {
-    opacity: 1;
-    transform: translateY(0);
+    flex: 0 0 auto;
   }
 
   .media-placeholder span {
@@ -1433,23 +1412,13 @@ app-item-page {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .prototype-add-photo {
-      bottom: 0.75rem;
-      left: 0.75rem;
-      opacity: 1;
-      right: 0.75rem;
-      transform: none;
-      width: calc(100% - 1.5rem);
-      box-sizing: border-box;
       min-width: 0;
       white-space: normal;
+      width: 100%;
     }
-    .prototype-hero-label {
-      background: color-mix(in srgb, var(--smc-primary) 86%, transparent);
-      border-radius: 0.55rem;
-      bottom: auto;
-      left: 0.75rem;
-      padding: 0.45rem 0.6rem;
-      top: 0.75rem;
+    .catalogue-image-context {
+      align-items: stretch;
+      flex-direction: column;
     }
     .photo-management-backdrop {
       align-items: end;

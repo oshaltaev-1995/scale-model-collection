@@ -906,12 +906,14 @@
             } @else {
               <div
                 class="mobile-photo-placeholder no-photo-placeholder"
-                role="img"
-                aria-label="No photo"
-                i18n-aria-label="@@noPhoto"
+                [attr.role]="itemImageUnavailable(item) ? 'group' : 'img'"
+                [attr.aria-label]="itemImageLabel(item)"
               >
                 <span class="no-photo-icon" aria-hidden="true"></span>
                 <small>{{ itemImageLabel(item) }}</small>
+                @if (itemImageUnavailable(item)) {
+                  <button type="button" (click)="retryItemImage(item)" i18n="@@retry">Retry</button>
+                }
               </div>
             }
             <div class="mobile-item-copy">
@@ -927,8 +929,8 @@
                   }}{{ item.model_number }}
                 </small>
               }
-              @if (item.display_image) {
-                <small class="owner-image-source">{{ itemImageLabel(item) }}</small>
+              @if (itemImageUrl(item) && itemImageAttribution(item); as attribution) {
+                <small class="owner-image-attribution">{{ attribution }}</small>
               }
               <div class="mobile-item-meta">
                 @if (item.colour || item.colour_hex) {
@@ -1019,17 +1021,19 @@
             } @else {
               <div
                 class="photo-placeholder no-photo-placeholder"
-                role="img"
-                aria-label="No photo"
-                i18n-aria-label="@@noPhoto"
+                [attr.role]="itemImageUnavailable(item) ? 'group' : 'img'"
+                [attr.aria-label]="itemImageLabel(item)"
               >
                 <span class="no-photo-icon" aria-hidden="true"></span>
                 <span>{{ itemImageLabel(item) }}</span>
+                @if (itemImageUnavailable(item)) {
+                  <button type="button" (click)="retryItemImage(item)" i18n="@@retry">Retry</button>
+                }
               </div>
             }
             <div class="card-content">
-              @if (item.display_image) {
-                <small class="owner-image-source">{{ itemImageLabel(item) }}</small>
+              @if (itemImageUrl(item) && itemImageAttribution(item); as attribution) {
+                <small class="owner-image-attribution">{{ attribution }}</small>
               }
               <div class="card-heading">
                 <h2>

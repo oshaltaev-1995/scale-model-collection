@@ -64,7 +64,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private itemRequest?: Subscription;
   private itemRequestGeneration = 0;
-  private readonly itemImageRecoveryAttempts = new Set<string>();
+  private readonly itemImageRecoveryStates = new Map<
+    string,
+    'in-flight' | 'completed' | 'exhausted'
+  >();
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly items = signal<CollectionItem[]>([]);
   protected readonly failedItemImages = signal<Record<string, true>>({});
@@ -149,6 +152,13 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   protected itemImageLabel(item: CollectionItem): string {
+    if (
+      item.display_image &&
+      (item.display_delivery_state === 'unavailable' ||
+        Boolean(this.failedItemImages()[this.itemImageKey(item)]))
+    ) {
+      return $localize`:@@ownerImageUnavailable:Image unavailable`;
+    }
     const kind = item.display_image?.content_kind;
     if (kind === 'personal_photo') return $localize`:@@ownerImagePersonalPhoto:Your photo`;
     if (kind === 'photograph') return $localize`:@@ownerImageCataloguePhoto:Catalogue photograph`;
@@ -159,38 +169,88 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return $localize`:@@noPhoto:No photo`;
   }
 
+  protected itemImageAttribution(item: CollectionItem): string | null {
+    const image = item.display_image;
+    return image?.source === 'catalogue' && image.attribution_required && image.public_attribution
+      ? image.public_attribution
+      : null;
+  }
+
+  protected itemImageUnavailable(item: CollectionItem): boolean {
+    return Boolean(
+      item.display_image &&
+      (item.display_delivery_state === 'unavailable' ||
+        this.failedItemImages()[this.itemImageKey(item)]),
+    );
+  }
+
   protected recoverItemImage(item: CollectionItem): void {
     const key = this.itemImageKey(item);
-    if (this.itemImageRecoveryAttempts.has(key)) {
+    const state = this.itemImageRecoveryStates.get(key);
+    if (state === 'in-flight') return;
+    if (state === 'completed' || state === 'exhausted') {
       this.failedItemImages.update((failures) => ({ ...failures, [key]: true }));
       return;
     }
-    this.itemImageRecoveryAttempts.add(key);
+    this.itemImageRecoveryStates.set(key, 'in-flight');
     const generation = this.itemRequestGeneration;
     const catalogueItemId = item.catalogue_item_id;
     const mediaId = item.display_image?.media_id ?? null;
     this.api.getItem(item.id, 'thumbnail').subscribe({
       next: (updated) => {
         if (generation !== this.itemRequestGeneration) return;
+        let applied = false;
         this.items.update((rows) =>
           rows.map((row) => {
             if (
               row.id !== item.id ||
               row.catalogue_item_id !== catalogueItemId ||
-              (row.display_image?.media_id ?? null) !== mediaId
+              (row.display_image?.media_id ?? null) !== mediaId ||
+              this.itemImageKey(row) !== key
             ) {
               return row;
             }
+            applied = true;
             return updated;
           }),
         );
+        if (applied) {
+          this.itemImageRecoveryStates.set(key, 'completed');
+          this.failedItemImages.update((failures) => {
+            const next = { ...failures };
+            delete next[key];
+            return next;
+          });
+        } else {
+          this.itemImageRecoveryStates.delete(key);
+        }
       },
-      error: () => this.failedItemImages.update((failures) => ({ ...failures, [key]: true })),
+      error: () => {
+        if (generation !== this.itemRequestGeneration) return;
+        const current = this.items().find((row) => row.id === item.id);
+        if (!current || this.itemImageKey(current) !== key) {
+          this.itemImageRecoveryStates.delete(key);
+          return;
+        }
+        this.itemImageRecoveryStates.set(key, 'exhausted');
+        this.failedItemImages.update((failures) => ({ ...failures, [key]: true }));
+      },
     });
   }
 
+  protected retryItemImage(item: CollectionItem): void {
+    const key = this.itemImageKey(item);
+    this.itemImageRecoveryStates.delete(key);
+    this.failedItemImages.update((failures) => {
+      const next = { ...failures };
+      delete next[key];
+      return next;
+    });
+    this.recoverItemImage(item);
+  }
+
   private itemImageKey(item: CollectionItem): string {
-    return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${item.display_image?.source ?? 'none'}:${item.display_image?.media_id ?? 'none'}`;
+    return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${item.display_image?.source ?? 'none'}:${item.display_image?.media_id ?? 'none'}:${item.display_image?.url ?? 'none'}:${item.display_image?.url_expires_at ?? 'none'}`;
   }
 
   protected async openCardPhoto(item: CollectionItem): Promise<void> {
@@ -511,7 +571,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     const section = this.section();
     const isCurrent = section === 'collection' || section === 'duplicate';
     this.items.set([]);
-    this.itemImageRecoveryAttempts.clear();
+    this.itemImageRecoveryStates.clear();
     this.failedItemImages.set({});
     this.total.set(0);
     this.itemsError.set('');

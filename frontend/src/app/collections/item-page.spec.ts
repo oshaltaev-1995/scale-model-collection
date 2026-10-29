@@ -781,6 +781,8 @@ interface EditorHarness {
 
 interface MediaHarness {
   media: () => ItemMedia[];
+  item: () => CollectionItem | null;
+  mediaMessage: () => string;
   mediaActionError: () => string;
   changePhotoType: (row: ItemMedia, photoType: ItemMedia['photo_type']) => void;
   movePhoto: (row: ItemMedia, offset: -1 | 1) => void;
@@ -1122,6 +1124,61 @@ describe('ItemPage collector view and edit modes', () => {
       'Could not unlink the Catalogue reference.',
     );
     expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+  });
+
+  it('does not revive an old Catalogue source after unlink while recovery is in flight', async () => {
+    const linked: CollectionItem = {
+      ...baseItem,
+      catalogue_item_id: catalogueReference.id,
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-old-source',
+        content_kind: 'prototype_illustration',
+        url: '/catalogue-old.webp',
+        url_expires_at: '2026-10-29T18:00:00Z',
+        media_type: 'image/webp',
+        width: 1200,
+        height: 800,
+        alt_text: 'Old linked Catalogue source',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    const unlinked: CollectionItem = {
+      ...linked,
+      catalogue_item_id: null,
+      display_image: null,
+      display_delivery_state: 'none',
+    };
+    const oldRecovery = new Subject<CollectionItem>();
+    const getItem = vi
+      .fn()
+      .mockReturnValueOnce(of(linked))
+      .mockReturnValueOnce(of(linked))
+      .mockReturnValueOnce(oldRecovery)
+      .mockReturnValueOnce(of(unlinked));
+    const { fixture } = await render(linked, false, false, false, null, {
+      getItem,
+      setCatalogueLink: vi.fn(() => of(unlinked)),
+    });
+    (
+      fixture.nativeElement.querySelector('.prototype-hero-image') as HTMLImageElement
+    ).dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    click(fixture, 'Unlink');
+    oldRecovery.next({
+      ...linked,
+      display_image: { ...linked.display_image!, url: '/catalogue-old-renewed.webp' },
+    });
+    oldRecovery.complete();
+    fixture.detectChanges();
+
+    expect(editor(fixture).item()?.catalogue_item_id).toBeNull();
+    expect(editor(fixture).item()?.display_image).toBeNull();
+    expect(fixture.nativeElement.querySelector('img[src^="/catalogue-old"]')).toBeNull();
   });
 
   it('opens in read-only View mode and omits empty optional cards', async () => {
@@ -1564,7 +1621,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     ).not.toBeNull();
   });
 
-  it('shows labelled Catalogue artwork only as a no-personal-photo fallback', async () => {
+  it('shows a quiet Catalogue indication without covering ordinary OMA artwork', async () => {
     const linked: CollectionItem = {
       ...baseItem,
       catalogue_item_id: catalogueReference.id,
@@ -1588,8 +1645,17 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     const hero = fixture.nativeElement.querySelector('.prototype-hero-image') as HTMLImageElement;
     expect(hero.getAttribute('src')).toBe('/prototype-a.webp');
     expect(hero.getAttribute('alt')).toBe('Illustration of Moskvich 407 prototype');
-    expect(fixture.nativeElement.querySelector('.prototype-hero-label').textContent).toContain(
-      'not a photo of your item',
+    expect(fixture.nativeElement.querySelector('.prototype-hero-label')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.catalogue-image-context').textContent).toContain(
+      'From Catalogue',
+    );
+    const information = fixture.nativeElement.querySelector(
+      'app-info-disclosure button',
+    ) as HTMLButtonElement;
+    information.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.info-popover').textContent).toContain(
+      'not a photo of your physical item',
     );
     expect(fixture.nativeElement.querySelector('.prototype-add-photo')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.hero-thumbnails')).toBeNull();
@@ -1621,8 +1687,8 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(
       (fixture.nativeElement.querySelector('.prototype-hero-image') as HTMLImageElement).src,
     ).toContain('/catalogue-photo.webp');
-    expect(fixture.nativeElement.textContent).toContain('Catalogue photograph');
-    expect(fixture.nativeElement.textContent).toContain('not a photo of your item');
+    expect(fixture.nativeElement.textContent).toContain('From Catalogue');
+    expect(fixture.nativeElement.textContent).not.toContain('Catalogue photograph');
     expect(fixture.nativeElement.textContent).toContain('remains visible for now');
     expect(fixture.nativeElement.textContent).toContain('OMA VERSTAS fixture');
   });
@@ -1648,7 +1714,8 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
       display_delivery_state: 'unavailable',
     };
     const { fixture } = await render(linked, false);
-    expect(fixture.nativeElement.textContent).toContain('Catalogue photograph');
+    expect(fixture.nativeElement.textContent).toContain('From Catalogue');
+    expect(fixture.nativeElement.textContent).not.toContain('Catalogue photograph');
     expect(fixture.nativeElement.textContent).toContain('Image temporarily unavailable');
     expect(fixture.nativeElement.querySelector('.empty-media')).toBeNull();
   });
@@ -1901,7 +1968,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
     const failed: ItemMedia = {
       ...media[0],
-      id: 'media-failed-after-upload',
+      id: 'upload-corrupt.jpg',
       processing_status: 'failed',
       error_code: 'MEDIA_CORRUPT',
       is_primary: false,
@@ -1923,7 +1990,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain(
-      'photo processing failed',
+      '0 ready; 1 failed',
     );
     expect(fixture.nativeElement.textContent).not.toContain('Private derivatives are processing');
   });
@@ -2078,6 +2145,173 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(
       (document.activeElement?.closest('[data-media-id]') as HTMLElement)?.dataset['mediaId'],
     ).toBe('media-b');
+  });
+
+  it('never keeps a deleted personal source visible when fallback refresh fails', async () => {
+    const personalItem: CollectionItem = {
+      ...baseItem,
+      catalogue_item_id: catalogueReference.id,
+      display_image: {
+        source: 'personal',
+        media_id: 'media-a',
+        content_kind: 'personal_photo',
+        url: '/detail-a',
+        url_expires_at: '2026-10-29T20:00:00Z',
+        media_type: 'image/webp',
+        width: 1200,
+        height: 900,
+        alt_text: 'Personal model photo',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: true,
+      },
+      display_delivery_state: 'ready',
+      personal_media_state: 'ready',
+      personal_media_summary: { ready_count: 1, processing_count: 0, failed_count: 0 },
+    };
+    const listMedia = vi
+      .fn()
+      .mockReturnValueOnce(of([media[0]]))
+      .mockReturnValueOnce(of([]));
+    const getItem = vi
+      .fn()
+      .mockReturnValueOnce(of(personalItem))
+      .mockReturnValueOnce(of(personalItem))
+      .mockReturnValueOnce(throwError(() => new Error('synthetic projection failure')))
+      .mockReturnValueOnce(
+        of({
+          ...personalItem,
+          display_image: {
+            source: 'catalogue',
+            media_id: 'catalogue-restored',
+            content_kind: 'prototype_illustration',
+            url: '/catalogue-restored.webp',
+            url_expires_at: '2026-10-29T21:00:00Z',
+            media_type: 'image/webp',
+            width: 1200,
+            height: 800,
+            alt_text: 'Restored Catalogue fallback',
+            public_attribution: null,
+            attribution_required: false,
+            is_primary: null,
+          },
+          display_delivery_state: 'ready',
+          personal_media_state: 'none',
+          personal_media_summary: { ready_count: 0, processing_count: 0, failed_count: 0 },
+        }),
+      );
+    const { fixture } = await render(personalItem, true, true, false, null, {
+      listMedia,
+      getItem,
+      deleteMedia: vi.fn(() => of(undefined)),
+    });
+    click(fixture, 'Manage photos');
+    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    page.removePhoto(media[0]);
+    fixture.detectChanges();
+
+    expect(page.media()).toEqual([]);
+    expect(page.item()?.display_image?.media_id).not.toBe('media-a');
+    expect(fixture.nativeElement.querySelector('img[src="/detail-a"]')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Could not update the display image');
+    expect(fixture.nativeElement.textContent).toContain('Retry');
+
+    click(fixture, 'Retry');
+    expect(fixture.nativeElement.querySelector('img[src="/detail-a"]')).toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('img[src="/catalogue-restored.webp"]'),
+    ).not.toBeNull();
+  });
+
+  it('reports the current upload attempt independently from an older failed row', async () => {
+    const oldFailure: ItemMedia = {
+      ...media[0],
+      id: 'old-failed-media',
+      original_filename: 'old-corrupt.jpg',
+      processing_status: 'failed',
+      error_code: 'MEDIA_CORRUPT',
+      is_primary: false,
+      derivatives: [],
+    };
+    const readyUpload: ItemMedia = {
+      ...media[0],
+      id: 'upload-new-photo.png',
+      original_filename: 'new-photo.png',
+      processing_status: 'ready',
+    };
+    const listMedia = vi
+      .fn()
+      .mockReturnValueOnce(of([oldFailure]))
+      .mockReturnValueOnce(of([oldFailure, readyUpload]));
+    const { fixture } = await render(baseItem, true, true, false, null, { listMedia });
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(null, { status: 204 })),
+    );
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', {
+      value: [new File(['valid synthetic bytes'], 'new-photo.png', { type: 'image/png' })],
+    });
+
+    await page.uploadFiles({ target: input } as unknown as Event);
+    fixture.detectChanges();
+
+    expect(page.mediaActionError()).toBe('');
+    expect(page.mediaMessage()).toContain('private photo is ready');
+    vi.unstubAllGlobals();
+  });
+
+  it('reports mixed current-batch outcomes without blaming retained historical failures', async () => {
+    const oldFailure: ItemMedia = {
+      ...media[0],
+      id: 'old-failed-media',
+      original_filename: 'old-corrupt.jpg',
+      processing_status: 'failed',
+      error_code: 'MEDIA_CORRUPT',
+      is_primary: false,
+      derivatives: [],
+    };
+    const currentReady: ItemMedia = {
+      ...media[0],
+      id: 'upload-ready.png',
+      original_filename: 'ready.png',
+      processing_status: 'ready',
+    };
+    const currentFailed: ItemMedia = {
+      ...media[0],
+      id: 'upload-failed.png',
+      original_filename: 'failed.png',
+      processing_status: 'failed',
+      error_code: 'MEDIA_CORRUPT',
+      is_primary: false,
+      derivatives: [],
+    };
+    const listMedia = vi
+      .fn()
+      .mockReturnValueOnce(of([oldFailure]))
+      .mockReturnValueOnce(of([oldFailure, currentReady, currentFailed]));
+    const { fixture } = await render(baseItem, true, true, false, null, { listMedia });
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(null, { status: 204 })),
+    );
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', {
+      value: [
+        new File(['ready bytes'], 'ready.png', { type: 'image/png' }),
+        new File(['failed bytes'], 'failed.png', { type: 'image/png' }),
+      ],
+    });
+
+    await page.uploadFiles({ target: input } as unknown as Event);
+    fixture.detectChanges();
+
+    expect(page.mediaMessage()).toBe('');
+    expect(page.mediaActionError()).toContain('1 ready; 1 failed; 0 not uploaded');
+    vi.unstubAllGlobals();
   });
 
   it('blocks upload at the authoritative active-photo quota and announces the limit', async () => {

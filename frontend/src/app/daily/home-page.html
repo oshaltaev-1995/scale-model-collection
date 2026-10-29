@@ -106,13 +106,16 @@
                 (error)="recoverImage(item, 'recent')"
               />
             } @else {
-              <span class="mini-placeholder" aria-hidden="true"></span>
+              <span class="mini-placeholder" role="img" [attr.aria-label]="imageLabel(item)"></span>
             }
             <span
               ><strong>{{ item.name }}</strong
               ><small>{{ item.collection_name }}</small>
-              @if (item.display_image) {
-                <small class="owner-image-source">{{ imageLabel(item) }}</small>
+              @if (imageUnavailable(item)) {
+                <small class="image-unavailable">{{ imageLabel(item) }}</small>
+              }
+              @if (imageUrl(item) && imageAttribution(item); as attribution) {
+                <small class="owner-image-attribution">{{ attribution }}</small>
               }
             </span>
           </a>
@@ -311,13 +314,18 @@
               (error)="recoverImage(item, 'results')"
             />
           } @else {
-            <div class="placeholder" aria-hidden="true"><span></span></div>
+            <div class="placeholder" role="img" [attr.aria-label]="imageLabel(item)">
+              <span aria-hidden="true"></span>
+            </div>
           }
           <div>
             <h3>{{ item.name }}</h3>
             <p>{{ item.collection_name }} · {{ context(item) }}</p>
-            @if (item.display_image) {
-              <small class="owner-image-source">{{ imageLabel(item) }}</small>
+            @if (imageUnavailable(item)) {
+              <small class="image-unavailable">{{ imageLabel(item) }}</small>
+            }
+            @if (imageUrl(item) && imageAttribution(item); as attribution) {
+              <small class="owner-image-attribution">{{ attribution }}</small>
             }
             @if (item.model_manufacturer || item.scale) {
               <small

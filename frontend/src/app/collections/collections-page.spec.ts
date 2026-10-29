@@ -412,8 +412,97 @@ describe('CollectionsPage collection management', () => {
 
     const image = fixture.nativeElement.querySelector('.item-card img') as HTMLImageElement;
     expect(image.getAttribute('src')).toBe('/catalogue-thumbnail.webp');
-    expect(fixture.nativeElement.textContent).toContain('Catalogue photograph');
+    expect(fixture.nativeElement.textContent).not.toContain('Catalogue photograph');
+    expect(fixture.nativeElement.querySelector('.owner-image-source')).toBeNull();
     expect(fixture.nativeElement.querySelector('.card-photo')?.tagName).toBe('DIV');
+  });
+
+  it('renders only an explicitly required public credit for a displayed Catalogue image', () => {
+    const credited: CollectionItem = {
+      ...createdItem('credited-item'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-credit',
+        content_kind: 'prototype_illustration',
+        url: '/credited.webp',
+        url_expires_at: '2026-10-29T20:00:00Z',
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Credited Catalogue artwork',
+        public_attribution: 'Illustration © Named Artist',
+        attribution_required: true,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    api.listItems.mockReturnValueOnce(of({ items: [credited], page: 1, page_size: 24, total: 1 }));
+    page.loadItems();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Illustration © Named Artist');
+    expect(fixture.nativeElement.textContent).not.toContain('Catalogue illustration');
+    expect(fixture.nativeElement.textContent).not.toContain('rights_basis');
+  });
+
+  it('distinguishes an unavailable known source from true absence and retries explicitly', () => {
+    const unavailable: CollectionItem = {
+      ...createdItem('unavailable-item'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-unavailable',
+        content_kind: 'prototype_illustration',
+        url: null,
+        url_expires_at: null,
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Unavailable Catalogue artwork',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'unavailable',
+    };
+    const refreshed: CollectionItem = {
+      ...unavailable,
+      display_image: {
+        ...unavailable.display_image!,
+        url: '/available-after-retry.webp',
+        url_expires_at: '2026-10-29T21:00:00Z',
+      },
+      display_delivery_state: 'ready',
+    };
+    api.listItems.mockReturnValueOnce(
+      of({ items: [unavailable], page: 1, page_size: 24, total: 1 }),
+    );
+    api.getItem.mockReturnValueOnce(of(refreshed));
+    page.loadItems();
+    fixture.detectChanges();
+
+    const unavailablePlaceholder = fixture.nativeElement.querySelector(
+      '.gallery-grid .photo-placeholder',
+    ) as HTMLElement;
+    expect(unavailablePlaceholder.getAttribute('aria-label')).toBe('Image unavailable');
+    expect(unavailablePlaceholder.textContent).toContain('Image unavailable');
+    (unavailablePlaceholder.querySelector('button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('img[src="/available-after-retry.webp"]'),
+    ).not.toBeNull();
+
+    api.listItems.mockReturnValueOnce(
+      of({ items: [createdItem('empty-item')], page: 1, page_size: 24, total: 1 }),
+    );
+    page.loadItems();
+    fixture.detectChanges();
+    const emptyPlaceholder = fixture.nativeElement.querySelector(
+      '.gallery-grid .photo-placeholder',
+    ) as HTMLElement;
+    expect(emptyPlaceholder.getAttribute('aria-label')).toBe('No photo');
+    expect(emptyPlaceholder.querySelector('button')).toBeNull();
   });
 
   it('refreshes one failed image with item, link, media, and request-generation fencing', () => {
@@ -455,6 +544,56 @@ describe('CollectionsPage collection management', () => {
         'src',
       ),
     ).toBe('/refreshed.webp');
+  });
+
+  it('ignores a late recovery failure after a newer URL for the same media is loaded', () => {
+    const expired: CollectionItem = {
+      ...createdItem('recover-race-item'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-a',
+        content_kind: 'prototype_illustration',
+        url: '/expired-race.webp',
+        url_expires_at: '2026-10-29T18:00:00Z',
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Catalogue illustration',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    const fresh: CollectionItem = {
+      ...expired,
+      display_image: {
+        ...expired.display_image!,
+        url: '/fresh-race.webp',
+        url_expires_at: '2026-10-29T19:00:00Z',
+      },
+    };
+    const recovery = new Subject<CollectionItem>();
+    api.listItems
+      .mockReturnValueOnce(of({ items: [expired], page: 1, page_size: 24, total: 1 }))
+      .mockReturnValueOnce(of({ items: [fresh], page: 1, page_size: 24, total: 1 }));
+    api.getItem.mockReturnValueOnce(recovery.asObservable());
+    page.loadItems();
+    fixture.detectChanges();
+    (fixture.nativeElement.querySelector('.item-card img') as HTMLImageElement).dispatchEvent(
+      new Event('error'),
+    );
+    page.loadItems();
+    fixture.detectChanges();
+    recovery.error(new Error('late expired recovery failure'));
+    fixture.detectChanges();
+
+    expect(
+      (fixture.nativeElement.querySelector('.item-card img') as HTMLImageElement).getAttribute(
+        'src',
+      ),
+    ).toBe('/fresh-race.webp');
   });
 
   it('saves authoritative edit drafts, maps empty descriptions to null, and cancels stale edits', () => {

@@ -83,6 +83,17 @@
               <span class="no-photo-icon" aria-hidden="true"></span>
               <strong i18n="@@mediaPhotoUnavailable">Photo unavailable</strong>
             </div>
+          } @else if (ownerProjectionPending()) {
+            <div class="media-placeholder" role="status">
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <strong i18n="@@ownerImageRefreshing">Updating image…</strong>
+            </div>
+          } @else if (ownerProjectionError()) {
+            <div class="media-placeholder media-load-fallback" role="alert">
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <strong i18n="@@ownerImageRefreshError">Could not update the display image.</strong>
+              <button type="button" (click)="retryOwnerProjection()" i18n="@@retry">Retry</button>
+            </div>
           } @else if (ownerHeroImage(); as displayImage) {
             <img
               class="prototype-hero-image"
@@ -90,23 +101,6 @@
               [alt]="displayImage.alt_text"
               (error)="recoverOwnerImage()"
             />
-            <div class="prototype-hero-label">
-              <span>{{ ownerImageLabel(displayImage) }}</span>
-              <small>{{ ownerImageExplanation(displayImage) }}</small>
-              @if (displayImage.attribution_required && displayImage.public_attribution) {
-                <small>{{ displayImage.public_attribution }}</small>
-              }
-            </div>
-            @if (displayImage.source === 'catalogue' && !current.deleted_at && !editing()) {
-              <button
-                class="prototype-add-photo"
-                type="button"
-                (click)="openPhotoManagement($event.currentTarget)"
-                i18n="@@addPhotoOfYourModel"
-              >
-                Add a photo of your model
-              </button>
-            }
           } @else if (ownerHeroUnavailable(); as unavailableImage) {
             <div class="media-placeholder media-load-fallback" role="status">
               <span class="no-photo-icon" aria-hidden="true"></span>
@@ -142,6 +136,41 @@
             </div>
           }
         </div>
+        @if (ownerHeroImage(); as displayImage) {
+          @if (displayImage.source === 'catalogue') {
+            <div class="catalogue-image-context">
+              <div class="catalogue-image-copy">
+                <span class="catalogue-image-label" i18n="@@ownerImageFromCatalogue"
+                  >From Catalogue</span
+                >
+                <app-info-disclosure
+                  label="About this image"
+                  i18n-label="@@ownerImageAboutCatalogue"
+                >
+                  <p i18n="@@ownerImageCatalogueExplanation">
+                    This is the shared Catalogue image for the model, not a photo of your physical
+                    item.
+                  </p>
+                </app-info-disclosure>
+                @if (displayImage.attribution_required && displayImage.public_attribution) {
+                  <small class="catalogue-image-attribution">
+                    {{ displayImage.public_attribution }}
+                  </small>
+                }
+              </div>
+              @if (!current.deleted_at && !editing()) {
+                <button
+                  class="prototype-add-photo"
+                  type="button"
+                  (click)="openPhotoManagement($event.currentTarget)"
+                  i18n="@@addPhotoOfYourModel"
+                >
+                  Add a photo of your model
+                </button>
+              }
+            </div>
+          }
+        }
         @if (
           current.personal_media_state === 'processing' && ownerHeroImage()?.source === 'catalogue'
         ) {

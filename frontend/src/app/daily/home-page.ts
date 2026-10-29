@@ -35,7 +35,7 @@ export class HomePage implements OnInit, OnDestroy {
   private searchRequest?: Subscription;
   private searchRequestGeneration = 0;
   private dashboardRequestGeneration = 0;
-  private readonly imageRecoveryAttempts = new Set<string>();
+  private readonly imageRecoveryStates = new Map<string, 'in-flight' | 'completed' | 'exhausted'>();
   private onboardingChecked = false;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly collectionsLoading = signal(true);
@@ -114,7 +114,6 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected loadDashboard(): void {
     const dashboardGeneration = ++this.dashboardRequestGeneration;
-    this.imageRecoveryAttempts.clear();
     this.failedImages.set({});
     this.dashboardLoading.set(true);
     forkJoin({
@@ -143,7 +142,9 @@ export class HomePage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.searchRequestGeneration += 1;
+    this.dashboardRequestGeneration += 1;
     this.searchRequest?.unsubscribe();
+    this.imageRecoveryStates.clear();
   }
 
   protected applySearch(): void {
@@ -191,7 +192,6 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected loadSearch(): void {
     const requestGeneration = ++this.searchRequestGeneration;
-    this.imageRecoveryAttempts.clear();
     this.failedImages.set({});
     this.searchRequest?.unsubscribe();
     this.results.set([]);
@@ -265,6 +265,13 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
   protected imageLabel(item: PersonalSearchResult): string {
+    if (
+      item.display_image &&
+      (item.display_delivery_state === 'unavailable' ||
+        Boolean(this.failedImages()[this.imageKey(item)]))
+    ) {
+      return $localize`:@@ownerImageUnavailable:Image unavailable`;
+    }
     const kind = item.display_image?.content_kind;
     if (kind === 'personal_photo') return $localize`:@@ownerImagePersonalPhoto:Your photo`;
     if (kind === 'photograph') return $localize`:@@ownerImageCataloguePhoto:Catalogue photograph`;
@@ -275,32 +282,53 @@ export class HomePage implements OnInit, OnDestroy {
     return $localize`:@@noPhoto:No photo`;
   }
 
+  protected imageAttribution(item: PersonalSearchResult): string | null {
+    const image = item.display_image;
+    return image?.source === 'catalogue' && image.attribution_required && image.public_attribution
+      ? image.public_attribution
+      : null;
+  }
+
+  protected imageUnavailable(item: PersonalSearchResult): boolean {
+    return Boolean(
+      item.display_image &&
+      (item.display_delivery_state === 'unavailable' || this.failedImages()[this.imageKey(item)]),
+    );
+  }
+
   protected recoverImage(item: PersonalSearchResult, target: 'recent' | 'results'): void {
+    void target;
     const key = this.imageKey(item);
-    if (this.imageRecoveryAttempts.has(key)) {
+    const state = this.imageRecoveryStates.get(key);
+    if (state === 'in-flight') return;
+    if (state === 'completed' || state === 'exhausted') {
       this.failedImages.update((failures) => ({ ...failures, [key]: true }));
       return;
     }
-    this.imageRecoveryAttempts.add(key);
-    const generation =
-      target === 'recent' ? this.dashboardRequestGeneration : this.searchRequestGeneration;
+    this.imageRecoveryStates.set(key, 'in-flight');
+    const dashboardGeneration = this.dashboardRequestGeneration;
+    const searchGeneration = this.searchRequestGeneration;
     const catalogueItemId = item.catalogue_item_id;
     const mediaId = item.display_image?.media_id ?? null;
     this.api.getItem(item.id, 'thumbnail').subscribe({
       next: (updated) => {
-        const currentGeneration =
-          target === 'recent' ? this.dashboardRequestGeneration : this.searchRequestGeneration;
-        if (generation !== currentGeneration) return;
-        const targetSignal = target === 'recent' ? this.recentItems : this.results;
-        targetSignal.update((rows) =>
+        let applied = false;
+        const apply = (
+          rows: PersonalSearchResult[],
+          currentGeneration: number,
+          expectedGeneration: number,
+        ): PersonalSearchResult[] =>
           rows.map((row) => {
             if (
+              currentGeneration !== expectedGeneration ||
               row.id !== item.id ||
               row.catalogue_item_id !== catalogueItemId ||
-              (row.display_image?.media_id ?? null) !== mediaId
+              (row.display_image?.media_id ?? null) !== mediaId ||
+              this.imageKey(row) !== key
             ) {
               return row;
             }
+            applied = true;
             return {
               ...row,
               display_image: updated.display_image,
@@ -310,14 +338,50 @@ export class HomePage implements OnInit, OnDestroy {
               primary_thumbnail_url: updated.primary_thumbnail_url,
               primary_thumbnail_expires_at: updated.primary_thumbnail_expires_at,
             };
-          }),
+          });
+        this.recentItems.update((rows) =>
+          apply(rows, this.dashboardRequestGeneration, dashboardGeneration),
         );
+        this.results.update((rows) => apply(rows, this.searchRequestGeneration, searchGeneration));
+        if (!applied) {
+          this.imageRecoveryStates.delete(key);
+          return;
+        }
+        this.imageRecoveryStates.set(key, 'completed');
+        this.failedImages.update((failures) => {
+          const next = { ...failures };
+          delete next[key];
+          return next;
+        });
       },
-      error: () => this.failedImages.update((failures) => ({ ...failures, [key]: true })),
+      error: () => {
+        const stillCurrent =
+          (dashboardGeneration === this.dashboardRequestGeneration &&
+            this.recentItems().some((row) => this.imageKey(row) === key)) ||
+          (searchGeneration === this.searchRequestGeneration &&
+            this.results().some((row) => this.imageKey(row) === key));
+        if (!stillCurrent) {
+          this.imageRecoveryStates.delete(key);
+          return;
+        }
+        this.imageRecoveryStates.set(key, 'exhausted');
+        this.failedImages.update((failures) => ({ ...failures, [key]: true }));
+      },
     });
   }
 
+  protected retryImage(item: PersonalSearchResult, target: 'recent' | 'results'): void {
+    const key = this.imageKey(item);
+    this.imageRecoveryStates.delete(key);
+    this.failedImages.update((failures) => {
+      const next = { ...failures };
+      delete next[key];
+      return next;
+    });
+    this.recoverImage(item, target);
+  }
+
   private imageKey(item: PersonalSearchResult): string {
-    return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${item.display_image?.source ?? 'none'}:${item.display_image?.media_id ?? 'none'}`;
+    return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${item.display_image?.source ?? 'none'}:${item.display_image?.media_id ?? 'none'}:${item.display_image?.url ?? 'none'}:${item.display_image?.url_expires_at ?? 'none'}`;
   }
 }

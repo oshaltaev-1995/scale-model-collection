@@ -57,6 +57,7 @@ import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
@@ -70,13 +71,14 @@ class MediaFileFailure {
     readonly reason: unknown,
     readonly filename: string,
     readonly phase: MediaFailurePhase,
+    readonly mediaId: string | null = null,
   ) {}
 }
 
 const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
 
 @Component({
-  imports: [DialogFocusDirective, FormsModule, PhotoViewer, RouterLink],
+  imports: [DialogFocusDirective, FormsModule, InfoDisclosure, PhotoViewer, RouterLink],
   selector: 'app-item-page',
   templateUrl: './item-page.html',
 })
@@ -190,6 +192,8 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly mediaLoading = signal(true);
   protected readonly mediaLoadError = signal(false);
   protected readonly mediaStillProcessing = signal(false);
+  protected readonly ownerProjectionPending = signal(false);
+  protected readonly ownerProjectionError = signal(false);
   protected readonly mediaPrimaryPending = signal(false);
   protected readonly mediaReorderPending = signal(false);
   private readonly mediaPendingOperations = signal<Record<string, MediaOperation>>({});
@@ -262,7 +266,7 @@ export class ItemPage implements OnInit, OnDestroy {
   );
   private mediaPoll: ReturnType<typeof setTimeout> | undefined;
   private mediaLoadGeneration = 0;
-  private mediaUploadFeedbackActive = false;
+  private mediaUploadAttempt: { mediaIds: Set<string>; skipped: number } | null = null;
   private mediaPollAttempt = 0;
   private readonly mediaImageRecoveryAttempts = new Set<string>();
   private ownerImageRecoveryKey = '';
@@ -889,7 +893,8 @@ export class ItemPage implements OnInit, OnDestroy {
         this.mediaLoading.set(false);
         this.mediaLoadError.set(false);
         this.media.set(rows);
-        this.refreshOwnerImageProjection(itemId, generation);
+        const projectionRequired = this.invalidateRemovedPersonalProjection(rows);
+        this.refreshOwnerImageProjection(itemId, generation, projectionRequired);
         const current = this.selectedMediaId();
         if (!rows.some((row) => row.id === current && row.processing_status === 'ready')) {
           this.selectedMediaId.set(
@@ -899,22 +904,10 @@ export class ItemPage implements OnInit, OnDestroy {
           );
         }
         this.restoreMediaFocus();
+        this.settleCurrentUploadFeedback(rows);
         const unsettled = rows.some((row) => this.mediaIsProcessing(row));
         if (!unsettled) {
           this.mediaStillProcessing.set(false);
-          if (this.mediaUploadFeedbackActive) {
-            this.mediaUploadFeedbackActive = false;
-            if (rows.some((row) => row.processing_status === 'failed')) {
-              this.mediaMessage.set('');
-              this.mediaActionError.set(
-                $localize`:@@mediaProcessingFinishedWithError:Upload complete, but photo processing failed. Your current display image has not changed.`,
-              );
-            } else {
-              this.mediaMessage.set(
-                $localize`:@@mediaProcessingFinished:Upload complete. The private photo is ready.`,
-              );
-            }
-          }
           return;
         }
         const delay = MEDIA_POLL_DELAYS_MS[this.mediaPollAttempt];
@@ -985,27 +978,14 @@ export class ItemPage implements OnInit, OnDestroy {
     if (image.content_kind === 'personal_photo') {
       return $localize`:@@ownerImagePersonalPhoto:Your photo`;
     }
-    if (image.content_kind === 'photograph') {
-      return $localize`:@@ownerImageCataloguePhoto:Catalogue photograph`;
-    }
-    return $localize`:@@ownerImageCatalogueIllustration:Catalogue illustration`;
-  }
-
-  protected ownerImageExplanation(image: OwnerDisplayImage): string {
-    if (image.content_kind === 'personal_photo') {
-      return $localize`:@@ownerImagePersonalExplanation:Photo of this collection item`;
-    }
-    if (image.content_kind === 'photograph') {
-      return $localize`:@@ownerImageCataloguePhotoExplanation:Catalogue reference — not a photo of your item`;
-    }
-    return $localize`:@@ownerImageCatalogueIllustrationExplanation:Catalogue artwork — not a photo of your item`;
+    return $localize`:@@ownerImageFromCatalogue:From Catalogue`;
   }
 
   protected recoverOwnerImage(): void {
     const current = this.item();
     const image = current?.display_image;
     if (!current || !image) return;
-    const key = `${current.id}:${current.catalogue_item_id ?? 'unlinked'}:${image.source}:${image.media_id}`;
+    const key = this.ownerImageKey(current, image);
     if (this.ownerImageRecoveryKey === key) {
       this.failedOwnerImage.set(true);
       return;
@@ -1022,8 +1002,8 @@ export class ItemPage implements OnInit, OnDestroy {
           refreshGeneration !== this.ownerImageRefreshGeneration ||
           active?.id !== current.id ||
           active.catalogue_item_id !== catalogueItemId ||
-          active.display_image?.media_id !== image.media_id ||
-          active.display_image.source !== image.source
+          !active.display_image ||
+          this.ownerImageKey(active, active.display_image) !== key
         ) {
           return;
         }
@@ -1031,9 +1011,15 @@ export class ItemPage implements OnInit, OnDestroy {
         this.failedOwnerImage.set(false);
       },
       error: () => {
-        if (refreshGeneration === this.ownerImageRefreshGeneration) {
-          this.failedOwnerImage.set(true);
-        }
+        const active = this.item();
+        if (
+          generation !== this.mediaLoadGeneration ||
+          refreshGeneration !== this.ownerImageRefreshGeneration ||
+          !active?.display_image ||
+          this.ownerImageKey(active, active.display_image) !== key
+        )
+          return;
+        this.failedOwnerImage.set(true);
       },
     });
   }
@@ -1044,9 +1030,17 @@ export class ItemPage implements OnInit, OnDestroy {
     this.recoverOwnerImage();
   }
 
-  private refreshOwnerImageProjection(itemId: string, generation: number): void {
+  private refreshOwnerImageProjection(
+    itemId: string,
+    generation: number,
+    projectionRequired = false,
+  ): void {
     const current = this.item();
     if (!current || current.id !== itemId) return;
+    if (projectionRequired) {
+      this.ownerProjectionPending.set(true);
+      this.ownerProjectionError.set(false);
+    }
     const refreshGeneration = ++this.ownerImageRefreshGeneration;
     const catalogueItemId = current.catalogue_item_id;
     this.api.getItem(itemId, 'detail').subscribe({
@@ -1063,9 +1057,72 @@ export class ItemPage implements OnInit, OnDestroy {
         this.applyOwnerImageProjection(updated);
         this.ownerImageRecoveryKey = '';
         this.failedOwnerImage.set(false);
+        this.ownerProjectionPending.set(false);
+        this.ownerProjectionError.set(false);
       },
-      error: () => undefined,
+      error: () => {
+        const active = this.item();
+        if (
+          !projectionRequired ||
+          generation !== this.mediaLoadGeneration ||
+          refreshGeneration !== this.ownerImageRefreshGeneration ||
+          active?.id !== itemId ||
+          active.catalogue_item_id !== catalogueItemId
+        ) {
+          return;
+        }
+        this.ownerProjectionPending.set(false);
+        this.ownerProjectionError.set(true);
+      },
     });
+  }
+
+  protected retryOwnerProjection(): void {
+    const current = this.item();
+    if (!current || this.ownerProjectionPending()) return;
+    this.refreshOwnerImageProjection(current.id, this.mediaLoadGeneration, true);
+  }
+
+  private invalidateRemovedPersonalProjection(rows: ItemMedia[]): boolean {
+    const current = this.item();
+    const image = current?.display_image;
+    if (
+      !current ||
+      image?.source !== 'personal' ||
+      rows.some((row) => row.id === image.media_id && row.processing_status === 'ready')
+    ) {
+      return false;
+    }
+    const readyCount = rows.filter((row) => row.processing_status === 'ready').length;
+    const processingCount = rows.filter((row) => this.mediaIsProcessing(row)).length;
+    const failedCount = rows.filter((row) => row.processing_status === 'failed').length;
+    const personalMediaState = readyCount
+      ? 'ready'
+      : processingCount
+        ? 'processing'
+        : failedCount
+          ? 'failed'
+          : 'none';
+    const cleared: Partial<CollectionItem> = {
+      display_image: null,
+      display_delivery_state: 'none',
+      personal_media_state: personalMediaState,
+      personal_media_summary: {
+        ready_count: readyCount,
+        processing_count: processingCount,
+        failed_count: failedCount,
+      },
+      primary_media_id: null,
+      primary_thumbnail_url: null,
+      primary_thumbnail_expires_at: null,
+    };
+    this.item.update((value) => (value ? { ...value, ...cleared } : value));
+    this.draft.update((value) => (value ? { ...value, ...cleared } : value));
+    this.ownerImageRecoveryKey = '';
+    this.failedOwnerImage.set(false);
+    this.ownerProjectionPending.set(true);
+    this.ownerProjectionError.set(false);
+    return true;
   }
 
   private applyOwnerImageProjection(updated: CollectionItem): void {
@@ -1084,6 +1141,10 @@ export class ItemPage implements OnInit, OnDestroy {
 
   private mediaImageKey(mediaId: string, kind: MediaDerivative['kind']): string {
     return `${mediaId}:${kind}`;
+  }
+
+  private ownerImageKey(item: CollectionItem, image: OwnerDisplayImage): string {
+    return `${item.id}:${item.catalogue_item_id ?? 'unlinked'}:${image.source}:${image.media_id}:${image.url ?? 'none'}:${image.url_expires_at ?? 'none'}`;
   }
 
   protected async selectPhoto(row: ItemMedia): Promise<void> {
@@ -1135,20 +1196,25 @@ export class ItemPage implements OnInit, OnDestroy {
     this.uploading.set(true);
     this.clearMediaFeedback();
     let completed = 0;
+    const mediaIds: string[] = [];
     try {
       for (let index = 0; index < files.length; index += 1) {
         const file = files[index];
         try {
-          await this.uploadFile(item.id, file);
+          mediaIds.push(await this.uploadFile(item.id, file));
           completed += 1;
         } catch (reason) {
           const failure =
             reason instanceof MediaFileFailure
               ? reason
               : new MediaFileFailure(reason, file.name, 'upload');
+          if (failure.mediaId) mediaIds.push(failure.mediaId);
           this.mediaActionError.set(
             this.mediaBatchFailure(failure, completed, files.length - index - 1),
           );
+          this.mediaUploadAttempt = mediaIds.length
+            ? { mediaIds: new Set(mediaIds), skipped: files.length - index - 1 }
+            : null;
           this.refreshMedia(item.id);
           return;
         }
@@ -1156,7 +1222,7 @@ export class ItemPage implements OnInit, OnDestroy {
       this.mediaMessage.set(
         $localize`:@@mediaProcessingMessage:Upload complete. Private derivatives are processing.`,
       );
-      this.mediaUploadFeedbackActive = true;
+      this.mediaUploadAttempt = { mediaIds: new Set(mediaIds), skipped: 0 };
       this.refreshMedia(item.id);
     } finally {
       this.uploading.set(false);
@@ -1164,7 +1230,7 @@ export class ItemPage implements OnInit, OnDestroy {
     }
   }
 
-  private async uploadFile(itemId: string, file: File): Promise<void> {
+  private async uploadFile(itemId: string, file: File): Promise<string> {
     if (file.size > 20 * 1024 * 1024) {
       throw new MediaFileFailure(new Error('MEDIA_FILE_TOO_LARGE'), file.name, 'validation');
     }
@@ -1192,9 +1258,14 @@ export class ItemPage implements OnInit, OnDestroy {
       // upload. Keep the intent for explicit retry/expiry if finalization also fails.
       try {
         await firstValueFrom(this.api.finalizeUpload(intent.media.id));
-        return;
+        return intent.media.id;
       } catch (finalizeReason) {
-        throw new MediaFileFailure(finalizeReason ?? reason, file.name, 'finalize');
+        throw new MediaFileFailure(
+          finalizeReason ?? reason,
+          file.name,
+          'finalize',
+          intent.media.id,
+        );
       }
     }
     if (!response.ok) {
@@ -1204,8 +1275,9 @@ export class ItemPage implements OnInit, OnDestroy {
     try {
       await firstValueFrom(this.api.finalizeUpload(intent.media.id));
     } catch (reason) {
-      throw new MediaFileFailure(reason, file.name, 'finalize');
+      throw new MediaFileFailure(reason, file.name, 'finalize', intent.media.id);
     }
+    return intent.media.id;
   }
 
   private uploadMediaType(file: File): string {
@@ -1268,9 +1340,35 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private clearMediaFeedback(): void {
-    this.mediaUploadFeedbackActive = false;
+    this.mediaUploadAttempt = null;
     this.mediaActionError.set('');
     this.mediaMessage.set('');
+  }
+
+  private settleCurrentUploadFeedback(rows: ItemMedia[]): void {
+    const attempt = this.mediaUploadAttempt;
+    if (!attempt) return;
+    const currentRows = rows.filter((row) => attempt.mediaIds.has(row.id));
+    if (
+      currentRows.length < attempt.mediaIds.size ||
+      currentRows.some((row) => this.mediaIsProcessing(row))
+    ) {
+      return;
+    }
+    this.mediaUploadAttempt = null;
+    const ready = currentRows.filter((row) => row.processing_status === 'ready').length;
+    const failed = attempt.mediaIds.size - ready;
+    if (failed === 0 && attempt.skipped === 0) {
+      this.mediaActionError.set('');
+      this.mediaMessage.set(
+        $localize`:@@mediaProcessingFinished:Upload complete. The private photo is ready.`,
+      );
+      return;
+    }
+    this.mediaMessage.set('');
+    this.mediaActionError.set(
+      $localize`:@@mediaBatchOutcome:Upload result: ${ready}:ready: ready; ${failed}:failed: failed; ${attempt.skipped}:skipped: not uploaded.`,
+    );
   }
 
   protected setPrimary(row: ItemMedia): void {

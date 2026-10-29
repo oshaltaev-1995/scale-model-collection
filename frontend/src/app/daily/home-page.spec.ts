@@ -4,6 +4,7 @@ import { Subject, of } from 'rxjs';
 import { vi } from 'vitest';
 
 import {
+  CollectionItem,
   CollectionService,
   CollectionSummary,
   PersonalSearchPage,
@@ -253,7 +254,8 @@ describe('HomePage personal search', () => {
     api.getItem.mockReturnValueOnce(of(refreshed));
     page.loadSearch();
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Catalogue illustration');
+    expect(fixture.nativeElement.textContent).not.toContain('Catalogue illustration');
+    expect(fixture.nativeElement.querySelector('.owner-image-source')).toBeNull();
 
     (fixture.nativeElement.querySelector('.result img') as HTMLImageElement).dispatchEvent(
       new Event('error'),
@@ -263,6 +265,121 @@ describe('HomePage personal search', () => {
     expect(
       (fixture.nativeElement.querySelector('.result img') as HTMLImageElement).getAttribute('src'),
     ).toBe('/fresh-catalogue.webp');
+  });
+
+  it('keeps ordinary OMA artwork quiet and shows only an explicitly required credit', () => {
+    const credited: PersonalSearchResult = {
+      ...searchResult('credited-home-item', 'Credited model'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-credit',
+        content_kind: 'prototype_illustration',
+        url: '/credited-home.webp',
+        url_expires_at: '2026-10-29T20:00:00Z',
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Credited Catalogue illustration',
+        public_attribution: 'Artwork © Named Artist',
+        attribution_required: true,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    api.personalSearch.mockReturnValue(of(searchPage([credited], 1, 1)));
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Artwork © Named Artist');
+    expect(fixture.nativeElement.textContent).not.toContain('Catalogue illustration');
+    expect(fixture.nativeElement.textContent).not.toContain('rights_basis');
+  });
+
+  it('distinguishes known delivery failure from a genuinely absent image', () => {
+    const unavailable: PersonalSearchResult = {
+      ...searchResult('unavailable-home-item', 'Unavailable model'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-unavailable',
+        content_kind: 'prototype_illustration',
+        url: null,
+        url_expires_at: null,
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Unavailable Catalogue illustration',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'unavailable',
+    };
+    api.personalSearch.mockReturnValue(
+      of(searchPage([unavailable, searchResult('empty', 'Empty')], 1, 2)),
+    );
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Image unavailable');
+    expect(fixture.nativeElement.querySelector('[aria-label="Image unavailable"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[aria-label="No photo"]')).not.toBeNull();
+  });
+
+  it('shares one recovery across duplicate Home occurrences and updates both on success', () => {
+    const duplicated: PersonalSearchResult = {
+      ...searchResult('shared-result', 'Shared Home result'),
+      catalogue_item_id: 'catalogue-a',
+      display_image: {
+        source: 'catalogue',
+        media_id: 'catalogue-media-a',
+        content_kind: 'prototype_illustration',
+        url: '/shared-expired.webp',
+        url_expires_at: '2026-10-29T18:00:00Z',
+        media_type: 'image/webp',
+        width: 320,
+        height: 240,
+        alt_text: 'Catalogue illustration',
+        public_attribution: null,
+        attribution_required: false,
+        is_primary: null,
+      },
+      display_delivery_state: 'ready',
+    };
+    const refreshed: PersonalSearchResult = {
+      ...duplicated,
+      display_image: {
+        ...duplicated.display_image!,
+        url: '/shared-fresh.webp',
+        url_expires_at: '2026-10-29T19:00:00Z',
+      },
+    };
+    const recovery = new Subject<CollectionItem>();
+    api.personalSearch.mockReturnValue(of(searchPage([duplicated], 1, 1)));
+    api.getItem.mockReturnValueOnce(recovery.asObservable());
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+    const failedImages = fixture.nativeElement.querySelectorAll(
+      'img[src="/shared-expired.webp"]',
+    ) as NodeListOf<HTMLImageElement>;
+    expect(failedImages).toHaveLength(2);
+    failedImages[0].dispatchEvent(new Event('error'));
+    failedImages[1].dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(api.getItem).toHaveBeenCalledTimes(1);
+    recovery.next(refreshed as unknown as CollectionItem);
+    recovery.complete();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelectorAll('img[src="/shared-fresh.webp"]')).toHaveLength(2);
   });
 
   it('renders loading, recoverable error, empty, and result-count states', () => {

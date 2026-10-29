@@ -253,12 +253,12 @@ r2d2d3-real-e2e: automation-up
 
 r3b-real-e2e: automation-up
 	npm --prefix frontend run build
-	$(R3B_E2E_FIXTURE) seed
 	@set -eu; \
-		cleanup() { $(R3B_E2E_FIXTURE) cleanup; }; \
+		cleanup() { status=$$?; trap - EXIT HUP INT TERM; if ! $(R3B_E2E_FIXTURE) cleanup; then echo "R3B fixture cleanup failed" >&2; status=1; fi; exit $$status; }; \
 		trap cleanup EXIT HUP INT TERM; \
-		mkdir -p $(CURDIR)/artifacts/renovation-2026/R3B-20261029-01/metadata; \
-		SMC_R3B_REAL_PERSONAL_IMAGE=1 SMC_R3B_EVIDENCE_DIR=$(CURDIR)/artifacts/renovation-2026/R3B-20261029-01/browser/real PLAYWRIGHT_JSON_OUTPUT_FILE=$(CURDIR)/artifacts/renovation-2026/R3B-20261029-01/metadata/playwright-results.json SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e -- e2e/r3b-personal-image-priority-real-api.spec.ts --reporter=line,json; \
+		$(R3B_E2E_FIXTURE) seed; \
+		mkdir -p $(CURDIR)/artifacts/renovation-2026/R3B1-20261029-01/metadata; \
+		SMC_R3B_REAL_PERSONAL_IMAGE=1 SMC_R3B_EVIDENCE_DIR=$(CURDIR)/artifacts/renovation-2026/R3B1-20261029-01/browser/real PLAYWRIGHT_JSON_OUTPUT_FILE=$(CURDIR)/artifacts/renovation-2026/R3B1-20261029-01/metadata/playwright-results.json SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e -- e2e/r3b-personal-image-priority-real-api.spec.ts --reporter=line,json; \
 		$(R3B_E2E_FIXTURE) verify
 
 visual-review-up:

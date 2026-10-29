@@ -63,6 +63,9 @@ SCALE_ID = UUID("73b00000-0000-4000-8000-000000000009")
 CATALOGUE_ITEM_ID = UUID("73b00000-0000-4000-8000-00000000000a")
 CATALOGUE_MEDIA_ID = UUID("73b00000-0000-4000-8000-00000000000b")
 PHYSICAL_ITEM_ID = UUID("73b00000-0000-4000-8000-00000000000c")
+CREDIT_CATALOGUE_ITEM_ID = UUID("73b00000-0000-4000-8000-00000000000d")
+CREDIT_CATALOGUE_MEDIA_ID = UUID("73b00000-0000-4000-8000-00000000000e")
+CREDIT_PHYSICAL_ITEM_ID = UUID("73b00000-0000-4000-8000-00000000000f")
 
 OWNER_EMAIL = "r3b-owner@example.com"
 INTRUDER_EMAIL = "r3b-intruder@example.com"
@@ -72,6 +75,11 @@ CATALOGUE_KEYS = {
     "thumbnail": "catalogue/r3b/thumbnail.webp",
     "gallery": "catalogue/r3b/gallery.webp",
     "detail": "catalogue/r3b/detail.webp",
+}
+CREDIT_CATALOGUE_KEYS = {
+    "thumbnail": "catalogue/r3b/credit-thumbnail.webp",
+    "gallery": "catalogue/r3b/credit-gallery.webp",
+    "detail": "catalogue/r3b/credit-detail.webp",
 }
 
 
@@ -107,7 +115,7 @@ def _catalogue_image() -> bytes:
 
 async def _cleanup(database: Database, storage: ObjectStorage) -> dict[str, int]:
     user_ids = (OWNER_USER_ID, INTRUDER_USER_ID, ADMIN_USER_ID)
-    object_keys = set(CATALOGUE_KEYS.values())
+    object_keys = {*CATALOGUE_KEYS.values(), *CREDIT_CATALOGUE_KEYS.values()}
     async with database.sessions() as session:
         private_rows = list(
             await session.scalars(select(Media).where(Media.owner_user_id == OWNER_USER_ID))
@@ -148,33 +156,56 @@ async def _cleanup(database: Database, storage: ObjectStorage) -> dict[str, int]
                 or_(
                     AuditEvent.actor_user_id.in_(user_ids),
                     AuditEvent.target_user_id.in_(user_ids),
-                    AuditEvent.resource_id.in_((PHYSICAL_ITEM_ID, CATALOGUE_ITEM_ID)),
+                    AuditEvent.resource_id.in_(
+                        (
+                            PHYSICAL_ITEM_ID,
+                            CATALOGUE_ITEM_ID,
+                            CREDIT_PHYSICAL_ITEM_ID,
+                            CREDIT_CATALOGUE_ITEM_ID,
+                        )
+                    ),
                 )
             )
         )
         await session.execute(delete(User).where(User.id.in_(user_ids)))
         await session.execute(
             delete(CatalogueMediaItemPublication).where(
-                CatalogueMediaItemPublication.catalogue_item_id == CATALOGUE_ITEM_ID
+                CatalogueMediaItemPublication.catalogue_item_id.in_(
+                    (CATALOGUE_ITEM_ID, CREDIT_CATALOGUE_ITEM_ID)
+                )
             )
         )
         await session.execute(
             delete(CatalogueItemMediaDecision).where(
-                CatalogueItemMediaDecision.catalogue_item_id == CATALOGUE_ITEM_ID
+                CatalogueItemMediaDecision.catalogue_item_id.in_(
+                    (CATALOGUE_ITEM_ID, CREDIT_CATALOGUE_ITEM_ID)
+                )
             )
         )
         await session.execute(
             delete(CatalogueItemMediaSelection).where(
-                CatalogueItemMediaSelection.catalogue_item_id == CATALOGUE_ITEM_ID
+                CatalogueItemMediaSelection.catalogue_item_id.in_(
+                    (CATALOGUE_ITEM_ID, CREDIT_CATALOGUE_ITEM_ID)
+                )
             )
         )
         await session.execute(
             delete(CatalogueMediaDerivative).where(
-                CatalogueMediaDerivative.catalogue_media_id == CATALOGUE_MEDIA_ID
+                CatalogueMediaDerivative.catalogue_media_id.in_(
+                    (CATALOGUE_MEDIA_ID, CREDIT_CATALOGUE_MEDIA_ID)
+                )
             )
         )
-        await session.execute(delete(CatalogueMedia).where(CatalogueMedia.id == CATALOGUE_MEDIA_ID))
-        await session.execute(delete(CatalogueItem).where(CatalogueItem.id == CATALOGUE_ITEM_ID))
+        await session.execute(
+            delete(CatalogueMedia).where(
+                CatalogueMedia.id.in_((CATALOGUE_MEDIA_ID, CREDIT_CATALOGUE_MEDIA_ID))
+            )
+        )
+        await session.execute(
+            delete(CatalogueItem).where(
+                CatalogueItem.id.in_((CATALOGUE_ITEM_ID, CREDIT_CATALOGUE_ITEM_ID))
+            )
+        )
         await session.execute(delete(CatalogueSeries).where(CatalogueSeries.id == SERIES_ID))
         await session.execute(
             delete(CatalogueManufacturer).where(CatalogueManufacturer.id == MANUFACTURER_ID)
@@ -210,7 +241,7 @@ async def _seed(database: Database, storage: ObjectStorage) -> None:
     now = utcnow()
     body = _catalogue_image()
     checksum = hashlib.sha256(body).digest()
-    for key in CATALOGUE_KEYS.values():
+    for key in (*CATALOGUE_KEYS.values(), *CREDIT_CATALOGUE_KEYS.values()):
         await storage.put(key=key, body=body, content_type="image/webp")
 
     settings = Settings()
@@ -306,11 +337,27 @@ async def _seed(database: Database, storage: ObjectStorage) -> None:
             article_number="R3B-001",
             prototype_model="Synthetic reference vehicle",
         )
+        credit_item = CatalogueItem(
+            id=CREDIT_CATALOGUE_ITEM_ID,
+            manufacturer_id=MANUFACTURER_ID,
+            series_id=SERIES_ID,
+            scale_id=SCALE_ID,
+            name="R3B credited reference model",
+            normalized_name="r3b credited reference model",
+            display_name_en="R3B credited reference model",
+            display_name_ru="Эталонная модель R3B с подписью",
+            normalized_display_name_ru="эталонная модель r3b с подписью",
+            editorial_state="published",
+            published_at=now - timedelta(days=1),
+            lock_version=1,
+            article_number="R3B-002",
+            prototype_model="Synthetic credited vehicle",
+        )
         session.add_all([manufacturer, scale])
         await session.flush()
         session.add(series)
         await session.flush()
-        session.add(item)
+        session.add_all([item, credit_item])
         await session.flush()
 
         media = CatalogueMedia(
@@ -330,13 +377,15 @@ async def _seed(database: Database, storage: ObjectStorage) -> None:
             content_sha256=checksum,
             processing_status="approved",
             media_type="general",
-            content_kind="photograph",
-            rights_basis="own_work",
+            content_kind="prototype_illustration",
+            prototype_granularity="exact_modification",
+            rights_basis="generated",
             rights_declaration_version="r3b-synthetic-v1",
             rights_declared_at=now - timedelta(days=1),
             rights_confirmed=True,
-            attribution_required=True,
-            public_attribution="Synthetic R3B acceptance fixture",
+            evidence_note="Original OMA synthetic illustration for isolated R3B.1 acceptance.",
+            attribution_required=False,
+            public_attribution=None,
             reviewed_at=now - timedelta(days=1),
             is_primary=True,
             upload_expires_at=now + timedelta(days=1),
@@ -375,45 +424,154 @@ async def _seed(database: Database, storage: ObjectStorage) -> None:
             reviewer_user_id=ADMIN_USER_ID,
             decision_source="owner",
         )
-        session.add(media)
-        await session.flush()
-        session.add_all([*derivatives, selection, decision])
-        await session.flush()
-        session.add(
-            CatalogueMediaItemPublication(
-                id=uuid4(),
-                catalogue_item_id=CATALOGUE_ITEM_ID,
-                event_number=1,
-                event_type="published",
-                policy_version=ITEM_PUBLICATION_POLICY_VERSION,
-                catalogue_media_id=CATALOGUE_MEDIA_ID,
-                decision_id=decision.id,
-                selection_id=selection.id,
-                content_sha256=checksum,
-                selection_fingerprint=selection_fingerprint,
-                media_review_fingerprint=media.review_fingerprint,
-                canonical_review_fingerprint=media.review_fingerprint,
-                derivative_manifest_fingerprint=_derivative_manifest_fingerprint(derivatives),
-                item_facts_fingerprint=item_facts_fingerprint(item),
-                readiness_fingerprint=hashlib.sha256(CATALOGUE_ITEM_ID.bytes + b"ready").digest(),
-                publication_request_fingerprint=hashlib.sha256(
-                    CATALOGUE_ITEM_ID.bytes + b"publish"
-                ).digest(),
-                actor_user_id=ADMIN_USER_ID,
-            )
+        credit_media = CatalogueMedia(
+            id=CREDIT_CATALOGUE_MEDIA_ID,
+            catalogue_item_id=CREDIT_CATALOGUE_ITEM_ID,
+            original_target_catalogue_item_id=CREDIT_CATALOGUE_ITEM_ID,
+            submitter_user_id=ADMIN_USER_ID,
+            reviewer_user_id=ADMIN_USER_ID,
+            quarantine_storage_key="catalogue/r3b/credit-quarantine",
+            original_storage_key="catalogue/r3b/credit-original.webp",
+            original_filename="r3b-catalogue-credit-reference.webp",
+            declared_media_type="image/webp",
+            detected_media_type="image/webp",
+            byte_size=len(body),
+            width=1200,
+            height=800,
+            content_sha256=checksum,
+            processing_status="approved",
+            media_type="general",
+            content_kind="photograph",
+            rights_basis="own_work",
+            rights_declaration_version="r3b-synthetic-v1",
+            rights_declared_at=now - timedelta(days=1),
+            rights_confirmed=True,
+            attribution_required=True,
+            public_attribution="Artwork © R3B Named Artist",
+            reviewed_at=now - timedelta(days=1),
+            is_primary=True,
+            upload_expires_at=now + timedelta(days=1),
         )
-        session.add(
-            CollectionItem(
-                id=PHYSICAL_ITEM_ID,
-                owner_user_id=OWNER_USER_ID,
-                collection_id=OWNER_COLLECTION_ID,
-                catalogue_item_id=CATALOGUE_ITEM_ID,
-                name="My R3B physical model",
-                model_manufacturer="R3B Synthetic Works",
-                model_number="A20",
-                scale="1:43",
-                colour="Terracotta",
+        credit_media.review_fingerprint = review_fingerprint(credit_media)
+        credit_derivatives = [
+            CatalogueMediaDerivative(
+                id=uuid4(),
+                catalogue_media_id=CREDIT_CATALOGUE_MEDIA_ID,
+                kind=kind,
+                storage_key=key,
+                media_type="image/webp",
+                byte_size=len(body),
+                width=1200 if kind != "thumbnail" else 640,
+                height=800 if kind != "thumbnail" else 427,
             )
+            for kind, key in CREDIT_CATALOGUE_KEYS.items()
+        ]
+        credit_selection_fingerprint = hashlib.sha256(checksum + b"credit-selection").digest()
+        credit_selection = CatalogueItemMediaSelection(
+            id=uuid4(),
+            catalogue_item_id=CREDIT_CATALOGUE_ITEM_ID,
+            catalogue_media_id=CREDIT_CATALOGUE_MEDIA_ID,
+            content_sha256=checksum,
+            selection_fingerprint=credit_selection_fingerprint,
+            source="manual_upload",
+            selected_by_user_id=ADMIN_USER_ID,
+        )
+        credit_decision = CatalogueItemMediaDecision(
+            id=uuid4(),
+            catalogue_item_id=CREDIT_CATALOGUE_ITEM_ID,
+            catalogue_media_id=CREDIT_CATALOGUE_MEDIA_ID,
+            content_sha256=checksum,
+            selection_fingerprint=credit_selection_fingerprint,
+            decision="suitable",
+            reviewer_user_id=ADMIN_USER_ID,
+            decision_source="owner",
+        )
+        session.add_all([media, credit_media])
+        await session.flush()
+        session.add_all(
+            [
+                *derivatives,
+                selection,
+                decision,
+                *credit_derivatives,
+                credit_selection,
+                credit_decision,
+            ]
+        )
+        await session.flush()
+        session.add_all(
+            [
+                CatalogueMediaItemPublication(
+                    id=uuid4(),
+                    catalogue_item_id=CATALOGUE_ITEM_ID,
+                    event_number=1,
+                    event_type="published",
+                    policy_version=ITEM_PUBLICATION_POLICY_VERSION,
+                    catalogue_media_id=CATALOGUE_MEDIA_ID,
+                    decision_id=decision.id,
+                    selection_id=selection.id,
+                    content_sha256=checksum,
+                    selection_fingerprint=selection_fingerprint,
+                    media_review_fingerprint=media.review_fingerprint,
+                    canonical_review_fingerprint=media.review_fingerprint,
+                    derivative_manifest_fingerprint=_derivative_manifest_fingerprint(derivatives),
+                    item_facts_fingerprint=item_facts_fingerprint(item),
+                    readiness_fingerprint=hashlib.sha256(
+                        CATALOGUE_ITEM_ID.bytes + b"ready"
+                    ).digest(),
+                    publication_request_fingerprint=hashlib.sha256(
+                        CATALOGUE_ITEM_ID.bytes + b"publish"
+                    ).digest(),
+                    actor_user_id=ADMIN_USER_ID,
+                ),
+                CatalogueMediaItemPublication(
+                    id=uuid4(),
+                    catalogue_item_id=CREDIT_CATALOGUE_ITEM_ID,
+                    event_number=1,
+                    event_type="published",
+                    policy_version=ITEM_PUBLICATION_POLICY_VERSION,
+                    catalogue_media_id=CREDIT_CATALOGUE_MEDIA_ID,
+                    decision_id=credit_decision.id,
+                    selection_id=credit_selection.id,
+                    content_sha256=checksum,
+                    selection_fingerprint=credit_selection_fingerprint,
+                    media_review_fingerprint=credit_media.review_fingerprint,
+                    canonical_review_fingerprint=credit_media.review_fingerprint,
+                    derivative_manifest_fingerprint=_derivative_manifest_fingerprint(
+                        credit_derivatives
+                    ),
+                    item_facts_fingerprint=item_facts_fingerprint(credit_item),
+                    readiness_fingerprint=hashlib.sha256(
+                        CREDIT_CATALOGUE_ITEM_ID.bytes + b"ready"
+                    ).digest(),
+                    publication_request_fingerprint=hashlib.sha256(
+                        CREDIT_CATALOGUE_ITEM_ID.bytes + b"publish"
+                    ).digest(),
+                    actor_user_id=ADMIN_USER_ID,
+                ),
+                CollectionItem(
+                    id=PHYSICAL_ITEM_ID,
+                    owner_user_id=OWNER_USER_ID,
+                    collection_id=OWNER_COLLECTION_ID,
+                    catalogue_item_id=CATALOGUE_ITEM_ID,
+                    name="My R3B physical model",
+                    model_manufacturer="R3B Synthetic Works",
+                    model_number="A20",
+                    scale="1:43",
+                    colour="Terracotta",
+                ),
+                CollectionItem(
+                    id=CREDIT_PHYSICAL_ITEM_ID,
+                    owner_user_id=OWNER_USER_ID,
+                    collection_id=OWNER_COLLECTION_ID,
+                    catalogue_item_id=CREDIT_CATALOGUE_ITEM_ID,
+                    name="My credited R3B model",
+                    model_manufacturer="R3B Synthetic Works",
+                    model_number="A21",
+                    scale="1:43",
+                    colour="Ivory",
+                ),
+            ]
         )
 
     print(
@@ -424,7 +582,12 @@ async def _seed(database: Database, storage: ObjectStorage) -> None:
                 "physical_item_id": str(PHYSICAL_ITEM_ID),
                 "catalogue_item_id": str(CATALOGUE_ITEM_ID),
                 "catalogue_media_id": str(CATALOGUE_MEDIA_ID),
-                "catalogue_objects": sorted(CATALOGUE_KEYS.values()),
+                "credit_physical_item_id": str(CREDIT_PHYSICAL_ITEM_ID),
+                "credit_catalogue_item_id": str(CREDIT_CATALOGUE_ITEM_ID),
+                "credit_catalogue_media_id": str(CREDIT_CATALOGUE_MEDIA_ID),
+                "catalogue_objects": sorted(
+                    (*CATALOGUE_KEYS.values(), *CREDIT_CATALOGUE_KEYS.values())
+                ),
             },
             indent=2,
         )
@@ -435,6 +598,14 @@ async def _verify(database: Database, storage: ObjectStorage) -> None:
     async with database.sessions() as session:
         item = await session.get(CollectionItem, PHYSICAL_ITEM_ID)
         assert item is not None and item.owner_user_id == OWNER_USER_ID
+        credit_item = await session.get(CollectionItem, CREDIT_PHYSICAL_ITEM_ID)
+        assert credit_item is not None and credit_item.owner_user_id == OWNER_USER_ID
+        ordinary_media = await session.get(CatalogueMedia, CATALOGUE_MEDIA_ID)
+        credit_media = await session.get(CatalogueMedia, CREDIT_CATALOGUE_MEDIA_ID)
+        assert ordinary_media is not None and ordinary_media.attribution_required is False
+        assert ordinary_media.public_attribution is None
+        assert credit_media is not None and credit_media.attribution_required is True
+        assert credit_media.public_attribution == "Artwork © R3B Named Artist"
         private_rows = list(
             await session.scalars(
                 select(Media).where(
@@ -443,26 +614,29 @@ async def _verify(database: Database, storage: ObjectStorage) -> None:
                 )
             )
         )
-        publication_count = int(
-            await session.scalar(
-                select(CatalogueMediaItemPublication.id)
-                .where(CatalogueMediaItemPublication.catalogue_item_id == CATALOGUE_ITEM_ID)
-                .limit(1)
+        publication_ids = set(
+            await session.scalars(
+                select(CatalogueMediaItemPublication.catalogue_item_id).where(
+                    CatalogueMediaItemPublication.catalogue_item_id.in_(
+                        (CATALOGUE_ITEM_ID, CREDIT_CATALOGUE_ITEM_ID)
+                    )
+                )
             )
-            is not None
         )
-    for key in CATALOGUE_KEYS.values():
+        assert publication_ids == {CATALOGUE_ITEM_ID, CREDIT_CATALOGUE_ITEM_ID}
+    for key in (*CATALOGUE_KEYS.values(), *CREDIT_CATALOGUE_KEYS.values()):
         assert (await storage.head(key=key)).byte_size > 0
     print(
         json.dumps(
             {
                 "physical_item_present": True,
+                "credit_physical_item_present": True,
                 "private_media_rows": len(private_rows),
                 "active_private_media_rows": sum(row.deleted_at is None for row in private_rows),
                 "failed_private_media_rows": sum(
                     row.processing_status == "failed" for row in private_rows
                 ),
-                "catalogue_publication_present": bool(publication_count),
+                "catalogue_publications_present": len(publication_ids),
             },
             indent=2,
         )

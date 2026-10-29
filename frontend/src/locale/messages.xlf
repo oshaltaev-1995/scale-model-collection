@@ -13881,6 +13881,12 @@
           <context context-type="linenumber">1136</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="mediaBatchOutcome" datatype="html">
+        <source>Upload result: <x id="ready" equiv-text="ready"/> ready; <x id="failed" equiv-text="failed"/> failed; <x id="skipped" equiv-text="attempt.skipped"/> not uploaded.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="mediaPrimaryError" datatype="html">
         <source>Could not set the primary photo.</source>
         <context-group purpose="location">
@@ -28676,6 +28682,21 @@
       </trans-unit>
       <trans-unit id="ownerImageCatalogueIllustrationExplanation" datatype="html">
         <source>Catalogue artwork — not a photo of your item</source>
+      </trans-unit>
+      <trans-unit id="ownerImageRefreshing" datatype="html">
+        <source>Updating image…</source>
+      </trans-unit>
+      <trans-unit id="ownerImageRefreshError" datatype="html">
+        <source>Could not update the display image.</source>
+      </trans-unit>
+      <trans-unit id="ownerImageFromCatalogue" datatype="html">
+        <source>From Catalogue</source>
+      </trans-unit>
+      <trans-unit id="ownerImageAboutCatalogue" datatype="html">
+        <source>About this image</source>
+      </trans-unit>
+      <trans-unit id="ownerImageCatalogueExplanation" datatype="html">
+        <source> This is the shared Catalogue image for the model, not a photo of your physical item. </source>
       </trans-unit>
     </body>
   </file>

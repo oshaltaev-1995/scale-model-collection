@@ -1,0 +1,255 @@
+"""Owner-private display image projection for physical collection items.
+
+The projection deliberately keeps private ``Media`` and global ``CatalogueMedia``
+identities separate.  It resolves a display source without repairing mutable media
+rows during a read and without copying Catalogue bytes into the private store.
+"""
+
+from __future__ import annotations
+
+import asyncio
+from collections import defaultdict
+from datetime import datetime
+from typing import Literal, cast
+from uuid import UUID
+
+from pydantic import BaseModel, Field
+from sqlalchemy import and_, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from scale_model_collection.catalogue_media import approved_primary_rows
+from scale_model_collection.config import Settings
+from scale_model_collection.models import CollectionItem, Media, MediaDerivative
+from scale_model_collection.storage import ObjectStorage, ReadGrant, StorageError
+
+DisplayImageSource = Literal["personal", "catalogue"]
+DisplayImageContentKind = Literal["personal_photo", "photograph", "prototype_illustration"]
+DisplayDeliveryState = Literal["ready", "unavailable", "none"]
+PersonalMediaState = Literal["ready", "processing", "failed", "none"]
+
+
+class OwnerDisplayImageResponse(BaseModel):
+    source: DisplayImageSource
+    media_id: UUID
+    content_kind: DisplayImageContentKind
+    url: str | None
+    url_expires_at: datetime | None
+    media_type: str | None
+    width: int | None
+    height: int | None
+    alt_text: str
+    public_attribution: str | None = None
+    attribution_required: bool = False
+    is_primary: bool | None = None
+
+
+class OwnerPersonalMediaSummaryResponse(BaseModel):
+    ready_count: int = Field(default=0, ge=0)
+    processing_count: int = Field(default=0, ge=0)
+    failed_count: int = Field(default=0, ge=0)
+
+
+class OwnerImageProjectionResponse(BaseModel):
+    display_image: OwnerDisplayImageResponse | None = None
+    display_delivery_state: DisplayDeliveryState = "none"
+    personal_media_state: PersonalMediaState = "none"
+    personal_media_summary: OwnerPersonalMediaSummaryResponse = Field(
+        default_factory=OwnerPersonalMediaSummaryResponse
+    )
+
+
+def empty_owner_image_projection() -> OwnerImageProjectionResponse:
+    return OwnerImageProjectionResponse()
+
+
+def _personal_state(summary: OwnerPersonalMediaSummaryResponse) -> PersonalMediaState:
+    if summary.ready_count:
+        return "ready"
+    if summary.processing_count:
+        return "processing"
+    if summary.failed_count:
+        return "failed"
+    return "none"
+
+
+async def _safe_read_grant(
+    storage: ObjectStorage, *, key: str, expires_seconds: int
+) -> ReadGrant | None:
+    """Isolate an expected object-storage failure to one projected image."""
+
+    try:
+        return await storage.create_read_grant(key=key, expires_seconds=expires_seconds)
+    except StorageError:
+        return None
+
+
+async def owner_image_projections(
+    session: AsyncSession,
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    owner_user_id: UUID,
+    items: list[CollectionItem],
+    derivative_kind: Literal["thumbnail", "detail"] = "thumbnail",
+) -> dict[UUID, OwnerImageProjectionResponse]:
+    """Resolve bounded owner display images for an already-paged item set.
+
+    Priority is: active ready personal primary, ordered active ready personal
+    fallback, eligible published Catalogue image, then no source.  A selected
+    personal source whose derivative or delivery is unavailable remains a known
+    personal source and is never silently replaced with Catalogue media.
+    """
+
+    if not items:
+        return {}
+
+    item_ids = [item.id for item in items]
+    rows = (
+        await session.execute(
+            select(Media, MediaDerivative)
+            .outerjoin(
+                MediaDerivative,
+                and_(
+                    MediaDerivative.media_id == Media.id,
+                    MediaDerivative.kind == derivative_kind,
+                ),
+            )
+            .where(
+                Media.owner_user_id == owner_user_id,
+                Media.collection_item_id.in_(item_ids),
+                Media.deleted_at.is_(None),
+            )
+            .order_by(
+                Media.collection_item_id,
+                Media.sort_order,
+                Media.created_at,
+                Media.id,
+            )
+        )
+    ).all()
+
+    media_by_item: dict[UUID, list[tuple[Media, MediaDerivative | None]]] = defaultdict(list)
+    for media, derivative in rows:
+        media_by_item[media.collection_item_id].append((media, derivative))
+
+    selected_personal: dict[UUID, tuple[Media, MediaDerivative | None]] = {}
+    summaries: dict[UUID, OwnerPersonalMediaSummaryResponse] = {}
+    catalogue_item_ids: list[UUID] = []
+    for item in items:
+        item_rows = media_by_item.get(item.id, [])
+        ready_rows = [row for row in item_rows if row[0].processing_status == "ready"]
+        selected = next((row for row in ready_rows if row[0].is_primary), None)
+        if selected is None and ready_rows:
+            selected = ready_rows[0]
+        if selected is not None:
+            selected_personal[item.id] = selected
+        elif item.catalogue_item_id is not None:
+            catalogue_item_ids.append(item.catalogue_item_id)
+
+        summaries[item.id] = OwnerPersonalMediaSummaryResponse(
+            ready_count=len(ready_rows),
+            processing_count=sum(
+                row[0].processing_status in {"awaiting_upload", "quarantined", "processing"}
+                for row in item_rows
+            ),
+            failed_count=sum(row[0].processing_status == "failed" for row in item_rows),
+        )
+
+    catalogue_rows = await approved_primary_rows(
+        session,
+        list(dict.fromkeys(catalogue_item_ids)),
+        derivative_kind=derivative_kind,
+    )
+
+    grant_requests: set[tuple[str, UUID, str]] = set()
+    for item in items:
+        if (personal := selected_personal.get(item.id)) is not None:
+            media, derivative = personal
+            if derivative is not None:
+                grant_requests.add(("personal", media.id, derivative.storage_key))
+            continue
+        if item.catalogue_item_id is None:
+            continue
+        catalogue = catalogue_rows.get(item.catalogue_item_id)
+        if catalogue is not None:
+            media, derivative = catalogue
+            grant_requests.add(("catalogue", media.id, derivative.storage_key))
+
+    grant_keys = sorted(grant_requests)
+    grant_results = await asyncio.gather(
+        *(
+            _safe_read_grant(
+                storage,
+                key=key[2],
+                expires_seconds=settings.s3_read_grant_seconds,
+            )
+            for key in grant_keys
+        )
+    )
+    grants = dict(zip(grant_keys, grant_results, strict=True))
+
+    result: dict[UUID, OwnerImageProjectionResponse] = {}
+    for item in items:
+        summary = summaries[item.id]
+        personal_state = _personal_state(summary)
+        if (personal := selected_personal.get(item.id)) is not None:
+            media, derivative = personal
+            grant = (
+                grants.get(("personal", media.id, derivative.storage_key))
+                if derivative is not None
+                else None
+            )
+            result[item.id] = OwnerImageProjectionResponse(
+                display_image=OwnerDisplayImageResponse(
+                    source="personal",
+                    media_id=media.id,
+                    content_kind="personal_photo",
+                    url=grant.url if grant else None,
+                    url_expires_at=grant.expires_at if grant else None,
+                    media_type=derivative.media_type if derivative else None,
+                    width=derivative.width if derivative else None,
+                    height=derivative.height if derivative else None,
+                    alt_text=item.name,
+                    is_primary=media.is_primary,
+                ),
+                display_delivery_state="ready" if grant else "unavailable",
+                personal_media_state=personal_state,
+                personal_media_summary=summary,
+            )
+            continue
+
+        catalogue = (
+            catalogue_rows.get(item.catalogue_item_id)
+            if item.catalogue_item_id is not None
+            else None
+        )
+        if catalogue is not None:
+            media, derivative = catalogue
+            grant = grants.get(("catalogue", media.id, derivative.storage_key))
+            result[item.id] = OwnerImageProjectionResponse(
+                display_image=OwnerDisplayImageResponse(
+                    source="catalogue",
+                    media_id=media.id,
+                    content_kind=cast(DisplayImageContentKind, media.content_kind),
+                    url=grant.url if grant else None,
+                    url_expires_at=grant.expires_at if grant else None,
+                    media_type=derivative.media_type,
+                    width=derivative.width,
+                    height=derivative.height,
+                    alt_text=item.name,
+                    public_attribution=media.public_attribution,
+                    attribution_required=media.attribution_required,
+                    is_primary=None,
+                ),
+                display_delivery_state="ready" if grant else "unavailable",
+                personal_media_state=personal_state,
+                personal_media_summary=summary,
+            )
+            continue
+
+        result[item.id] = OwnerImageProjectionResponse(
+            personal_media_state=personal_state,
+            personal_media_summary=summary,
+        )
+
+    return result

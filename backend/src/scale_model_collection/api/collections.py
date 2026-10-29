@@ -9,7 +9,6 @@ from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy import (
     Numeric,
-    and_,
     asc,
     case,
     delete,
@@ -28,7 +27,6 @@ from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audi
 from scale_model_collection.catalogue_matching import clear_catalogue_match_dismissal
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.collection_domain import next_collection_slug
-from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
     CatalogueItem,
@@ -42,14 +40,19 @@ from scale_model_collection.models import (
     ImportJob,
     ItemCharacteristicValue,
     LifecycleStatus,
-    Media,
-    MediaDerivative,
     PackagingRecord,
     User,
     Valuation,
 )
+from scale_model_collection.personal_image_projection import (
+    OwnerDisplayImageResponse,
+    OwnerImageProjectionResponse,
+    OwnerPersonalMediaSummaryResponse,
+    empty_owner_image_projection,
+    owner_image_projections,
+)
 from scale_model_collection.security import utcnow
-from scale_model_collection.storage import ObjectStorage, StorageError
+from scale_model_collection.storage import ObjectStorage
 from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT, item_tag_filter_predicates
 
 router = APIRouter(prefix="/api/v1", tags=["collections"])
@@ -370,6 +373,12 @@ class ItemResponse(BaseModel):
     primary_media_id: UUID | None = None
     primary_thumbnail_url: str | None = None
     primary_thumbnail_expires_at: datetime | None = None
+    display_image: OwnerDisplayImageResponse | None = None
+    display_delivery_state: Literal["ready", "unavailable", "none"] = "none"
+    personal_media_state: Literal["ready", "processing", "failed", "none"] = "none"
+    personal_media_summary: OwnerPersonalMediaSummaryResponse = Field(
+        default_factory=OwnerPersonalMediaSummaryResponse
+    )
 
 
 class ItemPage(BaseModel):
@@ -524,10 +533,17 @@ def _collection_response(row: Collection, counts: tuple[int, int] = (0, 0)) -> C
 def _item_response(
     item: CollectionItem,
     *,
-    primary_media_id: UUID | None = None,
-    primary_thumbnail_url: str | None = None,
-    primary_thumbnail_expires_at: datetime | None = None,
+    image_projection: OwnerImageProjectionResponse | None = None,
+    include_legacy_thumbnail: bool = False,
 ) -> ItemResponse:
+    projection = image_projection or empty_owner_image_projection()
+    personal = (
+        projection.display_image
+        if projection.display_image is not None
+        and projection.display_image.source == "personal"
+        and projection.display_image.is_primary is True
+        else None
+    )
     return ItemResponse(
         id=item.id,
         collection_id=item.collection_id,
@@ -554,9 +570,17 @@ def _item_response(
         archived_at=item.archived_at,
         deleted_at=item.deleted_at,
         purge_after=item.purge_after,
-        primary_media_id=primary_media_id,
-        primary_thumbnail_url=primary_thumbnail_url,
-        primary_thumbnail_expires_at=primary_thumbnail_expires_at,
+        primary_media_id=personal.media_id if personal is not None else None,
+        primary_thumbnail_url=(
+            personal.url if include_legacy_thumbnail and personal is not None else None
+        ),
+        primary_thumbnail_expires_at=(
+            personal.url_expires_at if include_legacy_thumbnail and personal is not None else None
+        ),
+        display_image=projection.display_image,
+        display_delivery_state=projection.display_delivery_state,
+        personal_media_state=projection.personal_media_state,
+        personal_media_summary=projection.personal_media_summary,
     )
 
 
@@ -1246,51 +1270,30 @@ async def list_items(
         order = asc(columns[sort_by]) if sort_direction == "asc" else desc(columns[sort_by])
         order_by = (order.nulls_last(), asc(CollectionItem.id))
     statement = (
-        select(CollectionItem, Media.id, MediaDerivative.storage_key)
-        .outerjoin(
-            Media,
-            and_(
-                Media.collection_item_id == CollectionItem.id,
-                Media.owner_user_id == auth.user.id,
-                Media.is_primary.is_(True),
-                Media.processing_status == "ready",
-                Media.deleted_at.is_(None),
-            ),
-        )
-        .outerjoin(
-            MediaDerivative,
-            and_(
-                MediaDerivative.media_id == Media.id,
-                MediaDerivative.kind == "thumbnail",
-            ),
-        )
+        select(CollectionItem)
         .where(*predicates)
         .order_by(*order_by)
         .offset((page - 1) * page_size)
         .limit(page_size)
     )
-    rows = (await session.execute(statement)).all()
+    items = list(await session.scalars(statement))
     storage = cast(ObjectStorage, request.app.state.storage)
-    settings = cast(Settings, request.app.state.settings)
-    grants: dict[UUID, tuple[str, datetime]] = {}
-    try:
-        for _item, media_id, storage_key in rows:
-            if media_id is not None and storage_key is not None:
-                grant = await storage.create_read_grant(
-                    key=storage_key, expires_seconds=settings.s3_read_grant_seconds
-                )
-                grants[media_id] = (grant.url, grant.expires_at)
-    except StorageError as exc:
-        raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
+    projections = await owner_image_projections(
+        session,
+        storage,
+        request.app.state.settings,
+        owner_user_id=auth.user.id,
+        items=items,
+        derivative_kind="thumbnail",
+    )
     return ItemPage(
         items=[
             _item_response(
                 item,
-                primary_media_id=media_id,
-                primary_thumbnail_url=grants[media_id][0] if media_id in grants else None,
-                primary_thumbnail_expires_at=grants[media_id][1] if media_id in grants else None,
+                image_projection=projections[item.id],
+                include_legacy_thumbnail=True,
             )
-            for item, media_id, _storage_key in rows
+            for item in items
         ],
         page=page,
         page_size=page_size,
@@ -1299,8 +1302,27 @@ async def list_items(
 
 
 @router.get("/items/{item_id}", response_model=ItemResponse)
-async def get_item(item_id: UUID, auth: CurrentAuth, session: DBSession) -> ItemResponse:
-    return _item_response(await _owned_item(session, auth.user.id, item_id))
+async def get_item(
+    item_id: UUID,
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+    image_kind: Literal["thumbnail", "detail"] = "detail",
+) -> ItemResponse:
+    item = await _owned_item(session, auth.user.id, item_id)
+    projections = await owner_image_projections(
+        session,
+        cast(ObjectStorage, request.app.state.storage),
+        request.app.state.settings,
+        owner_user_id=auth.user.id,
+        items=[item],
+        derivative_kind=image_kind,
+    )
+    return _item_response(
+        item,
+        image_projection=projections[item.id],
+        include_legacy_thumbnail=image_kind == "thumbnail",
+    )
 
 
 @router.put("/items/{item_id}/catalogue-link", response_model=ItemResponse)

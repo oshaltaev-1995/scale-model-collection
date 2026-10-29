@@ -1,0 +1,522 @@
+"""R3B owner-private image priority and Catalogue fallback integration contracts."""
+
+from collections.abc import AsyncIterator
+from typing import Any
+from uuid import UUID
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+from pydantic import AnyHttpUrl, SecretStr
+from sqlalchemy import event, select, text
+from tests.destructive_safety import isolated_database_url
+from tests.integration.test_catalogue_media import (
+    _approve_candidate,
+    _authenticate,
+    _jpeg,
+    _ready_manual_item_publication,
+    _submit,
+)
+from tests.integration.test_private_media import MemoryStorage, _upload_ready
+
+from scale_model_collection.catalogue_domain import CatalogueMutationService
+from scale_model_collection.catalogue_merges import build_merge_preview, execute_catalogue_merge
+from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
+from scale_model_collection.email import EmailCommand
+from scale_model_collection.factory import create_app
+from scale_model_collection.jobs import Worker
+from scale_model_collection.models import CatalogueItem, Media, MediaDerivative, User
+from scale_model_collection.storage import ReadGrant
+
+ORIGIN = "http://testserver"
+
+
+class _CountingMemoryStorage(MemoryStorage):
+    def __init__(self) -> None:
+        super().__init__()
+        self.read_grant_keys: list[str] = []
+
+    async def create_read_grant(self, *, key: str, expires_seconds: int) -> ReadGrant:
+        self.read_grant_keys.append(key)
+        return await super().create_read_grant(key=key, expires_seconds=expires_seconds)
+
+
+@pytest.fixture
+async def r3b_catalogue_media_context() -> AsyncIterator[
+    tuple[AsyncClient, AsyncClient, Database, Settings, _CountingMemoryStorage]
+]:
+    database_url = isolated_database_url()
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(database_url),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+        worker_id="r3b-worker",
+        worker_lease_seconds=10,
+    )
+    database = Database(database_url)
+    async with database.engine.begin() as connection:
+        await connection.execute(
+            text(
+                "TRUNCATE audit_events, background_jobs, users, "
+                "catalogue_manufacturers RESTART IDENTITY CASCADE"
+            )
+        )
+    storage = _CountingMemoryStorage()
+    app = create_app(settings=settings, database=database, storage=storage)
+    async with (
+        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as owner,
+        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as other,
+    ):
+        yield owner, other, database, settings, storage
+    async with database.engine.begin() as connection:
+        await connection.execute(
+            text(
+                "TRUNCATE audit_events, background_jobs, users, "
+                "catalogue_manufacturers RESTART IDENTITY CASCADE"
+            )
+        )
+    await database.dispose()
+
+
+class _NullEmail:
+    async def send_verification_email(self, command: EmailCommand) -> str:
+        return f"verification:{command.intent_id}"
+
+    async def send_password_reset_email(self, command: EmailCommand) -> str:
+        return f"reset:{command.intent_id}"
+
+
+async def _create_physical_item(
+    client: AsyncClient,
+    headers: dict[str, str],
+    *,
+    name: str,
+    catalogue_item_id: UUID | None,
+) -> tuple[str, str]:
+    collection_id = str((await client.get("/api/v1/collections")).json()[0]["id"])
+    response = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={
+            "name": name,
+            "catalogue_item_id": str(catalogue_item_id) if catalogue_item_id else None,
+        },
+    )
+    assert response.status_code == 201, response.text
+    return collection_id, str(response.json()["id"])
+
+
+async def _publish_catalogue_image(
+    owner: AsyncClient,
+    database: Database,
+    settings: Settings,
+    storage: MemoryStorage,
+    owner_headers: dict[str, str],
+) -> tuple[UUID, str]:
+    item_id, media, preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="R3B published fallback",
+        colour="teal",
+    )
+    published = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": preview["readiness_fingerprint"]},
+    )
+    assert published.status_code == 200, published.text
+    assert published.json()["public_projection_available"] is True
+    return item_id, str(media["id"])
+
+
+async def _run_until_failed(
+    database: Database,
+    settings: Settings,
+    storage: MemoryStorage,
+    media_id: str,
+) -> None:
+    worker = Worker(database.sessions, settings, _NullEmail(), storage)
+    for _ in range(12):
+        await worker.run_once()
+        async with database.sessions() as session:
+            state = await session.scalar(
+                select(Media.processing_status).where(Media.id == media_id)
+            )
+        if state == "failed":
+            return
+    raise AssertionError("malformed private media did not reach failed state")
+
+
+def _assert_catalogue_projection(payload: dict[str, Any], catalogue_media_id: str) -> None:
+    assert payload["display_delivery_state"] == "ready"
+    assert payload["display_image"]["source"] == "catalogue"
+    assert payload["display_image"]["media_id"] == catalogue_media_id
+    assert payload["display_image"]["content_kind"] == "photograph"
+    assert payload["display_image"]["is_primary"] is None
+    if "primary_media_id" in payload:
+        assert payload["primary_media_id"] is None
+    assert payload["primary_thumbnail_url"] is None
+
+
+@pytest.mark.integration
+async def test_owner_image_priority_processing_failure_delete_and_revocation(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, other, database, settings, storage = r3b_catalogue_media_context
+    owner_headers, _other_headers, owner_id, _other_id = await _authenticate(
+        r3b_catalogue_media_context
+    )
+    catalogue_item_id, catalogue_media_id = await _publish_catalogue_image(
+        owner, database, settings, storage, owner_headers
+    )
+    async with database.sessions.begin() as session:
+        user = await session.get(User, owner_id)
+        assert user is not None
+        user.is_owner_admin = False
+        user.is_catalogue_reviewer = False
+
+    collection_id, item_id = await _create_physical_item(
+        owner,
+        owner_headers,
+        name="Ordinary owner's physical model",
+        catalogue_item_id=catalogue_item_id,
+    )
+
+    scoped = await owner.get(f"/api/v1/collections/{collection_id}/items")
+    search = await owner.get("/api/v1/search/items", params={"q": "physical model"})
+    detail = await owner.get(f"/api/v1/items/{item_id}")
+    for response in (scoped, search, detail):
+        assert response.status_code == 200, response.text
+    _assert_catalogue_projection(scoped.json()["items"][0], catalogue_media_id)
+    _assert_catalogue_projection(search.json()["items"][0], catalogue_media_id)
+    _assert_catalogue_projection(detail.json(), catalogue_media_id)
+    assert search.json()["items"][0]["catalogue_item_id"] == str(catalogue_item_id)
+
+    processing = await owner.post(
+        f"/api/v1/items/{item_id}/media/upload-intent",
+        headers=owner_headers,
+        json={"filename": "still-uploading.jpg", "media_type": "image/jpeg"},
+    )
+    assert processing.status_code == 201, processing.text
+    with_processing = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    _assert_catalogue_projection(with_processing, catalogue_media_id)
+    assert with_processing["personal_media_state"] == "processing"
+    assert with_processing["personal_media_summary"]["processing_count"] == 1
+
+    first_id = await _upload_ready(
+        owner, database, settings, storage, owner_headers, item_id, "first-ready.jpg"
+    )
+    second_id = await _upload_ready(
+        owner, database, settings, storage, owner_headers, item_id, "ordered-ready.jpg"
+    )
+    async with database.sessions.begin() as session:
+        first = await session.get(Media, UUID(first_id))
+        second = await session.get(Media, UUID(second_id))
+        assert first is not None and second is not None
+        first.is_primary = False
+        first.sort_order = 20
+        second.is_primary = False
+        second.sort_order = 5
+    ordered = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    assert ordered["display_image"]["source"] == "personal"
+    assert ordered["display_image"]["media_id"] == second_id
+    assert ordered["display_image"]["content_kind"] == "personal_photo"
+    assert ordered["display_image"]["is_primary"] is False
+    assert ordered["primary_media_id"] is None
+    assert ordered["primary_thumbnail_url"] is None
+    assert ordered["personal_media_summary"] == {
+        "ready_count": 2,
+        "processing_count": 1,
+        "failed_count": 0,
+    }
+    ordered_list = (await owner.get(f"/api/v1/collections/{collection_id}/items")).json()["items"][
+        0
+    ]
+    ordered_search = (
+        await owner.get("/api/v1/search/items", params={"q": "physical model"})
+    ).json()["items"][0]
+    for payload in (ordered_list, ordered_search):
+        assert payload["display_image"]["source"] == "personal"
+        assert payload["display_image"]["media_id"] == second_id
+    async with database.sessions() as session:
+        assert not any(
+            await session.scalars(
+                select(Media.is_primary).where(Media.id.in_([first_id, second_id]))
+            )
+        )
+
+    async with database.sessions.begin() as session:
+        first = await session.get(Media, UUID(first_id))
+        assert first is not None
+        first.is_primary = True
+    primary = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    assert primary["display_image"]["media_id"] == first_id
+    assert primary["display_image"]["is_primary"] is True
+    assert primary["primary_media_id"] == first_id
+
+    malformed = await owner.post(
+        f"/api/v1/items/{item_id}/media/upload-intent",
+        headers=owner_headers,
+        json={"filename": "malformed.jpg", "media_type": "image/jpeg"},
+    )
+    assert malformed.status_code == 201
+    malformed_id = str(malformed.json()["media"]["id"])
+    storage.objects[malformed.json()["upload"]["fields"]["key"]] = b"not-an-image"
+    assert (
+        await owner.post(f"/api/v1/media/{malformed_id}/finalize", headers=owner_headers)
+    ).status_code == 200
+    await _run_until_failed(database, settings, storage, malformed_id)
+    failed = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    assert failed["display_image"]["media_id"] == first_id
+    assert failed["personal_media_state"] == "ready"
+    assert failed["personal_media_summary"]["failed_count"] == 1
+
+    for media_id in (first_id, second_id):
+        deleted = await owner.delete(f"/api/v1/media/{media_id}", headers=owner_headers)
+        assert deleted.status_code == 204, deleted.text
+    restored_fallback = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    _assert_catalogue_projection(restored_fallback, catalogue_media_id)
+    assert restored_fallback["personal_media_state"] == "processing"
+    assert restored_fallback["personal_media_summary"]["failed_count"] == 1
+    for payload in (
+        (await owner.get(f"/api/v1/collections/{collection_id}/items")).json()["items"][0],
+        (await owner.get("/api/v1/search/items", params={"q": "physical model"})).json()["items"][
+            0
+        ],
+    ):
+        _assert_catalogue_projection(payload, catalogue_media_id)
+
+    unrelated = await other.get(f"/api/v1/items/{item_id}")
+    assert unrelated.status_code == 404
+    owner_cookies = dict(owner.cookies)
+    owner.cookies.clear()
+    assert (await owner.get(f"/api/v1/items/{item_id}")).status_code == 401
+    owner.cookies.update(owner_cookies)
+
+    unlinked = await owner.put(
+        f"/api/v1/items/{item_id}/catalogue-link",
+        headers=owner_headers,
+        json={"catalogue_item_id": None},
+    )
+    assert unlinked.status_code == 200
+    assert (await owner.get(f"/api/v1/items/{item_id}")).json()["display_image"] is None
+    relinked = await owner.put(
+        f"/api/v1/items/{item_id}/catalogue-link",
+        headers=owner_headers,
+        json={"catalogue_item_id": str(catalogue_item_id)},
+    )
+    assert relinked.status_code == 200
+    _assert_catalogue_projection(
+        (await owner.get(f"/api/v1/items/{item_id}")).json(), catalogue_media_id
+    )
+
+    async with database.sessions.begin() as session:
+        user = await session.get(User, owner_id)
+        assert user is not None
+        user.is_owner_admin = True
+    replacement = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        catalogue_item_id,
+        _jpeg("blue"),
+    )
+    await _approve_candidate(owner, owner_headers, replacement)
+    selected = await owner.post(
+        f"/api/v1/catalogue/review/media/{replacement['id']}/select",
+        headers=owner_headers,
+        json={},
+    )
+    assert selected.status_code == 200, selected.text
+    staged = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    _assert_catalogue_projection(staged, catalogue_media_id)
+    review = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{catalogue_item_id}",
+        headers=owner_headers,
+    )
+    decision = await owner.put(
+        f"/api/v1/catalogue/review/illustrations/items/{catalogue_item_id}/decision",
+        headers=owner_headers,
+        json={
+            "expected_selection_fingerprint": review.json()["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": review.json()["item_lock_version"],
+            "decision": "suitable",
+        },
+    )
+    assert decision.status_code == 200, decision.text
+    publication = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/items/{catalogue_item_id}/publication",
+        headers=owner_headers,
+    )
+    replacement_publish = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{catalogue_item_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": publication.json()["readiness_fingerprint"]},
+    )
+    assert replacement_publish.status_code == 200, replacement_publish.text
+    _assert_catalogue_projection(
+        (await owner.get(f"/api/v1/items/{item_id}")).json(), str(replacement["id"])
+    )
+
+    revoked = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/items/{catalogue_item_id}/publication/revoke",
+        headers=owner_headers,
+        json={"reason": "R3B fallback revocation regression"},
+    )
+    assert revoked.status_code == 200, revoked.text
+    async with database.sessions.begin() as session:
+        user = await session.get(User, owner_id)
+        assert user is not None
+        user.is_owner_admin = False
+    after_revoke = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    assert after_revoke["display_image"] is None
+    assert after_revoke["display_delivery_state"] == "none"
+    serialized = str(after_revoke)
+    assert "storage_key" not in serialized
+    assert "rights_basis" not in serialized
+    assert "permission_reference" not in serialized
+
+    async with database.sessions.begin() as session:
+        duplicate = await session.get(CatalogueItem, catalogue_item_id)
+        assert duplicate is not None
+        survivor = await CatalogueMutationService(session).create_item(
+            manufacturer_id=duplicate.manufacturer_id,
+            series_id=duplicate.series_id,
+            scale_id=duplicate.scale_id,
+            name=duplicate.name,
+            article_number=duplicate.article_number,
+            prototype_model=duplicate.prototype_model,
+            colour_name=duplicate.colour_name,
+        )
+        merge_preview = await build_merge_preview(
+            session,
+            survivor_item_id=survivor.id,
+            duplicate_item_id=catalogue_item_id,
+        )
+        await execute_catalogue_merge(
+            session,
+            survivor_item_id=survivor.id,
+            duplicate_item_id=catalogue_item_id,
+            reviewer_user_id=owner_id,
+            reason="R3B isolated Catalogue cutover regression",
+            expected_preview_sha256=merge_preview.preview_sha256,
+        )
+        survivor_id = survivor.id
+    after_merge = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    assert after_merge["catalogue_item_id"] == str(survivor_id)
+    assert after_merge["display_image"] is None
+
+
+@pytest.mark.integration
+async def test_one_missing_delivery_is_isolated_and_page_sql_is_bounded(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _other, database, settings, storage = r3b_catalogue_media_context
+    owner_headers, _other_headers, owner_id, _other_id = await _authenticate(
+        r3b_catalogue_media_context
+    )
+    catalogue_item_id, catalogue_media_id = await _publish_catalogue_image(
+        owner, database, settings, storage, owner_headers
+    )
+    async with database.sessions.begin() as session:
+        user = await session.get(User, owner_id)
+        assert user is not None
+        user.is_owner_admin = False
+
+    collection_id, private_item_id = await _create_physical_item(
+        owner,
+        owner_headers,
+        name="Missing private delivery",
+        catalogue_item_id=catalogue_item_id,
+    )
+    private_media_id = await _upload_ready(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        private_item_id,
+        "missing-thumbnail.jpg",
+    )
+    async with database.sessions() as session:
+        thumbnail_key = await session.scalar(
+            select(MediaDerivative.storage_key).where(
+                MediaDerivative.media_id == UUID(private_media_id),
+                MediaDerivative.kind == "thumbnail",
+            )
+        )
+    assert thumbnail_key is not None
+    missing_body = storage.objects.pop(thumbnail_key)
+
+    for index in range(49):
+        await _create_physical_item(
+            owner,
+            owner_headers,
+            name=f"Shared fallback {index:02d}",
+            catalogue_item_id=catalogue_item_id,
+        )
+
+    query_count = 0
+
+    def count_query(
+        _connection: object,
+        _cursor: object,
+        statement: str,
+        _parameters: object,
+        _context: object,
+        _executemany: bool,
+    ) -> None:
+        nonlocal query_count
+        if statement.lstrip().upper().startswith("SELECT"):
+            query_count += 1
+
+    sync_engine = database.engine.sync_engine
+    event.listen(sync_engine, "before_cursor_execute", count_query)
+    try:
+        storage.read_grant_keys.clear()
+        one = await owner.get(
+            f"/api/v1/collections/{collection_id}/items",
+            params={"page_size": 1, "sort_by": "created_at"},
+        )
+        one_count = query_count
+        one_signing_count = len(storage.read_grant_keys)
+        query_count = 0
+        storage.read_grant_keys.clear()
+        fifty = await owner.get(
+            f"/api/v1/collections/{collection_id}/items",
+            params={"page_size": 50, "sort_by": "created_at"},
+        )
+        fifty_count = query_count
+        fifty_signing_count = len(storage.read_grant_keys)
+    finally:
+        event.remove(sync_engine, "before_cursor_execute", count_query)
+    assert one.status_code == 200 and fifty.status_code == 200
+    assert one_count == fifty_count
+    assert one_signing_count == 1
+    assert fifty_signing_count == 2
+    print(
+        "R3B_BOUNDED_PAGE "
+        f"sql_page_1={one_count} sql_page_50={fifty_count} "
+        f"signing_page_1={one_signing_count} signing_page_50={fifty_signing_count}"
+    )
+    assert len(fifty.json()["items"]) == 50
+
+    rows = {row["name"]: row for row in fifty.json()["items"]}
+    unavailable = rows["Missing private delivery"]
+    assert unavailable["display_image"]["source"] == "personal"
+    assert unavailable["display_image"]["media_id"] == private_media_id
+    assert unavailable["display_image"]["url"] is None
+    assert unavailable["display_delivery_state"] == "unavailable"
+    healthy = rows["Shared fallback 00"]
+    _assert_catalogue_projection(healthy, catalogue_media_id)
+    assert healthy["display_image"]["url"]
+    storage.objects[thumbnail_key] = missing_body

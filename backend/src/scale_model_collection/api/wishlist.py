@@ -22,7 +22,6 @@ from scale_model_collection.api.collections import (
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.catalogue_display_names import catalogue_item_display_name
-from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
     CatalogueItem,
@@ -32,13 +31,16 @@ from scale_model_collection.models import (
     Collection,
     CollectionItem,
     LifecycleStatus,
-    Media,
-    MediaDerivative,
     WishlistItem,
     WishlistPriority,
 )
+from scale_model_collection.personal_image_projection import (
+    OwnerDisplayImageResponse,
+    OwnerPersonalMediaSummaryResponse,
+    owner_image_projections,
+)
 from scale_model_collection.security import utcnow
-from scale_model_collection.storage import ObjectStorage, StorageError
+from scale_model_collection.storage import ObjectStorage
 from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT, item_tag_filter_predicates
 
 router = APIRouter(prefix="/api/v1", tags=["wishlist", "daily-use"])
@@ -208,6 +210,7 @@ class WishlistConversionResponse(BaseModel):
 class PersonalSearchResult(BaseModel):
     id: UUID
     collection_id: UUID
+    catalogue_item_id: UUID | None
     collection_name: str
     name: str
     model_manufacturer: str | None
@@ -219,6 +222,10 @@ class PersonalSearchResult(BaseModel):
     archived_at: datetime | None
     primary_thumbnail_url: str | None
     primary_thumbnail_expires_at: datetime | None
+    display_image: OwnerDisplayImageResponse | None
+    display_delivery_state: Literal["ready", "unavailable", "none"]
+    personal_media_state: Literal["ready", "processing", "failed", "none"]
+    personal_media_summary: OwnerPersonalMediaSummaryResponse
 
 
 class PersonalSearchPage(BaseModel):
@@ -758,27 +765,13 @@ async def search_personal_items(
     )
     rows = (
         await session.execute(
-            select(CollectionItem, Collection.name, MediaDerivative.storage_key)
+            select(CollectionItem, Collection.name)
             .join(
                 Collection,
                 and_(
                     Collection.id == CollectionItem.collection_id,
                     Collection.owner_user_id == auth.user.id,
                 ),
-            )
-            .outerjoin(
-                Media,
-                and_(
-                    Media.collection_item_id == CollectionItem.id,
-                    Media.owner_user_id == auth.user.id,
-                    Media.is_primary.is_(True),
-                    Media.processing_status == "ready",
-                    Media.deleted_at.is_(None),
-                ),
-            )
-            .outerjoin(
-                MediaDerivative,
-                and_(MediaDerivative.media_id == Media.id, MediaDerivative.kind == "thumbnail"),
             )
             .where(*predicates)
             .order_by(*order_by)
@@ -787,24 +780,21 @@ async def search_personal_items(
         )
     ).all()
     storage = cast(ObjectStorage, request.app.state.storage)
-    settings = cast(Settings, request.app.state.settings)
-    grants: list[tuple[str | None, datetime | None]] = []
-    try:
-        for _item, _collection_name, storage_key in rows:
-            if storage_key is None:
-                grants.append((None, None))
-            else:
-                grant = await storage.create_read_grant(
-                    key=storage_key, expires_seconds=settings.s3_read_grant_seconds
-                )
-                grants.append((grant.url, grant.expires_at))
-    except StorageError as exc:
-        raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
+    items = [item for item, _collection_name in rows]
+    projections = await owner_image_projections(
+        session,
+        storage,
+        request.app.state.settings,
+        owner_user_id=auth.user.id,
+        items=items,
+        derivative_kind="thumbnail",
+    )
     return PersonalSearchPage(
         items=[
             PersonalSearchResult(
                 id=item.id,
                 collection_id=item.collection_id,
+                catalogue_item_id=item.catalogue_item_id,
                 collection_name=collection_name,
                 name=item.name,
                 model_manufacturer=item.model_manufacturer,
@@ -814,10 +804,27 @@ async def search_personal_items(
                 holding_role=item.holding_role,
                 lifecycle_status=item.lifecycle_status,
                 archived_at=item.archived_at,
-                primary_thumbnail_url=grant[0],
-                primary_thumbnail_expires_at=grant[1],
+                primary_thumbnail_url=(
+                    projection.display_image.url
+                    if projection.display_image is not None
+                    and projection.display_image.source == "personal"
+                    and projection.display_image.is_primary is True
+                    else None
+                ),
+                primary_thumbnail_expires_at=(
+                    projection.display_image.url_expires_at
+                    if projection.display_image is not None
+                    and projection.display_image.source == "personal"
+                    and projection.display_image.is_primary is True
+                    else None
+                ),
+                display_image=projection.display_image,
+                display_delivery_state=projection.display_delivery_state,
+                personal_media_state=projection.personal_media_state,
+                personal_media_summary=projection.personal_media_summary,
             )
-            for (item, collection_name, _storage_key), grant in zip(rows, grants, strict=True)
+            for item, collection_name in rows
+            for projection in [projections[item.id]]
         ],
         page=page,
         page_size=page_size,

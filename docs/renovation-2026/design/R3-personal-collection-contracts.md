@@ -2,7 +2,8 @@
 
 **Discovery date:** 2026-10-29
 
-**Status:** R3A source-verified contract and implementation plan; no R3 runtime implementation
+**Status:** R3A source-verified contract and implementation plan; R3B owner-image vertical slice
+implemented and verified at repository/package level
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -11,9 +12,10 @@
 
 ## 1. Purpose, authority and evidence labels
 
-R3A reconciles the approved PRD-04, PRD-18 and PRD-19 directions with the personal-collection
-application that actually exists at the baseline. It is a discovery and planning document, not a
-runtime design approval or permission to start R3B.
+R3A reconciled the approved PRD-04, PRD-18 and PRD-19 directions with the personal-collection
+application at the baseline. R3B subsequently implemented only the separately authorized
+owner-image vertical slice recorded below. The remaining sequence is still a planning contract and
+does not authorize R3C or later work.
 
 The following labels are used throughout:
 
@@ -142,12 +144,12 @@ fails: retain truthful unavailable state and a retry path rather than claiming n
 
 ### 4.3 Resolver placement and DTO boundary
 
-**Proposed implementation shape:** add one owner-private, set-wise display-image resolver in the
-backend and use it from the existing Collection page, all-Collection personal search and item-detail
-read model. It should reuse `approved_primary_rows` / `primary_image_projections` publication
-semantics for linked Catalogue candidates, not duplicate those predicates in Angular.
+**Implemented in R3B:** one owner-private, set-wise display-image resolver now serves the existing
+Collection page, all-Collection personal search and item-detail read model. It reuses the
+authoritative Catalogue publication projector for linked candidates rather than duplicating those
+predicates in Angular.
 
-The exact schema belongs to R3B review, but the minimum owner DTO needs two independent axes:
+The additive owner DTO keeps source/delivery and private processing as independent axes:
 
 ```text
 display_image:
@@ -164,6 +166,7 @@ display_image:
 
 display_delivery_state  ready | unavailable | none
 personal_media_state    none | processing | failed | ready
+personal_media_summary  independent ready/processing/failed counts
 ```
 
 This prevents the frontend from guessing source from a URL or treating a delivery failure as
@@ -177,10 +180,10 @@ allowed. Page size remains bounded (recommended maximum 50 for the combined Navi
 protected-proxy work is bounded to the chosen visible images. One failed image delivery must not
 make unrelated item metadata unreadable.
 
-No schema change is required for the resolver. Initial implementation should avoid a cache; each
-read observes current primary/order/link/publication state. Upload completion, primary/order/delete,
-link/relink and Catalogue mutation responses trigger a focused reload. Expired URL recovery asks
-for a new exact authorized delivery reference. There is no background copy or durable fallback URL.
+R3B required no schema change or cache. Each read observes current primary/order/link/publication
+state. Upload completion, primary/order/delete, link/relink and Catalogue mutation responses trigger
+a focused reload. Expired URL recovery asks once for a new exact authorized delivery reference.
+There is no background copy or durable fallback URL.
 
 ## 5. Physical-item workspace UX map
 
@@ -248,16 +251,16 @@ Safari-relevant behavior; a general viewer redesign remains R6.
 
 ### 6.2 Approved additions and proposed query semantics
 
-| Dimension                              | Proposed field/query semantics                                                                                                               | Unknown and ordering behavior                                                                                                                                                                          |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Acquisition date range/year            | `acquired_from`, `acquired_to`; year UI expands to Jan 1/Dec 31. A recorded historical interval matches when it overlaps the query interval. | Absent and `precision=unknown` do not match a date range; expose `acquisition_date_state=known                                                                                                         | unknown                                                                                                                                            | missing`. Sort uses `date_start`, then `date_end`, then item ID; unknown/missing last. |
-| Scale-model production date range/year | `produced_from`, `produced_to`, using the same interval-overlap rule on `CollectionItem.production_*`.                                       | Keep separate from `created_at`, acquisition date and prototype-vehicle year. Expose `production_date_state`; preserve current production-date sort.                                                   |
-| Exact model number                     | `model_number_exact`; trimmed, case-insensitive exact comparison, never `%term%`.                                                            | `A2` does not match `A20`. Current natural sort remains prefix -> numeric portion -> suffix -> normalized text -> item ID, null/blank last.                                                            |
-| Magazine issue                         | `issue_number_exact`, combined optionally with exact `series`.                                                                               | **Decision needed:** personal `issue_number` does not exist. Recommended additive optional personal field so standalone items work; never substitute article/model number or Catalogue issue silently. |
-| Seller                                 | exact trimmed case-insensitive `seller`, plus `seller_state=present                                                                          | missing`; retain free-text primary search independently.                                                                                                                                               | Do not rewrite recorded spelling. Seller sort uses trimmed case-insensitive value with blank/null last and item ID tie.                            |
-| Acquisition price                      | `price_min`, `price_max`, `price_currency`, plus `price_state=present                                                                        | missing`. Zero is present.                                                                                                                                                                             | A numeric range or price sort requires one explicit currency; records in other currencies and missing values do not participate. No FX conversion. |
-| Acquisition record                     | `acquisition_state=present                                                                                                                   | missing`, independent of date/seller/price presence.                                                                                                                                                   | A gift/exchange/other record may exist without a price; absence is not zero.                                                                       |
-| New sorts                              | `acquisition_date`, `acquisition_price`, `seller`, with `asc                                                                                 | desc`.                                                                                                                                                                                                 | Date/seller nulls last. Price sort requires currency and compares decimal values only within that currency. Stable item ID tie.                    |
+| Dimension                              | Proposed field/query semantics                                                                                                               | Unknown and ordering behavior                                                                                                                                                                                 |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Acquisition date range/year            | `acquired_from`, `acquired_to`; year UI expands to Jan 1/Dec 31. A recorded historical interval matches when it overlaps the query interval. | Absent and `precision=unknown` do not match a date range; expose `acquisition_date_state` with `known`, `unknown` and `missing`. Sort uses `date_start`, then `date_end`, then item ID; unknown/missing last. |
+| Scale-model production date range/year | `produced_from`, `produced_to`, using the same interval-overlap rule on `CollectionItem.production_*`.                                       | Keep separate from `created_at`, acquisition date and prototype-vehicle year. Expose `production_date_state`; preserve current production-date sort.                                                          |
+| Exact model number                     | `model_number_exact`; trimmed, case-insensitive exact comparison, never `%term%`.                                                            | `A2` does not match `A20`. Current natural sort remains prefix -> numeric portion -> suffix -> normalized text -> item ID, null/blank last.                                                                   |
+| Magazine issue                         | `issue_number_exact`, combined optionally with exact `series`.                                                                               | **Decision needed:** personal `issue_number` does not exist. Recommended additive optional personal field so standalone items work; never substitute article/model number or Catalogue issue silently.        |
+| Seller                                 | exact trimmed case-insensitive `seller`, plus `seller_state` with `present` or `missing`; retain free-text primary search independently.     | Do not rewrite recorded spelling. Seller sort uses trimmed case-insensitive value with blank/null last and item ID tie.                                                                                       |
+| Acquisition price                      | `price_min`, `price_max`, `price_currency`, plus `price_state` with `present` or `missing`. Zero is present.                                 | A numeric range or price sort requires one explicit currency; records in other currencies and missing values do not participate. No FX conversion.                                                            |
+| Acquisition record                     | `acquisition_state` with `present` or `missing`, independent of date/seller/price presence.                                                  | A gift/exchange/other record may exist without a price; absence is not zero.                                                                                                                                  |
+| New sorts                              | `acquisition_date`, `acquisition_price`, `seller`, with `asc` or `desc`.                                                                     | Date/seller nulls last. Price sort requires currency and compares decimal values only within that currency. Stable item ID tie.                                                                               |
 
 `approximate` and `range` dates retain their stored boundaries/display text. Overlap is the least
 surprising filter: a year-precision or broad range is included when it can intersect the requested
@@ -286,8 +289,10 @@ The URL is the applied state. Draft advanced controls do not issue requests unti
 Applied scope, query, view, sort, direction, filters, page and display mode are encoded with stable
 allowlisted keys. Active chips expose every non-default condition and remove one condition at a
 time. **Clear** returns to the selected default scope and default current view. Apply/Clear reset to
-page 1; Back/Forward replays URL state without an extra stale request; refresh and item return use
-the same state.
+page 1; Back/Forward replays URL state without an extra stale request. A browser reload restores
+the already-applied URL state, including its page, and an item return uses that same state. A future
+explicit **Refresh results** command may intentionally reset to page 1, but that interaction belongs
+to R3D and is not implemented by R3B.
 
 Invalid combinations receive bounded `422` errors server-side and a field-level UI explanation.
 Examples include price range without currency, `from > to`, scope IDs with `scope=all`, an empty
@@ -327,8 +332,8 @@ filter implementation indefinitely.
 - Page ordering is the requested sort plus item UUID. Each physical item appears once by its own
   ID. Two items linked to the same Catalogue UUID remain two results.
 - Existing page/total semantics may remain offset-based for the first slice. It is a live view:
-  concurrent mutations can move membership between pages. Refresh returns to page 1; no snapshot
-  claim is made.
+  concurrent mutations can move membership between pages. Browser reload restores the applied URL
+  page; a future explicit **Refresh results** action may reset to page 1. No snapshot claim is made.
 
 ### 7.2 Analytics API extension
 
@@ -369,12 +374,21 @@ Every package below needs separate authorization and stops after its own evidenc
 
 ### R3B — Owner personal-image resolver and Collection-card vertical slice
 
+**Completed:** repository/package `PASS` on `codex/renovation-r3b`; tested application code
+`470ae2073eaf1dbf325c537bafaeff69197023b9`; production `NOT TESTED` and `NOT DEPLOYED`.
+
 - **Outcome:** server Collection cards and item detail use ready personal photo -> eligible
   Catalogue photograph/illustration -> placeholder with truthful source/error state.
-- **In:** set-wise owner resolver; additive owner DTO fields; one-Collection list cards; detail hero;
-  photograph parity; delete-last/link/revoke/replace/merge refresh; current UI hierarchy only.
-- **Out:** broad item-editor redesign, local-store primary controls, Navigator filters, multi-scope,
-  public personal photos.
+- **In:** set-wise owner resolver and additive owner DTO fields for exactly
+  `GET /api/v1/collections/{id}/items`, `GET /api/v1/search/items`, and
+  `GET /api/v1/items/{id}` plus its existing detail consumer; one-Collection list cards, personal
+  search consumers and detail hero; photograph parity; delete-last/link/revoke/replace/merge
+  refresh; current UI hierarchy only. Here **owner** means the ordinary authenticated owner of the
+  physical `CollectionItem`, not Owner Admin or Catalogue Reviewer.
+- **Out:** broad item-editor/navigation redesign, local/native primary and reorder controls,
+  Navigator filters, multi-scope, public personal photos, personal `issue_number`, and acquisition/
+  purchase price-policy decisions. Local/native controls and wider continuity remain R3C;
+  `issue_number` and price semantics remain unresolved for R3D.
 - **Reuse/change:** reuse private `Media`, derivatives/grants, `approved_primary_rows`, Catalogue
   `primary_image_projections`, current placeholder and PhotoViewer. Replace Angular-only
   illustration guessing with server source metadata.
@@ -386,6 +400,11 @@ Every package below needs separate authorization and stops after its own evidenc
 - **Gate:** focused backend/media/publication tests, Angular list/detail tests, real isolated
   PostgreSQL + object-storage + worker + browser vertical slice, localized optimized build because
   application DTO/template code changes.
+- **Observed evidence:** the bounded Collection projection used `8` SELECTs for both 1 and 50
+  physical Items; focused/affected backend, full Angular, optimized web/native builds and the real
+  PostgreSQL + Garage + worker + browser flow passed. The real flow covered Catalogue fallback,
+  ready private replacement, delete-last restoration, failed upload, publication revocation and
+  Guest/foreign-owner denial. Public and bearer-share DTOs remain unchanged.
 
 ### R3C — Physical-item and photo workspace continuity
 
@@ -455,19 +474,20 @@ from roadmap text:
 - server Collection UI: `frontend/src/app/collections/collections-page.ts`, its template/spec,
   `item-page.ts`, its template/spec and `frontend/src/app/core/collection.service.ts`;
 - Analytics UI/service and local/native boundary: `frontend/src/app/analytics/`,
-  `frontend/src/app/collections/local-collection.service.ts`, the local Collection page/specs and
+  `frontend/src/app/core/local-collection.service.ts`, the local Collection page/specs and
   `docs/NATIVE_MACOS_IOS_ARCHITECTURE.md` plus `docs/LOCAL_PORTABILITY_OFFLINE_CHECKPOINT.md`;
 - representative existing integration evidence:
   `backend/tests/integration/test_collections_items.py`, `test_private_media.py`,
   `test_analytics.py`, public-view/share-link tests and the corresponding Collection/item/local
   Angular specs.
 
-The existing tests were inspected for represented states and assertions; R3A did not execute them.
-The package/report record the exact baseline and make no runtime-observed claim.
+The listed baseline tests were inspected by R3A rather than executed. R3B later executed its own
+focused, affected and real-stack gates; their exact results are recorded in the R3B package and run
+report and do not retroactively turn R3A into runtime evidence.
 
 ## 10. Decisions and stop boundary
 
-R3A leaves only two decisions before the affected implementation slices:
+The programme still leaves two decisions before their affected implementation slices:
 
 1. **Magazine issue storage:** recommended optional personal `CollectionItem.issue_number`, separate
    from article/model number and usable without Catalogue. This is a proposal, not schema approval.
@@ -475,6 +495,5 @@ R3A leaves only two decisions before the affected implementation slices:
    always currency-qualified. If the Owner chooses **Purchase price**, restrict it to purchases.
 
 No decision is needed to preserve local/server separation, currency grouping, private-media
-privacy, item identity or Catalogue publication eligibility; those are existing contracts. R3A
-does not authorize R3B, a migration, application change, runtime test fixture, release gate or
-deployment.
+privacy, item identity or Catalogue publication eligibility; those are existing contracts. R3B did
+not resolve either remaining decision and does not authorize R3C, a release gate or deployment.

@@ -534,11 +534,14 @@ not deleted, rejected, or presented as a current owner decision.
 
 An approved explicit primary Catalogue image outranks an approved reusable illustration fallback.
 Private Item media always remains a separate physical-specimen record and is never copied into this
-graph. In authenticated personal owner views, R3 must resolve a ready personal primary/ordered photo
-first, then an eligible published Catalogue photograph or prototype illustration as a labelled
-display fallback, then the placeholder. Removing the last personal photo restores fallback; a load
-error is not absence. No Catalogue byte is copied into the CollectionItem and no private photo enters
-a public Catalogue DTO. See ADR-R2-002 and
+graph. R3B implements the authenticated personal-owner display projection: a ready private primary
+or ordered photo wins; otherwise the authoritative eligible published Catalogue photograph or
+prototype illustration is a labelled fallback; otherwise the caller renders the placeholder.
+Removing the last ready private photo restores the fallback. Selection/delivery truth and private
+processing truth remain separate, so a known source that cannot be delivered is unavailable rather
+than absent. The additive owner DTO exposes the selected source plus bounded private-media counts;
+legacy primary fields remain private-primary-only. No Catalogue byte is copied into the
+CollectionItem and no private photo enters a public Catalogue or share DTO. See ADR-R2-002 and
 `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
 
 New illustration attempts require a completed factual research dossier. A selected, assessed,

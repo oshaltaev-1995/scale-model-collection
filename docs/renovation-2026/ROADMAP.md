@@ -152,14 +152,16 @@ role, provenance and replacement maps. R2A does not authorize any later slice.
 
 ## R3 decomposition direction
 
-R3A completed the source/API/UX audit required by Owner-approved PRD-04 and PRD-19. The resulting
+R3A completed the source/API/UX audit required by Owner-approved PRD-04 and PRD-19. R3B then
+implemented and verified the first separately authorized slice at repository/package level. The
 [R3 Personal Collection Contracts](design/R3-personal-collection-contracts.md) distinguish existing,
-partial, missing and proposed behavior and divide implementation into separately authorized slices:
+implemented, missing and proposed behavior and retain the remaining separate authorization gates:
 
-1. **R3B — Owner personal-image resolver and Collection-card vertical slice.** Add one set-wise
+1. **R3B — Owner personal-image resolver and Collection-card vertical slice (`PASS`).** One set-wise
    owner-private resolver for ready personal primary/ordered photo → eligible published Catalogue
    photograph/prototype illustration → placeholder. Use it on server list/card/detail with explicit
-   source/delivery state, no copied bytes, public-personal-media expansion or N+1 SQL.
+   source/delivery state, no copied bytes, public-personal-media expansion or N+1 SQL. Tested code:
+   `470ae2073eaf1dbf325c537bafaeff69197023b9`; production `NOT TESTED`.
 2. **R3C — Physical-item and photo workspace continuity.** Preserve every physical-item fact while
    improving route-driven identity, edit/error focus, dirty navigation, list return context and
    coherent 1/2/10-photo primary/order/delete behavior. Broad visual-system polish remains R6.
@@ -176,7 +178,7 @@ partial, missing and proposed behavior and divide implementation into separately
 R3A recommends an optional personal `issue_number` and the label/semantics **Acquisition price**;
 both remain proposals for their affected slices. The source-verified contract creates no second
 Collection system, synchronization service, migration or public financial/personal-media
-projection. No R3 implementation package starts automatically.
+projection. R3B does not automatically authorize R3C or any later package.
 
 ## Cross-package invariants
 

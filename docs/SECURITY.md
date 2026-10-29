@@ -303,6 +303,15 @@ removes the quarantine key even if media has already become ready, failed, or lo
 That settled-state sweep never removes a ready original or derivative and does not change media
 state.
 
+R3B's additive personal display projection is available only after the existing authenticated
+Collection/CollectionItem ownership check. Guest remains `401`; a foreign or missing owner
+resource remains the same non-browsable `404`. The server selects only one ready private derivative
+or an independently eligible public Catalogue derivative and returns a short-lived exact delivery
+reference. DTO allowlists omit object keys, originals, rights evidence and operation payloads;
+public profile, ShareLink and public Catalogue DTOs never receive private Media. A known selected
+source with delivery failure remains explicitly unavailable and is not silently treated as absence
+or replaced by a lower-priority image.
+
 Catalogue Owner Quick Publish uses the same untrusted-file pipeline and limits. Its Owner-only
 intent is persisted before upload and binds the exact media submission, rights declaration, item
 facts/version and prior selection/publication state. The worker has no Owner credential and may act

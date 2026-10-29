@@ -447,6 +447,16 @@ derivatives remain untouched by that settled-state sweep.
 
 The implemented adapter uses internal keys and 5-minute exact-key signed POST grants plus 60-second authorised read grants. Uploads expire after 24 hours. Active quota states are awaiting, quarantined, processing, and ready; failed/expired/deleted records do not count. Processing produces non-upscaled WebP boxes at 320, 960, and 1600 pixels. Local/CI uses Garage 2.3 as a real private S3-compatible contract target only. P7.7 selects Yandex Object Storage in Russia (`ru-central1`) for future activation; no production storage is active. See `PHASE4_PRIVATE_MEDIA.md` and `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 
+R3B adds one owner-private display-image projection to the existing paged Collection list,
+personal search and physical-item detail reads. It pages authorized physical Items first, then
+batch-loads private Media/derivatives and the authoritative Catalogue publication projection for
+only that bounded set. The fixed query shape does not issue per-item SQL; delivery grants are
+deduplicated for the exact selected derivatives. Ready private primary/ordered media wins over a
+labelled eligible Catalogue photograph or prototype illustration. Source identity, delivery state
+and private processing counts remain independent, and an expected storage failure affects only the
+selected image rather than the Item metadata or unrelated rows. Public/profile/share projections,
+local/offline collections and Catalogue publication policy remain unchanged.
+
 ## 11. Import and Export
 
 Import authorises an exact-key private quarantine upload, validates the object size, and parses XLSX or UTF-8 CSV in a leased background job. XLSX sheets and CSV's synthetic sheet retain bounded header context. CSV uses strict record parsing and a frozen comma/semicolon/tab decision; Auto proceeds only with one coherent winner. Both formats require every source column to be mapped or explicitly ignored and feed the same normalization and persisted `ImportRow` preview. Approval binds to a SHA-256 snapshot over the source digest, format/sheet/header, mapping, and normalized rows. Application reads only that persisted snapshot, locks the operation, and creates all physical rows in one PostgreSQL transaction; a committed retry is a no-op and any failure rolls the operation back. XLSX formulas are displayed as untrusted cells and are not imported; formula-like CSV text stays literal. Advisory exact-row/source-hash warnings never merge physical items. The 10,000-record limit keeps atomic apply practical; future larger/resumable imports require an explicit row ledger before adoption.

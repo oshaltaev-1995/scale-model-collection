@@ -4,8 +4,8 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3A Personal Collection Discovery, Display Contracts & Implementation Plan —
-documentation-only `PASS`; stop boundary active
+**Current package:** R3B Personal Image Priority & Catalogue Fallback — repository/package `PASS`;
+stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -16,10 +16,11 @@ R2D.2D.1/D.2/D.3 on `codex/renovation-r2d2d3`; exact D.3 base
 `eaede0aa2956c87c366df6463e502dd30482c536`, final tested code
 `e8cd4ba441ec1d8ca18421fe5e89a6fcbfe33bd9` and inherited frontend application
 `53fc20001e8d7b1420c7066d48b53656b0987c0d`; independently accepted cumulative R2 HEAD
-`0ed81f5664c197c67a7f59f31a6ca457ec846c86`; R3A adds contracts/documentation only on
-`codex/renovation-r3a`; not merged or deployed
+`0ed81f5664c197c67a7f59f31a6ca457ec846c86`; R3A added contracts/documentation and R3B adds the
+bounded owner-image implementation on `codex/renovation-r3b`, with tested application code
+`470ae2073eaf1dbf325c537bafaeff69197023b9`; not merged or deployed
 
-**Next package:** none authorized; R3B is the recommended first implementation slice, while R6 and
+**Next package:** none authorized; R3C is the recommended next bounded slice, while R3D–R3F, R6 and
 R7 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -696,6 +697,32 @@ Two product choices remain for their affected slices: optional personal `issue_n
 recommended, and **Acquisition price** across recorded acquisition types is recommended over a
 purchase-only field. R3A authorizes neither choice, schema work nor R3B implementation.
 
+## R3B outcome
+
+R3B implemented the Owner-approved PRD-04 display priority on the existing authenticated personal
+surfaces without changing public media policy:
+
+- Collection list, personal search and physical-item detail now consume one server-owned,
+  owner-authorized source contract: ready private primary/ordered photo → eligible current
+  Catalogue photograph/prototype illustration → placeholder;
+- source identity, delivery availability and private processing counts are independent, so a known
+  source that cannot be delivered remains unavailable rather than becoming false absence;
+- Catalogue fallback is labelled, is never copied into the CollectionItem, and never becomes a
+  private-gallery member or mutation target; legacy primary fields remain private-primary-only;
+- upload completion, primary/order/delete and Catalogue link changes refresh the exact projection;
+  one bounded delivery recovery is fenced against stale item/image responses;
+- public Catalogue, public-profile and bearer-share DTOs remain unchanged, while Guest receives
+  `401` and a foreign owner receives the existing neutral `404`;
+- PostgreSQL measurement remained `8` SELECTs for both 1 and 50 physical Items, with derivative
+  grants deduplicated by exact source.
+
+**Package gate:** `PASS` after focused and affected backend tests (`43 passed`, `5` conditional S3
+skips), full Angular (`584` tests), Ruff/mypy/lint/i18n, optimized localized web/native builds and a
+real isolated PostgreSQL + Garage + worker + API + browser path. The real flow proved Catalogue
+fallback, ready private replacement, delete-last restoration, failed processing, publication
+revocation and cross-owner denial. Sole Alembic head remains `20261029_0067`; no migration or drift.
+Production and real user data remain `NOT TESTED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -713,9 +740,10 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. R3A discovery is complete. Separately authorized packages must now address private-photo
-   priority, Collection Navigator and ownership-checked selected-collection browsing/Analytics
-   without N+1, cross-currency totals, private-media or financial disclosure.
+4. R3B private-photo priority is complete at repository/package level. Separately authorized
+   packages must address physical-item/photo-workspace continuity, Collection Navigator and
+   ownership-checked selected-collection browsing/Analytics without N+1, cross-currency totals,
+   private-media or financial disclosure.
 
 ## Owner-approved future principle
 
@@ -733,8 +761,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the R3A documentation commit and normal branch push. R3B, R4, R5, R6, R7, merge, release
-and deployment are not authorized automatically.
+Stop after the R3B documentation commit and normal branch push. R3C–R3F, R4, R5, R6, R7, merge,
+release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

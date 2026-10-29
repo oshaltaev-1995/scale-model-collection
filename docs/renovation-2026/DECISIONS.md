@@ -1,7 +1,7 @@
 # Renovation Decision Register
 
-**Status:** updated through independent acceptance of the planned R2 functional scope and the R3A
-personal-collection discovery/contracts package.
+**Status:** updated through independent acceptance of the planned R2 functional scope, R3A
+personal-collection discovery/contracts and the repository-level R3B implementation `PASS`.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -15,7 +15,7 @@ package.
 | PRD-01 | Catalogue authoring and global-media mutation are owner-admin only; retire ordinary-user contribution/correction writes while preserving history. | `OWNER-APPROVED`; R1C implemented canonical governance and R2B.2A narrowed Reviewer media access to read-only; not deployed.            | Enforce Owner-only canonical/media/publication mutations; preserve delegated reads and all historical records.                                                         |
 | PRD-02 | Catalogue reference records and physical collection items remain separate.                                                                        | `BRIEF-RECORDED DIRECTION`, also a current invariant.                                                                                   | Preserve throughout every package.                                                                                                                                     |
 | PRD-03 | Guests can move continuously from Catalogue list to public detail. Exchange offers remain participant-only.                                       | `OWNER-APPROVED` for R1B on 2026-10-27; implemented and fix-verified on the R1B work branch, not deployed.                              | Preserve anonymous list/detail/navigation and prevent guest Exchange requests. Any public-Exchange policy change requires a separate owner decision.                   |
-| PRD-04 | Personal item photo has priority; eligible published Catalogue image is a labelled fallback, then placeholder.                                    | `OWNER-APPROVED` detailed contract on 2026-10-27; R3A source-verifies partial implementation and records the bounded resolver contract. | Separately authorize R3B: private primary/ordering, delivery-error truth, delete/relink semantics, set-wise list/detail fallback and cross-owner privacy.              |
+| PRD-04 | Personal item photo has priority; eligible published Catalogue image is a labelled fallback, then placeholder.                                    | `OWNER-APPROVED` detailed contract on 2026-10-27; R3B implements the bounded owner resolver at repository/package level, not deployed. | Preserve private primary/ordering, delivery-error truth, delete/relink semantics, set-wise list/detail fallback and cross-owner privacy in later R3 work.              |
 | PRD-05 | `description` and `private_notes` remain distinct.                                                                                                | `BRIEF-RECORDED DIRECTION`, also implemented.                                                                                           | No schema collapse.                                                                                                                                                    |
 | PRD-06 | Acquisition, packaging, tags, categories, and characteristics are retained.                                                                       | `BRIEF-RECORDED DIRECTION`, core implemented.                                                                                           | Regression coverage in R3/R4.                                                                                                                                          |
 | PRD-07 | One removal experience covers disposition and mistaken entry; recoverable deletion must not create a foreign item.                                | `BRIEF-RECORDED DIRECTION`; `CONFLICT` for an owned mistaken item.                                                                      | ADR-R4-001 and package approval before changing lifecycle or deletion rules.                                                                                           |
@@ -86,7 +86,8 @@ authorized by this record.
   personal media information.
 
 R3A completed the required discovery/API/UX audit and split the runtime work into small testable
-packages. It did not change the completed R2C.1/R2C.2 implementation and does not authorize R3B.
+packages. R3B was separately authorized and completed the first bounded implementation slice; it
+does not authorize R3C or later work.
 
 ### R2 independent closeout and R3A discovery
 
@@ -111,6 +112,24 @@ runtime or policy change. In particular:
   policy choices.
 
 No R3 implementation package begins automatically.
+
+### R3B — Personal image priority and Catalogue fallback
+
+**Result:** repository/package `PASS` on `codex/renovation-r3b`; tested application code
+`470ae2073eaf1dbf325c537bafaeff69197023b9`; production `NOT TESTED` and `NOT DEPLOYED`.
+
+- One owner-authorized, set-wise projection now serves existing Collection list, personal search
+  and physical-item detail endpoints.
+- Ready private primary/ordered Media wins over an independently eligible current Catalogue
+  photograph or prototype illustration; otherwise the UI uses the placeholder.
+- Source identity, delivery availability and private processing summary remain separate. Known
+  undeliverable media does not silently become absence or a lower-priority fallback.
+- Catalogue bytes are not copied, public/profile/share DTOs are not widened, and private media
+  remains excluded from every public surface.
+- R3B added no schema, cache, second Collection/media system or policy decision for issue number,
+  price, Navigator or selected-Collection Analytics.
+
+R3C is the recommended next bounded slice, but remains unauthorized until a separate Owner prompt.
 
 ### PRD-03 — Guest Catalogue continuity with protected Exchange
 

@@ -4,14 +4,16 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2D.2C Catalogue Provenance & Activity Timeline — `PASS`; stop boundary active
+**Current package:** R2D.2C.1 Timeline History Integrity & Navigation — `PASS`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
-implementation base, corrective R2D.2B.1, and R2D.2C on `codex/renovation-r2d2c`; exact R2D.2C
-base `20368fd35bab7049543dcd6fe4292c95ac43ead4`, Logos carry-over `9a3ebbd`, and Timeline
-implementation/tests `e603699`; documentation closeout is recorded by final Git handoff; not
-merged or deployed
+implementation base, corrective R2D.2B.1, R2D.2C, and corrective R2D.2C.1 on
+`codex/renovation-r2d2c1`; exact C.1 base
+`cacceb74a582a4196ee742819cd599ffced242fa`, backend integrity
+`11c1c2efc91678c6ff7495ce696097893f082bef`, and tested code
+`68148f92e0d766b915ec6694c51fdf527da67b9f`; documentation closeout is recorded by final Git
+handoff; not merged or deployed
 
 **Next package:** none authorized; R2D.2D and R3 remain separate future approvals
 
@@ -507,31 +509,37 @@ non-Owner denial, public derivative/privacy, exact disable and fixture cleanup. 
 component CSS 7.62 kB retain existing warnings/budgets. Alembic remains sole/current
 `20261028_0065`; production and real data remain untouched and `NOT TESTED`.
 
-## R2D.2C outcome
+## R2D.2C and R2D.2C.1 outcome
 
-R2D.2C closes the protected per-item traceability gap and the bounded Logos visual/race carry-over:
+R2D.2C introduced the protected per-item traceability projection and bounded Logos carry-over.
+Independent acceptance did not accept C as complete: real merge rewiring could relabel or hide
+earlier events, mutable review state could replace approval history, advertised historical preview
+URLs could return `404`, and same-route Angular navigation could retain the old workspace. C.1
+corrects those findings while preserving the intended protected projection:
 
 - Owner/Reviewer receive a read-only six-family Timeline projection over existing authoring,
   provenance, media, publication, orchestration and merge sources; Ordinary receives `403` and
   Guest `401`;
-- one SQL/cursor tuple, filter/item-bound opaque cursors, page-before-enrichment, duplicate
-  suppression and tombstone-aware identity preserve bounded truthful history without another event
-  store or backfill;
+- event-specific original IDs, first-seen source evidence and immutable rows preserve truthful
+  attribution through real `D -> S -> T` merges; approval/rejection/hide/unhide/withdraw use
+  recorded audits rather than mutable current review state;
+- one SQL/cursor tuple, strict type/rank/context validation, page-before-enrichment, duplicate
+  suppression and tombstone-aware identity keep reads bounded without another event store/backfill;
 - explicit DTO allowlists and an exact ReviewerAuth thumbnail proxy exclude raw payloads, private
   originals/object keys, signed grants, legal evidence, worker data and private collection media;
-- the existing workspace gains a compact lazy History section with filters, pagination,
-  technical disclosure, protected previews, merge/survivor context, URL state and stale-response
-  fencing;
-- Logos now has a coherent adaptive target selector, stacked mobile fields, compact current state,
-  cleared obsolete success, and generation-fenced Load more pagination.
+  projection and proxy now share one bounded historical item/media relationship;
+- route-driven item identity resets item-specific state and fences late reads/errors/finalizers/
+  polls; real reciprocal links plus Back/Forward assert both URL and displayed identity;
+- Quick/batch child rows truthfully say `Authorized by`, ordinary outcomes are localized, storage
+  load failure has a local fallback, and the Logos no-logo explanation uses a natural-height layout.
 
-**Package gate:** `PASS` after Ruff/mypy, 4/4 PostgreSQL Timeline integration tests, 550/550 Angular
-tests, lint, 3,442/3,442 i18n, exact optimized web/native builds, 2/2 real isolated Timeline and 3/3
-final real Logos scenarios, original-resolution inspection of 12 responsive captures, and exact
-fixture/object cleanup. Alembic downgrade/upgrade/current/check pass at sole head
-`20261029_0066`; the measured audit-resource index avoids unrelated global audit scans. Existing
-668.20 kB/component warning budgets remain visible and unchanged. Production and real data remain
-untouched and `NOT TESTED`.
+**Corrective package gate:** `PASS` after Ruff/mypy, 50/50 affected PostgreSQL
+timeline/merge/publication/media tests, 50/50 focused and 555/555 complete Angular tests, lint,
+3,454/3,454 i18n, exact optimized web/native builds, 2/2 real isolated merge/timeline/navigation
+scenarios, visual inspection of ten original responsive captures, and exact fixture/object cleanup.
+Alembic remains sole/current `20261029_0066` with no drift. Existing 668.20 kB initial, 7.98 kB
+Logos and 8.00 kB workspace warnings/budgets remain visible and unchanged. Production and real data
+remain untouched and `NOT TESTED`.
 
 ## Production Freeze
 
@@ -570,7 +578,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.2C ordinary commits and normal branch push. R2D.2D, R3, R7, merge, release and
+Stop after R2D.2C.1 ordinary commits and normal branch push. R2D.2D, R3, R7, merge, release and
 deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

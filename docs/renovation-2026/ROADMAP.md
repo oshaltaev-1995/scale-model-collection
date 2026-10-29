@@ -158,12 +158,13 @@ implemented and verified the first separately authorized slice at repository/pac
 implemented, missing and proposed behavior and retain the remaining separate authorization gates:
 
 1. **R3B — Owner personal-image resolver and Collection-card vertical slice (`PASS`, with R3B.1/
-   R3B.2 local corrective `PASS`).** One set-wise
+   R3B.2/R3B.3 local corrective `PASS`).** One set-wise
    owner-private resolver for ready personal primary/ordered photo → eligible published Catalogue
    photograph/prototype illustration → placeholder. Use it on server list/card/detail with explicit
    source/delivery state, no copied bytes, public-personal-media expansion or N+1 SQL. Tested code:
    `470ae2073eaf1dbf325c537bafaeff69197023b9`; R3B.2 bounded recovery/upload tested code
-   `68723561ca602e8200be023a09e74dbf7314e979`; production `NOT TESTED`.
+   `68723561ca602e8200be023a09e74dbf7314e979`; R3B.3 Home occurrence-isolation tested code
+   `2a29b22949a45b6704579e7239e193b6c81f45d6`; production `NOT TESTED`.
 2. **R3C — Physical-item and photo workspace continuity.** Preserve every physical-item fact while
    improving route-driven identity, edit/error focus, dirty navigation, list return context and
    coherent 1/2/10-photo primary/order/delete behavior. Broad visual-system polish remains R6.

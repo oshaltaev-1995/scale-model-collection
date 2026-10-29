@@ -3,8 +3,8 @@
 **Discovery date:** 2026-10-29
 
 **Status:** R3A source-verified contract and implementation plan; R3B owner-image vertical slice
-implemented; R3B.1 continuity/presentation and R3B.2 bounded-recovery corrections are local `PASS`,
-pending independent acceptance
+implemented; R3B.1 continuity/presentation, R3B.2 bounded recovery and R3B.3 Home occurrence
+isolation are local `PASS`; R3B.3 is pending independent acceptance
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -18,8 +18,10 @@ application at the baseline. R3B subsequently implemented only the separately au
 owner-image vertical slice recorded below; R3B.1 corrects independently found continuity/recovery
 defects and applies the Owner's simplified collector-image presentation. R3B.2 separates the
 logical image retry allowance from changing signed transports, preserves required replacement state
-through media polls and completes active-attempt upload accounting. The remaining sequence is still
-a planning contract and does not authorize R3C or later work.
+through media polls and completes active-attempt upload accounting. R3B.3 keeps that allowance
+shared while isolating Home's visible failure state by Recent/Search occurrence, generation and
+transport. The remaining sequence is still a planning contract and does not authorize R3C or later
+work.
 
 The following labels are used throughout:
 
@@ -387,11 +389,11 @@ contract. Combining local and server records or synchronizing them is outside ap
 
 Every package below needs separate authorization and stops after its own evidence/report.
 
-### R3B/R3B.1/R3B.2 — Owner personal-image resolver and corrective continuity slice
+### R3B/R3B.1/R3B.2/R3B.3 — Owner personal-image resolver and corrective continuity slice
 
-**Current state:** R3B repository/package `PASS` on `codex/renovation-r3b`; R3B.1 and R3B.2 local
-repository/package `PASS` on their package branches. R3B.2 tested application code is
-`68723561ca602e8200be023a09e74dbf7314e979`, pending independent acceptance. Production remains
+**Current state:** R3B repository/package `PASS` on `codex/renovation-r3b`; R3B.1, R3B.2 and R3B.3
+are local repository/package `PASS` on their package branches. R3B.3 tested application code is
+`2a29b22949a45b6704579e7239e193b6c81f45d6`, pending independent acceptance. Production remains
 `NOT TESTED` and `NOT DEPLOYED`.
 
 - **Outcome:** server Collection cards and item detail use ready personal photo -> eligible
@@ -431,6 +433,10 @@ repository/package `PASS` on their package branches. R3B.2 tested application co
   while exact URL/expiry continues to fence stale callbacks; an unresolved replacement survives
   superseding media polls; files that fail before retaining a media ID remain in the current upload
   outcome; exact fixture cleanup now fails visibly and prevents seed after incomplete deletion.
+- **R3B.3 correction:** Home keeps that automatic allowance shared but scopes visible failure to
+  the exact Recent/Search occurrence and URL/expiry transport. Generation-fenced callbacks and
+  target-local clearing prevent one refreshed section from hiding or reviving the other while
+  retaining shared success/failure when both captured occurrences remain current.
 
 ### R3C — Physical-item and photo workspace continuity
 

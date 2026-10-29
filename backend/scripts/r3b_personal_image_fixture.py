@@ -10,6 +10,7 @@ import asyncio
 import hashlib
 import json
 import os
+import sys
 from datetime import timedelta
 from io import BytesIO
 from uuid import UUID, uuid4
@@ -49,7 +50,12 @@ from scale_model_collection.models import (
     UserStatus,
 )
 from scale_model_collection.security import hash_password, token_digest, utcnow
-from scale_model_collection.storage import ObjectStorage, StorageError, build_object_storage
+from scale_model_collection.storage import (
+    ObjectStorage,
+    StorageError,
+    StorageNotFound,
+    build_object_storage,
+)
 
 OWNER_USER_ID = UUID("73b00000-0000-4000-8000-000000000001")
 OWNER_COLLECTION_ID = UUID("73b00000-0000-4000-8000-000000000002")
@@ -81,6 +87,18 @@ CREDIT_CATALOGUE_KEYS = {
     "gallery": "catalogue/r3b/credit-gallery.webp",
     "detail": "catalogue/r3b/credit-detail.webp",
 }
+
+
+class FixtureCleanupIncomplete(StorageError):
+    """Exact synthetic objects could not all be removed safely."""
+
+    def __init__(self, summary: dict[str, int], retry_object_keys: tuple[str, ...]) -> None:
+        super().__init__(
+            "fixture cleanup incomplete: "
+            f"{len(retry_object_keys)} of {summary['targeted_object_keys']} object deletes failed"
+        )
+        self.summary = summary
+        self.retry_object_keys = retry_object_keys
 
 
 def _isolated_database_url() -> str:
@@ -133,6 +151,24 @@ async def _cleanup(database: Database, storage: ObjectStorage) -> dict[str, int]
                     )
                 )
             )
+
+    deleted_objects = 0
+    retry_object_keys: list[str] = []
+    for key in sorted(object_keys):
+        try:
+            await storage.delete(key=key)
+            deleted_objects += 1
+        except StorageNotFound:
+            deleted_objects += 1
+        except StorageError:
+            retry_object_keys.append(key)
+    cleanup_summary = {
+        "private_media_rows": len(private_ids),
+        "targeted_object_keys": len(object_keys),
+        "delete_calls_completed": deleted_objects,
+    }
+    if retry_object_keys:
+        raise FixtureCleanupIncomplete(cleanup_summary, tuple(retry_object_keys))
 
     async with database.sessions() as session, session.begin():
         await session.execute(text("SET CONSTRAINTS ALL DEFERRED"))
@@ -222,18 +258,7 @@ async def _cleanup(database: Database, storage: ObjectStorage) -> dict[str, int]
             )
         )
 
-    deleted_objects = 0
-    for key in sorted(object_keys):
-        try:
-            await storage.delete(key=key)
-            deleted_objects += 1
-        except StorageError:
-            pass
-    return {
-        "private_media_rows": len(private_ids),
-        "targeted_object_keys": len(object_keys),
-        "delete_calls_completed": deleted_objects,
-    }
+    return cleanup_summary
 
 
 async def _seed(database: Database, storage: ObjectStorage) -> None:
@@ -657,8 +682,27 @@ async def _run(action: str) -> None:
         await database.dispose()
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=("seed", "verify", "cleanup"))
-    args = parser.parse_args()
-    asyncio.run(_run(args.action))
+    args = parser.parse_args(argv)
+    try:
+        asyncio.run(_run(args.action))
+    except FixtureCleanupIncomplete as exc:
+        print(
+            json.dumps(
+                {
+                    "error": "fixture_cleanup_incomplete",
+                    **exc.summary,
+                    "retry_object_keys": list(exc.retry_object_keys),
+                },
+                indent=2,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

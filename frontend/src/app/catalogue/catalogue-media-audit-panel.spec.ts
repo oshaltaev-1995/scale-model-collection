@@ -185,7 +185,7 @@ describe('CatalogueMediaAuditPanel', () => {
     expect((fixture.nativeElement as HTMLElement).querySelector('.filter-chips')).toBeNull();
   });
 
-  it('returns an incomplete or context-mismatched later-page deep link to page one', () => {
+  it('keeps a later-page deep link bounded and offers an explicit first-page action', () => {
     router.navigate.mockClear();
     queryParams.next(
       convertToParamMap({ view: 'images', q: 'changed', cursor: 'opaque', audit_page: '2' }),
@@ -193,17 +193,22 @@ describe('CatalogueMediaAuditPanel', () => {
     fixture.detectChanges();
 
     expect(api.listMediaAudit).toHaveBeenLastCalledWith(
-      expect.objectContaining({ q: 'changed', cursor: undefined }),
+      expect.objectContaining({ q: 'changed', cursor: 'opaque' }),
     );
+    const previous = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+      '.cursor-navigation button:first-child',
+    );
+    expect(previous?.textContent).toContain('First page');
+    previous?.click();
     expect(router.navigate).toHaveBeenCalledWith([], {
       relativeTo: TestBed.inject(ActivatedRoute),
-      queryParams: expect.objectContaining({
+      queryParams: {
         cursor: null,
         audit_page: null,
         audit_path: null,
-      }),
+        audit_focus: null,
+      },
       queryParamsHandling: 'merge',
-      replaceUrl: true,
     });
   });
 
@@ -280,6 +285,36 @@ describe('CatalogueMediaAuditPanel', () => {
       },
       queryParamsHandling: 'merge',
     });
+  });
+
+  it('continues forward after the bounded return path reaches its retention limit', () => {
+    api.listMediaAudit.mockReturnValue(
+      of({ ...page([candidate()]), next_cursor: 'next-page-cursor' }),
+    );
+    queryParams.next(convertToParamMap({ view: 'images' }));
+    fixture.detectChanges();
+
+    let auditPath: unknown;
+    for (let pageNumber = 1; pageNumber <= 14; pageNumber += 1) {
+      router.navigate.mockClear();
+      const next = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+        '.cursor-navigation button:last-child',
+      );
+      expect(next?.disabled).toBe(false);
+      next?.click();
+      const navigation = router.navigate.mock.calls.at(-1)?.[1];
+      expect(navigation?.queryParams?.audit_page).toBe(pageNumber + 1);
+      auditPath = navigation?.queryParams?.audit_path;
+      queryParams.next(
+        convertToParamMap({
+          view: 'images',
+          cursor: 'next-page-cursor',
+          audit_page: String(pageNumber + 1),
+          audit_path: auditPath,
+        }),
+      );
+      fixture.detectChanges();
+    }
   });
 
   it('fences a delayed response after the view or filter changes', () => {

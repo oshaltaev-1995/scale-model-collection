@@ -527,10 +527,14 @@
     >
       <button type="button" (click)="previousPage()" [disabled]="pageNumber() <= 1">
         <span aria-hidden="true">←</span>
-        <span i18n="@@previous">Previous</span>
+        @if (previousPageReturnsToStart()) {
+          <span i18n="@@catalogueMediaAuditFirstPage">First page</span>
+        } @else {
+          <span i18n="@@previous">Previous</span>
+        }
       </button>
       <span><span i18n="@@page">Page</span> {{ pageNumber() }}</span>
-      <button type="button" (click)="nextPage()" [disabled]="!nextCursor() || pageNumber() > 12">
+      <button type="button" (click)="nextPage()" [disabled]="!nextCursor()">
         <span i18n="@@next">Next</span>
         <span aria-hidden="true">→</span>
       </button>

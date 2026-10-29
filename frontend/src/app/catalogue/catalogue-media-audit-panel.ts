@@ -195,10 +195,7 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
       );
       if (
         (requestedPage === 1 && (requestedCursor || params.has('audit_path'))) ||
-        (requestedPage > 1 &&
-          (!requestedCursor ||
-            requestedPath === null ||
-            requestedPath.length !== requestedPage - 1))
+        (requestedPage > 1 && !requestedCursor)
       ) {
         this.cursor = '';
         this.pagePath = [];
@@ -210,6 +207,7 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
         this.cursor = requestedCursor;
         this.pagePath = requestedPath ?? [];
         this.pageNumber.set(requestedPage);
+        if (requestedPath === null) canonicalPatch['audit_path'] = null;
       }
       this.focusIdentity = this.validFocusIdentity(params.get('audit_focus'), view);
       if (Object.keys(canonicalPatch).length) {
@@ -300,9 +298,8 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
   }
 
   protected nextPage(): void {
-    if (!this.nextCursor() || this.loading() || this.pagePath.length >= AUDIT_PAGE_PATH_LIMIT)
-      return;
-    const nextPath = [...this.pagePath, this.cursor];
+    if (!this.nextCursor() || this.loading()) return;
+    const nextPath = [...this.pagePath, this.cursor].slice(-AUDIT_PAGE_PATH_LIMIT);
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
@@ -317,6 +314,19 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
 
   protected previousPage(): void {
     if (this.pageNumber() <= 1 || this.loading()) return;
+    if (!this.pagePath.length) {
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: {
+          cursor: null,
+          audit_page: null,
+          audit_path: null,
+          audit_focus: null,
+        },
+        queryParamsHandling: 'merge',
+      });
+      return;
+    }
     const previousPath = this.pagePath.slice(0, -1);
     const previousCursor = this.pagePath.at(-1) ?? '';
     const previousPage = this.pageNumber() - 1;
@@ -330,6 +340,10 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
       },
       queryParamsHandling: 'merge',
     });
+  }
+
+  protected previousPageReturnsToStart(): boolean {
+    return this.pageNumber() > 1 && this.pagePath.length === 0;
   }
 
   protected candidateReturnUrl(identity: string, kind: 'media' | 'event' = 'media'): string {

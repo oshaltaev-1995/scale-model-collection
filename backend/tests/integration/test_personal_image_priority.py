@@ -116,6 +116,11 @@ async def _publish_catalogue_image(
     settings: Settings,
     storage: MemoryStorage,
     owner_headers: dict[str, str],
+    *,
+    name: str = "R3B published fallback",
+    colour: str = "teal",
+    content_kind: str = "photograph",
+    existing_item_id: UUID | None = None,
 ) -> tuple[UUID, str]:
     item_id, media, preview = await _ready_manual_item_publication(
         owner,
@@ -123,8 +128,22 @@ async def _publish_catalogue_image(
         settings,
         storage,
         owner_headers,
-        name="R3B published fallback",
-        colour="teal",
+        name=name,
+        colour=colour,
+        content_kind=content_kind,
+        prototype_granularity=(
+            "exact_modification" if content_kind == "prototype_illustration" else None
+        ),
+        rights=(
+            {
+                "rights_basis": "generated",
+                "rights_confirmed": True,
+                "evidence_note": "Synthetic OMA-generated R3B.1 regression artwork.",
+            }
+            if content_kind == "prototype_illustration"
+            else None
+        ),
+        existing_item_id=existing_item_id,
     )
     published = await owner.post(
         f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication/publish",
@@ -154,11 +173,16 @@ async def _run_until_failed(
     raise AssertionError("malformed private media did not reach failed state")
 
 
-def _assert_catalogue_projection(payload: dict[str, Any], catalogue_media_id: str) -> None:
+def _assert_catalogue_projection(
+    payload: dict[str, Any],
+    catalogue_media_id: str,
+    *,
+    content_kind: str = "photograph",
+) -> None:
     assert payload["display_delivery_state"] == "ready"
     assert payload["display_image"]["source"] == "catalogue"
     assert payload["display_image"]["media_id"] == catalogue_media_id
-    assert payload["display_image"]["content_kind"] == "photograph"
+    assert payload["display_image"]["content_kind"] == content_kind
     assert payload["display_image"]["is_primary"] is None
     if "primary_media_id" in payload:
         assert payload["primary_media_id"] is None
@@ -414,6 +438,201 @@ async def test_owner_image_priority_processing_failure_delete_and_revocation(
     after_merge = (await owner.get(f"/api/v1/items/{item_id}")).json()
     assert after_merge["catalogue_item_id"] == str(survivor_id)
     assert after_merge["display_image"] is None
+
+
+@pytest.mark.integration
+async def test_item_mutation_responses_keep_authoritative_catalogue_projection(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _other, database, settings, storage = r3b_catalogue_media_context
+    owner_headers, _other_headers, _owner_id, _other_id = await _authenticate(
+        r3b_catalogue_media_context
+    )
+    catalogue_item_id, catalogue_media_id = await _publish_catalogue_image(
+        owner, database, settings, storage, owner_headers, name="R3B mutation fallback"
+    )
+    _collection_id, item_id = await _create_physical_item(
+        owner,
+        owner_headers,
+        name="R3B mutation response item",
+        catalogue_item_id=catalogue_item_id,
+    )
+
+    updated = await owner.patch(
+        f"/api/v1/items/{item_id}",
+        headers=owner_headers,
+        json={"name": "R3B updated ordinary field"},
+    )
+    assert updated.status_code == 200, updated.text
+    assert updated.json()["name"] == "R3B updated ordinary field"
+    _assert_catalogue_projection(updated.json(), catalogue_media_id)
+
+    holding = await owner.post(
+        f"/api/v1/items/{item_id}/holding-role",
+        headers=owner_headers,
+        json={"holding_role": "duplicate"},
+    )
+    assert holding.status_code == 200, holding.text
+    assert holding.json()["holding_role"] == "duplicate"
+    _assert_catalogue_projection(holding.json(), catalogue_media_id)
+
+    disposed = await owner.post(
+        f"/api/v1/items/{item_id}/disposition",
+        headers=owner_headers,
+        json={
+            "kind": "sale",
+            "date": {
+                "start": "2026-10-29",
+                "end": None,
+                "precision": "exact_day",
+                "display_text": "2026-10-29",
+            },
+            "confirmed": True,
+        },
+    )
+    assert disposed.status_code == 201, disposed.text
+
+    archived = await owner.post(
+        f"/api/v1/items/{item_id}/archive",
+        headers=owner_headers,
+        json={"confirmed": True},
+    )
+    assert archived.status_code == 200, archived.text
+    _assert_catalogue_projection(archived.json(), catalogue_media_id)
+
+    unarchived = await owner.post(
+        f"/api/v1/items/{item_id}/unarchive", headers=owner_headers, json={}
+    )
+    assert unarchived.status_code == 200, unarchived.text
+    _assert_catalogue_projection(unarchived.json(), catalogue_media_id)
+
+    assert (
+        await owner.post(
+            f"/api/v1/items/{item_id}/archive",
+            headers=owner_headers,
+            json={"confirmed": True},
+        )
+    ).status_code == 200
+    deleted = await owner.post(
+        f"/api/v1/items/{item_id}/soft-delete",
+        headers=owner_headers,
+        json={"confirmed": True},
+    )
+    assert deleted.status_code == 200, deleted.text
+    _assert_catalogue_projection(deleted.json(), catalogue_media_id)
+    restored = await owner.post(f"/api/v1/items/{item_id}/restore", headers=owner_headers, json={})
+    assert restored.status_code == 200, restored.text
+    assert restored.json()["deleted_at"] is None
+    _assert_catalogue_projection(restored.json(), catalogue_media_id)
+
+
+@pytest.mark.integration
+async def test_prototype_fallback_fails_closed_when_publication_becomes_stale(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _other, database, settings, storage = r3b_catalogue_media_context
+    owner_headers, _other_headers, _owner_id, _other_id = await _authenticate(
+        r3b_catalogue_media_context
+    )
+    catalogue_item_id, catalogue_media_id = await _publish_catalogue_image(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="R3B prototype fallback",
+        colour="purple",
+        content_kind="prototype_illustration",
+    )
+    _collection_id, item_id = await _create_physical_item(
+        owner,
+        owner_headers,
+        name="R3B prototype physical item",
+        catalogue_item_id=catalogue_item_id,
+    )
+    current = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    _assert_catalogue_projection(
+        current,
+        catalogue_media_id,
+        content_kind="prototype_illustration",
+    )
+
+    async with database.sessions.begin() as session:
+        item = await session.get(CatalogueItem, catalogue_item_id)
+        assert item is not None
+        item.colour_name = "facts changed after publication"
+        item.lock_version += 1
+    stale = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    assert stale["display_image"] is None
+    assert stale["display_delivery_state"] == "none"
+
+
+@pytest.mark.integration
+async def test_real_merge_relinks_physical_item_to_survivor_public_image(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _other, database, settings, storage = r3b_catalogue_media_context
+    owner_headers, _other_headers, owner_id, _other_id = await _authenticate(
+        r3b_catalogue_media_context
+    )
+    survivor_id, survivor_media_id = await _publish_catalogue_image(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="R3B merge survivor",
+        colour="blue",
+    )
+    async with database.sessions.begin() as session:
+        survivor = await session.get(CatalogueItem, survivor_id)
+        assert survivor is not None
+        duplicate = await CatalogueMutationService(session).create_item(
+            manufacturer_id=survivor.manufacturer_id,
+            series_id=survivor.series_id,
+            scale_id=survivor.scale_id,
+            name=survivor.name,
+        )
+        duplicate_id = duplicate.id
+    _duplicate_item_id, duplicate_media_id = await _publish_catalogue_image(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="ignored for existing duplicate",
+        colour="red",
+        existing_item_id=duplicate_id,
+    )
+    assert _duplicate_item_id == duplicate_id
+    _collection_id, item_id = await _create_physical_item(
+        owner,
+        owner_headers,
+        name="R3B merge-linked physical item",
+        catalogue_item_id=duplicate_id,
+    )
+    _assert_catalogue_projection(
+        (await owner.get(f"/api/v1/items/{item_id}")).json(), duplicate_media_id
+    )
+
+    async with database.sessions.begin() as session:
+        preview = await build_merge_preview(
+            session,
+            survivor_item_id=survivor_id,
+            duplicate_item_id=duplicate_id,
+        )
+        await execute_catalogue_merge(
+            session,
+            survivor_item_id=survivor_id,
+            duplicate_item_id=duplicate_id,
+            reviewer_user_id=owner_id,
+            reason="R3B.1 active survivor fallback regression",
+            expected_preview_sha256=preview.preview_sha256,
+        )
+
+    after = (await owner.get(f"/api/v1/items/{item_id}")).json()
+    assert after["catalogue_item_id"] == str(survivor_id)
+    _assert_catalogue_projection(after, survivor_media_id)
 
 
 @pytest.mark.integration

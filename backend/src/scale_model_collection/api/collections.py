@@ -584,6 +584,37 @@ def _item_response(
     )
 
 
+async def _owner_item_response(
+    request: Request,
+    session: AsyncSession,
+    owner_user_id: UUID,
+    item: CollectionItem,
+    *,
+    derivative_kind: Literal["thumbnail", "detail"] = "detail",
+    include_legacy_thumbnail: bool = False,
+) -> ItemResponse:
+    """Return mutation state with the same authoritative owner image projection as GET.
+
+    Item mutations used to serialize the projection defaults, which made a valid
+    Catalogue fallback disappear until a later read.  Resolve the committed item
+    once instead of asking clients to preserve potentially stale image facts.
+    """
+
+    projections = await owner_image_projections(
+        session,
+        cast(ObjectStorage, request.app.state.storage),
+        request.app.state.settings,
+        owner_user_id=owner_user_id,
+        items=[item],
+        derivative_kind=derivative_kind,
+    )
+    return _item_response(
+        item,
+        image_projection=projections[item.id],
+        include_legacy_thumbnail=include_legacy_thumbnail,
+    )
+
+
 async def _owned_collection(
     session: AsyncSession,
     owner_user_id: UUID,
@@ -1121,7 +1152,7 @@ async def create_item(
             request_id=_request_id(request),
             actor_user_id=auth.user.id,
         )
-    return _item_response(item)
+    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 @router.get("/collections/{collection_id}/items", response_model=ItemPage)
@@ -1360,17 +1391,21 @@ async def set_item_catalogue_link(
             request_id=_request_id(request),
             actor_user_id=auth.user.id,
         )
-    return _item_response(item)
+    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 @router.patch("/items/{item_id}", response_model=ItemResponse)
 async def update_item(
-    item_id: UUID, payload: ItemUpdate, auth: UnsafeAuth, session: DBSession
+    item_id: UUID,
+    payload: ItemUpdate,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
 ) -> ItemResponse:
     async with session.begin():
         item = await _owned_item(session, auth.user.id, item_id, lock=True)
         await _apply_item_fields(session, item, payload, auth.user.id)
-    return _item_response(item)
+    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 @router.post("/items/{item_id}/holding-role", response_model=ItemResponse)
@@ -1396,7 +1431,7 @@ async def change_holding_role(
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
             )
-    return _item_response(item)
+    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 def _acquisition_response(row: Acquisition) -> AcquisitionResponse:

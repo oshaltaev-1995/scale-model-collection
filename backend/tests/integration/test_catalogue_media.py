@@ -181,11 +181,19 @@ async def _submit(
     body: bytes,
     *,
     rights: dict[str, object] | None = None,
+    content_kind: str = "photograph",
+    prototype_granularity: str | None = None,
 ) -> dict[str, object]:
     intent = await client.post(
         f"/api/v1/catalogue/media/items/{item_id}/upload-intent",
         headers=headers,
-        json={"filename": "owned-source.jpg", "media_type": "image/jpeg", "view_type": "front"},
+        json={
+            "filename": "owned-source.jpg",
+            "media_type": "image/jpeg",
+            "view_type": "front",
+            "content_kind": content_kind,
+            "prototype_granularity": prototype_granularity,
+        },
     )
     assert intent.status_code == 201, intent.text
     payload = intent.json()
@@ -2673,8 +2681,12 @@ async def _ready_manual_item_publication(
     *,
     name: str,
     colour: str,
+    content_kind: str = "photograph",
+    prototype_granularity: str | None = None,
+    rights: dict[str, object] | None = None,
+    existing_item_id: UUID | None = None,
 ) -> tuple[UUID, dict[str, object], dict[str, object]]:
-    item_id = await _catalogue_item(database, name)
+    item_id = existing_item_id or await _catalogue_item(database, name)
     media = await _submit(
         owner,
         database,
@@ -2683,6 +2695,9 @@ async def _ready_manual_item_publication(
         owner_headers,
         item_id,
         _jpeg(colour),
+        rights=rights,
+        content_kind=content_kind,
+        prototype_granularity=prototype_granularity,
     )
     await _approve_candidate(owner, owner_headers, media)
     selected = await owner.post(

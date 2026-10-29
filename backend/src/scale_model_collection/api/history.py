@@ -18,8 +18,8 @@ from scale_model_collection.api.collections import (
     _clean_optional,
     _date_from_columns,
     _date_values,
-    _item_response,
     _owned_item,
+    _owner_item_response,
     _request_id,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
@@ -633,7 +633,7 @@ async def archive_item(
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
             )
-    return _item_response(item)
+    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 @router.post("/items/{item_id}/unarchive", response_model=ItemResponse)
@@ -659,7 +659,7 @@ async def unarchive_item(
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
             )
-    return _item_response(item)
+    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 def _purge_intent_key(item_id: UUID, deleted_at: datetime) -> str:
@@ -713,7 +713,7 @@ async def soft_delete_item(
             request_id=_request_id(request),
             actor_user_id=auth.user.id,
         )
-    return _item_response(item)
+    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 @router.post("/items/{item_id}/restore", response_model=ItemResponse)
@@ -757,7 +757,7 @@ async def restore_deleted_item(
             request_id=_request_id(request),
             actor_user_id=auth.user.id,
         )
-    return _item_response(item)
+    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 def _custom_event_response(row: CustomEvent) -> CustomEventResponse:

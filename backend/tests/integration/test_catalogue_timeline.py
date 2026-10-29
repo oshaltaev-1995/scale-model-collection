@@ -463,6 +463,8 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
     rejected_media_id = uuid4()
     rejected_review_fingerprint = b"j" * 32
     legacy_media_id = uuid4()
+    legacy_audit_media_id = uuid4()
+    legacy_audit_id = uuid4()
     source_record_id = uuid4()
     source_link_id = uuid4()
     fact_id = uuid4()
@@ -638,6 +640,45 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
                     sort_order=2,
                     is_primary=False,
                     upload_expires_at=now + timedelta(days=1),
+                    created_at=now,
+                ),
+                CatalogueMedia(
+                    id=legacy_audit_media_id,
+                    catalogue_item_id=duplicate_id,
+                    original_target_catalogue_item_id=duplicate_id,
+                    submitter_user_id=owner_id,
+                    reviewer_user_id=owner_id,
+                    quarantine_storage_key=f"quarantine/{legacy_audit_media_id}",
+                    original_storage_key=f"original/{legacy_audit_media_id}",
+                    original_filename="legacy-unmoved-audit.webp",
+                    declared_media_type="image/webp",
+                    detected_media_type="image/webp",
+                    byte_size=128,
+                    width=640,
+                    height=400,
+                    content_sha256=b"u" * 32,
+                    processing_status="approved",
+                    media_type="general",
+                    content_kind="photograph",
+                    rights_basis="own_work",
+                    rights_declaration_version="timeline-v1",
+                    rights_declared_at=now,
+                    rights_confirmed=True,
+                    attribution_required=False,
+                    review_fingerprint=b"u" * 32,
+                    reviewed_at=now,
+                    sort_order=3,
+                    is_primary=False,
+                    upload_expires_at=now + timedelta(days=1),
+                    created_at=now,
+                ),
+                AuditEvent(
+                    id=legacy_audit_id,
+                    actor_user_id=owner_id,
+                    action="catalogue_media.approved",
+                    resource_type="catalogue_media",
+                    resource_id=legacy_audit_media_id,
+                    metadata_json={},
                     created_at=now,
                 ),
             ]
@@ -820,6 +861,22 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
             ]
         )
 
+    legacy_before_merge = await client.get(
+        f"/api/v1/catalogue/review/items/{duplicate_id}/timeline",
+        headers=headers,
+        params={"limit": 50},
+    )
+    assert legacy_before_merge.status_code == 200
+    legacy_unmoved_before_merge = next(
+        row
+        for row in legacy_before_merge.json()["items"]
+        if row["event_id"] == f"audit_event:{legacy_audit_id}"
+    )
+    assert legacy_unmoved_before_merge["parameters"]["review_basis"] == "legacy_unmoved_audit"
+    assert (
+        legacy_unmoved_before_merge["technical_details"]["review_basis"] == "legacy_unmoved_audit"
+    )
+
     async with database.sessions.begin() as session:
         plan = await build_merge_preview(
             session,
@@ -872,10 +929,18 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
     assert f"catalogue_media:{legacy_media_id}:reviewed" in {
         row["event_id"] for row in duplicate_body["items"]
     }
+    legacy_current_state = next(
+        row
+        for row in duplicate_body["items"]
+        if row["event_id"] == f"catalogue_media:{legacy_media_id}:reviewed"
+    )
+    assert legacy_current_state["parameters"]["review_basis"] == "legacy_current_state"
+    assert legacy_current_state["technical_details"]["review_basis"] == "legacy_current_state"
     approval_event = next(
         row for row in duplicate_body["items"] if row["event_id"] == approval_event_id
     )
     assert approval_event["occurred_at"] == approval_time.isoformat().replace("+00:00", "Z")
+    assert approval_event["parameters"]["review_basis"] is None
     rejection_event = next(
         row for row in duplicate_body["items"] if row["event_id"] == rejection_event_id
     )
@@ -905,8 +970,11 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
     survivor_types = [row["event_type"] for row in survivor_body["items"]]
     assert survivor_types.count("media.hidden") == 1
     assert survivor_types.count("media.unhidden") == 1
-    assert "media.approved" not in survivor_types
+    assert approval_event_id not in {row["event_id"] for row in survivor_body["items"]}
     assert "media.rejected" not in survivor_types
+    assert f"audit_event:{legacy_audit_id}" not in {
+        row["event_id"] for row in survivor_body["items"]
+    }
     assert f"catalogue_merge:{first_merge_id}" in {
         row["event_id"] for row in survivor_body["items"]
     }

@@ -59,6 +59,7 @@ DUPLICATE_ITEM_ID = UUID("72d2c000-0000-4000-8000-000000000002")
 EMPTY_ITEM_ID = UUID("72d2c000-0000-4000-8000-000000000003")
 MEDIA_ID = UUID("72d2c000-0000-4000-8000-000000000004")
 UNAVAILABLE_MEDIA_ID = UUID("72d2c000-0000-4000-8000-000000000018")
+LEGACY_MEDIA_ID = UUID("72d2c000-0000-4000-8000-00000000001b")
 DERIVATIVE_ID = UUID("72d2c000-0000-4000-8000-000000000005")
 DETAIL_DERIVATIVE_ID = UUID("72d2c000-0000-4000-8000-000000000016")
 GALLERY_DERIVATIVE_ID = UUID("72d2c000-0000-4000-8000-000000000017")
@@ -88,10 +89,12 @@ DUPLICATE_NAME_RU = "Москвич-408 — архивный дубликат"
 EMPTY_NAME_EN = "Volga GAZ-24 — quiet history"
 EMPTY_NAME_RU = "Волга ГАЗ-24 — спокойная история"
 PRIVATE_SENTINEL = "R2D2C-PRIVATE-EVIDENCE-STORAGE-SENTINEL"
+ROUTE_CREATED_NAME = "R2D2C2 route-created model"
 THUMBNAIL_KEY = "catalogue/r2d2c/timeline-thumbnail.webp"
 DETAIL_KEY = "catalogue/r2d2c/timeline-detail.webp"
 GALLERY_KEY = "catalogue/r2d2c/timeline-gallery.webp"
 ORIGINAL_KEY = "catalogue/r2d2c/timeline-original.webp"
+LEGACY_ORIGINAL_KEY = "catalogue/r2d2c/legacy-current-review-original.webp"
 
 
 def _isolated_database_url() -> str:
@@ -128,6 +131,18 @@ def _thumbnail() -> bytes:
 async def _remove_timeline_fixture(database: Database, storage: ObjectStorage) -> None:
     async with database.sessions() as session, session.begin():
         await session.execute(text("SET CONSTRAINTS ALL DEFERRED"))
+        route_created_ids = list(
+            await session.scalars(
+                select(CatalogueItem.id).where(CatalogueItem.name == ROUTE_CREATED_NAME)
+            )
+        )
+        if route_created_ids:
+            await session.execute(
+                delete(AuditEvent).where(AuditEvent.resource_id.in_(route_created_ids))
+            )
+            await session.execute(
+                delete(CatalogueItem).where(CatalogueItem.id.in_(route_created_ids))
+            )
         await session.execute(
             delete(AuditEvent).where(
                 AuditEvent.resource_id.in_(
@@ -406,7 +421,38 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
             upload_expires_at=created + timedelta(days=1),
             created_at=created + timedelta(hours=1, minutes=11),
         )
-        session.add_all([media, unavailable_media])
+        legacy_media = CatalogueMedia(
+            id=LEGACY_MEDIA_ID,
+            catalogue_item_id=DUPLICATE_ITEM_ID,
+            original_target_catalogue_item_id=DUPLICATE_ITEM_ID,
+            submitter_user_id=OWNER_USER_ID,
+            reviewer_user_id=OWNER_USER_ID,
+            quarantine_storage_key=f"quarantine/{LEGACY_MEDIA_ID}",
+            original_storage_key=LEGACY_ORIGINAL_KEY,
+            original_filename="legacy-current-review-state.webp",
+            declared_media_type="image/webp",
+            detected_media_type="image/webp",
+            byte_size=len(thumbnail),
+            width=640,
+            height=400,
+            content_sha256=b"l" * 32,
+            processing_status="approved",
+            media_type="general",
+            content_kind="photograph",
+            rights_basis="own_work",
+            rights_declaration_version="r2d2c-fixture-v1",
+            rights_declared_at=created + timedelta(hours=1, minutes=8),
+            rights_confirmed=True,
+            attribution_required=False,
+            review_fingerprint=b"l" * 32,
+            review_reason="Persisted legacy current state without a separate action audit.",
+            reviewed_at=created + timedelta(hours=1, minutes=9),
+            sort_order=2,
+            is_primary=False,
+            upload_expires_at=created + timedelta(days=1),
+            created_at=created + timedelta(hours=1, minutes=8),
+        )
+        session.add_all([media, unavailable_media, legacy_media])
         await session.flush()
         derivatives = [
             CatalogueMediaDerivative(
@@ -646,6 +692,12 @@ async def _verify_timeline_fixture(database: Database, storage: ObjectStorage) -
         assert (
             await session.scalar(
                 select(func.count(CatalogueMedia.id)).where(CatalogueMedia.id == MEDIA_ID)
+            )
+            == 1
+        )
+        assert (
+            await session.scalar(
+                select(func.count(CatalogueItem.id)).where(CatalogueItem.name == ROUTE_CREATED_NAME)
             )
             == 1
         )

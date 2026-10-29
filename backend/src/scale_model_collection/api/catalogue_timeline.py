@@ -89,6 +89,7 @@ class TimelineMessageParameters(BaseModel):
     scope_key: str | None = None
     role: str | None = None
     outcome: str | None = None
+    review_basis: Literal["legacy_current_state", "legacy_unmoved_audit"] | None = None
 
 
 class TimelineSource(BaseModel):
@@ -146,6 +147,7 @@ class TimelineTechnicalDetails(BaseModel):
     viewed_merge_role: str | None = None
     current_status: str | None = None
     lock_version: int | None = None
+    review_basis: Literal["legacy_current_state", "legacy_unmoved_audit"] | None = None
 
 
 class TimelinePreview(BaseModel):
@@ -904,6 +906,10 @@ def _parameters(payload: dict[str, object]) -> TimelineMessageParameters:
             or payload.get("step_status")
             or payload.get("decision"),
         ),
+        review_basis=cast(
+            Literal["legacy_current_state", "legacy_unmoved_audit"] | None,
+            payload.get("review_basis"),
+        ),
     )
 
 
@@ -947,6 +953,7 @@ def _technical(payload: dict[str, object]) -> TimelineTechnicalDetails:
             "initial_editorial_state",
             "viewed_merge_role",
             "current_status",
+            "review_basis",
         )
     }
     return TimelineTechnicalDetails(

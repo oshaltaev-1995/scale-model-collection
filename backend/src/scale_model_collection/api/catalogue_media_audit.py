@@ -419,7 +419,7 @@ def _python_ascii_json(payload: Any) -> Any:
 
     PostgreSQL's JSON scalar renderer keeps Unicode code points while the two historical
     publication fingerprints intentionally use Python's default ASCII escaping.  Escaping the
-    already-valid compact JSON text preserves its quote/control escapes and only converts
+    already-valid compact JSON text preserves its quote/control escapes and converts DEL plus
     non-ASCII code points (including supplementary-plane surrogate pairs).
     """
 
@@ -433,7 +433,7 @@ def _python_ascii_json(payload: Any) -> Any:
     high_surrogate = 0xD800 + sql_cast(func.floor(supplementary / 0x400), Integer)
     low_surrogate = 0xDC00 + func.mod(supplementary, 0x400)
     escaped = case(
-        (codepoint < 0x80, characters.c.character),
+        (codepoint < 0x7F, characters.c.character),
         (
             codepoint <= 0xFFFF,
             func.concat(
@@ -459,7 +459,13 @@ def _python_ascii_json(payload: Any) -> Any:
         .scalar_subquery()
     )
     return case(
-        (func.char_length(payload) == func.octet_length(payload), payload),
+        (
+            and_(
+                func.char_length(payload) == func.octet_length(payload),
+                func.strpos(payload, func.chr(0x7F)) == 0,
+            ),
+            payload,
+        ),
         else_=escaped_payload,
     )
 
@@ -968,14 +974,19 @@ def _item_has_valid_cohort_publication() -> ColumnElement[bool]:
 
 def _item_has_valid_publication() -> ColumnElement[bool]:
     return and_(
-        or_(
-            _item_has_valid_item_publication(),
-            _item_has_valid_cohort_publication(),
-        ),
         CatalogueItem.editorial_state == "published",
         CatalogueItem.merged_into_id.is_(None),
         CatalogueManufacturer.editorial_state == "published",
-        or_(CatalogueItem.series_id.is_(None), CatalogueSeries.editorial_state == "published"),
+        or_(
+            and_(
+                or_(
+                    CatalogueItem.series_id.is_(None),
+                    CatalogueSeries.editorial_state == "published",
+                ),
+                _item_has_valid_item_publication(),
+            ),
+            _item_has_valid_cohort_publication(),
+        ),
     )
 
 
@@ -1058,14 +1069,19 @@ def _recorded_public_basis() -> ColumnElement[bool]:
 
 def _relational_public_current() -> ColumnElement[bool]:
     return and_(
-        or_(
-            _valid_latest_item_publication_for_media(),
-            _valid_active_cohort_for_media(),
-        ),
         CatalogueItem.editorial_state == "published",
         CatalogueItem.merged_into_id.is_(None),
         CatalogueManufacturer.editorial_state == "published",
-        or_(CatalogueItem.series_id.is_(None), CatalogueSeries.editorial_state == "published"),
+        or_(
+            and_(
+                or_(
+                    CatalogueItem.series_id.is_(None),
+                    CatalogueSeries.editorial_state == "published",
+                ),
+                _valid_latest_item_publication_for_media(),
+            ),
+            _valid_active_cohort_for_media(),
+        ),
     )
 
 

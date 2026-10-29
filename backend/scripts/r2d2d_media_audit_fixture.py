@@ -13,7 +13,7 @@ import os
 from datetime import timedelta
 from pathlib import Path
 from time import perf_counter
-from typing import TypedDict
+from typing import Any, Literal, TypedDict
 from uuid import UUID, uuid4
 
 from httpx import ASGITransport, AsyncClient
@@ -37,7 +37,7 @@ from r2d2c_timeline_fixture import (
 from r2d2c_timeline_fixture import (
     _isolated_database_url as _timeline_database_url,
 )
-from sqlalchemy import delete, event, insert, or_, select, text, union_all
+from sqlalchemy import Select, delete, event, insert, or_, select, text, union_all
 from sqlalchemy.engine import make_url
 
 from scale_model_collection.api.catalogue_media_audit import (
@@ -93,6 +93,9 @@ HISTORY_COHORT_ID = UUID("72d2d000-0000-4000-8000-000000000012")
 HISTORY_ITEM_IDS = tuple(UUID(f"72d2d400-0000-4000-8000-{index:012x}") for index in range(3))
 HISTORY_MEDIA_IDS = tuple(UUID(f"72d2d500-0000-4000-8000-{index:012x}") for index in range(3))
 PERFORMANCE_MANUFACTURER_ID = UUID("72d2d000-0000-4000-8000-000000000100")
+PERFORMANCE_CURRENT_ITEM_ID = UUID("72d2d100-0000-4000-8000-000000000000")
+PERFORMANCE_STALE_ITEM_ID = UUID("72d2d100-0000-4000-8000-000000000001")
+PERFORMANCE_REVOKED_ITEM_ID = UUID("72d2d100-0000-4000-8000-000000000002")
 ALTERNATIVE_THUMBNAIL_KEY = "catalogue/r2d2d/alternative-thumbnail.webp"
 
 
@@ -913,21 +916,29 @@ async def _explain_plans(database: Database) -> dict[str, list[str]]:
         .limit(26)
     )
     publication = _effective_publication_expressions()
-    stale_publication = (
-        select(CatalogueMedia.id, CatalogueMedia.created_at)
-        .join(CatalogueItem, CatalogueItem.id == CatalogueMedia.catalogue_item_id)
-        .join(
-            CatalogueManufacturer,
-            CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+
+    def publication_plan(
+        item_id: UUID, state: Literal["current", "stale", "revoked"]
+    ) -> Select[Any]:
+        return (
+            select(CatalogueMedia.id, CatalogueMedia.created_at)
+            .join(CatalogueItem, CatalogueItem.id == CatalogueMedia.catalogue_item_id)
+            .join(
+                CatalogueManufacturer,
+                CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+            )
+            .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+            .where(
+                CatalogueItem.id == item_id,
+                publication[state],
+            )
+            .order_by(CatalogueMedia.created_at.desc(), CatalogueMedia.id.desc())
+            .limit(26)
         )
-        .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
-        .where(
-            CatalogueItem.id == LIVE_ITEM_ID,
-            publication["stale"],
-        )
-        .order_by(CatalogueMedia.created_at.desc(), CatalogueMedia.id.desc())
-        .limit(26)
-    )
+
+    current_publication = publication_plan(PERFORMANCE_CURRENT_ITEM_ID, "current")
+    stale_publication = publication_plan(PERFORMANCE_STALE_ITEM_ID, "stale")
+    revoked_publication = publication_plan(PERFORMANCE_REVOKED_ITEM_ID, "revoked")
     events = union_all(*_history_selects()).subquery("media_audit_history")
     history = (
         select(events.c.event_id, events.c.occurred_at)
@@ -947,12 +958,17 @@ async def _explain_plans(database: Database) -> dict[str, list[str]]:
     plans: dict[str, list[str]] = {}
     dialect = database.engine.sync_engine.dialect
     async with database.sessions() as session:
+        await session.execute(text("SET LOCAL jit = off"))
+        assert await session.scalar(text("SHOW jit")) == "off"
+        plans["settings"] = ["jit=off"]
         for name, statement in (
             ("default", default),
             ("attention", needs_attention),
             ("history", history),
             ("manufacturer_approved", filtered),
+            ("current_publication", current_publication),
             ("stale_publication", stale_publication),
+            ("revoked_publication", revoked_publication),
         ):
             compiled = statement.compile(
                 dialect=dialect,

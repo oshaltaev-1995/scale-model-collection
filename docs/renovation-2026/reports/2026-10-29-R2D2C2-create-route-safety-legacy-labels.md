@@ -114,8 +114,8 @@ All four original viewport captures were manually inspected after the final reca
 | --- | --- | --- |
 | `c2-01-empty-new-after-history-jump-en-light-390.png` | empty writable create form after A → history jump → `new` | `3251cccaa694d65f16f7af6fd85167df06be6f702d086976e4f3b7888cb58616` |
 | `c2-02-distinct-b-created-en-light-1440.png` | distinct saved B, draft notice and image continuation | `75585085f8a7c608f7b95b6e4226de10f0ebaec26fc2f5deae99f3a825e2ed27` |
-| `c2-03-legacy-review-label-en-dark-768.png` | visible EN legacy current-state qualification | `22beb6548988111870650534c173dfe8cef4aad87c110bbf8e4c5ae1115ce901` |
-| `c2-04-legacy-review-label-ru-dark-320.png` | visible RU qualification at 320 px | `1fb361db4817276f6652a84d812ef16458914e1ad439f736f699a91c08e895bb` |
+| `c2-03-legacy-review-label-en-dark-768.png` | visible EN legacy current-state qualification | `fda3ad0197e24dcdf3130f49dc89a34d04ef6b6136cb8a5c8f696e7c9351d75d` |
+| `c2-04-legacy-review-label-ru-dark-320.png` | visible RU qualification at 320 px | `61c2aa40303a267bd1c3aca10ca11396337a12ca54978ddf92edfda16a1c2b1d` |
 
 No horizontal overflow was detected. The wider Timeline/R6 proportions remain the already recorded
 R6 backlog item and were not redesigned here.

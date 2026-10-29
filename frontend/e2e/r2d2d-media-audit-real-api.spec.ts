@@ -273,12 +273,16 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await expect(noImageCard).toContainText('No image');
     await expect(noImageCard.getByRole('checkbox')).not.toBeChecked();
     await noImageCard.getByRole('checkbox').check();
-    await expect(noImageCard.getByRole('checkbox')).toBeChecked();
-    expect(await page.locator('.review-card input:checked').count()).toBe(1);
+    await expect(page).toHaveURL(new RegExp(`selected=${noMediaItemId}`, 'u'));
     await expect(page.getByText('Loading Catalogue image review…')).toHaveCount(0);
-    await expect(noImageCard).toBeVisible();
+    const selectedNoImageCard = page
+      .locator('app-catalogue-media-review-grid .review-card')
+      .filter({ hasText: 'Lada Niva — no image fixture' });
+    await expect(selectedNoImageCard.getByRole('checkbox')).toBeChecked();
+    expect(await page.locator('.review-card input:checked').count()).toBe(1);
+    await expect(selectedNoImageCard).toBeVisible();
     await expectNoOverflow(page);
-    await captureAt(page, noImageCard, '06-models-no-image-selection-en-light-1440.png');
+    await captureAt(page, selectedNoImageCard, '06-models-no-image-selection-en-light-1440.png');
 
     expect(writes).toEqual([]);
     const accessibility = await new AxeBuilder({ page }).analyze();

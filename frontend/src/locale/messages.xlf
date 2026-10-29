@@ -28698,6 +28698,45 @@
       <trans-unit id="ownerImageCatalogueExplanation" datatype="html">
         <source> This is the shared Catalogue image for the model, not a photo of your physical item. </source>
       </trans-unit>
+      <trans-unit id="unsavedChanges" datatype="html">
+        <source>Unsaved changes</source>
+      </trans-unit>
+      <trans-unit id="unsavedLeaveTitle" datatype="html">
+        <source>Leave without saving?</source>
+      </trans-unit>
+      <trans-unit id="unsavedLeaveDescription" datatype="html">
+        <source> Changes in this item that have not been saved will be lost. </source>
+      </trans-unit>
+      <trans-unit id="stayAndContinueEditing" datatype="html">
+        <source> Stay and continue editing </source>
+      </trans-unit>
+      <trans-unit id="leaveWithoutSaving" datatype="html">
+        <source> Leave without saving </source>
+      </trans-unit>
+      <trans-unit id="primaryPhoto" datatype="html">
+        <source>Primary photo</source>
+      </trans-unit>
+      <trans-unit id="makePrimaryPhoto" datatype="html">
+        <source> Make primary </source>
+      </trans-unit>
+      <trans-unit id="localPhotoPrimarySaved" datatype="html">
+        <source>Primary photo updated.</source>
+      </trans-unit>
+      <trans-unit id="localPhotoOrderSaved" datatype="html">
+        <source>Photo order updated.</source>
+      </trans-unit>
+      <trans-unit id="makeLocalPhotoPrimaryNamed" datatype="html">
+        <source>Make <x id="PHOTO_NAME" equiv-text="filename"/> the primary photo</source>
+      </trans-unit>
+      <trans-unit id="moveLocalPhotoLeftNamed" datatype="html">
+        <source>Move <x id="PHOTO_NAME" equiv-text="filename"/> earlier</source>
+      </trans-unit>
+      <trans-unit id="moveLocalPhotoRightNamed" datatype="html">
+        <source>Move <x id="PHOTO_NAME" equiv-text="filename"/> later</source>
+      </trans-unit>
+      <trans-unit id="localPhotoUnavailable" datatype="html">
+        <source>One or more local photos could not be opened. Your item data was not changed.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
@@ -32,7 +33,12 @@ import {
 import { CatalogueService } from '../core/catalogue.service';
 import { DisplayFormatService } from '../core/display-format.service';
 import { AuthService } from '../core/auth.service';
+import {
+  CollectionReturnContext,
+  CollectionReturnContextService,
+} from '../core/collection-return-context.service';
 import { OnboardingService } from '../core/onboarding.service';
+import { NavigationScrollService } from '../core/navigation-scroll.service';
 import { OwnerPublicProfile } from '../core/public-profile.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
@@ -62,6 +68,9 @@ export class CollectionsPage implements OnInit, OnDestroy {
   private readonly display = inject(DisplayFormatService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
+  private readonly returnContexts = inject(CollectionReturnContextService);
+  private readonly navigationScroll = inject(NavigationScrollService);
   private itemRequest?: Subscription;
   private itemRequestGeneration = 0;
   private readonly itemImageRecoveryStates = new Map<
@@ -106,6 +115,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly gettingStarted = signal(
     this.route.snapshot.queryParamMap.get('gettingStarted') === '1',
   );
+  protected readonly returnContextKey = signal('');
+  private pendingReturnContext: CollectionReturnContext | null = null;
   protected readonly quickAddPending = signal(false);
   protected readonly quickAddError = signal('');
   protected readonly quickAddCatalogueId = signal<string | null>(null);
@@ -309,6 +320,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.initializeReturnContext();
     const requestedSection = this.route.snapshot.queryParamMap.get('section');
     if (
       ['collection', 'duplicate', 'former', 'archive', 'deleted'].includes(requestedSection ?? '')
@@ -332,7 +344,88 @@ export class CollectionsPage implements OnInit, OnDestroy {
       });
     }
     this.loadTags();
-    this.loadCollections(this.route.snapshot.queryParamMap.get('collectionId') ?? undefined);
+    this.loadCollections(
+      this.pendingReturnContext?.collectionId ??
+        this.route.snapshot.queryParamMap.get('collectionId') ??
+        undefined,
+    );
+  }
+
+  private initializeReturnContext(): void {
+    const requested = this.route.snapshot.queryParamMap.get('returnContext');
+    const userId = this.auth.user()?.id ?? '';
+    const restored = requested && userId ? this.returnContexts.read(requested, userId) : null;
+    const key = restored ? requested! : this.returnContexts.createKey();
+    this.returnContextKey.set(key);
+    this.pendingReturnContext = restored;
+    if (restored) this.applyReturnContext(restored);
+    const url = this.router.serializeUrl(
+      this.router.createUrlTree([], {
+        relativeTo: this.route,
+        queryParams: { returnContext: key },
+        queryParamsHandling: 'merge',
+      }),
+    );
+    this.location.replaceState(url);
+  }
+
+  private applyReturnContext(context: CollectionReturnContext): void {
+    this.section.set(context.section);
+    this.view.set(context.view);
+    this.page.set(context.page);
+    this.search = context.search;
+    this.appliedSearch = context.search;
+    if (isItemSortKey(context.sortBy)) this.sortBy = context.sortBy;
+    this.sortDirection = context.sortDirection;
+    this.filterCondition = this.appliedFilterCondition = context.filters['condition'] ?? '';
+    this.filterManufacturer = this.appliedFilterManufacturer =
+      context.filters['manufacturer'] ?? '';
+    this.filterBrand = this.appliedFilterBrand = context.filters['brand'] ?? '';
+    this.filterSeries = this.appliedFilterSeries = context.filters['series'] ?? '';
+    this.filterScale = this.appliedFilterScale = context.filters['scale'] ?? '';
+    this.filterVehicleType = this.appliedFilterVehicleType = context.filters['vehicleType'] ?? '';
+    this.filterCategoryId = this.appliedFilterCategoryId = context.filters['categoryId'] ?? '';
+    this.filterLifecycle = this.appliedLifecycle = (context.filters['lifecycle'] ?? '') as
+      FormerLifecycle | '';
+    this.filterTagIds = [...context.tagIds];
+    this.appliedFilterTagIds = [...context.tagIds];
+  }
+
+  protected rememberItemReturn(itemId: string): void {
+    const key = this.returnContextKey();
+    const userId = this.auth.user()?.id ?? '';
+    if (!key || !userId) return;
+    this.returnContexts.save(key, {
+      version: 1,
+      userId,
+      savedAt: Date.now(),
+      collectionId: this.selectedId(),
+      section: this.section(),
+      view: this.view(),
+      page: this.page(),
+      pageSize: 24,
+      search: this.appliedSearch,
+      sortBy: this.sortBy,
+      sortDirection: this.sortDirection,
+      filters: {
+        condition: this.appliedFilterCondition,
+        manufacturer: this.appliedFilterManufacturer,
+        brand: this.appliedFilterBrand,
+        series: this.appliedFilterSeries,
+        scale: this.appliedFilterScale,
+        vehicleType: this.appliedFilterVehicleType,
+        categoryId: this.appliedFilterCategoryId,
+        lifecycle: this.appliedLifecycle,
+      },
+      tagIds: [...this.appliedFilterTagIds],
+      scrollY: Math.max(0, globalThis.scrollY ?? 0),
+      focusItemId: itemId,
+    });
+  }
+
+  protected itemReturnQuery(): Record<string, string> | null {
+    const key = this.returnContextKey();
+    return key ? { returnContext: key } : null;
   }
 
   protected loadTags(): void {
@@ -413,7 +506,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
           const selected =
             collections.find((collection) => collection.id === preferredId) ?? actualDefault;
           if (selected) {
-            this.selectCollection(selected.id);
+            this.selectCollection(
+              selected.id,
+              this.pendingReturnContext?.collectionId === selected.id,
+            );
           } else {
             this.selectedId.set('');
             this.showSettings.set(false);
@@ -424,7 +520,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
       });
   }
 
-  protected selectCollection(id: string): void {
+  protected selectCollection(id: string, preserveListState = false): void {
     const selected = this.collections().find((collection) => collection.id === id);
     if (!selected) return;
     if (this.selectedId() && this.selectedId() !== id) {
@@ -436,7 +532,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.selectedId.set(id);
     this.shareState.set(null);
     this.shareUrl.set('');
-    this.page.set(1);
+    if (!preserveListState) this.page.set(1);
     this.resetCollectionDraft(selected);
     this.loadItems();
     this.api.listCategories(id).subscribe((rows) => {
@@ -613,10 +709,17 @@ export class CollectionsPage implements OnInit, OnDestroy {
       .subscribe({
         next: (result) => {
           if (requestGeneration !== this.itemRequestGeneration) return;
+          const lastPage = Math.max(1, Math.ceil(result.total / result.page_size));
+          if (this.pendingReturnContext && result.page > lastPage) {
+            this.page.set(lastPage);
+            this.loadItems();
+            return;
+          }
           this.items.set(result.items);
           this.total.set(result.total);
           this.page.set(result.page);
           this.itemsError.set('');
+          this.restoreReturnPosition(requestGeneration);
         },
         error: () => {
           if (requestGeneration !== this.itemRequestGeneration) return;
@@ -624,6 +727,22 @@ export class CollectionsPage implements OnInit, OnDestroy {
           this.itemsError.set($localize`:@@itemsLoadError:Could not load items.`);
         },
       });
+  }
+
+  private restoreReturnPosition(requestGeneration: number): void {
+    const context = this.pendingReturnContext;
+    if (!context) return;
+    this.pendingReturnContext = null;
+    setTimeout(() => {
+      if (requestGeneration !== this.itemRequestGeneration) return;
+      const link = [...document.querySelectorAll<HTMLElement>('[data-collection-item-link]')].find(
+        (element) => element.dataset['collectionItemLink'] === context.focusItemId,
+      );
+      this.navigationScroll.restorePosition([0, context.scrollY]);
+      (link ?? document.querySelector<HTMLElement>('[data-collection-heading]'))?.focus({
+        preventScroll: true,
+      });
+    });
   }
 
   protected applySearch(): void {
@@ -750,12 +869,15 @@ export class CollectionsPage implements OnInit, OnDestroy {
           const firstRun = this.gettingStarted();
           const userId = this.auth.user()?.id;
           if (firstRun && userId) this.onboarding.complete(userId, 'manual');
+          this.rememberItemReturn(item.id);
           if (firstRun) {
             void this.router.navigate(['/items', item.id], {
-              queryParams: { firstSuccess: 1 },
+              queryParams: { firstSuccess: 1, returnContext: this.returnContextKey() },
             });
           } else {
-            void this.router.navigate(['/items', item.id]);
+            void this.router.navigate(['/items', item.id], {
+              queryParams: { returnContext: this.returnContextKey() },
+            });
           }
         },
         error: () => this.quickAddError.set($localize`:@@itemCreateError:Could not save the item.`),
@@ -1260,4 +1382,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
       this.loadItems();
     }
   }
+}
+
+function isItemSortKey(value: string): value is ItemSortKey {
+  return ['name', 'created_at', 'manufacturer', 'model_number', 'production_date'].includes(value);
 }

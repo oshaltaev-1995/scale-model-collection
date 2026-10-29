@@ -14,7 +14,7 @@
   <header class="workspace-header ui-page-header">
     <div class="workspace-heading">
       <p class="eyebrow ui-eyebrow" i18n="@@collectionsEyebrow">Private collection workspace</p>
-      <h1>{{ workspaceTitle() }}</h1>
+      <h1 data-collection-heading tabindex="-1">{{ workspaceTitle() }}</h1>
       @if (selected()?.description) {
         <p>{{ selected()?.description }}</p>
       }
@@ -819,7 +819,13 @@
                   @if (section() === 'deleted') {
                     <strong>{{ item.name }}</strong>
                   } @else {
-                    <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+                    <a
+                      [routerLink]="['/items', item.id]"
+                      [queryParams]="itemReturnQuery()"
+                      [attr.data-collection-item-link]="item.id"
+                      (click)="rememberItemReturn(item.id)"
+                      >{{ item.name }}</a
+                    >
                   }
                   @if (section() === 'former' || section() === 'archive') {
                     <small class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</small>
@@ -920,7 +926,13 @@
               @if (section() === 'deleted') {
                 <strong>{{ item.name }}</strong>
               } @else {
-                <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+                <a
+                  [routerLink]="['/items', item.id]"
+                  [queryParams]="itemReturnQuery()"
+                  [attr.data-collection-item-link]="item.id"
+                  (click)="rememberItemReturn(item.id)"
+                  >{{ item.name }}</a
+                >
               }
               @if (item.model_manufacturer || item.model_number) {
                 <small>
@@ -1040,9 +1052,15 @@
                   @if (section() === 'deleted') {
                     <span class="card-title" [title]="item.name">{{ item.name }}</span>
                   } @else {
-                    <a class="card-title" [routerLink]="['/items', item.id]" [title]="item.name">{{
-                      item.name
-                    }}</a>
+                    <a
+                      class="card-title"
+                      [routerLink]="['/items', item.id]"
+                      [queryParams]="itemReturnQuery()"
+                      [attr.data-collection-item-link]="item.id"
+                      [title]="item.name"
+                      (click)="rememberItemReturn(item.id)"
+                      >{{ item.name }}</a
+                    >
                   }
                 </h2>
                 <details class="card-actions row-actions">

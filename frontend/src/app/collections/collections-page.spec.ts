@@ -8,6 +8,7 @@ import { CollectionItem, CollectionService, CollectionSummary } from '../core/co
 import { CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { OnboardingService } from '../core/onboarding.service';
+import { NavigationScrollService } from '../core/navigation-scroll.service';
 import { CollectionsPage } from './collections-page';
 
 const timestamps = {
@@ -136,6 +137,8 @@ interface PageHarness {
   setCollectionVisibility(visibility: 'private' | 'public'): void;
   createCollectionShareLink(): void;
   revokeCollectionShareLink(): void;
+  returnContextKey: () => string;
+  rememberItemReturn(itemId: string): void;
 }
 
 describe('CollectionsPage collection management', () => {
@@ -144,7 +147,9 @@ describe('CollectionsPage collection management', () => {
   let rows: CollectionSummary[];
   let routeStub: { snapshot: { queryParamMap: ReturnType<typeof convertToParamMap> } };
   let gettingStarted: boolean;
+  let routeQuery: Record<string, string | number>;
   let onboardingStub: { complete: ReturnType<typeof vi.fn> };
+  let navigationScrollStub: { restorePosition: ReturnType<typeof vi.fn> };
   let api: {
     listCollections: ReturnType<typeof vi.fn>;
     listItems: ReturnType<typeof vi.fn>;
@@ -170,14 +175,19 @@ describe('CollectionsPage collection management', () => {
 
   beforeEach(async () => {
     gettingStarted = false;
+    routeQuery = {};
     routeStub = {
       snapshot: {
         get queryParamMap() {
-          return convertToParamMap(gettingStarted ? { gettingStarted: 1 } : {});
+          return convertToParamMap({
+            ...routeQuery,
+            ...(gettingStarted ? { gettingStarted: 1 } : {}),
+          });
         },
       },
     };
     onboardingStub = { complete: vi.fn() };
+    navigationScrollStub = { restorePosition: vi.fn() };
     rows = [
       collection('default', 'My Collection', { is_default: true }),
       collection('second', 'Railway models', { description: 'Rail transport' }),
@@ -273,6 +283,7 @@ describe('CollectionsPage collection management', () => {
         },
         { provide: AuthService, useValue: { user: () => ({ id: 'collector-a' }) } },
         { provide: OnboardingService, useValue: onboardingStub },
+        { provide: NavigationScrollService, useValue: navigationScrollStub },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(CollectionsPage);
@@ -384,6 +395,66 @@ describe('CollectionsPage collection management', () => {
     page.resetFilters();
     expect(page.filterTagIds).toEqual([]);
     expect(page.appliedFilterTagIds).toEqual([]);
+  });
+
+  it('restores bounded collection, filters, page and focus context after returning from an item', async () => {
+    const item = createdItem('return-item');
+    api.listItems.mockImplementation((_collectionId: string, options: { page: number }) =>
+      of({ items: [item], page: options.page, page_size: 24, total: 60 }),
+    );
+    page.selectCollection('second');
+    page.search = 'Moskvich';
+    page.applySearch();
+    page.filterScale = '1:43';
+    page.filterTagIds = ['tag-a'];
+    page.applyFilters();
+    page.changeSortKey('model_number');
+    page.page.set(3);
+    page.loadItems();
+    fixture.detectChanges();
+    page.rememberItemReturn(item.id);
+    const key = page.returnContextKey();
+
+    fixture.destroy();
+    routeQuery = { returnContext: key };
+    fixture = TestBed.createComponent(CollectionsPage);
+    page = fixture.componentInstance as unknown as PageHarness;
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(page.selectedId()).toBe('second');
+    expect(page.page()).toBe(3);
+    expect(page.appliedSearch).toBe('Moskvich');
+    expect(page.appliedFilterTagIds).toEqual(['tag-a']);
+    expect(page.sortBy).toBe('model_number');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'second',
+      expect.objectContaining({ q: 'Moskvich', scale: '1:43', tag_ids: ['tag-a'], page: 3 }),
+    );
+    expect(navigationScrollStub.restorePosition).toHaveBeenCalledWith([0, expect.any(Number)]);
+  });
+
+  it('clamps a stale return page and focuses the stable heading when the item no longer matches', async () => {
+    page.page.set(4);
+    page.rememberItemReturn('filtered-out-item');
+    const key = page.returnContextKey();
+    fixture.destroy();
+    api.listItems.mockImplementation((_collectionId: string, options: { page: number }) =>
+      of({ items: [], page: options.page, page_size: 24, total: 0 }),
+    );
+    api.listItems.mockClear();
+    routeQuery = { returnContext: key };
+
+    fixture = TestBed.createComponent(CollectionsPage);
+    page = fixture.componentInstance as unknown as PageHarness;
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(api.listItems.mock.calls.map(([, options]) => options.page)).toEqual([4, 1]);
+    expect(page.page()).toBe(1);
+    expect(document.activeElement).toBe(
+      fixture.nativeElement.querySelector('[data-collection-heading]'),
+    );
   });
 
   it('renders a typed Catalogue fallback without treating it as a private gallery photo', () => {
@@ -809,7 +880,9 @@ describe('CollectionsPage collection management', () => {
     expect(page.quickAddPending()).toBe(false);
     expect(page.newItemName).toBe('');
     expect(page.showQuickAdd()).toBe(false);
-    expect(navigate).toHaveBeenCalledWith(['/items', 'authoritative-id']);
+    expect(navigate).toHaveBeenCalledWith(['/items', 'authoritative-id'], {
+      queryParams: { returnContext: page.returnContextKey() },
+    });
   });
 
   it('completes onboarding only after an authoritative first-item success', () => {
@@ -823,7 +896,7 @@ describe('CollectionsPage collection management', () => {
 
     expect(onboardingStub.complete).toHaveBeenCalledWith('collector-a', 'manual');
     expect(navigate).toHaveBeenCalledWith(['/items', 'first-item'], {
-      queryParams: { firstSuccess: 1 },
+      queryParams: { firstSuccess: 1, returnContext: page.returnContextKey() },
     });
   });
 

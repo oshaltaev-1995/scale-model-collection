@@ -1,5 +1,11 @@
 <section class="item-workspace" [attr.aria-busy]="loading() || saving()">
-  <a routerLink="/collections" class="back" i18n="@@backCollections">← Collections</a>
+  <a
+    routerLink="/collections"
+    [queryParams]="collectionReturnQuery()"
+    class="back"
+    i18n="@@backCollections"
+    >← Collections</a
+  >
 
   @if (item(); as current) {
     @if (firstSuccess()) {
@@ -310,10 +316,12 @@
               <dd>
                 <a
                   routerLink="/collections"
-                  [queryParams]="{
-                    collectionId: collection.id,
-                    section: collectionSection(current),
-                  }"
+                  [queryParams]="
+                    collectionReturnQuery({
+                      collectionId: collection.id,
+                      section: collectionSection(current),
+                    })
+                  "
                   >{{ collection.name }}</a
                 >
               </dd>
@@ -540,6 +548,7 @@
           @if (!current.deleted_at) {
             <button
               class="primary"
+              data-edit-item
               type="button"
               (click)="startEdit()"
               [disabled]="editorDataLoading() || editorDataError()"
@@ -944,11 +953,19 @@
             <div>
               <p class="eyebrow" i18n="@@editModeEyebrow">Edit mode</p>
               <h2 id="edit-title" i18n="@@editItemTitle">Edit item information</h2>
+              @if (hasDirtyDrafts()) {
+                <p class="unsaved-state" role="status" i18n="@@unsavedChanges">Unsaved changes</p>
+              }
             </div>
             <button type="button" (click)="cancelEdit()" i18n="@@cancel">Cancel</button>
           </div>
           <form class="panel stack-form" (ngSubmit)="saveOverview()" [attr.aria-busy]="saving()">
-            <h3 i18n="@@basicInformation">Basic information</h3>
+            <h3>
+              <span i18n="@@basicInformation">Basic information</span>
+              @if (sectionDirty('overview')) {
+                <small class="unsaved-state" i18n="@@unsavedChanges">Unsaved changes</small>
+              }
+            </h3>
             <div class="fields">
               <label
                 ><span i18n="@@overviewItemName">Name</span
@@ -1144,7 +1161,11 @@
             <details class="edit-disclosure">
               <summary>
                 <span i18n="@@tagsTitle">Tags</span>
-                <small i18n="@@savedSeparately">Saved separately</small>
+                @if (sectionDirty('tags')) {
+                  <small class="unsaved-state" i18n="@@unsavedChanges">Unsaved changes</small>
+                } @else {
+                  <small i18n="@@savedSeparately">Saved separately</small>
+                }
               </summary>
               <section class="panel stack-form tag-editor" [attr.aria-busy]="tagsPending()">
                 <h3 class="sr-only" i18n="@@tagsTitle">Tags</h3>
@@ -1290,7 +1311,11 @@
             <details class="edit-disclosure">
               <summary>
                 <span i18n="@@acquisitionTitle">Acquisition</span>
-                <small i18n="@@savedSeparately">Saved separately</small>
+                @if (sectionDirty('acquisition')) {
+                  <small class="unsaved-state" i18n="@@unsavedChanges">Unsaved changes</small>
+                } @else {
+                  <small i18n="@@savedSeparately">Saved separately</small>
+                }
               </summary>
               <form
                 class="panel stack-form"
@@ -1416,7 +1441,11 @@
             <details class="edit-disclosure" [open]="packagingEditId !== ''">
               <summary>
                 <span i18n="@@packagingTitle">Packaging</span>
-                <small i18n="@@savedSeparately">Saved separately</small>
+                @if (sectionDirty('packaging')) {
+                  <small class="unsaved-state" i18n="@@unsavedChanges">Unsaved changes</small>
+                } @else {
+                  <small i18n="@@savedSeparately">Saved separately</small>
+                }
               </summary>
               <form
                 class="panel stack-form"
@@ -1570,7 +1599,11 @@
             <details class="edit-disclosure">
               <summary>
                 <span i18n="@@itemCharacteristicsTitle">Characteristics</span>
-                <small i18n="@@optionalSection">Optional section</small>
+                @if (sectionDirty('characteristics')) {
+                  <small class="unsaved-state" i18n="@@unsavedChanges">Unsaved changes</small>
+                } @else {
+                  <small i18n="@@optionalSection">Optional section</small>
+                }
               </summary>
               <form
                 class="panel stack-form"
@@ -2645,12 +2678,51 @@
   } @else if (error()) {
     <div class="load-failure" role="alert">
       <strong>{{ error() }}</strong
-      ><a routerLink="/collections" i18n="@@returnToCollections">Return to collections</a>
+      ><a
+        routerLink="/collections"
+        [queryParams]="collectionReturnQuery()"
+        i18n="@@returnToCollections"
+        >Return to collections</a
+      >
     </div>
   } @else {
     <p class="loading-state" role="status" i18n="@@loadingItem">Loading item…</p>
   }
 </section>
+
+@if (unsavedDialogOpen()) {
+  <div class="dialog-backdrop">
+    <section
+      appDialogFocus
+      class="dialog unsaved-dialog"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="unsaved-dialog-title"
+      aria-describedby="unsaved-dialog-description"
+    >
+      <div>
+        <h2 id="unsaved-dialog-title" i18n="@@unsavedLeaveTitle">Leave without saving?</h2>
+        <p id="unsaved-dialog-description" i18n="@@unsavedLeaveDescription">
+          Changes in this item that have not been saved will be lost.
+        </p>
+      </div>
+      <div class="form-actions">
+        <button
+          class="primary"
+          data-unsaved-stay
+          type="button"
+          (click)="stayOnItem()"
+          i18n="@@stayAndContinueEditing"
+        >
+          Stay and continue editing
+        </button>
+        <button type="button" (click)="discardUnsavedChanges()" i18n="@@leaveWithoutSaving">
+          Leave without saving
+        </button>
+      </div>
+    </section>
+  </div>
+}
 
 @if (photoViewerMediaId()) {
   <app-photo-viewer

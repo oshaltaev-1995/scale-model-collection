@@ -32294,6 +32294,58 @@
         <source> This is the shared Catalogue image for the model, not a photo of your physical item. </source>
         <target state="final">Это общее изображение модели из каталога, а не фотография вашего физического экземпляра.</target>
       </trans-unit>
+      <trans-unit id="unsavedChanges" datatype="html">
+        <source>Unsaved changes</source>
+        <target state="final">Несохранённые изменения</target>
+      </trans-unit>
+      <trans-unit id="unsavedLeaveTitle" datatype="html">
+        <source>Leave without saving?</source>
+        <target state="final">Выйти без сохранения?</target>
+      </trans-unit>
+      <trans-unit id="unsavedLeaveDescription" datatype="html">
+        <source> Changes in this item that have not been saved will be lost. </source>
+        <target state="final">Несохранённые изменения этой модели будут потеряны.</target>
+      </trans-unit>
+      <trans-unit id="stayAndContinueEditing" datatype="html">
+        <source> Stay and continue editing </source>
+        <target state="final">Остаться и продолжить редактирование</target>
+      </trans-unit>
+      <trans-unit id="leaveWithoutSaving" datatype="html">
+        <source> Leave without saving </source>
+        <target state="final">Выйти без сохранения</target>
+      </trans-unit>
+      <trans-unit id="primaryPhoto" datatype="html">
+        <source>Primary photo</source>
+        <target state="final">Основное фото</target>
+      </trans-unit>
+      <trans-unit id="makePrimaryPhoto" datatype="html">
+        <source> Make primary </source>
+        <target state="final">Сделать основным</target>
+      </trans-unit>
+      <trans-unit id="localPhotoPrimarySaved" datatype="html">
+        <source>Primary photo updated.</source>
+        <target state="final">Основное фото обновлено.</target>
+      </trans-unit>
+      <trans-unit id="localPhotoOrderSaved" datatype="html">
+        <source>Photo order updated.</source>
+        <target state="final">Порядок фотографий обновлён.</target>
+      </trans-unit>
+      <trans-unit id="makeLocalPhotoPrimaryNamed" datatype="html">
+        <source>Make <x id="PHOTO_NAME" equiv-text="filename"/> the primary photo</source>
+        <target state="final">Сделать <x id="PHOTO_NAME" equiv-text="filename"/> основным фото</target>
+      </trans-unit>
+      <trans-unit id="moveLocalPhotoLeftNamed" datatype="html">
+        <source>Move <x id="PHOTO_NAME" equiv-text="filename"/> earlier</source>
+        <target state="final">Переместить <x id="PHOTO_NAME" equiv-text="filename"/> раньше</target>
+      </trans-unit>
+      <trans-unit id="moveLocalPhotoRightNamed" datatype="html">
+        <source>Move <x id="PHOTO_NAME" equiv-text="filename"/> later</source>
+        <target state="final">Переместить <x id="PHOTO_NAME" equiv-text="filename"/> позже</target>
+      </trans-unit>
+      <trans-unit id="localPhotoUnavailable" datatype="html">
+        <source>One or more local photos could not be opened. Your item data was not changed.</source>
+        <target state="final">Не удалось открыть одну или несколько локальных фотографий. Данные модели не изменены.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

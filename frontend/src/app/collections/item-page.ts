@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, firstValueFrom, forkJoin, Observable } from 'rxjs';
+import { combineLatest, finalize, firstValueFrom, forkJoin, Observable, Subscription } from 'rxjs';
 
 import {
   Category,
@@ -47,6 +47,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { DisplayFormatService } from '../core/display-format.service';
+import { CollectionReturnContextService } from '../core/collection-return-context.service';
 import {
   ExchangeOfferReason,
   ExchangeService,
@@ -75,6 +76,17 @@ class MediaFileFailure {
   ) {}
 }
 
+function stableSnapshot(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map((entry) => stableSnapshot(entry)).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.entries(value as Record<string, unknown>)
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([key, entry]) => `${JSON.stringify(key)}:${stableSnapshot(entry)}`)
+      .join(',')}}`;
+  }
+  return JSON.stringify(value) ?? 'undefined';
+}
+
 const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
 
 @Component({
@@ -90,10 +102,12 @@ export class ItemPage implements OnInit, OnDestroy {
   private readonly display = inject(DisplayFormatService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly returnContexts = inject(CollectionReturnContextService);
   protected readonly item = signal<EditorItem | null>(null);
   protected readonly firstSuccess = signal(
     this.route.snapshot.queryParamMap.get('firstSuccess') === '1',
   );
+  protected readonly returnContextKey = signal('');
   protected readonly catalogueReference = signal<CatalogueItemReference | null>(null);
   protected readonly catalogueProvenance = signal<CatalogueItemProvenance | null>(null);
   protected readonly catalogueProvenanceUnavailable = signal(false);
@@ -110,6 +124,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly editing = signal(false);
   protected readonly photoManagement = signal(false);
   protected readonly actionMenuOpen = signal(false);
+  protected readonly unsavedDialogOpen = signal(false);
   protected readonly dialog = signal<ItemDialog>(null);
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
@@ -338,15 +353,51 @@ export class ItemPage implements OnInit, OnDestroy {
   private messageTimer: ReturnType<typeof setTimeout> | undefined;
   private dialogReturnFocus: HTMLElement | null = null;
   private exchangeGeneration = 0;
+  private routeSubscription?: Subscription;
+  private itemEpisodeGeneration = 0;
+  private routeItemId = '';
+  private destroyed = false;
+  private overviewBaseline = '';
+  private acquisitionBaseline = '';
+  private packagingBaseline = '';
+  private tagsBaseline = '';
+  private characteristicsBaseline = '';
+  private pendingLeaveResolver?: (leave: boolean) => void;
+  private pendingDiscardAction?: () => void;
+  private unsavedDialogReturnFocus: HTMLElement | null = null;
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('itemId');
-    if (!id) return;
+    this.routeSubscription = combineLatest([
+      this.route.paramMap,
+      this.route.queryParamMap,
+    ]).subscribe(([params, query]) => {
+      this.firstSuccess.set(query.get('firstSuccess') === '1');
+      const returnKey = query.get('returnContext');
+      this.returnContextKey.set(this.returnContexts.validKey(returnKey) ? returnKey : '');
+      const id = params.get('itemId') ?? '';
+      if (id && id !== this.routeItemId) this.loadRouteItem(id);
+    });
+  }
+
+  protected collectionReturnQuery(extra: Record<string, string> = {}): Record<string, string> {
+    const key = this.returnContextKey();
+    return key ? { ...extra, returnContext: key } : extra;
+  }
+
+  private loadRouteItem(id: string): void {
+    const generation = ++this.itemEpisodeGeneration;
+    this.routeItemId = id;
+    this.resetItemEpisode();
     this.api
       .getItem(id)
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(id, generation)) this.loading.set(false);
+        }),
+      )
       .subscribe({
         next: (item) => {
+          if (!this.isCurrentEpisode(id, generation)) return;
           this.item.set(item);
           this.draft.set(structuredClone(item));
           this.productionPrecision = item.production_date?.precision ?? '';
@@ -362,8 +413,304 @@ export class ItemPage implements OnInit, OnDestroy {
           this.loadTags(item.id);
           this.refreshMedia(item.id, true);
         },
-        error: () => this.error.set($localize`:@@itemLoadError:Could not load the item.`),
+        error: () => {
+          if (this.isCurrentEpisode(id, generation)) {
+            this.error.set($localize`:@@itemLoadError:Could not load the item.`);
+          }
+        },
       });
+  }
+
+  private isCurrentEpisode(itemId: string, generation = this.itemEpisodeGeneration): boolean {
+    return (
+      !this.destroyed && generation === this.itemEpisodeGeneration && itemId === this.routeItemId
+    );
+  }
+
+  private resetItemEpisode(): void {
+    this.mediaLoadGeneration += 1;
+    this.ownerImageRefreshGeneration += 1;
+    this.exchangeGeneration += 1;
+    if (this.mediaPoll) clearTimeout(this.mediaPoll);
+    if (this.messageTimer) clearTimeout(this.messageTimer);
+    this.item.set(null);
+    this.draft.set(null);
+    this.loading.set(true);
+    this.saving.set(false);
+    this.editing.set(false);
+    this.photoManagement.set(false);
+    this.actionMenuOpen.set(false);
+    this.dialog.set(null);
+    this.unsavedDialogOpen.set(false);
+    this.pendingLeaveResolver?.(true);
+    this.pendingLeaveResolver = undefined;
+    this.pendingDiscardAction = undefined;
+    this.clearMessages();
+    this.clearSectionMessages();
+    this.catalogueReference.set(null);
+    this.catalogueProvenance.set(null);
+    this.catalogueProvenanceUnavailable.set(false);
+    this.catalogueSuggestions.set([]);
+    this.catalogueSearchResults.set([]);
+    this.catalogueLoading.set(false);
+    this.catalogueSearchLoading.set(false);
+    this.catalogueError.set('');
+    this.cataloguePending.set(false);
+    this.catalogueSearchQuery = '';
+    this.categories.set([]);
+    this.definitions.set([]);
+    this.tags.set([]);
+    this.assignedTags.set([]);
+    this.persistedTagIds.set([]);
+    this.tagDraftIds.set([]);
+    this.tagsLoading.set(true);
+    this.tagsError.set('');
+    this.tagsStatus.set('');
+    this.tagsPending.set(false);
+    this.tagCreatePending.set(false);
+    this.tagManagementPendingId.set('');
+    this.tagRenameDrafts.set({});
+    this.newTagName = '';
+    this.values.set({});
+    this.persistedValues.set({});
+    this.collectionDataLoading.set(true);
+    this.acquisitionLoading.set(true);
+    this.packagingLoading.set(true);
+    this.collectionDataError.set(false);
+    this.acquisitionLoadError.set(false);
+    this.packagingLoadError.set(false);
+    this.acquisitionPending.set(false);
+    this.packagingPending.set(false);
+    this.characteristicsPending.set(false);
+    this.holdingRolePending.set(false);
+    this.itemCollection.set(null);
+    this.collectionContextLoading.set(true);
+    this.collectionContextError.set(false);
+    this.timeline.set([]);
+    this.timelineLoading.set(true);
+    this.timelineError.set(false);
+    this.historyActionPending.set(false);
+    this.historyActionError.set('');
+    this.historyDetailErrors.set({ valuations: false, dispositions: false, customEvents: false });
+    this.valuations.set([]);
+    this.dispositions.set([]);
+    this.customEvents.set([]);
+    this.acquisition.set(null);
+    this.packaging.set(null);
+    this.packagingRecords.set([]);
+    this.media.set([]);
+    this.selectedMediaId.set('');
+    this.photoViewerMediaId.set('');
+    this.mediaLoading.set(true);
+    this.mediaLoadError.set(false);
+    this.mediaStillProcessing.set(false);
+    this.ownerProjectionPending.set(false);
+    this.ownerProjectionError.set(false);
+    this.mediaPendingOperations.set({});
+    this.mediaPrimaryPending.set(false);
+    this.mediaReorderPending.set(false);
+    this.uploading.set(false);
+    this.mediaUploadAttempt = null;
+    this.mediaFocusAfterRefresh = null;
+    this.mediaImageRecoveryAttempts.clear();
+    this.failedMediaImages.set({});
+    this.failedOwnerImage.set(false);
+    this.ownerImageRecoveryKey = '';
+    this.ownerProjectionRequired = false;
+    this.clearMediaFeedback();
+    this.visibilityState.set(null);
+    this.visibilityPending.set(false);
+    this.shareState.set(null);
+    this.sharePending.set(false);
+    this.shareUrl.set('');
+    this.shareStatus.set('');
+    this.shareError.set('');
+    this.exchangeState.set(null);
+    this.exchangeLoading.set(true);
+    this.exchangePending.set(false);
+    this.exchangeLoadError.set('');
+    this.exchangeMutationError.set('');
+    this.resetPackagingForm();
+    this.resetValuationForm();
+    this.resetCustomEventForm();
+    this.resetDispositionForm();
+    this.dispositionVoidReason = '';
+    this.resetDraftBaselines();
+  }
+
+  canDeactivate(): boolean | Promise<boolean> {
+    if (!this.hasDirtyDrafts()) return true;
+    if (this.pendingLeaveResolver) {
+      return new Promise((resolve) => {
+        const previous = this.pendingLeaveResolver!;
+        this.pendingLeaveResolver = (leave) => {
+          previous(leave);
+          resolve(leave);
+        };
+      });
+    }
+    this.openUnsavedDialog();
+    return new Promise((resolve) => (this.pendingLeaveResolver = resolve));
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  protected warnBeforeUnload(event: BeforeUnloadEvent): void {
+    if (!this.hasDirtyDrafts()) return;
+    event.preventDefault();
+    event.returnValue = '';
+  }
+
+  protected hasDirtyDrafts(): boolean {
+    return (
+      this.editing() &&
+      (this.sectionDirty('overview') ||
+        this.sectionDirty('acquisition') ||
+        this.sectionDirty('packaging') ||
+        this.sectionDirty('tags') ||
+        this.sectionDirty('characteristics'))
+    );
+  }
+
+  protected sectionDirty(
+    section: 'overview' | 'acquisition' | 'packaging' | 'tags' | 'characteristics',
+  ): boolean {
+    if (!this.editing()) return false;
+    const current = {
+      overview: this.overviewSnapshot(),
+      acquisition: this.acquisitionSnapshot(),
+      packaging: this.packagingSnapshot(),
+      tags: this.tagsSnapshot(),
+      characteristics: this.characteristicsSnapshot(),
+    }[section];
+    const baseline = {
+      overview: this.overviewBaseline,
+      acquisition: this.acquisitionBaseline,
+      packaging: this.packagingBaseline,
+      tags: this.tagsBaseline,
+      characteristics: this.characteristicsBaseline,
+    }[section];
+    return current !== baseline;
+  }
+
+  protected stayOnItem(): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
+    const resolver = this.pendingLeaveResolver;
+    this.pendingLeaveResolver = undefined;
+    this.pendingDiscardAction = undefined;
+    this.unsavedDialogOpen.set(false);
+    resolver?.(false);
+    setTimeout(() => {
+      if (this.isCurrentEpisode(itemId, generation)) this.unsavedDialogReturnFocus?.focus();
+    });
+  }
+
+  protected discardUnsavedChanges(): void {
+    const resolver = this.pendingLeaveResolver;
+    const action = this.pendingDiscardAction;
+    this.pendingLeaveResolver = undefined;
+    this.pendingDiscardAction = undefined;
+    this.unsavedDialogOpen.set(false);
+    action?.();
+    resolver?.(true);
+  }
+
+  private openUnsavedDialog(discardAction?: () => void): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
+    this.unsavedDialogReturnFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.pendingDiscardAction = discardAction;
+    this.unsavedDialogOpen.set(true);
+    setTimeout(() => {
+      if (this.isCurrentEpisode(itemId, generation)) {
+        document.querySelector<HTMLElement>('[data-unsaved-stay]')?.focus();
+      }
+    });
+  }
+
+  private captureDraftBaselines(): void {
+    this.overviewBaseline = this.overviewSnapshot();
+    this.acquisitionBaseline = this.acquisitionSnapshot();
+    this.packagingBaseline = this.packagingSnapshot();
+    this.tagsBaseline = this.tagsSnapshot();
+    this.characteristicsBaseline = this.characteristicsSnapshot();
+  }
+
+  private resetDraftBaselines(): void {
+    this.overviewBaseline = '';
+    this.acquisitionBaseline = '';
+    this.packagingBaseline = '';
+    this.tagsBaseline = '';
+    this.characteristicsBaseline = '';
+  }
+
+  private overviewSnapshot(): string {
+    const draft = this.draft();
+    if (!draft) return '';
+    return stableSnapshot({
+      name: draft.name,
+      vehicle_type: draft.vehicle_type,
+      prototype_brand: draft.prototype_brand,
+      prototype_model: draft.prototype_model,
+      model_manufacturer: draft.model_manufacturer,
+      model_number: draft.model_number,
+      article_number: draft.article_number,
+      series: draft.series,
+      scale: draft.scale,
+      colour: draft.colour,
+      colour_hex: draft.colour_hex,
+      condition: draft.condition,
+      category_id: draft.category_id,
+      description: draft.description,
+      private_notes: draft.private_notes,
+      productionPrecision: this.productionPrecision,
+      productionStart: this.productionStart,
+      productionEnd: this.productionEnd,
+      productionDisplay: this.productionDisplay,
+    });
+  }
+
+  private acquisitionSnapshot(): string {
+    return stableSnapshot({
+      type: this.acquisitionType,
+      precision: this.acquisitionPrecision,
+      start: this.acquisitionStart,
+      end: this.acquisitionEnd,
+      display: this.acquisitionDisplay,
+      seller: this.acquisitionSeller,
+      source: this.acquisitionSource,
+      price: this.acquisitionPrice,
+      currency: this.acquisitionCurrency,
+      notes: this.acquisitionNotes,
+    });
+  }
+
+  private packagingSnapshot(): string {
+    return stableSnapshot({
+      editId: this.packagingEditId,
+      presence: this.packagingPresence,
+      kind: this.packagingKind,
+      condition: this.packagingCondition,
+      description: this.packagingDescription,
+      precision: this.packagingPrecision,
+      start: this.packagingStart,
+      end: this.packagingEnd,
+      display: this.packagingDisplay,
+      seller: this.packagingSeller,
+      source: this.packagingSource,
+      price: this.packagingPrice,
+      currency: this.packagingCurrency,
+      notes: this.packagingNotes,
+    });
+  }
+
+  private tagsSnapshot(): string {
+    return stableSnapshot([...this.tagDraftIds()].sort());
+  }
+
+  private characteristicsSnapshot(): string {
+    return stableSnapshot(this.values());
   }
 
   protected loadItemSharingContext(event: Event): void {
@@ -373,35 +720,57 @@ export class ItemPage implements OnInit, OnDestroy {
     if (!this.visibilityState()) this.loadItemVisibility(current.id);
     if (!this.shareState()) this.loadItemShareState(current.id);
     if (!this.ownProfile()) {
+      const generation = this.itemEpisodeGeneration;
+      const itemId = current.id;
       this.api.getOwnPublicProfile?.().subscribe({
-        next: (profile) => this.ownProfile.set(profile),
-        error: () => this.ownProfile.set(null),
+        next: (profile) => {
+          if (this.isCurrentEpisode(itemId, generation)) this.ownProfile.set(profile);
+        },
+        error: () => {
+          if (this.isCurrentEpisode(itemId, generation)) this.ownProfile.set(null);
+        },
       });
     }
   }
 
   private loadItemShareState(itemId: string): void {
+    const generation = this.itemEpisodeGeneration;
     this.shareUrl.set('');
     this.shareError.set('');
     this.api.getShareLinkState?.('items', itemId).subscribe({
-      next: (state) => this.shareState.set(state),
-      error: () =>
-        this.shareError.set($localize`:@@shareStateLoadError:Could not load share-link state.`),
+      next: (state) => {
+        if (this.isCurrentEpisode(itemId, generation)) this.shareState.set(state);
+      },
+      error: () => {
+        if (this.isCurrentEpisode(itemId, generation)) {
+          this.shareError.set($localize`:@@shareStateLoadError:Could not load share-link state.`);
+        }
+      },
     });
   }
 
   protected createItemShareLink(): void {
     const current = this.item();
     if (!current || !this.api.createShareLink || this.sharePending()) return;
+    const generation = this.itemEpisodeGeneration;
     this.sharePending.set(true);
     this.shareError.set('');
     this.api
       .createShareLink('items', current.id)
-      .pipe(finalize(() => this.sharePending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(current.id, generation)) this.sharePending.set(false);
+        }),
+      )
       .subscribe({
-        next: (created) => this.receiveShareLink(created),
-        error: () =>
-          this.shareError.set($localize`:@@shareCreateError:Could not create the share link.`),
+        next: (created) => {
+          if (this.isCurrentEpisode(current.id, generation)) this.receiveShareLink(created);
+        },
+        error: () => {
+          if (this.isCurrentEpisode(current.id, generation)) {
+            this.shareError.set($localize`:@@shareCreateError:Could not create the share link.`);
+          }
+        },
       });
   }
 
@@ -415,18 +784,25 @@ export class ItemPage implements OnInit, OnDestroy {
       )
     )
       return;
+    const generation = this.itemEpisodeGeneration;
     this.sharePending.set(true);
     this.shareError.set('');
     this.api
       .revokeShareLink('items', current.id, state.updated_at)
-      .pipe(finalize(() => this.sharePending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(current.id, generation)) this.sharePending.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(current.id, generation)) return;
           this.shareState.set(updated);
           this.shareUrl.set('');
           this.shareStatus.set($localize`:@@shareRevoked:Link revoked.`);
         },
         error: () => {
+          if (!this.isCurrentEpisode(current.id, generation)) return;
           this.shareError.set(
             $localize`:@@shareRevokeError:Could not revoke the share link. Reload and try again.`,
           );
@@ -440,6 +816,7 @@ export class ItemPage implements OnInit, OnDestroy {
     const state = this.shareState();
     if (!current || !state?.updated_at || !this.api.regenerateShareLink || this.sharePending())
       return;
+    const generation = this.itemEpisodeGeneration;
     if (
       !globalThis.confirm(
         $localize`:@@regenerateShareConfirm:Create a new share link? The old address will stop working immediately.`,
@@ -450,10 +827,17 @@ export class ItemPage implements OnInit, OnDestroy {
     this.shareError.set('');
     this.api
       .regenerateShareLink('items', current.id, state.updated_at)
-      .pipe(finalize(() => this.sharePending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(current.id, generation)) this.sharePending.set(false);
+        }),
+      )
       .subscribe({
-        next: (created) => this.receiveShareLink(created),
+        next: (created) => {
+          if (this.isCurrentEpisode(current.id, generation)) this.receiveShareLink(created);
+        },
         error: () => {
+          if (!this.isCurrentEpisode(current.id, generation)) return;
           this.shareError.set(
             $localize`:@@shareRegenerateError:Could not create a new share link. Reload and try again.`,
           );
@@ -471,6 +855,8 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected async copyItemShareLink(): Promise<void> {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     const value = this.shareUrl();
     if (!value || !globalThis.navigator?.clipboard) {
       this.shareError.set(
@@ -480,11 +866,15 @@ export class ItemPage implements OnInit, OnDestroy {
     }
     try {
       await globalThis.navigator.clipboard.writeText(value);
-      this.shareStatus.set($localize`:@@shareCopied:Link copied.`);
+      if (this.isCurrentEpisode(itemId, generation)) {
+        this.shareStatus.set($localize`:@@shareCopied:Link copied.`);
+      }
     } catch {
-      this.shareError.set(
-        $localize`:@@shareCopyUnavailable:Copy is unavailable. Select the address manually.`,
-      );
+      if (this.isCurrentEpisode(itemId, generation)) {
+        this.shareError.set(
+          $localize`:@@shareCopyUnavailable:Copy is unavailable. Select the address manually.`,
+        );
+      }
     }
   }
 
@@ -494,10 +884,17 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private loadItemVisibility(itemId: string): void {
+    const generation = this.itemEpisodeGeneration;
     this.visibilityState.set(null);
     this.api.getItemVisibility?.(itemId).subscribe({
-      next: (state) => this.visibilityState.set(state),
-      error: () => this.error.set($localize`:@@visibilityLoadError:Could not load visibility.`),
+      next: (state) => {
+        if (this.isCurrentEpisode(itemId, generation)) this.visibilityState.set(state);
+      },
+      error: () => {
+        if (this.isCurrentEpisode(itemId, generation)) {
+          this.error.set($localize`:@@visibilityLoadError:Could not load visibility.`);
+        }
+      },
     });
   }
 
@@ -512,6 +909,7 @@ export class ItemPage implements OnInit, OnDestroy {
       this.visibilityPending()
     )
       return;
+    const generation = this.itemEpisodeGeneration;
     if (
       visibility === 'private' &&
       !globalThis.confirm(
@@ -525,9 +923,16 @@ export class ItemPage implements OnInit, OnDestroy {
     this.error.set('');
     this.api
       .setItemVisibility(currentItem.id, visibility, current.updated_at)
-      .pipe(finalize(() => this.visibilityPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(currentItem.id, generation)) {
+            this.visibilityPending.set(false);
+          }
+        }),
+      )
       .subscribe({
         next: (state) => {
+          if (!this.isCurrentEpisode(currentItem.id, generation)) return;
           this.visibilityState.set(state);
           this.item.update((item) => (item ? { ...item, visibility } : item));
           this.draft.update((item) => (item ? { ...item, visibility } : item));
@@ -535,6 +940,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.saved.set($localize`:@@visibilitySaved:Visibility saved.`);
         },
         error: () => {
+          if (!this.isCurrentEpisode(currentItem.id, generation)) return;
           this.error.set(
             $localize`:@@visibilitySaveError:Could not save visibility. Reload and try again.`,
           );
@@ -670,6 +1076,7 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private loadCatalogueReference(item: CollectionItem): void {
+    const generation = this.itemEpisodeGeneration;
     this.catalogueReference.set(null);
     this.catalogueProvenance.set(null);
     this.catalogueProvenanceUnavailable.set(false);
@@ -684,35 +1091,59 @@ export class ItemPage implements OnInit, OnDestroy {
       this.catalogueLoading.set(true);
       this.api
         .getCatalogueSuggestions(item.id)
-        .pipe(finalize(() => this.catalogueLoading.set(false)))
+        .pipe(
+          finalize(() => {
+            if (this.isCurrentEpisode(item.id, generation)) this.catalogueLoading.set(false);
+          }),
+        )
         .subscribe({
-          next: (response) => this.catalogueSuggestions.set(response.suggestions),
-          error: () =>
-            this.catalogueError.set(
-              $localize`:@@catalogueSuggestionsLoadError:Catalogue suggestions are unavailable.`,
-            ),
+          next: (response) => {
+            if (this.isCurrentEpisode(item.id, generation)) {
+              this.catalogueSuggestions.set(response.suggestions);
+            }
+          },
+          error: () => {
+            if (this.isCurrentEpisode(item.id, generation)) {
+              this.catalogueError.set(
+                $localize`:@@catalogueSuggestionsLoadError:Catalogue suggestions are unavailable.`,
+              );
+            }
+          },
         });
       return;
     }
     this.catalogueLoading.set(true);
     this.catalogueApi
       .getItem(item.catalogue_item_id)
-      .pipe(finalize(() => this.catalogueLoading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.catalogueLoading.set(false);
+        }),
+      )
       .subscribe({
         next: (reference) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.catalogueReference.set(reference);
           this.catalogueApi.getProvenance(reference.id).subscribe({
-            next: (provenance) => this.catalogueProvenance.set(provenance),
+            next: (provenance) => {
+              if (this.isCurrentEpisode(item.id, generation)) {
+                this.catalogueProvenance.set(provenance);
+              }
+            },
             error: () => {
+              if (!this.isCurrentEpisode(item.id, generation)) return;
               this.catalogueProvenance.set(null);
               this.catalogueProvenanceUnavailable.set(true);
             },
           });
         },
-        error: () =>
-          this.catalogueError.set(
-            $localize`:@@catalogueReferenceLoadError:Catalogue reference is unavailable.`,
-          ),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.catalogueError.set(
+              $localize`:@@catalogueReferenceLoadError:Catalogue reference is unavailable.`,
+            );
+          }
+        },
       });
   }
 
@@ -790,13 +1221,19 @@ export class ItemPage implements OnInit, OnDestroy {
   protected confirmCatalogue(catalogueItemId: string): void {
     const current = this.item();
     if (!current || this.cataloguePending()) return;
+    const generation = this.itemEpisodeGeneration;
     this.cataloguePending.set(true);
     this.catalogueError.set('');
     this.api
       .setCatalogueLink(current.id, catalogueItemId)
-      .pipe(finalize(() => this.cataloguePending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(current.id, generation)) this.cataloguePending.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(current.id, generation)) return;
           this.item.set(updated);
           this.draft.set(structuredClone(updated));
           this.catalogueSuggestions.set([]);
@@ -806,30 +1243,44 @@ export class ItemPage implements OnInit, OnDestroy {
           this.loadExchangeState(updated.id);
           this.refreshOwnerImageProjection(updated.id, this.mediaLoadGeneration);
         },
-        error: () =>
-          this.catalogueError.set(
-            $localize`:@@catalogueLinkError:Could not link the Catalogue reference.`,
-          ),
+        error: () => {
+          if (this.isCurrentEpisode(current.id, generation)) {
+            this.catalogueError.set(
+              $localize`:@@catalogueLinkError:Could not link the Catalogue reference.`,
+            );
+          }
+        },
       });
   }
 
   protected dismissCatalogueSuggestion(catalogueItemId: string): void {
     const current = this.item();
     if (!current || this.cataloguePending()) return;
+    const generation = this.itemEpisodeGeneration;
     this.cataloguePending.set(true);
     this.catalogueError.set('');
     this.api
       .dismissCatalogueSuggestion(current.id, catalogueItemId)
-      .pipe(finalize(() => this.cataloguePending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(current.id, generation)) this.cataloguePending.set(false);
+        }),
+      )
       .subscribe({
-        next: () =>
-          this.catalogueSuggestions.update((rows) =>
-            rows.filter((row) => row.catalogue_item.id !== catalogueItemId),
-          ),
-        error: () =>
-          this.catalogueError.set(
-            $localize`:@@catalogueDismissError:Could not dismiss this suggestion.`,
-          ),
+        next: () => {
+          if (this.isCurrentEpisode(current.id, generation)) {
+            this.catalogueSuggestions.update((rows) =>
+              rows.filter((row) => row.catalogue_item.id !== catalogueItemId),
+            );
+          }
+        },
+        error: () => {
+          if (this.isCurrentEpisode(current.id, generation)) {
+            this.catalogueError.set(
+              $localize`:@@catalogueDismissError:Could not dismiss this suggestion.`,
+            );
+          }
+        },
       });
   }
 
@@ -838,26 +1289,45 @@ export class ItemPage implements OnInit, OnDestroy {
     if (!query || this.catalogueSearchLoading()) return;
     this.catalogueSearchLoading.set(true);
     this.catalogueError.set('');
+    const generation = this.itemEpisodeGeneration;
+    const itemId = this.routeItemId;
     this.catalogueApi
       .listItems({ q: query, pageSize: 8 })
-      .pipe(finalize(() => this.catalogueSearchLoading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(itemId, generation)) this.catalogueSearchLoading.set(false);
+        }),
+      )
       .subscribe({
-        next: (response) => this.catalogueSearchResults.set(response.items),
-        error: () =>
-          this.catalogueError.set($localize`:@@catalogueSearchError:Catalogue search failed.`),
+        next: (response) => {
+          if (this.isCurrentEpisode(itemId, generation)) {
+            this.catalogueSearchResults.set(response.items);
+          }
+        },
+        error: () => {
+          if (this.isCurrentEpisode(itemId, generation)) {
+            this.catalogueError.set($localize`:@@catalogueSearchError:Catalogue search failed.`);
+          }
+        },
       });
   }
 
   protected unlinkCatalogue(): void {
     const current = this.item();
     if (!current || this.cataloguePending()) return;
+    const generation = this.itemEpisodeGeneration;
     this.cataloguePending.set(true);
     this.catalogueError.set('');
     this.api
       .setCatalogueLink(current.id, null)
-      .pipe(finalize(() => this.cataloguePending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(current.id, generation)) this.cataloguePending.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(current.id, generation)) return;
           this.item.set(updated);
           this.draft.set(structuredClone(updated));
           this.catalogueReference.set(null);
@@ -866,20 +1336,29 @@ export class ItemPage implements OnInit, OnDestroy {
           this.loadExchangeState(updated.id);
           this.refreshOwnerImageProjection(updated.id, this.mediaLoadGeneration);
         },
-        error: () =>
-          this.catalogueError.set(
-            $localize`:@@catalogueUnlinkError:Could not unlink the Catalogue reference.`,
-          ),
+        error: () => {
+          if (this.isCurrentEpisode(current.id, generation)) {
+            this.catalogueError.set(
+              $localize`:@@catalogueUnlinkError:Could not unlink the Catalogue reference.`,
+            );
+          }
+        },
       });
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
+    this.itemEpisodeGeneration += 1;
     this.mediaLoadGeneration += 1;
+    this.ownerImageRefreshGeneration += 1;
+    this.exchangeGeneration += 1;
+    this.routeSubscription?.unsubscribe();
     if (this.mediaPoll) clearTimeout(this.mediaPoll);
     if (this.messageTimer) clearTimeout(this.messageTimer);
   }
 
   private refreshMedia(itemId: string, initial = false): void {
+    if (!this.isCurrentEpisode(itemId)) return;
     this.mediaLoadGeneration += 1;
     this.mediaPollAttempt = 0;
     this.mediaStillProcessing.set(false);
@@ -894,7 +1373,7 @@ export class ItemPage implements OnInit, OnDestroy {
   private requestMedia(itemId: string, generation: number): void {
     this.api.listMedia(itemId).subscribe({
       next: (rows) => {
-        if (generation !== this.mediaLoadGeneration) return;
+        if (generation !== this.mediaLoadGeneration || !this.isCurrentEpisode(itemId)) return;
         this.mediaLoading.set(false);
         this.mediaLoadError.set(false);
         this.media.set(rows);
@@ -925,7 +1404,7 @@ export class ItemPage implements OnInit, OnDestroy {
         this.mediaPoll = setTimeout(() => this.requestMedia(itemId, generation), delay);
       },
       error: () => {
-        if (generation !== this.mediaLoadGeneration) return;
+        if (generation !== this.mediaLoadGeneration || !this.isCurrentEpisode(itemId)) return;
         this.mediaLoading.set(false);
         this.mediaLoadError.set(true);
       },
@@ -959,8 +1438,10 @@ export class ItemPage implements OnInit, OnDestroy {
       return;
     }
     this.mediaImageRecoveryAttempts.add(key);
+    const generation = this.itemEpisodeGeneration;
     this.api.getMediaReadGrant(row.id, kind).subscribe({
-      next: (grant) =>
+      next: (grant) => {
+        if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
         this.media.update((rows) =>
           rows.map((candidate) =>
             candidate.id === row.id
@@ -974,8 +1455,13 @@ export class ItemPage implements OnInit, OnDestroy {
                 }
               : candidate,
           ),
-        ),
-      error: () => this.failedMediaImages.update((failures) => ({ ...failures, [key]: true })),
+        );
+      },
+      error: () => {
+        if (this.isCurrentEpisode(row.collection_item_id, generation)) {
+          this.failedMediaImages.update((failures) => ({ ...failures, [key]: true }));
+        }
+      },
     });
   }
 
@@ -1174,6 +1660,7 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected async selectPhoto(row: ItemMedia): Promise<void> {
     if (row.processing_status !== 'ready') return;
+    const generation = this.itemEpisodeGeneration;
     this.selectedMediaId.set(row.id);
     this.mediaActionError.set('');
     const key = this.mediaImageKey(row.id, 'detail');
@@ -1181,6 +1668,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.failedMediaImages.update((failures) => ({ ...failures, [key]: false }));
     try {
       const grant = await firstValueFrom(this.api.getMediaReadGrant(row.id, 'detail'));
+      if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
       this.media.update((rows) =>
         rows.map((candidate) =>
           candidate.id === row.id
@@ -1196,14 +1684,20 @@ export class ItemPage implements OnInit, OnDestroy {
         ),
       );
     } catch {
-      this.mediaActionError.set($localize`:@@mediaReadError:Could not open this private photo.`);
+      if (this.isCurrentEpisode(row.collection_item_id, generation)) {
+        this.mediaActionError.set($localize`:@@mediaReadError:Could not open this private photo.`);
+      }
     }
   }
 
   protected async openPhotoViewer(row: ItemMedia | null): Promise<void> {
     if (!row || row.processing_status !== 'ready') return;
+    const generation = this.itemEpisodeGeneration;
     await this.selectPhoto(row);
-    if (this.photoViewerImages().some((image) => image.id === row.id)) {
+    if (
+      this.isCurrentEpisode(row.collection_item_id, generation) &&
+      this.photoViewerImages().some((image) => image.id === row.id)
+    ) {
       this.photoViewerMediaId.set(row.id);
     }
   }
@@ -1218,6 +1712,7 @@ export class ItemPage implements OnInit, OnDestroy {
     const files = [...(input.files ?? [])];
     const item = this.item();
     if (!item || files.length === 0 || this.uploading()) return;
+    const generation = this.itemEpisodeGeneration;
     this.uploading.set(true);
     this.clearMediaFeedback();
     let completed = 0;
@@ -1234,29 +1729,33 @@ export class ItemPage implements OnInit, OnDestroy {
               ? reason
               : new MediaFileFailure(reason, file.name, 'upload');
           if (failure.mediaId) mediaIds.push(failure.mediaId);
-          this.mediaActionError.set(
-            this.mediaBatchFailure(failure, completed, files.length - index - 1),
-          );
-          this.mediaUploadAttempt = {
-            mediaIds: new Set(mediaIds),
-            failedWithoutMediaId: failure.mediaId ? 0 : 1,
-            skipped: files.length - index - 1,
-          };
-          this.refreshMedia(item.id);
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.mediaActionError.set(
+              this.mediaBatchFailure(failure, completed, files.length - index - 1),
+            );
+            this.mediaUploadAttempt = {
+              mediaIds: new Set(mediaIds),
+              failedWithoutMediaId: failure.mediaId ? 0 : 1,
+              skipped: files.length - index - 1,
+            };
+            this.refreshMedia(item.id);
+          }
           return;
         }
       }
-      this.mediaMessage.set(
-        $localize`:@@mediaProcessingMessage:Upload complete. Private derivatives are processing.`,
-      );
-      this.mediaUploadAttempt = {
-        mediaIds: new Set(mediaIds),
-        failedWithoutMediaId: 0,
-        skipped: 0,
-      };
-      this.refreshMedia(item.id);
+      if (this.isCurrentEpisode(item.id, generation)) {
+        this.mediaMessage.set(
+          $localize`:@@mediaProcessingMessage:Upload complete. Private derivatives are processing.`,
+        );
+        this.mediaUploadAttempt = {
+          mediaIds: new Set(mediaIds),
+          failedWithoutMediaId: 0,
+          skipped: 0,
+        };
+        this.refreshMedia(item.id);
+      }
     } finally {
-      this.uploading.set(false);
+      if (this.isCurrentEpisode(item.id, generation)) this.uploading.set(false);
       input.value = '';
     }
   }
@@ -1406,12 +1905,20 @@ export class ItemPage implements OnInit, OnDestroy {
     if (this.mediaPrimaryPending() || this.mediaReorderPending() || this.mediaRowPending(row.id))
       return;
     this.clearMediaFeedback();
+    const generation = this.itemEpisodeGeneration;
     this.mediaPrimaryPending.set(true);
     this.api
       .setPrimaryMedia(row.id)
-      .pipe(finalize(() => this.mediaPrimaryPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(row.collection_item_id, generation)) {
+            this.mediaPrimaryPending.set(false);
+          }
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
           this.media.update((rows) =>
             rows.map((candidate) => ({
               ...candidate,
@@ -1422,6 +1929,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.refreshMedia(row.collection_item_id);
         },
         error: () => {
+          if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
           this.mediaActionError.set(
             $localize`:@@mediaPrimaryError:Could not set the primary photo.`,
           );
@@ -1445,6 +1953,7 @@ export class ItemPage implements OnInit, OnDestroy {
     )
       return;
     this.clearMediaFeedback();
+    const generation = this.itemEpisodeGeneration;
     this.mediaReorderPending.set(true);
     const reordered = [...rows];
     [reordered[index], reordered[target]] = [reordered[target], reordered[index]];
@@ -1453,9 +1962,14 @@ export class ItemPage implements OnInit, OnDestroy {
         item.id,
         reordered.map((candidate) => candidate.id),
       )
-      .pipe(finalize(() => this.mediaReorderPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.mediaReorderPending.set(false);
+        }),
+      )
       .subscribe({
         next: (result) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.media.set([
             ...result,
             ...this.media().filter((candidate) => candidate.processing_status === 'failed'),
@@ -1463,6 +1977,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.refreshOwnerImageProjection(item.id, this.mediaLoadGeneration);
         },
         error: () => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.mediaActionError.set($localize`:@@mediaOrderError:Could not reorder photos.`);
           this.refreshMedia(item.id);
         },
@@ -1477,16 +1992,26 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected changePhotoType(row: ItemMedia, photoType: PhotoType | null): void {
     if (!this.startMediaOperation(row.id, 'type')) return;
+    const generation = this.itemEpisodeGeneration;
     this.clearMediaFeedback();
     this.api
       .updateMediaType(row.id, photoType)
-      .pipe(finalize(() => this.finishMediaOperation(row.id)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(row.collection_item_id, generation)) {
+            this.finishMediaOperation(row.id);
+          }
+        }),
+      )
       .subscribe({
-        next: (updated) =>
+        next: (updated) => {
+          if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
           this.media.update((rows) =>
             rows.map((candidate) => (candidate.id === updated.id ? updated : candidate)),
-          ),
+          );
+        },
         error: () => {
+          if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
           this.mediaActionError.set($localize`:@@mediaTypeError:Could not update the photo type.`);
           this.refreshMedia(row.collection_item_id);
         },
@@ -1495,18 +2020,27 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected retryFinalization(row: ItemMedia): void {
     if (!this.startMediaOperation(row.id, 'finalize')) return;
+    const generation = this.itemEpisodeGeneration;
     this.clearMediaFeedback();
     this.api
       .finalizeUpload(row.id)
-      .pipe(finalize(() => this.finishMediaOperation(row.id)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(row.collection_item_id, generation)) {
+            this.finishMediaOperation(row.id);
+          }
+        }),
+      )
       .subscribe({
         next: () => {
+          if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
           this.mediaMessage.set(
             $localize`:@@mediaFinalizeRetried:Finalization resumed. Private derivatives are processing.`,
           );
           this.refreshMedia(row.collection_item_id);
         },
         error: (reason: unknown) => {
+          if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
           this.mediaActionError.set(this.mediaErrorText(reason));
           this.refreshMedia(row.collection_item_id);
         },
@@ -1520,12 +2054,24 @@ export class ItemPage implements OnInit, OnDestroy {
     const rows = this.media();
     const index = rows.findIndex((candidate) => candidate.id === row.id);
     this.mediaFocusAfterRefresh = rows[index + 1]?.id ?? rows[index - 1]?.id ?? '';
+    const generation = this.itemEpisodeGeneration;
     this.api
       .deleteMedia(row.id)
-      .pipe(finalize(() => this.finishMediaOperation(row.id)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(row.collection_item_id, generation)) {
+            this.finishMediaOperation(row.id);
+          }
+        }),
+      )
       .subscribe({
-        next: () => this.refreshMedia(row.collection_item_id),
+        next: () => {
+          if (this.isCurrentEpisode(row.collection_item_id, generation)) {
+            this.refreshMedia(row.collection_item_id);
+          }
+        },
         error: () => {
+          if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
           this.mediaFocusAfterRefresh = null;
           this.mediaActionError.set($localize`:@@mediaDeleteError:Could not delete the photo.`);
         },
@@ -1552,9 +2098,12 @@ export class ItemPage implements OnInit, OnDestroy {
 
   private restoreMediaFocus(): void {
     if (this.mediaFocusAfterRefresh === null) return;
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     const mediaId = this.mediaFocusAfterRefresh;
     this.mediaFocusAfterRefresh = null;
     setTimeout(() => {
+      if (!this.isCurrentEpisode(itemId, generation)) return;
       const card = mediaId
         ? document.querySelector<HTMLElement>(`[data-media-id="${mediaId}"]`)
         : null;
@@ -1636,9 +2185,11 @@ export class ItemPage implements OnInit, OnDestroy {
   private reloadItem(): void {
     const item = this.item();
     if (!item) return;
+    const generation = this.itemEpisodeGeneration;
     this.api.getItem(item.id).subscribe((updated) => {
+      if (!this.isCurrentEpisode(item.id, generation)) return;
       this.item.set(updated);
-      this.draft.set(structuredClone(updated));
+      if (!this.editing()) this.draft.set(structuredClone(updated));
       this.loadCollectionContext(updated);
       this.loadHistory(updated.id);
       this.loadSupportingRecords(updated.id, !this.editing());
@@ -1651,14 +2202,23 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private loadTimeline(itemId: string): void {
+    const generation = this.itemEpisodeGeneration;
     this.timelineLoading.set(true);
     this.timelineError.set(false);
     this.api
       .getTimeline(itemId)
-      .pipe(finalize(() => this.timelineLoading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(itemId, generation)) this.timelineLoading.set(false);
+        }),
+      )
       .subscribe({
-        next: (rows) => this.timeline.set(rows),
-        error: () => this.timelineError.set(true),
+        next: (rows) => {
+          if (this.isCurrentEpisode(itemId, generation)) this.timeline.set(rows);
+        },
+        error: () => {
+          if (this.isCurrentEpisode(itemId, generation)) this.timelineError.set(true);
+        },
       });
   }
 
@@ -1679,10 +2239,16 @@ export class ItemPage implements OnInit, OnDestroy {
     request: Observable<T>,
     apply: (value: T) => void,
   ): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     this.setHistoryDetailError(source, false);
     request.subscribe({
-      next: apply,
-      error: () => this.setHistoryDetailError(source, true),
+      next: (value) => {
+        if (this.isCurrentEpisode(itemId, generation)) apply(value);
+      },
+      error: () => {
+        if (this.isCurrentEpisode(itemId, generation)) this.setHistoryDetailError(source, true);
+      },
     });
   }
 
@@ -1697,18 +2263,26 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private loadCollectionContext(item: CollectionItem): void {
+    const generation = this.itemEpisodeGeneration;
     this.collectionContextLoading.set(true);
     this.collectionContextError.set(false);
     this.api
       .listCollections()
-      .pipe(finalize(() => this.collectionContextLoading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.collectionContextLoading.set(false);
+        }),
+      )
       .subscribe({
         next: (rows) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           const collection = rows.find((row) => row.id === item.collection_id) ?? null;
           this.itemCollection.set(collection);
           this.collectionContextError.set(!collection);
         },
-        error: () => this.collectionContextError.set(true),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) this.collectionContextError.set(true);
+        },
       });
   }
 
@@ -1725,49 +2299,76 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected loadTags(itemId = this.item()?.id): void {
     if (!itemId) return;
+    const generation = this.itemEpisodeGeneration;
     this.tagsLoading.set(true);
     this.tagsError.set('');
     forkJoin({ definitions: this.api.listTags(), assigned: this.api.listItemTags(itemId) })
-      .pipe(finalize(() => this.tagsLoading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(itemId, generation)) this.tagsLoading.set(false);
+        }),
+      )
       .subscribe({
         next: ({ definitions, assigned }) => {
+          if (!this.isCurrentEpisode(itemId, generation)) return;
           this.tags.set(definitions);
           this.assignedTags.set(assigned);
           const ids = assigned.map((tag) => tag.id);
           this.persistedTagIds.set(ids);
-          this.tagDraftIds.set([...ids]);
+          if (!this.editing()) this.tagDraftIds.set([...ids]);
           this.tagRenameDrafts.set(
             Object.fromEntries(definitions.map((tag) => [tag.id, tag.name])),
           );
         },
-        error: () => this.tagsError.set($localize`:@@tagsLoadError:Could not load Tags.`),
+        error: () => {
+          if (this.isCurrentEpisode(itemId, generation)) {
+            this.tagsError.set($localize`:@@tagsLoadError:Could not load Tags.`);
+          }
+        },
       });
   }
 
   private refreshAcquisition(itemId: string, replaceDraft: boolean): void {
+    const generation = this.itemEpisodeGeneration;
     this.acquisitionLoading.set(true);
     this.acquisitionLoadError.set(false);
     this.api
       .getAcquisition(itemId)
-      .pipe(finalize(() => this.acquisitionLoading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(itemId, generation)) this.acquisitionLoading.set(false);
+        }),
+      )
       .subscribe({
         next: (row) => {
+          if (!this.isCurrentEpisode(itemId, generation)) return;
           this.acquisition.set(row);
           if (replaceDraft) this.applyAcquisitionDraft(row);
         },
-        error: () => this.acquisitionLoadError.set(true),
+        error: () => {
+          if (this.isCurrentEpisode(itemId, generation)) this.acquisitionLoadError.set(true);
+        },
       });
   }
 
   private refreshPackaging(itemId: string): void {
+    const generation = this.itemEpisodeGeneration;
     this.packagingLoading.set(true);
     this.packagingLoadError.set(false);
     this.api
       .listPackaging(itemId)
-      .pipe(finalize(() => this.packagingLoading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(itemId, generation)) this.packagingLoading.set(false);
+        }),
+      )
       .subscribe({
-        next: (rows) => this.applyPackagingRecords(rows),
-        error: () => this.packagingLoadError.set(true),
+        next: (rows) => {
+          if (this.isCurrentEpisode(itemId, generation)) this.applyPackagingRecords(rows);
+        },
+        error: () => {
+          if (this.isCurrentEpisode(itemId, generation)) this.packagingLoadError.set(true);
+        },
       });
   }
 
@@ -1789,13 +2390,14 @@ export class ItemPage implements OnInit, OnDestroy {
     this.packaging.set(rows.find((row) => row.is_current && !row.voided_at) ?? null);
   }
 
-  private applyCharacteristicValues(rows: CharacteristicValue[]): void {
+  private applyCharacteristicValues(rows: CharacteristicValue[], replaceDraft = true): void {
     const authoritative = Object.fromEntries(rows.map((row) => [row.definition_id, row.value]));
     this.persistedValues.set(structuredClone(authoritative));
-    this.values.set(structuredClone(authoritative));
+    if (replaceDraft) this.values.set(structuredClone(authoritative));
   }
 
   protected startPackagingCorrection(row: PackagingRecord): void {
+    if (!this.editing()) this.startEdit();
     this.packagingError.set('');
     this.packagingEditId = row.id;
     this.packagingPresence = row.presence;
@@ -1812,11 +2414,13 @@ export class ItemPage implements OnInit, OnDestroy {
     this.packagingCurrency = row.currency ?? '';
     this.packagingNotes = row.notes ?? '';
     this.editing.set(true);
+    this.packagingBaseline = this.packagingSnapshot();
   }
 
   protected cancelPackagingEdit(): void {
     this.packagingError.set('');
     this.resetPackagingForm();
+    this.packagingBaseline = this.packagingSnapshot();
   }
 
   private resetPackagingForm(): void {
@@ -1839,6 +2443,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected startEdit(): void {
     const item = this.item();
     if (!item || this.editorDataLoading() || this.editorDataError()) return;
+    const generation = this.itemEpisodeGeneration;
     this.draft.set(structuredClone(item));
     this.productionPrecision = item.production_date?.precision ?? '';
     this.productionStart = item.production_date?.start ?? '';
@@ -1851,10 +2456,25 @@ export class ItemPage implements OnInit, OnDestroy {
     this.clearSectionMessages();
     this.clearMessages();
     this.editing.set(true);
+    this.captureDraftBaselines();
+    setTimeout(() => {
+      if (this.isCurrentEpisode(item.id, generation)) {
+        document.querySelector<HTMLInputElement>('[name="name"]')?.focus();
+      }
+    });
   }
 
   protected cancelEdit(): void {
+    if (this.hasDirtyDrafts()) {
+      this.openUnsavedDialog(() => this.finishCancelEdit());
+      return;
+    }
+    this.finishCancelEdit();
+  }
+
+  private finishCancelEdit(): void {
     const item = this.item();
+    const generation = this.itemEpisodeGeneration;
     if (item) this.draft.set(structuredClone(item));
     this.applyAcquisitionDraft(this.acquisition());
     this.resetPackagingForm();
@@ -1865,16 +2485,24 @@ export class ItemPage implements OnInit, OnDestroy {
     this.clearSectionMessages();
     this.clearMessages();
     this.editing.set(false);
+    this.resetDraftBaselines();
+    setTimeout(() => {
+      if (item && this.isCurrentEpisode(item.id, generation)) {
+        document.querySelector<HTMLElement>('[data-edit-item]')?.focus();
+      }
+    });
   }
 
   protected cancelAcquisitionEdit(): void {
     this.applyAcquisitionDraft(this.acquisition());
     this.acquisitionError.set('');
+    this.acquisitionBaseline = this.acquisitionSnapshot();
   }
 
   protected cancelCharacteristicsEdit(): void {
     this.values.set(structuredClone(this.persistedValues()));
     this.characteristicsError.set('');
+    this.characteristicsBaseline = this.characteristicsSnapshot();
   }
 
   protected tagChecked(tagId: string): boolean {
@@ -1896,41 +2524,60 @@ export class ItemPage implements OnInit, OnDestroy {
     this.tagDraftIds.set([...this.persistedTagIds()]);
     this.tagsError.set('');
     this.tagsStatus.set('');
+    this.tagsBaseline = this.tagsSnapshot();
   }
 
   protected saveTags(): void {
     const item = this.item();
     if (!item || this.tagsPending()) return;
+    const generation = this.itemEpisodeGeneration;
     this.tagsPending.set(true);
     this.tagsError.set('');
     this.tagsStatus.set('');
     this.api
       .replaceItemTags(item.id, { tag_ids: this.tagDraftIds() })
-      .pipe(finalize(() => this.tagsPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.tagsPending.set(false);
+        }),
+      )
       .subscribe({
         next: (assigned) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.assignedTags.set(assigned);
           const ids = assigned.map((tag) => tag.id);
           this.persistedTagIds.set(ids);
           this.tagDraftIds.set([...ids]);
+          this.tagsBaseline = this.tagsSnapshot();
           this.tagsStatus.set($localize`:@@tagsSaved:Tags saved.`);
           this.refreshTagDefinitions();
         },
-        error: () => this.tagsError.set($localize`:@@tagsSaveError:Could not save Tags.`),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.tagsError.set($localize`:@@tagsSaveError:Could not save Tags.`);
+          }
+        },
       });
   }
 
   protected createTag(): void {
     const name = this.newTagName;
     if (!name.trim() || this.tagCreatePending()) return;
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     this.tagCreatePending.set(true);
     this.tagsError.set('');
     this.tagsStatus.set('');
     this.api
       .createTag(name)
-      .pipe(finalize(() => this.tagCreatePending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(itemId, generation)) this.tagCreatePending.set(false);
+        }),
+      )
       .subscribe({
         next: (tag) => {
+          if (!this.isCurrentEpisode(itemId, generation)) return;
           this.tags.update((rows) =>
             [...rows, tag].sort((left, right) => left.name.localeCompare(right.name)),
           );
@@ -1939,7 +2586,11 @@ export class ItemPage implements OnInit, OnDestroy {
           this.newTagName = '';
           this.tagsStatus.set($localize`:@@tagCreatedSelected:Tag created and selected.`);
         },
-        error: (reason: unknown) => this.tagsError.set(this.tagMutationError(reason)),
+        error: (reason: unknown) => {
+          if (this.isCurrentEpisode(itemId, generation)) {
+            this.tagsError.set(this.tagMutationError(reason));
+          }
+        },
       });
   }
 
@@ -1950,13 +2601,20 @@ export class ItemPage implements OnInit, OnDestroy {
   protected renameTag(tag: TagResponse): void {
     const name = this.tagRenameDrafts()[tag.id] ?? tag.name;
     if (!name.trim() || this.tagManagementPendingId()) return;
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     this.tagManagementPendingId.set(tag.id);
     this.tagsError.set('');
     this.api
       .renameTag(tag.id, name)
-      .pipe(finalize(() => this.tagManagementPendingId.set('')))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(itemId, generation)) this.tagManagementPendingId.set('');
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(itemId, generation)) return;
           this.tags.update((rows) =>
             rows
               .map((row) => (row.id === updated.id ? updated : row))
@@ -1970,7 +2628,11 @@ export class ItemPage implements OnInit, OnDestroy {
           this.tagRenameDrafts.update((drafts) => ({ ...drafts, [tag.id]: updated.name }));
           this.tagsStatus.set($localize`:@@tagRenamed:Tag renamed.`);
         },
-        error: (reason: unknown) => this.tagsError.set(this.tagMutationError(reason)),
+        error: (reason: unknown) => {
+          if (this.isCurrentEpisode(itemId, generation)) {
+            this.tagsError.set(this.tagMutationError(reason));
+          }
+        },
       });
   }
 
@@ -1984,20 +2646,31 @@ export class ItemPage implements OnInit, OnDestroy {
     ) {
       return;
     }
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     this.tagManagementPendingId.set(tag.id);
     this.tagsError.set('');
     this.api
       .deleteTag(tag.id)
-      .pipe(finalize(() => this.tagManagementPendingId.set('')))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(itemId, generation)) this.tagManagementPendingId.set('');
+        }),
+      )
       .subscribe({
         next: () => {
+          if (!this.isCurrentEpisode(itemId, generation)) return;
           this.tags.update((rows) => rows.filter((row) => row.id !== tag.id));
           this.assignedTags.update((rows) => rows.filter((row) => row.id !== tag.id));
           this.persistedTagIds.update((ids) => ids.filter((id) => id !== tag.id));
           this.tagDraftIds.update((ids) => ids.filter((id) => id !== tag.id));
           this.tagsStatus.set($localize`:@@tagDeleted:Tag deleted. Items were not deleted.`);
         },
-        error: () => this.tagsError.set($localize`:@@tagDeleteError:Could not delete Tag.`),
+        error: () => {
+          if (this.isCurrentEpisode(itemId, generation)) {
+            this.tagsError.set($localize`:@@tagDeleteError:Could not delete Tag.`);
+          }
+        },
       });
   }
 
@@ -2008,8 +2681,11 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private refreshTagDefinitions(): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     this.api.listTags().subscribe({
       next: (rows) => {
+        if (!this.isCurrentEpisode(itemId, generation)) return;
         this.tags.set(rows);
         this.tagRenameDrafts.set(Object.fromEntries(rows.map((tag) => [tag.id, tag.name])));
       },
@@ -2036,6 +2712,8 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private openDialog(kind: Exclude<ItemDialog, null>, trigger?: EventTarget | null): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     this.dialogReturnFocus =
       trigger instanceof HTMLElement
         ? trigger
@@ -2044,7 +2722,11 @@ export class ItemPage implements OnInit, OnDestroy {
           : null;
     this.actionMenuOpen.set(false);
     this.dialog.set(kind);
-    setTimeout(() => document.querySelector<HTMLElement>('.dialog button')?.focus());
+    setTimeout(() => {
+      if (this.isCurrentEpisode(itemId, generation)) {
+        document.querySelector<HTMLElement>('.dialog button')?.focus();
+      }
+    });
   }
 
   protected openValuation(trigger?: EventTarget | null): void {
@@ -2073,6 +2755,8 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected closeDialog(): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     const closing = this.dialog();
     this.dialog.set(null);
     if (closing === 'valuation') this.resetValuationForm();
@@ -2082,7 +2766,9 @@ export class ItemPage implements OnInit, OnDestroy {
     this.historyActionError.set('');
     const target = this.dialogReturnFocus;
     this.dialogReturnFocus = null;
-    setTimeout(() => target?.focus());
+    setTimeout(() => {
+      if (this.isCurrentEpisode(itemId, generation)) target?.focus();
+    });
   }
 
   protected openPhotoManagement(trigger?: EventTarget | null): void {
@@ -2097,49 +2783,81 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected closePhotoManagement(): void {
     if (this.mediaDialogBusy()) return;
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     this.photoManagement.set(false);
     this.clearMediaFeedback();
     const target = this.dialogReturnFocus;
     this.dialogReturnFocus = null;
-    setTimeout(() => target?.focus());
+    setTimeout(() => {
+      if (this.isCurrentEpisode(itemId, generation)) target?.focus();
+    });
   }
 
   @HostListener('document:keydown.escape')
   protected closeTransientUi(): void {
+    if (this.unsavedDialogOpen()) {
+      this.stayOnItem();
+      return;
+    }
     if (this.dialog() && !this.historyActionPending()) this.closeDialog();
     if (this.photoManagement() && !this.mediaDialogBusy()) this.closePhotoManagement();
     if (this.actionMenuOpen()) {
+      const itemId = this.routeItemId;
+      const generation = this.itemEpisodeGeneration;
       this.actionMenuOpen.set(false);
-      setTimeout(() => document.querySelector<HTMLElement>('.icon-action')?.focus());
+      setTimeout(() => {
+        if (this.isCurrentEpisode(itemId, generation)) {
+          document.querySelector<HTMLElement>('.icon-action')?.focus();
+        }
+      });
     }
   }
 
   protected toggleActionMenu(): void {
     const opening = !this.actionMenuOpen();
     this.actionMenuOpen.set(opening);
-    if (opening) setTimeout(() => document.querySelector<HTMLElement>('.menu button')?.focus());
+    if (opening) {
+      const itemId = this.routeItemId;
+      const generation = this.itemEpisodeGeneration;
+      setTimeout(() => {
+        if (this.isCurrentEpisode(itemId, generation)) {
+          document.querySelector<HTMLElement>('.menu button')?.focus();
+        }
+      });
+    }
   }
 
   protected restore(): void {
     const item = this.item();
     if (!item || this.historyActionPending()) return;
+    const generation = this.itemEpisodeGeneration;
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
       .restoreItem(item.id)
-      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.item.set(updated);
           this.draft.set(structuredClone(updated));
           this.loadHistory(updated.id);
         },
-        error: () =>
-          this.historyActionError.set($localize`:@@itemRestoreError:Could not restore the item.`),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set($localize`:@@itemRestoreError:Could not restore the item.`);
+          }
+        },
       });
   }
 
   private loadCollectionData(item: CollectionItem): void {
+    const generation = this.itemEpisodeGeneration;
     this.collectionDataLoading.set(true);
     this.collectionDataError.set(false);
     forkJoin({
@@ -2147,14 +2865,21 @@ export class ItemPage implements OnInit, OnDestroy {
       definitions: this.api.listDefinitions(item.collection_id),
       values: this.api.getValues(item.id),
     })
-      .pipe(finalize(() => this.collectionDataLoading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.collectionDataLoading.set(false);
+        }),
+      )
       .subscribe({
         next: ({ categories, definitions, values }) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.categories.set(categories);
           this.definitions.set(definitions);
-          this.applyCharacteristicValues(values);
+          this.applyCharacteristicValues(values, !this.editing());
         },
-        error: () => this.collectionDataError.set(true),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) this.collectionDataError.set(true);
+        },
       });
   }
 
@@ -2182,6 +2907,7 @@ export class ItemPage implements OnInit, OnDestroy {
     const item = this.item();
     const draft = this.draft();
     if (!item || !draft || this.saving()) return;
+    const generation = this.itemEpisodeGeneration;
     const production_date = this.historicalDate(
       this.productionPrecision,
       this.productionStart,
@@ -2192,10 +2918,12 @@ export class ItemPage implements OnInit, OnDestroy {
       this.error.set(
         $localize`:@@productionDateValidation:Complete the production date for the selected precision.`,
       );
+      this.focusEditorControl('productionStart');
       return;
     }
     if (!draft.name.trim()) {
       this.error.set($localize`:@@itemNameValidation:Enter an item name.`);
+      this.focusEditorControl('name');
       return;
     }
     this.clearMessages();
@@ -2219,26 +2947,39 @@ export class ItemPage implements OnInit, OnDestroy {
         description: draft.description,
         private_notes: draft.private_notes,
       })
-      .pipe(finalize(() => this.saving.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.saving.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.item.set(updated);
           this.draft.set(structuredClone(updated));
+          this.productionPrecision = updated.production_date?.precision ?? '';
+          this.productionStart = updated.production_date?.start ?? '';
+          this.productionEnd = updated.production_date?.end ?? '';
+          this.productionDisplay = updated.production_date?.display_text ?? '';
+          this.overviewBaseline = this.overviewSnapshot();
           this.showSaved($localize`:@@overviewSaved:Overview saved.`);
         },
-        error: (reason: unknown) =>
+        error: (reason: unknown) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.error.set(
             this.validationMessage(
               reason,
               $localize`:@@overviewSaveError:Could not save overview.`,
             ),
-          ),
+          );
+        },
       });
   }
 
   protected saveCharacteristics(): void {
     const item = this.item();
     if (!item || this.characteristicsPending()) return;
+    const generation = this.itemEpisodeGeneration;
     const values: CharacteristicValue[] = this.definitions()
       .filter((definition) => definition.is_active)
       .filter((definition) => {
@@ -2256,22 +2997,32 @@ export class ItemPage implements OnInit, OnDestroy {
     this.characteristicsPending.set(true);
     this.api
       .putValues(item.id, values)
-      .pipe(finalize(() => this.characteristicsPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.characteristicsPending.set(false);
+        }),
+      )
       .subscribe({
         next: (rows) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.applyCharacteristicValues(rows);
+          this.characteristicsBaseline = this.characteristicsSnapshot();
           this.showSaved($localize`:@@characteristicsSaved:Characteristics saved.`);
         },
-        error: () =>
-          this.characteristicsError.set(
-            $localize`:@@characteristicsSaveError:Could not save characteristics.`,
-          ),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.characteristicsError.set(
+              $localize`:@@characteristicsSaveError:Could not save characteristics.`,
+            );
+          }
+        },
       });
   }
 
   protected saveAcquisition(): void {
     const item = this.item();
     if (!item || this.acquisitionPending()) return;
+    const generation = this.itemEpisodeGeneration;
     const date = this.historicalDate(
       this.acquisitionPrecision,
       this.acquisitionStart,
@@ -2309,27 +3060,36 @@ export class ItemPage implements OnInit, OnDestroy {
     this.acquisitionPending.set(true);
     this.api
       .putAcquisition(item.id, input)
-      .pipe(finalize(() => this.acquisitionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.acquisitionPending.set(false);
+        }),
+      )
       .subscribe({
         next: (row) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.acquisition.set(row);
           this.applyAcquisitionDraft(row);
+          this.acquisitionBaseline = this.acquisitionSnapshot();
           this.loadTimeline(item.id);
           this.showSaved($localize`:@@acquisitionSaved:Acquisition saved.`);
         },
-        error: (reason: unknown) =>
+        error: (reason: unknown) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.acquisitionError.set(
             this.validationMessage(
               reason,
               $localize`:@@acquisitionSaveError:Could not save acquisition.`,
             ),
-          ),
+          );
+        },
       });
   }
 
   protected savePackaging(): void {
     const item = this.item();
     if (!item || this.packagingPending()) return;
+    const generation = this.itemEpisodeGeneration;
     const acquiredDate = this.historicalDate(
       this.packagingPrecision,
       this.packagingStart,
@@ -2371,25 +3131,35 @@ export class ItemPage implements OnInit, OnDestroy {
     const operation = this.packagingEditId
       ? this.api.correctPackaging(item.id, this.packagingEditId, input)
       : this.api.createPackaging(item.id, input);
-    operation.pipe(finalize(() => this.packagingPending.set(false))).subscribe({
-      next: (row) => {
-        this.applyPackagingRecords([
-          row,
-          ...this.packagingRecords().filter((candidate) => candidate.id !== row.id),
-        ]);
-        this.resetPackagingForm();
-        this.refreshPackaging(item.id);
-        this.loadTimeline(item.id);
-        this.showSaved($localize`:@@packagingSaved:Packaging history saved.`);
-      },
-      error: (reason: unknown) =>
-        this.packagingError.set(
-          this.validationMessage(
-            reason,
-            $localize`:@@packagingSaveError:Could not save packaging.`,
-          ),
-        ),
-    });
+    operation
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.packagingPending.set(false);
+        }),
+      )
+      .subscribe({
+        next: (row) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
+          this.applyPackagingRecords([
+            row,
+            ...this.packagingRecords().filter((candidate) => candidate.id !== row.id),
+          ]);
+          this.resetPackagingForm();
+          this.packagingBaseline = this.packagingSnapshot();
+          this.refreshPackaging(item.id);
+          this.loadTimeline(item.id);
+          this.showSaved($localize`:@@packagingSaved:Packaging history saved.`);
+        },
+        error: (reason: unknown) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
+          this.packagingError.set(
+            this.validationMessage(
+              reason,
+              $localize`:@@packagingSaveError:Could not save packaging.`,
+            ),
+          );
+        },
+      });
   }
 
   protected voidPackaging(row: PackagingRecord): void {
@@ -2399,43 +3169,61 @@ export class ItemPage implements OnInit, OnDestroy {
       $localize`:@@voidPackagingReason:Why should this packaging record be voided?`,
     );
     if (!reason?.trim()) return;
+    const generation = this.itemEpisodeGeneration;
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
       .voidPackaging(item.id, row.id, reason.trim())
-      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
       .subscribe({
         next: () => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.refreshPackaging(item.id);
           this.loadTimeline(item.id);
         },
-        error: () =>
-          this.historyActionError.set(
-            $localize`:@@voidPackagingError:Could not void packaging record.`,
-          ),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set(
+              $localize`:@@voidPackagingError:Could not void packaging record.`,
+            );
+          }
+        },
       });
   }
 
   protected move(): void {
     const item = this.item();
     if (!item || this.holdingRolePending()) return;
+    const generation = this.itemEpisodeGeneration;
     const role = item.holding_role === 'collection' ? 'duplicate' : 'collection';
     this.holdingRoleError.set('');
     this.holdingRolePending.set(true);
     this.api
       .setHoldingRole(item.id, role)
-      .pipe(finalize(() => this.holdingRolePending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.holdingRolePending.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.item.set(updated);
           this.draft.set(structuredClone(updated));
           this.actionMenuOpen.set(false);
           this.showSaved($localize`:@@holdingRoleSaved:Holding role updated.`);
         },
-        error: () =>
-          this.holdingRoleError.set(
-            $localize`:@@holdingRoleSaveError:Could not change the holding role. The item may no longer be owned.`,
-          ),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.holdingRoleError.set(
+              $localize`:@@holdingRoleSaveError:Could not change the holding role. The item may no longer be owned.`,
+            );
+          }
+        },
       });
   }
 
@@ -2461,6 +3249,7 @@ export class ItemPage implements OnInit, OnDestroy {
       !this.valuationCurrency.trim()
     )
       return;
+    const generation = this.itemEpisodeGeneration;
     const input: Record<string, unknown> = {
       date: valuationDate,
       amount: this.valuationAmount,
@@ -2476,16 +3265,26 @@ export class ItemPage implements OnInit, OnDestroy {
       : this.api.addValuation(item.id, input);
     this.historyActionError.set('');
     this.historyActionPending.set(true);
-    request.pipe(finalize(() => this.historyActionPending.set(false))).subscribe({
-      next: () => {
-        this.resetValuationForm();
-        this.loadHistory(item.id);
-        this.closeDialog();
-        this.showSaved($localize`:@@valuationSaved:Valuation saved.`);
-      },
-      error: () =>
-        this.historyActionError.set($localize`:@@valuationSaveError:Could not save valuation.`),
-    });
+    request
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
+      .subscribe({
+        next: () => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
+          this.resetValuationForm();
+          this.loadHistory(item.id);
+          this.closeDialog();
+          this.showSaved($localize`:@@valuationSaved:Valuation saved.`);
+        },
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set($localize`:@@valuationSaveError:Could not save valuation.`);
+          }
+        },
+      });
   }
 
   protected startValuationCorrection(valuation: Valuation): void {
@@ -2509,15 +3308,25 @@ export class ItemPage implements OnInit, OnDestroy {
       $localize`:@@valuationVoidReason:Why is this valuation incorrect?`,
     );
     if (!item || !reason?.trim() || this.historyActionPending()) return;
+    const generation = this.itemEpisodeGeneration;
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
       .voidValuation(item.id, valuation.id, reason.trim())
-      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
       .subscribe({
-        next: () => this.loadHistory(item.id),
-        error: () =>
-          this.historyActionError.set($localize`:@@valuationVoidError:Could not void valuation.`),
+        next: () => {
+          if (this.isCurrentEpisode(item.id, generation)) this.loadHistory(item.id);
+        },
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set($localize`:@@valuationVoidError:Could not void valuation.`);
+          }
+        },
       });
   }
 
@@ -2543,6 +3352,7 @@ export class ItemPage implements OnInit, OnDestroy {
       this.dispositionDisplay,
     );
     if (!item || this.historyActionPending() || !occurred) return;
+    const generation = this.itemEpisodeGeneration;
     const action = this.dispositionLabel(this.dispositionKind);
     if (!globalThis.confirm($localize`:@@dispositionConfirm:Confirm ${action}:action:?`)) return;
     this.historyActionError.set('');
@@ -2561,17 +3371,27 @@ export class ItemPage implements OnInit, OnDestroy {
         channel: this.dispositionChannel.trim() || null,
         notes: this.dispositionNotes.trim() || null,
       })
-      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
       .subscribe({
         next: () => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.reloadItem();
           this.closeDialog();
           this.showSaved(
             $localize`:@@dispositionSaved:Disposition recorded. The item remains in Former Items until you archive it.`,
           );
         },
-        error: () =>
-          this.historyActionError.set($localize`:@@dispositionError:Could not record disposition.`),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set(
+              $localize`:@@dispositionError:Could not record disposition.`,
+            );
+          }
+        },
       });
   }
 
@@ -2584,21 +3404,30 @@ export class ItemPage implements OnInit, OnDestroy {
       )
     )
       return;
+    const generation = this.itemEpisodeGeneration;
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
       .voidDisposition(item.id, disposition.id, this.dispositionVoidReason.trim())
-      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
       .subscribe({
         next: () => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.dispositionVoidReason = '';
           this.reloadItem();
           this.closeDialog();
         },
-        error: () =>
-          this.historyActionError.set(
-            $localize`:@@voidDispositionError:Could not void disposition.`,
-          ),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set(
+              $localize`:@@voidDispositionError:Could not void disposition.`,
+            );
+          }
+        },
       });
   }
 
@@ -2610,42 +3439,60 @@ export class ItemPage implements OnInit, OnDestroy {
       !globalThis.confirm($localize`:@@archiveConfirm:Archive this former item?`)
     )
       return;
+    const generation = this.itemEpisodeGeneration;
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
       .archiveItem(item.id)
-      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.item.set(updated);
           this.draft.set(structuredClone(updated));
           this.actionMenuOpen.set(false);
           this.loadHistory(updated.id);
         },
-        error: () =>
-          this.historyActionError.set($localize`:@@itemArchiveError:Could not archive the item.`),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set($localize`:@@itemArchiveError:Could not archive the item.`);
+          }
+        },
       });
   }
 
   protected unarchive(): void {
     const item = this.item();
     if (!item || this.historyActionPending()) return;
+    const generation = this.itemEpisodeGeneration;
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
       .unarchiveItem(item.id)
-      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
           this.item.set(updated);
           this.draft.set(structuredClone(updated));
           this.actionMenuOpen.set(false);
           this.loadHistory(updated.id);
         },
-        error: () =>
-          this.historyActionError.set(
-            $localize`:@@itemUnarchiveError:Could not unarchive the item.`,
-          ),
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set(
+              $localize`:@@itemUnarchiveError:Could not unarchive the item.`,
+            );
+          }
+        },
       });
   }
 
@@ -2654,15 +3501,26 @@ export class ItemPage implements OnInit, OnDestroy {
     if (!item || this.historyActionPending()) return;
     const message = $localize`:@@deleteRecoveryConfirm:Delete this archived item? It will move to Recently Deleted and can be restored for 30 days. It is not permanently deleted now.`;
     if (!globalThis.confirm(message)) return;
+    const generation = this.itemEpisodeGeneration;
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
       .softDeleteItem(item.id)
-      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
       .subscribe({
-        next: () => void this.router.navigate(['/collections']),
-        error: () =>
-          this.historyActionError.set($localize`:@@itemDeleteError:Could not delete the item.`),
+        next: () => {
+          if (this.isCurrentEpisode(item.id, generation))
+            void this.router.navigate(['/collections']);
+        },
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set($localize`:@@itemDeleteError:Could not delete the item.`);
+          }
+        },
       });
   }
 
@@ -2675,6 +3533,7 @@ export class ItemPage implements OnInit, OnDestroy {
       this.customEventDisplay,
     );
     if (!item || this.historyActionPending() || !occurred) return;
+    const generation = this.itemEpisodeGeneration;
     const input = {
       event_type: this.customEventType,
       date: occurred,
@@ -2686,16 +3545,28 @@ export class ItemPage implements OnInit, OnDestroy {
       : this.api.createCustomEvent(item.id, input);
     this.historyActionError.set('');
     this.historyActionPending.set(true);
-    request.pipe(finalize(() => this.historyActionPending.set(false))).subscribe({
-      next: () => {
-        this.resetCustomEventForm();
-        this.loadHistory(item.id);
-        this.closeDialog();
-        this.showSaved($localize`:@@customEventSaved:History event saved.`);
-      },
-      error: () =>
-        this.historyActionError.set($localize`:@@customEventError:Could not save history event.`),
-    });
+    request
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
+      .subscribe({
+        next: () => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
+          this.resetCustomEventForm();
+          this.loadHistory(item.id);
+          this.closeDialog();
+          this.showSaved($localize`:@@customEventSaved:History event saved.`);
+        },
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set(
+              $localize`:@@customEventError:Could not save history event.`,
+            );
+          }
+        },
+      });
   }
 
   protected editCustomEvent(event: CustomEvent): void {
@@ -2720,17 +3591,27 @@ export class ItemPage implements OnInit, OnDestroy {
       !globalThis.confirm($localize`:@@voidHistoryConfirm:Void this custom history event?`)
     )
       return;
+    const generation = this.itemEpisodeGeneration;
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
       .deleteCustomEvent(item.id, event.id)
-      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
       .subscribe({
-        next: () => this.loadHistory(item.id),
-        error: () =>
-          this.historyActionError.set(
-            $localize`:@@customEventVoidError:Could not void history event.`,
-          ),
+        next: () => {
+          if (this.isCurrentEpisode(item.id, generation)) this.loadHistory(item.id);
+        },
+        error: () => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set(
+              $localize`:@@customEventVoidError:Could not void history event.`,
+            );
+          }
+        },
       });
   }
 
@@ -3071,6 +3952,16 @@ export class ItemPage implements OnInit, OnDestroy {
     if (this.messageTimer) clearTimeout(this.messageTimer);
   }
 
+  private focusEditorControl(name: string): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
+    setTimeout(() => {
+      if (this.isCurrentEpisode(itemId, generation)) {
+        document.querySelector<HTMLElement>(`[name="${name}"]`)?.focus();
+      }
+    });
+  }
+
   private clearSectionMessages(): void {
     this.acquisitionError.set('');
     this.packagingError.set('');
@@ -3079,9 +3970,13 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private showSaved(message: string): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
     this.clearMessages();
     this.saved.set(message);
-    this.messageTimer = setTimeout(() => this.saved.set(''), 3500);
+    this.messageTimer = setTimeout(() => {
+      if (this.isCurrentEpisode(itemId, generation)) this.saved.set('');
+    }, 3500);
   }
 
   private validationMessage(reason: unknown, fallback: string): string {

@@ -1,0 +1,130 @@
+import { Injectable } from '@angular/core';
+
+const PREFIX = 'oma-verstas.collection-return.v1.';
+const MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const KEY_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
+
+export interface CollectionReturnContext {
+  version: 1;
+  userId: string;
+  savedAt: number;
+  collectionId: string;
+  section: 'collection' | 'duplicate' | 'former' | 'archive' | 'deleted';
+  view: 'table' | 'gallery';
+  page: number;
+  pageSize: 24;
+  search: string;
+  sortBy: string;
+  sortDirection: 'asc' | 'desc';
+  filters: Record<string, string>;
+  tagIds: string[];
+  scrollY: number;
+  focusItemId: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class CollectionReturnContextService {
+  createKey(): string {
+    return crypto.randomUUID();
+  }
+
+  validKey(value: string | null | undefined): value is string {
+    return Boolean(value && KEY_PATTERN.test(value));
+  }
+
+  save(key: string, context: CollectionReturnContext): void {
+    if (!this.validKey(key) || !validContext(context)) return;
+    try {
+      sessionStorage.setItem(`${PREFIX}${key}`, JSON.stringify(context));
+    } catch {
+      // Navigation remains usable when private/session storage is unavailable.
+    }
+  }
+
+  read(key: string, userId: string): CollectionReturnContext | null {
+    if (!this.validKey(key) || !boundedText(userId, 200)) return null;
+    try {
+      const raw = sessionStorage.getItem(`${PREFIX}${key}`);
+      if (!raw) return null;
+      const value: unknown = JSON.parse(raw);
+      if (
+        !validContext(value) ||
+        value.userId !== userId ||
+        Date.now() - value.savedAt > MAX_AGE_MS
+      ) {
+        sessionStorage.removeItem(`${PREFIX}${key}`);
+        return null;
+      }
+      return value;
+    } catch {
+      return null;
+    }
+  }
+}
+
+function validContext(value: unknown): value is CollectionReturnContext {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const row = value as Partial<CollectionReturnContext>;
+  const sections = ['collection', 'duplicate', 'former', 'archive', 'deleted'];
+  const views = ['table', 'gallery'];
+  if (
+    row.version !== 1 ||
+    !boundedText(row.userId, 200) ||
+    typeof row.savedAt !== 'number' ||
+    !Number.isSafeInteger(row.savedAt) ||
+    row.savedAt < 0 ||
+    row.savedAt > Date.now() + 5 * 60 * 1000 ||
+    !boundedText(row.collectionId, 200) ||
+    !sections.includes(row.section ?? '') ||
+    !views.includes(row.view ?? '') ||
+    typeof row.page !== 'number' ||
+    !Number.isSafeInteger(row.page) ||
+    row.page < 1 ||
+    row.page > 100_000 ||
+    row.pageSize !== 24 ||
+    !boundedText(row.search ?? '', 500) ||
+    !['name', 'created_at', 'manufacturer', 'model_number', 'production_date'].includes(
+      row.sortBy ?? '',
+    ) ||
+    !['asc', 'desc'].includes(row.sortDirection ?? '') ||
+    typeof row.scrollY !== 'number' ||
+    !Number.isFinite(row.scrollY) ||
+    row.scrollY < 0 ||
+    row.scrollY > 100_000_000 ||
+    !boundedText(row.focusItemId ?? '', 200) ||
+    !row.filters ||
+    typeof row.filters !== 'object' ||
+    Array.isArray(row.filters) ||
+    !Array.isArray(row.tagIds) ||
+    row.tagIds.length > 100 ||
+    row.tagIds.some((id) => !boundedText(id, 200))
+  ) {
+    return false;
+  }
+  const filters = Object.entries(row.filters);
+  const filterKeys = new Set([
+    'condition',
+    'manufacturer',
+    'brand',
+    'series',
+    'scale',
+    'vehicleType',
+    'categoryId',
+    'lifecycle',
+  ]);
+  return (
+    filters.length <= filterKeys.size &&
+    filters.every(([key, entry]) => filterKeys.has(key) && boundedText(entry, 500))
+  );
+}
+
+function boundedText(value: unknown, maximum: number): value is string {
+  return (
+    typeof value === 'string' &&
+    value.length <= maximum &&
+    ![...value].some((character) => {
+      const code = character.codePointAt(0) ?? 0;
+      return code <= 31 || code === 127;
+    })
+  );
+}

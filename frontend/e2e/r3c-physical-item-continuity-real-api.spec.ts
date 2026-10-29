@@ -1,0 +1,246 @@
+import { BrowserContext, expect, Locator, Page, test } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+
+import { englishOrigin, russianOrigin } from './environment';
+
+const gatewayOrigin = new URL(englishOrigin).origin;
+const ownerEmail = 'r3b-owner@example.com';
+const password = 'bounded R3B browser passphrase';
+const evidenceDirectory = process.env['SMC_R3C_EVIDENCE_DIR'];
+
+test.describe.configure({ mode: 'serial' });
+test.skip(
+  process.env['SMC_R3C_REAL_WORKSPACE'] !== '1',
+  'requires the guarded R3C isolated real-API fixture',
+);
+
+test('ordinary collector keeps item, draft, return context, and exact photo state coherent', async ({
+  context,
+  page,
+}) => {
+  test.setTimeout(300_000);
+  await login(context);
+
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await setTheme(page, 'light');
+  await page.goto(`${englishOrigin}/collections`);
+  await page.getByLabel('Search items').fill('R3B physical model');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByRole('button', { name: 'Gallery', exact: true }).click();
+  const originalLink = page.getByRole('link', { name: 'My R3B physical model', exact: true });
+  await expect(originalLink).toBeVisible();
+  await expectNoOverflow(page);
+  await capture(page, '01-list-context-en-light-1440.png');
+
+  await originalLink.click();
+  await expect(page).toHaveURL(/\/en\/items\/73b00000-0000-4000-8000-00000000000c/u);
+  expect(new URL(page.url()).searchParams.get('returnContext')).toMatch(/^[0-9a-f-]{36}$/u);
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  const name = page.getByLabel('Name', { exact: true });
+  await expect(name).toBeFocused();
+  await name.fill('My R3B physical model — R3C checked');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setTheme(page, 'dark');
+  await page
+    .getByRole('link', { name: /Collections/u })
+    .first()
+    .click();
+  const leaveDialog = page.getByRole('alertdialog');
+  await expect(leaveDialog).toBeVisible();
+  await expect(
+    leaveDialog.getByRole('button', { name: 'Stay and continue editing' }),
+  ).toBeFocused();
+  await expectNoOverflow(page);
+  await capture(page, '02-unsaved-stay-en-dark-390.png');
+  await leaveDialog.getByRole('button', { name: 'Stay and continue editing' }).click();
+  await expect(name).toHaveValue('My R3B physical model — R3C checked');
+
+  await page.getByRole('button', { name: 'Save item information' }).click();
+  await expect(page.getByText('Overview saved.', { exact: true })).toBeVisible();
+  await page
+    .getByRole('link', { name: /Collections/u })
+    .first()
+    .click();
+  await expect(page.getByLabel('Search items')).toHaveValue('R3B physical model');
+  const renamedLink = page.getByRole('link', {
+    name: 'My R3B physical model — R3C checked',
+    exact: true,
+  });
+  await expect(renamedLink).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Gallery', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.goBack();
+  await expect(
+    page.getByRole('heading', { name: 'My R3B physical model — R3C checked' }),
+  ).toBeVisible();
+  await page.goForward();
+  await expect(page.getByLabel('Search items')).toHaveValue('R3B physical model');
+
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await page.getByRole('button', { name: 'Quick Add' }).click();
+  await page.getByLabel('Item name').fill('R3C photo workspace model');
+  await page.getByRole('button', { name: 'Save and add details' }).click();
+  await expect(page.getByRole('heading', { name: 'R3C photo workspace model' })).toBeVisible();
+  const createdItemId = new URL(page.url()).pathname.split('/').at(-1) ?? '';
+  expect(createdItemId).toMatch(/^[0-9a-f-]{36}$/u);
+
+  await page.setViewportSize({ width: 768, height: 900 });
+  await setTheme(page, 'light');
+  await page
+    .getByRole('button', { name: /Add.*photo/u })
+    .first()
+    .click();
+  await page.locator('.photo-management input[type="file"]').setInputFiles([
+    {
+      name: 'r3c-front.png',
+      mimeType: 'image/png',
+      buffer: await syntheticPng(page, 'R3C FRONT', '#384b2f', '#ce7a51'),
+    },
+    {
+      name: 'r3c-rear.png',
+      mimeType: 'image/png',
+      buffer: await syntheticPng(page, 'R3C REAR', '#273f59', '#b86147'),
+    },
+  ]);
+  await expect(page.locator('.manage-card')).toHaveCount(2, { timeout: 90_000 });
+  await expectLoadedImages(page.locator('.manage-card'));
+  await expectNoOverflow(page);
+  await capture(page, '03-two-server-photos-en-light-768.png');
+
+  const cards = page.locator('.manage-card');
+  const secondMediaId = await cards.nth(1).getAttribute('data-media-id');
+  expect(secondMediaId).toBeTruthy();
+  await cards
+    .nth(1)
+    .getByRole('button', { name: /Make photo 2 primary/u })
+    .click();
+  await expect(cards.nth(1).getByText('Primary', { exact: true })).toBeVisible();
+  await cards
+    .nth(1)
+    .getByRole('button', { name: /Move photo 2 left/u })
+    .click();
+  await expect(cards.nth(0)).toHaveAttribute('data-media-id', secondMediaId!);
+
+  await page.setViewportSize({ width: 320, height: 760 });
+  await setTheme(page, 'dark');
+  await cards.nth(0).scrollIntoViewIfNeeded();
+  await expectNoOverflow(page);
+  await capture(page, '04-primary-and-order-en-dark-320.png');
+  page.once('dialog', (dialog) => dialog.accept());
+  await cards
+    .nth(0)
+    .getByRole('button', { name: /Delete photo 1/u })
+    .click();
+  await expect(cards).toHaveCount(1);
+  await expect(cards.nth(0).getByText('Primary', { exact: true })).toBeVisible();
+  await expect(cards.nth(0).getByRole('combobox')).toBeFocused();
+
+  await page.getByRole('button', { name: 'Done managing' }).click();
+  const returnQuery = new URL(page.url()).search;
+  await page.goto(`${russianOrigin}/items/${createdItemId}${returnQuery}`);
+  await page.getByRole('button', { name: 'Добавить фотографии или управлять ими' }).click();
+  await expect(page.locator('.manage-card')).toHaveCount(1);
+  await expectLoadedImages(page.locator('.manage-card'));
+  await expectNoOverflow(page);
+  await capture(page, '05-promoted-photo-ru-dark-320.png');
+
+  page.once('dialog', (dialog) => dialog.accept());
+  await page
+    .locator('.manage-card')
+    .getByRole('button', { name: /Удалить фото 1/u })
+    .click();
+  await expect(page.locator('.manage-card')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Завершить управление' }).click();
+  await expect(page.getByText('Покажите свою модель', { exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expectNoOverflow(page);
+  await capture(page, '06-last-photo-removed-ru-dark-390.png');
+});
+
+async function login(context: BrowserContext): Promise<void> {
+  const csrf = await context.request.get(`${gatewayOrigin}/api/v1/auth/csrf`);
+  expect(csrf.status()).toBe(200);
+  const response = await context.request.post(`${gatewayOrigin}/api/v1/auth/login`, {
+    headers: await unsafeHeaders(context),
+    data: { email: ownerEmail, password },
+  });
+  expect(response.status()).toBe(200);
+}
+
+async function unsafeHeaders(context: BrowserContext): Promise<Record<string, string>> {
+  const token = (await context.cookies(gatewayOrigin)).find(
+    (cookie) => cookie.name === 'XSRF-TOKEN',
+  )?.value;
+  expect(token).toBeTruthy();
+  return { Origin: gatewayOrigin, 'X-XSRF-TOKEN': token ?? '' };
+}
+
+async function syntheticPng(
+  page: Page,
+  label: string,
+  startColour: string,
+  endColour: string,
+): Promise<Buffer> {
+  const dataUrl = await page.evaluate(
+    ({ imageLabel, start, end }) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 720;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Canvas unavailable');
+      const gradient = context.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gradient.addColorStop(0, start);
+      gradient.addColorStop(1, end);
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = '#fffaf0';
+      context.font = 'bold 56px sans-serif';
+      context.textAlign = 'center';
+      context.fillText(imageLabel, canvas.width / 2, canvas.height / 2);
+      context.font = '28px sans-serif';
+      context.fillText('isolated R3C personal media', canvas.width / 2, canvas.height / 2 + 58);
+      return canvas.toDataURL('image/png');
+    },
+    { imageLabel: label, start: startColour, end: endColour },
+  );
+  return Buffer.from(dataUrl.split(',')[1] ?? '', 'base64');
+}
+
+async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
+  await page.evaluate((value) => {
+    localStorage.setItem('oma-verstas.theme', value);
+    document.documentElement.setAttribute('data-theme', value);
+  }, theme);
+}
+
+async function expectLoadedImages(scope: Locator): Promise<void> {
+  const images = scope.locator('img');
+  await expect(images.first()).toBeVisible();
+  await expect
+    .poll(async () =>
+      images.evaluateAll((rows) =>
+        rows.every(
+          (row) => row instanceof HTMLImageElement && row.complete && row.naturalWidth > 0,
+        ),
+      ),
+    )
+    .toBe(true);
+}
+
+async function expectNoOverflow(page: Page): Promise<void> {
+  const dimensions = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+}
+
+async function capture(page: Page, filename: string): Promise<void> {
+  if (!evidenceDirectory) return;
+  await mkdir(evidenceDirectory, { recursive: true });
+  await page.screenshot({ path: join(evidenceDirectory, filename), fullPage: false });
+}

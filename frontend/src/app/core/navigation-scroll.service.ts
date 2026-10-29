@@ -50,6 +50,19 @@ export class NavigationScrollService {
     this.viewport.setHistoryScrollRestoration('auto');
   }
 
+  restorePosition(position: [number, number]): void {
+    const normalized: [number, number] = [
+      Number.isFinite(position[0]) ? Math.max(0, Math.floor(position[0])) : 0,
+      Number.isFinite(position[1]) ? Math.max(0, Math.floor(position[1])) : 0,
+    ];
+    this.cancelPendingRetry();
+    this.retry(
+      () => this.positionIsReachable(normalized),
+      () => this.viewport.scrollToPosition(normalized),
+      () => this.viewport.scrollToPosition(normalized),
+    );
+  }
+
   private restore(event: Scroll): void {
     this.cancelPendingRetry();
 

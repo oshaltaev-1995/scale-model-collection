@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router, Routes } from '@angular/router';
+import { CanActivateFn, CanDeactivateFn, Router, Routes } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 
 import { AuthPage } from './auth/auth-page';
@@ -98,6 +98,13 @@ export const messagingExchangeGuard: CanActivateFn = () => {
     .load()
     .pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/home']))));
 };
+
+interface PendingChangesComponent {
+  canDeactivate(): boolean | Promise<boolean>;
+}
+
+export const pendingChangesGuard: CanDeactivateFn<PendingChangesComponent> = (component) =>
+  component.canDeactivate();
 
 export const communityNetworkGuard: CanActivateFn = () => {
   const capabilities = inject(RuntimeCapabilityService);
@@ -362,6 +369,7 @@ export const routes: Routes = [
   },
   {
     path: 'items/:itemId',
+    canDeactivate: [pendingChangesGuard],
     loadComponent: () => import('./collections/item-page').then((module) => module.ItemPage),
   },
   {

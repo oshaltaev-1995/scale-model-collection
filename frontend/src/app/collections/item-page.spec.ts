@@ -1,8 +1,9 @@
-import { signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { of, Subject, throwError } from 'rxjs';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import {
@@ -23,6 +24,10 @@ import { CatalogueService } from '../core/catalogue.service';
 import { ExchangeService } from '../core/exchange.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ItemPage } from './item-page';
+import { pendingChangesGuard } from '../app.routes';
+
+@Component({ template: '<h1>Collection list</h1>' })
+class CollectionRouteTarget {}
 
 const baseItem: CollectionItem = {
   id: 'item-a',
@@ -669,6 +674,10 @@ async function render(
   overrides: Record<string, ReturnType<typeof vi.fn>> = {},
   exchangeOverrides: Record<string, ReturnType<typeof vi.fn>> = {},
   capabilityEnabled = true,
+  routeStreams?: {
+    paramMap: Observable<ReturnType<typeof convertToParamMap>>;
+    queryParamMap: Observable<ReturnType<typeof convertToParamMap>>;
+  },
 ) {
   const api = makeApi(item, withMedia, withCharacteristics, withHistory, acquisition);
   Object.assign(api, overrides);
@@ -708,6 +717,8 @@ async function render(
       {
         provide: ActivatedRoute,
         useValue: {
+          paramMap: routeStreams?.paramMap ?? of(convertToParamMap({ itemId: item.id })),
+          queryParamMap: routeStreams?.queryParamMap ?? of(convertToParamMap({})),
           snapshot: {
             paramMap: convertToParamMap({ itemId: item.id }),
             queryParamMap: convertToParamMap({}),
@@ -731,6 +742,8 @@ function click(fixture: ComponentFixture<ItemPage>, text: string): void {
 
 interface EditorHarness {
   editing: () => boolean;
+  loading: () => boolean;
+  error: () => string;
   draft: () => CollectionItem | null;
   acquisitionSeller: string;
   acquisitionSource: string;
@@ -767,6 +780,14 @@ interface EditorHarness {
   startEdit(): void;
   cancelEdit(): void;
   retryEditorData(): void;
+  canDeactivate(): boolean | Promise<boolean>;
+  hasDirtyDrafts(): boolean;
+  sectionDirty(
+    section: 'overview' | 'acquisition' | 'packaging' | 'tags' | 'characteristics',
+  ): boolean;
+  warnBeforeUnload(event: BeforeUnloadEvent): void;
+  stayOnItem(): void;
+  discardUnsavedChanges(): void;
   assignedTags: () => { id: string; name: string }[];
   tagDraftIds: () => string[];
   tagsStatus: () => string;
@@ -1312,6 +1333,177 @@ describe('ItemPage collector view and edit modes', () => {
     click(fixture, 'Cancel');
     expect(api.updateItem).not.toHaveBeenCalled();
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain(baseItem.name);
+  });
+
+  it('keeps the newest route identity when an older item and its history finish late', async () => {
+    const params = new BehaviorSubject(convertToParamMap({ itemId: 'item-a' }));
+    const queries = new BehaviorSubject(convertToParamMap({}));
+    const itemA = new Subject<CollectionItem>();
+    const itemB = new Subject<CollectionItem>();
+    const historyA = new Subject<TimelineEntry[]>();
+    const getItem = vi.fn((id: string, derivative?: string) => {
+      if (derivative) return of({ ...baseItem, id, name: id === 'item-b' ? 'Item B' : 'Item A' });
+      return id === 'item-a' ? itemA : itemB;
+    });
+    const getTimeline = vi.fn((id: string) => (id === 'item-a' ? historyA : of([])));
+    const { fixture } = await render(
+      baseItem,
+      false,
+      false,
+      false,
+      null,
+      { getItem, getTimeline },
+      {},
+      true,
+      { paramMap: params, queryParamMap: queries },
+    );
+
+    params.next(convertToParamMap({ itemId: 'item-b' }));
+    itemB.next({ ...baseItem, id: 'item-b', name: 'Item B' });
+    fixture.detectChanges();
+    expect(editor(fixture).item()?.id).toBe('item-b');
+    expect(fixture.nativeElement.querySelector('#item-title')?.textContent).toContain('Item B');
+
+    itemA.next({ ...baseItem, name: 'Late Item A' });
+    historyA.next([
+      {
+        kind: 'custom_event',
+        source_id: 'event-a',
+        event_type: 'note',
+        status: 'active',
+        date: {
+          precision: 'exact_day',
+          start: '2026-01-01',
+          end: null,
+          display_text: null,
+        },
+        created_at: '2026-01-01T00:00:00Z',
+        title: 'Late A history',
+        notes: null,
+        amount: null,
+        currency: null,
+      },
+    ]);
+    fixture.detectChanges();
+    expect(editor(fixture).item()?.id).toBe('item-b');
+    expect(fixture.nativeElement.textContent).not.toContain('Late Item A');
+    expect(fixture.nativeElement.textContent).not.toContain('Late A history');
+  });
+
+  it('ignores an older route error and finalizer while the next item is still loading', async () => {
+    const params = new BehaviorSubject(convertToParamMap({ itemId: 'item-a' }));
+    const queries = new BehaviorSubject(convertToParamMap({}));
+    const itemA = new Subject<CollectionItem>();
+    const itemB = new Subject<CollectionItem>();
+    const { fixture } = await render(
+      baseItem,
+      false,
+      false,
+      false,
+      null,
+      {
+        getItem: vi.fn((id: string, derivative?: string) =>
+          derivative ? of({ ...baseItem, id }) : id === 'item-a' ? itemA : itemB,
+        ),
+      },
+      {},
+      true,
+      { paramMap: params, queryParamMap: queries },
+    );
+    const page = editor(fixture);
+
+    params.next(convertToParamMap({ itemId: 'item-b' }));
+    itemA.error(new Error('late A failure'));
+    fixture.detectChanges();
+    expect(page.loading()).toBe(true);
+    expect(page.error()).toBe('');
+
+    itemB.next({ ...baseItem, id: 'item-b', name: 'Item B' });
+    itemB.complete();
+    fixture.detectChanges();
+    expect(page.loading()).toBe(false);
+    expect(page.item()?.id).toBe('item-b');
+  });
+
+  it('uses an accessible leave-or-stay dialog only for dirty drafts', async () => {
+    const { fixture } = await render(baseItem, false, false);
+    click(fixture, 'Edit');
+    editor(fixture).draft()!.name = 'Unsaved collector name';
+    fixture.detectChanges();
+    const page = editor(fixture);
+    expect(page.hasDirtyDrafts()).toBe(true);
+
+    const stayDecision = page.canDeactivate() as Promise<boolean>;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="alertdialog"]')).not.toBeNull();
+    page.stayOnItem();
+    await expect(stayDecision).resolves.toBe(false);
+    expect(page.editing()).toBe(true);
+
+    const leaveDecision = page.canDeactivate() as Promise<boolean>;
+    fixture.detectChanges();
+    page.discardUnsavedChanges();
+    await expect(leaveDecision).resolves.toBe(true);
+  });
+
+  it('warns on refresh only for a real draft and clears only the section that was saved', async () => {
+    const { fixture } = await render(baseItem, true, true, false, acquisitionRecord);
+    const page = editor(fixture);
+    const cleanEvent = {
+      preventDefault: vi.fn(),
+      returnValue: undefined,
+    } as unknown as BeforeUnloadEvent;
+    page.warnBeforeUnload(cleanEvent);
+    expect(cleanEvent.preventDefault).not.toHaveBeenCalled();
+
+    page.startEdit();
+    page.draft()!.name = 'Saved overview';
+    page.acquisitionSeller = 'Unsaved seller';
+    expect(page.sectionDirty('overview')).toBe(true);
+    expect(page.sectionDirty('acquisition')).toBe(true);
+    const dirtyEvent = {
+      preventDefault: vi.fn(),
+      returnValue: undefined,
+    } as unknown as BeforeUnloadEvent;
+    page.warnBeforeUnload(dirtyEvent);
+    expect(dirtyEvent.preventDefault).toHaveBeenCalledOnce();
+
+    page.saveOverview();
+    expect(page.sectionDirty('overview')).toBe(false);
+    expect(page.sectionDirty('acquisition')).toBe(true);
+    expect(page.hasDirtyDrafts()).toBe(true);
+  });
+
+  it('does not let a completed write for item A overwrite item B', async () => {
+    const params = new BehaviorSubject(convertToParamMap({ itemId: 'item-a' }));
+    const queries = new BehaviorSubject(convertToParamMap({}));
+    const update = new Subject<CollectionItem>();
+    const getItem = vi.fn((id: string) =>
+      of({ ...baseItem, id, name: id === 'item-a' ? 'Item A' : 'Item B' }),
+    );
+    const { fixture } = await render(
+      baseItem,
+      false,
+      false,
+      false,
+      null,
+      { getItem, updateItem: vi.fn(() => update) },
+      {},
+      true,
+      { paramMap: params, queryParamMap: queries },
+    );
+    click(fixture, 'Edit');
+    editor(fixture).draft()!.name = 'Saved A';
+    editor(fixture).saveOverview();
+
+    params.next(convertToParamMap({ itemId: 'item-b' }));
+    fixture.detectChanges();
+    update.next({ ...baseItem, name: 'Saved A' });
+    update.complete();
+    fixture.detectChanges();
+
+    expect(editor(fixture).item()?.id).toBe('item-b');
+    expect(editor(fixture).item()?.name).toBe('Item B');
   });
 
   it('edits, saves, and resets an optional visual shade independently of Colour text', async () => {
@@ -1887,6 +2079,41 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain(
       'Refresh status',
     );
+  });
+
+  it('cancels the previous item media poll when route identity changes', async () => {
+    vi.useFakeTimers();
+    const params = new BehaviorSubject(convertToParamMap({ itemId: 'item-a' }));
+    const queries = new BehaviorSubject(convertToParamMap({}));
+    const processing = [
+      {
+        ...media[0],
+        collection_item_id: 'item-a',
+        processing_status: 'processing' as const,
+        derivatives: [],
+      },
+    ];
+    const listMedia = vi.fn((itemId: string) => of(itemId === 'item-a' ? processing : []));
+    await render(
+      baseItem,
+      true,
+      true,
+      false,
+      null,
+      {
+        getItem: vi.fn((id: string) => of({ ...baseItem, id })),
+        listMedia,
+      },
+      {},
+      true,
+      { paramMap: params, queryParamMap: queries },
+    );
+
+    params.next(convertToParamMap({ itemId: 'item-b' }));
+    await vi.advanceTimersByTimeAsync(20_000);
+
+    expect(listMedia.mock.calls.filter(([itemId]) => itemId === 'item-a')).toHaveLength(1);
+    expect(listMedia.mock.calls.filter(([itemId]) => itemId === 'item-b')).toHaveLength(1);
   });
 
   it('polls to backend-authoritative ready state and recovers a polling failure manually', async () => {
@@ -3075,5 +3302,87 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(createCustomEvent).toHaveBeenCalledTimes(1);
     expect(getTimeline).toHaveBeenCalledTimes(2);
     expect(page.historyActionError()).toBe('');
+  });
+});
+
+describe('ItemPage real router continuity', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('reuses the route safely and blocks a dirty departure until the collector decides', async () => {
+    const api = makeApi(baseItem, false, false, false, null);
+    const getItem = vi.fn((id: string, derivative?: string) =>
+      of({
+        ...baseItem,
+        id,
+        name: id === 'item-a' ? 'Route item A' : 'Route item B',
+        ...(derivative ? { display_delivery_state: 'none' as const } : {}),
+      }),
+    );
+    Object.assign(api, { getItem });
+    await TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          {
+            path: 'items/:itemId',
+            component: ItemPage,
+            canDeactivate: [pendingChangesGuard],
+          },
+          { path: 'collections', component: CollectionRouteTarget },
+        ]),
+        { provide: CollectionService, useValue: api },
+        {
+          provide: CatalogueService,
+          useValue: {
+            getItem: api.getCatalogueItem,
+            getProvenance: api.getCatalogueItemProvenance,
+            listItems: (query: { q?: string }) => api.searchCatalogueItems(query.q ?? ''),
+          },
+        },
+        {
+          provide: ExchangeService,
+          useValue: {
+            getOwnerState: vi.fn(() =>
+              of({ offered: false, effectively_public: false, reason: 'no_offer', offer: null }),
+            ),
+            offer: vi.fn(),
+            withdraw: vi.fn(),
+            ownerErrorMessage: () => 'Exchange unavailable',
+          },
+        },
+        {
+          provide: RuntimeCapabilityService,
+          useValue: { messagingExchangeEnabled: signal(false), load: () => of(false) },
+        },
+      ],
+    }).compileComponents();
+    const harness = await RouterTestingHarness.create('/items/item-a');
+    expect(harness.routeNativeElement?.querySelector('#item-title')?.textContent).toContain(
+      'Route item A',
+    );
+
+    await harness.navigateByUrl('/items/item-b', ItemPage);
+    expect(harness.routeNativeElement?.querySelector('#item-title')?.textContent).toContain(
+      'Route item B',
+    );
+    const page = harness.routeDebugElement
+      ?.componentInstance as ItemPage as unknown as EditorHarness;
+    page.startEdit();
+    page.draft()!.name = 'Dirty B';
+    harness.detectChanges();
+
+    const stayNavigation = TestBed.inject(Router).navigateByUrl('/collections');
+    await new Promise((resolve) => setTimeout(resolve));
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('[role="alertdialog"]')).not.toBeNull();
+    page.stayOnItem();
+    expect(await stayNavigation).toBe(false);
+    expect(TestBed.inject(Router).url).toBe('/items/item-b');
+
+    const leaveNavigation = TestBed.inject(Router).navigateByUrl('/collections');
+    await new Promise((resolve) => setTimeout(resolve));
+    harness.detectChanges();
+    page.discardUnsavedChanges();
+    expect(await leaveNavigation).toBe(true);
+    expect(harness.routeNativeElement?.textContent).toContain('Collection list');
   });
 });

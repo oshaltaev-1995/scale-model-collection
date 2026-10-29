@@ -820,6 +820,17 @@ app-item-page {
     font-weight: 600;
   }
 
+  .unsaved-state,
+  .edit-disclosure > summary small.unsaved-state {
+    color: var(--smc-warning);
+    font-size: 0.78rem;
+    font-weight: 750;
+  }
+
+  h3 .unsaved-state {
+    margin-inline-start: 0.6rem;
+  }
+
   .edit-disclosure .panel {
     background: var(--smc-surface);
     border-radius: 0.65rem;
@@ -1129,6 +1140,14 @@ app-item-page {
     overflow-y: auto;
     padding: clamp(1rem, 3vw, 1.5rem);
     width: min(100%, 42rem);
+  }
+
+  .unsaved-dialog {
+    width: min(100%, 32rem);
+  }
+
+  .unsaved-dialog .form-actions {
+    justify-content: flex-end;
   }
 
   .flash {

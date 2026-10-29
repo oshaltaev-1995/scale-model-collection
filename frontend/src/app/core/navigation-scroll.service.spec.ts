@@ -138,6 +138,14 @@ describe('NavigationScrollService', () => {
     expect(viewport.scrollToPosition).toHaveBeenCalledWith([0, 0]);
   });
 
+  it('restores an explicit bounded return position through the shared retry path', async () => {
+    service.restorePosition([Number.NaN, -20]);
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(viewport.scrollToPosition).toHaveBeenCalledOnce();
+    expect(viewport.scrollToPosition).toHaveBeenCalledWith([0, 0]);
+  });
+
   it('waits for an asynchronously rendered fragment target', async () => {
     router.url = '/notifications';
     service.start();

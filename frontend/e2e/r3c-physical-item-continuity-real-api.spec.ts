@@ -20,16 +20,18 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   page,
 }) => {
   test.setTimeout(300_000);
+  page.setDefaultTimeout(15_000);
   await login(context);
 
   await page.setViewportSize({ width: 1440, height: 950 });
-  await setTheme(page, 'light');
   await page.goto(`${englishOrigin}/collections`);
+  await setTheme(page, 'light');
   await page.getByLabel('Search items').fill('R3B physical model');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByRole('button', { name: 'Gallery', exact: true }).click();
   const originalLink = page.getByRole('link', { name: 'My R3B physical model', exact: true });
   await expect(originalLink).toBeVisible();
+  await expect(originalLink).toHaveAttribute('href', /returnContext=/u);
   await expectNoOverflow(page);
   await capture(page, '01-list-context-en-light-1440.png');
 
@@ -80,7 +82,7 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await page.goForward();
   await expect(page.getByLabel('Search items')).toHaveValue('R3B physical model');
 
-  await page.getByRole('button', { name: 'Clear search' }).click();
+  await page.locator('.search-clear').click();
   await page.getByRole('button', { name: 'Quick Add' }).click();
   await page.getByLabel('Item name').fill('R3C photo workspace model');
   await page.getByRole('button', { name: 'Save and add details' }).click();
@@ -151,7 +153,7 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   page.once('dialog', (dialog) => dialog.accept());
   await page
     .locator('.manage-card')
-    .getByRole('button', { name: /Удалить фото 1/u })
+    .getByRole('button', { name: /Удалить фотографию 1/u })
     .click();
   await expect(page.locator('.manage-card')).toHaveCount(0);
   await page.getByRole('button', { name: 'Завершить управление' }).click();

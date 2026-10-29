@@ -16,6 +16,7 @@ test('local primary and order survive reload and an offline localized restart', 
   page,
 }) => {
   test.setTimeout(180_000);
+  page.setDefaultTimeout(15_000);
   const apiMutations: string[] = [];
   await page.route('**/api/v1/**', (route) => {
     if (!['GET', 'HEAD'].includes(route.request().method())) {
@@ -70,19 +71,36 @@ test('local primary and order survive reload and an offline localized restart', 
     document.documentElement.setAttribute('data-theme', 'dark');
   });
   await expect(page.getByRole('button', { name: /R3C local model/u })).toBeVisible();
-  await page.evaluate(async () => {
-    if ('serviceWorker' in navigator) await navigator.serviceWorker.ready;
-  });
+  await waitForInstalledShell(page, 'ru');
   await page.context().setOffline(true);
   await page.reload();
   await page.getByRole('button', { name: /R3C local model/u }).click();
-  await expect(page.locator('.photo-grid figure').first()).toContainText('third.png');
-  await expect(page.locator('.photo-grid figure').first()).toContainText('Основное фото');
-  await expectLoadedImage(page.locator('.photo-grid figure').first().locator('img'));
+  const offlinePrimary = page.locator('.photo-grid figure').first();
+  await expect(offlinePrimary).toContainText('third.png');
+  await expect(offlinePrimary).toContainText('Основное фото');
+  await expectLoadedImage(offlinePrimary.locator('img'));
+  await offlinePrimary.scrollIntoViewIfNeeded();
   await expectNoOverflow(page);
   await capture(page, '08-local-offline-reload-ru-dark-320.png');
   expect(apiMutations).toEqual([]);
 });
+
+async function waitForInstalledShell(page: Page, locale: 'en' | 'ru'): Promise<void> {
+  await page.waitForFunction(async () => {
+    if (!('serviceWorker' in navigator)) return false;
+    const registration = await navigator.serviceWorker.ready;
+    return Boolean(registration.active);
+  });
+  if (!(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)))) {
+    await page.reload();
+  }
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await page.reload();
+  await page.waitForFunction(async (activeLocale) => {
+    const state = await fetch(`/${activeLocale}/ngsw/state`).then((response) => response.text());
+    return !state.includes('Latest manifest hash: none');
+  }, locale);
+}
 
 async function syntheticPng(page: Page, label: string, colour: string): Promise<Buffer> {
   const dataUrl = await page.evaluate(

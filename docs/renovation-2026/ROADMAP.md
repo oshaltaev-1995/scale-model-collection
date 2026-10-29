@@ -157,17 +157,22 @@ implemented and verified the first separately authorized slice at repository/pac
 [R3 Personal Collection Contracts](design/R3-personal-collection-contracts.md) distinguish existing,
 implemented, missing and proposed behavior and retain the remaining separate authorization gates:
 
-1. **R3B — Owner personal-image resolver and Collection-card vertical slice (`PASS`, with R3B.1/
-   R3B.2/R3B.3 local corrective `PASS`).** One set-wise
+1. **R3B — Owner personal-image resolver and Collection-card vertical slice (`PASS`, cumulative
+   independent acceptance at `57fda5ac...`).** One set-wise
    owner-private resolver for ready personal primary/ordered photo → eligible published Catalogue
    photograph/prototype illustration → placeholder. Use it on server list/card/detail with explicit
    source/delivery state, no copied bytes, public-personal-media expansion or N+1 SQL. Tested code:
    `470ae2073eaf1dbf325c537bafaeff69197023b9`; R3B.2 bounded recovery/upload tested code
    `68723561ca602e8200be023a09e74dbf7314e979`; R3B.3 Home occurrence-isolation tested code
-   `2a29b22949a45b6704579e7239e193b6c81f45d6`; production `NOT TESTED`.
-2. **R3C — Physical-item and photo workspace continuity.** Preserve every physical-item fact while
-   improving route-driven identity, edit/error focus, dirty navigation, list return context and
-   coherent 1/2/10-photo primary/order/delete behavior. Broad visual-system polish remains R6.
+   `2a29b22949a45b6704579e7239e193b6c81f45d6`; cumulative accepted HEAD
+   `57fda5ac552df68854d4a9d5d69e7469307451e4`; production `NOT TESTED`.
+2. **R3C — Physical-item and photo workspace continuity (local `PASS`, independent acceptance
+   pending).** Route-driven identity and exact async fencing now preserve the selected physical
+   item; section-specific dirty baselines, focused Stay/Leave, bounded Collection return context
+   and coherent server/local primary/order/delete behavior are implemented. Existing Portable ZIP
+   v1.3 restores primary/order; no server schema or IndexedDB version changed. Tested application
+   `cfb7ae77b9ddb085cadf8b7a90b12cd809b58dee`; production `NOT TESTED`. Broad visual-system polish
+   remains R6.
 3. **R3D — Single-scope Collection Navigator.** Retain existing filters and natural sorts, then add
    exact/date/seller/price/presence semantics and durable Apply/Clear/refresh/Back/Forward/item-return
    URL state for one Collection.
@@ -181,8 +186,7 @@ implemented, missing and proposed behavior and retain the remaining separate aut
 R3A recommends an optional personal `issue_number` and the label/semantics **Acquisition price**;
 both remain proposals for their affected slices. The source-verified contract creates no second
 Collection system, synchronization service, migration or public financial/personal-media
-projection. R3B and its corrective packages do not automatically authorize R3C or any later
-package.
+projection. R3C does not automatically authorize R3D or any later package.
 
 ## Cross-package invariants
 

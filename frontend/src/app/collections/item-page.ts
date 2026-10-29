@@ -648,6 +648,18 @@ export class ItemPage implements OnInit, OnDestroy {
   private overviewSnapshot(): string {
     const draft = this.draft();
     if (!draft) return '';
+    return this.overviewSnapshotFor(draft, {
+      precision: this.productionPrecision,
+      start: this.productionStart,
+      end: this.productionEnd,
+      display: this.productionDisplay,
+    });
+  }
+
+  private overviewSnapshotFor(
+    draft: CollectionItem,
+    production: { precision: string; start: string; end: string; display: string },
+  ): string {
     return stableSnapshot({
       name: draft.name,
       vehicle_type: draft.vehicle_type,
@@ -664,11 +676,46 @@ export class ItemPage implements OnInit, OnDestroy {
       category_id: draft.category_id,
       description: draft.description,
       private_notes: draft.private_notes,
-      productionPrecision: this.productionPrecision,
-      productionStart: this.productionStart,
-      productionEnd: this.productionEnd,
-      productionDisplay: this.productionDisplay,
+      productionPrecision: production.precision,
+      productionStart: production.start,
+      productionEnd: production.end,
+      productionDisplay: production.display,
     });
+  }
+
+  private mergeOverviewDraft(
+    authoritative: CollectionItem,
+    current: CollectionItem,
+  ): CollectionItem {
+    return {
+      ...structuredClone(authoritative),
+      name: current.name,
+      vehicle_type: current.vehicle_type,
+      prototype_brand: current.prototype_brand,
+      prototype_model: current.prototype_model,
+      model_manufacturer: current.model_manufacturer,
+      model_number: current.model_number,
+      article_number: current.article_number,
+      series: current.series,
+      scale: current.scale,
+      colour: current.colour,
+      colour_hex: current.colour_hex,
+      production_date: current.production_date,
+      condition: current.condition,
+      category_id: current.category_id,
+      description: current.description,
+      private_notes: current.private_notes,
+    };
+  }
+
+  private adoptAuthoritativeItem(updated: CollectionItem): void {
+    const currentDraft = this.draft();
+    this.item.set(updated);
+    if (this.editing() && currentDraft) {
+      Object.assign(currentDraft, this.mergeOverviewDraft(updated, currentDraft));
+      return;
+    }
+    this.draft.set(structuredClone(updated));
   }
 
   private acquisitionSnapshot(): string {
@@ -684,6 +731,34 @@ export class ItemPage implements OnInit, OnDestroy {
       currency: this.acquisitionCurrency,
       notes: this.acquisitionNotes,
     });
+  }
+
+  private acquisitionDraftState() {
+    return {
+      type: this.acquisitionType,
+      precision: this.acquisitionPrecision,
+      start: this.acquisitionStart,
+      end: this.acquisitionEnd,
+      display: this.acquisitionDisplay,
+      seller: this.acquisitionSeller,
+      source: this.acquisitionSource,
+      price: this.acquisitionPrice,
+      currency: this.acquisitionCurrency,
+      notes: this.acquisitionNotes,
+    };
+  }
+
+  private restoreAcquisitionDraft(state: ReturnType<ItemPage['acquisitionDraftState']>): void {
+    this.acquisitionType = state.type;
+    this.acquisitionPrecision = state.precision;
+    this.acquisitionStart = state.start;
+    this.acquisitionEnd = state.end;
+    this.acquisitionDisplay = state.display;
+    this.acquisitionSeller = state.seller;
+    this.acquisitionSource = state.source;
+    this.acquisitionPrice = state.price;
+    this.acquisitionCurrency = state.currency;
+    this.acquisitionNotes = state.notes;
   }
 
   private packagingSnapshot(): string {
@@ -703,6 +778,42 @@ export class ItemPage implements OnInit, OnDestroy {
       currency: this.packagingCurrency,
       notes: this.packagingNotes,
     });
+  }
+
+  private packagingDraftState() {
+    return {
+      editId: this.packagingEditId,
+      presence: this.packagingPresence,
+      kind: this.packagingKind,
+      condition: this.packagingCondition,
+      description: this.packagingDescription,
+      precision: this.packagingPrecision,
+      start: this.packagingStart,
+      end: this.packagingEnd,
+      display: this.packagingDisplay,
+      seller: this.packagingSeller,
+      source: this.packagingSource,
+      price: this.packagingPrice,
+      currency: this.packagingCurrency,
+      notes: this.packagingNotes,
+    };
+  }
+
+  private restorePackagingDraft(state: ReturnType<ItemPage['packagingDraftState']>): void {
+    this.packagingEditId = state.editId;
+    this.packagingPresence = state.presence;
+    this.packagingKind = state.kind;
+    this.packagingCondition = state.condition;
+    this.packagingDescription = state.description;
+    this.packagingPrecision = state.precision;
+    this.packagingStart = state.start;
+    this.packagingEnd = state.end;
+    this.packagingDisplay = state.display;
+    this.packagingSeller = state.seller;
+    this.packagingSource = state.source;
+    this.packagingPrice = state.price;
+    this.packagingCurrency = state.currency;
+    this.packagingNotes = state.notes;
   }
 
   private tagsSnapshot(): string {
@@ -1234,8 +1345,7 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (updated) => {
           if (!this.isCurrentEpisode(current.id, generation)) return;
-          this.item.set(updated);
-          this.draft.set(structuredClone(updated));
+          this.adoptAuthoritativeItem(updated);
           this.catalogueSuggestions.set([]);
           this.catalogueSearchResults.set([]);
           this.saved.set($localize`:@@catalogueLinked:Catalogue reference linked.`);
@@ -1328,8 +1438,7 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (updated) => {
           if (!this.isCurrentEpisode(current.id, generation)) return;
-          this.item.set(updated);
-          this.draft.set(structuredClone(updated));
+          this.adoptAuthoritativeItem(updated);
           this.catalogueReference.set(null);
           this.saved.set($localize`:@@catalogueUnlinked:Catalogue reference unlinked.`);
           this.loadCatalogueReference(updated);
@@ -2066,9 +2175,22 @@ export class ItemPage implements OnInit, OnDestroy {
       )
       .subscribe({
         next: () => {
-          if (this.isCurrentEpisode(row.collection_item_id, generation)) {
-            this.refreshMedia(row.collection_item_id);
+          if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
+          const remaining = this.media().filter((candidate) => candidate.id !== row.id);
+          this.media.set(remaining);
+          if (this.selectedMediaId() === row.id) {
+            this.selectedMediaId.set(
+              remaining.find((candidate) => candidate.processing_status === 'ready')?.id ?? '',
+            );
           }
+          if (this.photoViewerMediaId() === row.id) this.photoViewerMediaId.set('');
+          this.failedMediaImages.update((failures) =>
+            Object.fromEntries(
+              Object.entries(failures).filter(([key]) => !key.startsWith(`${row.id}:`)),
+            ),
+          );
+          this.invalidateRemovedPersonalProjection(remaining);
+          this.refreshMedia(row.collection_item_id);
         },
         error: () => {
           if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
@@ -2188,8 +2310,7 @@ export class ItemPage implements OnInit, OnDestroy {
     const generation = this.itemEpisodeGeneration;
     this.api.getItem(item.id).subscribe((updated) => {
       if (!this.isCurrentEpisode(item.id, generation)) return;
-      this.item.set(updated);
-      if (!this.editing()) this.draft.set(structuredClone(updated));
+      this.adoptAuthoritativeItem(updated);
       this.loadCollectionContext(updated);
       this.loadHistory(updated.id);
       this.loadSupportingRecords(updated.id, !this.editing());
@@ -2844,8 +2965,7 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (updated) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.item.set(updated);
-          this.draft.set(structuredClone(updated));
+          this.adoptAuthoritativeItem(updated);
           this.loadHistory(updated.id);
         },
         error: () => {
@@ -2926,6 +3046,7 @@ export class ItemPage implements OnInit, OnDestroy {
       this.focusEditorControl('name');
       return;
     }
+    const submittedSnapshot = this.overviewSnapshot();
     this.clearMessages();
     this.saving.set(true);
     this.api
@@ -2955,13 +3076,35 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (updated) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
+          const hasNewerDraft = this.overviewSnapshot() !== submittedSnapshot;
+          const newerDraft = this.draft();
+          const newerProduction = {
+            precision: this.productionPrecision,
+            start: this.productionStart,
+            end: this.productionEnd,
+            display: this.productionDisplay,
+          };
           this.item.set(updated);
-          this.draft.set(structuredClone(updated));
-          this.productionPrecision = updated.production_date?.precision ?? '';
-          this.productionStart = updated.production_date?.start ?? '';
-          this.productionEnd = updated.production_date?.end ?? '';
-          this.productionDisplay = updated.production_date?.display_text ?? '';
-          this.overviewBaseline = this.overviewSnapshot();
+          const savedProduction = {
+            precision: updated.production_date?.precision ?? '',
+            start: updated.production_date?.start ?? '',
+            end: updated.production_date?.end ?? '',
+            display: updated.production_date?.display_text ?? '',
+          };
+          this.overviewBaseline = this.overviewSnapshotFor(updated, savedProduction);
+          if (hasNewerDraft && newerDraft) {
+            Object.assign(newerDraft, this.mergeOverviewDraft(updated, newerDraft));
+            this.productionPrecision = newerProduction.precision;
+            this.productionStart = newerProduction.start;
+            this.productionEnd = newerProduction.end;
+            this.productionDisplay = newerProduction.display;
+          } else {
+            this.draft.set(structuredClone(updated));
+            this.productionPrecision = savedProduction.precision;
+            this.productionStart = savedProduction.start;
+            this.productionEnd = savedProduction.end;
+            this.productionDisplay = savedProduction.display;
+          }
           this.showSaved($localize`:@@overviewSaved:Overview saved.`);
         },
         error: (reason: unknown) => {
@@ -2993,6 +3136,7 @@ export class ItemPage implements OnInit, OnDestroy {
             ? this.historicalDate('exact_day', String(this.values()[definition.id]), '', '')
             : this.values()[definition.id],
       }));
+    const submittedSnapshot = this.characteristicsSnapshot();
     this.characteristicsError.set('');
     this.characteristicsPending.set(true);
     this.api
@@ -3005,8 +3149,12 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (rows) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.applyCharacteristicValues(rows);
-          this.characteristicsBaseline = this.characteristicsSnapshot();
+          const hasNewerDraft = this.characteristicsSnapshot() !== submittedSnapshot;
+          const authoritative = Object.fromEntries(
+            rows.map((row) => [row.definition_id, row.value]),
+          );
+          this.applyCharacteristicValues(rows, !hasNewerDraft);
+          this.characteristicsBaseline = stableSnapshot(authoritative);
           this.showSaved($localize`:@@characteristicsSaved:Characteristics saved.`);
         },
         error: () => {
@@ -3057,6 +3205,7 @@ export class ItemPage implements OnInit, OnDestroy {
       currency: this.acquisitionPrice ? this.acquisitionCurrency : null,
       notes: this.acquisitionNotes || null,
     };
+    const submittedSnapshot = this.acquisitionSnapshot();
     this.acquisitionPending.set(true);
     this.api
       .putAcquisition(item.id, input)
@@ -3068,9 +3217,12 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (row) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
+          const hasNewerDraft = this.acquisitionSnapshot() !== submittedSnapshot;
+          const newerDraft = this.acquisitionDraftState();
           this.acquisition.set(row);
           this.applyAcquisitionDraft(row);
           this.acquisitionBaseline = this.acquisitionSnapshot();
+          if (hasNewerDraft) this.restoreAcquisitionDraft(newerDraft);
           this.loadTimeline(item.id);
           this.showSaved($localize`:@@acquisitionSaved:Acquisition saved.`);
         },
@@ -3128,6 +3280,7 @@ export class ItemPage implements OnInit, OnDestroy {
       currency: this.packagingPrice ? this.packagingCurrency : null,
       notes: this.packagingNotes || null,
     };
+    const submittedSnapshot = this.packagingSnapshot();
     const operation = this.packagingEditId
       ? this.api.correctPackaging(item.id, this.packagingEditId, input)
       : this.api.createPackaging(item.id, input);
@@ -3140,12 +3293,15 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (row) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
+          const hasNewerDraft = this.packagingSnapshot() !== submittedSnapshot;
+          const newerDraft = this.packagingDraftState();
           this.applyPackagingRecords([
             row,
             ...this.packagingRecords().filter((candidate) => candidate.id !== row.id),
           ]);
           this.resetPackagingForm();
           this.packagingBaseline = this.packagingSnapshot();
+          if (hasNewerDraft) this.restorePackagingDraft(newerDraft);
           this.refreshPackaging(item.id);
           this.loadTimeline(item.id);
           this.showSaved($localize`:@@packagingSaved:Packaging history saved.`);
@@ -3212,8 +3368,7 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (updated) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.item.set(updated);
-          this.draft.set(structuredClone(updated));
+          this.adoptAuthoritativeItem(updated);
           this.actionMenuOpen.set(false);
           this.showSaved($localize`:@@holdingRoleSaved:Holding role updated.`);
         },
@@ -3452,8 +3607,7 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (updated) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.item.set(updated);
-          this.draft.set(structuredClone(updated));
+          this.adoptAuthoritativeItem(updated);
           this.actionMenuOpen.set(false);
           this.loadHistory(updated.id);
         },
@@ -3481,8 +3635,7 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: (updated) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.item.set(updated);
-          this.draft.set(structuredClone(updated));
+          this.adoptAuthoritativeItem(updated);
           this.actionMenuOpen.set(false);
           this.loadHistory(updated.id);
         },

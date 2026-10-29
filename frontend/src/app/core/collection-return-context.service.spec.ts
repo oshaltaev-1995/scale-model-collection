@@ -111,4 +111,38 @@ describe('CollectionReturnContextService', () => {
       expect(service.read(key, 'collector-a')).toBeNull();
     }
   });
+
+  it('bounds immutable return snapshots per account', () => {
+    const keys: string[] = [];
+    const startedAt = Date.now();
+    for (let index = 0; index < 36; index += 1) {
+      const key = service.createKey();
+      keys.push(key);
+      service.save(key, {
+        version: 1,
+        userId: 'collector-a',
+        savedAt: startedAt + index,
+        collectionId: 'collection-a',
+        section: 'collection',
+        view: 'gallery',
+        page: 1,
+        pageSize: 24,
+        search: `visit-${index}`,
+        sortBy: 'created_at',
+        sortDirection: 'desc',
+        filters: {},
+        tagIds: [],
+        scrollY: 0,
+        focusItemId: `item-${index}`,
+      });
+    }
+
+    expect(service.read(keys[0], 'collector-a')).toBeNull();
+    expect(service.read(keys.at(-1)!, 'collector-a')?.search).toBe('visit-35');
+    expect(
+      Object.keys(sessionStorage).filter((key) =>
+        key.startsWith('oma-verstas.collection-return.v1.'),
+      ),
+    ).toHaveLength(32);
+  });
 });

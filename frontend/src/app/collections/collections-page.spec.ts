@@ -9,6 +9,7 @@ import { CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { OnboardingService } from '../core/onboarding.service';
 import { NavigationScrollService } from '../core/navigation-scroll.service';
+import { CollectionReturnContextService } from '../core/collection-return-context.service';
 import { CollectionsPage } from './collections-page';
 
 const timestamps = {
@@ -78,6 +79,7 @@ interface PageHarness {
   itemsError: () => string;
   total: () => number;
   page: { (): number; set(value: number): void };
+  section: () => 'collection' | 'duplicate' | 'former' | 'archive' | 'deleted';
   collectionMutation: () => string | null;
   defaultInvariantViolation: () => boolean;
   status: () => string;
@@ -432,6 +434,43 @@ describe('CollectionsPage collection management', () => {
       expect.objectContaining({ q: 'Moskvich', scale: '1:43', tag_ids: ['tag-a'], page: 3 }),
     );
     expect(navigationScrollStub.restorePosition).toHaveBeenCalledWith([0, expect.any(Number)]);
+  });
+
+  it('lets a saved return section override a stale section query parameter', async () => {
+    page.chooseSection('duplicate');
+    page.rememberItemReturn('duplicate-item');
+    const key = page.returnContextKey();
+    fixture.destroy();
+    routeQuery = { returnContext: key, section: 'collection' };
+
+    fixture = TestBed.createComponent(CollectionsPage);
+    page = fixture.componentInstance as unknown as PageHarness;
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(page.section()).toBe('duplicate');
+  });
+
+  it('keeps earlier browser-history return snapshots immutable', async () => {
+    const contexts = TestBed.inject(CollectionReturnContextService);
+    page.search = 'First visit';
+    page.applySearch();
+    page.rememberItemReturn('item-first');
+    const firstKey = page.returnContextKey();
+    fixture.destroy();
+    routeQuery = { returnContext: firstKey };
+
+    fixture = TestBed.createComponent(CollectionsPage);
+    page = fixture.componentInstance as unknown as PageHarness;
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+    page.search = 'Second visit';
+    page.applySearch();
+    page.rememberItemReturn('item-second');
+
+    expect(page.returnContextKey()).not.toBe(firstKey);
+    expect(contexts.read(firstKey, 'collector-a')?.search).toBe('First visit');
+    expect(contexts.read(page.returnContextKey(), 'collector-a')?.search).toBe('Second visit');
   });
 
   it('clamps a stale return page and focuses the stable heading when the item no longer matches', async () => {

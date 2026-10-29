@@ -323,6 +323,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.initializeReturnContext();
     const requestedSection = this.route.snapshot.queryParamMap.get('section');
     if (
+      !this.pendingReturnContext &&
       ['collection', 'duplicate', 'former', 'archive', 'deleted'].includes(requestedSection ?? '')
     ) {
       this.section.set(
@@ -355,7 +356,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     const requested = this.route.snapshot.queryParamMap.get('returnContext');
     const userId = this.auth.user()?.id ?? '';
     const restored = requested && userId ? this.returnContexts.read(requested, userId) : null;
-    const key = restored ? requested! : this.returnContexts.createKey();
+    const key = this.returnContexts.createKey();
     this.returnContextKey.set(key);
     this.pendingReturnContext = restored;
     if (restored) this.applyReturnContext(restored);

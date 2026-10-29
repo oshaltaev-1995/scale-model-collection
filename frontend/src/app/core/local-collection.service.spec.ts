@@ -172,6 +172,49 @@ describe('LocalCollectionService', () => {
     ]);
   });
 
+  it('restores portable photo order independently from a later primary photo', async () => {
+    const source = await service.createCollection('Ordered photos');
+    const item = await service.saveItem(source.id, { name: 'Three-view model' });
+    const photoA = await service.addPhoto(
+      item.id,
+      new File([new Uint8Array([1, 1])], 'a.jpg', { type: 'image/jpeg' }),
+    );
+    const photoB = await service.addPhoto(
+      item.id,
+      new File([new Uint8Array([2, 2])], 'b.jpg', { type: 'image/jpeg' }),
+    );
+    const photoC = await service.addPhoto(
+      item.id,
+      new File([new Uint8Array([3, 3])], 'c.jpg', { type: 'image/jpeg' }),
+    );
+    await service.reorderPhotos(item.id, [photoA.id, photoB.id, photoC.id]);
+    await service.setPrimaryPhoto(item.id, photoC.id);
+
+    const archive = await service.exportPortableZip(source.id);
+    await service.importPortableZip(
+      new File([archive], 'ordered-photos.zip', { type: 'application/zip' }),
+    );
+    const restoredCollection = (await service.listCollections()).find(
+      (collection) => collection.id !== source.id,
+    )!;
+    const restoredItem = (await service.listItems(restoredCollection.id))[0];
+    const restored = await service.listPhotos(restoredItem.id);
+
+    expect(restored.map((photo) => photo.filename)).toEqual(['a.jpg', 'b.jpg', 'c.jpg']);
+    expect(restored.map((photo) => photo.isPrimary)).toEqual([false, false, true]);
+    expect(
+      await Promise.all(
+        restored.map(async (photo) => [
+          ...new Uint8Array(await (await service.photoBlob(photo)).arrayBuffer()),
+        ]),
+      ),
+    ).toEqual([
+      [1, 1],
+      [2, 2],
+      [3, 3],
+    ]);
+  });
+
   it('rejects unsafe paths before creating local data', async () => {
     const collection = await service.createCollection('Security source');
     await service.saveItem(collection.id, { name: 'Safe item' });

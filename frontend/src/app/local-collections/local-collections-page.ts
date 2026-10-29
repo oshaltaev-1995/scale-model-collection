@@ -50,6 +50,9 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected readonly showItemForm = signal(false);
   private editorPhotoGeneration = 0;
   private itemPhotoGeneration = 0;
+  private itemListGeneration = 0;
+  private operationGeneration = 0;
+  private destroyed = false;
   private photoFocusAfterRefresh = '';
   protected newCollectionName = '';
   protected search = '';
@@ -64,6 +67,9 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
+    this.operationGeneration += 1;
+    this.itemListGeneration += 1;
     this.editorPhotoGeneration += 1;
     this.itemPhotoGeneration += 1;
     this.revokeEditorPhotoUrls();
@@ -90,6 +96,10 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   protected async selectCollection(value: string): Promise<void> {
+    this.resetOperationContext();
+    this.editorPhotoGeneration += 1;
+    this.revokeEditorPhotoUrls();
+    this.photos.set([]);
     this.selectedId.set(value);
     this.persistSelectedCollection(value);
     this.selectedItem.set(null);
@@ -122,6 +132,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   protected async editItem(item: LocalCollectionItem): Promise<void> {
+    this.resetOperationContext();
     this.selectedItem.set(item);
     this.itemDraft = { ...item, characteristics: { ...item.characteristics } };
     this.showItemForm.set(true);
@@ -129,6 +140,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   protected cancelItem(): void {
+    this.resetOperationContext();
     this.editorPhotoGeneration += 1;
     this.selectedItem.set(null);
     this.showItemForm.set(false);
@@ -163,26 +175,37 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     const input = event.target as HTMLInputElement;
     const item = this.selectedItem();
     if (!item || !input.files?.length) return;
-    await this.run(async () => {
+    const itemId = item.id;
+    const collectionId = this.selectedId();
+    await this.run(async (operation) => {
       for (const file of Array.from(input.files ?? [])) await this.storage.addPhoto(item.id, file);
+      if (!this.isCurrentEditorOperation(operation, collectionId, itemId)) return;
       input.value = '';
       await this.loadPhotos(item.id);
+      if (!this.isCurrentEditorOperation(operation, collectionId, itemId)) return;
       await this.refreshItemPhotos(this.items());
+      if (!this.isCurrentEditorOperation(operation, collectionId, itemId)) return;
       await this.updateEstimate();
+      if (!this.isCurrentEditorOperation(operation, collectionId, itemId)) return;
       this.status.set($localize`:@@localPhotosSaved:Photos saved on this device.`);
     });
   }
 
   protected async deletePhoto(photo: LocalPhoto): Promise<void> {
     if (!confirm($localize`:@@localDeletePhotoConfirm:Delete this local photo?`)) return;
-    await this.run(async () => {
+    const item = this.selectedItem();
+    const collectionId = this.selectedId();
+    if (!item || photo.itemId !== item.id) return;
+    await this.run(async (operation) => {
       const rows = this.photos();
       const index = rows.findIndex((row) => row.id === photo.id);
       this.photoFocusAfterRefresh = rows[index + 1]?.id ?? rows[index - 1]?.id ?? '';
       await this.storage.deletePhoto(photo);
-      const item = this.selectedItem();
-      if (item) await this.loadPhotos(item.id);
+      if (!this.isCurrentEditorOperation(operation, collectionId, item.id)) return;
+      await this.loadPhotos(item.id);
+      if (!this.isCurrentEditorOperation(operation, collectionId, item.id)) return;
       await this.refreshItemPhotos(this.items());
+      if (!this.isCurrentEditorOperation(operation, collectionId, item.id)) return;
       await this.updateEstimate();
     });
   }
@@ -190,11 +213,15 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected async makePhotoPrimary(photo: LocalPhoto): Promise<void> {
     const item = this.selectedItem();
     if (!item || photo.itemId !== item.id || photo.isPrimary) return;
-    await this.run(async () => {
+    const collectionId = this.selectedId();
+    await this.run(async (operation) => {
       this.photoFocusAfterRefresh = photo.id;
       await this.storage.setPrimaryPhoto(item.id, photo.id);
+      if (!this.isCurrentEditorOperation(operation, collectionId, item.id)) return;
       await this.loadPhotos(item.id);
+      if (!this.isCurrentEditorOperation(operation, collectionId, item.id)) return;
       await this.refreshItemPhotos(this.items());
+      if (!this.isCurrentEditorOperation(operation, collectionId, item.id)) return;
       this.status.set($localize`:@@localPhotoPrimarySaved:Primary photo updated.`);
     });
   }
@@ -202,11 +229,15 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected async movePhoto(photo: LocalPhoto, offset: -1 | 1): Promise<void> {
     const item = this.selectedItem();
     if (!item || photo.itemId !== item.id || !this.canMovePhoto(photo, offset)) return;
-    await this.run(async () => {
+    const collectionId = this.selectedId();
+    await this.run(async (operation) => {
       this.photoFocusAfterRefresh = photo.id;
       await this.storage.movePhoto(item.id, photo.id, offset);
+      if (!this.isCurrentEditorOperation(operation, collectionId, item.id)) return;
       await this.loadPhotos(item.id);
+      if (!this.isCurrentEditorOperation(operation, collectionId, item.id)) return;
       await this.refreshItemPhotos(this.items());
+      if (!this.isCurrentEditorOperation(operation, collectionId, item.id)) return;
       this.status.set($localize`:@@localPhotoOrderSaved:Photo order updated.`);
     });
   }
@@ -384,6 +415,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   private async refreshItems(): Promise<void> {
+    const generation = ++this.itemListGeneration;
     const id = this.selectedId();
     if (!id) {
       this.items.set([]);
@@ -391,19 +423,30 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
       this.revokeItemPhotoUrls();
       return;
     }
-    const [items, stats] = await Promise.all([
-      this.storage.listItems(id, this.search),
-      this.storage.stats(id),
-    ]);
+    let items: LocalCollectionItem[];
+    let stats: LocalCollectionStats | null;
+    try {
+      [items, stats] = await Promise.all([
+        this.storage.listItems(id, this.search),
+        this.storage.stats(id),
+      ]);
+    } catch (error) {
+      if (!this.destroyed && generation === this.itemListGeneration && this.selectedId() === id) {
+        this.error.set(localError(error));
+      }
+      return;
+    }
+    if (this.destroyed || generation !== this.itemListGeneration || this.selectedId() !== id) {
+      return;
+    }
     this.items.set(items);
     this.stats.set(stats);
     await this.refreshItemPhotos(items);
   }
 
   private async loadPhotos(itemId: string): Promise<void> {
+    if (this.destroyed || this.selectedItem()?.id !== itemId || !this.showItemForm()) return;
     const generation = ++this.editorPhotoGeneration;
-    this.revokeEditorPhotoUrls();
-    this.photos.set([]);
     const result: (LocalPhoto & { url: string })[] = [];
     let unavailable = false;
     for (const photo of await this.storage.listPhotos(itemId)) {
@@ -421,6 +464,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
       for (const photo of result) URL.revokeObjectURL(photo.url);
       return;
     }
+    this.revokeEditorPhotoUrls();
     this.photos.set(result);
     if (unavailable) {
       this.error.set(
@@ -436,7 +480,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
 
   private async refreshItemPhotos(items: LocalCollectionItem[]): Promise<void> {
     const generation = ++this.itemPhotoGeneration;
-    this.revokeItemPhotoUrls();
+    const collectionId = this.selectedId();
     const urls: Record<string, string> = {};
     await Promise.all(
       items.map(async (item) => {
@@ -449,10 +493,15 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
         }
       }),
     );
-    if (generation !== this.itemPhotoGeneration) {
+    if (
+      this.destroyed ||
+      generation !== this.itemPhotoGeneration ||
+      this.selectedId() !== collectionId
+    ) {
       for (const url of Object.values(urls)) URL.revokeObjectURL(url);
       return;
     }
+    this.revokeItemPhotoUrls();
     this.itemPhotoUrls.set(urls);
   }
 
@@ -486,17 +535,42 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     this.estimate.set(await this.storage.storageEstimate());
   }
 
-  private async run(operation: () => Promise<void>): Promise<void> {
+  private async run(operation: (generation: number) => Promise<void>): Promise<void> {
+    const generation = ++this.operationGeneration;
     this.busy.set(true);
     this.error.set('');
     this.status.set('');
     try {
-      await operation();
+      await operation(generation);
     } catch (error) {
-      this.error.set(localError(error));
+      if (this.isCurrentOperation(generation)) this.error.set(localError(error));
     } finally {
-      this.busy.set(false);
+      if (this.isCurrentOperation(generation)) this.busy.set(false);
     }
+  }
+
+  private isCurrentOperation(generation: number): boolean {
+    return !this.destroyed && generation === this.operationGeneration;
+  }
+
+  private isCurrentEditorOperation(
+    generation: number,
+    collectionId: string,
+    itemId: string,
+  ): boolean {
+    return (
+      this.isCurrentOperation(generation) &&
+      this.selectedId() === collectionId &&
+      this.selectedItem()?.id === itemId &&
+      this.showItemForm()
+    );
+  }
+
+  private resetOperationContext(): void {
+    this.operationGeneration += 1;
+    this.busy.set(false);
+    this.error.set('');
+    this.status.set('');
   }
 
   private blankItem(): LocalCollectionItem {

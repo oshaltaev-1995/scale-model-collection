@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 
 const PREFIX = 'oma-verstas.collection-return.v1.';
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const MAX_CONTEXTS_PER_ACCOUNT = 32;
 const KEY_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
 
 export interface CollectionReturnContext {
@@ -36,6 +37,7 @@ export class CollectionReturnContextService {
     if (!this.validKey(key) || !validContext(context)) return;
     try {
       sessionStorage.setItem(`${PREFIX}${key}`, JSON.stringify(context));
+      this.prune(context.userId);
     } catch {
       // Navigation remains usable when private/session storage is unavailable.
     }
@@ -59,6 +61,32 @@ export class CollectionReturnContextService {
     } catch {
       return null;
     }
+  }
+
+  private prune(userId: string): void {
+    const matches: { key: string; savedAt: number }[] = [];
+    const now = Date.now();
+    for (let index = 0; index < sessionStorage.length; index += 1) {
+      const key = sessionStorage.key(index);
+      if (!key?.startsWith(PREFIX)) continue;
+      try {
+        const raw = sessionStorage.getItem(key);
+        const value: unknown = raw ? JSON.parse(raw) : null;
+        if (!validContext(value) || now - value.savedAt > MAX_AGE_MS) {
+          sessionStorage.removeItem(key);
+          index -= 1;
+          continue;
+        }
+        if (value.userId === userId) matches.push({ key, savedAt: value.savedAt });
+      } catch {
+        sessionStorage.removeItem(key);
+        index -= 1;
+      }
+    }
+    matches
+      .sort((left, right) => right.savedAt - left.savedAt || right.key.localeCompare(left.key))
+      .slice(MAX_CONTEXTS_PER_ACCOUNT)
+      .forEach(({ key }) => sessionStorage.removeItem(key));
   }
 }
 

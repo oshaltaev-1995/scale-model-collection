@@ -24,8 +24,13 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await login(context);
 
   await page.setViewportSize({ width: 1440, height: 950 });
-  await page.goto(`${englishOrigin}/collections`);
+  await page.goto(`${englishOrigin}/collections?section=duplicate`);
   await setTheme(page, 'light');
+  await page.getByRole('tab', { name: /Collection/u }).click();
+  await expect(page.getByRole('tab', { name: /Collection/u })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
   await page.getByLabel('Search items').fill('R3B physical model');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByRole('button', { name: 'Gallery', exact: true }).click();
@@ -38,10 +43,21 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await originalLink.click();
   await expect(page).toHaveURL(/\/en\/items\/73b00000-0000-4000-8000-00000000000c/u);
   expect(new URL(page.url()).searchParams.get('returnContext')).toMatch(/^[0-9a-f-]{36}$/u);
+  await page.goBack();
+  await expect(page.getByLabel('Search items')).toHaveValue('R3B physical model');
+  await expect(page.getByRole('tab', { name: /Collection/u })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await page.goForward();
+  await expect(page.getByRole('heading', { name: 'My R3B physical model' })).toBeVisible();
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   const name = page.getByLabel('Name', { exact: true });
   await expect(name).toBeFocused();
   await name.fill('My R3B physical model — R3C checked');
+  await page.getByRole('button', { name: 'Unlink', exact: true }).click();
+  await expect(page.getByText('Not linked', { exact: true })).toBeVisible();
+  await expect(name).toHaveValue('My R3B physical model — R3C checked');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await setTheme(page, 'dark');
@@ -82,6 +98,22 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await page.goForward();
   await expect(page.getByLabel('Search items')).toHaveValue('R3B physical model');
 
+  await page.getByLabel('Search items').fill('credited R3B model');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByRole('link', { name: 'My credited R3B model', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'My credited R3B model' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByLabel('Search items')).toHaveValue('credited R3B model');
+  await page.goBack();
+  await expect(
+    page.getByRole('heading', { name: 'My R3B physical model — R3C checked' }),
+  ).toBeVisible();
+  await page
+    .getByRole('link', { name: /Collections/u })
+    .first()
+    .click();
+  await expect(page.getByLabel('Search items')).toHaveValue('R3B physical model');
+
   await page.locator('.search-clear').click();
   await page.getByRole('button', { name: 'Quick Add' }).click();
   await page.getByLabel('Item name').fill('R3C photo workspace model');
@@ -89,6 +121,19 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await expect(page.getByRole('heading', { name: 'R3C photo workspace model' })).toBeVisible();
   const createdItemId = new URL(page.url()).pathname.split('/').at(-1) ?? '';
   expect(createdItemId).toMatch(/^[0-9a-f-]{36}$/u);
+  let failNextMediaList = false;
+  await page.route(`**/api/v1/items/${createdItemId}/media`, async (route) => {
+    if (route.request().method() === 'GET' && failNextMediaList) {
+      failNextMediaList = false;
+      await route.fulfill({
+        status: 503,
+        contentType: 'application/json',
+        body: JSON.stringify({ detail: 'synthetic bounded refresh failure' }),
+      });
+      return;
+    }
+    await route.continue();
+  });
 
   await page.setViewportSize({ width: 768, height: 900 });
   await setTheme(page, 'light');
@@ -132,12 +177,19 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await cards.nth(0).scrollIntoViewIfNeeded();
   await expectNoOverflow(page);
   await capture(page, '04-primary-and-order-en-dark-320.png');
+  failNextMediaList = true;
   page.once('dialog', (dialog) => dialog.accept());
   await cards
     .nth(0)
     .getByRole('button', { name: /Delete photo 1/u })
     .click();
   await expect(cards).toHaveCount(1);
+  await expect(page.locator(`[data-media-id="${secondMediaId}"]`)).toHaveCount(0);
+  await expect(page.getByText('Could not load private photos.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
+  await capture(page, '09-delete-refresh-failure-en-dark-320.png');
+  await page.getByRole('button', { name: 'Retry', exact: true }).click();
+  await expect(page.getByText('Could not load private photos.', { exact: true })).toHaveCount(0);
   await expect(cards.nth(0).getByText('Primary', { exact: true })).toBeVisible();
   await expect(cards.nth(0).getByRole('combobox')).toBeFocused();
 

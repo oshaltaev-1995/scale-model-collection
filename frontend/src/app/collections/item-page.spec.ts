@@ -744,7 +744,7 @@ interface EditorHarness {
   editing: () => boolean;
   loading: () => boolean;
   error: () => string;
-  draft: () => CollectionItem | null;
+  draft: { (): CollectionItem | null; set(value: CollectionItem | null): void };
   acquisitionSeller: string;
   acquisitionSource: string;
   acquisitionPrice: string;
@@ -797,6 +797,8 @@ interface EditorHarness {
   cancelTagEdit(): void;
   createTag(): void;
   removeTagLabel(tag: { id: string; name: string }): string;
+  confirmCatalogue(catalogueItemId: string): void;
+  unlinkCatalogue(): void;
   move(): void;
 }
 
@@ -807,6 +809,10 @@ interface MediaHarness {
   mediaActionError: () => string;
   ownerProjectionPending: () => boolean;
   ownerProjectionError: () => boolean;
+  mediaLoadError: () => boolean;
+  selectedMediaId: () => string;
+  photoViewerMediaId: () => string;
+  openPhotoViewer(row: ItemMedia | null): Promise<void>;
   changePhotoType: (row: ItemMedia, photoType: ItemMedia['photo_type']) => void;
   movePhoto: (row: ItemMedia, offset: -1 | 1) => void;
   removePhoto: (row: ItemMedia) => void;
@@ -1637,6 +1643,127 @@ describe('ItemPage collector view and edit modes', () => {
     expect(page.values()['definition-a']).toBe('Unsaved characteristic');
   });
 
+  it('keeps unsaved overview fields when an unrelated Catalogue command completes', async () => {
+    const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
+    const link = new Subject<CollectionItem>();
+    const unlink = new Subject<CollectionItem>();
+    const { fixture } = await render(baseItem, true, true, false, acquisitionRecord, {
+      setCatalogueLink: vi
+        .fn()
+        .mockReturnValueOnce(link.asObservable())
+        .mockReturnValueOnce(unlink.asObservable()),
+    });
+    click(fixture, 'Edit');
+    const page = editor(fixture);
+    page.draft.set({
+      ...page.draft()!,
+      name: 'Unsaved collector wording',
+      private_notes: 'Unsaved private note',
+    });
+    fixture.detectChanges();
+    expect(page.editing()).toBe(true);
+    expect(page.draft()?.name).toBe('Unsaved collector wording');
+    expect(page.draft()?.private_notes).toBe('Unsaved private note');
+
+    page.confirmCatalogue(catalogueReference.id);
+    link.next(linked);
+    link.complete();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(page.item()?.catalogue_item_id).toBe(catalogueReference.id);
+    expect(page.draft()?.catalogue_item_id).toBe(catalogueReference.id);
+    expect(
+      (fixture.nativeElement.querySelector('input[name="name"]') as HTMLInputElement).value,
+    ).toBe('Unsaved collector wording');
+    expect(
+      (fixture.nativeElement.querySelector('textarea[name="privateNotes"]') as HTMLTextAreaElement)
+        .value,
+    ).toBe('Unsaved private note');
+    expect(page.sectionDirty('overview')).toBe(true);
+
+    page.draft.set({ ...page.draft()!, name: 'Still unsaved after unlink' });
+    fixture.detectChanges();
+    page.unlinkCatalogue();
+    unlink.next({ ...baseItem, catalogue_item_id: null });
+    unlink.complete();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(
+      (fixture.nativeElement.querySelector('input[name="name"]') as HTMLInputElement).value,
+    ).toBe('Still unsaved after unlink');
+    expect(
+      (fixture.nativeElement.querySelector('textarea[name="privateNotes"]') as HTMLTextAreaElement)
+        .value,
+    ).toBe('Unsaved private note');
+
+    const decision = page.canDeactivate() as Promise<boolean>;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="alertdialog"]')).not.toBeNull();
+    page.stayOnItem();
+    await expect(decision).resolves.toBe(false);
+  });
+
+  it('marks only submitted section values clean when typing continues during saves', async () => {
+    const overview = new Subject<CollectionItem>();
+    const acquisition = new Subject<AcquisitionRecord>();
+    const packaging = new Subject<PackagingRecord>();
+    const characteristics = new Subject<CharacteristicValue[]>();
+    const { fixture, api } = await render(baseItem, true, true, false, acquisitionRecord, {
+      updateItem: vi.fn(() => overview),
+      putAcquisition: vi.fn(() => acquisition),
+      createPackaging: vi.fn(() => packaging),
+      putValues: vi.fn(() => characteristics),
+    });
+    click(fixture, 'Edit');
+    const page = editor(fixture);
+
+    const name = fixture.nativeElement.querySelector('input[name="name"]') as HTMLInputElement;
+    name.value = 'Submitted overview';
+    name.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    page.saveOverview();
+    name.value = 'Typed after overview submit';
+    name.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    overview.next({ ...baseItem, name: 'Submitted overview' });
+    overview.complete();
+    fixture.detectChanges();
+    expect(name.value).toBe('Typed after overview submit');
+    expect(page.sectionDirty('overview')).toBe(true);
+
+    page.acquisitionSeller = 'Submitted seller';
+    page.saveAcquisition();
+    page.acquisitionSeller = 'Typed after acquisition submit';
+    acquisition.next({ ...acquisitionRecord, seller_name: 'Submitted seller' });
+    acquisition.complete();
+    expect(page.acquisitionSeller).toBe('Typed after acquisition submit');
+    expect(page.sectionDirty('acquisition')).toBe(true);
+
+    page.packagingPresence = 'present';
+    page.packagingKind = 'original';
+    page.packagingDescription = 'Submitted packaging';
+    page.savePackaging();
+    page.packagingDescription = 'Typed after packaging submit';
+    packaging.next({ ...packagingRecord, description: 'Submitted packaging' });
+    packaging.complete();
+    expect(page.packagingDescription).toBe('Typed after packaging submit');
+    expect(page.sectionDirty('packaging')).toBe(true);
+
+    page.setValue('definition-a', 'Submitted material');
+    page.saveCharacteristics();
+    page.setValue('definition-a', 'Typed after characteristics submit');
+    characteristics.next([{ definition_id: 'definition-a', value: 'Submitted material' }]);
+    characteristics.complete();
+    expect(page.values()['definition-a']).toBe('Typed after characteristics submit');
+    expect(page.sectionDirty('characteristics')).toBe(true);
+    expect(api.updateItem).toHaveBeenCalledTimes(1);
+  });
+
   it('cancels each supporting draft back to authoritative state and does not revive it', async () => {
     const { fixture } = await render(baseItem, true, true, false, acquisitionRecord);
     click(fixture, 'Edit');
@@ -1723,6 +1850,8 @@ describe('ItemPage collector view and edit modes', () => {
     const { fixture, api } = await render();
     api.setHoldingRole.mockReturnValueOnce(pending.asObservable());
     const page = editor(fixture);
+    page.startEdit();
+    page.draft()!.private_notes = 'Unsaved lifecycle note';
 
     page.move();
     page.move();
@@ -1733,6 +1862,9 @@ describe('ItemPage collector view and edit modes', () => {
     expect(page.holdingRolePending()).toBe(false);
     expect(page.item()?.id).toBe('item-a');
     expect(page.item()?.holding_role).toBe('duplicate');
+    expect(page.draft()?.holding_role).toBe('duplicate');
+    expect(page.draft()?.private_notes).toBe('Unsaved lifecycle note');
+    expect(page.sectionDirty('overview')).toBe(true);
 
     api.setHoldingRole.mockReturnValueOnce(
       throwError(() => new Error('synthetic lifecycle conflict')),
@@ -2439,6 +2571,32 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(
       (document.activeElement?.closest('[data-media-id]') as HTMLElement)?.dataset['mediaId'],
     ).toBe('media-b');
+  });
+
+  it('removes a successfully deleted photo even when the authoritative refresh fails', async () => {
+    const listMedia = vi
+      .fn()
+      .mockReturnValueOnce(of(media))
+      .mockReturnValueOnce(throwError(() => new Error('synthetic refresh failure')));
+    const { fixture } = await render(baseItem, true, true, false, null, {
+      listMedia,
+      deleteMedia: vi.fn(() => of(undefined)),
+    });
+    click(fixture, 'Manage photos');
+    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    await page.openPhotoViewer(media[0]);
+    expect(page.photoViewerMediaId()).toBe('media-a');
+
+    page.removePhoto(media[0]);
+    fixture.detectChanges();
+
+    expect(page.media().map((row) => row.id)).toEqual(['media-b']);
+    expect(page.selectedMediaId()).not.toBe('media-a');
+    expect(page.photoViewerMediaId()).toBe('');
+    expect(page.mediaLoadError()).toBe(true);
+    expect(fixture.nativeElement.querySelector('[data-media-id="media-a"]')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Retry');
   });
 
   it('never keeps a deleted personal source visible when fallback refresh fails', async () => {

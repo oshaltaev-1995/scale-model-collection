@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 import {
   LocalCollectionItem,
   LocalCollectionService,
+  LocalCollectionStats,
   LocalPhoto,
 } from '../core/local-collection.service';
 import { NativeRuntimeService } from '../core/native-runtime.service';
@@ -11,8 +12,14 @@ import { LocalCollectionsPage } from './local-collections-page';
 
 interface LocalPageHarness {
   itemDraft: LocalCollectionItem;
+  selectedId: () => string;
+  items: () => LocalCollectionItem[];
+  busy: () => boolean;
+  error: () => string;
+  status: () => string;
   selectedItem: () => LocalCollectionItem | null;
   photos: () => (LocalPhoto & { url: string })[];
+  selectCollection(value: string): Promise<void>;
   editItem(item: LocalCollectionItem): Promise<void>;
   makePhotoPrimary(photo: LocalPhoto): Promise<void>;
   movePhoto(photo: LocalPhoto, offset: -1 | 1): Promise<void>;
@@ -329,6 +336,183 @@ describe('LocalCollectionsPage native shell', () => {
     ).toEqual(['photo-b']);
   });
 
+  it('does not let a completed photo command for item A clear item B state', async () => {
+    const itemA = localItem('item-a', 'Item A');
+    const itemB = localItem('item-b', 'Item B');
+    const photoA = localPhoto('photo-a', itemA.id, false);
+    const photoB = localPhoto('photo-b', itemB.id, true);
+    const mutation = deferred<LocalPhoto[]>();
+    storage.listCollections.mockResolvedValue([
+      { id: 'collection-a', name: 'A', description: '', createdAt: '', updatedAt: '' },
+    ]);
+    storage.listItems.mockResolvedValue([itemA, itemB]);
+    storage.stats.mockResolvedValue({
+      total: 2,
+      current: 2,
+      duplicate: 0,
+      former: 0,
+      knownPrices: {},
+      unknownPrices: 2,
+    });
+    storage.listPhotos.mockImplementation(async (itemId: string) =>
+      itemId === itemA.id ? [photoA] : [photoB],
+    );
+    storage.photoBlob.mockResolvedValue(new Blob([new Uint8Array([1])], { type: 'image/jpeg' }));
+    storage.setPrimaryPhoto.mockReturnValueOnce(mutation.promise);
+    vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:${Math.random()}`);
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    await localPage(fixture).editItem(itemA);
+    const command = localPage(fixture).makePhotoPrimary(photoA);
+    await localPage(fixture).editItem(itemB);
+    const itemBUrl = localPage(fixture).photos()[0].url;
+
+    mutation.resolve([{ ...photoA, isPrimary: true }]);
+    await command;
+
+    expect(localPage(fixture).selectedItem()?.id).toBe(itemB.id);
+    expect(
+      localPage(fixture)
+        .photos()
+        .map((photo) => photo.id),
+    ).toEqual([photoB.id]);
+    expect(revoke).not.toHaveBeenCalledWith(itemBUrl);
+    expect(localPage(fixture).status()).toBe('');
+  });
+
+  it('keeps a newer item B operation busy when an older item A operation fails', async () => {
+    const itemA = localItem('item-a', 'Item A');
+    const itemB = localItem('item-b', 'Item B');
+    const photoA = localPhoto('photo-a', itemA.id, false);
+    const photoB = localPhoto('photo-b', itemB.id, false);
+    const mutationA = deferred<LocalPhoto[]>();
+    const mutationB = deferred<LocalPhoto[]>();
+    storage.listCollections.mockResolvedValue([
+      { id: 'collection-a', name: 'A', description: '', createdAt: '', updatedAt: '' },
+    ]);
+    storage.listItems.mockResolvedValue([itemA, itemB]);
+    storage.stats.mockResolvedValue({
+      total: 2,
+      current: 2,
+      duplicate: 0,
+      former: 0,
+      knownPrices: {},
+      unknownPrices: 2,
+    });
+    storage.listPhotos.mockImplementation(async (itemId: string) =>
+      itemId === itemA.id ? [photoA] : [photoB],
+    );
+    storage.photoBlob.mockResolvedValue(new Blob([new Uint8Array([1])], { type: 'image/jpeg' }));
+    storage.setPrimaryPhoto
+      .mockReturnValueOnce(mutationA.promise)
+      .mockReturnValueOnce(mutationB.promise);
+    vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:${Math.random()}`);
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    await localPage(fixture).editItem(itemA);
+    const commandA = localPage(fixture).makePhotoPrimary(photoA);
+    await localPage(fixture).editItem(itemB);
+    const commandB = localPage(fixture).makePhotoPrimary(photoB);
+    expect(localPage(fixture).busy()).toBe(true);
+
+    mutationA.reject(new Error('stale item A failure'));
+    await commandA;
+    expect(localPage(fixture).busy()).toBe(true);
+    expect(localPage(fixture).error()).toBe('');
+
+    mutationB.resolve([{ ...photoB, isPrimary: true }]);
+    await commandB;
+    expect(localPage(fixture).busy()).toBe(false);
+    expect(localPage(fixture).selectedItem()?.id).toBe(itemB.id);
+    expect(localPage(fixture).status()).toBe('Primary photo updated.');
+  });
+
+  it('releases URLs from a photo read that finishes after component destruction', async () => {
+    const item = localItem('item-a', 'Item A');
+    const photos = deferred<LocalPhoto[]>();
+    storage.listCollections.mockResolvedValue([
+      { id: 'collection-a', name: 'A', description: '', createdAt: '', updatedAt: '' },
+    ]);
+    storage.listItems.mockResolvedValue([item]);
+    storage.stats.mockResolvedValue(null);
+    storage.listPhotos.mockResolvedValue([]);
+    storage.photoBlob.mockResolvedValue(new Blob([new Uint8Array([1])], { type: 'image/jpeg' }));
+    const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:obsolete');
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    storage.listPhotos.mockReturnValueOnce(photos.promise);
+    const loading = localPage(fixture).editItem(item);
+    fixture.destroy();
+    photos.resolve([localPhoto('photo-a', item.id, true)]);
+    await loading;
+
+    expect(create).toHaveBeenCalled();
+    expect(revoke).toHaveBeenCalledWith('blob:obsolete');
+  });
+
+  it('fences late collection reads and operation finalizers across a newer selection', async () => {
+    const itemA = localItem('item-a', 'Item A');
+    const itemB = localItem('item-b', 'Item B');
+    const itemsA = deferred<LocalCollectionItem[]>();
+    const statsA = deferred<LocalCollectionStats>();
+    const itemsB = deferred<LocalCollectionItem[]>();
+    const statsB = deferred<LocalCollectionStats>();
+    storage.listCollections.mockResolvedValue([
+      { id: 'collection-a', name: 'A', description: '', createdAt: '', updatedAt: '' },
+      { id: 'collection-b', name: 'B', description: '', createdAt: '', updatedAt: '' },
+    ]);
+    storage.listItems.mockResolvedValue([]);
+    storage.stats.mockResolvedValue(null);
+
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    storage.listItems.mockImplementation((collectionId: string) =>
+      collectionId === 'collection-a' ? itemsA.promise : itemsB.promise,
+    );
+    storage.stats.mockImplementation((collectionId: string) =>
+      collectionId === 'collection-a' ? statsA.promise : statsB.promise,
+    );
+    const first = localPage(fixture).selectCollection('collection-a');
+    const second = localPage(fixture).selectCollection('collection-b');
+    itemsB.resolve([itemB]);
+    statsB.resolve({
+      total: 1,
+      current: 1,
+      duplicate: 0,
+      former: 0,
+      knownPrices: {},
+      unknownPrices: 1,
+    });
+    await second;
+    itemsA.resolve([itemA]);
+    statsA.resolve({
+      total: 1,
+      current: 1,
+      duplicate: 0,
+      former: 0,
+      knownPrices: {},
+      unknownPrices: 1,
+    });
+    await first;
+
+    expect(localPage(fixture).selectedId()).toBe('collection-b');
+    expect(
+      localPage(fixture)
+        .items()
+        .map((item) => item.id),
+    ).toEqual([itemB.id]);
+  });
+
   it('keeps item fields readable when a local photo blob is missing', async () => {
     const item = localItem('item-a', 'Readable item');
     storage.listCollections.mockResolvedValue([
@@ -397,6 +581,10 @@ function localPhoto(id: string, itemId: string, isPrimary: boolean): LocalPhoto 
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
-  const promise = new Promise<T>((done) => (resolve = done));
-  return { promise, resolve };
+  let reject!: (reason?: unknown) => void;
+  const promise = new Promise<T>((done, fail) => {
+    resolve = done;
+    reject = fail;
+  });
+  return { promise, resolve, reject };
 }

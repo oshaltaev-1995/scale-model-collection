@@ -60,6 +60,28 @@ function searchPage(
   return { items, page, page_size: 12, total };
 }
 
+function imageResult(id: string, url: string, urlExpiresAt: string): PersonalSearchResult {
+  return {
+    ...searchResult(id, 'Shared Home result'),
+    catalogue_item_id: 'catalogue-a',
+    display_image: {
+      source: 'catalogue',
+      media_id: 'catalogue-media-a',
+      content_kind: 'prototype_illustration',
+      url,
+      url_expires_at: urlExpiresAt,
+      media_type: 'image/webp',
+      width: 320,
+      height: 240,
+      alt_text: 'Catalogue illustration',
+      public_attribution: null,
+      attribution_required: false,
+      is_primary: null,
+    },
+    display_delivery_state: 'ready',
+  };
+}
+
 interface HomeHarness {
   collectionsLoading: () => boolean;
   collectionsError: () => string;
@@ -75,6 +97,7 @@ interface HomeHarness {
   applySearch(): void;
   clearSearch(): void;
   loadSearch(): void;
+  loadDashboard(): void;
   setTagFilter(id: string, checked: boolean): void;
   clearTagFilters(): void;
   previousSearchPage(): void;
@@ -380,6 +403,171 @@ describe('HomePage personal search', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelectorAll('img[src="/shared-fresh.webp"]')).toHaveLength(2);
+  });
+
+  it('keeps a refreshed Search image visible when an older shared recovery fails', () => {
+    const stale = imageResult('search-refresh-race', '/stale-shared.webp', '2026-10-29T18:00:00Z');
+    const freshSearch = imageResult(
+      'search-refresh-race',
+      '/fresh-search.webp',
+      '2026-10-29T19:00:00Z',
+    );
+    const recovery = new Subject<CollectionItem>();
+    api.personalSearch.mockReturnValue(of(searchPage([stale], 1, 1)));
+    api.getItem.mockReturnValueOnce(recovery.asObservable());
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+
+    const staleRecent = fixture.nativeElement.querySelector(
+      '.home-card-list img[src="/stale-shared.webp"]',
+    ) as HTMLImageElement;
+    staleRecent.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(api.getItem).toHaveBeenCalledTimes(1);
+
+    api.personalSearch.mockReturnValueOnce(of(searchPage([freshSearch], 1, 1)));
+    page.loadSearch();
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('.result img[src="/fresh-search.webp"]'),
+    ).not.toBeNull();
+
+    recovery.error(new Error('stale recovery failed'));
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('.home-card-list .image-unavailable'),
+    ).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('.result img[src="/fresh-search.webp"]'),
+    ).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.result .image-unavailable')).toBeNull();
+  });
+
+  it('keeps a refreshed Recent image visible when an older shared recovery fails', () => {
+    const stale = imageResult(
+      'recent-refresh-race',
+      '/stale-recent-shared.webp',
+      '2026-10-29T18:00:00Z',
+    );
+    const freshRecent = imageResult(
+      'recent-refresh-race',
+      '/fresh-recent.webp',
+      '2026-10-29T19:00:00Z',
+    );
+    const recovery = new Subject<CollectionItem>();
+    api.personalSearch.mockReturnValue(of(searchPage([stale], 1, 1)));
+    api.getItem.mockReturnValueOnce(recovery.asObservable());
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+
+    const staleSearch = fixture.nativeElement.querySelector(
+      '.result img[src="/stale-recent-shared.webp"]',
+    ) as HTMLImageElement;
+    staleSearch.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    api.personalSearch.mockReturnValueOnce(of(searchPage([freshRecent], 1, 1)));
+    page.loadDashboard();
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('.home-card-list img[src="/fresh-recent.webp"]'),
+    ).not.toBeNull();
+
+    recovery.error(new Error('stale recovery failed'));
+    fixture.detectChanges();
+
+    expect(api.getItem).toHaveBeenCalledTimes(1);
+    expect(
+      fixture.nativeElement.querySelector('.home-card-list img[src="/fresh-recent.webp"]'),
+    ).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.home-card-list .image-unavailable')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.result .image-unavailable')).not.toBeNull();
+  });
+
+  it('does not let a failed renewed Recent image hide an independently refreshed Search image', () => {
+    const stale = imageResult(
+      'late-success-race',
+      '/late-success-stale.webp',
+      '2026-10-29T18:00:00Z',
+    );
+    const freshSearch = imageResult(
+      'late-success-race',
+      '/late-success-search.webp',
+      '2026-10-29T19:00:00Z',
+    );
+    const renewed = imageResult(
+      'late-success-race',
+      '/late-success-recent.webp',
+      '2026-10-29T19:05:00Z',
+    );
+    const recovery = new Subject<CollectionItem>();
+    api.personalSearch.mockReturnValue(of(searchPage([stale], 1, 1)));
+    api.getItem.mockReturnValueOnce(recovery.asObservable());
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+
+    const staleRecent = fixture.nativeElement.querySelector(
+      '.home-card-list img[src="/late-success-stale.webp"]',
+    ) as HTMLImageElement;
+    staleRecent.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    api.personalSearch.mockReturnValueOnce(of(searchPage([freshSearch], 1, 1)));
+    page.loadSearch();
+    fixture.detectChanges();
+    recovery.next(renewed as unknown as CollectionItem);
+    recovery.complete();
+    fixture.detectChanges();
+
+    const renewedRecent = fixture.nativeElement.querySelector(
+      '.home-card-list img[src="/late-success-recent.webp"]',
+    ) as HTMLImageElement;
+    renewedRecent.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(api.getItem).toHaveBeenCalledTimes(1);
+    expect(
+      fixture.nativeElement.querySelector('.home-card-list .image-unavailable'),
+    ).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('.result img[src="/late-success-search.webp"]'),
+    ).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.result .image-unavailable')).toBeNull();
+  });
+
+  it('marks both still-current duplicate occurrences unavailable after one shared failure', () => {
+    const duplicated = imageResult(
+      'shared-error-result',
+      '/shared-error.webp',
+      '2026-10-29T18:00:00Z',
+    );
+    const recovery = new Subject<CollectionItem>();
+    api.personalSearch.mockReturnValue(of(searchPage([duplicated], 1, 1)));
+    api.getItem.mockReturnValueOnce(recovery.asObservable());
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+
+    const failedImage = fixture.nativeElement.querySelector(
+      '.home-card-list img[src="/shared-error.webp"]',
+    ) as HTMLImageElement;
+    failedImage.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    recovery.error(new Error('shared recovery failed'));
+    fixture.detectChanges();
+
+    expect(api.getItem).toHaveBeenCalledTimes(1);
+    expect(fixture.nativeElement.querySelectorAll('[aria-label="Image unavailable"]')).toHaveLength(
+      2,
+    );
   });
 
   it('bounds one automatic recovery across duplicate Home occurrences after grant renewal', () => {

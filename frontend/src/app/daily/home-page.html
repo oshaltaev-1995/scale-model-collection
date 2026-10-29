@@ -99,22 +99,26 @@
       <div class="home-card-list">
         @for (item of recentItems(); track item.id) {
           <a [routerLink]="['/items', item.id]">
-            @if (imageUrl(item); as image) {
+            @if (imageUrl(item, 'recent'); as image) {
               <img
                 [src]="image"
                 [alt]="item.display_image?.alt_text || item.name"
                 (error)="recoverImage(item, 'recent')"
               />
             } @else {
-              <span class="mini-placeholder" role="img" [attr.aria-label]="imageLabel(item)"></span>
+              <span
+                class="mini-placeholder"
+                role="img"
+                [attr.aria-label]="imageLabel(item, 'recent')"
+              ></span>
             }
             <span
               ><strong>{{ item.name }}</strong
               ><small>{{ item.collection_name }}</small>
-              @if (imageUnavailable(item)) {
-                <small class="image-unavailable">{{ imageLabel(item) }}</small>
+              @if (imageUnavailable(item, 'recent')) {
+                <small class="image-unavailable">{{ imageLabel(item, 'recent') }}</small>
               }
-              @if (imageUrl(item) && imageAttribution(item); as attribution) {
+              @if (imageUrl(item, 'recent') && imageAttribution(item); as attribution) {
                 <small class="owner-image-attribution">{{ attribution }}</small>
               }
             </span>
@@ -307,24 +311,24 @@
     <div class="result-grid">
       @for (item of results(); track item.id) {
         <a class="result" [routerLink]="['/items', item.id]">
-          @if (imageUrl(item); as image) {
+          @if (imageUrl(item, 'results'); as image) {
             <img
               [src]="image"
               [alt]="item.display_image?.alt_text || item.name"
               (error)="recoverImage(item, 'results')"
             />
           } @else {
-            <div class="placeholder" role="img" [attr.aria-label]="imageLabel(item)">
+            <div class="placeholder" role="img" [attr.aria-label]="imageLabel(item, 'results')">
               <span aria-hidden="true"></span>
             </div>
           }
           <div>
             <h3>{{ item.name }}</h3>
             <p>{{ item.collection_name }} · {{ context(item) }}</p>
-            @if (imageUnavailable(item)) {
-              <small class="image-unavailable">{{ imageLabel(item) }}</small>
+            @if (imageUnavailable(item, 'results')) {
+              <small class="image-unavailable">{{ imageLabel(item, 'results') }}</small>
             }
-            @if (imageUrl(item) && imageAttribution(item); as attribution) {
+            @if (imageUrl(item, 'results') && imageAttribution(item); as attribution) {
               <small class="owner-image-attribution">{{ attribution }}</small>
             }
             @if (item.model_manufacturer || item.scale) {

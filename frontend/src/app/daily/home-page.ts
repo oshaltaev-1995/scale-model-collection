@@ -20,6 +20,8 @@ import { AuthService } from '../core/auth.service';
 import { FeedItem, FeedService } from '../core/feed.service';
 import { OnboardingService } from '../core/onboarding.service';
 
+type ImageOccurrence = 'recent' | 'results';
+
 @Component({
   imports: [FormsModule, RouterLink],
   selector: 'app-home-page',
@@ -114,7 +116,7 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected loadDashboard(): void {
     const dashboardGeneration = ++this.dashboardRequestGeneration;
-    this.failedImages.set({});
+    this.clearImageFailures('recent');
     this.dashboardLoading.set(true);
     forkJoin({
       recent: this.api
@@ -192,7 +194,7 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected loadSearch(): void {
     const requestGeneration = ++this.searchRequestGeneration;
-    this.failedImages.set({});
+    this.clearImageFailures('results');
     this.searchRequest?.unsubscribe();
     this.results.set([]);
     this.total.set(0);
@@ -258,17 +260,17 @@ export class HomePage implements OnInit, OnDestroy {
     return $localize`:@@currentCollection:Collection`;
   }
 
-  protected imageUrl(item: PersonalSearchResult): string | null {
+  protected imageUrl(item: PersonalSearchResult, target: ImageOccurrence): string | null {
     const image = item.display_image;
     if (!image?.url || item.display_delivery_state !== 'ready') return null;
-    return this.failedImages()[this.imageIdentityKey(item)] ? null : image.url;
+    return this.failedImages()[this.imageFailureKey(item, target)] ? null : image.url;
   }
 
-  protected imageLabel(item: PersonalSearchResult): string {
+  protected imageLabel(item: PersonalSearchResult, target: ImageOccurrence): string {
     if (
       item.display_image &&
       (item.display_delivery_state === 'unavailable' ||
-        Boolean(this.failedImages()[this.imageIdentityKey(item)]))
+        Boolean(this.failedImages()[this.imageFailureKey(item, target)]))
     ) {
       return $localize`:@@ownerImageUnavailable:Image unavailable`;
     }
@@ -289,33 +291,33 @@ export class HomePage implements OnInit, OnDestroy {
       : null;
   }
 
-  protected imageUnavailable(item: PersonalSearchResult): boolean {
+  protected imageUnavailable(item: PersonalSearchResult, target: ImageOccurrence): boolean {
     return Boolean(
       item.display_image &&
       (item.display_delivery_state === 'unavailable' ||
-        this.failedImages()[this.imageIdentityKey(item)]),
+        this.failedImages()[this.imageFailureKey(item, target)]),
     );
   }
 
-  protected recoverImage(item: PersonalSearchResult, target: 'recent' | 'results'): void {
-    void target;
+  protected recoverImage(item: PersonalSearchResult, target: ImageOccurrence): void {
     const identityKey = this.imageIdentityKey(item);
-    const dashboardTransportKey = this.recentItems().find(
+    const dashboardOccurrence = this.recentItems().find(
       (row) => this.imageIdentityKey(row) === identityKey,
     );
-    const searchTransportKey = this.results().find(
+    const searchOccurrence = this.results().find(
       (row) => this.imageIdentityKey(row) === identityKey,
     );
-    const expectedDashboardTransport = dashboardTransportKey
-      ? this.imageTransportKey(dashboardTransportKey)
+    const expectedDashboardTransport = dashboardOccurrence
+      ? this.imageTransportKey(dashboardOccurrence)
       : null;
-    const expectedSearchTransport = searchTransportKey
-      ? this.imageTransportKey(searchTransportKey)
+    const expectedSearchTransport = searchOccurrence
+      ? this.imageTransportKey(searchOccurrence)
       : null;
     const state = this.imageRecoveryStates.get(identityKey);
     if (state === 'in-flight') return;
     if (state === 'completed' || state === 'exhausted') {
-      this.failedImages.update((failures) => ({ ...failures, [identityKey]: true }));
+      const failureKey = this.imageFailureKey(item, target);
+      this.failedImages.update((failures) => ({ ...failures, [failureKey]: true }));
       return;
     }
     this.imageRecoveryStates.set(identityKey, 'in-flight');
@@ -326,8 +328,10 @@ export class HomePage implements OnInit, OnDestroy {
     this.api.getItem(item.id, 'thumbnail').subscribe({
       next: (updated) => {
         let applied = false;
+        const appliedFailureKeys = new Set<string>();
         const apply = (
           rows: PersonalSearchResult[],
+          occurrence: ImageOccurrence,
           currentGeneration: number,
           expectedGeneration: number,
           expectedTransport: string | null,
@@ -345,6 +349,7 @@ export class HomePage implements OnInit, OnDestroy {
               return row;
             }
             applied = true;
+            appliedFailureKeys.add(this.imageFailureKey(row, occurrence));
             return {
               ...row,
               display_image: updated.display_image,
@@ -358,13 +363,20 @@ export class HomePage implements OnInit, OnDestroy {
         this.recentItems.update((rows) =>
           apply(
             rows,
+            'recent',
             this.dashboardRequestGeneration,
             dashboardGeneration,
             expectedDashboardTransport,
           ),
         );
         this.results.update((rows) =>
-          apply(rows, this.searchRequestGeneration, searchGeneration, expectedSearchTransport),
+          apply(
+            rows,
+            'results',
+            this.searchRequestGeneration,
+            searchGeneration,
+            expectedSearchTransport,
+          ),
         );
         if (!applied) {
           this.imageRecoveryStates.delete(identityKey);
@@ -373,45 +385,71 @@ export class HomePage implements OnInit, OnDestroy {
         this.imageRecoveryStates.set(identityKey, 'completed');
         this.failedImages.update((failures) => {
           const next = { ...failures };
-          delete next[identityKey];
+          for (const failureKey of appliedFailureKeys) delete next[failureKey];
           return next;
         });
       },
       error: () => {
-        const stillCurrent =
-          (dashboardGeneration === this.dashboardRequestGeneration &&
-            this.recentItems().some(
-              (row) =>
-                this.imageIdentityKey(row) === identityKey &&
-                expectedDashboardTransport !== null &&
-                this.imageTransportKey(row) === expectedDashboardTransport,
-            )) ||
-          (searchGeneration === this.searchRequestGeneration &&
-            this.results().some(
-              (row) =>
-                this.imageIdentityKey(row) === identityKey &&
-                expectedSearchTransport !== null &&
-                this.imageTransportKey(row) === expectedSearchTransport,
-            ));
-        if (!stillCurrent) {
+        const dashboardStillCurrent =
+          dashboardGeneration === this.dashboardRequestGeneration &&
+          this.recentItems().some(
+            (row) =>
+              this.imageIdentityKey(row) === identityKey &&
+              expectedDashboardTransport !== null &&
+              this.imageTransportKey(row) === expectedDashboardTransport,
+          );
+        const searchStillCurrent =
+          searchGeneration === this.searchRequestGeneration &&
+          this.results().some(
+            (row) =>
+              this.imageIdentityKey(row) === identityKey &&
+              expectedSearchTransport !== null &&
+              this.imageTransportKey(row) === expectedSearchTransport,
+          );
+        if (!dashboardStillCurrent && !searchStillCurrent) {
           this.imageRecoveryStates.delete(identityKey);
           return;
         }
         this.imageRecoveryStates.set(identityKey, 'exhausted');
-        this.failedImages.update((failures) => ({ ...failures, [identityKey]: true }));
+        this.failedImages.update((failures) => {
+          const next = { ...failures };
+          if (dashboardStillCurrent && dashboardOccurrence) {
+            next[this.imageFailureKey(dashboardOccurrence, 'recent')] = true;
+          }
+          if (searchStillCurrent && searchOccurrence) {
+            next[this.imageFailureKey(searchOccurrence, 'results')] = true;
+          }
+          return next;
+        });
       },
     });
   }
 
-  protected retryImage(item: PersonalSearchResult, target: 'recent' | 'results'): void {
+  protected retryImage(item: PersonalSearchResult, target: ImageOccurrence): void {
     const identityKey = this.imageIdentityKey(item);
+    const failureKey = this.imageFailureKey(item, target);
     this.imageRecoveryStates.delete(identityKey);
     this.failedImages.update((failures) => {
       const next = { ...failures };
-      delete next[identityKey];
+      delete next[failureKey];
       return next;
     });
     this.recoverImage(item, target);
+  }
+
+  private clearImageFailures(target: ImageOccurrence): void {
+    const prefix = `${target}:`;
+    this.failedImages.update((failures) => {
+      const matchingKeys = Object.keys(failures).filter((key) => key.startsWith(prefix));
+      if (!matchingKeys.length) return failures;
+      const next = { ...failures };
+      for (const key of matchingKeys) delete next[key];
+      return next;
+    });
+  }
+
+  private imageFailureKey(item: PersonalSearchResult, target: ImageOccurrence): string {
+    return `${target}:${this.imageTransportKey(item)}`;
   }
 
   private imageIdentityKey(item: PersonalSearchResult): string {

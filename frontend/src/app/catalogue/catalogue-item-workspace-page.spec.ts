@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { Observable, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
@@ -28,6 +28,8 @@ describe('CatalogueItemWorkspacePage', () => {
   let media: ReturnType<typeof mediaApi>;
   let catalogue: ReturnType<typeof catalogueApi>;
   let router: { navigate: ReturnType<typeof vi.fn>; navigateByUrl: ReturnType<typeof vi.fn> };
+  let routeParams: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
+  let routeQuery: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
 
   async function render(
     options: {
@@ -47,6 +49,13 @@ describe('CatalogueItemWorkspacePage', () => {
       navigateByUrl: vi.fn(() => Promise.resolve(true)),
     };
     const itemId = options.itemId === undefined ? 'item-a' : options.itemId;
+    routeParams = new BehaviorSubject(convertToParamMap(itemId ? { catalogueItemId: itemId } : {}));
+    routeQuery = new BehaviorSubject(
+      convertToParamMap({
+        return: '/catalogue/manage?page=2',
+        ...(options.history ? { history: '1' } : {}),
+      }),
+    );
     await TestBed.configureTestingModule({
       imports: [CatalogueItemWorkspacePage],
       providers: [
@@ -63,12 +72,11 @@ describe('CatalogueItemWorkspacePage', () => {
         {
           provide: ActivatedRoute,
           useValue: {
+            paramMap: routeParams.asObservable(),
+            queryParamMap: routeQuery.asObservable(),
             snapshot: {
-              paramMap: convertToParamMap(itemId ? { catalogueItemId: itemId } : {}),
-              queryParamMap: convertToParamMap({
-                return: '/catalogue/manage?page=2',
-                ...(options.history ? { history: '1' } : {}),
-              }),
+              paramMap: routeParams.value,
+              queryParamMap: routeQuery.value,
             },
           },
         },
@@ -122,6 +130,84 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector('.record-editor')).toBeNull();
     expect(authoring.get).not.toHaveBeenCalled();
     expect(media.getIllustrationReviewItem).not.toHaveBeenCalled();
+  });
+
+  it('switches workspace identity on a reused route and ignores the delayed old response', async () => {
+    const oldReview = new Subject<CatalogueIllustrationReviewDetail>();
+    const routedMedia = mediaApi();
+    const secondReview: CatalogueIllustrationReviewDetail = {
+      ...review(),
+      id: 'item-b',
+      name: 'Second routed model',
+      candidate_media_id: 'media-b',
+      selection: {
+        ...review().selection!,
+        media_id: 'media-b',
+      },
+      media_history: [
+        {
+          ...review().media_history[0]!,
+          id: 'media-b',
+        },
+      ],
+    };
+    routedMedia.getIllustrationReviewItem
+      .mockReturnValueOnce(oldReview.asObservable())
+      .mockReturnValue(of(secondReview));
+    routedMedia.getItemPublication.mockImplementation((itemId: string) =>
+      of(
+        publication({
+          item_id: itemId,
+          selected_media_id: itemId === 'item-b' ? 'media-b' : 'media-a',
+        }),
+      ),
+    );
+    routedMedia.getForReview.mockImplementation((mediaId: string) =>
+      of({
+        ...candidate(),
+        id: mediaId,
+        target: {
+          ...candidate().target,
+          id: mediaId === 'media-b' ? 'item-b' : 'item-a',
+          name: mediaId === 'media-b' ? 'Second routed model' : 'Guided model',
+        },
+      }),
+    );
+    await render({ mediaOverride: routedMedia });
+
+    authoring.get.mockImplementation((_kind: string, itemId: string) =>
+      of({
+        ...record(),
+        id: itemId,
+        name: itemId === 'item-b' ? 'Second routed model' : 'Guided model',
+      }),
+    );
+    catalogue.getItem.mockImplementation((itemId: string) =>
+      of({
+        id: itemId,
+        name: itemId === 'item-b' ? 'Second routed model' : 'Guided model',
+        manufacturer: { id: 'maker-a', name: 'Test manufacturer' },
+        series: null,
+        primary_image: null,
+      }),
+    );
+
+    routeParams.next(convertToParamMap({ catalogueItemId: 'item-b' }));
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect((fixture.nativeElement as HTMLElement).textContent).toContain('Second routed model');
+    });
+    expect(routedMedia.getIllustrationReviewItem).toHaveBeenCalledWith('item-b');
+    expect(routedMedia.getForReview).toHaveBeenCalledWith('media-b');
+
+    oldReview.next(review());
+    oldReview.complete();
+    await Promise.resolve();
+    fixture.detectChanges();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Second routed model');
+    expect(text).not.toContain('Guided model');
   });
 
   it('starts with explicit choices and unselected legal confirmations', async () => {
@@ -905,8 +991,10 @@ function timelinePage(overrides: Partial<CatalogueTimelinePage> = {}): Catalogue
           scope_kind: null,
           scope_key: null,
           role: 'original_duplicate',
+          outcome: null,
         },
         actor_label: 'Owner Example',
+        actor_relationship: 'performed_by',
         source: { kind: 'catalogue_item_merge', id: 'timeline-a' },
         related: {
           media_id: null,
@@ -984,7 +1072,11 @@ function authoringApi() {
             ],
       ),
     ),
-    get: vi.fn(() => of(record())),
+    get: vi.fn((kind: string, itemId: string) => {
+      void kind;
+      void itemId;
+      return of(record());
+    }),
     create: vi.fn(() => of({ ...record(), editorial_state: 'draft' as const })),
     update: vi.fn(() => of(record())),
     action: vi.fn(() => of(record())),
@@ -995,9 +1087,18 @@ function authoringApi() {
 
 function mediaApi() {
   return {
-    getIllustrationReviewItem: vi.fn(() => of(review())),
-    getItemPublication: vi.fn(() => of(publication())),
-    getForReview: vi.fn(() => of(candidate())),
+    getIllustrationReviewItem: vi.fn((itemId: string) => {
+      void itemId;
+      return of(review());
+    }),
+    getItemPublication: vi.fn((itemId: string) => {
+      void itemId;
+      return of(publication());
+    }),
+    getForReview: vi.fn((mediaId: string) => {
+      void mediaId;
+      return of(candidate());
+    }),
     getSubmission: vi.fn(() => of(candidate())),
     getLatestQuickPublishIntent: vi.fn(
       () =>
@@ -1041,15 +1142,16 @@ function catalogueApi() {
   return {
     listBrands: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
     listScales: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
-    getItem: vi.fn(() =>
-      of({
+    getItem: vi.fn((itemId: string) => {
+      void itemId;
+      return of({
         id: 'item-a',
         name: 'Guided model',
         manufacturer: { id: 'maker-a', name: 'Test manufacturer' },
         series: null,
         primary_image: null,
-      }),
-    ),
+      });
+    }),
   };
 }
 

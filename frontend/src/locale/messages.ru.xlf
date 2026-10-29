@@ -30371,6 +30371,14 @@
           <context context-type="linenumber">113,117</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueTimelineViewOriginalDuplicate" datatype="html">
+        <source>View original duplicate history</source>
+        <target state="final">Открыть историю исходного дубликата</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
+          <context context-type="linenumber">143</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="catalogueTimelineTechnicalDetails" datatype="html">
         <source>Technical details</source>
         <target state="final">Технические сведения</target>
@@ -30545,6 +30553,22 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
           <context context-type="linenumber">128</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventMediaApproved" datatype="html">
+        <source>Image candidate approved</source>
+        <target state="final">Вариант изображения одобрен</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventMediaRejected" datatype="html">
+        <source>Image candidate rejected</source>
+        <target state="final">Вариант изображения отклонён</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueTimelineEventMediaReviewed" datatype="html">
@@ -30761,6 +30785,78 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
           <context context-type="linenumber">182</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineAuthorizedBy" datatype="html">
+        <source>Authorized by <x id="PH" equiv-text="event.actor_label"/></source>
+        <target state="final">Авторизовал: <x id="PH" equiv-text="event.actor_label"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">197</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineAuthorizationActorUnavailable" datatype="html">
+        <source>Authorization actor unavailable</source>
+        <target state="final">Авторизовавший пользователь недоступен</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">198</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOutcomeSuitable" datatype="html">
+        <source>Suitable for this model.</source>
+        <target state="final">Подходит для этой модели.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOutcomeReplacementRequired" datatype="html">
+        <source>Replacement required.</source>
+        <target state="final">Требуется замена.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">213</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOutcomeSucceeded" datatype="html">
+        <source>Completed successfully.</source>
+        <target state="final">Успешно завершено.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOutcomeSkipped" datatype="html">
+        <source>Skipped without publishing.</source>
+        <target state="final">Пропущено без публикации.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">226</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOutcomeStale" datatype="html">
+        <source>Stopped because the approved data changed.</source>
+        <target state="final">Остановлено: подтверждённые данные изменились.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">229</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOutcomeBlocked" datatype="html">
+        <source>Blocked by required checks.</source>
+        <target state="final">Заблокировано обязательными проверками.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineOutcomeFailed" datatype="html">
+        <source>Failed without a confirmed publication.</source>
+        <target state="final">Ошибка без подтверждённой публикации.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">235</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueTimelineEventId" datatype="html">

@@ -42,6 +42,7 @@
         [itemId]="itemId"
         [initialPage]="tombstone"
         [openInitially]="true"
+        [returnUrl]="returnUrl"
       />
     } @else {
     @if (isOwner()) {
@@ -1105,6 +1106,7 @@
           [itemId]="itemId"
           [initialPage]="initialTimeline()"
           [openInitially]="openHistoryInitially"
+          [returnUrl]="returnUrl"
         />
 
         <details class="ui-surface technical-panel">

@@ -12,7 +12,18 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, finalize, firstValueFrom, forkJoin, of, throwError } from 'rxjs';
+import {
+  catchError,
+  combineLatest,
+  distinctUntilChanged,
+  finalize,
+  firstValueFrom,
+  forkJoin,
+  map,
+  of,
+  Subscription,
+  throwError,
+} from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import {
@@ -171,31 +182,41 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   private pollCount = 0;
   private quickPollCount = 0;
   private destroyed = false;
+  private viewGeneration = 0;
+  private routeIdentity: string | null = null;
+  private transitioningCreatedItemId = '';
+  private readonly subscriptions = new Subscription();
 
   ngOnInit(): void {
-    this.returnUrl = this.safeReturnUrl(this.route.snapshot.queryParamMap.get('return'));
-    const routeItemId = this.route.snapshot.paramMap.get('catalogueItemId') ?? '';
-    this.itemId = routeItemId === 'new' ? '' : routeItemId;
-    this.openHistoryInitially = this.route.snapshot.queryParamMap.get('history') === '1';
-    if (!this.itemId && !this.isOwner()) {
-      this.error.set(
-        $localize`:@@catalogueWorkspaceOwnerCreateOnly:Only an Owner/Admin can create a Catalogue model.`,
-      );
-      this.loading.set(false);
-      return;
-    }
     if (this.isOwner()) this.loadReferenceData();
-    if (this.itemId) {
-      if (this.openHistoryInitially) {
-        this.loadHistoryEntry(this.route.snapshot.queryParamMap.get('candidate') ?? undefined);
-      } else {
-        this.loadWorkspace(true, this.route.snapshot.queryParamMap.get('candidate') ?? undefined);
-      }
-    } else this.loading.set(false);
+    this.subscriptions.add(
+      combineLatest([this.route.paramMap, this.route.queryParamMap])
+        .pipe(
+          map(([params, query]) => ({
+            itemId:
+              (params.get('catalogueItemId') ?? '') === 'new'
+                ? ''
+                : (params.get('catalogueItemId') ?? ''),
+            history: query.get('history') === '1',
+            candidate: query.get('candidate') ?? '',
+            returnUrl: this.safeReturnUrl(query.get('return')),
+          })),
+          distinctUntilChanged(
+            (left, right) =>
+              left.itemId === right.itemId &&
+              left.history === right.history &&
+              left.candidate === right.candidate &&
+              left.returnUrl === right.returnUrl,
+          ),
+        )
+        .subscribe((state) => this.applyRouteState(state)),
+    );
   }
 
   ngOnDestroy(): void {
     this.destroyed = true;
+    this.viewGeneration += 1;
+    this.subscriptions.unsubscribe();
     if (this.pollTimer) clearTimeout(this.pollTimer);
     if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
   }
@@ -273,64 +294,94 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected saveRecord(): void {
     if (!this.canSaveRecord()) return;
     const existing = this.record();
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.startMutation();
     const request = existing
       ? this.authoring.update('items', existing, this.recordInput())
       : this.authoring.create('items', this.recordInput());
-    request.pipe(finalize(() => this.busy.set(false))).subscribe({
-      next: (saved) => {
-        const created = !this.itemId;
-        this.itemId = saved.id;
-        this.record.set(saved);
-        this.populateRecordForm(saved);
-        this.recordConflict.set(false);
-        this.notice.set(
-          created
-            ? $localize`:@@catalogueWorkspaceDraftSaved:Draft saved. You can add its image without leaving this workspace.`
-            : $localize`:@@catalogueAuthoringSaved:Catalogue record saved.`,
-        );
-        if (created) {
-          this.showUpload.set(true);
-          void this.router.navigate(['/catalogue/manage/items', saved.id], {
-            queryParams: { return: this.returnUrl },
-            replaceUrl: true,
-          });
-        }
-        this.loadWorkspace(false);
-      },
-      error: (reason) => {
-        this.recordConflict.set(this.authoring.isConflict(reason));
-        this.error.set(this.authoring.errorMessage(reason));
-      },
-    });
+    request
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
+      .subscribe({
+        next: (saved) => {
+          if (!this.isCurrentView(generation, itemId)) return;
+          this.busy.set(false);
+          const created = !this.itemId;
+          this.itemId = saved.id;
+          this.record.set(saved);
+          this.populateRecordForm(saved);
+          this.recordConflict.set(false);
+          this.notice.set(
+            created
+              ? $localize`:@@catalogueWorkspaceDraftSaved:Draft saved. You can add its image without leaving this workspace.`
+              : $localize`:@@catalogueAuthoringSaved:Catalogue record saved.`,
+          );
+          if (created) {
+            this.transitioningCreatedItemId = saved.id;
+            this.showUpload.set(true);
+            void this.router.navigate(['/catalogue/manage/items', saved.id], {
+              queryParams: { return: this.returnUrl },
+              replaceUrl: true,
+            });
+          }
+          this.loadWorkspace(false);
+        },
+        error: (reason) => {
+          if (!this.isCurrentView(generation, itemId)) return;
+          this.recordConflict.set(this.authoring.isConflict(reason));
+          this.error.set(this.authoring.errorMessage(reason));
+        },
+      });
   }
 
   protected reloadRecord(): void {
     if (!this.itemId || !this.isOwner()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.busy.set(true);
     this.authoring
-      .get('items', this.itemId)
-      .pipe(finalize(() => this.busy.set(false)))
+      .get('items', itemId)
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: (record) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.record.set(record);
           this.populateRecordForm(record);
           this.recordConflict.set(false);
           this.error.set('');
         },
-        error: (reason) => this.error.set(this.authoring.errorMessage(reason)),
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) {
+            this.error.set(this.authoring.errorMessage(reason));
+          }
+        },
       });
   }
 
   protected publishRecord(): void {
     const record = this.record();
     if (!record || !this.isOwner() || this.busy()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.startMutation();
     this.authoring
       .action('items', record, 'publish')
-      .pipe(finalize(() => this.busy.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: (published) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.record.set(published);
           this.populateRecordForm(published);
           this.confirmRecordPublication.set(false);
@@ -340,6 +391,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           this.loadWorkspace(false);
         },
         error: (reason) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.recordConflict.set(this.authoring.isConflict(reason));
           this.error.set(this.authoring.errorMessage(reason));
         },
@@ -816,6 +868,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (!file || !contentKind || !this.itemId || this.uploadDisabledReason(mode) || this.busy()) {
       return;
     }
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.startMutation();
     this.uploadStage.set('uploading');
     try {
@@ -826,7 +880,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
         mode === 'quick_publish'
           ? await firstValueFrom(
               this.media.createQuickPublishIntent(
-                this.itemId,
+                itemId,
                 file.name,
                 this.uploadMediaType(file),
                 declaration,
@@ -845,22 +899,16 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       const standard = quick
         ? null
         : await firstValueFrom(
-            this.media.createUploadIntent(
-              this.itemId,
-              file.name,
-              this.uploadMediaType(file),
-              null,
-              {
-                contentKind,
-                prototypeGranularity:
-                  contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
-                clientRequestId: idempotencyKey,
-              },
-            ),
+            this.media.createUploadIntent(itemId, file.name, this.uploadMediaType(file), null, {
+              contentKind,
+              prototypeGranularity:
+                contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
+              clientRequestId: idempotencyKey,
+            }),
           );
       const uploadIntent = quick ?? standard;
       if (!uploadIntent?.upload) throw new Error('CATALOGUE_MEDIA_UPLOAD_GRANT_MISSING');
-      if (quick) this.quickIntent.set(quick.intent);
+      if (quick && this.isCurrentView(generation, itemId)) this.quickIntent.set(quick.intent);
       const body = new FormData();
       for (const [key, value] of Object.entries(uploadIntent.upload.fields))
         body.append(key, value);
@@ -874,6 +922,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       const finalized = await firstValueFrom(
         this.media.finalize(uploadIntent.submission.id, declaration),
       );
+      if (!this.isCurrentView(generation, itemId)) return;
       this.candidate.set(finalized);
       this.activeCandidateId.set(finalized.id);
       this.uploadStage.set('processing');
@@ -893,6 +942,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
         this.schedulePoll(finalized.id);
       }
     } catch (reason) {
+      if (!this.isCurrentView(generation, itemId)) return;
       this.uploadStage.set('idle');
       this.error.set(
         reason instanceof HttpErrorResponse
@@ -900,19 +950,26 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           : $localize`:@@catalogueWorkspaceUploadFailed:The image transfer could not be completed. Check storage availability and try again.`,
       );
     } finally {
-      this.busy.set(false);
+      if (this.isCurrentView(generation, itemId)) this.busy.set(false);
     }
   }
 
   protected retryQuickPublishVerification(): void {
     const intent = this.relevantQuickIntent();
     if (!intent?.can_retry_verification || this.busy()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.startMutation();
     this.media
       .retryQuickPublishVerification(intent.id)
-      .pipe(finalize(() => this.busy.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.quickIntent.set(updated);
           this.notice.set(
             $localize`:@@catalogueQuickPublishVerificationRetried:We are checking the published image again. The publication itself was not repeated.`,
@@ -920,7 +977,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           this.quickPollCount = 0;
           this.scheduleQuickPoll(updated.id);
         },
-        error: (reason) => this.handleMediaError(reason),
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) this.handleMediaError(reason);
+        },
       });
   }
 
@@ -940,40 +999,58 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected approveCandidate(): void {
     const candidate = this.candidate();
     if (!candidate?.review_fingerprint || !this.isOwner() || this.busy()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.startMutation();
     this.media
       .approve(
         candidate,
         $localize`:@@catalogueWorkspaceTechnicalApprovalReason:Owner approved the candidate in the guided item workspace.`,
       )
-      .pipe(finalize(() => this.busy.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: (approved) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.candidate.set(approved);
           this.notice.set(
             $localize`:@@catalogueWorkspaceCandidateApproved:Technical review complete. The candidate is not selected or public yet.`,
           );
           this.loadWorkspace(false, approved.id);
         },
-        error: (reason) => this.handleMediaError(reason),
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) this.handleMediaError(reason);
+        },
       });
   }
 
   protected selectCandidate(): void {
     const candidate = this.candidate();
     if (!candidate || !this.isOwner() || this.busy()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.startMutation();
     this.media
       .selectCandidate(candidate.id)
-      .pipe(finalize(() => this.busy.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: () => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.notice.set(
             $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Suitability review is required for these exact bytes.`,
           );
           this.loadWorkspace(false, candidate.id);
         },
-        error: (reason) => this.handleMediaError(reason),
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) this.handleMediaError(reason);
+        },
       });
   }
 
@@ -987,12 +1064,19 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       );
       return;
     }
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.startMutation();
     this.media
       .decideIllustration(review, decision, comment)
-      .pipe(finalize(() => this.busy.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: () => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.decisionComment = '';
           this.notice.set(
             decision === 'suitable'
@@ -1001,19 +1085,28 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           );
           this.loadWorkspace(false, review.selection?.media_id);
         },
-        error: (reason) => this.handleMediaError(reason),
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) this.handleMediaError(reason);
+        },
       });
   }
 
   protected publishImage(): void {
     const publication = this.publication();
     if (!publication?.ready || !this.isOwner() || this.busy()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.startMutation();
     this.media
-      .publishItem(this.itemId, publication.readiness_fingerprint)
-      .pipe(finalize(() => this.busy.set(false)))
+      .publishItem(itemId, publication.readiness_fingerprint)
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.publication.set(updated);
           this.confirmImagePublication.set(false);
           this.notice.set(
@@ -1023,6 +1116,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           this.loadWorkspace(false, updated.selected_media_id ?? undefined);
         },
         error: (reason) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.error.set(this.media.errorMessage(reason));
           if (this.errorCode(reason) === 'CATALOGUE_ILLUSTRATION_ITEM_PUBLICATION_STALE') {
             this.confirmImagePublication.set(false);
@@ -1035,12 +1129,19 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected revokeImage(): void {
     const reason = this.revokeReason.trim();
     if (!reason || !this.isOwner() || this.busy()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.startMutation();
     this.media
-      .revokeItem(this.itemId, reason)
-      .pipe(finalize(() => this.busy.set(false)))
+      .revokeItem(itemId, reason)
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.publication.set(updated);
           this.revokeReason = '';
           this.showRevoke.set(false);
@@ -1050,7 +1151,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           );
           this.loadWorkspace(false);
         },
-        error: (reason) => this.handleMediaError(reason),
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) this.handleMediaError(reason);
+        },
       });
   }
 
@@ -1085,6 +1188,109 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     }[basis];
   }
 
+  private applyRouteState(state: {
+    itemId: string;
+    history: boolean;
+    candidate: string;
+    returnUrl: string;
+  }): void {
+    if (this.destroyed) return;
+    const identityChanged = state.itemId !== this.routeIdentity;
+    const historyChanged = state.history !== this.openHistoryInitially;
+    const candidateChanged = Boolean(
+      state.candidate && state.candidate !== this.activeCandidateId(),
+    );
+    this.returnUrl = state.returnUrl;
+    this.openHistoryInitially = state.history;
+
+    if (!identityChanged) {
+      if (historyChanged && state.history && !this.initialTimeline()) {
+        this.loadHistoryEntry(state.candidate || undefined, false);
+      } else if (candidateChanged) {
+        const belongsToItem = this.catalogueCandidates().some(
+          (entry) => entry.id === state.candidate,
+        );
+        if (belongsToItem) {
+          this.activeCandidateId.set(state.candidate);
+          this.loadCandidate(state.candidate);
+        }
+      }
+      return;
+    }
+
+    const createdTransition = state.itemId === this.transitioningCreatedItemId;
+    this.transitioningCreatedItemId = '';
+    this.routeIdentity = state.itemId;
+    this.itemId = state.itemId;
+    if (!createdTransition) this.resetItemView();
+
+    if (!this.itemId) {
+      if (!this.isOwner()) {
+        this.error.set(
+          $localize`:@@catalogueWorkspaceOwnerCreateOnly:Only an Owner/Admin can create a Catalogue model.`,
+        );
+      }
+      this.loading.set(false);
+      return;
+    }
+    if (state.history) this.loadHistoryEntry(state.candidate || undefined);
+    else this.loadWorkspace(true, state.candidate || undefined);
+  }
+
+  private resetItemView(): void {
+    this.viewGeneration += 1;
+    if (this.pollTimer) clearTimeout(this.pollTimer);
+    this.pollTimer = undefined;
+    this.pollCount = 0;
+    this.quickPollCount = 0;
+    this.loading.set(true);
+    this.busy.set(false);
+    this.error.set('');
+    this.notice.set('');
+    this.record.set(null);
+    this.review.set(null);
+    this.publication.set(null);
+    this.publicItem.set(null);
+    this.candidate.set(null);
+    this.quickIntent.set(null);
+    this.initialTimeline.set(null);
+    this.tombstoneTimeline.set(null);
+    this.activeCandidateId.set('');
+    this.publicImageLoaded.set(false);
+    this.publicImageFailed.set(false);
+    this.verificationPending.set(false);
+    this.showUpload.set(false);
+    this.uploadStage.set('idle');
+    this.confirmRecordPublication.set(false);
+    this.confirmImagePublication.set(false);
+    this.showRevoke.set(false);
+    this.viewerInitialId.set('');
+    this.recordConflict.set(false);
+    this.name = '';
+    this.displayNameEn = '';
+    this.displayNameRu = '';
+    this.descriptionEn = '';
+    this.descriptionRu = '';
+    this.manufacturerId = '';
+    this.seriesId = '';
+    this.brandId = '';
+    this.scaleId = '';
+    this.articleNumber = '';
+    this.issueNumber = '';
+    this.prototypeModel = '';
+    this.colourName = '';
+    this.releaseDate = '';
+    this.displayOrder = 0;
+    this.aliasesToAdd = '';
+    this.decisionComment = '';
+    this.revokeReason = '';
+    this.resetUploadForm();
+  }
+
+  private isCurrentView(generation: number, itemId: string): boolean {
+    return !this.destroyed && generation === this.viewGeneration && itemId === this.itemId;
+  }
+
   private loadReferenceData(): void {
     forkJoin({
       manufacturers: this.authoring.list('manufacturers'),
@@ -1102,19 +1308,24 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     });
   }
 
-  private loadHistoryEntry(preferredCandidateId?: string): void {
+  private loadHistoryEntry(preferredCandidateId?: string, loadLiveWorkspace = true): void {
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.loading.set(true);
-    this.timeline.get(this.itemId, { limit: 25 }).subscribe({
+    this.timeline.get(itemId, { limit: 25 }).subscribe({
       next: (page) => {
+        if (!this.isCurrentView(generation, itemId)) return;
         this.initialTimeline.set(page);
         if (page.item.is_tombstone) {
           this.tombstoneTimeline.set(page);
           this.loading.set(false);
           return;
         }
-        this.loadWorkspace(true, preferredCandidateId);
+        if (loadLiveWorkspace) this.loadWorkspace(true, preferredCandidateId);
+        else this.loading.set(false);
       },
       error: (reason) => {
+        if (!this.isCurrentView(generation, itemId)) return;
         this.loading.set(false);
         this.handleMediaError(reason);
       },
@@ -1123,18 +1334,20 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected loadWorkspace(showLoading = true, preferredCandidateId?: string): void {
     if (!this.itemId || this.destroyed) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     if (showLoading) this.loading.set(true);
     const previousCandidate = preferredCandidateId ?? this.activeCandidateId();
     forkJoin({
-      review: this.media.getIllustrationReviewItem(this.itemId),
-      publication: this.media.getItemPublication(this.itemId),
+      review: this.media.getIllustrationReviewItem(itemId),
+      publication: this.media.getItemPublication(itemId),
       record: this.isOwner()
-        ? this.authoring.get('items', this.itemId)
+        ? this.authoring.get('items', itemId)
         : of<AuthoringRecord | null>(null),
-      publicItem: this.catalogue.getItem(this.itemId).pipe(catchError(() => of(null))),
+      publicItem: this.catalogue.getItem(itemId).pipe(catchError(() => of(null))),
       quickIntent: this.isOwner()
         ? this.media
-            .getLatestQuickPublishIntent(this.itemId)
+            .getLatestQuickPublishIntent(itemId)
             .pipe(
               catchError((reason: unknown) =>
                 reason instanceof HttpErrorResponse && reason.status === 404
@@ -1144,9 +1357,14 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
             )
         : of<CatalogueQuickPublishIntent | null>(null),
     })
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.loading.set(false);
+        }),
+      )
       .subscribe({
         next: ({ review, publication, record, publicItem, quickIntent }) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.review.set(review);
           this.publication.set(publication);
           this.publicItem.set(publicItem);
@@ -1177,41 +1395,66 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
             this.scheduleQuickPoll(quickIntent.id);
           }
         },
-        error: (reason) => this.handleMediaError(reason),
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) this.handleMediaError(reason);
+        },
       });
   }
 
   private loadCandidate(id: string): void {
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.media.getForReview(id).subscribe({
       next: (candidate) => {
-        if (this.activeCandidateId() === id) this.candidate.set(candidate);
+        if (this.isCurrentView(generation, itemId) && this.activeCandidateId() === id) {
+          this.candidate.set(candidate);
+        }
       },
-      error: (reason) => this.handleMediaError(reason),
+      error: (reason) => {
+        if (this.isCurrentView(generation, itemId) && this.activeCandidateId() === id) {
+          this.handleMediaError(reason);
+        }
+      },
     });
   }
 
   private schedulePoll(id: string): void {
     if (this.destroyed || this.pollCount >= MAX_PROCESSING_POLLS) return;
     if (this.pollTimer) clearTimeout(this.pollTimer);
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     const delay = Math.min(1500 + this.pollCount * 250, 4000);
-    this.pollTimer = setTimeout(() => this.pollSubmission(id, true), delay);
+    this.pollTimer = setTimeout(() => {
+      if (this.isCurrentView(generation, itemId)) this.pollSubmission(id, true);
+    }, delay);
   }
 
   private scheduleQuickPoll(id: string): void {
     if (this.destroyed || this.quickPollCount >= MAX_PROCESSING_POLLS) return;
     if (this.pollTimer) clearTimeout(this.pollTimer);
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     const delay = Math.min(1500 + this.quickPollCount * 250, 4000);
-    this.pollTimer = setTimeout(() => this.pollQuickIntent(id, true), delay);
+    this.pollTimer = setTimeout(() => {
+      if (this.isCurrentView(generation, itemId)) this.pollQuickIntent(id, true);
+    }, delay);
   }
 
   private pollQuickIntent(id: string, automatic: boolean): void {
     if (this.destroyed || this.busy()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     if (!automatic) this.busy.set(true);
     this.media
       .getQuickPublishIntent(id)
-      .pipe(finalize(() => !automatic && this.busy.set(false)))
+      .pipe(
+        finalize(() => {
+          if (!automatic && this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: (intent) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.quickIntent.set(intent);
           this.quickPollCount += 1;
           if (['processing', 'advancing'].includes(intent.status)) {
@@ -1229,18 +1472,27 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           }
           this.loadWorkspace(false, intent.catalogue_media_id);
         },
-        error: (reason) => this.handleMediaError(reason),
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) this.handleMediaError(reason);
+        },
       });
   }
 
   private pollSubmission(id: string, automatic: boolean): void {
     if (this.destroyed || this.busy()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     if (!automatic) this.busy.set(true);
     this.media
       .getSubmission(id)
-      .pipe(finalize(() => !automatic && this.busy.set(false)))
+      .pipe(
+        finalize(() => {
+          if (!automatic && this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: (submission) => {
+          if (!this.isCurrentView(generation, itemId)) return;
           this.candidate.set(submission);
           this.pollCount += 1;
           if (PROCESSING_STATUSES.has(submission.status)) {
@@ -1263,16 +1515,21 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           );
           this.loadWorkspace(false, id);
         },
-        error: (reason) => this.handleMediaError(reason),
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) this.handleMediaError(reason);
+        },
       });
   }
 
   private verifyPublicProjection(): void {
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
     this.verificationPending.set(true);
     this.publicImageLoaded.set(false);
     this.publicImageFailed.set(false);
-    this.catalogue.getItem(this.itemId).subscribe({
+    this.catalogue.getItem(itemId).subscribe({
       next: (item) => {
+        if (!this.isCurrentView(generation, itemId)) return;
         this.publicItem.set(item);
         if (!item.primary_image) {
           this.verificationPending.set(false);
@@ -1282,6 +1539,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
         }
       },
       error: () => {
+        if (!this.isCurrentView(generation, itemId)) return;
         this.verificationPending.set(false);
         this.error.set(
           $localize`:@@catalogueWorkspacePublicProjectionUnavailable:The checkpoint succeeded, but the public Catalogue projection could not be verified. Refresh before reporting success.`,

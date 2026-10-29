@@ -23,7 +23,7 @@
         @if (itemContext()?.survivor_item_id; as survivorId) {
           <a
             [routerLink]="['/catalogue/manage/items', survivorId]"
-            [queryParams]="{ history: 1 }"
+            [queryParams]="{ history: 1, return: returnUrl }"
             i18n="@@catalogueTimelineOpenSurvivor"
             >Open surviving model</a
           >
@@ -67,9 +67,18 @@
       <ol class="event-list">
         @for (event of events(); track event.event_id) {
           <li class="event-card" [attr.data-family]="event.family">
-            @if (event.preview?.state === 'available' && event.preview?.url) {
-              <img class="event-preview" [src]="event.preview!.url" alt="" />
-            } @else if (event.preview?.state === 'unavailable') {
+            @if (
+              event.preview?.state === 'available' &&
+              event.preview?.url &&
+              !previewFailed(event.event_id)
+            ) {
+              <img
+                class="event-preview"
+                [src]="event.preview!.url"
+                alt=""
+                (error)="previewDidFail(event.event_id)"
+              />
+            } @else if (event.preview?.state === 'unavailable' || previewFailed(event.event_id)) {
               <div
                 class="event-preview unavailable"
                 role="img"
@@ -92,6 +101,9 @@
               @if (summary(event)) {
                 <p class="event-summary">{{ summary(event) }}</p>
               }
+              @if (outcomeText(event)) {
+                <p class="event-outcome">{{ outcomeText(event) }}</p>
+              }
               <p class="actor-line">
                 <span aria-hidden="true">●</span>
                 {{ actorText(event) }}
@@ -108,9 +120,25 @@
                     '/catalogue/manage/items',
                     event.related.survivor_catalogue_item_id,
                   ]"
-                  [queryParams]="{ history: 1 }"
+                  [queryParams]="{ history: 1, return: returnUrl }"
                   i18n="@@catalogueTimelineViewSurvivor"
                   >View surviving record</a
+                >
+              }
+              @if (
+                event.event_type === 'merge.completed' &&
+                event.related.duplicate_catalogue_item_id &&
+                event.related.duplicate_catalogue_item_id !== itemId
+              ) {
+                <a
+                  class="related-link"
+                  [routerLink]="[
+                    '/catalogue/manage/items',
+                    event.related.duplicate_catalogue_item_id,
+                  ]"
+                  [queryParams]="{ history: 1, return: returnUrl }"
+                  i18n="@@catalogueTimelineViewOriginalDuplicate"
+                  >View original duplicate history</a
                 >
               }
 

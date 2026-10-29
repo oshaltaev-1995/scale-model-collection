@@ -91,9 +91,9 @@
           </span>
         </header>
 
-        <div class="current-layout">
-          <div class="image-stage current-stage">
-            @if (targetDetail.active; as active) {
+        @if (targetDetail.active; as active) {
+          <div class="current-layout">
+            <div class="image-stage current-stage">
               @if (active.preview_url) {
                 <img [src]="active.preview_url" [alt]="targetDetail.target.label" />
               } @else if (active.preview_state === 'temporarily_unavailable') {
@@ -108,49 +108,45 @@
                   <span i18n="@@catalogueLogoPreviewUnavailable">Preview unavailable</span>
                 </div>
               }
-            } @else {
-              <div class="image-empty">
-                <strong i18n="@@catalogueLogoNoLogo">No logo</strong>
-                <span i18n="@@catalogueLogoTextFallbackActive">
-                  The Catalogue currently uses the text name.
-                </span>
-              </div>
-            }
-          </div>
+            </div>
 
-          <div class="current-actions">
-            @if (targetDetail.active; as active) {
+            <div class="current-actions">
               <p>{{ active.original_filename }}</p>
               <p>{{ rightsLabel(active.rights_basis) }}</p>
-            } @else {
-              <p i18n="@@catalogueLogoAddFirstHint">
-                Choose a transparent PNG, JPEG or WebP file when it is ready.
-              </p>
-            }
-            <button type="button" class="primary" (click)="chooseLogo()" [disabled]="busy()">
-              @if (targetDetail.active) {
+              <button type="button" class="primary" (click)="chooseLogo()" [disabled]="busy()">
                 <span i18n="@@catalogueLogoReplace">Replace logo</span>
-              } @else {
-                <span i18n="@@catalogueLogoAdd">Add logo</span>
-              }
-            </button>
-            @if (targetDetail.active) {
+              </button>
               <button type="button" class="secondary disable-action" (click)="openDisableDialog()">
                 <span i18n="@@catalogueLogoDisable">Disable logo</span>
               </button>
-            }
-            @if (operation()?.status === 'succeeded_preview_unavailable') {
-              <button
-                type="button"
-                class="secondary"
-                (click)="resumeOperation()"
-                [disabled]="busy()"
-              >
-                <span i18n="@@catalogueLogoCheckPreview">Check preview</span>
-              </button>
-            }
+              @if (operation()?.status === 'succeeded_preview_unavailable') {
+                <button
+                  type="button"
+                  class="secondary"
+                  (click)="resumeOperation()"
+                  [disabled]="busy()"
+                >
+                  <span i18n="@@catalogueLogoCheckPreview">Check preview</span>
+                </button>
+              }
+            </div>
           </div>
-        </div>
+        } @else {
+          <div class="no-logo-state current-actions">
+            <div>
+              <strong i18n="@@catalogueLogoNoLogo">No logo</strong>
+              <p i18n="@@catalogueLogoTextFallbackActive">
+                The Catalogue currently uses the text name.
+              </p>
+              <p class="muted" i18n="@@catalogueLogoAddFirstHint">
+                Choose a transparent PNG, JPEG or WebP file when it is ready.
+              </p>
+            </div>
+            <button type="button" class="primary" (click)="chooseLogo()" [disabled]="busy()">
+              <span i18n="@@catalogueLogoAdd">Add logo</span>
+            </button>
+          </div>
+        }
       </section>
     }
 

@@ -169,8 +169,14 @@
 }
 
 .event-summary,
+.event-outcome,
 .actor-line {
   margin: var(--ov-space-2) 0 0;
+}
+
+.event-outcome {
+  color: var(--smc-text);
+  font-weight: 700;
 }
 
 .actor-line {

@@ -33,8 +33,10 @@ function timelineEvent(overrides: Partial<CatalogueTimelineEvent> = {}): Catalog
       scope_kind: null,
       scope_key: null,
       role: null,
+      outcome: null,
     },
     actor_label: 'Owner Example',
+    actor_relationship: 'performed_by',
     source: { kind: 'audit_event', id: '22222222-2222-4222-8222-222222222222' },
     related: {
       media_id: null,
@@ -273,5 +275,75 @@ describe('CatalogueTimelinePanel', () => {
 
     expect(technical.open).toBe(false);
     expect(document.activeElement).toBe(summary);
+  });
+
+  it('replaces a failed protected preview with a local readable fallback', async () => {
+    const event = timelineEvent({
+      preview: { state: 'available', url: '/protected/timeline/preview.webp' },
+    });
+    await render({ openInitially: true, initialPage: page([event]) });
+    const root = fixture.nativeElement as HTMLElement;
+    const image = root.querySelector<HTMLImageElement>('.event-preview:not(.unavailable)');
+    expect(image).not.toBeNull();
+
+    image?.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(root.querySelector<HTMLImageElement>('.event-preview:not(.unavailable)')).toBeNull();
+    expect(root.querySelector('[aria-label="Preview unavailable"]')).not.toBeNull();
+    expect(root.textContent).toContain('Catalogue details updated');
+  });
+
+  it('labels automation ownership as authorization and shows ordinary outcomes', async () => {
+    const quick = timelineEvent({
+      event_id: 'quick-step:33333333-3333-4333-8333-333333333333',
+      event_type: 'automation.quick_step',
+      family: 'automation',
+      actor_relationship: 'authorized_by',
+      parameters: {
+        ...timelineEvent().parameters,
+        result: 'succeeded',
+        outcome: 'CATALOGUE_QUICK_PUBLISH_PUBLIC_VERIFIED',
+      },
+    });
+    const suitability = timelineEvent({
+      event_id: 'decision:44444444-4444-4444-8444-444444444444',
+      event_type: 'media.suitability_recorded',
+      family: 'media',
+      parameters: {
+        ...timelineEvent().parameters,
+        decision: 'replacement_required',
+        outcome: 'replacement_required',
+      },
+    });
+    await render({ openInitially: true, initialPage: page([quick, suitability]) });
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+
+    expect(text).toContain('Authorized by Owner Example');
+    expect(text).toContain('Completed successfully.');
+    expect(text).toContain('Replacement required.');
+    expect(text).not.toContain('System');
+  });
+
+  it('links a survivor merge event back to the original duplicate history', async () => {
+    const merge = timelineEvent({
+      event_id: 'merge:55555555-5555-4555-8555-555555555555',
+      event_type: 'merge.completed',
+      family: 'merge',
+      related: {
+        ...timelineEvent().related,
+        survivor_catalogue_item_id: ITEM_ID,
+        duplicate_catalogue_item_id: '66666666-6666-4666-8666-666666666666',
+      },
+      parameters: { ...timelineEvent().parameters, role: 'survivor' },
+    });
+    await render({ openInitially: true, initialPage: page([merge]) });
+
+    const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>(
+      '.related-link',
+    );
+    expect(link?.textContent).toContain('View original duplicate history');
+    expect(link?.getAttribute('href')).toContain('66666666-6666-4666-8666-666666666666');
+    expect(link?.getAttribute('href')).toContain('history=1');
   });
 });

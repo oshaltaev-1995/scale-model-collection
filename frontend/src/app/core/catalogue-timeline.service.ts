@@ -19,6 +19,7 @@ export interface CatalogueTimelineMessageParameters {
   scope_kind: string | null;
   scope_key: string | null;
   role: string | null;
+  outcome: string | null;
 }
 
 export interface CatalogueTimelineRelated {
@@ -76,6 +77,7 @@ export interface CatalogueTimelineEvent {
   message_code: string;
   parameters: CatalogueTimelineMessageParameters;
   actor_label: string | null;
+  actor_relationship: 'performed_by' | 'authorized_by';
   source: { kind: string; id: string };
   related: CatalogueTimelineRelated;
   technical_details: CatalogueTimelineTechnicalDetails;

@@ -25,10 +25,12 @@ from r2b2c_owner_fixture import (
 from sqlalchemy import delete, func, select, text
 from sqlalchemy.engine import make_url
 
+from scale_model_collection.catalogue_merges import build_merge_preview, execute_catalogue_merge
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
     AuditEvent,
+    CatalogueAlias,
     CatalogueFactAssertion,
     CatalogueIngestionBatch,
     CatalogueItem,
@@ -56,7 +58,11 @@ LIVE_ITEM_ID = UUID("72d2c000-0000-4000-8000-000000000001")
 DUPLICATE_ITEM_ID = UUID("72d2c000-0000-4000-8000-000000000002")
 EMPTY_ITEM_ID = UUID("72d2c000-0000-4000-8000-000000000003")
 MEDIA_ID = UUID("72d2c000-0000-4000-8000-000000000004")
+UNAVAILABLE_MEDIA_ID = UUID("72d2c000-0000-4000-8000-000000000018")
 DERIVATIVE_ID = UUID("72d2c000-0000-4000-8000-000000000005")
+DETAIL_DERIVATIVE_ID = UUID("72d2c000-0000-4000-8000-000000000016")
+GALLERY_DERIVATIVE_ID = UUID("72d2c000-0000-4000-8000-000000000017")
+UNAVAILABLE_DERIVATIVE_ID = UUID("72d2c000-0000-4000-8000-000000000019")
 SELECTION_ID = UUID("72d2c000-0000-4000-8000-000000000006")
 DECISION_ID = UUID("72d2c000-0000-4000-8000-000000000007")
 ITEM_PUBLICATION_ID = UUID("72d2c000-0000-4000-8000-000000000008")
@@ -73,6 +79,7 @@ BATCH_ITEM_ID = UUID("72d2c000-0000-4000-8000-000000000012")
 MERGE_ID = UUID("72d2c000-0000-4000-8000-000000000013")
 OWNER_PROFILE_ID = UUID("72d2c000-0000-4000-8000-000000000014")
 REVIEWER_PROFILE_ID = UUID("72d2c000-0000-4000-8000-000000000015")
+IDENTITY_ALIAS_ID = UUID("72d2c000-0000-4000-8000-00000000001a")
 
 LIVE_NAME_EN = "Moskvich 408 — Provenance Edition"
 LIVE_NAME_RU = "Москвич-408 — история происхождения"
@@ -82,6 +89,9 @@ EMPTY_NAME_EN = "Volga GAZ-24 — quiet history"
 EMPTY_NAME_RU = "Волга ГАЗ-24 — спокойная история"
 PRIVATE_SENTINEL = "R2D2C-PRIVATE-EVIDENCE-STORAGE-SENTINEL"
 THUMBNAIL_KEY = "catalogue/r2d2c/timeline-thumbnail.webp"
+DETAIL_KEY = "catalogue/r2d2c/timeline-detail.webp"
+GALLERY_KEY = "catalogue/r2d2c/timeline-gallery.webp"
+ORIGINAL_KEY = "catalogue/r2d2c/timeline-original.webp"
 
 
 def _isolated_database_url() -> str:
@@ -148,14 +158,20 @@ async def _remove_timeline_fixture(database: Database, storage: ObjectStorage) -
             delete(CatalogueIngestionBatch).where(CatalogueIngestionBatch.id == INGESTION_BATCH_ID)
         )
         await session.execute(delete(CatalogueSource).where(CatalogueSource.id == SOURCE_ID))
-        await session.execute(delete(CatalogueMerge).where(CatalogueMerge.id == MERGE_ID))
+        await session.execute(
+            delete(CatalogueMerge).where(
+                CatalogueMerge.survivor_item_id.in_((LIVE_ITEM_ID, DUPLICATE_ITEM_ID)),
+                CatalogueMerge.duplicate_item_id.in_((LIVE_ITEM_ID, DUPLICATE_ITEM_ID)),
+            )
+        )
         await session.execute(
             delete(PublicProfile).where(
                 PublicProfile.id.in_((OWNER_PROFILE_ID, REVIEWER_PROFILE_ID))
             )
         )
     await _remove_fixture(database)
-    await storage.delete(key=THUMBNAIL_KEY)
+    for key in (THUMBNAIL_KEY, DETAIL_KEY, GALLERY_KEY, ORIGINAL_KEY):
+        await storage.delete(key=key)
 
 
 async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> None:
@@ -166,7 +182,8 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
     checksum = b"c" * 32
     selection_fingerprint = b"s" * 32
     thumbnail = _thumbnail()
-    await storage.put(key=THUMBNAIL_KEY, body=thumbnail, content_type="image/webp")
+    for key in (THUMBNAIL_KEY, DETAIL_KEY, GALLERY_KEY, ORIGINAL_KEY):
+        await storage.put(key=key, body=thumbnail, content_type="image/webp")
 
     async with database.sessions() as session, session.begin():
         await session.execute(text("SET CONSTRAINTS ALL DEFERRED"))
@@ -223,11 +240,9 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
                     display_name_en=DUPLICATE_NAME_EN,
                     display_name_ru=DUPLICATE_NAME_RU,
                     normalized_display_name_ru=DUPLICATE_NAME_RU.casefold(),
-                    editorial_state="archived",
-                    archived_at=created + timedelta(hours=2, minutes=35),
+                    editorial_state="published",
+                    published_at=created + timedelta(minutes=7),
                     lock_version=2,
-                    merged_into_id=LIVE_ITEM_ID,
-                    merged_at=created + timedelta(hours=2, minutes=35),
                     created_at=created + timedelta(minutes=1),
                 ),
                 CatalogueItem(
@@ -249,6 +264,15 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
             ]
         )
         await session.flush()
+        session.add(
+            CatalogueAlias(
+                id=IDENTITY_ALIAS_ID,
+                catalogue_item_id=DUPLICATE_ITEM_ID,
+                value=LIVE_NAME_EN,
+                normalized_value=LIVE_NAME_EN.casefold(),
+                created_at=created + timedelta(minutes=3),
+            )
+        )
 
         source = CatalogueSource(
             id=SOURCE_ID,
@@ -285,7 +309,7 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
             candidate_sha256=b"k" * 32,
             status="applied",
             proposed_action="update",
-            target_catalogue_item_id=LIVE_ITEM_ID,
+            target_catalogue_item_id=DUPLICATE_ITEM_ID,
             reviewed_at=created + timedelta(hours=1, minutes=2),
             applied_at=created + timedelta(hours=1, minutes=3),
             review_metadata_json={"private": PRIVATE_SENTINEL},
@@ -300,7 +324,7 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
                     id=SOURCE_LINK_ID,
                     source_id=SOURCE_ID,
                     source_record_key=source_record.source_record_key,
-                    catalogue_item_id=LIVE_ITEM_ID,
+                    catalogue_item_id=DUPLICATE_ITEM_ID,
                     first_seen_record_id=SOURCE_RECORD_ID,
                     latest_seen_record_id=SOURCE_RECORD_ID,
                     last_applied_record_id=SOURCE_RECORD_ID,
@@ -308,8 +332,8 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
                 ),
                 CatalogueFactAssertion(
                     id=FACT_ID,
-                    catalogue_item_id=LIVE_ITEM_ID,
-                    original_catalogue_item_id=LIVE_ITEM_ID,
+                    catalogue_item_id=DUPLICATE_ITEM_ID,
+                    original_catalogue_item_id=DUPLICATE_ITEM_ID,
                     fact_key="prototype_model",
                     value_json={"private": PRIVATE_SENTINEL},
                     value_sha256=b"v" * 32,
@@ -323,15 +347,15 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
 
         media = CatalogueMedia(
             id=MEDIA_ID,
-            catalogue_item_id=LIVE_ITEM_ID,
-            original_target_catalogue_item_id=LIVE_ITEM_ID,
+            catalogue_item_id=DUPLICATE_ITEM_ID,
+            original_target_catalogue_item_id=DUPLICATE_ITEM_ID,
             submitter_user_id=OWNER_USER_ID,
             reviewer_user_id=OWNER_USER_ID,
             quarantine_storage_key=f"quarantine/{PRIVATE_SENTINEL}",
-            original_storage_key=f"original/{PRIVATE_SENTINEL}",
-            original_filename=f"{PRIVATE_SENTINEL}.png",
-            declared_media_type="image/png",
-            detected_media_type="image/png",
+            original_storage_key=ORIGINAL_KEY,
+            original_filename="r2d2c-synthetic-history.webp",
+            declared_media_type="image/webp",
+            detected_media_type="image/webp",
             byte_size=len(thumbnail),
             width=640,
             height=400,
@@ -354,22 +378,57 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
             upload_expires_at=created + timedelta(days=1),
             created_at=created + timedelta(hours=1, minutes=10),
         )
-        session.add(media)
-        await session.flush()
-        derivative = CatalogueMediaDerivative(
-            id=DERIVATIVE_ID,
-            catalogue_media_id=MEDIA_ID,
-            kind="thumbnail",
-            storage_key=THUMBNAIL_KEY,
-            media_type="image/webp",
-            byte_size=len(thumbnail),
+        unavailable_media = CatalogueMedia(
+            id=UNAVAILABLE_MEDIA_ID,
+            catalogue_item_id=DUPLICATE_ITEM_ID,
+            original_target_catalogue_item_id=DUPLICATE_ITEM_ID,
+            submitter_user_id=OWNER_USER_ID,
+            quarantine_storage_key=f"quarantine/{UNAVAILABLE_MEDIA_ID}",
+            original_storage_key=f"catalogue/r2d2c/missing-{UNAVAILABLE_MEDIA_ID}.webp",
+            original_filename="unavailable-historical-preview.webp",
+            declared_media_type="image/webp",
+            detected_media_type="image/webp",
+            byte_size=256,
             width=640,
             height=400,
-            created_at=created + timedelta(hours=1, minutes=13),
+            content_sha256=b"u" * 32,
+            processing_status="pending_review",
+            media_type="general",
+            content_kind="photograph",
+            rights_basis="own_work",
+            rights_declaration_version="r2d2c-fixture-v1",
+            rights_declared_at=created + timedelta(hours=1, minutes=11),
+            rights_confirmed=True,
+            attribution_required=False,
+            review_fingerprint=b"u" * 32,
+            sort_order=1,
+            is_primary=False,
+            upload_expires_at=created + timedelta(days=1),
+            created_at=created + timedelta(hours=1, minutes=11),
         )
+        session.add_all([media, unavailable_media])
+        await session.flush()
+        derivatives = [
+            CatalogueMediaDerivative(
+                id=derivative_id,
+                catalogue_media_id=MEDIA_ID,
+                kind=kind,
+                storage_key=storage_key,
+                media_type="image/webp",
+                byte_size=len(thumbnail),
+                width=640,
+                height=400,
+                created_at=created + timedelta(hours=1, minutes=13),
+            )
+            for derivative_id, kind, storage_key in (
+                (DERIVATIVE_ID, "thumbnail", THUMBNAIL_KEY),
+                (DETAIL_DERIVATIVE_ID, "detail", DETAIL_KEY),
+                (GALLERY_DERIVATIVE_ID, "gallery", GALLERY_KEY),
+            )
+        ]
         selection = CatalogueItemMediaSelection(
             id=SELECTION_ID,
-            catalogue_item_id=LIVE_ITEM_ID,
+            catalogue_item_id=DUPLICATE_ITEM_ID,
             catalogue_media_id=MEDIA_ID,
             content_sha256=checksum,
             selection_fingerprint=selection_fingerprint,
@@ -379,7 +438,7 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
         )
         decision = CatalogueItemMediaDecision(
             id=DECISION_ID,
-            catalogue_item_id=LIVE_ITEM_ID,
+            catalogue_item_id=DUPLICATE_ITEM_ID,
             catalogue_media_id=MEDIA_ID,
             content_sha256=checksum,
             selection_fingerprint=selection_fingerprint,
@@ -390,12 +449,29 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
             source_ref=PRIVATE_SENTINEL,
             created_at=created + timedelta(hours=1, minutes=16),
         )
-        session.add_all([derivative, selection, decision])
+        session.add_all(
+            [
+                *derivatives,
+                CatalogueMediaDerivative(
+                    id=UNAVAILABLE_DERIVATIVE_ID,
+                    catalogue_media_id=UNAVAILABLE_MEDIA_ID,
+                    kind="thumbnail",
+                    storage_key=f"catalogue/r2d2c/missing-{UNAVAILABLE_MEDIA_ID}.webp",
+                    media_type="image/webp",
+                    byte_size=256,
+                    width=640,
+                    height=400,
+                    created_at=created + timedelta(hours=1, minutes=12),
+                ),
+                selection,
+                decision,
+            ]
+        )
         await session.flush()
 
         item_publication = CatalogueMediaItemPublication(
             id=ITEM_PUBLICATION_ID,
-            catalogue_item_id=LIVE_ITEM_ID,
+            catalogue_item_id=DUPLICATE_ITEM_ID,
             event_number=1,
             event_type="published",
             policy_version="r2d2c-item-v1",
@@ -426,7 +502,7 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
         )
         quick = CatalogueMediaQuickPublishIntent(
             id=QUICK_INTENT_ID,
-            catalogue_item_id=LIVE_ITEM_ID,
+            catalogue_item_id=DUPLICATE_ITEM_ID,
             catalogue_media_id=MEDIA_ID,
             owner_user_id=OWNER_USER_ID,
             idempotency_key=UUID("72d2c000-0000-4000-8000-000000000101"),
@@ -471,23 +547,13 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
             completed_at=created + timedelta(hours=1, minutes=31),
             created_at=created + timedelta(hours=1, minutes=29),
         )
-        merge = CatalogueMerge(
-            id=MERGE_ID,
-            survivor_item_id=LIVE_ITEM_ID,
-            duplicate_item_id=DUPLICATE_ITEM_ID,
-            reviewer_user_id=OWNER_USER_ID,
-            reason=PRIVATE_SENTINEL,
-            preview_sha256=b"h" * 32,
-            plan_summary_json={"private": PRIVATE_SENTINEL},
-            created_at=created + timedelta(hours=2, minutes=35),
-        )
-        session.add_all([item_publication, cohort, quick, batch, merge])
+        session.add_all([item_publication, cohort, quick, batch])
         await session.flush()
         session.add_all(
             [
                 CatalogueMediaCohortPublicationItem(
                     publication_id=COHORT_PUBLICATION_ID,
-                    catalogue_item_id=LIVE_ITEM_ID,
+                    catalogue_item_id=DUPLICATE_ITEM_ID,
                     catalogue_media_id=MEDIA_ID,
                     decision_id=DECISION_ID,
                     selection_id=SELECTION_ID,
@@ -510,7 +576,7 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
                 CatalogueMediaBatchPublicationItem(
                     id=BATCH_ITEM_ID,
                     batch_id=BATCH_ID,
-                    catalogue_item_id=LIVE_ITEM_ID,
+                    catalogue_item_id=DUPLICATE_ITEM_ID,
                     ordinal=1,
                     expected_publication_fingerprint=b"g" * 32,
                     execution_state="completed",
@@ -533,11 +599,38 @@ async def _seed_timeline_fixture(database: Database, storage: ObjectStorage) -> 
                     actor_user_id=OWNER_USER_ID if index % 3 else None,
                     action="catalogue.authoring.item_updated",
                     resource_type="CatalogueItem",
-                    resource_id=LIVE_ITEM_ID,
+                    resource_id=DUPLICATE_ITEM_ID,
                     metadata_json={"private": PRIVATE_SENTINEL, "fixture_sequence": index},
                     created_at=created + timedelta(minutes=10 + index),
                 )
             )
+        session.add(
+            AuditEvent(
+                actor_user_id=OWNER_USER_ID,
+                action="catalogue_media.approved",
+                resource_type="catalogue_media",
+                resource_id=MEDIA_ID,
+                metadata_json={"catalogue_item_id": str(DUPLICATE_ITEM_ID)},
+                created_at=created + timedelta(hours=1, minutes=14),
+            )
+        )
+
+    async with database.sessions() as session, session.begin():
+        plan = await build_merge_preview(
+            session,
+            survivor_item_id=LIVE_ITEM_ID,
+            duplicate_item_id=DUPLICATE_ITEM_ID,
+        )
+        if not plan.executable:
+            raise RuntimeError(f"R2D.2C real merge fixture is not executable: {plan.conflicts}")
+        await execute_catalogue_merge(
+            session,
+            survivor_item_id=LIVE_ITEM_ID,
+            duplicate_item_id=DUPLICATE_ITEM_ID,
+            reviewer_user_id=OWNER_USER_ID,
+            reason="Synthetic R2D.2C.1 real merge acceptance.",
+            expected_preview_sha256=plan.preview_sha256,
+        )
 
 
 async def _verify_timeline_fixture(database: Database, storage: ObjectStorage) -> None:
@@ -558,22 +651,35 @@ async def _verify_timeline_fixture(database: Database, storage: ObjectStorage) -
         )
         assert (
             await session.scalar(
-                select(func.count(CatalogueMerge.id)).where(CatalogueMerge.id == MERGE_ID)
+                select(func.count(CatalogueMerge.id)).where(
+                    CatalogueMerge.survivor_item_id == LIVE_ITEM_ID,
+                    CatalogueMerge.duplicate_item_id == DUPLICATE_ITEM_ID,
+                )
             )
             == 1
         )
         assert (
             await session.scalar(
-                select(func.count(AuditEvent.id)).where(AuditEvent.resource_id == LIVE_ITEM_ID)
+                select(func.count(AuditEvent.id)).where(AuditEvent.resource_id == DUPLICATE_ITEM_ID)
             )
             >= 15
         )
         duplicate = await session.get(CatalogueItem, DUPLICATE_ITEM_ID)
         assert duplicate is not None and duplicate.merged_into_id == LIVE_ITEM_ID
-    metadata = await storage.head(key=THUMBNAIL_KEY)
-    assert metadata.byte_size > 0
-    assert metadata.content_type == "image/webp"
-    print("PASS R2D.2C timeline fixture verified", flush=True)
+        media = await session.get(CatalogueMedia, MEDIA_ID)
+        assert media is not None
+        assert media.catalogue_item_id == LIVE_ITEM_ID
+        assert media.original_target_catalogue_item_id == DUPLICATE_ITEM_ID
+        source_link = await session.get(CatalogueItemSourceLink, SOURCE_LINK_ID)
+        fact = await session.get(CatalogueFactAssertion, FACT_ID)
+        assert source_link is not None and source_link.catalogue_item_id == LIVE_ITEM_ID
+        assert fact is not None and fact.catalogue_item_id == LIVE_ITEM_ID
+        assert fact.original_catalogue_item_id == DUPLICATE_ITEM_ID
+    for key in (THUMBNAIL_KEY, DETAIL_KEY, GALLERY_KEY, ORIGINAL_KEY):
+        metadata = await storage.head(key=key)
+        assert metadata.byte_size > 0
+        assert metadata.content_type == "image/webp"
+    print("PASS R2D.2C.1 real merge timeline fixture verified", flush=True)
 
 
 async def _run(command: str) -> None:
@@ -582,7 +688,7 @@ async def _run(command: str) -> None:
     try:
         if command == "seed":
             await _seed_timeline_fixture(database, storage)
-            print("PASS R2D.2C timeline fixture seeded", flush=True)
+            print("PASS R2D.2C.1 real merge timeline fixture seeded", flush=True)
         elif command == "verify":
             await _verify_timeline_fixture(database, storage)
         else:

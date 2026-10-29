@@ -236,6 +236,16 @@ describe('CatalogueLogoPage', () => {
     expect(root.querySelector('.picker-selection:not(.sr-only)')).toBeNull();
   });
 
+  it('uses a natural-height text fallback instead of an empty logo frame', async () => {
+    await selectTarget(EMPTY_DETAIL);
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.querySelector('.current-stage')).toBeNull();
+    expect(root.querySelector('.no-logo-state')).not.toBeNull();
+    expect(root.textContent).toContain('The Catalogue currently uses the text name.');
+    expect(root.textContent).toContain('Add logo');
+  });
+
   it('discards an obsolete load-more page after the query changes', async () => {
     const oldLoadMore = new Subject<CatalogueLogoTargetSearch>();
     api.searchTargets.mockImplementation(({ q, cursor }: { q: string; cursor?: string | null }) => {

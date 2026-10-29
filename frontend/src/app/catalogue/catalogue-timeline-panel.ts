@@ -39,6 +39,7 @@ export class CatalogueTimelinePanel implements OnChanges, OnDestroy {
   @Input({ required: true }) itemId = '';
   @Input() initialPage: CatalogueTimelinePage | null = null;
   @Input() openInitially = false;
+  @Input() returnUrl = '/catalogue/manage';
   @ViewChild('panelSummary') private panelSummary?: ElementRef<HTMLElement>;
 
   protected readonly open = signal(false);
@@ -49,6 +50,7 @@ export class CatalogueTimelinePanel implements OnChanges, OnDestroy {
   protected readonly nextCursor = signal<string | null>(null);
   protected readonly activeFamily = signal<CatalogueTimelineFamily | null>(null);
   protected readonly itemContext = signal<CatalogueTimelinePage['item'] | null>(null);
+  protected readonly failedPreviews = signal<ReadonlySet<string>>(new Set());
 
   protected readonly families: { value: CatalogueTimelineFamily | null; label: string }[] = [
     { value: null, label: $localize`:@@catalogueTimelineAll:All` },
@@ -61,14 +63,22 @@ export class CatalogueTimelinePanel implements OnChanges, OnDestroy {
   ];
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (!changes['itemId'] && !changes['initialPage']) return;
-    this.reset();
-    if (this.initialPage?.item.id === this.itemId) {
-      this.applyPage(this.initialPage, false);
+    if (changes['itemId'] || changes['initialPage']) {
+      this.reset();
+      if (this.initialPage?.item.id === this.itemId) {
+        this.applyPage(this.initialPage, false);
+      }
+      if (this.openInitially) {
+        this.open.set(true);
+        if (!this.events().length && !this.error()) void this.load(false);
+      }
+      return;
     }
-    if (this.openInitially) {
-      this.open.set(true);
-      if (!this.events().length && !this.error()) void this.load(false);
+    if (changes['openInitially']) {
+      this.open.set(this.openInitially);
+      if (this.openInitially && !this.events().length && !this.loading() && !this.error()) {
+        void this.load(false);
+      }
     }
   }
 
@@ -129,7 +139,8 @@ export class CatalogueTimelinePanel implements OnChanges, OnDestroy {
       'provenance.source_linked': $localize`:@@catalogueTimelineEventSourceLinked:Source linked to the model`,
       'provenance.fact_asserted': $localize`:@@catalogueTimelineEventFactAsserted:Catalogue fact supported`,
       'media.submitted': $localize`:@@catalogueTimelineEventMediaSubmitted:Image candidate added`,
-      'media.reviewed': $localize`:@@catalogueTimelineEventMediaReviewed:Image candidate reviewed`,
+      'media.approved': $localize`:@@catalogueTimelineEventMediaApproved:Image candidate approved`,
+      'media.rejected': $localize`:@@catalogueTimelineEventMediaRejected:Image candidate rejected`,
       'media.hidden': $localize`:@@catalogueTimelineEventMediaHidden:Image hidden`,
       'media.unhidden': $localize`:@@catalogueTimelineEventMediaUnhidden:Image restored`,
       'media.withdrawn': $localize`:@@catalogueTimelineEventMediaWithdrawn:Image withdrawn`,
@@ -167,11 +178,56 @@ export class CatalogueTimelinePanel implements OnChanges, OnDestroy {
   }
 
   protected actorText(event: CatalogueTimelineEvent): string {
+    if (event.actor_relationship === 'authorized_by') {
+      return event.actor_label
+        ? $localize`:@@catalogueTimelineAuthorizedBy:Authorized by ${event.actor_label}`
+        : $localize`:@@catalogueTimelineAuthorizationActorUnavailable:Authorization actor unavailable`;
+    }
     if (event.actor_label) return event.actor_label;
     if (event.event_type.startsWith('provenance.') || event.event_type === 'record.created') {
       return $localize`:@@catalogueTimelineNoActorRecorded:No actor was recorded`;
     }
     return $localize`:@@catalogueTimelineActorUnavailable:Historical actor unavailable`;
+  }
+
+  protected outcomeText(event: CatalogueTimelineEvent): string {
+    if (event.event_type === 'media.suitability_recorded') {
+      if (event.parameters.decision === 'suitable') {
+        return $localize`:@@catalogueTimelineOutcomeSuitable:Suitable for this model.`;
+      }
+      if (event.parameters.decision === 'replacement_required') {
+        return $localize`:@@catalogueTimelineOutcomeReplacementRequired:Replacement required.`;
+      }
+    }
+    if (!['automation.quick_step', 'automation.batch_result'].includes(event.event_type)) {
+      return '';
+    }
+    const result = event.parameters.result ?? event.parameters.outcome;
+    if (result === 'success' || result === 'succeeded') {
+      return $localize`:@@catalogueTimelineOutcomeSucceeded:Completed successfully.`;
+    }
+    if (result === 'skipped') {
+      return $localize`:@@catalogueTimelineOutcomeSkipped:Skipped without publishing.`;
+    }
+    if (result === 'stale') {
+      return $localize`:@@catalogueTimelineOutcomeStale:Stopped because the approved data changed.`;
+    }
+    if (result === 'blocked') {
+      return $localize`:@@catalogueTimelineOutcomeBlocked:Blocked by required checks.`;
+    }
+    if (result === 'failed') {
+      return $localize`:@@catalogueTimelineOutcomeFailed:Failed without a confirmed publication.`;
+    }
+    return '';
+  }
+
+  protected previewFailed(eventId: string): boolean {
+    return this.failedPreviews().has(eventId);
+  }
+
+  protected previewDidFail(eventId: string): void {
+    if (this.failedPreviews().has(eventId)) return;
+    this.failedPreviews.update((failed) => new Set(failed).add(eventId));
   }
 
   protected technicalRows(event: CatalogueTimelineEvent): TechnicalRow[] {
@@ -223,6 +279,7 @@ export class CatalogueTimelinePanel implements OnChanges, OnDestroy {
     this.nextCursor.set(null);
     this.activeFamily.set(null);
     this.itemContext.set(null);
+    this.failedPreviews.set(new Set());
   }
 
   private async load(append: boolean): Promise<void> {

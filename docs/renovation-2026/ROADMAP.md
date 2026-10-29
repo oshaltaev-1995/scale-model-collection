@@ -43,8 +43,9 @@ R1 should be delivered as independently reviewable slices rather than one broad 
    scrolling without weakening session or Community privacy policy.
 
 R1A, R1B, R1C, R1D, R2A, R2B.1, R2B.2A, R2B.2B, R2B.2B Polish, R2B.2C, R2B.2C UX Polish,
-R2C.1, R2C.2, R2D.1, R2D.2A and R2D.2B are complete work-branch packages with `PASS` verdicts; none is
-merged or deployed.
+R2C.1, R2C.2, R2D.1 and R2D.2A–D.3 are complete work-branch packages with `PASS` verdicts; none is
+merged or deployed. Subsequent independent review accepted D.3 and closed the planned R2 functional
+scope at cumulative repository HEAD `0ed81f5664c197c67a7f59f31a6ca457ec846c86`.
 ADR-R2-002 replaces mandatory complete-cohort publication with an independent item checkpoint while
 retaining ADR-R2-001's layered fail-closed basis, and R2B.2B exposes it through the real guided
 one-item workflow. Polish makes that workflow candidate-first and mobile-task-first without changing
@@ -142,38 +143,40 @@ Owner-publication axes:
     precedence and filter-context defects. D.3 now matches source-specific parent eligibility,
     escapes DEL in the established Python-compatible serializer, completes the 28-member/140-event
     History traversal and strengthens actual request/Router/keyboard acceptance without changing
-    the frontend application. D.3 is local `PASS` with final independent acceptance pending; sole
-    head remains `20261029_0067`; production `NOT TESTED`.
+    the frontend application. The later independent review accepted D.3 and the planned R2
+    functional scope at cumulative HEAD `0ed81f5...`; sole head remains `20261029_0067`, while
+    production remains `NOT TESTED` and `NOT DEPLOYED`.
 
 The [R2 blueprint](design/R2-catalogue-workspace-blueprint.md) contains the screen, API, state,
 role, provenance and replacement maps. R2A does not authorize any later slice.
 
 ## R3 decomposition direction
 
-Owner-approved PRD-04 and PRD-19 require discovery before implementation. R3 must be split into
-small, separately authorized packages after an API/UX audit of the existing CollectionItem list,
-filters, Analytics scopes and web/native routes.
+R3A completed the source/API/UX audit required by Owner-approved PRD-04 and PRD-19. The resulting
+[R3 Personal Collection Contracts](design/R3-personal-collection-contracts.md) distinguish existing,
+partial, missing and proposed behavior and divide implementation into separately authorized slices:
 
-1. **Personal photo priority and Catalogue fallback.** Complete ready private primary/ordering →
-   eligible published Catalogue image → placeholder across lists/detail/web/native without copying
-   Catalogue bytes or exposing personal media.
-2. **Collection Navigator.** Retain the existing name/created/manufacturer/natural model-number/
-   production-date sorts and current filters, then design acquisition/production year and date
-   ranges, exact model and issue lookup, seller, acquisition price/presence filters, and acquisition
-   date/price/seller sorts. `created_at` remains distinct from acquisition date. Date precision,
-   unknown values, currencies and items without a Catalogue link remain truthful. Natural values
-   such as `A2`/`A20` must sort naturally while exact search avoids substring false matches.
-3. **Multiple Collection Scope.** Add one, several or all owned server collections to combined
-   browsing and Analytics. Every `collection_id` requires ownership validation; aggregation,
-   deduplication and pagination remain server-bounded; lifecycle and valuation rules remain intact.
-   Values in different currencies are never silently summed, and collection-local categories are
-   not treated as one global taxonomy.
-4. **Simple Surface UX.** Keep search, scope and sort on the first surface; reveal advanced filters
-   on request and show active conditions as compact chips. URL state must survive refresh,
-   Back/Forward and model-card navigation.
+1. **R3B — Owner personal-image resolver and Collection-card vertical slice.** Add one set-wise
+   owner-private resolver for ready personal primary/ordered photo → eligible published Catalogue
+   photograph/prototype illustration → placeholder. Use it on server list/card/detail with explicit
+   source/delivery state, no copied bytes, public-personal-media expansion or N+1 SQL.
+2. **R3C — Physical-item and photo workspace continuity.** Preserve every physical-item fact while
+   improving route-driven identity, edit/error focus, dirty navigation, list return context and
+   coherent 1/2/10-photo primary/order/delete behavior. Broad visual-system polish remains R6.
+3. **R3D — Single-scope Collection Navigator.** Retain existing filters and natural sorts, then add
+   exact/date/seller/price/presence semantics and durable Apply/Clear/refresh/Back/Forward/item-return
+   URL state for one Collection.
+4. **R3E — Selected-owned Collection browsing.** Apply the same bounded Navigator to one, several
+   or all owned server Collections with all-or-nothing ownership validation, stable server paging
+   and identity by physical `CollectionItem`.
+5. **R3F — Selected-owned Collection Analytics.** Extend the current aggregate endpoint to an
+   explicit owned subset while preserving lifecycle/valuation rules, currency groups and
+   Collection-local category identity.
 
-This direction creates no second collection system, migration or public financial projection. R3
-is not started by recording it here.
+R3A recommends an optional personal `issue_number` and the label/semantics **Acquisition price**;
+both remain proposals for their affected slices. The source-verified contract creates no second
+Collection system, synchronization service, migration or public financial/personal-media
+projection. No R3 implementation package starts automatically.
 
 ## Cross-package invariants
 

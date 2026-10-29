@@ -4,8 +4,8 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R2D.2D.3 Publication Scope Parity & Final Audit Acceptance — `PASS` locally;
-final independent acceptance pending; stop boundary active
+**Current package:** R3A Personal Collection Discovery, Display Contracts & Implementation Plan —
+documentation-only `PASS`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -15,10 +15,12 @@ R2D.2D.1/D.2/D.3 on `codex/renovation-r2d2d3`; exact D.3 base
 `c8db2f291e8347e4f4fb535ec51acf7a3c4781bc`, navigation acceptance
 `eaede0aa2956c87c366df6463e502dd30482c536`, final tested code
 `e8cd4ba441ec1d8ca18421fe5e89a6fcbfe33bd9` and inherited frontend application
-`53fc20001e8d7b1420c7066d48b53656b0987c0d`; documentation closeout is recorded by final Git
-handoff; not merged or deployed
+`53fc20001e8d7b1420c7066d48b53656b0987c0d`; independently accepted cumulative R2 HEAD
+`0ed81f5664c197c67a7f59f31a6ca457ec846c86`; R3A adds contracts/documentation only on
+`codex/renovation-r3a`; not merged or deployed
 
-**Next package:** none authorized; R3, R6 and R7 remain separate future approvals
+**Next package:** none authorized; R3B is the recommended first implementation slice, while R6 and
+R7 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -660,8 +662,39 @@ R2D.2D.3:
 cleanup and stopped automation stack. Full Angular `576/576` and optimized web/native builds are
 inherited from unchanged application SHA `53fc200...`, not rerun. Sole/current Alembic head remains
 `20261029_0067` with no drift or D.3 migration. No new screenshot was generated because the visible
-application is unchanged. Production and real data remain untouched and `NOT TESTED`; final
-independent acceptance is pending.
+application is unchanged. Production and real data remain untouched and `NOT TESTED`.
+
+The subsequent independent review accepted R2D.2D.3 and closed the planned R2 functional scope at
+repository/package level at cumulative HEAD
+`0ed81f5664c197c67a7f59f31a6ca457ec846c86`. This acceptance follows, and does not rewrite, the
+historical D.3 local report. The programme remains `PARTIAL`; production remains `NOT TESTED` and
+`NOT DEPLOYED`. Open R2 visual obligations `R2-UI-001/002/003`, live-cursor limitations, inherited
+bundle/CSS warnings and the local `1731.848 ms` revoked-filter observation remain later R6/R8 gate
+inputs, not production SLA claims.
+
+## R3A outcome
+
+R3A completed the required source/API/UX discovery without runtime changes:
+
+- the existing CollectionItem, private-media, Navigator, Analytics, public/share and local/native
+  capabilities are classified as implemented, partial or missing with source and existing-test
+  references;
+- the owner display contract is ready private primary/ordered photo → eligible published Catalogue
+  photograph/prototype illustration → placeholder, with delivery failures kept distinct from
+  absence and no public-personal-media expansion;
+- the recommended R3B foundation is a set-wise owner-private display resolver shared by list/card/
+  detail, reusing authoritative Catalogue publication predicates without copied bytes or N+1 SQL;
+- the physical-item UX map preserves all specialist facts while specifying edit/error focus, dirty
+  navigation, route-driven identity and durable list return context;
+- PRD-19 now has exact date/precision/model/issue/seller/price/currency semantics and a bounded,
+  ownership-checked one/several/all Collection browse/Analytics contract;
+- the proposed implementation sequence is R3B image resolution, R3C item/photo continuity, R3D
+  single-scope Navigator, R3E selected-owned browsing and R3F selected-owned Analytics, each behind
+  separate authorization.
+
+Two product choices remain for their affected slices: optional personal `issue_number` is
+recommended, and **Acquisition price** across recorded acquisition types is recommended over a
+purchase-only field. R3A authorizes neither choice, schema work nor R3B implementation.
 
 ## Production Freeze
 
@@ -680,9 +713,9 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. R3 must begin with a discovery/API/UX audit, then separately address private-photo priority,
-   Collection Navigator and ownership-checked selected-collection browsing/Analytics without N+1,
-   cross-currency totals, private-media or financial disclosure.
+4. R3A discovery is complete. Separately authorized packages must now address private-photo
+   priority, Collection Navigator and ownership-checked selected-collection browsing/Analytics
+   without N+1, cross-currency totals, private-media or financial disclosure.
 
 ## Owner-approved future principle
 
@@ -700,8 +733,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R2D.2D.3 ordinary commits and normal branch push. R3, R6, R7, merge, release and
-deployment are not authorized automatically.
+Stop after the R3A documentation commit and normal branch push. R3B, R4, R5, R6, R7, merge, release
+and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

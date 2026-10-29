@@ -1,0 +1,480 @@
+# R3 Personal Collection Contracts
+
+**Discovery date:** 2026-10-29
+
+**Status:** R3A source-verified contract and implementation plan; no R3 runtime implementation
+
+**Baseline:** `codex/renovation-r2d2d3` at
+`0ed81f5664c197c67a7f59f31a6ca457ec846c86`
+
+**Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
+
+## 1. Purpose, authority and evidence labels
+
+R3A reconciles the approved PRD-04, PRD-18 and PRD-19 directions with the personal-collection
+application that actually exists at the baseline. It is a discovery and planning document, not a
+runtime design approval or permission to start R3B.
+
+The following labels are used throughout:
+
+- **implemented** — source and an existing test demonstrate the behavior at the baseline;
+- **partial** — a usable subset exists but does not meet the approved cross-surface contract;
+- **missing** — the inspected route/API/domain does not provide the behavior;
+- **unclear / decision needed** — current facts do not settle a material product or financial
+  policy;
+- **approved target** — already approved by PRD-04, PRD-18, PRD-19 or an authoritative existing
+  invariant;
+- **proposed** — R3A's recommended implementation shape, not an Owner-approved runtime decision.
+
+No runtime observation was needed. Findings below are source-verified against the exact baseline;
+the named existing tests were inspected, not rerun by R3A.
+
+## 2. Invariants that R3 must preserve
+
+1. One `CollectionItem` is one physical collectible and one ownership episode. Two identical
+   models remain two separate items and are never deduplicated by Catalogue identity or descriptive
+   fields.
+2. A user may own multiple server Collections and has exactly one default Collection. Quick Add,
+   import and Wishlist conversion retain their existing explicit/default target rules.
+3. `catalogue_item_id` is optional, removable and non-authoritative over personal facts. A complete
+   standalone item has no Catalogue dependency.
+4. Lifecycle, holding role, archive, deletion, acquisition, packaging, valuation and timeline
+   authority remain as documented in `PRODUCT.md` and `DOMAIN_MODEL.md`. R3 does not absorb the R4
+   mistaken-entry/lifecycle decision.
+5. Amount and currency are one value. Different currencies are never summed or ordered as though
+   directly comparable without an approved conversion source.
+6. Personal media, seller/source, financial values, Tags, characteristics and `private_notes` stay
+   owner-private. PRD-04 does not authorize public personal photos.
+7. Server collections and `/collections/local` are separate data sources. Portable ZIP is the
+   explicit transfer boundary; R3 creates no synchronization or identity-merge service.
+
+## 3. Current-state capability matrix
+
+| User capability                                       | Current route / component / API / domain source                                                                                                                                                                          | Existing evidence                                                                                                                     | State at baseline                                                        | Remaining R3 work                                                                                                                                                                                                                                           |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Multiple server Collections and one default           | `/collections`; `CollectionsPage`; `GET/POST/PATCH /api/v1/collections`; default/archive/restore/delete commands; `Collection`, `User.default_collection_id`                                                             | `test_locale_default_multiple_collections_and_concurrent_default_switch`; Collection page default/archive tests                       | **implemented**                                                          | Preserve the invariant. Add selected-owned scope without weakening target validation or archived-history access.                                                                                                                                            |
+| Create one physical item, including identical models  | Quick Add on `/collections`; `POST /collections/{id}/items`; `CollectionItem`                                                                                                                                            | `test_minimal_and_rich_items_role_dates_packaging_acquisition_and_filters`; Quick Add component tests                                 | **implemented**                                                          | Keep name + target as the only required creation inputs. Do not add Catalogue or taxonomy gates.                                                                                                                                                            |
+| Item detail and ordinary edit/save                    | `/items/:itemId`; `ItemPage`; `GET/PATCH /api/v1/items/{id}`                                                                                                                                                             | Item page View/Edit/save/cancel/error tests; collection-item integration tests                                                        | **partial**                                                              | Existing overview and specialist sections save correctly, but Edit does not move focus, route state is snapshot-based, no dirty-navigation guard exists and the static `/collections` return loses list context.                                            |
+| Optional Catalogue link and standalone item           | Item Catalogue reference card; `PUT /items/{id}/catalogue-link`; nullable `CollectionItem.catalogue_item_id`                                                                                                             | Item-page link/unlink/suggestion tests; owner/tenant API tests; real merge rewires links to the survivor                              | **implemented**                                                          | Image resolution must tolerate unlinked items, link/unlink/relink, publication changes and merge cutover without copying Catalogue facts or bytes.                                                                                                          |
+| Holding role, lifecycle, valuation and history        | Item actions and timeline; explicit holding/disposition/archive/restore/delete/valuation/custom-event APIs                                                                                                               | `test_collections_items.py`; item timeline/action tests                                                                               | **implemented**                                                          | Preserve semantics and history. Workspace hierarchy may improve, but R3 must not change the R4 deletion conflict or valuation authority.                                                                                                                    |
+| Private photo upload and processing                   | Item photo manager; upload intent -> object upload -> finalize -> worker; `Media` and `MediaDerivative`                                                                                                                  | `test_private_upload_processing_gallery_tenant_and_delete`; real S3/worker tests; item upload/poll/error tests                        | **implemented**                                                          | Reuse the quarantined pipeline, retry rules, grants and ten-photo limit. No new media store.                                                                                                                                                                |
+| Private ordering, primary, replacement and deletion   | `POST /items/{id}/media/reorder`; `POST /media/{id}/primary`; `DELETE /media/{id}`                                                                                                                                       | Private-media integration; item primary/reorder/delete/focus tests                                                                    | **implemented** on server, **partial** in local mode                     | Server deletion promotes the first remaining ready image. Local photos persist order/primary fields but expose no primary/reorder command and deletion does not explicitly repair the stored primary flag.                                                  |
+| Personal-photo-first display                          | `ItemPage.selectedMedia`; illustration-only `catalogueHeroImage` fallback                                                                                                                                                | Item tests for personal priority, prototype fallback, load error and URL recovery                                                     | **partial**                                                              | Detail supports ready private media before a Catalogue `prototype_illustration`, but excludes Catalogue photographs. Lists/search have no Catalogue fallback. Processing currently hides the fallback; delivery and source state are not a shared contract. |
+| Acquisition, historical date, seller/source and money | Separate item acquisition section; `GET/PUT /items/{id}/acquisition`; `Acquisition`                                                                                                                                      | Rich-item integration; item acquisition save/error tests; Analytics acquisition tests                                                 | **implemented** for record/edit, **missing** for Navigator               | Add bounded date/seller/price/presence filtering and sorting without conflating `created_at`, date precision, unknown values or currencies.                                                                                                                 |
+| Packaging history                                     | Item progressive disclosure; list/create/correct/void APIs; `PackagingRecord`                                                                                                                                            | Collection integration and item packaging correction/void tests                                                                       | **implemented**                                                          | Keep append/correct/void behavior and progressive disclosure. Not a Navigator field in approved PRD-19.                                                                                                                                                     |
+| Tags, local categories and characteristics            | Item edit sections; Tag APIs; collection-scoped category/definition/value APIs                                                                                                                                           | Tag/filter/component tests and collection integration                                                                                 | **implemented**                                                          | Preserve Tag owner scope and category/characteristic Collection scope in multi-Collection results and Analytics.                                                                                                                                            |
+| Description versus private notes                      | Distinct `CollectionItem` fields and inputs                                                                                                                                                                              | Item save tests; import/export contracts; safe public DTO tests                                                                       | **implemented**                                                          | Keep separate labels and persistence. Explicit public/share projections may allowlist `description`; they never include `private_notes`.                                                                                                                    |
+| One-Collection browse filters/sorts/paging            | `/collections`; `GET /collections/{id}/items`; search, condition, maker/brand/series/scale/type/category/Tags, lifecycle/role/view; name/created/manufacturer/natural model-number/production-date sorts; page/page size | `test_p2_8_text_search_parity_normalized_filters_and_composition`; sorting and `A2/A20` tests; Collection page filter/sort/race tests | **implemented**, URL state **missing**                                   | Filters, sort, page and gallery/table mode live only in component memory. Only initial `collectionId` and `section` are read from a route snapshot; refresh, Back/Forward and item return do not restore the full state.                                    |
+| All-Collection personal search                        | `GET /api/v1/search/items`; `CollectionService.personalSearch`                                                                                                                                                           | service contract test; tenant predicate in `wishlist.py`                                                                              | **partial**                                                              | It spans all owned items but supports only text/view/role/Tags, created/updated sort and offset pages. It does not power the main Collection workspace or PRD-19 dimensions.                                                                                |
+| Analytics                                             | `/analytics`; `GET /api/v1/analytics/summary`; canonical aggregate queries                                                                                                                                               | `test_canonical_analytics_scope_money_dates_categories_and_tenant_isolation`; page/service/E2E tests                                  | **implemented** for `all` or one Collection; selected subset **missing** | Extend ownership-checked scope to an explicit subset. Keep currency groups, category identity, lifecycle and valuation rules. Analytics UI state is not URL-durable.                                                                                        |
+| Public and bearer-share personal metadata             | `/u/...` and `/s/{token}`; dedicated `SafeCollectionItemProjection`                                                                                                                                                      | public-view and share-link integration tests                                                                                          | **implemented safe boundary**                                            | Continue to exclude personal `Media`, money, seller/source, private notes, Tags and characteristics. Public/shared images remain eligible Catalogue projections only.                                                                                       |
+| Device-local and native local workspace               | `/collections/local`; `LocalCollectionService`; IndexedDB plus OPFS/ArrayBuffer; Tauri uses the same local Angular route                                                                                                 | local service/page/E2E tests; native architecture and physical-device evidence                                                        | **partial, deliberately separate**                                       | Local CRUD/search/stats/photos/portable ZIP work, but the data model and filters are narrower. There is no authoritative online Catalogue publication check or sync. Preserve this boundary; define only safe parity work.                                  |
+| Import, export and restore                            | Server tabular import into one target; server export `all` or one Collection; portable restore creates new IDs/Collections; local ZIP import/export                                                                      | import/export integration and portable unit/local tests                                                                               | **implemented boundaries**                                               | Navigator/scope must not silently change import targets or transfer semantics. Selected-subset export is not implemented and is outside R3 unless separately approved.                                                                                      |
+
+### Important source-level findings
+
+- `GET /collections/{id}/items` and `GET /search/items` join only a ready personal primary
+  `Media`; neither returns a Catalogue fallback or a truthful source discriminator.
+- Both list paths issue short-lived private grants after the page query. The implementation is page
+  bounded but grant creation is per returned row; a single storage error currently fails the whole
+  response.
+- `ItemPage.catalogueHeroImage` deliberately waits for a successful private-media response and
+  refuses fallback on a media-load error, which correctly preserves the distinction between
+  absence and failure. It accepts only `prototype_illustration`, although the approved contract
+  also includes `photograph`.
+- The public/share projector already uses the authoritative eligible Catalogue-image resolver and
+  never joins personal `Media`. R3 should reuse its publication policy, not its public route or DTO.
+- Server media enforces one ready active primary when set and promotes a deterministic remaining
+  ready photo when deleting the primary. A display resolver must still tolerate legacy/race data
+  with ready images and no valid primary without performing a read-time mutation.
+- A personal `issue_number` field does not exist. Catalogue has one, but standalone physical items
+  are valid, so exact magazine-issue navigation cannot be truthfully implemented solely through the
+  optional Catalogue link.
+
+## 4. Personal-image resolution contract
+
+### 4.1 Approved source priority
+
+Authenticated owner surfaces resolve an image in this order:
+
+1. valid ready personal primary photo;
+2. otherwise the first ready, active personal photo ordered by `sort_order`, `created_at`, then ID;
+3. otherwise an eligible currently published Catalogue `photograph` or
+   `prototype_illustration` for the linked canonical item;
+4. otherwise the OMA placeholder.
+
+The second step is a defensive display fallback, not an implicit primary mutation. Catalogue
+content is labelled **Catalogue photograph** or **Prototype illustration**; it is never described as
+a photo of the user's physical object. No Catalogue bytes or rights are copied into personal
+storage.
+
+Selection truth and delivery truth are separate. A known personal source whose grant/derivative
+cannot be delivered is **personal image unavailable**, not “no personal photo”; Catalogue fallback
+must not silently replace it. The same rule applies to a known Catalogue image whose delivery
+fails: retain truthful unavailable state and a retry path rather than claiming no image exists.
+
+### 4.2 Behavior matrix
+
+| Situation                                                              | Baseline behavior                                              | Approved R3 behavior                                                                                                                                                                       |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| No personal media; no Catalogue link                                   | Detail/list placeholder                                        | Placeholder everywhere.                                                                                                                                                                    |
+| No personal media; eligible linked Catalogue illustration              | Detail uses labelled prototype illustration; lists omit it     | Use the labelled Catalogue fallback on owner list/card/detail.                                                                                                                             |
+| No personal media; eligible linked Catalogue photograph                | Detail and lists omit it                                       | Use the labelled Catalogue photograph on owner list/card/detail.                                                                                                                           |
+| First upload pending/processing                                        | Detail shows processing instead of Catalogue fallback          | Keep any eligible Catalogue/placeholder image visible and show a separate processing state; switch only when a ready private image exists.                                                 |
+| First upload fails                                                     | Failed row is manageable; fallback may reappear on detail      | Keep Catalogue/placeholder display plus a visible failed-upload recovery state. A failed row is not a usable photo.                                                                        |
+| First photo becomes ready                                              | Personal image wins on detail; list uses it when primary       | Personal image wins on every owner surface after authoritative refresh.                                                                                                                    |
+| Several ready photos with valid primary                                | Primary wins; gallery retains order                            | Primary is card/hero; gallery order is deterministic and user-managed.                                                                                                                     |
+| Ready photos but no valid primary                                      | Detail chooses first ready; list can show no image             | Choose first ordered ready photo defensively on every owner surface; do not mutate on read.                                                                                                |
+| Delete non-primary                                                     | Primary remains                                                | No display-source change; remove only that gallery member.                                                                                                                                 |
+| Delete primary with another ready photo                                | Server promotes first ordered ready image                      | Promoted ready image wins after the mutation response/refresh; retain focus near the changed card.                                                                                         |
+| Delete last ready personal photo                                       | Detail can restore illustration fallback                       | Restore any eligible Catalogue photograph/illustration automatically on all owner surfaces; otherwise placeholder.                                                                         |
+| Private media list/grant authorization or storage request fails        | Detail shows scoped retry; list may fail as a whole            | Do not infer absence and do not show Catalogue as if selected. Keep item text readable, show personal-image unavailable/retry, and isolate one image failure from unrelated rows.          |
+| Signed private URL expires or image load fails                         | Detail retries one exact media grant, then shows unavailable   | Refresh the exact grant once under owner authorization; on failure keep personal-unavailable state, no retry loop and no silent Catalogue substitution.                                    |
+| Ready private row lacks the requested derivative                       | Detail shows photo unavailable                                 | Treat as personal-unavailable and expose recovery/manage action; do not reinterpret it as no photo.                                                                                        |
+| Link / unlink / relink                                                 | Detail reloads one Catalogue reference; lists have no fallback | Re-resolve on authoritative mutation response. Unlink removes fallback; relink uses only the new canonical item.                                                                           |
+| Catalogue image is replaced                                            | Public projector changes eligible media                        | Next owner resolution uses the same current eligible media; no personal record is rewritten.                                                                                               |
+| Catalogue image is unpublished, revoked, stale or otherwise ineligible | Public projector suppresses it                                 | Suppress fallback everywhere; use placeholder only when no personal source exists.                                                                                                         |
+| Catalogue duplicate is merged                                          | Merge rewires personal links to survivor                       | Resolve the survivor after commit/refresh; never continue using duplicate publication authority. A defensive legacy tombstone link fails closed rather than traversing an unbounded chain. |
+| Another account guesses item/media IDs                                 | Owner APIs return non-disclosing denial                        | No display metadata, grant or private bytes cross accounts.                                                                                                                                |
+| Public profile or ShareLink view                                       | Uses only approved Catalogue projection                        | Unchanged: personal photos never appear. PRD-04 is owner-display policy, not public-personal-media consent.                                                                                |
+| Local browser/native on-device item with local photos                  | First ordered local photo is shown                             | Local ready photo remains first. Primary/order parity may be improved in the photo-workspace package.                                                                                      |
+| Local/native on-device item with no photo                              | Placeholder, even if an imported Catalogue snapshot exists     | Keep placeholder while offline/local. A snapshot cannot prove current publication eligibility. Account mode opened in the system browser follows the server contract.                      |
+
+### 4.3 Resolver placement and DTO boundary
+
+**Proposed implementation shape:** add one owner-private, set-wise display-image resolver in the
+backend and use it from the existing Collection page, all-Collection personal search and item-detail
+read model. It should reuse `approved_primary_rows` / `primary_image_projections` publication
+semantics for linked Catalogue candidates, not duplicate those predicates in Angular.
+
+The exact schema belongs to R3B review, but the minimum owner DTO needs two independent axes:
+
+```text
+display_image:
+  source                personal | catalogue
+  content_kind          personal_photo | photograph | prototype_illustration
+  media_id
+  url
+  url_expires_at
+  media_type
+  width
+  height
+  alt_text
+  public_attribution    Catalogue only, nullable
+
+display_delivery_state  ready | unavailable | none
+personal_media_state    none | processing | failed | ready
+```
+
+This prevents the frontend from guessing source from a URL or treating a delivery failure as
+absence. `public_attribution` remains only the already allowlisted Catalogue attribution. Storage
+keys, originals, rights evidence and private operational data are never returned.
+
+For a list page, PostgreSQL must select/paginate items first, then batch-load/rank personal media,
+linked Catalogue context and eligible publication state for only that page. SQL query count must be
+constant with page size; no per-item SQL, full-Collection scan or browser-side Catalogue fetch is
+allowed. Page size remains bounded (recommended maximum 50 for the combined Navigator). Grant or
+protected-proxy work is bounded to the chosen visible images. One failed image delivery must not
+make unrelated item metadata unreadable.
+
+No schema change is required for the resolver. Initial implementation should avoid a cache; each
+read observes current primary/order/link/publication state. Upload completion, primary/order/delete,
+link/relink and Catalogue mutation responses trigger a focused reload. Expired URL recovery asks
+for a new exact authorized delivery reference. There is no background copy or durable fallback URL.
+
+## 5. Physical-item workspace UX map
+
+This is a textual interaction contract, not a visual redesign.
+
+### 5.1 Everyday path
+
+1. **Collection Navigator:** search, Collection scope and sort are the first controls. Advanced
+   filters are closed by default; applied conditions remain visible as removable chips.
+2. **Quick Add:** Collection and name create a private physical item. Optional Catalogue link and
+   all specialist metadata remain optional.
+3. **View item:** the first screen shows the resolved image, item name, key facts, Collection and
+   lifecycle/holding context. **Edit item** is the primary content action; **Add/manage photos** is
+   available without first entering the database-like form.
+4. **Edit:** focus moves to the editor heading or first relevant field. Identity and ordinary facts
+   remain primary. Description/private notes, acquisition, packaging, Tags/category,
+   characteristics and history use clear progressive disclosures without deleting fields or
+   merging their authoritative save operations.
+5. **Save/recovery:** each save reports what was saved. Validation moves focus to the first invalid
+   control. A server error preserves the draft and offers retry. Successful overview save may keep
+   the editor open, but must not imply that separately saved acquisition/packaging/Tags/characteristic
+   drafts were committed.
+6. **Return:** a list-originated item carries a safe internal return context. Back, explicit return,
+   refresh and browser Back/Forward reconstruct scope, filters, sort, page, scroll and focused card.
+   A direct item URL falls back to the default Navigator state.
+
+### 5.2 Navigation and dirty-state rules
+
+- The item component must react to item-route identity changes rather than reading only
+  `route.snapshot`; late responses and media polling from an old item cannot populate a new item.
+- Any dirty overview or specialist draft is explicit. Internal route change and browser refresh use
+  the established accessible confirmation pattern; Cancel restores the last authoritative data.
+- A confirmation is not needed when no draft differs or after a successful authoritative save.
+- Item links may carry only a validated internal `/collections` return URL/state. No arbitrary
+  external redirect is accepted.
+- On return, focus is restored to the originating item card when it still exists. If filters no
+  longer match after a real mutation, the page shows the truthful refreshed result and a stable
+  heading, not a phantom card.
+- Photo viewer, photo-management dialog and progressive disclosures retain keyboard operation,
+  Escape close and trigger-focus restoration.
+
+### 5.3 R3 versus R6
+
+R3 owns item-specific task hierarchy, image resolution, Add/manage-photo discoverability, editor
+entry focus, dirty navigation, list/item return state, field grouping and the 1/2/10-photo behavior
+on changed personal surfaces. R6 retains shared shell/sidebar contrast (`R2-UI-002`), broad
+typography/spacing/token rebalance, global component proportions (`R2-UI-001`/`003`) and the wider
+cross-browser accessibility sweep. If R3 changes `PhotoViewer`, it must verify its own focus and
+Safari-relevant behavior; a general viewer redesign remains R6.
+
+## 6. PRD-19 Collection Navigator contract
+
+### 6.1 Existing behavior to retain
+
+- full-text-like owner-private substring search over useful personal fields, including private
+  notes;
+- exact trimmed case-insensitive filters for manufacturer, prototype brand, series, scale and
+  vehicle type;
+- condition, collection-local category and AND-semantics private Tag filters;
+- current/former/archive/deleted, lifecycle, holding role, disposition and valuation-presence
+  dimensions where currently available;
+- name, creation time, manufacturer, natural model number and production-date sorts;
+- nulls last and stable item-ID tie-breaking;
+- server pagination and request-generation fencing.
+
+### 6.2 Approved additions and proposed query semantics
+
+| Dimension                              | Proposed field/query semantics                                                                                                               | Unknown and ordering behavior                                                                                                                                                                          |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Acquisition date range/year            | `acquired_from`, `acquired_to`; year UI expands to Jan 1/Dec 31. A recorded historical interval matches when it overlaps the query interval. | Absent and `precision=unknown` do not match a date range; expose `acquisition_date_state=known                                                                                                         | unknown                                                                                                                                            | missing`. Sort uses `date_start`, then `date_end`, then item ID; unknown/missing last. |
+| Scale-model production date range/year | `produced_from`, `produced_to`, using the same interval-overlap rule on `CollectionItem.production_*`.                                       | Keep separate from `created_at`, acquisition date and prototype-vehicle year. Expose `production_date_state`; preserve current production-date sort.                                                   |
+| Exact model number                     | `model_number_exact`; trimmed, case-insensitive exact comparison, never `%term%`.                                                            | `A2` does not match `A20`. Current natural sort remains prefix -> numeric portion -> suffix -> normalized text -> item ID, null/blank last.                                                            |
+| Magazine issue                         | `issue_number_exact`, combined optionally with exact `series`.                                                                               | **Decision needed:** personal `issue_number` does not exist. Recommended additive optional personal field so standalone items work; never substitute article/model number or Catalogue issue silently. |
+| Seller                                 | exact trimmed case-insensitive `seller`, plus `seller_state=present                                                                          | missing`; retain free-text primary search independently.                                                                                                                                               | Do not rewrite recorded spelling. Seller sort uses trimmed case-insensitive value with blank/null last and item ID tie.                            |
+| Acquisition price                      | `price_min`, `price_max`, `price_currency`, plus `price_state=present                                                                        | missing`. Zero is present.                                                                                                                                                                             | A numeric range or price sort requires one explicit currency; records in other currencies and missing values do not participate. No FX conversion. |
+| Acquisition record                     | `acquisition_state=present                                                                                                                   | missing`, independent of date/seller/price presence.                                                                                                                                                   | A gift/exchange/other record may exist without a price; absence is not zero.                                                                       |
+| New sorts                              | `acquisition_date`, `acquisition_price`, `seller`, with `asc                                                                                 | desc`.                                                                                                                                                                                                 | Date/seller nulls last. Price sort requires currency and compares decimal values only within that currency. Stable item ID tie.                    |
+
+`approximate` and `range` dates retain their stored boundaries/display text. Overlap is the least
+surprising filter: a year-precision or broad range is included when it can intersect the requested
+period, rather than pretending to be an exact day. The UI displays precision; it does not silently
+upgrade it.
+
+Prototype-vehicle year is not a current standard `CollectionItem` field and must not be inferred
+from `production_date`. Article number, model number and issue number are distinct. General search
+may still find article/model text, while each exact filter uses its own column.
+
+### 6.3 Price policy requiring the smallest decision
+
+PRD-19 says both acquisition price and purchase-price sort. Current `Acquisition.price` can exist
+with any acquisition type, while Analytics counts spending only for `purchase`.
+
+**Recommended proposal, not Owner-approved:** label the Navigator field and sort **Acquisition
+price**, apply it to the recorded `Acquisition.price` for every type, and always require a selected
+currency for range/sort. If the Owner requires the label **Purchase price**, restrict the sort and
+range to `acquisition_type=purchase` and show non-purchase records as not applicable rather than
+quietly mixing semantics. This naming/eligibility choice is the only financial decision needed
+before that slice; currency separation itself is already authoritative.
+
+### 6.4 URL and interaction contract
+
+The URL is the applied state. Draft advanced controls do not issue requests until **Apply**.
+Applied scope, query, view, sort, direction, filters, page and display mode are encoded with stable
+allowlisted keys. Active chips expose every non-default condition and remove one condition at a
+time. **Clear** returns to the selected default scope and default current view. Apply/Clear reset to
+page 1; Back/Forward replays URL state without an extra stale request; refresh and item return use
+the same state.
+
+Invalid combinations receive bounded `422` errors server-side and a field-level UI explanation.
+Examples include price range without currency, `from > to`, scope IDs with `scope=all`, an empty
+selected scope and unsupported sort/filter pairs. The browser never fetches all items to filter,
+sort, count or paginate.
+
+## 7. One, several or all owned server Collections
+
+### 7.1 Browse API extension
+
+**Proposed compatible direction:** evolve the existing owner-private `GET /api/v1/search/items`
+projection into the canonical combined Navigator instead of creating a second collection system.
+Keep current parameters compatible, then add the rich filters/sorts and:
+
+```text
+scope=all | selected
+collection_id=<uuid>       repeated for selected scope
+page>=1
+page_size<=50              recommended bound
+```
+
+A one-Collection view is `scope=selected` with one ID. The current `/collections/{id}/items`
+endpoint can remain compatible while the page migrates; it should not become a second divergent
+filter implementation indefinitely.
+
+- `scope=all` accepts no IDs and includes the owner's server Collections under the selected item
+  view/lifecycle rules. Archived Collection membership does not erase owner history.
+- `scope=selected` requires 1..N unique IDs. R3A recommends `N=50` as an implementation bound,
+  subject to measured query evidence; this number is not a product-policy approval.
+- Validate all IDs in one owner-qualified query before item access. A malformed ID is `422`; any
+  missing/foreign ID rejects the whole scope with the normal non-disclosing `404`. Never return a
+  partial mixed-owner result.
+- Normalize duplicate input IDs once. Canonical cursor/query context sorts IDs by UUID; UI labels
+  use the owner's Collection name ordering.
+- Default Collection-page scope remains the actual active default Collection. “All Collections” is
+  an explicit choice, not a fallback for a broken default invariant.
+- Page ordering is the requested sort plus item UUID. Each physical item appears once by its own
+  ID. Two items linked to the same Catalogue UUID remain two results.
+- Existing page/total semantics may remain offset-based for the first slice. It is a live view:
+  concurrent mutations can move membership between pages. Refresh returns to page 1; no snapshot
+  claim is made.
+
+### 7.2 Analytics API extension
+
+Extend the existing endpoint rather than creating a new aggregate store:
+
+```text
+GET /api/v1/analytics/summary
+scope=all | collection | selected
+collection_id=<uuid>       one for collection; repeated for selected
+```
+
+`all` and `collection` remain backward compatible. `selected` requires the same all-or-nothing
+ownership validation and bound as browse. Every aggregate applies `CollectionItem.collection_id IN
+(...)` in PostgreSQL; it does not fetch item rows into Python.
+
+- Counts deduplicate only by `CollectionItem.id`; distinct physical items never collapse through
+  Catalogue linkage.
+- Lifecycle/archive/deletion, curated/duplicate and current valuation rules remain unchanged.
+- Money remains grouped by currency. No total or sort compares RUB, EUR and other currencies.
+- Category rows already include Collection ID/name and remain separate even when labels match.
+- Wishlist for `all` retains the existing whole-user scope. For `selected`, the recommended
+  behavior is to include active/fulfilled/dismissed entries whose explicit target is one of the
+  selected Collections; untargeted Wishlist entries remain only in `all`. This is a proposed
+  extension and should be stated in the R3 Analytics package acceptance.
+- Stable Collection selection, period and valuation scope belong in the URL and survive
+  Back/Forward/refresh.
+
+### 7.3 Local/native limitation
+
+Selected server Collections apply only to account/server mode. The local workspace may continue to
+choose one local Collection and calculate local statistics; it does not send local IDs to server
+Analytics. Native account mode opens the HTTPS service in the system browser and follows the server
+contract. Combining local and server records or synchronizing them is outside approved R3.
+
+## 8. Bounded implementation sequence
+
+Every package below needs separate authorization and stops after its own evidence/report.
+
+### R3B — Owner personal-image resolver and Collection-card vertical slice
+
+- **Outcome:** server Collection cards and item detail use ready personal photo -> eligible
+  Catalogue photograph/illustration -> placeholder with truthful source/error state.
+- **In:** set-wise owner resolver; additive owner DTO fields; one-Collection list cards; detail hero;
+  photograph parity; delete-last/link/revoke/replace/merge refresh; current UI hierarchy only.
+- **Out:** broad item-editor redesign, local-store primary controls, Navigator filters, multi-scope,
+  public personal photos.
+- **Reuse/change:** reuse private `Media`, derivatives/grants, `approved_primary_rows`, Catalogue
+  `primary_image_projections`, current placeholder and PhotoViewer. Replace Angular-only
+  illustration guessing with server source metadata.
+- **Schema:** none expected. Stop if correctness requires copied bytes or a new publication rule.
+- **Acceptance:** no/first/multiple/no-primary/delete-last; processing/failed/request failure;
+  expired/missing derivative; link/unlink/relink; photograph/illustration; stale/revoked/replaced;
+  real merge; cross-owner denial; public/share sentinel absence; fixed SQL query count at page 1 and
+  page 50; RU/EN responsive browser flow.
+- **Gate:** focused backend/media/publication tests, Angular list/detail tests, real isolated
+  PostgreSQL + object-storage + worker + browser vertical slice, localized optimized build because
+  application DTO/template code changes.
+
+### R3C — Physical-item and photo workspace continuity
+
+- **Outcome:** creating, viewing, editing and managing 1/2/10 photos is one understandable,
+  keyboard-safe path with reliable return and dirty-state behavior.
+- **In:** edit-entry focus, error focus, honest section saves, dirty guard, route-driven identity,
+  list return/scroll/focus, photo-manager primary/order/delete controls, local persisted
+  primary/order parity where safe.
+- **Out:** lifecycle/removal policy, broad R6 typography/shell redesign, server/local sync.
+- **Reuse/change:** existing ItemPage, photo manager, PhotoViewer, dialog focus and navigation scroll
+  utilities. Preserve every field and specialist record behind progressive disclosure.
+- **Schema:** server none expected. Local IndexedDB version change should be unnecessary because
+  `sortOrder`/`isPrimary` already exist; prove upgrade compatibility before changing schema.
+- **Acceptance:** create -> item -> edit -> save/error/retry -> return; unsaved navigation/refresh;
+  Back/Forward and delayed old response; 1/2/10 photos, primary/reorder/delete, URL expiry, focus and
+  Escape; web/local/native boundaries; RU/EN Light/Dark 1440/768/390/320.
+
+### R3D — Single-scope Collection Navigator
+
+- **Outcome:** one Collection gains the approved date/exact/seller/price/presence navigation with
+  durable URL state.
+- **In:** canonical query semantics, advanced disclosure/chips, new sorts, API validation and
+  measured indexes only.
+- **Out:** selected multi-Collection aggregation and Analytics subset.
+- **Reuse/change:** extend current personal search/list query helpers and Collection page. Keep
+  current filters/natural sort.
+- **Schema question:** Owner decision on personal `issue_number`; optional additive column plus
+  import/export/local parity is recommended. Add query indexes only after representative EXPLAIN.
+- **Acceptance:** A2/A20 exact/natural; interval/precision/unknown dates; seller whitespace/case;
+  zero/missing price; same/different currencies; no Catalogue link; combinations, page stability,
+  malformed input; Apply/Clear/refresh/Back/Forward/item return; bounded 10k plan/query evidence.
+
+### R3E — Selected-owned Collection browsing
+
+- **Outcome:** one, several or all owned server Collections share the same Navigator and image
+  resolver.
+- **In:** repeated ID scope, all-or-nothing ownership validation, Collection chips, stable paging,
+  collection-local category presentation.
+- **Out:** Analytics subset and any local/server union.
+- **Schema:** none expected; indexes only from measured plans.
+- **Acceptance:** one/many/all, empty/duplicate/malformed/mixed-owner IDs, archived Collection,
+  identical physical items, same Catalogue link, concurrent membership changes, fixed query count,
+  URL/return state and private DTO sentinels.
+
+### R3F — Selected-owned Collection Analytics
+
+- **Outcome:** Analytics computes the existing report for an explicit owned subset while keeping
+  currencies and category identities truthful.
+- **In:** selected scope validation, set-wise aggregate predicates, URL state, Collection labels and
+  recommended selected-target Wishlist semantics.
+- **Out:** FX conversion, new aggregate tables, local/server analytics union and R6 chart redesign.
+- **Schema:** none expected.
+- **Acceptance:** all/single/selected parity; foreign/mixed/empty scope denial; distinct physical
+  items; lifecycle/archive/deletion; current valuations; RUB/EUR/unknown; same category name in two
+  Collections; seller/source privacy; bounded representative query plans; RU/EN browser flow.
+
+## 9. Source index used by R3A
+
+The current-state findings were traced through these exact-baseline sources rather than inferred
+from roadmap text:
+
+- backend domain and owner APIs: `backend/src/scale_model_collection/models.py`,
+  `api/collections.py`, `api/media.py`, `api/analytics.py`, `api/wishlist.py`,
+  `api/transfers.py` and `catalogue_merges.py`;
+- Catalogue/public privacy boundary: `api/catalogue.py`, `catalogue_media.py`,
+  `api/public_collection_views.py` and `api/share_links.py`;
+- server Collection UI: `frontend/src/app/collections/collections-page.ts`, its template/spec,
+  `item-page.ts`, its template/spec and `frontend/src/app/core/collection.service.ts`;
+- Analytics UI/service and local/native boundary: `frontend/src/app/analytics/`,
+  `frontend/src/app/collections/local-collection.service.ts`, the local Collection page/specs and
+  `docs/NATIVE_MACOS_IOS_ARCHITECTURE.md` plus `docs/LOCAL_PORTABILITY_OFFLINE_CHECKPOINT.md`;
+- representative existing integration evidence:
+  `backend/tests/integration/test_collections_items.py`, `test_private_media.py`,
+  `test_analytics.py`, public-view/share-link tests and the corresponding Collection/item/local
+  Angular specs.
+
+The existing tests were inspected for represented states and assertions; R3A did not execute them.
+The package/report record the exact baseline and make no runtime-observed claim.
+
+## 10. Decisions and stop boundary
+
+R3A leaves only two decisions before the affected implementation slices:
+
+1. **Magazine issue storage:** recommended optional personal `CollectionItem.issue_number`, separate
+   from article/model number and usable without Catalogue. This is a proposal, not schema approval.
+2. **Price label/type semantics:** recommended **Acquisition price** over every recorded acquisition,
+   always currency-qualified. If the Owner chooses **Purchase price**, restrict it to purchases.
+
+No decision is needed to preserve local/server separation, currency grouping, private-media
+privacy, item identity or Catalogue publication eligibility; those are existing contracts. R3A
+does not authorize R3B, a migration, application change, runtime test fixture, release gate or
+deployment.

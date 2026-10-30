@@ -19735,8 +19735,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="localDeleteItemConfirm" datatype="html">
-        <source>Delete this local item and its local photos?</source>
-        <target state="final">Удалить эту локальную модель и её фотографии?</target>
+        <source>Delete this local item and all its local photos from this device now? This cannot be undone.</source>
+        <target state="final">Удалить эту локальную модель и все её фотографии с этого устройства прямо сейчас? Это действие нельзя отменить.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
           <context context-type="linenumber">146</context>
@@ -32950,6 +32950,21 @@
         <source>The requested Analytics scope is invalid. Choose valid Collections.</source>
         <target state="final">Запрошенный набор аналитики некорректен. Выберите доступные коллекции.</target>
       </trans-unit>
+      <trans-unit id="removeItemAction" datatype="html"><source>Remove</source><target state="final">Убрать</target></trans-unit>
+      <trans-unit id="removeItemTitle" datatype="html"><source>Remove model</source><target state="final">Убрать модель</target></trans-unit>
+      <trans-unit id="removeItemQuestion" datatype="html"><source>What happened to this model?</source><target state="final">Что произошло с этой моделью?</target></trans-unit>
+      <trans-unit id="removeNoLongerOwned" datatype="html"><source>I no longer own this model</source><target state="final">Модель больше не у меня</target></trans-unit>
+      <trans-unit id="removeAddedByMistake" datatype="html"><source>I added it by mistake</source><target state="final">Я добавил модель по ошибке</target></trans-unit>
+      <trans-unit id="removeOutcomeHelp" datatype="html"><source> Record what happened. The model will remain in Former Items with its history. </source><target state="final">Укажите, что произошло. Модель останется в разделе «Бывшие» вместе со своей историей.</target></trans-unit>
+      <trans-unit id="backAction" datatype="html"><source>Back</source><target state="final">Назад</target></trans-unit>
+      <trans-unit id="mistakenRemovalRecovery" datatype="html"><source> The model will move to Recently Deleted. You can restore this same record for 30 days. </source><target state="final">Модель переместится в «Недавно удалённые». Эту же запись можно восстановить в течение 30 дней.</target></trans-unit>
+      <trans-unit id="mistakenRemovalConsequences" datatype="html"><source> After 30 days the record, its personal photos and attached history are permanently removed. Restoring may make previously stored public, share-link or Exchange settings effective again only when their current eligibility and consent rules still allow it. </source><target state="final">Через 30 дней запись, личные фотографии и связанная история будут удалены навсегда. После восстановления сохранённые настройки публичности, ссылок и обмена могут снова действовать, только если это по-прежнему разрешают текущие правила и согласия.</target></trans-unit>
+      <trans-unit id="moveToRecentlyDeleted" datatype="html"><source>Move to Recently Deleted</source><target state="final">Переместить в «Недавно удалённые»</target></trans-unit>
+      <trans-unit id="deletedMistakenEntry" datatype="html"><source>Added by mistake</source><target state="final">Добавлена по ошибке</target></trans-unit>
+      <trans-unit id="deletedFormerItem" datatype="html"><source>Former item</source><target state="final">Бывшая модель</target></trans-unit>
+      <trans-unit id="recoverUntil" datatype="html"><source>Recover until <x id="RECOVERY_DEADLINE" equiv-text="this.display.dateTime(item.purge_after)"/></source><target state="final">Можно восстановить до <x id="RECOVERY_DEADLINE" equiv-text="this.display.dateTime(item.purge_after)"/></target></trans-unit>
+      <trans-unit id="itemRecoveryExpired" datatype="html"><source>The 30-day recovery period has ended. This item can no longer be restored.</source><target state="final">30-дневный срок восстановления истёк. Эту модель больше нельзя восстановить.</target></trans-unit>
+      <trans-unit id="itemRemovalStale" datatype="html"><source>The item changed in another session. Review its current state before trying again.</source><target state="final">Модель изменилась в другой сессии. Проверьте её текущее состояние перед повторной попыткой.</target></trans-unit>
     </body>
   </file>
 </xliff>

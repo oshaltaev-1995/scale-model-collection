@@ -66,6 +66,7 @@ export type ItemView = 'current' | 'former' | 'archive' | 'deleted';
 export type PersonalSearchView = 'all' | 'current' | 'former' | 'archive';
 export type FormerLifecycle = Exclude<LifecycleStatus, 'owned'>;
 export type DispositionType = 'sale' | 'exchange' | 'gift' | 'lost' | 'disposed' | 'other';
+export type DeletionPurpose = 'mistaken_entry' | 'terminal_archive';
 export type ItemSortKey =
   | 'name'
   | 'created_at'
@@ -137,6 +138,8 @@ export interface CollectionItem extends OwnerImageProjection {
   archived_at: string | null;
   deleted_at: string | null;
   purge_after: string | null;
+  deletion_generation_id: string | null;
+  updated_at: string;
   primary_media_id: string | null;
   primary_thumbnail_url: string | null;
   primary_thumbnail_expires_at: string | null;
@@ -914,14 +917,22 @@ export class CollectionService {
     return this.http.post<CollectionItem>(`${this.apiBase}/items/${itemId}/unarchive`, {});
   }
 
-  softDeleteItem(itemId: string): Observable<CollectionItem> {
-    return this.http.post<CollectionItem>(`${this.apiBase}/items/${itemId}/soft-delete`, {
+  softDeleteItem(item: CollectionItem, purpose: DeletionPurpose): Observable<CollectionItem> {
+    return this.http.post<CollectionItem>(`${this.apiBase}/items/${item.id}/soft-delete`, {
       confirmed: true,
+      purpose,
+      deletion_generation_id: globalThis.crypto.randomUUID(),
+      expected_previous_deletion_generation_id: item.deletion_generation_id,
+      expected_item_updated_at: item.updated_at,
     });
   }
 
-  restoreItem(itemId: string): Observable<CollectionItem> {
-    return this.http.post<CollectionItem>(`${this.apiBase}/items/${itemId}/restore`, {});
+  restoreItem(item: CollectionItem): Observable<CollectionItem> {
+    return this.http.post<CollectionItem>(`${this.apiBase}/items/${item.id}/restore`, {
+      confirmed: true,
+      deletion_generation_id: item.deletion_generation_id,
+      expected_deleted_at: item.deleted_at,
+    });
   }
 
   listCustomEvents(itemId: string): Observable<CustomEvent[]> {

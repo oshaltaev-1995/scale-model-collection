@@ -75,6 +75,8 @@ const baseItem: CollectionItem = {
   archived_at: null,
   deleted_at: null,
   purge_after: null,
+  deletion_generation_id: null,
+  updated_at: '2026-10-30T10:00:00Z',
   primary_media_id: 'media-a',
   primary_thumbnail_url: null,
   primary_thumbnail_expires_at: null,
@@ -2982,9 +2984,8 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     let rendered = await render();
     click(rendered.fixture, '•••');
     expect(rendered.fixture.nativeElement.textContent).toContain('Move to duplicates');
-    expect(rendered.fixture.nativeElement.textContent).toContain('Sell');
-    expect(rendered.fixture.nativeElement.textContent).toContain('Dispose');
-    expect(rendered.fixture.nativeElement.textContent).toContain('Other disposition');
+    expect(rendered.fixture.nativeElement.textContent).toContain('Remove');
+    expect(rendered.fixture.nativeElement.textContent).not.toContain('Mark lost');
     TestBed.resetTestingModule();
 
     rendered = await render(
@@ -3011,6 +3012,30 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     });
     expect(rendered.fixture.nativeElement.textContent).toContain('Restore');
     expect(rendered.fixture.nativeElement.textContent).not.toContain('Edit');
+  });
+
+  it('uses one Remove decision flow and sends an exact mistaken-entry command', async () => {
+    const deleted = {
+      ...baseItem,
+      deleted_at: '2026-10-30T10:05:00Z',
+      purge_after: '2026-11-29T10:05:00Z',
+      deletion_generation_id: '11111111-1111-4111-8111-111111111111',
+    };
+    const rendered = await render(baseItem, true, true, false, null, {
+      softDeleteItem: vi.fn(() => of(deleted)),
+    });
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+
+    click(rendered.fixture, '•••');
+    click(rendered.fixture, 'Remove');
+    expect(rendered.fixture.nativeElement.textContent).toContain('What happened to this model?');
+    click(rendered.fixture, 'I added it by mistake');
+    expect(rendered.fixture.nativeElement.textContent).toContain('30 days');
+    expect(rendered.fixture.nativeElement.textContent).toContain('personal photos');
+    click(rendered.fixture, 'Move to Recently Deleted');
+
+    expect(rendered.api.softDeleteItem).toHaveBeenCalledOnce();
+    expect(rendered.api.softDeleteItem).toHaveBeenCalledWith(baseItem, 'mistaken_entry');
   });
 
   it('loads the authoritative timeline and links to the item owning collection', async () => {
@@ -3414,6 +3439,8 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     fixture.detectChanges();
 
     click(fixture, '•••');
+    click(fixture, 'Remove');
+    click(fixture, 'I no longer own this model');
     click(fixture, 'Sell');
     history(fixture).dispositionAmount = '75.00';
     history(fixture).dispositionStart = '2026-08-28';
@@ -3421,6 +3448,8 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     fixture.detectChanges();
 
     click(fixture, '•••');
+    click(fixture, 'Remove');
+    click(fixture, 'I no longer own this model');
     click(fixture, 'Exchange');
     expect(fixture.nativeElement.querySelector('#dialog-title').textContent).toContain('Exchange');
     expect(history(fixture).dispositionAmount).toBe('');

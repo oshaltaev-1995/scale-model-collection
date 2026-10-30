@@ -168,7 +168,11 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   protected async deleteItem(item: LocalCollectionItem): Promise<void> {
-    if (!confirm($localize`:@@localDeleteItemConfirm:Delete this local item and its local photos?`))
+    if (
+      !confirm(
+        $localize`:@@localDeleteItemConfirm:Delete this local item and all its local photos from this device now? This cannot be undone.`,
+      )
+    )
       return;
     await this.run(async () => {
       await this.storage.deleteItem(item.id);

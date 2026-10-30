@@ -601,51 +601,11 @@
                     </button>
                     <button
                       type="button"
-                      (click)="openDisposition('sale', $event.currentTarget)"
+                      (click)="openRemove($event.currentTarget)"
                       [disabled]="historyActionPending()"
-                      i18n="@@sellAction"
+                      i18n="@@removeItemAction"
                     >
-                      Sell
-                    </button>
-                    <button
-                      type="button"
-                      (click)="openDisposition('exchange', $event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@exchangeAction"
-                    >
-                      Exchange
-                    </button>
-                    <button
-                      type="button"
-                      (click)="openDisposition('gift', $event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@giftAction"
-                    >
-                      Gift
-                    </button>
-                    <button
-                      type="button"
-                      (click)="openDisposition('lost', $event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@markLostAction"
-                    >
-                      Mark lost
-                    </button>
-                    <button
-                      type="button"
-                      (click)="openDisposition('disposed', $event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@disposeAction"
-                    >
-                      Dispose
-                    </button>
-                    <button
-                      type="button"
-                      (click)="openDisposition('other', $event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@otherDispositionAction"
-                    >
-                      Other disposition
+                      Remove
                     </button>
                   } @else if (current.archived_at) {
                     <button
@@ -2391,6 +2351,9 @@
                 @case ('void-disposition') {
                   <span i18n="@@voidDispositionShort">Void disposition</span>
                 }
+                @case ('remove') {
+                  <span i18n="@@removeItemTitle">Remove model</span>
+                }
                 @default {
                   <span>{{ dispositionLabel(dispositionKind) }}</span>
                 }
@@ -2581,6 +2544,93 @@
                 Review and confirm disposition
               </button>
             </form>
+          }
+          @if (dialog() === 'remove') {
+            <div class="stack-form" [attr.aria-busy]="historyActionPending()">
+              @if (removeStep() === 'choice') {
+                <p i18n="@@removeItemQuestion">What happened to this model?</p>
+                <button
+                  class="primary"
+                  type="button"
+                  (click)="chooseRemovalOutcome()"
+                  i18n="@@removeNoLongerOwned"
+                >
+                  I no longer own this model
+                </button>
+                <button type="button" (click)="chooseMistakenEntry()" i18n="@@removeAddedByMistake">
+                  I added it by mistake
+                </button>
+              } @else if (removeStep() === 'outcome') {
+                <p i18n="@@removeOutcomeHelp">
+                  Record what happened. The model will remain in Former Items with its history.
+                </p>
+                <div class="form-actions">
+                  <button type="button" (click)="openDisposition('sale')" i18n="@@sellAction">
+                    Sell
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openDisposition('exchange')"
+                    i18n="@@exchangeAction"
+                  >
+                    Exchange
+                  </button>
+                  <button type="button" (click)="openDisposition('gift')" i18n="@@giftAction">
+                    Gift
+                  </button>
+                  <button type="button" (click)="openDisposition('lost')" i18n="@@markLostAction">
+                    Mark lost
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openDisposition('disposed')"
+                    i18n="@@disposeAction"
+                  >
+                    Dispose
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openDisposition('other')"
+                    i18n="@@otherDispositionAction"
+                  >
+                    Other disposition
+                  </button>
+                </div>
+                <button type="button" (click)="resetRemoveChoice()" i18n="@@backAction">
+                  Back
+                </button>
+              } @else {
+                <p i18n="@@mistakenRemovalRecovery">
+                  The model will move to Recently Deleted. You can restore this same record for 30
+                  days.
+                </p>
+                <p class="warning" i18n="@@mistakenRemovalConsequences">
+                  After 30 days the record, its personal photos and attached history are permanently
+                  removed. Restoring may make previously stored public, share-link or Exchange
+                  settings effective again only when their current eligibility and consent rules
+                  still allow it.
+                </p>
+                <div class="form-actions">
+                  <button
+                    class="danger"
+                    type="button"
+                    (click)="confirmMistakenRemoval()"
+                    [disabled]="historyActionPending()"
+                    i18n="@@moveToRecentlyDeleted"
+                  >
+                    Move to Recently Deleted
+                  </button>
+                  <button
+                    type="button"
+                    (click)="resetRemoveChoice()"
+                    [disabled]="historyActionPending()"
+                    i18n="@@backAction"
+                  >
+                    Back
+                  </button>
+                </div>
+              }
+            </div>
           }
           @if (dialog() === 'event') {
             <form

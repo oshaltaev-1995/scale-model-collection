@@ -76,6 +76,8 @@ function createdItem(id = 'item-created'): CollectionItem {
     archived_at: null,
     deleted_at: null,
     purge_after: null,
+    deletion_generation_id: null,
+    updated_at: '2026-10-30T10:00:00Z',
     primary_media_id: null,
     primary_thumbnail_url: null,
     primary_thumbnail_expires_at: null,

@@ -17745,7 +17745,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="localDeleteItemConfirm" datatype="html">
-        <source>Delete this local item and its local photos?</source>
+        <source>Delete this local item and all its local photos from this device now? This cannot be undone.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
           <context context-type="linenumber">146</context>
@@ -29269,6 +29269,21 @@
       <trans-unit id="analyticsScopeInvalid" datatype="html">
         <source>The requested Analytics scope is invalid. Choose valid Collections.</source>
       </trans-unit>
+      <trans-unit id="removeItemAction" datatype="html"><source>Remove</source></trans-unit>
+      <trans-unit id="removeItemTitle" datatype="html"><source>Remove model</source></trans-unit>
+      <trans-unit id="removeItemQuestion" datatype="html"><source>What happened to this model?</source></trans-unit>
+      <trans-unit id="removeNoLongerOwned" datatype="html"><source>I no longer own this model</source></trans-unit>
+      <trans-unit id="removeAddedByMistake" datatype="html"><source>I added it by mistake</source></trans-unit>
+      <trans-unit id="removeOutcomeHelp" datatype="html"><source> Record what happened. The model will remain in Former Items with its history. </source></trans-unit>
+      <trans-unit id="backAction" datatype="html"><source>Back</source></trans-unit>
+      <trans-unit id="mistakenRemovalRecovery" datatype="html"><source> The model will move to Recently Deleted. You can restore this same record for 30 days. </source></trans-unit>
+      <trans-unit id="mistakenRemovalConsequences" datatype="html"><source> After 30 days the record, its personal photos and attached history are permanently removed. Restoring may make previously stored public, share-link or Exchange settings effective again only when their current eligibility and consent rules still allow it. </source></trans-unit>
+      <trans-unit id="moveToRecentlyDeleted" datatype="html"><source>Move to Recently Deleted</source></trans-unit>
+      <trans-unit id="deletedMistakenEntry" datatype="html"><source>Added by mistake</source></trans-unit>
+      <trans-unit id="deletedFormerItem" datatype="html"><source>Former item</source></trans-unit>
+      <trans-unit id="recoverUntil" datatype="html"><source>Recover until <x id="RECOVERY_DEADLINE" equiv-text="this.display.dateTime(item.purge_after)"/></source></trans-unit>
+      <trans-unit id="itemRecoveryExpired" datatype="html"><source>The 30-day recovery period has ended. This item can no longer be restored.</source></trans-unit>
+      <trans-unit id="itemRemovalStale" datatype="html"><source>The item changed in another session. Review its current state before trying again.</source></trans-unit>
     </body>
   </file>
 </xliff>

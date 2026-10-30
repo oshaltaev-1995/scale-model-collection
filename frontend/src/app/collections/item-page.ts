@@ -62,7 +62,8 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
-type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | null;
+type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | 'remove' | null;
+type RemoveStep = 'choice' | 'outcome' | 'mistake';
 type HistoryDetailSource = 'valuations' | 'dispositions' | 'customEvents';
 type MediaOperation = 'delete' | 'finalize' | 'type';
 type MediaFailurePhase = 'finalize' | 'upload' | 'validation';
@@ -126,6 +127,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly actionMenuOpen = signal(false);
   protected readonly unsavedDialogOpen = signal(false);
   protected readonly dialog = signal<ItemDialog>(null);
+  protected readonly removeStep = signal<RemoveStep>('choice');
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
   protected readonly tags = signal<TagResponse[]>([]);
@@ -365,6 +367,7 @@ export class ItemPage implements OnInit, OnDestroy {
   private pendingLeaveResolver?: (leave: boolean) => void;
   private pendingDiscardAction?: () => void;
   private unsavedDialogReturnFocus: HTMLElement | null = null;
+  private removeRouteRequest = '';
 
   ngOnInit(): void {
     this.routeSubscription = combineLatest([
@@ -375,7 +378,20 @@ export class ItemPage implements OnInit, OnDestroy {
       const returnKey = query.get('returnContext');
       this.returnContextKey.set(this.returnContexts.validKey(returnKey) ? returnKey : '');
       const id = params.get('itemId') ?? '';
+      const wantsRemove = query.get('remove') === '1';
+      if (!wantsRemove) this.removeRouteRequest = '';
       if (id && id !== this.routeItemId) this.loadRouteItem(id);
+      else if (
+        id &&
+        wantsRemove &&
+        this.item()?.id === id &&
+        this.removeRouteRequest !== id &&
+        this.item()?.lifecycle_status === 'owned' &&
+        !this.item()?.deleted_at
+      ) {
+        this.removeRouteRequest = id;
+        this.openRemove();
+      }
     });
   }
 
@@ -400,6 +416,14 @@ export class ItemPage implements OnInit, OnDestroy {
           if (!this.isCurrentEpisode(id, generation)) return;
           this.item.set(item);
           this.draft.set(structuredClone(item));
+          if (
+            this.route.snapshot.queryParamMap.get('remove') === '1' &&
+            item.lifecycle_status === 'owned' &&
+            !item.deleted_at
+          ) {
+            this.removeRouteRequest = item.id;
+            this.openRemove();
+          }
           this.productionPrecision = item.production_date?.precision ?? '';
           this.productionStart = item.production_date?.start ?? '';
           this.productionEnd = item.production_date?.end ?? '';
@@ -441,6 +465,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.photoManagement.set(false);
     this.actionMenuOpen.set(false);
     this.dialog.set(null);
+    this.removeStep.set('choice');
     this.unsavedDialogOpen.set(false);
     this.pendingLeaveResolver?.(true);
     this.pendingLeaveResolver = undefined;
@@ -2871,6 +2896,27 @@ export class ItemPage implements OnInit, OnDestroy {
     this.openDialog('disposition', trigger);
   }
 
+  protected openRemove(trigger?: EventTarget | null): void {
+    const item = this.item();
+    if (!item || item.lifecycle_status !== 'owned' || item.deleted_at || this.editing()) return;
+    this.removeStep.set('choice');
+    this.historyActionError.set('');
+    this.openDialog('remove', trigger);
+  }
+
+  protected chooseRemovalOutcome(): void {
+    this.removeStep.set('outcome');
+  }
+
+  protected chooseMistakenEntry(): void {
+    this.removeStep.set('mistake');
+  }
+
+  protected resetRemoveChoice(): void {
+    this.removeStep.set('choice');
+    this.historyActionError.set('');
+  }
+
   protected openVoidDisposition(trigger?: EventTarget | null): void {
     this.dispositionVoidReason = '';
     this.historyActionError.set('');
@@ -2958,7 +3004,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
-      .restoreItem(item.id)
+      .restoreItem(item)
       .pipe(
         finalize(() => {
           if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
@@ -2970,9 +3016,9 @@ export class ItemPage implements OnInit, OnDestroy {
           this.adoptAuthoritativeItem(updated);
           this.loadHistory(updated.id);
         },
-        error: () => {
+        error: (reason) => {
           if (this.isCurrentEpisode(item.id, generation)) {
-            this.historyActionError.set($localize`:@@itemRestoreError:Could not restore the item.`);
+            this.historyActionError.set(this.removalError(reason, true));
           }
         },
       });
@@ -3661,7 +3707,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.historyActionError.set('');
     this.historyActionPending.set(true);
     this.api
-      .softDeleteItem(item.id)
+      .softDeleteItem(item, 'terminal_archive')
       .pipe(
         finalize(() => {
           if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
@@ -3678,6 +3724,56 @@ export class ItemPage implements OnInit, OnDestroy {
           }
         },
       });
+  }
+
+  protected confirmMistakenRemoval(): void {
+    const item = this.item();
+    if (
+      !item ||
+      item.lifecycle_status !== 'owned' ||
+      item.archived_at ||
+      item.deleted_at ||
+      this.historyActionPending()
+    )
+      return;
+    const generation = this.itemEpisodeGeneration;
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    this.api
+      .softDeleteItem(item, 'mistaken_entry')
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.historyActionPending.set(false);
+        }),
+      )
+      .subscribe({
+        next: (updated) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
+          this.adoptAuthoritativeItem(updated);
+          this.dialog.set(null);
+          void this.router.navigate(['/collections'], {
+            queryParams: { collection: updated.collection_id, section: 'deleted' },
+          });
+        },
+        error: (reason) => {
+          if (this.isCurrentEpisode(item.id, generation)) {
+            this.historyActionError.set(this.removalError(reason, false));
+          }
+        },
+      });
+  }
+
+  private removalError(reason: unknown, restoring: boolean): string {
+    const code = reason instanceof HttpErrorResponse ? reason.error?.detail?.code : undefined;
+    if (code === 'RECOVERY_WINDOW_EXPIRED') {
+      return $localize`:@@itemRecoveryExpired:The 30-day recovery period has ended. This item can no longer be restored.`;
+    }
+    if (code === 'ITEM_STATE_STALE') {
+      return $localize`:@@itemRemovalStale:The item changed in another session. Review its current state before trying again.`;
+    }
+    return restoring
+      ? $localize`:@@itemRestoreError:Could not restore the item.`
+      : $localize`:@@itemDeleteError:Could not delete the item.`;
   }
 
   protected saveCustomEvent(): void {

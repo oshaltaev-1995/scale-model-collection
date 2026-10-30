@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { API_BASE_URL } from './api-base-url';
 import {
+  CollectionItem,
   CollectionService,
   CollectionSummary,
   activeCollectionChoices,
@@ -364,14 +365,36 @@ describe('CollectionService', () => {
     expect(archive.request.body).toEqual({ confirmed: true });
     archive.flush({});
 
-    service.softDeleteItem('item-a').subscribe();
+    const item = {
+      id: 'item-a',
+      deletion_generation_id: null,
+      updated_at: '2026-10-30T10:00:00Z',
+      deleted_at: null,
+    } as CollectionItem;
+    service.softDeleteItem(item, 'mistaken_entry').subscribe();
     const deletion = http.expectOne('/api/v1/items/item-a/soft-delete');
-    expect(deletion.request.body).toEqual({ confirmed: true });
+    expect(deletion.request.body).toEqual({
+      confirmed: true,
+      purpose: 'mistaken_entry',
+      deletion_generation_id: expect.any(String),
+      expected_previous_deletion_generation_id: null,
+      expected_item_updated_at: '2026-10-30T10:00:00Z',
+    });
     deletion.flush({});
 
-    service.restoreItem('item-a').subscribe();
+    const deletedItem = {
+      ...item,
+      deletion_generation_id: '11111111-1111-4111-8111-111111111111',
+      deleted_at: '2026-10-30T10:05:00Z',
+    } as CollectionItem;
+    service.restoreItem(deletedItem).subscribe();
     const restore = http.expectOne('/api/v1/items/item-a/restore');
     expect(restore.request.method).toBe('POST');
+    expect(restore.request.body).toEqual({
+      confirmed: true,
+      deletion_generation_id: '11111111-1111-4111-8111-111111111111',
+      expected_deleted_at: '2026-10-30T10:05:00Z',
+    });
     restore.flush({});
   });
 

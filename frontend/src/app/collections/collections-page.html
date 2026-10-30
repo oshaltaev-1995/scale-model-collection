@@ -1207,6 +1207,11 @@
                   @if (section() === 'former' || section() === 'archive') {
                     <small class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</small>
                   }
+                  @if (section() === 'deleted') {
+                    <small class="lifecycle"
+                      >{{ deletedKindLabel(item) }} · {{ recoveryDeadline(item) }}</small
+                    >
+                  }
                   @if (!selectedId() && item.collection_name) {
                     <small class="collection-context">{{ item.collection_name }}</small>
                   }
@@ -1240,9 +1245,23 @@
                       @switch (section()) {
                         @case ('collection') {
                           <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                          <button
+                            type="button"
+                            (click)="openRemove(item)"
+                            i18n="@@removeItemAction"
+                          >
+                            Remove
+                          </button>
                         }
                         @case ('duplicate') {
                           <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                          <button
+                            type="button"
+                            (click)="openRemove(item)"
+                            i18n="@@removeItemAction"
+                          >
+                            Remove
+                          </button>
                         }
                         @case ('former') {
                           <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
@@ -1324,6 +1343,10 @@
               @if (!selectedId() && item.collection_name) {
                 <small class="collection-context">{{ item.collection_name }}</small>
               }
+              @if (section() === 'deleted') {
+                <small>{{ deletedKindLabel(item) }}</small>
+                <small>{{ recoveryDeadline(item) }}</small>
+              }
               @if (itemImageUrl(item) && itemImageAttribution(item); as attribution) {
                 <small class="owner-image-attribution">{{ attribution }}</small>
               }
@@ -1359,9 +1382,15 @@
                 @switch (section()) {
                   @case ('collection') {
                     <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                    <button type="button" (click)="openRemove(item)" i18n="@@removeItemAction">
+                      Remove
+                    </button>
                   }
                   @case ('duplicate') {
                     <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                    <button type="button" (click)="openRemove(item)" i18n="@@removeItemAction">
+                      Remove
+                    </button>
                   }
                   @case ('former') {
                     <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
@@ -1451,6 +1480,9 @@
                   <div>
                     @if (section() === 'collection' || section() === 'duplicate') {
                       <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                      <button type="button" (click)="openRemove(item)" i18n="@@removeItemAction">
+                        Remove
+                      </button>
                     } @else if (section() === 'former') {
                       <button type="button" (click)="archive(item)" i18n="@@archiveAction">
                         Archive
@@ -1484,6 +1516,11 @@
               }
               @if (!selectedId() && item.collection_name) {
                 <p class="collection-context">{{ item.collection_name }}</p>
+              }
+              @if (section() === 'deleted') {
+                <p class="collection-context">
+                  {{ deletedKindLabel(item) }} · {{ recoveryDeadline(item) }}
+                </p>
               }
               <div class="card-metadata">
                 @if (item.scale) {

@@ -1050,6 +1050,13 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return key ? { returnContext: key } : null;
   }
 
+  protected openRemove(item: CollectionItem): void {
+    this.rememberItemReturn(item.id);
+    void this.router.navigate(['/items', item.id], {
+      queryParams: { ...(this.itemReturnQuery() ?? {}), remove: '1' },
+    });
+  }
+
   protected loadTags(): void {
     this.tagsLoading.set(true);
     this.tagsError.set('');
@@ -2619,17 +2626,42 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected softDelete(item: CollectionItem): void {
     const message = $localize`:@@deleteRecoveryConfirm:Delete this archived item? It will move to Recently Deleted and can be restored for 30 days. It is not permanently deleted now.`;
     if (!globalThis.confirm(message)) return;
-    this.api.softDeleteItem(item.id).subscribe({
+    this.api.softDeleteItem(item, 'terminal_archive').subscribe({
       next: () => this.loadCollections(this.appliedScope()),
-      error: () => this.error.set($localize`:@@deleteItemError:Could not delete the item.`),
+      error: (reason) => this.error.set(this.removalError(reason, false)),
     });
   }
 
   protected restore(item: CollectionItem): void {
-    this.api.restoreItem(item.id).subscribe({
+    this.api.restoreItem(item).subscribe({
       next: () => this.loadCollections(this.appliedScope()),
-      error: () => this.error.set($localize`:@@restoreItemError:Could not restore the item.`),
+      error: (reason) => this.error.set(this.removalError(reason, true)),
     });
+  }
+
+  protected deletedKindLabel(item: CollectionItem): string {
+    return item.lifecycle_status === 'owned'
+      ? $localize`:@@deletedMistakenEntry:Added by mistake`
+      : $localize`:@@deletedFormerItem:Former item`;
+  }
+
+  protected recoveryDeadline(item: CollectionItem): string {
+    return item.purge_after
+      ? $localize`:@@recoverUntil:Recover until ${this.display.dateTime(item.purge_after)}:RECOVERY_DEADLINE:`
+      : '';
+  }
+
+  private removalError(reason: unknown, restoring: boolean): string {
+    const code = reason instanceof HttpErrorResponse ? reason.error?.detail?.code : undefined;
+    if (code === 'RECOVERY_WINDOW_EXPIRED') {
+      return $localize`:@@itemRecoveryExpired:The 30-day recovery period has ended. This item can no longer be restored.`;
+    }
+    if (code === 'ITEM_STATE_STALE') {
+      return $localize`:@@itemRemovalStale:The item changed in another session. Review its current state before trying again.`;
+    }
+    return restoring
+      ? $localize`:@@restoreItemError:Could not restore the item.`
+      : $localize`:@@deleteItemError:Could not delete the item.`;
   }
 
   protected lifecycleLabel(value: string): string {

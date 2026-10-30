@@ -7,6 +7,7 @@ import os
 import threading
 import zipfile
 from collections.abc import AsyncIterator
+from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from io import BytesIO
@@ -20,6 +21,7 @@ from httpx import ASGITransport, AsyncClient
 from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
+from sqlalchemy.ext.asyncio import AsyncSessionTransaction
 from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
 
 from scale_model_collection import portable_restore as portable_restore_module
@@ -217,8 +219,39 @@ async def phase6_context(
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
         yield client, database, settings, storage
     if isinstance(storage, TrackingS3Storage):
+        failed_deletes: list[str] = []
         for key in sorted(storage.written_keys):
-            await storage.delete(key=key)
+            try:
+                await storage.delete(key=key)
+            except StorageError:
+                failed_deletes.append(key)
+        remaining_keys: list[str] = []
+        for key in sorted(storage.written_keys):
+            try:
+                await storage.head(key=key)
+            except StorageNotFound:
+                continue
+            except StorageError:
+                remaining_keys.append(key)
+            else:
+                remaining_keys.append(key)
+        print(
+            "R4B3_TEST_OBJECT_CLEANUP="
+            + json.dumps(
+                {
+                    "node_id": request.node.nodeid,
+                    "tracked_keys": len(storage.written_keys),
+                    "failed_delete_keys": failed_deletes,
+                    "remaining_keys": remaining_keys,
+                },
+                sort_keys=True,
+            )
+        )
+        if failed_deletes or remaining_keys:
+            raise AssertionError(
+                "isolated Garage cleanup incomplete; exact retry keys: "
+                f"{sorted(set(failed_deletes + remaining_keys))}"
+            )
     await database.dispose()
 
 
@@ -372,6 +405,133 @@ class PreparedPortableRestore:
     source_body: bytes
     restore_id: UUID
     expected_sha256: bytes
+
+
+@dataclass
+class AdoptionExitBarrier:
+    started: asyncio.Event
+    release: asyncio.Event
+    finished: asyncio.Event
+    force_rollback: bool
+    rollback_forced: bool = False
+
+
+def _install_adoption_exit_barrier(
+    monkeypatch: pytest.MonkeyPatch, *, force_rollback: bool
+) -> AdoptionExitBarrier:
+    """Pause the real SQLAlchemy transaction exit used by one Portable adoption."""
+
+    adoption_context: ContextVar[bool] = ContextVar("portable_adoption_context", default=False)
+    barrier = AdoptionExitBarrier(
+        started=asyncio.Event(),
+        release=asyncio.Event(),
+        finished=asyncio.Event(),
+        force_rollback=force_rollback,
+    )
+    original_apply_database = portable_restore_module._apply_database
+    original_exit = AsyncSessionTransaction.__aexit__
+    target_exit_claimed = False
+    rollback_reported = False
+
+    async def marked_apply_database(
+        *args: object, **kwargs: object
+    ) -> tuple[dict[str, object], bool]:
+        nonlocal rollback_reported
+        token = adoption_context.set(True)
+        try:
+            result = await original_apply_database(*args, **kwargs)  # type: ignore[arg-type]
+            if barrier.rollback_forced and not rollback_reported:
+                rollback_reported = True
+                raise RuntimeError("controlled Portable adoption rollback")
+            return result
+        finally:
+            adoption_context.reset(token)
+
+    async def controlled_exit(transaction: AsyncSessionTransaction, *args: object) -> bool | None:
+        nonlocal target_exit_claimed
+        if not adoption_context.get() or target_exit_claimed:
+            return await original_exit(transaction, *args)  # type: ignore[arg-type]
+        target_exit_claimed = True
+        barrier.started.set()
+        await barrier.release.wait()
+        try:
+            if barrier.force_rollback:
+                failure = RuntimeError("controlled Portable adoption rollback")
+                result = await original_exit(
+                    transaction,
+                    type(failure),
+                    failure,
+                    failure.__traceback__,
+                )
+                barrier.rollback_forced = True
+                return result
+            return await original_exit(transaction, *args)  # type: ignore[arg-type]
+        finally:
+            barrier.finished.set()
+
+    monkeypatch.setattr(portable_restore_module, "_apply_database", marked_apply_database)
+    monkeypatch.setattr(AsyncSessionTransaction, "__aexit__", controlled_exit)
+    return barrier
+
+
+@dataclass(frozen=True)
+class AdoptionCancellationProbe:
+    cleanup_started: asyncio.Event
+    cleanup_finished: asyncio.Event
+    outcome_wait_started: asyncio.Event
+
+
+def _install_adoption_cancellation_probe(
+    monkeypatch: pytest.MonkeyPatch, *, restore_id: UUID
+) -> AdoptionCancellationProbe:
+    """Expose ordering without a timing sleep: outcome fence must precede cleanup."""
+
+    probe = AdoptionCancellationProbe(
+        cleanup_started=asyncio.Event(),
+        cleanup_finished=asyncio.Event(),
+        outcome_wait_started=asyncio.Event(),
+    )
+    original_cleanup = portable_restore_module._cleanup_unadopted_attempt_objects
+    original_warning = portable_restore_module.LOGGER.warning
+
+    async def observed_cleanup(*args: object, **kwargs: object) -> None:
+        is_target = kwargs.get("restore_id") == restore_id
+        if is_target:
+            probe.cleanup_started.set()
+        try:
+            await original_cleanup(*args, **kwargs)  # type: ignore[arg-type]
+        finally:
+            if is_target:
+                probe.cleanup_finished.set()
+
+    def observed_warning(message: object, *args: object, **kwargs: object) -> None:
+        extra = kwargs.get("extra")
+        if (
+            isinstance(extra, dict)
+            and extra.get("event") == "portable_restore.adoption_outcome_wait"
+            and extra.get("restore_id") == str(restore_id)
+        ):
+            probe.outcome_wait_started.set()
+        original_warning(message, *args, **kwargs)
+
+    monkeypatch.setattr(
+        portable_restore_module,
+        "_cleanup_unadopted_attempt_objects",
+        observed_cleanup,
+    )
+    monkeypatch.setattr(portable_restore_module.LOGGER, "warning", observed_warning)
+    return probe
+
+
+async def _first_adoption_cancellation_event(probe: AdoptionCancellationProbe) -> str:
+    cleanup = asyncio.create_task(probe.cleanup_started.wait())
+    outcome = asyncio.create_task(probe.outcome_wait_started.wait())
+    done, pending = await asyncio.wait({cleanup, outcome}, return_when=asyncio.FIRST_COMPLETED)
+    first = "outcome" if outcome in done else "cleanup"
+    for waiter in pending:
+        waiter.cancel()
+    await asyncio.gather(*pending, return_exceptions=True)
+    return first
 
 
 async def _prepare_deleted_portable_restore(
@@ -3030,6 +3190,358 @@ async def test_cancelled_portable_apply_after_adoption_preserves_completed_delet
     assert aggregate_count == 2
     assert restored_media[0].original_storage_key is not None
     assert await storage.get(key=restored_media[0].original_storage_key) == prepared.source_body
+    for derivative in derivatives:
+        assert await storage.get(key=derivative.storage_key)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("phase6_context", ["s3"], indirect=True, ids=["garage"])
+async def test_cancelled_portable_apply_waits_for_in_progress_adoption_commit(
+    phase6_context: tuple[AsyncClient, Database, Settings, TrackingS3Storage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Cancellation cannot clean exact objects before the adoption commit resolves."""
+
+    client, database, settings, storage = phase6_context
+    prepared = await _prepare_deleted_portable_restore(
+        client,
+        database,
+        settings,
+        storage,
+        email="restore-cancel-commit@example.com",
+        label="cancel-commit",
+    )
+    barrier = _install_adoption_exit_barrier(monkeypatch, force_rollback=False)
+    probe = _install_adoption_cancellation_probe(monkeypatch, restore_id=prepared.restore_id)
+    operation = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        ),
+        name="portable-adoption-commit-cancel",
+    )
+    await barrier.started.wait()
+    attempt_prefix = f"restores/{prepared.owner_id}/{prepared.restore_id}/attempts/"
+    attempt_keys = {key for key in storage.written_keys if key.startswith(attempt_prefix)}
+    assert len(attempt_keys) == 4
+
+    operation.cancel()
+    first_boundary = await _first_adoption_cancellation_event(probe)
+    if first_boundary == "cleanup":
+        await probe.cleanup_finished.wait()
+    else:
+        for key in attempt_keys:
+            assert (await storage.head(key=key)).byte_size > 0
+    barrier.release.set()
+    with pytest.raises(asyncio.CancelledError):
+        await operation
+    await barrier.finished.wait()
+
+    async with database.sessions() as session:
+        restore = await session.get(PortableRestoreJob, prepared.restore_id)
+        assert restore is not None and restore.status == RestoreStatus.COMPLETED
+        restored_collection_id = UUID(str(restore.result_json["collection_ids"][0]))
+        restored_items = list(
+            await session.scalars(
+                select(CollectionItem).where(CollectionItem.collection_id == restored_collection_id)
+            )
+        )
+        assert len(restored_items) == 1
+        restored_item = restored_items[0]
+        assert restored_item.deleted_at is not None
+        assert restored_item.purge_after == restored_item.deleted_at + timedelta(days=30)
+        assert restored_item.deletion_generation_id is not None
+        original_deadline = restored_item.purge_after
+        original_generation = restored_item.deletion_generation_id
+        purge_jobs = list(
+            await session.scalars(
+                select(BackgroundJob).where(
+                    BackgroundJob.kind == "purge_collection_item",
+                    BackgroundJob.idempotency_key == "collection_item:"
+                    f"{restored_item.id}:generation:{restored_item.deletion_generation_id}",
+                )
+            )
+        )
+        assert len(purge_jobs) == 1
+        restored_media = list(
+            await session.scalars(select(Media).where(Media.collection_item_id == restored_item.id))
+        )
+        assert len(restored_media) == 1
+        derivatives = list(
+            await session.scalars(
+                select(MediaDerivative).where(MediaDerivative.media_id == restored_media[0].id)
+            )
+        )
+        assert len(derivatives) == 3
+        aggregate_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CollectionItem)
+                .where(CollectionItem.name == "cancel-commit deleted Portable source")
+            )
+            or 0
+        )
+    referenced_keys = {
+        str(restored_media[0].original_storage_key),
+        *(row.storage_key for row in derivatives),
+    }
+    missing_committed_keys: list[str] = []
+    for key in sorted(referenced_keys):
+        try:
+            await storage.head(key=key)
+        except StorageNotFound:
+            missing_committed_keys.append(key)
+
+    assert (first_boundary, missing_committed_keys) == ("outcome", [])
+    assert aggregate_count == 2
+    assert referenced_keys == attempt_keys
+    assert (
+        await storage.get(key=str(restored_media[0].original_storage_key)) == prepared.source_body
+    )
+    for derivative in derivatives:
+        assert await storage.get(key=derivative.storage_key)
+
+    assert (
+        await portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        )
+        == "restore-completed"
+    )
+    async with database.sessions() as session:
+        repeated_item = await session.get(CollectionItem, restored_item.id)
+        assert repeated_item is not None
+        assert repeated_item.deletion_generation_id == original_generation
+        assert repeated_item.purge_after == original_deadline
+        assert (
+            int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(CollectionItem)
+                    .where(CollectionItem.name == "cancel-commit deleted Portable source")
+                )
+                or 0
+            )
+            == 2
+        )
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("phase6_context", ["s3"], indirect=True, ids=["garage"])
+async def test_cancelled_portable_apply_cleans_only_after_adoption_rollback(
+    phase6_context: tuple[AsyncClient, Database, Settings, TrackingS3Storage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Confirmed rollback cleans only the losing attempt and cannot damage a later winner."""
+
+    client, database, settings, storage = phase6_context
+    prepared = await _prepare_deleted_portable_restore(
+        client,
+        database,
+        settings,
+        storage,
+        email="restore-cancel-rollback@example.com",
+        label="cancel-rollback",
+    )
+    barrier = _install_adoption_exit_barrier(monkeypatch, force_rollback=True)
+    probe = _install_adoption_cancellation_probe(monkeypatch, restore_id=prepared.restore_id)
+    loser = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        ),
+        name="portable-adoption-rollback-cancel",
+    )
+    await barrier.started.wait()
+    attempt_prefix = f"restores/{prepared.owner_id}/{prepared.restore_id}/attempts/"
+    loser_keys = {key for key in storage.written_keys if key.startswith(attempt_prefix)}
+    assert len(loser_keys) == 4
+
+    loser.cancel()
+    first_boundary = await _first_adoption_cancellation_event(probe)
+    if first_boundary == "cleanup":
+        await probe.cleanup_finished.wait()
+    barrier.release.set()
+    with pytest.raises(asyncio.CancelledError):
+        await loser
+    await barrier.finished.wait()
+
+    assert first_boundary == "outcome"
+    async with database.sessions() as session:
+        restore = await session.get(PortableRestoreJob, prepared.restore_id)
+        assert restore is not None and restore.status == RestoreStatus.APPLYING
+        aggregate_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CollectionItem)
+                .where(CollectionItem.name == "cancel-rollback deleted Portable source")
+            )
+            or 0
+        )
+    assert aggregate_count == 1
+    for key in loser_keys:
+        with pytest.raises(StorageNotFound):
+            await storage.head(key=key)
+
+    assert (
+        await portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        )
+        == "restore-applied"
+    )
+    async with database.sessions() as session:
+        restore = await session.get(PortableRestoreJob, prepared.restore_id)
+        assert restore is not None and restore.status == RestoreStatus.COMPLETED
+        restored_collection_id = UUID(str(restore.result_json["collection_ids"][0]))
+        restored_items = list(
+            await session.scalars(
+                select(CollectionItem).where(CollectionItem.collection_id == restored_collection_id)
+            )
+        )
+        assert len(restored_items) == 1
+        restored_media = list(
+            await session.scalars(
+                select(Media).where(Media.collection_item_id == restored_items[0].id)
+            )
+        )
+        assert len(restored_media) == 1
+        derivatives = list(
+            await session.scalars(
+                select(MediaDerivative).where(MediaDerivative.media_id == restored_media[0].id)
+            )
+        )
+        assert len(derivatives) == 3
+    winner_keys = {
+        str(restored_media[0].original_storage_key),
+        *(row.storage_key for row in derivatives),
+    }
+    assert winner_keys.isdisjoint(loser_keys)
+    loser_attempt_id = UUID(next(iter(loser_keys)).split("/attempts/", 1)[1].split("/", 1)[0])
+    await portable_restore_module._cleanup_unadopted_attempt_objects(
+        database.sessions,
+        storage,
+        restore_id=prepared.restore_id,
+        attempt_id=loser_attempt_id,
+        owner_user_id=prepared.owner_id,
+        uploaded=sorted(loser_keys),
+    )
+    for key in loser_keys:
+        with pytest.raises(StorageNotFound):
+            await storage.head(key=key)
+    assert (
+        await storage.get(key=str(restored_media[0].original_storage_key)) == prepared.source_body
+    )
+    for derivative in derivatives:
+        assert await storage.get(key=derivative.storage_key)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("phase6_context", ["s3"], indirect=True, ids=["garage"])
+async def test_cancelled_portable_apply_defers_cleanup_until_adoption_outcome(
+    phase6_context: tuple[AsyncClient, Database, Settings, TrackingS3Storage],
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """An unresolved adoption keeps exact keys until the transaction outcome becomes conclusive."""
+
+    client, database, settings, storage = phase6_context
+    prepared = await _prepare_deleted_portable_restore(
+        client,
+        database,
+        settings,
+        storage,
+        email="restore-cancel-adoption-deferred@example.com",
+        label="cancel-adoption-deferred",
+    )
+    barrier = _install_adoption_exit_barrier(monkeypatch, force_rollback=False)
+    monkeypatch.setattr(portable_restore_module, "PORTABLE_ADOPTION_SETTLE_SECONDS", 0.01)
+    caplog.set_level("ERROR", logger=portable_restore_module.LOGGER.name)
+    operation = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        ),
+        name="portable-adoption-deferred-cancel",
+    )
+    await barrier.started.wait()
+    attempt_prefix = f"restores/{prepared.owner_id}/{prepared.restore_id}/attempts/"
+    attempt_keys = {key for key in storage.written_keys if key.startswith(attempt_prefix)}
+    assert len(attempt_keys) == 4
+    attempt_id = UUID(next(iter(attempt_keys)).split("/attempts/", 1)[1].split("/", 1)[0])
+
+    operation.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await operation
+    for key in attempt_keys:
+        assert (await storage.head(key=key)).byte_size > 0
+    deferred = [
+        record
+        for record in caplog.records
+        if getattr(record, "event", None) == "portable_restore.adoption_cleanup_deferred"
+    ]
+    assert len(deferred) == 1
+    assert deferred[0].restore_id == str(prepared.restore_id)
+    assert deferred[0].attempt_id == str(attempt_id)
+    assert set(deferred[0].outstanding_keys) == attempt_keys
+
+    reconciliations = list(portable_restore_module._DEFERRED_RECONCILIATIONS)
+    assert len(reconciliations) == 1
+    barrier.release.set()
+    await asyncio.gather(*reconciliations)
+    await barrier.finished.wait()
+    await asyncio.sleep(0)
+    assert not portable_restore_module._DEFERRED_RECONCILIATIONS
+
+    async with database.sessions() as session:
+        restore = await session.get(PortableRestoreJob, prepared.restore_id)
+        assert restore is not None and restore.status == RestoreStatus.COMPLETED
+        restored_collection_id = UUID(str(restore.result_json["collection_ids"][0]))
+        restored_items = list(
+            await session.scalars(
+                select(CollectionItem).where(CollectionItem.collection_id == restored_collection_id)
+            )
+        )
+        assert len(restored_items) == 1
+        restored_media = list(
+            await session.scalars(
+                select(Media).where(Media.collection_item_id == restored_items[0].id)
+            )
+        )
+        assert len(restored_media) == 1
+        derivatives = list(
+            await session.scalars(
+                select(MediaDerivative).where(MediaDerivative.media_id == restored_media[0].id)
+            )
+        )
+        assert len(derivatives) == 3
+    assert {
+        str(restored_media[0].original_storage_key),
+        *(row.storage_key for row in derivatives),
+    } == attempt_keys
+    assert (
+        await storage.get(key=str(restored_media[0].original_storage_key)) == prepared.source_body
+    )
     for derivative in derivatives:
         assert await storage.get(key=derivative.storage_key)
 

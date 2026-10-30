@@ -78,6 +78,7 @@ REQUIRED_TABLES = {
 OPTIONAL_TABLES = {"Wishlist", "PrivacySettings"}
 LOGGER = logging.getLogger(__name__)
 PORTABLE_WRITE_SETTLE_SECONDS = 30.0
+PORTABLE_ADOPTION_SETTLE_SECONDS = 30.0
 _DEFERRED_RECONCILIATIONS: set[asyncio.Task[None]] = set()
 
 
@@ -900,6 +901,136 @@ def _schedule_deferred_attempt_reconciliation(
     reconciliation.add_done_callback(settled)
 
 
+async def _reconcile_deferred_adoption(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    *,
+    restore_id: UUID,
+    attempt_id: UUID,
+    owner_user_id: UUID,
+    uploaded: list[str],
+    adoption: asyncio.Task[tuple[dict[str, object], bool]],
+) -> None:
+    """Wait for a conclusive commit/rollback before exact destructive cleanup."""
+
+    try:
+        await adoption
+    except asyncio.CancelledError:
+        # A cancelled adoption task can outlive SQLAlchemy's shielded transaction exit. Its
+        # outcome is therefore ambiguous and is never treated as proof of rollback.
+        LOGGER.error(
+            "Deferred Portable adoption outcome remains unresolved: "
+            "restore=%s attempt=%s outstanding_keys=%s",
+            restore_id,
+            attempt_id,
+            uploaded,
+            extra={
+                "event": "portable_restore.adoption_outcome_unresolved",
+                "restore_id": str(restore_id),
+                "attempt_id": str(attempt_id),
+                "outstanding_keys": uploaded,
+            },
+        )
+        return
+    except Exception as error:
+        # A non-cancelled _apply_database task can raise only after its transaction context has
+        # completed rollback, so reference-aware cleanup is now safe.
+        LOGGER.warning(
+            "Deferred Portable adoption rolled back before cleanup",
+            extra={
+                "event": "portable_restore.adoption_rolled_back",
+                "restore_id": str(restore_id),
+                "attempt_id": str(attempt_id),
+                "error_type": type(error).__name__,
+            },
+        )
+    try:
+        await _cleanup_unadopted_attempt_objects(
+            sessions,
+            storage,
+            restore_id=restore_id,
+            attempt_id=attempt_id,
+            owner_user_id=owner_user_id,
+            uploaded=uploaded,
+        )
+    except RestoreAttemptCleanupFailed:
+        # The cleanup helper emitted exact restore/attempt/key recovery identity.
+        return
+    LOGGER.info(
+        "Deferred Portable adoption cleanup reconciled exact objects",
+        extra={
+            "event": "portable_restore.adoption_cleanup_reconciled",
+            "restore_id": str(restore_id),
+            "attempt_id": str(attempt_id),
+        },
+    )
+
+
+def _schedule_deferred_adoption_reconciliation(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    *,
+    restore_id: UUID,
+    attempt_id: UUID,
+    owner_user_id: UUID,
+    uploaded: list[str],
+    adoption: asyncio.Task[tuple[dict[str, object], bool]],
+) -> None:
+    outstanding_keys = list(dict.fromkeys(uploaded))
+    LOGGER.error(
+        "Portable restore cancellation exceeded the bounded adoption-outcome wait: "
+        "restore=%s attempt=%s outstanding_keys=%s",
+        restore_id,
+        attempt_id,
+        outstanding_keys,
+        extra={
+            "event": "portable_restore.adoption_cleanup_deferred",
+            "restore_id": str(restore_id),
+            "attempt_id": str(attempt_id),
+            "outstanding_keys": outstanding_keys,
+        },
+    )
+    reconciliation = asyncio.create_task(
+        _reconcile_deferred_adoption(
+            sessions,
+            storage,
+            restore_id=restore_id,
+            attempt_id=attempt_id,
+            owner_user_id=owner_user_id,
+            uploaded=list(uploaded),
+            adoption=adoption,
+        ),
+        name=f"portable-restore-adoption-reconcile:{restore_id}:{attempt_id}",
+    )
+    _DEFERRED_RECONCILIATIONS.add(reconciliation)
+
+    def settled(task: asyncio.Task[None]) -> None:
+        _DEFERRED_RECONCILIATIONS.discard(task)
+        if task.cancelled():
+            error_type = "CancelledError"
+        else:
+            error = task.exception()
+            if error is None:
+                return
+            error_type = type(error).__name__
+        LOGGER.error(
+            "Deferred Portable adoption reconciliation did not finish: "
+            "restore=%s attempt=%s outstanding_keys=%s",
+            restore_id,
+            attempt_id,
+            outstanding_keys,
+            extra={
+                "event": "portable_restore.adoption_cleanup_deferred_failed",
+                "restore_id": str(restore_id),
+                "attempt_id": str(attempt_id),
+                "outstanding_keys": outstanding_keys,
+                "error_type": error_type,
+            },
+        )
+
+    reconciliation.add_done_callback(settled)
+
+
 async def apply_restore(
     sessions: async_sessionmaker[AsyncSession],
     storage: ObjectStorage,
@@ -937,6 +1068,7 @@ async def apply_restore(
     directory: TemporaryDirectory[str] | None = None
     uploaded: list[str] = []
     attempt_id = uuid4()
+    adoption_task: asyncio.Task[tuple[dict[str, object], bool]] | None = None
     try:
         directory, path, archive = await _download_and_inspect(storage, settings, key=source_key)
         if archive.sha256 != expected_sha256:
@@ -953,17 +1085,26 @@ async def apply_restore(
             attempt_id=attempt_id,
             uploaded=uploaded,
         )
-        _, adopted = await _apply_database(
-            sessions,
-            archive,
-            photos,
-            settings=settings,
-            source_deletion_purposes=source_deletion_purposes,
-            restore_id=restore_id,
-            owner_user_id=owner_user_id,
-            requested_name=requested_name,
-            attempt_id=attempt_id,
+        adoption_task = asyncio.create_task(
+            _apply_database(
+                sessions,
+                archive,
+                photos,
+                settings=settings,
+                source_deletion_purposes=source_deletion_purposes,
+                restore_id=restore_id,
+                owner_user_id=owner_user_id,
+                requested_name=requested_name,
+                attempt_id=attempt_id,
+            ),
+            name=f"portable-restore-adopt:{restore_id}:{attempt_id}",
         )
+        # ``asyncio.wait`` fences caller cancellation without forwarding it to the
+        # adoption task.  Unlike a discarded ``shield`` wrapper, it also leaves no
+        # cancelled proxy future that can report the later rollback exception as
+        # unobserved while we inspect the exact task outcome below.
+        await asyncio.wait({adoption_task})
+        _, adopted = adoption_task.result()
         if not adopted:
             await _cleanup_unadopted_attempt_objects(
                 sessions,
@@ -980,36 +1121,122 @@ async def apply_restore(
         )
         pending_keys = {pending.key for pending in pending_writes}
         settled_keys = [key for key in uploaded if key not in pending_keys]
-        try:
-            await _cleanup_unadopted_attempt_objects(
-                sessions,
-                storage,
-                restore_id=restore_id,
-                attempt_id=attempt_id,
-                owner_user_id=owner_user_id,
-                uploaded=settled_keys,
-            )
-        except RestoreAttemptCleanupFailed as cleanup_failure:
-            cancellation.add_note(str(cleanup_failure))
-        except Exception as cleanup_failure:
-            LOGGER.error(
-                "Portable restore cancellation cleanup could not complete: "
-                "restore=%s attempt=%s outstanding_keys=%s",
-                restore_id,
-                attempt_id,
-                settled_keys,
+        adoption_outcome_pending = False
+        if adoption_task is not None:
+            LOGGER.warning(
+                "Portable restore cancellation is waiting for the exact adoption outcome",
                 extra={
-                    "event": "portable_restore.cleanup_failed",
+                    "event": "portable_restore.adoption_outcome_wait",
                     "restore_id": str(restore_id),
                     "attempt_id": str(attempt_id),
-                    "outstanding_keys": settled_keys,
-                    "error_type": type(cleanup_failure).__name__,
+                    "outstanding_keys": uploaded,
                 },
             )
-            cancellation.add_note(
-                "portable restore cancellation cleanup failed for "
-                f"attempt {attempt_id}; outstanding keys: {', '.join(settled_keys)}"
-            )
+            if adoption_task.cancelled():
+                adoption_outcome_pending = True
+                LOGGER.error(
+                    "Portable adoption task was cancelled with an ambiguous transaction outcome: "
+                    "restore=%s attempt=%s outstanding_keys=%s",
+                    restore_id,
+                    attempt_id,
+                    uploaded,
+                    extra={
+                        "event": "portable_restore.adoption_outcome_unresolved",
+                        "restore_id": str(restore_id),
+                        "attempt_id": str(attempt_id),
+                        "outstanding_keys": uploaded,
+                    },
+                )
+                cancellation.add_note(
+                    "portable restore adoption outcome unresolved for "
+                    f"attempt {attempt_id}; outstanding keys: {', '.join(uploaded)}"
+                )
+            else:
+                try:
+                    done, _ = await asyncio.wait(
+                        {adoption_task}, timeout=PORTABLE_ADOPTION_SETTLE_SECONDS
+                    )
+                    if adoption_task not in done:
+                        adoption_outcome_pending = True
+                        _schedule_deferred_adoption_reconciliation(
+                            sessions,
+                            storage,
+                            restore_id=restore_id,
+                            attempt_id=attempt_id,
+                            owner_user_id=owner_user_id,
+                            uploaded=uploaded,
+                            adoption=adoption_task,
+                        )
+                    else:
+                        adoption_task.result()
+                except asyncio.CancelledError:
+                    adoption_outcome_pending = True
+                    if not adoption_task.done():
+                        _schedule_deferred_adoption_reconciliation(
+                            sessions,
+                            storage,
+                            restore_id=restore_id,
+                            attempt_id=attempt_id,
+                            owner_user_id=owner_user_id,
+                            uploaded=uploaded,
+                            adoption=adoption_task,
+                        )
+                    else:
+                        LOGGER.error(
+                            "Portable adoption outcome became ambiguous during cancellation: "
+                            "restore=%s attempt=%s outstanding_keys=%s",
+                            restore_id,
+                            attempt_id,
+                            uploaded,
+                            extra={
+                                "event": "portable_restore.adoption_outcome_unresolved",
+                                "restore_id": str(restore_id),
+                                "attempt_id": str(attempt_id),
+                                "outstanding_keys": uploaded,
+                            },
+                        )
+                except Exception as adoption_failure:
+                    # Completion of the non-cancelled task means SQLAlchemy finished rollback.
+                    LOGGER.warning(
+                        "Portable adoption rolled back before cancellation cleanup",
+                        extra={
+                            "event": "portable_restore.adoption_rolled_back",
+                            "restore_id": str(restore_id),
+                            "attempt_id": str(attempt_id),
+                            "error_type": type(adoption_failure).__name__,
+                        },
+                    )
+        if not adoption_outcome_pending:
+            try:
+                await _cleanup_unadopted_attempt_objects(
+                    sessions,
+                    storage,
+                    restore_id=restore_id,
+                    attempt_id=attempt_id,
+                    owner_user_id=owner_user_id,
+                    uploaded=settled_keys,
+                )
+            except RestoreAttemptCleanupFailed as cleanup_failure:
+                cancellation.add_note(str(cleanup_failure))
+            except Exception as cleanup_failure:
+                LOGGER.error(
+                    "Portable restore cancellation cleanup could not complete: "
+                    "restore=%s attempt=%s outstanding_keys=%s",
+                    restore_id,
+                    attempt_id,
+                    settled_keys,
+                    extra={
+                        "event": "portable_restore.cleanup_failed",
+                        "restore_id": str(restore_id),
+                        "attempt_id": str(attempt_id),
+                        "outstanding_keys": settled_keys,
+                        "error_type": type(cleanup_failure).__name__,
+                    },
+                )
+                cancellation.add_note(
+                    "portable restore cancellation cleanup failed for "
+                    f"attempt {attempt_id}; outstanding keys: {', '.join(settled_keys)}"
+                )
         if pending_writes:
             _schedule_deferred_attempt_reconciliation(
                 sessions,

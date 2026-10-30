@@ -2,6 +2,7 @@
 
 import os
 from collections.abc import AsyncIterator
+from copy import deepcopy
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from typing import cast
@@ -22,9 +23,12 @@ from scale_model_collection.factory import create_app
 from scale_model_collection.models import (
     Acquisition,
     BackgroundJob,
+    CatalogueItem,
+    CatalogueManufacturer,
     Collection,
     CollectionCategory,
     CollectionItem,
+    CustomEvent,
     Disposition,
     Media,
     User,
@@ -568,6 +572,269 @@ def _money(rows: list[dict[str, str]]) -> dict[str, Decimal]:
     return {row["currency"]: Decimal(str(row["amount"])) for row in rows}
 
 
+async def _extend_selected_analytics_fixture(
+    database: Database,
+    *,
+    owner_email: str,
+    foreign_email: str,
+    first_id: str,
+    second_id: str,
+) -> tuple[str, str]:
+    now = datetime.now(UTC)
+    async with database.sessions() as session, session.begin():
+        owner = await session.scalar(select(User).where(User.email == owner_email))
+        foreign = await session.scalar(select(User).where(User.email == foreign_email))
+        assert owner is not None and foreign is not None
+        first = await session.get(Collection, UUID(first_id))
+        second = await session.get(Collection, UUID(second_id))
+        foreign_collection = await session.scalar(
+            select(Collection).where(
+                Collection.id == foreign.default_collection_id,
+                Collection.owner_user_id == foreign.id,
+            )
+        )
+        assert first is not None and second is not None and foreign_collection is not None
+
+        second_category = await session.scalar(
+            select(CollectionCategory).where(
+                CollectionCategory.collection_id == second.id,
+                CollectionCategory.name == "Rare",
+            )
+        )
+        assert second_category is not None
+        second_category.is_active = False
+
+        third = Collection(
+            owner_user_id=owner.id,
+            name="Aircraft models",
+            slug="aircraft-models",
+            is_default=False,
+        )
+        session.add(third)
+        await session.flush()
+        third_category = CollectionCategory(
+            collection_id=third.id,
+            owner_user_id=owner.id,
+            name="Rare",
+            sort_order=0,
+        )
+        session.add(third_category)
+        await session.flush()
+
+        manufacturer = CatalogueManufacturer(
+            name=f"Analytics catalogue maker {owner.id}",
+            normalized_name=f"analytics catalogue maker {owner.id}",
+            editorial_state="published",
+        )
+        session.add(manufacturer)
+        await session.flush()
+        shared_catalogue = CatalogueItem(
+            manufacturer_id=manufacturer.id,
+            name=f"Shared analytics identity {owner.id}",
+            normalized_name=f"shared analytics identity {owner.id}",
+            editorial_state="published",
+        )
+        session.add(shared_catalogue)
+        await session.flush()
+        first_physical = await session.scalar(
+            select(CollectionItem).where(
+                CollectionItem.owner_user_id == owner.id,
+                CollectionItem.name == "Long canonical curated model",
+            )
+        )
+        second_physical = await session.scalar(
+            select(CollectionItem).where(
+                CollectionItem.owner_user_id == owner.id,
+                CollectionItem.name == "Second collection item",
+            )
+        )
+        zero_price_physical = await session.scalar(
+            select(CollectionItem).where(
+                CollectionItem.owner_user_id == owner.id,
+                CollectionItem.name == "Exchanged",
+            )
+        )
+        assert (
+            first_physical is not None
+            and second_physical is not None
+            and zero_price_physical is not None
+        )
+        first_physical.catalogue_item_id = shared_catalogue.id
+        second_physical.catalogue_item_id = shared_catalogue.id
+
+        third_current = CollectionItem(
+            owner_user_id=owner.id,
+            collection_id=third.id,
+            catalogue_item_id=shared_catalogue.id,
+            name="EXCLUDED-C current item",
+            lifecycle_status="owned",
+            holding_role="collection",
+            model_manufacturer="EXCLUDED-C manufacturer",
+            scale="1:72",
+            category_id=third_category.id,
+            created_at=now + timedelta(days=10),
+        )
+        third_former = CollectionItem(
+            owner_user_id=owner.id,
+            collection_id=third.id,
+            name="EXCLUDED-C former item",
+            lifecycle_status="sold",
+            holding_role="collection",
+            archived_at=now,
+        )
+        third_deleted = CollectionItem(
+            owner_user_id=owner.id,
+            collection_id=third.id,
+            name="DELETED-C sentinel",
+            lifecycle_status="sold",
+            holding_role="collection",
+            model_manufacturer="DELETED-C manufacturer",
+            archived_at=now,
+            deleted_at=now,
+            purge_after=now + timedelta(days=30),
+        )
+        foreign_item = CollectionItem(
+            owner_user_id=foreign.id,
+            collection_id=foreign_collection.id,
+            name="FOREIGN analytics sentinel",
+            lifecycle_status="owned",
+            holding_role="collection",
+            model_manufacturer="FOREIGN manufacturer",
+        )
+        session.add_all([third_current, third_former, third_deleted, foreign_item])
+        await session.flush()
+
+        session.add_all(
+            [
+                Acquisition(
+                    collection_item_id=zero_price_physical.id,
+                    owner_user_id=owner.id,
+                    acquisition_type="purchase",
+                    date_start=date(2024, 2, 2),
+                    date_precision="exact_day",
+                    date_display_text="2024-02-02",
+                    seller_name="Zero seller",
+                    source="Zero source",
+                    price=Decimal("0.0000"),
+                    currency="EUR",
+                ),
+                Acquisition(
+                    collection_item_id=third_current.id,
+                    owner_user_id=owner.id,
+                    acquisition_type="purchase",
+                    date_start=date(2025, 3, 4),
+                    date_precision="exact_day",
+                    date_display_text="2025-03-04",
+                    seller_name="EXCLUDED-C seller",
+                    source="EXCLUDED-C source",
+                    price=Decimal("700.0000"),
+                    currency="USD",
+                ),
+                Acquisition(
+                    collection_item_id=foreign_item.id,
+                    owner_user_id=foreign.id,
+                    acquisition_type="purchase",
+                    date_precision="unknown",
+                    date_display_text="unknown",
+                    seller_name="FOREIGN seller",
+                    source="FOREIGN source",
+                    price=Decimal("999.0000"),
+                    currency="USD",
+                ),
+                Disposition(
+                    collection_item_id=third_former.id,
+                    owner_user_id=owner.id,
+                    kind="sale",
+                    occurred_start=date(2025, 5, 1),
+                    occurred_precision="exact_day",
+                    occurred_display_text="2025-05-01",
+                    amount=Decimal("900.0000"),
+                    currency="USD",
+                    prior_holding_role="collection",
+                ),
+            ]
+        )
+        session.add_all(
+            [
+                Valuation(
+                    collection_item_id=second_physical.id,
+                    owner_user_id=owner.id,
+                    valued_start=date(2025, 1, 1),
+                    valued_precision="exact_day",
+                    valued_display_text="2025-01-01",
+                    amount=Decimal("9999.0000"),
+                    currency="EUR",
+                    voided_at=now,
+                    void_reason="Synthetic void",
+                ),
+                Valuation(
+                    collection_item_id=third_current.id,
+                    owner_user_id=owner.id,
+                    valued_start=date(2025, 3, 1),
+                    valued_end=date(2025, 3, 31),
+                    valued_precision="month",
+                    valued_display_text="2025-03",
+                    amount=Decimal("700.0000"),
+                    currency="USD",
+                ),
+                CustomEvent(
+                    collection_item_id=first_physical.id,
+                    owner_user_id=owner.id,
+                    event_type="repair",
+                    occurred_precision="unknown",
+                    occurred_display_text="unknown",
+                    title="A repair",
+                ),
+                CustomEvent(
+                    collection_item_id=second_physical.id,
+                    owner_user_id=owner.id,
+                    event_type="repair",
+                    occurred_precision="unknown",
+                    occurred_display_text="unknown",
+                    title="B repair",
+                ),
+                CustomEvent(
+                    collection_item_id=third_current.id,
+                    owner_user_id=owner.id,
+                    event_type="defect",
+                    occurred_precision="unknown",
+                    occurred_display_text="unknown",
+                    title="EXCLUDED-C event",
+                ),
+                CustomEvent(
+                    collection_item_id=foreign_item.id,
+                    owner_user_id=foreign.id,
+                    event_type="note",
+                    occurred_precision="unknown",
+                    occurred_display_text="unknown",
+                    title="FOREIGN event",
+                ),
+                WishlistItem(
+                    user_id=owner.id,
+                    name="Dismissed B target",
+                    target_collection_id=second.id,
+                    dismissed_at=now,
+                ),
+                WishlistItem(
+                    user_id=owner.id,
+                    name="Active C target",
+                    target_collection_id=third.id,
+                    priority="normal",
+                ),
+            ]
+        )
+        return str(third.id), str(foreign_collection.id)
+
+
+def _without_scope_metadata(data: dict[str, object]) -> dict[str, object]:
+    comparable = deepcopy(data)
+    comparable.pop("scope", None)
+    overview = cast(dict[str, object], comparable["overview"])
+    wishlist = cast(dict[str, object], overview["wishlist"])
+    wishlist.pop("scope", None)
+    return comparable
+
+
 @pytest.mark.integration
 async def test_canonical_analytics_scope_money_dates_categories_and_tenant_isolation(
     analytics_context: tuple[FastAPI, Database, Settings],
@@ -702,6 +969,306 @@ async def test_analytics_scope_contract_rejects_ambiguous_collection_identifier(
             "/api/v1/analytics/summary", params={"scope": "collection"}
         )
         assert invalid_all.status_code == missing_collection.status_code == 422
+
+
+@pytest.mark.integration
+async def test_selected_owned_analytics_preserves_every_aggregate_and_wishlist_population(
+    analytics_context: tuple[FastAPI, Database, Settings],
+) -> None:
+    app, database, settings = analytics_context
+    transport = ASGITransport(app=app)
+    async with (
+        AsyncClient(transport=transport, base_url=ORIGIN) as owner_client,
+        AsyncClient(transport=transport, base_url=ORIGIN) as foreign_client,
+    ):
+        await _register_verify_login(
+            owner_client, database, settings, email="selected-analytics-owner@example.com"
+        )
+        first_id, second_id = await _seed_canonical_analytics(
+            database, "selected-analytics-owner@example.com"
+        )
+        await _register_verify_login(
+            foreign_client, database, settings, email="selected-analytics-foreign@example.com"
+        )
+        third_id, _ = await _extend_selected_analytics_fixture(
+            database,
+            owner_email="selected-analytics-owner@example.com",
+            foreign_email="selected-analytics-foreign@example.com",
+            first_id=first_id,
+            second_id=second_id,
+        )
+
+        legacy = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params={
+                "scope": "collection",
+                "collection_id": first_id,
+                "period": "year",
+                "valuation_scope": "curated",
+            },
+        )
+        selected_single = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params=[
+                ("scope", "selected"),
+                ("collection_id", first_id),
+                ("period", "year"),
+                ("valuation_scope", "curated"),
+            ],
+        )
+        assert legacy.status_code == selected_single.status_code == 200
+        assert _without_scope_metadata(legacy.json()) == _without_scope_metadata(
+            selected_single.json()
+        )
+        assert selected_single.json()["scope"] == {
+            "kind": "selected",
+            "collection_id": None,
+            "collection_name": None,
+            "collections": [{"id": first_id, "name": "Road models"}],
+        }
+
+        selected_ab = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params=[
+                ("scope", "selected"),
+                ("collection_id", second_id),
+                ("collection_id", first_id),
+                ("period", "year"),
+                ("valuation_scope", "curated"),
+            ],
+        )
+        assert selected_ab.status_code == 200, selected_ab.text
+        data = selected_ab.json()
+        assert [row["id"] for row in data["scope"]["collections"]] == sorted([first_id, second_id])
+        assert data["overview"]["state"] == {
+            "curated": 2,
+            "duplicates": 1,
+            "sold": 1,
+            "exchanged": 1,
+            "gifted": 1,
+            "lost": 1,
+            "disposed": 0,
+            "archived": 1,
+        }
+        assert data["overview"]["wishlist"] == {
+            "scope": "target_collections",
+            "active": 1,
+            "high_priority": 1,
+            "fulfilled": 1,
+            "dismissed": 1,
+        }
+        assert data["missing_metadata"]["population_count"] == 3
+        assert data["acquisitions"]["recorded_count"] == 5
+        assert _money(data["acquisitions"]["purchase_spending"]) == {
+            "EUR": Decimal("50.0000"),
+            "RUB": Decimal("125.0000"),
+        }
+        assert {row["key"] for row in data["acquisitions"]["sellers"]["values"]} == {
+            "eBay",
+            "ebay",
+            "Collector fair",
+            "Zero seller",
+        }
+        assert data["dispositions"]["recorded_count"] == 4
+        assert _money(data["dispositions"]["sale_proceeds"]) == {"RUB": Decimal("80.0000")}
+        assert (
+            len(
+                [row for row in data["composition"]["categories"] if row["category_name"] == "Rare"]
+            )
+            == 2
+        )
+        assert _money(data["valuations"]["current"]["totals"]) == {
+            "EUR": Decimal("50.0000"),
+            "RUB": Decimal("120.0000"),
+        }
+        assert data["valuations"]["current"]["valued_item_count"] == 2
+        assert data["history"]["custom_events_by_type"] == [{"key": "repair", "count": 2}]
+        serialized = selected_ab.text
+        for sentinel in ("EXCLUDED-C", "DELETED-C", "FOREIGN"):
+            assert sentinel not in serialized
+
+        monthly = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params=[
+                ("scope", "selected"),
+                ("collection_id", first_id),
+                ("collection_id", second_id),
+                ("period", "month"),
+                ("valuation_scope", "duplicates"),
+            ],
+        )
+        assert monthly.status_code == 200
+        assert monthly.json()["acquisitions"]["insufficient_date_count"] == 3
+        assert _money(monthly.json()["valuations"]["current"]["totals"]) == {
+            "RUB": Decimal("50.0000")
+        }
+        selected_owned = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params=[
+                ("scope", "selected"),
+                ("collection_id", first_id),
+                ("collection_id", second_id),
+                ("period", "year"),
+                ("valuation_scope", "owned"),
+            ],
+        )
+        assert _money(selected_owned.json()["valuations"]["current"]["totals"]) == {
+            "EUR": Decimal("50.0000"),
+            "RUB": Decimal("170.0000"),
+        }
+
+        all_response = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params={"scope": "all", "period": "year", "valuation_scope": "curated"},
+        )
+        selected_all = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params=[
+                ("scope", "selected"),
+                ("collection_id", third_id),
+                ("collection_id", first_id),
+                ("collection_id", second_id),
+                ("period", "year"),
+                ("valuation_scope", "curated"),
+            ],
+        )
+        assert all_response.status_code == selected_all.status_code == 200
+        all_data = all_response.json()
+        selected_all_data = selected_all.json()
+        assert selected_all_data["overview"]["state"] == all_data["overview"]["state"]
+        for section in (
+            "recent_additions",
+            "missing_metadata",
+            "acquisitions",
+            "dispositions",
+            "composition",
+            "valuations",
+            "history",
+        ):
+            assert selected_all_data[section] == all_data[section]
+        assert selected_all_data["overview"]["wishlist"]["active"] == 2
+        assert selected_all_data["overview"]["wishlist"]["fulfilled"] == 1
+        assert selected_all_data["overview"]["wishlist"]["dismissed"] == 1
+        assert all_data["overview"]["wishlist"]["dismissed"] == 2
+
+
+@pytest.mark.integration
+async def test_selected_analytics_scope_bounds_normalization_and_tenant_denial(
+    analytics_context: tuple[FastAPI, Database, Settings],
+) -> None:
+    app, database, settings = analytics_context
+    transport = ASGITransport(app=app)
+    async with (
+        AsyncClient(transport=transport, base_url=ORIGIN) as owner_client,
+        AsyncClient(transport=transport, base_url=ORIGIN) as foreign_client,
+        AsyncClient(transport=transport, base_url=ORIGIN) as guest_client,
+    ):
+        await _register_verify_login(
+            owner_client, database, settings, email="selected-bounds-owner@example.com"
+        )
+        await _register_verify_login(
+            foreign_client, database, settings, email="selected-bounds-foreign@example.com"
+        )
+        async with database.sessions() as session, session.begin():
+            owner = await session.scalar(
+                select(User).where(User.email == "selected-bounds-owner@example.com")
+            )
+            foreign = await session.scalar(
+                select(User).where(User.email == "selected-bounds-foreign@example.com")
+            )
+            assert owner is not None and foreign is not None
+            default_id = owner.default_collection_id
+            foreign_id = foreign.default_collection_id
+            assert default_id is not None and foreign_id is not None
+            extra = [
+                Collection(
+                    owner_user_id=owner.id,
+                    name=f"Bounded collection {index:02d}",
+                    slug=f"bounded-collection-{index:02d}",
+                    is_default=False,
+                )
+                for index in range(50)
+            ]
+            session.add_all(extra)
+            await session.flush()
+            owned_ids = sorted([str(default_id), *(str(row.id) for row in extra)])
+
+        def selected_params(ids: list[str]) -> list[tuple[str, str]]:
+            return [("scope", "selected"), *(("collection_id", value) for value in ids)]
+
+        assert (await guest_client.get("/api/v1/analytics/summary")).status_code == 401
+        assert (
+            await owner_client.get(
+                "/api/v1/analytics/summary",
+                params=[("scope", "all"), ("collection_id", str(default_id))],
+            )
+        ).status_code == 422
+        assert (
+            await owner_client.get("/api/v1/analytics/summary", params={"scope": "selected"})
+        ).status_code == 422
+        assert (
+            await owner_client.get(
+                "/api/v1/analytics/summary", params=selected_params(["not-a-uuid"])
+            )
+        ).status_code == 422
+        assert (
+            await owner_client.get(
+                "/api/v1/analytics/summary",
+                params=[
+                    ("scope", "collection"),
+                    ("collection_id", owned_ids[0]),
+                    ("collection_id", owned_ids[1]),
+                ],
+            )
+        ).status_code == 422
+
+        valid_fifty = await owner_client.get(
+            "/api/v1/analytics/summary", params=selected_params(owned_ids[:50])
+        )
+        assert valid_fifty.status_code == 200, valid_fifty.text
+        assert len(valid_fifty.json()["scope"]["collections"]) == 50
+        assert (
+            await owner_client.get("/api/v1/analytics/summary", params=selected_params(owned_ids))
+        ).status_code == 422
+
+        raw_hundred = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params=selected_params([str(default_id)] * 100),
+        )
+        assert raw_hundred.status_code == 200
+        assert raw_hundred.json()["scope"]["collections"] == [
+            {"id": str(default_id), "name": "My Collection"}
+        ]
+        assert (
+            await owner_client.get(
+                "/api/v1/analytics/summary",
+                params=selected_params([str(default_id)] * 101),
+            )
+        ).status_code == 422
+
+        first_order = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params=selected_params([owned_ids[1], owned_ids[0], owned_ids[1]]),
+        )
+        second_order = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params=selected_params([owned_ids[0], owned_ids[1]]),
+        )
+        assert first_order.status_code == second_order.status_code == 200
+        assert first_order.json() == second_order.json()
+
+        missing_id = str(UUID(int=999_999))
+        for denied_ids in (
+            [str(foreign_id)],
+            [str(default_id), str(foreign_id)],
+            [missing_id],
+        ):
+            denied = await owner_client.get(
+                "/api/v1/analytics/summary", params=selected_params(denied_ids)
+            )
+            assert denied.status_code == 404
+            assert "Bounded collection" not in denied.text
+            assert "My Collection" not in denied.text
 
 
 @pytest.mark.integration

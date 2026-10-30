@@ -2,11 +2,11 @@
 
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Any, Literal, cast
+from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, status
-from pydantic import BaseModel
+from fastapi import APIRouter, Query, status
+from pydantic import BaseModel, Field
 from sqlalchemy import Select, and_, desc, exists, func, literal, or_, select, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
@@ -27,18 +27,27 @@ from scale_model_collection.models import (
     Valuation,
     WishlistItem,
 )
+from scale_model_collection.personal_item_query import resolve_collection_scope
 
 router = APIRouter(prefix="/api/v1/analytics", tags=["analytics"])
 
-ScopeKind = Literal["all", "collection"]
+ScopeKind = Literal["all", "collection", "selected"]
 PeriodKind = Literal["month", "year"]
 ValuationScope = Literal["curated", "duplicates", "owned"]
+
+
+class ScopeCollectionResponse(BaseModel):
+    id: UUID
+    name: str
 
 
 class ScopeResponse(BaseModel):
     kind: ScopeKind
     collection_id: UUID | None
     collection_name: str | None
+    collections: list[ScopeCollectionResponse] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
 
 class AnalyticsFilters(BaseModel):
@@ -105,7 +114,7 @@ class StateCounts(BaseModel):
 
 
 class WishlistCounts(BaseModel):
-    scope: Literal["user", "target_collection"]
+    scope: Literal["user", "target_collection", "target_collections"]
     active: int
     high_priority: int
     fulfilled: int
@@ -207,25 +216,69 @@ async def _resolve_scope(
     session: AsyncSession,
     owner_user_id: UUID,
     kind: ScopeKind,
-    collection_id: UUID | None,
+    raw_collection_ids: list[str] | None,
 ) -> ScopeResponse:
     if kind == "all":
-        if collection_id is not None:
-            raise auth_error("ANALYTICS_SCOPE_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+        await resolve_collection_scope(
+            session,
+            owner_user_id,
+            scope="all",
+            raw_collection_ids=raw_collection_ids,
+            require_explicit=True,
+        )
         return ScopeResponse(kind="all", collection_id=None, collection_name=None)
-    if collection_id is None:
+
+    if kind == "collection" and len(raw_collection_ids or []) != 1:
         raise auth_error("ANALYTICS_SCOPE_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
-    row = (
+
+    collection_ids = await resolve_collection_scope(
+        session,
+        owner_user_id,
+        scope="selected",
+        raw_collection_ids=raw_collection_ids,
+        require_explicit=True,
+    )
+    if collection_ids is None:
+        raise auth_error("ANALYTICS_SCOPE_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+    rows = (
         await session.execute(
             select(Collection.id, Collection.name).where(
-                Collection.id == collection_id,
                 Collection.owner_user_id == owner_user_id,
+                Collection.id.in_(collection_ids),
             )
         )
-    ).one_or_none()
-    if row is None:
-        raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-    return ScopeResponse(kind="collection", collection_id=row.id, collection_name=row.name)
+    ).all()
+    names = {row.id: row.name for row in rows}
+    selected = [
+        ScopeCollectionResponse(id=collection_id, name=names[collection_id])
+        for collection_id in collection_ids
+    ]
+    if kind == "collection":
+        row = selected[0]
+        return ScopeResponse(
+            kind="collection",
+            collection_id=row.id,
+            collection_name=row.name,
+        )
+    return ScopeResponse(
+        kind="selected",
+        collection_id=None,
+        collection_name=None,
+        collections=selected,
+    )
+
+
+def _scope_collection_ids(scope: ScopeResponse) -> tuple[UUID, ...] | None:
+    if scope.kind == "all":
+        return None
+    if scope.kind == "collection":
+        if scope.collection_id is None:
+            raise ValueError("collection analytics scope is missing its Collection ID")
+        return (scope.collection_id,)
+    collection_ids = tuple(row.id for row in (scope.collections or []))
+    if not collection_ids:
+        raise ValueError("selected analytics scope is empty")
+    return collection_ids
 
 
 def _item_predicates(owner_user_id: UUID, scope: ScopeResponse) -> list[ColumnElement[bool]]:
@@ -233,8 +286,8 @@ def _item_predicates(owner_user_id: UUID, scope: ScopeResponse) -> list[ColumnEl
         CollectionItem.owner_user_id == owner_user_id,
         CollectionItem.deleted_at.is_(None),
     ]
-    if scope.collection_id is not None:
-        predicates.append(CollectionItem.collection_id == scope.collection_id)
+    if (collection_ids := _scope_collection_ids(scope)) is not None:
+        predicates.append(CollectionItem.collection_id.in_(collection_ids))
     return predicates
 
 
@@ -286,10 +339,19 @@ async def _overview(
         WishlistItem.user_id == owner_user_id,
         WishlistItem.deleted_at.is_(None),
     ]
-    wishlist_scope: Literal["user", "target_collection"] = "user"
-    if scope.collection_id is not None:
-        wishlist_predicates.append(WishlistItem.target_collection_id == scope.collection_id)
+    wishlist_scope: Literal["user", "target_collection", "target_collections"] = "user"
+    if scope.kind == "collection":
+        collection_ids = _scope_collection_ids(scope)
+        if collection_ids is None:
+            raise ValueError("collection analytics scope is missing")
+        wishlist_predicates.append(WishlistItem.target_collection_id == collection_ids[0])
         wishlist_scope = "target_collection"
+    elif scope.kind == "selected":
+        collection_ids = _scope_collection_ids(scope)
+        if collection_ids is None:
+            raise ValueError("selected analytics scope is missing")
+        wishlist_predicates.append(WishlistItem.target_collection_id.in_(collection_ids))
+        wishlist_scope = "target_collections"
     wishlist = (
         await session.execute(
             select(
@@ -1040,7 +1102,7 @@ async def analytics_summary(
     auth: CurrentAuth,
     session: DBSession,
     scope: ScopeKind = "all",
-    collection_id: UUID | None = None,
+    collection_id: Annotated[list[str] | None, Query(max_length=100)] = None,
     period: PeriodKind = "year",
     valuation_scope: ValuationScope = "curated",
 ) -> AnalyticsResponse:

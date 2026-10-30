@@ -102,8 +102,8 @@ Only the two changed originals were retained as new acceptance evidence:
 
 | Screenshot                            | SHA-256                                                            | Settled assertion                                                               |
 | ------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `02-mistaken-confirm-en-dark-390.png` | `47c661fc91e1df4b7eda5ff9d69126536d55b8d72d96b87602b4f1108c51da05` | enabled EN Dark control, readable foreground/background, visible keyboard focus |
-| `08-mistaken-confirm-ru-dark-320.png` | `ee12be99639f1f82684b3435e1baf113423a6b0ec489e5f4e8ce649bd9156397` | same settled state in narrow RU layout without horizontal overflow              |
+| `02-mistaken-confirm-en-dark-390.png` | `47c661fc60068f512cc6e17df9b8d5e830ef2364d6be2537e30a2a2782e592c6` | enabled EN Dark control, readable foreground/background, visible keyboard focus |
+| `08-mistaken-confirm-ru-dark-320.png` | `ee12be990e574cc06202facaac7da92309b0fe8bb7b5edb330ad2940b4a13d65` | same settled state in narrow RU layout without horizontal overflow              |
 
 Computed style in both captures: foreground `rgb(255, 208, 203)`, background
 `rgb(50, 24, 23)`, border `rgb(143, 92, 87)`, opacity `1`, and a focused 3 px solid

@@ -123,8 +123,8 @@ downgrade/upgrade is inherited because schema and migration files are unchanged.
 
 | Screenshot                            | SHA-256                                                            | Result                                    |
 | ------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------- |
-| `02-mistaken-confirm-en-dark-390.png` | `47c661fc91e1df4b7eda5ff9d69126536d55b8d72d96b87602b4f1108c51da05` | settled EN Dark enabled control and focus |
-| `08-mistaken-confirm-ru-dark-320.png` | `ee12be99639f1f82684b3435e1baf113423a6b0ec489e5f4e8ce649bd9156397` | settled RU Dark narrow layout and focus   |
+| `02-mistaken-confirm-en-dark-390.png` | `47c661fc60068f512cc6e17df9b8d5e830ef2364d6be2537e30a2a2782e592c6` | settled EN Dark enabled control and focus |
+| `08-mistaken-confirm-ru-dark-320.png` | `ee12be990e574cc06202facaac7da92309b0fe8bb7b5edb330ad2940b4a13d65` | settled RU Dark narrow layout and focus   |
 
 Both originals were inspected. Computed styles report foreground `rgb(255, 208, 203)`, background
 `rgb(50, 24, 23)`, border `rgb(143, 92, 87)`, opacity `1` and a visible 3 px focus outline. No

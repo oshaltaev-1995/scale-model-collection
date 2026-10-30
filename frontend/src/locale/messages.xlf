@@ -29233,6 +29233,36 @@
       <trans-unit id="results" datatype="html">
         <source>Results</source>
       </trans-unit>
+      <trans-unit id="analyticsChooseCollections" datatype="html">
+        <source> Choose Collections </source>
+      </trans-unit>
+      <trans-unit id="analyticsScopeChooserHelp" datatype="html">
+        <source> Build one report from all, one, or an explicit set of your server Collections. </source>
+      </trans-unit>
+      <trans-unit id="analyticsSelectedCollections" datatype="html">
+        <source>Selected collections</source>
+      </trans-unit>
+      <trans-unit id="analyticsNoCollectionChoices" datatype="html">
+        <source> No server Collections are available. </source>
+      </trans-unit>
+      <trans-unit id="analyticsCollectionsChosen" datatype="html">
+        <source>Collections chosen:</source>
+      </trans-unit>
+      <trans-unit id="analyticsCollectionLimit" datatype="html">
+        <source> Choose no more than 50 Collections. </source>
+      </trans-unit>
+      <trans-unit id="analyticsWishlistTargetCollectionsDefinition" datatype="html">
+        <source> In selected-Collections scope, only Wishlist entries explicitly targeting one of these Collections are counted. Untargeted entries remain in All collections. </source>
+      </trans-unit>
+      <trans-unit id="analyticsSelectedCollectionsCount" datatype="html">
+        <source><x id="COLLECTION_COUNT" equiv-text="rows.length"/> collections selected</source>
+      </trans-unit>
+      <trans-unit id="analyticsScopeUnavailable" datatype="html">
+        <source>The requested Analytics scope is unavailable. Choose valid Collections.</source>
+      </trans-unit>
+      <trans-unit id="analyticsScopeInvalid" datatype="html">
+        <source>The requested Analytics scope is invalid. Choose valid Collections.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

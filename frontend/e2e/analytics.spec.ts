@@ -269,14 +269,17 @@ test('phone analytics keeps currencies separate and switches to one collection',
     viewportOnly: true,
   });
   await page.keyboard.press('Escape');
-  await page.getByLabel('Scope').selectOption('collection');
+  await page.getByRole('button', { name: 'Choose Collections' }).first().click();
+  await page.locator('input[name="analyticsScopeDraft"][value="collection"]').check();
+  await page.getByLabel('Collection', { exact: true }).selectOption(collectionId);
+  await page.locator('#analytics-scope-chooser').getByRole('button', { name: 'Apply' }).click();
   await expect(page.getByText(/Showing:\s*My Collection/)).toBeVisible();
   expect(requests.at(-1)?.searchParams.get('collection_id')).toBe(collectionId);
+  await page.getByRole('button', { name: 'Choose Collections' }).first().click();
   await page.getByLabel('Collection', { exact: true }).selectOption(archivedCollectionId);
+  await page.locator('#analytics-scope-chooser').getByRole('button', { name: 'Apply' }).click();
   await expect(page.getByText(/Showing:\s*Archived railway shelf/)).toBeVisible();
-  await expect(
-    page.getByLabel('Collection', { exact: true }).locator('option:checked'),
-  ).toContainText('Archived');
+  await expect(page.getByText('Archived railway shelf', { exact: true }).first()).toBeVisible();
   await expect(page.locator('.analytics-filters')).toHaveCSS('grid-template-columns', /.+/);
 });
 

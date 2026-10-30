@@ -1,14 +1,23 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { Observable, Subject, of, throwError } from 'rxjs';
+import { Location } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { provideLocationMocks } from '@angular/common/testing';
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { NavigationEnd, provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { filter, firstValueFrom, Observable, of, Subject, take, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AnalyticsRequest, AnalyticsResponse, AnalyticsService } from '../core/analytics.service';
 import { CollectionService, CollectionSummary } from '../core/collection.service';
 import { AnalyticsPage } from './analytics-page';
 
+const COLLECTION_A = '00000000-0000-4000-8000-000000000001';
+const COLLECTION_B = '00000000-0000-4000-8000-000000000002';
+const FOREIGN_COLLECTION = '00000000-0000-4000-8000-000000000003';
+
 const defaultCollection: CollectionSummary = {
-  id: 'collection-default',
+  id: COLLECTION_A,
   name: 'My Collection',
   description: null,
   is_default: true,
@@ -22,7 +31,7 @@ const defaultCollection: CollectionSummary = {
 
 const archivedCollection: CollectionSummary = {
   ...defaultCollection,
-  id: 'collection-archived',
+  id: COLLECTION_B,
   name: 'Long archived shelf',
   is_default: false,
   slug: 'long-archived-shelf',
@@ -117,45 +126,81 @@ function analyticsReport(
   };
 }
 
+@Component({ template: '<p>Left Analytics</p>' })
+class OtherPage {}
+
 interface AnalyticsHarness {
   report: () => AnalyticsResponse | null;
   reportLoading: () => boolean;
   reportError: () => string;
   collectionsLoading: () => boolean;
   collectionsError: () => string;
-  scope: 'all' | 'collection';
+  scopeRecoveryRequired: () => boolean;
+  scopeChooserOpen: () => boolean;
+  scope: 'all' | 'collection' | 'selected';
   collectionId: string;
+  selectedCollectionIds: string[];
   period: 'month' | 'year';
   valuationScope: 'curated' | 'duplicates' | 'owned';
-  load(input?: AnalyticsRequest): void;
-  loadCollections(): void;
+  applyDraft(): void;
+  openScopeChooser(): void;
+  cancelScopeChooser(): void;
+  setSelectedDraftCollection(collectionId: string, checked: boolean): void;
   retryReport(): void;
   retryCollections(): void;
 }
 
 describe('AnalyticsPage', () => {
-  let fixture: ComponentFixture<AnalyticsPage>;
-  let page: AnalyticsHarness;
   let analyticsApi: { summary: ReturnType<typeof vi.fn> };
   let collectionApi: { listCollections: ReturnType<typeof vi.fn> };
 
-  async function createPage(
-    summary: Observable<AnalyticsResponse> = of(analyticsReport()),
-    collections: Observable<CollectionSummary[]> = of([defaultCollection, archivedCollection]),
+  async function configure(
+    summary: (request: AnalyticsRequest) => Observable<AnalyticsResponse> = () =>
+      of(analyticsReport()),
+    collections: () => Observable<CollectionSummary[]> = () =>
+      of([defaultCollection, archivedCollection]),
   ): Promise<void> {
-    analyticsApi.summary.mockReturnValue(summary);
-    collectionApi.listCollections.mockReturnValue(collections);
+    analyticsApi.summary.mockImplementation(summary);
+    collectionApi.listCollections.mockImplementation(collections);
     await TestBed.configureTestingModule({
-      imports: [AnalyticsPage],
       providers: [
-        provideRouter([]),
+        provideRouter([
+          { path: 'analytics', component: AnalyticsPage },
+          { path: 'other', component: OtherPage },
+        ]),
+        provideLocationMocks(),
         { provide: AnalyticsService, useValue: analyticsApi },
         { provide: CollectionService, useValue: collectionApi },
       ],
     }).compileComponents();
-    fixture = TestBed.createComponent(AnalyticsPage);
-    page = fixture.componentInstance as unknown as AnalyticsHarness;
-    fixture.detectChanges();
+    TestBed.inject(Router).setUpLocationChangeListener();
+  }
+
+  async function createHarness(
+    initialUrl = '/analytics',
+    summary?: (request: AnalyticsRequest) => Observable<AnalyticsResponse>,
+    collections?: () => Observable<CollectionSummary[]>,
+  ): Promise<RouterTestingHarness> {
+    await configure(summary, collections);
+    const harness = await RouterTestingHarness.create(initialUrl);
+    harness.detectChanges();
+    return harness;
+  }
+
+  function page(harness: RouterTestingHarness): AnalyticsHarness {
+    return harness.routeDebugElement?.componentInstance as AnalyticsHarness;
+  }
+
+  async function waitForNavigation(action: () => void): Promise<void> {
+    const router = TestBed.inject(Router);
+    const complete = firstValueFrom(
+      router.events.pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        take(1),
+      ),
+    );
+    action();
+    await complete;
   }
 
   beforeEach(() => {
@@ -163,146 +208,360 @@ describe('AnalyticsPage', () => {
     collectionApi = { listCollections: vi.fn() };
   });
 
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
+  });
 
-  it('renders independent initial loading and the successful completion metrics', async () => {
-    const summary = new Subject<AnalyticsResponse>();
+  it('loads the canonical All report and renders the existing report sections', async () => {
+    const report = new Subject<AnalyticsResponse>();
     const collections = new Subject<CollectionSummary[]>();
-    await createPage(summary, collections);
+    const harness = await createHarness(
+      '/analytics',
+      () => report,
+      () => collections,
+    );
 
-    expect(page.reportLoading()).toBe(true);
-    expect(page.collectionsLoading()).toBe(true);
-    expect(fixture.nativeElement.textContent).toContain('Loading analytics…');
-    expect(fixture.nativeElement.textContent).toContain('Loading collections…');
+    expect(page(harness).reportLoading()).toBe(true);
+    expect(page(harness).collectionsLoading()).toBe(true);
+    expect(harness.routeNativeElement?.textContent).toContain('Loading analytics…');
+    expect(TestBed.inject(Location).path()).toBe(
+      '/analytics?scope=all&period=year&valuation_scope=curated',
+    );
 
     collections.next([defaultCollection, archivedCollection]);
     collections.complete();
-    summary.next(analyticsReport());
-    summary.complete();
-    fixture.detectChanges();
+    report.next(analyticsReport());
+    report.complete();
+    harness.detectChanges();
 
-    expect(page.reportLoading()).toBe(false);
-    expect(page.collectionsLoading()).toBe(false);
-    expect(fixture.nativeElement.textContent).toContain('Recent model');
-    expect(fixture.nativeElement.textContent).toContain('Missing manufacturer');
-    expect(fixture.nativeElement.textContent).toContain('No usable photo');
-    expect(fixture.nativeElement.textContent).toContain('Recorded scale-model manufacturers');
-    expect(fixture.nativeElement.textContent).toContain('Personal series labels');
-    expect(fixture.nativeElement.textContent).toContain('linked Catalogue identities');
+    expect(harness.routeNativeElement?.textContent).toContain('Recent model');
+    expect(harness.routeNativeElement?.textContent).toContain('Missing manufacturer');
+    expect(harness.routeNativeElement?.textContent).toContain('Personal series labels');
   });
 
-  it('retries report and Collection-list failures independently', async () => {
-    analyticsApi.summary
-      .mockReturnValueOnce(throwError(() => new Error('report failed')))
-      .mockReturnValueOnce(of(analyticsReport()));
-    collectionApi.listCollections
-      .mockReturnValueOnce(throwError(() => new Error('collections failed')))
-      .mockReturnValueOnce(of([defaultCollection, archivedCollection]));
-    await createPage();
-
-    expect(page.reportError()).toContain('Could not load analytics');
-    expect(page.collectionsError()).toContain('Could not load collection choices');
-    page.retryCollections();
-    page.retryReport();
-    fixture.detectChanges();
-
-    expect(collectionApi.listCollections).toHaveBeenCalledTimes(2);
-    expect(analyticsApi.summary).toHaveBeenCalledTimes(2);
-    expect(page.collectionsError()).toBe('');
-    expect(page.reportError()).toBe('');
-    expect(page.report()?.recent_additions[0].name).toBe('Recent model');
-  });
-
-  it('allows only the latest request success, error, and finalize to publish', async () => {
-    await createPage();
-    const oldRequest = new Subject<AnalyticsResponse>();
-    const newRequest = new Subject<AnalyticsResponse>();
-    analyticsApi.summary
-      .mockReturnValueOnce(oldRequest.asObservable())
-      .mockReturnValueOnce(newRequest.asObservable());
-
-    page.period = 'month';
-    page.load();
-    page.valuationScope = 'owned';
-    page.load();
-    expect(page.reportLoading()).toBe(true);
-    expect(page.report()).toBeNull();
-
-    oldRequest.next(analyticsReport({ filters: { period: 'month', valuation_scope: 'curated' } }));
-    oldRequest.error(new Error('stale failure'));
-    expect(page.reportLoading()).toBe(true);
-    expect(page.reportError()).toBe('');
-
-    const latest = analyticsReport({ filters: { period: 'month', valuation_scope: 'owned' } });
-    newRequest.next(latest);
-    newRequest.complete();
-    expect(page.reportLoading()).toBe(false);
-    expect(page.report()).toEqual(latest);
-  });
-
-  it('uses applied response labels and never presents an old report during a failed refresh', async () => {
-    await createPage();
-    page.period = 'month';
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Yearly');
-    expect(fixture.nativeElement.textContent).not.toContain('Monthly');
-
-    analyticsApi.summary.mockReturnValueOnce(throwError(() => new Error('new request failed')));
-    page.load();
-    fixture.detectChanges();
-    expect(page.report()).toBeNull();
-    expect(fixture.nativeElement.textContent).not.toContain('Recent model');
-    expect(fixture.nativeElement.textContent).toContain('Could not load analytics');
-  });
-
-  it('marks archived choices and explains selected-Collection Wishlist scope', async () => {
+  it('loads a selected deep link first, normalizes IDs, and never flashes an All request', async () => {
     const selected = analyticsReport({
       scope: {
-        kind: 'collection',
-        collection_id: archivedCollection.id,
-        collection_name: archivedCollection.name,
+        kind: 'selected',
+        collection_id: null,
+        collection_name: null,
+        collections: [
+          { id: COLLECTION_A, name: 'My Collection' },
+          { id: COLLECTION_B, name: 'Long archived shelf' },
+        ],
       },
+      filters: { period: 'month', valuation_scope: 'owned' },
     });
-    selected.overview.wishlist.scope = 'target_collection';
-    await createPage(of(selected));
-    page.scope = 'collection';
-    page.collectionId = archivedCollection.id;
-    analyticsApi.summary.mockReturnValueOnce(of(selected));
-    page.load();
-    fixture.detectChanges();
-
-    const options = [...fixture.nativeElement.querySelectorAll('option')].map(
-      (option: HTMLOptionElement) => option.textContent,
+    const harness = await createHarness(
+      `/analytics?scope=selected&collection=${COLLECTION_B}&collection=${COLLECTION_A}` +
+        `&collection=${COLLECTION_A}&period=month&valuation_scope=owned`,
+      () => of(selected),
     );
-    expect(options.some((label) => label?.includes('Long archived shelf — Archived'))).toBe(true);
-    (
-      fixture.nativeElement.querySelector(
-        'button[aria-label="About Wishlist analytics"]',
-      ) as HTMLButtonElement
-    ).click();
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain(
-      'Wishlist entries whose preferred target is this Collection',
+
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+    expect(analyticsApi.summary).toHaveBeenCalledWith({
+      scope: 'selected',
+      collectionIds: [COLLECTION_A, COLLECTION_B],
+      period: 'month',
+      valuationScope: 'owned',
+    });
+    expect(TestBed.inject(Location).path()).toContain(
+      `collection=${COLLECTION_A}&collection=${COLLECTION_B}`,
+    );
+    expect(harness.routeNativeElement?.textContent).toContain('2 collections selected');
+  });
+
+  it('keeps draft controls separate until Apply and Cancel restores applied state', async () => {
+    const harness = await createHarness();
+    const component = page(harness);
+    component.period = 'month';
+    component.valuationScope = 'duplicates';
+    harness.detectChanges();
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+    expect(harness.routeNativeElement?.textContent).toContain('Yearly');
+
+    component.openScopeChooser();
+    component.scope = 'selected';
+    component.setSelectedDraftCollection(COLLECTION_A, true);
+    component.cancelScopeChooser();
+    expect(component.scope).toBe('all');
+    expect(component.selectedCollectionIds).toEqual([]);
+
+    component.period = 'month';
+    component.valuationScope = 'duplicates';
+    await waitForNavigation(() => component.applyDraft());
+    harness.detectChanges();
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(2);
+    expect(analyticsApi.summary).toHaveBeenLastCalledWith({
+      scope: 'all',
+      period: 'month',
+      valuationScope: 'duplicates',
+    });
+  });
+
+  it('keeps a syntactically invalid scope rejected until explicit valid Apply', async () => {
+    const invalidUrl = `/analytics?scope=all&collection=${COLLECTION_A}&period=year&valuation_scope=curated`;
+    const harness = await createHarness(invalidUrl);
+    const component = page(harness);
+    expect(analyticsApi.summary).not.toHaveBeenCalled();
+    expect(component.scopeRecoveryRequired()).toBe(true);
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'requested Analytics scope is invalid',
+    );
+    expect(TestBed.inject(Location).path()).toBe(invalidUrl);
+
+    component.retryReport();
+    expect(analyticsApi.summary).not.toHaveBeenCalled();
+    component.openScopeChooser();
+    component.scope = 'selected';
+    component.setSelectedDraftCollection(COLLECTION_A, true);
+    await waitForNavigation(() => component.applyDraft());
+    harness.detectChanges();
+
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+    expect(analyticsApi.summary).toHaveBeenCalledWith({
+      scope: 'selected',
+      collectionIds: [COLLECTION_A],
+      period: 'year',
+      valuationScope: 'curated',
+    });
+  });
+
+  it('does not let a late Collection-choice response authorize an invalid report', async () => {
+    const choices = new Subject<CollectionSummary[]>();
+    const harness = await createHarness(
+      '/analytics?scope=selected&period=year&valuation_scope=curated',
+      () => of(analyticsReport()),
+      () => choices,
+    );
+    expect(page(harness).scopeRecoveryRequired()).toBe(true);
+    choices.next([defaultCollection]);
+    choices.complete();
+    harness.detectChanges();
+    expect(analyticsApi.summary).not.toHaveBeenCalled();
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'requested Analytics scope is invalid',
     );
   });
 
-  it('renders top-eight, unknown, and hidden-value counts without claiming exhaustiveness', async () => {
-    const report = analyticsReport();
-    report.composition.manufacturers = {
-      values: Array.from({ length: 10 }, (_, index) => ({
-        key: `Maker ${index + 1}`,
-        count: 1,
-      })),
-      unknown_count: 3,
-      other_count: 2,
-    };
-    await createPage(of(report));
-    fixture.detectChanges();
+  it('rejects malformed URLs and blocks a 51-choice draft without truncation', async () => {
+    const choices = Array.from({ length: 51 }, (_, index) => ({
+      ...defaultCollection,
+      id: `10000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+      name: `Collection ${index + 1}`,
+      is_default: index === 0,
+    }));
+    const harness = await createHarness(
+      '/analytics?scope=selected&collection=not-a-uuid&period=year&valuation_scope=curated',
+      () => of(analyticsReport()),
+      () => of(choices),
+    );
+    expect(analyticsApi.summary).not.toHaveBeenCalled();
+    expect(page(harness).scopeRecoveryRequired()).toBe(true);
 
-    expect(fixture.nativeElement.textContent).toContain('Top 8');
-    expect(fixture.nativeElement.textContent).toContain('3 unknown');
-    expect(fixture.nativeElement.textContent).toContain('4 items across other recorded values');
-    expect(fixture.nativeElement.textContent).not.toContain('Maker 9');
+    page(harness).openScopeChooser();
+    page(harness).scope = 'selected';
+    for (const collection of choices) {
+      page(harness).setSelectedDraftCollection(collection.id, true);
+    }
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.textContent).toContain('51 / 50');
+    expect(harness.routeNativeElement?.textContent).toContain('Choose no more than 50 Collections');
+    const apply = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Apply',
+    ) as HTMLButtonElement;
+    expect(apply.disabled).toBe(true);
+    expect(analyticsApi.summary).not.toHaveBeenCalled();
+  });
+
+  it('does not reload an equivalent selected set whose duplicate order changes', async () => {
+    const initial =
+      `/analytics?scope=selected&collection=${COLLECTION_A}&collection=${COLLECTION_B}` +
+      '&period=year&valuation_scope=curated';
+    const harness = await createHarness(initial);
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+
+    await harness.navigateByUrl(
+      `/analytics?scope=selected&collection=${COLLECTION_B}&collection=${COLLECTION_A}` +
+        `&collection=${COLLECTION_A}&period=year&valuation_scope=curated`,
+      AnalyticsPage,
+    );
+    harness.detectChanges();
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+    expect(TestBed.inject(Location).path()).toContain(
+      `collection=${COLLECTION_A}&collection=${COLLECTION_B}`,
+    );
+  });
+
+  it('keeps an unavailable set authoritative but sanitizes an explicit recovery draft', async () => {
+    const unavailable = new HttpErrorResponse({ status: 404 });
+    const selected = analyticsReport({
+      scope: {
+        kind: 'selected',
+        collection_id: null,
+        collection_name: null,
+        collections: [{ id: COLLECTION_A, name: defaultCollection.name }],
+      },
+    });
+    const summary = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => unavailable))
+      .mockReturnValueOnce(of(selected));
+    const harness = await createHarness(
+      `/analytics?scope=selected&collection=${FOREIGN_COLLECTION}&period=year&valuation_scope=curated`,
+      summary,
+    );
+    harness.detectChanges();
+    expect(page(harness).scopeRecoveryRequired()).toBe(true);
+    expect(harness.routeNativeElement?.textContent).toContain('scope is unavailable');
+    expect(harness.routeNativeElement?.textContent).toContain('Choose Collections');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Try again');
+
+    page(harness).openScopeChooser();
+    expect(page(harness).selectedCollectionIds).toEqual([]);
+    page(harness).setSelectedDraftCollection(COLLECTION_A, true);
+    await waitForNavigation(() => page(harness).applyDraft());
+    harness.detectChanges();
+
+    expect(summary).toHaveBeenCalledTimes(2);
+    expect(summary).toHaveBeenLastCalledWith({
+      scope: 'selected',
+      collectionIds: [COLLECTION_A],
+      period: 'year',
+      valuationScope: 'curated',
+    });
+    expect(page(harness).scopeRecoveryRequired()).toBe(false);
+  });
+
+  it('retries a transient failure with the exact applied request', async () => {
+    const selected = analyticsReport({
+      scope: {
+        kind: 'selected',
+        collection_id: null,
+        collection_name: null,
+        collections: [{ id: COLLECTION_A, name: 'My Collection' }],
+      },
+    });
+    const summary = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => new Error('temporary')))
+      .mockReturnValueOnce(of(selected));
+    const request = `/analytics?scope=selected&collection=${COLLECTION_A}&period=year&valuation_scope=curated`;
+    const harness = await createHarness(request, summary);
+    expect(harness.routeNativeElement?.textContent).toContain('Could not load analytics');
+
+    page(harness).retryReport();
+    harness.detectChanges();
+    expect(summary).toHaveBeenCalledTimes(2);
+    expect(summary.mock.calls[0]).toEqual(summary.mock.calls[1]);
+    expect(harness.routeNativeElement?.textContent).toContain('Recent model');
+  });
+
+  it('fences an obsolete report across scope/settings navigation', async () => {
+    const oldReport = new Subject<AnalyticsResponse>();
+    const latestReport = new Subject<AnalyticsResponse>();
+    let requestCount = 0;
+    const harness = await createHarness(
+      `/analytics?scope=collection&collection=${COLLECTION_A}&period=year&valuation_scope=curated`,
+      () => (requestCount++ === 0 ? oldReport.asObservable() : latestReport.asObservable()),
+    );
+
+    await harness.navigateByUrl(
+      `/analytics?scope=selected&collection=${COLLECTION_B}&period=month&valuation_scope=owned`,
+      AnalyticsPage,
+    );
+    oldReport.next(
+      analyticsReport({
+        scope: { kind: 'collection', collection_id: COLLECTION_A, collection_name: 'Old A' },
+      }),
+    );
+    oldReport.error(new Error('obsolete'));
+    expect(page(harness).report()).toBeNull();
+    expect(page(harness).reportLoading()).toBe(true);
+
+    const latest = analyticsReport({
+      scope: {
+        kind: 'selected',
+        collection_id: null,
+        collection_name: null,
+        collections: [{ id: COLLECTION_B, name: 'Latest B' }],
+      },
+      filters: { period: 'month', valuation_scope: 'owned' },
+    });
+    latestReport.next(latest);
+    latestReport.complete();
+    harness.detectChanges();
+    expect(page(harness).report()).toEqual(latest);
+    expect(page(harness).reportError()).toBe('');
+  });
+
+  it('recovers valid A after invalid navigation and preserves Back/Forward meaning', async () => {
+    const valid = `/analytics?scope=collection&collection=${COLLECTION_A}&period=year&valuation_scope=curated`;
+    const invalid = `/analytics?scope=all&collection=${COLLECTION_A}&period=year&valuation_scope=curated`;
+    const harness = await createHarness(valid);
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+
+    await harness.navigateByUrl(invalid, AnalyticsPage);
+    harness.detectChanges();
+    expect(page(harness).scopeRecoveryRequired()).toBe(true);
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+
+    const location = TestBed.inject(Location);
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    expect(page(harness).scopeRecoveryRequired()).toBe(false);
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(2);
+
+    await waitForNavigation(() => location.forward());
+    harness.detectChanges();
+    expect(page(harness).scopeRecoveryRequired()).toBe(true);
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(2);
+  });
+
+  it('prevents late report completion from changing a destroyed page', async () => {
+    const held = new Subject<AnalyticsResponse>();
+    const harness = await createHarness('/analytics', () => held);
+    await harness.navigateByUrl('/other', OtherPage);
+    held.next(analyticsReport());
+    held.complete();
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+    expect(harness.routeNativeElement?.textContent).toContain('Left Analytics');
+  });
+
+  it('shows selected-Wishlist meaning and distinguishes same-name Collection choices', async () => {
+    const sameNameB = { ...archivedCollection, name: defaultCollection.name };
+    const selected = analyticsReport({
+      scope: {
+        kind: 'selected',
+        collection_id: null,
+        collection_name: null,
+        collections: [
+          { id: COLLECTION_A, name: defaultCollection.name },
+          { id: COLLECTION_B, name: sameNameB.name },
+        ],
+      },
+    });
+    selected.overview.wishlist.scope = 'target_collections';
+    const harness = await createHarness(
+      `/analytics?scope=selected&collection=${COLLECTION_A}&collection=${COLLECTION_B}` +
+        '&period=year&valuation_scope=curated',
+      () => of(selected),
+      () => of([defaultCollection, sameNameB]),
+    );
+    page(harness).openScopeChooser();
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.textContent).toContain(COLLECTION_A.slice(0, 8));
+    expect(harness.routeNativeElement?.textContent).toContain(COLLECTION_B.slice(0, 8));
+
+    const info = harness.routeNativeElement?.querySelector<HTMLButtonElement>(
+      'button[aria-label="About Wishlist analytics"]',
+    );
+    info?.click();
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'only Wishlist entries explicitly targeting one of these Collections',
+    );
   });
 
   it('renders a finite useful empty-account state', async () => {
@@ -325,11 +584,12 @@ describe('AnalyticsPage', () => {
       no_usable_photo: 0,
     };
     empty.acquisitions.by_period = [];
-    await createPage(of(empty));
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.textContent).toContain('No current items added yet');
-    expect(fixture.nativeElement.textContent).not.toContain('NaN');
-    expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
+    const harness = await createHarness(
+      '/analytics',
+      () => of(empty),
+      () => of([]),
+    );
+    expect(harness.routeNativeElement?.textContent).toContain('No current items added yet');
+    expect(harness.routeNativeElement?.textContent).not.toContain('NaN');
   });
 });

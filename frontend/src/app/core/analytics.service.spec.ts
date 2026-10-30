@@ -61,4 +61,26 @@ describe('AnalyticsService', () => {
     expect(request.request.params.has('collection_id')).toBe(false);
     request.flush({});
   });
+
+  it('normalizes and repeats selected Collection identifiers without multiplying duplicates', () => {
+    service
+      .summary({
+        scope: 'selected',
+        collectionIds: ['collection-b', 'collection-a', 'collection-a'],
+        period: 'year',
+        valuationScope: 'owned',
+      })
+      .subscribe();
+
+    const request = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/analytics/summary' &&
+        candidate.params.get('scope') === 'selected' &&
+        candidate.params.getAll('collection_id')?.join(',') === 'collection-a,collection-b' &&
+        candidate.params.get('period') === 'year' &&
+        candidate.params.get('valuation_scope') === 'owned',
+    );
+    expect(request.request.method).toBe('GET');
+    request.flush({});
+  });
 });

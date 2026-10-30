@@ -5,12 +5,13 @@ import { Observable } from 'rxjs';
 import { API_BASE_URL } from './api-base-url';
 
 export type AnalyticsPeriod = 'month' | 'year';
-export type AnalyticsScope = 'all' | 'collection';
+export type AnalyticsScope = 'all' | 'collection' | 'selected';
 export type ValuationScope = 'curated' | 'duplicates' | 'owned';
 
 export interface AnalyticsRequest {
   scope: AnalyticsScope;
   collectionId?: string;
+  collectionIds?: string[];
   period: AnalyticsPeriod;
   valuationScope: ValuationScope;
 }
@@ -49,6 +50,7 @@ export interface AnalyticsResponse {
     kind: AnalyticsScope;
     collection_id: string | null;
     collection_name: string | null;
+    collections?: { id: string; name: string }[];
   };
   filters: { period: AnalyticsPeriod; valuation_scope: ValuationScope };
   overview: {
@@ -63,7 +65,7 @@ export interface AnalyticsResponse {
       archived: number;
     };
     wishlist: {
-      scope: 'user' | 'target_collection';
+      scope: 'user' | 'target_collection' | 'target_collections';
       active: number;
       high_priority: number;
       fulfilled: number;
@@ -145,6 +147,10 @@ export class AnalyticsService {
       .set('valuation_scope', input.valuationScope);
     if (input.scope === 'collection' && input.collectionId) {
       params = params.set('collection_id', input.collectionId);
+    } else if (input.scope === 'selected') {
+      for (const collectionId of [...new Set(input.collectionIds ?? [])].sort()) {
+        params = params.append('collection_id', collectionId);
+      }
     }
     return this.http.get<AnalyticsResponse>(`${this.apiBase}/analytics/summary`, { params });
   }

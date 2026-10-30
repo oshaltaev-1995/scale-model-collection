@@ -14,26 +14,21 @@
     </div>
   </header>
 
-  <form class="analytics-filters ui-surface" (ngSubmit)="load()">
-    <label for="analytics-scope" i18n="@@analyticsScope">Scope</label>
-    <select id="analytics-scope" name="scope" [(ngModel)]="scope" (ngModelChange)="scopeChanged()">
-      <option value="all" i18n="@@allCollections">All collections</option>
-      <option value="collection" i18n="@@analyticsOneCollection">Selected collection</option>
-    </select>
-    @if (scope === 'collection') {
-      <label for="analytics-collection" i18n="@@collectionSelector">Collection</label>
-      <select
-        id="analytics-collection"
-        name="collectionId"
-        [(ngModel)]="collectionId"
-        [disabled]="collectionsLoading()"
-        (ngModelChange)="load()"
+  <form class="analytics-filters ui-surface" (ngSubmit)="applyDraft()">
+    <div class="scope-control">
+      <span class="field-label" i18n="@@analyticsScope">Scope</span>
+      <strong>{{ appliedScopeSummary() }}</strong>
+      <button
+        class="secondary compact"
+        type="button"
+        aria-controls="analytics-scope-chooser"
+        [attr.aria-expanded]="scopeChooserOpen()"
+        (click)="openScopeChooser()"
+        i18n="@@analyticsChooseCollections"
       >
-        @for (collection of collections(); track collection.id) {
-          <option [value]="collection.id">{{ collectionLabel(collection) }}</option>
-        }
-      </select>
-    }
+        Choose Collections
+      </button>
+    </div>
     <label for="analytics-period" i18n="@@analyticsPeriod">Time grouping</label>
     <select id="analytics-period" name="period" [(ngModel)]="period">
       <option value="year" i18n="@@byYear">By year</option>
@@ -48,12 +43,131 @@
     <button
       class="primary"
       type="submit"
-      [disabled]="reportLoading() || (scope === 'collection' && !collectionId)"
+      [disabled]="reportLoading() || scopeRecoveryRequired()"
       i18n="@@applyAnalytics"
     >
       Apply
     </button>
   </form>
+
+  @if (scopeChooserOpen()) {
+    <section
+      id="analytics-scope-chooser"
+      class="scope-chooser ui-surface"
+      aria-labelledby="analytics-scope-title"
+    >
+      <header>
+        <div>
+          <h2 id="analytics-scope-title" i18n="@@analyticsChooseCollections">Choose Collections</h2>
+          <p i18n="@@analyticsScopeChooserHelp">
+            Build one report from all, one, or an explicit set of your server Collections.
+          </p>
+        </div>
+        <button
+          class="secondary compact"
+          type="button"
+          (click)="cancelScopeChooser()"
+          i18n="@@close"
+        >
+          Close
+        </button>
+      </header>
+      <fieldset class="scope-modes">
+        <legend i18n="@@analyticsScope">Scope</legend>
+        <label>
+          <input
+            type="radio"
+            name="analyticsScopeDraft"
+            value="all"
+            [(ngModel)]="scope"
+            (ngModelChange)="scopeChanged()"
+          />
+          <span i18n="@@allCollections">All collections</span>
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="analyticsScopeDraft"
+            value="collection"
+            [(ngModel)]="scope"
+            (ngModelChange)="scopeChanged()"
+          />
+          <span i18n="@@analyticsOneCollection">Selected collection</span>
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="analyticsScopeDraft"
+            value="selected"
+            [(ngModel)]="scope"
+            (ngModelChange)="scopeChanged()"
+          />
+          <span i18n="@@analyticsSelectedCollections">Selected collections</span>
+        </label>
+      </fieldset>
+
+      @if (scope === 'collection') {
+        <label class="collection-select" for="analytics-collection" i18n="@@collectionSelector">
+          Collection
+        </label>
+        <select
+          id="analytics-collection"
+          name="collectionId"
+          [(ngModel)]="collectionId"
+          [disabled]="collectionsLoading()"
+        >
+          @for (collection of collections(); track collection.id) {
+            <option [value]="collection.id">{{ collectionLabel(collection) }}</option>
+          }
+        </select>
+      } @else if (scope === 'selected') {
+        <div class="collection-checklist" data-testid="analytics-collection-checklist">
+          @for (collection of collections(); track collection.id) {
+            <label>
+              <input
+                type="checkbox"
+                [attr.data-collection-id]="collection.id"
+                [checked]="selectedDraftChecked(collection.id)"
+                (change)="setSelectedDraftCollection(collection.id, $any($event.target).checked)"
+              />
+              <span>{{ collectionLabel(collection) }}</span>
+            </label>
+          } @empty {
+            <p class="muted" i18n="@@analyticsNoCollectionChoices">
+              No server Collections are available.
+            </p>
+          }
+        </div>
+        <p class="selection-count">
+          <span i18n="@@analyticsCollectionsChosen">Collections chosen:</span>
+          <strong>{{ selectedCollectionIds.length }} / 50</strong>
+        </p>
+        @if (selectionLimitExceeded()) {
+          <p class="field-error" role="alert" i18n="@@analyticsCollectionLimit">
+            Choose no more than 50 Collections.
+          </p>
+        }
+      }
+
+      @if (scopeDraftError()) {
+        <p class="field-error" role="alert">{{ scopeDraftError() }}</p>
+      }
+      <div class="scope-actions">
+        <button class="secondary" type="button" (click)="cancelScopeChooser()" i18n="@@cancel">
+          Cancel
+        </button>
+        <button
+          class="primary"
+          type="button"
+          [disabled]="collectionsLoading() || selectionLimitExceeded()"
+          (click)="applyDraft()"
+          i18n="@@applyAnalytics"
+        >
+          Apply
+        </button>
+      </div>
+    </section>
+  }
 
   @if (collectionsLoading()) {
     <p class="operation-status" role="status" i18n="@@loadingCollections">Loading collections…</p>
@@ -67,7 +181,13 @@
   @if (reportError()) {
     <div class="alert" role="alert">
       <p>{{ reportError() }}</p>
-      <button type="button" (click)="retryReport()" i18n="@@tryAgain">Try again</button>
+      @if (scopeRecoveryRequired()) {
+        <button type="button" (click)="openScopeChooser()" i18n="@@chooseCollections">
+          Choose Collections
+        </button>
+      } @else {
+        <button type="button" (click)="retryReport()" i18n="@@tryAgain">Try again</button>
+      }
     </div>
   }
 
@@ -514,6 +634,11 @@
             <p i18n="@@analyticsWishlistTargetCollectionDefinition">
               In selected-collection scope, these are Wishlist entries whose preferred target is
               this Collection. Wishlist entries do not belong to a Collection.
+            </p>
+          } @else if (data.overview.wishlist.scope === 'target_collections') {
+            <p i18n="@@analyticsWishlistTargetCollectionsDefinition">
+              In selected-Collections scope, only Wishlist entries explicitly targeting one of these
+              Collections are counted. Untargeted entries remain in All collections.
             </p>
           }
         </app-info-disclosure>

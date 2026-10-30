@@ -32902,6 +32902,46 @@
         <source>Results</source>
         <target state="final">Результаты</target>
       </trans-unit>
+      <trans-unit id="analyticsChooseCollections" datatype="html">
+        <source> Choose Collections </source>
+        <target state="final">Выбрать коллекции</target>
+      </trans-unit>
+      <trans-unit id="analyticsScopeChooserHelp" datatype="html">
+        <source> Build one report from all, one, or an explicit set of your server Collections. </source>
+        <target state="final">Создайте один отчёт по всем, одной или выбранным серверным коллекциям.</target>
+      </trans-unit>
+      <trans-unit id="analyticsSelectedCollections" datatype="html">
+        <source>Selected collections</source>
+        <target state="final">Выбранные коллекции</target>
+      </trans-unit>
+      <trans-unit id="analyticsNoCollectionChoices" datatype="html">
+        <source> No server Collections are available. </source>
+        <target state="final">Нет доступных серверных коллекций.</target>
+      </trans-unit>
+      <trans-unit id="analyticsCollectionsChosen" datatype="html">
+        <source>Collections chosen:</source>
+        <target state="final">Выбрано коллекций:</target>
+      </trans-unit>
+      <trans-unit id="analyticsCollectionLimit" datatype="html">
+        <source> Choose no more than 50 Collections. </source>
+        <target state="final">Выберите не более 50 коллекций.</target>
+      </trans-unit>
+      <trans-unit id="analyticsWishlistTargetCollectionsDefinition" datatype="html">
+        <source> In selected-Collections scope, only Wishlist entries explicitly targeting one of these Collections are counted. Untargeted entries remain in All collections. </source>
+        <target state="final">Для выбранных коллекций учитываются только записи вишлиста, явно связанные с одной из них. Записи без целевой коллекции учитываются только в отчёте по всем коллекциям.</target>
+      </trans-unit>
+      <trans-unit id="analyticsSelectedCollectionsCount" datatype="html">
+        <source><x id="COLLECTION_COUNT" equiv-text="rows.length"/> collections selected</source>
+        <target state="final">Выбрано коллекций: <x id="COLLECTION_COUNT" equiv-text="rows.length"/></target>
+      </trans-unit>
+      <trans-unit id="analyticsScopeUnavailable" datatype="html">
+        <source>The requested Analytics scope is unavailable. Choose valid Collections.</source>
+        <target state="final">Запрошенный набор аналитики недоступен. Выберите доступные коллекции.</target>
+      </trans-unit>
+      <trans-unit id="analyticsScopeInvalid" datatype="html">
+        <source>The requested Analytics scope is invalid. Choose valid Collections.</source>
+        <target state="final">Запрошенный набор аналитики некорректен. Выберите доступные коллекции.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

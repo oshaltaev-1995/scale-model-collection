@@ -43,9 +43,11 @@ from scale_model_collection.models import (
     CatalogueSeries,
     Collection,
     CollectionItem,
+    ExportJob,
     LegalAcceptance,
     Media,
     MediaDerivative,
+    PortableRestoreJob,
     User,
     UserStatus,
 )
@@ -151,6 +153,23 @@ async def _cleanup(database: Database, storage: ObjectStorage) -> dict[str, int]
                     )
                 )
             )
+        object_keys.update(
+            key
+            for key in await session.scalars(
+                select(ExportJob.storage_key).where(
+                    ExportJob.owner_user_id == OWNER_USER_ID,
+                    ExportJob.storage_key.is_not(None),
+                )
+            )
+            if key
+        )
+        object_keys.update(
+            await session.scalars(
+                select(PortableRestoreJob.source_storage_key).where(
+                    PortableRestoreJob.owner_user_id == OWNER_USER_ID
+                )
+            )
+        )
 
     deleted_objects = 0
     retry_object_keys: list[str] = []

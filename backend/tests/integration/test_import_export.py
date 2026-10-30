@@ -308,6 +308,76 @@ def _jpeg(colour: str = "orange") -> bytes:
     return output.getvalue()
 
 
+def _portable_without_issue_number(source: bytes, item_name: str) -> bytes:
+    with zipfile.ZipFile(BytesIO(source)) as archive:
+        members = {info.filename: archive.read(info.filename) for info in archive.infolist()}
+    data = json.loads(members["data.json"])
+    item = next(row for row in data["tables"]["CollectionItems"] if row["name"] == item_name)
+    item.pop("issue_number", None)
+    members["data.json"] = (
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    ).encode()
+    manifest = json.loads(members["manifest.json"])
+    manifest["file_integrity"]["data.json"] = {
+        "byte_size": len(members["data.json"]),
+        "sha256": hashlib.sha256(members["data.json"]).hexdigest(),
+    }
+    members["manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2).encode()
+    output = BytesIO()
+    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, body in members.items():
+            archive.writestr(name, body)
+    return output.getvalue()
+
+
+async def _restore_portable_archive(
+    client: AsyncClient,
+    database: Database,
+    settings: Settings,
+    storage: MemoryStorage,
+    headers: dict[str, str],
+    body: bytes,
+) -> dict[str, object]:
+    intent = await client.post(
+        "/api/v1/restores", headers=headers, json={"filename": "portable-v1.3.zip"}
+    )
+    assert intent.status_code == 201, intent.text
+    restore_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = body
+    finalized = await client.post(f"/api/v1/restores/{restore_id}/finalize", headers=headers)
+    assert finalized.status_code == 200, finalized.text
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            PortableRestoreJob,
+            restore_id,
+            {"ready_to_apply", "failed"},
+        )
+        == "ready_to_apply"
+    )
+    preview = (await client.get(f"/api/v1/restores/{restore_id}")).json()
+    applied = await client.post(
+        f"/api/v1/restores/{restore_id}/apply",
+        headers=headers,
+        json={"source_sha256": preview["source_sha256"]},
+    )
+    assert applied.status_code == 200, applied.text
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            PortableRestoreJob,
+            restore_id,
+            {"completed", "failed"},
+        )
+        == "completed"
+    )
+    return (await client.get(f"/api/v1/restores/{restore_id}")).json()
+
+
 @pytest.mark.integration
 async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_apply(
     phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
@@ -1740,6 +1810,53 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
         assert (
             await other.post(f"/api/v1/exports/{export_id}/download-grant", headers=other_headers)
         ).status_code == 404
+
+
+@pytest.mark.integration
+async def test_portable_v13_legacy_item_without_issue_number_restores_null(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "legacy-issue@example.com")
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    created = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={
+            "name": "Legacy issue-less model",
+            "issue_number": "A-007",
+            "series": "Issue 42 must not be inferred",
+        },
+    )
+    assert created.status_code == 201, created.text
+    export = await client.post(
+        "/api/v1/exports",
+        headers=headers,
+        json={"scope": "collection", "collection_id": collection_id},
+    )
+    assert export.status_code == 201, export.text
+    export_id = export.json()["id"]
+    assert (
+        await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
+        == "ready"
+    )
+    async with database.sessions() as session:
+        owner_id = await session.scalar(
+            select(Collection.owner_user_id).where(Collection.id == UUID(collection_id))
+        )
+    assert owner_id is not None
+    current = storage.objects[f"exports/{owner_id}/{export_id}/collection-export.zip"]
+    legacy = _portable_without_issue_number(current, "Legacy issue-less model")
+
+    completed = await _restore_portable_archive(
+        client, database, settings, storage, headers, legacy
+    )
+    restored_collection_id = completed["result"]["collection_ids"][0]  # type: ignore[index]
+    restored = await client.get(f"/api/v1/collections/{restored_collection_id}/items")
+    assert restored.status_code == 200, restored.text
+    item = next(row for row in restored.json()["items"] if row["name"] == "Legacy issue-less model")
+    assert item["issue_number"] is None
+    assert item["series"] == "Issue 42 must not be inferred"
 
 
 @pytest.mark.integration

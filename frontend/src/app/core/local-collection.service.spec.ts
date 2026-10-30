@@ -221,6 +221,42 @@ describe('LocalCollectionService', () => {
     ]);
   });
 
+  it('imports a structurally valid v1.3 item that predates issue_number without inference', async () => {
+    const source = await service.createCollection('Legacy portable source');
+    await service.saveItem(source.id, {
+      name: 'Legacy issue-less model',
+      modelManufacturer: 'Legacy Works',
+      series: 'Issue 42 must not be inferred',
+    });
+    const current = await service.exportPortableZip(source.id);
+    const legacy = await withoutIssueNumber(current);
+
+    await expect(
+      service.inspectPortableZip(
+        new File([legacy.slice().buffer as ArrayBuffer], 'legacy-v1.3.zip', {
+          type: 'application/zip',
+        }),
+      ),
+    ).resolves.toMatchObject({ version: '1.3', collections: 1, items: 1 });
+    await service.importPortableZip(
+      new File([legacy.slice().buffer as ArrayBuffer], 'legacy-v1.3.zip', {
+        type: 'application/zip',
+      }),
+    );
+    const restoredCollection = (await service.listCollections()).find(
+      (row) => row.id !== source.id,
+    )!;
+    const restoredItem = (await service.listItems(restoredCollection.id))[0];
+    expect(restoredItem.issueNumber).toBe('');
+
+    const reexported = await service.exportPortableZip(restoredCollection.id);
+    const files = unzipSync(new Uint8Array(await reexported.arrayBuffer()));
+    const data = JSON.parse(new TextDecoder().decode(files['data.json'])) as {
+      tables: { CollectionItems: Record<string, unknown>[] };
+    };
+    expect(data.tables.CollectionItems[0]['issue_number']).toBeNull();
+  });
+
   it('rejects unsafe paths before creating local data', async () => {
     const collection = await service.createCollection('Security source');
     await service.saveItem(collection.id, { name: 'Safe item' });
@@ -304,4 +340,27 @@ function testZip(files: Record<string, Uint8Array>): Uint8Array {
     offset += chunk.byteLength;
   }
   return result;
+}
+
+async function withoutIssueNumber(archive: Blob): Promise<Uint8Array> {
+  const files = unzipSync(new Uint8Array(await archive.arrayBuffer()));
+  const data = JSON.parse(new TextDecoder().decode(files['data.json'])) as {
+    tables: { CollectionItems: Record<string, unknown>[] };
+  };
+  delete data.tables.CollectionItems[0]['issue_number'];
+  files['data.json'] = strToU8(`${JSON.stringify(data)}\n`);
+  const manifest = JSON.parse(new TextDecoder().decode(files['manifest.json'])) as {
+    file_integrity: Record<string, { byte_size: number; sha256: string }>;
+  };
+  manifest.file_integrity['data.json'] = {
+    byte_size: files['data.json'].byteLength,
+    sha256: await testSha256(files['data.json']),
+  };
+  files['manifest.json'] = strToU8(JSON.stringify(manifest, null, 2));
+  return testZip(files);
+}
+
+async function testSha256(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', bytes.slice().buffer as ArrayBuffer);
+  return [...new Uint8Array(digest)].map((value) => value.toString(16).padStart(2, '0')).join('');
 }

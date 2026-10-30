@@ -52,6 +52,7 @@ test('installed app keeps local CRUD, photos and Portable ZIP restore working of
   await source.getByRole('button', { name: 'Create collection' }).click();
   await source.getByRole('button', { name: 'Add local item' }).click();
   await source.locator('#local-name').fill('Offline Moskvich');
+  await source.locator('#local-issue-number').fill('01A');
   await source.locator('#local-price').fill('0');
   await source.locator('#local-currency').fill('RUB');
   await source.getByRole('button', { name: 'Save item' }).click();
@@ -71,10 +72,14 @@ test('installed app keeps local CRUD, photos and Portable ZIP restore working of
   await expect(source.getByText(/server is unavailable/)).toBeVisible();
   await source.getByRole('button', { name: /Offline Moskvich/ }).click();
   await source.locator('#local-name').fill('Offline Moskvich edited');
+  await source.locator('#local-issue-number').fill('Special-01A');
   await source.getByRole('button', { name: 'Save item' }).click();
   await expect(source.getByText('Item saved locally.')).toBeVisible();
   await source.reload();
   await expect(source.getByRole('button', { name: /Offline Moskvich edited/ })).toBeVisible();
+  await source.getByRole('button', { name: /Offline Moskvich edited/ }).click();
+  await expect(source.locator('#local-issue-number')).toHaveValue('Special-01A');
+  await source.getByRole('button', { name: 'Close' }).click();
 
   const downloadPromise = source.waitForEvent('download');
   await source.getByRole('button', { name: 'Export Portable ZIP' }).click();
@@ -95,6 +100,7 @@ test('installed app keeps local CRUD, photos and Portable ZIP restore working of
   await target.getByRole('button', { name: 'Create these local collections' }).click();
   await expect(target.getByRole('button', { name: /Offline Moskvich edited/ })).toBeVisible();
   await target.getByRole('button', { name: /Offline Moskvich edited/ }).click();
+  await expect(target.locator('#local-issue-number')).toHaveValue('Special-01A');
   await expect(target.getByAltText('offline-model.png')).toBeVisible();
   await expect(target.locator('#local-price')).toHaveValue('0.00');
   await expect(target.locator('#local-currency')).toHaveValue('RUB');

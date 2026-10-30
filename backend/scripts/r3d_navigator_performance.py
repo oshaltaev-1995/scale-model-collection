@@ -212,6 +212,7 @@ async def _measure(
     params: dict[str, str | int],
 ) -> dict[str, Any]:
     statements = 0
+    page_size = int(params.get("page_size", PAGE_SIZE))
 
     def count_statement(*_args: object, **_kwargs: object) -> None:
         nonlocal statements
@@ -229,7 +230,7 @@ async def _measure(
         event.remove(database.engine.sync_engine, "before_cursor_execute", count_statement)
     assert response.status_code == 200, response.text
     payload = response.json()
-    assert len(payload["items"]) <= PAGE_SIZE
+    assert len(payload["items"]) <= page_size
     return {
         "name": name,
         "query_count": statements,
@@ -237,6 +238,7 @@ async def _measure(
         "response_bytes": len(response.content),
         "total": payload["total"],
         "returned": len(payload["items"]),
+        "page_size": page_size,
     }
 
 
@@ -283,6 +285,17 @@ async def _plans(database: Database) -> dict[str, list[str]]:
               AND lower(btrim(ci.issue_number)) = '007'
             ORDER BY ci.created_at DESC NULLS LAST, ci.id ASC
             LIMIT 24
+        """,
+        "exact_issue_count": """
+            SELECT count(*)
+            FROM collection_items AS ci
+            LEFT JOIN acquisitions AS a
+              ON a.collection_item_id = ci.id AND a.owner_user_id = :owner_id
+            WHERE ci.owner_user_id = :owner_id
+              AND ci.collection_id = :collection_id
+              AND ci.deleted_at IS NULL AND ci.archived_at IS NULL
+              AND ci.lifecycle_status = 'owned' AND ci.holding_role = 'collection'
+              AND lower(btrim(ci.issue_number)) = '007'
         """,
     }
     plans: dict[str, list[str]] = {}
@@ -386,8 +399,14 @@ async def _run(output: Path) -> None:
                 await _measure(
                     client,
                     database,
-                    name="large_exact_issue",
-                    params={"issue_number_exact": "007"},
+                    name="large_exact_issue_page_1",
+                    params={"issue_number_exact": "007", "page_size": 1},
+                ),
+                await _measure(
+                    client,
+                    database,
+                    name="large_exact_issue_page_24",
+                    params={"issue_number_exact": "007", "page_size": 24},
                 ),
                 await _measure(
                     client,
@@ -398,6 +417,14 @@ async def _run(output: Path) -> None:
             ]
             assert small[0]["query_count"] == large[0]["query_count"]
             assert small[1]["query_count"] == large[1]["query_count"]
+            exact_one = next(row for row in large if row["name"] == "large_exact_issue_page_1")
+            exact_twenty_four = next(
+                row for row in large if row["name"] == "large_exact_issue_page_24"
+            )
+            assert exact_one["total"] == exact_twenty_four["total"]
+            assert exact_one["returned"] == 1
+            assert exact_twenty_four["returned"] == 24
+            assert exact_one["query_count"] == exact_twenty_four["query_count"]
             assert max(row["query_count"] for row in [*small, *large]) <= 20
             plans = await _plans(database)
         cleanup = await _cleanup(database)

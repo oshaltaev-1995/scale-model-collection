@@ -499,6 +499,28 @@ def test_csv_shape_and_explicit_mapping_fail_closed(tmp_path: Path, settings: Se
     assert any(issue["code"] == "CSV_EXTRA_COLUMNS" for issue in preview.rows[1].issues)
 
 
+def test_csv_preserves_personal_issue_number_as_text(tmp_path: Path, settings: Settings) -> None:
+    path = tmp_path / "issues.csv"
+    path.write_text("Name,Issue\nMagazine model,007\n", encoding="utf-8")
+    inspected = inspect_csv(path, settings, delimiter_mode="comma")
+    preview = build_preview(
+        path,
+        sheet_name="CSV",
+        header_row=1,
+        mapping={
+            "source_format": "csv",
+            "csv_delimiter": "comma",
+            "columns": [
+                {"column": 1, "target": "item.name"},
+                {"column": 2, "target": "item.issue_number"},
+            ],
+        },
+        inspected=inspected,
+        settings=settings,
+    )
+    assert preview.rows[0].normalized["item"]["issue_number"] == "007"  # type: ignore[index]
+
+
 @pytest.mark.parametrize(
     ("setting", "limit", "source", "code"),
     [

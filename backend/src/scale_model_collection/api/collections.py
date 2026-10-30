@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy import (
     Numeric,
+    and_,
     asc,
     case,
     delete,
@@ -96,6 +97,7 @@ def _personal_item_text_predicate(value: str | None) -> ColumnElement[bool] | No
         CollectionItem.prototype_model.ilike(pattern, escape="\\"),
         CollectionItem.model_manufacturer.ilike(pattern, escape="\\"),
         CollectionItem.model_number.ilike(pattern, escape="\\"),
+        CollectionItem.issue_number.ilike(pattern, escape="\\"),
         CollectionItem.article_number.ilike(pattern, escape="\\"),
         CollectionItem.series.ilike(pattern, escape="\\"),
         CollectionItem.scale.ilike(pattern, escape="\\"),
@@ -291,6 +293,7 @@ class ItemWriteFields(StrictRequest):
     prototype_model: str | None = Field(default=None, max_length=200)
     model_manufacturer: str | None = Field(default=None, max_length=160)
     model_number: str | None = Field(default=None, max_length=100)
+    issue_number: str | None = Field(default=None, max_length=64)
     article_number: str | None = Field(default=None, max_length=100)
     series: str | None = Field(default=None, max_length=160)
     scale: str | None = Field(default=None, max_length=32)
@@ -309,6 +312,7 @@ class ItemWriteFields(StrictRequest):
         "prototype_model",
         "model_manufacturer",
         "model_number",
+        "issue_number",
         "article_number",
         "series",
         "scale",
@@ -357,6 +361,7 @@ class ItemResponse(BaseModel):
     prototype_model: str | None
     model_manufacturer: str | None
     model_number: str | None
+    issue_number: str | None
     article_number: str | None
     series: str | None
     scale: str | None
@@ -557,6 +562,7 @@ def _item_response(
         prototype_model=item.prototype_model,
         model_manufacturer=item.model_manufacturer,
         model_number=item.model_number,
+        issue_number=item.issue_number,
         article_number=item.article_number,
         series=item.series,
         scale=item.scale,
@@ -1176,14 +1182,113 @@ async def list_items(
     vehicle_type: Annotated[str | None, Query(max_length=100)] = None,
     category_id: UUID | None = None,
     tag_ids: Annotated[list[UUID] | None, Query(max_length=TAG_FILTER_MAX_COUNT)] = None,
+    acquired_from: date | None = None,
+    acquired_to: date | None = None,
+    produced_from: date | None = None,
+    produced_to: date | None = None,
+    acquisition_date_state: Literal["known", "unknown", "missing"] | None = None,
+    production_date_state: Literal["known", "unknown", "missing"] | None = None,
+    model_number_exact: Annotated[str | None, Query(max_length=100)] = None,
+    issue_number_exact: Annotated[str | None, Query(max_length=64)] = None,
+    seller: Annotated[str | None, Query(max_length=200)] = None,
+    seller_state: Literal["present", "missing"] | None = None,
+    price_min: Annotated[Decimal | None, Query(ge=0)] = None,
+    price_max: Annotated[Decimal | None, Query(ge=0)] = None,
+    price_currency: Annotated[
+        str | None, Query(min_length=3, max_length=3, pattern=r"^[A-Za-z]{3}$")
+    ] = None,
+    price_state: Literal["present", "missing"] | None = None,
+    acquisition_state: Literal["present", "missing"] | None = None,
     sort_by: Literal[
-        "name", "created_at", "manufacturer", "model_number", "production_date"
+        "name",
+        "created_at",
+        "manufacturer",
+        "model_number",
+        "production_date",
+        "acquisition_date",
+        "acquisition_price",
+        "seller",
     ] = "created_at",
     sort_direction: Literal["asc", "desc"] = "desc",
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> ItemPage:
     await _owned_collection(session, auth.user.id, collection_id)
+    if acquired_from is not None and acquired_to is not None and acquired_from > acquired_to:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "ACQUISITION_DATE_RANGE_INVALID"},
+        )
+    if produced_from is not None and produced_to is not None and produced_from > produced_to:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "PRODUCTION_DATE_RANGE_INVALID"},
+        )
+    money_limit = Decimal("9999999999999999.9999")
+    for price_value in (price_min, price_max):
+        if price_value is not None and (not price_value.is_finite() or price_value > money_limit):
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail={"code": "ACQUISITION_PRICE_INVALID"},
+            )
+    if price_min is not None and price_max is not None and price_min > price_max:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "ACQUISITION_PRICE_RANGE_INVALID"},
+        )
+    normalized_currency = price_currency.upper() if price_currency else None
+    if (price_min is not None or price_max is not None or sort_by == "acquisition_price") and not (
+        normalized_currency
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "ACQUISITION_PRICE_CURRENCY_REQUIRED"},
+        )
+    if price_state == "missing" and (
+        normalized_currency or price_min is not None or price_max is not None
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "ACQUISITION_PRICE_FILTER_CONFLICT"},
+        )
+    if seller_state == "missing" and seller and seller.strip():
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "ACQUISITION_SELLER_FILTER_CONFLICT"},
+        )
+    if acquisition_date_state in {"unknown", "missing"} and (
+        acquired_from is not None or acquired_to is not None
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "ACQUISITION_DATE_FILTER_CONFLICT"},
+        )
+    if production_date_state in {"unknown", "missing"} and (
+        produced_from is not None or produced_to is not None
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "PRODUCTION_DATE_FILTER_CONFLICT"},
+        )
+    has_acquisition_detail_filter = any(
+        value is not None and value != ""
+        for value in (
+            acquired_from,
+            acquired_to,
+            acquisition_date_state,
+            seller,
+            seller_state,
+            price_min,
+            price_max,
+            normalized_currency,
+            price_state,
+        )
+    ) or sort_by in {"acquisition_date", "acquisition_price", "seller"}
+    if acquisition_state == "missing" and has_acquisition_detail_filter:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "ACQUISITION_FILTER_CONFLICT"},
+        )
     predicates: list[ColumnElement[bool]] = [
         CollectionItem.owner_user_id == auth.user.id,
         CollectionItem.collection_id == collection_id,
@@ -1238,27 +1343,100 @@ async def list_items(
         predicates.append(valuation_exists if has_valuation else ~valuation_exists)
     if condition:
         predicates.append(CollectionItem.condition == condition)
-    for column, value in (
+    for column, filter_value in (
         (CollectionItem.model_manufacturer, manufacturer),
         (CollectionItem.prototype_brand, brand),
         (CollectionItem.series, series),
         (CollectionItem.scale, scale),
         (CollectionItem.vehicle_type, vehicle_type),
     ):
-        if (predicate := _normalized_text_filter(column, value)) is not None:
+        if (predicate := _normalized_text_filter(column, filter_value)) is not None:
             predicates.append(predicate)
     if category_id:
         predicates.append(CollectionItem.category_id == category_id)
     predicates.extend(item_tag_filter_predicates(CollectionItem.id, auth.user.id, tag_ids or ()))
     if (text_predicate := _personal_item_text_predicate(q)) is not None:
         predicates.append(text_predicate)
-    count_statement = select(func.count()).select_from(CollectionItem).where(*predicates)
+    if (
+        predicate := _normalized_text_filter(CollectionItem.model_number, model_number_exact)
+    ) is not None:
+        predicates.append(predicate)
+    if (
+        predicate := _normalized_text_filter(CollectionItem.issue_number, issue_number_exact)
+    ) is not None:
+        predicates.append(predicate)
+    if (predicate := _normalized_text_filter(Acquisition.seller_name, seller)) is not None:
+        predicates.append(predicate)
+
+    acquisition_join = and_(
+        Acquisition.collection_item_id == CollectionItem.id,
+        Acquisition.owner_user_id == auth.user.id,
+    )
+    acquisition_present = Acquisition.id.is_not(None)
+    acquisition_date_known = and_(
+        acquisition_present,
+        Acquisition.date_precision.is_not(None),
+        Acquisition.date_precision != "unknown",
+        Acquisition.date_start.is_not(None),
+    )
+    production_date_known = and_(
+        CollectionItem.production_precision.is_not(None),
+        CollectionItem.production_precision != "unknown",
+        CollectionItem.production_start.is_not(None),
+    )
+    acquisition_end = func.coalesce(Acquisition.date_end, Acquisition.date_start)
+    production_end = func.coalesce(CollectionItem.production_end, CollectionItem.production_start)
+    if acquired_from is not None:
+        predicates.extend([acquisition_date_known, acquisition_end >= acquired_from])
+    if acquired_to is not None:
+        predicates.extend([acquisition_date_known, Acquisition.date_start <= acquired_to])
+    if produced_from is not None:
+        predicates.extend([production_date_known, production_end >= produced_from])
+    if produced_to is not None:
+        predicates.extend([production_date_known, CollectionItem.production_start <= produced_to])
+    if acquisition_date_state == "known":
+        predicates.append(acquisition_date_known)
+    elif acquisition_date_state == "unknown":
+        predicates.append(and_(acquisition_present, Acquisition.date_precision == "unknown"))
+    elif acquisition_date_state == "missing":
+        predicates.append(or_(~acquisition_present, Acquisition.date_precision.is_(None)))
+    if production_date_state == "known":
+        predicates.append(production_date_known)
+    elif production_date_state == "unknown":
+        predicates.append(CollectionItem.production_precision == "unknown")
+    elif production_date_state == "missing":
+        predicates.append(CollectionItem.production_precision.is_(None))
+    seller_value = func.nullif(func.btrim(Acquisition.seller_name), "")
+    if seller_state == "present":
+        predicates.append(seller_value.is_not(None))
+    elif seller_state == "missing":
+        predicates.append(seller_value.is_(None))
+    if price_state == "present":
+        predicates.append(Acquisition.price.is_not(None))
+    elif price_state == "missing":
+        predicates.append(Acquisition.price.is_(None))
+    if acquisition_state == "present":
+        predicates.append(acquisition_present)
+    elif acquisition_state == "missing":
+        predicates.append(~acquisition_present)
+    if normalized_currency:
+        predicates.append(Acquisition.currency == normalized_currency)
+    if price_min is not None:
+        predicates.append(Acquisition.price >= price_min)
+    if price_max is not None:
+        predicates.append(Acquisition.price <= price_max)
+
+    joined_items = CollectionItem.__table__.outerjoin(Acquisition.__table__, acquisition_join)
+    count_statement = select(func.count()).select_from(joined_items).where(*predicates)
     total = int((await session.scalar(count_statement)) or 0)
     columns = {
         "name": CollectionItem.name,
         "created_at": CollectionItem.created_at,
         "manufacturer": CollectionItem.model_manufacturer,
         "production_date": CollectionItem.production_start,
+        "acquisition_date": Acquisition.date_start,
+        "acquisition_price": Acquisition.price,
+        "seller": func.lower(seller_value).collate("C"),
     }
     order_by: tuple[ColumnElement[Any], ...]
     if sort_by == "model_number":
@@ -1302,6 +1480,7 @@ async def list_items(
         order_by = (order.nulls_last(), asc(CollectionItem.id))
     statement = (
         select(CollectionItem)
+        .select_from(joined_items)
         .where(*predicates)
         .order_by(*order_by)
         .offset((page - 1) * page_size)

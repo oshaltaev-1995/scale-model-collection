@@ -2,7 +2,9 @@
 
 import asyncio
 from collections.abc import AsyncIterator
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
+from typing import Any
 from urllib.parse import parse_qs, urlparse
 from uuid import UUID
 
@@ -1059,3 +1061,287 @@ async def test_p2_8_rejects_invalid_queries_and_foreign_collection_scope(
         assert foreign.json()["detail"]["code"] == "RESOURCE_NOT_FOUND"
     finally:
         await other.aclose()
+
+
+@pytest.mark.integration
+async def test_r3d_single_collection_navigator_contract(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    owner, database, settings = phase2_context
+    headers = await _register_verify_login(owner, database, settings, email="r3d@example.com")
+    collection_id = UUID((await owner.get("/api/v1/collections")).json()[0]["id"])
+    endpoint = f"/api/v1/collections/{collection_id}/items"
+
+    created = await owner.post(
+        endpoint,
+        headers=headers,
+        json={
+            "name": "Issue seven",
+            "model_number": " A2 ",
+            "issue_number": " 007 ",
+            "series": "Magazine",
+            "production_date": {
+                "start": "1990-01-01",
+                "end": "1990-12-31",
+                "precision": "year",
+            },
+        },
+    )
+    assert created.status_code == 201
+    assert created.json()["issue_number"] == "007"
+    first_id = UUID(created.json()["id"])
+    acquisition = await owner.put(
+        f"/api/v1/items/{first_id}/acquisition",
+        headers=headers,
+        json={
+            "acquisition_type": "gift",
+            "date": {
+                "start": "2020-01-01",
+                "end": "2020-12-31",
+                "precision": "year",
+            },
+            "seller_name": "  Alpha Shop  ",
+            "source": None,
+            "price": "0",
+            "currency": "rub",
+            "notes": None,
+        },
+    )
+    assert acquisition.status_code == 200
+    assert acquisition.json()["price"] == "0"
+    assert acquisition.json()["currency"] == "RUB"
+
+    async with database.sessions() as session:
+        collection = await session.get(Collection, collection_id)
+        assert collection is not None
+        second = CollectionItem(
+            id=UUID("00000000-0000-4000-8000-000000000072"),
+            owner_user_id=collection.owner_user_id,
+            collection_id=collection_id,
+            name="Issue plain seven",
+            model_number="A20",
+            issue_number="7",
+            series="Magazine",
+            production_precision="unknown",
+        )
+        third = CollectionItem(
+            id=UUID("00000000-0000-4000-8000-000000000073"),
+            owner_user_id=collection.owner_user_id,
+            collection_id=collection_id,
+            name="No acquisition",
+            model_number="A2",
+        )
+        fourth = CollectionItem(
+            id=UUID("00000000-0000-4000-8000-000000000074"),
+            owner_user_id=collection.owner_user_id,
+            collection_id=collection_id,
+            name="Range item",
+            model_number="B1",
+            issue_number="008",
+            production_start=date(1989, 1, 1),
+            production_end=date(1991, 12, 31),
+            production_precision="range",
+        )
+        fifth = CollectionItem(
+            id=UUID("00000000-0000-4000-8000-000000000075"),
+            owner_user_id=collection.owner_user_id,
+            collection_id=collection_id,
+            name="Issue seven copy",
+            model_number="A2C",
+            issue_number="007",
+            series="Magazine",
+            production_start=date(1990, 6, 1),
+            production_end=date(1990, 6, 30),
+            production_precision="month",
+        )
+        sixth = CollectionItem(
+            id=UUID("00000000-0000-4000-8000-000000000076"),
+            owner_user_id=collection.owner_user_id,
+            collection_id=collection_id,
+            name="Approximate production",
+            model_number="Special-A",
+            issue_number="Special-A",
+            production_start=date(1988, 1, 1),
+            production_end=date(1992, 12, 31),
+            production_precision="approximate",
+            production_display_text="circa 1990",
+        )
+        session.add_all([second, third, fourth, fifth, sixth])
+        await session.flush()
+        session.add_all(
+            [
+                Acquisition(
+                    collection_item_id=second.id,
+                    owner_user_id=collection.owner_user_id,
+                    acquisition_type="purchase",
+                    date_precision="unknown",
+                    seller_name="   ",
+                ),
+                Acquisition(
+                    collection_item_id=fourth.id,
+                    owner_user_id=collection.owner_user_id,
+                    acquisition_type="purchase",
+                    date_start=date(2022, 5, 4),
+                    date_precision="exact_day",
+                    seller_name="Beta",
+                    price=Decimal("10"),
+                    currency="EUR",
+                ),
+                Acquisition(
+                    collection_item_id=fifth.id,
+                    owner_user_id=collection.owner_user_id,
+                    acquisition_type="exchange",
+                    date_start=date(2020, 1, 1),
+                    date_end=date(2020, 12, 31),
+                    date_precision="approximate",
+                    date_display_text="circa 2020",
+                    seller_name="alpha shop",
+                    price=Decimal("0"),
+                    currency="RUB",
+                ),
+                Acquisition(
+                    collection_item_id=sixth.id,
+                    owner_user_id=collection.owner_user_id,
+                    acquisition_type="gift",
+                    date_start=date(2021, 3, 1),
+                    date_end=date(2021, 3, 31),
+                    date_precision="month",
+                    seller_name="Gamma",
+                    price=Decimal("100"),
+                    currency="RUB",
+                ),
+            ]
+        )
+        await session.commit()
+
+    async def rows(**params: object) -> dict[str, Any]:
+        response = await owner.get(endpoint, params=params)
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    async def names(**params: object) -> list[str]:
+        payload = await rows(**params)
+        assert payload["total"] == len(payload["items"])
+        return [row["name"] for row in payload["items"]]
+
+    assert set(await names(model_number_exact="a2", page_size=100)) == {
+        "No acquisition",
+        "Issue seven",
+    }
+    assert set(await names(issue_number_exact="007", series=" magazine ")) == {
+        "Issue seven",
+        "Issue seven copy",
+    }
+    assert set(await names(q="007")) == {"Issue seven", "Issue seven copy"}
+    assert set(await names(acquired_from="2019-06-01", acquired_to="2020-06-01")) == {
+        "Issue seven",
+        "Issue seven copy",
+    }
+    assert set(await names(acquisition_date_state="known", page_size=100)) == {
+        "Issue seven",
+        "Range item",
+        "Issue seven copy",
+        "Approximate production",
+    }
+    assert await names(acquisition_date_state="unknown") == ["Issue plain seven"]
+    assert await names(acquisition_date_state="missing") == ["No acquisition"]
+    assert set(await names(produced_from="1990-06-01", produced_to="1990-06-30")) == {
+        "Issue seven",
+        "Range item",
+        "Issue seven copy",
+        "Approximate production",
+    }
+    assert await names(production_date_state="unknown") == ["Issue plain seven"]
+    assert await names(production_date_state="missing") == ["No acquisition"]
+    assert set(await names(seller=" alpha shop ")) == {"Issue seven", "Issue seven copy"}
+    assert set(await names(price_state="present", page_size=100)) == {
+        "Issue seven",
+        "Range item",
+        "Issue seven copy",
+        "Approximate production",
+    }
+    assert set(await names(price_min="0", price_max="0", price_currency="rub")) == {
+        "Issue seven",
+        "Issue seven copy",
+    }
+    assert await names(
+        sort_by="acquisition_price",
+        sort_direction="asc",
+        price_currency="EUR",
+    ) == ["Range item"]
+    assert await names(acquisition_state="missing") == ["No acquisition"]
+
+    tied_rows = sorted(
+        [created.json(), {"id": str(fifth.id), "name": fifth.name}],
+        key=lambda row: row["id"],
+    )
+    first_tie_page = await rows(
+        sort_by="acquisition_price",
+        sort_direction="asc",
+        price_currency="RUB",
+        price_max="0",
+        page=1,
+        page_size=1,
+    )
+    second_tie_page = await rows(
+        sort_by="acquisition_price",
+        sort_direction="asc",
+        price_currency="RUB",
+        price_max="0",
+        page=2,
+        page_size=1,
+    )
+    assert first_tie_page["total"] == second_tie_page["total"] == 2
+    assert [
+        first_tie_page["items"][0]["id"],
+        second_tie_page["items"][0]["id"],
+    ] == [row["id"] for row in tied_rows]
+    assert await names(
+        sort_by="acquisition_price",
+        sort_direction="desc",
+        price_currency="RUB",
+        page_size=100,
+    ) == ["Approximate production", *[row["name"] for row in tied_rows]]
+    assert await names(sort_by="seller", sort_direction="asc", page_size=100) == [
+        *[row["name"] for row in tied_rows],
+        "Range item",
+        "Approximate production",
+        "Issue plain seven",
+        "No acquisition",
+    ]
+    assert await names(sort_by="acquisition_date", sort_direction="desc", page_size=100) == [
+        "Range item",
+        "Approximate production",
+        *[row["name"] for row in tied_rows],
+        "Issue plain seven",
+        "No acquisition",
+    ]
+
+    for params, code in (
+        (
+            {"acquired_from": "2021-01-01", "acquired_to": "2020-01-01"},
+            "ACQUISITION_DATE_RANGE_INVALID",
+        ),
+        ({"price_min": "1"}, "ACQUISITION_PRICE_CURRENCY_REQUIRED"),
+        ({"sort_by": "acquisition_price"}, "ACQUISITION_PRICE_CURRENCY_REQUIRED"),
+        ({"price_state": "missing", "price_currency": "RUB"}, "ACQUISITION_PRICE_FILTER_CONFLICT"),
+        ({"acquisition_state": "missing", "seller": "Alpha"}, "ACQUISITION_FILTER_CONFLICT"),
+        ({"price_min": "1e1000", "price_currency": "RUB"}, "ACQUISITION_PRICE_INVALID"),
+    ):
+        rejected = await owner.get(endpoint, params=params)
+        assert rejected.status_code == 422
+        assert rejected.json()["detail"]["code"] == code
+
+    for params in (
+        {"acquired_from": "not-a-date"},
+        {"acquisition_date_state": "future"},
+        {"price_min": "NaN", "price_currency": "RUB"},
+    ):
+        rejected = await owner.get(endpoint, params=params)
+        assert rejected.status_code == 422
+
+    cleared = await owner.patch(
+        f"/api/v1/items/{first_id}", headers=headers, json={"issue_number": "   "}
+    )
+    assert cleared.status_code == 200
+    assert cleared.json()["issue_number"] is None

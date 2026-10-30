@@ -2868,6 +2868,7 @@ class CollectionItem(TimestampMixin, Base):
     prototype_model: Mapped[str | None] = mapped_column(String(200))
     model_manufacturer: Mapped[str | None] = mapped_column(String(160))
     model_number: Mapped[str | None] = mapped_column(String(100))
+    issue_number: Mapped[str | None] = mapped_column(String(64))
     article_number: Mapped[str | None] = mapped_column(String(100))
     series: Mapped[str | None] = mapped_column(String(160))
     scale: Mapped[str | None] = mapped_column(String(32))

@@ -1800,6 +1800,7 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
                 category_id=category.id if index == 0 else None,
                 private_notes=f"private-{index}",
                 scale="1:43",
+                issue_number="007" if index == 0 else None,
             )
             session.add(item)
             items.append(item)
@@ -1928,6 +1929,10 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         if row["collection_id"] == str(source_collection_id)
     ]
     assert len(source_items) == 22
+    assert (
+        next(row for row in source_items if row["private_notes"] == "private-0")["issue_number"]
+        == "007"
+    )
 
     intent = await client.post("/api/v1/restores", headers=headers, json={"filename": "backup.zip"})
     assert intent.status_code == 201, intent.text
@@ -2009,6 +2014,9 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         )
         assert len(restored_items) == 22
         assert sum(item.name == "Duplicate physical model" for item in restored_items) == 2
+        assert next(
+            item for item in restored_items if item.private_notes == "private-0"
+        ).issue_number == ("007")
         assert all(
             item.id not in {UUID(row["id"]) for row in source_items} for item in restored_items
         )
@@ -2059,10 +2067,22 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         assert len(roundtrip_data["tables"]["CollectionItems"]) == 22
         assert len(roundtrip_data["tables"]["Media"]) == 2
         assert sorted(
-            (row["name"], row["lifecycle_status"], row["holding_role"], row["private_notes"])
+            (
+                row["name"],
+                row["lifecycle_status"],
+                row["holding_role"],
+                row["private_notes"],
+                row["issue_number"],
+            )
             for row in roundtrip_data["tables"]["CollectionItems"]
         ) == sorted(
-            (row["name"], row["lifecycle_status"], row["holding_role"], row["private_notes"])
+            (
+                row["name"],
+                row["lifecycle_status"],
+                row["holding_role"],
+                row["private_notes"],
+                row["issue_number"],
+            )
             for row in source_items
         )
         photo_paths = [row["archive_path"] for row in roundtrip_data["tables"]["Media"]]

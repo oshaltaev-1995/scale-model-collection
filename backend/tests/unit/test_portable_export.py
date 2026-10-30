@@ -216,6 +216,7 @@ def test_readable_projection_uses_canonical_valuation_and_namespaced_characteris
             "prototype_brand": "Ikarus",
             "prototype_model": "260",
             "model_number": "M-1",
+            "issue_number": "007",
             "article_number": "A-1",
             "series": "Classic",
             "colour": "Red",
@@ -311,6 +312,7 @@ def test_readable_projection_uses_canonical_valuation_and_namespaced_characteris
     assert row["Vehicle type"] == "Bus"
     assert row["Prototype brand"] == "Ikarus"
     assert row["Prototype model"] == "260"
+    assert row["Issue number"] == "007"
     assert row["Series"] == "Classic"
     assert row["Acquisition type"] == "Purchase"
     assert row["Acquisition notes"] == "Acquisition note"

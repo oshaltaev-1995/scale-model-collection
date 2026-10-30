@@ -161,6 +161,7 @@ _ITEM_TEXT_LIMITS = {
     "prototype_model": 200,
     "model_manufacturer": 160,
     "model_number": 100,
+    "issue_number": 64,
     "article_number": 100,
     "series": 160,
     "scale": 32,
@@ -204,7 +205,7 @@ _TEXT_TARGET_LIMITS = {
 }
 
 _HEADER_TERMS = re.compile(
-    r"(?:name|item|model|manufacturer|maker|scale|colour|color|article|production|"
+    r"(?:name|item|model|manufacturer|maker|scale|colour|color|article|issue|production|"
     r"purchase|acquisition|seller|category|tags?|notes|packaging|box|модель|название|"
     r"производитель|масштаб|цвет|артикул|год|покупка|продавец|категория|теги|заметки|коробка)",
     re.I,

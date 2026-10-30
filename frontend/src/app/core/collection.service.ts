@@ -140,6 +140,7 @@ export interface CollectionItem extends OwnerImageProjection {
   primary_media_id: string | null;
   primary_thumbnail_url: string | null;
   primary_thumbnail_expires_at: string | null;
+  collection_name?: string | null;
 }
 
 export type CatalogueMatchStrength = 'strong' | 'possible' | 'weak';
@@ -240,6 +241,8 @@ export interface ItemPage {
   page: number;
   page_size: number;
   total: number;
+  collection_count?: number;
+  duplicate_count?: number;
 }
 
 export interface TagSummary {
@@ -263,6 +266,43 @@ export interface Category {
   name: string;
   sort_order: number;
   is_active: boolean;
+  collection_name?: string;
+}
+
+export interface ItemNavigatorInput {
+  role?: HoldingRole;
+  view?: ItemView;
+  lifecycle?: LifecycleStatus;
+  disposition_type?: DispositionType;
+  has_valuation?: boolean;
+  q?: string;
+  sort_by?: ItemSortKey;
+  sort_direction?: SortDirection;
+  condition?: string;
+  manufacturer?: string;
+  brand?: string;
+  series?: string;
+  scale?: string;
+  vehicle_type?: string;
+  category_id?: string;
+  tag_ids?: string[];
+  acquired_from?: string;
+  acquired_to?: string;
+  produced_from?: string;
+  produced_to?: string;
+  acquisition_date_state?: 'known' | 'unknown' | 'missing';
+  production_date_state?: 'known' | 'unknown' | 'missing';
+  model_number_exact?: string;
+  issue_number_exact?: string;
+  seller?: string;
+  seller_state?: 'present' | 'missing';
+  price_min?: string;
+  price_max?: string;
+  price_currency?: string;
+  price_state?: 'present' | 'missing';
+  acquisition_state?: 'present' | 'missing';
+  page?: number;
+  page_size?: number;
 }
 
 export interface CharacteristicDefinition {
@@ -581,44 +621,7 @@ export class CollectionService {
     return this.http.delete<void>(`${this.apiBase}/collections/${id}`, EMPTY_JSON_REQUEST_OPTIONS);
   }
 
-  listItems(
-    collectionId: string,
-    input: {
-      role?: HoldingRole;
-      view?: ItemView;
-      lifecycle?: LifecycleStatus;
-      disposition_type?: DispositionType;
-      has_valuation?: boolean;
-      q?: string;
-      sort_by?: ItemSortKey;
-      sort_direction?: SortDirection;
-      condition?: string;
-      manufacturer?: string;
-      brand?: string;
-      series?: string;
-      scale?: string;
-      vehicle_type?: string;
-      category_id?: string;
-      tag_ids?: string[];
-      acquired_from?: string;
-      acquired_to?: string;
-      produced_from?: string;
-      produced_to?: string;
-      acquisition_date_state?: 'known' | 'unknown' | 'missing';
-      production_date_state?: 'known' | 'unknown' | 'missing';
-      model_number_exact?: string;
-      issue_number_exact?: string;
-      seller?: string;
-      seller_state?: 'present' | 'missing';
-      price_min?: string;
-      price_max?: string;
-      price_currency?: string;
-      price_state?: 'present' | 'missing';
-      acquisition_state?: 'present' | 'missing';
-      page?: number;
-      page_size?: number;
-    },
-  ): Observable<ItemPage> {
+  listItems(collectionId: string, input: ItemNavigatorInput): Observable<ItemPage> {
     let params = new HttpParams();
     for (const [key, value] of Object.entries(input)) {
       if (key === 'tag_ids' && Array.isArray(value)) {
@@ -632,6 +635,25 @@ export class CollectionService {
     return this.http.get<ItemPage>(`${this.apiBase}/collections/${collectionId}/items`, {
       params,
     });
+  }
+
+  listScopedItems(
+    scope: 'selected' | 'all',
+    collectionIds: string[],
+    input: ItemNavigatorInput,
+  ): Observable<ItemPage> {
+    let params = new HttpParams().set('scope', scope);
+    for (const collectionId of [...new Set(collectionIds)].sort()) {
+      params = params.append('collection_id', collectionId);
+    }
+    for (const [key, value] of Object.entries(input)) {
+      if (key === 'tag_ids' && Array.isArray(value)) {
+        for (const tagId of value) params = params.append('tag_ids', tagId);
+        continue;
+      }
+      if (value !== undefined && value !== '') params = params.set(key, String(value));
+    }
+    return this.http.get<ItemPage>(`${this.apiBase}/search/items`, { params });
   }
 
   createItem(
@@ -729,6 +751,14 @@ export class CollectionService {
 
   listCategories(collectionId: string): Observable<Category[]> {
     return this.http.get<Category[]>(`${this.apiBase}/collections/${collectionId}/categories`);
+  }
+
+  listScopeCategories(scope: 'selected' | 'all', collectionIds: string[]): Observable<Category[]> {
+    let params = new HttpParams().set('scope', scope);
+    for (const collectionId of [...new Set(collectionIds)].sort()) {
+      params = params.append('collection_id', collectionId);
+    }
+    return this.http.get<Category[]>(`${this.apiBase}/collection-categories`, { params });
   }
 
   createCategory(collectionId: string, name: string): Observable<Category> {

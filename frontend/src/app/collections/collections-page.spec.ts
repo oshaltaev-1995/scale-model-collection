@@ -89,6 +89,10 @@ function createdItem(id = 'item-created'): CollectionItem {
 interface PageHarness {
   items: () => CollectionItem[];
   selectedId: () => string;
+  scopeMode: () => 'selected' | 'all';
+  scopeCollectionIds: () => string[];
+  scopeDraftMode: 'selected' | 'all';
+  scopeDraftCollectionIds: string[];
   loading: () => boolean;
   itemsError: () => string;
   total: () => number;
@@ -142,6 +146,10 @@ interface PageHarness {
   sortBy: string;
   sortDirection: string;
   activeCollections(): CollectionSummary[];
+  openScopeChooser(): void;
+  cancelScopeChooser(): void;
+  setScopeDraftCollection(id: string, checked: boolean): void;
+  applyScopeDraft(): void;
   loadCollections(preferredId?: string): void;
   selectCollection(id: string): void;
   chooseSection(section: 'collection' | 'duplicate' | 'former' | 'archive' | 'deleted'): void;
@@ -199,6 +207,8 @@ describe('CollectionsPage collection management', () => {
   let api: {
     listCollections: ReturnType<typeof vi.fn>;
     listItems: ReturnType<typeof vi.fn>;
+    listScopedItems: ReturnType<typeof vi.fn>;
+    listScopeCategories: ReturnType<typeof vi.fn>;
     getItem: ReturnType<typeof vi.fn>;
     listCategories: ReturnType<typeof vi.fn>;
     listDefinitions: ReturnType<typeof vi.fn>;
@@ -242,6 +252,24 @@ describe('CollectionsPage collection management', () => {
     api = {
       listCollections: vi.fn(() => of(rows)),
       listItems: vi.fn(() => of({ items: [], page: 1, page_size: 24, total: 0 })),
+      listScopedItems: vi.fn((scope: 'selected' | 'all', collectionIds: string[]) =>
+        of({
+          items: (scope === 'all'
+            ? rows
+            : rows.filter((row) => collectionIds.includes(row.id))
+          ).map((row) => ({
+            ...createdItem(`item-${row.id}`),
+            collection_id: row.id,
+            collection_name: row.name,
+          })),
+          page: 1,
+          page_size: 24,
+          total: scope === 'all' ? rows.length : collectionIds.length,
+          collection_count: scope === 'all' ? rows.length : collectionIds.length,
+          duplicate_count: 0,
+        }),
+      ),
+      listScopeCategories: vi.fn(() => of([])),
       getItem: vi.fn((id: string) => of(createdItem(id))),
       listCategories: vi.fn(() => of([])),
       listDefinitions: vi.fn(() => of([])),
@@ -933,13 +961,54 @@ describe('CollectionsPage collection management', () => {
 
     const component = fixture.componentInstance as unknown as {
       showQuickAdd: { set(value: boolean): void };
+      openScopeChooser(): void;
     };
     component.showQuickAdd.set(true);
+    component.openScopeChooser();
     fixture.detectChanges();
-    const managementOptions = fixture.nativeElement.querySelectorAll('#collection option');
+    const managementOptions = fixture.nativeElement.querySelectorAll(
+      '#collection-scope-chooser .scope-choice-list input[type="checkbox"]',
+    );
     const targetOptions = fixture.nativeElement.querySelectorAll('#quick-collection option');
     expect(managementOptions.length).toBe(3);
     expect(targetOptions.length).toBe(2);
+  });
+
+  it('applies selected and All scopes only after confirmation and keeps Cancel non-destructive', () => {
+    api.listScopedItems.mockClear();
+    page.openScopeChooser();
+    page.setScopeDraftCollection('second', true);
+    expect(page.scopeCollectionIds()).toEqual(['default']);
+    expect(api.listScopedItems).not.toHaveBeenCalled();
+
+    page.cancelScopeChooser();
+    expect(page.scopeCollectionIds()).toEqual(['default']);
+    page.openScopeChooser();
+    page.setScopeDraftCollection('second', true);
+    page.applyScopeDraft();
+
+    expect(page.scopeMode()).toBe('selected');
+    expect(page.scopeCollectionIds()).toEqual(['default', 'second']);
+    expect(page.selectedId()).toBe('');
+    expect(api.listScopedItems).toHaveBeenLastCalledWith(
+      'selected',
+      ['default', 'second'],
+      expect.objectContaining({ page: 1, page_size: 24 }),
+    );
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('My Collection');
+    expect(fixture.nativeElement.textContent).toContain('Railway models');
+
+    page.openScopeChooser();
+    page.scopeDraftMode = 'all';
+    page.applyScopeDraft();
+    expect(page.scopeMode()).toBe('all');
+    expect(page.scopeCollectionIds()).toEqual([]);
+    expect(api.listScopedItems).toHaveBeenLastCalledWith(
+      'all',
+      [],
+      expect.objectContaining({ page: 1 }),
+    );
   });
 
   it('submits Quick Add once, keeps its local pending state, and navigates with the returned item id', () => {
@@ -1445,6 +1514,66 @@ describe('CollectionsPage collection management', () => {
     expect(page.selectedId()).toBe('default');
   });
 
+  it('fences obsolete selected-scope results, errors and finalizers after switching to All', () => {
+    const selectedRequest = new Subject<{
+      items: CollectionItem[];
+      page: number;
+      page_size: number;
+      total: number;
+      collection_count: number;
+      duplicate_count: number;
+    }>();
+    const allRequest = new Subject<{
+      items: CollectionItem[];
+      page: number;
+      page_size: number;
+      total: number;
+      collection_count: number;
+      duplicate_count: number;
+    }>();
+    api.listScopedItems
+      .mockReturnValueOnce(selectedRequest.asObservable())
+      .mockReturnValueOnce(allRequest.asObservable());
+
+    page.scopeDraftMode = 'selected';
+    page.scopeDraftCollectionIds = ['default', 'second'];
+    page.applyScopeDraft();
+    expect(page.loading()).toBe(true);
+    expect(page.items()).toEqual([]);
+
+    page.scopeDraftMode = 'all';
+    page.scopeDraftCollectionIds = [];
+    page.applyScopeDraft();
+    expect(page.scopeMode()).toBe('all');
+    expect(page.loading()).toBe(true);
+
+    selectedRequest.next({
+      items: [{ ...createdItem('stale-selected'), name: 'Stale selected result' }],
+      page: 1,
+      page_size: 24,
+      total: 1,
+      collection_count: 1,
+      duplicate_count: 0,
+    });
+    selectedRequest.error(new Error('obsolete selected failure'));
+    expect(page.items()).toEqual([]);
+    expect(page.loading()).toBe(true);
+    expect(page.itemsError()).toBe('');
+
+    allRequest.next({
+      items: [{ ...createdItem('current-all'), name: 'Current All result' }],
+      page: 1,
+      page_size: 24,
+      total: 1,
+      collection_count: 1,
+      duplicate_count: 0,
+    });
+    allRequest.complete();
+    expect(page.loading()).toBe(false);
+    expect(page.items().map((item) => item.name)).toEqual(['Current All result']);
+    expect(page.itemsError()).toBe('');
+  });
+
   it('shows a scoped loading/error state and recovers through retry', () => {
     const pending = new Subject<{
       items: CollectionItem[];
@@ -1510,6 +1639,24 @@ describe('CollectionsPage real Router navigator state', () => {
         ]),
       ),
       listItems,
+      listScopedItems: vi.fn(
+        (scope: 'selected' | 'all', collectionIds: string[], options: { page: number }) =>
+          of({
+            items: (scope === 'all' ? ['collection-a', 'collection-b'] : collectionIds).map(
+              (collectionId) => ({
+                ...createdItem(`${collectionId}-all`),
+                collection_id: collectionId,
+                collection_name: collectionId === 'collection-a' ? 'Collection A' : 'Collection B',
+                name: `${collectionId}:all`,
+              }),
+            ),
+            page: options.page,
+            page_size: 24,
+            total: scope === 'all' ? 2 : collectionIds.length,
+            collection_count: scope === 'all' ? 2 : collectionIds.length,
+            duplicate_count: 0,
+          }),
+      ),
       listCategories: vi.fn((collectionId: string) =>
         of([
           {
@@ -1521,6 +1668,7 @@ describe('CollectionsPage real Router navigator state', () => {
           },
         ]),
       ),
+      listScopeCategories: vi.fn(() => of([])),
       listDefinitions: vi.fn(() => of([])),
       listTags: vi.fn(() => of([])),
       getItem: vi.fn((id: string) => of(createdItem(id))),
@@ -1776,6 +1924,134 @@ describe('CollectionsPage real Router navigator state', () => {
       expect.objectContaining({ category_id: 'category-b' }),
     );
     expect(harness.routeNativeElement?.textContent).toContain('collection-b:category-b');
+  });
+
+  it('drives one, selected-many, All and Back through the actual scope controls', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const harness = await RouterTestingHarness.create(
+      '/collections?collection=collection-a&section=collection&sort=name&direction=asc&page=1&view=gallery',
+    );
+    harness.detectChanges();
+    expect(listItems).toHaveBeenLastCalledWith(
+      'collection-a',
+      expect.objectContaining({ page: 1 }),
+    );
+
+    const change = harness.routeNativeElement?.querySelector<HTMLButtonElement>(
+      '[aria-controls="collection-scope-chooser"]',
+    );
+    change!.click();
+    harness.detectChanges();
+    const second = harness.routeNativeElement?.querySelector<HTMLInputElement>(
+      '[data-collection-id="collection-b"]',
+    );
+    second!.checked = true;
+    second!.dispatchEvent(new Event('change', { bubbles: true }));
+    const apply = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Apply scope',
+    ) as HTMLButtonElement;
+    apply.click();
+    harness.detectChanges();
+
+    expect(api.listScopedItems).toHaveBeenLastCalledWith(
+      'selected',
+      ['collection-a', 'collection-b'],
+      expect.objectContaining({ page: 1 }),
+    );
+    const location = TestBed.inject(Location);
+    expect(location.path()).toContain('scope=selected');
+    expect(location.path().match(/collection=/gu)).toHaveLength(2);
+    expect(harness.routeNativeElement?.textContent).toContain('collection-a:all');
+    expect(harness.routeNativeElement?.textContent).toContain('collection-b:all');
+
+    change!.click();
+    harness.detectChanges();
+    const all = harness.routeNativeElement?.querySelector<HTMLInputElement>(
+      'input[name="scopeMode"][value="all"]',
+    );
+    all!.checked = true;
+    all!.dispatchEvent(new Event('change', { bubbles: true }));
+    const applyAll = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Apply scope',
+    ) as HTMLButtonElement;
+    applyAll.click();
+    harness.detectChanges();
+    expect(api.listScopedItems).toHaveBeenLastCalledWith(
+      'all',
+      [],
+      expect.objectContaining({ page: 1 }),
+    );
+    expect(location.path()).toContain('scope=all');
+    expect(location.path()).not.toContain('collection=');
+
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    expect(api.listScopedItems).toHaveBeenLastCalledWith(
+      'selected',
+      ['collection-a', 'collection-b'],
+      expect.objectContaining({ page: 1 }),
+    );
+  });
+
+  it('rejects an incompatible canonical scope without falling back to All', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const harness = await RouterTestingHarness.create(
+      '/collections?scope=all&collection=collection-a&section=collection',
+    );
+    harness.detectChanges();
+    expect(listItems).not.toHaveBeenCalled();
+    expect(api.listScopedItems).not.toHaveBeenCalled();
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'requested Collection scope is unavailable',
+    );
+  });
+
+  it('canonicalizes UUID scope values before ownership validation and requests', async () => {
+    const firstId = '123e4567-e89b-42d3-a456-426614174000';
+    const secondId = '123e4567-e89b-42d3-a456-426614174001';
+    const { api, listItems } = await configureNavigatorApi();
+    api.listCollections.mockReturnValue(
+      of([
+        collection(firstId, 'Collection A', { is_default: true }),
+        collection(secondId, 'Collection B'),
+      ]),
+    );
+    const harness = await RouterTestingHarness.create(
+      `/collections?scope=selected&collection=${firstId.toUpperCase()}&collection=${firstId}&collection=${secondId}&section=collection`,
+    );
+    harness.detectChanges();
+
+    expect(listItems).not.toHaveBeenCalled();
+    expect(api.listScopedItems).toHaveBeenCalledTimes(1);
+    expect(api.listScopedItems).toHaveBeenCalledWith(
+      'selected',
+      [firstId, secondId],
+      expect.objectContaining({ page: 1 }),
+    );
+    const location = TestBed.inject(Location);
+    expect(location.path().match(/collection=/gu)).toHaveLength(2);
+    expect(location.path()).not.toContain(firstId.toUpperCase());
+  });
+
+  it('rejects oversized selected scopes before requesting any items', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const ids = Array.from({ length: 51 }, (_, index) => `collection-${index}`);
+    api.listCollections.mockReturnValue(
+      of(
+        ids.map((id, index) => collection(id, `Collection ${index}`, { is_default: index === 0 })),
+      ),
+    );
+    const query = ids.map((id) => `collection=${id}`).join('&');
+    const harness = await RouterTestingHarness.create(
+      `/collections?scope=selected&${query}&section=collection`,
+    );
+    harness.detectChanges();
+
+    expect(listItems).not.toHaveBeenCalled();
+    expect(api.listScopedItems).not.toHaveBeenCalled();
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'requested Collection scope is unavailable',
+    );
   });
 
   it('restores a valid legacy return snapshot but lets a genuine canonical URL win', async () => {

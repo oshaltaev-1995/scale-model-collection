@@ -36,6 +36,40 @@ describe('CollectionReturnContextService', () => {
     expect(service.read(key, 'collector-b')).toBeNull();
   });
 
+  it('stores a canonical selected scope while retaining version-one compatibility', () => {
+    const key = service.createKey();
+    const context: CollectionReturnContext = {
+      version: 2,
+      userId: 'collector-a',
+      savedAt: Date.now(),
+      collectionId: 'collection-a',
+      scope: { mode: 'selected', collectionIds: ['collection-a', 'collection-b'] },
+      section: 'collection',
+      view: 'gallery',
+      page: 2,
+      pageSize: 24,
+      search: '',
+      sortBy: 'created_at',
+      sortDirection: 'desc',
+      filters: {},
+      tagIds: [],
+      scrollY: 20,
+      focusItemId: 'item-b',
+    };
+    service.save(key, context);
+    expect(service.read(key, 'collector-a')?.scope).toEqual(context.scope);
+
+    for (const scope of [
+      { mode: 'selected', collectionIds: [] },
+      { mode: 'all', collectionIds: ['collection-a'] },
+      { mode: 'selected', collectionIds: ['collection-b', 'collection-a'] },
+    ]) {
+      const invalidKey = service.createKey();
+      service.save(invalidKey, { ...context, scope } as CollectionReturnContext);
+      expect(service.read(invalidKey, 'collector-a')).toBeNull();
+    }
+  });
+
   it('rejects malformed keys and unbounded or expired payloads', () => {
     const key = service.createKey();
     service.save(key, {

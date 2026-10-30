@@ -18,8 +18,8 @@
       @if (selected()?.description) {
         <p>{{ selected()?.description }}</p>
       }
-      @if (selected(); as collection) {
-        <div class="collection-header-meta">
+      <div class="collection-header-meta">
+        @if (selected(); as collection) {
           @if (collection.is_default) {
             <span i18n="@@defaultCollection">Default collection</span>
           }
@@ -27,15 +27,23 @@
             <span i18n="@@archivedCollectionLabel">Archived</span>
           }
           <span
-            ><strong>{{ collection.item_count }}</strong> <span i18n="@@items">Items</span></span
+            ><strong>{{ total() }}</strong> <span i18n="@@results">Results</span></span
           >
-        </div>
-      }
+        } @else {
+          <span
+            ><strong>{{ appliedScopeCollections().length }}</strong>
+            <span i18n="@@collectionsTitle">Collections</span></span
+          >
+          <span
+            ><strong>{{ total() }}</strong> <span i18n="@@results">Results</span></span
+          >
+        }
+      </div>
     </div>
     <button
       class="primary"
       type="button"
-      [disabled]="!selected() || !!selected()?.archived_at"
+      [disabled]="activeCollections().length === 0"
       (click)="openQuickAdd()"
       i18n="@@quickAdd"
     >
@@ -65,23 +73,27 @@
   }
 
   <div class="collection-bar ui-surface">
-    <label class="collection-selector" for="collection">
-      <span i18n="@@collectionSelector">Collection</span>
-      <select
-        id="collection"
-        [ngModel]="selectedId()"
-        [disabled]="collectionsLoading() || !!collectionMutation()"
-        (ngModelChange)="selectCollection($event)"
-      >
+    <div id="collection" class="collection-selector scope-summary">
+      <span i18n="@@collectionScope">Browse</span>
+      <strong>{{ scopeSummary() }}</strong>
+      <span class="sr-only">
         @for (collection of collections(); track collection.id) {
-          <option [value]="collection.id">
-            {{ collection.name }}
-            {{ collection.is_default ? ' — ' + defaultCollectionLabel() : '' }}
-            {{ collection.archived_at ? ' — ' + archivedCollectionLabel() : '' }}
-          </option>
+          {{ collection.name }}
+          {{ collection.is_default ? ' — ' + defaultCollectionLabel() : '' }}
+          {{ collection.archived_at ? ' — ' + archivedCollectionLabel() : '' }}
         }
-      </select>
-    </label>
+      </span>
+      <button
+        type="button"
+        [disabled]="collectionsLoading() || !!collectionMutation()"
+        [attr.aria-expanded]="scopeChooserOpen()"
+        aria-controls="collection-scope-chooser"
+        (click)="openScopeChooser()"
+        i18n="@@changeCollectionScope"
+      >
+        Change
+      </button>
+    </div>
     <div class="collection-actions">
       <button
         type="button"
@@ -115,6 +127,81 @@
       </button>
     </div>
   </div>
+
+  @if (scopeChooserOpen()) {
+    <section
+      id="collection-scope-chooser"
+      class="scope-chooser ui-surface"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="collection-scope-heading"
+    >
+      <div class="scope-chooser-heading">
+        <div>
+          <p class="eyebrow ui-eyebrow" i18n="@@collectionScope">Browse</p>
+          <h2 id="collection-scope-heading" i18n="@@chooseCollections">Choose Collections</h2>
+        </div>
+        <button type="button" (click)="cancelScopeChooser()" i18n="@@closeAction">Close</button>
+      </div>
+      <label class="scope-mode-choice">
+        <input
+          type="radio"
+          name="scopeMode"
+          value="all"
+          [checked]="scopeDraftMode === 'all'"
+          (change)="scopeDraftMode = 'all'"
+        />
+        <span i18n="@@allCollections">All collections</span>
+      </label>
+      <label class="scope-mode-choice">
+        <input
+          type="radio"
+          name="scopeMode"
+          value="selected"
+          [checked]="scopeDraftMode === 'selected'"
+          (change)="scopeDraftMode = 'selected'"
+        />
+        <span i18n="@@selectedCollections">Selected collections</span>
+      </label>
+      @if (scopeDraftMode === 'selected') {
+        <label for="scope-search">
+          <span i18n="@@searchCollections">Search Collections</span>
+          <input id="scope-search" name="scopeSearch" [(ngModel)]="scopeSearch" />
+        </label>
+        <div class="scope-choice-list">
+          @for (collection of filteredScopeChoices(); track collection.id) {
+            <label>
+              <input
+                type="checkbox"
+                [attr.data-collection-id]="collection.id"
+                [checked]="scopeDraftChecked(collection.id)"
+                (change)="setScopeDraftCollection(collection.id, $any($event.target).checked)"
+              />
+              <span>{{ collection.name }}</span>
+              @if (collection.is_default) {
+                <small i18n="@@defaultCollection">Default collection</small>
+              }
+              @if (collection.archived_at) {
+                <small i18n="@@archivedCollectionLabel">Archived</small>
+              }
+            </label>
+          }
+        </div>
+      }
+      <div class="form-actions">
+        <button
+          class="primary"
+          type="button"
+          [disabled]="scopeDraftMode === 'selected' && scopeDraftCollectionIds.length === 0"
+          (click)="applyScopeDraft()"
+          i18n="@@applyScope"
+        >
+          Apply scope
+        </button>
+        <button type="button" (click)="cancelScopeChooser()" i18n="@@cancelAction">Cancel</button>
+      </div>
+    </section>
+  }
 
   @if (showCollectionForm()) {
     <form
@@ -515,7 +602,7 @@
         (click)="chooseSection('collection')"
       >
         <span i18n="@@currentCollection">Collection</span>
-        <strong>{{ selected()?.item_count || 0 }}</strong>
+        <strong>{{ sectionCounts().collection }}</strong>
       </button>
       <button
         id="state-tab-duplicate"
@@ -527,7 +614,7 @@
         (click)="chooseSection('duplicate')"
       >
         <span i18n="@@duplicates">Duplicates</span>
-        <strong>{{ selected()?.duplicate_count || 0 }}</strong>
+        <strong>{{ sectionCounts().duplicate }}</strong>
       </button>
       <button
         id="state-tab-former"
@@ -716,7 +803,7 @@
               <select id="filter-category" name="filterCategory" [(ngModel)]="filterCategoryId">
                 <option value="" i18n="@@allValues">All</option>
                 @for (category of categories(); track category.id) {
-                  <option [value]="category.id">{{ category.name }}</option>
+                  <option [value]="category.id">{{ categoryFilterLabel(category) }}</option>
                 }
               </select>
             </label>
@@ -1094,6 +1181,9 @@
                   @if (section() === 'former' || section() === 'archive') {
                     <small class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</small>
                   }
+                  @if (!selectedId() && item.collection_name) {
+                    <small class="collection-context">{{ item.collection_name }}</small>
+                  }
                 </td>
                 <td>
                   @if (item.colour || item.colour_hex) {
@@ -1204,6 +1294,9 @@
                   }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
                   }}{{ item.model_number }}
                 </small>
+              }
+              @if (!selectedId() && item.collection_name) {
+                <small class="collection-context">{{ item.collection_name }}</small>
               }
               @if (itemImageUrl(item) && itemImageAttribution(item); as attribution) {
                 <small class="owner-image-attribution">{{ attribution }}</small>
@@ -1363,6 +1456,9 @@
                   }}{{ item.model_number }}
                 </p>
               }
+              @if (!selectedId() && item.collection_name) {
+                <p class="collection-context">{{ item.collection_name }}</p>
+              }
               <div class="card-metadata">
                 @if (item.scale) {
                   <span class="metadata-pill">{{ item.scale }}</span>
@@ -1459,8 +1555,8 @@
       <select
         id="quick-collection"
         name="quickCollection"
-        [ngModel]="selectedId()"
-        (ngModelChange)="selectCollection($event)"
+        [ngModel]="quickAddTargetId()"
+        (ngModelChange)="quickAddTargetId.set($event)"
         [disabled]="quickAddPending() || collectionsLoading()"
       >
         @for (collection of activeCollections(); track collection.id) {

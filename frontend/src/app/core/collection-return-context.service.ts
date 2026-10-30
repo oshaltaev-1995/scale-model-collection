@@ -6,7 +6,7 @@ const MAX_CONTEXTS_PER_ACCOUNT = 32;
 const KEY_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
 
 export interface CollectionReturnContext {
-  version: 1;
+  version: 1 | 2;
   userId: string;
   savedAt: number;
   collectionId: string;
@@ -21,6 +21,7 @@ export interface CollectionReturnContext {
   tagIds: string[];
   scrollY: number;
   focusItemId: string;
+  scope?: { mode: 'selected' | 'all'; collectionIds: string[] };
 }
 
 @Injectable({ providedIn: 'root' })
@@ -96,7 +97,7 @@ function validContext(value: unknown): value is CollectionReturnContext {
   const sections = ['collection', 'duplicate', 'former', 'archive', 'deleted'];
   const views = ['table', 'gallery'];
   if (
-    row.version !== 1 ||
+    ![1, 2].includes(row.version ?? 0) ||
     !boundedText(row.userId, 200) ||
     typeof row.savedAt !== 'number' ||
     !Number.isSafeInteger(row.savedAt) ||
@@ -135,6 +136,22 @@ function validContext(value: unknown): value is CollectionReturnContext {
     row.tagIds.some((id) => !boundedText(id, 200))
   ) {
     return false;
+  }
+  if (row.version === 2) {
+    const scope = row.scope;
+    if (
+      !scope ||
+      !['selected', 'all'].includes(scope.mode) ||
+      !Array.isArray(scope.collectionIds) ||
+      scope.collectionIds.length > 50 ||
+      scope.collectionIds.some((id) => !boundedText(id, 200)) ||
+      (scope.mode === 'selected' && scope.collectionIds.length === 0) ||
+      (scope.mode === 'all' && scope.collectionIds.length !== 0) ||
+      new Set(scope.collectionIds).size !== scope.collectionIds.length ||
+      [...scope.collectionIds].sort().some((id, index) => id !== scope.collectionIds[index])
+    ) {
+      return false;
+    }
   }
   const filters = Object.entries(row.filters);
   const filterKeys = new Set([

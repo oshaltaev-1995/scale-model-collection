@@ -32783,8 +32783,8 @@
               </context-group>
             </trans-unit>
       <trans-unit id="navigatorAcquisitionConflict" datatype="html">
-              <source>Missing acquisition record cannot be combined with acquisition details or sorting.</source>
-              <target state="final">Отсутствующую запись о приобретении нельзя сочетать с её деталями или сортировкой.</target>
+              <source>Missing acquisition record cannot be combined with recorded acquisition dates, seller details, prices, or price sorting.</source>
+              <target state="final">Отсутствующую запись о приобретении нельзя сочетать с датами приобретения, данными продавца, ценами или сортировкой по цене.</target>
               <context-group purpose="location">
                 <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
                 <context context-type="linenumber">1439</context>
@@ -32858,6 +32858,46 @@
                 <context context-type="linenumber">334,335</context>
               </context-group>
             </trans-unit>
+      <trans-unit id="selectedCollectionsCount" datatype="html">
+        <source><x id="COLLECTION_COUNT" equiv-text="rows.length"/> collections selected</source>
+        <target state="final">Выбрано коллекций: <x id="COLLECTION_COUNT" equiv-text="rows.length"/></target>
+      </trans-unit>
+      <trans-unit id="collectionScope" datatype="html">
+        <source>Browse</source>
+        <target state="final">Просмотр</target>
+      </trans-unit>
+      <trans-unit id="changeCollectionScope" datatype="html">
+        <source>Change</source>
+        <target state="final">Изменить</target>
+      </trans-unit>
+      <trans-unit id="chooseCollections" datatype="html">
+        <source>Choose Collections</source>
+        <target state="final">Выберите коллекции</target>
+      </trans-unit>
+      <trans-unit id="selectedCollections" datatype="html">
+        <source>Selected collections</source>
+        <target state="final">Выбранные коллекции</target>
+      </trans-unit>
+      <trans-unit id="searchCollections" datatype="html">
+        <source>Search Collections</source>
+        <target state="final">Поиск коллекций</target>
+      </trans-unit>
+      <trans-unit id="applyScope" datatype="html">
+        <source>Apply scope</source>
+        <target state="final">Применить выбор</target>
+      </trans-unit>
+      <trans-unit id="collectionScopeUnavailable" datatype="html">
+        <source>The requested Collection scope is unavailable. Choose another scope.</source>
+        <target state="final">Запрошенный набор коллекций недоступен. Выберите другой.</target>
+      </trans-unit>
+      <trans-unit id="collectionScopeInvalid" datatype="html">
+        <source>The requested Collection scope is invalid. Choose another scope.</source>
+        <target state="final">Запрошенный набор коллекций некорректен. Выберите другой.</target>
+      </trans-unit>
+      <trans-unit id="results" datatype="html">
+        <source>Results</source>
+        <target state="final">Результаты</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

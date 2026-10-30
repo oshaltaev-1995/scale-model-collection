@@ -832,12 +832,15 @@ app-collections-page {
   }
 
   .collection-header-meta > span {
+    align-items: baseline;
     background: var(--smc-accent-soft);
     border: 1px solid var(--smc-warning-border);
     border-radius: var(--ov-radius-sm);
     color: var(--smc-accent-strong);
+    display: inline-flex;
     font-size: var(--ov-text-xs);
     font-weight: var(--ov-weight-semibold);
+    gap: 0.35rem;
     padding: 0.3rem 0.65rem;
   }
 
@@ -857,6 +860,84 @@ app-collections-page {
   .collection-selector {
     gap: var(--ov-space-2);
     max-width: 31rem;
+  }
+
+  .scope-summary {
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .scope-summary > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .scope-summary strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .scope-chooser {
+    border: 1px solid var(--ov-border);
+    border-radius: var(--ov-radius-lg);
+    box-shadow: var(--ov-shadow-subtle);
+    display: grid;
+    gap: var(--ov-space-3);
+    max-width: 42rem;
+    padding: var(--ov-space-4);
+  }
+
+  .scope-chooser-heading {
+    align-items: start;
+    display: flex;
+    gap: var(--ov-space-3);
+    justify-content: space-between;
+  }
+
+  .scope-chooser-heading h2,
+  .scope-chooser-heading p {
+    margin-bottom: 0;
+  }
+
+  .scope-mode-choice,
+  .scope-choice-list > label {
+    align-items: center;
+    display: flex;
+    gap: var(--ov-space-2);
+  }
+
+  .scope-mode-choice input,
+  .scope-choice-list input {
+    min-height: auto;
+  }
+
+  .scope-choice-list {
+    border: 1px solid var(--ov-border);
+    border-radius: var(--ov-radius-md);
+    display: grid;
+    max-height: 18rem;
+    overflow: auto;
+    padding: var(--ov-space-2);
+  }
+
+  .scope-choice-list > label {
+    border-radius: var(--ov-radius-sm);
+    padding: var(--ov-space-2);
+  }
+
+  .scope-choice-list > label:focus-within,
+  .scope-choice-list > label:hover {
+    background: var(--smc-accent-soft);
+  }
+
+  .scope-choice-list small,
+  .collection-context {
+    color: var(--smc-muted);
+  }
+
+  .scope-choice-list small:last-child {
+    margin-left: auto;
   }
 
   .collection-selector span {

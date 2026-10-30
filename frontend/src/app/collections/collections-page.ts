@@ -23,6 +23,7 @@ import {
   CollectionSummary,
   FormerLifecycle,
   ItemSortKey,
+  ItemNavigatorInput,
   SortDirection,
   TagResponse,
   Visibility,
@@ -45,6 +46,9 @@ import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
+
+type NavigatorScope =
+  { mode: 'selected'; collectionIds: string[] } | { mode: 'all'; collectionIds: [] };
 
 @Component({
   imports: [DialogFocusDirective, FormsModule, InfoDisclosure, PhotoViewer, RouterLink],
@@ -79,8 +83,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
   private itemRequest?: Subscription;
   private routeQuerySubscription?: Subscription;
   private itemRequestGeneration = 0;
+  private scopeMetadataGeneration = 0;
   private canonicalQuerySignature = '';
   private initialNavigatorStatePending = false;
+  private invalidCanonicalScope = false;
   private readonly itemImageRecoveryStates = new Map<
     string,
     'in-flight' | 'completed' | 'exhausted'
@@ -96,6 +102,14 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly tagsLoading = signal(true);
   protected readonly tagsError = signal('');
   protected readonly selectedId = signal('');
+  protected readonly scopeMode = signal<'selected' | 'all'>('selected');
+  protected readonly scopeCollectionIds = signal<string[]>([]);
+  protected readonly scopeChooserOpen = signal(false);
+  protected scopeDraftMode: 'selected' | 'all' = 'selected';
+  protected scopeDraftCollectionIds: string[] = [];
+  protected scopeSearch = '';
+  protected readonly quickAddTargetId = signal('');
+  protected readonly sectionCounts = signal({ collection: 0, duplicate: 0 });
   protected readonly section = signal<
     'collection' | 'duplicate' | 'former' | 'archive' | 'deleted'
   >('collection');
@@ -365,9 +379,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     const queryParams = this.route.snapshot.queryParamMap;
     const hasCanonicalState = this.hasCanonicalState(queryParams);
     this.initialNavigatorStatePending = hasCanonicalState;
-    const canonicalCollectionId = hasCanonicalState
-      ? this.applyCanonicalState(queryParams)
-      : undefined;
+    const canonicalScope = hasCanonicalState ? this.applyCanonicalState(queryParams) : undefined;
     this.initializeReturnContext(hasCanonicalState);
     const requestedSection = queryParams.get('section');
     if (
@@ -394,22 +406,34 @@ export class CollectionsPage implements OnInit, OnDestroy {
     }
     this.loadTags();
     this.loadCollections(
-      canonicalCollectionId ??
-        this.pendingReturnContext?.collectionId ??
-        queryParams.get('collectionId') ??
-        undefined,
+      canonicalScope ??
+        this.returnContextScope(this.pendingReturnContext) ??
+        (queryParams.get('collectionId')
+          ? { mode: 'selected', collectionIds: [queryParams.get('collectionId')!] }
+          : undefined),
     );
     this.canonicalQuerySignature = this.navigatorSignature();
     const queryParamChanges = this.route.queryParamMap;
     if (queryParamChanges) {
       this.routeQuerySubscription = queryParamChanges.pipe(skip(1)).subscribe((params) => {
         if (!this.hasCanonicalState(params)) return;
-        const collectionId = this.applyCanonicalState(params);
-        const signature = this.navigatorSignature(collectionId);
+        const targetScope = this.applyCanonicalState(params);
+        if (this.invalidCanonicalScope) {
+          this.itemRequestGeneration += 1;
+          this.itemRequest?.unsubscribe();
+          this.items.set([]);
+          this.total.set(0);
+          this.loading.set(false);
+          this.itemsError.set(
+            $localize`:@@collectionScopeInvalid:The requested Collection scope is invalid. Choose another scope.`,
+          );
+          return;
+        }
+        const signature = this.navigatorSignature(targetScope);
         if (signature === this.canonicalQuerySignature) return;
         this.canonicalQuerySignature = signature;
-        if (collectionId && collectionId !== this.selectedId()) {
-          this.selectCollection(collectionId, true, false);
+        if (targetScope) {
+          this.applyScope(targetScope, true, false);
         } else {
           this.loadItems();
         }
@@ -444,6 +468,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return (
       [
         'collection',
+        'scope',
         'q',
         'sort',
         'direction',
@@ -477,7 +502,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
     );
   }
 
-  private applyCanonicalState(params: ParamMap): string | undefined {
+  private applyCanonicalState(params: ParamMap): NavigatorScope | undefined {
+    this.invalidCanonicalScope = false;
     const section = params.get('section');
     this.section.set(isItemSection(section) ? section : 'collection');
     const view = params.get('view');
@@ -620,7 +646,32 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.filterProducedYear = yearShortcut(this.filterProducedFrom, this.filterProducedTo);
     this.filterError.set('');
     this.filterErrorField.set('');
-    return params.get('collection') ?? params.get('collectionId') ?? undefined;
+    const requestedScope = params.get('scope');
+    const collectionIds = [
+      ...params.getAll('collection'),
+      ...(params.has('collection') ? [] : [params.get('collectionId') ?? '']),
+    ].filter(Boolean);
+    const normalizedIds = [
+      ...new Set(collectionIds.map((collectionId) => normalizeCollectionScopeId(collectionId))),
+    ].sort();
+    if (collectionIds.length > 100 || normalizedIds.length > 50) {
+      this.invalidCanonicalScope = true;
+      return undefined;
+    }
+    if (requestedScope && !['all', 'selected'].includes(requestedScope)) {
+      this.invalidCanonicalScope = true;
+      return undefined;
+    }
+    if (requestedScope === 'all') {
+      if (normalizedIds.length) this.invalidCanonicalScope = true;
+      return { mode: 'all', collectionIds: [] };
+    }
+    if (requestedScope === 'selected') {
+      if (!normalizedIds.length) this.invalidCanonicalScope = true;
+      return { mode: 'selected', collectionIds: normalizedIds };
+    }
+    if (normalizedIds.length) return { mode: 'selected', collectionIds: normalizedIds };
+    return undefined;
   }
 
   private normalizeCanonicalAdvancedState(): void {
@@ -744,10 +795,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   private navigatorQueryParams(
-    targetCollectionId = this.selectedId(),
+    targetScope = this.appliedScope(),
   ): Record<string, string | string[] | number> {
     const query: Record<string, string | string[] | number> = {
-      collection: targetCollectionId,
+      scope: targetScope.mode,
       section: this.section(),
       sort: this.sortBy,
       direction: this.sortDirection,
@@ -755,6 +806,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
       view: this.view(),
       returnContext: this.returnContextKey(),
     };
+    if (targetScope.mode === 'selected')
+      query['collection'] = [...targetScope.collectionIds].sort();
     const optional: [string, string][] = [
       ['q', this.appliedSearch],
       ['condition', this.appliedFilterCondition],
@@ -786,12 +839,12 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return query;
   }
 
-  private navigatorSignature(targetCollectionId = this.selectedId()): string {
-    return JSON.stringify(this.navigatorQueryParams(targetCollectionId));
+  private navigatorSignature(targetScope = this.appliedScope()): string {
+    return JSON.stringify(this.navigatorQueryParams(targetScope));
   }
 
   private syncNavigatorUrl(replace = false): void {
-    if (!this.selectedId()) return;
+    if (this.scopeMode() === 'selected' && this.scopeCollectionIds().length === 0) return;
     const url = this.router.serializeUrl(
       this.router.createUrlTree(['/collections'], { queryParams: this.navigatorQueryParams() }),
     );
@@ -801,6 +854,14 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   private applyReturnContext(context: CollectionReturnContext): void {
+    const scope = this.returnContextScope(context);
+    if (scope) {
+      this.scopeMode.set(scope.mode);
+      this.scopeCollectionIds.set(scope.collectionIds);
+      this.selectedId.set(
+        scope.mode === 'selected' && scope.collectionIds.length === 1 ? scope.collectionIds[0] : '',
+      );
+    }
     this.section.set(context.section);
     this.view.set(context.view);
     this.page.set(context.page);
@@ -845,15 +906,33 @@ export class CollectionsPage implements OnInit, OnDestroy {
       context.filters['acquisitionState'] ?? '';
   }
 
+  private returnContextScope(context: CollectionReturnContext | null): NavigatorScope | undefined {
+    if (!context) return undefined;
+    if (context.version === 2 && context.scope) {
+      return context.scope.mode === 'all'
+        ? { mode: 'all', collectionIds: [] }
+        : { mode: 'selected', collectionIds: [...context.scope.collectionIds].sort() };
+    }
+    return context.collectionId
+      ? { mode: 'selected', collectionIds: [context.collectionId] }
+      : undefined;
+  }
+
   protected rememberItemReturn(itemId: string): void {
     const key = this.returnContextKey();
     const userId = this.auth.user()?.id ?? '';
     if (!key || !userId) return;
     this.returnContexts.save(key, {
-      version: 1,
+      version: 2,
       userId,
       savedAt: Date.now(),
-      collectionId: this.selectedId(),
+      collectionId:
+        this.selectedId() ||
+        this.quickAddTargetId() ||
+        actualDefaultCollection(this.collections())?.id ||
+        this.collections()[0]?.id ||
+        'unavailable',
+      scope: this.appliedScope(),
       section: this.section(),
       view: this.view(),
       page: this.page(),
@@ -919,6 +998,69 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return this.collections().find((collection) => collection.id === this.selectedId());
   }
 
+  private appliedScope(): NavigatorScope {
+    return this.scopeMode() === 'all'
+      ? { mode: 'all', collectionIds: [] }
+      : { mode: 'selected', collectionIds: [...this.scopeCollectionIds()].sort() };
+  }
+
+  protected appliedScopeCollections(): CollectionSummary[] {
+    const ids = new Set(this.scopeCollectionIds());
+    return this.scopeMode() === 'all'
+      ? this.collections()
+      : this.collections().filter((collection) => ids.has(collection.id));
+  }
+
+  protected scopeSummary(): string {
+    if (this.scopeMode() === 'all') return $localize`:@@allCollections:All collections`;
+    const rows = this.appliedScopeCollections();
+    if (rows.length === 1) return rows[0].name;
+    return $localize`:@@selectedCollectionsCount:${rows.length}:COLLECTION_COUNT: collections selected`;
+  }
+
+  protected filteredScopeChoices(): CollectionSummary[] {
+    const term = this.scopeSearch.trim().toLocaleLowerCase();
+    return term
+      ? this.collections().filter((collection) =>
+          collection.name.toLocaleLowerCase().includes(term),
+        )
+      : this.collections();
+  }
+
+  protected openScopeChooser(): void {
+    this.scopeDraftMode = this.scopeMode();
+    this.scopeDraftCollectionIds = [...this.scopeCollectionIds()];
+    this.scopeSearch = '';
+    this.scopeChooserOpen.set(true);
+  }
+
+  protected cancelScopeChooser(): void {
+    this.scopeChooserOpen.set(false);
+    this.scopeSearch = '';
+  }
+
+  protected scopeDraftChecked(collectionId: string): boolean {
+    return this.scopeDraftCollectionIds.includes(collectionId);
+  }
+
+  protected setScopeDraftCollection(collectionId: string, checked: boolean): void {
+    const next = checked
+      ? [...this.scopeDraftCollectionIds, collectionId]
+      : this.scopeDraftCollectionIds.filter((id) => id !== collectionId);
+    this.scopeDraftCollectionIds = [...new Set(next)].sort();
+    this.scopeDraftMode = 'selected';
+  }
+
+  protected applyScopeDraft(): void {
+    if (this.scopeDraftMode === 'selected' && this.scopeDraftCollectionIds.length === 0) return;
+    this.scopeChooserOpen.set(false);
+    this.applyScope(
+      this.scopeDraftMode === 'all'
+        ? { mode: 'all', collectionIds: [] }
+        : { mode: 'selected', collectionIds: [...this.scopeDraftCollectionIds].sort() },
+    );
+  }
+
   protected activeCollections(): CollectionSummary[] {
     return activeCollectionChoices(this.collections());
   }
@@ -936,6 +1078,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.escape')
   protected closeQuickAddFromKeyboard(): void {
+    if (this.scopeChooserOpen()) this.cancelScopeChooser();
     if (this.showQuickAdd()) this.closeQuickAdd();
   }
 
@@ -960,10 +1103,12 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   protected workspaceTitle(): string {
-    return this.selected()?.name ?? $localize`:@@collectionsTitle:Collections`;
+    return this.scopeCollectionIds().length || this.scopeMode() === 'all'
+      ? this.scopeSummary()
+      : $localize`:@@collectionsTitle:Collections`;
   }
 
-  protected loadCollections(preferredId?: string): void {
+  protected loadCollections(preferred?: string | NavigatorScope): void {
     this.collectionsLoading.set(true);
     this.api
       .listCollections()
@@ -973,17 +1118,42 @@ export class CollectionsPage implements OnInit, OnDestroy {
           this.collections.set(collections);
           const actualDefault = actualDefaultCollection(collections);
           this.defaultInvariantViolation.set(!actualDefault);
-          const selected =
-            collections.find((collection) => collection.id === preferredId) ?? actualDefault;
-          if (selected) {
+          const requested =
+            typeof preferred === 'string'
+              ? ({ mode: 'selected', collectionIds: [preferred] } satisfies NavigatorScope)
+              : preferred;
+          const target =
+            requested ??
+            (actualDefault
+              ? ({ mode: 'selected', collectionIds: [actualDefault.id] } satisfies NavigatorScope)
+              : undefined);
+          const ownedIds = new Set(collections.map((collection) => collection.id));
+          const targetIsValid =
+            !this.invalidCanonicalScope &&
+            (target?.mode === 'all' ||
+              Boolean(
+                target?.collectionIds.length &&
+                target.collectionIds.every((collectionId) => ownedIds.has(collectionId)),
+              ));
+          if (target && targetIsValid) {
             const preserveInitialState =
-              this.initialNavigatorStatePending ||
-              this.pendingReturnContext?.collectionId === selected.id;
+              this.initialNavigatorStatePending || !!this.pendingReturnContext;
             this.initialNavigatorStatePending = false;
-            this.selectCollection(selected.id, preserveInitialState, false);
+            this.applyScope(target, preserveInitialState, false);
             this.syncNavigatorUrl(true);
+          } else if (target) {
+            this.scopeMode.set(target.mode);
+            this.scopeCollectionIds.set(target.collectionIds);
+            this.selectedId.set('');
+            this.items.set([]);
+            this.total.set(0);
+            this.itemsError.set(
+              $localize`:@@collectionScopeUnavailable:The requested Collection scope is unavailable. Choose another scope.`,
+            );
           } else {
             this.selectedId.set('');
+            this.scopeCollectionIds.set([]);
+            this.quickAddTargetId.set('');
             this.showSettings.set(false);
             this.resetCollectionDraft();
           }
@@ -995,24 +1165,91 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected selectCollection(id: string, preserveListState = false, updateUrl = true): void {
     const selected = this.collections().find((collection) => collection.id === id);
     if (!selected) return;
-    if (!preserveListState && this.selectedId() && this.selectedId() !== id) {
-      this.filterCategoryId = '';
-      this.appliedFilterCategoryId = '';
-      this.categories.set([]);
+    this.applyScope({ mode: 'selected', collectionIds: [id] }, preserveListState, updateUrl);
+  }
+
+  private applyScope(target: NavigatorScope, preserveListState = false, updateUrl = true): void {
+    this.invalidCanonicalScope = false;
+    const collectionIds = target.mode === 'all' ? [] : [...new Set(target.collectionIds)].sort();
+    if (target.mode === 'selected' && collectionIds.length === 0) return;
+    const previousSignature = `${this.scopeMode()}:${this.scopeCollectionIds().join(',')}`;
+    const nextSignature = `${target.mode}:${collectionIds.join(',')}`;
+    if (previousSignature !== nextSignature) {
+      this.itemRequestGeneration += 1;
+      this.itemRequest?.unsubscribe();
+      this.items.set([]);
+      this.total.set(0);
+      this.itemsError.set('');
+      this.loading.set(true);
+    }
+    if (!preserveListState && previousSignature !== nextSignature) {
+      const category = this.categories().find((row) => row.id === this.appliedFilterCategoryId);
+      if (
+        category &&
+        target.mode === 'selected' &&
+        !collectionIds.includes(category.collection_id)
+      ) {
+        this.filterCategoryId = '';
+        this.appliedFilterCategoryId = '';
+      }
       this.definitions.set([]);
     }
-    this.selectedId.set(id);
+    this.scopeMode.set(target.mode);
+    this.scopeCollectionIds.set(collectionIds);
+    const soleId = target.mode === 'selected' && collectionIds.length === 1 ? collectionIds[0] : '';
+    this.selectedId.set(soleId);
     this.shareState.set(null);
     this.shareUrl.set('');
+    if (!soleId) this.showSettings.set(false);
     if (!preserveListState) this.page.set(1);
     if (updateUrl) this.syncNavigatorUrl();
+    const selected = soleId
+      ? this.collections().find((collection) => collection.id === soleId)
+      : undefined;
     this.resetCollectionDraft(selected);
-    this.loadItems();
-    this.api.listCategories(id).subscribe((rows) => {
-      if (this.selectedId() === id) this.categories.set(rows);
-    });
-    this.api.listDefinitions(id).subscribe((rows) => {
-      if (this.selectedId() === id) this.definitions.set(rows);
+    const activeIds = new Set(this.activeCollections().map((collection) => collection.id));
+    const currentTarget = this.quickAddTargetId();
+    this.quickAddTargetId.set(
+      soleId && activeIds.has(soleId)
+        ? soleId
+        : activeIds.has(currentTarget)
+          ? currentTarget
+          : (actualDefaultCollection(this.collections())?.id ?? ''),
+    );
+    this.loadScopeMetadata(target, () => this.loadItems());
+    if (soleId) {
+      this.api.listDefinitions(soleId).subscribe((rows) => {
+        if (this.selectedId() === soleId) this.definitions.set(rows);
+      });
+    }
+  }
+
+  private loadScopeMetadata(target = this.appliedScope(), settled?: () => void): void {
+    const generation = ++this.scopeMetadataGeneration;
+    const request =
+      target.mode === 'selected' && target.collectionIds.length === 1
+        ? this.api.listCategories(target.collectionIds[0])
+        : this.api.listScopeCategories(target.mode, target.collectionIds);
+    request.subscribe({
+      next: (rows) => {
+        if (generation !== this.scopeMetadataGeneration) return;
+        this.categories.set(rows);
+        if (
+          this.appliedFilterCategoryId &&
+          !rows.some((row) => row.id === this.appliedFilterCategoryId)
+        ) {
+          this.filterCategoryId = '';
+          this.appliedFilterCategoryId = '';
+          this.page.set(1);
+          this.syncNavigatorUrl(true);
+        }
+        settled?.();
+      },
+      error: () => {
+        if (generation !== this.scopeMetadataGeneration) return;
+        this.categories.set([]);
+        settled?.();
+      },
     });
   }
 
@@ -1123,6 +1360,14 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return $localize`:@@categoryNameContext:Category name: ${name}:CATEGORY_NAME:`;
   }
 
+  protected categoryFilterLabel(category: Category): string {
+    if (this.selectedId()) return category.name;
+    const collectionName =
+      category.collection_name ??
+      this.collections().find((collection) => collection.id === category.collection_id)?.name;
+    return collectionName ? `${category.name} · ${collectionName}` : category.name;
+  }
+
   protected characteristicNameLabel(name: string): string {
     return $localize`:@@characteristicNameContext:Characteristic name: ${name}:CHARACTERISTIC_NAME:`;
   }
@@ -1145,7 +1390,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   protected loadItems(): void {
-    if (!this.selectedId()) return;
+    if (this.scopeMode() === 'selected' && this.scopeCollectionIds().length === 0) return;
     const requestGeneration = ++this.itemRequestGeneration;
     this.itemRequest?.unsubscribe();
     const section = this.section();
@@ -1156,42 +1401,45 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.total.set(0);
     this.itemsError.set('');
     this.loading.set(true);
-    this.itemRequest = this.api
-      .listItems(this.selectedId(), {
-        view: isCurrent ? 'current' : section,
-        role: isCurrent ? section : undefined,
-        lifecycle: section === 'former' ? this.appliedLifecycle || undefined : undefined,
-        q: this.appliedSearch,
-        sort_by: this.sortBy,
-        sort_direction: this.sortDirection,
-        condition: this.appliedFilterCondition,
-        manufacturer: this.appliedFilterManufacturer,
-        brand: this.appliedFilterBrand,
-        series: this.appliedFilterSeries,
-        scale: this.appliedFilterScale,
-        vehicle_type: this.appliedFilterVehicleType,
-        category_id: this.appliedFilterCategoryId,
-        acquired_from: this.appliedFilterAcquiredFrom,
-        acquired_to: this.appliedFilterAcquiredTo,
-        produced_from: this.appliedFilterProducedFrom,
-        produced_to: this.appliedFilterProducedTo,
-        acquisition_date_state: this.appliedFilterAcquisitionDateState as
-          'known' | 'unknown' | 'missing' | undefined,
-        production_date_state: this.appliedFilterProductionDateState as
-          'known' | 'unknown' | 'missing' | undefined,
-        model_number_exact: this.appliedFilterModelNumberExact,
-        issue_number_exact: this.appliedFilterIssueNumberExact,
-        seller: this.appliedFilterSeller,
-        seller_state: this.appliedFilterSellerState as 'present' | 'missing' | undefined,
-        price_min: this.appliedFilterPriceMin,
-        price_max: this.appliedFilterPriceMax,
-        price_currency: this.appliedFilterPriceCurrency,
-        price_state: this.appliedFilterPriceState as 'present' | 'missing' | undefined,
-        acquisition_state: this.appliedFilterAcquisitionState as 'present' | 'missing' | undefined,
-        ...(this.appliedFilterTagIds.length ? { tag_ids: this.appliedFilterTagIds } : {}),
-        page: this.page(),
-        page_size: 24,
-      })
+    const query: ItemNavigatorInput = {
+      view: isCurrent ? 'current' : section,
+      role: isCurrent ? section : undefined,
+      lifecycle: section === 'former' ? this.appliedLifecycle || undefined : undefined,
+      q: this.appliedSearch,
+      sort_by: this.sortBy,
+      sort_direction: this.sortDirection,
+      condition: this.appliedFilterCondition,
+      manufacturer: this.appliedFilterManufacturer,
+      brand: this.appliedFilterBrand,
+      series: this.appliedFilterSeries,
+      scale: this.appliedFilterScale,
+      vehicle_type: this.appliedFilterVehicleType,
+      category_id: this.appliedFilterCategoryId,
+      acquired_from: this.appliedFilterAcquiredFrom,
+      acquired_to: this.appliedFilterAcquiredTo,
+      produced_from: this.appliedFilterProducedFrom,
+      produced_to: this.appliedFilterProducedTo,
+      acquisition_date_state: this.appliedFilterAcquisitionDateState as
+        'known' | 'unknown' | 'missing' | undefined,
+      production_date_state: this.appliedFilterProductionDateState as
+        'known' | 'unknown' | 'missing' | undefined,
+      model_number_exact: this.appliedFilterModelNumberExact,
+      issue_number_exact: this.appliedFilterIssueNumberExact,
+      seller: this.appliedFilterSeller,
+      seller_state: this.appliedFilterSellerState as 'present' | 'missing' | undefined,
+      price_min: this.appliedFilterPriceMin,
+      price_max: this.appliedFilterPriceMax,
+      price_currency: this.appliedFilterPriceCurrency,
+      price_state: this.appliedFilterPriceState as 'present' | 'missing' | undefined,
+      acquisition_state: this.appliedFilterAcquisitionState as 'present' | 'missing' | undefined,
+      ...(this.appliedFilterTagIds.length ? { tag_ids: this.appliedFilterTagIds } : {}),
+      page: this.page(),
+      page_size: 24,
+    };
+    const request = this.selectedId()
+      ? this.api.listItems(this.selectedId(), query)
+      : this.api.listScopedItems(this.scopeMode(), this.scopeCollectionIds(), query);
+    this.itemRequest = request
       .pipe(
         finalize(() => {
           if (requestGeneration === this.itemRequestGeneration) this.loading.set(false);
@@ -1209,6 +1457,20 @@ export class CollectionsPage implements OnInit, OnDestroy {
           }
           this.items.set(result.items);
           this.total.set(result.total);
+          this.sectionCounts.set({
+            collection:
+              result.collection_count ??
+              this.appliedScopeCollections().reduce(
+                (sum, collection) => sum + collection.item_count,
+                0,
+              ),
+            duplicate:
+              result.duplicate_count ??
+              this.appliedScopeCollections().reduce(
+                (sum, collection) => sum + collection.duplicate_count,
+                0,
+              ),
+          });
           this.page.set(result.page);
           this.itemsError.set('');
           this.restoreReturnPosition(requestGeneration);
@@ -1440,7 +1702,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
         this.filterAcquiredFrom ||
         this.filterAcquiredTo ||
         ['known', 'unknown'].includes(this.filterAcquisitionDateState) ||
-        this.filterSeller ||
+        this.filterSeller.trim() ||
         this.filterSellerState === 'present' ||
         hasPriceRange ||
         currency ||
@@ -1449,7 +1711,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
       )
     ) {
       return {
-        message: $localize`:@@navigatorAcquisitionConflict:Missing acquisition record cannot be combined with acquisition details or sorting.`,
+        message: $localize`:@@navigatorAcquisitionConflict:Missing acquisition record cannot be combined with recorded acquisition dates, seller details, prices, or price sorting.`,
         fieldId: 'filter-acquisition-state',
       };
     }
@@ -1470,7 +1732,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
       ACQUISITION_SELLER_FILTER_CONFLICT: $localize`:@@navigatorSellerConflict:Missing seller cannot be combined with an exact seller name.`,
       ACQUISITION_DATE_FILTER_CONFLICT: $localize`:@@navigatorAcquisitionDateConflict:Unknown or missing acquisition dates cannot be combined with a date range.`,
       PRODUCTION_DATE_FILTER_CONFLICT: $localize`:@@navigatorProductionDateConflict:Unknown or missing production dates cannot be combined with a date range.`,
-      ACQUISITION_FILTER_CONFLICT: $localize`:@@navigatorAcquisitionConflict:Missing acquisition record cannot be combined with acquisition details or sorting.`,
+      ACQUISITION_FILTER_CONFLICT: $localize`:@@navigatorAcquisitionConflict:Missing acquisition record cannot be combined with recorded acquisition dates, seller details, prices, or price sorting.`,
     };
     if (messages[code]) return messages[code];
     if (response?.status === 422) {
@@ -1599,7 +1861,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     add(
       'category',
       $localize`:@@category:Category`,
-      category?.name ?? this.appliedFilterCategoryId,
+      category ? this.categoryFilterLabel(category) : this.appliedFilterCategoryId,
     );
     add('lifecycle', $localize`:@@lifecycleFilter:Lifecycle`, this.appliedLifecycle);
     if (this.appliedFilterTagIds.length) {
@@ -1751,7 +2013,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     const name = this.newItemName.trim();
     if (!name || this.quickAddPending()) return;
     const target = this.activeCollections().find(
-      (collection) => collection.id === this.selectedId(),
+      (collection) => collection.id === this.quickAddTargetId(),
     );
     if (!target) {
       this.quickAddError.set(
@@ -1770,7 +2032,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
           this.quickAddCatalogueId.set(null);
           this.quickAddError.set('');
           this.showQuickAdd.set(false);
-          this.loadCollections(target.id);
+          this.loadCollections(this.appliedScope());
           const firstRun = this.gettingStarted();
           const userId = this.auth.user()?.id;
           if (firstRun && userId) this.onboarding.complete(userId, 'manual');
@@ -2114,7 +2376,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     const target = item.holding_role === 'collection' ? 'duplicate' : 'collection';
     this.api
       .setHoldingRole(item.id, target)
-      .subscribe(() => this.loadCollections(this.selectedId()));
+      .subscribe(() => this.loadCollections(this.appliedScope()));
   }
 
   protected createCategory(): void {
@@ -2173,14 +2435,14 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected archive(item: CollectionItem): void {
     if (!globalThis.confirm($localize`:@@archiveConfirm:Archive this former item?`)) return;
     this.api.archiveItem(item.id).subscribe({
-      next: () => this.loadCollections(this.selectedId()),
+      next: () => this.loadCollections(this.appliedScope()),
       error: () => this.error.set($localize`:@@archiveError:Could not archive the item.`),
     });
   }
 
   protected unarchive(item: CollectionItem): void {
     this.api.unarchiveItem(item.id).subscribe({
-      next: () => this.loadCollections(this.selectedId()),
+      next: () => this.loadCollections(this.appliedScope()),
       error: () => this.error.set($localize`:@@unarchiveError:Could not unarchive the item.`),
     });
   }
@@ -2189,14 +2451,14 @@ export class CollectionsPage implements OnInit, OnDestroy {
     const message = $localize`:@@deleteRecoveryConfirm:Delete this archived item? It will move to Recently Deleted and can be restored for 30 days. It is not permanently deleted now.`;
     if (!globalThis.confirm(message)) return;
     this.api.softDeleteItem(item.id).subscribe({
-      next: () => this.loadCollections(this.selectedId()),
+      next: () => this.loadCollections(this.appliedScope()),
       error: () => this.error.set($localize`:@@deleteItemError:Could not delete the item.`),
     });
   }
 
   protected restore(item: CollectionItem): void {
     this.api.restoreItem(item.id).subscribe({
-      next: () => this.loadCollections(this.selectedId()),
+      next: () => this.loadCollections(this.appliedScope()),
       error: () => this.error.set($localize`:@@restoreItemError:Could not restore the item.`),
     });
   }
@@ -2317,6 +2579,13 @@ function isFormerLifecycle(value: string | null): value is FormerLifecycle {
 function queryText(params: ParamMap, key: string, maximum: number): string {
   const value = params.get(key)?.trim() ?? '';
   return value.length <= maximum ? value : '';
+}
+
+function normalizeCollectionScopeId(value: string): string {
+  const trimmed = value.trim();
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(trimmed)
+    ? trimmed.toLowerCase()
+    : trimmed;
 }
 
 function validIsoDate(value: string): string {

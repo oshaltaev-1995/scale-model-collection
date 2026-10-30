@@ -29133,7 +29133,7 @@
               </context-group>
             </trans-unit>
       <trans-unit id="navigatorAcquisitionConflict" datatype="html">
-              <source>Missing acquisition record cannot be combined with acquisition details or sorting.</source>
+              <source>Missing acquisition record cannot be combined with recorded acquisition dates, seller details, prices, or price sorting.</source>
               <context-group purpose="location">
                 <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
                 <context context-type="linenumber">1439</context>
@@ -29200,6 +29200,36 @@
                 <context context-type="linenumber">334,335</context>
               </context-group>
             </trans-unit>
+      <trans-unit id="selectedCollectionsCount" datatype="html">
+        <source><x id="COLLECTION_COUNT" equiv-text="rows.length"/> collections selected</source>
+      </trans-unit>
+      <trans-unit id="collectionScope" datatype="html">
+        <source>Browse</source>
+      </trans-unit>
+      <trans-unit id="changeCollectionScope" datatype="html">
+        <source>Change</source>
+      </trans-unit>
+      <trans-unit id="chooseCollections" datatype="html">
+        <source>Choose Collections</source>
+      </trans-unit>
+      <trans-unit id="selectedCollections" datatype="html">
+        <source>Selected collections</source>
+      </trans-unit>
+      <trans-unit id="searchCollections" datatype="html">
+        <source>Search Collections</source>
+      </trans-unit>
+      <trans-unit id="applyScope" datatype="html">
+        <source>Apply scope</source>
+      </trans-unit>
+      <trans-unit id="collectionScopeUnavailable" datatype="html">
+        <source>The requested Collection scope is unavailable. Choose another scope.</source>
+      </trans-unit>
+      <trans-unit id="collectionScopeInvalid" datatype="html">
+        <source>The requested Collection scope is invalid. Choose another scope.</source>
+      </trans-unit>
+      <trans-unit id="results" datatype="html">
+        <source>Results</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

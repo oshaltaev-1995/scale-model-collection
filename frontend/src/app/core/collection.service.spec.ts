@@ -65,6 +65,41 @@ describe('CollectionService', () => {
     request.flush({ items: [], page: 2, page_size: 24, total: 0 });
   });
 
+  it('uses one bounded search request for a canonical selected Collection scope', () => {
+    service
+      .listScopedItems('selected', ['collection-b', 'collection-a', 'collection-b'], {
+        role: 'collection',
+        view: 'current',
+        q: 'A20',
+        tag_ids: ['tag-a', 'tag-b'],
+        sort_by: 'model_number',
+        sort_direction: 'asc',
+        page_size: 24,
+      })
+      .subscribe();
+    const request = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/search/items' &&
+        candidate.params.get('scope') === 'selected' &&
+        (candidate.params.getAll('collection_id') ?? []).join(',') ===
+          'collection-a,collection-b' &&
+        (candidate.params.getAll('tag_ids') ?? []).join(',') === 'tag-a,tag-b' &&
+        candidate.params.get('sort_by') === 'model_number',
+    );
+    expect(request.request.method).toBe('GET');
+    request.flush({ items: [], page: 1, page_size: 24, total: 0 });
+
+    service.listScopeCategories('all', []).subscribe();
+    const categories = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/collection-categories' &&
+        candidate.params.get('scope') === 'all' &&
+        !candidate.params.has('collection_id'),
+    );
+    expect(categories.request.method).toBe('GET');
+    categories.flush([]);
+  });
+
   it('sends collection descriptions through create and update and uses the default command', () => {
     service.createCollection('Railway models', 'Electric and steam models').subscribe();
     const create = http.expectOne('/api/v1/collections');

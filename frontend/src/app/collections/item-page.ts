@@ -3752,7 +3752,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.adoptAuthoritativeItem(updated);
           this.dialog.set(null);
           void this.router.navigate(['/collections'], {
-            queryParams: { collection: updated.collection_id, section: 'deleted' },
+            queryParams: { collectionId: updated.collection_id, section: 'deleted' },
           });
         },
         error: (reason) => {

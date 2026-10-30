@@ -240,7 +240,6 @@ async def query_owner_items(
         category_predicates: list[ColumnElement[bool]] = [
             CollectionCategory.id == filters.category_id,
             CollectionCategory.owner_user_id == owner_user_id,
-            CollectionCategory.is_active.is_(True),
         ]
         if collection_ids is not None:
             category_predicates.append(CollectionCategory.collection_id.in_(collection_ids))

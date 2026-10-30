@@ -29221,6 +29221,9 @@
       <trans-unit id="applyScope" datatype="html">
         <source>Apply scope</source>
       </trans-unit>
+      <trans-unit id="collectionScopeLimit" datatype="html">
+        <source> Choose no more than 50 collections. </source>
+      </trans-unit>
       <trans-unit id="collectionScopeUnavailable" datatype="html">
         <source>The requested Collection scope is unavailable. Choose another scope.</source>
       </trans-unit>

@@ -43,7 +43,7 @@
     <button
       class="primary"
       type="button"
-      [disabled]="activeCollections().length === 0"
+      [disabled]="scopeRecoveryRequired() || activeCollections().length === 0"
       (click)="openQuickAdd()"
       i18n="@@quickAdd"
     >
@@ -187,12 +187,26 @@
             </label>
           }
         </div>
+        @if (scopeDraftLimitExceeded()) {
+          <p
+            id="scope-choice-limit"
+            class="inline-error"
+            role="alert"
+            i18n="@@collectionScopeLimit"
+          >
+            Choose no more than 50 collections.
+          </p>
+        }
       }
       <div class="form-actions">
         <button
           class="primary"
           type="button"
-          [disabled]="scopeDraftMode === 'selected' && scopeDraftCollectionIds.length === 0"
+          [attr.aria-describedby]="scopeDraftLimitExceeded() ? 'scope-choice-limit' : null"
+          [disabled]="
+            scopeDraftMode === 'selected' &&
+            (scopeDraftCollectionIds.length === 0 || scopeDraftLimitExceeded())
+          "
           (click)="applyScopeDraft()"
           i18n="@@applyScope"
         >
@@ -1110,7 +1124,19 @@
     @if (itemsError()) {
       <div class="alert" role="alert">
         <p>{{ itemsError() }}</p>
-        <button type="button" (click)="loadItems()" i18n="@@retryAction">Retry</button>
+        @if (scopeRecoveryRequired()) {
+          <button
+            type="button"
+            [attr.aria-expanded]="scopeChooserOpen()"
+            aria-controls="collection-scope-chooser"
+            (click)="openScopeChooser()"
+            i18n="@@chooseCollections"
+          >
+            Choose Collections
+          </button>
+        } @else {
+          <button type="button" (click)="loadItems()" i18n="@@retryAction">Retry</button>
+        }
       </div>
     }
     @if (!loading() && !itemsError()) {

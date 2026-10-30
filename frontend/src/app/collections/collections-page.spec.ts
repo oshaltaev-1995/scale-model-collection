@@ -1599,7 +1599,11 @@ describe('CollectionsPage collection management', () => {
         total: 1,
       }),
     );
-    page.loadItems();
+    const retry = Array.from(
+      fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
+    ).find((button) => button.textContent?.trim() === 'Retry');
+    expect(retry).toBeTruthy();
+    retry!.click();
     fixture.detectChanges();
     expect(page.itemsError()).toBe('');
     expect(fixture.nativeElement.textContent).toContain('Recovered');
@@ -2003,6 +2007,320 @@ describe('CollectionsPage real Router navigator state', () => {
     expect(api.listScopedItems).not.toHaveBeenCalled();
     expect(harness.routeNativeElement?.textContent).toContain(
       'requested Collection scope is unavailable',
+    );
+  });
+
+  it('keeps a contradictory scope invalid across recovery controls until explicit Apply', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const invalidUrl = '/collections?scope=all&collection=collection-a&section=collection';
+    const harness = await RouterTestingHarness.create(invalidUrl);
+    harness.detectChanges();
+    const location = TestBed.inject(Location);
+
+    const invalidAlert = harness.routeNativeElement?.querySelector<HTMLElement>('[role="alert"]');
+    expect(invalidAlert?.textContent).toContain('requested Collection scope is unavailable');
+    const invalidRetry = [...(invalidAlert?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Retry',
+    ) as HTMLButtonElement | undefined;
+    invalidRetry?.click();
+    harness.detectChanges();
+
+    const refresh = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Refresh results',
+    ) as HTMLButtonElement;
+    const clear = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Clear',
+    ) as HTMLButtonElement;
+    refresh.click();
+    clear.click();
+    const table = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Table',
+    ) as HTMLButtonElement;
+    table.click();
+    const search = harness.routeNativeElement?.querySelector<HTMLInputElement>('#search');
+    search!.value = 'must not run';
+    search!.dispatchEvent(new Event('input', { bubbles: true }));
+    search!.closest('form')!.dispatchEvent(new Event('submit', { bubbles: true }));
+    harness.detectChanges();
+
+    expect(listItems).not.toHaveBeenCalled();
+    expect(api.listScopedItems).not.toHaveBeenCalled();
+    expect(location.path()).toContain('scope=all');
+    expect(location.path()).toContain('collection=collection-a');
+    expect(location.path()).not.toContain('must%20not%20run');
+    expect(location.path()).not.toContain('view=table');
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'requested Collection scope is unavailable',
+    );
+
+    const change = harness.routeNativeElement?.querySelector<HTMLButtonElement>(
+      '[aria-controls="collection-scope-chooser"]',
+    );
+    change!.click();
+    harness.detectChanges();
+    const first = harness.routeNativeElement?.querySelector<HTMLInputElement>(
+      '[data-collection-id="collection-a"]',
+    );
+    first!.checked = true;
+    first!.dispatchEvent(new Event('change', { bubbles: true }));
+    harness.detectChanges();
+    const apply = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Apply scope',
+    ) as HTMLButtonElement;
+    apply.click();
+    harness.detectChanges();
+
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(listItems).toHaveBeenCalledWith(
+      'collection-a',
+      expect.objectContaining({ page: 1, role: 'collection' }),
+    );
+    expect(location.path()).toContain('scope=selected');
+    expect(location.path()).toContain('collection=collection-a');
+    expect(location.path()).not.toContain('scope=all');
+  });
+
+  it('keeps empty, malformed and unavailable selected requests invalid without a fallback', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const harness = await RouterTestingHarness.create(
+      '/collections?scope=selected&section=collection',
+    );
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'requested Collection scope is unavailable',
+    );
+
+    for (const requested of ['not-a-collection-id', 'foreign-collection']) {
+      await harness.navigateByUrl(
+        `/collections?scope=selected&collection=${requested}&section=collection`,
+        CollectionsPage,
+      );
+      harness.detectChanges();
+      expect(TestBed.inject(Router).url).toContain(`collection=${requested}`);
+      expect(harness.routeNativeElement?.textContent).toContain(
+        'requested Collection scope is unavailable',
+      );
+      expect(harness.routeNativeElement?.textContent).toContain('Choose Collections');
+    }
+
+    expect(listItems).not.toHaveBeenCalled();
+    expect(api.listScopedItems).not.toHaveBeenCalled();
+  });
+
+  it('does not let an oversized requested scope retry the default and blocks a 51-choice draft', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const ids = Array.from({ length: 51 }, (_, index) => `collection-${index}`);
+    api.listCollections.mockReturnValue(
+      of(
+        ids.map((id, index) => collection(id, `Collection ${index}`, { is_default: index === 0 })),
+      ),
+    );
+    const invalidUrl = `/collections?scope=selected&${ids
+      .map((id) => `collection=${id}`)
+      .join('&')}&section=collection`;
+    const harness = await RouterTestingHarness.create(invalidUrl);
+    harness.detectChanges();
+    const location = TestBed.inject(Location);
+
+    const retry = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Retry',
+    ) as HTMLButtonElement | undefined;
+    retry?.click();
+    harness.detectChanges();
+    expect(listItems).not.toHaveBeenCalled();
+    expect(api.listScopedItems).not.toHaveBeenCalled();
+    expect(location.path().match(/collection=/gu)).toHaveLength(51);
+
+    const change = harness.routeNativeElement?.querySelector<HTMLButtonElement>(
+      '[aria-controls="collection-scope-chooser"]',
+    );
+    change!.click();
+    harness.detectChanges();
+    for (const checkbox of harness.routeNativeElement?.querySelectorAll<HTMLInputElement>(
+      '#collection-scope-chooser input[type="checkbox"]',
+    ) ?? []) {
+      checkbox.checked = true;
+      checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    harness.detectChanges();
+    const apply = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Apply scope',
+    ) as HTMLButtonElement;
+    expect(apply.disabled).toBe(true);
+    expect(harness.routeNativeElement?.textContent).toContain('Choose no more than 50 collections');
+    expect(api.listScopedItems).not.toHaveBeenCalled();
+  });
+
+  it('reloads valid A after an invalid URL even when A has the previous semantic signature', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const validUrl =
+      '/collections?scope=selected&collection=collection-a&section=collection&sort=name&direction=asc&page=1&view=gallery';
+    const invalidUrl =
+      '/collections?scope=all&collection=collection-a&section=collection&sort=name&direction=asc&page=1&view=gallery';
+    const harness = await RouterTestingHarness.create(validUrl);
+    harness.detectChanges();
+    expect(listItems).toHaveBeenCalledTimes(1);
+
+    await harness.navigateByUrl(invalidUrl, CollectionsPage);
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'requested Collection scope is invalid',
+    );
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(api.listScopedItems).not.toHaveBeenCalled();
+
+    const location = TestBed.inject(Location);
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    expect(TestBed.inject(Router).url).toContain('scope=selected');
+    expect(listItems).toHaveBeenCalledTimes(2);
+    expect(harness.routeNativeElement?.textContent).toContain('collection-a:all');
+
+    await waitForNavigation(() => location.forward());
+    harness.detectChanges();
+    expect(TestBed.inject(Router).url).toContain('scope=all');
+    expect(TestBed.inject(Router).url).toContain('collection=collection-a');
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'requested Collection scope is invalid',
+    );
+    expect(listItems).toHaveBeenCalledTimes(2);
+  });
+
+  it('fences category metadata completion after invalid navigation and after destruction', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const firstMetadata = new Subject<
+      {
+        id: string;
+        collection_id: string;
+        name: string;
+        sort_order: number;
+        is_active: boolean;
+      }[]
+    >();
+    api.listCategories.mockReturnValueOnce(firstMetadata.asObservable());
+    const validUrl =
+      '/collections?scope=selected&collection=collection-a&section=collection&category_id=category-a';
+    const harness = await RouterTestingHarness.create(validUrl);
+    harness.detectChanges();
+    expect(listItems).not.toHaveBeenCalled();
+
+    const invalidUrl = '/collections?scope=all&collection=collection-a&section=collection';
+    await harness.navigateByUrl(invalidUrl, CollectionsPage);
+    harness.detectChanges();
+    firstMetadata.next([
+      {
+        id: 'category-a',
+        collection_id: 'collection-a',
+        name: 'Category A',
+        sort_order: 0,
+        is_active: true,
+      },
+    ]);
+    firstMetadata.complete();
+    harness.detectChanges();
+    expect(listItems).not.toHaveBeenCalled();
+    expect(api.listScopedItems).not.toHaveBeenCalled();
+    expect(harness.routeNativeElement?.textContent).toContain(
+      'requested Collection scope is invalid',
+    );
+
+    const secondMetadata = new Subject<
+      {
+        id: string;
+        collection_id: string;
+        name: string;
+        sort_order: number;
+        is_active: boolean;
+      }[]
+    >();
+    api.listCategories.mockReturnValueOnce(secondMetadata.asObservable());
+    await harness.navigateByUrl(validUrl, CollectionsPage);
+    harness.detectChanges();
+    const itemNavigation = harness.navigateByUrl('/items/left-page', NavigatorItemRouteTarget);
+    await itemNavigation;
+    harness.detectChanges();
+    const pathAfterLeave = TestBed.inject(Location).path();
+    secondMetadata.next([]);
+    secondMetadata.complete();
+    expect(listItems).not.toHaveBeenCalled();
+    expect(TestBed.inject(Location).path()).toBe(pathAfterLeave);
+    expect(harness.routeNativeElement?.textContent).toContain('Physical item route');
+  });
+
+  it('fences stale category success, error and finalization after switching to another scope', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const oldMetadata = new Subject<
+      {
+        id: string;
+        collection_id: string;
+        name: string;
+        sort_order: number;
+        is_active: boolean;
+      }[]
+    >();
+    api.listCategories.mockReturnValueOnce(oldMetadata.asObservable());
+    const harness = await RouterTestingHarness.create(
+      '/collections?scope=selected&collection=collection-a&section=collection',
+    );
+    harness.detectChanges();
+    expect(listItems).not.toHaveBeenCalled();
+
+    await harness.navigateByUrl(
+      '/collections?scope=selected&collection=collection-b&section=collection',
+      CollectionsPage,
+    );
+    harness.detectChanges();
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(listItems).toHaveBeenLastCalledWith(
+      'collection-b',
+      expect.objectContaining({ page: 1 }),
+    );
+
+    oldMetadata.next([
+      {
+        id: 'category-a',
+        collection_id: 'collection-a',
+        name: 'Old category',
+        sort_order: 0,
+        is_active: true,
+      },
+    ]);
+    oldMetadata.error(new Error('obsolete metadata failure'));
+    harness.detectChanges();
+
+    expect(TestBed.inject(Router).url).toContain('collection=collection-b');
+    expect(harness.routeNativeElement?.textContent).toContain('collection-b:all');
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(harness.routeNativeElement?.textContent).not.toContain('Old category');
+  });
+
+  it('ignores an old collection-list completion after a newer valid scope is active', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const oldCollections = new Subject<CollectionSummary[]>();
+    api.listCollections.mockReturnValueOnce(oldCollections.asObservable());
+    const aUrl = '/collections?scope=selected&collection=collection-a&section=collection';
+    const bUrl = '/collections?scope=selected&collection=collection-b&section=collection';
+    const harness = await RouterTestingHarness.create(aUrl);
+    harness.detectChanges();
+
+    await harness.navigateByUrl(bUrl, CollectionsPage);
+    harness.detectChanges();
+    oldCollections.next([
+      collection('collection-a', 'Collection A', { is_default: true }),
+      collection('collection-b', 'Collection B'),
+    ]);
+    oldCollections.complete();
+    harness.detectChanges();
+
+    expect(TestBed.inject(Router).url).toContain('collection=collection-b');
+    expect(listItems).not.toHaveBeenCalledWith(
+      'collection-a',
+      expect.objectContaining({ page: 1 }),
+    );
+    expect(api.listScopedItems).not.toHaveBeenCalledWith(
+      'selected',
+      ['collection-a'],
+      expect.anything(),
     );
   });
 

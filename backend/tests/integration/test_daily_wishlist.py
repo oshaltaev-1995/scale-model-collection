@@ -643,6 +643,180 @@ async def test_selected_owned_collection_search_scope_contract_and_singleton_par
 
 
 @pytest.mark.integration
+async def test_inactive_category_remains_an_exact_owned_read_filter_across_scopes(
+    phase5_context: tuple[AsyncClient, Database, Settings, FastAPI],
+) -> None:
+    owner, database, settings, app = phase5_context
+    headers = await _register_verify_login(
+        owner, database, settings, email="inactive-category-scope5@example.com"
+    )
+    collection_a = (await owner.get("/api/v1/collections")).json()[0]
+    collection_b = (
+        await owner.post(
+            "/api/v1/collections", headers=headers, json={"name": "Inactive category shelf B"}
+        )
+    ).json()
+    category_a = (
+        await owner.post(
+            f"/api/v1/collections/{collection_a['id']}/categories",
+            headers=headers,
+            json={"name": "Retained category"},
+        )
+    ).json()
+    category_b = (
+        await owner.post(
+            f"/api/v1/collections/{collection_b['id']}/categories",
+            headers=headers,
+            json={"name": "Retained category"},
+        )
+    ).json()
+    retained = await owner.post(
+        f"/api/v1/collections/{collection_a['id']}/items",
+        headers=headers,
+        json={"name": "Retained inactive assignment", "category_id": category_a["id"]},
+    )
+    assert retained.status_code == 201
+    retained_id = retained.json()["id"]
+    unrelated = await owner.post(
+        f"/api/v1/collections/{collection_b['id']}/items",
+        headers=headers,
+        json={"name": "Other collection item", "category_id": category_b["id"]},
+    )
+    assert unrelated.status_code == 201
+    unassigned = await owner.post(
+        f"/api/v1/collections/{collection_a['id']}/items",
+        headers=headers,
+        json={"name": "Unassigned item"},
+    )
+    assert unassigned.status_code == 201
+
+    deactivated = await owner.patch(
+        f"/api/v1/collections/{collection_a['id']}/categories/{category_a['id']}",
+        headers=headers,
+        json={"is_active": False},
+    )
+    assert deactivated.status_code == 200
+    assert deactivated.json()["is_active"] is False
+
+    read_cases: list[tuple[str, list[tuple[str, str]] | dict[str, str]]] = [
+        (
+            f"/api/v1/collections/{collection_a['id']}/items",
+            {"category_id": category_a["id"], "sort_by": "name", "sort_direction": "asc"},
+        ),
+        (
+            "/api/v1/search/items",
+            [
+                ("scope", "selected"),
+                ("collection_id", collection_a["id"]),
+                ("category_id", category_a["id"]),
+                ("sort_by", "name"),
+                ("sort_direction", "asc"),
+            ],
+        ),
+        (
+            "/api/v1/search/items",
+            [
+                ("scope", "selected"),
+                ("collection_id", collection_a["id"]),
+                ("collection_id", collection_b["id"]),
+                ("category_id", category_a["id"]),
+                ("sort_by", "name"),
+                ("sort_direction", "asc"),
+            ],
+        ),
+        (
+            "/api/v1/search/items",
+            {
+                "scope": "all",
+                "category_id": category_a["id"],
+                "sort_by": "name",
+                "sort_direction": "asc",
+            },
+        ),
+    ]
+    for endpoint, params in read_cases:
+        response = await owner.get(endpoint, params=params)
+        assert response.status_code == 200, (endpoint, params, response.text)
+        assert response.json()["total"] == 1
+        assert [row["id"] for row in response.json()["items"]] == [retained_id]
+
+    single_categories = await owner.get(f"/api/v1/collections/{collection_a['id']}/categories")
+    assert any(
+        row["id"] == category_a["id"] and row["is_active"] is False
+        for row in single_categories.json()
+    )
+    scoped_categories = await owner.get(
+        "/api/v1/collection-categories",
+        params=[
+            ("scope", "selected"),
+            ("collection_id", collection_a["id"]),
+            ("collection_id", collection_b["id"]),
+        ],
+    )
+    assert any(
+        row["id"] == category_a["id"]
+        and row["collection_id"] == collection_a["id"]
+        and row["is_active"] is False
+        for row in scoped_categories.json()
+    )
+
+    out_of_scope = await owner.get(
+        "/api/v1/search/items",
+        params=[
+            ("scope", "selected"),
+            ("collection_id", collection_a["id"]),
+            ("category_id", category_b["id"]),
+        ],
+    )
+    assert out_of_scope.status_code == 422
+    assert out_of_scope.json()["detail"]["code"] == "ITEM_CATEGORY_INVALID"
+    missing = await owner.get(
+        "/api/v1/search/items",
+        params={"scope": "all", "category_id": str(uuid4())},
+    )
+    assert missing.status_code == 422
+    assert missing.json()["detail"]["code"] == "ITEM_CATEGORY_INVALID"
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as foreign:
+        foreign_headers = await _register_verify_login(
+            foreign, database, settings, email="inactive-category-foreign5@example.com"
+        )
+        foreign_collection = (await foreign.get("/api/v1/collections")).json()[0]
+        foreign_category = await foreign.post(
+            f"/api/v1/collections/{foreign_collection['id']}/categories",
+            headers=foreign_headers,
+            json={"name": "Foreign category"},
+        )
+        assert foreign_category.status_code == 201
+        foreign_filter = await owner.get(
+            "/api/v1/search/items",
+            params={"scope": "all", "category_id": foreign_category.json()["id"]},
+        )
+        assert foreign_filter.status_code == 422
+        assert foreign_filter.json()["detail"]["code"] == "ITEM_CATEGORY_INVALID"
+
+    rejected_create = await owner.post(
+        f"/api/v1/collections/{collection_a['id']}/items",
+        headers=headers,
+        json={"name": "Rejected inactive assignment", "category_id": category_a["id"]},
+    )
+    assert rejected_create.status_code == 422
+    rejected_change = await owner.patch(
+        f"/api/v1/items/{unassigned.json()['id']}",
+        headers=headers,
+        json={"category_id": category_a["id"]},
+    )
+    assert rejected_change.status_code == 422
+    retained_edit = await owner.patch(
+        f"/api/v1/items/{retained_id}",
+        headers=headers,
+        json={"name": "Retained inactive assignment updated"},
+    )
+    assert retained_edit.status_code == 200
+    assert retained_edit.json()["category_id"] == category_a["id"]
+
+
+@pytest.mark.integration
 async def test_conversion_mapping_targets_roles_acquisition_idempotency_and_concurrency(
     phase5_context: tuple[AsyncClient, Database, Settings, FastAPI],
 ) -> None:

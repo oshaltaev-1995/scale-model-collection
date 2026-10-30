@@ -80,13 +80,19 @@ export class CollectionsPage implements OnInit, OnDestroy {
   private readonly location = inject(Location);
   private readonly returnContexts = inject(CollectionReturnContextService);
   private readonly navigationScroll = inject(NavigationScrollService);
+  private collectionsRequest?: Subscription;
   private itemRequest?: Subscription;
+  private scopeMetadataRequest?: Subscription;
+  private definitionsRequest?: Subscription;
   private routeQuerySubscription?: Subscription;
+  private collectionsRequestGeneration = 0;
   private itemRequestGeneration = 0;
   private scopeMetadataGeneration = 0;
+  private navigationGeneration = 0;
   private canonicalQuerySignature = '';
   private initialNavigatorStatePending = false;
   private invalidCanonicalScope = false;
+  private destroyed = false;
   private readonly itemImageRecoveryStates = new Map<
     string,
     'in-flight' | 'completed' | 'exhausted'
@@ -104,6 +110,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly selectedId = signal('');
   protected readonly scopeMode = signal<'selected' | 'all'>('selected');
   protected readonly scopeCollectionIds = signal<string[]>([]);
+  protected readonly scopeRecoveryRequired = signal(false);
   protected readonly scopeChooserOpen = signal(false);
   protected scopeDraftMode: 'selected' | 'all' = 'selected';
   protected scopeDraftCollectionIds: string[] = [];
@@ -412,28 +419,40 @@ export class CollectionsPage implements OnInit, OnDestroy {
           ? { mode: 'selected', collectionIds: [queryParams.get('collectionId')!] }
           : undefined),
     );
-    this.canonicalQuerySignature = this.navigatorSignature();
+    this.canonicalQuerySignature = this.invalidCanonicalScope
+      ? ''
+      : this.navigatorSignature(canonicalScope ?? this.appliedScope());
     const queryParamChanges = this.route.queryParamMap;
     if (queryParamChanges) {
       this.routeQuerySubscription = queryParamChanges.pipe(skip(1)).subscribe((params) => {
         if (!this.hasCanonicalState(params)) return;
         const targetScope = this.applyCanonicalState(params);
         if (this.invalidCanonicalScope) {
-          this.itemRequestGeneration += 1;
-          this.itemRequest?.unsubscribe();
-          this.items.set([]);
-          this.total.set(0);
-          this.loading.set(false);
-          this.itemsError.set(
+          const generation = this.beginScopeTransition();
+          this.cancelCollectionsRequest();
+          this.rejectRequestedScope(
             $localize`:@@collectionScopeInvalid:The requested Collection scope is invalid. Choose another scope.`,
+            generation,
           );
+          if (this.collections().length === 0) this.loadCollections(targetScope, generation);
           return;
         }
         const signature = this.navigatorSignature(targetScope);
-        if (signature === this.canonicalQuerySignature) return;
+        if (signature === this.canonicalQuerySignature && !this.scopeRecoveryRequired()) return;
+        const generation = this.beginScopeTransition();
+        this.cancelCollectionsRequest();
         this.canonicalQuerySignature = signature;
         if (targetScope) {
-          this.applyScope(targetScope, true, false);
+          if (this.collections().length === 0) {
+            this.loadCollections(targetScope, generation);
+          } else if (this.scopeIsOwned(targetScope)) {
+            this.applyScope(targetScope, true, false, generation);
+          } else {
+            this.rejectRequestedScope(
+              $localize`:@@collectionScopeUnavailable:The requested Collection scope is unavailable. Choose another scope.`,
+              generation,
+            );
+          }
         } else {
           this.loadItems();
         }
@@ -844,13 +863,68 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   private syncNavigatorUrl(replace = false): void {
-    if (this.scopeMode() === 'selected' && this.scopeCollectionIds().length === 0) return;
+    if (
+      this.destroyed ||
+      this.scopeRecoveryRequired() ||
+      (this.scopeMode() === 'selected' && this.scopeCollectionIds().length === 0)
+    )
+      return;
     const url = this.router.serializeUrl(
       this.router.createUrlTree(['/collections'], { queryParams: this.navigatorQueryParams() }),
     );
     if (replace) this.location.replaceState(url);
     else this.location.go(url);
     this.canonicalQuerySignature = this.navigatorSignature();
+  }
+
+  private beginScopeTransition(): number {
+    const generation = ++this.navigationGeneration;
+    this.itemRequestGeneration += 1;
+    this.itemRequest?.unsubscribe();
+    this.itemRequest = undefined;
+    this.scopeMetadataGeneration += 1;
+    this.scopeMetadataRequest?.unsubscribe();
+    this.scopeMetadataRequest = undefined;
+    this.definitionsRequest?.unsubscribe();
+    this.definitionsRequest = undefined;
+    this.loading.set(false);
+    return generation;
+  }
+
+  private cancelCollectionsRequest(): void {
+    this.collectionsRequestGeneration += 1;
+    this.collectionsRequest?.unsubscribe();
+    this.collectionsRequest = undefined;
+    this.collectionsLoading.set(false);
+  }
+
+  private navigationIsCurrent(generation: number): boolean {
+    return !this.destroyed && generation === this.navigationGeneration;
+  }
+
+  private scopeIsOwned(target: NavigatorScope): boolean {
+    if (target.mode === 'all') return true;
+    const ownedIds = new Set(this.collections().map((collection) => collection.id));
+    return (
+      target.collectionIds.length > 0 &&
+      target.collectionIds.length <= 50 &&
+      target.collectionIds.every((collectionId) => ownedIds.has(collectionId))
+    );
+  }
+
+  private rejectRequestedScope(message: string, generation: number): void {
+    if (!this.navigationIsCurrent(generation)) return;
+    this.scopeRecoveryRequired.set(true);
+    this.canonicalQuerySignature = '';
+    this.selectedId.set('');
+    this.quickAddTargetId.set('');
+    this.showSettings.set(false);
+    this.items.set([]);
+    this.categories.set([]);
+    this.definitions.set([]);
+    this.total.set(0);
+    this.loading.set(false);
+    this.itemsError.set(message);
   }
 
   private applyReturnContext(context: CollectionReturnContext): void {
@@ -989,8 +1063,9 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.itemRequestGeneration += 1;
-    this.itemRequest?.unsubscribe();
+    this.destroyed = true;
+    this.beginScopeTransition();
+    this.cancelCollectionsRequest();
     this.routeQuerySubscription?.unsubscribe();
   }
 
@@ -1012,6 +1087,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   protected scopeSummary(): string {
+    if (this.scopeRecoveryRequired()) return $localize`:@@chooseCollections:Choose Collections`;
     if (this.scopeMode() === 'all') return $localize`:@@allCollections:All collections`;
     const rows = this.appliedScopeCollections();
     if (rows.length === 1) return rows[0].name;
@@ -1051,8 +1127,16 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.scopeDraftMode = 'selected';
   }
 
+  protected scopeDraftLimitExceeded(): boolean {
+    return this.scopeDraftMode === 'selected' && this.scopeDraftCollectionIds.length > 50;
+  }
+
   protected applyScopeDraft(): void {
-    if (this.scopeDraftMode === 'selected' && this.scopeDraftCollectionIds.length === 0) return;
+    if (
+      this.scopeDraftMode === 'selected' &&
+      (this.scopeDraftCollectionIds.length === 0 || this.scopeDraftLimitExceeded())
+    )
+      return;
     this.scopeChooserOpen.set(false);
     this.applyScope(
       this.scopeDraftMode === 'all'
@@ -1108,13 +1192,34 @@ export class CollectionsPage implements OnInit, OnDestroy {
       : $localize`:@@collectionsTitle:Collections`;
   }
 
-  protected loadCollections(preferred?: string | NavigatorScope): void {
+  protected loadCollections(
+    preferred?: string | NavigatorScope,
+    existingNavigationGeneration?: number,
+  ): void {
+    if (this.destroyed) return;
+    const navigationGeneration = existingNavigationGeneration ?? this.beginScopeTransition();
+    if (!this.navigationIsCurrent(navigationGeneration)) return;
+    const requestGeneration = ++this.collectionsRequestGeneration;
+    this.collectionsRequest?.unsubscribe();
     this.collectionsLoading.set(true);
-    this.api
+    this.collectionsRequest = this.api
       .listCollections()
-      .pipe(finalize(() => this.collectionsLoading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (
+            requestGeneration === this.collectionsRequestGeneration &&
+            this.navigationIsCurrent(navigationGeneration)
+          )
+            this.collectionsLoading.set(false);
+        }),
+      )
       .subscribe({
         next: (collections) => {
+          if (
+            requestGeneration !== this.collectionsRequestGeneration ||
+            !this.navigationIsCurrent(navigationGeneration)
+          )
+            return;
           this.collections.set(collections);
           const actualDefault = actualDefaultCollection(collections);
           this.defaultInvariantViolation.set(!actualDefault);
@@ -1127,28 +1232,21 @@ export class CollectionsPage implements OnInit, OnDestroy {
             (actualDefault
               ? ({ mode: 'selected', collectionIds: [actualDefault.id] } satisfies NavigatorScope)
               : undefined);
-          const ownedIds = new Set(collections.map((collection) => collection.id));
-          const targetIsValid =
-            !this.invalidCanonicalScope &&
-            (target?.mode === 'all' ||
-              Boolean(
-                target?.collectionIds.length &&
-                target.collectionIds.every((collectionId) => ownedIds.has(collectionId)),
-              ));
-          if (target && targetIsValid) {
+          if (this.invalidCanonicalScope) {
+            this.rejectRequestedScope(
+              $localize`:@@collectionScopeUnavailable:The requested Collection scope is unavailable. Choose another scope.`,
+              navigationGeneration,
+            );
+          } else if (target && this.scopeIsOwned(target)) {
             const preserveInitialState =
               this.initialNavigatorStatePending || !!this.pendingReturnContext;
             this.initialNavigatorStatePending = false;
-            this.applyScope(target, preserveInitialState, false);
+            this.applyScope(target, preserveInitialState, false, navigationGeneration);
             this.syncNavigatorUrl(true);
           } else if (target) {
-            this.scopeMode.set(target.mode);
-            this.scopeCollectionIds.set(target.collectionIds);
-            this.selectedId.set('');
-            this.items.set([]);
-            this.total.set(0);
-            this.itemsError.set(
+            this.rejectRequestedScope(
               $localize`:@@collectionScopeUnavailable:The requested Collection scope is unavailable. Choose another scope.`,
+              navigationGeneration,
             );
           } else {
             this.selectedId.set('');
@@ -1158,7 +1256,14 @@ export class CollectionsPage implements OnInit, OnDestroy {
             this.resetCollectionDraft();
           }
         },
-        error: () => this.error.set($localize`:@@collectionsLoadError:Could not load collections.`),
+        error: () => {
+          if (
+            requestGeneration !== this.collectionsRequestGeneration ||
+            !this.navigationIsCurrent(navigationGeneration)
+          )
+            return;
+          this.error.set($localize`:@@collectionsLoadError:Could not load collections.`);
+        },
       });
   }
 
@@ -1168,15 +1273,32 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.applyScope({ mode: 'selected', collectionIds: [id] }, preserveListState, updateUrl);
   }
 
-  private applyScope(target: NavigatorScope, preserveListState = false, updateUrl = true): void {
+  private applyScope(
+    target: NavigatorScope,
+    preserveListState = false,
+    updateUrl = true,
+    existingNavigationGeneration?: number,
+  ): void {
+    const navigationGeneration = existingNavigationGeneration ?? this.beginScopeTransition();
+    if (!this.navigationIsCurrent(navigationGeneration)) return;
     this.invalidCanonicalScope = false;
     const collectionIds = target.mode === 'all' ? [] : [...new Set(target.collectionIds)].sort();
-    if (target.mode === 'selected' && collectionIds.length === 0) return;
+    const normalizedTarget: NavigatorScope =
+      target.mode === 'all'
+        ? { mode: 'all', collectionIds: [] }
+        : { mode: 'selected', collectionIds };
+    if (!this.scopeIsOwned(normalizedTarget)) {
+      this.rejectRequestedScope(
+        $localize`:@@collectionScopeUnavailable:The requested Collection scope is unavailable. Choose another scope.`,
+        navigationGeneration,
+      );
+      return;
+    }
+    const wasRecovering = this.scopeRecoveryRequired();
+    this.scopeRecoveryRequired.set(false);
     const previousSignature = `${this.scopeMode()}:${this.scopeCollectionIds().join(',')}`;
     const nextSignature = `${target.mode}:${collectionIds.join(',')}`;
-    if (previousSignature !== nextSignature) {
-      this.itemRequestGeneration += 1;
-      this.itemRequest?.unsubscribe();
+    if (previousSignature !== nextSignature || wasRecovering) {
       this.items.set([]);
       this.total.set(0);
       this.itemsError.set('');
@@ -1216,23 +1338,44 @@ export class CollectionsPage implements OnInit, OnDestroy {
           ? currentTarget
           : (actualDefaultCollection(this.collections())?.id ?? ''),
     );
-    this.loadScopeMetadata(target, () => this.loadItems());
+    this.loadScopeMetadata(normalizedTarget, () => this.loadItems(), navigationGeneration);
     if (soleId) {
-      this.api.listDefinitions(soleId).subscribe((rows) => {
-        if (this.selectedId() === soleId) this.definitions.set(rows);
+      this.definitionsRequest = this.api.listDefinitions(soleId).subscribe((rows) => {
+        if (
+          this.navigationIsCurrent(navigationGeneration) &&
+          !this.scopeRecoveryRequired() &&
+          this.selectedId() === soleId
+        )
+          this.definitions.set(rows);
       });
     }
   }
 
-  private loadScopeMetadata(target = this.appliedScope(), settled?: () => void): void {
+  private loadScopeMetadata(
+    target = this.appliedScope(),
+    settled?: () => void,
+    navigationGeneration = this.navigationGeneration,
+  ): void {
+    if (
+      !this.navigationIsCurrent(navigationGeneration) ||
+      this.scopeRecoveryRequired() ||
+      !this.scopeIsOwned(target)
+    )
+      return;
     const generation = ++this.scopeMetadataGeneration;
+    this.scopeMetadataRequest?.unsubscribe();
     const request =
       target.mode === 'selected' && target.collectionIds.length === 1
         ? this.api.listCategories(target.collectionIds[0])
         : this.api.listScopeCategories(target.mode, target.collectionIds);
-    request.subscribe({
+    this.scopeMetadataRequest = request.subscribe({
       next: (rows) => {
-        if (generation !== this.scopeMetadataGeneration) return;
+        if (
+          generation !== this.scopeMetadataGeneration ||
+          !this.navigationIsCurrent(navigationGeneration) ||
+          this.scopeRecoveryRequired()
+        )
+          return;
         this.categories.set(rows);
         if (
           this.appliedFilterCategoryId &&
@@ -1246,7 +1389,12 @@ export class CollectionsPage implements OnInit, OnDestroy {
         settled?.();
       },
       error: () => {
-        if (generation !== this.scopeMetadataGeneration) return;
+        if (
+          generation !== this.scopeMetadataGeneration ||
+          !this.navigationIsCurrent(navigationGeneration) ||
+          this.scopeRecoveryRequired()
+        )
+          return;
         this.categories.set([]);
         settled?.();
       },
@@ -1390,7 +1538,13 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   protected loadItems(): void {
-    if (this.scopeMode() === 'selected' && this.scopeCollectionIds().length === 0) return;
+    if (
+      this.destroyed ||
+      this.scopeRecoveryRequired() ||
+      (this.scopeMode() === 'selected' && this.scopeCollectionIds().length === 0)
+    )
+      return;
+    const navigationGeneration = this.navigationGeneration;
     const requestGeneration = ++this.itemRequestGeneration;
     this.itemRequest?.unsubscribe();
     const section = this.section();
@@ -1442,12 +1596,22 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.itemRequest = request
       .pipe(
         finalize(() => {
-          if (requestGeneration === this.itemRequestGeneration) this.loading.set(false);
+          if (
+            requestGeneration === this.itemRequestGeneration &&
+            this.navigationIsCurrent(navigationGeneration) &&
+            !this.scopeRecoveryRequired()
+          )
+            this.loading.set(false);
         }),
       )
       .subscribe({
         next: (result) => {
-          if (requestGeneration !== this.itemRequestGeneration) return;
+          if (
+            requestGeneration !== this.itemRequestGeneration ||
+            !this.navigationIsCurrent(navigationGeneration) ||
+            this.scopeRecoveryRequired()
+          )
+            return;
           const lastPage = Math.max(1, Math.ceil(result.total / result.page_size));
           if (result.page > lastPage) {
             this.page.set(lastPage);
@@ -1476,7 +1640,12 @@ export class CollectionsPage implements OnInit, OnDestroy {
           this.restoreReturnPosition(requestGeneration);
         },
         error: (reason: unknown) => {
-          if (requestGeneration !== this.itemRequestGeneration) return;
+          if (
+            requestGeneration !== this.itemRequestGeneration ||
+            !this.navigationIsCurrent(navigationGeneration) ||
+            this.scopeRecoveryRequired()
+          )
+            return;
           this.total.set(0);
           this.itemsError.set(this.navigatorErrorMessage(reason));
         },

@@ -32886,6 +32886,10 @@
         <source>Apply scope</source>
         <target state="final">Применить выбор</target>
       </trans-unit>
+      <trans-unit id="collectionScopeLimit" datatype="html">
+        <source> Choose no more than 50 collections. </source>
+        <target state="final">Выберите не более 50 коллекций.</target>
+      </trans-unit>
       <trans-unit id="collectionScopeUnavailable" datatype="html">
         <source>The requested Collection scope is unavailable. Choose another scope.</source>
         <target state="final">Запрошенный набор коллекций недоступен. Выберите другой.</target>

@@ -2,8 +2,8 @@
 
 **Discovery date:** 2026-10-30 (Europe/Helsinki)
 
-**Status:** R4A source-verified map plus Owner-approved R4B implementation contract;
-ADR-R4-001 is `ACCEPTED — OWNER APPROVED FOR R4B`
+**Status:** R4A source-verified map plus Owner-approved R4B implementation contract and bounded
+R4B.1 safety correction; ADR-R4-001 is `ACCEPTED — OWNER APPROVED FOR R4B`
 
 **Exact accepted base:** `a413214f18c47896f735bf104e9297cb99889d2d`
 
@@ -30,6 +30,25 @@ The item workspace provides one guided Remove decision, while Recently Deleted i
 mistake versus terminal history and displays the effective deadline. Local deletion remains
 immediate and explicitly irreversible. See the R4B package/run report for executed evidence;
 independent acceptance and all production testing remain pending.
+
+### R4B.1 corrective outcome
+
+Independent review retained R4B's product decisions but found two implementation boundaries and one
+controlled-input API defect. R4B.1 does not revise the ADR:
+
+- each Portable apply invocation uploads to its own restore-attempt namespace; the database adopts
+  the exact winner keys, cleanup checks committed owner references before deleting exact attempt
+  keys, and a stale/failing attempt cannot rewrite a completed restore;
+- Collections removal/restoration callbacks are bound to the originating component/navigation/
+  canonical state, and the confirmed command response is adopted before a separate read refresh;
+- every already recorded historical purge generation is rejected predictably, while exact replay
+  of the currently active generation stays idempotent;
+- the guided dialog now moves/restores focus deliberately and an expired deadline no longer
+  advertises Restore.
+
+No model or migration changed; sole Alembic head remains `20261030_0069`. The local correction is
+`PASS` at application/browser harness `28f01906769a52f584df429f52300e00bc7c16cd`; independent
+R4B.1 acceptance and production remain pending/`NOT TESTED`.
 
 This document uses these labels:
 

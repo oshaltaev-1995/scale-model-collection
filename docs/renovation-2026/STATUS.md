@@ -4,9 +4,9 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R4B Recoverable Mistaken-entry Removal & Portable Recovery Safety — local
-`PASS`, independent acceptance pending; ADR-R4-001 Option A implemented on
-`codex/renovation-r4b`; R4A independently passed at
+**Current package:** R4B.1 Portable Media Safety & Removal State Continuity — local `PASS`,
+independent acceptance pending on `codex/renovation-r4b1`; original R4B remains historical local
+`PASS` / independent `NEEDS FIX`; ADR-R4-001 Option A is unchanged; R4A independently passed at
 `6e37cc7c35ad820aa6d9b8efd6ec10ec1649082d`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
@@ -48,8 +48,10 @@ required the bounded R3E.1 correction on `codex/renovation-r3e1`, with tested ap
 corrects independent draft/metadata findings on `codex/renovation-r3f1`, backend `7077553`, tested
 application `f0f7670`, browser/evidence harness `e4c658b`; independently accepted with cumulative R3
 at `a413214f18c47896f735bf104e9297cb99889d2d`; R4A adds documentation-only lifecycle/removal
-discovery, and R4B implements the approved exact-generation mistaken-entry/Portable recovery slice
-on `codex/renovation-r4b`; not merged or deployed
+discovery, R4B implements the approved exact-generation mistaken-entry/Portable recovery slice,
+and R4B.1 closes independent Portable overlap/list-continuity/generation-reuse findings with tested
+application and browser harness `28f01906769a52f584df429f52300e00bc7c16cd` on
+`codex/renovation-r4b1`; not merged or deployed
 
 **Next package:** none authorized; R4 closeout/local recovery and R5/R6/R7/R8 remain separate future
 approvals
@@ -1146,6 +1148,30 @@ timestamps without creating a purge job, while local IndexedDB deletion is immed
 Recently Deleted/background worker. No R4 runtime policy is approved or implemented by this
 package. Alembic remains `20261030_0068`; production remains unchanged and `NOT TESTED`.
 
+## R4B / R4B.1 outcome
+
+R4B implemented the approved ADR-R4-001 mistaken-entry path and migration `20261030_0069`. Its
+original local results remain valid historical evidence, but independent review marked the package
+`NEEDS FIX` at `248e5266fe94b41fded83c1a2dab29d65d637948`: overlapping Portable attempts shared
+object keys, list mutation callbacks were not navigation-bound, and a known historical deletion
+generation could reach an uncontrolled uniqueness conflict.
+
+R4B.1 closes those findings locally. Portable uploads now use per-attempt object namespaces and
+reference-aware exact cleanup; a losing/stale attempt cannot overwrite or delete committed media or
+rewrite a completed result. Known historical deletion generations return stable
+`409 DELETION_GENERATION_REUSED`. List removal/restoration adopts the confirmed response before an
+independent read refresh and fences every callback by component/navigation/signature lifetime, so a
+late A outcome cannot alter B, Back/Forward or destroyed state. The bounded UX correction adds
+deliberate dialog focus, truthful enabled styling, concise consequences and an explicit expired
+recovery state while preserving immediate local deletion.
+
+Final local evidence at tested application/browser harness
+`28f01906769a52f584df429f52300e00bc7c16cd` includes backend `10 + 23 + 2 + 2` focused passes,
+focused/full Angular `159/159 + 683/683`, i18n `3,697/3,697`, optimized web/native builds and one
+real isolated PostgreSQL/Garage/worker/browser journey. Sole/current Alembic head remains
+`20261030_0069`; no schema change or migration was added. Independent R4B.1 acceptance remains
+pending. Production remains unchanged and `NOT TESTED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -1157,8 +1183,8 @@ never automatic.
 
 ## Confirmed facts still requiring action
 
-1. R4B resolves server mistaken-entry removal with an exact 30-day generation; local/offline
-   recovery remains a separate Owner decision.
+1. Corrected R4B.1 resolves server mistaken-entry removal with an exact 30-day generation and
+   attempt-owned Portable media; local/offline recovery remains a separate Owner decision.
 2. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
@@ -1167,8 +1193,9 @@ never automatic.
    the planned functional R3 scope closes at `a413214...`. Original `NEEDS FIX` findings remain
    historical. Analytics remains private, currency-separated and set-wise; R6/native-device/
    release/production acceptance is not implied.
-5. R4B gives valid deleted Portable copies a fresh exact generation/job atomically. Local IndexedDB
-   intentionally remains immediate deletion with truthful irreversible copy.
+5. R4B.1 preserves a fresh exact generation/job for valid deleted Portable copies and makes
+   overlapping upload cleanup winner-safe. Local IndexedDB intentionally remains immediate deletion
+   with truthful irreversible copy.
 
 ## Owner-approved future principle
 
@@ -1186,7 +1213,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R4B and normal branch push. R4 closeout/local recovery, R5, R6, R7, R8, merge, release
+Stop after R4B.1 and normal branch push. R4 closeout/local recovery, R5, R6, R7, R8, merge, release
 and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

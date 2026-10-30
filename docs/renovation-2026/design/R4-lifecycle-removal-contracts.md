@@ -3,7 +3,7 @@
 **Discovery date:** 2026-10-30 (Europe/Helsinki)
 
 **Status:** R4A source-verified map plus Owner-approved R4B implementation contract and bounded
-R4B.1 safety correction; ADR-R4-001 is `ACCEPTED — OWNER APPROVED FOR R4B`
+R4B.1/R4B.2 safety corrections; ADR-R4-001 is `ACCEPTED — OWNER APPROVED FOR R4B`
 
 **Exact accepted base:** `a413214f18c47896f735bf104e9297cb99889d2d`
 
@@ -48,7 +48,24 @@ controlled-input API defect. R4B.1 does not revise the ADR:
 
 No model or migration changed; sole Alembic head remains `20261030_0069`. The local correction is
 `PASS` at application/browser harness `28f01906769a52f584df429f52300e00bc7c16cd`; independent
-R4B.1 acceptance and production remain pending/`NOT TESTED`.
+review accepted these correction groups but recorded R4B.1 `NEEDS FIX` for the cancellation boundary
+described below. Production remains pending/`NOT TESTED`.
+
+### R4B.2 cancellation correction
+
+R4B.2 preserves the accepted attempt-owned namespace and winner rules while closing graceful
+worker cancellation. Each storage `PUT` is shielded because cancelling an `asyncio.to_thread` S3
+call cannot stop its underlying thread. Cancellation receives a bounded settle window, then exact
+reference-aware cleanup removes only unadopted keys. Database-adopted original/derivative keys and
+the durable completed result remain unchanged; cancellation is propagated rather than reported as
+restore success.
+
+If the write exceeds the foreground bound, an in-process reconciliation retains a strong task
+reference and exact restore/attempt/key identity. A failed exact delete emits the same actionable
+identity for retry. This is not a general durable cleanup queue and does not claim protection from
+abrupt host loss. Final local evidence is `PASS` at tested backend application `e5180da` and
+browser/evidence harness `452ba17`; independent R4B.2 acceptance remains pending. No model or
+migration changed; sole/current head remains `20261030_0069`.
 
 This document uses these labels:
 

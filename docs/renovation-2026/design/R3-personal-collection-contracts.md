@@ -6,7 +6,8 @@
 accepted at `57fda5ac552df68854d4a9d5d69e7469307451e4`; cumulative R3C independently accepted at
 `6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; original R3D `NEEDS FIX` remains historical and
 cumulative R3D/R3D.1 is independently accepted at
-`4596932b3ee4483db8797cfaa986fe3ad842058b`; R3E is local `PASS` pending independent acceptance
+`4596932b3ee4483db8797cfaa986fe3ad842058b`; independent R3E review required R3E.1, which is local
+`PASS` pending independent acceptance
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -31,7 +32,9 @@ missing editor-identity gallery boundary and separate explicit Collection naviga
 return-to-origin. Cumulative R3C was then independently accepted at `6dfd3a2...`. R3D implemented
 the one-Collection Navigator, R3D.1 closed its independently found corrections, and cumulative
 R3D/R3D.1 was accepted at `4596932b...`. R3E separately implements selected-owned browsing in
-sections 7–8. R3F and later work still require separate authorization.
+sections 7–8. Independent review then required R3E.1 to preserve rejected scope through every
+control/async continuation and restore inactive-category read compatibility. R3F and later work
+still require separate authorization.
 
 The following labels are used throughout:
 
@@ -355,6 +358,13 @@ filter implementation indefinitely.
   owner's Collection name ordering.
 - Default Collection-page scope remains the actual active default Collection. “All Collections” is
   an explicit choice, not a fallback for a broken default invariant.
+- A requested malformed, contradictory, oversized, empty or unavailable scope remains invalid
+  until explicit valid chooser Apply or real valid navigation. It cannot broaden to All/default/
+  previous scope through Retry, Refresh, Clear, filters, sorting, paging or late Collection/
+  metadata/item work. Omitted scope alone retains the compatible default-Collection entry.
+- Scope validity and every dependent async continuation share the complete navigation and
+  component-lifetime boundary. Obsolete success, error and finalizer paths cannot write state/URL
+  or start another request. A valid scope's transient network error retains ordinary Retry.
 - Page ordering is the requested sort plus item UUID. Each physical item appears once by its own
   ID. Two items linked to the same Catalogue UUID remain two results.
 - Existing page/total semantics remain offset-based. It is a live view:
@@ -552,9 +562,10 @@ server schema, IndexedDB version, localization or style changed.
 
 ### R3E — Selected-owned Collection browsing
 
-- **Current state:** local repository/package `PASS` on `codex/renovation-r3e`; backend
+- **Current state:** local repository/package `PASS` on `codex/renovation-r3e`; independent review
+  retained its evidence but marked it `NEEDS FIX`; backend
   `c565940913a68eed9805b633746cfb09b7e8575c`, tested application/browser harness
-  `cca2370083dddf2a6c0286bf8a1c3bd2c80b5019`; independent acceptance pending.
+  `cca2370083dddf2a6c0286bf8a1c3bd2c80b5019`.
 - **Outcome:** one, several or all owned server Collections share the same Navigator, filters and
   page-bounded image resolver.
 - **In:** repeated normalized ID scope (`50` unique / `100` raw), all-or-nothing ownership,
@@ -565,6 +576,26 @@ server schema, IndexedDB version, localization or style changed.
 - **Evidence:** focused PostgreSQL `3/3`, Angular/Router `70/70`, full Angular `653/653`, real
   isolated browser `1/1`, RU/EN `3,668/3,668`, fixed five/six-query 10k pages, four inspected
   originals, web/native builds and unchanged sole head `20261030_0068`.
+
+### R3E.1 — Scope recovery and inactive-category compatibility
+
+- **Current state:** local repository/package `PASS` on `codex/renovation-r3e1`; tested application
+  `e7a424b2ec07923b85252b058aee6e5291e80f90`, browser/evidence harness
+  `68508db9fb6d98aded586ae007e09fc91b20a9e6`; independent acceptance pending.
+- **Outcome:** invalid/unavailable canonical scope remains authoritative until deliberate valid
+  recovery, and all scope-dependent requests share navigation/lifetime fencing. Existing inactive
+  category assignments remain readable without weakening assignment commands.
+- **In:** blocked fallback serialization/requests, valid chooser recovery, same-signature Back,
+  `50`-choice draft feedback, Collection/category/item continuation fencing and exact inactive
+  category owner/scope validation.
+- **Out:** Navigator redesign, taxonomy changes, Analytics, local/server union and schema changes.
+- **Read/write distinction:** inactive category is valid only when it proves an existing exact
+  owner/scope read filter. `_active_category` continues to require active status for create or
+  changed assignment; unrelated edits may retain an unchanged inactive assignment.
+- **Evidence:** red frontend `5 failed / 45 passed` plus one real PostgreSQL failure; final focused
+  Angular/Router `77/77`, full Angular `660/660`, focused PostgreSQL `4/4`, real browser `1/1`,
+  RU/EN `3,669/3,669`, two inspected changed-state originals, optimized web/native builds and
+  unchanged sole/current head `20261030_0068`.
 
 ### R3F — Selected-owned Collection Analytics
 

@@ -2812,7 +2812,9 @@ class CollectionItem(TimestampMixin, Base):
         ),
         CheckConstraint(
             "(deleted_at IS NULL AND purge_after IS NULL) OR "
-            "(deleted_at IS NOT NULL AND purge_after IS NOT NULL AND archived_at IS NOT NULL)",
+            "(deleted_at IS NOT NULL AND purge_after IS NOT NULL AND "
+            "((lifecycle_status = 'owned' AND archived_at IS NULL) OR "
+            "(lifecycle_status <> 'owned' AND archived_at IS NOT NULL)))",
             name="ck_collection_items_deletion_state",
         ),
         Index("ix_collection_items_owner_collection", "owner_user_id", "collection_id"),
@@ -2885,6 +2887,7 @@ class CollectionItem(TimestampMixin, Base):
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     purge_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    deletion_generation_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
 
 
 class CollectionItemExchangeOffer(TimestampMixin, Base):

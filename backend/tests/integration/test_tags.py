@@ -13,6 +13,7 @@ from tests.integration.test_collections_items import (
     ORIGIN,
     _register_verify_login,
 )
+from tests.removal_commands import remove_item, restore_payload
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -297,11 +298,8 @@ async def test_tag_assignments_survive_item_lifecycle_until_final_cascade(
             f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
         )
     ).status_code == 200
-    assert (
-        await client.post(
-            f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
-        )
-    ).status_code == 200
+    deleted, _ = await remove_item(client, headers, item_id, purpose="terminal_archive")
+    assert deleted.status_code == 200
     async with database.sessions() as session:
         assert await session.scalar(
             select(CollectionItemTag.tag_id).where(
@@ -309,7 +307,11 @@ async def test_tag_assignments_survive_item_lifecycle_until_final_cascade(
             )
         ) == UUID(tag_id)
     assert (
-        await client.post(f"/api/v1/items/{item_id}/restore", headers=headers, json={})
+        await client.post(
+            f"/api/v1/items/{item_id}/restore",
+            headers=headers,
+            json=restore_payload(deleted.json()),
+        )
     ).status_code == 200
     async with database.sessions.begin() as session:
         item = await session.get(CollectionItem, UUID(item_id))

@@ -18,6 +18,11 @@ from sqlalchemy import Date, DateTime, LargeBinary, Numeric, select
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from scale_model_collection.collection_item_recovery import (
+    RECOVERY_PERIOD,
+    DeletionPurpose,
+    enqueue_collection_item_purge,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.media_processing import ImageRejected, ProcessedImage, process_image
 from scale_model_collection.models import (
@@ -498,6 +503,53 @@ def _deterministic_id(restore_id: UUID, kind: str, old_id: object) -> UUID:
     return uuid5(restore_id, f"{kind}:{old_id}")
 
 
+def _source_deletion_purpose(source: dict[str, Any]) -> DeletionPurpose | None:
+    """Validate one Portable item state and classify only what its row proves."""
+
+    lifecycle = source.get("lifecycle_status")
+    archived = source.get("archived_at") is not None
+    deleted = source.get("deleted_at") is not None
+    purge_after = source.get("purge_after") is not None
+    if deleted != purge_after:
+        raise RestoreRejected("RESTORE_ITEM_DELETION_STATE_INVALID")
+    if lifecycle == "owned" and archived:
+        raise RestoreRejected("RESTORE_ITEM_ARCHIVE_STATE_INVALID")
+    if not deleted:
+        return None
+    if lifecycle == "owned" and not archived:
+        return "mistaken_entry"
+    if lifecycle in {"sold", "exchanged", "gifted", "lost", "disposed"} and archived:
+        return "terminal_archive"
+    raise RestoreRejected("RESTORE_ITEM_DELETION_STATE_INVALID")
+
+
+def _validate_source_item_states(archive: InspectedArchive) -> dict[UUID, DeletionPurpose | None]:
+    return {
+        _require_uuid(source["id"]): _source_deletion_purpose(source)
+        for source in archive.tables["CollectionItems"]
+    }
+
+
+async def _completed_restore_result(
+    sessions: async_sessionmaker[AsyncSession],
+    *,
+    restore_id: UUID,
+    owner_user_id: UUID,
+) -> dict[str, object] | None:
+    async with sessions() as session:
+        row = await session.scalar(
+            select(PortableRestoreJob).where(
+                PortableRestoreJob.id == restore_id,
+                PortableRestoreJob.owner_user_id == owner_user_id,
+                PortableRestoreJob.status == RestoreStatus.COMPLETED,
+                PortableRestoreJob.applied_at.is_not(None),
+            )
+        )
+        if row is None:
+            return None
+        return dict(row.result_json)
+
+
 def _unique_restore_name(source: str, requested: str | None, index: int, total: int) -> str:
     base = requested.strip() if requested and total == 1 else f"{source} — restored"
     if total > 1 and requested:
@@ -607,21 +659,29 @@ async def apply_restore(
         directory, path, archive = await _download_and_inspect(storage, settings, key=source_key)
         if archive.sha256 != expected_sha256:
             raise RestoreRejected("RESTORE_SOURCE_CHANGED")
+        source_deletion_purposes = _validate_source_item_states(archive)
         photos = await asyncio.to_thread(
             _prepare_photos, path, archive, settings, restore_id=restore_id
         )
         uploaded = await _upload_photos(
             storage, photos, restore_id=restore_id, owner_user_id=owner_user_id
         )
-        result = await _apply_database(
+        await _apply_database(
             sessions,
             archive,
             photos,
+            settings=settings,
+            source_deletion_purposes=source_deletion_purposes,
             restore_id=restore_id,
             owner_user_id=owner_user_id,
             requested_name=requested_name,
         )
     except RestoreRejected as exc:
+        completed = await _completed_restore_result(
+            sessions, restore_id=restore_id, owner_user_id=owner_user_id
+        )
+        if completed is not None:
+            return "restore-completed"
         for key in reversed(uploaded):
             await storage.delete(key=key)
         async with sessions.begin() as session:
@@ -636,6 +696,11 @@ async def apply_restore(
                 row.error_code = exc.code
         return f"rejected:{exc.code}"
     except Exception:
+        completed = await _completed_restore_result(
+            sessions, restore_id=restore_id, owner_user_id=owner_user_id
+        )
+        if completed is not None:
+            return "restore-completed"
         for key in reversed(uploaded):
             await storage.delete(key=key)
         raise
@@ -643,23 +708,6 @@ async def apply_restore(
         if directory is not None:
             directory.cleanup()
 
-    async with sessions.begin() as session:
-        row = (
-            await session.execute(
-                select(PortableRestoreJob)
-                .where(
-                    PortableRestoreJob.id == restore_id,
-                    PortableRestoreJob.owner_user_id == owner_user_id,
-                )
-                .with_for_update()
-            )
-        ).scalar_one_or_none()
-        if row is None:
-            return "restore-missing-after-apply"
-        row.result_json = result
-        row.applied_at = utcnow()
-        row.status = RestoreStatus.COMPLETED
-        row.error_code = None
     return "restore-applied"
 
 
@@ -668,6 +716,8 @@ async def _apply_database(
     archive: InspectedArchive,
     photos: list[PreparedPhoto],
     *,
+    settings: Settings,
+    source_deletion_purposes: dict[UUID, DeletionPurpose | None],
     restore_id: UUID,
     owner_user_id: UUID,
     requested_name: str | None,
@@ -701,15 +751,22 @@ async def _apply_database(
     warnings = list(archive.warnings)
     restored_wishlist = 0
     async with sessions.begin() as session:
-        existing = await session.scalar(
-            select(PortableRestoreJob.id).where(
-                PortableRestoreJob.id == restore_id,
-                PortableRestoreJob.owner_user_id == owner_user_id,
-                PortableRestoreJob.applied_at.is_not(None),
+        restore_job = (
+            await session.execute(
+                select(PortableRestoreJob)
+                .where(
+                    PortableRestoreJob.id == restore_id,
+                    PortableRestoreJob.owner_user_id == owner_user_id,
+                )
+                .with_for_update()
             )
-        )
-        if existing is not None:
-            raise RestoreRejected("RESTORE_ALREADY_APPLIED")
+        ).scalar_one_or_none()
+        if restore_job is None:
+            raise RestoreRejected("RESTORE_JOB_MISSING")
+        if restore_job.status == RestoreStatus.COMPLETED and restore_job.applied_at is not None:
+            return dict(restore_job.result_json)
+        if restore_job.status != RestoreStatus.APPLYING:
+            raise RestoreRejected("RESTORE_APPLY_STATE_INVALID")
         compatible_catalogue, catalogue_warnings = await _compatible_catalogue_ids(
             session, tables["CatalogueReferences"]
         )
@@ -796,6 +853,7 @@ async def _apply_database(
                 )
             )
         await session.flush()
+        restore_now = utcnow()
         for source in tables["CollectionItems"]:
             old_id = _require_uuid(source["id"])
             old_collection = _require_uuid(source["collection_id"])
@@ -809,6 +867,14 @@ async def _apply_database(
                 if source.get("category_id") is not None
                 else None
             )
+            deletion_purpose = source_deletion_purposes[old_id]
+            deletion_generation_id = (
+                _deterministic_id(restore_id, "deletion-generation", old_id)
+                if deletion_purpose is not None
+                else None
+            )
+            deleted_at = restore_now if deletion_purpose is not None else None
+            purge_after = restore_now + RECOVERY_PERIOD if deletion_purpose is not None else None
             session.add(
                 CollectionItem(
                     **_converted(
@@ -821,6 +887,9 @@ async def _apply_database(
                             "catalogue_item_id",
                             "category_id",
                             "visibility",
+                            "deleted_at",
+                            "purge_after",
+                            "deletion_generation_id",
                         },
                     ),
                     id=item_map[old_id],
@@ -831,8 +900,27 @@ async def _apply_database(
                     ),
                     category_id=category_map.get(old_category) if old_category else None,
                     visibility="private",
+                    deleted_at=deleted_at,
+                    purge_after=purge_after,
+                    deletion_generation_id=deletion_generation_id,
                 )
             )
+            if (
+                deletion_purpose is not None
+                and deletion_generation_id is not None
+                and deleted_at is not None
+                and purge_after is not None
+            ):
+                enqueue_collection_item_purge(
+                    session,
+                    settings=settings,
+                    item_id=item_map[old_id],
+                    owner_user_id=owner_user_id,
+                    generation_id=deletion_generation_id,
+                    purpose=deletion_purpose,
+                    deleted_at=deleted_at,
+                    purge_after=purge_after,
+                )
         await session.flush()
 
         for source in tables["ItemTags"]:
@@ -1065,20 +1153,25 @@ async def _apply_database(
             )
             restored_wishlist += 1
         await session.flush()
-    return {
-        "source_sha256": archive.sha256.hex(),
-        "collection_ids": [str(value) for value in collection_map.values()],
-        "collections_created": len(collection_map),
-        "items_created": len(item_map),
-        "photos_restored": len(photos),
-        "catalogue_links_restored": sum(
-            row.get("catalogue_item_id") is not None
-            and _require_uuid(row["catalogue_item_id"]) in compatible_catalogue
-            for row in tables["CollectionItems"]
-        ),
-        "wishlist_rows_restored": restored_wishlist,
-        "warnings": warnings,
-    }
+        result: dict[str, object] = {
+            "source_sha256": archive.sha256.hex(),
+            "collection_ids": [str(value) for value in collection_map.values()],
+            "collections_created": len(collection_map),
+            "items_created": len(item_map),
+            "photos_restored": len(photos),
+            "catalogue_links_restored": sum(
+                row.get("catalogue_item_id") is not None
+                and _require_uuid(row["catalogue_item_id"]) in compatible_catalogue
+                for row in tables["CollectionItems"]
+            ),
+            "wishlist_rows_restored": restored_wishlist,
+            "warnings": warnings,
+        }
+        restore_job.result_json = result
+        restore_job.applied_at = utcnow()
+        restore_job.status = RestoreStatus.COMPLETED
+        restore_job.error_code = None
+    return result
 
 
 async def expire_restore(

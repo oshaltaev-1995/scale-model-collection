@@ -37,6 +37,7 @@ from scale_model_collection.catalogue_quick_publish import (
     mark_quick_publish_terminal,
     mark_quick_publish_worker_failure,
 )
+from scale_model_collection.collection_item_recovery import deletion_purpose
 from scale_model_collection.community_media import (
     PostMediaError,
     delete_post_media_objects,
@@ -1210,6 +1211,28 @@ class Worker:
             raise PermanentEmailError("invalid collection-item purge payload") from exc
         if deleted_at.tzinfo is None:
             raise PermanentEmailError("invalid collection-item purge timestamp")
+        raw_generation_id = payload.get("deletion_generation_id")
+        raw_purpose = payload.get("purpose")
+        try:
+            generation_id = UUID(str(raw_generation_id)) if raw_generation_id is not None else None
+        except (TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid collection-item purge generation") from exc
+        if generation_id is not None and raw_purpose not in {
+            "mistaken_entry",
+            "terminal_archive",
+        }:
+            raise PermanentEmailError("invalid collection-item purge purpose")
+
+        def generation_matches(item: CollectionItem) -> bool:
+            if item.deleted_at != deleted_at:
+                return False
+            if generation_id is None:
+                return item.deletion_generation_id is None
+            return (
+                item.deletion_generation_id == generation_id
+                and deletion_purpose(item) == raw_purpose
+            )
+
         async with self.sessions.begin() as session:
             item = (
                 await session.execute(
@@ -1223,7 +1246,7 @@ class Worker:
             ).scalar_one_or_none()
             if item is None:
                 return "already-purged"
-            if item.deleted_at != deleted_at:
+            if not generation_matches(item):
                 return "stale-delete-generation"
             now = await database_now(session)
             if item.purge_after is None or item.purge_after > now:
@@ -1276,7 +1299,7 @@ class Worker:
             ).scalar_one_or_none()
             if item is None:
                 return "already-purged"
-            if item.deleted_at != deleted_at:
+            if not generation_matches(item):
                 return "stale-delete-generation"
             now = await database_now(session)
             if item.purge_after is None or item.purge_after > now:

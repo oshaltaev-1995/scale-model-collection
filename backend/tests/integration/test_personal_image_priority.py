@@ -17,6 +17,7 @@ from tests.integration.test_catalogue_media import (
     _submit,
 )
 from tests.integration.test_private_media import MemoryStorage, _upload_ready
+from tests.removal_commands import remove_item, restore_payload
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_merges import build_merge_preview, execute_catalogue_merge
@@ -513,14 +514,14 @@ async def test_item_mutation_responses_keep_authoritative_catalogue_projection(
             json={"confirmed": True},
         )
     ).status_code == 200
-    deleted = await owner.post(
-        f"/api/v1/items/{item_id}/soft-delete",
-        headers=owner_headers,
-        json={"confirmed": True},
-    )
+    deleted, _ = await remove_item(owner, owner_headers, item_id, purpose="terminal_archive")
     assert deleted.status_code == 200, deleted.text
     _assert_catalogue_projection(deleted.json(), catalogue_media_id)
-    restored = await owner.post(f"/api/v1/items/{item_id}/restore", headers=owner_headers, json={})
+    restored = await owner.post(
+        f"/api/v1/items/{item_id}/restore",
+        headers=owner_headers,
+        json=restore_payload(deleted.json()),
+    )
     assert restored.status_code == 200, restored.text
     assert restored.json()["deleted_at"] is None
     _assert_catalogue_projection(restored.json(), catalogue_media_id)

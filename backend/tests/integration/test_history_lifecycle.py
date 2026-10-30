@@ -10,6 +10,7 @@ from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
 from tests.destructive_safety import isolated_database_url
+from tests.removal_commands import removal_payload, remove_item, restore_payload
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -18,6 +19,7 @@ from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker
 from scale_model_collection.models import (
     Acquisition,
+    AuditEvent,
     BackgroundJob,
     CollectionItem,
     CustomEvent,
@@ -641,9 +643,12 @@ async def test_archive_soft_delete_restore_and_idempotent_purge(
         f"/api/v1/items/{owned_id}/archive", headers=headers, json={"confirmed": True}
     )
     assert rejected.status_code == 409
+    owned_snapshot = (await client.get(f"/api/v1/items/{owned_id}")).json()
     assert (
         await client.post(
-            f"/api/v1/items/{owned_id}/soft-delete", headers=headers, json={"confirmed": True}
+            f"/api/v1/items/{owned_id}/soft-delete",
+            headers=headers,
+            json=removal_payload(owned_snapshot, purpose="terminal_archive"),
         )
     ).status_code == 409
 
@@ -660,10 +665,17 @@ async def test_archive_soft_delete_restore_and_idempotent_purge(
             f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
         )
     ).status_code == 200
-    deleted = await client.post(
-        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
+    deleted, first_delete_payload = await remove_item(
+        client, headers, item_id, purpose="terminal_archive"
     )
     assert deleted.status_code == 200 and deleted.json()["purge_after"] is not None
+    repeated = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete",
+        headers=headers,
+        json=first_delete_payload,
+    )
+    assert repeated.status_code == 200
+    assert repeated.json()["deleted_at"] == deleted.json()["deleted_at"]
     assert (await client.get(f"/api/v1/items/{item_id}")).status_code == 404
     assert (
         await client.get(f"/api/v1/collections/{collection_id}/items", params={"view": "archive"})
@@ -671,17 +683,29 @@ async def test_archive_soft_delete_restore_and_idempotent_purge(
     assert (
         await client.get(f"/api/v1/collections/{collection_id}/items", params={"view": "deleted"})
     ).json()["total"] == 1
-    restored = await client.post(f"/api/v1/items/{item_id}/restore", headers=headers, json={})
+    first_restore_payload = restore_payload(deleted.json())
+    restored = await client.post(
+        f"/api/v1/items/{item_id}/restore", headers=headers, json=first_restore_payload
+    )
     assert restored.status_code == 200
     assert restored.json()["archived_at"] is not None and restored.json()["deleted_at"] is None
     assert (
         await client.get(f"/api/v1/collections/{collection_id}/items", params={"view": "archive"})
     ).json()["total"] == 1
 
-    deleted_again = await client.post(
-        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
+    deleted_again, second_delete_payload = await remove_item(
+        client, headers, item_id, purpose="terminal_archive"
     )
     assert deleted_again.status_code == 200
+    assert (
+        second_delete_payload["deletion_generation_id"]
+        != first_delete_payload["deletion_generation_id"]
+    )
+    stale_restore = await client.post(
+        f"/api/v1/items/{item_id}/restore", headers=headers, json=first_restore_payload
+    )
+    assert stale_restore.status_code == 409
+    assert stale_restore.json()["detail"]["code"] == "ITEM_STATE_STALE"
     async with database.sessions.begin() as session:
         past = utcnow() - timedelta(seconds=1)
         await session.execute(
@@ -713,6 +737,117 @@ async def test_archive_soft_delete_restore_and_idempotent_purge(
             )
         ).scalars()
         assert all(job.status == JobStatus.SUCCEEDED for job in purge_jobs)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("holding_role", ["collection", "duplicate"])
+async def test_mistaken_entry_exact_generation_repeat_and_aba_safety(
+    phase3_context: tuple[AsyncClient, Database, Settings], holding_role: str
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client,
+        database,
+        settings,
+        email=f"mistaken-{holding_role}@example.com",
+    )
+    collection_id, item_id = await _create_item(client, headers, name=f"Mistaken {holding_role}")
+    if holding_role == "duplicate":
+        moved = await client.post(
+            f"/api/v1/items/{item_id}/holding-role",
+            headers=headers,
+            json={"holding_role": "duplicate"},
+        )
+        assert moved.status_code == 200
+
+    before = (await client.get(f"/api/v1/items/{item_id}")).json()
+    first_payload = removal_payload(before, purpose="mistaken_entry")
+    first = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json=first_payload
+    )
+    assert first.status_code == 200, first.text
+    first_deleted = first.json()
+    assert first_deleted["lifecycle_status"] == "owned"
+    assert first_deleted["holding_role"] == holding_role
+    assert first_deleted["archived_at"] is None
+    assert first_deleted["deletion_generation_id"] == first_payload["deletion_generation_id"]
+    first_deadline = first_deleted["purge_after"]
+
+    repeated = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json=first_payload
+    )
+    assert repeated.status_code == 200
+    assert repeated.json()["purge_after"] == first_deadline
+    deleted_page = await client.get(
+        f"/api/v1/collections/{collection_id}/items", params={"view": "deleted"}
+    )
+    assert deleted_page.status_code == 200
+    assert [row["id"] for row in deleted_page.json()["items"]] == [item_id]
+
+    async with database.sessions() as session:
+        purge_jobs = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(BackgroundJob)
+                .where(BackgroundJob.kind == "purge_collection_item")
+            )
+            or 0
+        )
+        delete_audits = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(AuditEvent)
+                .where(
+                    AuditEvent.resource_id == item_id,
+                    AuditEvent.action == "item.soft_deleted",
+                )
+            )
+            or 0
+        )
+        dispositions = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(Disposition)
+                .where(Disposition.collection_item_id == item_id)
+            )
+            or 0
+        )
+    assert (purge_jobs, delete_audits, dispositions) == (1, 1, 0)
+
+    first_restore_payload = restore_payload(first_deleted)
+    restored = await client.post(
+        f"/api/v1/items/{item_id}/restore", headers=headers, json=first_restore_payload
+    )
+    assert restored.status_code == 200
+    assert restored.json()["id"] == item_id
+    assert restored.json()["holding_role"] == holding_role
+    assert restored.json()["deleted_at"] is None
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/restore",
+            headers=headers,
+            json=first_restore_payload,
+        )
+    ).status_code == 200
+
+    stale_remove = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json=first_payload
+    )
+    assert stale_remove.status_code == 409
+    assert stale_remove.json()["detail"]["code"] == "ITEM_STATE_STALE"
+
+    current = (await client.get(f"/api/v1/items/{item_id}")).json()
+    second_payload = removal_payload(current, purpose="mistaken_entry")
+    second = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json=second_payload
+    )
+    assert second.status_code == 200
+    assert second.json()["deletion_generation_id"] != first_deleted["deletion_generation_id"]
+    stale_restore = await client.post(
+        f"/api/v1/items/{item_id}/restore", headers=headers, json=first_restore_payload
+    )
+    assert stale_restore.status_code == 409
+    assert stale_restore.json()["detail"]["code"] == "ITEM_STATE_STALE"
 
 
 @pytest.mark.integration
@@ -903,11 +1038,8 @@ async def test_phase3_resources_are_tenant_scoped(
             f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
         )
     ).status_code == 200
-    assert (
-        await owner.post(
-            f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
-        )
-    ).status_code == 200
+    deleted, delete_payload = await remove_item(owner, headers, item_id, purpose="terminal_archive")
+    assert deleted.status_code == 200
     other = AsyncClient(
         transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
     )
@@ -960,14 +1092,18 @@ async def test_phase3_resources_are_tenant_scoped(
             await other.post(
                 f"/api/v1/items/{item_id}/soft-delete",
                 headers=other_headers,
-                json={"confirmed": True},
+                json=delete_payload,
             )
         ).status_code == 404
         assert (
             await other.post(f"/api/v1/items/{item_id}/unarchive", headers=other_headers, json={})
         ).status_code == 404
         assert (
-            await other.post(f"/api/v1/items/{item_id}/restore", headers=other_headers, json={})
+            await other.post(
+                f"/api/v1/items/{item_id}/restore",
+                headers=other_headers,
+                json=restore_payload(deleted.json()),
+            )
         ).status_code == 404
         assert (await other.get(f"/api/v1/items/{item_id}/timeline")).status_code == 404
         assert (await other.get(f"/api/v1/items/{item_id}/custom-events")).status_code == 404

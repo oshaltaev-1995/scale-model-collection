@@ -376,6 +376,8 @@ class ItemResponse(BaseModel):
     archived_at: datetime | None
     deleted_at: datetime | None
     purge_after: datetime | None
+    deletion_generation_id: UUID | None
+    updated_at: datetime
     primary_media_id: UUID | None = None
     primary_thumbnail_url: str | None = None
     primary_thumbnail_expires_at: datetime | None = None
@@ -579,6 +581,8 @@ def _item_response(
         archived_at=item.archived_at,
         deleted_at=item.deleted_at,
         purge_after=item.purge_after,
+        deletion_generation_id=item.deletion_generation_id,
+        updated_at=item.updated_at,
         primary_media_id=personal.media_id if personal is not None else None,
         primary_thumbnail_url=(
             personal.url if include_legacy_thumbnail and personal is not None else None

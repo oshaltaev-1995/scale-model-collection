@@ -16,6 +16,7 @@ from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
 from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
+from tests.removal_commands import remove_item, restore_payload
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -894,11 +895,8 @@ async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cle
             f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
         )
     ).status_code == 200
-    assert (
-        await client.post(
-            f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
-        )
-    ).status_code == 200
+    deleted, _ = await remove_item(client, headers, item_id, purpose="terminal_archive")
+    assert deleted.status_code == 200
     assert set(storage.objects) == initial_keys
     assert (await client.get(f"/api/v1/items/{item_id}/media")).status_code == 404
     assert (
@@ -910,17 +908,18 @@ async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cle
     ).status_code == 404
 
     assert (
-        await client.post(f"/api/v1/items/{item_id}/restore", headers=headers, json={})
+        await client.post(
+            f"/api/v1/items/{item_id}/restore",
+            headers=headers,
+            json=restore_payload(deleted.json()),
+        )
     ).status_code == 200
     restored = (await client.get(f"/api/v1/items/{item_id}/media")).json()
     assert len(restored) == 1 and restored[0]["id"] == media_id
     assert set(storage.objects) == initial_keys
 
-    assert (
-        await client.post(
-            f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
-        )
-    ).status_code == 200
+    deleted_again, _ = await remove_item(client, headers, item_id, purpose="terminal_archive")
+    assert deleted_again.status_code == 200
     async with database.sessions.begin() as session:
         await session.execute(
             text(

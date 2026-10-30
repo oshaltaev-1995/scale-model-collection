@@ -12,6 +12,7 @@ from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text
 from tests.destructive_safety import isolated_database_url
+from tests.removal_commands import remove_item
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -996,11 +997,8 @@ async def test_fulfilled_wishlist_survives_permanent_collection_item_purge(
             f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
         )
     ).status_code == 200
-    assert (
-        await client.post(
-            f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
-        )
-    ).status_code == 200
+    removed, _ = await remove_item(client, headers, item_id, purpose="terminal_archive")
+    assert removed.status_code == 200
 
     async with database.sessions.begin() as session:
         await session.execute(

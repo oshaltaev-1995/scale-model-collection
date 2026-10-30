@@ -19,6 +19,7 @@ from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
 from tests.destructive_safety import isolated_database_url
 
+from scale_model_collection import portable_restore as portable_restore_module
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -48,6 +49,7 @@ from scale_model_collection.models import (
     Media,
     PackagingRecord,
     PortableRestoreJob,
+    RestoreStatus,
     Tag,
     Valuation,
     WishlistItem,
@@ -1922,6 +1924,17 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
             session.add(item)
             items.append(item)
         await session.flush()
+        old_deleted_at = datetime(2024, 1, 1, tzinfo=UTC)
+        old_purge_after = datetime(2024, 1, 31, tzinfo=UTC)
+        source_owned_generation = uuid4()
+        source_terminal_generation = uuid4()
+        items[20].deleted_at = old_deleted_at
+        items[20].purge_after = old_purge_after
+        items[20].deletion_generation_id = source_owned_generation
+        items[21].archived_at = datetime(2024, 1, 2, tzinfo=UTC)
+        items[21].deleted_at = old_deleted_at
+        items[21].purge_after = old_purge_after
+        items[21].deletion_generation_id = source_terminal_generation
         session.add_all(
             [
                 Acquisition(
@@ -2137,6 +2150,48 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         assert all(
             item.id not in {UUID(row["id"]) for row in source_items} for item in restored_items
         )
+        restored_owned_deleted = next(
+            item for item in restored_items if item.private_notes == "private-20"
+        )
+        restored_terminal_deleted = next(
+            item for item in restored_items if item.private_notes == "private-21"
+        )
+        assert restored_owned_deleted.lifecycle_status == "owned"
+        assert restored_owned_deleted.archived_at is None
+        assert restored_terminal_deleted.lifecycle_status == "sold"
+        assert restored_terminal_deleted.archived_at is not None
+        for restored_deleted, source_generation in (
+            (restored_owned_deleted, source_owned_generation),
+            (restored_terminal_deleted, source_terminal_generation),
+        ):
+            assert restored_deleted.deleted_at is not None
+            assert restored_deleted.purge_after is not None
+            assert restored_deleted.deleted_at > old_purge_after
+            assert restored_deleted.purge_after - restored_deleted.deleted_at == timedelta(days=30)
+            assert restored_deleted.deletion_generation_id is not None
+            assert restored_deleted.deletion_generation_id != source_generation
+        purge_jobs = list(
+            (
+                await session.execute(
+                    select(BackgroundJob).where(
+                        BackgroundJob.kind == "purge_collection_item",
+                        BackgroundJob.idempotency_key.in_(
+                            [
+                                "collection_item:"
+                                f"{restored_owned_deleted.id}:generation:"
+                                f"{restored_owned_deleted.deletion_generation_id}",
+                                "collection_item:"
+                                f"{restored_terminal_deleted.id}:generation:"
+                                f"{restored_terminal_deleted.deletion_generation_id}",
+                            ]
+                        ),
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+        assert len(purge_jobs) == 2
         restored_media = list(
             (
                 await session.execute(
@@ -2213,6 +2268,170 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         await _register_login(other, database, settings, "restore-other@example.com")
         assert (await other.get(f"/api/v1/restores/{restore_id}")).status_code == 404
         assert (await other.get(f"/api/v1/collections/{restored_source.id}")).status_code == 404
+
+
+@pytest.mark.integration
+async def test_portable_apply_commit_boundary_is_atomic_and_retry_preserves_deleted_media(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "restore-boundary@example.com")
+    source_collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    source_item_id = uuid4()
+    source_media_id = uuid4()
+    source_body = _jpeg("purple")
+    old_deleted_at = datetime(2023, 1, 1, tzinfo=UTC)
+    old_purge_after = datetime(2023, 1, 31, tzinfo=UTC)
+    async with database.sessions.begin() as session:
+        owner_id = await session.scalar(
+            select(Collection.owner_user_id).where(Collection.id == source_collection_id)
+        )
+        assert owner_id is not None
+        source_key = f"originals/{owner_id}/{source_media_id}/original"
+        storage.objects[source_key] = source_body
+        session.add(
+            CollectionItem(
+                id=source_item_id,
+                owner_user_id=owner_id,
+                collection_id=source_collection_id,
+                name="Deleted source with photo",
+                lifecycle_status="owned",
+                holding_role="collection",
+                visibility="private",
+                deleted_at=old_deleted_at,
+                purge_after=old_purge_after,
+                deletion_generation_id=uuid4(),
+            )
+        )
+        session.add(
+            Media(
+                id=source_media_id,
+                owner_user_id=owner_id,
+                collection_item_id=source_item_id,
+                quarantine_storage_key=f"quarantine/{owner_id}/{source_media_id}/consumed",
+                original_storage_key=source_key,
+                original_filename="deleted-source.jpg",
+                declared_media_type="image/jpeg",
+                detected_media_type="image/jpeg",
+                byte_size=len(source_body),
+                width=120,
+                height=80,
+                processing_status="ready",
+                sort_order=0,
+                is_primary=True,
+                upload_expires_at=utcnow() + timedelta(hours=1),
+            )
+        )
+
+    export = await client.post(
+        "/api/v1/exports",
+        headers=headers,
+        json={"scope": "collection", "collection_id": str(source_collection_id)},
+    )
+    assert export.status_code == 201, export.text
+    export_id = export.json()["id"]
+    assert (
+        await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
+        == "ready"
+    )
+    archive_bytes = storage.objects[f"exports/{owner_id}/{export_id}/collection-export.zip"]
+
+    intent = await client.post(
+        "/api/v1/restores", headers=headers, json={"filename": "deleted-boundary.zip"}
+    )
+    assert intent.status_code == 201, intent.text
+    restore_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = archive_bytes
+    assert (
+        await client.post(f"/api/v1/restores/{restore_id}/finalize", headers=headers)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            PortableRestoreJob,
+            restore_id,
+            {"ready_to_apply", "failed"},
+        )
+        == "ready_to_apply"
+    )
+    preview = (await client.get(f"/api/v1/restores/{restore_id}")).json()
+
+    original_apply_database = portable_restore_module._apply_database
+    injected = False
+
+    async def interrupt_after_atomic_commit(*args: object, **kwargs: object) -> dict[str, object]:
+        nonlocal injected
+        result = await original_apply_database(*args, **kwargs)  # type: ignore[arg-type]
+        if not injected:
+            injected = True
+            raise RuntimeError("fault after atomic Portable commit")
+        return result
+
+    monkeypatch.setattr(
+        portable_restore_module,
+        "_apply_database",
+        interrupt_after_atomic_commit,
+    )
+    apply = await client.post(
+        f"/api/v1/restores/{restore_id}/apply",
+        headers=headers,
+        json={"source_sha256": preview["source_sha256"]},
+    )
+    assert apply.status_code == 200, apply.text
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            PortableRestoreJob,
+            restore_id,
+            {"completed", "failed"},
+        )
+        == "completed"
+    )
+    assert injected
+    repeated = await client.post(
+        f"/api/v1/restores/{restore_id}/apply",
+        headers=headers,
+        json={"source_sha256": preview["source_sha256"]},
+    )
+    assert repeated.status_code == 200
+    assert repeated.json()["status"] == RestoreStatus.COMPLETED
+
+    completed = (await client.get(f"/api/v1/restores/{restore_id}")).json()
+    restored_collection_id = UUID(completed["result"]["collection_ids"][0])
+    async with database.sessions() as session:
+        restored_items = list(
+            await session.scalars(
+                select(CollectionItem).where(CollectionItem.collection_id == restored_collection_id)
+            )
+        )
+        assert len(restored_items) == 1
+        restored_item = restored_items[0]
+        assert restored_item.id != source_item_id
+        assert restored_item.deleted_at is not None
+        assert restored_item.deleted_at > old_purge_after
+        assert restored_item.purge_after == restored_item.deleted_at + timedelta(days=30)
+        assert restored_item.deletion_generation_id is not None
+        purge_jobs = list(
+            await session.scalars(
+                select(BackgroundJob).where(
+                    BackgroundJob.kind == "purge_collection_item",
+                    BackgroundJob.idempotency_key == "collection_item:"
+                    f"{restored_item.id}:generation:{restored_item.deletion_generation_id}",
+                )
+            )
+        )
+        assert len(purge_jobs) == 1
+        restored_media = list(
+            await session.scalars(select(Media).where(Media.collection_item_id == restored_item.id))
+        )
+        assert len(restored_media) == 1
+        assert restored_media[0].original_storage_key is not None
+        assert storage.objects[restored_media[0].original_storage_key] == source_body
 
 
 @pytest.mark.integration

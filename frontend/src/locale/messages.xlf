@@ -29277,12 +29277,13 @@
       <trans-unit id="removeOutcomeHelp" datatype="html"><source> Record what happened. The model will remain in Former Items with its history. </source></trans-unit>
       <trans-unit id="backAction" datatype="html"><source>Back</source></trans-unit>
       <trans-unit id="mistakenRemovalRecovery" datatype="html"><source> The model will move to Recently Deleted. You can restore this same record for 30 days. </source></trans-unit>
-      <trans-unit id="mistakenRemovalConsequences" datatype="html"><source> After 30 days the record, its personal photos and attached history are permanently removed. Restoring may make previously stored public, share-link or Exchange settings effective again only when their current eligibility and consent rules still allow it. </source></trans-unit>
+      <trans-unit id="mistakenRemovalConsequences" datatype="html"><source> After that, the record, personal photos and history are permanently deleted. Existing public, share-link or Exchange access may become effective again after restore only if it is still valid; revoked access stays revoked. </source></trans-unit>
       <trans-unit id="moveToRecentlyDeleted" datatype="html"><source>Move to Recently Deleted</source></trans-unit>
       <trans-unit id="deletedMistakenEntry" datatype="html"><source>Added by mistake</source></trans-unit>
       <trans-unit id="deletedFormerItem" datatype="html"><source>Former item</source></trans-unit>
       <trans-unit id="recoverUntil" datatype="html"><source>Recover until <x id="RECOVERY_DEADLINE" equiv-text="this.display.dateTime(item.purge_after)"/></source></trans-unit>
       <trans-unit id="itemRecoveryExpired" datatype="html"><source>The 30-day recovery period has ended. This item can no longer be restored.</source></trans-unit>
+      <trans-unit id="itemRecoveryExpiredShort" datatype="html"><source> Recovery period ended </source></trans-unit>
       <trans-unit id="itemRemovalStale" datatype="html"><source>The item changed in another session. Review its current state before trying again.</source></trans-unit>
     </body>
   </file>

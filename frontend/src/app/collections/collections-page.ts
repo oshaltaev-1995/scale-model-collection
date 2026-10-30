@@ -1544,7 +1544,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return $localize`:@@moreItemActionsContext:More actions for ${itemName}:ITEM_NAME:`;
   }
 
-  protected loadItems(): void {
+  protected loadItems(preserveCurrentRows = false): void {
     if (
       this.destroyed ||
       this.scopeRecoveryRequired() ||
@@ -1556,10 +1556,12 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.itemRequest?.unsubscribe();
     const section = this.section();
     const isCurrent = section === 'collection' || section === 'duplicate';
-    this.items.set([]);
-    this.itemImageRecoveryStates.clear();
-    this.failedItemImages.set({});
-    this.total.set(0);
+    if (!preserveCurrentRows) {
+      this.items.set([]);
+      this.itemImageRecoveryStates.clear();
+      this.failedItemImages.set({});
+      this.total.set(0);
+    }
     this.itemsError.set('');
     this.loading.set(true);
     const query: ItemNavigatorInput = {
@@ -1653,7 +1655,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
             this.scopeRecoveryRequired()
           )
             return;
-          this.total.set(0);
+          if (!preserveCurrentRows) this.total.set(0);
           this.itemsError.set(this.navigatorErrorMessage(reason));
         },
       });
@@ -2626,17 +2628,88 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected softDelete(item: CollectionItem): void {
     const message = $localize`:@@deleteRecoveryConfirm:Delete this archived item? It will move to Recently Deleted and can be restored for 30 days. It is not permanently deleted now.`;
     if (!globalThis.confirm(message)) return;
+    const context = this.removalMutationContext(item.id);
     this.api.softDeleteItem(item, 'terminal_archive').subscribe({
-      next: () => this.loadCollections(this.appliedScope()),
-      error: (reason) => this.error.set(this.removalError(reason, false)),
+      next: (updated) => this.adoptListRemovalMutation(updated, context),
+      error: (reason) => {
+        if (this.removalMutationIsCurrent(context)) {
+          this.error.set(this.removalError(reason, false));
+        }
+      },
     });
   }
 
   protected restore(item: CollectionItem): void {
+    const context = this.removalMutationContext(item.id);
     this.api.restoreItem(item).subscribe({
-      next: () => this.loadCollections(this.appliedScope()),
-      error: (reason) => this.error.set(this.removalError(reason, true)),
+      next: (updated) => this.adoptListRemovalMutation(updated, context),
+      error: (reason) => {
+        if (this.removalMutationIsCurrent(context)) {
+          this.error.set(this.removalError(reason, true));
+        }
+      },
     });
+  }
+
+  private removalMutationContext(itemId: string): {
+    itemId: string;
+    navigationGeneration: number;
+    navigatorSignature: string;
+    sourceOwnedRole: 'collection' | 'duplicate' | null;
+  } {
+    const section = this.section();
+    return {
+      itemId,
+      navigationGeneration: this.navigationGeneration,
+      navigatorSignature: this.navigatorSignature(),
+      sourceOwnedRole: section === 'collection' || section === 'duplicate' ? section : null,
+    };
+  }
+
+  private removalMutationIsCurrent(context: {
+    itemId: string;
+    navigationGeneration: number;
+    navigatorSignature: string;
+    sourceOwnedRole: 'collection' | 'duplicate' | null;
+  }): boolean {
+    return (
+      this.navigationIsCurrent(context.navigationGeneration) &&
+      this.navigatorSignature() === context.navigatorSignature
+    );
+  }
+
+  private adoptListRemovalMutation(
+    updated: CollectionItem,
+    context: {
+      itemId: string;
+      navigationGeneration: number;
+      navigatorSignature: string;
+      sourceOwnedRole: 'collection' | 'duplicate' | null;
+    },
+  ): void {
+    if (!this.removalMutationIsCurrent(context) || updated.id !== context.itemId) return;
+    const contained = this.items().some((row) => row.id === updated.id);
+    const sourceOwnedRole = context.sourceOwnedRole;
+    this.items.update((rows) => rows.filter((row) => row.id !== updated.id));
+    if (contained) this.total.update((value) => Math.max(0, value - 1));
+    if (contained && updated.deleted_at !== null && sourceOwnedRole !== null) {
+      this.sectionCounts.update((counts) => ({
+        ...counts,
+        [sourceOwnedRole]: Math.max(0, counts[sourceOwnedRole] - 1),
+      }));
+    } else if (
+      contained &&
+      updated.deleted_at === null &&
+      updated.lifecycle_status === 'owned' &&
+      (updated.holding_role === 'collection' || updated.holding_role === 'duplicate')
+    ) {
+      this.sectionCounts.update((counts) => ({
+        ...counts,
+        [updated.holding_role]: counts[updated.holding_role] + 1,
+      }));
+    }
+    this.error.set('');
+    this.loadItems(true);
   }
 
   protected deletedKindLabel(item: CollectionItem): string {
@@ -2649,6 +2722,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return item.purge_after
       ? $localize`:@@recoverUntil:Recover until ${this.display.dateTime(item.purge_after)}:RECOVERY_DEADLINE:`
       : '';
+  }
+
+  protected recoveryAvailable(item: CollectionItem): boolean {
+    return !!item.purge_after && Date.parse(item.purge_after) > Date.now();
   }
 
   private removalError(reason: unknown, restoring: boolean): string {

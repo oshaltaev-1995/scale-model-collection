@@ -659,16 +659,22 @@
               }
             </div>
           } @else {
-            <button
-              class="primary"
-              type="button"
-              (click)="restore()"
-              [disabled]="historyActionPending()"
-              [attr.aria-busy]="historyActionPending()"
-              i18n="@@restoreAction"
-            >
-              Restore
-            </button>
+            @if (recoveryAvailable(current)) {
+              <button
+                class="primary"
+                type="button"
+                (click)="restore()"
+                [disabled]="historyActionPending()"
+                [attr.aria-busy]="historyActionPending()"
+                i18n="@@restoreAction"
+              >
+                Restore
+              </button>
+            } @else {
+              <p class="expired-recovery" role="status" i18n="@@itemRecoveryExpired">
+                The 30-day recovery period has ended. This item can no longer be restored.
+              </p>
+            }
           }
         </div>
       </div>
@@ -2552,12 +2558,19 @@
                 <button
                   class="primary"
                   type="button"
+                  data-dialog-initial-focus
+                  data-remove-outcome-choice
                   (click)="chooseRemovalOutcome()"
                   i18n="@@removeNoLongerOwned"
                 >
                   I no longer own this model
                 </button>
-                <button type="button" (click)="chooseMistakenEntry()" i18n="@@removeAddedByMistake">
+                <button
+                  type="button"
+                  data-remove-mistake-choice
+                  (click)="chooseMistakenEntry()"
+                  i18n="@@removeAddedByMistake"
+                >
                   I added it by mistake
                 </button>
               } @else if (removeStep() === 'outcome') {
@@ -2565,7 +2578,12 @@
                   Record what happened. The model will remain in Former Items with its history.
                 </p>
                 <div class="form-actions">
-                  <button type="button" (click)="openDisposition('sale')" i18n="@@sellAction">
+                  <button
+                    type="button"
+                    data-remove-outcome-first
+                    (click)="openDisposition('sale')"
+                    i18n="@@sellAction"
+                  >
                     Sell
                   </button>
                   <button
@@ -2605,15 +2623,15 @@
                   days.
                 </p>
                 <p class="warning" i18n="@@mistakenRemovalConsequences">
-                  After 30 days the record, its personal photos and attached history are permanently
-                  removed. Restoring may make previously stored public, share-link or Exchange
-                  settings effective again only when their current eligibility and consent rules
-                  still allow it.
+                  After that, the record, personal photos and history are permanently deleted.
+                  Existing public, share-link or Exchange access may become effective again after
+                  restore only if it is still valid; revoked access stays revoked.
                 </p>
                 <div class="form-actions">
                   <button
                     class="danger"
                     type="button"
+                    data-remove-confirm
                     (click)="confirmMistakenRemoval()"
                     [disabled]="historyActionPending()"
                     i18n="@@moveToRecentlyDeleted"

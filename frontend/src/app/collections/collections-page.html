@@ -1286,9 +1286,15 @@
                           </button>
                         }
                         @case ('deleted') {
-                          <button type="button" (click)="restore(item)" i18n="@@restore">
-                            Restore
-                          </button>
+                          @if (recoveryAvailable(item)) {
+                            <button type="button" (click)="restore(item)" i18n="@@restore">
+                              Restore
+                            </button>
+                          } @else {
+                            <span class="expired-recovery" i18n="@@itemRecoveryExpiredShort">
+                              Recovery period ended
+                            </span>
+                          }
                         }
                       }
                     </div>
@@ -1406,7 +1412,15 @@
                     </button>
                   }
                   @case ('deleted') {
-                    <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
+                    @if (recoveryAvailable(item)) {
+                      <button type="button" (click)="restore(item)" i18n="@@restore">
+                        Restore
+                      </button>
+                    } @else {
+                      <span class="expired-recovery" i18n="@@itemRecoveryExpiredShort">
+                        Recovery period ended
+                      </span>
+                    }
                   }
                 }
               </div>
@@ -1500,9 +1514,15 @@
                         Delete
                       </button>
                     } @else {
-                      <button type="button" (click)="restore(item)" i18n="@@restore">
-                        Restore
-                      </button>
+                      @if (recoveryAvailable(item)) {
+                        <button type="button" (click)="restore(item)" i18n="@@restore">
+                          Restore
+                        </button>
+                      } @else {
+                        <span class="expired-recovery" i18n="@@itemRecoveryExpiredShort">
+                          Recovery period ended
+                        </span>
+                      }
                     }
                   </div>
                 </details>

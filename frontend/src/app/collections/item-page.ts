@@ -2872,7 +2872,10 @@ export class ItemPage implements OnInit, OnDestroy {
     this.dialog.set(kind);
     setTimeout(() => {
       if (this.isCurrentEpisode(itemId, generation)) {
-        document.querySelector<HTMLElement>('.dialog button')?.focus();
+        (
+          document.querySelector<HTMLElement>('.dialog [data-dialog-initial-focus]') ??
+          document.querySelector<HTMLElement>('.dialog button')
+        )?.focus();
       }
     });
   }
@@ -2906,15 +2909,31 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected chooseRemovalOutcome(): void {
     this.removeStep.set('outcome');
+    this.focusRemoveControl('[data-remove-outcome-first]');
   }
 
   protected chooseMistakenEntry(): void {
     this.removeStep.set('mistake');
+    this.focusRemoveControl('[data-remove-confirm]');
   }
 
   protected resetRemoveChoice(): void {
+    const prior = this.removeStep();
     this.removeStep.set('choice');
     this.historyActionError.set('');
+    this.focusRemoveControl(
+      prior === 'mistake' ? '[data-remove-mistake-choice]' : '[data-remove-outcome-choice]',
+    );
+  }
+
+  private focusRemoveControl(selector: string): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
+    setTimeout(() => {
+      if (this.isCurrentEpisode(itemId, generation) && this.dialog() === 'remove') {
+        document.querySelector<HTMLElement>(`.dialog ${selector}`)?.focus();
+      }
+    });
   }
 
   protected openVoidDisposition(trigger?: EventTarget | null): void {
@@ -2936,7 +2955,12 @@ export class ItemPage implements OnInit, OnDestroy {
     const target = this.dialogReturnFocus;
     this.dialogReturnFocus = null;
     setTimeout(() => {
-      if (this.isCurrentEpisode(itemId, generation)) target?.focus();
+      if (this.isCurrentEpisode(itemId, generation)) {
+        (target?.isConnected
+          ? target
+          : document.querySelector<HTMLElement>('.icon-action')
+        )?.focus();
+      }
     });
   }
 
@@ -3022,6 +3046,10 @@ export class ItemPage implements OnInit, OnDestroy {
           }
         },
       });
+  }
+
+  protected recoveryAvailable(item: CollectionItem): boolean {
+    return !!item.purge_after && Date.parse(item.purge_after) > Date.now();
   }
 
   private loadCollectionData(item: CollectionItem): void {

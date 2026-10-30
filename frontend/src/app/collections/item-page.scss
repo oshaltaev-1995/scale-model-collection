@@ -1174,6 +1174,20 @@ app-item-page {
     color: var(--smc-danger);
   }
 
+  .dialog .danger:not(:disabled) {
+    border-width: 2px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--smc-danger) 18%, transparent);
+  }
+
+  .expired-recovery {
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
+    border-radius: 0.65rem;
+    color: var(--smc-muted);
+    margin: 0;
+    padding: 0.75rem;
+  }
+
   .item-tags {
     display: grid;
     gap: 0.5rem;

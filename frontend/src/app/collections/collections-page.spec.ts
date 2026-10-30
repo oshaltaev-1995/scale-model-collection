@@ -195,6 +195,8 @@ interface PageHarness {
   rememberItemReturn(itemId: string): void;
   activeFilterChips(): { key: string; label: string }[];
   removeFilterChip(key: string): void;
+  softDelete(item: CollectionItem): void;
+  restore(item: CollectionItem): void;
 }
 
 describe('CollectionsPage collection management', () => {
@@ -229,6 +231,8 @@ describe('CollectionsPage collection management', () => {
     createShareLink: ReturnType<typeof vi.fn>;
     revokeShareLink: ReturnType<typeof vi.fn>;
     regenerateShareLink: ReturnType<typeof vi.fn>;
+    softDeleteItem: ReturnType<typeof vi.fn>;
+    restoreItem: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -346,6 +350,17 @@ describe('CollectionsPage collection management', () => {
         }),
       ),
       regenerateShareLink: vi.fn(),
+      softDeleteItem: vi.fn((item: CollectionItem) =>
+        of({
+          ...item,
+          deleted_at: '2026-10-30T11:00:00Z',
+          purge_after: '2026-11-29T11:00:00Z',
+          deletion_generation_id: '11111111-1111-4111-8111-111111111111',
+        }),
+      ),
+      restoreItem: vi.fn((item: CollectionItem) =>
+        of({ ...item, deleted_at: null, purge_after: null }),
+      ),
     };
     await TestBed.configureTestingModule({
       imports: [CollectionsPage],
@@ -1610,6 +1625,113 @@ describe('CollectionsPage collection management', () => {
     expect(page.itemsError()).toBe('');
     expect(fixture.nativeElement.textContent).toContain('Recovered');
   });
+
+  it('adopts a confirmed list removal before a failed read refresh', () => {
+    const archived = {
+      ...createdItem('archived-item'),
+      lifecycle_status: 'sold' as const,
+      archived_at: '2026-10-01T10:00:00Z',
+    };
+    api.listItems.mockReturnValueOnce(of({ items: [archived], page: 1, page_size: 24, total: 1 }));
+    page.chooseSection('archive');
+    expect(page.items().map((item) => item.id)).toEqual(['archived-item']);
+    api.listItems.mockReturnValueOnce(throwError(() => new Error('refresh failed')));
+    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+
+    page.softDelete(archived);
+
+    expect(page.items()).toEqual([]);
+    expect(page.total()).toBe(0);
+    expect(page.itemsError()).toBe('Could not load items.');
+    expect(api.listCollections).toHaveBeenCalledTimes(1);
+  });
+
+  it('adopts a confirmed list restore before a failed read refresh', () => {
+    const deleted = {
+      ...createdItem('deleted-item'),
+      deleted_at: '2026-10-30T11:00:00Z',
+      purge_after: '2099-11-29T11:00:00Z',
+      deletion_generation_id: '33333333-3333-4333-8333-333333333333',
+    };
+    api.listItems.mockReturnValueOnce(of({ items: [deleted], page: 1, page_size: 24, total: 1 }));
+    page.chooseSection('deleted');
+    expect(page.items().map((item) => item.id)).toEqual(['deleted-item']);
+    api.listItems.mockReturnValueOnce(throwError(() => new Error('refresh failed')));
+
+    page.restore(deleted);
+
+    expect(page.items()).toEqual([]);
+    expect(page.total()).toBe(0);
+    expect(page.itemsError()).toBe('Could not load items.');
+    expect(api.listCollections).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignores delayed removal success and error after navigating to another Collection', () => {
+    const item = { ...createdItem('item-a'), collection_id: 'default' };
+    const delayedSuccess = new Subject<CollectionItem>();
+    api.softDeleteItem.mockReturnValueOnce(delayedSuccess.asObservable());
+    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+    page.softDelete(item);
+
+    page.selectCollection('second');
+    page.page.set(7);
+    page.collectionEditName = 'Unsaved B settings';
+    delayedSuccess.next({
+      ...item,
+      deleted_at: '2026-10-30T11:00:00Z',
+      purge_after: '2026-11-29T11:00:00Z',
+    });
+    delayedSuccess.complete();
+
+    expect(page.selectedId()).toBe('second');
+    expect(page.page()).toBe(7);
+    expect(page.collectionEditName).toBe('Unsaved B settings');
+    expect(page.error()).toBe('');
+
+    const delayedError = new Subject<CollectionItem>();
+    api.softDeleteItem.mockReturnValueOnce(delayedError.asObservable());
+    page.softDelete({ ...item, id: 'item-a-error' });
+    page.selectCollection('default');
+    page.collectionEditName = 'Unsaved A settings';
+    delayedError.error(new Error('obsolete mutation failure'));
+
+    expect(page.collectionEditName).toBe('Unsaved A settings');
+    expect(page.error()).toBe('');
+  });
+
+  it('ignores a delayed removal outcome after the Collections page is destroyed', () => {
+    const delayed = new Subject<CollectionItem>();
+    const item = { ...createdItem('destroyed-item'), collection_id: 'default' };
+    api.softDeleteItem.mockReturnValueOnce(delayed.asObservable());
+    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+    page.softDelete(item);
+    fixture.destroy();
+
+    delayed.next({ ...item, deleted_at: '2026-10-30T11:00:00Z' });
+    delayed.complete();
+
+    expect(api.listCollections).toHaveBeenCalledTimes(1);
+    expect(page.error()).toBe('');
+  });
+
+  it('does not advertise Restore after the authoritative recovery deadline', () => {
+    const expired = {
+      ...createdItem('expired-item'),
+      deleted_at: '2026-08-01T10:00:00Z',
+      purge_after: '2026-08-31T10:00:00Z',
+      deletion_generation_id: '22222222-2222-4222-8222-222222222222',
+    };
+    api.listItems.mockReturnValueOnce(of({ items: [expired], page: 1, page_size: 24, total: 1 }));
+    page.chooseSection('deleted');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Recovery period ended');
+    expect(
+      [...fixture.nativeElement.querySelectorAll('button')].some(
+        (button: HTMLButtonElement) => button.textContent?.trim() === 'Restore',
+      ),
+    ).toBe(false);
+  });
 });
 
 describe('CollectionsPage real Router navigator state', () => {
@@ -1678,6 +1800,12 @@ describe('CollectionsPage real Router navigator state', () => {
       listDefinitions: vi.fn(() => of([])),
       listTags: vi.fn(() => of([])),
       getItem: vi.fn((id: string) => of(createdItem(id))),
+      softDeleteItem: vi.fn((item: CollectionItem) =>
+        of<CollectionItem>({ ...item, deleted_at: '2026-10-30T11:00:00Z' }),
+      ),
+      restoreItem: vi.fn((item: CollectionItem) =>
+        of<CollectionItem>({ ...item, deleted_at: null }),
+      ),
     };
     await TestBed.configureTestingModule({
       providers: [
@@ -1896,6 +2024,40 @@ describe('CollectionsPage real Router navigator state', () => {
       expect.objectContaining({ acquisition_state: 'missing', page: 1, sort_by: 'seller' }),
     );
     expect(harness.routeNativeElement?.textContent).toContain('collection-b:all');
+  });
+
+  it('fences a delayed removal through A to B, Back and Forward route reuse', async () => {
+    const { api, listItems } = await configureNavigatorApi();
+    const aUrl =
+      '/collections?collection=collection-a&section=collection&sort=name&direction=asc&page=1&view=gallery';
+    const bUrl =
+      '/collections?collection=collection-b&section=collection&sort=name&direction=asc&page=2&view=gallery';
+    const harness = await RouterTestingHarness.create(aUrl);
+    harness.detectChanges();
+    const delayed = new Subject<CollectionItem>();
+    api.softDeleteItem.mockReturnValueOnce(delayed.asObservable());
+    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+    const page = harness.routeDebugElement!.componentInstance as PageHarness;
+    const item = { ...createdItem('collection-a-all'), collection_id: 'collection-a' };
+    page.softDelete(item);
+
+    await harness.navigateByUrl(bUrl, CollectionsPage);
+    harness.detectChanges();
+    const location = TestBed.inject(Location);
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    await waitForNavigation(() => location.forward());
+    harness.detectChanges();
+    const callsBeforeOutcome = listItems.mock.calls.length;
+
+    delayed.next({ ...item, deleted_at: '2026-10-30T11:00:00Z' });
+    delayed.complete();
+    harness.detectChanges();
+
+    expect(TestBed.inject(Router).url).toContain('collection=collection-b');
+    expect(TestBed.inject(Router).url).toContain('page=2');
+    expect(harness.routeNativeElement?.textContent).toContain('collection-b:all');
+    expect(listItems).toHaveBeenCalledTimes(callsBeforeOutcome);
   });
 
   it('replays each collection-local category without an intermediate unfiltered request', async () => {

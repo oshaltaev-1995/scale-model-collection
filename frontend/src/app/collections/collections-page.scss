@@ -23,6 +23,10 @@ app-collections-page {
 
   display: block;
   width: min(100%, 76rem);
+  .expired-recovery {
+    color: var(--smc-muted);
+    font-size: 0.9rem;
+  }
   .visibility-control,
   .share-control {
     display: grid;

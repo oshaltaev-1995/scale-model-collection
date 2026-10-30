@@ -3009,9 +3009,21 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
       lifecycle_status: 'sold',
       archived_at: '2026-08-25T00:00:00Z',
       deleted_at: '2026-08-25T01:00:00Z',
+      purge_after: '2099-09-24T01:00:00Z',
     });
     expect(rendered.fixture.nativeElement.textContent).toContain('Restore');
     expect(rendered.fixture.nativeElement.textContent).not.toContain('Edit');
+    TestBed.resetTestingModule();
+
+    rendered = await render({
+      ...baseItem,
+      lifecycle_status: 'sold',
+      archived_at: '2026-08-25T00:00:00Z',
+      deleted_at: '2026-08-25T01:00:00Z',
+      purge_after: '2026-09-24T01:00:00Z',
+    });
+    expect(rendered.fixture.nativeElement.textContent).toContain('recovery period has ended');
+    expect(rendered.fixture.nativeElement.textContent).not.toContain('Restore');
   });
 
   it('uses one Remove decision flow and sends an exact mistaken-entry command', async () => {
@@ -3036,6 +3048,51 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
 
     expect(rendered.api.softDeleteItem).toHaveBeenCalledOnce();
     expect(rendered.api.softDeleteItem).toHaveBeenCalledWith(baseItem, 'mistaken_entry');
+  });
+
+  it('moves focus through Remove steps, traps the dialog, and returns to a surviving trigger', async () => {
+    const rendered = await render();
+
+    click(rendered.fixture, '•••');
+    const trigger = rendered.fixture.nativeElement.querySelector('.icon-action') as HTMLElement;
+    click(rendered.fixture, 'Remove');
+    await new Promise((resolve) => setTimeout(resolve));
+    expect((document.activeElement as HTMLElement).textContent?.trim()).toBe(
+      'I no longer own this model',
+    );
+
+    click(rendered.fixture, 'I added it by mistake');
+    await new Promise((resolve) => setTimeout(resolve));
+    expect((document.activeElement as HTMLElement).textContent?.trim()).toBe(
+      'Move to Recently Deleted',
+    );
+    click(rendered.fixture, 'Back');
+    await new Promise((resolve) => setTimeout(resolve));
+    expect((document.activeElement as HTMLElement).textContent?.trim()).toBe(
+      'I added it by mistake',
+    );
+
+    click(rendered.fixture, 'I no longer own this model');
+    await new Promise((resolve) => setTimeout(resolve));
+    expect((document.activeElement as HTMLElement).textContent?.trim()).toBe('Sell');
+    click(rendered.fixture, 'Back');
+    await new Promise((resolve) => setTimeout(resolve));
+    const dialog = rendered.fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
+    const close = dialog.querySelector('.dialog-heading button') as HTMLButtonElement;
+    const last = [...dialog.querySelectorAll('button')].at(-1) as HTMLButtonElement;
+    close.focus();
+    close.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+    );
+    expect(document.activeElement).toBe(last);
+    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(close);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    rendered.fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(rendered.fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
   });
 
   it('loads the authoritative timeline and links to the item owning collection', async () => {

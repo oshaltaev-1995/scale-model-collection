@@ -219,12 +219,18 @@ recovery, unchanged terminal archive-first deletion, a guided RU/EN Remove flow 
 Portable deletion generations. The corrected cumulative slice is independently accepted at
 `137776238ab4e5b88c3a98e57994c406ca7a5776`.
 
-R4C reconciles that evidence without runtime changes. Overall R4 functional closeout remains
-`PARTIAL` only because `AUD9-012` lacks the original route/actor/state evidence needed to decide
-whether its absent Exchange action is still reproducible. A bounded role/action verification is the
-proposed next R4 step before R5A. Immediate local deletion is the approved R4B distinction;
-recoverable local deletion and real cross-account/multi-item transfer remain separate decisions.
-Production is unchanged and `NOT TESTED`.
+R4C reconciles that evidence without runtime changes and is independently accepted at
+`303b49c173827c82e49a71768d500624ade48543`. Because the original private `AUD9-012` screenshot,
+route, actor and state remain unavailable, R4D defines a bounded current acceptance contract rather
+than claiming historical reproduction. It corrects one real projection mismatch for an
+authenticated sender without an active current-consent public profile and locally verifies the
+current direct PublicItem/Profile/Catalogue proposal path, exact contextual send, cancellation and
+Guest/self/no-profile/blocked/stale boundaries. R4D is a local `PASS`; independent R4D/cumulative R4
+acceptance remains pending before any later package.
+
+Immediate local deletion is the approved R4B distinction; recoverable local deletion and real
+cross-account/multi-item transfer remain separate decisions. Production is unchanged and
+`NOT TESTED`.
 
 ## Cross-package invariants
 

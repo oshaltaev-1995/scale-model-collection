@@ -1,9 +1,10 @@
 # Renovation Decision Register
 
-**Status:** updated through independent acceptance of the planned R2 and functional R3 scopes and
-the corrected R4B implementation at `137776238ab4e5b88c3a98e57994c406ca7a5776`; original
-`NEEDS FIX` findings remain historical. R4C records a bounded `PARTIAL` R4 closeout for the
-`AUD9-012` evidence gap without reopening ADR-R4-001.
+**Status:** updated through independent acceptance of the planned R2 and functional R3 scopes, the
+corrected R4B implementation at `137776238ab4e5b88c3a98e57994c406ca7a5776` and R4C at
+`303b49c173827c82e49a71768d500624ade48543`; original `NEEDS FIX` findings remain historical. R4D
+locally satisfies the bounded current `AUD9-012` acceptance contract without reopening ADR-R4-001;
+independent R4D/cumulative R4 acceptance is pending.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a

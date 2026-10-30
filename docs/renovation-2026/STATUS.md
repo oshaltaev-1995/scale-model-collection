@@ -4,12 +4,13 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R4C Lifecycle Closeout & Evidence Reconciliation — documentation/source-review
-local `PASS`, independent acceptance pending on `codex/renovation-r4c`; corrected R4B/R4B.1–R4B.3
-is independently accepted at `137776238ab4e5b88c3a98e57994c406ca7a5776`; the original R4B,
-R4B.1 and R4B.2 local `PASS` / independent `NEEDS FIX` dispositions remain historical; R4A
-independently passed at `6e37cc7c35ad820aa6d9b8efd6ec10ec1649082d`; overall R4 closeout is
-`PARTIAL` only for the bounded `AUD9-012` route/actor/state evidence gap; stop boundary active
+**Current package:** R4D Public Exchange Action Acceptance & Eligibility Consistency — local
+`PASS` on `codex/renovation-r4d`, independent R4D/cumulative R4 acceptance pending; R4C is
+independently accepted at `303b49c173827c82e49a71768d500624ade48543`; corrected
+R4B/R4B.1–R4B.3 is independently accepted at
+`137776238ab4e5b88c3a98e57994c406ca7a5776`; earlier local `PASS` / independent `NEEDS FIX`
+dispositions remain historical; the bounded current `AUD9-012` contract is locally satisfied;
+stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -57,11 +58,12 @@ continuing-S3-write boundary with tested backend application `e5180da` and brows
 `452ba17`, and R4B.3 closes the remaining adoption transaction-exit race with tested backend
 application `7471f434d361ec2d6f9a47d41c27e481a84f9f59`; independent review accepted the corrected
 cumulative R4B slice at `137776238ab4e5b88c3a98e57994c406ca7a5776`; R4C reconciles the
-current capability/evidence matrix without runtime changes; not merged or deployed
+current capability/evidence matrix without runtime changes and is independently accepted at
+`303b49c173827c82e49a71768d500624ade48543`; R4D corrects the public Exchange proposal projection
+at tested application/harness `c71a37f2176db2819eb21fc4da7d4195eef82ba7`; not merged or deployed
 
-**Next package:** none authorized; the proposed next bounded step is `R4D` role/action verification
-for `AUD9-012`; R5A discovery follows only after that gap is resolved or explicitly dispositioned;
-local recovery and R5/R6/R7/R8 remain separate future approvals
+**Next package:** none authorized; R4D and cumulative R4 await independent acceptance; R5A,
+local recovery and R6/R7/R8 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1232,6 +1234,28 @@ does not silently become server parity. The accepted in-process Portable reconci
 not claim abrupt host/process-loss safety. Sole Alembic head remains `20261030_0069`; production is
 unchanged and `NOT TESTED`.
 
+## R4D public Exchange action outcome
+
+Independent review accepted R4C at `303b49c173827c82e49a71768d500624ade48543` and authorized the
+bounded current `AUD9-012` acceptance contract. R4D is a local `PASS` at tested application/browser
+harness `c71a37f2176db2819eb21fc4da7d4195eef82ba7`; independent R4D and cumulative R4 acceptance
+remain pending.
+
+The exact-base API regression and real browser reproduced one current inconsistency: an
+authenticated collector without an active current-consent public profile received
+`proposal_state=available` and a **Propose exchange** action even though direct messaging rejected
+the sender. The set-wise public-offer projection now applies the existing sender-profile contract
+before advertising the action. It keeps the offer readable, uses a generic unavailable state,
+leaves send-time validation authoritative and adds no public field, transfer engine, schema or
+broader permission.
+
+The real isolated journey verifies owner offer enablement, eligible direct PublicItem/Profile/
+Catalogue contact, cancellation without a message, one explicit exact-context send, Guest/self/
+no-profile/blocked boundaries and stale withdrawal with the draft retained. Focused backend
+integration is `20 passed`, focused Angular is `38 passed`, and the real browser is `4 passed`.
+Sole/current Alembic head remains `20261030_0069` with no drift. Production is unchanged,
+`NOT TESTED` and `NOT DEPLOYED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -1243,8 +1267,9 @@ never automatic.
 
 ## Confirmed facts still requiring action
 
-1. `AUD9-012` still needs one bounded current route/actor/state verification; no current source
-   defect is established by the retained evidence.
+1. The bounded current `AUD9-012` contract is locally satisfied by R4D; the historical private
+   screenshot/route/actor/state remains unavailable and is not claimed as reproduced. Independent
+   R4D/cumulative R4 acceptance is still required.
 2. Corrected R4B.3 resolves server mistaken-entry removal with an exact 30-day generation,
    attempt-owned Portable media, graceful upload cancellation reconciliation and an adoption
    commit/rollback fence; local/offline recovery remains a separate Owner decision.
@@ -1277,10 +1302,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R4C and normal branch push. The proposed next bounded package is an `AUD9-012`
-role/action verification using the current intended route and state matrix; if it reproduces a
-required missing action, correct that R4 defect before R5A. Local recovery, R5A, R6, R7, R8, merge,
-release and deployment are not authorized automatically.
+Stop after R4D and normal branch push. Independent R4D/cumulative R4 acceptance is the next gate.
+Local recovery, R5A, R6, R7, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

@@ -1,4 +1,4 @@
-import { BrowserContext, expect, Page, test } from '@playwright/test';
+import { BrowserContext, expect, Locator, Page, test } from '@playwright/test';
 import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -55,7 +55,11 @@ test('collector removes a mistaken entry, restores it, and stale generation stay
   await expect(confirmRemoval).toBeEnabled();
   await page.setViewportSize({ width: 390, height: 844 });
   await setTheme(page, 'dark');
-  expect(await confirmRemoval.evaluate((button) => getComputedStyle(button).opacity)).toBe('1');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(confirmRemoval).toBeFocused();
+  const englishDarkControl = await expectSettledEnabledControl(page, confirmRemoval, 'dark');
+  console.info(`R4B2_SETTLED_EN_DARK_CONTROL=${JSON.stringify(englishDarkControl)}`);
   await expectNoOverflow(page);
   await capture(page, '02-mistaken-confirm-en-dark-390.png');
   await page.getByRole('button', { name: 'Back', exact: true }).click();
@@ -128,10 +132,23 @@ test('collector removes a mistaken entry, restores it, and stale generation stay
   await expect(page.getByRole('heading', { name: 'Убрать модель' })).toBeVisible();
   await capture(page, '05-remove-choice-ru-light-768.png');
   await page.getByRole('button', { name: 'Я добавил модель по ошибке' }).click();
+  const russianConfirmRemoval = page.getByRole('button', {
+    name: 'Переместить в «Недавно удалённые»',
+  });
+  await expect(russianConfirmRemoval).toBeFocused();
+  await page.setViewportSize({ width: 320, height: 760 });
+  await setTheme(page, 'dark');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(russianConfirmRemoval).toBeFocused();
+  const russianDarkControl = await expectSettledEnabledControl(page, russianConfirmRemoval, 'dark');
+  console.info(`R4B2_SETTLED_RU_DARK_CONTROL=${JSON.stringify(russianDarkControl)}`);
+  await expectNoOverflow(page);
+  await capture(page, '08-mistaken-confirm-ru-dark-320.png');
   const secondDeleteResponse = page.waitForResponse((response) =>
     response.url().endsWith(`/api/v1/items/${itemId}/soft-delete`),
   );
-  await page.getByRole('button', { name: 'Переместить в «Недавно удалённые»' }).click();
+  await russianConfirmRemoval.click();
   const secondDeleted = (await (await secondDeleteResponse).json()) as Record<string, unknown>;
   expect(secondDeleted.deletion_generation_id).not.toBe(deleted.deletion_generation_id);
 
@@ -377,6 +394,50 @@ async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
     localStorage.setItem('oma-verstas.theme', value);
     document.documentElement.setAttribute('data-theme', value);
   }, theme);
+  await settleVisualState(page);
+}
+
+async function settleVisualState(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const finiteAnimations = document.getAnimations().filter((animation) => {
+      const timing = animation.effect?.getComputedTiming();
+      return timing !== undefined && Number.isFinite(Number(timing.endTime));
+    });
+    await Promise.all(finiteAnimations.map((animation) => animation.finished.catch(() => {})));
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    });
+  });
+}
+
+async function expectSettledEnabledControl(page: Page, control: Locator, theme: 'light' | 'dark') {
+  await settleVisualState(page);
+  const styles = await control.evaluate((element) => {
+    const button = element as HTMLButtonElement;
+    const computed = getComputedStyle(button);
+    return {
+      theme: document.documentElement.getAttribute('data-theme'),
+      disabled: button.disabled,
+      focusVisible: button.matches(':focus-visible'),
+      opacity: computed.opacity,
+      color: computed.color,
+      backgroundColor: computed.backgroundColor,
+      borderColor: computed.borderColor,
+      outlineStyle: computed.outlineStyle,
+      outlineWidth: computed.outlineWidth,
+      outlineColor: computed.outlineColor,
+      boxShadow: computed.boxShadow,
+    };
+  });
+  expect(styles.theme).toBe(theme);
+  expect(styles.disabled).toBe(false);
+  expect(styles.opacity).toBe('1');
+  expect(styles.focusVisible).toBe(true);
+  expect(styles.color).not.toBe(styles.backgroundColor);
+  expect(styles.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+  expect(styles.outlineStyle).not.toBe('none');
+  expect(Number.parseFloat(styles.outlineWidth)).toBeGreaterThanOrEqual(2);
+  return styles;
 }
 
 async function expectNoOverflow(page: Page): Promise<void> {
@@ -389,6 +450,7 @@ async function expectNoOverflow(page: Page): Promise<void> {
 
 async function capture(page: Page, filename: string): Promise<void> {
   if (!evidenceDirectory) return;
+  await settleVisualState(page);
   await mkdir(evidenceDirectory, { recursive: true });
   await page.screenshot({ path: join(evidenceDirectory, filename), fullPage: false });
 }

@@ -205,18 +205,26 @@ creates no second Collection system, synchronization service, FX policy or publi
 personal-media projection. Broad presentation/accessibility polish remains R6; native-device,
 release-candidate and production acceptance remain separate.
 
-## R4 discovery and proposed sequence
+## R4 discovery and current closeout
 
 R4A is an independently accepted documentation/source-discovery `PASS` at `6e37cc7...`. It confirms
 that disposition/correction, terminal archive, 30-day Recently Deleted, restore and exact-generation
-purge already exist. The unresolved conflict is specifically a still-owned curated or duplicate
-item added by mistake: current rules would require a fabricated disposition and archive.
+purge already existed. At that checkpoint, the unresolved conflict was specifically a still-owned
+curated or duplicate item added by mistake: the then-current rules required a fabricated
+disposition and archive.
 
-[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md) Option A is approved and R4B
-implements the bounded server slice: exact deletion generations, owned/unarchived mistaken-entry
+[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md) Option A is approved. R4B and
+its R4B.1–R4B.3 corrections implement exact deletion generations, owned/unarchived mistaken-entry
 recovery, unchanged terminal archive-first deletion, a guided RU/EN Remove flow and atomic fresh
-Portable deletion generations. Local/offline recovery and real cross-account/multi-item transfer
-remain separate decisions. R4B local `PASS` does not start R4 closeout or deployment.
+Portable deletion generations. The corrected cumulative slice is independently accepted at
+`137776238ab4e5b88c3a98e57994c406ca7a5776`.
+
+R4C reconciles that evidence without runtime changes. Overall R4 functional closeout remains
+`PARTIAL` only because `AUD9-012` lacks the original route/actor/state evidence needed to decide
+whether its absent Exchange action is still reproducible. A bounded role/action verification is the
+proposed next R4 step before R5A. Immediate local deletion is the approved R4B distinction;
+recoverable local deletion and real cross-account/multi-item transfer remain separate decisions.
+Production is unchanged and `NOT TESTED`.
 
 ## Cross-package invariants
 

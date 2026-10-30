@@ -1,15 +1,15 @@
 # Renovation Programme Status
 
-**As of:** 2026-10-30
+**As of:** 2026-10-31
 
 **Programme:** `PARTIAL`
 
-**Current package:** R4B.3 Portable Adoption Cancellation Fence — local `PASS`, independent
-acceptance pending on `codex/renovation-r4b3`; R4B.2 remains historical local `PASS` / independent
-`NEEDS FIX` at `0d5d2bc2095bae447e67b7cc9163fb9f5e10d118` for the single transaction-exit
-race now corrected; R4B.1 and original R4B retain their historical dispositions; ADR-R4-001 Option
-A is unchanged; R4A independently passed at `6e37cc7c35ad820aa6d9b8efd6ec10ec1649082d`;
-stop boundary active
+**Current package:** R4C Lifecycle Closeout & Evidence Reconciliation — documentation/source-review
+local `PASS`, independent acceptance pending on `codex/renovation-r4c`; corrected R4B/R4B.1–R4B.3
+is independently accepted at `137776238ab4e5b88c3a98e57994c406ca7a5776`; the original R4B,
+R4B.1 and R4B.2 local `PASS` / independent `NEEDS FIX` dispositions remain historical; R4A
+independently passed at `6e37cc7c35ad820aa6d9b8efd6ec10ec1649082d`; overall R4 closeout is
+`PARTIAL` only for the bounded `AUD9-012` route/actor/state evidence gap; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -55,11 +55,13 @@ R4B.1 closes independent Portable overlap/list-continuity/generation-reuse findi
 application/browser harness `28f01906769a52f584df429f52300e00bc7c16cd`, R4B.2 closes the
 continuing-S3-write boundary with tested backend application `e5180da` and browser/evidence harness
 `452ba17`, and R4B.3 closes the remaining adoption transaction-exit race with tested backend
-application `7471f434d361ec2d6f9a47d41c27e481a84f9f59` on `codex/renovation-r4b3`; not merged or
-deployed
+application `7471f434d361ec2d6f9a47d41c27e481a84f9f59`; independent review accepted the corrected
+cumulative R4B slice at `137776238ab4e5b88c3a98e57994c406ca7a5776`; R4C reconciles the
+current capability/evidence matrix without runtime changes; not merged or deployed
 
-**Next package:** none authorized; R4 closeout/local recovery and R5/R6/R7/R8 remain separate future
-approvals
+**Next package:** none authorized; the proposed next bounded step is `R4D` role/action verification
+for `AUD9-012`; R5A discovery follows only after that gap is resolved or explicitly dispositioned;
+local recovery and R5/R6/R7/R8 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1205,8 +1207,30 @@ sources) and Alembic current/heads/drift pass; sole/current head remains `202610
 
 Frontend application and harness are unchanged, so Angular `683/683`, RU/EN `3,697/3,697`,
 optimized web/native builds, one real browser journey and the two settled Dark originals are
-inherited at exact R4B.1/R4B.2 provenance rather than rerun. Independent R4B.3 acceptance is
-pending. Production remains unchanged and `NOT TESTED`.
+inherited at exact R4B.1/R4B.2 provenance rather than rerun. Independent review accepted R4B.3 and
+the corrected cumulative R4B implementation at
+`137776238ab4e5b88c3a98e57994c406ca7a5776`. Historical R4B/R4B.1/R4B.2 `NEEDS FIX` records remain
+unchanged. Production remains unchanged and `NOT TESTED`.
+
+## R4C closeout outcome
+
+R4C is a documentation/source-review local `PASS`. It reconciles the current R4 capability matrix,
+exact-generation repeat/restore wording and accepted versus historical evidence without changing
+runtime code, tests, schema, migrations, dependencies, styles or translations.
+
+`AUD9-012` receives disposition **B**. Current source and existing tests establish separate actions
+for recording an exchanged disposition, offering an owned item, and contextually discovering or
+contacting another collector. Negotiated cross-account/multi-item transfer remains deliberately
+absent. The private Role UX source was retained by R0 only as an archive hash, so the original
+route, actor, lifecycle/profile/capability state and intended action cannot be reconstructed from
+the normalized backlog row. The finding remains open only as a bounded role/action evidence gap.
+
+Accordingly, corrected R4B is independently accepted and R4C is complete locally, while overall R4
+functional closeout remains `PARTIAL` pending that exact verification. Immediate local deletion is
+the approved R4B distinction; recoverable local deletion remains a separate product decision and
+does not silently become server parity. The accepted in-process Portable reconciliation still does
+not claim abrupt host/process-loss safety. Sole Alembic head remains `20261030_0069`; production is
+unchanged and `NOT TESTED`.
 
 ## Production Freeze
 
@@ -1219,18 +1243,21 @@ never automatic.
 
 ## Confirmed facts still requiring action
 
-1. Corrected R4B.3 resolves server mistaken-entry removal with an exact 30-day generation,
+1. `AUD9-012` still needs one bounded current route/actor/state verification; no current source
+   defect is established by the retained evidence.
+2. Corrected R4B.3 resolves server mistaken-entry removal with an exact 30-day generation,
    attempt-owned Portable media, graceful upload cancellation reconciliation and an adoption
    commit/rollback fence; local/offline recovery remains a separate Owner decision.
-2. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
-   and not a Wishlist merge.
-3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
+3. Unified Saved is Owner-approved as one high-level user-facing destination over existing save
+   stores, separate from Wishlist; R5 still must define sorting, pagination, unavailable states,
+   removal, refresh and navigation before implementation.
+4. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. Cumulative R3B, R3C, R3D/R3D.1, R3E/R3E.1 and corrected R3F/R3F.1 are independently accepted;
+5. Cumulative R3B, R3C, R3D/R3D.1, R3E/R3E.1 and corrected R3F/R3F.1 are independently accepted;
    the planned functional R3 scope closes at `a413214...`. Original `NEEDS FIX` findings remain
    historical. Analytics remains private, currency-separated and set-wise; R6/native-device/
    release/production acceptance is not implied.
-5. R4B.3 preserves a fresh exact generation/job for valid deleted Portable copies and makes
+6. R4B.3 preserves a fresh exact generation/job for valid deleted Portable copies and makes
    overlapping, failed and gracefully cancelled upload/adoption cleanup winner-safe. Local
    IndexedDB intentionally remains immediate deletion with truthful irreversible copy.
 
@@ -1244,14 +1271,16 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Owner decisions requested before later packages
 
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
-- Approve or reject PRD-17 aggregation and specify all-sort, pagination, unavailable states,
-  removal, refresh, and navigation; Wishlist remains separate.
+- Specify PRD-17 all-sort, pagination, unavailable states, removal, refresh and navigation in R5;
+  the high-level unified Saved destination is already approved and Wishlist remains separate.
 - Define opt-in discoverability and incoming-message policy for ADR-R5-001.
 
 ## Next gate
 
-Stop after R4B.3 and normal branch push. R4 closeout/local recovery, R5, R6, R7, R8, merge, release
-and deployment are not authorized automatically.
+Stop after R4C and normal branch push. The proposed next bounded package is an `AUD9-012`
+role/action verification using the current intended route and state matrix; if it reproduces a
+required missing action, correct that R4 defect before R5A. Local recovery, R5A, R6, R7, R8, merge,
+release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

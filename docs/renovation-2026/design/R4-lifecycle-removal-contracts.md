@@ -3,9 +3,13 @@
 **Discovery date:** 2026-10-30 (Europe/Helsinki)
 
 **Status:** R4A source-verified map plus Owner-approved R4B implementation contract and bounded
-R4B.1/R4B.2/R4B.3 safety corrections; ADR-R4-001 is `ACCEPTED — OWNER APPROVED FOR R4B`
+R4B.1/R4B.2/R4B.3 safety corrections; corrected R4B is independently accepted at
+`137776238ab4e5b88c3a98e57994c406ca7a5776`; R4 closeout remains `PARTIAL` only for the precise
+`AUD9-012` evidence gap recorded below
 
-**Exact accepted base:** `a413214f18c47896f735bf104e9297cb99889d2d`
+**R4A discovery base:** `a413214f18c47896f735bf104e9297cb99889d2d`
+
+**Corrected R4B accepted checkpoint:** `137776238ab4e5b88c3a98e57994c406ca7a5776`
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -28,8 +32,10 @@ Portable restore validates source coherence, assigns one fresh 30-day generation
 deleted copy, and commits the imported aggregate, purge job and durable apply result atomically.
 The item workspace provides one guided Remove decision, while Recently Deleted identifies an owned
 mistake versus terminal history and displays the effective deadline. Local deletion remains
-immediate and explicitly irreversible. See the R4B package/run report for executed evidence;
-independent acceptance and all production testing remain pending.
+immediate and explicitly irreversible. See the R4B package/run report for its historical local
+evidence. Independent review later found the overlap, cancellation and adoption-outcome defects
+described in R4B.1–R4B.3; the corrected cumulative slice is now independently accepted at the
+checkpoint above. Production testing remains pending.
 
 ### R4B.1 corrective outcome
 
@@ -81,8 +87,9 @@ in-process reconciliation retains restore/attempt/key identity and defers cleanu
 adoption task remains ambiguous because SQLAlchemy's shielded transaction exit may outlive it;
 objects are retained and logged rather than treated as rolled back. The abrupt process/host-loss
 limitation remains. Local evidence is `PASS` at tested backend application
-`7471f434d361ec2d6f9a47d41c27e481a84f9f59`; independent acceptance is pending. UI, models and
-migrations are unchanged, and sole/current head remains `20261030_0069`.
+`7471f434d361ec2d6f9a47d41c27e481a84f9f59`. Independent review accepted R4B.3 and the corrected
+cumulative R4B slice at `137776238ab4e5b88c3a98e57994c406ca7a5776`. UI, models and migrations
+are unchanged, and sole/current head remains `20261030_0069`.
 
 This document uses these labels:
 
@@ -177,23 +184,26 @@ These Owner-approved rules are the R4B implementation contract.
 
 Line anchors describe the exact accepted base and may move in later implementation commits.
 
-## 5. Current capability and transition map
+## 5. Current R4 capability and evidence matrix
 
-| Collector intent / action                     | Start and authorization                                                                        | Authoritative mutation / transaction                                                                               | Result and projections                                                                                                             | Evidence state / gap                                                                                                                  |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Create physical item                          | authenticated owner; active owned target Collection                                            | creates one owner-qualified `CollectionItem`; required name; defaults owned/curated; audited transaction           | appears in current curated view, Navigator and eligible Analytics; distinct UUID even for same Catalogue model                     | **implemented**; creation race versus Collection delete covered in `test_collections_items.py`                                        |
-| Move curated ↔ duplicate                      | exact owner item; lifecycle owned; row lock                                                    | changes only `holding_role`, writes audit                                                                          | current item remains owned; current/duplicate filters and Analytics role counts move                                               | **implemented**; not projected in ordinary item timeline                                                                              |
-| Record sale/exchange/gift/loss/disposal/other | exact owner active owned item; not archived; no active disposition                             | append `Disposition` + lifecycle change + audit in one transaction; uniqueness catches concurrent active writes    | item leaves current holdings and remains in Former; no auto-archive; Analytics disposition/lifecycle updates                       | **implemented**; no multi-item transaction or cross-account transfer                                                                  |
-| Correct a real disposition                    | active row is explicitly voided; correction can reference voided row                           | lock item/disposition; retain voided record; restore owned/prior role/active; optional later corrected disposition | current holdings return; historical wrong row remains marked voided                                                                | **implemented**; repeat void is state-idempotent while owned                                                                          |
-| Archive former item                           | exact owner terminal item                                                                      | set `archived_at`; audit                                                                                           | hidden from normal Former, shown in Archive; public/share/offer fail closed; Analytics still counts lifecycle and archived overlap | **implemented**; owned archive denied                                                                                                 |
-| Unarchive former item                         | exact owner archived terminal item                                                             | clear `archived_at`; audit                                                                                         | returns to Former; lifecycle unchanged                                                                                             | **implemented**                                                                                                                       |
-| Soft-delete archived former item              | exact owner archived terminal item                                                             | deletion timestamps + exact encrypted purge job + audit in one transaction                                         | shown only in Recently Deleted; excluded from browse/Analytics/public/share/offer; all child rows/media retained                   | **implemented**; repeated command currently resolves through normal deleted-row exclusion rather than an explicit idempotent response |
-| Restore before deadline                       | exact owner; include deleted; deadline still future                                            | cancels matching queued/retry generation, clears deletion, audit                                                   | same UUID and children return as archived terminal item                                                                            | **implemented**; repeat restore returns conflict                                                                                      |
-| Purge after deadline                          | durable worker with exact owner/item/deletion generation                                       | revalidate/lock, wait for unsettled media, delete exact objects, re-lock/revalidate, delete aggregate              | item and cascading children gone; stale/restored generation is a no-op                                                             | **implemented**; audit row may survive but ordinary item timeline cannot because item is gone                                         |
-| Remove mistakenly added owned item            | exact owner, owned curated/duplicate                                                           | current constraints/API reject until a terminal disposition and archive are fabricated                             | requested truthful correction unavailable                                                                                          | **conflicting**; subject of proposed ADR-R4-001                                                                                       |
-| Public Exchange offer                         | owner may store one intent for an owned item; participants read only if all current gates pass | offer row is not a transfer and disposition is separate                                                            | archive/delete/non-owned suppress eligibility; restore may re-enable exact prior intent                                            | **implemented intent**, **missing transaction** for negotiated/multi-item exchange                                                    |
-| Import/export “transfer”                      | owner-scoped jobs                                                                              | import creates new physical IDs; export/restore snapshots data and media                                           | not a physical ownership transfer; no account-to-account move                                                                      | **implemented**, naming must not be confused with lifecycle exchange                                                                  |
-| Local item delete                             | local device holder                                                                            | immediately deletes local photos then IndexedDB item                                                               | no Recently Deleted/background worker; Portable is the only explicit bridge                                                        | **implemented local behavior**, not server parity                                                                                     |
+The R4A conflict is preserved in its package/report. This table describes the implemented and
+independently accepted corrected R4B checkpoint; source references are inspection evidence unless
+the evidence column names an executed regression.
+
+| Capability                                                   | Intended actor/state and route/action                                                                                                          | Authoritative source                                                                       | Existing accepted evidence                                                                                                                                                                  | Current status / genuine gap                                                                                                                                                  |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sale, exchange, gift, loss, disposal and other real outcomes | Owner of active `owned` item: `/collections/items/:id` → **Remove** → **I no longer own it** → exact outcome                                   | `api/history.py::dispose_item`; `item-page.html` removal/disposition dialog                | `test_dispositions_views_archive_and_void_restore_prior_role`, `test_new_disposition_kinds_corrections_filters_and_owner_isolation`; item-page “all six disposition kinds” test             | **implemented and accepted**; a recorded exchange is one physical item's outcome, not a negotiated transfer                                                                   |
+| Correct/void a wrong disposition                             | Owner of terminal item with active disposition: item detail → **Void disposition**; a later corrected disposition may reference the voided row | `api/history.py::void_disposition`; `item-page.ts` disposition actions                     | the two lifecycle tests above plus `test_concurrent_disposition_and_transaction_rollback`                                                                                                   | **implemented and accepted**; the wrong row remains historical                                                                                                                |
+| Archive/unarchive                                            | Owner of terminal item: item detail/list actions; owned archive remains forbidden                                                              | `api/history.py::archive_item`, `unarchive_item`; `CollectionItem` archive constraint      | `test_dispositions_views_archive_and_void_restore_prior_role`, `test_archive_soft_delete_restore_and_idempotent_purge`; affected item/list Angular state tests                              | **implemented and accepted**                                                                                                                                                  |
+| Truthful mistaken-entry removal                              | Owner of active owned curated/duplicate item: item detail or list → **Remove** → **I added it by mistake**                                     | `api/history.py::soft_delete_item`; `item-page.html`; migration `20261030_0069`            | `test_concurrent_mistaken_removal_and_disposition_never_mix_states`, `test_mistaken_entry_exact_generation_repeat_and_aba_safety`; Angular exact-command/focus tests; R4B.1 browser journey | **implemented and accepted**; historical R4A “conflicting/proposed” state is superseded                                                                                       |
+| Same-UUID recovery, expiry and exact purge                   | Owner in Recently Deleted before deadline; worker after exact due generation                                                                   | `api/history.py::restore_deleted_item`; `jobs.py::_purge_collection_item`                  | `test_archive_soft_delete_restore_and_idempotent_purge`, exact-generation ABA/reuse tests and expired-state Angular/browser evidence                                                        | **implemented and accepted**; after deadline restore conflicts; stale/restored purge generations no-op                                                                        |
+| Personal media and dependent private facts                   | Same owner/item throughout recovery                                                                                                            | `Media` ownership/cascades; item child FKs; purge worker                                   | `test_item_recovery_preserves_media_and_final_purge_retries_storage_cleanup[mistaken_entry\|terminal_archive]`                                                                              | **implemented and accepted**; same UUID, primary/order, history and private facts survive recovery and purge only at the final boundary                                       |
+| Item/list entry points and Recently Deleted                  | Owner item detail and scoped Collections views                                                                                                 | `item-page.*`; `collections-page.*`; `personal_item_query.py`                              | focused/full Angular `159/159` and `683/683`; confirmed remove/restore-before-refresh, late-navigation and expired-recovery tests; inherited real browser `1/1`                             | **implemented and accepted**; confirmed mutation survives read failure without crossing navigation                                                                            |
+| Navigator/Analytics membership and money                     | Owner one, selected or All owned Collections                                                                                                   | `personal_item_query.py`; `api/analytics.py`                                               | `test_mistaken_entry_membership_is_consistent_for_navigator_and_analytics_scopes`; R4B.2 final selector set                                                                                 | **implemented and accepted**; deleted rows are absent, exact restored membership returns, purchase-only/currency-separated rules are unchanged                                |
+| Public, ShareLink and Exchange eligibility                   | Public/capability/participant reads only while every current surface gate passes                                                               | `public_collection_views.py`; `share_links.py`; `exchange_offers.py`; `public_exchange.py` | `test_share_access_fails_closed_for_account_and_resource_lifecycle`, `test_eligibility_counts_and_public_failures_are_current_and_non_disclosing`, R4B.1/R4B.2 focused public group         | **implemented and accepted**; restore preserves stored intent but mints no grant and cannot revive a revoked link                                                             |
+| Portable deleted copy and cancellation safety                | Authenticated owner restoring a coherent archive into a new private aggregate                                                                  | `portable_restore.py::apply_restore` and R4B.1–R4B.3 reconciliation helpers                | fresh-generation round trip, overlap cases, 3 adoption-outcome cases, 8 cancellation cases and 26 unique final affected cases at backend `7471f43...`                                       | **implemented and independently accepted**; new IDs and fresh generation/job; abrupt process/host loss during in-memory reconciliation remains an accepted bounded limitation |
+| Local/offline deletion                                       | Holder of local IndexedDB item: local editor delete                                                                                            | `local-collection.service.ts::deleteItem`; local UI warning                                | inherited local immediate-delete text/editor/browser evidence at frontend `28f0190...` / harness `452ba17...`                                                                               | **approved explicit distinction**: immediate and irreversible on that device; local recoverable deletion is a separate unapproved product decision, not server parity         |
+| Negotiated cross-account or multi-item transfer              | Would require both participants and a new transaction contract                                                                                 | no current aggregate; offer intent and per-item disposition are separate                   | R4A source review; X1/X3b/I1 contracts                                                                                                                                                      | **out of agreed R4 scope**; no transfer engine is claimed                                                                                                                     |
 
 ### Transaction and repeat behavior already present
 
@@ -202,10 +212,12 @@ Line anchors describe the exact accepted base and may move in later implementati
   disposition requests settle as one success and one conflict.
 - Disposition void is repeat-safe when the item already returned to owned; archive/unarchive avoid
   duplicate mutations when already in the requested state.
-- Soft delete creates a generation-specific idempotency key, but the public command itself is not
-  a repeat-idempotent API because ordinary owner lookup excludes deleted rows.
-- Restore cancels only queued/retry work. A worker that already holds the job still rechecks the
-  deletion generation and deadline under row lock before final deletion.
+- The exact current-generation remove command is repeat-idempotent and does not extend its deadline
+  or duplicate the job/audit transition. Reuse of any known historical generation is rejected with
+  stable `409 DELETION_GENERATION_REUSED`; stale expected state or revision conflicts.
+- Restore is bound to the current generation and exact deletion timestamp. A repeat after successful
+  restore conflicts rather than acting on a future generation. It cancels only queued/retry work;
+  a worker that already holds the job rechecks generation and deadline under row lock.
 - Purge treats missing row and changed generation as successful no-op outcomes.
 
 ## 6. History and dependency truth
@@ -245,13 +257,14 @@ falling back to a default Collection or dropping the category silently.
 
 `query_owner_items` excludes deleted rows from Current, Duplicates, Former and Archive; the
 Recently Deleted view selects them explicitly. Analytics `_item_predicates` always excludes
-deleted rows, including All and selected-owned scope. Restoring an owned mistaken item would return
+deleted rows, including All and selected-owned scope. Restoring an owned mistaken item returns
 it to its exact prior curated/duplicate population. Terminal restore returns to Archive under the
 current path.
 
-A future vertical slice must test one, selected and All scopes, exact counts, return URL state and
-late-response fencing. It must preserve purchase-only spending and separate currencies; removal is
-not an acquisition, sale or valuation.
+R4B.2 executed the one, selected and All membership regression and proved exact restored item IDs
+and counts without changing the accepted R3 navigation/request-fencing implementation. Purchase-
+only spending and separate currencies remain unchanged; removal is not an acquisition, sale or
+valuation. This is accepted inherited/runtime evidence, not a new R4C execution.
 
 ### Private media and Catalogue fallback
 
@@ -347,11 +360,13 @@ deadline, permanent loss and public/share consequences remain visible. Optional 
 may use the existing accessible information control. Dirty-section protection, route identity,
 focus restoration and Navigator return context from R3 remain mandatory.
 
-## 10. Smallest justified implementation sequence
+## 10. Historical implementation sequence and optional later decisions
 
-No slice begins automatically.
+The first-slice text below is preserved as R4A planning rationale. R4B implemented it and R4B.1–
+R4B.3 corrected it; only the separately approved options after it remain future work. No slice
+begins automatically.
 
-### Recommended first vertical slice — R4B, only after ADR approval
+### Historical R4A recommendation — R4B, now implemented and accepted
 
 **Problem:** a collector cannot truthfully correct an owned mistaken entry while retaining the
 approved 30-day recovery boundary.
@@ -390,7 +405,8 @@ with synthetic data, real personal media retention, browser restore before deadl
 cleanup. The purge-after-deadline worker case may use controlled database time in isolation; no
 30-day wait or production mutation is needed.
 
-**Stop:** deliver R4B for independent acceptance. Do not start local recovery, transfers or R6.
+**Historical stop:** R4B was delivered for independent acceptance. The corrected cumulative slice
+is now accepted; local recovery, transfers and R6 still require separate authorization.
 
 ### Possible second slice — only if separately approved
 
@@ -404,7 +420,10 @@ An actual negotiated exchange/transfer across accounts or multiple items needs a
 participant authorization, atomicity, failure/rollback, privacy and history decision. Current
 Exchange offer intent plus per-item dispositions is not that transaction. Do not couple it to R4B.
 
-## 11. Proposed acceptance matrix for R4B
+## 11. R4B acceptance matrix — reconciled
+
+The contract cases remain useful regression requirements. Their accepted evidence and any bounded
+limitation are summarized in section 5; R4C did not rerun them.
 
 | Case                                                        | Expected contract                                                                                     |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
@@ -432,8 +451,37 @@ Exchange offer intent plus per-item dispositions is not that transaction. Do not
 | local/offline                                               | explicit immediate local-delete wording unless a separate recovery slice is approved                  |
 | R3 regressions                                              | dirty drafts, A/B fences, photo resolver, exact return context and Analytics scope/settings preserved |
 
-## 12. Decision and stop boundary
+## 12. AUD9-012 evidence disposition
 
-The five ADR-R4-001 decisions are approved for R4B. This authorizes the bounded server recovery,
-Portable safety and truthful UI slice only. It does not authorize a transfer engine, local recovery,
-R4 closeout or any later package. Production remains unchanged and `NOT TESTED` under OPS-01.
+`AUD9-012` reported that an expected Exchange action was absent, but the raw Role UX report and
+screenshot are not retained in Git: R0 deliberately indexed that private source archive by hash
+only. The normalized row does not preserve the exact route, actor, lifecycle state, profile state or
+feature-capability state. Current source inspection establishes four distinct actions:
+
+1. recording that the current owner's physical item was exchanged exists at
+   `/collections/items/:id` → **Remove** → **I no longer own it** → **Exchange**;
+2. offering an owned item exists on the same item page as **Available for exchange**, while the
+   backend remains authoritative about lifecycle and effective public eligibility;
+3. discovering/contacting another collector exists contextually on Catalogue detail,
+   PublicProfile and PublicItem through eligible offer rows and **Propose exchange**; it requires an
+   authenticated non-owner with an active public profile and available messaging relationship;
+4. negotiation/acceptance or account-to-account/multi-item transfer does not exist and is
+   explicitly outside X3b/I1 and agreed R4.
+
+Disposition **B** applies: the relevant current functions are implemented and have source/unit/
+integration evidence, but they do not prove which one the original observer expected or whether
+its exact role/state should have displayed it. The finding therefore remains open only as a bounded
+route/actor/state acceptance gap. A follow-up must first reproduce the original-equivalent role
+matrix against current code; it must not infer a transfer engine or move the issue to R5 merely to
+close R4.
+
+## 13. R4C closeout and stop boundary
+
+The five ADR-R4-001 decisions remain approved and the corrected R4B implementation is independently
+accepted. R4C completes the documentation/source reconciliation, but the agreed overall R4
+functional closeout is `PARTIAL` until the bounded `AUD9-012` role/action verification resolves the
+remaining observation. Immediate local deletion is an approved explicit distinction for R4B;
+recoverable local deletion remains a separate product decision and is not silently claimed.
+
+Production remains unchanged, `NOT TESTED` and `NOT DEPLOYED` under OPS-01. R4C authorizes no
+transfer engine, local recovery, runtime correction, R5/R6/R7/R8 work, merge or release.

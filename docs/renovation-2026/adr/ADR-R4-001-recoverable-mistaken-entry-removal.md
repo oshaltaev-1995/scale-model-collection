@@ -6,6 +6,10 @@
 
 **Package:** R4A source discovery; Owner decision adopted by R4B
 
+**Implementation:** corrected R4B/R4B.1–R4B.3 independently accepted at
+`137776238ab4e5b88c3a98e57994c406ca7a5776`; future-tense statements below preserve the
+decision-time contract rather than implying the policy is still unimplemented
+
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
 ## Context

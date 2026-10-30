@@ -12,6 +12,7 @@ from tests.integration.test_public_collection_views import (
     _create_item,
     _profile_and_default_collection,
 )
+from tests.removal_commands import removal_payload, restore_payload
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.config import Settings
@@ -295,6 +296,58 @@ async def test_share_access_fails_closed_for_account_and_resource_lifecycle(
         owner.status = UserStatus.ACTIVE
     assert (await client.get(f"/api/v1/shared/{collection_token}")).status_code == 200
     assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 200
+
+    item_snapshot = (await client.get(f"/api/v1/items/{item['id']}")).json()
+    removed = await client.post(
+        f"/api/v1/items/{item['id']}/soft-delete",
+        headers=headers,
+        json=removal_payload(item_snapshot, purpose="mistaken_entry"),
+    )
+    assert removed.status_code == 200
+    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 404
+    restored = await client.post(
+        f"/api/v1/items/{item['id']}/restore",
+        headers=headers,
+        json=restore_payload(removed.json()),
+    )
+    assert restored.status_code == 200
+    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 200
+
+    revoked_item = await _create_item(
+        client,
+        headers,
+        str(collection["id"]),
+        name="Revoked share stays revoked",
+    )
+    revoked_created = (
+        await client.post(f"/api/v1/share-links/items/{revoked_item['id']}", headers=headers)
+    ).json()
+    revoked_token = _raw_token(revoked_created)
+    revoked_state = await client.get(
+        f"/api/v1/share-links/items/{revoked_item['id']}", headers=headers
+    )
+    assert (
+        await client.post(
+            f"/api/v1/share-links/items/{revoked_item['id']}/revoke",
+            headers=headers,
+            json={"expected_updated_at": revoked_state.json()["updated_at"]},
+        )
+    ).status_code == 200
+    revoked_snapshot = (await client.get(f"/api/v1/items/{revoked_item['id']}")).json()
+    revoked_removed = await client.post(
+        f"/api/v1/items/{revoked_item['id']}/soft-delete",
+        headers=headers,
+        json=removal_payload(revoked_snapshot, purpose="mistaken_entry"),
+    )
+    assert revoked_removed.status_code == 200
+    assert (
+        await client.post(
+            f"/api/v1/items/{revoked_item['id']}/restore",
+            headers=headers,
+            json=restore_payload(revoked_removed.json()),
+        )
+    ).status_code == 200
+    assert (await client.get(f"/api/v1/shared/{revoked_token}")).status_code == 404
 
     async with database.sessions.begin() as session:
         stored_collection = await session.get(Collection, UUID(str(collection["id"])))

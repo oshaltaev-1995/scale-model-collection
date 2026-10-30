@@ -4,6 +4,7 @@ import asyncio
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 from urllib.parse import parse_qs, urlparse
+from uuid import UUID
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -25,6 +26,7 @@ from scale_model_collection.models import (
     CustomEvent,
     Disposition,
     JobStatus,
+    LifecycleStatus,
     PackagingRecord,
     Valuation,
 )
@@ -631,6 +633,67 @@ async def test_concurrent_disposition_and_transaction_rollback(
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize("holding_role", ["collection", "duplicate"])
+async def test_concurrent_mistaken_removal_and_disposition_never_mix_states(
+    phase3_context: tuple[AsyncClient, Database, Settings], holding_role: str
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client,
+        database,
+        settings,
+        email=f"remove-disposition-{holding_role}@example.com",
+    )
+    _, item_id = await _create_item(client, headers, name=f"Removal race {holding_role}")
+    if holding_role == "duplicate":
+        moved = await client.post(
+            f"/api/v1/items/{item_id}/holding-role",
+            headers=headers,
+            json={"holding_role": "duplicate"},
+        )
+        assert moved.status_code == 200
+    initial = (await client.get(f"/api/v1/items/{item_id}")).json()
+
+    removed, disposed = await asyncio.gather(
+        client.post(
+            f"/api/v1/items/{item_id}/soft-delete",
+            headers=headers,
+            json=removal_payload(initial, purpose="mistaken_entry"),
+        ),
+        client.post(
+            f"/api/v1/items/{item_id}/disposition",
+            headers=headers,
+            json={"kind": "sale", "date": _exact("2026-10-30"), "confirmed": True},
+        ),
+    )
+    assert sum(response.status_code in {200, 201} for response in (removed, disposed)) == 1
+
+    async with database.sessions() as session:
+        item = await session.get(CollectionItem, UUID(item_id))
+        disposition_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(Disposition)
+                .where(Disposition.collection_item_id == UUID(item_id))
+            )
+            or 0
+        )
+    assert item is not None
+    if removed.status_code == 200:
+        assert disposed.status_code == 404
+        assert item.deleted_at is not None
+        assert item.lifecycle_status == LifecycleStatus.OWNED
+        assert item.holding_role == holding_role
+        assert disposition_count == 0
+    else:
+        assert disposed.status_code == 201
+        assert removed.status_code == 409
+        assert item.deleted_at is None
+        assert item.lifecycle_status == LifecycleStatus.SOLD
+        assert disposition_count == 1
+
+
+@pytest.mark.integration
 async def test_archive_soft_delete_restore_and_idempotent_purge(
     phase3_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
@@ -719,6 +782,14 @@ async def test_archive_soft_delete_restore_and_idempotent_purge(
             )
             .values(run_after=past)
         )
+
+    expired_restore = await client.post(
+        f"/api/v1/items/{item_id}/restore",
+        headers=headers,
+        json=restore_payload(deleted_again.json()),
+    )
+    assert expired_restore.status_code == 409
+    assert expired_restore.json()["detail"]["code"] == "RECOVERY_WINDOW_EXPIRED"
 
     class NoEmail:
         async def send_verification_email(self, _command: EmailCommand) -> str:
@@ -848,6 +919,101 @@ async def test_mistaken_entry_exact_generation_repeat_and_aba_safety(
     )
     assert stale_restore.status_code == 409
     assert stale_restore.json()["detail"]["code"] == "ITEM_STATE_STALE"
+
+
+@pytest.mark.integration
+async def test_known_historical_deletion_generation_reuse_is_rejected_without_changes(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="generation-reuse@example.com"
+    )
+    _, item_id = await _create_item(client, headers, name="Historical generation reuse")
+
+    initial = (await client.get(f"/api/v1/items/{item_id}")).json()
+    first_payload = removal_payload(initial, purpose="mistaken_entry")
+    first = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json=first_payload
+    )
+    assert first.status_code == 200
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/restore",
+            headers=headers,
+            json=restore_payload(first.json()),
+        )
+    ).status_code == 200
+
+    current = (await client.get(f"/api/v1/items/{item_id}")).json()
+    second_payload = removal_payload(current, purpose="mistaken_entry")
+    second = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json=second_payload
+    )
+    assert second.status_code == 200
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/restore",
+            headers=headers,
+            json=restore_payload(second.json()),
+        )
+    ).status_code == 200
+
+    before_reuse = (await client.get(f"/api/v1/items/{item_id}")).json()
+    reused_payload = removal_payload(before_reuse, purpose="mistaken_entry")
+    reused_payload["deletion_generation_id"] = first_payload["deletion_generation_id"]
+    async with database.sessions() as session:
+        before_jobs = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(BackgroundJob)
+                .where(BackgroundJob.kind == "purge_collection_item")
+            )
+            or 0
+        )
+        before_audits = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(AuditEvent)
+                .where(
+                    AuditEvent.resource_id == UUID(item_id),
+                    AuditEvent.action == "item.soft_deleted",
+                )
+            )
+            or 0
+        )
+
+    reused = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json=reused_payload
+    )
+    assert reused.status_code == 409, reused.text
+    assert reused.json()["detail"]["code"] == "DELETION_GENERATION_REUSED"
+
+    after_reuse = (await client.get(f"/api/v1/items/{item_id}")).json()
+    assert after_reuse["deleted_at"] is None
+    assert after_reuse["deletion_generation_id"] == second_payload["deletion_generation_id"]
+    async with database.sessions() as session:
+        assert (
+            int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(BackgroundJob)
+                    .where(BackgroundJob.kind == "purge_collection_item")
+                )
+                or 0
+            ),
+            int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(AuditEvent)
+                    .where(
+                        AuditEvent.resource_id == UUID(item_id),
+                        AuditEvent.action == "item.soft_deleted",
+                    )
+                )
+                or 0
+            ),
+        ) == (before_jobs, before_audits)
 
 
 @pytest.mark.integration

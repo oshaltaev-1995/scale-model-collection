@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import json
+import os
 import zipfile
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
@@ -17,7 +18,7 @@ from httpx import ASGITransport, AsyncClient
 from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
-from tests.destructive_safety import isolated_database_url
+from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
 
 from scale_model_collection import portable_restore as portable_restore_module
 from scale_model_collection.catalogue_domain import CatalogueMutationService
@@ -47,6 +48,7 @@ from scale_model_collection.models import (
     ImportRow,
     ItemCharacteristicValue,
     Media,
+    MediaDerivative,
     PackagingRecord,
     PortableRestoreJob,
     RestoreStatus,
@@ -64,6 +66,7 @@ from scale_model_collection.security import decrypt_job_payload, utcnow
 from scale_model_collection.storage import (
     ObjectMetadata,
     ReadGrant,
+    S3ObjectStorage,
     StorageError,
     StorageNotFound,
     UploadGrant,
@@ -124,6 +127,26 @@ class MemoryStorage:
         self.objects.pop(key, None)
 
 
+class TrackingS3Storage(S3ObjectStorage):
+    """Real test storage with exact-key teardown and no bucket enumeration."""
+
+    def __init__(self, settings: Settings) -> None:
+        super().__init__(settings)
+        self.written_keys: set[str] = set()
+
+    async def put(self, *, key: str, body: bytes, content_type: str) -> None:
+        self.written_keys.add(key)
+        await super().put(key=key, body=body, content_type=content_type)
+
+    async def put_path(self, *, key: str, path: Path, content_type: str) -> None:
+        self.written_keys.add(key)
+        await super().put_path(key=key, path=path, content_type=content_type)
+
+    async def copy(self, *, source_key: str, destination_key: str) -> None:
+        self.written_keys.add(destination_key)
+        await super().copy(source_key=source_key, destination_key=destination_key)
+
+
 class FailingDownloadStorage(MemoryStorage):
     async def download_to_path(self, *, key: str, path: Path) -> None:
         raise StorageError("synthetic private storage failure")
@@ -142,7 +165,27 @@ def _database_url() -> str:
 
 
 @pytest.fixture
-async def phase6_context() -> AsyncIterator[tuple[AsyncClient, Database, Settings, MemoryStorage]]:
+async def phase6_context(
+    request: pytest.FixtureRequest,
+) -> AsyncIterator[tuple[AsyncClient, Database, Settings, MemoryStorage | TrackingS3Storage]]:
+    storage_backend = getattr(request, "param", "memory")
+    settings_kwargs: dict[str, object] = {}
+    if storage_backend == "s3":
+        bucket = isolated_s3_bucket()
+        endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
+        access_key = os.getenv("SMC_S3_ACCESS_KEY")
+        secret_key = os.getenv("SMC_S3_SECRET_KEY")
+        if not endpoint or not access_key or not secret_key:
+            pytest.skip("configure the isolated Garage service for Portable overlap")
+        settings_kwargs = {
+            "s3_endpoint_url": AnyHttpUrl(endpoint),
+            "s3_public_endpoint_url": AnyHttpUrl(os.getenv("SMC_S3_PUBLIC_ENDPOINT_URL", endpoint)),
+            "s3_region": os.getenv("SMC_S3_REGION", "garage"),
+            "s3_bucket": bucket,
+            "s3_access_key": SecretStr(access_key),
+            "s3_secret_key": SecretStr(secret_key),
+            "s3_manage_bucket": True,
+        }
     settings = Settings(
         environment=RuntimeEnvironment.TEST,
         database_url=SecretStr(_database_url()),
@@ -153,6 +196,7 @@ async def phase6_context() -> AsyncIterator[tuple[AsyncClient, Database, Setting
         auth_rate_limit_count=100,
         worker_id="phase6-worker",
         worker_lease_seconds=10,
+        **settings_kwargs,
     )
     database = Database(_database_url())
     async with database.engine.begin() as connection:
@@ -162,10 +206,17 @@ async def phase6_context() -> AsyncIterator[tuple[AsyncClient, Database, Setting
                 "RESTART IDENTITY CASCADE"
             )
         )
-    storage = MemoryStorage()
+    storage: MemoryStorage | TrackingS3Storage = (
+        TrackingS3Storage(settings) if storage_backend == "s3" else MemoryStorage()
+    )
+    if isinstance(storage, TrackingS3Storage):
+        await storage.ensure_bucket(allowed_origin=ORIGIN)
     app = create_app(settings=settings, database=database, storage=storage)
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
         yield client, database, settings, storage
+    if isinstance(storage, TrackingS3Storage):
+        for key in sorted(storage.written_keys):
+            await storage.delete(key=key)
     await database.dispose()
 
 
@@ -287,7 +338,7 @@ def _tag_source(source_format: str) -> bytes:
 async def _run_until(
     database: Database,
     settings: Settings,
-    storage: MemoryStorage,
+    storage: MemoryStorage | TrackingS3Storage,
     model: type[ImportJob] | type[ExportJob] | type[PortableRestoreJob],
     resource_id: str,
     states: set[str],
@@ -2432,6 +2483,195 @@ async def test_portable_apply_commit_boundary_is_atomic_and_retry_preserves_dele
         assert len(restored_media) == 1
         assert restored_media[0].original_storage_key is not None
         assert storage.objects[restored_media[0].original_storage_key] == source_body
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "phase6_context",
+    ["memory", "s3"],
+    indirect=True,
+    ids=["memory", "garage"],
+)
+async def test_overlapping_portable_apply_failure_cannot_delete_winner_media(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage | TrackingS3Storage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A reclaimed attempt must never clean objects adopted by another attempt."""
+
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "restore-overlap@example.com")
+    source_collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    source_item_id = uuid4()
+    source_media_id = uuid4()
+    source_body = _jpeg("navy")
+    async with database.sessions.begin() as session:
+        owner_id = await session.scalar(
+            select(Collection.owner_user_id).where(Collection.id == source_collection_id)
+        )
+        assert owner_id is not None
+        source_key = f"originals/{owner_id}/{source_media_id}/original"
+        await storage.put(key=source_key, body=source_body, content_type="image/jpeg")
+        session.add(
+            CollectionItem(
+                id=source_item_id,
+                owner_user_id=owner_id,
+                collection_id=source_collection_id,
+                name="Overlapping Portable source",
+                lifecycle_status="owned",
+                holding_role="collection",
+                visibility="private",
+            )
+        )
+        session.add(
+            Media(
+                id=source_media_id,
+                owner_user_id=owner_id,
+                collection_item_id=source_item_id,
+                quarantine_storage_key=f"quarantine/{owner_id}/{source_media_id}/consumed",
+                original_storage_key=source_key,
+                original_filename="overlap.jpg",
+                declared_media_type="image/jpeg",
+                detected_media_type="image/jpeg",
+                byte_size=len(source_body),
+                width=120,
+                height=80,
+                processing_status="ready",
+                sort_order=0,
+                is_primary=True,
+                upload_expires_at=utcnow() + timedelta(hours=1),
+            )
+        )
+
+    export = await client.post(
+        "/api/v1/exports",
+        headers=headers,
+        json={"scope": "collection", "collection_id": str(source_collection_id)},
+    )
+    assert export.status_code == 201, export.text
+    export_id = export.json()["id"]
+    assert (
+        await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
+        == "ready"
+    )
+    archive_bytes = await storage.get(key=f"exports/{owner_id}/{export_id}/collection-export.zip")
+    intent = await client.post(
+        "/api/v1/restores", headers=headers, json={"filename": "overlap.zip"}
+    )
+    assert intent.status_code == 201, intent.text
+    restore_id = UUID(intent.json()["job"]["id"])
+    await storage.put(
+        key=intent.json()["upload"]["fields"]["key"],
+        body=archive_bytes,
+        content_type="application/zip",
+    )
+    assert (
+        await client.post(f"/api/v1/restores/{restore_id}/finalize", headers=headers)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            PortableRestoreJob,
+            str(restore_id),
+            {"ready_to_apply", "failed"},
+        )
+        == "ready_to_apply"
+    )
+    expected_sha256 = bytes.fromhex(
+        (await client.get(f"/api/v1/restores/{restore_id}")).json()["source_sha256"]
+    )
+
+    loser_at_derivative = asyncio.Event()
+    release_loser = asyncio.Event()
+    original_put = storage.put
+    attempt_keys: dict[str, set[str]] = {"portable-loser": set(), "portable-winner": set()}
+
+    async def controlled_put(*, key: str, body: bytes, content_type: str) -> None:
+        task = asyncio.current_task()
+        if task is not None and task.get_name() in attempt_keys:
+            attempt_keys[task.get_name()].add(key)
+        if (
+            task is not None
+            and task.get_name() == "portable-loser"
+            and key.endswith("/thumbnail.webp")
+        ):
+            loser_at_derivative.set()
+            await release_loser.wait()
+            raise StorageError("controlled overlapping derivative failure")
+        await original_put(key=key, body=body, content_type=content_type)
+
+    monkeypatch.setattr(storage, "put", controlled_put)
+    loser = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,  # type: ignore[arg-type]
+            settings,
+            restore_id=restore_id,
+            owner_user_id=owner_id,
+            expected_sha256=expected_sha256,
+        ),
+        name="portable-loser",
+    )
+    await loser_at_derivative.wait()
+    winner = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,  # type: ignore[arg-type]
+            settings,
+            restore_id=restore_id,
+            owner_user_id=owner_id,
+            expected_sha256=expected_sha256,
+        ),
+        name="portable-winner",
+    )
+    assert await winner == "restore-applied"
+    release_loser.set()
+    assert await loser == "restore-completed"
+
+    async with database.sessions() as session:
+        job = await session.get(PortableRestoreJob, restore_id)
+        assert job is not None and job.status == RestoreStatus.COMPLETED
+        restored_media = list(
+            await session.scalars(
+                select(Media).where(
+                    Media.owner_user_id == owner_id,
+                    Media.id != source_media_id,
+                    Media.original_filename == "overlap.jpg",
+                )
+            )
+        )
+        assert len(restored_media) == 1
+        restored = restored_media[0]
+        derivatives = list(
+            await session.scalars(
+                select(MediaDerivative).where(MediaDerivative.media_id == restored.id)
+            )
+        )
+        assert len(derivatives) == 3
+        aggregate_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CollectionItem)
+                .where(CollectionItem.name == "Overlapping Portable source")
+            )
+            or 0
+        )
+    assert aggregate_count == 2  # source plus exactly one restored aggregate
+    assert restored.original_storage_key is not None
+    referenced = {restored.original_storage_key, *(row.storage_key for row in derivatives)}
+    assert await storage.get(key=restored.original_storage_key) == source_body
+    for derivative in derivatives:
+        assert await storage.get(key=derivative.storage_key)
+    assert attempt_keys["portable-loser"]
+    assert attempt_keys["portable-winner"]
+    assert attempt_keys["portable-loser"].isdisjoint(referenced)
+    for key in attempt_keys["portable-loser"]:
+        with pytest.raises(StorageNotFound):
+            await storage.get(key=key)
+    restore_prefix = f"restores/{owner_id}/{restore_id}/attempts/"
+    if isinstance(storage, MemoryStorage):
+        assert {key for key in storage.objects if key.startswith(restore_prefix)} == referenced
 
 
 @pytest.mark.integration

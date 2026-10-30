@@ -11,6 +11,7 @@ from sqlalchemy import event, func, select, text
 from tests.destructive_safety import isolated_database_url
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_private_media import MemoryStorage
+from tests.removal_commands import removal_payload, restore_payload
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_merges import build_merge_preview, execute_catalogue_merge
@@ -542,6 +543,28 @@ async def test_eligibility_counts_and_public_failures_are_current_and_non_disclo
     assert all(
         row["item"]["catalogue"]["primary_image"] is None for row in catalogue_page.json()["items"]
     )
+
+    eligible_snapshot = (await client.get(f"/api/v1/items/{eligible_id}")).json()
+    removed = await client.post(
+        f"/api/v1/items/{eligible_id}/soft-delete",
+        headers=headers,
+        json=removal_payload(eligible_snapshot, purpose="mistaken_entry"),
+    )
+    assert removed.status_code == 200
+    assert (await client.get(page.request.url)).json()["total"] == 0
+    assert (
+        await client.get(f"/api/v1/public-profiles/gates-owner/items/{eligible_id}/exchange-offer")
+    ).status_code == 404
+    restored = await client.post(
+        f"/api/v1/items/{eligible_id}/restore",
+        headers=headers,
+        json=restore_payload(removed.json()),
+    )
+    assert restored.status_code == 200
+    assert (await client.get(page.request.url)).json()["total"] == 1
+    assert (
+        await client.get(f"/api/v1/public-profiles/gates-owner/items/{eligible_id}/exchange-offer")
+    ).status_code == 200
 
     neutral_paths = [
         f"/api/v1/public-profiles/gates-owner/items/{no_offer_id}/exchange-offer",

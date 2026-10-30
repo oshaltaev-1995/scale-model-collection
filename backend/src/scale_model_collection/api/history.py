@@ -733,6 +733,19 @@ async def soft_delete_item(
         elif item.archived_at is None or item.lifecycle_status == LifecycleStatus.OWNED:
             raise auth_error("DELETE_REQUIRES_ARCHIVE", status.HTTP_409_CONFLICT)
 
+        intent_key = purge_intent_key(
+            item.id,
+            generation_id=payload.deletion_generation_id,
+        )
+        known_generation = await session.scalar(
+            select(BackgroundJob.id).where(
+                BackgroundJob.kind == "purge_collection_item",
+                BackgroundJob.idempotency_key == intent_key,
+            )
+        )
+        if known_generation is not None:
+            raise auth_error("DELETION_GENERATION_REUSED", status.HTTP_409_CONFLICT)
+
         now = utcnow()
         item.deleted_at = now
         item.purge_after = now + RECOVERY_PERIOD

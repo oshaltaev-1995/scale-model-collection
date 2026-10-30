@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import logging
 import zipfile
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -12,7 +13,7 @@ from decimal import Decimal
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 from typing import Any
-from uuid import UUID, uuid5
+from uuid import UUID, uuid4, uuid5
 
 from sqlalchemy import Date, DateTime, LargeBinary, Numeric, select
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
@@ -52,7 +53,7 @@ from scale_model_collection.models import (
     WishlistItem,
 )
 from scale_model_collection.security import utcnow
-from scale_model_collection.storage import ObjectStorage, StorageNotFound
+from scale_model_collection.storage import ObjectStorage, StorageError, StorageNotFound
 
 PORTABLE_FORMAT = "scale-model-collection-portable-export"
 PORTABLE_DATA_FORMAT = "scale-model-collection-portable-data"
@@ -75,12 +76,25 @@ REQUIRED_TABLES = {
     "Media",
 }
 OPTIONAL_TABLES = {"Wishlist", "PrivacySettings"}
+LOGGER = logging.getLogger(__name__)
 
 
 class RestoreRejected(RuntimeError):
     def __init__(self, code: str) -> None:
         super().__init__(code)
         self.code = code
+
+
+class RestoreAttemptCleanupFailed(StorageError):
+    """An isolated upload attempt left exact objects requiring an operator retry."""
+
+    def __init__(self, attempt_id: UUID, failed_count: int) -> None:
+        self.attempt_id = attempt_id
+        self.failed_count = failed_count
+        super().__init__(
+            "portable restore attempt cleanup failed "
+            f"for attempt {attempt_id} ({failed_count} object(s))"
+        )
 
 
 @dataclass(frozen=True)
@@ -596,27 +610,107 @@ async def _upload_photos(
     *,
     restore_id: UUID,
     owner_user_id: UUID,
+    attempt_id: UUID,
+    uploaded: list[str],
 ) -> list[str]:
-    uploaded: list[str] = []
-    try:
-        for photo in photos:
-            prefix = f"restores/{owner_user_id}/{restore_id}/media/{photo.new_media_id}"
-            original_key = f"{prefix}/original"
-            await storage.put(
-                key=original_key,
-                body=photo.body,
-                content_type=photo.processed.detected_media_type,
-            )
-            uploaded.append(original_key)
-            for derivative in photo.processed.derivatives:
-                key = f"{prefix}/{derivative.kind}.webp"
-                await storage.put(key=key, body=derivative.body, content_type=derivative.media_type)
-                uploaded.append(key)
-    except Exception:
-        for key in reversed(uploaded):
-            await storage.delete(key=key)
-        raise
+    for photo in photos:
+        prefix = _attempt_media_prefix(
+            owner_user_id=owner_user_id,
+            restore_id=restore_id,
+            attempt_id=attempt_id,
+            media_id=photo.new_media_id,
+        )
+        original_key = f"{prefix}/original"
+        # Record the intended key before PUT so an ambiguous storage failure still gets an
+        # idempotent delete attempt. The namespace belongs only to this invocation.
+        uploaded.append(original_key)
+        await storage.put(
+            key=original_key,
+            body=photo.body,
+            content_type=photo.processed.detected_media_type,
+        )
+        for derivative in photo.processed.derivatives:
+            key = f"{prefix}/{derivative.kind}.webp"
+            uploaded.append(key)
+            await storage.put(key=key, body=derivative.body, content_type=derivative.media_type)
     return uploaded
+
+
+def _attempt_media_prefix(
+    *, owner_user_id: UUID, restore_id: UUID, attempt_id: UUID, media_id: UUID
+) -> str:
+    return f"restores/{owner_user_id}/{restore_id}/attempts/{attempt_id}/media/{media_id}"
+
+
+async def _referenced_attempt_keys(
+    sessions: async_sessionmaker[AsyncSession],
+    *,
+    owner_user_id: UUID,
+    uploaded: list[str],
+) -> set[str]:
+    if not uploaded:
+        return set()
+    referenced: set[str] = set()
+    async with sessions() as session:
+        for offset in range(0, len(uploaded), 500):
+            keys = uploaded[offset : offset + 500]
+            referenced.update(
+                key
+                for key in await session.scalars(
+                    select(Media.original_storage_key).where(
+                        Media.owner_user_id == owner_user_id,
+                        Media.original_storage_key.in_(keys),
+                    )
+                )
+                if key is not None
+            )
+            referenced.update(
+                await session.scalars(
+                    select(MediaDerivative.storage_key)
+                    .join(Media, Media.id == MediaDerivative.media_id)
+                    .where(
+                        Media.owner_user_id == owner_user_id,
+                        MediaDerivative.storage_key.in_(keys),
+                    )
+                )
+            )
+    return referenced
+
+
+async def _cleanup_unadopted_attempt_objects(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    *,
+    restore_id: UUID,
+    attempt_id: UUID,
+    owner_user_id: UUID,
+    uploaded: list[str],
+) -> None:
+    """Delete only keys from this attempt that no committed Media row adopted."""
+
+    referenced = await _referenced_attempt_keys(
+        sessions, owner_user_id=owner_user_id, uploaded=uploaded
+    )
+    failures = 0
+    for key in reversed(list(dict.fromkeys(uploaded))):
+        if key in referenced:
+            continue
+        try:
+            await storage.delete(key=key)
+        except StorageNotFound:
+            continue
+        except StorageError:
+            failures += 1
+    if failures:
+        LOGGER.error(
+            "Portable restore attempt cleanup requires an operator retry",
+            extra={
+                "restore_id": str(restore_id),
+                "attempt_id": str(attempt_id),
+                "failed_object_count": failures,
+            },
+        )
+        raise RestoreAttemptCleanupFailed(attempt_id, failures)
 
 
 async def apply_restore(
@@ -655,6 +749,7 @@ async def apply_restore(
 
     directory: TemporaryDirectory[str] | None = None
     uploaded: list[str] = []
+    attempt_id = uuid4()
     try:
         directory, path, archive = await _download_and_inspect(storage, settings, key=source_key)
         if archive.sha256 != expected_sha256:
@@ -663,10 +758,15 @@ async def apply_restore(
         photos = await asyncio.to_thread(
             _prepare_photos, path, archive, settings, restore_id=restore_id
         )
-        uploaded = await _upload_photos(
-            storage, photos, restore_id=restore_id, owner_user_id=owner_user_id
+        await _upload_photos(
+            storage,
+            photos,
+            restore_id=restore_id,
+            owner_user_id=owner_user_id,
+            attempt_id=attempt_id,
+            uploaded=uploaded,
         )
-        await _apply_database(
+        _, adopted = await _apply_database(
             sessions,
             archive,
             photos,
@@ -675,34 +775,61 @@ async def apply_restore(
             restore_id=restore_id,
             owner_user_id=owner_user_id,
             requested_name=requested_name,
+            attempt_id=attempt_id,
         )
+        if not adopted:
+            await _cleanup_unadopted_attempt_objects(
+                sessions,
+                storage,
+                restore_id=restore_id,
+                attempt_id=attempt_id,
+                owner_user_id=owner_user_id,
+                uploaded=uploaded,
+            )
+            return "restore-completed"
     except RestoreRejected as exc:
+        await _cleanup_unadopted_attempt_objects(
+            sessions,
+            storage,
+            restore_id=restore_id,
+            attempt_id=attempt_id,
+            owner_user_id=owner_user_id,
+            uploaded=uploaded,
+        )
         completed = await _completed_restore_result(
             sessions, restore_id=restore_id, owner_user_id=owner_user_id
         )
         if completed is not None:
             return "restore-completed"
-        for key in reversed(uploaded):
-            await storage.delete(key=key)
         async with sessions.begin() as session:
-            row = await session.scalar(
-                select(PortableRestoreJob).where(
-                    PortableRestoreJob.id == restore_id,
-                    PortableRestoreJob.owner_user_id == owner_user_id,
+            row = (
+                await session.execute(
+                    select(PortableRestoreJob)
+                    .where(
+                        PortableRestoreJob.id == restore_id,
+                        PortableRestoreJob.owner_user_id == owner_user_id,
+                    )
+                    .with_for_update()
                 )
-            )
-            if row is not None:
+            ).scalar_one_or_none()
+            if row is not None and row.status != RestoreStatus.COMPLETED:
                 row.status = RestoreStatus.FAILED
                 row.error_code = exc.code
         return f"rejected:{exc.code}"
     except Exception:
+        await _cleanup_unadopted_attempt_objects(
+            sessions,
+            storage,
+            restore_id=restore_id,
+            attempt_id=attempt_id,
+            owner_user_id=owner_user_id,
+            uploaded=uploaded,
+        )
         completed = await _completed_restore_result(
             sessions, restore_id=restore_id, owner_user_id=owner_user_id
         )
         if completed is not None:
             return "restore-completed"
-        for key in reversed(uploaded):
-            await storage.delete(key=key)
         raise
     finally:
         if directory is not None:
@@ -721,7 +848,8 @@ async def _apply_database(
     restore_id: UUID,
     owner_user_id: UUID,
     requested_name: str | None,
-) -> dict[str, object]:
+    attempt_id: UUID,
+) -> tuple[dict[str, object], bool]:
     tables = archive.tables
     collection_map = {
         _require_uuid(row["id"]): _deterministic_id(restore_id, "collection", row["id"])
@@ -764,7 +892,7 @@ async def _apply_database(
         if restore_job is None:
             raise RestoreRejected("RESTORE_JOB_MISSING")
         if restore_job.status == RestoreStatus.COMPLETED and restore_job.applied_at is not None:
-            return dict(restore_job.result_json)
+            return dict(restore_job.result_json), False
         if restore_job.status != RestoreStatus.APPLYING:
             raise RestoreRejected("RESTORE_APPLY_STATE_INVALID")
         compatible_catalogue, catalogue_warnings = await _compatible_catalogue_ids(
@@ -1043,7 +1171,12 @@ async def _apply_database(
         for source in tables["Media"]:
             old_id = _require_uuid(source["id"])
             photo = photo_by_old[old_id]
-            prefix = f"restores/{owner_user_id}/{restore_id}/media/{photo.new_media_id}"
+            prefix = _attempt_media_prefix(
+                owner_user_id=owner_user_id,
+                restore_id=restore_id,
+                attempt_id=attempt_id,
+                media_id=photo.new_media_id,
+            )
             session.add(
                 Media(
                     **_converted(
@@ -1171,7 +1304,7 @@ async def _apply_database(
         restore_job.applied_at = utcnow()
         restore_job.status = RestoreStatus.COMPLETED
         restore_job.error_code = None
-    return result
+    return result, True
 
 
 async def expire_restore(

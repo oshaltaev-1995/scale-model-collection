@@ -292,6 +292,12 @@
               <dd>{{ current.model_number }}</dd>
             </div>
           }
+          @if (current.issue_number) {
+            <div>
+              <dt i18n="@@issueNumber">Issue number</dt>
+              <dd>{{ current.issue_number }}</dd>
+            </div>
+          }
           @if (current.condition) {
             <div>
               <dt i18n="@@itemCondition">Condition</dt>
@@ -979,6 +985,10 @@
               <label
                 ><span i18n="@@modelNumber">Model number</span
                 ><input name="modelNumber" [(ngModel)]="editable.model_number" maxlength="100"
+              /></label>
+              <label
+                ><span i18n="@@issueNumber">Issue number</span
+                ><input name="issueNumber" [(ngModel)]="editable.issue_number" maxlength="64"
               /></label>
               <label
                 ><span i18n="@@itemScale">Scale</span

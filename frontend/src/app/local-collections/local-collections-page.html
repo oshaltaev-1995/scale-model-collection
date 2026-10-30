@@ -342,6 +342,15 @@
                   />
                 </div>
                 <div>
+                  <label for="local-issue-number" i18n="@@issueNumber">Issue number</label
+                  ><input
+                    id="local-issue-number"
+                    name="issueNumber"
+                    [(ngModel)]="itemDraft.issueNumber"
+                    maxlength="64"
+                  />
+                </div>
+                <div>
                   <label for="local-series" i18n="@@series">Series</label
                   ><input
                     id="local-series"

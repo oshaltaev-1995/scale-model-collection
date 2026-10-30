@@ -597,7 +597,7 @@
           <button
             type="button"
             [attr.aria-pressed]="view() === 'table'"
-            (click)="view.set('table')"
+            (click)="changeView('table')"
             i18n="@@tableView"
           >
             Table
@@ -605,7 +605,7 @@
           <button
             type="button"
             [attr.aria-pressed]="view() === 'gallery'"
-            (click)="view.set('gallery')"
+            (click)="changeView('gallery')"
             i18n="@@galleryView"
           >
             Gallery
@@ -622,6 +622,13 @@
               <option value="production_date" i18n="@@sortProductionDate">Production date</option>
               <option value="manufacturer" i18n="@@sortManufacturer">Manufacturer</option>
               <option value="model_number" i18n="@@modelNumber">Model number</option>
+              <option value="acquisition_date" i18n="@@sortAcquisitionDate">
+                Acquisition date
+              </option>
+              <option value="acquisition_price" i18n="@@sortAcquisitionPrice">
+                Acquisition price
+              </option>
+              <option value="seller" i18n="@@sortSeller">Seller</option>
             </select>
           </label>
           <label for="sort-direction">
@@ -708,6 +715,231 @@
                 }
               </select>
             </label>
+            <fieldset class="navigator-filter-group">
+              <legend i18n="@@navigatorDateRanges">Date ranges</legend>
+              <label for="filter-acquired-year">
+                <span i18n="@@navigatorAcquiredYear">Acquisition year</span>
+                <input
+                  id="filter-acquired-year"
+                  name="filterAcquiredYear"
+                  type="number"
+                  min="1000"
+                  max="2999"
+                  inputmode="numeric"
+                  [ngModel]="filterAcquiredYear"
+                  (ngModelChange)="setAcquisitionYear($event)"
+                />
+                <small i18n="@@navigatorYearShortcutHelp"
+                  >A year includes January 1 through December 31.</small
+                >
+              </label>
+              <div class="filter-pair">
+                <label for="filter-acquired-from">
+                  <span i18n="@@navigatorAcquiredFrom">Acquired from</span>
+                  <input
+                    id="filter-acquired-from"
+                    name="filterAcquiredFrom"
+                    type="date"
+                    [(ngModel)]="filterAcquiredFrom"
+                    [attr.aria-invalid]="filterErrorField() === 'filter-acquired-from'"
+                    [attr.aria-describedby]="
+                      filterErrorField() === 'filter-acquired-from'
+                        ? 'navigator-filter-error'
+                        : null
+                    "
+                  />
+                </label>
+                <label for="filter-acquired-to">
+                  <span i18n="@@navigatorAcquiredTo">Acquired to</span>
+                  <input
+                    id="filter-acquired-to"
+                    name="filterAcquiredTo"
+                    type="date"
+                    [(ngModel)]="filterAcquiredTo"
+                  />
+                </label>
+              </div>
+              <label for="filter-acquisition-date-state">
+                <span i18n="@@navigatorAcquisitionDateState">Acquisition date</span>
+                <select
+                  id="filter-acquisition-date-state"
+                  name="filterAcquisitionDateState"
+                  [(ngModel)]="filterAcquisitionDateState"
+                  [attr.aria-invalid]="filterErrorField() === 'filter-acquisition-date-state'"
+                >
+                  <option value="" i18n="@@allValues">All</option>
+                  <option value="known" i18n="@@navigatorKnown">Known</option>
+                  <option value="unknown" i18n="@@navigatorUnknown">Explicitly unknown</option>
+                  <option value="missing" i18n="@@navigatorMissing">Missing</option>
+                </select>
+              </label>
+              <label for="filter-produced-year">
+                <span i18n="@@navigatorProducedYear">Production year</span>
+                <input
+                  id="filter-produced-year"
+                  name="filterProducedYear"
+                  type="number"
+                  min="1000"
+                  max="2999"
+                  inputmode="numeric"
+                  [ngModel]="filterProducedYear"
+                  (ngModelChange)="setProductionYear($event)"
+                />
+                <small i18n="@@navigatorYearShortcutHelp"
+                  >A year includes January 1 through December 31.</small
+                >
+              </label>
+              <div class="filter-pair">
+                <label for="filter-produced-from">
+                  <span i18n="@@navigatorProducedFrom">Produced from</span>
+                  <input
+                    id="filter-produced-from"
+                    name="filterProducedFrom"
+                    type="date"
+                    [(ngModel)]="filterProducedFrom"
+                    [attr.aria-invalid]="filterErrorField() === 'filter-produced-from'"
+                  />
+                </label>
+                <label for="filter-produced-to">
+                  <span i18n="@@navigatorProducedTo">Produced to</span>
+                  <input
+                    id="filter-produced-to"
+                    name="filterProducedTo"
+                    type="date"
+                    [(ngModel)]="filterProducedTo"
+                  />
+                </label>
+              </div>
+              <label for="filter-production-date-state">
+                <span i18n="@@navigatorProductionDateState">Production date</span>
+                <select
+                  id="filter-production-date-state"
+                  name="filterProductionDateState"
+                  [(ngModel)]="filterProductionDateState"
+                  [attr.aria-invalid]="filterErrorField() === 'filter-production-date-state'"
+                >
+                  <option value="" i18n="@@allValues">All</option>
+                  <option value="known" i18n="@@navigatorKnown">Known</option>
+                  <option value="unknown" i18n="@@navigatorUnknown">Explicitly unknown</option>
+                  <option value="missing" i18n="@@navigatorMissing">Missing</option>
+                </select>
+              </label>
+            </fieldset>
+            <fieldset class="navigator-filter-group">
+              <legend i18n="@@navigatorIdentityFilters">Exact identity</legend>
+              <label for="filter-model-number-exact">
+                <span i18n="@@navigatorExactModelNumber">Exact model number</span>
+                <input
+                  id="filter-model-number-exact"
+                  name="filterModelNumberExact"
+                  [(ngModel)]="filterModelNumberExact"
+                  maxlength="100"
+                />
+              </label>
+              <label for="filter-issue-number-exact">
+                <span i18n="@@navigatorExactIssueNumber">Exact issue number</span>
+                <input
+                  id="filter-issue-number-exact"
+                  name="filterIssueNumberExact"
+                  [(ngModel)]="filterIssueNumberExact"
+                  maxlength="64"
+                />
+              </label>
+            </fieldset>
+            <fieldset class="navigator-filter-group">
+              <legend i18n="@@navigatorAcquisitionFilters">Acquisition</legend>
+              <label for="filter-acquisition-state">
+                <span i18n="@@navigatorAcquisitionState">Acquisition record</span>
+                <select
+                  id="filter-acquisition-state"
+                  name="filterAcquisitionState"
+                  [(ngModel)]="filterAcquisitionState"
+                  [attr.aria-invalid]="filterErrorField() === 'filter-acquisition-state'"
+                >
+                  <option value="" i18n="@@allValues">All</option>
+                  <option value="present" i18n="@@navigatorPresent">Present</option>
+                  <option value="missing" i18n="@@navigatorMissing">Missing</option>
+                </select>
+              </label>
+              <label for="filter-seller">
+                <span i18n="@@navigatorExactSeller">Exact seller</span>
+                <input
+                  id="filter-seller"
+                  name="filterSeller"
+                  [(ngModel)]="filterSeller"
+                  maxlength="200"
+                />
+              </label>
+              <label for="filter-seller-state">
+                <span i18n="@@navigatorSellerState">Seller data</span>
+                <select
+                  id="filter-seller-state"
+                  name="filterSellerState"
+                  [(ngModel)]="filterSellerState"
+                  [attr.aria-invalid]="filterErrorField() === 'filter-seller-state'"
+                >
+                  <option value="" i18n="@@allValues">All</option>
+                  <option value="present" i18n="@@navigatorPresent">Present</option>
+                  <option value="missing" i18n="@@navigatorMissing">Missing</option>
+                </select>
+              </label>
+            </fieldset>
+            <fieldset class="navigator-filter-group">
+              <legend i18n="@@navigatorAcquisitionPrice">Acquisition price</legend>
+              <div class="filter-pair">
+                <label for="filter-price-min">
+                  <span i18n="@@navigatorPriceMin">Minimum</span>
+                  <input
+                    id="filter-price-min"
+                    name="filterPriceMin"
+                    inputmode="decimal"
+                    [(ngModel)]="filterPriceMin"
+                    [attr.aria-invalid]="filterErrorField() === 'filter-price-min'"
+                  />
+                </label>
+                <label for="filter-price-max">
+                  <span i18n="@@navigatorPriceMax">Maximum</span>
+                  <input
+                    id="filter-price-max"
+                    name="filterPriceMax"
+                    inputmode="decimal"
+                    [(ngModel)]="filterPriceMax"
+                  />
+                </label>
+              </div>
+              <label for="filter-price-currency">
+                <span i18n="@@navigatorPriceCurrency">Currency for price filtering</span>
+                <input
+                  id="filter-price-currency"
+                  name="filterPriceCurrency"
+                  [(ngModel)]="filterPriceCurrency"
+                  maxlength="3"
+                  [attr.aria-invalid]="filterErrorField() === 'filter-price-currency'"
+                />
+              </label>
+              <label for="filter-price-state">
+                <span i18n="@@navigatorPriceState">Price data</span>
+                <select
+                  id="filter-price-state"
+                  name="filterPriceState"
+                  [(ngModel)]="filterPriceState"
+                  [attr.aria-invalid]="filterErrorField() === 'filter-price-state'"
+                >
+                  <option value="" i18n="@@allValues">All</option>
+                  <option value="present" i18n="@@navigatorPresent">Present, including zero</option>
+                  <option value="missing" i18n="@@navigatorMissing">Missing</option>
+                </select>
+              </label>
+              <app-info-disclosure
+                label="Prices are filtered and sorted only within one selected currency. No conversion is applied."
+                i18n-label="@@navigatorCurrencyHelp"
+              >
+                <p i18n="@@navigatorCurrencyHelp">
+                  Prices are filtered and sorted only within one selected currency. No conversion is
+                  applied.
+                </p>
+              </app-info-disclosure>
+            </fieldset>
             <fieldset class="tag-filter" [attr.aria-busy]="tagsLoading()">
               <legend i18n="@@filterByTag">Filter by Tag</legend>
               @if (tagsLoading()) {
@@ -741,13 +973,40 @@
             <button type="button" (click)="resetFilters()" i18n="@@clearFilters">
               Clear filters
             </button>
+            @if (filterError()) {
+              <p
+                id="navigator-filter-error"
+                class="inline-error navigator-filter-error"
+                role="alert"
+              >
+                {{ filterError() }}
+              </p>
+            }
           </div>
         </details>
+        <div class="navigator-actions">
+          <button type="button" (click)="refreshResults()" i18n="@@refreshResults">
+            Refresh results
+          </button>
+          <button type="button" (click)="clearNavigator()" i18n="@@clearNavigator">Clear</button>
+        </div>
       </div>
       @if (activeFilterCount()) {
-        <p class="active-filter-state" role="status" aria-live="polite">
-          <span i18n="@@activeFilters">Active filters</span>: {{ activeFilterCount() }}
-        </p>
+        <div class="active-filter-state" role="status" aria-live="polite">
+          <span i18n="@@activeFilters">Active filters</span>
+          <div class="active-filter-chips">
+            @for (chip of activeFilterChips(); track chip.key) {
+              <button
+                type="button"
+                (click)="removeFilterChip(chip.key)"
+                [attr.aria-label]="chip.label"
+              >
+                <span>{{ chip.label }}</span
+                ><span aria-hidden="true">×</span>
+              </button>
+            }
+          </div>
+        </div>
       }
     </div>
 

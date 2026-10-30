@@ -1,7 +1,16 @@
+import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { Subject, of, throwError } from 'rxjs';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  NavigationEnd,
+  provideRouter,
+  Router,
+} from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { filter, firstValueFrom, Subject, of, take, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CollectionItem, CollectionService, CollectionSummary } from '../core/collection.service';
@@ -11,6 +20,9 @@ import { OnboardingService } from '../core/onboarding.service';
 import { NavigationScrollService } from '../core/navigation-scroll.service';
 import { CollectionReturnContextService } from '../core/collection-return-context.service';
 import { CollectionsPage } from './collections-page';
+
+@Component({ template: '<h1>Physical item route</h1>' })
+class NavigatorItemRouteTarget {}
 
 const timestamps = {
   created_at: '2026-08-28T10:00:00Z',
@@ -49,6 +61,7 @@ function createdItem(id = 'item-created'): CollectionItem {
     prototype_model: null,
     model_manufacturer: null,
     model_number: null,
+    issue_number: null,
     article_number: null,
     series: null,
     scale: null,
@@ -107,6 +120,24 @@ interface PageHarness {
   filterLifecycle: string;
   filterTagIds: string[];
   appliedFilterTagIds: string[];
+  filterAcquiredFrom: string;
+  filterAcquiredTo: string;
+  filterAcquiredYear: string;
+  filterProducedFrom: string;
+  filterProducedTo: string;
+  filterProducedYear: string;
+  filterAcquisitionDateState: string;
+  filterProductionDateState: string;
+  filterModelNumberExact: string;
+  filterIssueNumberExact: string;
+  filterSeller: string;
+  filterSellerState: string;
+  filterPriceMin: string;
+  filterPriceMax: string;
+  filterPriceCurrency: string;
+  filterPriceState: string;
+  filterAcquisitionState: string;
+  filterError: () => string;
   sortBy: string;
   sortDirection: string;
   activeCollections(): CollectionSummary[];
@@ -116,10 +147,20 @@ interface PageHarness {
   applySearch(): void;
   clearSearch(): void;
   applyFilters(): void;
+  setAcquisitionYear(value: string): void;
+  setProductionYear(value: string): void;
   resetFilters(): void;
   setTagFilter(id: string, checked: boolean): void;
   changeSortKey(
-    value: 'name' | 'created_at' | 'manufacturer' | 'model_number' | 'production_date',
+    value:
+      | 'name'
+      | 'created_at'
+      | 'manufacturer'
+      | 'model_number'
+      | 'production_date'
+      | 'acquisition_date'
+      | 'acquisition_price'
+      | 'seller',
   ): void;
   changeSortDirection(value: 'asc' | 'desc'): void;
   loadItems(): void;
@@ -141,6 +182,8 @@ interface PageHarness {
   revokeCollectionShareLink(): void;
   returnContextKey: () => string;
   rememberItemReturn(itemId: string): void;
+  activeFilterChips(): { key: string; label: string }[];
+  removeFilterChip(key: string): void;
 }
 
 describe('CollectionsPage collection management', () => {
@@ -1120,6 +1163,124 @@ describe('CollectionsPage collection management', () => {
     );
   });
 
+  it('parses a canonical navigator URL before the first item request', async () => {
+    fixture.destroy();
+    routeQuery = {
+      collection: 'second',
+      section: 'duplicate',
+      q: 'Moskvich',
+      sort: 'seller',
+      direction: 'asc',
+      page: 3,
+      view: 'table',
+      issue_number_exact: '007',
+      seller: 'Alpha Shop',
+      acquisition_state: 'present',
+    };
+    api.listItems.mockClear();
+    api.listItems.mockReturnValue(of({ items: [], page: 3, page_size: 24, total: 72 }));
+    fixture = TestBed.createComponent(CollectionsPage);
+    page = fixture.componentInstance as unknown as PageHarness;
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(page.selectedId()).toBe('second');
+    expect(page.section()).toBe('duplicate');
+    expect(page.page()).toBe(3);
+    expect(page.sortBy).toBe('seller');
+    expect(api.listItems).toHaveBeenCalledTimes(1);
+    expect(api.listItems).toHaveBeenCalledWith(
+      'second',
+      expect.objectContaining({
+        role: 'duplicate',
+        q: 'Moskvich',
+        issue_number_exact: '007',
+        seller: 'Alpha Shop',
+        acquisition_state: 'present',
+        sort_by: 'seller',
+        sort_direction: 'asc',
+        page: 3,
+      }),
+    );
+  });
+
+  it('applies advanced navigator filters together, validates currency, and removes chips', () => {
+    api.listItems.mockClear();
+    page.filterAcquiredFrom = '2020-01-01';
+    page.filterAcquiredTo = '2020-12-31';
+    page.filterProducedFrom = '1980-01-01';
+    page.filterProducedTo = '1990-12-31';
+    page.filterAcquisitionDateState = 'known';
+    page.filterProductionDateState = 'known';
+    page.filterModelNumberExact = 'A2';
+    page.filterIssueNumberExact = '007';
+    page.filterSeller = 'Alpha Shop';
+    page.filterSellerState = 'present';
+    page.filterPriceMin = '0';
+    page.filterPriceMax = '1500.50';
+    page.filterPriceCurrency = 'rub';
+    page.filterPriceState = 'present';
+    page.filterAcquisitionState = 'present';
+    page.applyFilters();
+
+    expect(page.filterError()).toBe('');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({
+        acquired_from: '2020-01-01',
+        acquired_to: '2020-12-31',
+        produced_from: '1980-01-01',
+        produced_to: '1990-12-31',
+        acquisition_date_state: 'known',
+        production_date_state: 'known',
+        model_number_exact: 'A2',
+        issue_number_exact: '007',
+        seller: 'Alpha Shop',
+        seller_state: 'present',
+        price_min: '0',
+        price_max: '1500.50',
+        price_currency: 'RUB',
+        price_state: 'present',
+        acquisition_state: 'present',
+        page: 1,
+      }),
+    );
+    expect(page.activeFilterChips().map((chip) => chip.key)).toContain('issueNumberExact');
+    page.removeFilterChip('price');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ price_min: '', price_max: '', price_currency: '' }),
+    );
+
+    const calls = api.listItems.mock.calls.length;
+    page.filterPriceMin = '1';
+    page.filterPriceCurrency = '';
+    page.applyFilters();
+    expect(page.filterError()).toContain('currency');
+    expect(api.listItems).toHaveBeenCalledTimes(calls);
+  });
+
+  it('expands year shortcuts to inclusive calendar-year boundaries', () => {
+    api.listItems.mockClear();
+    page.setAcquisitionYear('2021');
+    page.setProductionYear('1990');
+    page.applyFilters();
+
+    expect(page.filterAcquiredFrom).toBe('2021-01-01');
+    expect(page.filterAcquiredTo).toBe('2021-12-31');
+    expect(page.filterProducedFrom).toBe('1990-01-01');
+    expect(page.filterProducedTo).toBe('1990-12-31');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({
+        acquired_from: '2021-01-01',
+        acquired_to: '2021-12-31',
+        produced_from: '1990-01-01',
+        produced_to: '1990-12-31',
+      }),
+    );
+  });
+
   it('uses sensible sort defaults, honors direction, and resets filter state', () => {
     api.listItems.mockClear();
     page.page.set(3);
@@ -1241,5 +1402,144 @@ describe('CollectionsPage collection management', () => {
     fixture.detectChanges();
     expect(page.itemsError()).toBe('');
     expect(fixture.nativeElement.textContent).toContain('Recovered');
+  });
+});
+
+describe('CollectionsPage real Router navigator state', () => {
+  afterEach(() => {
+    sessionStorage.clear();
+    TestBed.resetTestingModule();
+  });
+
+  it('loads the canonical URL first and restores the applied list across real route changes', async () => {
+    const listItems = vi.fn(
+      (
+        _collectionId: string,
+        options: {
+          page: number;
+          q?: string;
+          issue_number_exact?: string;
+          seller?: string;
+        },
+      ) =>
+        of({
+          items: [{ ...createdItem('router-item'), name: 'Router item' }],
+          page: options.page,
+          page_size: 24,
+          total: 49,
+        }),
+    );
+    const api = {
+      listCollections: vi.fn(() =>
+        of([collection('default', 'Router Collection', { is_default: true })]),
+      ),
+      listItems,
+      listCategories: vi.fn(() => of([])),
+      listDefinitions: vi.fn(() => of([])),
+      listTags: vi.fn(() => of([])),
+      getItem: vi.fn((id: string) => of(createdItem(id))),
+    };
+    await TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'collections', component: CollectionsPage },
+          { path: 'items/:itemId', component: NavigatorItemRouteTarget },
+        ]),
+        { provide: CollectionService, useValue: api },
+        { provide: CatalogueService, useValue: { getItem: vi.fn() } },
+        { provide: AuthService, useValue: { user: () => ({ id: 'router-collector' }) } },
+        { provide: OnboardingService, useValue: { complete: vi.fn() } },
+        { provide: NavigationScrollService, useValue: { restorePosition: vi.fn() } },
+      ],
+    }).compileComponents();
+
+    const initialUrl =
+      '/collections?collection=default&section=collection&q=Router%20item' +
+      '&issue_number_exact=01&sort=name&direction=asc&page=2&view=table';
+    const harness = await RouterTestingHarness.create(initialUrl);
+    harness.detectChanges();
+
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(listItems).toHaveBeenNthCalledWith(
+      1,
+      'default',
+      expect.objectContaining({
+        q: 'Router item',
+        issue_number_exact: '01',
+        sort_by: 'name',
+        sort_direction: 'asc',
+        page: 2,
+      }),
+    );
+    const location = TestBed.inject(Location);
+    expect(location.path()).toContain('issue_number_exact=01');
+    expect(location.path()).toContain('page=2');
+
+    const details = harness.routeNativeElement?.querySelector<HTMLDetailsElement>('.filters');
+    expect(details).toBeTruthy();
+    details!.open = true;
+    harness.detectChanges();
+    const seller = harness.routeNativeElement?.querySelector<HTMLInputElement>('#filter-seller');
+    expect(seller).toBeTruthy();
+    seller!.value = 'Route Seller';
+    seller!.dispatchEvent(new Event('input', { bubbles: true }));
+    harness.detectChanges();
+    expect(listItems).toHaveBeenCalledTimes(1);
+
+    const apply = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.trim() === 'Apply filters',
+    ) as HTMLButtonElement;
+    apply.click();
+    harness.detectChanges();
+    expect(listItems).toHaveBeenCalledTimes(2);
+    expect(listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ seller: 'Route Seller', page: 1 }),
+    );
+    expect(location.path()).toContain('seller=Route%20Seller');
+
+    const sellerChip = [...(harness.routeNativeElement?.querySelectorAll('button') ?? [])].find(
+      (button) => button.textContent?.includes('Route Seller'),
+    ) as HTMLButtonElement;
+    expect(sellerChip).toBeTruthy();
+    sellerChip.click();
+    harness.detectChanges();
+    expect(listItems).toHaveBeenCalledTimes(3);
+    expect(location.path()).not.toContain('seller=');
+    const returnUrl = location.path();
+
+    const itemLink = harness.routeNativeElement?.querySelector<HTMLAnchorElement>(
+      '[data-collection-item-link="router-item"]',
+    );
+    expect(itemLink).toBeTruthy();
+    const router = TestBed.inject(Router);
+    const itemNavigation = firstValueFrom(
+      router.events.pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        take(1),
+      ),
+    );
+    itemLink!.click();
+    await itemNavigation;
+    harness.detectChanges();
+    expect(router.url).toContain('/items/router-item');
+
+    await harness.navigateByUrl(returnUrl, CollectionsPage);
+    harness.detectChanges();
+    expect(router.url).toContain('/collections');
+    expect(listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({
+        q: 'Router item',
+        issue_number_exact: '01',
+        seller: '',
+        page: 1,
+      }),
+    );
+
+    await harness.navigateByUrl('/items/router-item', NavigatorItemRouteTarget);
+    harness.detectChanges();
+    expect(router.url).toContain('/items/router-item');
+    expect(harness.routeNativeElement?.textContent).toContain('Physical item route');
   });
 });

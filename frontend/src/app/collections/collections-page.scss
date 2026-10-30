@@ -222,8 +222,50 @@ app-collections-page {
   }
   .filter-grid input,
   .filter-grid select {
+    height: 2.75rem;
     min-width: 0;
     width: 100%;
+  }
+
+  .filter-grid label > small {
+    color: var(--smc-text-secondary);
+    line-height: 1.35;
+  }
+
+  .navigator-filter-group {
+    border: 1px solid var(--ov-border);
+    border-radius: var(--ov-radius-sm);
+    display: grid;
+    gap: var(--ov-space-2);
+    margin: 0;
+    min-width: 0;
+    padding: var(--ov-space-3);
+  }
+
+  .filter-grid > .navigator-filter-group:first-of-type {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 2fr) minmax(0, 1fr);
+  }
+
+  .filter-pair {
+    display: grid;
+    gap: var(--ov-space-2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-pair label {
+    min-width: 0;
+  }
+
+  .navigator-actions {
+    display: flex;
+    gap: var(--ov-space-2);
+    margin-left: auto;
+  }
+
+  .navigator-filter-error {
+    grid-column: 1 / -1;
+    margin: 0;
   }
   .tag-filter {
     grid-column: 1 / -1;
@@ -792,7 +834,7 @@ app-collections-page {
   .collection-header-meta > span {
     background: var(--smc-accent-soft);
     border: 1px solid var(--smc-warning-border);
-    border-radius: 999px;
+    border-radius: var(--ov-radius-sm);
     color: var(--smc-accent-strong);
     font-size: var(--ov-text-xs);
     font-weight: var(--ov-weight-semibold);
@@ -1025,6 +1067,7 @@ app-collections-page {
   }
 
   .filter-grid label {
+    align-self: start;
     gap: var(--ov-space-1);
   }
 
@@ -1057,13 +1100,34 @@ app-collections-page {
     background: var(--smc-accent-soft);
     border-radius: 999px;
     color: var(--smc-accent-strong);
-    display: inline-flex;
+    display: flex;
     flex-basis: auto;
     font-size: var(--ov-text-xs);
     font-weight: var(--ov-weight-semibold);
     justify-self: start;
-    padding: 0.3rem 0.65rem;
-    width: fit-content;
+    flex-wrap: wrap;
+    gap: var(--ov-space-2);
+    padding: var(--ov-space-2);
+    width: 100%;
+  }
+
+  .active-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ov-space-1);
+  }
+
+  .active-filter-chips button {
+    align-items: center;
+    background: var(--smc-surface-raised);
+    border-color: var(--ov-border);
+    border-radius: 999px;
+    color: var(--smc-text-primary);
+    display: inline-flex;
+    font-size: var(--ov-text-xs);
+    gap: var(--ov-space-1);
+    min-height: 2rem;
+    padding: 0.25rem 0.65rem;
   }
 
   .result-count {
@@ -1270,6 +1334,10 @@ app-collections-page {
       grid-template-columns: minmax(0, 1fr);
     }
 
+    .navigator-actions {
+      margin-left: 0;
+    }
+
     .state-navigation {
       overflow-x: hidden;
     }
@@ -1290,6 +1358,16 @@ app-collections-page {
 
     .filter-grid {
       grid-template-columns: repeat(2, minmax(9rem, 1fr));
+      width: 100%;
+    }
+
+    .filter-pair {
+      grid-template-columns: 1fr;
+    }
+
+    .navigator-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       width: 100%;
     }
   }
@@ -1417,6 +1495,10 @@ app-collections-page {
     .filter-grid button {
       max-width: 100%;
       min-width: 0;
+    }
+
+    .filter-grid > .navigator-filter-group:first-of-type {
+      grid-template-columns: 1fr;
     }
 
     .gallery-grid {

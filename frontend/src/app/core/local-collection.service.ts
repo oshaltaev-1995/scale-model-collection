@@ -43,6 +43,7 @@ export interface LocalCollectionItem {
   collectionId: string;
   name: string;
   modelManufacturer: string;
+  issueNumber?: string;
   series: string;
   scale: string;
   condition: string;
@@ -161,7 +162,7 @@ export class LocalCollectionService {
       .filter((item) =>
         !query
           ? true
-          : [item.name, item.modelManufacturer, item.series, item.scale]
+          : [item.name, item.modelManufacturer, item.issueNumber, item.series, item.scale]
               .join(' ')
               .toLocaleLowerCase()
               .includes(query),
@@ -179,6 +180,8 @@ export class LocalCollectionService {
   ): Promise<LocalCollectionItem> {
     const name = input.name.trim();
     if (!name) throw new Error('LOCAL_ITEM_NAME_REQUIRED');
+    const issueNumber = input.issueNumber?.trim() ?? '';
+    if (issueNumber.length > 64) throw new Error('LOCAL_ISSUE_NUMBER_TOO_LONG');
     const existing = input.id ? await this.getItem(input.id) : undefined;
     if (existing && existing.collectionId !== collectionId) throw new Error('LOCAL_ITEM_SCOPE');
     const now = new Date().toISOString();
@@ -187,6 +190,7 @@ export class LocalCollectionService {
       collectionId,
       name,
       modelManufacturer: input.modelManufacturer?.trim() ?? '',
+      issueNumber,
       series: input.series?.trim() ?? '',
       scale: input.scale?.trim() ?? '',
       condition: input.condition?.trim() ?? 'unknown',
@@ -384,6 +388,7 @@ export class LocalCollectionService {
         const item = await this.saveItem(collectionId, {
           name: String(source['name'] || 'Imported item'),
           modelManufacturer: String(source['model_manufacturer'] ?? ''),
+          issueNumber: String(source['issue_number'] ?? ''),
           series: String(source['series'] ?? ''),
           scale: String(source['scale'] ?? ''),
           condition: String(source['condition'] ?? 'unknown'),
@@ -491,6 +496,7 @@ export class LocalCollectionService {
         category_id: null,
         name: item.name,
         model_manufacturer: item.modelManufacturer || null,
+        issue_number: item.issueNumber || null,
         series: item.series || null,
         scale: item.scale || null,
         condition: item.condition,
@@ -888,10 +894,20 @@ function appendPortableRecords(
 
 function readableWorkbook(collection: LocalCollection, items: LocalCollectionItem[]): Uint8Array {
   const rows = [
-    ['Name', 'Model manufacturer', 'Series', 'Scale', 'Lifecycle', 'Price', 'Currency'],
+    [
+      'Name',
+      'Model manufacturer',
+      'Issue number',
+      'Series',
+      'Scale',
+      'Lifecycle',
+      'Price',
+      'Currency',
+    ],
     ...items.map((item) => [
       item.name,
       item.modelManufacturer,
+      item.issueNumber ?? '',
       item.series,
       item.scale,
       item.lifecycleStatus,

@@ -67,7 +67,14 @@ export type PersonalSearchView = 'all' | 'current' | 'former' | 'archive';
 export type FormerLifecycle = Exclude<LifecycleStatus, 'owned'>;
 export type DispositionType = 'sale' | 'exchange' | 'gift' | 'lost' | 'disposed' | 'other';
 export type ItemSortKey =
-  'name' | 'created_at' | 'manufacturer' | 'model_number' | 'production_date';
+  | 'name'
+  | 'created_at'
+  | 'manufacturer'
+  | 'model_number'
+  | 'production_date'
+  | 'acquisition_date'
+  | 'acquisition_price'
+  | 'seller';
 export type SortDirection = 'asc' | 'desc';
 export type ConditionValue =
   'mint' | 'excellent' | 'good' | 'fair' | 'poor' | 'damaged' | 'unknown' | 'other';
@@ -116,6 +123,7 @@ export interface CollectionItem extends OwnerImageProjection {
   prototype_model: string | null;
   model_manufacturer: string | null;
   model_number: string | null;
+  issue_number: string | null;
   article_number: string | null;
   series: string | null;
   scale: string | null;
@@ -337,6 +345,7 @@ export type ItemUpdateInput = Pick<
   | 'prototype_model'
   | 'model_manufacturer'
   | 'model_number'
+  | 'issue_number'
   | 'article_number'
   | 'series'
   | 'scale'
@@ -591,6 +600,21 @@ export class CollectionService {
       vehicle_type?: string;
       category_id?: string;
       tag_ids?: string[];
+      acquired_from?: string;
+      acquired_to?: string;
+      produced_from?: string;
+      produced_to?: string;
+      acquisition_date_state?: 'known' | 'unknown' | 'missing';
+      production_date_state?: 'known' | 'unknown' | 'missing';
+      model_number_exact?: string;
+      issue_number_exact?: string;
+      seller?: string;
+      seller_state?: 'present' | 'missing';
+      price_min?: string;
+      price_max?: string;
+      price_currency?: string;
+      price_state?: 'present' | 'missing';
+      acquisition_state?: 'present' | 'missing';
       page?: number;
       page_size?: number;
     },
@@ -678,6 +702,7 @@ export class CollectionService {
       'prototype_model',
       'model_manufacturer',
       'model_number',
+      'issue_number',
       'article_number',
       'series',
       'scale',

@@ -615,6 +615,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
       collectionId: '',
       name: '',
       modelManufacturer: '',
+      issueNumber: '',
       series: '',
       scale: '',
       condition: 'unknown',

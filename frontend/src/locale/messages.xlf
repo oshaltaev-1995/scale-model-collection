@@ -28737,6 +28737,469 @@
       <trans-unit id="localPhotoUnavailable" datatype="html">
         <source>One or more local photos could not be opened. Your item data was not changed.</source>
       </trans-unit>
+      <trans-unit id="sortAcquisitionDate" datatype="html">
+              <source> Acquisition date </source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">626,627</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="sortAcquisitionPrice" datatype="html">
+              <source> Acquisition price </source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">629,630</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="sortSeller" datatype="html">
+              <source>Seller</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">631,632</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorDateRanges" datatype="html">
+              <source>Date ranges</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">719,720</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquiredYear" datatype="html">
+              <source>Acquisition year</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">721,723</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorYearShortcutHelp" datatype="html">
+              <source>A year includes January 1 through December 31.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">733,735</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">789,791</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquiredFrom" datatype="html">
+              <source>Acquired from</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">738,740</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquiredTo" datatype="html">
+              <source>Acquired to</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">753,755</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquisitionDateState" datatype="html">
+              <source>Acquisition date</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">763,765</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1604</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorKnown" datatype="html">
+              <source>Known</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">771,772</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">822,823</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorUnknown" datatype="html">
+              <source>Explicitly unknown</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">772,773</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">823,824</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorMissing" datatype="html">
+              <source>Missing</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">773,774</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">824,825</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">861,862</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">883,884</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">931,932</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorProducedYear" datatype="html">
+              <source>Production year</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">777,779</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorProducedFrom" datatype="html">
+              <source>Produced from</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">794,796</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorProducedTo" datatype="html">
+              <source>Produced to</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">804,806</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorProductionDateState" datatype="html">
+              <source>Production date</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">814,816</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1609</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorIdentityFilters" datatype="html">
+              <source>Exact identity</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">829,830</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorExactModelNumber" datatype="html">
+              <source>Exact model number</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">831,833</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1614</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorExactIssueNumber" datatype="html">
+              <source>Exact issue number</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">840,842</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1619</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquisitionFilters" datatype="html">
+              <source>Acquisition</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">850,851</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquisitionState" datatype="html">
+              <source>Acquisition record</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">852,854</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1639</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorPresent" datatype="html">
+              <source>Present</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">860,861</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">882,883</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">930,931</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorExactSeller" datatype="html">
+              <source>Exact seller</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">865,867</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorSellerState" datatype="html">
+              <source>Seller data</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">874,876</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1625</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquisitionPrice" datatype="html">
+              <source>Acquisition price</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">888,889</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1633</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorPriceMin" datatype="html">
+              <source>Minimum</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">891,892</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorPriceMax" datatype="html">
+              <source>Maximum</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">901,902</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorPriceCurrency" datatype="html">
+              <source>Currency for price filtering</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">911,913</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorPriceState" datatype="html">
+              <source>Price data</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">922,924</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1636</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorCurrencyHelp" datatype="html">
+              <source> Prices are filtered and sorted only within one selected currency. No conversion is applied. </source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">935,937</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="refreshResults" datatype="html">
+              <source> Refresh results </source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">985,986</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="clearNavigator" datatype="html">
+              <source>Clear</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+                <context context-type="linenumber">987,989</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquisitionDateRangeInvalid" datatype="html">
+              <source>The acquisition date start must not be after the end.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1354</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1451</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorProductionDateRangeInvalid" datatype="html">
+              <source>The production date start must not be after the end.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1364</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1452</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorCurrencyRequired" datatype="html">
+              <source>Choose and apply a currency before sorting or filtering by acquisition price.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1372</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1455</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1511</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorPriceInvalid" datatype="html">
+              <source>Enter a non-negative acquisition price with up to four decimal places.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1379</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1453</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorPriceRangeInvalid" datatype="html">
+              <source>The minimum acquisition price must not exceed the maximum.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1390</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1454</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorPriceConflict" datatype="html">
+              <source>Missing price cannot be combined with a price range or currency.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1396</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1456</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorSellerConflict" datatype="html">
+              <source>Missing seller cannot be combined with an exact seller name.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1402</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1457</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquisitionDateConflict" datatype="html">
+              <source>Unknown or missing acquisition dates cannot be combined with a date range.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1411</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1458</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorProductionDateConflict" datatype="html">
+              <source>Unknown or missing production dates cannot be combined with a date range.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1420</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1459</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquisitionConflict" datatype="html">
+              <source>Missing acquisition record cannot be combined with acquisition details or sorting.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1439</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1460</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorFiltersInvalid" datatype="html">
+              <source>Review the applied filters and try again.</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1464</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="tags" datatype="html">
+              <source>Tags</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1592</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorAcquiredRange" datatype="html">
+              <source>Acquired</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1597</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorProducedRange" datatype="html">
+              <source>Produced</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1601</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="navigatorSeller" datatype="html">
+              <source>Seller</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+                <context context-type="linenumber">1622</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="issueNumber" datatype="html">
+              <source>Issue number</source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/item-page.html</context>
+                <context context-type="linenumber">297,298</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/collections/item-page.html</context>
+                <context context-type="linenumber">990,991</context>
+              </context-group>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+                <context context-type="linenumber">345,346</context>
+              </context-group>
+            </trans-unit>
+      <trans-unit id="importIssueNumber" datatype="html">
+              <source> Issue number </source>
+              <context-group purpose="location">
+                <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+                <context context-type="linenumber">334,335</context>
+              </context-group>
+            </trans-unit>
     </body>
   </file>
 </xliff>

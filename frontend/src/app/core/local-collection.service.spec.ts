@@ -50,11 +50,15 @@ describe('LocalCollectionService', () => {
 
   it('persists 100 physical items and round-trips portable v1.3 with original photos', async () => {
     const source = await service.createCollection('Device collection');
+    await expect(
+      service.saveItem(source.id, { name: 'Invalid issue', issueNumber: 'x'.repeat(65) }),
+    ).rejects.toThrow('LOCAL_ISSUE_NUMBER_TOO_LONG');
     let firstItemId = '';
     for (let index = 0; index < 100; index += 1) {
       const item = await service.saveItem(source.id, {
         name: index < 2 ? 'Duplicate model' : `Local model ${index}`,
         modelManufacturer: 'Test maker',
+        issueNumber: index === 0 ? '007' : undefined,
         series: index % 2 ? 'Series B' : 'Series A',
         scale: '1:43',
         holdingRole: index === 1 ? 'duplicate' : 'collection',
@@ -112,6 +116,8 @@ describe('LocalCollectionService', () => {
     expect(restoredItems.filter((row) => row.name === 'Duplicate model')).toHaveLength(2);
     const restoredFirst = restoredItems.find((row) => row.price === '1250.50')!;
     expect(restoredFirst.catalogueItemId).toBe('b5cab3c2-412e-460e-accf-e8378aa629f2');
+    expect(restoredFirst.issueNumber).toBe('007');
+    expect(restoredItems.find((row) => row.name === 'Local model 2')?.issueNumber).toBe('');
     const photos = await service.listPhotos(restoredFirst.id);
     expect(photos.map((photo) => photo.filename)).toEqual(['other.jpg', 'same-name.jpg']);
     expect(photos.map((photo) => photo.isPrimary)).toEqual([true, false]);

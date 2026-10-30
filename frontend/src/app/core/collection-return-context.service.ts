@@ -111,9 +111,16 @@ function validContext(value: unknown): value is CollectionReturnContext {
     row.page > 100_000 ||
     row.pageSize !== 24 ||
     !boundedText(row.search ?? '', 500) ||
-    !['name', 'created_at', 'manufacturer', 'model_number', 'production_date'].includes(
-      row.sortBy ?? '',
-    ) ||
+    ![
+      'name',
+      'created_at',
+      'manufacturer',
+      'model_number',
+      'production_date',
+      'acquisition_date',
+      'acquisition_price',
+      'seller',
+    ].includes(row.sortBy ?? '') ||
     !['asc', 'desc'].includes(row.sortDirection ?? '') ||
     typeof row.scrollY !== 'number' ||
     !Number.isFinite(row.scrollY) ||
@@ -139,6 +146,21 @@ function validContext(value: unknown): value is CollectionReturnContext {
     'vehicleType',
     'categoryId',
     'lifecycle',
+    'acquiredFrom',
+    'acquiredTo',
+    'producedFrom',
+    'producedTo',
+    'acquisitionDateState',
+    'productionDateState',
+    'modelNumberExact',
+    'issueNumberExact',
+    'seller',
+    'sellerState',
+    'priceMin',
+    'priceMax',
+    'priceCurrency',
+    'priceState',
+    'acquisitionState',
   ]);
   return (
     filters.length <= filterKeys.size &&

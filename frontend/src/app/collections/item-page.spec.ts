@@ -61,6 +61,7 @@ const baseItem: CollectionItem = {
   prototype_model: '2108',
   model_manufacturer: 'Example Works',
   model_number: 'A-14',
+  issue_number: null,
   article_number: 'ART-42',
   series: 'Magazine series',
   scale: '1:43',
@@ -1473,7 +1474,7 @@ describe('ItemPage collector view and edit modes', () => {
   });
 
   it('warns on refresh only for a real draft and clears only the section that was saved', async () => {
-    const { fixture } = await render(baseItem, true, true, false, acquisitionRecord);
+    const { fixture, api } = await render(baseItem, true, true, false, acquisitionRecord);
     const page = editor(fixture);
     const cleanEvent = {
       preventDefault: vi.fn(),
@@ -1484,6 +1485,7 @@ describe('ItemPage collector view and edit modes', () => {
 
     page.startEdit();
     page.draft()!.name = 'Saved overview';
+    page.draft()!.issue_number = '007';
     page.acquisitionSeller = 'Unsaved seller';
     expect(page.sectionDirty('overview')).toBe(true);
     expect(page.sectionDirty('acquisition')).toBe(true);
@@ -1495,6 +1497,10 @@ describe('ItemPage collector view and edit modes', () => {
     expect(dirtyEvent.preventDefault).toHaveBeenCalledOnce();
 
     page.saveOverview();
+    expect(api.updateItem).toHaveBeenLastCalledWith(
+      'item-a',
+      expect.objectContaining({ issue_number: '007' }),
+    );
     expect(page.sectionDirty('overview')).toBe(false);
     expect(page.sectionDirty('acquisition')).toBe(true);
     expect(page.hasDirtyDrafts()).toBe(true);

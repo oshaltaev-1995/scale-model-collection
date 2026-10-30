@@ -1526,6 +1526,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       [/(scale|масштаб)/u, 'item.scale'],
       [/(colour|color|цвет)/u, 'item.colour'],
       [/(article|артикул)/u, 'item.article_number'],
+      [/(issue|номер выпуска|выпуск серии)/u, 'item.issue_number'],
       [/(production|год выпуска)/u, 'item.production_date'],
       [/(purchase|acquisition|покупка модели)/u, 'acquisition.date'],
       [/(seller|продавец модели)/u, 'acquisition.seller_name'],

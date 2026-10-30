@@ -12,8 +12,8 @@ import {
   ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, firstValueFrom, Subscription } from 'rxjs';
+import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
+import { finalize, firstValueFrom, skip, Subscription } from 'rxjs';
 
 import {
   Category,
@@ -43,10 +43,11 @@ import { OwnerPublicProfile } from '../core/public-profile.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 
 @Component({
-  imports: [DialogFocusDirective, FormsModule, PhotoViewer, RouterLink],
+  imports: [DialogFocusDirective, FormsModule, InfoDisclosure, PhotoViewer, RouterLink],
   selector: 'app-collections-page',
   templateUrl: './collections-page.html',
 })
@@ -72,7 +73,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
   private readonly returnContexts = inject(CollectionReturnContextService);
   private readonly navigationScroll = inject(NavigationScrollService);
   private itemRequest?: Subscription;
+  private routeQuerySubscription?: Subscription;
   private itemRequestGeneration = 0;
+  private canonicalQuerySignature = '';
+  private initialNavigatorStatePending = false;
   private readonly itemImageRecoveryStates = new Map<
     string,
     'in-flight' | 'completed' | 'exhausted'
@@ -101,6 +105,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly page = signal(1);
   protected readonly error = signal('');
   protected readonly itemsError = signal('');
+  protected readonly filterError = signal('');
+  protected readonly filterErrorField = signal('');
   protected readonly status = signal('');
   protected readonly visibilityState = signal<VisibilityState | null>(null);
   protected readonly visibilityPending = signal(false);
@@ -149,6 +155,38 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected appliedLifecycle: FormerLifecycle | '' = '';
   protected filterTagIds: string[] = [];
   protected appliedFilterTagIds: string[] = [];
+  protected filterAcquiredFrom = '';
+  protected filterAcquiredTo = '';
+  protected filterAcquiredYear = '';
+  protected filterProducedFrom = '';
+  protected filterProducedTo = '';
+  protected filterProducedYear = '';
+  protected filterAcquisitionDateState = '';
+  protected filterProductionDateState = '';
+  protected filterModelNumberExact = '';
+  protected filterIssueNumberExact = '';
+  protected filterSeller = '';
+  protected filterSellerState = '';
+  protected filterPriceMin = '';
+  protected filterPriceMax = '';
+  protected filterPriceCurrency = '';
+  protected filterPriceState = '';
+  protected filterAcquisitionState = '';
+  protected appliedFilterAcquiredFrom = '';
+  protected appliedFilterAcquiredTo = '';
+  protected appliedFilterProducedFrom = '';
+  protected appliedFilterProducedTo = '';
+  protected appliedFilterAcquisitionDateState = '';
+  protected appliedFilterProductionDateState = '';
+  protected appliedFilterModelNumberExact = '';
+  protected appliedFilterIssueNumberExact = '';
+  protected appliedFilterSeller = '';
+  protected appliedFilterSellerState = '';
+  protected appliedFilterPriceMin = '';
+  protected appliedFilterPriceMax = '';
+  protected appliedFilterPriceCurrency = '';
+  protected appliedFilterPriceState = '';
+  protected appliedFilterAcquisitionState = '';
   protected newCategoryName = '';
   protected newCharacteristicName = '';
   protected newCharacteristicType: CharacteristicDefinition['value_type'] = 'text';
@@ -320,8 +358,14 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.initializeReturnContext();
-    const requestedSection = this.route.snapshot.queryParamMap.get('section');
+    const queryParams = this.route.snapshot.queryParamMap;
+    const hasCanonicalState = this.hasCanonicalState(queryParams);
+    this.initialNavigatorStatePending = hasCanonicalState;
+    const canonicalCollectionId = hasCanonicalState
+      ? this.applyCanonicalState(queryParams)
+      : undefined;
+    this.initializeReturnContext(hasCanonicalState);
+    const requestedSection = queryParams.get('section');
     if (
       !this.pendingReturnContext &&
       ['collection', 'duplicate', 'former', 'archive', 'deleted'].includes(requestedSection ?? '')
@@ -346,21 +390,40 @@ export class CollectionsPage implements OnInit, OnDestroy {
     }
     this.loadTags();
     this.loadCollections(
-      this.pendingReturnContext?.collectionId ??
-        this.route.snapshot.queryParamMap.get('collectionId') ??
+      canonicalCollectionId ??
+        this.pendingReturnContext?.collectionId ??
+        queryParams.get('collectionId') ??
         undefined,
     );
+    this.canonicalQuerySignature = this.navigatorSignature();
+    const queryParamChanges = this.route.queryParamMap;
+    if (queryParamChanges) {
+      this.routeQuerySubscription = queryParamChanges.pipe(skip(1)).subscribe((params) => {
+        if (!this.hasCanonicalState(params)) return;
+        const collectionId = this.applyCanonicalState(params);
+        const signature = this.navigatorSignature();
+        if (signature === this.canonicalQuerySignature) return;
+        this.canonicalQuerySignature = signature;
+        if (collectionId && collectionId !== this.selectedId()) {
+          this.selectCollection(collectionId, true, false);
+        } else {
+          this.loadItems();
+        }
+      });
+    }
   }
 
-  private initializeReturnContext(): void {
+  private initializeReturnContext(hasCanonicalState: boolean): void {
     const requested = this.route.snapshot.queryParamMap.get('returnContext');
     const userId = this.auth.user()?.id ?? '';
     const restored = requested && userId ? this.returnContexts.read(requested, userId) : null;
     const key = this.returnContexts.createKey();
     this.returnContextKey.set(key);
     this.pendingReturnContext = restored;
-    if (restored) {
+    if (restored && !hasCanonicalState) {
       this.applyReturnContext(restored);
+      this.returnContexts.save(key, { ...restored, savedAt: Date.now() });
+    } else if (restored) {
       this.returnContexts.save(key, { ...restored, savedAt: Date.now() });
     }
     const url = this.router.serializeUrl(
@@ -371,6 +434,359 @@ export class CollectionsPage implements OnInit, OnDestroy {
       }),
     );
     this.location.replaceState(url);
+  }
+
+  private hasCanonicalState(params: ParamMap): boolean {
+    return (
+      [
+        'collection',
+        'collectionId',
+        'q',
+        'sort',
+        'direction',
+        'page',
+        'view',
+        'condition',
+        'manufacturer',
+        'brand',
+        'series',
+        'scale',
+        'vehicle_type',
+        'category_id',
+        'tag',
+        'acquired_from',
+        'acquired_to',
+        'produced_from',
+        'produced_to',
+        'acquisition_date_state',
+        'production_date_state',
+        'model_number_exact',
+        'issue_number_exact',
+        'seller',
+        'seller_state',
+        'price_min',
+        'price_max',
+        'price_currency',
+        'price_state',
+        'acquisition_state',
+      ].some((key) => params.has(key)) ||
+      (params.has('section') && !params.has('returnContext'))
+    );
+  }
+
+  private applyCanonicalState(params: ParamMap): string | undefined {
+    const section = params.get('section');
+    this.section.set(isItemSection(section) ? section : 'collection');
+    const view = params.get('view');
+    this.view.set(view === 'table' ? 'table' : 'gallery');
+    const requestedPage = Number(params.get('page') ?? '1');
+    this.page.set(
+      Number.isSafeInteger(requestedPage) && requestedPage >= 1 && requestedPage <= 100_000
+        ? requestedPage
+        : 1,
+    );
+    this.search = this.appliedSearch = queryText(params, 'q', 200);
+    const requestedSort = params.get('sort') ?? '';
+    this.sortBy = isItemSortKey(requestedSort) ? requestedSort : 'created_at';
+    this.sortDirection = params.get('direction') === 'asc' ? 'asc' : 'desc';
+    this.filterCondition = this.appliedFilterCondition = queryText(params, 'condition', 32);
+    this.filterManufacturer = this.appliedFilterManufacturer = queryText(
+      params,
+      'manufacturer',
+      160,
+    );
+    this.filterBrand = this.appliedFilterBrand = queryText(params, 'brand', 160);
+    this.filterSeries = this.appliedFilterSeries = queryText(params, 'series', 160);
+    this.filterScale = this.appliedFilterScale = queryText(params, 'scale', 32);
+    this.filterVehicleType = this.appliedFilterVehicleType = queryText(params, 'vehicle_type', 100);
+    this.filterCategoryId = this.appliedFilterCategoryId = queryText(params, 'category_id', 64);
+    this.filterLifecycle = this.appliedLifecycle = (
+      this.section() === 'former' && isFormerLifecycle(params.get('lifecycle'))
+        ? params.get('lifecycle')
+        : ''
+    ) as FormerLifecycle | '';
+    const tags = params
+      .getAll('tag')
+      .filter((value) => /^[0-9a-f-]{36}$/iu.test(value))
+      .slice(0, 100);
+    this.filterTagIds = [...tags];
+    this.appliedFilterTagIds = [...tags];
+    this.setCanonicalAdvancedField(
+      params,
+      'acquired_from',
+      'filterAcquiredFrom',
+      'appliedFilterAcquiredFrom',
+      10,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'acquired_to',
+      'filterAcquiredTo',
+      'appliedFilterAcquiredTo',
+      10,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'produced_from',
+      'filterProducedFrom',
+      'appliedFilterProducedFrom',
+      10,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'produced_to',
+      'filterProducedTo',
+      'appliedFilterProducedTo',
+      10,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'acquisition_date_state',
+      'filterAcquisitionDateState',
+      'appliedFilterAcquisitionDateState',
+      16,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'production_date_state',
+      'filterProductionDateState',
+      'appliedFilterProductionDateState',
+      16,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'model_number_exact',
+      'filterModelNumberExact',
+      'appliedFilterModelNumberExact',
+      100,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'issue_number_exact',
+      'filterIssueNumberExact',
+      'appliedFilterIssueNumberExact',
+      64,
+    );
+    this.setCanonicalAdvancedField(params, 'seller', 'filterSeller', 'appliedFilterSeller', 200);
+    this.setCanonicalAdvancedField(
+      params,
+      'seller_state',
+      'filterSellerState',
+      'appliedFilterSellerState',
+      16,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'price_min',
+      'filterPriceMin',
+      'appliedFilterPriceMin',
+      32,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'price_max',
+      'filterPriceMax',
+      'appliedFilterPriceMax',
+      32,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'price_currency',
+      'filterPriceCurrency',
+      'appliedFilterPriceCurrency',
+      3,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'price_state',
+      'filterPriceState',
+      'appliedFilterPriceState',
+      16,
+    );
+    this.setCanonicalAdvancedField(
+      params,
+      'acquisition_state',
+      'filterAcquisitionState',
+      'appliedFilterAcquisitionState',
+      16,
+    );
+    this.filterPriceCurrency = this.filterPriceCurrency.toUpperCase();
+    this.appliedFilterPriceCurrency = this.appliedFilterPriceCurrency.toUpperCase();
+    this.normalizeCanonicalAdvancedState();
+    this.filterAcquiredYear = yearShortcut(this.filterAcquiredFrom, this.filterAcquiredTo);
+    this.filterProducedYear = yearShortcut(this.filterProducedFrom, this.filterProducedTo);
+    this.filterError.set('');
+    this.filterErrorField.set('');
+    return params.get('collection') ?? params.get('collectionId') ?? undefined;
+  }
+
+  private normalizeCanonicalAdvancedState(): void {
+    const set = (draft: AdvancedDraftKey, applied: AdvancedAppliedKey, value: string): void => {
+      this[draft] = value;
+      this[applied] = value;
+    };
+    set('filterAcquiredFrom', 'appliedFilterAcquiredFrom', validIsoDate(this.filterAcquiredFrom));
+    set('filterAcquiredTo', 'appliedFilterAcquiredTo', validIsoDate(this.filterAcquiredTo));
+    set('filterProducedFrom', 'appliedFilterProducedFrom', validIsoDate(this.filterProducedFrom));
+    set('filterProducedTo', 'appliedFilterProducedTo', validIsoDate(this.filterProducedTo));
+    set(
+      'filterAcquisitionDateState',
+      'appliedFilterAcquisitionDateState',
+      enumValue(this.filterAcquisitionDateState, ['known', 'unknown', 'missing']),
+    );
+    set(
+      'filterProductionDateState',
+      'appliedFilterProductionDateState',
+      enumValue(this.filterProductionDateState, ['known', 'unknown', 'missing']),
+    );
+    set(
+      'filterSellerState',
+      'appliedFilterSellerState',
+      enumValue(this.filterSellerState, ['present', 'missing']),
+    );
+    set(
+      'filterPriceState',
+      'appliedFilterPriceState',
+      enumValue(this.filterPriceState, ['present', 'missing']),
+    );
+    set(
+      'filterAcquisitionState',
+      'appliedFilterAcquisitionState',
+      enumValue(this.filterAcquisitionState, ['present', 'missing']),
+    );
+    set('filterPriceMin', 'appliedFilterPriceMin', validPrice(this.filterPriceMin));
+    set('filterPriceMax', 'appliedFilterPriceMax', validPrice(this.filterPriceMax));
+    set(
+      'filterPriceCurrency',
+      'appliedFilterPriceCurrency',
+      /^[A-Z]{3}$/u.test(this.filterPriceCurrency) ? this.filterPriceCurrency : '',
+    );
+
+    if (
+      this.filterAcquiredFrom &&
+      this.filterAcquiredTo &&
+      this.filterAcquiredFrom > this.filterAcquiredTo
+    ) {
+      set('filterAcquiredFrom', 'appliedFilterAcquiredFrom', '');
+      set('filterAcquiredTo', 'appliedFilterAcquiredTo', '');
+    }
+    if (
+      this.filterProducedFrom &&
+      this.filterProducedTo &&
+      this.filterProducedFrom > this.filterProducedTo
+    ) {
+      set('filterProducedFrom', 'appliedFilterProducedFrom', '');
+      set('filterProducedTo', 'appliedFilterProducedTo', '');
+    }
+    if (['unknown', 'missing'].includes(this.filterAcquisitionDateState)) {
+      set('filterAcquiredFrom', 'appliedFilterAcquiredFrom', '');
+      set('filterAcquiredTo', 'appliedFilterAcquiredTo', '');
+    }
+    if (['unknown', 'missing'].includes(this.filterProductionDateState)) {
+      set('filterProducedFrom', 'appliedFilterProducedFrom', '');
+      set('filterProducedTo', 'appliedFilterProducedTo', '');
+    }
+    if (this.filterSellerState === 'missing') {
+      set('filterSeller', 'appliedFilterSeller', '');
+    }
+    if (this.filterPriceState === 'missing') {
+      set('filterPriceMin', 'appliedFilterPriceMin', '');
+      set('filterPriceMax', 'appliedFilterPriceMax', '');
+      set('filterPriceCurrency', 'appliedFilterPriceCurrency', '');
+    }
+    if (this.filterAcquisitionState === 'missing') {
+      set('filterAcquiredFrom', 'appliedFilterAcquiredFrom', '');
+      set('filterAcquiredTo', 'appliedFilterAcquiredTo', '');
+      set('filterAcquisitionDateState', 'appliedFilterAcquisitionDateState', '');
+      set('filterSeller', 'appliedFilterSeller', '');
+      set('filterSellerState', 'appliedFilterSellerState', '');
+      set('filterPriceMin', 'appliedFilterPriceMin', '');
+      set('filterPriceMax', 'appliedFilterPriceMax', '');
+      set('filterPriceCurrency', 'appliedFilterPriceCurrency', '');
+      set('filterPriceState', 'appliedFilterPriceState', '');
+      if (['acquisition_date', 'acquisition_price', 'seller'].includes(this.sortBy)) {
+        this.sortBy = 'created_at';
+        this.sortDirection = 'desc';
+      }
+    }
+    if (
+      (this.filterPriceMin || this.filterPriceMax || this.sortBy === 'acquisition_price') &&
+      !this.filterPriceCurrency
+    ) {
+      set('filterPriceMin', 'appliedFilterPriceMin', '');
+      set('filterPriceMax', 'appliedFilterPriceMax', '');
+      if (this.sortBy === 'acquisition_price') {
+        this.sortBy = 'created_at';
+        this.sortDirection = 'desc';
+      }
+    }
+  }
+
+  private setCanonicalAdvancedField(
+    params: ParamMap,
+    queryKey: string,
+    draftKey: AdvancedDraftKey,
+    appliedKey: AdvancedAppliedKey,
+    maximum: number,
+  ): void {
+    const value = queryText(params, queryKey, maximum);
+    this[draftKey] = value;
+    this[appliedKey] = value;
+  }
+
+  private navigatorQueryParams(): Record<string, string | string[] | number> {
+    const query: Record<string, string | string[] | number> = {
+      collection: this.selectedId(),
+      section: this.section(),
+      sort: this.sortBy,
+      direction: this.sortDirection,
+      page: this.page(),
+      view: this.view(),
+      returnContext: this.returnContextKey(),
+    };
+    const optional: [string, string][] = [
+      ['q', this.appliedSearch],
+      ['condition', this.appliedFilterCondition],
+      ['manufacturer', this.appliedFilterManufacturer],
+      ['brand', this.appliedFilterBrand],
+      ['series', this.appliedFilterSeries],
+      ['scale', this.appliedFilterScale],
+      ['vehicle_type', this.appliedFilterVehicleType],
+      ['category_id', this.appliedFilterCategoryId],
+      ['lifecycle', this.appliedLifecycle],
+      ['acquired_from', this.appliedFilterAcquiredFrom],
+      ['acquired_to', this.appliedFilterAcquiredTo],
+      ['produced_from', this.appliedFilterProducedFrom],
+      ['produced_to', this.appliedFilterProducedTo],
+      ['acquisition_date_state', this.appliedFilterAcquisitionDateState],
+      ['production_date_state', this.appliedFilterProductionDateState],
+      ['model_number_exact', this.appliedFilterModelNumberExact],
+      ['issue_number_exact', this.appliedFilterIssueNumberExact],
+      ['seller', this.appliedFilterSeller],
+      ['seller_state', this.appliedFilterSellerState],
+      ['price_min', this.appliedFilterPriceMin],
+      ['price_max', this.appliedFilterPriceMax],
+      ['price_currency', this.appliedFilterPriceCurrency],
+      ['price_state', this.appliedFilterPriceState],
+      ['acquisition_state', this.appliedFilterAcquisitionState],
+    ];
+    for (const [key, value] of optional) if (value) query[key] = value;
+    if (this.appliedFilterTagIds.length) query['tag'] = [...this.appliedFilterTagIds];
+    return query;
+  }
+
+  private navigatorSignature(): string {
+    return JSON.stringify(this.navigatorQueryParams());
+  }
+
+  private syncNavigatorUrl(replace = false): void {
+    if (!this.selectedId()) return;
+    const url = this.router.serializeUrl(
+      this.router.createUrlTree(['/collections'], { queryParams: this.navigatorQueryParams() }),
+    );
+    if (replace) this.location.replaceState(url);
+    else this.location.go(url);
+    this.canonicalQuerySignature = this.navigatorSignature();
   }
 
   private applyReturnContext(context: CollectionReturnContext): void {
@@ -393,6 +809,29 @@ export class CollectionsPage implements OnInit, OnDestroy {
       FormerLifecycle | '';
     this.filterTagIds = [...context.tagIds];
     this.appliedFilterTagIds = [...context.tagIds];
+    this.filterAcquiredFrom = this.appliedFilterAcquiredFrom =
+      context.filters['acquiredFrom'] ?? '';
+    this.filterAcquiredTo = this.appliedFilterAcquiredTo = context.filters['acquiredTo'] ?? '';
+    this.filterProducedFrom = this.appliedFilterProducedFrom =
+      context.filters['producedFrom'] ?? '';
+    this.filterProducedTo = this.appliedFilterProducedTo = context.filters['producedTo'] ?? '';
+    this.filterAcquisitionDateState = this.appliedFilterAcquisitionDateState =
+      context.filters['acquisitionDateState'] ?? '';
+    this.filterProductionDateState = this.appliedFilterProductionDateState =
+      context.filters['productionDateState'] ?? '';
+    this.filterModelNumberExact = this.appliedFilterModelNumberExact =
+      context.filters['modelNumberExact'] ?? '';
+    this.filterIssueNumberExact = this.appliedFilterIssueNumberExact =
+      context.filters['issueNumberExact'] ?? '';
+    this.filterSeller = this.appliedFilterSeller = context.filters['seller'] ?? '';
+    this.filterSellerState = this.appliedFilterSellerState = context.filters['sellerState'] ?? '';
+    this.filterPriceMin = this.appliedFilterPriceMin = context.filters['priceMin'] ?? '';
+    this.filterPriceMax = this.appliedFilterPriceMax = context.filters['priceMax'] ?? '';
+    this.filterPriceCurrency = this.appliedFilterPriceCurrency =
+      context.filters['priceCurrency'] ?? '';
+    this.filterPriceState = this.appliedFilterPriceState = context.filters['priceState'] ?? '';
+    this.filterAcquisitionState = this.appliedFilterAcquisitionState =
+      context.filters['acquisitionState'] ?? '';
   }
 
   protected rememberItemReturn(itemId: string): void {
@@ -420,6 +859,21 @@ export class CollectionsPage implements OnInit, OnDestroy {
         vehicleType: this.appliedFilterVehicleType,
         categoryId: this.appliedFilterCategoryId,
         lifecycle: this.appliedLifecycle,
+        acquiredFrom: this.appliedFilterAcquiredFrom,
+        acquiredTo: this.appliedFilterAcquiredTo,
+        producedFrom: this.appliedFilterProducedFrom,
+        producedTo: this.appliedFilterProducedTo,
+        acquisitionDateState: this.appliedFilterAcquisitionDateState,
+        productionDateState: this.appliedFilterProductionDateState,
+        modelNumberExact: this.appliedFilterModelNumberExact,
+        issueNumberExact: this.appliedFilterIssueNumberExact,
+        seller: this.appliedFilterSeller,
+        sellerState: this.appliedFilterSellerState,
+        priceMin: this.appliedFilterPriceMin,
+        priceMax: this.appliedFilterPriceMax,
+        priceCurrency: this.appliedFilterPriceCurrency,
+        priceState: this.appliedFilterPriceState,
+        acquisitionState: this.appliedFilterAcquisitionState,
       },
       tagIds: [...this.appliedFilterTagIds],
       scrollY: Math.max(0, globalThis.scrollY ?? 0),
@@ -447,6 +901,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.itemRequestGeneration += 1;
     this.itemRequest?.unsubscribe();
+    this.routeQuerySubscription?.unsubscribe();
   }
 
   protected selected(): CollectionSummary | undefined {
@@ -510,10 +965,12 @@ export class CollectionsPage implements OnInit, OnDestroy {
           const selected =
             collections.find((collection) => collection.id === preferredId) ?? actualDefault;
           if (selected) {
-            this.selectCollection(
-              selected.id,
-              this.pendingReturnContext?.collectionId === selected.id,
-            );
+            const preserveInitialState =
+              this.initialNavigatorStatePending ||
+              this.pendingReturnContext?.collectionId === selected.id;
+            this.initialNavigatorStatePending = false;
+            this.selectCollection(selected.id, preserveInitialState, false);
+            this.syncNavigatorUrl(true);
           } else {
             this.selectedId.set('');
             this.showSettings.set(false);
@@ -524,7 +981,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
       });
   }
 
-  protected selectCollection(id: string, preserveListState = false): void {
+  protected selectCollection(id: string, preserveListState = false, updateUrl = true): void {
     const selected = this.collections().find((collection) => collection.id === id);
     if (!selected) return;
     if (this.selectedId() && this.selectedId() !== id) {
@@ -537,6 +994,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.shareState.set(null);
     this.shareUrl.set('');
     if (!preserveListState) this.page.set(1);
+    if (updateUrl) this.syncNavigatorUrl();
     this.resetCollectionDraft(selected);
     this.loadItems();
     this.api.listCategories(id).subscribe((rows) => {
@@ -624,6 +1082,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.filterLifecycle = '';
     this.appliedLifecycle = '';
     this.page.set(1);
+    this.syncNavigatorUrl();
     this.loadItems();
   }
 
@@ -701,6 +1160,23 @@ export class CollectionsPage implements OnInit, OnDestroy {
         scale: this.appliedFilterScale,
         vehicle_type: this.appliedFilterVehicleType,
         category_id: this.appliedFilterCategoryId,
+        acquired_from: this.appliedFilterAcquiredFrom,
+        acquired_to: this.appliedFilterAcquiredTo,
+        produced_from: this.appliedFilterProducedFrom,
+        produced_to: this.appliedFilterProducedTo,
+        acquisition_date_state: this.appliedFilterAcquisitionDateState as
+          'known' | 'unknown' | 'missing' | undefined,
+        production_date_state: this.appliedFilterProductionDateState as
+          'known' | 'unknown' | 'missing' | undefined,
+        model_number_exact: this.appliedFilterModelNumberExact,
+        issue_number_exact: this.appliedFilterIssueNumberExact,
+        seller: this.appliedFilterSeller,
+        seller_state: this.appliedFilterSellerState as 'present' | 'missing' | undefined,
+        price_min: this.appliedFilterPriceMin,
+        price_max: this.appliedFilterPriceMax,
+        price_currency: this.appliedFilterPriceCurrency,
+        price_state: this.appliedFilterPriceState as 'present' | 'missing' | undefined,
+        acquisition_state: this.appliedFilterAcquisitionState as 'present' | 'missing' | undefined,
         ...(this.appliedFilterTagIds.length ? { tag_ids: this.appliedFilterTagIds } : {}),
         page: this.page(),
         page_size: 24,
@@ -714,8 +1190,9 @@ export class CollectionsPage implements OnInit, OnDestroy {
         next: (result) => {
           if (requestGeneration !== this.itemRequestGeneration) return;
           const lastPage = Math.max(1, Math.ceil(result.total / result.page_size));
-          if (this.pendingReturnContext && result.page > lastPage) {
+          if (result.page > lastPage) {
             this.page.set(lastPage);
+            this.syncNavigatorUrl(true);
             this.loadItems();
             return;
           }
@@ -725,10 +1202,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
           this.itemsError.set('');
           this.restoreReturnPosition(requestGeneration);
         },
-        error: () => {
+        error: (reason: unknown) => {
           if (requestGeneration !== this.itemRequestGeneration) return;
           this.total.set(0);
-          this.itemsError.set($localize`:@@itemsLoadError:Could not load items.`);
+          this.itemsError.set(this.navigatorErrorMessage(reason));
         },
       });
   }
@@ -752,6 +1229,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected applySearch(): void {
     this.appliedSearch = this.search.trim();
     this.page.set(1);
+    this.syncNavigatorUrl();
     this.loadItems();
   }
 
@@ -759,10 +1237,20 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.search = '';
     this.appliedSearch = '';
     this.page.set(1);
+    this.syncNavigatorUrl();
     this.loadItems();
   }
 
   protected applyFilters(): void {
+    const validation = this.validateAdvancedFilters();
+    if (validation) {
+      this.filterError.set(validation.message);
+      this.filterErrorField.set(validation.fieldId);
+      setTimeout(() => document.getElementById(validation.fieldId)?.focus());
+      return;
+    }
+    this.filterError.set('');
+    this.filterErrorField.set('');
     this.appliedFilterCondition = this.filterCondition;
     this.appliedFilterManufacturer = this.filterManufacturer.trim();
     this.appliedFilterBrand = this.filterBrand.trim();
@@ -772,7 +1260,24 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.appliedFilterCategoryId = this.filterCategoryId;
     this.appliedLifecycle = this.section() === 'former' ? this.filterLifecycle : '';
     this.appliedFilterTagIds = [...this.filterTagIds];
+    this.appliedFilterAcquiredFrom = this.filterAcquiredFrom;
+    this.appliedFilterAcquiredTo = this.filterAcquiredTo;
+    this.appliedFilterProducedFrom = this.filterProducedFrom;
+    this.appliedFilterProducedTo = this.filterProducedTo;
+    this.appliedFilterAcquisitionDateState = this.filterAcquisitionDateState;
+    this.appliedFilterProductionDateState = this.filterProductionDateState;
+    this.appliedFilterModelNumberExact = this.filterModelNumberExact.trim();
+    this.appliedFilterIssueNumberExact = this.filterIssueNumberExact.trim();
+    this.appliedFilterSeller = this.filterSeller.trim();
+    this.appliedFilterSellerState = this.filterSellerState;
+    this.appliedFilterPriceMin = this.filterPriceMin.trim();
+    this.appliedFilterPriceMax = this.filterPriceMax.trim();
+    this.appliedFilterPriceCurrency = this.filterPriceCurrency.trim().toUpperCase();
+    this.filterPriceCurrency = this.appliedFilterPriceCurrency;
+    this.appliedFilterPriceState = this.filterPriceState;
+    this.appliedFilterAcquisitionState = this.filterAcquisitionState;
     this.page.set(1);
+    this.syncNavigatorUrl();
     this.loadItems();
   }
 
@@ -795,21 +1300,238 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.appliedLifecycle = '';
     this.filterTagIds = [];
     this.appliedFilterTagIds = [];
+    this.resetAdvancedFilters();
+    if (this.sortBy === 'acquisition_price') {
+      this.sortBy = 'created_at';
+      this.sortDirection = 'desc';
+    }
+    this.filterError.set('');
+    this.filterErrorField.set('');
     this.page.set(1);
+    this.syncNavigatorUrl();
     this.loadItems();
   }
 
+  private resetAdvancedFilters(): void {
+    this.filterAcquiredFrom = this.appliedFilterAcquiredFrom = '';
+    this.filterAcquiredTo = this.appliedFilterAcquiredTo = '';
+    this.filterAcquiredYear = '';
+    this.filterProducedFrom = this.appliedFilterProducedFrom = '';
+    this.filterProducedTo = this.appliedFilterProducedTo = '';
+    this.filterProducedYear = '';
+    this.filterAcquisitionDateState = this.appliedFilterAcquisitionDateState = '';
+    this.filterProductionDateState = this.appliedFilterProductionDateState = '';
+    this.filterModelNumberExact = this.appliedFilterModelNumberExact = '';
+    this.filterIssueNumberExact = this.appliedFilterIssueNumberExact = '';
+    this.filterSeller = this.appliedFilterSeller = '';
+    this.filterSellerState = this.appliedFilterSellerState = '';
+    this.filterPriceMin = this.appliedFilterPriceMin = '';
+    this.filterPriceMax = this.appliedFilterPriceMax = '';
+    this.filterPriceCurrency = this.appliedFilterPriceCurrency = '';
+    this.filterPriceState = this.appliedFilterPriceState = '';
+    this.filterAcquisitionState = this.appliedFilterAcquisitionState = '';
+  }
+
+  protected setAcquisitionYear(value: string): void {
+    this.filterAcquiredYear = value;
+    const bounds = yearBounds(value);
+    if (bounds) [this.filterAcquiredFrom, this.filterAcquiredTo] = bounds;
+    else if (!value) [this.filterAcquiredFrom, this.filterAcquiredTo] = ['', ''];
+  }
+
+  protected setProductionYear(value: string): void {
+    this.filterProducedYear = value;
+    const bounds = yearBounds(value);
+    if (bounds) [this.filterProducedFrom, this.filterProducedTo] = bounds;
+    else if (!value) [this.filterProducedFrom, this.filterProducedTo] = ['', ''];
+  }
+
+  private validateAdvancedFilters(): { message: string; fieldId: string } | null {
+    if (
+      this.filterAcquiredFrom &&
+      this.filterAcquiredTo &&
+      this.filterAcquiredFrom > this.filterAcquiredTo
+    ) {
+      return {
+        message: $localize`:@@navigatorAcquisitionDateRangeInvalid:The acquisition date start must not be after the end.`,
+        fieldId: 'filter-acquired-from',
+      };
+    }
+    if (
+      this.filterProducedFrom &&
+      this.filterProducedTo &&
+      this.filterProducedFrom > this.filterProducedTo
+    ) {
+      return {
+        message: $localize`:@@navigatorProductionDateRangeInvalid:The production date start must not be after the end.`,
+        fieldId: 'filter-produced-from',
+      };
+    }
+    const hasPriceRange = Boolean(this.filterPriceMin.trim() || this.filterPriceMax.trim());
+    const currency = this.filterPriceCurrency.trim().toUpperCase();
+    if ((hasPriceRange || this.sortBy === 'acquisition_price') && !/^[A-Z]{3}$/u.test(currency)) {
+      return {
+        message: $localize`:@@navigatorCurrencyRequired:Choose and apply a currency before sorting or filtering by acquisition price.`,
+        fieldId: 'filter-price-currency',
+      };
+    }
+    for (const value of [this.filterPriceMin.trim(), this.filterPriceMax.trim()].filter(Boolean)) {
+      if (!/^\d{1,16}(?:\.\d{1,4})?$/u.test(value)) {
+        return {
+          message: $localize`:@@navigatorPriceInvalid:Enter a non-negative acquisition price with up to four decimal places.`,
+          fieldId: 'filter-price-min',
+        };
+      }
+    }
+    if (
+      this.filterPriceMin &&
+      this.filterPriceMax &&
+      Number(this.filterPriceMin) > Number(this.filterPriceMax)
+    ) {
+      return {
+        message: $localize`:@@navigatorPriceRangeInvalid:The minimum acquisition price must not exceed the maximum.`,
+        fieldId: 'filter-price-min',
+      };
+    }
+    if (this.filterPriceState === 'missing' && (hasPriceRange || currency)) {
+      return {
+        message: $localize`:@@navigatorPriceConflict:Missing price cannot be combined with a price range or currency.`,
+        fieldId: 'filter-price-state',
+      };
+    }
+    if (this.filterSellerState === 'missing' && this.filterSeller.trim()) {
+      return {
+        message: $localize`:@@navigatorSellerConflict:Missing seller cannot be combined with an exact seller name.`,
+        fieldId: 'filter-seller-state',
+      };
+    }
+    if (
+      ['unknown', 'missing'].includes(this.filterAcquisitionDateState) &&
+      (this.filterAcquiredFrom || this.filterAcquiredTo)
+    ) {
+      return {
+        message: $localize`:@@navigatorAcquisitionDateConflict:Unknown or missing acquisition dates cannot be combined with a date range.`,
+        fieldId: 'filter-acquisition-date-state',
+      };
+    }
+    if (
+      ['unknown', 'missing'].includes(this.filterProductionDateState) &&
+      (this.filterProducedFrom || this.filterProducedTo)
+    ) {
+      return {
+        message: $localize`:@@navigatorProductionDateConflict:Unknown or missing production dates cannot be combined with a date range.`,
+        fieldId: 'filter-production-date-state',
+      };
+    }
+    if (
+      this.filterAcquisitionState === 'missing' &&
+      Boolean(
+        this.filterAcquiredFrom ||
+        this.filterAcquiredTo ||
+        this.filterAcquisitionDateState ||
+        this.filterSeller ||
+        this.filterSellerState ||
+        hasPriceRange ||
+        currency ||
+        this.filterPriceState ||
+        ['acquisition_date', 'acquisition_price', 'seller'].includes(this.sortBy),
+      )
+    ) {
+      return {
+        message: $localize`:@@navigatorAcquisitionConflict:Missing acquisition record cannot be combined with acquisition details or sorting.`,
+        fieldId: 'filter-acquisition-state',
+      };
+    }
+    return null;
+  }
+
+  private navigatorErrorMessage(reason: unknown): string {
+    const response = reason instanceof HttpErrorResponse ? reason : null;
+    const detail = response?.error?.detail;
+    const code = detail && typeof detail === 'object' ? String(detail.code ?? '') : '';
+    const messages: Record<string, string> = {
+      ACQUISITION_DATE_RANGE_INVALID: $localize`:@@navigatorAcquisitionDateRangeInvalid:The acquisition date start must not be after the end.`,
+      PRODUCTION_DATE_RANGE_INVALID: $localize`:@@navigatorProductionDateRangeInvalid:The production date start must not be after the end.`,
+      ACQUISITION_PRICE_INVALID: $localize`:@@navigatorPriceInvalid:Enter a non-negative acquisition price with up to four decimal places.`,
+      ACQUISITION_PRICE_RANGE_INVALID: $localize`:@@navigatorPriceRangeInvalid:The minimum acquisition price must not exceed the maximum.`,
+      ACQUISITION_PRICE_CURRENCY_REQUIRED: $localize`:@@navigatorCurrencyRequired:Choose and apply a currency before sorting or filtering by acquisition price.`,
+      ACQUISITION_PRICE_FILTER_CONFLICT: $localize`:@@navigatorPriceConflict:Missing price cannot be combined with a price range or currency.`,
+      ACQUISITION_SELLER_FILTER_CONFLICT: $localize`:@@navigatorSellerConflict:Missing seller cannot be combined with an exact seller name.`,
+      ACQUISITION_DATE_FILTER_CONFLICT: $localize`:@@navigatorAcquisitionDateConflict:Unknown or missing acquisition dates cannot be combined with a date range.`,
+      PRODUCTION_DATE_FILTER_CONFLICT: $localize`:@@navigatorProductionDateConflict:Unknown or missing production dates cannot be combined with a date range.`,
+      ACQUISITION_FILTER_CONFLICT: $localize`:@@navigatorAcquisitionConflict:Missing acquisition record cannot be combined with acquisition details or sorting.`,
+    };
+    if (messages[code]) return messages[code];
+    if (response?.status === 422) {
+      return $localize`:@@navigatorFiltersInvalid:Review the applied filters and try again.`;
+    }
+    return $localize`:@@itemsLoadError:Could not load items.`;
+  }
+
+  protected changeView(value: 'table' | 'gallery'): void {
+    if (this.view() === value) return;
+    this.view.set(value);
+    this.syncNavigatorUrl();
+  }
+
+  protected refreshResults(): void {
+    this.page.set(1);
+    this.syncNavigatorUrl();
+    this.loadItems();
+  }
+
+  protected clearNavigator(): void {
+    this.search = this.appliedSearch = '';
+    this.resetFiltersWithoutLoading();
+    this.sortBy = 'created_at';
+    this.sortDirection = 'desc';
+    this.view.set('gallery');
+    this.page.set(1);
+    this.filterError.set('');
+    this.filterErrorField.set('');
+    this.syncNavigatorUrl();
+    this.loadItems();
+  }
+
+  private resetFiltersWithoutLoading(): void {
+    this.filterCondition = this.appliedFilterCondition = '';
+    this.filterManufacturer = this.appliedFilterManufacturer = '';
+    this.filterBrand = this.appliedFilterBrand = '';
+    this.filterSeries = this.appliedFilterSeries = '';
+    this.filterScale = this.appliedFilterScale = '';
+    this.filterVehicleType = this.appliedFilterVehicleType = '';
+    this.filterCategoryId = this.appliedFilterCategoryId = '';
+    this.filterLifecycle = this.appliedLifecycle = '';
+    this.filterTagIds = [];
+    this.appliedFilterTagIds = [];
+    this.resetAdvancedFilters();
+  }
+
   protected changeSortKey(value: ItemSortKey): void {
+    if (value === 'acquisition_price' && !this.appliedFilterPriceCurrency) {
+      this.filterError.set(
+        $localize`:@@navigatorCurrencyRequired:Choose and apply a currency before sorting by acquisition price.`,
+      );
+      this.filterErrorField.set('filter-price-currency');
+      setTimeout(() => document.getElementById('filter-price-currency')?.focus());
+      return;
+    }
+    this.filterError.set('');
+    this.filterErrorField.set('');
     this.sortBy = value;
     this.sortDirection =
-      value === 'name' || value === 'manufacturer' || value === 'model_number' ? 'asc' : 'desc';
+      value === 'name' || value === 'manufacturer' || value === 'model_number' || value === 'seller'
+        ? 'asc'
+        : 'desc';
     this.page.set(1);
+    this.syncNavigatorUrl();
     this.loadItems();
   }
 
   protected changeSortDirection(value: SortDirection): void {
     this.sortDirection = value;
     this.page.set(1);
+    this.syncNavigatorUrl();
     this.loadItems();
   }
 
@@ -824,8 +1546,172 @@ export class CollectionsPage implements OnInit, OnDestroy {
         this.appliedFilterVehicleType,
         this.appliedFilterCategoryId,
         this.appliedLifecycle,
+        this.appliedFilterAcquiredFrom,
+        this.appliedFilterAcquiredTo,
+        this.appliedFilterProducedFrom,
+        this.appliedFilterProducedTo,
+        this.appliedFilterAcquisitionDateState,
+        this.appliedFilterProductionDateState,
+        this.appliedFilterModelNumberExact,
+        this.appliedFilterIssueNumberExact,
+        this.appliedFilterSeller,
+        this.appliedFilterSellerState,
+        this.appliedFilterPriceMin,
+        this.appliedFilterPriceMax,
+        this.appliedFilterPriceCurrency,
+        this.appliedFilterPriceState,
+        this.appliedFilterAcquisitionState,
       ].filter(Boolean).length + (this.appliedFilterTagIds.length ? 1 : 0)
     );
+  }
+
+  protected activeFilterChips(): { key: string; label: string }[] {
+    const chips: { key: string; label: string }[] = [];
+    const add = (key: string, label: string, value: string): void => {
+      if (value) chips.push({ key, label: `${label}: ${value}` });
+    };
+    add('condition', $localize`:@@conditionColumn:Condition`, this.appliedFilterCondition);
+    add(
+      'manufacturer',
+      $localize`:@@manufacturerColumn:Manufacturer`,
+      this.appliedFilterManufacturer,
+    );
+    add('brand', $localize`:@@prototypeBrand:Brand`, this.appliedFilterBrand);
+    add('series', $localize`:@@seriesLabel:Series`, this.appliedFilterSeries);
+    add('scale', $localize`:@@scaleColumn:Scale`, this.appliedFilterScale);
+    add('vehicleType', $localize`:@@vehicleType:Vehicle type`, this.appliedFilterVehicleType);
+    const category = this.categories().find((row) => row.id === this.appliedFilterCategoryId);
+    add(
+      'category',
+      $localize`:@@category:Category`,
+      category?.name ?? this.appliedFilterCategoryId,
+    );
+    add('lifecycle', $localize`:@@lifecycleFilter:Lifecycle`, this.appliedLifecycle);
+    if (this.appliedFilterTagIds.length) {
+      const names = this.appliedFilterTagIds.map(
+        (id) => this.tags().find((row) => row.id === id)?.name ?? id,
+      );
+      chips.push({ key: 'tags', label: `${$localize`:@@tags:Tags`}: ${names.join(', ')}` });
+    }
+    const acquired = [this.appliedFilterAcquiredFrom, this.appliedFilterAcquiredTo]
+      .filter(Boolean)
+      .join(' – ');
+    add('acquired', $localize`:@@navigatorAcquiredRange:Acquired`, acquired);
+    const produced = [this.appliedFilterProducedFrom, this.appliedFilterProducedTo]
+      .filter(Boolean)
+      .join(' – ');
+    add('produced', $localize`:@@navigatorProducedRange:Produced`, produced);
+    add(
+      'acquisitionDateState',
+      $localize`:@@navigatorAcquisitionDateState:Acquisition date`,
+      this.appliedFilterAcquisitionDateState,
+    );
+    add(
+      'productionDateState',
+      $localize`:@@navigatorProductionDateState:Production date`,
+      this.appliedFilterProductionDateState,
+    );
+    add(
+      'modelNumberExact',
+      $localize`:@@navigatorExactModelNumber:Exact model number`,
+      this.appliedFilterModelNumberExact,
+    );
+    add(
+      'issueNumberExact',
+      $localize`:@@navigatorExactIssueNumber:Exact issue number`,
+      this.appliedFilterIssueNumberExact,
+    );
+    add('seller', $localize`:@@navigatorSeller:Seller`, this.appliedFilterSeller);
+    add(
+      'sellerState',
+      $localize`:@@navigatorSellerState:Seller data`,
+      this.appliedFilterSellerState,
+    );
+    const price = [this.appliedFilterPriceMin, this.appliedFilterPriceMax]
+      .filter(Boolean)
+      .join(' – ');
+    add(
+      'price',
+      $localize`:@@navigatorAcquisitionPrice:Acquisition price`,
+      [price, this.appliedFilterPriceCurrency].filter(Boolean).join(' '),
+    );
+    add('priceState', $localize`:@@navigatorPriceState:Price data`, this.appliedFilterPriceState);
+    add(
+      'acquisitionState',
+      $localize`:@@navigatorAcquisitionState:Acquisition record`,
+      this.appliedFilterAcquisitionState,
+    );
+    return chips;
+  }
+
+  protected removeFilterChip(key: string): void {
+    const clear = (draft: AdvancedDraftKey, applied: AdvancedAppliedKey): void => {
+      this[draft] = '';
+      this[applied] = '';
+    };
+    const actions: Record<string, () => void> = {
+      condition: () => {
+        this.filterCondition = this.appliedFilterCondition = '';
+      },
+      manufacturer: () => {
+        this.filterManufacturer = this.appliedFilterManufacturer = '';
+      },
+      brand: () => {
+        this.filterBrand = this.appliedFilterBrand = '';
+      },
+      series: () => {
+        this.filterSeries = this.appliedFilterSeries = '';
+      },
+      scale: () => {
+        this.filterScale = this.appliedFilterScale = '';
+      },
+      vehicleType: () => {
+        this.filterVehicleType = this.appliedFilterVehicleType = '';
+      },
+      category: () => {
+        this.filterCategoryId = this.appliedFilterCategoryId = '';
+      },
+      lifecycle: () => {
+        this.filterLifecycle = this.appliedLifecycle = '';
+      },
+      tags: () => {
+        this.filterTagIds = [];
+        this.appliedFilterTagIds = [];
+      },
+      acquired: () => {
+        clear('filterAcquiredFrom', 'appliedFilterAcquiredFrom');
+        clear('filterAcquiredTo', 'appliedFilterAcquiredTo');
+      },
+      produced: () => {
+        clear('filterProducedFrom', 'appliedFilterProducedFrom');
+        clear('filterProducedTo', 'appliedFilterProducedTo');
+      },
+      acquisitionDateState: () =>
+        clear('filterAcquisitionDateState', 'appliedFilterAcquisitionDateState'),
+      productionDateState: () =>
+        clear('filterProductionDateState', 'appliedFilterProductionDateState'),
+      modelNumberExact: () => clear('filterModelNumberExact', 'appliedFilterModelNumberExact'),
+      issueNumberExact: () => clear('filterIssueNumberExact', 'appliedFilterIssueNumberExact'),
+      seller: () => clear('filterSeller', 'appliedFilterSeller'),
+      sellerState: () => clear('filterSellerState', 'appliedFilterSellerState'),
+      price: () => {
+        clear('filterPriceMin', 'appliedFilterPriceMin');
+        clear('filterPriceMax', 'appliedFilterPriceMax');
+        clear('filterPriceCurrency', 'appliedFilterPriceCurrency');
+        if (this.sortBy === 'acquisition_price') {
+          this.sortBy = 'created_at';
+          this.sortDirection = 'desc';
+        }
+      },
+      priceState: () => clear('filterPriceState', 'appliedFilterPriceState'),
+      acquisitionState: () => clear('filterAcquisitionState', 'appliedFilterAcquisitionState'),
+    };
+    actions[key]?.();
+    this.filterError.set('');
+    this.filterErrorField.set('');
+    this.page.set(1);
+    this.syncNavigatorUrl();
+    this.loadItems();
   }
 
   protected tagFilterChecked(tagId: string): boolean {
@@ -1376,6 +2262,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected previous(): void {
     if (this.page() > 1) {
       this.page.update((value) => value - 1);
+      this.syncNavigatorUrl();
       this.loadItems();
     }
   }
@@ -1383,11 +2270,93 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected next(): void {
     if (this.page() * 24 < this.total()) {
       this.page.update((value) => value + 1);
+      this.syncNavigatorUrl();
       this.loadItems();
     }
   }
 }
 
 function isItemSortKey(value: string): value is ItemSortKey {
-  return ['name', 'created_at', 'manufacturer', 'model_number', 'production_date'].includes(value);
+  return [
+    'name',
+    'created_at',
+    'manufacturer',
+    'model_number',
+    'production_date',
+    'acquisition_date',
+    'acquisition_price',
+    'seller',
+  ].includes(value);
 }
+
+function isItemSection(
+  value: string | null,
+): value is 'collection' | 'duplicate' | 'former' | 'archive' | 'deleted' {
+  return ['collection', 'duplicate', 'former', 'archive', 'deleted'].includes(value ?? '');
+}
+
+function isFormerLifecycle(value: string | null): value is FormerLifecycle {
+  return ['sold', 'exchanged', 'gifted', 'lost', 'disposed'].includes(value ?? '');
+}
+
+function queryText(params: ParamMap, key: string, maximum: number): string {
+  const value = params.get(key)?.trim() ?? '';
+  return value.length <= maximum ? value : '';
+}
+
+function validIsoDate(value: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(value)) return '';
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== value ? '' : value;
+}
+
+function validPrice(value: string): string {
+  return /^\d{1,16}(?:\.\d{1,4})?$/u.test(value) ? value : '';
+}
+
+function enumValue(value: string, values: readonly string[]): string {
+  return values.includes(value) ? value : '';
+}
+
+function yearBounds(value: string): [string, string] | null {
+  return /^(?:1\d{3}|2\d{3})$/u.test(value) ? [`${value}-01-01`, `${value}-12-31`] : null;
+}
+
+function yearShortcut(from: string, to: string): string {
+  const year = from.match(/^(\d{4})-01-01$/u)?.[1] ?? '';
+  return year && to === `${year}-12-31` ? year : '';
+}
+
+type AdvancedDraftKey =
+  | 'filterAcquiredFrom'
+  | 'filterAcquiredTo'
+  | 'filterProducedFrom'
+  | 'filterProducedTo'
+  | 'filterAcquisitionDateState'
+  | 'filterProductionDateState'
+  | 'filterModelNumberExact'
+  | 'filterIssueNumberExact'
+  | 'filterSeller'
+  | 'filterSellerState'
+  | 'filterPriceMin'
+  | 'filterPriceMax'
+  | 'filterPriceCurrency'
+  | 'filterPriceState'
+  | 'filterAcquisitionState';
+
+type AdvancedAppliedKey =
+  | 'appliedFilterAcquiredFrom'
+  | 'appliedFilterAcquiredTo'
+  | 'appliedFilterProducedFrom'
+  | 'appliedFilterProducedTo'
+  | 'appliedFilterAcquisitionDateState'
+  | 'appliedFilterProductionDateState'
+  | 'appliedFilterModelNumberExact'
+  | 'appliedFilterIssueNumberExact'
+  | 'appliedFilterSeller'
+  | 'appliedFilterSellerState'
+  | 'appliedFilterPriceMin'
+  | 'appliedFilterPriceMax'
+  | 'appliedFilterPriceCurrency'
+  | 'appliedFilterPriceState'
+  | 'appliedFilterAcquisitionState';

@@ -78,6 +78,59 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
 
   await page.getByRole('button', { name: 'Save item information' }).click();
   await expect(page.getByText('Overview saved.', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel', exact: true }).first().click();
+
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Move to duplicates', exact: true }).click();
+  await expect(page.getByText('Holding role updated.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Duplicates', { exact: true })).toBeVisible();
+  const explicitCollectionLink = page.getByRole('link', {
+    name: 'R3B ordinary collection',
+    exact: true,
+  });
+  const explicitCollectionHref = new URL(
+    await explicitCollectionLink.getAttribute('href')!,
+    page.url(),
+  );
+  expect(explicitCollectionHref.searchParams.get('section')).toBe('duplicate');
+  expect(explicitCollectionHref.searchParams.get('collectionId')).toBe(
+    '73b00000-0000-4000-8000-000000000002',
+  );
+  expect(explicitCollectionHref.searchParams.has('returnContext')).toBe(false);
+  await explicitCollectionLink.click();
+  await expect(page.getByRole('tab', { name: /Duplicates/u })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByLabel('Search items')).toHaveValue('');
+  await expect(
+    page.getByRole('link', { name: 'My R3B physical model — R3C checked', exact: true }),
+  ).toBeVisible();
+
+  await page.goBack();
+  await expect(
+    page.getByRole('heading', { name: 'My R3B physical model — R3C checked' }),
+  ).toBeVisible();
+  await page
+    .getByRole('link', { name: /Collections/u })
+    .first()
+    .click();
+  await expect(page.getByLabel('Search items')).toHaveValue('R3B physical model');
+  await expect(page.getByRole('tab', { name: /Collection/u })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(
+    page.getByRole('link', { name: 'My R3B physical model — R3C checked', exact: true }),
+  ).toHaveCount(0);
+
+  await page.goBack();
+  await expect(
+    page.getByRole('heading', { name: 'My R3B physical model — R3C checked' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Move to collection', exact: true }).click();
+  await expect(page.getByText('Holding role updated.', { exact: true })).toBeVisible();
   await page
     .getByRole('link', { name: /Collections/u })
     .first()

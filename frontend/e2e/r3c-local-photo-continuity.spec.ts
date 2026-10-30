@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { englishOrigin, russianOrigin } from './environment';
 
 const evidenceDirectory = process.env['SMC_R3C_EVIDENCE_DIR'];
+const boundaryEvidenceOnly = process.env['SMC_R3C2_BOUNDARY_EVIDENCE_ONLY'] === '1';
 
 test.use({ serviceWorkers: 'allow' });
 test.skip(
@@ -55,6 +56,50 @@ test('local primary and order survive reload and an offline localized restart', 
   await expect(firstCard).toContainText('Primary photo');
   await expectNoOverflow(page);
   await capture(page, '07-local-primary-order-en-light-390.png');
+
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('button', { name: 'Add local item' }).click();
+  await page.locator('#local-name').fill('R3C second local model');
+  await page.getByRole('button', { name: 'Save item' }).click();
+  const secondItemBytes = await syntheticPng(page, 'SECOND ITEM ONLY', '#694357');
+  await page.locator('.photo-editor input[type="file"]').setInputFiles({
+    name: 'second-item-only.png',
+    mimeType: 'image/png',
+    buffer: secondItemBytes,
+  });
+  await expect(page.locator('.photo-grid figure')).toHaveCount(1);
+  await expect(page.locator('.photo-grid')).toContainText('second-item-only.png');
+  await expect(page.locator('.photo-grid')).not.toContainText('third.png');
+
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('button', { name: /R3C local model/u }).click();
+  await expect(page.locator('.photo-grid figure')).toHaveCount(3);
+  await expect(page.locator('.photo-grid')).toContainText('third.png');
+  await expect(page.locator('.photo-grid')).not.toContainText('second-item-only.png');
+
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('button', { name: /R3C second local model/u }).click();
+  await expect(page.locator('.photo-grid figure')).toHaveCount(1);
+  await expect(page.locator('.photo-grid')).toContainText('second-item-only.png');
+  await expect(page.locator('.photo-grid')).not.toContainText('first.png');
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.evaluate(() => {
+    localStorage.setItem('oma-verstas.theme', 'dark');
+    document.documentElement.setAttribute('data-theme', 'dark');
+  });
+  await expectLoadedImage(page.locator('.photo-grid img'));
+  await page.locator('.photo-grid figure').scrollIntoViewIfNeeded();
+  await expectNoOverflow(page);
+  await capture(page, '10-local-item-boundary-en-dark-320.png');
+
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('button', { name: /R3C local model/u }).click();
+  await expect(page.locator('.photo-grid figure').first()).toContainText('third.png');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => {
+    localStorage.setItem('oma-verstas.theme', 'light');
+    document.documentElement.setAttribute('data-theme', 'light');
+  });
 
   await page.reload();
   const itemCard = page.getByRole('button', { name: /R3C local model/u });
@@ -144,6 +189,7 @@ async function expectNoOverflow(page: Page): Promise<void> {
 
 async function capture(page: Page, filename: string): Promise<void> {
   if (!evidenceDirectory) return;
+  if (boundaryEvidenceOnly && !filename.startsWith('10-')) return;
   await mkdir(evidenceDirectory, { recursive: true });
   await page.screenshot({ path: join(evidenceDirectory, filename), fullPage: false });
 }

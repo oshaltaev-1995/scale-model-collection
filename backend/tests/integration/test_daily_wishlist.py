@@ -4,7 +4,7 @@ import asyncio
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from urllib.parse import parse_qs, urlparse
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi import FastAPI
@@ -300,6 +300,346 @@ async def test_wishlist_crud_states_money_filters_search_and_tenant_isolation(
         assert (await other.get("/api/v1/search/items", params={"q": "Searchable"})).json()[
             "total"
         ] == 0
+
+
+@pytest.mark.integration
+async def test_selected_owned_collection_search_scope_contract_and_singleton_parity(
+    phase5_context: tuple[AsyncClient, Database, Settings, FastAPI],
+) -> None:
+    owner, database, settings, app = phase5_context
+    headers = await _register_verify_login(owner, database, settings, email="scope5@example.com")
+    default = (await owner.get("/api/v1/collections")).json()[0]
+    second = (
+        await owner.post("/api/v1/collections", headers=headers, json={"name": "Second shelf"})
+    ).json()
+    third = (
+        await owner.post("/api/v1/collections", headers=headers, json={"name": "Archived shelf"})
+    ).json()
+    created: dict[str, str] = {}
+    for collection, name in (
+        (default, "Scope A2"),
+        (second, "Scope A20"),
+        (third, "Scope archived"),
+    ):
+        response = await owner.post(
+            f"/api/v1/collections/{collection['id']}/items",
+            headers=headers,
+            json={"name": name, "model_number": name.removeprefix("Scope ")},
+        )
+        assert response.status_code == 201
+        created[name] = response.json()["id"]
+    for item_name, price, currency, seller in (
+        ("Scope A2", "0", "RUB", "Продавец Ё"),
+        ("Scope A20", "100", "EUR", "Second seller"),
+    ):
+        acquisition = await owner.put(
+            f"/api/v1/items/{created[item_name]}/acquisition",
+            headers=headers,
+            json={
+                "acquisition_type": "purchase",
+                "date": {
+                    "start": "2020-01-01",
+                    "end": "2020-12-31",
+                    "precision": "year",
+                },
+                "seller_name": seller,
+                "source": "Synthetic R3E fixture",
+                "price": price,
+                "currency": currency,
+                "notes": None,
+            },
+        )
+        assert acquisition.status_code == 200
+    missing = await owner.post(
+        f"/api/v1/collections/{second['id']}/items",
+        headers=headers,
+        json={
+            "name": "Scope missing acquisition",
+            "model_number": "A200",
+            "issue_number": "007",
+            "private_notes": "R3E-PRIVATE-SENTINEL",
+        },
+    )
+    assert missing.status_code == 201
+    created["Scope missing acquisition"] = missing.json()["id"]
+
+    duplicate = await owner.post(
+        f"/api/v1/collections/{default['id']}/items",
+        headers=headers,
+        json={"name": "Scope duplicate", "model_number": "D1"},
+    )
+    assert duplicate.status_code == 201
+    created["Scope duplicate"] = duplicate.json()["id"]
+    assert (
+        await owner.post(
+            f"/api/v1/items/{duplicate.json()['id']}/holding-role",
+            headers=headers,
+            json={"holding_role": "duplicate"},
+        )
+    ).status_code == 200
+
+    tie_ids: list[str] = []
+    for collection in (default, second):
+        tie = await owner.post(
+            f"/api/v1/collections/{collection['id']}/items",
+            headers=headers,
+            json={"name": "Scope stable tie", "model_number": "T1"},
+        )
+        assert tie.status_code == 201
+        tie_ids.append(tie.json()["id"])
+    assert (
+        await owner.post(f"/api/v1/collections/{third['id']}/archive", headers=headers, json={})
+    ).status_code == 200
+
+    single = await owner.get(
+        f"/api/v1/collections/{default['id']}/items",
+        params={
+            "view": "current",
+            "role": "collection",
+            "sort_by": "model_number",
+            "sort_direction": "asc",
+        },
+    )
+    combined_single = await owner.get(
+        "/api/v1/search/items",
+        params=[
+            ("scope", "selected"),
+            ("collection_id", default["id"]),
+            ("view", "current"),
+            ("role", "collection"),
+            ("sort_by", "model_number"),
+            ("sort_direction", "asc"),
+        ],
+    )
+    assert single.status_code == combined_single.status_code == 200
+    assert [row["id"] for row in single.json()["items"]] == [
+        row["id"] for row in combined_single.json()["items"]
+    ]
+    assert single.json()["total"] == combined_single.json()["total"] == 2
+
+    selected = await owner.get(
+        "/api/v1/search/items",
+        params=[
+            ("scope", "selected"),
+            ("collection_id", second["id"]),
+            ("collection_id", default["id"]),
+            ("collection_id", second["id"]),
+            ("view", "current"),
+            ("role", "collection"),
+            ("sort_by", "model_number"),
+            ("sort_direction", "asc"),
+        ],
+    )
+    assert selected.status_code == 200
+    assert [row["id"] for row in selected.json()["items"]] == [
+        created["Scope A2"],
+        created["Scope A20"],
+        created["Scope missing acquisition"],
+        *sorted(tie_ids),
+    ]
+    assert {row["collection_name"] for row in selected.json()["items"]} == {
+        default["name"],
+        second["name"],
+    }
+    assert selected.json()["collection_count"] == 5
+    assert selected.json()["duplicate_count"] == 1
+    assert "R3E-PRIVATE-SENTINEL" not in selected.text
+    assert all(
+        "private_notes" not in row and "description" not in row and "storage_key" not in row
+        for row in selected.json()["items"]
+    )
+
+    scope_params = [
+        ("scope", "selected"),
+        ("collection_id", second["id"]),
+        ("collection_id", default["id"]),
+    ]
+    zero_price = await owner.get(
+        "/api/v1/search/items",
+        params=[
+            *scope_params,
+            ("view", "current"),
+            ("role", "collection"),
+            ("price_min", "0"),
+            ("price_max", "0"),
+            ("price_currency", "RUB"),
+        ],
+    )
+    assert zero_price.status_code == 200
+    assert [row["id"] for row in zero_price.json()["items"]] == [created["Scope A2"]]
+    missing_acquisition = await owner.get(
+        "/api/v1/search/items",
+        params=[
+            *scope_params,
+            ("view", "current"),
+            ("role", "collection"),
+            ("acquisition_state", "missing"),
+            ("sort_by", "name"),
+            ("sort_direction", "asc"),
+        ],
+    )
+    assert missing_acquisition.status_code == 200
+    assert {row["id"] for row in missing_acquisition.json()["items"]} == {
+        created["Scope missing acquisition"],
+        *tie_ids,
+    }
+    unicode_seller = await owner.get(
+        "/api/v1/search/items",
+        params=[*scope_params, ("seller", " продавец ё ")],
+    )
+    assert unicode_seller.status_code == 200
+    assert [row["id"] for row in unicode_seller.json()["items"]] == [created["Scope A2"]]
+    exact_issue = await owner.get(
+        "/api/v1/search/items",
+        params=[*scope_params, ("issue_number_exact", "007")],
+    )
+    assert exact_issue.status_code == 200
+    assert [row["id"] for row in exact_issue.json()["items"]] == [
+        created["Scope missing acquisition"]
+    ]
+
+    first_tag = await owner.post("/api/v1/tags", headers=headers, json={"name": "R3E first"})
+    second_tag = await owner.post("/api/v1/tags", headers=headers, json={"name": "R3E second"})
+    assert first_tag.status_code == second_tag.status_code == 201
+    for item_id, tag_ids in (
+        (created["Scope A2"], [first_tag.json()["id"], second_tag.json()["id"]]),
+        (created["Scope A20"], [first_tag.json()["id"]]),
+    ):
+        assert (
+            await owner.put(
+                f"/api/v1/items/{item_id}/tags", headers=headers, json={"tag_ids": tag_ids}
+            )
+        ).status_code == 200
+    and_tags = await owner.get(
+        "/api/v1/search/items",
+        params=[
+            *scope_params,
+            ("tag_ids", first_tag.json()["id"]),
+            ("tag_ids", second_tag.json()["id"]),
+        ],
+    )
+    assert and_tags.status_code == 200
+    assert [row["id"] for row in and_tags.json()["items"]] == [created["Scope A2"]]
+
+    tie_pages: list[str] = []
+    for page in (1, 2):
+        response = await owner.get(
+            "/api/v1/search/items",
+            params=[
+                *scope_params,
+                ("q", "Scope stable tie"),
+                ("sort_by", "name"),
+                ("sort_direction", "asc"),
+                ("page", str(page)),
+                ("page_size", "1"),
+            ],
+        )
+        assert response.status_code == 200
+        assert response.json()["total"] == 2
+        tie_pages.append(response.json()["items"][0]["id"])
+    assert tie_pages == sorted(tie_ids)
+
+    categories = []
+    for collection_id in (default["id"], second["id"]):
+        category = await owner.post(
+            f"/api/v1/collections/{collection_id}/categories",
+            headers=headers,
+            json={"name": "Same label"},
+        )
+        assert category.status_code == 201
+        categories.append(category.json())
+    assert (
+        await owner.patch(
+            f"/api/v1/items/{created['Scope A2']}",
+            headers=headers,
+            json={"category_id": categories[0]["id"]},
+        )
+    ).status_code == 200
+    assert (
+        await owner.patch(
+            f"/api/v1/items/{created['Scope A20']}",
+            headers=headers,
+            json={"category_id": categories[1]["id"]},
+        )
+    ).status_code == 200
+    category_metadata = await owner.get("/api/v1/collection-categories", params=scope_params)
+    assert category_metadata.status_code == 200
+    assert {(row["id"], row["collection_name"]) for row in category_metadata.json()} == {
+        (categories[0]["id"], default["name"]),
+        (categories[1]["id"], second["name"]),
+    }
+    category_result = await owner.get(
+        "/api/v1/search/items",
+        params=[*scope_params, ("view", "current"), ("category_id", categories[1]["id"])],
+    )
+    assert category_result.status_code == 200
+    assert [row["id"] for row in category_result.json()["items"]] == [created["Scope A20"]]
+    outside_category = await owner.get(
+        "/api/v1/search/items",
+        params=[
+            ("scope", "selected"),
+            ("collection_id", default["id"]),
+            ("category_id", categories[1]["id"]),
+        ],
+    )
+    assert outside_category.status_code == 422
+
+    all_scope = await owner.get(
+        "/api/v1/search/items",
+        params={"scope": "all", "view": "current", "role": "collection", "sort_by": "name"},
+    )
+    assert all_scope.status_code == 200
+    expected_all = set(created.values()) | set(tie_ids)
+    expected_all.remove(created["Scope duplicate"])
+    assert {row["id"] for row in all_scope.json()["items"]} == expected_all
+    assert any(row["collection_id"] == third["id"] for row in all_scope.json()["items"])
+
+    invalid_requests = [
+        [("scope", "selected")],
+        [("collection_id", default["id"])],
+        [("scope", "all"), ("collection_id", default["id"])],
+        [("scope", "selected"), ("collection_id", "not-a-uuid")],
+        [("scope", "unsupported")],
+        [("scope", "all"), ("sort", "created"), ("sort_by", "name")],
+    ]
+    for params in invalid_requests:
+        response = await owner.get("/api/v1/search/items", params=params)
+        assert response.status_code == 422, (params, response.text)
+    too_many_unique = [("scope", "selected"), *[("collection_id", str(uuid4())) for _ in range(51)]]
+    assert (await owner.get("/api/v1/search/items", params=too_many_unique)).status_code == 422
+    raw_flood = [("scope", "selected"), *[("collection_id", default["id"]) for _ in range(101)]]
+    assert (await owner.get("/api/v1/search/items", params=raw_flood)).status_code == 422
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as foreign:
+        await _register_verify_login(
+            foreign, database, settings, email="foreign-scope5@example.com"
+        )
+        foreign_id = (await foreign.get("/api/v1/collections")).json()[0]["id"]
+        mixed = await owner.get(
+            "/api/v1/search/items",
+            params=[
+                ("scope", "selected"),
+                ("collection_id", default["id"]),
+                ("collection_id", foreign_id),
+            ],
+        )
+        assert mixed.status_code == 404
+        assert "Scope A2" not in mixed.text
+        mixed_categories = await owner.get(
+            "/api/v1/collection-categories",
+            params=[
+                ("scope", "selected"),
+                ("collection_id", default["id"]),
+                ("collection_id", foreign_id),
+            ],
+        )
+        assert mixed_categories.status_code == 404
+        assert default["name"] not in mixed_categories.text
+        foreign_all = await foreign.get("/api/v1/search/items", params={"scope": "all"})
+        assert foreign_all.status_code == 200
+        assert foreign_all.json()["total"] == 0
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as guest:
+        assert (await guest.get("/api/v1/search/items", params={"scope": "all"})).status_code == 401
 
 
 @pytest.mark.integration

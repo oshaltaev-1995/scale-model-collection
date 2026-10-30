@@ -8,18 +8,12 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy import (
-    Numeric,
-    and_,
-    asc,
-    case,
     delete,
-    desc,
     func,
     or_,
     select,
     update,
 )
-from sqlalchemy import cast as sql_cast
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
@@ -35,7 +29,6 @@ from scale_model_collection.models import (
     Collection,
     CollectionCategory,
     CollectionItem,
-    Disposition,
     ExportJob,
     HoldingRole,
     ImportJob,
@@ -43,7 +36,6 @@ from scale_model_collection.models import (
     LifecycleStatus,
     PackagingRecord,
     User,
-    Valuation,
 )
 from scale_model_collection.personal_image_projection import (
     OwnerDisplayImageResponse,
@@ -52,9 +44,14 @@ from scale_model_collection.personal_image_projection import (
     empty_owner_image_projection,
     owner_image_projections,
 )
+from scale_model_collection.personal_item_query import (
+    OwnerItemFilters,
+    query_owner_items,
+    resolve_collection_scope,
+)
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage
-from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT, item_tag_filter_predicates
+from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT
 
 router = APIRouter(prefix="/api/v1", tags=["collections"])
 
@@ -221,6 +218,10 @@ class CategoryResponse(BaseModel):
     name: str
     sort_order: int
     is_active: bool
+
+
+class ScopeCategoryResponse(CategoryResponse):
+    collection_name: str
 
 
 class CharacteristicDefinitionWrite(StrictRequest):
@@ -391,6 +392,8 @@ class ItemPage(BaseModel):
     page: int
     page_size: int
     total: int
+    collection_count: int = 0
+    duplicate_count: int = 0
 
 
 class HoldingRoleWrite(StrictRequest):
@@ -934,6 +937,49 @@ async def list_categories(
     return [CategoryResponse.model_validate(row, from_attributes=True) for row in rows]
 
 
+@router.get("/collection-categories", response_model=list[ScopeCategoryResponse])
+async def list_scope_categories(
+    auth: CurrentAuth,
+    session: DBSession,
+    scope: Literal["all", "selected"],
+    collection_id: Annotated[list[str] | None, Query(max_length=100)] = None,
+) -> list[ScopeCategoryResponse]:
+    collection_ids = await resolve_collection_scope(
+        session,
+        auth.user.id,
+        scope=scope,
+        raw_collection_ids=collection_id,
+        require_explicit=True,
+    )
+    predicates: list[ColumnElement[bool]] = [
+        CollectionCategory.owner_user_id == auth.user.id,
+        Collection.owner_user_id == auth.user.id,
+    ]
+    if collection_ids is not None:
+        predicates.append(CollectionCategory.collection_id.in_(collection_ids))
+    rows = (
+        await session.execute(
+            select(CollectionCategory, Collection.name)
+            .join(Collection, Collection.id == CollectionCategory.collection_id)
+            .where(*predicates)
+            .order_by(
+                func.lower(Collection.name).collate("C"),
+                Collection.id,
+                CollectionCategory.sort_order,
+                func.lower(CollectionCategory.name).collate("C"),
+                CollectionCategory.id,
+            )
+        )
+    ).all()
+    return [
+        ScopeCategoryResponse(
+            **CategoryResponse.model_validate(row, from_attributes=True).model_dump(),
+            collection_name=collection_name,
+        )
+        for row, collection_name in rows
+    ]
+
+
 @router.post(
     "/collections/{collection_id}/categories",
     status_code=status.HTTP_201_CREATED,
@@ -1214,283 +1260,50 @@ async def list_items(
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> ItemPage:
     await _owned_collection(session, auth.user.id, collection_id)
-    if acquired_from is not None and acquired_to is not None and acquired_from > acquired_to:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "ACQUISITION_DATE_RANGE_INVALID"},
-        )
-    if produced_from is not None and produced_to is not None and produced_from > produced_to:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "PRODUCTION_DATE_RANGE_INVALID"},
-        )
-    money_limit = Decimal("9999999999999999.9999")
-    for price_value in (price_min, price_max):
-        if price_value is not None and (not price_value.is_finite() or price_value > money_limit):
-            raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-                detail={"code": "ACQUISITION_PRICE_INVALID"},
-            )
-    if price_min is not None and price_max is not None and price_min > price_max:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "ACQUISITION_PRICE_RANGE_INVALID"},
-        )
-    normalized_currency = price_currency.upper() if price_currency else None
-    if (price_min is not None or price_max is not None or sort_by == "acquisition_price") and not (
-        normalized_currency
-    ):
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "ACQUISITION_PRICE_CURRENCY_REQUIRED"},
-        )
-    if price_state == "missing" and (
-        normalized_currency or price_min is not None or price_max is not None
-    ):
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "ACQUISITION_PRICE_FILTER_CONFLICT"},
-        )
-    if seller_state == "missing" and seller and seller.strip():
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "ACQUISITION_SELLER_FILTER_CONFLICT"},
-        )
-    if acquisition_date_state in {"unknown", "missing"} and (
-        acquired_from is not None or acquired_to is not None
-    ):
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "ACQUISITION_DATE_FILTER_CONFLICT"},
-        )
-    if production_date_state in {"unknown", "missing"} and (
-        produced_from is not None or produced_to is not None
-    ):
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "PRODUCTION_DATE_FILTER_CONFLICT"},
-        )
-    has_incompatible_acquisition_detail = any(
-        (
-            acquired_from is not None,
-            acquired_to is not None,
-            acquisition_date_state in {"known", "unknown"},
-            bool(seller and seller.strip()),
-            seller_state == "present",
-            price_min is not None,
-            price_max is not None,
-            normalized_currency is not None,
-            price_state == "present",
-            sort_by == "acquisition_price",
-        )
+    result = await query_owner_items(
+        session,
+        auth.user.id,
+        collection_ids=(collection_id,),
+        filters=OwnerItemFilters(
+            view=view,
+            role=role,
+            lifecycle=lifecycle,
+            disposition_type=disposition_type,
+            has_valuation=has_valuation,
+            q=q,
+            condition=condition,
+            manufacturer=manufacturer,
+            brand=brand,
+            series=series,
+            scale=scale,
+            vehicle_type=vehicle_type,
+            category_id=category_id,
+            tag_ids=tuple(tag_ids or ()),
+            acquired_from=acquired_from,
+            acquired_to=acquired_to,
+            produced_from=produced_from,
+            produced_to=produced_to,
+            acquisition_date_state=acquisition_date_state,
+            production_date_state=production_date_state,
+            model_number_exact=model_number_exact,
+            issue_number_exact=issue_number_exact,
+            seller=seller,
+            seller_state=seller_state,
+            price_min=price_min,
+            price_max=price_max,
+            price_currency=price_currency,
+            price_state=price_state,
+            acquisition_state=acquisition_state,
+            sort_by=sort_by,
+            sort_direction=sort_direction,
+        ),
+        page=page,
+        page_size=page_size,
     )
-    if acquisition_state == "missing" and has_incompatible_acquisition_detail:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "ACQUISITION_FILTER_CONFLICT"},
-        )
-    predicates: list[ColumnElement[bool]] = [
-        CollectionItem.owner_user_id == auth.user.id,
-        CollectionItem.collection_id == collection_id,
-    ]
-    if view == "current":
-        predicates.extend(
-            [
-                CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
-                CollectionItem.archived_at.is_(None),
-                CollectionItem.deleted_at.is_(None),
-            ]
-        )
-    elif view == "former":
-        predicates.extend(
-            [
-                CollectionItem.lifecycle_status != LifecycleStatus.OWNED,
-                CollectionItem.archived_at.is_(None),
-                CollectionItem.deleted_at.is_(None),
-            ]
-        )
-    elif view == "archive":
-        predicates.extend(
-            [CollectionItem.archived_at.is_not(None), CollectionItem.deleted_at.is_(None)]
-        )
-    else:
-        predicates.append(CollectionItem.deleted_at.is_not(None))
-    if role:
-        predicates.append(CollectionItem.holding_role == role)
-    if lifecycle:
-        predicates.append(CollectionItem.lifecycle_status == lifecycle)
-    if disposition_type:
-        predicates.append(
-            select(Disposition.id)
-            .where(
-                Disposition.collection_item_id == CollectionItem.id,
-                Disposition.owner_user_id == auth.user.id,
-                Disposition.kind == disposition_type,
-                Disposition.voided_at.is_(None),
-            )
-            .exists()
-        )
-    if has_valuation is not None:
-        valuation_exists = (
-            select(Valuation.id)
-            .where(
-                Valuation.collection_item_id == CollectionItem.id,
-                Valuation.owner_user_id == auth.user.id,
-                Valuation.voided_at.is_(None),
-            )
-            .exists()
-        )
-        predicates.append(valuation_exists if has_valuation else ~valuation_exists)
-    if condition:
-        predicates.append(CollectionItem.condition == condition)
-    for column, filter_value in (
-        (CollectionItem.model_manufacturer, manufacturer),
-        (CollectionItem.prototype_brand, brand),
-        (CollectionItem.series, series),
-        (CollectionItem.scale, scale),
-        (CollectionItem.vehicle_type, vehicle_type),
-    ):
-        if (predicate := _normalized_text_filter(column, filter_value)) is not None:
-            predicates.append(predicate)
-    if category_id:
-        predicates.append(CollectionItem.category_id == category_id)
-    predicates.extend(item_tag_filter_predicates(CollectionItem.id, auth.user.id, tag_ids or ()))
-    if (text_predicate := _personal_item_text_predicate(q)) is not None:
-        predicates.append(text_predicate)
-    if (
-        predicate := _normalized_text_filter(CollectionItem.model_number, model_number_exact)
-    ) is not None:
-        predicates.append(predicate)
-    if (
-        predicate := _normalized_text_filter(CollectionItem.issue_number, issue_number_exact)
-    ) is not None:
-        predicates.append(predicate)
-    if (predicate := _normalized_text_filter(Acquisition.seller_name, seller)) is not None:
-        predicates.append(predicate)
-
-    acquisition_join = and_(
-        Acquisition.collection_item_id == CollectionItem.id,
-        Acquisition.owner_user_id == auth.user.id,
-    )
-    acquisition_present = Acquisition.id.is_not(None)
-    acquisition_date_known = and_(
-        acquisition_present,
-        Acquisition.date_precision.is_not(None),
-        Acquisition.date_precision != "unknown",
-        Acquisition.date_start.is_not(None),
-    )
-    production_date_known = and_(
-        CollectionItem.production_precision.is_not(None),
-        CollectionItem.production_precision != "unknown",
-        CollectionItem.production_start.is_not(None),
-    )
-    acquisition_end = func.coalesce(Acquisition.date_end, Acquisition.date_start)
-    production_end = func.coalesce(CollectionItem.production_end, CollectionItem.production_start)
-    if acquired_from is not None:
-        predicates.extend([acquisition_date_known, acquisition_end >= acquired_from])
-    if acquired_to is not None:
-        predicates.extend([acquisition_date_known, Acquisition.date_start <= acquired_to])
-    if produced_from is not None:
-        predicates.extend([production_date_known, production_end >= produced_from])
-    if produced_to is not None:
-        predicates.extend([production_date_known, CollectionItem.production_start <= produced_to])
-    if acquisition_date_state == "known":
-        predicates.append(acquisition_date_known)
-    elif acquisition_date_state == "unknown":
-        predicates.append(and_(acquisition_present, Acquisition.date_precision == "unknown"))
-    elif acquisition_date_state == "missing":
-        predicates.append(or_(~acquisition_present, Acquisition.date_precision.is_(None)))
-    if production_date_state == "known":
-        predicates.append(production_date_known)
-    elif production_date_state == "unknown":
-        predicates.append(CollectionItem.production_precision == "unknown")
-    elif production_date_state == "missing":
-        predicates.append(CollectionItem.production_precision.is_(None))
-    seller_value = func.nullif(func.btrim(Acquisition.seller_name), "")
-    if seller_state == "present":
-        predicates.append(seller_value.is_not(None))
-    elif seller_state == "missing":
-        predicates.append(seller_value.is_(None))
-    if price_state == "present":
-        predicates.append(Acquisition.price.is_not(None))
-    elif price_state == "missing":
-        predicates.append(Acquisition.price.is_(None))
-    if acquisition_state == "present":
-        predicates.append(acquisition_present)
-    elif acquisition_state == "missing":
-        predicates.append(~acquisition_present)
-    if normalized_currency:
-        predicates.append(Acquisition.currency == normalized_currency)
-    if price_min is not None:
-        predicates.append(Acquisition.price >= price_min)
-    if price_max is not None:
-        predicates.append(Acquisition.price <= price_max)
-
-    joined_items = CollectionItem.__table__.outerjoin(Acquisition.__table__, acquisition_join)
-    count_statement = select(func.count()).select_from(joined_items).where(*predicates)
-    total = int((await session.scalar(count_statement)) or 0)
-    columns = {
-        "name": CollectionItem.name,
-        "created_at": CollectionItem.created_at,
-        "manufacturer": CollectionItem.model_manufacturer,
-        "production_date": CollectionItem.production_start,
-        "acquisition_date": Acquisition.date_start,
-        "acquisition_price": Acquisition.price,
-        "seller": func.lower(seller_value).collate("C"),
-    }
-    order_by: tuple[ColumnElement[Any], ...]
-    if sort_by == "model_number":
-        trimmed_model_number = func.nullif(func.btrim(CollectionItem.model_number), "")
-        model_number_pattern = r"^([^0-9]*)([0-9]+)(.*)$"
-        model_number_is_parseable = trimmed_model_number.op("~")(model_number_pattern)
-        model_number_prefix = case(
-            (
-                model_number_is_parseable,
-                func.regexp_replace(trimmed_model_number, model_number_pattern, r"\1"),
-            )
-        )
-        model_number_integer = case(
-            (
-                model_number_is_parseable,
-                func.regexp_replace(trimmed_model_number, model_number_pattern, r"\2"),
-            )
-        )
-        model_number_suffix = case(
-            (
-                model_number_is_parseable,
-                func.regexp_replace(trimmed_model_number, model_number_pattern, r"\3"),
-            )
-        )
-        model_number_bucket = case(
-            (trimmed_model_number.is_(None), 2),
-            (model_number_is_parseable, 0),
-            else_=1,
-        )
-        model_number_direction = asc if sort_direction == "asc" else desc
-        order_by = (
-            asc(model_number_bucket),
-            model_number_direction(func.lower(model_number_prefix).collate("C")).nulls_last(),
-            model_number_direction(sql_cast(model_number_integer, Numeric(100, 0))).nulls_last(),
-            model_number_direction(func.lower(model_number_suffix).collate("C")).nulls_last(),
-            model_number_direction(func.lower(trimmed_model_number).collate("C")).nulls_last(),
-            asc(CollectionItem.id),
-        )
-    else:
-        order = asc(columns[sort_by]) if sort_direction == "asc" else desc(columns[sort_by])
-        order_by = (order.nulls_last(), asc(CollectionItem.id))
-    statement = (
-        select(CollectionItem)
-        .select_from(joined_items)
-        .where(*predicates)
-        .order_by(*order_by)
-        .offset((page - 1) * page_size)
-        .limit(page_size)
-    )
-    items = list(await session.scalars(statement))
-    storage = cast(ObjectStorage, request.app.state.storage)
+    items = [item for item, _collection_name in result.rows]
     projections = await owner_image_projections(
         session,
-        storage,
+        cast(ObjectStorage, request.app.state.storage),
         request.app.state.settings,
         owner_user_id=auth.user.id,
         items=items,
@@ -1507,7 +1320,9 @@ async def list_items(
         ],
         page=page,
         page_size=page_size,
-        total=total,
+        total=result.total,
+        collection_count=result.collection_count,
+        duplicate_count=result.duplicate_count,
     )
 
 

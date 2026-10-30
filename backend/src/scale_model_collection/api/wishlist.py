@@ -1,11 +1,11 @@
 """Tenant-safe Wishlist and daily personal-search API."""
 
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Annotated, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Query, Request, status
+from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -14,11 +14,12 @@ from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.collections import (
     AcquisitionWrite,
+    ConditionValue,
+    HistoricalDate,
     ItemResponse,
     _date_values,
     _item_response,
     _owned_collection,
-    _personal_item_text_predicate,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.catalogue_display_names import catalogue_item_display_name
@@ -39,9 +40,14 @@ from scale_model_collection.personal_image_projection import (
     OwnerPersonalMediaSummaryResponse,
     owner_image_projections,
 )
+from scale_model_collection.personal_item_query import (
+    OwnerItemFilters,
+    query_owner_items,
+    resolve_collection_scope,
+)
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage
-from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT, item_tag_filter_predicates
+from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT
 
 router = APIRouter(prefix="/api/v1", tags=["wishlist", "daily-use"])
 
@@ -217,9 +223,13 @@ class PersonalSearchResult(BaseModel):
     model_number: str | None
     article_number: str | None
     scale: str | None
+    colour: str | None
+    colour_hex: str | None
+    production_date: HistoricalDate | None
     holding_role: str
     lifecycle_status: str
     archived_at: datetime | None
+    deleted_at: datetime | None
     primary_thumbnail_url: str | None
     primary_thumbnail_expires_at: datetime | None
     display_image: OwnerDisplayImageResponse | None
@@ -233,6 +243,37 @@ class PersonalSearchPage(BaseModel):
     page: int
     page_size: int
     total: int
+    collection_count: int = 0
+    duplicate_count: int = 0
+
+
+def _personal_search_values(
+    item: CollectionItem, collection_name: str, projection: ItemResponse
+) -> dict[str, object]:
+    return {
+        "id": item.id,
+        "collection_id": item.collection_id,
+        "catalogue_item_id": item.catalogue_item_id,
+        "collection_name": collection_name,
+        "name": item.name,
+        "model_manufacturer": item.model_manufacturer,
+        "model_number": item.model_number,
+        "article_number": item.article_number,
+        "scale": item.scale,
+        "colour": item.colour,
+        "colour_hex": item.colour_hex,
+        "production_date": projection.production_date,
+        "holding_role": item.holding_role,
+        "lifecycle_status": item.lifecycle_status,
+        "archived_at": item.archived_at,
+        "deleted_at": item.deleted_at,
+        "primary_thumbnail_url": projection.primary_thumbnail_url,
+        "primary_thumbnail_expires_at": projection.primary_thumbnail_expires_at,
+        "display_image": projection.display_image,
+        "display_delivery_state": projection.display_delivery_state,
+        "personal_media_state": projection.personal_media_state,
+        "personal_media_summary": projection.personal_media_summary,
+    }
 
 
 def _wishlist_state(row: WishlistItem) -> WishlistState:
@@ -721,69 +762,112 @@ async def search_personal_items(
     request: Request,
     auth: CurrentAuth,
     session: DBSession,
+    scope: Literal["all", "selected"] | None = None,
+    collection_id: Annotated[list[str] | None, Query(max_length=100)] = None,
     q: Annotated[str | None, Query(max_length=200)] = None,
-    view: Literal["all", "current", "former", "archive"] = "all",
+    view: Literal["all", "current", "former", "archive", "deleted"] = "all",
     role: HoldingRoleValue | None = None,
+    lifecycle: Literal["owned", "sold", "exchanged", "gifted", "lost", "disposed"] | None = None,
+    disposition_type: Literal["sale", "exchange", "gift", "lost", "disposed", "other"]
+    | None = None,
+    has_valuation: bool | None = None,
+    condition: ConditionValue | None = None,
+    manufacturer: Annotated[str | None, Query(max_length=160)] = None,
+    brand: Annotated[str | None, Query(max_length=160)] = None,
+    series: Annotated[str | None, Query(max_length=160)] = None,
+    scale: Annotated[str | None, Query(max_length=32)] = None,
+    vehicle_type: Annotated[str | None, Query(max_length=100)] = None,
+    category_id: UUID | None = None,
     tag_ids: Annotated[list[UUID] | None, Query(max_length=TAG_FILTER_MAX_COUNT)] = None,
+    acquired_from: date | None = None,
+    acquired_to: date | None = None,
+    produced_from: date | None = None,
+    produced_to: date | None = None,
+    acquisition_date_state: Literal["known", "unknown", "missing"] | None = None,
+    production_date_state: Literal["known", "unknown", "missing"] | None = None,
+    model_number_exact: Annotated[str | None, Query(max_length=100)] = None,
+    issue_number_exact: Annotated[str | None, Query(max_length=64)] = None,
+    seller: Annotated[str | None, Query(max_length=200)] = None,
+    seller_state: Literal["present", "missing"] | None = None,
+    price_min: Annotated[Decimal | None, Query(ge=0)] = None,
+    price_max: Annotated[Decimal | None, Query(ge=0)] = None,
+    price_currency: Annotated[
+        str | None, Query(min_length=3, max_length=3, pattern=r"^[A-Za-z]{3}$")
+    ] = None,
+    price_state: Literal["present", "missing"] | None = None,
+    acquisition_state: Literal["present", "missing"] | None = None,
+    sort: Literal["updated", "created"] = "updated",
+    sort_by: Literal[
+        "name",
+        "created_at",
+        "manufacturer",
+        "model_number",
+        "production_date",
+        "acquisition_date",
+        "acquisition_price",
+        "seller",
+    ]
+    | None = None,
+    sort_direction: Literal["asc", "desc"] = "desc",
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=50)] = 24,
-    sort: Literal["updated", "created"] = "updated",
 ) -> PersonalSearchPage:
-    predicates: list[ColumnElement[bool]] = [
-        CollectionItem.owner_user_id == auth.user.id,
-        CollectionItem.deleted_at.is_(None),
-    ]
-    if view == "current":
-        predicates.extend(
-            [
-                CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
-                CollectionItem.archived_at.is_(None),
-            ]
+    if sort_by is not None and "sort" in request.query_params:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "PERSONAL_SEARCH_SORT_CONFLICT"},
         )
-    elif view == "former":
-        predicates.extend(
-            [
-                CollectionItem.lifecycle_status != LifecycleStatus.OWNED,
-                CollectionItem.archived_at.is_(None),
-            ]
-        )
-    elif view == "archive":
-        predicates.append(CollectionItem.archived_at.is_not(None))
-    if role:
-        predicates.append(CollectionItem.holding_role == role)
-    predicates.extend(item_tag_filter_predicates(CollectionItem.id, auth.user.id, tag_ids or ()))
-    if (text_predicate := _personal_item_text_predicate(q)) is not None:
-        predicates.append(text_predicate)
-    total = int(
-        (await session.scalar(select(func.count()).select_from(CollectionItem).where(*predicates)))
-        or 0
+    collection_ids = await resolve_collection_scope(
+        session,
+        auth.user.id,
+        scope=scope,
+        raw_collection_ids=collection_id,
     )
-    order_by = (
-        (CollectionItem.created_at.desc(), CollectionItem.id)
-        if sort == "created"
-        else (CollectionItem.updated_at.desc(), CollectionItem.id)
+    effective_sort = sort_by or ("created_at" if sort == "created" else "updated_at")
+    result = await query_owner_items(
+        session,
+        auth.user.id,
+        collection_ids=collection_ids,
+        filters=OwnerItemFilters(
+            view=view,
+            role=role,
+            lifecycle=lifecycle,
+            disposition_type=disposition_type,
+            has_valuation=has_valuation,
+            q=q,
+            condition=condition,
+            manufacturer=manufacturer,
+            brand=brand,
+            series=series,
+            scale=scale,
+            vehicle_type=vehicle_type,
+            category_id=category_id,
+            tag_ids=tuple(tag_ids or ()),
+            acquired_from=acquired_from,
+            acquired_to=acquired_to,
+            produced_from=produced_from,
+            produced_to=produced_to,
+            acquisition_date_state=acquisition_date_state,
+            production_date_state=production_date_state,
+            model_number_exact=model_number_exact,
+            issue_number_exact=issue_number_exact,
+            seller=seller,
+            seller_state=seller_state,
+            price_min=price_min,
+            price_max=price_max,
+            price_currency=price_currency,
+            price_state=price_state,
+            acquisition_state=acquisition_state,
+            sort_by=effective_sort,
+            sort_direction=sort_direction,
+        ),
+        page=page,
+        page_size=page_size,
     )
-    rows = (
-        await session.execute(
-            select(CollectionItem, Collection.name)
-            .join(
-                Collection,
-                and_(
-                    Collection.id == CollectionItem.collection_id,
-                    Collection.owner_user_id == auth.user.id,
-                ),
-            )
-            .where(*predicates)
-            .order_by(*order_by)
-            .offset((page - 1) * page_size)
-            .limit(page_size)
-        )
-    ).all()
-    storage = cast(ObjectStorage, request.app.state.storage)
-    items = [item for item, _collection_name in rows]
+    items = [item for item, _collection_name in result.rows]
     projections = await owner_image_projections(
         session,
-        storage,
+        cast(ObjectStorage, request.app.state.storage),
         request.app.state.settings,
         owner_user_id=auth.user.id,
         items=items,
@@ -791,42 +875,22 @@ async def search_personal_items(
     )
     return PersonalSearchPage(
         items=[
-            PersonalSearchResult(
-                id=item.id,
-                collection_id=item.collection_id,
-                catalogue_item_id=item.catalogue_item_id,
-                collection_name=collection_name,
-                name=item.name,
-                model_manufacturer=item.model_manufacturer,
-                model_number=item.model_number,
-                article_number=item.article_number,
-                scale=item.scale,
-                holding_role=item.holding_role,
-                lifecycle_status=item.lifecycle_status,
-                archived_at=item.archived_at,
-                primary_thumbnail_url=(
-                    projection.display_image.url
-                    if projection.display_image is not None
-                    and projection.display_image.source == "personal"
-                    and projection.display_image.is_primary is True
-                    else None
-                ),
-                primary_thumbnail_expires_at=(
-                    projection.display_image.url_expires_at
-                    if projection.display_image is not None
-                    and projection.display_image.source == "personal"
-                    and projection.display_image.is_primary is True
-                    else None
-                ),
-                display_image=projection.display_image,
-                display_delivery_state=projection.display_delivery_state,
-                personal_media_state=projection.personal_media_state,
-                personal_media_summary=projection.personal_media_summary,
+            PersonalSearchResult.model_validate(
+                _personal_search_values(
+                    item,
+                    collection_name,
+                    _item_response(
+                        item,
+                        image_projection=projections[item.id],
+                        include_legacy_thumbnail=True,
+                    ),
+                )
             )
-            for item, collection_name in rows
-            for projection in [projections[item.id]]
+            for item, collection_name in result.rows
         ],
         page=page,
         page_size=page_size,
-        total=total,
+        total=result.total,
+        collection_count=result.collection_count,
+        duplicate_count=result.duplicate_count,
     )

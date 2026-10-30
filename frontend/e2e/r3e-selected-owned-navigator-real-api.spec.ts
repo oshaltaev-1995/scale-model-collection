@@ -1,4 +1,4 @@
-import { BrowserContext, expect, Page, test } from '@playwright/test';
+import { BrowserContext, expect, Page, Request, test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -143,9 +143,125 @@ test('ordinary owner moves from one to selected to All and retains truthful navi
   const guestScope = await request.get(`${gatewayOrigin}/api/v1/search/items?scope=all`);
   expect(guestScope.status()).toBe(401);
 
+  await assertInvalidScopeRecoveryAndMetadataBoundary(page, fixture);
+  await assertInactiveCategoryHistory(page, fixture);
   await assertObsoleteSelectedResponseIsFenced(page, fixture, baseQuery);
   await assertRecoverableScopeError(page, baseQuery);
 });
+
+async function assertInvalidScopeRecoveryAndMetadataBoundary(
+  page: Page,
+  fixture: BrowserFixture,
+): Promise<void> {
+  const metadataPattern = `**/api/v1/collections/${defaultCollectionId}/categories`;
+  let releaseMetadata: (() => void) | undefined;
+  const release = new Promise<void>((resolve) => (releaseMetadata = resolve));
+  let interceptedResolve: ((request: Request) => void) | undefined;
+  const intercepted = new Promise<Request>((resolve) => (interceptedResolve = resolve));
+  await page.route(metadataPattern, async (route) => {
+    interceptedResolve?.(route.request());
+    await release;
+    try {
+      await route.continue();
+    } catch {
+      // A cancelled route is an exact terminal outcome for the obsolete metadata read.
+    }
+  });
+
+  await page.goto(
+    `${englishOrigin}/collections?scope=selected&collection=${defaultCollectionId}` +
+      `&section=collection&category_id=${fixture.inactiveCategoryId}&sort=name&direction=asc&page=1&view=gallery`,
+  );
+  const heldRequest = await intercepted;
+  const terminal = requestTerminal(page, heldRequest);
+  const invalidPath =
+    `/collections?scope=all&collection=${defaultCollectionId}` +
+    '&section=collection&sort=name&direction=asc&page=1&view=gallery';
+  let invalidItemRequests = 0;
+  const countInvalidItemRequest = (request: Request): void => {
+    const url = new URL(request.url());
+    if (
+      url.pathname === '/api/v1/search/items' ||
+      url.pathname === `/api/v1/collections/${defaultCollectionId}/items`
+    )
+      invalidItemRequests += 1;
+  };
+  page.on('request', countInvalidItemRequest);
+  await page.evaluate((path) => {
+    history.pushState({}, '', path);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  }, invalidPath);
+  await expect(page).toHaveURL(new RegExp(`scope=all.*collection=${defaultCollectionId}`, 'u'));
+  const alert = page
+    .getByRole('alert')
+    .filter({ hasText: 'requested Collection scope is invalid' });
+  await expect(alert).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'R3E retained inactive item', exact: true }),
+  ).toHaveCount(0);
+  const rejectedUrl = page.url();
+  await expect(alert.getByRole('button', { name: 'Choose Collections' })).toBeVisible();
+  await page.getByRole('button', { name: 'Refresh results' }).click();
+  expect(page.url()).toBe(rejectedUrl);
+  await expect(alert.getByRole('button', { name: 'Choose Collections' })).toBeVisible();
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  expect(page.url()).toBe(rejectedUrl);
+
+  releaseMetadata?.();
+  await terminal;
+  expect(invalidItemRequests).toBe(0);
+  expect(page.url()).toBe(rejectedUrl);
+  await expect(alert).toBeVisible();
+  page.off('request', countInvalidItemRequest);
+  await page.unroute(metadataPattern);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setTheme(page, 'light');
+  await alert.scrollIntoViewIfNeeded();
+  await expectNoOverflow(page);
+  await capture(page, '05-invalid-scope-recovery-en-light-390.png');
+
+  await alert.getByRole('button', { name: 'Choose Collections' }).click();
+  const defaultChoice = page.locator(`[data-collection-id="${defaultCollectionId}"]`);
+  if (!(await defaultChoice.isChecked())) await defaultChoice.check();
+  await page.getByRole('button', { name: 'Apply scope' }).click();
+  await expect(page).toHaveURL(/scope=selected/u);
+  expect(new URL(page.url()).searchParams.getAll('collection')).toEqual([defaultCollectionId]);
+  await expect(page.getByRole('link', { name: 'R3E browser A2', exact: true })).toBeVisible();
+}
+
+async function assertInactiveCategoryHistory(page: Page, fixture: BrowserFixture): Promise<void> {
+  const filteredUrl =
+    `${russianOrigin}/collections?scope=selected&collection=${defaultCollectionId}` +
+    `&section=collection&category_id=${fixture.inactiveCategoryId}` +
+    '&sort=name&direction=asc&page=1&view=gallery';
+  const unfilteredUrl =
+    `${russianOrigin}/collections?scope=selected&collection=${defaultCollectionId}` +
+    '&section=collection&q=R3E%20browser&sort=name&direction=asc&page=1&view=gallery';
+  await page.goto(filteredUrl);
+  const retainedItem = page.getByRole('link', {
+    name: 'R3E retained inactive item',
+    exact: true,
+  });
+  await expect(retainedItem).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`category_id=${fixture.inactiveCategoryId}`, 'u'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setTheme(page, 'dark');
+  await retainedItem.scrollIntoViewIfNeeded();
+  await expectNoOverflow(page);
+  await capture(page, '06-inactive-category-ru-dark-390.png');
+
+  await page.goto(unfilteredUrl);
+  await expect(page.getByRole('link', { name: 'R3E browser A2', exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`category_id=${fixture.inactiveCategoryId}`, 'u'));
+  await expect(
+    page.getByRole('link', { name: 'R3E retained inactive item', exact: true }),
+  ).toBeVisible();
+  await page.goForward();
+  await expect(page).not.toHaveURL(new RegExp(`category_id=${fixture.inactiveCategoryId}`, 'u'));
+  await expect(page.getByRole('link', { name: 'R3E browser A2', exact: true })).toBeVisible();
+}
 
 async function assertObsoleteSelectedResponseIsFenced(
   page: Page,
@@ -154,8 +270,10 @@ async function assertObsoleteSelectedResponseIsFenced(
 ): Promise<void> {
   await page.goto(`${englishOrigin}/collections?collection=${defaultCollectionId}${baseQuery}`);
   let delayed = false;
-  let interceptedResolve: (() => void) | undefined;
-  const intercepted = new Promise<void>((resolve) => (interceptedResolve = resolve));
+  let releaseRequest: (() => void) | undefined;
+  const release = new Promise<void>((resolve) => (releaseRequest = resolve));
+  let interceptedResolve: ((request: Request) => void) | undefined;
+  const intercepted = new Promise<Request>((resolve) => (interceptedResolve = resolve));
   await page.route('**/api/v1/search/items?*', async (route) => {
     const url = new URL(route.request().url());
     if (
@@ -164,8 +282,8 @@ async function assertObsoleteSelectedResponseIsFenced(
       url.searchParams.getAll('collection_id').length === 2
     ) {
       delayed = true;
-      interceptedResolve?.();
-      await new Promise((resolve) => setTimeout(resolve, 700));
+      interceptedResolve?.(route.request());
+      await release;
     }
     try {
       await route.continue();
@@ -176,12 +294,14 @@ async function assertObsoleteSelectedResponseIsFenced(
   await page.getByRole('button', { name: 'Change', exact: true }).click();
   await page.locator(`[data-collection-id="${fixture.secondCollectionId}"]`).check();
   await page.getByRole('button', { name: 'Apply scope' }).click();
-  await intercepted;
+  const heldRequest = await intercepted;
+  const terminal = requestTerminal(page, heldRequest);
   await page.getByRole('button', { name: 'Change', exact: true }).click();
   await page.locator('input[name="scopeMode"][value="all"]').check();
   await page.getByRole('button', { name: 'Apply scope' }).click();
   await expect(page.getByRole('link', { name: 'R3E browser A200', exact: true })).toBeVisible();
-  await page.waitForTimeout(900);
+  releaseRequest?.();
+  await terminal;
   await expect(page).toHaveURL(/scope=all/u);
   expect(await itemNames(page)).toEqual(['R3E browser A2', 'R3E browser A20', 'R3E browser A200']);
   await page.unroute('**/api/v1/search/items?*');
@@ -208,6 +328,7 @@ async function assertRecoverableScopeError(page: Page, baseQuery: string): Promi
 interface BrowserFixture {
   secondCollectionId: string;
   archivedCollectionId: string;
+  inactiveCategoryId: string;
 }
 
 async function seedNavigator(context: BrowserContext): Promise<BrowserFixture> {
@@ -217,12 +338,45 @@ async function seedNavigator(context: BrowserContext): Promise<BrowserFixture> {
   await createItem(context, headers, defaultCollectionId, 'R3E browser A2', 'A2');
   await createItem(context, headers, second, 'R3E browser A20', 'A20');
   await createItem(context, headers, archived, 'R3E browser A200', 'A200');
+  const inactiveCategoryId = await createCategory(
+    context,
+    headers,
+    defaultCollectionId,
+    'R3E retained inactive category',
+  );
+  await createItem(
+    context,
+    headers,
+    defaultCollectionId,
+    'R3E retained inactive item',
+    'IC1',
+    inactiveCategoryId,
+  );
+  const deactivated = await context.request.patch(
+    `${gatewayOrigin}/api/v1/collections/${defaultCollectionId}/categories/${inactiveCategoryId}`,
+    { headers, data: { is_active: false } },
+  );
+  expect(deactivated.status()).toBe(200);
   const archivedResponse = await context.request.post(
     `${gatewayOrigin}/api/v1/collections/${archived}/archive`,
     { headers, data: {} },
   );
   expect(archivedResponse.status()).toBe(200);
-  return { secondCollectionId: second, archivedCollectionId: archived };
+  return { secondCollectionId: second, archivedCollectionId: archived, inactiveCategoryId };
+}
+
+async function createCategory(
+  context: BrowserContext,
+  headers: Record<string, string>,
+  collectionId: string,
+  name: string,
+): Promise<string> {
+  const response = await context.request.post(
+    `${gatewayOrigin}/api/v1/collections/${collectionId}/categories`,
+    { headers, data: { name } },
+  );
+  expect(response.status()).toBe(201);
+  return String((await response.json()).id);
 }
 
 async function createCollection(
@@ -244,13 +398,35 @@ async function createItem(
   collectionId: string,
   name: string,
   modelNumber: string,
+  categoryId?: string,
 ): Promise<string> {
   const response = await context.request.post(
     `${gatewayOrigin}/api/v1/collections/${collectionId}/items`,
-    { headers, data: { name, model_number: modelNumber } },
+    { headers, data: { name, model_number: modelNumber, category_id: categoryId } },
   );
   expect(response.status()).toBe(201);
   return String((await response.json()).id);
+}
+
+function requestTerminal(page: Page, expected: Request): Promise<'finished' | 'failed'> {
+  return new Promise((resolve) => {
+    const cleanup = (): void => {
+      page.off('requestfinished', finished);
+      page.off('requestfailed', failed);
+    };
+    const finished = (request: Request): void => {
+      if (request !== expected) return;
+      cleanup();
+      resolve('finished');
+    };
+    const failed = (request: Request): void => {
+      if (request !== expected) return;
+      cleanup();
+      resolve('failed');
+    };
+    page.on('requestfinished', finished);
+    page.on('requestfailed', failed);
+  });
 }
 
 async function login(context: BrowserContext): Promise<void> {

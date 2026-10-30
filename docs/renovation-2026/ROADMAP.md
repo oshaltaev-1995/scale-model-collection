@@ -182,21 +182,26 @@ implemented, missing and proposed behavior and retain the remaining separate aut
    canonical/legacy precedence, compatible absence, closed-filter price recovery and expanded
    filter geometry, and closes the requested Portable/performance evidence gaps without a schema
    or scope expansion. Tested correction: `82ec792...`; harness: `14cf89a...`.
-4. **R3E — Selected-owned Collection browsing (local `PASS`, independent acceptance pending).**
+4. **R3E — Selected-owned Collection browsing (cumulative R3E/R3E.1 independent `PASS` at
+   `6b860f6...`; original R3E `NEEDS FIX` retained historically).**
    The existing workspace and combined private endpoint now support one, selected several or all
    owned server Collections with `50` unique / `100` raw ID bounds, all-or-nothing ownership,
    Collection-labelled rows, exact local categories, stable SQL paging, canonical URL/return state,
    explicit mutation target and page-bounded image resolution. Backend `c565940...`; tested
    application/harness `cca2370...`; sole head unchanged `20261030_0068`; production `NOT TESTED`.
-5. **R3F — Selected-owned Collection Analytics.** Extend the current aggregate endpoint to an
-   explicit owned subset while preserving lifecycle/valuation rules, currency groups and
-   Collection-local category identity.
+5. **R3F/R3F.1 — Selected-owned Collection Analytics (R3F local `PASS`, independent `NEEDS FIX`;
+   R3F.1 local `PASS` pending independent acceptance).** The existing aggregate endpoint supports
+   an explicit owned subset while preserving lifecycle/valuation rules, currency groups and
+   Collection-local category identity. R3F.1 keeps chooser scope and report settings drafts
+   independent, preserves exact confirmed membership when choice metadata is unavailable and
+   guards incomplete label lookup without changing aggregate SQL or schema. Tested application:
+   `f0f7670...`; harness: `e4c658b...`; production `NOT TESTED`.
 
 R3D newly approves and implements R3A's optional private personal `issue_number` proposal and the
 label/semantics **Acquisition price** for every recorded acquisition type with an explicit currency
 for range/sort. These decisions are approved from R3D rather than retroactively. The implementation
 creates no second Collection system, synchronization service, FX policy or public financial/
-personal-media projection. R3F and later packages remain separately authorized work.
+personal-media projection. R3F.1 and later packages remain separately accepted/authorized work.
 
 ## Cross-package invariants
 

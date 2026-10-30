@@ -2,7 +2,8 @@
 
 **Run date:** 2026-10-30
 
-**Verdict:** local repository/package `PASS`; independent R3F acceptance pending
+**Verdict:** original local repository/package `PASS` retained; independent review `NEEDS FIX`,
+corrective R3F.1 follows separately
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -106,18 +107,21 @@ The guarded fixture created exactly 10,000 physical items over five owned Collec
 acquisitions, valuations, history and Wishlist. Metadata rows were sufficient; it generated no
 mass media.
 
-| Scope             | SQL statements | cold ms | warm ms | response bytes |
-| ----------------- | -------------: | ------: | ------: | -------------: |
-| one               |             45 | 222.769 | 127.764 |          6,848 |
-| selected three    |             45 | 159.888 | 205.430 |          8,352 |
-| selected all five |             45 | 431.175 | 280.794 |          9,843 |
-| All               |             43 | 292.580 | 235.496 |          9,415 |
+| Scope                                      | SQL statements | first measured ms | second measured ms | response bytes |
+| ------------------------------------------ | -------------: | ----------------: | -----------------: | -------------: |
+| legacy one (`scope=collection`)            |             45 |           222.769 |            127.764 |          6,848 |
+| selected three IDs                         |             45 |           159.888 |            205.430 |          8,352 |
+| selected all five IDs                      |             45 |           431.175 |            280.794 |          9,843 |
+| All                                        |             43 |           292.580 |            235.496 |          9,415 |
 
-The selected count is constant across one/three/five Collections and does not grow per item.
-Representative PostgreSQL plans completed around `1.84 ms` (state), `1.50 ms` (purchase totals)
-and `5.39 ms` (latest valuations). The existing owner+Collection index is used; no demonstrated
-plan required another index or migration. Endpoint latency is synthetic local evidence, not a
-production SLA.
+Selected scope was directly measured with three and five IDs; the one-Collection row is the legacy
+`scope=collection` path. The selected count is constant across the directly measured selected
+sets and does not grow per item. The first pass was simply the first measured pass; the run did not
+prove an explicitly cold database cache. Separately handwritten representative PostgreSQL SQL
+plans completed around `1.84 ms` (state), `1.50 ms` (purchase totals) and `5.39 ms` (latest
+valuations); they are representative shapes, not captured exact endpoint statements. The existing
+owner+Collection index is used; no demonstrated plan required another index or migration.
+Endpoint latency is synthetic local evidence, not a production SLA.
 
 ## Visual evidence
 

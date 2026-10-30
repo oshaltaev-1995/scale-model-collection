@@ -2,7 +2,8 @@
 
 **Date:** 2026-10-30
 
-**Status:** local repository/package `PASS`; independent acceptance pending
+**Status:** original local repository/package `PASS` retained; independent review `NEEDS FIX`,
+corrective R3F.1 follows separately
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -87,12 +88,15 @@ no section loads all items into Python or loops once per selected Collection.
   period/valuation changes, a controlled obsolete request, 503 Retry, foreign-scope recovery and
   RU/EN Light/Dark layouts at 1440/768/390/320 CSS px.
 
-The guarded 10,000-item PostgreSQL run used `45` SQL statements for one, three selected and all
-selected Collections, and `43` for All; query count did not grow per item or selected Collection.
-Warm observations were `127.764–280.794 ms`, maximum cold observation was `431.175 ms`, and
-responses were `6,848–9,843` bytes. Representative state/purchase/latest-valuation plans completed
-in approximately `1.84/1.50/5.39 ms`; the existing owner+Collection index was used and no migration
-or new index was justified. Exact performance-fixture cleanup left all target row counts at zero.
+The guarded 10,000-item PostgreSQL run used `45` SQL statements for legacy
+`scope=collection`, selected scope with three IDs and selected scope with all five IDs, and `43`
+for All; query count did not grow per item or selected Collection. The recorded first/second
+measured observations were `159.888–431.175 / 127.764–280.794 ms` across those cases; they do not
+prove explicitly cold/warm database-cache states. Responses were `6,848–9,843` bytes. Separately
+handwritten representative state/purchase/latest-valuation SQL plans completed in approximately
+`1.84/1.50/5.39 ms`; they were not captured exact endpoint statements. The existing
+owner+Collection index was used and no migration or new index was justified. Exact
+performance-fixture cleanup left all target row counts at zero.
 
 Final gates: backend Analytics `6/6`; Ruff pass; mypy `176` source files; focused Angular `17/17`;
 full Angular `94` files / `668/668`; legacy Analytics Playwright `4/4`; real R3F Playwright `1/1`;

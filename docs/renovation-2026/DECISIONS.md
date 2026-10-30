@@ -30,7 +30,7 @@ package.
 | PRD-15 | R7 may prepare/QA/recommend candidates, but manual upload stays equal and Owner explicitly publishes.                                             | `OWNER-APPROVED` integration direction on 2026-10-27; factory not run or changed.                                                                                                | One CatalogueMedia system, narrow service authority, source/rule/model evidence, no auto-publication, dry-run and rollback.                                                               |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`.                                                                                                                                                      | R5 interaction map before visual work.                                                                                                                                                    |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `BRIEF-RECORDED PROPOSAL`, pending detailed sign-off.                                                                                                                            | ADR-R5-002 defines aggregation, pagination, unavailable states, removal, refresh, and navigation; Wishlist remains separate.                                                              |
-| PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 independently accepted at `4596932b...`; R3E browsing local `PASS`, not deployed; R3F Analytics unimplemented.                            | Preserve exact/date/price/seller/URL contracts and R3E's 50-unique/100-raw all-or-nothing scope; R3F remains separately authorized work.                                                  |
+| PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 accepted at `4596932b...` and R3E/R3E.1 at `6b860f6...`; R3F local `PASS` retained with independent `NEEDS FIX`; R3F.1 local `PASS` pending acceptance; not deployed. | Preserve exact/date/price/seller/URL contracts, 50-unique/100-raw all-or-nothing scope, independent Analytics scope/settings drafts and exact applied membership; R3F.1 acceptance remains separate. |
 
 ## Owner-approved programme principle
 
@@ -62,7 +62,8 @@ and caused no redesign in R1A.
 
 **Decision:** `OWNER-APPROVED` on 2026-10-28 as R3 direction. R3D was separately authorized for the
 one-Collection slice; R3E was separately authorized on 2026-10-30 for selected-owned browsing.
-R3F remains a separate approval.
+R3F was separately authorized; independent review required the bounded R3F.1 correction, which is
+locally complete and remains separately pending acceptance.
 
 - Preserve existing CollectionItem list sorting by name, creation time, manufacturer, natural
   model number and production date, plus current manufacturer/series/scale/condition/category/tag/

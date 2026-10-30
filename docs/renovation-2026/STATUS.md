@@ -4,8 +4,9 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3F Selected-owned Collection Analytics — local repository/package `PASS`,
-independent acceptance pending; cumulative R3E/R3E.1 independently accepted at
+**Current package:** R3F.1 Analytics Draft Continuity & Scope Truthfulness — local
+repository/package `PASS`, independent acceptance pending; original R3F local `PASS` retained but
+independent review `NEEDS FIX`; cumulative R3E/R3E.1 independently accepted at
 `6b860f64352ee2275270a75b873939e93bb1e7b7`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
@@ -43,8 +44,9 @@ required the bounded R3E.1 correction on `codex/renovation-r3e1`, with tested ap
 `e7a424b2ec07923b85252b058aee6e5291e80f90` and browser/evidence harness
 `68508db9fb6d98aded586ae007e09fc91b20a9e6`; cumulative R3E/R3E.1 independently accepted at
 `6b860f64352ee2275270a75b873939e93bb1e7b7`; R3F extends the existing Analytics report on
-`codex/renovation-r3f`, backend `13c9e97`, tested application/browser harness `822cb31`; not merged
-or deployed
+`codex/renovation-r3f`, backend `13c9e97`, tested application/browser harness `822cb31`; R3F.1
+corrects independent draft/metadata findings on `codex/renovation-r3f1`, backend `7077553`, tested
+application `f0f7670`, browser/evidence harness `e4c658b`; not merged or deployed
 
 **Next package:** none authorized; R4/R6/R7/R8 remain separate future approvals
 
@@ -1053,7 +1055,10 @@ subsequently accepted cumulative R3E/R3E.1 at
 
 ## R3F outcome
 
-R3F is local repository/package `PASS`, pending independent acceptance:
+R3F retains its original local repository/package `PASS`. Independent review marked it
+`NEEDS FIX` for settings discarded by scope-chooser open/cancel, settings-only Apply silently
+depending on choice metadata, misleading selected membership under partial choices, and a bounded
+second label-lookup race:
 
 - the existing Analytics endpoint and page now support All, one legacy Collection or an explicit
   set of `1..50` owned Collections (`100` raw-ID cap), with deterministic UUID normalization and
@@ -1074,12 +1079,39 @@ Analytics Playwright `4/4`, real isolated R3F browser `1/1`, RU/EN `3,679/3,679`
 format and optimized web/native builds passing. Initial bundle is `685.22 kB`; Analytics lazy
 chunk is `40.99 kB`; inherited warnings remain and budgets/optimization are unchanged.
 
-The guarded 10k run holds selected query count at `45` for one/three/all-selected Collections
-(`43` for All), with warm observations `127.764–280.794 ms`, maximum cold `431.175 ms`, responses
-`6,848–9,843` bytes and representative plans around `1.84/1.50/5.39 ms`; no index or migration was
-justified. Four RU/EN Light/Dark originals at 1440/768/390/320 were inspected. Tested application
+The guarded 10k run used `45` statements for legacy `scope=collection` and directly measured
+selected sets of three/five IDs (`43` for All). Its first/second measured passes were not proven
+cold/warm cache states; its EXPLAIN inputs were separately handwritten representative SQL rather
+than captured endpoint statements. Responses were `6,848–9,843` bytes and representative plans
+were around `1.84/1.50/5.39 ms`; no index or migration was justified. Four RU/EN Light/Dark
+originals at 1440/768/390/320 were inspected. Tested application
 and browser harness is `822cb31a1fb614425a3ac06937f51fca02e848d9`; sole/current Alembic head
 remains `20261030_0068`, with no drift. Production remains unchanged and `NOT TESTED`.
+
+## R3F.1 outcome
+
+R3F.1 is local repository/package `PASS`, pending independent acceptance:
+
+- period/valuation settings survive chooser open, repeated open, Cancel, Close and Escape while
+  chooser scope edits remain independently discardable;
+- settings-only Apply can use the exact normalized applied scope confirmed by the current report
+  while choice metadata is pending/failed, but new/unconfirmed scope remains fail-closed;
+- main-page validation is visible, and A+B remains two Collections with empty/partial/stale choice
+  metadata;
+- incomplete backend second label lookup returns whole-request non-disclosing
+  `404 RESOURCE_NOT_FOUND` rather than `KeyError` or partial output.
+
+The exact-base red evidence is frontend `5 failed / 18 passed` and backend `1 failed / 1 passed`.
+Final gates report backend `8/8`, focused Angular `24/24`, full Angular `675/675`, mocked Analytics
+Playwright `4/4`, real isolated browser `1/1`, RU/EN `3,681/3,681`, Ruff/mypy/lint/format and
+optimized web/native builds passing. Initial bundle is `685.29 kB` (`+0.07 kB` from R3F) and the
+Analytics lazy chunk is `43.03 kB` (`+2.04 kB`); inherited warnings remain and budgets are
+unchanged. Two originals were inspected. Exact cleanup completed `6/6` known object deletes,
+found all checked fixture row counts at zero and removed the isolated stack/volumes.
+
+Tested application is `f0f76708b6eb8e6c2f75e7b90fb296147bdff19c`; browser/evidence harness
+is `e4c658bd603909eed143d821d340c95a51affd7e`; sole/current Alembic head remains
+`20261030_0068` with no drift. Production remains unchanged and `NOT TESTED`.
 
 ## Production Freeze
 
@@ -1098,9 +1130,9 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. Cumulative R3B, R3C, R3D/R3D.1 and R3E/R3E.1 are independently accepted. R3F selected-owned
-   Analytics is locally complete and pending independent acceptance; its report remains private,
-   currency-separated and set-wise.
+4. Cumulative R3B, R3C, R3D/R3D.1 and R3E/R3E.1 are independently accepted. R3F retained local
+   `PASS` evidence but received independent `NEEDS FIX`; R3F.1 is locally complete and pending
+   independent acceptance. Analytics remains private, currency-separated and set-wise.
 
 ## Owner-approved future principle
 
@@ -1118,7 +1150,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the R3F documentation commit and normal branch push. R4, R5, R6, R7, R8, merge,
+Stop after the R3F.1 documentation commit and normal branch push. R4, R5, R6, R7, R8, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

@@ -87,7 +87,6 @@ test('owner applies one, selected, and All Analytics scopes with durable URL sta
   await expect(page.getByRole('heading', { name: 'Аналитика' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'R3F Collection B model' })).toBeVisible();
   await expectNoOverflow(page);
-  await capture(page, '02-single-ru-dark-768.png');
 
   await assertBackForward(page, fixture);
   await assertSettingsApplyWithUnavailableChoices(page, fixture);
@@ -222,7 +221,6 @@ async function assertObsoleteRequestFenced(page: Page, fixture: AnalyticsFixture
   await setTheme(page, 'light');
   await page.setViewportSize({ width: 390, height: 844 });
   await expectNoOverflow(page);
-  await capture(page, '03-all-after-race-en-light-390.png');
 }
 
 async function assertSettingsApplyWithUnavailableChoices(
@@ -273,25 +271,36 @@ async function assertSettingsApplyWithUnavailableChoices(
 }
 
 async function assertTransientRetry(page: Page, fixture: AnalyticsFixture): Promise<void> {
-  await page.route('**/api/v1/analytics/summary?*', async (route) => {
+  const initialUrl =
+    `${englishOrigin}/analytics?scope=selected&collection=${defaultCollectionId}` +
+    `&collection=${fixture.secondCollectionId}&period=year&valuation_scope=curated`;
+  await page.goto(initialUrl);
+  await expect(page.getByText('2 collections selected', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'R3F Collection B model' })).toBeVisible();
+
+  let targetFailureDelivered = false;
+  const transientPattern = '**/api/v1/analytics/summary**';
+  await page.route(transientPattern, async (route) => {
     const requestUrl = new URL(route.request().url());
     const isTargetRequest =
       requestUrl.searchParams.get('scope') === 'selected' &&
-      requestUrl.searchParams.getAll('collection_id').length === 2 &&
+      JSON.stringify(requestUrl.searchParams.getAll('collection_id').sort()) ===
+        JSON.stringify([defaultCollectionId, fixture.secondCollectionId].sort()) &&
       requestUrl.searchParams.get('period') === 'month' &&
       requestUrl.searchParams.get('valuation_scope') === 'owned';
-    if (isTargetRequest) {
+    if (isTargetRequest && !targetFailureDelivered) {
+      targetFailureDelivered = true;
       await route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
       return;
     }
     await route.continue();
   });
-  const url =
-    `${englishOrigin}/analytics?scope=selected&collection=${defaultCollectionId}` +
-    `&collection=${fixture.secondCollectionId}&period=month&valuation_scope=owned`;
-  await page.goto(url);
+  await page.locator('#analytics-period').selectOption('month');
+  await page.locator('#valuation-scope').selectOption('owned');
+  await applyFilters(page);
   const alert = page.getByRole('alert').filter({ hasText: 'Could not load analytics' });
   await expect(alert).toBeVisible();
+  expect(targetFailureDelivered).toBe(true);
   const failedUrl = new URL(page.url());
   expect(failedUrl.searchParams.get('scope')).toBe('selected');
   expect(failedUrl.searchParams.getAll('collection').sort()).toEqual(
@@ -299,11 +308,11 @@ async function assertTransientRetry(page: Page, fixture: AnalyticsFixture): Prom
   );
   expect(failedUrl.searchParams.get('period')).toBe('month');
   expect(failedUrl.searchParams.get('valuation_scope')).toBe('owned');
-  await page.unroute('**/api/v1/analytics/summary?*');
   await alert.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByText('2 collections selected', { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/period=month/u);
   await expect(page).toHaveURL(/valuation_scope=owned/u);
+  await page.unroute(transientPattern);
 }
 
 async function assertInvalidRecovery(page: Page, fixture: AnalyticsFixture): Promise<void> {
@@ -319,7 +328,6 @@ async function assertInvalidRecovery(page: Page, fixture: AnalyticsFixture): Pro
   await expect(alert.getByRole('button', { name: 'Выберите коллекции' })).toBeVisible();
   expect(page.url()).toBe(invalid);
   await expectNoOverflow(page);
-  await capture(page, '04-invalid-recovery-ru-dark-320.png');
 
   await alert.getByRole('button', { name: 'Выберите коллекции' }).click();
   await page.locator('input[name="analyticsScopeDraft"][value="selected"]').check();
@@ -503,7 +511,10 @@ async function applyScope(page: Page): Promise<void> {
 }
 
 async function applyFilters(page: Page): Promise<void> {
-  await page.locator('form.analytics-filters').getByRole('button', { name: 'Apply' }).click();
+  await page
+    .locator('form.analytics-filters')
+    .getByRole('button', { name: /Apply|Применить/u })
+    .click();
 }
 
 async function login(context: BrowserContext): Promise<void> {

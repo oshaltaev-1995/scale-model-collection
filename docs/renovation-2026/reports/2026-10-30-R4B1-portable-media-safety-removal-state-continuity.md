@@ -1,11 +1,17 @@
 # R4B.1 run report — Portable Media Safety & Removal State Continuity
 
-**Run date:** 2026-10-30 (Europe/Helsinki)  
-**Result:** local `PASS`; independent acceptance pending  
-**Base:** `248e5266fe94b41fded83c1a2dab29d65d637948`  
-**Backend correction:** `5c0333aaef944d0bc1a0a7df76099361477ccde3`  
-**Tested application/browser harness:** `28f01906769a52f584df429f52300e00bc7c16cd`  
-**Branch:** `codex/renovation-r4b1`  
+**Run date:** 2026-10-30 (Europe/Helsinki)
+
+**Result:** local `PASS`; independent acceptance pending
+
+**Base:** `248e5266fe94b41fded83c1a2dab29d65d637948`
+
+**Backend correction:** `5c0333aaef944d0bc1a0a7df76099361477ccde3`
+
+**Tested application/browser harness:** `28f01906769a52f584df429f52300e00bc7c16cd`
+
+**Branch:** `codex/renovation-r4b1`
+
 **Production:** unchanged and `NOT TESTED`
 
 ## Outcome

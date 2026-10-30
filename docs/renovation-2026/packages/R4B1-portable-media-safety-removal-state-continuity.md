@@ -1,11 +1,17 @@
 # R4B.1 — Portable Media Safety & Removal State Continuity
 
-**Date:** 2026-10-30  
-**Status:** local `PASS`; independent acceptance pending  
-**Branch:** `codex/renovation-r4b1`  
-**Base:** `248e5266fe94b41fded83c1a2dab29d65d637948`  
-**Tested application and browser harness:** `28f01906769a52f584df429f52300e00bc7c16cd`  
-**Alembic:** unchanged sole head `20261030_0069`  
+**Date:** 2026-10-30
+
+**Status:** local `PASS`; independent acceptance pending
+
+**Branch:** `codex/renovation-r4b1`
+
+**Base:** `248e5266fe94b41fded83c1a2dab29d65d637948`
+
+**Tested application and browser harness:** `28f01906769a52f584df429f52300e00bc7c16cd`
+
+**Alembic:** unchanged sole head `20261030_0069`
+
 **Production:** unchanged and `NOT TESTED`
 
 ## Disposition of R4B

@@ -1,8 +1,8 @@
 # Renovation Decision Register
 
-**Status:** updated through independent acceptance of the planned R2 functional scope and
-cumulative R3C, plus original R3D independently `NEEDS FIX` and bounded R3D.1 local `PASS` pending
-independent acceptance.
+**Status:** updated through independent acceptance of the planned R2 functional scope, cumulative
+R3C and cumulative R3D/R3D.1; original R3D `NEEDS FIX` remains historical. R3E selected-owned
+browsing is local `PASS` pending independent acceptance.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -30,7 +30,7 @@ package.
 | PRD-15 | R7 may prepare/QA/recommend candidates, but manual upload stays equal and Owner explicitly publishes.                                             | `OWNER-APPROVED` integration direction on 2026-10-27; factory not run or changed.                                                                                                | One CatalogueMedia system, narrow service authority, source/rule/model evidence, no auto-publication, dry-run and rollback.                                                               |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`.                                                                                                                                                      | R5 interaction map before visual work.                                                                                                                                                    |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `BRIEF-RECORDED PROPOSAL`, pending detailed sign-off.                                                                                                                            | ADR-R5-002 defines aggregation, pagination, unavailable states, removal, refresh, and navigation; Wishlist remains separate.                                                              |
-| PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED` direction on 2026-10-28; original R3D is independently `NEEDS FIX`; R3D.1 correction is local `PASS`, not deployed; R3E/R3F remain unimplemented.                | Preserve corrected R3D.1 exact/date/price/seller/URL contracts; separately approve ownership-checked selected-Collection browse and Analytics in R3E/R3F.                                  |
+| PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 independently accepted at `4596932b...`; R3E browsing local `PASS`, not deployed; R3F Analytics unimplemented.                            | Preserve exact/date/price/seller/URL contracts and R3E's 50-unique/100-raw all-or-nothing scope; R3F remains separately authorized work.                                                  |
 
 ## Owner-approved programme principle
 
@@ -60,8 +60,9 @@ and caused no redesign in R1A.
 
 ### PRD-19 — Personal Collection Navigation and Scope
 
-**Decision:** `OWNER-APPROVED` on 2026-10-28 as R3 direction. R3D was separately authorized on
-2026-10-30 for the one-Collection slice; R3E/R3F remain separate approvals.
+**Decision:** `OWNER-APPROVED` on 2026-10-28 as R3 direction. R3D was separately authorized for the
+one-Collection slice; R3E was separately authorized on 2026-10-30 for selected-owned browsing.
+R3F remains a separate approval.
 
 - Preserve existing CollectionItem list sorting by name, creation time, manufacturer, natural
   model number and production date, plus current manufacturer/series/scale/condition/category/tag/
@@ -87,8 +88,9 @@ and caused no redesign in R1A.
   personal media information.
 
 R3A completed the required discovery/API/UX audit and split the runtime work into small testable
-packages. Cumulative R3C was independently accepted at `6dfd3a2...`. R3D was then separately
-authorized and completed the one-Collection slice locally; it does not authorize R3E/R3F.
+packages. Cumulative R3C was independently accepted at `6dfd3a2...`. Cumulative R3D/R3D.1 was
+accepted at `4596932b...`. R3E now implements browsing across one, selected several or all owned
+server Collections; none of these packages authorizes R3F Analytics.
 
 ### R2 independent closeout and R3A discovery
 
@@ -118,9 +120,16 @@ no inference/backfill/uniqueness) and the label **Acquisition price / Цена �
 recorded `Acquisition.price` for every acquisition type. Numeric range/sort requires one explicit
 currency; zero is present, null is missing, no FX is implied and Analytics remains purchase-only.
 These decisions apply from R3D and do not retrospectively convert R3A's proposal into prior
-approval. Independent review marked original R3D `NEEDS FIX`; the bounded R3D.1 correction is
-local `PASS` on `codex/renovation-r3d1`, pending independent acceptance. Production remains
-`NOT TESTED`.
+approval. Original R3D independent `NEEDS FIX` remains historical; R3D.1 closes it and cumulative
+R3D/R3D.1 is accepted at `4596932b3ee4483db8797cfaa986fe3ad842058b`.
+
+**R3E resolution on 2026-10-30:** selected browsing uses `scope=selected` with `1..50` unique owned
+Collection UUIDs and a separate defensive `100` raw-value cap; `scope=all` accepts no IDs. The
+complete selected set is validated in one owner-qualified query, malformed input is `422`, and any
+missing/foreign ID rejects the whole set with non-disclosing `404`. Canonical URLs sort/deduplicate
+IDs, Collection-local categories retain exact identity, pages remain live server views, and
+mutation targets always remain one explicit Collection. This is local `PASS` on
+`codex/renovation-r3e`, pending independent acceptance. Production remains `NOT TESTED`.
 
 No later R3 implementation package begins automatically.
 

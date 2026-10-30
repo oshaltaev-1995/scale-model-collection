@@ -4,8 +4,9 @@
 
 **Status:** R3A source-verified contract and implementation plan; cumulative R3B independently
 accepted at `57fda5ac552df68854d4a9d5d69e7469307451e4`; cumulative R3C independently accepted at
-`6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; independent review marked original R3D `NEEDS FIX`;
-the bounded R3D.1 correction is local `PASS` pending independent acceptance
+`6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; original R3D `NEEDS FIX` remains historical and
+cumulative R3D/R3D.1 is independently accepted at
+`4596932b3ee4483db8797cfaa986fe3ad842058b`; R3E is local `PASS` pending independent acceptance
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -27,9 +28,10 @@ section 8. Independent review then required R3C.1 to preserve drafts through unr
 fence local A/B async state, make return snapshots immutable and retain exact deletion truth after
 a refresh failure. Independent review accepted those corrections but required R3C.2 to add the
 missing editor-identity gallery boundary and separate explicit Collection navigation from
-return-to-origin. Cumulative R3C was then independently accepted at `6dfd3a2...`. R3D was
-separately authorized and implements the one-Collection Navigator described in section 8; R3E and
-later work still require separate authorization.
+return-to-origin. Cumulative R3C was then independently accepted at `6dfd3a2...`. R3D implemented
+the one-Collection Navigator, R3D.1 closed its independently found corrections, and cumulative
+R3D/R3D.1 was accepted at `4596932b...`. R3E separately implements selected-owned browsing in
+sections 7–8. R3F and later work still require separate authorization.
 
 The following labels are used throughout:
 
@@ -68,7 +70,7 @@ the named existing tests were inspected, not rerun by R3A.
 
 | User capability                                       | Current route / component / API / domain source                                                                                                                                                                          | Existing evidence                                                                                                   | State at baseline                                                        | Remaining R3 work                                                                                                                                                                                                                                           |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Multiple server Collections and one default           | `/collections`; `CollectionsPage`; `GET/POST/PATCH /api/v1/collections`; default/archive/restore/delete commands; `Collection`, `User.default_collection_id`                                                             | `test_locale_default_multiple_collections_and_concurrent_default_switch`; Collection page default/archive tests     | **implemented**                                                          | Preserve the invariant. Add selected-owned scope without weakening target validation or archived-history access.                                                                                                                                            |
+| Multiple server Collections and one default           | `/collections`; `CollectionsPage`; `GET/POST/PATCH /api/v1/collections`; selected-owned `/search/items`; default/archive/restore/delete commands; `Collection`, `User.default_collection_id`                                 | default/archive tests; R3E PostgreSQL/Router/real-browser scope tests                                                 | **implemented including R3E browse scope**                               | Preserve exact mutation targets, default invariant, all-or-nothing ownership and archived-history access. R3F Analytics remains separate.                                                                                                                     |
 | Create one physical item, including identical models  | Quick Add on `/collections`; `POST /collections/{id}/items`; `CollectionItem`                                                                                                                                            | `test_minimal_and_rich_items_role_dates_packaging_acquisition_and_filters`; Quick Add component tests               | **implemented**                                                          | Keep name + target as the only required creation inputs. Do not add Catalogue or taxonomy gates.                                                                                                                                                            |
 | Item detail and ordinary edit/save                    | `/items/:itemId`; `ItemPage`; `GET/PATCH /api/v1/items/{id}`                                                                                                                                                             | Item page View/Edit/save/cancel/error tests; collection-item integration tests; R3C route/dirty/return regressions  | **implemented for R3C scope**                                            | R3C adds route-driven identity, exact async fencing, edit/error focus, section baselines, dirty navigation and bounded list return while preserving specialist saves. Broader visual-system work remains R6.                                                |
 | Optional Catalogue link and standalone item           | Item Catalogue reference card; `PUT /items/{id}/catalogue-link`; nullable `CollectionItem.catalogue_item_id`                                                                                                             | Item-page link/unlink/suggestion tests; owner/tenant API tests; real merge rewires links to the survivor            | **implemented**                                                          | Image resolution must tolerate unlinked items, link/unlink/relink, publication changes and merge cutover without copying Catalogue facts or bytes.                                                                                                          |
@@ -76,12 +78,12 @@ the named existing tests were inspected, not rerun by R3A.
 | Private photo upload and processing                   | Item photo manager; upload intent -> object upload -> finalize -> worker; `Media` and `MediaDerivative`                                                                                                                  | `test_private_upload_processing_gallery_tenant_and_delete`; real S3/worker tests; item upload/poll/error tests      | **implemented**                                                          | Reuse the quarantined pipeline, retry rules, grants and ten-photo limit. No new media store.                                                                                                                                                                |
 | Private ordering, primary, replacement and deletion   | `POST /items/{id}/media/reorder`; `POST /media/{id}/primary`; `DELETE /media/{id}`                                                                                                                                       | Private-media integration; item primary/reorder/delete/focus tests; R3C local parity and real browser paths         | **implemented for R3C server/local scope**                               | Server and local workspaces expose distinct keyboard primary/order/delete actions. Local metadata commands are item-scoped and atomic; primary deletion promotes deterministically and Portable ZIP v1.3 restores the choice/order.                         |
 | Personal-photo-first display                          | `ItemPage.selectedMedia`; illustration-only `catalogueHeroImage` fallback                                                                                                                                                | Item tests for personal priority, prototype fallback, load error and URL recovery                                   | **partial**                                                              | Detail supports ready private media before a Catalogue `prototype_illustration`, but excludes Catalogue photographs. Lists/search have no Catalogue fallback. Processing currently hides the fallback; delivery and source state are not a shared contract. |
-| Acquisition, historical date, seller/source and money | Separate item acquisition section; `GET/PUT /items/{id}/acquisition`; `Acquisition`; R3D private list predicates/sorts                                                                                                  | Rich-item integration; Analytics tests; R3D truth table, 10k query plans and real browser                            | **implemented for one-Collection Navigator**                             | R3D adds bounded date/seller/price/presence filters and sorts without conflating `created_at`, date precision, unknown values or currencies. Selected-owned scope remains R3E/R3F.                                                                          |
+| Acquisition, historical date, seller/source and money | Separate item acquisition section; `GET/PUT /items/{id}/acquisition`; `Acquisition`; shared R3D/R3E private-list predicates/sorts                                                                                        | rich-item tests; R3D truth table; R3E selected/all parity and 10k query plans                                        | **implemented for one/several/all browse**                               | Browse keeps dates, unknown values, zero/missing price and currency identity truthful. Selected-owned aggregate Analytics remains R3F.                                                                                                                       |
 | Packaging history                                     | Item progressive disclosure; list/create/correct/void APIs; `PackagingRecord`                                                                                                                                            | Collection integration and item packaging correction/void tests                                                     | **implemented**                                                          | Keep append/correct/void behavior and progressive disclosure. Not a Navigator field in approved PRD-19.                                                                                                                                                     |
 | Tags, local categories and characteristics            | Item edit sections; Tag APIs; collection-scoped category/definition/value APIs                                                                                                                                           | Tag/filter/component tests and collection integration                                                               | **implemented**                                                          | Preserve Tag owner scope and category/characteristic Collection scope in multi-Collection results and Analytics.                                                                                                                                            |
 | Description versus private notes                      | Distinct `CollectionItem` fields and inputs                                                                                                                                                                              | Item save tests; import/export contracts; safe public DTO tests                                                     | **implemented**                                                          | Keep separate labels and persistence. Explicit public/share projections may allowlist `description`; they never include `private_notes`.                                                                                                                    |
 | One-Collection browse filters/sorts/paging            | `/collections`; `GET /collections/{id}/items`; existing dimensions plus R3D exact/date/seller/price/presence filters, new sorts and canonical URL state                                                                 | R3D PostgreSQL truth table, Router/component tests, fixed-query 10k evidence and real browser                        | **implemented for R3D single scope**                                     | URL is the applied query; advanced drafts apply explicitly, chips/Clear/Refresh/Back/Forward/item return are coherent and legacy return keys remain compatible. Several/all-owned browsing remains R3E.                                                      |
-| All-Collection personal search                        | `GET /api/v1/search/items`; `CollectionService.personalSearch`                                                                                                                                                           | service contract test; tenant predicate in `wishlist.py`                                                            | **partial**                                                              | It spans all owned items but supports only text/view/role/Tags, created/updated sort and offset pages. It does not power the main Collection workspace or PRD-19 dimensions.                                                                                |
+| Combined personal Navigator                           | `GET /api/v1/search/items`; shared `personal_item_query`; `CollectionService.listScopedItems`; `/collections`                                                                                                            | R3E owner/foreign/Guest PostgreSQL tests, Router/DOM tests, 10k plans and real browser                                | **implemented for R3E browse**                                           | Legacy no-scope search stays compatible; selected/all use the full R3D filter set and set-wise image/category enrichment. Analytics remains R3F.                                                                                                              |
 | Analytics                                             | `/analytics`; `GET /api/v1/analytics/summary`; canonical aggregate queries                                                                                                                                               | `test_canonical_analytics_scope_money_dates_categories_and_tenant_isolation`; page/service/E2E tests                | **implemented** for `all` or one Collection; selected subset **missing** | Extend ownership-checked scope to an explicit subset. Keep currency groups, category identity, lifecycle and valuation rules. Analytics UI state is not URL-durable.                                                                                        |
 | Public and bearer-share personal metadata             | `/u/...` and `/s/{token}`; dedicated `SafeCollectionItemProjection`                                                                                                                                                      | public-view and share-link integration tests                                                                        | **implemented safe boundary**                                            | Continue to exclude personal `Media`, money, seller/source, private notes, Tags and characteristics. Public/shared images remain eligible Catalogue projections only.                                                                                       |
 | Device-local and native local workspace               | `/collections/local`; `LocalCollectionService`; IndexedDB plus OPFS/ArrayBuffer; Tauri uses the same local Angular route                                                                                                 | local service/page/E2E tests; R3C primary/order/round-trip/offline evidence; inherited native architecture evidence | **photo parity implemented; deliberately separate**                      | R3C completes safe persisted primary/order/delete and Portable ZIP v1.3 parity. The local data model/filters remain narrower; there is no Catalogue publication authority or sync, by design.                                                               |
@@ -312,8 +314,9 @@ substituted.
 The URL is the applied state. Draft advanced controls do not issue requests until **Apply**.
 Applied scope, query, view, sort, direction, filters, page and display mode are encoded with stable
 allowlisted keys. Active chips expose every non-default condition and remove one condition at a
-time. **Clear** returns to the selected default scope and default current view. Apply/Clear reset to
-page 1; Back/Forward replays URL state without an extra stale request. A browser reload restores
+time. **Clear** resets filters/search/sort/view to documented defaults inside the current applied
+scope. Apply/Clear reset to page 1; Back/Forward replays URL state without an extra stale request.
+A browser reload restores
 the already-applied URL state, including its page, and an item return uses that same state. R3D's
 explicit **Refresh results** command intentionally resets to page 1.
 
@@ -324,17 +327,17 @@ sort, count or paginate.
 
 ## 7. One, several or all owned server Collections
 
-### 7.1 Browse API extension
+### 7.1 Implemented R3E browse API extension
 
-**Proposed compatible direction:** evolve the existing owner-private `GET /api/v1/search/items`
-projection into the canonical combined Navigator instead of creating a second collection system.
-Keep current parameters compatible, then add the rich filters/sorts and:
+R3E evolves the existing owner-private `GET /api/v1/search/items` projection into the canonical
+combined Navigator instead of creating a second collection system. Current parameters remain
+compatible, while the endpoint also accepts the rich R3D filters/sorts and:
 
 ```text
 scope=all | selected
 collection_id=<uuid>       repeated for selected scope
 page>=1
-page_size<=50              recommended bound
+page_size<=50
 ```
 
 A one-Collection view is `scope=selected` with one ID. The current `/collections/{id}/items`
@@ -343,18 +346,18 @@ filter implementation indefinitely.
 
 - `scope=all` accepts no IDs and includes the owner's server Collections under the selected item
   view/lifecycle rules. Archived Collection membership does not erase owner history.
-- `scope=selected` requires 1..N unique IDs. R3A recommends `N=50` as an implementation bound,
-  subject to measured query evidence; this number is not a product-policy approval.
+- `scope=selected` requires `1..50` unique IDs. Raw repeated values are separately capped at `100`
+  before normalization, so duplicate flooding cannot bypass a bound.
 - Validate all IDs in one owner-qualified query before item access. A malformed ID is `422`; any
   missing/foreign ID rejects the whole scope with the normal non-disclosing `404`. Never return a
   partial mixed-owner result.
-- Normalize duplicate input IDs once. Canonical cursor/query context sorts IDs by UUID; UI labels
-  use the owner's Collection name ordering.
+- Normalize duplicate input IDs once. API and canonical URL identity sort UUIDs; UI labels use the
+  owner's Collection name ordering.
 - Default Collection-page scope remains the actual active default Collection. “All Collections” is
   an explicit choice, not a fallback for a broken default invariant.
 - Page ordering is the requested sort plus item UUID. Each physical item appears once by its own
   ID. Two items linked to the same Catalogue UUID remain two results.
-- Existing page/total semantics may remain offset-based for the first slice. It is a live view:
+- Existing page/total semantics remain offset-based. It is a live view:
   concurrent mutations can move membership between pages. Browser reload restores the applied URL
   page; a future explicit **Refresh results** action may reset to page 1. No snapshot claim is made.
 
@@ -517,8 +520,8 @@ server schema, IndexedDB version, localization or style changed.
 
 ### R3D — Single-scope Collection Navigator
 
-- **Current state:** local repository/package `PASS` on `codex/renovation-r3d`; tested application
-  `f5d63bdc99725e711e430ccd2e3f21a08c8c8b92`; independent acceptance pending.
+- **Current state:** original R3D `NEEDS FIX` remains historical; cumulative R3D/R3D.1 is
+  independently accepted at `4596932b3ee4483db8797cfaa986fe3ad842058b`.
 - **Outcome:** one Collection has the approved date/exact/seller/price/presence navigation with
   canonical durable URL state, advanced drafts, chips, Clear/Refresh and request fencing.
 - **Schema:** sole head `20261030_0068` adds nullable private `CollectionItem.issue_number`; no
@@ -531,9 +534,10 @@ server schema, IndexedDB version, localization or style changed.
 
 ### R3D.1 — Navigator state/filter/layout correction
 
-- **Current state:** original R3D is independently `NEEDS FIX`; R3D.1 is local repository/package
-  `PASS` on `codex/renovation-r3d1`, application `82ec792dcb6c2683f8122a902ec5e2a888e52318`,
-  pending independent acceptance.
+- **Current state:** original R3D independent `NEEDS FIX` remains historical; R3D.1 application
+  `82ec792dcb6c2683f8122a902ec5e2a888e52318` and evidence harness
+  `14cf89a9ae70a628d017d6cabf6652d0b7f14c6f` close it; cumulative acceptance is
+  `4596932b3ee4483db8797cfaa986fe3ad842058b`.
 - **Canonical precedence:** canonical `collection` and its applied state win over a compatibility
   key. A legacy `collectionId + returnContext` link may restore its valid bounded snapshot.
 - **Replay:** target Collection and its category apply atomically. Explicit selector changes clear
@@ -548,15 +552,19 @@ server schema, IndexedDB version, localization or style changed.
 
 ### R3E — Selected-owned Collection browsing
 
-- **Outcome:** one, several or all owned server Collections share the same Navigator and image
-  resolver.
-- **In:** repeated ID scope, all-or-nothing ownership validation, Collection chips, stable paging,
-  collection-local category presentation.
+- **Current state:** local repository/package `PASS` on `codex/renovation-r3e`; backend
+  `c565940913a68eed9805b633746cfb09b7e8575c`, tested application/browser harness
+  `cca2370083dddf2a6c0286bf8a1c3bd2c80b5019`; independent acceptance pending.
+- **Outcome:** one, several or all owned server Collections share the same Navigator, filters and
+  page-bounded image resolver.
+- **In:** repeated normalized ID scope (`50` unique / `100` raw), all-or-nothing ownership,
+  Collection-labelled rows, exact Collection-local categories, stable SQL paging, canonical URL,
+  bounded return context, draft Apply/Cancel and explicit mutation destination.
 - **Out:** Analytics subset and any local/server union.
 - **Schema:** none expected; indexes only from measured plans.
-- **Acceptance:** one/many/all, empty/duplicate/malformed/mixed-owner IDs, archived Collection,
-  identical physical items, same Catalogue link, concurrent membership changes, fixed query count,
-  URL/return state and private DTO sentinels.
+- **Evidence:** focused PostgreSQL `3/3`, Angular/Router `70/70`, full Angular `653/653`, real
+  isolated browser `1/1`, RU/EN `3,668/3,668`, fixed five/six-query 10k pages, four inspected
+  originals, web/native builds and unchanged sole head `20261030_0068`.
 
 ### R3F — Selected-owned Collection Analytics
 

@@ -173,8 +173,8 @@ implemented, missing and proposed behavior and retain the remaining separate aut
    v1.3 restores primary/order; no server schema or IndexedDB version changed. Tested application
    `cfb7ae77b9ddb085cadf8b7a90b12cd809b58dee`; production `NOT TESTED`. Broad visual-system polish
    remains R6.
-3. **R3D — Single-scope Collection Navigator (independent `NEEDS FIX`; bounded R3D.1 local `PASS`,
-   independent acceptance pending).** The
+3. **R3D — Single-scope Collection Navigator (cumulative R3D/R3D.1 independent `PASS` at
+   `4596932b...`; original R3D `NEEDS FIX` retained historically).** The
    existing one-Collection page/API now retain prior filters/natural sorts and add exact/date/
    seller/price/presence semantics, canonical Apply/Clear/Refresh/Back/Forward/item-return URL state,
    and optional private personal issue parity. Tested application: `f5d63bd...`; sole head
@@ -182,9 +182,12 @@ implemented, missing and proposed behavior and retain the remaining separate aut
    canonical/legacy precedence, compatible absence, closed-filter price recovery and expanded
    filter geometry, and closes the requested Portable/performance evidence gaps without a schema
    or scope expansion. Tested correction: `82ec792...`; harness: `14cf89a...`.
-4. **R3E — Selected-owned Collection browsing.** Apply the same bounded Navigator to one, several
-   or all owned server Collections with all-or-nothing ownership validation, stable server paging
-   and identity by physical `CollectionItem`.
+4. **R3E — Selected-owned Collection browsing (local `PASS`, independent acceptance pending).**
+   The existing workspace and combined private endpoint now support one, selected several or all
+   owned server Collections with `50` unique / `100` raw ID bounds, all-or-nothing ownership,
+   Collection-labelled rows, exact local categories, stable SQL paging, canonical URL/return state,
+   explicit mutation target and page-bounded image resolution. Backend `c565940...`; tested
+   application/harness `cca2370...`; sole head unchanged `20261030_0068`; production `NOT TESTED`.
 5. **R3F — Selected-owned Collection Analytics.** Extend the current aggregate endpoint to an
    explicit owned subset while preserving lifecycle/valuation rules, currency groups and
    Collection-local category identity.
@@ -193,7 +196,7 @@ R3D newly approves and implements R3A's optional private personal `issue_number`
 label/semantics **Acquisition price** for every recorded acquisition type with an explicit currency
 for range/sort. These decisions are approved from R3D rather than retroactively. The implementation
 creates no second Collection system, synchronization service, FX policy or public financial/
-personal-media projection. R3E and later packages remain separately authorized work.
+personal-media projection. R3F and later packages remain separately authorized work.
 
 ## Cross-package invariants
 

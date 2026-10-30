@@ -4,9 +4,8 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3D.1 Navigator State, Filter Truthfulness & Layout Corrections — local
-repository/package `PASS`, independent acceptance pending; original R3D is independently
-`NEEDS FIX`; stop boundary active
+**Current package:** R3E Selected-owned Collection Navigator — local repository/package `PASS`,
+independent acceptance pending; cumulative R3D/R3D.1 independently accepted; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -35,10 +34,13 @@ groups but required the bounded R3C.2 gallery-boundary/explicit-navigation corre
 `f5d63bdc99725e711e430ccd2e3f21a08c8c8b92`; independent review retained its results but marked it
 `NEEDS FIX`; R3D.1 closes the bounded findings on `codex/renovation-r3d1`, with tested application
 `82ec792dcb6c2683f8122a902ec5e2a888e52318` and browser/evidence harness
-`14cf89a9ae70a628d017d6cabf6652d0b7f14c6f`; not merged or deployed
+`14cf89a9ae70a628d017d6cabf6652d0b7f14c6f`; cumulative R3D/R3D.1 independently accepted at
+`4596932b3ee4483db8797cfaa986fe3ad842058b`; R3E implements selected-owned browsing on
+`codex/renovation-r3e`, backend `c565940913a68eed9805b633746cfb09b7e8575c`, tested application
+and harness `cca2370083dddf2a6c0286bf8a1c3bd2c80b5019`; not merged or deployed
 
-**Next package:** none authorized; R3E selected-owned Collection browsing is the recommended next
-bounded slice, while R3F, R6 and R7 remain separate future approvals
+**Next package:** none authorized; R3F selected-owned Collection Analytics is the next planned
+bounded slice, while R6 and R7 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -932,11 +934,12 @@ were inspected. Exact fixture cleanup left no targeted accounts/items/acquisitio
 `6/6` known object deletes and stopped the temporary stack.
 
 Tested application code is `f5d63bdc99725e711e430ccd2e3f21a08c8c8b92`. Production and real user,
-Catalogue, Collection and media data remain unchanged and `NOT TESTED`. R3E/R3F have not started.
+Catalogue, Collection and media data remained unchanged and `NOT TESTED`. At that R3D report
+checkpoint, R3E/R3F had not started.
 
 ## R3D.1 corrective outcome
 
-R3D.1 is local repository/package `PASS`, pending independent acceptance:
+At its local closeout, R3D.1 was repository/package `PASS`, pending independent acceptance:
 
 - canonical replay signs and requests the route's target Collection; real A → B → Back A →
   Forward B retains each Collection-local category without an intermediate unfiltered request;
@@ -964,7 +967,43 @@ automation stack.
 
 Tested application code is `82ec792dcb6c2683f8122a902ec5e2a888e52318`; browser/evidence harness
 is `14cf89a9ae70a628d017d6cabf6652d0b7f14c6f`. Production remains unchanged and `NOT TESTED`.
-R3E/R3F have not started.
+Independent review subsequently accepted cumulative R3D/R3D.1 at
+`4596932b3ee4483db8797cfaa986fe3ad842058b`.
+
+## R3E outcome
+
+R3E is local repository/package `PASS`, pending independent acceptance:
+
+- the existing `/collections` workspace now browses one, selected several or all owned server
+  Collections without a second list system;
+- the shared owner-private query applies the accepted R3D filters, sorts, totals and stable item-ID
+  ties before page bounds; returned-page image enrichment remains set-wise;
+- selected scope accepts `1..50` unique UUIDs with a separate `100` raw-value cap, validates the
+  entire owner set once and rejects malformed/incompatible/mixed-owner scope without partial data;
+- the scope chooser has independent draft Apply/Cancel, compact names/counts, exact categories,
+  explicit Quick Add destination and no hidden multi-scope settings target;
+- canonical URL and bounded account-scoped return context preserve normalized scope through
+  refresh, Back/Forward and ordinary item Return, while the item Collection link remains an
+  explicit single-Collection destination;
+- full-scope generations fence obsolete item/category/count responses, errors and finalizers;
+- seller whitespace is normalized before acquisition-conflict validation, closing the R3D.1
+  carry-over without weakening real seller/price/detail contradictions.
+
+Final gates report focused PostgreSQL `3/3`, focused Angular/Router `70/70`, full Angular
+`653/653`, real isolated browser `1/1`, RU/EN `3,668 / 3,668`, Ruff/mypy/lint/format and optimized
+web/native builds passing. Initial bundle is `682.61 kB`, `+1.65 kB` from accepted R3D.1;
+inherited warnings remain and no hard budget changed.
+
+The 10k fixture kept selected pages at six SQL statements and All at five for page sizes `1/24`.
+Large cold/warm observations were `20.579–40.349 ms`; the disclosed first small cold request was
+`208.456 ms`. Count and ordered-page plans executed in `6.102 ms` and `6.916 ms`; no index was
+justified. Four final RU/EN, Light/Dark, 1440/768/390/320 originals were inspected. Exact cleanup
+completed `6/6` object calls, left fixed synthetic users/Collections/items at zero and stopped the
+isolated stack.
+
+Backend implementation is `c565940913a68eed9805b633746cfb09b7e8575c`; tested application and
+browser harness is `cca2370083dddf2a6c0286bf8a1c3bd2c80b5019`. Sole Alembic head remains
+`20261030_0068` with no drift. Production remains unchanged and `NOT TESTED`. R3F has not started.
 
 ## Production Freeze
 
@@ -983,10 +1022,10 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. Cumulative R3B and R3C are independently accepted. Original R3D is independently `NEEDS FIX`;
-   R3D.1 is locally complete and pending independent acceptance. Separately authorized R3E/R3F
-   packages must address ownership-checked selected-collection browsing/Analytics without N+1,
-   cross-currency totals, private-media or financial disclosure.
+4. Cumulative R3B, R3C and R3D/R3D.1 are independently accepted. R3E selected-owned browsing is
+   locally complete and pending independent acceptance. A separately authorized R3F package must
+   address selected-collection Analytics without N+1, cross-currency totals, private-media or
+   financial disclosure.
 
 ## Owner-approved future principle
 
@@ -1004,7 +1043,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the R3D.1 documentation commit and normal branch push. R3E–R3F, R4, R5, R6, R7, merge,
+Stop after the R3E documentation commit and normal branch push. R3F, R4, R5, R6, R7, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

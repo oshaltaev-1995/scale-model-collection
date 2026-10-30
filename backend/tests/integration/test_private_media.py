@@ -16,7 +16,7 @@ from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
 from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
-from tests.removal_commands import remove_item, restore_payload
+from tests.removal_commands import RemovalPurpose, remove_item, restore_payload
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -746,11 +746,18 @@ async def test_photo_quota_is_race_safe_and_invalid_bytes_never_activate(
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize("purpose", ["mistaken_entry", "terminal_archive"])
 async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cleanup(
     media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    purpose: RemovalPurpose,
 ) -> None:
     client, database, settings, storage = media_context
-    headers = await _register_login(client, database, settings, "purge-owner@example.com")
+    headers = await _register_login(
+        client,
+        database,
+        settings,
+        f"purge-owner-{purpose}@example.com",
+    )
     item_id = await _create_item(client, headers, "Recoverable photo item")
     media_id = await _upload_ready(
         client, database, settings, storage, headers, item_id, "recoverable.jpg"
@@ -852,31 +859,32 @@ async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cle
             },
         )
     ).status_code == 201
-    first_disposition = await client.post(
-        f"/api/v1/items/{item_id}/disposition",
-        headers=headers,
-        json={"kind": "gift", "date": historical_date, "confirmed": True},
-    )
-    assert first_disposition.status_code == 201
-    assert (
-        await client.post(
-            f"/api/v1/items/{item_id}/dispositions/{first_disposition.json()['id']}/void",
-            headers=headers,
-            json={"reason": "Corrected disposition", "confirmed": True},
-        )
-    ).status_code == 200
-    assert (
-        await client.post(
+    if purpose == "terminal_archive":
+        first_disposition = await client.post(
             f"/api/v1/items/{item_id}/disposition",
             headers=headers,
-            json={
-                "kind": "gift",
-                "date": historical_date,
-                "correction_of_id": first_disposition.json()["id"],
-                "confirmed": True,
-            },
+            json={"kind": "gift", "date": historical_date, "confirmed": True},
         )
-    ).status_code == 201
+        assert first_disposition.status_code == 201
+        assert (
+            await client.post(
+                f"/api/v1/items/{item_id}/dispositions/{first_disposition.json()['id']}/void",
+                headers=headers,
+                json={"reason": "Corrected disposition", "confirmed": True},
+            )
+        ).status_code == 200
+        assert (
+            await client.post(
+                f"/api/v1/items/{item_id}/disposition",
+                headers=headers,
+                json={
+                    "kind": "gift",
+                    "date": historical_date,
+                    "correction_of_id": first_disposition.json()["id"],
+                    "confirmed": True,
+                },
+            )
+        ).status_code == 201
     async with database.sessions.begin() as session:
         item = await session.get(CollectionItem, UUID(item_id))
         assert item is not None
@@ -890,12 +898,13 @@ async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cle
         session.add(wishlist)
         await session.flush()
         wishlist_id = wishlist.id
-    assert (
-        await client.post(
-            f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
-        )
-    ).status_code == 200
-    deleted, _ = await remove_item(client, headers, item_id, purpose="terminal_archive")
+    if purpose == "terminal_archive":
+        assert (
+            await client.post(
+                f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
+            )
+        ).status_code == 200
+    deleted, _ = await remove_item(client, headers, item_id, purpose=purpose)
     assert deleted.status_code == 200
     assert set(storage.objects) == initial_keys
     assert (await client.get(f"/api/v1/items/{item_id}/media")).status_code == 404
@@ -907,18 +916,21 @@ async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cle
         )
     ).status_code == 404
 
-    assert (
-        await client.post(
-            f"/api/v1/items/{item_id}/restore",
-            headers=headers,
-            json=restore_payload(deleted.json()),
-        )
-    ).status_code == 200
+    restored_response = await client.post(
+        f"/api/v1/items/{item_id}/restore",
+        headers=headers,
+        json=restore_payload(deleted.json()),
+    )
+    assert restored_response.status_code == 200
+    if purpose == "mistaken_entry":
+        assert restored_response.json()["lifecycle_status"] == "owned"
+        assert restored_response.json()["archived_at"] is None
+    assert (await client.get(f"/api/v1/items/{item_id}/media")).status_code == 200
     restored = (await client.get(f"/api/v1/items/{item_id}/media")).json()
     assert len(restored) == 1 and restored[0]["id"] == media_id
     assert set(storage.objects) == initial_keys
 
-    deleted_again, _ = await remove_item(client, headers, item_id, purpose="terminal_archive")
+    deleted_again, _ = await remove_item(client, headers, item_id, purpose=purpose)
     assert deleted_again.status_code == 200
     async with database.sessions.begin() as session:
         await session.execute(

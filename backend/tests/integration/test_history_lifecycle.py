@@ -10,6 +10,7 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
+from sqlalchemy.exc import IntegrityError
 from tests.destructive_safety import isolated_database_url
 from tests.removal_commands import removal_payload, remove_item, restore_payload
 
@@ -691,6 +692,147 @@ async def test_concurrent_mistaken_removal_and_disposition_never_mix_states(
         assert item.deleted_at is None
         assert item.lifecycle_status == LifecycleStatus.SOLD
         assert disposition_count == 1
+
+
+@pytest.mark.integration
+async def test_collection_item_deletion_constraint_rejects_invalid_three_state_combinations(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="deletion-constraint@example.com"
+    )
+    _, item_id = await _create_item(client, headers, name="Deletion constraint fixture")
+    now = utcnow()
+    invalid_states = (
+        {
+            "deleted_at": now,
+            "purge_after": None,
+            "lifecycle_status": "owned",
+            "archived_at": None,
+        },
+        {
+            "deleted_at": None,
+            "purge_after": now + timedelta(days=30),
+            "lifecycle_status": "owned",
+            "archived_at": None,
+        },
+        {
+            "deleted_at": now,
+            "purge_after": now + timedelta(days=30),
+            "lifecycle_status": "owned",
+            "archived_at": now,
+        },
+        {
+            "deleted_at": now,
+            "purge_after": now + timedelta(days=30),
+            "lifecycle_status": "sold",
+            "archived_at": None,
+        },
+    )
+    statement = text(
+        "UPDATE collection_items SET deleted_at = :deleted_at, purge_after = :purge_after, "
+        "lifecycle_status = :lifecycle_status, archived_at = :archived_at WHERE id = :item_id"
+    )
+    for invalid in invalid_states:
+        with pytest.raises(IntegrityError):
+            async with database.engine.begin() as connection:
+                await connection.execute(statement, {**invalid, "item_id": item_id})
+
+    async with database.sessions() as session:
+        item = await session.get(CollectionItem, UUID(item_id))
+    assert item is not None
+    assert (
+        item.lifecycle_status,
+        item.archived_at,
+        item.deleted_at,
+        item.purge_after,
+    ) == (LifecycleStatus.OWNED, None, None, None)
+
+
+@pytest.mark.integration
+async def test_mistaken_entry_membership_is_consistent_for_navigator_and_analytics_scopes(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="mistaken-membership@example.com"
+    )
+    collection_id, item_id = await _create_item(client, headers, name="Mistaken membership fixture")
+    second = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Membership empty shelf"}
+    )
+    assert second.status_code == 201
+    second_id = second.json()["id"]
+
+    async def membership() -> tuple[set[str], set[str], set[str], tuple[int, int, int]]:
+        legacy = await client.get(
+            f"/api/v1/collections/{collection_id}/items",
+            params={"view": "current", "role": "collection"},
+        )
+        selected = await client.get(
+            "/api/v1/search/items",
+            params=[
+                ("scope", "selected"),
+                ("collection_id", collection_id),
+                ("collection_id", second_id),
+                ("view", "current"),
+                ("role", "collection"),
+            ],
+        )
+        all_items = await client.get(
+            "/api/v1/search/items",
+            params={"scope": "all", "view": "current", "role": "collection"},
+        )
+        one_analytics = await client.get(
+            "/api/v1/analytics/summary",
+            params={"scope": "collection", "collection_id": collection_id},
+        )
+        selected_analytics = await client.get(
+            "/api/v1/analytics/summary",
+            params=[
+                ("scope", "selected"),
+                ("collection_id", collection_id),
+                ("collection_id", second_id),
+            ],
+        )
+        all_analytics = await client.get("/api/v1/analytics/summary", params={"scope": "all"})
+        assert all(
+            response.status_code == 200
+            for response in (
+                legacy,
+                selected,
+                all_items,
+                one_analytics,
+                selected_analytics,
+                all_analytics,
+            )
+        )
+        return (
+            {row["id"] for row in legacy.json()["items"]},
+            {row["id"] for row in selected.json()["items"]},
+            {row["id"] for row in all_items.json()["items"]},
+            (
+                one_analytics.json()["overview"]["state"]["curated"],
+                selected_analytics.json()["overview"]["state"]["curated"],
+                all_analytics.json()["overview"]["state"]["curated"],
+            ),
+        )
+
+    expected_present = ({item_id}, {item_id}, {item_id}, (1, 1, 1))
+    assert await membership() == expected_present
+
+    removed, _ = await remove_item(client, headers, item_id, purpose="mistaken_entry")
+    assert removed.status_code == 200
+    assert await membership() == (set(), set(), set(), (0, 0, 0))
+
+    restored = await client.post(
+        f"/api/v1/items/{item_id}/restore",
+        headers=headers,
+        json=restore_payload(removed.json()),
+    )
+    assert restored.status_code == 200
+    assert await membership() == expected_present
 
 
 @pytest.mark.integration

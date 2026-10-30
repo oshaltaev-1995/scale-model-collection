@@ -77,6 +77,8 @@ REQUIRED_TABLES = {
 }
 OPTIONAL_TABLES = {"Wishlist", "PrivacySettings"}
 LOGGER = logging.getLogger(__name__)
+PORTABLE_WRITE_SETTLE_SECONDS = 30.0
+_DEFERRED_RECONCILIATIONS: set[asyncio.Task[None]] = set()
 
 
 class RestoreRejected(RuntimeError):
@@ -88,13 +90,30 @@ class RestoreRejected(RuntimeError):
 class RestoreAttemptCleanupFailed(StorageError):
     """An isolated upload attempt left exact objects requiring an operator retry."""
 
-    def __init__(self, attempt_id: UUID, failed_count: int) -> None:
+    def __init__(self, attempt_id: UUID, failed_keys: list[str]) -> None:
         self.attempt_id = attempt_id
-        self.failed_count = failed_count
+        self.failed_keys = tuple(failed_keys)
+        self.failed_count = len(failed_keys)
         super().__init__(
             "portable restore attempt cleanup failed "
-            f"for attempt {attempt_id} ({failed_count} object(s))"
+            f"for attempt {attempt_id}; outstanding keys: {', '.join(failed_keys)}"
         )
+
+
+@dataclass(frozen=True)
+class PendingAttemptWrite:
+    """One exact attempt write still running after the bounded cancellation wait."""
+
+    key: str
+    task: asyncio.Task[None]
+
+
+class RestoreUploadCancelled(asyncio.CancelledError):
+    """Cancellation carrying exact writes that could not settle within the bound."""
+
+    def __init__(self, pending_writes: tuple[PendingAttemptWrite, ...]) -> None:
+        self.pending_writes = pending_writes
+        super().__init__("portable restore upload cancelled with pending writes")
 
 
 @dataclass(frozen=True)
@@ -624,7 +643,8 @@ async def _upload_photos(
         # Record the intended key before PUT so an ambiguous storage failure still gets an
         # idempotent delete attempt. The namespace belongs only to this invocation.
         uploaded.append(original_key)
-        await storage.put(
+        await _put_attempt_object(
+            storage,
             key=original_key,
             body=photo.body,
             content_type=photo.processed.detected_media_type,
@@ -632,8 +652,55 @@ async def _upload_photos(
         for derivative in photo.processed.derivatives:
             key = f"{prefix}/{derivative.kind}.webp"
             uploaded.append(key)
-            await storage.put(key=key, body=derivative.body, content_type=derivative.media_type)
+            await _put_attempt_object(
+                storage,
+                key=key,
+                body=derivative.body,
+                content_type=derivative.media_type,
+            )
     return uploaded
+
+
+async def _put_attempt_object(
+    storage: ObjectStorage,
+    *,
+    key: str,
+    body: bytes,
+    content_type: str,
+) -> None:
+    """Fence a blocking storage PUT so cancellation cannot race an earlier delete.
+
+    S3ObjectStorage delegates the blocking client call to a thread. Cancelling its
+    coroutine does not stop that thread, so the PUT task is shielded and given a
+    bounded chance to settle before the caller reconciles the attempt namespace.
+    """
+
+    parent = asyncio.current_task()
+    write = asyncio.create_task(
+        storage.put(key=key, body=body, content_type=content_type),
+        # Preserve the worker/attempt task identity for existing tracing and fault fencing.
+        name=parent.get_name() if parent is not None else f"portable-restore-put:{key}",
+    )
+    try:
+        await asyncio.shield(write)
+    except asyncio.CancelledError as cancellation:
+        try:
+            async with asyncio.timeout(PORTABLE_WRITE_SETTLE_SECONDS):
+                await asyncio.shield(write)
+        except TimeoutError:
+            pending = PendingAttemptWrite(key=key, task=write)
+            raise RestoreUploadCancelled((pending,)) from cancellation
+        except Exception as error:
+            # A settled storage error is reconciled by the exact-key cleanup path.
+            LOGGER.warning(
+                "Portable restore write settled with an error during cancellation",
+                extra={
+                    "event": "portable_restore.cancelled_write_failed",
+                    "storage_key": key,
+                    "error_type": type(error).__name__,
+                },
+            )
+        raise
 
 
 def _attempt_media_prefix(
@@ -691,7 +758,7 @@ async def _cleanup_unadopted_attempt_objects(
     referenced = await _referenced_attempt_keys(
         sessions, owner_user_id=owner_user_id, uploaded=uploaded
     )
-    failures = 0
+    failed_keys: list[str] = []
     for key in reversed(list(dict.fromkeys(uploaded))):
         if key in referenced:
             continue
@@ -700,17 +767,137 @@ async def _cleanup_unadopted_attempt_objects(
         except StorageNotFound:
             continue
         except StorageError:
-            failures += 1
-    if failures:
+            failed_keys.append(key)
+    if failed_keys:
         LOGGER.error(
-            "Portable restore attempt cleanup requires an operator retry",
+            "Portable restore attempt cleanup requires an operator retry: "
+            "restore=%s attempt=%s outstanding_keys=%s",
+            restore_id,
+            attempt_id,
+            failed_keys,
             extra={
+                "event": "portable_restore.cleanup_failed",
                 "restore_id": str(restore_id),
                 "attempt_id": str(attempt_id),
-                "failed_object_count": failures,
+                "failed_object_count": len(failed_keys),
+                "outstanding_keys": failed_keys,
             },
         )
-        raise RestoreAttemptCleanupFailed(attempt_id, failures)
+        raise RestoreAttemptCleanupFailed(attempt_id, failed_keys)
+
+
+async def _reconcile_deferred_attempt_writes(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    *,
+    restore_id: UUID,
+    attempt_id: UUID,
+    owner_user_id: UUID,
+    uploaded: list[str],
+    pending_writes: tuple[PendingAttemptWrite, ...],
+) -> None:
+    """Best-effort exact reconciliation after the foreground wait expires."""
+
+    for pending in pending_writes:
+        try:
+            await pending.task
+        except Exception as error:
+            # Whether the ambiguous PUT succeeded or failed, exact deletion is idempotent.
+            LOGGER.warning(
+                "Deferred Portable restore write settled with an error",
+                extra={
+                    "event": "portable_restore.deferred_write_failed",
+                    "restore_id": str(restore_id),
+                    "attempt_id": str(attempt_id),
+                    "storage_key": pending.key,
+                    "error_type": type(error).__name__,
+                },
+            )
+    try:
+        await _cleanup_unadopted_attempt_objects(
+            sessions,
+            storage,
+            restore_id=restore_id,
+            attempt_id=attempt_id,
+            owner_user_id=owner_user_id,
+            uploaded=uploaded,
+        )
+    except RestoreAttemptCleanupFailed:
+        # The cleanup helper already emitted the exact actionable recovery identity.
+        return
+    LOGGER.info(
+        "Deferred Portable restore attempt cleanup reconciled exact objects",
+        extra={
+            "event": "portable_restore.cleanup_reconciled",
+            "restore_id": str(restore_id),
+            "attempt_id": str(attempt_id),
+        },
+    )
+
+
+def _schedule_deferred_attempt_reconciliation(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    *,
+    restore_id: UUID,
+    attempt_id: UUID,
+    owner_user_id: UUID,
+    uploaded: list[str],
+    pending_writes: tuple[PendingAttemptWrite, ...],
+) -> None:
+    outstanding_keys = [pending.key for pending in pending_writes]
+    LOGGER.error(
+        "Portable restore cancellation exceeded the bounded write-settle wait: "
+        "restore=%s attempt=%s outstanding_keys=%s",
+        restore_id,
+        attempt_id,
+        outstanding_keys,
+        extra={
+            "event": "portable_restore.cleanup_deferred",
+            "restore_id": str(restore_id),
+            "attempt_id": str(attempt_id),
+            "outstanding_keys": outstanding_keys,
+        },
+    )
+    reconciliation = asyncio.create_task(
+        _reconcile_deferred_attempt_writes(
+            sessions,
+            storage,
+            restore_id=restore_id,
+            attempt_id=attempt_id,
+            owner_user_id=owner_user_id,
+            uploaded=list(uploaded),
+            pending_writes=pending_writes,
+        ),
+        name=f"portable-restore-reconcile:{restore_id}:{attempt_id}",
+    )
+    _DEFERRED_RECONCILIATIONS.add(reconciliation)
+
+    def settled(task: asyncio.Task[None]) -> None:
+        _DEFERRED_RECONCILIATIONS.discard(task)
+        if task.cancelled():
+            error_type = "CancelledError"
+        else:
+            error = task.exception()
+            if error is None:
+                return
+            error_type = type(error).__name__
+        LOGGER.error(
+            "Deferred Portable restore reconciliation did not finish: "
+            "restore=%s attempt=%s outstanding_keys=%s",
+            restore_id,
+            attempt_id,
+            outstanding_keys,
+            extra={
+                "event": "portable_restore.cleanup_deferred_failed",
+                "restore_id": str(restore_id),
+                "attempt_id": str(attempt_id),
+                "outstanding_keys": outstanding_keys,
+                "error_type": error_type,
+            },
+        )
+
+    reconciliation.add_done_callback(settled)
 
 
 async def apply_restore(
@@ -787,6 +974,53 @@ async def apply_restore(
                 uploaded=uploaded,
             )
             return "restore-completed"
+    except asyncio.CancelledError as cancellation:
+        pending_writes = (
+            cancellation.pending_writes if isinstance(cancellation, RestoreUploadCancelled) else ()
+        )
+        pending_keys = {pending.key for pending in pending_writes}
+        settled_keys = [key for key in uploaded if key not in pending_keys]
+        try:
+            await _cleanup_unadopted_attempt_objects(
+                sessions,
+                storage,
+                restore_id=restore_id,
+                attempt_id=attempt_id,
+                owner_user_id=owner_user_id,
+                uploaded=settled_keys,
+            )
+        except RestoreAttemptCleanupFailed as cleanup_failure:
+            cancellation.add_note(str(cleanup_failure))
+        except Exception as cleanup_failure:
+            LOGGER.error(
+                "Portable restore cancellation cleanup could not complete: "
+                "restore=%s attempt=%s outstanding_keys=%s",
+                restore_id,
+                attempt_id,
+                settled_keys,
+                extra={
+                    "event": "portable_restore.cleanup_failed",
+                    "restore_id": str(restore_id),
+                    "attempt_id": str(attempt_id),
+                    "outstanding_keys": settled_keys,
+                    "error_type": type(cleanup_failure).__name__,
+                },
+            )
+            cancellation.add_note(
+                "portable restore cancellation cleanup failed for "
+                f"attempt {attempt_id}; outstanding keys: {', '.join(settled_keys)}"
+            )
+        if pending_writes:
+            _schedule_deferred_attempt_reconciliation(
+                sessions,
+                storage,
+                restore_id=restore_id,
+                attempt_id=attempt_id,
+                owner_user_id=owner_user_id,
+                uploaded=uploaded,
+                pending_writes=pending_writes,
+            )
+        raise
     except RestoreRejected as exc:
         await _cleanup_unadopted_attempt_objects(
             sessions,

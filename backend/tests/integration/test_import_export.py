@@ -4,8 +4,10 @@ import asyncio
 import hashlib
 import json
 import os
+import threading
 import zipfile
 from collections.abc import AsyncIterator
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from io import BytesIO
 from pathlib import Path
@@ -359,6 +361,125 @@ def _jpeg(colour: str = "orange") -> bytes:
     output = BytesIO()
     Image.new("RGB", (120, 80), colour).save(output, format="JPEG")
     return output.getvalue()
+
+
+@dataclass(frozen=True)
+class PreparedPortableRestore:
+    owner_id: UUID
+    source_collection_id: UUID
+    source_item_id: UUID
+    source_media_id: UUID
+    source_body: bytes
+    restore_id: UUID
+    expected_sha256: bytes
+
+
+async def _prepare_deleted_portable_restore(
+    client: AsyncClient,
+    database: Database,
+    settings: Settings,
+    storage: MemoryStorage | TrackingS3Storage,
+    *,
+    email: str,
+    label: str,
+) -> PreparedPortableRestore:
+    """Create one real deleted-item Portable restore ready for direct apply_restore calls."""
+
+    headers = await _register_login(client, database, settings, email)
+    source_collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    source_item_id = uuid4()
+    source_media_id = uuid4()
+    source_body = _jpeg("teal")
+    async with database.sessions.begin() as session:
+        owner_id = await session.scalar(
+            select(Collection.owner_user_id).where(Collection.id == source_collection_id)
+        )
+        assert owner_id is not None
+        source_key = f"originals/{owner_id}/{source_media_id}/original"
+        await storage.put(key=source_key, body=source_body, content_type="image/jpeg")
+        deleted_at = datetime(2023, 2, 1, tzinfo=UTC)
+        session.add(
+            CollectionItem(
+                id=source_item_id,
+                owner_user_id=owner_id,
+                collection_id=source_collection_id,
+                name=f"{label} deleted Portable source",
+                lifecycle_status="owned",
+                holding_role="collection",
+                visibility="private",
+                deleted_at=deleted_at,
+                purge_after=deleted_at + timedelta(days=30),
+                deletion_generation_id=uuid4(),
+            )
+        )
+        session.add(
+            Media(
+                id=source_media_id,
+                owner_user_id=owner_id,
+                collection_item_id=source_item_id,
+                quarantine_storage_key=f"quarantine/{owner_id}/{source_media_id}/consumed",
+                original_storage_key=source_key,
+                original_filename=f"{label}.jpg",
+                declared_media_type="image/jpeg",
+                detected_media_type="image/jpeg",
+                byte_size=len(source_body),
+                width=120,
+                height=80,
+                processing_status="ready",
+                sort_order=0,
+                is_primary=True,
+                upload_expires_at=utcnow() + timedelta(hours=1),
+            )
+        )
+
+    export = await client.post(
+        "/api/v1/exports",
+        headers=headers,
+        json={"scope": "collection", "collection_id": str(source_collection_id)},
+    )
+    assert export.status_code == 201, export.text
+    export_id = export.json()["id"]
+    assert (
+        await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
+        == "ready"
+    )
+    archive_bytes = await storage.get(key=f"exports/{owner_id}/{export_id}/collection-export.zip")
+    intent = await client.post(
+        "/api/v1/restores", headers=headers, json={"filename": f"{label}.zip"}
+    )
+    assert intent.status_code == 201, intent.text
+    restore_id = UUID(intent.json()["job"]["id"])
+    await storage.put(
+        key=intent.json()["upload"]["fields"]["key"],
+        body=archive_bytes,
+        content_type="application/zip",
+    )
+    assert (
+        await client.post(f"/api/v1/restores/{restore_id}/finalize", headers=headers)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            PortableRestoreJob,
+            str(restore_id),
+            {"ready_to_apply", "failed"},
+        )
+        == "ready_to_apply"
+    )
+    expected_sha256 = bytes.fromhex(
+        (await client.get(f"/api/v1/restores/{restore_id}")).json()["source_sha256"]
+    )
+    return PreparedPortableRestore(
+        owner_id=owner_id,
+        source_collection_id=source_collection_id,
+        source_item_id=source_item_id,
+        source_media_id=source_media_id,
+        source_body=source_body,
+        restore_id=restore_id,
+        expected_sha256=expected_sha256,
+    )
 
 
 def _portable_without_issue_number(source: bytes, item_name: str) -> bytes:
@@ -2672,6 +2793,405 @@ async def test_overlapping_portable_apply_failure_cannot_delete_winner_media(
     restore_prefix = f"restores/{owner_id}/{restore_id}/attempts/"
     if isinstance(storage, MemoryStorage):
         assert {key for key in storage.objects if key.startswith(restore_prefix)} == referenced
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("phase6_context", ["s3"], indirect=True, ids=["garage"])
+async def test_cancelled_portable_apply_cleans_settled_attempt_objects(
+    phase6_context: tuple[AsyncClient, Database, Settings, TrackingS3Storage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Cancellation after an actual PUT must reconcile that exact attempt before propagating."""
+
+    client, database, settings, storage = phase6_context
+    prepared = await _prepare_deleted_portable_restore(
+        client,
+        database,
+        settings,
+        storage,
+        email="restore-cancel-settled@example.com",
+        label="cancel-settled",
+    )
+    original_put = storage.put
+    original_written = asyncio.Event()
+    release_put_return = asyncio.Event()
+    attempt_keys: set[str] = set()
+
+    async def pause_after_original_put(*, key: str, body: bytes, content_type: str) -> None:
+        await original_put(key=key, body=body, content_type=content_type)
+        if "/attempts/" in key:
+            attempt_keys.add(key)
+        if key.endswith("/original") and "/attempts/" in key:
+            original_written.set()
+            await release_put_return.wait()
+
+    monkeypatch.setattr(storage, "put", pause_after_original_put)
+    operation = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        )
+    )
+    await original_written.wait()
+    operation.cancel()
+    await asyncio.sleep(0)
+    cancellation_waited_for_put = not operation.done()
+    release_put_return.set()
+    with pytest.raises(asyncio.CancelledError):
+        await operation
+
+    assert cancellation_waited_for_put
+    assert len(attempt_keys) == 1
+    for key in attempt_keys:
+        with pytest.raises(StorageNotFound):
+            await storage.head(key=key)
+    async with database.sessions() as session:
+        restore = await session.get(PortableRestoreJob, prepared.restore_id)
+        assert restore is not None and restore.status == RestoreStatus.APPLYING
+        assert not list(
+            await session.scalars(
+                select(Media).where(
+                    Media.owner_user_id == prepared.owner_id,
+                    Media.original_storage_key.in_(attempt_keys),
+                )
+            )
+        )
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("phase6_context", ["s3"], indirect=True, ids=["garage"])
+async def test_cancelled_portable_apply_waits_for_blocking_put_before_cleanup(
+    phase6_context: tuple[AsyncClient, Database, Settings, TrackingS3Storage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A to_thread PUT finishing after cancel cannot recreate an already-cleaned object."""
+
+    client, database, settings, storage = phase6_context
+    prepared = await _prepare_deleted_portable_restore(
+        client,
+        database,
+        settings,
+        storage,
+        email="restore-cancel-thread@example.com",
+        label="cancel-thread",
+    )
+    s3_client = storage._client  # noqa: SLF001 - controlled real S3 blocking boundary
+    original_put_object = s3_client.put_object
+    blocking_put_started = threading.Event()
+    release_blocking_put = threading.Event()
+    blocking_put_finished = threading.Event()
+    blocked_key: list[str] = []
+
+    def blocking_put_object(**kwargs: object) -> object:
+        key = str(kwargs["Key"])
+        if "/attempts/" in key and key.endswith("/thumbnail.webp"):
+            blocked_key.append(key)
+            blocking_put_started.set()
+            assert release_blocking_put.wait(timeout=10)
+            try:
+                return original_put_object(**kwargs)
+            finally:
+                blocking_put_finished.set()
+        return original_put_object(**kwargs)
+
+    monkeypatch.setattr(s3_client, "put_object", blocking_put_object)
+    operation = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        )
+    )
+    assert await asyncio.to_thread(blocking_put_started.wait, 10)
+    operation.cancel()
+    await asyncio.sleep(0)
+    cancellation_waited_for_thread = not operation.done()
+    release_blocking_put.set()
+    with pytest.raises(asyncio.CancelledError):
+        await operation
+    assert await asyncio.to_thread(blocking_put_finished.wait, 10)
+
+    assert cancellation_waited_for_thread
+    assert len(blocked_key) == 1
+    attempt_prefix = blocked_key[0].split("/media/", 1)[0]
+    attempt_keys = {key for key in storage.written_keys if key.startswith(attempt_prefix)}
+    assert len(attempt_keys) == 2
+    for key in attempt_keys:
+        with pytest.raises(StorageNotFound):
+            await storage.head(key=key)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("phase6_context", ["s3"], indirect=True, ids=["garage"])
+async def test_cancelled_portable_apply_after_adoption_preserves_completed_deleted_copy(
+    phase6_context: tuple[AsyncClient, Database, Settings, TrackingS3Storage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Cancellation after commit propagates without deleting adopted bytes or duplicating work."""
+
+    client, database, settings, storage = phase6_context
+    prepared = await _prepare_deleted_portable_restore(
+        client,
+        database,
+        settings,
+        storage,
+        email="restore-cancel-adopted@example.com",
+        label="cancel-adopted",
+    )
+    original_apply_database = portable_restore_module._apply_database
+    adoption_committed = asyncio.Event()
+    release_after_commit = asyncio.Event()
+
+    async def pause_after_adoption(
+        *args: object, **kwargs: object
+    ) -> tuple[dict[str, object], bool]:
+        result = await original_apply_database(*args, **kwargs)  # type: ignore[arg-type]
+        adoption_committed.set()
+        await release_after_commit.wait()
+        return result
+
+    monkeypatch.setattr(portable_restore_module, "_apply_database", pause_after_adoption)
+    operation = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        )
+    )
+    await adoption_committed.wait()
+    operation.cancel()
+    release_after_commit.set()
+    with pytest.raises(asyncio.CancelledError):
+        await operation
+
+    assert (
+        await portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        )
+        == "restore-completed"
+    )
+    async with database.sessions() as session:
+        restore = await session.get(PortableRestoreJob, prepared.restore_id)
+        assert restore is not None and restore.status == RestoreStatus.COMPLETED
+        restored_collection_id = UUID(str(restore.result_json["collection_ids"][0]))
+        restored_items = list(
+            await session.scalars(
+                select(CollectionItem).where(CollectionItem.collection_id == restored_collection_id)
+            )
+        )
+        assert len(restored_items) == 1
+        restored_item = restored_items[0]
+        assert restored_item.deleted_at is not None
+        assert restored_item.purge_after == restored_item.deleted_at + timedelta(days=30)
+        assert restored_item.deletion_generation_id is not None
+        purge_jobs = list(
+            await session.scalars(
+                select(BackgroundJob).where(
+                    BackgroundJob.kind == "purge_collection_item",
+                    BackgroundJob.idempotency_key == "collection_item:"
+                    f"{restored_item.id}:generation:{restored_item.deletion_generation_id}",
+                )
+            )
+        )
+        assert len(purge_jobs) == 1
+        restored_media = list(
+            await session.scalars(select(Media).where(Media.collection_item_id == restored_item.id))
+        )
+        assert len(restored_media) == 1
+        derivatives = list(
+            await session.scalars(
+                select(MediaDerivative).where(MediaDerivative.media_id == restored_media[0].id)
+            )
+        )
+        assert len(derivatives) == 3
+        aggregate_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CollectionItem)
+                .where(CollectionItem.name == "cancel-adopted deleted Portable source")
+            )
+            or 0
+        )
+    assert aggregate_count == 2
+    assert restored_media[0].original_storage_key is not None
+    assert await storage.get(key=restored_media[0].original_storage_key) == prepared.source_body
+    for derivative in derivatives:
+        assert await storage.get(key=derivative.storage_key)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("phase6_context", ["s3"], indirect=True, ids=["garage"])
+async def test_cancelled_portable_cleanup_failure_logs_exact_retry_identity(
+    phase6_context: tuple[AsyncClient, Database, Settings, TrackingS3Storage],
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """A failed exact delete remains identifiable and can be retried without touching a winner."""
+
+    client, database, settings, storage = phase6_context
+    prepared = await _prepare_deleted_portable_restore(
+        client,
+        database,
+        settings,
+        storage,
+        email="restore-cancel-cleanup@example.com",
+        label="cancel-cleanup",
+    )
+    original_put = storage.put
+    original_delete = storage.delete
+    original_written = asyncio.Event()
+    release_put_return = asyncio.Event()
+    attempt_keys: set[str] = set()
+    delete_failure_injected = False
+
+    async def pause_after_original_put(*, key: str, body: bytes, content_type: str) -> None:
+        await original_put(key=key, body=body, content_type=content_type)
+        if "/attempts/" in key:
+            attempt_keys.add(key)
+        if key.endswith("/original") and "/attempts/" in key:
+            original_written.set()
+            await release_put_return.wait()
+
+    async def fail_first_attempt_delete(*, key: str) -> None:
+        nonlocal delete_failure_injected
+        if key in attempt_keys and not delete_failure_injected:
+            delete_failure_injected = True
+            raise StorageError("controlled cancelled-attempt cleanup failure")
+        await original_delete(key=key)
+
+    monkeypatch.setattr(storage, "put", pause_after_original_put)
+    monkeypatch.setattr(storage, "delete", fail_first_attempt_delete)
+    caplog.set_level("ERROR", logger=portable_restore_module.LOGGER.name)
+    operation = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        )
+    )
+    await original_written.wait()
+    operation.cancel()
+    release_put_return.set()
+    with pytest.raises(asyncio.CancelledError):
+        await operation
+
+    assert delete_failure_injected
+    assert len(attempt_keys) == 1
+    outstanding_key = next(iter(attempt_keys))
+    assert await storage.get(key=outstanding_key) == prepared.source_body
+    attempt_id = UUID(outstanding_key.split("/attempts/", 1)[1].split("/", 1)[0])
+    recovery_records = [
+        record
+        for record in caplog.records
+        if getattr(record, "event", None) == "portable_restore.cleanup_failed"
+    ]
+    assert len(recovery_records) == 1
+    assert recovery_records[0].restore_id == str(prepared.restore_id)
+    assert recovery_records[0].attempt_id == str(attempt_id)
+    assert recovery_records[0].outstanding_keys == [outstanding_key]
+
+    monkeypatch.setattr(storage, "delete", original_delete)
+    await portable_restore_module._cleanup_unadopted_attempt_objects(
+        database.sessions,
+        storage,
+        restore_id=prepared.restore_id,
+        attempt_id=attempt_id,
+        owner_user_id=prepared.owner_id,
+        uploaded=[outstanding_key],
+    )
+    with pytest.raises(StorageNotFound):
+        await storage.head(key=outstanding_key)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("phase6_context", ["s3"], indirect=True, ids=["garage"])
+async def test_cancelled_portable_apply_defers_exact_cleanup_after_bounded_settle_timeout(
+    phase6_context: tuple[AsyncClient, Database, Settings, TrackingS3Storage],
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """A write exceeding the foreground bound retains exact identity and reconciles later."""
+
+    client, database, settings, storage = phase6_context
+    prepared = await _prepare_deleted_portable_restore(
+        client,
+        database,
+        settings,
+        storage,
+        email="restore-cancel-deferred@example.com",
+        label="cancel-deferred",
+    )
+    original_put = storage.put
+    original_written = asyncio.Event()
+    release_put_return = asyncio.Event()
+    attempt_keys: set[str] = set()
+
+    async def hold_after_original_put(*, key: str, body: bytes, content_type: str) -> None:
+        await original_put(key=key, body=body, content_type=content_type)
+        if "/attempts/" in key:
+            attempt_keys.add(key)
+        if key.endswith("/original") and "/attempts/" in key:
+            original_written.set()
+            await release_put_return.wait()
+
+    monkeypatch.setattr(storage, "put", hold_after_original_put)
+    monkeypatch.setattr(portable_restore_module, "PORTABLE_WRITE_SETTLE_SECONDS", 0.01)
+    caplog.set_level("ERROR", logger=portable_restore_module.LOGGER.name)
+    operation = asyncio.create_task(
+        portable_restore_module.apply_restore(
+            database.sessions,
+            storage,
+            settings,
+            restore_id=prepared.restore_id,
+            owner_user_id=prepared.owner_id,
+            expected_sha256=prepared.expected_sha256,
+        )
+    )
+    await original_written.wait()
+    operation.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await operation
+
+    assert len(attempt_keys) == 1
+    outstanding_key = next(iter(attempt_keys))
+    attempt_id = UUID(outstanding_key.split("/attempts/", 1)[1].split("/", 1)[0])
+    deferred = [
+        record
+        for record in caplog.records
+        if getattr(record, "event", None) == "portable_restore.cleanup_deferred"
+    ]
+    assert len(deferred) == 1
+    assert deferred[0].restore_id == str(prepared.restore_id)
+    assert deferred[0].attempt_id == str(attempt_id)
+    assert deferred[0].outstanding_keys == [outstanding_key]
+    assert await storage.get(key=outstanding_key) == prepared.source_body
+
+    reconciliations = list(portable_restore_module._DEFERRED_RECONCILIATIONS)
+    assert len(reconciliations) == 1
+    release_put_return.set()
+    await asyncio.gather(*reconciliations)
+    await asyncio.sleep(0)
+    assert not portable_restore_module._DEFERRED_RECONCILIATIONS
+    with pytest.raises(StorageNotFound):
+        await storage.head(key=outstanding_key)
 
 
 @pytest.mark.integration

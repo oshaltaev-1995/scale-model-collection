@@ -616,7 +616,12 @@
         <div class="sort-controls">
           <label for="sort">
             <span i18n="@@sortItems">Sort</span>
-            <select id="sort" [ngModel]="sortBy" (ngModelChange)="changeSortKey($event)">
+            <select
+              #sortControl
+              id="sort"
+              [ngModel]="sortBy"
+              (ngModelChange)="changeSortKey($event)"
+            >
               <option value="created_at" i18n="@@sortRecentlyAdded">Recently added</option>
               <option value="name" i18n="@@sortName">Name</option>
               <option value="production_date" i18n="@@sortProductionDate">Production date</option>
@@ -643,7 +648,7 @@
             </select>
           </label>
         </div>
-        <details class="filters">
+        <details #filterPanel class="filters">
           <summary>
             <span i18n="@@filters">Filters</span>
             @if (activeFilterCount()) {

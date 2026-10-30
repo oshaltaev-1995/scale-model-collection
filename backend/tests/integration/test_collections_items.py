@@ -1270,6 +1270,35 @@ async def test_r3d_single_collection_navigator_contract(
         price_currency="EUR",
     ) == ["Range item"]
     assert await names(acquisition_state="missing") == ["No acquisition"]
+    for compatible_missing in (
+        {"price_state": "missing"},
+        {"seller_state": "missing"},
+        {"acquisition_date_state": "missing"},
+        {
+            "price_state": "missing",
+            "seller_state": "missing",
+            "acquisition_date_state": "missing",
+        },
+    ):
+        assert await names(acquisition_state="missing", **compatible_missing) == ["No acquisition"]
+    assert await names(
+        acquisition_state="missing",
+        seller_state="missing",
+        sort_by="seller",
+        sort_direction="asc",
+    ) == ["No acquisition"]
+    assert await names(
+        acquisition_state="missing",
+        acquisition_date_state="missing",
+        sort_by="acquisition_date",
+        sort_direction="desc",
+    ) == ["No acquisition"]
+    assert set(await names(acquisition_state="present", seller_state="missing")) == {
+        "Issue plain seven"
+    }
+    assert set(await names(acquisition_state="present", price_state="missing")) == {
+        "Issue plain seven"
+    }
 
     tied_rows = sorted(
         [created.json(), {"id": str(fifth.id), "name": fifth.name}],
@@ -1326,6 +1355,22 @@ async def test_r3d_single_collection_navigator_contract(
         ({"sort_by": "acquisition_price"}, "ACQUISITION_PRICE_CURRENCY_REQUIRED"),
         ({"price_state": "missing", "price_currency": "RUB"}, "ACQUISITION_PRICE_FILTER_CONFLICT"),
         ({"acquisition_state": "missing", "seller": "Alpha"}, "ACQUISITION_FILTER_CONFLICT"),
+        (
+            {"acquisition_state": "missing", "seller_state": "present"},
+            "ACQUISITION_FILTER_CONFLICT",
+        ),
+        (
+            {"acquisition_state": "missing", "price_state": "present"},
+            "ACQUISITION_FILTER_CONFLICT",
+        ),
+        (
+            {"acquisition_state": "missing", "acquisition_date_state": "unknown"},
+            "ACQUISITION_FILTER_CONFLICT",
+        ),
+        (
+            {"acquisition_state": "missing", "acquisition_date_state": "known"},
+            "ACQUISITION_FILTER_CONFLICT",
+        ),
         ({"price_min": "1e1000", "price_currency": "RUB"}, "ACQUISITION_PRICE_INVALID"),
     ):
         rejected = await owner.get(endpoint, params=params)

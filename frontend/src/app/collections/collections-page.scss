@@ -945,6 +945,8 @@ app-collections-page {
 
   .toolbar-secondary {
     border-top: 1px solid var(--ov-border);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     padding-top: var(--ov-space-3);
   }
 
@@ -1012,9 +1014,18 @@ app-collections-page {
   }
 
   .filters {
-    flex-basis: auto;
+    grid-column: 2;
+    justify-self: end;
     margin-left: auto;
     width: auto;
+  }
+
+  .filters[open] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    margin-left: 0;
+    width: 100%;
   }
 
   .filters > summary {
@@ -1064,6 +1075,10 @@ app-collections-page {
 
   .toolbar-secondary {
     position: relative;
+  }
+
+  .navigator-actions {
+    grid-column: 3;
   }
 
   .filter-grid label {
@@ -1332,6 +1347,14 @@ app-collections-page {
     .toolbar-secondary {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sort-controls,
+    .filters,
+    .filters[open],
+    .navigator-actions {
+      grid-column: 1;
+      grid-row: auto;
     }
 
     .navigator-actions {

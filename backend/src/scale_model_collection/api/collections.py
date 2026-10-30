@@ -1270,21 +1270,21 @@ async def list_items(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={"code": "PRODUCTION_DATE_FILTER_CONFLICT"},
         )
-    has_acquisition_detail_filter = any(
-        value is not None and value != ""
-        for value in (
-            acquired_from,
-            acquired_to,
-            acquisition_date_state,
-            seller,
-            seller_state,
-            price_min,
-            price_max,
-            normalized_currency,
-            price_state,
+    has_incompatible_acquisition_detail = any(
+        (
+            acquired_from is not None,
+            acquired_to is not None,
+            acquisition_date_state in {"known", "unknown"},
+            bool(seller and seller.strip()),
+            seller_state == "present",
+            price_min is not None,
+            price_max is not None,
+            normalized_currency is not None,
+            price_state == "present",
+            sort_by == "acquisition_price",
         )
-    ) or sort_by in {"acquisition_date", "acquisition_price", "seller"}
-    if acquisition_state == "missing" and has_acquisition_detail_filter:
+    )
+    if acquisition_state == "missing" and has_incompatible_acquisition_detail:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={"code": "ACQUISITION_FILTER_CONFLICT"},

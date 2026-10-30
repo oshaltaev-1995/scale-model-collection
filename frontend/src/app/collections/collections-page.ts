@@ -54,6 +54,10 @@ import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 export class CollectionsPage implements OnInit, OnDestroy {
   @ViewChild('newCollectionNameInput')
   private newCollectionNameInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('filterPanel')
+  private filterPanel?: ElementRef<HTMLDetailsElement>;
+  @ViewChild('sortControl')
+  private sortControl?: ElementRef<HTMLSelectElement>;
 
   private readonly itemSections = [
     'collection',
@@ -401,7 +405,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
       this.routeQuerySubscription = queryParamChanges.pipe(skip(1)).subscribe((params) => {
         if (!this.hasCanonicalState(params)) return;
         const collectionId = this.applyCanonicalState(params);
-        const signature = this.navigatorSignature();
+        const signature = this.navigatorSignature(collectionId);
         if (signature === this.canonicalQuerySignature) return;
         this.canonicalQuerySignature = signature;
         if (collectionId && collectionId !== this.selectedId()) {
@@ -440,7 +444,6 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return (
       [
         'collection',
-        'collectionId',
         'q',
         'sort',
         'direction',
@@ -697,14 +700,20 @@ export class CollectionsPage implements OnInit, OnDestroy {
     if (this.filterAcquisitionState === 'missing') {
       set('filterAcquiredFrom', 'appliedFilterAcquiredFrom', '');
       set('filterAcquiredTo', 'appliedFilterAcquiredTo', '');
-      set('filterAcquisitionDateState', 'appliedFilterAcquisitionDateState', '');
+      if (this.filterAcquisitionDateState !== 'missing') {
+        set('filterAcquisitionDateState', 'appliedFilterAcquisitionDateState', '');
+      }
       set('filterSeller', 'appliedFilterSeller', '');
-      set('filterSellerState', 'appliedFilterSellerState', '');
+      if (this.filterSellerState !== 'missing') {
+        set('filterSellerState', 'appliedFilterSellerState', '');
+      }
       set('filterPriceMin', 'appliedFilterPriceMin', '');
       set('filterPriceMax', 'appliedFilterPriceMax', '');
       set('filterPriceCurrency', 'appliedFilterPriceCurrency', '');
-      set('filterPriceState', 'appliedFilterPriceState', '');
-      if (['acquisition_date', 'acquisition_price', 'seller'].includes(this.sortBy)) {
+      if (this.filterPriceState !== 'missing') {
+        set('filterPriceState', 'appliedFilterPriceState', '');
+      }
+      if (this.sortBy === 'acquisition_price') {
         this.sortBy = 'created_at';
         this.sortDirection = 'desc';
       }
@@ -734,9 +743,11 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this[appliedKey] = value;
   }
 
-  private navigatorQueryParams(): Record<string, string | string[] | number> {
+  private navigatorQueryParams(
+    targetCollectionId = this.selectedId(),
+  ): Record<string, string | string[] | number> {
     const query: Record<string, string | string[] | number> = {
-      collection: this.selectedId(),
+      collection: targetCollectionId,
       section: this.section(),
       sort: this.sortBy,
       direction: this.sortDirection,
@@ -775,8 +786,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return query;
   }
 
-  private navigatorSignature(): string {
-    return JSON.stringify(this.navigatorQueryParams());
+  private navigatorSignature(targetCollectionId = this.selectedId()): string {
+    return JSON.stringify(this.navigatorQueryParams(targetCollectionId));
   }
 
   private syncNavigatorUrl(replace = false): void {
@@ -984,7 +995,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected selectCollection(id: string, preserveListState = false, updateUrl = true): void {
     const selected = this.collections().find((collection) => collection.id === id);
     if (!selected) return;
-    if (this.selectedId() && this.selectedId() !== id) {
+    if (!preserveListState && this.selectedId() && this.selectedId() !== id) {
       this.filterCategoryId = '';
       this.appliedFilterCategoryId = '';
       this.categories.set([]);
@@ -1428,13 +1439,13 @@ export class CollectionsPage implements OnInit, OnDestroy {
       Boolean(
         this.filterAcquiredFrom ||
         this.filterAcquiredTo ||
-        this.filterAcquisitionDateState ||
+        ['known', 'unknown'].includes(this.filterAcquisitionDateState) ||
         this.filterSeller ||
-        this.filterSellerState ||
+        this.filterSellerState === 'present' ||
         hasPriceRange ||
         currency ||
-        this.filterPriceState ||
-        ['acquisition_date', 'acquisition_price', 'seller'].includes(this.sortBy),
+        this.filterPriceState === 'present' ||
+        this.sortBy === 'acquisition_price',
       )
     ) {
       return {
@@ -1513,7 +1524,11 @@ export class CollectionsPage implements OnInit, OnDestroy {
         $localize`:@@navigatorCurrencyRequired:Choose and apply a currency before sorting by acquisition price.`,
       );
       this.filterErrorField.set('filter-price-currency');
-      setTimeout(() => document.getElementById('filter-price-currency')?.focus());
+      if (this.filterPanel) this.filterPanel.nativeElement.open = true;
+      setTimeout(() => {
+        if (this.sortControl) this.sortControl.nativeElement.value = this.sortBy;
+        document.getElementById('filter-price-currency')?.focus();
+      });
       return;
     }
     this.filterError.set('');

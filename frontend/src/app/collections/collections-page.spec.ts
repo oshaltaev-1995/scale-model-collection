@@ -1,4 +1,5 @@
 import { Location } from '@angular/common';
+import { provideLocationMocks } from '@angular/common/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -1260,6 +1261,77 @@ describe('CollectionsPage collection management', () => {
     expect(api.listItems).toHaveBeenCalledTimes(calls);
   });
 
+  it('keeps compatible missing acquisition facets and null-safe seller/date sorts', () => {
+    api.listItems.mockClear();
+    page.filterAcquisitionState = 'missing';
+    page.filterAcquisitionDateState = 'missing';
+    page.filterSellerState = 'missing';
+    page.filterPriceState = 'missing';
+    page.applyFilters();
+
+    expect(page.filterError()).toBe('');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({
+        acquisition_state: 'missing',
+        acquisition_date_state: 'missing',
+        seller_state: 'missing',
+        price_state: 'missing',
+      }),
+    );
+
+    page.changeSortKey('seller');
+    expect(page.sortBy).toBe('seller');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ acquisition_state: 'missing', sort_by: 'seller' }),
+    );
+    page.changeSortKey('acquisition_date');
+    expect(page.sortBy).toBe('acquisition_date');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ acquisition_state: 'missing', sort_by: 'acquisition_date' }),
+    );
+  });
+
+  it('opens collapsed filters and focuses currency before price sorting', async () => {
+    const filters = fixture.nativeElement.querySelector('.filters') as HTMLDetailsElement;
+    const sort = fixture.nativeElement.querySelector('#sort') as HTMLSelectElement;
+    expect(filters.open).toBe(false);
+
+    sort.value = 'acquisition_price';
+    sort.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(filters.open).toBe(true);
+    expect(page.sortBy).toBe('created_at');
+    expect(sort.value).toBe('created_at');
+    expect(page.filterError()).toContain('currency');
+    expect(document.activeElement).toBe(
+      fixture.nativeElement.querySelector('#filter-price-currency'),
+    );
+
+    const currency = fixture.nativeElement.querySelector(
+      '#filter-price-currency',
+    ) as HTMLInputElement;
+    currency.value = 'RUB';
+    currency.dispatchEvent(new Event('input', { bubbles: true }));
+    const apply = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Apply filters',
+    ) as HTMLButtonElement | undefined;
+    apply?.click();
+    fixture.detectChanges();
+    page.changeSortKey('acquisition_price');
+
+    expect(page.filterError()).toBe('');
+    expect(page.sortBy).toBe('acquisition_price');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ price_currency: 'RUB', sort_by: 'acquisition_price' }),
+    );
+  });
+
   it('expands year shortcuts to inclusive calendar-year boundaries', () => {
     api.listItems.mockClear();
     page.setAcquisitionYear('2021');
@@ -1406,6 +1478,83 @@ describe('CollectionsPage collection management', () => {
 });
 
 describe('CollectionsPage real Router navigator state', () => {
+  async function configureNavigatorApi() {
+    const listItems = vi.fn(
+      (
+        collectionId: string,
+        options: {
+          page: number;
+          q?: string;
+          category_id?: string;
+          role?: string;
+        },
+      ) =>
+        of({
+          items: [
+            {
+              ...createdItem(`${collectionId}-${options.category_id || 'all'}`),
+              collection_id: collectionId,
+              name: `${collectionId}:${options.category_id || 'all'}`,
+            },
+          ],
+          page: options.page,
+          page_size: 24,
+          total: 49,
+        }),
+    );
+    const api = {
+      listCollections: vi.fn(() =>
+        of([
+          collection('collection-a', 'Collection A', { is_default: true }),
+          collection('collection-b', 'Collection B'),
+        ]),
+      ),
+      listItems,
+      listCategories: vi.fn((collectionId: string) =>
+        of([
+          {
+            id: collectionId === 'collection-a' ? 'category-a' : 'category-b',
+            collection_id: collectionId,
+            name: collectionId === 'collection-a' ? 'Category A' : 'Category B',
+            sort_order: 0,
+            is_active: true,
+          },
+        ]),
+      ),
+      listDefinitions: vi.fn(() => of([])),
+      listTags: vi.fn(() => of([])),
+      getItem: vi.fn((id: string) => of(createdItem(id))),
+    };
+    await TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'collections', component: CollectionsPage },
+          { path: 'items/:itemId', component: NavigatorItemRouteTarget },
+        ]),
+        provideLocationMocks(),
+        { provide: CollectionService, useValue: api },
+        { provide: CatalogueService, useValue: { getItem: vi.fn() } },
+        { provide: AuthService, useValue: { user: () => ({ id: 'router-collector' }) } },
+        { provide: OnboardingService, useValue: { complete: vi.fn() } },
+        { provide: NavigationScrollService, useValue: { restorePosition: vi.fn() } },
+      ],
+    }).compileComponents();
+    TestBed.inject(Router).setUpLocationChangeListener();
+    return { api, listItems };
+  }
+
+  async function waitForNavigation(action: () => void): Promise<void> {
+    const router = TestBed.inject(Router);
+    const done = firstValueFrom(
+      router.events.pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        take(1),
+      ),
+    );
+    action();
+    await done;
+  }
+
   afterEach(() => {
     sessionStorage.clear();
     TestBed.resetTestingModule();
@@ -1541,5 +1690,139 @@ describe('CollectionsPage real Router navigator state', () => {
     harness.detectChanges();
     expect(router.url).toContain('/items/router-item');
     expect(harness.routeNativeElement?.textContent).toContain('Physical item route');
+  });
+
+  it('replays collection-only Back and Forward changes against the actual target collection', async () => {
+    const { listItems } = await configureNavigatorApi();
+    const aUrl =
+      '/collections?collection=collection-a&section=collection&acquisition_state=missing' +
+      '&acquisition_date_state=missing&seller_state=missing&price_state=missing' +
+      '&sort=seller&direction=asc&page=1&view=gallery';
+    const bUrl =
+      '/collections?collection=collection-b&section=collection&acquisition_state=missing' +
+      '&acquisition_date_state=missing&seller_state=missing&price_state=missing' +
+      '&sort=seller&direction=asc&page=1&view=gallery';
+    const harness = await RouterTestingHarness.create(aUrl);
+    harness.detectChanges();
+    expect(listItems).toHaveBeenLastCalledWith(
+      'collection-a',
+      expect.objectContaining({
+        acquisition_state: 'missing',
+        acquisition_date_state: 'missing',
+        seller_state: 'missing',
+        price_state: 'missing',
+        page: 1,
+        sort_by: 'seller',
+      }),
+    );
+
+    await harness.navigateByUrl(bUrl, CollectionsPage);
+    harness.detectChanges();
+    expect(listItems).toHaveBeenLastCalledWith(
+      'collection-b',
+      expect.objectContaining({ acquisition_state: 'missing', page: 1, sort_by: 'seller' }),
+    );
+    expect(harness.routeNativeElement?.textContent).toContain('collection-b:all');
+
+    const location = TestBed.inject(Location);
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    expect(TestBed.inject(Router).url).toContain('collection=collection-a');
+    expect(listItems).toHaveBeenLastCalledWith(
+      'collection-a',
+      expect.objectContaining({ acquisition_state: 'missing', page: 1, sort_by: 'seller' }),
+    );
+    expect(harness.routeNativeElement?.textContent).toContain('collection-a:all');
+
+    await waitForNavigation(() => location.forward());
+    harness.detectChanges();
+    expect(TestBed.inject(Router).url).toContain('collection=collection-b');
+    expect(listItems).toHaveBeenLastCalledWith(
+      'collection-b',
+      expect.objectContaining({ acquisition_state: 'missing', page: 1, sort_by: 'seller' }),
+    );
+    expect(harness.routeNativeElement?.textContent).toContain('collection-b:all');
+  });
+
+  it('replays each collection-local category without an intermediate unfiltered request', async () => {
+    const { listItems } = await configureNavigatorApi();
+    const aUrl =
+      '/collections?collection=collection-a&section=collection&category_id=category-a&sort=name&direction=asc&page=1&view=gallery';
+    const bUrl =
+      '/collections?collection=collection-b&section=collection&category_id=category-b&sort=name&direction=asc&page=1&view=gallery';
+    const harness = await RouterTestingHarness.create(aUrl);
+    harness.detectChanges();
+
+    await harness.navigateByUrl(bUrl, CollectionsPage);
+    harness.detectChanges();
+    const location = TestBed.inject(Location);
+    listItems.mockClear();
+
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(listItems).toHaveBeenCalledWith(
+      'collection-a',
+      expect.objectContaining({ category_id: 'category-a' }),
+    );
+    expect(harness.routeNativeElement?.textContent).toContain('collection-a:category-a');
+
+    listItems.mockClear();
+    await waitForNavigation(() => location.forward());
+    harness.detectChanges();
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(listItems).toHaveBeenCalledWith(
+      'collection-b',
+      expect.objectContaining({ category_id: 'category-b' }),
+    );
+    expect(harness.routeNativeElement?.textContent).toContain('collection-b:category-b');
+  });
+
+  it('restores a valid legacy return snapshot but lets a genuine canonical URL win', async () => {
+    const { listItems } = await configureNavigatorApi();
+    const contexts = TestBed.inject(CollectionReturnContextService);
+    const key = contexts.createKey();
+    contexts.save(key, {
+      version: 1,
+      userId: 'router-collector',
+      savedAt: Date.now(),
+      collectionId: 'collection-a',
+      section: 'duplicate',
+      view: 'table',
+      page: 2,
+      pageSize: 24,
+      search: 'Legacy snapshot',
+      sortBy: 'model_number',
+      sortDirection: 'asc',
+      filters: { categoryId: 'category-a' },
+      tagIds: [],
+      scrollY: 120,
+      focusItemId: 'legacy-item',
+    });
+
+    const harness = await RouterTestingHarness.create(
+      `/collections?collectionId=collection-a&section=collection&returnContext=${key}`,
+    );
+    harness.detectChanges();
+    expect(listItems).toHaveBeenLastCalledWith(
+      'collection-a',
+      expect.objectContaining({
+        role: 'duplicate',
+        q: 'Legacy snapshot',
+        category_id: 'category-a',
+        page: 2,
+      }),
+    );
+
+    await harness.navigateByUrl(
+      `/collections?collection=collection-b&section=collection&q=Canonical&sort=name&direction=asc&page=1&view=gallery&returnContext=${key}`,
+      CollectionsPage,
+    );
+    harness.detectChanges();
+    expect(listItems).toHaveBeenLastCalledWith(
+      'collection-b',
+      expect.objectContaining({ role: 'collection', q: 'Canonical', page: 1 }),
+    );
+    expect(harness.routeNativeElement?.textContent).toContain('collection-b:all');
   });
 });

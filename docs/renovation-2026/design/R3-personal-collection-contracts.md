@@ -4,7 +4,7 @@
 
 **Status:** R3A source-verified contract and implementation plan; cumulative R3B independently
 accepted at `57fda5ac552df68854d4a9d5d69e7469307451e4`; R3C physical-item/photo workspace
-continuity plus its bounded R3C.1 correction are local `PASS` pending independent acceptance
+continuity plus its bounded R3C.1/R3C.2 corrections are local `PASS` pending independent acceptance
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -24,7 +24,9 @@ transport. Independent acceptance closed cumulative R3B at `57fda5a...`. R3C sub
 implemented the separately authorized physical-item/photo workspace continuity slice described in
 section 8. Independent review then required R3C.1 to preserve drafts through unrelated mutations,
 fence local A/B async state, make return snapshots immutable and retain exact deletion truth after
-a refresh failure. R3D and later work still require separate authorization.
+a refresh failure. Independent review accepted those corrections but required R3C.2 to add the
+missing editor-identity gallery boundary and separate explicit Collection navigation from
+return-to-origin. R3D and later work still require separate authorization.
 
 The following labels are used throughout:
 
@@ -494,6 +496,23 @@ server schema, IndexedDB version, localization or style changed.
 - **Evidence:** candidate red `7 failed / 117 passed`; final `136` focused / `632` full Angular,
   real isolated server `1/1`, real IndexedDB/offline `1/1`, lint/format, optimized web/native,
   unchanged i18n `3,609 / 3,609`, sole Alembic `20261029_0067` and one inspected recovery capture.
+
+### R3C.2 — Local photo boundary and explicit-destination correction
+
+**Current state:** local repository/package `PASS` on `codex/renovation-r3c2`; tested application
+code `41da37393245fd4a0e1b630b33fd64f98771243c`; independent acceptance pending. No backend,
+server schema, IndexedDB version, localization or style changed.
+
+- An actual local editor identity transition A → B invalidates A's displayed gallery, selected
+  photo and viewer before B becomes actionable. It releases only URLs owned by the abandoned view,
+  shows B-scoped loading, converts current B read failure into error/Retry and ignores obsolete
+  failures. Same-item refresh remains a separate episode.
+- The Collection-name link is an explicit current destination and carries only the authoritative
+  Collection and section. The top Back/Return link alone restores the saved source list. Existing
+  immutable snapshots, stale-query protection and safe fallback remain unchanged.
+- **Evidence:** required-base red `3 failed / 96 passed`; final `139` focused / `635` full Angular,
+  real isolated server `1/1`, two-item IndexedDB/offline `1/1`, lint/format, optimized web/native,
+  unchanged i18n `3,609 / 3,609`, sole Alembic `20261029_0067` and one inspected 320 px capture.
 
 ### R3D — Single-scope Collection Navigator
 

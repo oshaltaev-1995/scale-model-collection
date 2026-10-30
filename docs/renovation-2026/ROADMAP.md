@@ -207,19 +207,16 @@ release-candidate and production acceptance remain separate.
 
 ## R4 discovery and proposed sequence
 
-R4A is a documentation/source-discovery `PASS` from accepted R3 HEAD `a413214f...`. It confirms
+R4A is an independently accepted documentation/source-discovery `PASS` at `6e37cc7...`. It confirms
 that disposition/correction, terminal archive, 30-day Recently Deleted, restore and exact-generation
 purge already exist. The unresolved conflict is specifically a still-owned curated or duplicate
 item added by mistake: current rules would require a fabricated disposition and archive.
 
-[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md) remains
-`PROPOSED — OWNER DECISION REQUIRED`. R4A recommends a narrow explicit mistaken-entry exception on
-the existing recovery pipeline, preserving lifecycle/holding role and creating no disposition,
-financial event or transfer. If approved, the smallest R4B vertical slice should cover the exact
-constraint/API command, one progressive RU/EN Remove flow, existing restore/purge reuse,
-list/Analytics/public/share/Exchange regressions and a safe fresh recovery generation for deleted
-Portable rows. Local/offline recovery and real cross-account/multi-item transfer are separate
-decisions. R4A does not authorize R4B.
+[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md) Option A is approved and R4B
+implements the bounded server slice: exact deletion generations, owned/unarchived mistaken-entry
+recovery, unchanged terminal archive-first deletion, a guided RU/EN Remove flow and atomic fresh
+Portable deletion generations. Local/offline recovery and real cross-account/multi-item transfer
+remain separate decisions. R4B local `PASS` does not start R4 closeout or deployment.
 
 ## Cross-package invariants
 

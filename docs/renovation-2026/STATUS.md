@@ -4,10 +4,10 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R4A Lifecycle Discovery & Recoverable Removal Contracts — documentation/source
-discovery `PASS`; ADR-R4-001 remains `PROPOSED — OWNER DECISION REQUIRED`; R3F.1 and the cumulative
-planned functional R3 scope are independently accepted at
-`a413214f18c47896f735bf104e9297cb99889d2d`; stop boundary active
+**Current package:** R4B Recoverable Mistaken-entry Removal & Portable Recovery Safety — local
+`PASS`, independent acceptance pending; ADR-R4-001 Option A implemented on
+`codex/renovation-r4b`; R4A independently passed at
+`6e37cc7c35ad820aa6d9b8efd6ec10ec1649082d`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -48,10 +48,11 @@ required the bounded R3E.1 correction on `codex/renovation-r3e1`, with tested ap
 corrects independent draft/metadata findings on `codex/renovation-r3f1`, backend `7077553`, tested
 application `f0f7670`, browser/evidence harness `e4c658b`; independently accepted with cumulative R3
 at `a413214f18c47896f735bf104e9297cb99889d2d`; R4A adds documentation-only lifecycle/removal
-discovery and a proposed, unapproved ADR on `codex/renovation-r4a`; not merged or deployed
+discovery, and R4B implements the approved exact-generation mistaken-entry/Portable recovery slice
+on `codex/renovation-r4b`; not merged or deployed
 
-**Next package:** none authorized; an R4 implementation requires explicit ADR-R4-001 decisions and
-separate package approval; R5/R6/R7/R8 remain separate future approvals
+**Next package:** none authorized; R4 closeout/local recovery and R5/R6/R7/R8 remain separate future
+approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1156,8 +1157,8 @@ never automatic.
 
 ## Confirmed facts still requiring action
 
-1. Brief-recorded mistaken-entry deletion conflicts with the current authoritative
-   terminal-state/archive-first invariant.
+1. R4B resolves server mistaken-entry removal with an exact 30-day generation; local/offline
+   recovery remains a separate Owner decision.
 2. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
@@ -1166,10 +1167,8 @@ never automatic.
    the planned functional R3 scope closes at `a413214...`. Original `NEEDS FIX` findings remain
    historical. Analytics remains private, currency-separated and set-wise; R6/native-device/
    release/production acceptance is not implied.
-5. R4A found that server Portable restore of a recoverably deleted row copies deletion timestamps
-   without scheduling a new exact purge generation, and local IndexedDB has immediate deletion
-   rather than server recovery. These are explicit future compatibility gates, not silently fixed
-   by documentation.
+5. R4B gives valid deleted Portable copies a fresh exact generation/job atomically. Local IndexedDB
+   intentionally remains immediate deletion with truthful irreversible copy.
 
 ## Owner-approved future principle
 
@@ -1180,17 +1179,15 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Owner decisions requested before later packages
 
-- Decide the five bounded questions in proposed ADR-R4-001: policy shape, restore visibility/share/
-  offer behavior, audit-only versus collector-visible history, Portable deleted-row generation and
-  first-slice local scope.
+- Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
 - Approve or reject PRD-17 aggregation and specify all-sort, pagination, unavailable states,
   removal, refresh, and navigation; Wishlist remains separate.
 - Define opt-in discoverability and incoming-message policy for ADR-R5-001.
 
 ## Next gate
 
-Stop after the R4A documentation commit and normal branch push. ADR-R4-001 is not adopted and R4B,
-R5, R6, R7, R8, merge, release and deployment are not authorized automatically.
+Stop after R4B and normal branch push. R4 closeout/local recovery, R5, R6, R7, R8, merge, release
+and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

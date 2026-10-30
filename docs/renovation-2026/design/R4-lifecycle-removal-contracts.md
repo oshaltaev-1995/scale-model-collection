@@ -16,6 +16,21 @@ with the lifecycle, archive, recovery, Portable and local/offline contracts. The
 recommended mistaken-entry policy for R4B on 2026-10-30; implementation evidence remains separate.
 See [ADR-R4-001](../adr/ADR-R4-001-recoverable-mistaken-entry-removal.md).
 
+### R4B implementation outcome
+
+R4B implements the approved server contract with migration `20261030_0069`. The exact command is
+bound to a persisted `deletion_generation_id`, the prior generation and item `updated_at`; restore
+is bound to the current generation and exact `deleted_at`. One matching purge job and audit
+transition commit with deletion, and stale generations no-op or conflict rather than acting on a
+later removal. The database constraint now admits the three states in section 3 and no others.
+
+Portable restore validates source coherence, assigns one fresh 30-day generation to each new
+deleted copy, and commits the imported aggregate, purge job and durable apply result atomically.
+The item workspace provides one guided Remove decision, while Recently Deleted identifies an owned
+mistake versus terminal history and displays the effective deadline. Local deletion remains
+immediate and explicitly irreversible. See the R4B package/run report for executed evidence;
+independent acceptance and all production testing remain pending.
+
 This document uses these labels:
 
 - **implemented** — exact-base source plus an existing focused test proves the mechanism;

@@ -51,7 +51,8 @@ MVP quality means:
 - lifecycle `owned | sold | exchanged | gifted | lost | disposed`;
 - explicit void/correction for erroneous disposition;
 - `archived_at` independent of lifecycle and holding role;
-- archive/restore views and archive-first item deletion;
+- archive/restore views, archive-first real-outcome deletion, and explicit recoverable
+  `mistaken_entry` correction for owned records;
 - provisional soft delete, 30-day recovery, then asynchronous purge;
 - disposition never auto-archives: terminal records stay in Former Items until explicit archive;
 - only terminal items can be archived; unarchive changes visibility only;
@@ -214,7 +215,8 @@ historical MVP boundary. Its scope and gates are canonical in
 4. Add documentation → acquisition/packaging/photos/valuation/custom history.
 5. Move owned item between curated and duplicate without lifecycle change.
 6. Dispose → authoritative disposition + lifecycle change in one transaction → remain in Former Items → explicit archive if chosen.
-7. Archive → restore or explicit soft delete → recover within 30 days → asynchronous purge.
+7. Real outcome → optional archive → explicit soft delete, or owned item → explicit
+   `mistaken_entry` correction; recover within 30 days → asynchronous purge.
 8. Wishlist conversion → one item in selected/default collection.
 9. Export → background ZIP → time-limited private download with originals.
 

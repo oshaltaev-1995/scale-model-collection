@@ -541,19 +541,20 @@ comparison; Owner alone executes. See
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 
-**State:** `PROPOSED — OWNER DECISION REQUIRED` after R4A source discovery; no runtime rule changed.
+**State:** `OWNER-APPROVED` for R4B on 2026-10-30; implementation acceptance remains pending and
+production is unchanged/`NOT TESTED`.
 
-The present invariant allows archive/delete only after a terminal lifecycle event. A product-level
-mistake correction could be modelled with a dedicated removal ledger or as an explicit narrow
-exception. R4A recommends the exception: keep `owned` plus the prior curated/duplicate role, enter
+The prior invariant allowed archive/delete only after a terminal lifecycle event. The Owner chose
+the explicit narrow exception: keep `owned` plus the prior curated/duplicate role, enter
 the existing exact 30-day deletion generation without archive or disposition, and reuse current
 Recently Deleted, restore and purge. The terminal archive-first path remains unchanged.
 
-The Owner still must decide the policy option, restoration of prior visibility/share/Exchange
-eligibility, audit-only versus collector-visible removal history, fresh Portable recovery
-generation and whether local/offline immediate deletion stays separate in the first slice. See
-[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md). Until approval, current
-archive-first rules remain authoritative.
+In-place recovery preserves stored visibility/share/Exchange intent while every surface reapplies
+its own eligibility, consent and revocation rules. Operational audit is sufficient; no new removal
+ledger or collector timeline is introduced. A deleted Portable import receives new private IDs and
+one fresh 30-day generation/job. Local deletion remains immediate and separately described; local
+recovery is not part of R4B. See
+[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md).
 
 ### ADR-R5-001 — Discoverability, followers, and incoming messages
 

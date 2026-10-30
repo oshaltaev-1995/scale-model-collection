@@ -50,7 +50,12 @@ Archive is orthogonal to lifecycle and holding role. `archived_at` hides an item
 
 Disposition never auto-archives. A terminal item remains visible in Former Items until the user explicitly archives it. Only terminal items (`sold`, `exchanged`, `gifted`, `lost`, or `disposed`) can be archived. Unarchive changes only visibility. Voiding the active disposition restores `owned`, restores the holding role recorded before disposition, and clears archive.
 
-Normal user-facing permanent deletion of a `CollectionItem` is archive-first. Deletion is provisionally soft delete, a 30-day recovery window, then asynchronous purge. Nothing is automatically deleted.
+Normal removal after a real ownership outcome remains archive-first. An explicit `mistaken_entry`
+correction is the sole exception: an owned curated or duplicate item enters the same 30-day
+recoverable-deletion pipeline without a false disposition or archive. In both cases deletion is a
+provisional soft delete followed by asynchronous purge, and nothing is automatically selected for
+deletion. In-place recovery preserves stored visibility and share/Exchange intent, while every
+surface independently reapplies its current eligibility, consent and revocation rules.
 
 ### Description and private notes
 

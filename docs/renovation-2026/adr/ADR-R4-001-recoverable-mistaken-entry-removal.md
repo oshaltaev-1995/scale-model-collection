@@ -1,10 +1,10 @@
 # ADR-R4-001 — Recoverable Mistaken-entry Removal
 
-**Status:** `PROPOSED — OWNER DECISION REQUIRED`
+**Status:** `ACCEPTED — OWNER APPROVED FOR R4B`
 
 **Proposal date:** 2026-10-30
 
-**Package:** R4A source discovery and contract only
+**Package:** R4A source discovery; Owner decision adopted by R4B
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -44,11 +44,12 @@ exchange. `CollectionItemExchangeOffer` is durable offer intent and a `Dispositi
 is one item's outcome. The `transfers.py` module is import/export/Portable transfer, not physical
 ownership transfer.
 
-## Decision under review
+## Decision
 
 Adopt a **narrow policy exception on the existing recoverable-deletion pipeline** for an explicit
-collector command `mistaken_entry`. This is the recommended option, but it is not approved or
-implemented by R4A.
+collector command `mistaken_entry`. The Owner approved this option for R4B on 2026-10-30. R4A
+remains a documentation-only historical checkpoint; implementation and runtime evidence belong to
+R4B and do not imply deployment or production testing.
 
 The command would:
 
@@ -67,10 +68,9 @@ The existing terminal path remains unchanged: a real outcome is recorded as a di
 terminal item remains in Former Items, archive is explicit, and only then may the collector remove
 that historical record into Recently Deleted.
 
-### Proposed database invariant
+### Database invariant
 
-If this option is approved, the smallest constraint change is to admit exactly three coherent
-states:
+The constraint admits exactly three coherent states:
 
 1. active: `deleted_at IS NULL AND purge_after IS NULL`;
 2. terminal removal: both deletion timestamps are present, lifecycle is terminal and
@@ -82,8 +82,26 @@ The existing archive constraint remains unchanged. An owned item does not become
 to satisfy deletion. Mixed timestamp states, deleted-owned-and-archived state, and deleted-terminal-
 but-active state remain invalid.
 
-This requires one additive/replacement check-constraint migration if approved. It requires no new
+This requires one additive/replacement check-constraint migration. It requires no new
 lifecycle enum, no backfill and no generic event store.
+
+## Owner-approved policy details
+
+1. Option A is authoritative: an owned curated or duplicate item may enter the existing 30-day
+   recovery pipeline only through an explicit `mistaken_entry` command. It is not archived and no
+   disposition is fabricated.
+2. In-place restore preserves stored visibility and ShareLink/Exchange intent. Each public,
+   capability-share and Exchange surface independently reapplies its own current eligibility,
+   consent and revocation rules; restore creates no permission and cannot revive revoked or invalid
+   authority. The collector is warned before removal that still-valid surfaces may become available
+   again after restore.
+3. Existing operational audit is sufficient. R4B adds neither a removal ledger nor a generic event
+   store or collector-visible removal timeline.
+4. Server Portable import of a valid deleted row creates a private copy with new identifiers and one
+   fresh 30-day deletion generation plus its exact purge job. Source deletion timestamps are
+   evidence, not the effective deadline of the new copy.
+5. Local/offline deletion remains immediate in R4B and must say so truthfully. Local recovery needs
+   a separate Owner decision; R4B does not claim server/local parity or close the whole R4 programme.
 
 ## Alternatives considered
 
@@ -136,7 +154,7 @@ flag.
 This discards the approved recovery window, races with media cleanup, destroys meaningful history
 and creates a materially different privacy/reliability boundary.
 
-## Proposed transition contract
+## Transition contract
 
 | Starting state                               | Command                                  | Proposed result                                                             | History truth                                                    |
 | -------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -149,7 +167,7 @@ and creates a materially different privacy/reliability boundary.
 | recoverably deleted, deadline passed         | Restore                                  | conflict; worker owns the due purge boundary                                | no silent deadline extension                                     |
 | owned + active disposition race              | row lock orders commands                 | first committed valid transition wins; later incompatible command conflicts | never both mistaken removal and a new disposition                |
 
-### Repeat and concurrency semantics proposed for implementation
+### Repeat and concurrency semantics
 
 - The server, not the UI, validates the command purpose and starting state.
 - Lifecycle, holding-role, archive, remove and restore commands serialize on the exact item row.
@@ -197,20 +215,20 @@ Exchange-offer intent are not themselves a new consent grant. Restoring the exac
 entry would, under current predicates, make its previously public/share/offer state eligible again
 when all other current gates still pass.
 
-Whether restore should preserve that exact prior effective state or force visibility/offer
-revocation is a material Owner decision. The recommendation is **exact-state restoration with a
-visible warning before removal**, because silently changing visibility or stored intent is not a
-correction-only operation. If the Owner prefers private-on-restore, that requires an explicit
-persisted policy and must not be smuggled into the implementation.
+Restore preserves stored state and intent, with a visible warning before removal. Effective access
+is still derived separately: public pages apply public-profile/visibility policy, ShareLinks apply
+their capability and revocation policy, and Exchange applies its own consent/eligibility policy.
+No surface inherits another surface's prerequisites, and restore never mints a new grant.
 
 ### Portable ZIP v1.3 and local/offline
 
 Portable export currently includes soft-deleted server rows and their timestamps. Server Portable
 restore copies those fields to new IDs but does not enqueue a corresponding purge job. Copying an
-old deadline without a job is not a complete recovery contract. If Option A is approved, the
-recommended server policy is to restore a deleted archive row into a **fresh 30-day recovery
-generation with a new exact purge job**, preserving the archived state/purpose evidence but not a
-stale wall-clock deadline. This policy also requires Owner approval.
+old deadline without a job is not a complete recovery contract. The approved server policy imports
+a valid deleted row into a **fresh 30-day recovery generation with a new exact purge job**,
+preserving its coherent owned-versus-terminal state and trustworthy source evidence but not a stale
+wall-clock deadline. Legacy evidence that cannot establish a purpose remains unknown and is never
+relabelled as `mistaken_entry`.
 
 The local IndexedDB model has lifecycle/holding strings but no archive, Recently Deleted,
 background purge or recovery state. Local delete removes photos and the item immediately. Portable
@@ -241,22 +259,7 @@ they are not hidden behind help text.
 
 ## Consequences
 
-If approved, Option A supplies the smallest truthful vertical slice and reuses almost all current
-mechanisms. It does not solve a general transaction/exchange system, cross-account transfer, local
-recovery or broad R6 presentation work. It leaves the existing rules in force until a separately
-authorized implementation and migration pass their gates.
-
-## Owner decisions required
-
-1. Approve Option A, choose the dedicated ledger (Option B), or reject both.
-2. On restore, preserve the exact prior visibility/share/Exchange eligibility (recommended) or
-   force a separately specified private/revoked state.
-3. Is audit-only correction history sufficient (recommended), or must remove/restore be visible in
-   the collector timeline after restoration and purge?
-4. For Portable restore of a recoverably deleted row, create a fresh 30-day generation and purge
-   job (recommended), or choose another explicit policy.
-5. Keep local/offline delete immediate and clearly separate for the first slice (recommended), or
-   authorize a later local recovery design.
-
-Until these decisions are explicit, ADR-R4-001 remains `PROPOSED — OWNER DECISION REQUIRED` and
-the archive-first production invariant remains authoritative.
+Option A supplies the smallest truthful vertical slice and reuses almost all current mechanisms. It
+does not solve a general transaction/exchange system, cross-account transfer, local recovery or
+broad R6 presentation work. R4B must still pass its isolated implementation gates and independent
+acceptance; production remains unchanged and `NOT TESTED` under OPS-01.

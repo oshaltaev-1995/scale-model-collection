@@ -105,7 +105,7 @@ visibility:   active | archived_at set
 deletion:     active | soft-deleted/recoverable | purged
 ```
 
-`archived` is not lifecycle. A duplicate is owned stock in an ordinary collection. Owned items move between holding roles without a new item, acquisition, or disposition. Disposition preserves the prior role, transitions lifecycle, and never auto-archives. Only terminal items may be explicitly archived. Void restores `owned`, the prior role, and clears archive. Archive does not destroy history/media. Normal deletion is archive-first and nothing is automatically deleted.
+`archived` is not lifecycle. A duplicate is owned stock in an ordinary collection. Owned items move between holding roles without a new item, acquisition, or disposition. Disposition preserves the prior role, transitions lifecycle, and never auto-archives. Only terminal items may be explicitly archived. Void restores `owned`, the prior role, and clears archive. Archive does not destroy history/media. Real-outcome removal remains archive-first. The sole owned-state exception is an explicit `mistaken_entry` correction using the same recoverable-deletion pipeline without a false disposition/archive; nothing is automatically selected for deletion.
 
 ### Dates, money, notes, and packaging
 
@@ -539,7 +539,7 @@ MVP has narrow admin operations for account disable, session revocation, failed/
 
 ## 15. Delete and Retention
 
-Item archive is non-destructive and independent, accepts only terminal items, and is never an automatic result of disposition. Normal delete requires an archived terminal item, then provisional soft delete → 30-day recovery → asynchronous idempotent purge. Restore cancels only the matching deletion generation and leaves the item archived. Backups expire under retention policy instead of per-user rewriting. Final legal handling is required before public/commercial launch.
+Item archive is non-destructive and independent, accepts only terminal items, and is never an automatic result of disposition. A real-outcome delete requires an archived terminal item. An explicit owned `mistaken_entry` correction enters deletion without archive or disposition. Both use provisional soft delete → 30-day recovery → asynchronous idempotent purge. Restore cancels only the matching deletion generation: terminal items remain archived, while mistaken entries return owned and unarchived with their prior holding role. Stored visibility/share/Exchange intent is retained, but each projection rechecks its own current gates. Backups expire under retention policy instead of per-user rewriting. Final legal handling is required before public/commercial launch.
 
 ## 16. Deployment, Observability, and Recovery
 

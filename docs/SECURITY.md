@@ -462,7 +462,18 @@ Provisionally:
 - 30-day recovery window;
 - asynchronous idempotent purge.
 
-Collection-item deletion is archive-first and limited to archived terminal items. Nothing is automatically deleted. The durable purge job carries the owner, item, and deletion-generation identifiers; at execution it reauthorises/locks that exact generation, runs only after `purge_after`, and treats restore, replacement, or prior purge as an idempotent no-op. Purge includes canonical database records and, once media exists, storage objects according to an explicit ownership manifest. Backups expire under approved retention rather than being rewritten immediately for individual deletion. Final legal policy is required before public/commercial launch.
+Collection-item removal after a real ownership outcome is archive-first and limited to archived
+terminal items. The sole owned-state exception is an explicit authenticated-owner
+`mistaken_entry` correction for an unarchived curated or duplicate item; it creates no disposition
+and grants no administrative privilege. Nothing is automatically selected for deletion. The
+durable purge job carries owner, item, purpose and exact deletion-generation authority; execution
+reauthorises/locks that generation, runs only after `purge_after`, and treats restore, replacement
+or prior purge as an idempotent no-op. Restore preserves stored visibility/share/Exchange intent,
+but public, capability-share and Exchange paths each reapply their own current eligibility,
+consent and revocation rules. Purge includes canonical database records and storage objects under
+the explicit ownership manifest. Backups expire under approved retention rather than being
+rewritten immediately for individual deletion. Final legal policy is required before
+public/commercial launch.
 
 ## 16. Database, Network, and Containers
 

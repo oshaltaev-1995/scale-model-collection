@@ -591,7 +591,9 @@ Rules:
 - disposition never sets `archived_at`; terminal items remain in Former Items until explicit archive;
 - only terminal lifecycle states may be archived, and unarchive clears only `archived_at`;
 - voiding the active disposition restores `owned`, restores its recorded prior holding role, and clears archive;
-- normal item deletion is archive-first, then soft delete, 30-day recovery, then asynchronous purge;
+- removal after a real terminal outcome is archive-first; the only owned-state exception is an
+  explicit `mistaken_entry` correction, which creates no disposition or archive;
+- both paths use soft delete, 30-day recovery, then asynchronous purge;
 - no automatic deletion occurs;
 
 ## 8. Reference Taxonomies
@@ -1105,7 +1107,8 @@ Lock the immutable approved operation, verify it is not already applied, create 
 15. An immutable approved import operation is applied at most once.
 16. Portable export can cover multiple collections and includes original accepted photos.
 17. Original media remains private and canonical storage uses internal keys.
-18. Normal item deletion is archive-first and nothing is automatically deleted.
+18. Real-outcome removal is archive-first; explicit owned `mistaken_entry` correction alone may use
+    recoverable deletion without disposition/archive, and nothing is automatically deleted.
 19. Catalogue links are optional, removable, and non-authoritative; Catalogue never gates a physical
     Item and Catalogue deletion sets the link to `NULL`.
 20. Disposition does not auto-archive; archive accepts only terminal lifecycle states.

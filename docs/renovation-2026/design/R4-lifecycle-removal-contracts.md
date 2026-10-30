@@ -2,8 +2,8 @@
 
 **Discovery date:** 2026-10-30 (Europe/Helsinki)
 
-**Status:** source-verified current-state map plus a proposed implementation contract;
-ADR-R4-001 is `PROPOSED — OWNER DECISION REQUIRED`
+**Status:** R4A source-verified map plus Owner-approved R4B implementation contract;
+ADR-R4-001 is `ACCEPTED — OWNER APPROVED FOR R4B`
 
 **Exact accepted base:** `a413214f18c47896f735bf104e9297cb99889d2d`
 
@@ -11,10 +11,10 @@ ADR-R4-001 is `PROPOSED — OWNER DECISION REQUIRED`
 
 ## 1. Scope, authority and evidence labels
 
-R4A is documentation and source discovery only. It reconciles the cumulative accepted R3 code with
-the existing lifecycle, archive, recovery, Portable and local/offline contracts. It changes no
-runtime rule. The recommended mistaken-entry policy is specified in
-[ADR-R4-001](../adr/ADR-R4-001-recoverable-mistaken-entry-removal.md), but remains unapproved.
+R4A remains documentation and source discovery only. It reconciled the cumulative accepted R3 code
+with the lifecycle, archive, recovery, Portable and local/offline contracts. The Owner approved the
+recommended mistaken-entry policy for R4B on 2026-10-30; implementation evidence remains separate.
+See [ADR-R4-001](../adr/ADR-R4-001-recoverable-mistaken-entry-removal.md).
 
 This document uses these labels:
 
@@ -70,14 +70,15 @@ candidate or test production.
    item. Unarchive changes only that visibility.
 7. Voiding an active disposition preserves the row, restores `owned`, restores its saved prior
    holding role and clears archive.
-8. Normal removal is terminal → explicit archive → soft delete → 30-day recovery → asynchronous
-   purge. Nothing is automatically selected for deletion.
+8. Real-outcome removal is terminal → explicit archive → soft delete. Explicit `mistaken_entry`
+   alone permits owned/unarchived → soft delete without a fabricated outcome. Both use 30-day
+   recovery → asynchronous purge; nothing is automatically selected for deletion.
 9. Deleted rows are owner-private Recently Deleted records. Restore before the deadline keeps the
    same item identity and leaves a terminal item archived.
 10. Personal financial/media facts remain owner-scoped. Public/share/Exchange projection is a
     derived current-state gate, not a copied permission.
 
-These rules remain authoritative unless an approved later package changes them.
+These Owner-approved rules are the R4B implementation contract.
 
 ## 4. Exact source map
 
@@ -195,9 +196,10 @@ not copied data or an ownership grant.
 
 Every existing public/share/offer path re-evaluates current owner/profile/resource visibility and
 archive/deletion. Deletion therefore withholds projection without destroying stored consent/intent.
-Under the recommended exact restoration, a restored owned item may become eligible again if its
-original visibility, ShareLink and offer still satisfy every gate. This consequence must be stated
-before confirmation and is an Owner decision in ADR-R4-001.
+Under exact restoration, a restored owned item may become eligible again if its stored visibility,
+ShareLink and offer still satisfy that surface's own gates. Public pages, capability ShareLinks and
+Exchange do not inherit one another's prerequisites. Revoked links, withdrawn consent and invalid
+permissions remain ineffective. This consequence must be stated before confirmation.
 
 ### Portable v1.3
 
@@ -207,10 +209,10 @@ That is a concrete compatibility defect for deleted archives, not a reason to we
 Existing v1.3 tests cover issue-number compatibility and ordinary media/role/order round trips but
 not this state.
 
-Recommended future rule: a deleted archive row restores into a fresh 30-day generation with a new
+Approved R4B rule: a valid deleted row imports into a fresh 30-day generation with a new
 exact purge job, never an expired copied wall-clock deadline. Old archives without a removal-purpose
 field require an honest legacy classification from coherent row state; they must not be silently
-called “mistaken entry.” This rule remains part of the Owner decision.
+called “mistaken entry.”
 
 ### Local/offline
 
@@ -219,9 +221,9 @@ not enforce a server deleted state. R4 must keep local and server labels/actions
 sending local IDs to server endpoints and avoid claiming recovery on a closed/offline device.
 Portable ZIP remains the explicit bridge; no sync or local/server union is authorized.
 
-## 8. Proposed mistaken-entry contract
+## 8. Approved mistaken-entry contract
 
-Subject to Owner approval, an owned curated or duplicate item may enter the same 30-day Recently
+An owned curated or duplicate item may enter the same 30-day Recently
 Deleted projection through an explicit `mistaken_entry` command without disposition or archive.
 The item remains `owned`, keeps its holding role and same UUID, and becomes unavailable everywhere
 except owner recovery/export surfaces until restore or purge.
@@ -361,15 +363,8 @@ Exchange offer intent plus per-item dispositions is not that transaction. Do not
 | local/offline                                               | explicit immediate local-delete wording unless a separate recovery slice is approved                  |
 | R3 regressions                                              | dirty drafts, A/B fences, photo resolver, exact return context and Analytics scope/settings preserved |
 
-## 12. Decisions and stop boundary
+## 12. Decision and stop boundary
 
-Owner decisions are limited to the five questions in ADR-R4-001: policy option, restoration of
-visibility/share/offer eligibility, audit-only versus collector-visible removal history, Portable
-deleted-row restore generation and local/offline scope.
-
-Until those decisions and an implementation package are explicitly authorized:
-
-- owned mistaken-entry deletion remains unavailable;
-- the terminal/archive-first invariant remains authoritative;
-- no migration, runtime/API change, transfer engine or local recovery is approved;
-- production remains unchanged and `NOT TESTED` under OPS-01.
+The five ADR-R4-001 decisions are approved for R4B. This authorizes the bounded server recovery,
+Portable safety and truthful UI slice only. It does not authorize a transfer engine, local recovery,
+R4 closeout or any later package. Production remains unchanged and `NOT TESTED` under OPS-01.

@@ -43,6 +43,10 @@ loss and permission-reappearance consequences, and a deadline-labelled Recently 
 No horizontal overflow was found in the checked narrow confirmation. The screenshots are synthetic
 and contain no real user data. SHA-256 values are in the evidence manifest.
 
+Evidence archive: `artifacts/renovation-2026/R4B-20261030-01.zip`; SHA-256
+`dbdd879cdc60990b524dc72c782713ee7e08933ea54e7c456b6da8df969e10ba`. The archive passed
+`unzip -t` and contains a non-circular payload hash manifest.
+
 ## Cleanup and limitations
 
 Exact fixture cleanup removed all six known Garage objects and fixture rows; the isolated automation

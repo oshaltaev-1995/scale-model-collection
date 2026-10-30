@@ -26,7 +26,13 @@ from scale_model_collection.catalogue_display_names import (
 )
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.config import Settings
-from scale_model_collection.models import PublicProfile, User, UserBlock
+from scale_model_collection.models import (
+    PublicProfile,
+    PublicProfileStatus,
+    User,
+    UserBlock,
+    UserStatus,
+)
 from scale_model_collection.privacy import public_identity_available
 from scale_model_collection.public_exchange import (
     EligibleExchangeOffer,
@@ -161,9 +167,23 @@ async def project_public_exchange_offers(
         locale=locale,
     )
     blocked_owner_ids: set[UUID] = set()
+    viewer_can_message = False
     if viewer_user_id is not None:
         owner_ids = {row.owner.id for row in rows if row.owner.id != viewer_user_id}
         if owner_ids:
+            viewer_can_message = bool(
+                await session.scalar(
+                    select(PublicProfile.id)
+                    .join(User, User.id == PublicProfile.owner_user_id)
+                    .where(
+                        PublicProfile.owner_user_id == viewer_user_id,
+                        PublicProfile.status == PublicProfileStatus.ACTIVE,
+                        current_public_profile_consent_predicate(PublicProfile),
+                        User.status == UserStatus.ACTIVE,
+                        User.deleted_at.is_(None),
+                    )
+                )
+            )
             block_rows = (
                 await session.execute(
                     select(UserBlock.blocker_user_id, UserBlock.blocked_user_id).where(
@@ -191,7 +211,7 @@ async def project_public_exchange_offers(
             return "sign_in"
         if row.owner.id == viewer_user_id:
             return "self"
-        if row.owner.id in blocked_owner_ids:
+        if not viewer_can_message or row.owner.id in blocked_owner_ids:
             return "messaging_unavailable"
         return "available"
 

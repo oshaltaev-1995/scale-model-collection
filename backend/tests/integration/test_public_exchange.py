@@ -402,6 +402,49 @@ async def test_proposal_state_is_viewer_specific_symmetric_and_does_not_hide_off
         )
         assert restored.json()["proposal_state"] == "available"
 
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as no_profile:
+        no_profile_headers = await _register_verify_login(
+            no_profile,
+            database,
+            settings,
+            email="proposal-no-profile@example.com",
+        )
+        profile_page = await no_profile.get(
+            "/api/v1/public-profiles/proposal-owner/exchange-offers"
+        )
+        public_item = await no_profile.get(
+            f"/api/v1/public-profiles/proposal-owner/items/{item_id}/exchange-offer"
+        )
+        catalogue_page = await no_profile.get(
+            f"/api/v1/catalogue/items/{catalogue_id}/exchange-offers",
+            headers=no_profile_headers,
+        )
+        for response in (profile_page, public_item, catalogue_page):
+            assert response.status_code == 200, response.text
+        projected = [
+            profile_page.json()["items"][0],
+            public_item.json(),
+            catalogue_page.json()["items"][0],
+        ]
+        assert {row["offer_id"] for row in projected} == {public_item.json()["offer_id"]}
+        assert {row["proposal_state"] for row in projected} == {"messaging_unavailable"}
+
+        rejected_send = await no_profile.post(
+            "/api/v1/direct-conversations",
+            headers=no_profile_headers,
+            json={
+                "target_handle": "proposal-owner",
+                "body": "This sender has no active public profile.",
+                "client_message_id": str(uuid4()),
+                "context": {
+                    "kind": "exchange_offer",
+                    "offer_id": public_item.json()["offer_id"],
+                },
+            },
+        )
+        assert rejected_send.status_code == 409
+        assert rejected_send.json()["detail"]["code"] == "MESSAGING_UNAVAILABLE"
+
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as guest:
         anonymous = await guest.get(
             f"/api/v1/public-profiles/proposal-owner/items/{item_id}/exchange-offer"

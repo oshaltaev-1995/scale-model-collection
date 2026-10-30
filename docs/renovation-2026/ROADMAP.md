@@ -173,11 +173,15 @@ implemented, missing and proposed behavior and retain the remaining separate aut
    v1.3 restores primary/order; no server schema or IndexedDB version changed. Tested application
    `cfb7ae77b9ddb085cadf8b7a90b12cd809b58dee`; production `NOT TESTED`. Broad visual-system polish
    remains R6.
-3. **R3D — Single-scope Collection Navigator (local `PASS`, independent acceptance pending).** The
+3. **R3D — Single-scope Collection Navigator (independent `NEEDS FIX`; bounded R3D.1 local `PASS`,
+   independent acceptance pending).** The
    existing one-Collection page/API now retain prior filters/natural sorts and add exact/date/
    seller/price/presence semantics, canonical Apply/Clear/Refresh/Back/Forward/item-return URL state,
    and optional private personal issue parity. Tested application: `f5d63bd...`; sole head
-   `20261030_0068`; production `NOT TESTED`.
+   `20261030_0068`; production `NOT TESTED`. R3D.1 corrects target-Collection/category replay,
+   canonical/legacy precedence, compatible absence, closed-filter price recovery and expanded
+   filter geometry, and closes the requested Portable/performance evidence gaps without a schema
+   or scope expansion. Tested correction: `82ec792...`; harness: `14cf89a...`.
 4. **R3E — Selected-owned Collection browsing.** Apply the same bounded Navigator to one, several
    or all owned server Collections with all-or-nothing ownership validation, stable server paging
    and identity by physical `CollectionItem`.

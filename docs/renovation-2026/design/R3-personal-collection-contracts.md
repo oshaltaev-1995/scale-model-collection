@@ -4,8 +4,8 @@
 
 **Status:** R3A source-verified contract and implementation plan; cumulative R3B independently
 accepted at `57fda5ac552df68854d4a9d5d69e7469307451e4`; cumulative R3C independently accepted at
-`6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; R3D one-Collection Navigator is local `PASS` pending
-independent acceptance
+`6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; independent review marked original R3D `NEEDS FIX`;
+the bounded R3D.1 correction is local `PASS` pending independent acceptance
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -528,6 +528,23 @@ server schema, IndexedDB version, localization or style changed.
 - **Evidence:** `79` relevant backend tests; `159` focused / `639` full Angular; one real isolated
   browser journey; RU/EN `3,658 / 3,658`; optimized web/native; constant five-query pages and
   measured plans over 10,000 items. Plans did not justify another index.
+
+### R3D.1 — Navigator state/filter/layout correction
+
+- **Current state:** original R3D is independently `NEEDS FIX`; R3D.1 is local repository/package
+  `PASS` on `codex/renovation-r3d1`, application `82ec792dcb6c2683f8122a902ec5e2a888e52318`,
+  pending independent acceptance.
+- **Canonical precedence:** canonical `collection` and its applied state win over a compatibility
+  key. A legacy `collectionId + returnContext` link may restore its valid bounded snapshot.
+- **Replay:** target Collection and its category apply atomically. Explicit selector changes clear
+  Collection-local category; Back/Forward/item return preserve the route's category.
+- **Absence:** `acquisition_state=missing` is compatible with missing date/seller/price facets and
+  seller/date ordering. Actual/present details, ranges/currency and price sorting remain conflicts.
+- **Presentation:** closed-filter price recovery opens the disclosure, restores the visible applied
+  sort and focuses currency; expanded desktop filters span a full second row without overflow.
+- **Evidence:** affected Angular `145/145`, full `645/645`, PostgreSQL `14/14 + 2/2`, real browser
+  `1/1 + 1/1`, cross-runtime and old-archive Portable evidence, page-size `1/24` and count plan,
+  four inspected originals; sole head remains `20261030_0068`.
 
 ### R3E — Selected-owned Collection browsing
 

@@ -2,7 +2,8 @@
 
 **Date:** 2026-10-30
 
-**Status:** local repository/package `PASS`; independent acceptance pending
+**Status:** original local repository/package `PASS`; subsequent independent review `NEEDS FIX`;
+bounded correction tracked by R3D.1
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 

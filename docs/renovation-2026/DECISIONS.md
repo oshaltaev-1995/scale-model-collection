@@ -1,7 +1,8 @@
 # Renovation Decision Register
 
 **Status:** updated through independent acceptance of the planned R2 functional scope and
-cumulative R3C, plus local R3D one-Collection Navigator `PASS` pending independent acceptance.
+cumulative R3C, plus original R3D independently `NEEDS FIX` and bounded R3D.1 local `PASS` pending
+independent acceptance.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -29,7 +30,7 @@ package.
 | PRD-15 | R7 may prepare/QA/recommend candidates, but manual upload stays equal and Owner explicitly publishes.                                             | `OWNER-APPROVED` integration direction on 2026-10-27; factory not run or changed.                                                                                                | One CatalogueMedia system, narrow service authority, source/rule/model evidence, no auto-publication, dry-run and rollback.                                                               |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`.                                                                                                                                                      | R5 interaction map before visual work.                                                                                                                                                    |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `BRIEF-RECORDED PROPOSAL`, pending detailed sign-off.                                                                                                                            | ADR-R5-002 defines aggregation, pagination, unavailable states, removal, refresh, and navigation; Wishlist remains separate.                                                              |
-| PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED` direction on 2026-10-28; R3D single-Collection Navigator is local `PASS`, not deployed; R3E/R3F remain unimplemented.                                           | Preserve R3D exact/date/price/seller/URL contracts; separately approve ownership-checked selected-Collection browse and Analytics in R3E/R3F.                                               |
+| PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED` direction on 2026-10-28; original R3D is independently `NEEDS FIX`; R3D.1 correction is local `PASS`, not deployed; R3E/R3F remain unimplemented.                | Preserve corrected R3D.1 exact/date/price/seller/URL contracts; separately approve ownership-checked selected-Collection browse and Analytics in R3E/R3F.                                  |
 
 ## Owner-approved programme principle
 
@@ -117,7 +118,9 @@ no inference/backfill/uniqueness) and the label **Acquisition price / Цена �
 recorded `Acquisition.price` for every acquisition type. Numeric range/sort requires one explicit
 currency; zero is present, null is missing, no FX is implied and Analytics remains purchase-only.
 These decisions apply from R3D and do not retrospectively convert R3A's proposal into prior
-approval. R3D is local `PASS` on `codex/renovation-r3d`, production `NOT TESTED`.
+approval. Independent review marked original R3D `NEEDS FIX`; the bounded R3D.1 correction is
+local `PASS` on `codex/renovation-r3d1`, pending independent acceptance. Production remains
+`NOT TESTED`.
 
 No later R3 implementation package begins automatically.
 

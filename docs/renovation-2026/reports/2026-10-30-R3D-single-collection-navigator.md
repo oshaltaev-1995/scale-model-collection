@@ -2,7 +2,8 @@
 
 **Run date:** 2026-10-30
 
-**Verdict:** local repository/package `PASS`; independent acceptance pending
+**Verdict:** original local repository/package `PASS`; subsequent independent review `NEEDS FIX`;
+bounded correction tracked by R3D.1
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -74,7 +75,8 @@ states have no document-width overflow.
 
 ## Performance and migration evidence
 
-The 10k fixture kept query count fixed at five for 100-row and 10,000-row pages. Large-dataset
+The 10k fixture kept query count fixed at five across datasets of 100 and 10,000 records; every
+response page contained at most 24 rows. Large-dataset
 latencies were `13.707–16.906 ms` with approximately `23 kB` page responses. PostgreSQL plans for
 price, interval and exact issue completed in `2.937–3.653 ms`; no measured plan justified an index.
 The exact fixture owner cascade left `0` users, `0` items and `0` acquisitions.

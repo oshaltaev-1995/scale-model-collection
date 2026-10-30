@@ -4,8 +4,9 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3D Single-Collection Navigator — local repository/package `PASS`,
-independent acceptance pending; stop boundary active
+**Current package:** R3D.1 Navigator State, Filter Truthfulness & Layout Corrections — local
+repository/package `PASS`, independent acceptance pending; original R3D is independently
+`NEEDS FIX`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -31,7 +32,10 @@ groups but required the bounded R3C.2 gallery-boundary/explicit-navigation corre
 `41da37393245fd4a0e1b630b33fd64f98771243c`; cumulative R3C independently accepted at
 `6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; R3D implements the bounded one-Collection Navigator on
 `codex/renovation-r3d`, with tested application code
-`f5d63bdc99725e711e430ccd2e3f21a08c8c8b92`; not merged or deployed
+`f5d63bdc99725e711e430ccd2e3f21a08c8c8b92`; independent review retained its results but marked it
+`NEEDS FIX`; R3D.1 closes the bounded findings on `codex/renovation-r3d1`, with tested application
+`82ec792dcb6c2683f8122a902ec5e2a888e52318` and browser/evidence harness
+`14cf89a9ae70a628d017d6cabf6652d0b7f14c6f`; not merged or deployed
 
 **Next package:** none authorized; R3E selected-owned Collection browsing is the recommended next
 bounded slice, while R3F, R6 and R7 remain separate future approvals
@@ -896,8 +900,9 @@ unchanged and `NOT TESTED`.
 ## R3D outcome
 
 Cumulative R3C is independently accepted at the required R3D base
-`6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`. R3D is local repository/package `PASS`, pending
-independent acceptance:
+`6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`. R3D completed locally, but independent review marked
+it `NEEDS FIX` for canonical Collection/category replay, legacy-link precedence, compatible
+absence filtering, closed-filter recovery, expanded-panel geometry and bounded evidence gaps:
 
 - the existing owner-private one-Collection list now supports inclusive acquisition/production
   interval overlap, known/unknown/missing dates, exact model/personal issue/seller, acquisition/
@@ -929,6 +934,38 @@ were inspected. Exact fixture cleanup left no targeted accounts/items/acquisitio
 Tested application code is `f5d63bdc99725e711e430ccd2e3f21a08c8c8b92`. Production and real user,
 Catalogue, Collection and media data remain unchanged and `NOT TESTED`. R3E/R3F have not started.
 
+## R3D.1 corrective outcome
+
+R3D.1 is local repository/package `PASS`, pending independent acceptance:
+
+- canonical replay signs and requests the route's target Collection; real A → B → Back A →
+  Forward B retains each Collection-local category without an intermediate unfiltered request;
+- canonical `collection` state wins over a compatibility key, while valid legacy
+  `collectionId + returnContext` links still restore their bounded snapshot;
+- `acquisition_state=missing` permits compatible missing date/seller/price facets and
+  seller/acquisition-date sorts, while exact/present/range/currency/price-sort contradictions
+  retain bounded `422` responses;
+- acquisition-price recovery opens Filters, focuses currency and returns the visible sort control
+  to the actually applied sort; an explicit currency then enables real decimal price ordering;
+- expanded filters use a full-width second row on desktop and bounded single-column mobile layout;
+- new/legacy Portable v1.3 issue evidence covers server → local → server, absent-key null restore
+  and offline local editing without a format or schema change.
+
+Final gates report affected Angular `145/145`, full Angular `645/645`, PostgreSQL `14/14 + 2/2`,
+real browser `1/1 + 1/1`, RU/EN `3,658 / 3,658`, Ruff/format/mypy/lint and optimized web/native
+builds passing. Initial bundle is `680.96 kB`, `+0.41 kB` from R3D. Sole Alembic head remains
+`20261030_0068` with no drift.
+
+The corrected 10k evidence compares datasets, not 10k-row pages. Page sizes `1` and `24` both use
+five SQL statements and report the same total; the representative count plan completed in
+`3.276 ms`. Four settled originals across RU/EN, Light/Dark and 1440/768/390/320 were inspected.
+Exact fixture cleanup completed `8/8` object deletes, left no targeted accounts and stopped the
+automation stack.
+
+Tested application code is `82ec792dcb6c2683f8122a902ec5e2a888e52318`; browser/evidence harness
+is `14cf89a9ae70a628d017d6cabf6652d0b7f14c6f`. Production remains unchanged and `NOT TESTED`.
+R3E/R3F have not started.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -946,10 +983,10 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. Cumulative R3B and R3C are independently accepted. R3D's one-Collection Navigator is locally
-   complete and pending independent acceptance. Separately authorized R3E/R3F packages must address
-   ownership-checked selected-collection browsing/Analytics without N+1, cross-currency totals,
-   private-media or financial disclosure.
+4. Cumulative R3B and R3C are independently accepted. Original R3D is independently `NEEDS FIX`;
+   R3D.1 is locally complete and pending independent acceptance. Separately authorized R3E/R3F
+   packages must address ownership-checked selected-collection browsing/Analytics without N+1,
+   cross-currency totals, private-media or financial disclosure.
 
 ## Owner-approved future principle
 
@@ -967,7 +1004,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the R3D documentation commit and normal branch push. R3E–R3F, R4, R5, R6, R7, merge,
+Stop after the R3D.1 documentation commit and normal branch push. R3E–R3F, R4, R5, R6, R7, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

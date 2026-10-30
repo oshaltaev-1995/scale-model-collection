@@ -4,11 +4,12 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R4B.2 Portable Cancellation Cleanup & Acceptance Evidence — local `PASS`,
-independent acceptance pending on `codex/renovation-r4b2`; R4B.1 remains historical local `PASS` /
-independent `NEEDS FIX` at `9a147c7e751cbe123305615de2166e79383e12a9`; original R4B remains
-historical local `PASS` / independent `NEEDS FIX`; ADR-R4-001 Option A is unchanged; R4A
-independently passed at `6e37cc7c35ad820aa6d9b8efd6ec10ec1649082d`; stop boundary active
+**Current package:** R4B.3 Portable Adoption Cancellation Fence — local `PASS`, independent
+acceptance pending on `codex/renovation-r4b3`; R4B.2 remains historical local `PASS` / independent
+`NEEDS FIX` at `0d5d2bc2095bae447e67b7cc9163fb9f5e10d118` for the single transaction-exit
+race now corrected; R4B.1 and original R4B retain their historical dispositions; ADR-R4-001 Option
+A is unchanged; R4A independently passed at `6e37cc7c35ad820aa6d9b8efd6ec10ec1649082d`;
+stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -51,9 +52,11 @@ application `f0f7670`, browser/evidence harness `e4c658b`; independently accepte
 at `a413214f18c47896f735bf104e9297cb99889d2d`; R4A adds documentation-only lifecycle/removal
 discovery, R4B implements the approved exact-generation mistaken-entry/Portable recovery slice,
 R4B.1 closes independent Portable overlap/list-continuity/generation-reuse findings at tested
-application/browser harness `28f01906769a52f584df429f52300e00bc7c16cd`, and R4B.2 closes the
-remaining cancellation/continuing-S3-write boundary with tested backend application `e5180da` and
-browser/evidence harness `452ba17` on `codex/renovation-r4b2`; not merged or deployed
+application/browser harness `28f01906769a52f584df429f52300e00bc7c16cd`, R4B.2 closes the
+continuing-S3-write boundary with tested backend application `e5180da` and browser/evidence harness
+`452ba17`, and R4B.3 closes the remaining adoption transaction-exit race with tested backend
+application `7471f434d361ec2d6f9a47d41c27e481a84f9f59` on `codex/renovation-r4b3`; not merged or
+deployed
 
 **Next package:** none authorized; R4 closeout/local recovery and R5/R6/R7/R8 remain separate future
 approvals
@@ -1131,11 +1134,11 @@ report remain accurate records of their respective dates.
 
 ## R4A outcome
 
-R4A is a documentation/source-discovery package `PASS`. It changes no application source, schema,
-migration, runtime configuration, dependency, test or data. The source-backed contract is
-[R4 Lifecycle and Recoverable Removal Contracts](design/R4-lifecycle-removal-contracts.md), and
-[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md) remains
-`PROPOSED — OWNER DECISION REQUIRED`.
+R4A is a documentation/source-discovery package `PASS`. It changed no application source, schema,
+migration, runtime configuration, dependency, test or data. At that historical checkpoint, the
+source-backed contract was created and
+[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md) remained
+`PROPOSED — OWNER DECISION REQUIRED`; the Owner subsequently accepted it for R4B.
 
 Discovery confirms that disposition/correction, terminal archive, 30-day Recently Deleted,
 same-identity restore, exact-generation worker purge, private-media retention and deletion-aware
@@ -1147,10 +1150,11 @@ R4A recommends an explicit mistaken-entry exception on the existing recovery pip
 new lifecycle or fake disposition. It also records two compatibility boundaries that must be fixed
 or explicitly scoped in a later implementation: server Portable restore can copy deletion
 timestamps without creating a purge job, while local IndexedDB deletion is immediate and has no
-Recently Deleted/background worker. No R4 runtime policy is approved or implemented by this
-package. Alembic remains `20261030_0068`; production remains unchanged and `NOT TESTED`.
+Recently Deleted/background worker. R4A itself approved or implemented no runtime policy; later
+R4B–R4B.3 outcomes are recorded separately below. Alembic at R4A remained `20261030_0068`;
+production was unchanged and `NOT TESTED`.
 
-## R4B / R4B.1 / R4B.2 outcome
+## R4B / R4B.1 / R4B.2 / R4B.3 outcome
 
 R4B implemented the approved ADR-R4-001 mistaken-entry path and migration `20261030_0069`. Its
 original local results remain valid historical evidence, but independent review marked the package
@@ -1185,10 +1189,24 @@ product-policy change.
 R4B.2 final direct evidence at backend application `e5180da` and browser/evidence harness
 `452ba17` includes the exact-base `3 failed / 1 passed` red baseline, five green cancellation
 regressions, one final non-overlapping selector command with `23 passed`, Ruff/mypy, one real
-isolated browser journey and two inspected settled Dark originals. Unchanged frontend application
-gates are inherited by exact R4B.1 provenance rather than rerun. Sole/current Alembic remains
-`20261030_0069`; independent R4B.2 acceptance is pending. Production remains unchanged and
-`NOT TESTED`.
+isolated browser journey and two inspected settled Dark originals. Independent review accepted its
+continuing-`PUT`, deferred-write, exact-identity, owned-lifecycle, visual and evidence corrections,
+but records R4B.2 `NEEDS FIX` at `0d5d2bc...`: cleanup could query references and delete objects
+while SQLAlchemy's shielded PostgreSQL transaction exit was still committing them.
+
+R4B.3 gives database adoption its own task and makes cleanup wait for its conclusive commit or
+rollback outcome. A bounded unknown outcome retains exact restore/attempt/key identity and is
+reconciled by a strongly referenced task; ambiguity never becomes proof of rollback. The actual
+PostgreSQL/Garage exact-base regression failed with cleanup first and all four committed objects
+missing. The corrected commit, rollback and deferred cases pass `3/3`, all cancellation cases pass
+`8/8`, and the final exact selector set passes `26/26` at tested backend application
+`7471f434d361ec2d6f9a47d41c27e481a84f9f59`. Ruff format/check (`470` files), strict mypy (`177`
+sources) and Alembic current/heads/drift pass; sole/current head remains `20261030_0069`.
+
+Frontend application and harness are unchanged, so Angular `683/683`, RU/EN `3,697/3,697`,
+optimized web/native builds, one real browser journey and the two settled Dark originals are
+inherited at exact R4B.1/R4B.2 provenance rather than rerun. Independent R4B.3 acceptance is
+pending. Production remains unchanged and `NOT TESTED`.
 
 ## Production Freeze
 
@@ -1201,9 +1219,9 @@ never automatic.
 
 ## Confirmed facts still requiring action
 
-1. Corrected R4B.2 resolves server mistaken-entry removal with an exact 30-day generation,
-   attempt-owned Portable media and graceful cancellation reconciliation; local/offline recovery
-   remains a separate Owner decision.
+1. Corrected R4B.3 resolves server mistaken-entry removal with an exact 30-day generation,
+   attempt-owned Portable media, graceful upload cancellation reconciliation and an adoption
+   commit/rollback fence; local/offline recovery remains a separate Owner decision.
 2. Unified Saved is a pending aggregate-UX proposal over existing saves, not a data-recovery task
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
@@ -1212,9 +1230,9 @@ never automatic.
    the planned functional R3 scope closes at `a413214...`. Original `NEEDS FIX` findings remain
    historical. Analytics remains private, currency-separated and set-wise; R6/native-device/
    release/production acceptance is not implied.
-5. R4B.2 preserves a fresh exact generation/job for valid deleted Portable copies and makes
-   overlapping, failed and gracefully cancelled upload cleanup winner-safe. Local IndexedDB
-   intentionally remains immediate deletion with truthful irreversible copy.
+5. R4B.3 preserves a fresh exact generation/job for valid deleted Portable copies and makes
+   overlapping, failed and gracefully cancelled upload/adoption cleanup winner-safe. Local
+   IndexedDB intentionally remains immediate deletion with truthful irreversible copy.
 
 ## Owner-approved future principle
 
@@ -1232,7 +1250,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R4B.2 and normal branch push. R4 closeout/local recovery, R5, R6, R7, R8, merge, release
+Stop after R4B.3 and normal branch push. R4 closeout/local recovery, R5, R6, R7, R8, merge, release
 and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

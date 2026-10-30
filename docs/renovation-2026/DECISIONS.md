@@ -541,8 +541,9 @@ comparison; Owner alone executes. See
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 
-**State:** `ACCEPTED` and implemented by bounded R4B on 2026-10-30; local `PASS`, independent
-acceptance pending; production is unchanged/`NOT TESTED`.
+**State:** `ACCEPTED`; implemented by bounded R4B and corrected through R4B.3 on 2026-10-30;
+cumulative corrected implementation local `PASS`, independent R4B.3 acceptance pending;
+production is unchanged/`NOT TESTED`.
 
 The prior invariant allowed archive/delete only after a terminal lifecycle event. The Owner chose
 the explicit narrow exception: keep `owned` plus the prior curated/duplicate role, enter

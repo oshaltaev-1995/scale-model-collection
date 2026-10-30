@@ -3,7 +3,7 @@
 **Discovery date:** 2026-10-30 (Europe/Helsinki)
 
 **Status:** R4A source-verified map plus Owner-approved R4B implementation contract and bounded
-R4B.1/R4B.2 safety corrections; ADR-R4-001 is `ACCEPTED — OWNER APPROVED FOR R4B`
+R4B.1/R4B.2/R4B.3 safety corrections; ADR-R4-001 is `ACCEPTED — OWNER APPROVED FOR R4B`
 
 **Exact accepted base:** `a413214f18c47896f735bf104e9297cb99889d2d`
 
@@ -64,8 +64,25 @@ If the write exceeds the foreground bound, an in-process reconciliation retains 
 reference and exact restore/attempt/key identity. A failed exact delete emits the same actionable
 identity for retry. This is not a general durable cleanup queue and does not claim protection from
 abrupt host loss. Final local evidence is `PASS` at tested backend application `e5180da` and
-browser/evidence harness `452ba17`; independent R4B.2 acceptance remains pending. No model or
-migration changed; sole/current head remains `20261030_0069`.
+browser/evidence harness `452ba17`. Independent review accepted those correction groups but
+recorded R4B.2 `NEEDS FIX` at `0d5d2bc2095bae447e67b7cc9163fb9f5e10d118` for the transaction-exit
+race addressed below. No model or migration changed; sole/current head remains `20261030_0069`.
+
+### R4B.3 adoption cancellation correction
+
+R4B.3 preserves the accepted upload and cleanup behavior while fencing the database adoption
+outcome. `apply_restore` owns a separate adoption task; caller cancellation does not cancel that
+task. Destructive cleanup now waits for the task to complete transaction commit or rollback. A
+successful outcome exposes committed owner references before reference-aware cleanup, while a
+non-cancelled exception proves transaction rollback before unadopted attempt keys are deleted.
+
+If that exact outcome does not settle within the foreground bound, a strongly referenced
+in-process reconciliation retains restore/attempt/key identity and defers cleanup. A cancelled
+adoption task remains ambiguous because SQLAlchemy's shielded transaction exit may outlive it;
+objects are retained and logged rather than treated as rolled back. The abrupt process/host-loss
+limitation remains. Local evidence is `PASS` at tested backend application
+`7471f434d361ec2d6f9a47d41c27e481a84f9f59`; independent acceptance is pending. UI, models and
+migrations are unchanged, and sole/current head remains `20261030_0069`.
 
 This document uses these labels:
 
@@ -133,30 +150,30 @@ These Owner-approved rules are the R4B implementation contract.
 
 ## 4. Exact source map
 
-| Concern                         | Exact source / symbol                                                                                                           | What it proves at the accepted base                                                                                                                                    |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| item constraints and identity   | `backend/src/scale_model_collection/models.py`, `CollectionItem`, lines 2759–2887                                               | lifecycle/holding enums; archive-terminal constraint; deletion requires both timestamps plus archive; stable UUID and owner/Collection FKs                             |
-| disposition history             | same file, `Disposition`, lines 5835–5918                                                                                       | one active disposition per item; prior holding role; correction link; money only for sale; void state                                                                  |
-| item creation/update/role       | `api/collections.py`, `create_item`, `update_item`, `change_holding_role`, lines 1166–1430                                      | active owned Collection requirement; owner-qualified row lock; owned-only role change and audit                                                                        |
-| lifecycle commands              | `api/history.py`, `dispose_item`, `void_disposition`, `archive_item`, `unarchive_item`, lines 499–667                           | transactional transitions, exact owner scope and row locks                                                                                                             |
-| delete/restore                  | `api/history.py`, `_purge_intent_key`, `soft_delete_item`, `restore_deleted_item`, lines 669–765                                | 30-day timestamp, encrypted exact-generation job, audit, deadline and matching-job cancellation                                                                        |
-| purge worker                    | `jobs.py`, `_purge_collection_item`, lines 1202–1288                                                                            | exact owner/item/generation revalidation, due-time check, unsettled-media fence, storage-before-row deletion, idempotent stale/already-purged outcomes                 |
-| owner browse                    | `personal_item_query.py`, `query_owner_items`, lines 229–455                                                                    | normal/Former/archive views exclude deleted; Recently Deleted requires deleted; owner and scope predicates apply in SQL                                                |
-| Analytics                       | `api/analytics.py`, `_item_predicates`, `_current_item_predicates`, lines 286–337 and report builders                           | every report excludes deleted; owned and terminal/archived dimensions remain distinct; selected scope is set-wise                                                      |
-| owner timeline                  | `api/history.py`, `item_timeline`, lines 923–1057                                                                               | timeline projects acquisition, packaging, valuations, custom events and dispositions; it does not project archive/delete/restore audit events                          |
-| private media                   | `models.py`, `Media`; `api/media.py`; `tests/integration/test_private_media.py`                                                 | item-owned media survives soft delete and exact objects are removed at final purge; primary/order belongs to the same item                                             |
-| public item views               | `api/public_collection_views.py`, item predicates around lines 291–292 and 498–499                                              | archived/deleted items are absent from public collection views                                                                                                         |
-| ShareLinks                      | `api/share_links.py`, target gates around lines 412–418 and 462                                                                 | stored capability does not override current archive/delete state                                                                                                       |
-| Exchange intent                 | `models.py`, `CollectionItemExchangeOffer`, lines 2890–2918; `exchange_offers.py`, lines 45–95                                  | one stored offer per physical item; effective public eligibility requires owned, active and nondeleted; no ownership transfer transaction                              |
-| Portable export                 | `portable_export.py`, item/media snapshot and readable workbook around lines 309–421 and 694–853                                | deleted rows and deletion timestamps are exported; workbook marks Recently Deleted; original ready photos are included                                                 |
-| server Portable restore         | `portable_restore.py`, `CollectionItem` rebuild around lines 782–839                                                            | remaps to a new item ID and copies row fields, including deletion timestamps via `_converted`; no matching purge job is created there                                  |
-| local/offline storage           | `frontend/src/app/core/local-collection.service.ts`, `saveItem`, `deleteItem`, portable import around lines 180–222 and 360–425 | local item stores lifecycle/role strings but no archive/deletion generation; delete immediately removes photos/item; imported source JSON is retained only as metadata |
-| item UX                         | `frontend/src/app/collections/item-page.ts`, disposition/archive/delete/restore actions around lines 2869–3678                  | separate disposition, void, archive, delete and restore flows; current delete copy exposes 30 days                                                                     |
-| list UX                         | `collections-page.html`, state tabs/actions around lines 625–668 and 1196–1472                                                  | distinct Current/Duplicates/Former/Archive/Recently Deleted surfaces                                                                                                   |
-| primary lifecycle tests         | `backend/tests/integration/test_history_lifecycle.py`                                                                           | transitions, correction, concurrency, owner isolation, recovery deadline and idempotent purge coverage                                                                 |
-| media deletion tests            | `backend/tests/integration/test_private_media.py`, especially recovery/purge test near line 748                                 | media retained during recovery and storage cleanup before final purge                                                                                                  |
-| public/social fail-closed tests | `test_public_collection_views.py`, `test_share_links.py`, `test_exchange_offers.py`, lifecycle notification/comment tests       | current archive/delete gates suppress projections without transferring ownership or consent                                                                            |
-| Portable tests                  | `backend/tests/integration/test_import_export.py`, v1.3 tests near lines 1816 and 1863                                          | issue compatibility and normal photo/role/order round trip; no deleted-row recovery-generation case                                                                    |
+| Concern                                                 | Exact source / symbol                                                                                                           | What it proves at the accepted base                                                                                                                                         |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| item constraints and identity                           | `backend/src/scale_model_collection/models.py`, `CollectionItem`, lines 2759–2887                                               | lifecycle/holding enums; archive-terminal constraint; deletion requires both timestamps plus archive; stable UUID and owner/Collection FKs                                  |
+| disposition history                                     | same file, `Disposition`, lines 5835–5918                                                                                       | one active disposition per item; prior holding role; correction link; money only for sale; void state                                                                       |
+| item creation/update/role                               | `api/collections.py`, `create_item`, `update_item`, `change_holding_role`, lines 1166–1430                                      | active owned Collection requirement; owner-qualified row lock; owned-only role change and audit                                                                             |
+| lifecycle commands                                      | `api/history.py`, `dispose_item`, `void_disposition`, `archive_item`, `unarchive_item`, lines 499–667                           | transactional transitions, exact owner scope and row locks                                                                                                                  |
+| delete/restore                                          | `api/history.py`, `_purge_intent_key`, `soft_delete_item`, `restore_deleted_item`, lines 669–765                                | 30-day timestamp, encrypted exact-generation job, audit, deadline and matching-job cancellation                                                                             |
+| purge worker                                            | `jobs.py`, `_purge_collection_item`, lines 1202–1288                                                                            | exact owner/item/generation revalidation, due-time check, unsettled-media fence, storage-before-row deletion, idempotent stale/already-purged outcomes                      |
+| owner browse                                            | `personal_item_query.py`, `query_owner_items`, lines 229–455                                                                    | normal/Former/archive views exclude deleted; Recently Deleted requires deleted; owner and scope predicates apply in SQL                                                     |
+| Analytics                                               | `api/analytics.py`, `_item_predicates`, `_current_item_predicates`, lines 286–337 and report builders                           | every report excludes deleted; owned and terminal/archived dimensions remain distinct; selected scope is set-wise                                                           |
+| owner timeline                                          | `api/history.py`, `item_timeline`, lines 923–1057                                                                               | timeline projects acquisition, packaging, valuations, custom events and dispositions; it does not project archive/delete/restore audit events                               |
+| private media                                           | `models.py`, `Media`; `api/media.py`; `tests/integration/test_private_media.py`                                                 | item-owned media survives soft delete and exact objects are removed at final purge; primary/order belongs to the same item                                                  |
+| public item views                                       | `api/public_collection_views.py`, item predicates around lines 291–292 and 498–499                                              | archived/deleted items are absent from public collection views                                                                                                              |
+| ShareLinks                                              | `api/share_links.py`, target gates around lines 412–418 and 462                                                                 | stored capability does not override current archive/delete state                                                                                                            |
+| Exchange intent                                         | `models.py`, `CollectionItemExchangeOffer`, lines 2890–2918; `exchange_offers.py`, lines 45–95                                  | one stored offer per physical item; effective public eligibility requires owned, active and nondeleted; no ownership transfer transaction                                   |
+| Portable export                                         | `portable_export.py`, item/media snapshot and readable workbook around lines 309–421 and 694–853                                | deleted rows and deletion timestamps are exported; workbook marks Recently Deleted; original ready photos are included                                                      |
+| server Portable restore (historical R4A source finding) | R4A-inspected `portable_restore.py`, `CollectionItem` rebuild then around lines 782–839                                         | at the R4A base it remapped to a new item ID and copied deletion timestamps without a purge job; R4B superseded this behavior with a fresh exact generation/job             |
+| local/offline storage                                   | `frontend/src/app/core/local-collection.service.ts`, `saveItem`, `deleteItem`, portable import around lines 180–222 and 360–425 | local item stores lifecycle/role strings but no archive/deletion generation; delete immediately removes photos/item; imported source JSON is retained only as metadata      |
+| item UX                                                 | `frontend/src/app/collections/item-page.ts`, disposition/archive/delete/restore actions around lines 2869–3678                  | separate disposition, void, archive, delete and restore flows; current delete copy exposes 30 days                                                                          |
+| list UX                                                 | `collections-page.html`, state tabs/actions around lines 625–668 and 1196–1472                                                  | distinct Current/Duplicates/Former/Archive/Recently Deleted surfaces                                                                                                        |
+| primary lifecycle tests                                 | `backend/tests/integration/test_history_lifecycle.py`                                                                           | transitions, correction, concurrency, owner isolation, recovery deadline and idempotent purge coverage                                                                      |
+| media deletion tests                                    | `backend/tests/integration/test_private_media.py`, especially recovery/purge test near line 748                                 | media retained during recovery and storage cleanup before final purge                                                                                                       |
+| public/social fail-closed tests                         | `test_public_collection_views.py`, `test_share_links.py`, `test_exchange_offers.py`, lifecycle notification/comment tests       | current archive/delete gates suppress projections without transferring ownership or consent                                                                                 |
+| Portable tests (historical R4A source finding)          | R4A-inspected `backend/tests/integration/test_import_export.py`, then near lines 1816 and 1863                                  | at the R4A base only issue compatibility and normal photo/role/order round trip were covered; R4B–R4B.3 now add deleted-generation, overlap and cancellation/adoption cases |
 
 Line anchors describe the exact accepted base and may move in later implementation commits.
 
@@ -254,16 +271,17 @@ permissions remain ineffective. This consequence must be stated before confirmat
 
 ### Portable v1.3
 
-Export includes deletion timestamps and marks Recently Deleted. Server restore remaps the item and
-children, but currently copies deletion timestamps without scheduling a new purge generation.
-That is a concrete compatibility defect for deleted archives, not a reason to weaken live purge.
-Existing v1.3 tests cover issue-number compatibility and ordinary media/role/order round trips but
-not this state.
+Historical R4A source finding: export included deletion timestamps and marked Recently Deleted,
+while server restore copied those timestamps without scheduling a new purge generation. That was a
+concrete compatibility defect at the R4A base, not a reason to weaken live purge. The then-existing
+v1.3 tests covered issue-number compatibility and ordinary media/role/order round trips but not the
+deleted state.
 
-Approved R4B rule: a valid deleted row imports into a fresh 30-day generation with a new
-exact purge job, never an expired copied wall-clock deadline. Old archives without a removal-purpose
-field require an honest legacy classification from coherent row state; they must not be silently
-called “mistaken entry.”
+Current implemented R4B–R4B.3 rule: a valid deleted row imports into a fresh 30-day generation with
+a new exact purge job, never an expired copied wall-clock deadline. Import/adoption is atomic and
+attempt-owned; cancelled cleanup cannot precede the exact adoption commit/rollback outcome. Old
+archives without a removal-purpose field require an honest legacy classification from coherent row
+state; they must not be silently called “mistaken entry.”
 
 ### Local/offline
 

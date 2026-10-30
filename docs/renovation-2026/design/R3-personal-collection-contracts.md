@@ -3,8 +3,9 @@
 **Discovery date:** 2026-10-29
 
 **Status:** R3A source-verified contract and implementation plan; cumulative R3B independently
-accepted at `57fda5ac552df68854d4a9d5d69e7469307451e4`; R3C physical-item/photo workspace
-continuity plus its bounded R3C.1/R3C.2 corrections are local `PASS` pending independent acceptance
+accepted at `57fda5ac552df68854d4a9d5d69e7469307451e4`; cumulative R3C independently accepted at
+`6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; R3D one-Collection Navigator is local `PASS` pending
+independent acceptance
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -26,7 +27,9 @@ section 8. Independent review then required R3C.1 to preserve drafts through unr
 fence local A/B async state, make return snapshots immutable and retain exact deletion truth after
 a refresh failure. Independent review accepted those corrections but required R3C.2 to add the
 missing editor-identity gallery boundary and separate explicit Collection navigation from
-return-to-origin. R3D and later work still require separate authorization.
+return-to-origin. Cumulative R3C was then independently accepted at `6dfd3a2...`. R3D was
+separately authorized and implements the one-Collection Navigator described in section 8; R3E and
+later work still require separate authorization.
 
 The following labels are used throughout:
 
@@ -73,11 +76,11 @@ the named existing tests were inspected, not rerun by R3A.
 | Private photo upload and processing                   | Item photo manager; upload intent -> object upload -> finalize -> worker; `Media` and `MediaDerivative`                                                                                                                  | `test_private_upload_processing_gallery_tenant_and_delete`; real S3/worker tests; item upload/poll/error tests      | **implemented**                                                          | Reuse the quarantined pipeline, retry rules, grants and ten-photo limit. No new media store.                                                                                                                                                                |
 | Private ordering, primary, replacement and deletion   | `POST /items/{id}/media/reorder`; `POST /media/{id}/primary`; `DELETE /media/{id}`                                                                                                                                       | Private-media integration; item primary/reorder/delete/focus tests; R3C local parity and real browser paths         | **implemented for R3C server/local scope**                               | Server and local workspaces expose distinct keyboard primary/order/delete actions. Local metadata commands are item-scoped and atomic; primary deletion promotes deterministically and Portable ZIP v1.3 restores the choice/order.                         |
 | Personal-photo-first display                          | `ItemPage.selectedMedia`; illustration-only `catalogueHeroImage` fallback                                                                                                                                                | Item tests for personal priority, prototype fallback, load error and URL recovery                                   | **partial**                                                              | Detail supports ready private media before a Catalogue `prototype_illustration`, but excludes Catalogue photographs. Lists/search have no Catalogue fallback. Processing currently hides the fallback; delivery and source state are not a shared contract. |
-| Acquisition, historical date, seller/source and money | Separate item acquisition section; `GET/PUT /items/{id}/acquisition`; `Acquisition`                                                                                                                                      | Rich-item integration; item acquisition save/error tests; Analytics acquisition tests                               | **implemented** for record/edit, **missing** for Navigator               | Add bounded date/seller/price/presence filtering and sorting without conflating `created_at`, date precision, unknown values or currencies.                                                                                                                 |
+| Acquisition, historical date, seller/source and money | Separate item acquisition section; `GET/PUT /items/{id}/acquisition`; `Acquisition`; R3D private list predicates/sorts                                                                                                  | Rich-item integration; Analytics tests; R3D truth table, 10k query plans and real browser                            | **implemented for one-Collection Navigator**                             | R3D adds bounded date/seller/price/presence filters and sorts without conflating `created_at`, date precision, unknown values or currencies. Selected-owned scope remains R3E/R3F.                                                                          |
 | Packaging history                                     | Item progressive disclosure; list/create/correct/void APIs; `PackagingRecord`                                                                                                                                            | Collection integration and item packaging correction/void tests                                                     | **implemented**                                                          | Keep append/correct/void behavior and progressive disclosure. Not a Navigator field in approved PRD-19.                                                                                                                                                     |
 | Tags, local categories and characteristics            | Item edit sections; Tag APIs; collection-scoped category/definition/value APIs                                                                                                                                           | Tag/filter/component tests and collection integration                                                               | **implemented**                                                          | Preserve Tag owner scope and category/characteristic Collection scope in multi-Collection results and Analytics.                                                                                                                                            |
 | Description versus private notes                      | Distinct `CollectionItem` fields and inputs                                                                                                                                                                              | Item save tests; import/export contracts; safe public DTO tests                                                     | **implemented**                                                          | Keep separate labels and persistence. Explicit public/share projections may allowlist `description`; they never include `private_notes`.                                                                                                                    |
-| One-Collection browse filters/sorts/paging            | `/collections`; `GET /collections/{id}/items`; search, condition, maker/brand/series/scale/type/category/Tags, lifecycle/role/view; name/created/manufacturer/natural model-number/production-date sorts; page/page size | Existing query/sort tests plus R3C bounded return-context tests                                                     | **implemented existing browse + R3C return; full R3D URL state missing** | R3C restores current applied state/page/view/scroll/focus through an account-scoped session key for item and Quick Add return. New Navigator dimensions and the durable complete URL contract remain R3D.                                                   |
+| One-Collection browse filters/sorts/paging            | `/collections`; `GET /collections/{id}/items`; existing dimensions plus R3D exact/date/seller/price/presence filters, new sorts and canonical URL state                                                                 | R3D PostgreSQL truth table, Router/component tests, fixed-query 10k evidence and real browser                        | **implemented for R3D single scope**                                     | URL is the applied query; advanced drafts apply explicitly, chips/Clear/Refresh/Back/Forward/item return are coherent and legacy return keys remain compatible. Several/all-owned browsing remains R3E.                                                      |
 | All-Collection personal search                        | `GET /api/v1/search/items`; `CollectionService.personalSearch`                                                                                                                                                           | service contract test; tenant predicate in `wishlist.py`                                                            | **partial**                                                              | It spans all owned items but supports only text/view/role/Tags, created/updated sort and offset pages. It does not power the main Collection workspace or PRD-19 dimensions.                                                                                |
 | Analytics                                             | `/analytics`; `GET /api/v1/analytics/summary`; canonical aggregate queries                                                                                                                                               | `test_canonical_analytics_scope_money_dates_categories_and_tenant_isolation`; page/service/E2E tests                | **implemented** for `all` or one Collection; selected subset **missing** | Extend ownership-checked scope to an explicit subset. Keep currency groups, category identity, lifecycle and valuation rules. Analytics UI state is not URL-durable.                                                                                        |
 | Public and bearer-share personal metadata             | `/u/...` and `/s/{token}`; dedicated `SafeCollectionItemProjection`                                                                                                                                                      | public-view and share-link integration tests                                                                        | **implemented safe boundary**                                            | Continue to exclude personal `Media`, money, seller/source, private notes, Tags and characteristics. Public/shared images remain eligible Catalogue projections only.                                                                                       |
@@ -100,9 +103,9 @@ the named existing tests were inspected, not rerun by R3A.
 - Server media enforces one ready active primary when set and promotes a deterministic remaining
   ready photo when deleting the primary. A display resolver must still tolerate legacy/race data
   with ready images and no valid primary without performing a read-time mutation.
-- A personal `issue_number` field does not exist. Catalogue has one, but standalone physical items
-  are valid, so exact magazine-issue navigation cannot be truthfully implemented solely through the
-  optional Catalogue link.
+- R3D adds optional private `CollectionItem.issue_number` instead of depending on the Catalogue
+  link. It retains leading zeroes/alphanumeric labels, has no inferred backfill or uniqueness rule
+  and remains independent from model/article/Catalogue issue numbers.
 
 ## 4. Personal-image resolution contract
 
@@ -271,14 +274,14 @@ Safari-relevant behavior; a general viewer redesign remains R6.
 - nulls last and stable item-ID tie-breaking;
 - server pagination and request-generation fencing.
 
-### 6.2 Approved additions and proposed query semantics
+### 6.2 Approved and implemented R3D query semantics
 
-| Dimension                              | Proposed field/query semantics                                                                                                               | Unknown and ordering behavior                                                                                                                                                                                 |
+| Dimension                              | Final field/query semantics                                                                                                                  | Unknown and ordering behavior                                                                                                                                                                                 |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Acquisition date range/year            | `acquired_from`, `acquired_to`; year UI expands to Jan 1/Dec 31. A recorded historical interval matches when it overlaps the query interval. | Absent and `precision=unknown` do not match a date range; expose `acquisition_date_state` with `known`, `unknown` and `missing`. Sort uses `date_start`, then `date_end`, then item ID; unknown/missing last. |
 | Scale-model production date range/year | `produced_from`, `produced_to`, using the same interval-overlap rule on `CollectionItem.production_*`.                                       | Keep separate from `created_at`, acquisition date and prototype-vehicle year. Expose `production_date_state`; preserve current production-date sort.                                                          |
 | Exact model number                     | `model_number_exact`; trimmed, case-insensitive exact comparison, never `%term%`.                                                            | `A2` does not match `A20`. Current natural sort remains prefix -> numeric portion -> suffix -> normalized text -> item ID, null/blank last.                                                                   |
-| Magazine issue                         | `issue_number_exact`, combined optionally with exact `series`.                                                                               | **Decision needed:** personal `issue_number` does not exist. Recommended additive optional personal field so standalone items work; never substitute article/model number or Catalogue issue silently.        |
+| Magazine issue                         | `issue_number_exact`, combined optionally with exact `series`.                                                                               | R3D adds the approved nullable private field. Standalone items work; article/model/Catalogue issue is never substituted and leading zeroes remain meaningful.                                                   |
 | Seller                                 | exact trimmed case-insensitive `seller`, plus `seller_state` with `present` or `missing`; retain free-text primary search independently.     | Do not rewrite recorded spelling. Seller sort uses trimmed case-insensitive value with blank/null last and item ID tie.                                                                                       |
 | Acquisition price                      | `price_min`, `price_max`, `price_currency`, plus `price_state` with `present` or `missing`. Zero is present.                                 | A numeric range or price sort requires one explicit currency; records in other currencies and missing values do not participate. No FX conversion.                                                            |
 | Acquisition record                     | `acquisition_state` with `present` or `missing`, independent of date/seller/price presence.                                                  | A gift/exchange/other record may exist without a price; absence is not zero.                                                                                                                                  |
@@ -293,17 +296,16 @@ Prototype-vehicle year is not a current standard `CollectionItem` field and must
 from `production_date`. Article number, model number and issue number are distinct. General search
 may still find article/model text, while each exact filter uses its own column.
 
-### 6.3 Price policy requiring the smallest decision
+### 6.3 Approved acquisition-price policy
 
 PRD-19 says both acquisition price and purchase-price sort. Current `Acquisition.price` can exist
 with any acquisition type, while Analytics counts spending only for `purchase`.
 
-**Recommended proposal, not Owner-approved:** label the Navigator field and sort **Acquisition
-price**, apply it to the recorded `Acquisition.price` for every type, and always require a selected
-currency for range/sort. If the Owner requires the label **Purchase price**, restrict the sort and
-range to `acquisition_type=purchase` and show non-purchase records as not applicable rather than
-quietly mixing semantics. This naming/eligibility choice is the only financial decision needed
-before that slice; currency separation itself is already authoritative.
+R3D newly approves the label **Acquisition price / Цена приобретения** and applies range/sort to
+recorded `Acquisition.price` for every acquisition type. Range or sort always requires one explicit
+currency; zero is present and null is missing. No FX or automatic currency selection is performed.
+Analytics retains its existing purchase-only spending rule and valuation/packaging money is not
+substituted.
 
 ### 6.4 URL and interaction contract
 
@@ -312,9 +314,8 @@ Applied scope, query, view, sort, direction, filters, page and display mode are 
 allowlisted keys. Active chips expose every non-default condition and remove one condition at a
 time. **Clear** returns to the selected default scope and default current view. Apply/Clear reset to
 page 1; Back/Forward replays URL state without an extra stale request. A browser reload restores
-the already-applied URL state, including its page, and an item return uses that same state. A future
-explicit **Refresh results** command may intentionally reset to page 1, but that interaction belongs
-to R3D and is not implemented by R3B.
+the already-applied URL state, including its page, and an item return uses that same state. R3D's
+explicit **Refresh results** command intentionally resets to page 1.
 
 Invalid combinations receive bounded `422` errors server-side and a field-level UI explanation.
 Examples include price range without currency, `from > to`, scope IDs with `scope=all`, an empty
@@ -410,8 +411,8 @@ Every package below needs separate authorization and stops after its own evidenc
   physical `CollectionItem`, not Owner Admin or Catalogue Reviewer.
 - **Out:** broad item-editor/navigation redesign, local/native primary and reorder controls,
   Navigator filters, multi-scope, public personal photos, personal `issue_number`, and acquisition/
-  purchase price-policy decisions. Local/native controls and wider continuity remain R3C;
-  `issue_number` and price semantics remain unresolved for R3D.
+  purchase price-policy decisions. This describes the R3B boundary; R3D later resolves the personal
+  issue and Acquisition-price decisions without expanding R3B.
 - **Reuse/change:** reuse private `Media`, derivatives/grants, `approved_primary_rows`, Catalogue
   `primary_image_projections`, current placeholder and PhotoViewer. Replace Angular-only
   illustration guessing with server source metadata.
@@ -516,18 +517,17 @@ server schema, IndexedDB version, localization or style changed.
 
 ### R3D — Single-scope Collection Navigator
 
-- **Outcome:** one Collection gains the approved date/exact/seller/price/presence navigation with
-  durable URL state.
-- **In:** canonical query semantics, advanced disclosure/chips, new sorts, API validation and
-  measured indexes only.
+- **Current state:** local repository/package `PASS` on `codex/renovation-r3d`; tested application
+  `f5d63bdc99725e711e430ccd2e3f21a08c8c8b92`; independent acceptance pending.
+- **Outcome:** one Collection has the approved date/exact/seller/price/presence navigation with
+  canonical durable URL state, advanced drafts, chips, Clear/Refresh and request fencing.
+- **Schema:** sole head `20261030_0068` adds nullable private `CollectionItem.issue_number`; no
+  backfill or uniqueness constraint. Server/editor/local/import/export/Portable v1.3 parity is
+  implemented and public allowlists remain unchanged.
 - **Out:** selected multi-Collection aggregation and Analytics subset.
-- **Reuse/change:** extend current personal search/list query helpers and Collection page. Keep
-  current filters/natural sort.
-- **Schema question:** Owner decision on personal `issue_number`; optional additive column plus
-  import/export/local parity is recommended. Add query indexes only after representative EXPLAIN.
-- **Acceptance:** A2/A20 exact/natural; interval/precision/unknown dates; seller whitespace/case;
-  zero/missing price; same/different currencies; no Catalogue link; combinations, page stability,
-  malformed input; Apply/Clear/refresh/Back/Forward/item return; bounded 10k plan/query evidence.
+- **Evidence:** `79` relevant backend tests; `159` focused / `639` full Angular; one real isolated
+  browser journey; RU/EN `3,658 / 3,658`; optimized web/native; constant five-query pages and
+  measured plans over 10,000 items. Plans did not justify another index.
 
 ### R3E — Selected-owned Collection browsing
 
@@ -579,13 +579,10 @@ report and do not retroactively turn R3A into runtime evidence.
 
 ## 10. Decisions and stop boundary
 
-The programme still leaves two decisions before their affected implementation slices:
+R3D resolves the two decisions previously left open by R3A: optional private personal issue storage
+and currency-qualified Acquisition price semantics are Owner-approved and implemented only from
+this package forward. This does not retrospectively change the status of the earlier proposal.
 
-1. **Magazine issue storage:** recommended optional personal `CollectionItem.issue_number`, separate
-   from article/model number and usable without Catalogue. This is a proposal, not schema approval.
-2. **Price label/type semantics:** recommended **Acquisition price** over every recorded acquisition,
-   always currency-qualified. If the Owner chooses **Purchase price**, restrict it to purchases.
-
-No decision is needed to preserve local/server separation, currency grouping, private-media
-privacy, item identity or Catalogue publication eligibility; those are existing contracts. R3B did
-not resolve either remaining decision and does not authorize R3C, a release gate or deployment.
+Local/server separation, currency grouping, private-media privacy, item identity and Catalogue
+publication eligibility remain unchanged. R3E selected-owned browsing, R3F Analytics, a release
+gate and deployment require separate authorization. Production remains unchanged and `NOT TESTED`.

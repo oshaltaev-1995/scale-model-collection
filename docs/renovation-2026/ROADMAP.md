@@ -166,16 +166,18 @@ implemented, missing and proposed behavior and retain the remaining separate aut
    `68723561ca602e8200be023a09e74dbf7314e979`; R3B.3 Home occurrence-isolation tested code
    `2a29b22949a45b6704579e7239e193b6c81f45d6`; cumulative accepted HEAD
    `57fda5ac552df68854d4a9d5d69e7469307451e4`; production `NOT TESTED`.
-2. **R3C — Physical-item and photo workspace continuity (local `PASS`, independent acceptance
-   pending).** Route-driven identity and exact async fencing now preserve the selected physical
+2. **R3C — Physical-item and photo workspace continuity (cumulative independent `PASS` at
+   `6dfd3a2...`).** Route-driven identity and exact async fencing preserve the selected physical
    item; section-specific dirty baselines, focused Stay/Leave, bounded Collection return context
    and coherent server/local primary/order/delete behavior are implemented. Existing Portable ZIP
    v1.3 restores primary/order; no server schema or IndexedDB version changed. Tested application
    `cfb7ae77b9ddb085cadf8b7a90b12cd809b58dee`; production `NOT TESTED`. Broad visual-system polish
    remains R6.
-3. **R3D — Single-scope Collection Navigator.** Retain existing filters and natural sorts, then add
-   exact/date/seller/price/presence semantics and durable Apply/Clear/refresh/Back/Forward/item-return
-   URL state for one Collection.
+3. **R3D — Single-scope Collection Navigator (local `PASS`, independent acceptance pending).** The
+   existing one-Collection page/API now retain prior filters/natural sorts and add exact/date/
+   seller/price/presence semantics, canonical Apply/Clear/Refresh/Back/Forward/item-return URL state,
+   and optional private personal issue parity. Tested application: `f5d63bd...`; sole head
+   `20261030_0068`; production `NOT TESTED`.
 4. **R3E — Selected-owned Collection browsing.** Apply the same bounded Navigator to one, several
    or all owned server Collections with all-or-nothing ownership validation, stable server paging
    and identity by physical `CollectionItem`.
@@ -183,10 +185,11 @@ implemented, missing and proposed behavior and retain the remaining separate aut
    explicit owned subset while preserving lifecycle/valuation rules, currency groups and
    Collection-local category identity.
 
-R3A recommends an optional personal `issue_number` and the label/semantics **Acquisition price**;
-both remain proposals for their affected slices. The source-verified contract creates no second
-Collection system, synchronization service, migration or public financial/personal-media
-projection. R3C does not automatically authorize R3D or any later package.
+R3D newly approves and implements R3A's optional private personal `issue_number` proposal and the
+label/semantics **Acquisition price** for every recorded acquisition type with an explicit currency
+for range/sort. These decisions are approved from R3D rather than retroactively. The implementation
+creates no second Collection system, synchronization service, FX policy or public financial/
+personal-media projection. R3E and later packages remain separately authorized work.
 
 ## Cross-package invariants
 

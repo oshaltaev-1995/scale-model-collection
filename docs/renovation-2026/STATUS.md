@@ -4,8 +4,8 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3C.2 Local Photo Boundaries & Explicit Collection Navigation — local
-repository/package `PASS`, independent acceptance pending; stop boundary active
+**Current package:** R3D Single-Collection Navigator — local repository/package `PASS`,
+independent acceptance pending; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -28,10 +28,13 @@ correction on `codex/renovation-r3c1`, with tested application code
 `04241a42b848666d4e789d584639d5f7e8edc7fd`. Independent review accepted those four correction
 groups but required the bounded R3C.2 gallery-boundary/explicit-navigation correction on
 `codex/renovation-r3c2`, with tested application code
-`41da37393245fd4a0e1b630b33fd64f98771243c`; not merged or deployed
+`41da37393245fd4a0e1b630b33fd64f98771243c`; cumulative R3C independently accepted at
+`6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; R3D implements the bounded one-Collection Navigator on
+`codex/renovation-r3d`, with tested application code
+`f5d63bdc99725e711e430ccd2e3f21a08c8c8b92`; not merged or deployed
 
-**Next package:** none authorized; R3D is the recommended next bounded slice, while R3E–R3F, R6
-and R7 remain separate future approvals
+**Next package:** none authorized; R3E selected-owned Collection browsing is the recommended next
+bounded slice, while R3F, R6 and R7 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -703,9 +706,9 @@ R3A completed the required source/API/UX discovery without runtime changes:
   single-scope Navigator, R3E selected-owned browsing and R3F selected-owned Analytics, each behind
   separate authorization.
 
-Two product choices remain for their affected slices: optional personal `issue_number` is
-recommended, and **Acquisition price** across recorded acquisition types is recommended over a
-purchase-only field. R3A authorizes neither choice, schema work nor R3B implementation.
+At R3A, two product choices remained proposals: optional personal `issue_number` and
+**Acquisition price** across recorded acquisition types. R3A authorized neither. R3D subsequently
+approved and implemented both without rewriting the historical R3A finding.
 
 ## R3B outcome
 
@@ -804,7 +807,8 @@ historical records of their local findings and gates.
 
 ## R3C outcome
 
-R3C is local repository/package `PASS`, pending independent acceptance:
+At its local handoff R3C was repository/package `PASS` pending independent acceptance. Cumulative
+R3C was subsequently independently accepted at `6dfd3a2...`:
 
 - physical-item identity follows route/query changes in a reused component, with exact load
   episodes fencing stale reads, polls, errors, finalizers and write feedback;
@@ -866,8 +870,8 @@ user/Catalogue/media data remain unchanged and `NOT TESTED`.
 ## R3C.2 corrective outcome
 
 Independent review accepted R3C.1's original four finding groups and Portable v1.3 proof but marked
-cumulative R3C.1 `NEEDS FIX` for two remaining cases. R3C.2 is local repository/package `PASS`,
-pending independent acceptance:
+cumulative R3C.1 `NEEDS FIX` for two remaining cases. R3C.2 was local repository/package `PASS`
+and cumulative R3C was subsequently independently accepted at `6dfd3a2...`:
 
 - switching local editor A → B now removes A's gallery/selection/viewer before B is actionable,
   releases only abandoned URLs and exposes honest current-item loading/error/Retry; obsolete
@@ -889,6 +893,42 @@ Tested application code is `41da37393245fd4a0e1b630b33fd64f98771243c`; final bro
 `c701064dfbb136074e61ccdc0675830879a5784d`. Production and real user/Catalogue/media data remain
 unchanged and `NOT TESTED`.
 
+## R3D outcome
+
+Cumulative R3C is independently accepted at the required R3D base
+`6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`. R3D is local repository/package `PASS`, pending
+independent acceptance:
+
+- the existing owner-private one-Collection list now supports inclusive acquisition/production
+  interval overlap, known/unknown/missing dates, exact model/personal issue/seller, acquisition/
+  seller/price presence and currency-qualified price ranges;
+- acquisition-date, Acquisition-price and seller sorts are null-last with stable physical-item-ID
+  ties; existing natural model-number ordering and prior dimensions remain;
+- URL parameters are the applied state before the first request; advanced drafts wait for Apply,
+  while chips, Clear, Refresh, reload, Back/Forward, item return and legacy return-context
+  compatibility preserve one coherent query and fence late responses;
+- Owner-approved optional private `CollectionItem.issue_number` has server/editor/local/import/
+  readable-export/Portable v1.3 parity without Catalogue inference, uniqueness, backfill or public
+  DTO expansion;
+- Owner-approved **Acquisition price / Цена приобретения** covers recorded price for every
+  acquisition type, requires explicit currency for range/sort, treats zero as present and leaves
+  Analytics purchase-only with no FX.
+
+Sole head `20261030_0068` adds only nullable `VARCHAR(64)` and passed local downgrade/old-row
+preservation/upgrade/drift checks. Relevant backend gates report `79/79`; focused Angular
+`159/159`; full Angular `639/639`; RU/EN `3,658 / 3,658`; real isolated browser `1/1`; optimized
+localized web/native builds pass. The initial bundle is `680.55 kB`, `+2.27 kB` from the accepted
+R3C.2 baseline; inherited warnings remain and no hard budget changed or failed.
+
+A guarded 10,000-item dataset kept every measured 24-row page at five SQL statements and measured
+large-page latency at `13.707–16.906 ms`; representative plans completed in `2.937–3.653 ms` and did
+not justify another index. Seven settled originals across RU/EN, Light/Dark and 1440/768/390/320
+were inspected. Exact fixture cleanup left no targeted accounts/items/acquisitions, completed
+`6/6` known object deletes and stopped the temporary stack.
+
+Tested application code is `f5d63bdc99725e711e430ccd2e3f21a08c8c8b92`. Production and real user,
+Catalogue, Collection and media data remain unchanged and `NOT TESTED`. R3E/R3F have not started.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -906,10 +946,10 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. Cumulative R3B is independently accepted. R3C physical-item/photo continuity and its R3C.1/R3C.2
-   corrections are locally complete and pending independent acceptance. Separately authorized
-   packages must address the Collection Navigator and ownership-checked selected-collection
-   browsing/Analytics without N+1, cross-currency totals, private-media or financial disclosure.
+4. Cumulative R3B and R3C are independently accepted. R3D's one-Collection Navigator is locally
+   complete and pending independent acceptance. Separately authorized R3E/R3F packages must address
+   ownership-checked selected-collection browsing/Analytics without N+1, cross-currency totals,
+   private-media or financial disclosure.
 
 ## Owner-approved future principle
 
@@ -927,8 +967,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the R3C.2 documentation commit and normal branch push. R3D–R3F, R4, R5, R6, R7,
-merge, release and deployment are not authorized automatically.
+Stop after the R3D documentation commit and normal branch push. R3E–R3F, R4, R5, R6, R7, merge,
+release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

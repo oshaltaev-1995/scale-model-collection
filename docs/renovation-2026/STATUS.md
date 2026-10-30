@@ -4,9 +4,9 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3E.1 Scope Recovery Boundaries & Inactive Category Compatibility — local
-repository/package `PASS`, independent acceptance pending; independent R3E `NEEDS FIX` retained as
-historical; cumulative R3D/R3D.1 independently accepted; stop boundary active
+**Current package:** R3F Selected-owned Collection Analytics — local repository/package `PASS`,
+independent acceptance pending; cumulative R3E/R3E.1 independently accepted at
+`6b860f64352ee2275270a75b873939e93bb1e7b7`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -41,10 +41,12 @@ groups but required the bounded R3C.2 gallery-boundary/explicit-navigation corre
 and harness `cca2370083dddf2a6c0286bf8a1c3bd2c80b5019`; independent review retained its local results but
 required the bounded R3E.1 correction on `codex/renovation-r3e1`, with tested application
 `e7a424b2ec07923b85252b058aee6e5291e80f90` and browser/evidence harness
-`68508db9fb6d98aded586ae007e09fc91b20a9e6`; not merged or deployed
+`68508db9fb6d98aded586ae007e09fc91b20a9e6`; cumulative R3E/R3E.1 independently accepted at
+`6b860f64352ee2275270a75b873939e93bb1e7b7`; R3F extends the existing Analytics report on
+`codex/renovation-r3f`, backend `13c9e97`, tested application/browser harness `822cb31`; not merged
+or deployed
 
-**Next package:** none authorized; R3F selected-owned Collection Analytics is the next planned
-bounded slice, while R6 and R7 remain separate future approvals
+**Next package:** none authorized; R4/R6/R7/R8 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1008,7 +1010,8 @@ isolated stack.
 
 Backend implementation is `c565940913a68eed9805b633746cfb09b7e8575c`; tested application and
 browser harness is `cca2370083dddf2a6c0286bf8a1c3bd2c80b5019`. Sole Alembic head remains
-`20261030_0068` with no drift. Production remains unchanged and `NOT TESTED`. R3F has not started.
+`20261030_0068` with no drift. Production remains unchanged and `NOT TESTED`. At that checkpoint,
+R3F had not started.
 
 Independent review retained those successful R3E results but marked the package `NEEDS FIX` for
 two bounded defects: rejected canonical scope could be revived or replaced by a fallback through
@@ -1017,7 +1020,8 @@ remained legitimately assigned to an existing item.
 
 ## R3E.1 corrective outcome
 
-R3E.1 is local repository/package `PASS`, pending independent acceptance:
+R3E.1 closed locally as repository/package `PASS` and was subsequently independently accepted as
+the cumulative R3E checkpoint `6b860f64352ee2275270a75b873939e93bb1e7b7`:
 
 - invalid/unavailable requested scope now remains a distinct authoritative recovery state until a
   deliberate valid chooser Apply or real valid navigation; Retry, Refresh, Clear and other
@@ -1043,8 +1047,39 @@ stack and volumes.
 
 Tested application is `e7a424b2ec07923b85252b058aee6e5291e80f90`; browser/evidence harness
 is `68508db9fb6d98aded586ae007e09fc91b20a9e6`. Sole/current Alembic head remains
-`20261030_0068` with no drift. Production remains unchanged and `NOT TESTED`. Independent
-acceptance is pending; R3F has not started.
+`20261030_0068` with no drift. Production remains unchanged and `NOT TESTED`. Independent review
+subsequently accepted cumulative R3E/R3E.1 at
+`6b860f64352ee2275270a75b873939e93bb1e7b7`.
+
+## R3F outcome
+
+R3F is local repository/package `PASS`, pending independent acceptance:
+
+- the existing Analytics endpoint and page now support All, one legacy Collection or an explicit
+  set of `1..50` owned Collections (`100` raw-ID cap), with deterministic UUID normalization and
+  complete ownership resolution before any labels or metrics;
+- every existing report section uses the selected physical-item membership predicate in
+  PostgreSQL while preserving lifecycle/archive/deletion, purchase-only money, date precision,
+  per-currency valuation and Collection-local category identity;
+- selected Wishlist counts only explicit targets in the set; untargeted entries remain All-only,
+  so all-owned selected item aggregates match All while Wishlist may intentionally differ;
+- canonical URL state preserves applied scope, period and valuation through refresh and
+  Back/Forward; draft Apply/Cancel, exact Retry and generation/lifetime fencing prevent invalid or
+  stale work from broadening/relabeling the report;
+- the compact RU/EN selector supports same-name identity, the `50`-choice limit and explicit
+  recovery from invalid/unavailable sets without sending local/offline IDs.
+
+Final gates report backend Analytics `6/6`, focused Angular `17/17`, full Angular `668/668`, legacy
+Analytics Playwright `4/4`, real isolated R3F browser `1/1`, RU/EN `3,679/3,679`, Ruff/mypy/lint/
+format and optimized web/native builds passing. Initial bundle is `685.22 kB`; Analytics lazy
+chunk is `40.99 kB`; inherited warnings remain and budgets/optimization are unchanged.
+
+The guarded 10k run holds selected query count at `45` for one/three/all-selected Collections
+(`43` for All), with warm observations `127.764–280.794 ms`, maximum cold `431.175 ms`, responses
+`6,848–9,843` bytes and representative plans around `1.84/1.50/5.39 ms`; no index or migration was
+justified. Four RU/EN Light/Dark originals at 1440/768/390/320 were inspected. Tested application
+and browser harness is `822cb31a1fb614425a3ac06937f51fca02e848d9`; sole/current Alembic head
+remains `20261030_0068`, with no drift. Production remains unchanged and `NOT TESTED`.
 
 ## Production Freeze
 
@@ -1063,10 +1098,9 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. Cumulative R3B, R3C and R3D/R3D.1 are independently accepted. Independent R3E review required
-   R3E.1; the corrective package is locally complete and pending independent acceptance. A
-   separately authorized R3F package must address selected-collection Analytics without N+1,
-   cross-currency totals, private-media or financial disclosure.
+4. Cumulative R3B, R3C, R3D/R3D.1 and R3E/R3E.1 are independently accepted. R3F selected-owned
+   Analytics is locally complete and pending independent acceptance; its report remains private,
+   currency-separated and set-wise.
 
 ## Owner-approved future principle
 
@@ -1084,7 +1118,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after the R3E.1 documentation commit and normal branch push. R3F, R4, R5, R6, R7, merge,
+Stop after the R3F documentation commit and normal branch push. R4, R5, R6, R7, R8, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

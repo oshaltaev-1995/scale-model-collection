@@ -6,8 +6,8 @@
 accepted at `57fda5ac552df68854d4a9d5d69e7469307451e4`; cumulative R3C independently accepted at
 `6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; original R3D `NEEDS FIX` remains historical and
 cumulative R3D/R3D.1 is independently accepted at
-`4596932b3ee4483db8797cfaa986fe3ad842058b`; independent R3E review required R3E.1, which is local
-`PASS` pending independent acceptance
+`4596932b3ee4483db8797cfaa986fe3ad842058b`; cumulative R3E/R3E.1 is independently accepted at
+`6b860f64352ee2275270a75b873939e93bb1e7b7`; R3F is local `PASS` pending independent acceptance
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -33,8 +33,9 @@ return-to-origin. Cumulative R3C was then independently accepted at `6dfd3a2...`
 the one-Collection Navigator, R3D.1 closed its independently found corrections, and cumulative
 R3D/R3D.1 was accepted at `4596932b...`. R3E separately implements selected-owned browsing in
 sections 7–8. Independent review then required R3E.1 to preserve rejected scope through every
-control/async continuation and restore inactive-category read compatibility. R3F and later work
-still require separate authorization.
+control/async continuation and restore inactive-category read compatibility; cumulative R3E was
+accepted at `6b860f6...`. R3F implements selected-owned Analytics as recorded below and remains
+pending independent acceptance. Later work still requires separate authorization.
 
 The following labels are used throughout:
 
@@ -87,7 +88,7 @@ the named existing tests were inspected, not rerun by R3A.
 | Description versus private notes                      | Distinct `CollectionItem` fields and inputs                                                                                                                                                                              | Item save tests; import/export contracts; safe public DTO tests                                                     | **implemented**                                                          | Keep separate labels and persistence. Explicit public/share projections may allowlist `description`; they never include `private_notes`.                                                                                                                    |
 | One-Collection browse filters/sorts/paging            | `/collections`; `GET /collections/{id}/items`; existing dimensions plus R3D exact/date/seller/price/presence filters, new sorts and canonical URL state                                                                 | R3D PostgreSQL truth table, Router/component tests, fixed-query 10k evidence and real browser                        | **implemented for R3D single scope**                                     | URL is the applied query; advanced drafts apply explicitly, chips/Clear/Refresh/Back/Forward/item return are coherent and legacy return keys remain compatible. Several/all-owned browsing remains R3E.                                                      |
 | Combined personal Navigator                           | `GET /api/v1/search/items`; shared `personal_item_query`; `CollectionService.listScopedItems`; `/collections`                                                                                                            | R3E owner/foreign/Guest PostgreSQL tests, Router/DOM tests, 10k plans and real browser                                | **implemented for R3E browse**                                           | Legacy no-scope search stays compatible; selected/all use the full R3D filter set and set-wise image/category enrichment. Analytics remains R3F.                                                                                                              |
-| Analytics                                             | `/analytics`; `GET /api/v1/analytics/summary`; canonical aggregate queries                                                                                                                                               | `test_canonical_analytics_scope_money_dates_categories_and_tenant_isolation`; page/service/E2E tests                | **implemented** for `all` or one Collection; selected subset **missing** | Extend ownership-checked scope to an explicit subset. Keep currency groups, category identity, lifecycle and valuation rules. Analytics UI state is not URL-durable.                                                                                        |
+| Analytics                                             | `/analytics`; `GET /api/v1/analytics/summary`; canonical aggregate queries                                                                                                                                               | canonical plus R3F selected-scope PostgreSQL, Router/DOM, 10k and real-browser tests                                | **implemented** for All, one or selected owned Collections              | R3F preserves currency/category/lifecycle/valuation rules, adds explicit Wishlist target semantics and makes applied scope/period/valuation URL-durable.                                                                                                    |
 | Public and bearer-share personal metadata             | `/u/...` and `/s/{token}`; dedicated `SafeCollectionItemProjection`                                                                                                                                                      | public-view and share-link integration tests                                                                        | **implemented safe boundary**                                            | Continue to exclude personal `Media`, money, seller/source, private notes, Tags and characteristics. Public/shared images remain eligible Catalogue projections only.                                                                                       |
 | Device-local and native local workspace               | `/collections/local`; `LocalCollectionService`; IndexedDB plus OPFS/ArrayBuffer; Tauri uses the same local Angular route                                                                                                 | local service/page/E2E tests; R3C primary/order/round-trip/offline evidence; inherited native architecture evidence | **photo parity implemented; deliberately separate**                      | R3C completes safe persisted primary/order/delete and Portable ZIP v1.3 parity. The local data model/filters remain narrower; there is no Catalogue publication authority or sync, by design.                                                               |
 | Import, export and restore                            | Server tabular import into one target; server export `all` or one Collection; portable restore creates new IDs/Collections; local ZIP import/export                                                                      | import/export integration and portable unit/local tests                                                             | **implemented boundaries**                                               | Navigator/scope must not silently change import targets or transfer semantics. Selected-subset export is not implemented and is outside R3 unless separately approved.                                                                                      |
@@ -371,9 +372,9 @@ filter implementation indefinitely.
   concurrent mutations can move membership between pages. Browser reload restores the applied URL
   page; a future explicit **Refresh results** action may reset to page 1. No snapshot claim is made.
 
-### 7.2 Analytics API extension
+### 7.2 Implemented R3F Analytics API extension
 
-Extend the existing endpoint rather than creating a new aggregate store:
+R3F extends the existing endpoint rather than creating a new aggregate store:
 
 ```text
 GET /api/v1/analytics/summary
@@ -381,7 +382,7 @@ scope=all | collection | selected
 collection_id=<uuid>       one for collection; repeated for selected
 ```
 
-`all` and `collection` remain backward compatible. `selected` requires the same all-or-nothing
+`all` and `collection` remain backward compatible. `selected` requires all-or-nothing
 ownership validation and bound as browse. Every aggregate applies `CollectionItem.collection_id IN
 (...)` in PostgreSQL; it does not fetch item rows into Python.
 
@@ -390,12 +391,18 @@ ownership validation and bound as browse. Every aggregate applies `CollectionIte
 - Lifecycle/archive/deletion, curated/duplicate and current valuation rules remain unchanged.
 - Money remains grouped by currency. No total or sort compares RUB, EUR and other currencies.
 - Category rows already include Collection ID/name and remain separate even when labels match.
-- Wishlist for `all` retains the existing whole-user scope. For `selected`, the recommended
-  behavior is to include active/fulfilled/dismissed entries whose explicit target is one of the
-  selected Collections; untargeted Wishlist entries remain only in `all`. This is a proposed
-  extension and should be stated in the R3 Analytics package acceptance.
-- Stable Collection selection, period and valuation scope belong in the URL and survive
-  Back/Forward/refresh.
+- Wishlist for `all` retains the existing whole-user nondeleted scope; legacy `collection` matches
+  its explicit target; `selected` counts active/high-priority/fulfilled/dismissed rows only when
+  their explicit target is in the selected set. Untargeted rows remain only in `all`. This is the
+  approved R3F rule and changes no Wishlist data or workflow.
+- Stable Collection selection, period and valuation scope are canonical applied URL state and
+  survive Back/Forward/refresh. Draft selection is separate. Invalid/unavailable requested scope
+  cannot broaden through Retry, Collection choices or stale report work; explicit valid Apply or
+  real valid navigation is required.
+- Complete ownership is resolved before labels or metrics. Selected metadata is bounded; All is
+  not expanded into an unbounded Collection list. Guest remains `401`, mixed/missing/foreign sets
+  return the established non-disclosing `404`, and malformed/contradictory/boundedness failures
+  return `422`.
 
 ### 7.3 Local/native limitation
 
@@ -599,15 +606,21 @@ server schema, IndexedDB version, localization or style changed.
 
 ### R3F — Selected-owned Collection Analytics
 
+- **Current state:** local `PASS` at tested application/browser-harness
+  `822cb31a1fb614425a3ac06937f51fca02e848d9`; independent acceptance pending; production
+  `NOT TESTED` and `NOT DEPLOYED`.
 - **Outcome:** Analytics computes the existing report for an explicit owned subset while keeping
   currencies and category identities truthful.
 - **In:** selected scope validation, set-wise aggregate predicates, URL state, Collection labels and
-  recommended selected-target Wishlist semantics.
+  approved selected-target Wishlist semantics.
 - **Out:** FX conversion, new aggregate tables, local/server analytics union and R6 chart redesign.
 - **Schema:** none expected.
 - **Acceptance:** all/single/selected parity; foreign/mixed/empty scope denial; distinct physical
   items; lifecycle/archive/deletion; current valuations; RUB/EUR/unknown; same category name in two
   Collections; seller/source privacy; bounded representative query plans; RU/EN browser flow.
+- **Evidence:** PostgreSQL `6/6`, Angular `668/668`, focused `17/17`, legacy/new Analytics browser
+  `4/4 + 1/1`, RU/EN `3,679/3,679`, constant `45` selected-scope SQL statements at 10k items,
+  four inspected originals and unchanged sole/current Alembic head `20261030_0068`.
 
 ## 9. Source index used by R3A
 

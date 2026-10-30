@@ -249,6 +249,8 @@ async def _resolve_scope(
         )
     ).all()
     names = {row.id: row.name for row in rows}
+    if set(names) != set(collection_ids):
+        raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
     selected = [
         ScopeCollectionResponse(id=collection_id, name=names[collection_id])
         for collection_id in collection_ids

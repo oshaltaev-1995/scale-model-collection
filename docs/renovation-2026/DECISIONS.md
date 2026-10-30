@@ -1,8 +1,8 @@
 # Renovation Decision Register
 
-**Status:** updated through independent acceptance of the planned R2 functional scope, cumulative
-R3C and cumulative R3D/R3D.1; original R3D `NEEDS FIX` remains historical. R3E selected-owned
-browsing is local `PASS` pending independent acceptance.
+**Status:** updated through independent acceptance of the planned R2 and functional R3 scopes;
+corrected R3F/R3F.1 closes cumulative R3 at `a413214f...`, while original `NEEDS FIX` findings
+remain historical. R4A proposes but does not adopt ADR-R4-001.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -19,7 +19,7 @@ package.
 | PRD-04 | Personal item photo has priority; eligible published Catalogue image is the fallback, then placeholder; collector presentation stays simple.      | `OWNER-APPROVED` detailed contract on 2026-10-27; R3B implements the resolver; R3B.1 Owner Addendum makes authoring provenance administrative and is local `PASS`, not deployed. | Preserve private priority, delivery/deletion/relink truth and privacy. Quietly identify Catalogue on detail, omit universal card labels, and render only explicit required public credit. |
 | PRD-05 | `description` and `private_notes` remain distinct.                                                                                                | `BRIEF-RECORDED DIRECTION`, also implemented.                                                                                                                                    | No schema collapse.                                                                                                                                                                       |
 | PRD-06 | Acquisition, packaging, tags, categories, and characteristics are retained.                                                                       | `BRIEF-RECORDED DIRECTION`, core implemented.                                                                                                                                    | Regression coverage in R3/R4.                                                                                                                                                             |
-| PRD-07 | One removal experience covers disposition and mistaken entry; recoverable deletion must not create a foreign item.                                | `BRIEF-RECORDED DIRECTION`; `CONFLICT` for an owned mistaken item.                                                                                                               | ADR-R4-001 and package approval before changing lifecycle or deletion rules.                                                                                                              |
+| PRD-07 | One removal experience covers disposition and mistaken entry; recoverable deletion must not create a foreign item.                                | `BRIEF-RECORDED DIRECTION`; source-verified `CONFLICT` for an owned mistaken item; R4A proposal ready but not approved.                                                          | Decide proposed ADR-R4-001, then separately authorize a bounded package before changing lifecycle or deletion rules.                                                                      |
 | PRD-08 | Social relationship is subscription/follow, with optional public handle and opt-in search.                                                        | `BRIEF-RECORDED DIRECTION`, directory/search missing.                                                                                                                            | ADR-R5-001 privacy and messaging policy.                                                                                                                                                  |
 | PRD-09 | Theme icons are semantically clear; Support heart stays terracotta; Wishlist heart is filled only when selected.                                  | `BRIEF-RECORDED DIRECTION`, polish pending.                                                                                                                                      | R6 visual/accessibility evidence.                                                                                                                                                         |
 | PRD-10 | Maker/series destinations are consistent, including NAP and Saratov.                                                                              | `BRIEF-RECORDED DIRECTION`, partial.                                                                                                                                             | Define stable destination URLs and redirects.                                                                                                                                             |
@@ -30,7 +30,7 @@ package.
 | PRD-15 | R7 may prepare/QA/recommend candidates, but manual upload stays equal and Owner explicitly publishes.                                             | `OWNER-APPROVED` integration direction on 2026-10-27; factory not run or changed.                                                                                                | One CatalogueMedia system, narrow service authority, source/rule/model evidence, no auto-publication, dry-run and rollback.                                                               |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`.                                                                                                                                                      | R5 interaction map before visual work.                                                                                                                                                    |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `BRIEF-RECORDED PROPOSAL`, pending detailed sign-off.                                                                                                                            | ADR-R5-002 defines aggregation, pagination, unavailable states, removal, refresh, and navigation; Wishlist remains separate.                                                              |
-| PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 accepted at `4596932b...` and R3E/R3E.1 at `6b860f6...`; R3F local `PASS` retained with independent `NEEDS FIX`; R3F.1 local `PASS` pending acceptance; not deployed. | Preserve exact/date/price/seller/URL contracts, 50-unique/100-raw all-or-nothing scope, independent Analytics scope/settings drafts and exact applied membership; R3F.1 acceptance remains separate. |
+| PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 accepted at `4596932b...`, R3E/R3E.1 at `6b860f6...`, and corrected R3F/R3F.1 with cumulative functional R3 at `a413214f...`; original R3F `NEEDS FIX` remains historical; not deployed. | Preserve exact/date/price/seller/URL contracts, 50-unique/100-raw all-or-nothing scope, independent Analytics scope/settings drafts and exact applied membership; R6/native-device/release/production acceptance remains separate. |
 
 ## Owner-approved programme principle
 
@@ -62,8 +62,9 @@ and caused no redesign in R1A.
 
 **Decision:** `OWNER-APPROVED` on 2026-10-28 as R3 direction. R3D was separately authorized for the
 one-Collection slice; R3E was separately authorized on 2026-10-30 for selected-owned browsing.
-R3F was separately authorized; independent review required the bounded R3F.1 correction, which is
-locally complete and remains separately pending acceptance.
+R3F was separately authorized; independent review required the bounded R3F.1 correction. That
+correction and the cumulative planned functional R3 scope were subsequently independently accepted
+at `a413214f18c47896f735bf104e9297cb99889d2d`. The original R3F findings remain historical.
 
 - Preserve existing CollectionItem list sorting by name, creation time, manufacturer, natural
   model number and production date, plus current manufacturer/series/scale/condition/category/tag/
@@ -130,9 +131,11 @@ complete selected set is validated in one owner-qualified query, malformed input
 missing/foreign ID rejects the whole set with non-disclosing `404`. Canonical URLs sort/deduplicate
 IDs, Collection-local categories retain exact identity, pages remain live server views, and
 mutation targets always remain one explicit Collection. This is local `PASS` on
-`codex/renovation-r3e`, pending independent acceptance. Production remains `NOT TESTED`.
+`codex/renovation-r3e`; independent review required R3E.1, and cumulative R3E/R3E.1 was accepted at
+`6b860f64352ee2275270a75b873939e93bb1e7b7`. Production remains `NOT TESTED`.
 
-No later R3 implementation package begins automatically.
+Corrected R3F/R3F.1 and cumulative functional R3 were later accepted at `a413214f...`. No later
+package begins automatically.
 
 ### R3B — Personal image priority and Catalogue fallback
 
@@ -538,14 +541,19 @@ comparison; Owner alone executes. See
 
 ### ADR-R4-001 — Mistaken-entry correction versus archive-first deletion
 
-**Decision needed:** whether a newly created, still-owned physical item may enter recoverable
-deletion without a disposition event.
+**State:** `PROPOSED — OWNER DECISION REQUIRED` after R4A source discovery; no runtime rule changed.
 
 The present invariant allows archive/delete only after a terminal lifecycle event. A product-level
-mistake correction could be modelled as a dedicated tombstone/correction event, or as an explicit
-exception. It must not silently manufacture a sale, exchange, gift, loss, disposal, or foreign
-collection item. The decision must preserve audit, restore, import/export, analytics, and the
-30-day purge contract.
+mistake correction could be modelled with a dedicated removal ledger or as an explicit narrow
+exception. R4A recommends the exception: keep `owned` plus the prior curated/duplicate role, enter
+the existing exact 30-day deletion generation without archive or disposition, and reuse current
+Recently Deleted, restore and purge. The terminal archive-first path remains unchanged.
+
+The Owner still must decide the policy option, restoration of prior visibility/share/Exchange
+eligibility, audit-only versus collector-visible removal history, fresh Portable recovery
+generation and whether local/offline immediate deletion stays separate in the first slice. See
+[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md). Until approval, current
+archive-first rules remain authoritative.
 
 ### ADR-R5-001 — Discoverability, followers, and incoming messages
 

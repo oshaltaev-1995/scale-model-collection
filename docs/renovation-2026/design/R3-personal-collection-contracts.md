@@ -7,8 +7,9 @@ accepted at `57fda5ac552df68854d4a9d5d69e7469307451e4`; cumulative R3C independe
 `6dfd3a285ec554e8484aae0933b8e32bdbc6c9fc`; original R3D `NEEDS FIX` remains historical and
 cumulative R3D/R3D.1 is independently accepted at
 `4596932b3ee4483db8797cfaa986fe3ad842058b`; cumulative R3E/R3E.1 is independently accepted at
-`6b860f64352ee2275270a75b873939e93bb1e7b7`; R3F retains local `PASS` evidence but independent
-review required R3F.1; R3F.1 is local `PASS` pending independent acceptance
+`6b860f64352ee2275270a75b873939e93bb1e7b7`; original R3F local `PASS` plus independent
+`NEEDS FIX` remains historical; corrected R3F/R3F.1 and the cumulative planned functional R3 scope
+are independently accepted at `a413214f18c47896f735bf104e9297cb99889d2d`
 
 **Baseline:** `codex/renovation-r2d2d3` at
 `0ed81f5664c197c67a7f59f31a6ca457ec846c86`
@@ -38,8 +39,10 @@ control/async continuation and restore inactive-category read compatibility; cum
 accepted at `6b860f6...`. R3F implements selected-owned Analytics as recorded below. Independent
 review retained its backend/report evidence but required R3F.1 to preserve independent settings
 and scope drafts, keep confirmed scope truthful without choice metadata and guard an incomplete
-second label lookup. R3F.1 is locally complete and pending independent acceptance. Later work
-still requires separate authorization.
+second label lookup. Independent review subsequently accepted R3F.1 and the cumulative planned
+functional R3 scope at `a413214f...`. That closes R3's approved functional repository scope, not
+R6 presentation/accessibility, native-device, release-candidate or production acceptance. Later
+work still requires separate authorization.
 
 The following labels are used throughout:
 
@@ -620,10 +623,10 @@ server schema, IndexedDB version, localization or style changed.
 
 - **Current state:** R3F local `PASS` evidence at tested application/browser-harness
   `822cb31a1fb614425a3ac06937f51fca02e848d9` is retained; independent review marked it
-  `NEEDS FIX`. R3F.1 is local `PASS` at tested application
+  `NEEDS FIX`. Corrected R3F.1 at tested application
   `f0f76708b6eb8e6c2f75e7b90fb296147bdff19c` and browser harness
-  `e4c658bd603909eed143d821d340c95a51affd7e`, pending independent acceptance. Production is
-  `NOT TESTED` and `NOT DEPLOYED`.
+  `e4c658bd603909eed143d821d340c95a51affd7e` is independently accepted with cumulative R3 at
+  `a413214f18c47896f735bf104e9297cb99889d2d`. Production is `NOT TESTED` and `NOT DEPLOYED`.
 - **Outcome:** Analytics computes the existing report for an explicit owned subset while keeping
   currencies and category identities truthful.
 - **In:** selected scope validation, set-wise aggregate predicates, URL state, Collection labels and
@@ -669,5 +672,6 @@ and currency-qualified Acquisition price semantics are Owner-approved and implem
 this package forward. This does not retrospectively change the status of the earlier proposal.
 
 Local/server separation, currency grouping, private-media privacy, item identity and Catalogue
-publication eligibility remain unchanged. R3E selected-owned browsing, R3F Analytics, a release
-gate and deployment require separate authorization. Production remains unchanged and `NOT TESTED`.
+publication eligibility remain unchanged. R3 selected-owned browsing and Analytics are functionally
+accepted at the repository checkpoint, while R4/R6, a release gate and deployment require separate
+authorization. Production remains unchanged and `NOT TESTED`.

@@ -4,10 +4,10 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R3F.1 Analytics Draft Continuity & Scope Truthfulness — local
-repository/package `PASS`, independent acceptance pending; original R3F local `PASS` retained but
-independent review `NEEDS FIX`; cumulative R3E/R3E.1 independently accepted at
-`6b860f64352ee2275270a75b873939e93bb1e7b7`; stop boundary active
+**Current package:** R4A Lifecycle Discovery & Recoverable Removal Contracts — documentation/source
+discovery `PASS`; ADR-R4-001 remains `PROPOSED — OWNER DECISION REQUIRED`; R3F.1 and the cumulative
+planned functional R3 scope are independently accepted at
+`a413214f18c47896f735bf104e9297cb99889d2d`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -46,9 +46,12 @@ required the bounded R3E.1 correction on `codex/renovation-r3e1`, with tested ap
 `6b860f64352ee2275270a75b873939e93bb1e7b7`; R3F extends the existing Analytics report on
 `codex/renovation-r3f`, backend `13c9e97`, tested application/browser harness `822cb31`; R3F.1
 corrects independent draft/metadata findings on `codex/renovation-r3f1`, backend `7077553`, tested
-application `f0f7670`, browser/evidence harness `e4c658b`; not merged or deployed
+application `f0f7670`, browser/evidence harness `e4c658b`; independently accepted with cumulative R3
+at `a413214f18c47896f735bf104e9297cb99889d2d`; R4A adds documentation-only lifecycle/removal
+discovery and a proposed, unapproved ADR on `codex/renovation-r4a`; not merged or deployed
 
-**Next package:** none authorized; R4/R6/R7/R8 remain separate future approvals
+**Next package:** none authorized; an R4 implementation requires explicit ADR-R4-001 decisions and
+separate package approval; R5/R6/R7/R8 remain separate future approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1090,7 +1093,9 @@ remains `20261030_0068`, with no drift. Production remains unchanged and `NOT TE
 
 ## R3F.1 outcome
 
-R3F.1 is local repository/package `PASS`, pending independent acceptance:
+R3F.1 received local repository/package `PASS` and was subsequently independently accepted with
+the cumulative planned functional R3 scope at
+`a413214f18c47896f735bf104e9297cb99889d2d`:
 
 - period/valuation settings survive chooser open, repeated open, Cancel, Close and Escape while
   chooser scope edits remain independently discardable;
@@ -1113,6 +1118,33 @@ Tested application is `f0f76708b6eb8e6c2f75e7b90fb296147bdff19c`; browser/eviden
 is `e4c658bd603909eed143d821d340c95a51affd7e`; sole/current Alembic head remains
 `20261030_0068` with no drift. Production remains unchanged and `NOT TESTED`.
 
+Independent acceptance checked the exact GitHub diff and branch HEAD, raw evidence, evidence ZIP
+checksum/payload manifest and both originals. It also used a bounded control script containing 16
+verbatim component methods; that script is a source-level control, not another Angular/browser
+suite. The earlier R3F independent `NEEDS FIX` and the R3F.1 historical local-acceptance-pending
+report remain accurate records of their respective dates.
+
+## R4A outcome
+
+R4A is a documentation/source-discovery package `PASS`. It changes no application source, schema,
+migration, runtime configuration, dependency, test or data. The source-backed contract is
+[R4 Lifecycle and Recoverable Removal Contracts](design/R4-lifecycle-removal-contracts.md), and
+[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md) remains
+`PROPOSED — OWNER DECISION REQUIRED`.
+
+Discovery confirms that disposition/correction, terminal archive, 30-day Recently Deleted,
+same-identity restore, exact-generation worker purge, private-media retention and deletion-aware
+list/Analytics/public/share/Exchange projections already exist. The bounded conflict is narrower:
+an owned curated or duplicate item entered by mistake cannot use recovery without fabricating a
+terminal disposition and archive.
+
+R4A recommends an explicit mistaken-entry exception on the existing recovery pipeline, without a
+new lifecycle or fake disposition. It also records two compatibility boundaries that must be fixed
+or explicitly scoped in a later implementation: server Portable restore can copy deletion
+timestamps without creating a purge job, while local IndexedDB deletion is immediate and has no
+Recently Deleted/background worker. No R4 runtime policy is approved or implemented by this
+package. Alembic remains `20261030_0068`; production remains unchanged and `NOT TESTED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -1130,9 +1162,14 @@ never automatic.
    and not a Wishlist merge.
 3. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
-4. Cumulative R3B, R3C, R3D/R3D.1 and R3E/R3E.1 are independently accepted. R3F retained local
-   `PASS` evidence but received independent `NEEDS FIX`; R3F.1 is locally complete and pending
-   independent acceptance. Analytics remains private, currency-separated and set-wise.
+4. Cumulative R3B, R3C, R3D/R3D.1, R3E/R3E.1 and corrected R3F/R3F.1 are independently accepted;
+   the planned functional R3 scope closes at `a413214...`. Original `NEEDS FIX` findings remain
+   historical. Analytics remains private, currency-separated and set-wise; R6/native-device/
+   release/production acceptance is not implied.
+5. R4A found that server Portable restore of a recoverably deleted row copies deletion timestamps
+   without scheduling a new exact purge generation, and local IndexedDB has immediate deletion
+   rather than server recovery. These are explicit future compatibility gates, not silently fixed
+   by documentation.
 
 ## Owner-approved future principle
 
@@ -1143,15 +1180,17 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Owner decisions requested before later packages
 
-- Choose the mistaken-entry model in ADR-R4-001.
+- Decide the five bounded questions in proposed ADR-R4-001: policy shape, restore visibility/share/
+  offer behavior, audit-only versus collector-visible history, Portable deleted-row generation and
+  first-slice local scope.
 - Approve or reject PRD-17 aggregation and specify all-sort, pagination, unavailable states,
   removal, refresh, and navigation; Wishlist remains separate.
 - Define opt-in discoverability and incoming-message policy for ADR-R5-001.
 
 ## Next gate
 
-Stop after the R3F.1 documentation commit and normal branch push. R4, R5, R6, R7, R8, merge,
-release and deployment are not authorized automatically.
+Stop after the R4A documentation commit and normal branch push. ADR-R4-001 is not adopted and R4B,
+R5, R6, R7, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

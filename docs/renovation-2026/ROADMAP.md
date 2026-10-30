@@ -189,8 +189,9 @@ implemented, missing and proposed behavior and retain the remaining separate aut
    Collection-labelled rows, exact local categories, stable SQL paging, canonical URL/return state,
    explicit mutation target and page-bounded image resolution. Backend `c565940...`; tested
    application/harness `cca2370...`; sole head unchanged `20261030_0068`; production `NOT TESTED`.
-5. **R3F/R3F.1 — Selected-owned Collection Analytics (R3F local `PASS`, independent `NEEDS FIX`;
-   R3F.1 local `PASS` pending independent acceptance).** The existing aggregate endpoint supports
+5. **R3F/R3F.1 — Selected-owned Collection Analytics (original R3F local `PASS` and independent
+   `NEEDS FIX` retained historically; corrected R3F/R3F.1 independently accepted with cumulative
+   functional R3 at `a413214f...`).** The existing aggregate endpoint supports
    an explicit owned subset while preserving lifecycle/valuation rules, currency groups and
    Collection-local category identity. R3F.1 keeps chooser scope and report settings drafts
    independent, preserves exact confirmed membership when choice metadata is unavailable and
@@ -201,7 +202,24 @@ R3D newly approves and implements R3A's optional private personal `issue_number`
 label/semantics **Acquisition price** for every recorded acquisition type with an explicit currency
 for range/sort. These decisions are approved from R3D rather than retroactively. The implementation
 creates no second Collection system, synchronization service, FX policy or public financial/
-personal-media projection. R3F.1 and later packages remain separately accepted/authorized work.
+personal-media projection. Broad presentation/accessibility polish remains R6; native-device,
+release-candidate and production acceptance remain separate.
+
+## R4 discovery and proposed sequence
+
+R4A is a documentation/source-discovery `PASS` from accepted R3 HEAD `a413214f...`. It confirms
+that disposition/correction, terminal archive, 30-day Recently Deleted, restore and exact-generation
+purge already exist. The unresolved conflict is specifically a still-owned curated or duplicate
+item added by mistake: current rules would require a fabricated disposition and archive.
+
+[ADR-R4-001](adr/ADR-R4-001-recoverable-mistaken-entry-removal.md) remains
+`PROPOSED — OWNER DECISION REQUIRED`. R4A recommends a narrow explicit mistaken-entry exception on
+the existing recovery pipeline, preserving lifecycle/holding role and creating no disposition,
+financial event or transfer. If approved, the smallest R4B vertical slice should cover the exact
+constraint/API command, one progressive RU/EN Remove flow, existing restore/purge reuse,
+list/Analytics/public/share/Exchange regressions and a safe fresh recovery generation for deleted
+Portable rows. Local/offline recovery and real cross-account/multi-item transfer are separate
+decisions. R4A does not authorize R4B.
 
 ## Cross-package invariants
 

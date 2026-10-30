@@ -136,7 +136,8 @@ export class AnalyticsPage implements OnInit, OnDestroy {
   }
 
   protected openScopeChooser(): void {
-    this.restoreDraftFromApplied();
+    if (this.scopeChooserOpen()) return;
+    this.restoreScopeDraftFromApplied();
     if (this.scopeRecoveryRequired()) {
       const availableIds = new Set(this.collections().map((collection) => collection.id));
       if (this.scope === 'selected') {
@@ -152,7 +153,7 @@ export class AnalyticsPage implements OnInit, OnDestroy {
   }
 
   protected cancelScopeChooser(): void {
-    this.restoreDraftFromApplied();
+    this.restoreScopeDraftFromApplied();
     this.scopeDraftError.set('');
     this.scopeChooserOpen.set(false);
   }
@@ -167,6 +168,10 @@ export class AnalyticsPage implements OnInit, OnDestroy {
     if (this.scope === 'collection' && !this.collectionId) {
       this.collectionId = this.collections()[0]?.id ?? '';
     }
+  }
+
+  protected settingsDraftChanged(): void {
+    this.scopeDraftError.set('');
   }
 
   protected selectedDraftChecked(collectionId: string): boolean {
@@ -277,16 +282,19 @@ export class AnalyticsPage implements OnInit, OnDestroy {
     if (!request || request.scope === 'all') return $localize`:@@allCollections:All collections`;
     const ids =
       request.scope === 'collection' ? [request.collectionId ?? ''] : (request.collectionIds ?? []);
-    const rows = ids
-      .map((id) => this.collections().find((collection) => collection.id === id))
-      .filter((row): row is CollectionSummary => Boolean(row));
-    if (rows.length === 1) return rows[0].name;
-    if (rows.length > 1) {
-      return $localize`:@@analyticsSelectedCollectionsCount:${rows.length}:COLLECTION_COUNT: collections selected`;
+    const names = this.confirmedScopeNames(request);
+    for (const collection of this.collections()) {
+      if (ids.includes(collection.id) && !names.has(collection.id)) {
+        names.set(collection.id, collection.name);
+      }
     }
-    return request.scope === 'collection'
-      ? $localize`:@@analyticsOneCollection:Selected collection`
-      : $localize`:@@analyticsSelectedCollections:Selected collections`;
+    if (request.scope === 'collection' || ids.length === 1) {
+      return names.get(ids[0]) ?? $localize`:@@analyticsOneCollection:Selected collection`;
+    }
+    if (ids.length > 1) {
+      return $localize`:@@analyticsSelectedCollectionsCount:${ids.length}:COLLECTION_COUNT: collections selected`;
+    }
+    return $localize`:@@analyticsSelectedCollections:Selected collections`;
   }
 
   protected collectionLabel(collection: CollectionSummary): string {
@@ -455,17 +463,71 @@ export class AnalyticsPage implements OnInit, OnDestroy {
         ? $localize`:@@analyticsCollectionLimit:Choose no more than 50 Collections.`
         : invalid;
     }
-    const owned = new Set(this.collections().map((row) => row.id));
     const requested =
       request.scope === 'collection'
         ? [request.collectionId ?? '']
         : request.scope === 'selected'
           ? (request.collectionIds ?? [])
           : [];
+    if (this.confirmedAppliedScopeMatches(request)) return '';
+    if (requested.length && this.collectionsLoading()) {
+      return $localize`:@@analyticsCollectionChoicesPending:Collection choices are still loading. Wait before applying this scope.`;
+    }
+    if (requested.length && this.collectionsError()) {
+      return $localize`:@@analyticsCollectionChoicesUnavailable:Collection choices are unavailable. Retry them before changing scope.`;
+    }
+    const owned = new Set(this.collections().map((row) => row.id));
     return requested.every((id) => owned.has(id)) ? '' : invalid;
   }
 
-  private restoreDraftFromApplied(): void {
+  private confirmedAppliedScopeMatches(request: AnalyticsRequest): boolean {
+    const applied = this.appliedRequest();
+    const report = this.report();
+    if (
+      !applied ||
+      !report ||
+      this.scopeSignature(applied) !== this.scopeSignature(request) ||
+      report.filters.period !== applied.period ||
+      report.filters.valuation_scope !== applied.valuationScope
+    ) {
+      return false;
+    }
+    return this.reportScopeMatchesRequest(report, applied);
+  }
+
+  private confirmedScopeNames(request: AnalyticsRequest): Map<string, string> {
+    const report = this.report();
+    if (!report || !this.reportScopeMatchesRequest(report, request)) return new Map();
+    if (request.scope === 'collection') {
+      return report.scope.collection_id && report.scope.collection_name
+        ? new Map([[report.scope.collection_id, report.scope.collection_name]])
+        : new Map();
+    }
+    return new Map((report.scope.collections ?? []).map((row) => [row.id, row.name]));
+  }
+
+  private reportScopeMatchesRequest(report: AnalyticsResponse, request: AnalyticsRequest): boolean {
+    if (report.scope.kind !== request.scope) return false;
+    if (request.scope === 'all') return true;
+    if (request.scope === 'collection') {
+      return report.scope.collection_id === request.collectionId;
+    }
+    const expected = [...new Set(request.collectionIds ?? [])].sort();
+    const actual = [...new Set((report.scope.collections ?? []).map((row) => row.id))].sort();
+    return expected.length === actual.length && expected.every((id, index) => id === actual[index]);
+  }
+
+  private scopeSignature(request: AnalyticsRequest): string {
+    const ids =
+      request.scope === 'collection'
+        ? [request.collectionId ?? '']
+        : request.scope === 'selected'
+          ? [...new Set(request.collectionIds ?? [])].sort()
+          : [];
+    return `${request.scope}:${ids.join(',')}`;
+  }
+
+  private restoreScopeDraftFromApplied(): void {
     const request = this.appliedRequest();
     if (!request) {
       this.scope = 'all';
@@ -476,6 +538,12 @@ export class AnalyticsPage implements OnInit, OnDestroy {
     this.scope = request.scope;
     this.collectionId = request.collectionId ?? '';
     this.selectedCollectionIds = [...(request.collectionIds ?? [])];
+  }
+
+  private restoreDraftFromApplied(): void {
+    const request = this.appliedRequest();
+    this.restoreScopeDraftFromApplied();
+    if (!request) return;
     this.period = request.period;
     this.valuationScope = request.valuationScope;
   }

@@ -50,12 +50,16 @@ test('owner applies one, selected, and All Analytics scopes with durable URL sta
   await expect(page.getByRole('link', { name: 'R3F Collection A model' })).toHaveCount(0);
   await expect(page.getByText('25 EUR', { exact: true })).toBeVisible();
 
+  await page.locator('#analytics-period').selectOption('month');
+  await page.locator('#valuation-scope').selectOption('owned');
   await openScopeChooser(page);
   await page.locator('input[name="analyticsScopeDraft"][value="selected"]').check();
   await page.locator(`[data-collection-id="${defaultCollectionId}"]`).check();
   await page.locator(`[data-collection-id="${fixture.secondCollectionId}"]`).check();
   await applyScope(page);
   await expect(page).toHaveURL(/scope=selected/u);
+  await expect(page).toHaveURL(/period=month/u);
+  await expect(page).toHaveURL(/valuation_scope=owned/u);
   expect(new URL(page.url()).searchParams.getAll('collection').sort()).toEqual(
     [defaultCollectionId, fixture.secondCollectionId].sort(),
   );
@@ -65,14 +69,10 @@ test('owner applies one, selected, and All Analytics scopes with durable URL sta
   await expect(page.getByText('100 RUB', { exact: true })).toBeVisible();
   await expect(page.getByText('25 EUR', { exact: true })).toBeVisible();
   await expect(page.getByText('2 collections selected', { exact: true })).toBeVisible();
+  await expect(page.getByText('Monthly')).toBeVisible();
   await expectNoOverflow(page);
-  await capture(page, '01-selected-two-en-light-1440.png');
+  await capture(page, '01-settings-first-selected-en-light-1440.png');
 
-  await page.locator('#analytics-period').selectOption('month');
-  await page.locator('#valuation-scope').selectOption('owned');
-  await applyFilters(page);
-  await expect(page).toHaveURL(/period=month/u);
-  await expect(page).toHaveURL(/valuation_scope=owned/u);
   await page.reload();
   await expect(page.getByText('2 collections selected', { exact: true })).toBeVisible();
   await expect(page.getByText('Monthly')).toBeVisible();
@@ -90,9 +90,11 @@ test('owner applies one, selected, and All Analytics scopes with durable URL sta
   await capture(page, '02-single-ru-dark-768.png');
 
   await assertBackForward(page, fixture);
+  await assertSettingsApplyWithUnavailableChoices(page, fixture);
   await assertObsoleteRequestFenced(page, fixture);
   await assertTransientRetry(page, fixture);
   await assertInvalidRecovery(page, fixture);
+  await assertVisibleUnconfirmedValidation(page, fixture);
 });
 
 async function assertApiPopulation(
@@ -223,6 +225,53 @@ async function assertObsoleteRequestFenced(page: Page, fixture: AnalyticsFixture
   await capture(page, '03-all-after-race-en-light-390.png');
 }
 
+async function assertSettingsApplyWithUnavailableChoices(
+  page: Page,
+  fixture: AnalyticsFixture,
+): Promise<void> {
+  let releaseChoices: (() => void) | undefined;
+  const release = new Promise<void>((resolve) => (releaseChoices = resolve));
+  let interceptedResolve: ((request: Request) => void) | undefined;
+  const intercepted = new Promise<Request>((resolve) => (interceptedResolve = resolve));
+  await page.route('**/api/v1/collections', async (route) => {
+    interceptedResolve?.(route.request());
+    await release;
+    await route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
+  });
+
+  const selectedUrl =
+    `${englishOrigin}/analytics?scope=selected&collection=${defaultCollectionId}` +
+    `&collection=${fixture.secondCollectionId}&period=year&valuation_scope=curated`;
+  await page.goto(selectedUrl);
+  const heldRequest = await intercepted;
+  const terminal = requestTerminal(page, heldRequest);
+  await expect(page.getByText('2 collections selected', { exact: true })).toBeVisible();
+
+  await page.locator('#analytics-period').selectOption('month');
+  await page.locator('#valuation-scope').selectOption('owned');
+  await applyFilters(page);
+  await expect(page).toHaveURL(/scope=selected/u);
+  await expect(page).toHaveURL(/period=month/u);
+  await expect(page).toHaveURL(/valuation_scope=owned/u);
+  await expect(page.getByText('Monthly')).toBeVisible();
+  await expect(page.getByText('2 collections selected', { exact: true })).toBeVisible();
+
+  releaseChoices?.();
+  await terminal;
+  const choicesAlert = page
+    .getByRole('alert')
+    .filter({ hasText: 'Could not load collection choices' });
+  await expect(choicesAlert).toBeVisible();
+  await openScopeChooser(page);
+  await page.unroute('**/api/v1/collections');
+  await choicesAlert.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.locator(`[data-collection-id="${defaultCollectionId}"]`)).toBeChecked();
+  await expect(page.locator(`[data-collection-id="${fixture.secondCollectionId}"]`)).toBeChecked();
+  await expect(page.locator('#analytics-period')).toHaveValue('month');
+  await expect(page.locator('#valuation-scope')).toHaveValue('owned');
+  await page.locator('#analytics-scope-chooser').getByRole('button', { name: 'Cancel' }).click();
+}
+
 async function assertTransientRetry(page: Page, fixture: AnalyticsFixture): Promise<void> {
   await page.route('**/api/v1/analytics/summary?*', async (route) => {
     const requestUrl = new URL(route.request().url());
@@ -279,6 +328,38 @@ async function assertInvalidRecovery(page: Page, fixture: AnalyticsFixture): Pro
   await page.locator('#analytics-scope-chooser').getByRole('button', { name: 'Применить' }).click();
   await expect(page).toHaveURL(/scope=selected/u);
   await expect(page.getByText('Выбрано коллекций: 2', { exact: true })).toBeVisible();
+}
+
+async function assertVisibleUnconfirmedValidation(
+  page: Page,
+  fixture: AnalyticsFixture,
+): Promise<void> {
+  await page.route('**/api/v1/collections', async (route) => {
+    await route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
+  });
+  await page.route('**/api/v1/analytics/summary?*', async (route) => {
+    await route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
+  });
+  const selectedUrl =
+    `${russianOrigin}/analytics?scope=selected&collection=${defaultCollectionId}` +
+    `&collection=${fixture.secondCollectionId}&period=year&valuation_scope=curated`;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(selectedUrl);
+  await setTheme(page, 'dark');
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.locator('#analytics-period').selectOption('month');
+  await applyFilters(page);
+
+  const validation = page
+    .locator('form.analytics-filters')
+    .getByRole('alert')
+    .filter({ hasText: 'Данные о коллекциях недоступны' });
+  await expect(validation).toBeVisible();
+  expect(page.url()).toBe(selectedUrl);
+  await expectNoOverflow(page);
+  await capture(page, '02-unconfirmed-scope-validation-ru-dark-320.png');
+  await page.unroute('**/api/v1/analytics/summary?*');
+  await page.unroute('**/api/v1/collections');
 }
 
 interface AnalyticsFixture {

@@ -151,6 +151,10 @@ app-analytics-page {
     color: var(--smc-danger);
     font-weight: 700;
   }
+  .analytics-filter-error {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
   .scope-actions {
     display: flex;
     gap: 0.65rem;

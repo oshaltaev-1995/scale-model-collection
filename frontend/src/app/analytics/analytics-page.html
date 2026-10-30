@@ -30,12 +30,22 @@
       </button>
     </div>
     <label for="analytics-period" i18n="@@analyticsPeriod">Time grouping</label>
-    <select id="analytics-period" name="period" [(ngModel)]="period">
+    <select
+      id="analytics-period"
+      name="period"
+      [(ngModel)]="period"
+      (ngModelChange)="settingsDraftChanged()"
+    >
       <option value="year" i18n="@@byYear">By year</option>
       <option value="month" i18n="@@byMonth">By month</option>
     </select>
     <label for="valuation-scope" i18n="@@valuationScope">Valuation includes</label>
-    <select id="valuation-scope" name="valuationScope" [(ngModel)]="valuationScope">
+    <select
+      id="valuation-scope"
+      name="valuationScope"
+      [(ngModel)]="valuationScope"
+      (ngModelChange)="settingsDraftChanged()"
+    >
       <option value="curated" i18n="@@curatedOnly">Curated collection</option>
       <option value="duplicates" i18n="@@duplicatesOnly">Duplicates only</option>
       <option value="owned" i18n="@@allOwned">All owned items</option>
@@ -48,6 +58,9 @@
     >
       Apply
     </button>
+    @if (!scopeChooserOpen() && scopeDraftError()) {
+      <p class="field-error analytics-filter-error" role="alert">{{ scopeDraftError() }}</p>
+    }
   </form>
 
   @if (scopeChooserOpen()) {

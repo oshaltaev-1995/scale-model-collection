@@ -29257,6 +29257,12 @@
       <trans-unit id="analyticsSelectedCollectionsCount" datatype="html">
         <source><x id="COLLECTION_COUNT" equiv-text="rows.length"/> collections selected</source>
       </trans-unit>
+      <trans-unit id="analyticsCollectionChoicesPending" datatype="html">
+        <source>Collection choices are still loading. Wait before applying this scope.</source>
+      </trans-unit>
+      <trans-unit id="analyticsCollectionChoicesUnavailable" datatype="html">
+        <source>Collection choices are unavailable. Retry them before changing scope.</source>
+      </trans-unit>
       <trans-unit id="analyticsScopeUnavailable" datatype="html">
         <source>The requested Analytics scope is unavailable. Choose valid Collections.</source>
       </trans-unit>

@@ -300,6 +300,228 @@ describe('AnalyticsPage', () => {
     });
   });
 
+  it('preserves pending settings when the chooser opens and applies its scope draft', async () => {
+    const harness = await createHarness();
+    const component = page(harness);
+    component.period = 'month';
+    component.valuationScope = 'owned';
+
+    component.openScopeChooser();
+    expect(component.period).toBe('month');
+    expect(component.valuationScope).toBe('owned');
+    component.scope = 'selected';
+    component.setSelectedDraftCollection(COLLECTION_A, true);
+    component.setSelectedDraftCollection(COLLECTION_B, true);
+
+    component.openScopeChooser();
+    expect(component.period).toBe('month');
+    expect(component.valuationScope).toBe('owned');
+    expect(component.selectedCollectionIds).toEqual([COLLECTION_A, COLLECTION_B]);
+
+    await waitForNavigation(() => component.applyDraft());
+    harness.detectChanges();
+    expect(analyticsApi.summary).toHaveBeenLastCalledWith({
+      scope: 'selected',
+      collectionIds: [COLLECTION_A, COLLECTION_B],
+      period: 'month',
+      valuationScope: 'owned',
+    });
+  });
+
+  it('discards only chooser scope edits on Cancel, Close, and Escape', async () => {
+    const harness = await createHarness();
+    const component = page(harness);
+    const appliedUrl = TestBed.inject(Location).path();
+    component.period = 'month';
+    component.valuationScope = 'duplicates';
+
+    component.openScopeChooser();
+    component.scope = 'selected';
+    component.setSelectedDraftCollection(COLLECTION_A, true);
+    component.cancelScopeChooser();
+    expect(component.scope).toBe('all');
+    expect(component.period).toBe('month');
+    expect(component.valuationScope).toBe('duplicates');
+
+    component.openScopeChooser();
+    component.scope = 'collection';
+    component.collectionId = COLLECTION_B;
+    harness.detectChanges();
+    harness.routeNativeElement
+      ?.querySelector<HTMLButtonElement>('#analytics-scope-chooser header button')
+      ?.click();
+    harness.detectChanges();
+    expect(component.scope).toBe('all');
+    expect(component.period).toBe('month');
+    expect(component.valuationScope).toBe('duplicates');
+
+    component.openScopeChooser();
+    component.scope = 'selected';
+    component.setSelectedDraftCollection(COLLECTION_B, true);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    harness.detectChanges();
+    expect(component.scopeChooserOpen()).toBe(false);
+    expect(component.scope).toBe('all');
+    expect(component.period).toBe('month');
+    expect(component.valuationScope).toBe('duplicates');
+    expect(TestBed.inject(Location).path()).toBe(appliedUrl);
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+  });
+
+  it('applies settings for a server-confirmed scope while Collection choices are pending or failed', async () => {
+    const choices = new Subject<CollectionSummary[]>();
+    const summary = vi.fn((request: AnalyticsRequest) =>
+      of(
+        analyticsReport({
+          scope: {
+            kind: 'selected',
+            collection_id: null,
+            collection_name: null,
+            collections: [
+              { id: COLLECTION_A, name: defaultCollection.name },
+              { id: COLLECTION_B, name: archivedCollection.name },
+            ],
+          },
+          filters: { period: request.period, valuation_scope: request.valuationScope },
+        }),
+      ),
+    );
+    const harness = await createHarness(
+      `/analytics?scope=selected&collection=${COLLECTION_A}&collection=${COLLECTION_B}` +
+        '&period=year&valuation_scope=curated',
+      summary,
+      () => choices,
+    );
+    const component = page(harness);
+
+    component.period = 'month';
+    component.valuationScope = 'owned';
+    component.applyDraft();
+    await vi.waitFor(() => expect(summary).toHaveBeenCalledTimes(2));
+    expect(summary).toHaveBeenLastCalledWith({
+      scope: 'selected',
+      collectionIds: [COLLECTION_A, COLLECTION_B],
+      period: 'month',
+      valuationScope: 'owned',
+    });
+
+    choices.error(new Error('choices unavailable'));
+    harness.detectChanges();
+    expect(component.collectionsError()).toContain('Could not load collection choices');
+    component.period = 'year';
+    component.valuationScope = 'duplicates';
+    component.applyDraft();
+    await vi.waitFor(() => expect(summary).toHaveBeenCalledTimes(3));
+    expect(summary).toHaveBeenLastCalledWith({
+      scope: 'selected',
+      collectionIds: [COLLECTION_A, COLLECTION_B],
+      period: 'year',
+      valuationScope: 'duplicates',
+    });
+  });
+
+  it('applies settings for a confirmed single-Collection scope after choices fail', async () => {
+    const summary = vi.fn((request: AnalyticsRequest) =>
+      of(
+        analyticsReport({
+          scope: {
+            kind: 'collection',
+            collection_id: COLLECTION_A,
+            collection_name: defaultCollection.name,
+          },
+          filters: { period: request.period, valuation_scope: request.valuationScope },
+        }),
+      ),
+    );
+    const harness = await createHarness(
+      `/analytics?scope=collection&collection=${COLLECTION_A}` +
+        '&period=year&valuation_scope=curated',
+      summary,
+      () => throwError(() => new Error('choices unavailable')),
+    );
+    const component = page(harness);
+    component.period = 'month';
+    component.valuationScope = 'owned';
+    component.applyDraft();
+
+    await vi.waitFor(() => expect(summary).toHaveBeenCalledTimes(2));
+    expect(summary).toHaveBeenLastCalledWith({
+      scope: 'collection',
+      collectionId: COLLECTION_A,
+      period: 'month',
+      valuationScope: 'owned',
+    });
+    expect(component.collectionsError()).toContain('Could not load collection choices');
+  });
+
+  it('shows main-page validation when an unconfirmed scope cannot be validated', async () => {
+    const pendingChoices = new Subject<CollectionSummary[]>();
+    const harness = await createHarness(
+      `/analytics?scope=selected&collection=${COLLECTION_A}&collection=${COLLECTION_B}` +
+        '&period=year&valuation_scope=curated',
+      () => throwError(() => new Error('temporary report failure')),
+      () => pendingChoices,
+    );
+    const component = page(harness);
+    component.period = 'month';
+    component.applyDraft();
+    harness.detectChanges();
+
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+    const mainError = harness.routeNativeElement?.querySelector(
+      '.analytics-filters [role="alert"]',
+    );
+    expect(mainError?.textContent).toContain('Collection choices are still loading');
+    expect(component.scopeChooserOpen()).toBe(false);
+  });
+
+  it('keeps the applied selected count truthful with pending or partial choice metadata', async () => {
+    const choices = new Subject<CollectionSummary[]>();
+    const selected = analyticsReport({
+      scope: {
+        kind: 'selected',
+        collection_id: null,
+        collection_name: null,
+        collections: [
+          { id: COLLECTION_A, name: defaultCollection.name },
+          { id: COLLECTION_B, name: archivedCollection.name },
+        ],
+      },
+    });
+    const harness = await createHarness(
+      `/analytics?scope=selected&collection=${COLLECTION_A}&collection=${COLLECTION_B}` +
+        '&period=year&valuation_scope=curated',
+      () => of(selected),
+      () => choices,
+    );
+
+    const summary = (): string | null =>
+      harness.routeNativeElement?.querySelector('.scope-control strong')?.textContent?.trim() ??
+      null;
+    expect(summary()).toBe('2 collections selected');
+
+    choices.next([defaultCollection]);
+    harness.detectChanges();
+    expect(summary()).toBe('2 collections selected');
+  });
+
+  it('rejects a new unconfirmed chooser selection with visible feedback', async () => {
+    const harness = await createHarness();
+    const component = page(harness);
+    component.openScopeChooser();
+    component.scope = 'selected';
+    component.setSelectedDraftCollection(FOREIGN_COLLECTION, true);
+    component.applyDraft();
+    harness.detectChanges();
+
+    expect(analyticsApi.summary).toHaveBeenCalledTimes(1);
+    expect(component.scopeChooserOpen()).toBe(true);
+    expect(
+      harness.routeNativeElement?.querySelector('#analytics-scope-chooser [role="alert"]')
+        ?.textContent,
+    ).toContain('requested Analytics scope is invalid');
+  });
+
   it('keeps a syntactically invalid scope rejected until explicit valid Apply', async () => {
     const invalidUrl = `/analytics?scope=all&collection=${COLLECTION_A}&period=year&valuation_scope=curated`;
     const harness = await createHarness(invalidUrl);

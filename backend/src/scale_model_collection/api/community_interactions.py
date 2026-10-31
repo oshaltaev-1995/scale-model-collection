@@ -73,10 +73,12 @@ from scale_model_collection.public_profile_consent import (
 )
 from scale_model_collection.saved_posts import (
     readable_saved_post_contexts,
-    remove_saved_post as remove_saved_post_relationship,
     remove_saved_post_for_post,
     save_saved_post,
     saved_post_contexts,
+)
+from scale_model_collection.saved_posts import (
+    remove_saved_post as remove_saved_post_relationship,
 )
 from scale_model_collection.security import utcnow
 

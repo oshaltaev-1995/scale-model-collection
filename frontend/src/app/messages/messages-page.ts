@@ -23,9 +23,10 @@ import {
   MessagingService,
 } from '../core/messaging.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { SocialReturnLink } from '../ui/social-return-link';
 
 @Component({
-  imports: [DatePipe, DialogFocusDirective, FormsModule, RouterLink],
+  imports: [DatePipe, DialogFocusDirective, FormsModule, RouterLink, SocialReturnLink],
   selector: 'app-messages-page',
   styleUrl: './messages-page.scss',
   templateUrl: './messages-page.html',
@@ -65,6 +66,10 @@ export class MessagesPage implements OnInit {
   protected reportDetails = '';
 
   ngOnInit(): void {
+    this.destroyRef.onDestroy(() => {
+      this.requestVersion += 1;
+      this.inboxRequestVersion += 1;
+    });
     this.loadInbox();
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const conversationId = params.get('conversationId');
@@ -82,9 +87,11 @@ export class MessagesPage implements OnInit {
     this.messaging
       .listInbox(cursor)
       .pipe(
+        takeUntilDestroyed(this.destroyRef),
         finalize(() => {
-          this.inboxLoading.set(false);
-          this.inboxMoreLoading.set(false);
+          if (version !== this.inboxRequestVersion) return;
+          if (append) this.inboxMoreLoading.set(false);
+          else this.inboxLoading.set(false);
         }),
       )
       .subscribe({
@@ -110,11 +117,11 @@ export class MessagesPage implements OnInit {
   }
 
   protected openConversation(conversationId: string): void {
-    void this.router.navigate(['/messages', conversationId]);
+    void this.router.navigate(['/messages', conversationId], { queryParamsHandling: 'preserve' });
   }
 
   protected backToInbox(): void {
-    void this.router.navigate(['/messages']);
+    void this.router.navigate(['/messages'], { queryParamsHandling: 'preserve' });
   }
 
   protected loadOlder(): void {
@@ -128,7 +135,14 @@ export class MessagesPage implements OnInit {
     this.conversationError.set('');
     this.messaging
       .getMessages(conversation.id, before)
-      .pipe(finalize(() => this.olderLoading.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          if (version === this.requestVersion && this.conversation()?.id === conversation.id) {
+            this.olderLoading.set(false);
+          }
+        }),
+      )
       .subscribe({
         next: (result) => {
           if (this.conversation()?.id !== conversation.id) return;
@@ -164,15 +178,24 @@ export class MessagesPage implements OnInit {
     this.pendingClientMessageId = clientMessageId;
     this.sending.set(true);
     this.sendError.set('');
+    const version = this.requestVersion;
     this.messaging
       .sendMessage(conversation.id, body, clientMessageId)
-      .pipe(finalize(() => this.sending.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          if (version === this.requestVersion && this.conversation()?.id === conversation.id) {
+            this.sending.set(false);
+          }
+        }),
+      )
       .subscribe({
         next: (message) => {
+          if (version !== this.requestVersion || this.conversation()?.id !== conversation.id)
+            return;
           this.pendingClientMessageId = null;
           this.messaging.loadUnreadCount();
           this.loadInbox();
-          if (this.conversation()?.id !== conversation.id) return;
           this.draft = '';
           if (!this.messages().some((row) => row.id === message.id)) {
             this.messages.update((rows) => [...rows, message]);
@@ -303,6 +326,8 @@ export class MessagesPage implements OnInit {
 
   private loadConversation(conversationId: string): void {
     const version = ++this.requestVersion;
+    this.sending.set(false);
+    this.pendingClientMessageId = null;
     this.conversationLoading.set(true);
     this.conversationError.set('');
     this.actionError.set('');
@@ -311,7 +336,6 @@ export class MessagesPage implements OnInit {
     this.reportMessage.set(null);
     this.draft = '';
     this.sendError.set('');
-    if (!this.sending()) this.pendingClientMessageId = null;
     this.reportedMessageIds.set(new Set());
     forkJoin({
       conversation: this.messaging.getConversation(conversationId),
@@ -379,6 +403,9 @@ export class MessagesPage implements OnInit {
     this.messages.set([]);
     this.conversationError.set('');
     this.conversationLoading.set(false);
+    this.olderLoading.set(false);
+    this.sending.set(false);
+    this.reporting.set(false);
     this.reportMessage.set(null);
     this.draft = '';
     this.pendingClientMessageId = null;

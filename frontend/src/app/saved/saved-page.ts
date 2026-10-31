@@ -293,6 +293,8 @@ export class SavedPage implements OnInit {
 
   private load(state: SavedRouteState, returnKey: string | null, afterRemoval = false): void {
     const generation = ++this.generation;
+    const visit = this.visitId;
+    const accountId = this.accountId;
     const signature = this.signature(state.kind, state.cursor);
     this.request?.unsubscribe();
     if (!afterRemoval) this.loading.set(true);
@@ -320,7 +322,7 @@ export class SavedPage implements OnInit {
           this.resultSignature = signature;
           this.error.set('');
           this.refreshError.set('');
-          this.restoreReturn(returnKey);
+          this.restoreReturn(returnKey, generation, visit, accountId);
         },
         error: (error: unknown) => {
           if (generation !== this.generation || signature !== this.appliedSignature) return;
@@ -334,17 +336,34 @@ export class SavedPage implements OnInit {
       });
   }
 
-  private restoreReturn(key: string | null): void {
+  private restoreReturn(
+    key: string | null,
+    generation: number,
+    visit: number,
+    accountId: string,
+  ): void {
     if (!key || !this.accountId) return;
     const context = this.returnContexts.read(key, this.accountId);
     if (!context || context.kind !== this.filter() || context.cursor !== this.cursor()) return;
     requestAnimationFrame(() => {
-      window.scrollTo({ top: context.scrollY, behavior: 'auto' });
-      const target = document.querySelector<HTMLElement>(
-        `[data-saved-entry="${CSS.escape(context.focusEntryKey)}"] a`,
-      );
-      (target ?? document.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
+      if (!this.returnRestoreApplies(generation, visit, accountId)) return;
+      requestAnimationFrame(() => {
+        if (!this.returnRestoreApplies(generation, visit, accountId)) return;
+        window.scrollTo({ top: context.scrollY, behavior: 'auto' });
+        const target = document.querySelector<HTMLElement>(
+          `[data-saved-entry="${CSS.escape(context.focusEntryKey)}"] a`,
+        );
+        (target ?? document.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
+      });
     });
+  }
+
+  private returnRestoreApplies(generation: number, visit: number, accountId: string): boolean {
+    return (
+      generation === this.generation &&
+      visit === this.visitId &&
+      accountId === this.currentAccountId()
+    );
   }
 
   private parseState(query: ParamMap): SavedRouteState {

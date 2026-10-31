@@ -1,9 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal, WritableSignal } from '@angular/core';
-import { provideRouter, Router, UrlTree } from '@angular/router';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router, UrlTree } from '@angular/router';
+import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
+import { AuthService } from '../core/auth.service';
+import { SocialJourneyContextService } from '../core/social-journey-context.service';
 import {
   NotificationEntry,
   NotificationPageResponse,
@@ -25,8 +27,29 @@ interface NotificationServiceMock {
   mutationErrorMessage: () => string;
 }
 
+function expectSocialReturn(
+  router: Router,
+  tree: UrlTree,
+  path: string,
+  fragment: string | null = null,
+): void {
+  const serialized = router.serializeUrl(tree);
+  const parsed = router.parseUrl(serialized);
+  expect(
+    `/${parsed.root.children['primary']?.segments.map((segment) => segment.path).join('/')}`,
+  ).toBe(path);
+  expect(parsed.fragment).toBe(fragment);
+  expect(parsed.queryParams['socialReturn']).toMatch(
+    /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu,
+  );
+}
+
 describe('NotificationsPage', () => {
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    TestBed.resetTestingModule();
+  });
 
   it('renders safe event context, unread state, and a detail-free unavailable card', async () => {
     const { fixture } = await render({
@@ -169,7 +192,7 @@ describe('NotificationsPage', () => {
 
     expect(service.markRead).toHaveBeenCalledWith('notification-1');
     expect(navigate).toHaveBeenCalledOnce();
-    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe('/u/owner/items/item-1');
+    expectSocialReturn(router, navigate.mock.calls[0][0] as UrlTree, '/u/owner/items/item-1');
   });
 
   it('keeps the Community discussion fragment out of the post id for read notifications', async () => {
@@ -204,8 +227,11 @@ describe('NotificationsPage', () => {
 
     expect(service.markRead).not.toHaveBeenCalled();
     expect(navigate).toHaveBeenCalledOnce();
-    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe(
-      '/community/posts/post-a#discussion',
+    expectSocialReturn(
+      router,
+      navigate.mock.calls[0][0] as UrlTree,
+      '/community/posts/post-a',
+      'discussion',
     );
   });
 
@@ -244,8 +270,11 @@ describe('NotificationsPage', () => {
 
     expect(service.markRead).toHaveBeenCalledOnce();
     expect(navigate).toHaveBeenCalledOnce();
-    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe(
-      '/community/posts/post-a#discussion',
+    expectSocialReturn(
+      router,
+      navigate.mock.calls[0][0] as UrlTree,
+      '/community/posts/post-a',
+      'discussion',
     );
     expect((fixture.nativeElement as HTMLElement).textContent).toContain(
       'Unable to update notifications',
@@ -299,8 +328,11 @@ describe('NotificationsPage', () => {
     fixture.detectChanges();
 
     expect(navigate).toHaveBeenCalledOnce();
-    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe(
-      '/community/posts/post-a#discussion',
+    expectSocialReturn(
+      router,
+      navigate.mock.calls[0][0] as UrlTree,
+      '/community/posts/post-a',
+      'discussion',
     );
   });
 
@@ -344,8 +376,11 @@ describe('NotificationsPage', () => {
     fixture.detectChanges();
 
     expect(navigate).toHaveBeenCalledOnce();
-    expect(router.serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe(
-      '/community/posts/post-a#discussion',
+    expectSocialReturn(
+      router,
+      navigate.mock.calls[0][0] as UrlTree,
+      '/community/posts/post-a',
+      'discussion',
     );
   });
 
@@ -404,11 +439,62 @@ describe('NotificationsPage', () => {
       'Unable to load notifications',
     );
   });
+
+  it('replays bounded pages and fences queued focus after a newer route visit', async () => {
+    vi.stubGlobal('CSS', { escape: (value: string) => value });
+    const callbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      callbacks.push(callback);
+      return callbacks.length;
+    });
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const key = '11111111-1111-4111-8111-111111111111';
+    const query = new BehaviorSubject(convertToParamMap({ socialReturn: key }));
+    const list = vi.fn((page = 1) =>
+      of<NotificationPageResponse>({
+        notifications: [],
+        page,
+        page_size: 20,
+        total: page === 1 ? 40 : 40,
+      }),
+    );
+    const { fixture } = await render(
+      { notifications: [], page: 1, page_size: 20, total: 40 },
+      { list },
+      {
+        query,
+        contexts: {
+          validKey: (value): value is string => Boolean(value),
+          read: () => ({
+            version: 1,
+            userId: 'viewer-a',
+            savedAt: Date.now(),
+            source: 'notifications',
+            pagesLoaded: 2,
+            scrollY: 720,
+            focusId: 'notification-old',
+          }),
+        },
+      },
+    );
+    expect(list.mock.calls.map((call) => call[0])).toEqual([1, 2]);
+    const oldCallbacks = [...callbacks];
+
+    query.next(convertToParamMap({}));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    oldCallbacks.forEach((callback) => callback(0));
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
 });
 
 async function render(
   result: NotificationPageResponse,
   overrides: Partial<NotificationServiceMock> = {},
+  options: {
+    query?: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
+    contexts?: Partial<SocialJourneyContextService>;
+  } = {},
 ): Promise<{
   fixture: ComponentFixture<NotificationsPage>;
   service: NotificationServiceMock;
@@ -431,7 +517,25 @@ async function render(
   };
   await TestBed.configureTestingModule({
     imports: [NotificationsPage],
-    providers: [provideRouter([]), { provide: NotificationService, useValue: service }],
+    providers: [
+      provideRouter([]),
+      ...(options.query
+        ? [
+            {
+              provide: ActivatedRoute,
+              useValue: {
+                queryParamMap: options.query,
+                snapshot: { queryParamMap: options.query.value },
+              },
+            },
+          ]
+        : []),
+      { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
+      ...(options.contexts
+        ? [{ provide: SocialJourneyContextService, useValue: options.contexts }]
+        : []),
+      { provide: NotificationService, useValue: service },
+    ],
   }).compileComponents();
   const fixture = TestBed.createComponent(NotificationsPage);
   fixture.detectChanges();

@@ -5,7 +5,13 @@
     </div>
     <div class="author-copy">
       @if (post().author.handle; as handle) {
-        <a class="author" [routerLink]="['/u', handle]">{{ authorName(post()) }}</a>
+        <a
+          class="author"
+          [routerLink]="['/u', handle]"
+          [queryParams]="authorQueryParams()"
+          (click)="authorNavigation.emit()"
+          >{{ authorName(post()) }}</a
+        >
         <span class="handle">@{{ handle }}</span>
       } @else {
         <span class="author">{{ authorName(post()) }}</span>
@@ -143,7 +149,13 @@
           <span class="count">{{ post().reaction_count }}</span>
         </span>
       }
-      <a class="quiet-action" [routerLink]="['/community/posts', post().id]" fragment="discussion">
+      <a
+        class="quiet-action"
+        [routerLink]="['/community/posts', post().id]"
+        [queryParams]="detailQueryParams()"
+        fragment="discussion"
+        (click)="detailNavigation.emit()"
+      >
         <span i18n="@@communityDiscuss">Discuss</span>
         <span class="count">{{ post().comment_count }}</span>
       </a>
@@ -164,6 +176,13 @@
         </button>
       }
     </div>
-    <a [routerLink]="['/community/posts', post().id]" i18n="@@communityOpenPost">Open post</a>
+    <a
+      class="post-open-link"
+      [routerLink]="['/community/posts', post().id]"
+      [queryParams]="detailQueryParams()"
+      (click)="detailNavigation.emit()"
+      i18n="@@communityOpenPost"
+      >Open post</a
+    >
   </footer>
 </article>

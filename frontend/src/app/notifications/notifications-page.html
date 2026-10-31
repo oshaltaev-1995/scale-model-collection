@@ -2,7 +2,7 @@
   <header class="page-heading">
     <div>
       <p class="ui-eyebrow" i18n="@@notificationsEyebrow">Your private inbox</p>
-      <h1 i18n="@@notificationsHeading">Notifications</h1>
+      <h1 id="notifications-heading" tabindex="-1" i18n="@@notificationsHeading">Notifications</h1>
       <p i18n="@@notificationsIntroduction">
         New public Item and Community conversations appear here.
       </p>
@@ -23,7 +23,10 @@
   </header>
 
   @if (error()) {
-    <p class="workspace-message error" role="alert">{{ error() }}</p>
+    <div class="workspace-message error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="retry()" i18n="@@retryAction">Retry</button>
+    </div>
   }
   @if (status()) {
     <p class="workspace-message success" role="status" aria-live="polite">{{ status() }}</p>
@@ -40,7 +43,11 @@
   } @else {
     <ol class="notification-list" aria-label="Notifications" i18n-aria-label="@@notificationList">
       @for (entry of entries(); track entry.id) {
-        <li class="notification-card ui-surface" [class.unread]="!entry.is_read">
+        <li
+          class="notification-card ui-surface"
+          [class.unread]="!entry.is_read"
+          [attr.data-notification]="entry.id"
+        >
           <span class="read-state">
             @if (entry.is_read) {
               <span i18n="@@notificationRead">Read</span>
@@ -66,7 +73,9 @@
                     >New reply to your Community comment from</span
                   >
                 }
-                <a [routerLink]="['/u', entry.actor.handle]">{{ entry.actor.display_name }}</a>
+                <a class="actor-link" [routerLink]="['/u', entry.actor.handle]">{{
+                  entry.actor.display_name
+                }}</a>
               </p>
               <a class="source-link" [href]="sourceHref(entry)" (click)="open($event, entry)">
                 @if (entry.source.post_id) {

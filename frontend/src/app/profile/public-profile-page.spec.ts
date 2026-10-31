@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { convertToParamMap } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
@@ -18,7 +18,10 @@ import { PublicProfilePage } from './public-profile-page';
 class ConversationTestPage {}
 
 describe('PublicProfilePage', () => {
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    sessionStorage.clear();
+    TestBed.resetTestingModule();
+  });
 
   it('renders only public allowlisted identity fields and safe links', async () => {
     const getPublic = vi.fn(() =>
@@ -180,6 +183,83 @@ describe('PublicProfilePage', () => {
       'Hello collector',
       expect.any(String),
     );
+  });
+
+  it('opens an existing conversation without sending and keeps an explicit profile return', async () => {
+    const startConversation = vi.fn();
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'viewer-a' },
+        state: vi.fn(() =>
+          of({ is_following: false, may_follow: true, reason: 'available' as const }),
+        ),
+        follow: vi.fn(),
+        unfollow: vi.fn(),
+      },
+      {
+        startConversation,
+        findConversationWith: vi.fn(() =>
+          of({
+            conversation: { id: 'conversation-existing' },
+            new_conversation_available: false,
+            reason: 'existing' as const,
+          }),
+        ),
+      },
+    );
+    const open = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: Element) => button.textContent?.trim() === 'Open conversation',
+    ) as HTMLButtonElement;
+    open.click();
+    await fixture.whenStable();
+
+    expect(startConversation).not.toHaveBeenCalled();
+    expect(TestBed.inject(Router).url).toMatch(
+      /^\/messages\/conversation-existing\?socialReturn=[0-9a-f-]+$/u,
+    );
+  });
+
+  it('cancels a new ordinary compose without creating an empty conversation', async () => {
+    const startConversation = vi.fn();
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'viewer-a' },
+        state: vi.fn(() =>
+          of({ is_following: false, may_follow: true, reason: 'available' as const }),
+        ),
+        follow: vi.fn(),
+        unfollow: vi.fn(),
+      },
+      {
+        startConversation,
+        findConversationWith: vi.fn(() =>
+          of({
+            conversation: null,
+            new_conversation_available: true,
+            reason: 'available' as const,
+          }),
+        ),
+      },
+    );
+    const message = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: Element) => button.textContent?.trim() === 'Message',
+    ) as HTMLButtonElement;
+    message.click();
+    fixture.detectChanges();
+    const cancel = [
+      ...fixture.nativeElement.querySelectorAll('.message-dialog-actions button'),
+    ].find((button: Element) => button.textContent?.trim() === 'Cancel') as HTMLButtonElement;
+    cancel.click();
+    fixture.detectChanges();
+
+    expect(startConversation).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('#first-message')).toBeNull();
   });
 
   it('shows a neutral unavailable ordinary action without hiding contextual Exchange contact', async () => {

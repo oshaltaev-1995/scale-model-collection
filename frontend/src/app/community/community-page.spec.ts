@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueService } from '../core/catalogue.service';
+import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CommunityFeedPage, CommunityPost, CommunityService } from '../core/community.service';
 import { PublicProfileService } from '../core/public-profile.service';
@@ -49,6 +50,7 @@ describe('CommunityPage', () => {
   );
 
   beforeEach(async () => {
+    sessionStorage.clear();
     create.mockClear();
     listFeed.mockClear();
     acknowledgeImpressions.mockClear();
@@ -61,6 +63,7 @@ describe('CommunityPage', () => {
       imports: [CommunityPage],
       providers: [
         provideRouter([]),
+        { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
         {
           provide: CommunityService,
           useValue: {
@@ -88,6 +91,11 @@ describe('CommunityPage', () => {
     }).compileComponents();
     fixture = TestBed.createComponent(CommunityPage);
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    sessionStorage.clear();
+    TestBed.resetTestingModule();
   });
 
   it('loads For You by default and publishes required plain text with audience', async () => {
@@ -125,6 +133,33 @@ describe('CommunityPage', () => {
     ) as HTMLAnchorElement;
     expect(link.getAttribute('href')).toContain('/saved?kind=posts');
     expect(listSaved).not.toHaveBeenCalled();
+  });
+
+  it('records an account-scoped return key on the canonical post link', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const link = [...fixture.nativeElement.querySelectorAll('a')].find((anchor: Element) =>
+      anchor.textContent?.includes('Open post'),
+    ) as HTMLAnchorElement;
+    expect(link.getAttribute('href')).toMatch(
+      /^\/community\/posts\/post-a\?socialReturn=[0-9a-f-]+$/u,
+    );
+    (
+      fixture.componentInstance as unknown as {
+        rememberPostReturn(value: CommunityPost): void;
+      }
+    ).rememberPostReturn(post);
+
+    const key = Array.from({ length: sessionStorage.length }, (_, index) =>
+      sessionStorage.key(index),
+    ).find((candidate) => candidate?.startsWith('oma-verstas.social-return.v1.'));
+    expect(key).toBeTruthy();
+    expect(JSON.parse(sessionStorage.getItem(key ?? '') ?? '{}')).toMatchObject({
+      userId: 'viewer-a',
+      source: 'community',
+      feed: 'for_you',
+      focusId: 'post-a',
+    });
   });
 
   it('keeps publish disabled when the body is blank', () => {
@@ -247,5 +282,33 @@ describe('CommunityPage', () => {
 
     expect(acknowledgeImpressions).not.toHaveBeenCalled();
     vi.useRealTimers();
+  });
+
+  it('does not let a late previous-feed response replace the current tab', async () => {
+    const latest = new Subject<CommunityFeedPage>();
+    const following = new Subject<CommunityFeedPage>();
+    listFeed.mockReturnValueOnce(latest).mockReturnValueOnce(following);
+    const tabs = [...fixture.nativeElement.querySelectorAll('[role="tab"]')] as HTMLButtonElement[];
+    tabs.find((button) => button.textContent?.includes('Latest'))?.click();
+    tabs.find((button) => button.textContent?.includes('Following'))?.click();
+
+    following.next({
+      source: 'following',
+      items: [{ ...post, id: 'following-post', body: 'Current Following post' }],
+      next_cursor: null,
+      impression_tokens: {},
+    });
+    following.complete();
+    latest.next({
+      source: 'latest',
+      items: [{ ...post, id: 'late-post', body: 'Late Latest post' }],
+      next_cursor: null,
+      impression_tokens: {},
+    });
+    latest.complete();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Current Following post');
+    expect(fixture.nativeElement.textContent).not.toContain('Late Latest post');
   });
 });

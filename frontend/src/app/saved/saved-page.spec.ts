@@ -60,7 +60,11 @@ const publicPage: UnifiedSavedPageResponse = {
 };
 
 describe('SavedPage', () => {
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    TestBed.resetTestingModule();
+  });
 
   it('renders mixed safe targets and a detail-free unavailable relationship', async () => {
     const { fixture } = await render(publicPage);
@@ -357,6 +361,80 @@ describe('SavedPage', () => {
       relativeTo: TestBed.inject(ActivatedRoute),
       queryParams: { kind: 'posts', cursor: 'page-1', savedReturn: null },
     });
+  });
+
+  it('offers the known Previous page when a cursor page becomes empty', async () => {
+    const query = new BehaviorSubject(convertToParamMap({ kind: 'posts', cursor: 'page-2' }));
+    const emptyPage: UnifiedSavedPageResponse = {
+      items: [],
+      next_cursor: null,
+      total: 24,
+      kind: 'posts',
+    };
+    const { fixture } = await render(
+      emptyPage,
+      query,
+      vi.fn(() => of(emptyPage)),
+      undefined,
+      {
+        predecessor: vi.fn(() => ({ cursor: 'page-1' })),
+      },
+    );
+
+    const previous = [...fixture.nativeElement.querySelectorAll('button')].find((button: Element) =>
+      button.textContent?.includes('Previous'),
+    );
+    expect(previous).toBeTruthy();
+  });
+
+  it('drops queued return focus after the route visit changes', async () => {
+    vi.stubGlobal('CSS', { escape: (value: string) => value });
+    const callbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      callbacks.push(callback);
+      return callbacks.length;
+    });
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const query = new BehaviorSubject(
+      convertToParamMap({
+        kind: 'all',
+        savedReturn: '11111111-1111-4111-8111-111111111111',
+      }),
+    );
+    const postsPage: UnifiedSavedPageResponse = {
+      items: [],
+      next_cursor: null,
+      total: 0,
+      kind: 'posts',
+    };
+    const { fixture } = await render(
+      publicPage,
+      query,
+      vi.fn().mockReturnValueOnce(of(publicPage)).mockReturnValueOnce(of(postsPage)),
+      undefined,
+      {
+        validKey: () => true,
+        read: vi.fn(() => ({
+          version: 1,
+          userId: 'viewer-a',
+          savedAt: Date.now(),
+          kind: 'all',
+          cursor: null,
+          scrollY: 640,
+          focusEntryKey: 'public_content:saved-public',
+        })),
+      },
+    );
+    const queuedBeforeNavigation = [...callbacks];
+    expect(queuedBeforeNavigation.length).toBeGreaterThan(0);
+
+    query.next(convertToParamMap({ kind: 'posts' }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    queuedBeforeNavigation.forEach((callback) => callback(0));
+
+    expect(scrollTo).not.toHaveBeenCalled();
+    expect(document.activeElement?.textContent).not.toContain('Public model');
   });
 
   it('keeps two overlapping confirmed removals authoritative when refreshes fail', async () => {

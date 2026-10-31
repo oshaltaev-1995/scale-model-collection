@@ -20,6 +20,7 @@ import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SavedReturnLink } from '../ui/saved-return-link';
+import { SocialReturnLink } from '../ui/social-return-link';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { MentionText } from './mention-text';
 
@@ -32,6 +33,7 @@ import { MentionText } from './mention-text';
     ExchangeMessageDialog,
     InfoDisclosure,
     SavedReturnLink,
+    SocialReturnLink,
   ],
   selector: 'app-public-item-page',
   styleUrl: './public-item-page.scss',

@@ -1,8 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
+import { AuthService } from '../core/auth.service';
 import { MessagingService } from '../core/messaging.service';
 import { MessagesPage } from './messages-page';
 
@@ -151,6 +152,22 @@ describe('MessagesPage', () => {
     ).toBe(false);
     confirm.mockRestore();
   });
+
+  it('preserves an available source context while moving between inbox and conversation', async () => {
+    const { fixture } = await render();
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    (fixture.nativeElement.querySelector('.conversation-row') as HTMLButtonElement).click();
+    expect(navigate).toHaveBeenLastCalledWith(['/messages', conversation.id], {
+      queryParamsHandling: 'preserve',
+    });
+
+    (fixture.nativeElement.querySelector('.mobile-back') as HTMLButtonElement).click();
+    expect(navigate).toHaveBeenLastCalledWith(['/messages'], {
+      queryParamsHandling: 'preserve',
+    });
+  });
 });
 
 async function render(overrides: Record<string, unknown> = {}): Promise<{
@@ -185,6 +202,7 @@ async function render(overrides: Record<string, unknown> = {}): Promise<{
     imports: [MessagesPage],
     providers: [
       provideRouter([]),
+      { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
       {
         provide: ActivatedRoute,
         useValue: { paramMap: of(convertToParamMap({ conversationId: conversation.id })) },

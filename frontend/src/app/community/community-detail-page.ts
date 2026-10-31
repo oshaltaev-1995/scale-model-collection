@@ -13,11 +13,19 @@ import {
 } from '../core/community.service';
 import { CommunityPostCard } from './community-post-card';
 import { SavedReturnLink } from '../ui/saved-return-link';
+import { SocialReturnLink } from '../ui/social-return-link';
 
 type DetailLoad = { post: CommunityPost; error: null } | { post: null; error: string };
 
 @Component({
-  imports: [CommunityPostCard, DatePipe, FormsModule, RouterLink, SavedReturnLink],
+  imports: [
+    CommunityPostCard,
+    DatePipe,
+    FormsModule,
+    RouterLink,
+    SavedReturnLink,
+    SocialReturnLink,
+  ],
   selector: 'app-community-detail-page',
   styleUrl: './community-detail-page.scss',
   templateUrl: './community-detail-page.html',

@@ -3,6 +3,7 @@ import { ActivatedRoute, convertToParamMap, Router, provideRouter } from '@angul
 import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
+import { AuthService } from '../core/auth.service';
 import { CommunityComment, CommunityPost, CommunityService } from '../core/community.service';
 import { CommunityDetailPage } from './community-detail-page';
 
@@ -48,6 +49,7 @@ describe('CommunityDetailPage', () => {
       imports: [CommunityDetailPage],
       providers: [
         provideRouter([]),
+        { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
         {
           provide: ActivatedRoute,
           useValue: { paramMap: new BehaviorSubject(convertToParamMap({ postId: 'post-a' })) },
@@ -99,6 +101,7 @@ describe('CommunityDetailPage', () => {
       imports: [CommunityDetailPage],
       providers: [
         provideRouter([]),
+        { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
         { provide: ActivatedRoute, useValue: { paramMap: params } },
         {
           provide: CommunityService,
@@ -133,6 +136,7 @@ describe('CommunityDetailPage', () => {
       imports: [CommunityDetailPage],
       providers: [
         provideRouter([]),
+        { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
         {
           provide: ActivatedRoute,
           useValue: { paramMap: of(convertToParamMap({ postId: 'private-post' })) },

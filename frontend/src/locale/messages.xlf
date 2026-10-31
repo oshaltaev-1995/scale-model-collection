@@ -29359,6 +29359,9 @@
       <trans-unit id="messagesViewerProfileRequired" datatype="html"><source>Create and activate your public profile to start new conversations.</source></trans-unit>
       <trans-unit id="messagesNewConversationUnavailable" datatype="html"><source>A new ordinary conversation is not available with this collector.</source></trans-unit>
       <trans-unit id="messagesOpenOwnProfileAction" datatype="html"><source>Open my profile</source></trans-unit>
+      <trans-unit id="socialReturnCommunity" datatype="html"><source>← Back to Community</source></trans-unit>
+      <trans-unit id="socialReturnProfile" datatype="html"><source>← Back to collector profile</source></trans-unit>
+      <trans-unit id="socialReturnNotifications" datatype="html"><source>← Back to Notifications</source></trans-unit>
     </body>
   </file>
 </xliff>

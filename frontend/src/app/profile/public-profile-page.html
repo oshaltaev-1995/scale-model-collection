@@ -1,6 +1,7 @@
 <section class="public-profile-page">
   <app-collector-directory-return-link />
   <app-followers-return-link />
+  <app-social-return-link />
   @if (loading()) {
     <p class="profile-card ui-surface" i18n="@@publicProfileLoading">Loading public profile…</p>
   } @else if (notFound()) {
@@ -20,7 +21,7 @@
         <div class="profile-initial" aria-hidden="true">{{ initial() }}</div>
         <div class="identity-copy">
           <p class="eyebrow ui-eyebrow" i18n="@@collectorPublicProfile">Collector profile</p>
-          <h1>{{ publicProfile.display_name }}</h1>
+          <h1 tabindex="-1">{{ publicProfile.display_name }}</h1>
           <p class="handle">&#64;{{ publicProfile.handle }}</p>
         </div>
         @if (followState(); as state) {
@@ -49,6 +50,7 @@
                 <button
                   type="button"
                   class="primary"
+                  data-social-focus="message-action"
                   [disabled]="messageOpening() || !messageActionAvailable()"
                   (click)="openMessageDialog()"
                 >
@@ -157,12 +159,14 @@
             } @else {
               <ol class="profile-post-list">
                 @for (post of profilePosts(); track post.id) {
-                  <li>
+                  <li [attr.data-profile-post]="post.id">
                     <app-community-post-card
                       [post]="post"
                       [interactionsEnabled]="viewerAuthenticated()"
+                      [detailQueryParams]="postReturnQuery(post)"
                       (reactionRequested)="togglePostReaction(post)"
                       (saveRequested)="togglePostSave(post)"
+                      (detailNavigation)="rememberPostReturn(post)"
                     />
                   </li>
                 }

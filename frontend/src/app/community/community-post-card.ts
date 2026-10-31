@@ -29,6 +29,8 @@ export class CommunityPostCard implements AfterViewInit, OnDestroy {
   readonly recommendationMode = input(false);
   readonly recommendationActionsPending = input(false);
   readonly impressionToken = input<string | null>(null);
+  readonly detailQueryParams = input<Record<string, string> | null>(null);
+  readonly authorQueryParams = input<Record<string, string> | null>(null);
   readonly reactionRequested = output<void>();
   readonly saveRequested = output<void>();
   readonly reportRequested = output<void>();
@@ -36,6 +38,8 @@ export class CommunityPostCard implements AfterViewInit, OnDestroy {
   readonly notInterestedRequested = output<void>();
   readonly hideRequested = output<void>();
   readonly suppressAuthorRequested = output<void>();
+  readonly detailNavigation = output<void>();
+  readonly authorNavigation = output<void>();
 
   ngAfterViewInit(): void {
     if (!this.recommendationMode() || !this.impressionToken() || !globalThis.IntersectionObserver) {

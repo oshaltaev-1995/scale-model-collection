@@ -195,30 +195,29 @@
           </li>
         }
       </ul>
-
-      @if (page.next_cursor || cursor()) {
-        <nav class="pagination" aria-label="Saved pages" i18n-aria-label="@@savedPages">
-          @if (cursor()) {
-            <button type="button" class="secondary-action" (click)="previous()">
-              @if (previousPage()) {
-                <span i18n="@@previousPage">Previous</span>
-              } @else {
-                <span i18n="@@savedReturnFirstPage">Return to first page</span>
-              }
-            </button>
-          }
-          @if (page.next_cursor) {
-            <a
-              class="primary-action"
-              [routerLink]="[]"
-              [queryParams]="{ kind: filter(), cursor: page.next_cursor }"
-              (click)="rememberNext(page.next_cursor)"
-              i18n="@@nextPage"
-              >Next</a
-            >
-          }
-        </nav>
-      }
+    }
+    @if (page.next_cursor || cursor()) {
+      <nav class="pagination" aria-label="Saved pages" i18n-aria-label="@@savedPages">
+        @if (cursor()) {
+          <button type="button" class="secondary-action" (click)="previous()">
+            @if (previousPage()) {
+              <span i18n="@@previousPage">Previous</span>
+            } @else {
+              <span i18n="@@savedReturnFirstPage">Return to first page</span>
+            }
+          </button>
+        }
+        @if (page.next_cursor) {
+          <a
+            class="primary-action"
+            [routerLink]="[]"
+            [queryParams]="{ kind: filter(), cursor: page.next_cursor }"
+            (click)="rememberNext(page.next_cursor)"
+            i18n="@@nextPage"
+            >Next</a
+          >
+        }
+      </nav>
     }
   }
 </section>

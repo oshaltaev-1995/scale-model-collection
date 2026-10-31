@@ -1,9 +1,15 @@
 import { DatePipe, Location } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, RouterLink, UrlTree } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, UrlTree } from '@angular/router';
+import { Subscription } from 'rxjs';
 
+import { AuthService } from '../core/auth.service';
 import { NotificationEntry, NotificationService } from '../core/notification.service';
+import {
+  NotificationsReturnContext,
+  SocialJourneyContextService,
+} from '../core/social-journey-context.service';
 
 @Component({
   imports: [DatePipe, RouterLink],
@@ -16,6 +22,9 @@ export class NotificationsPage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly location = inject(Location);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly auth = inject(AuthService);
+  private readonly returnContexts = inject(SocialJourneyContextService);
 
   protected readonly entries = signal<NotificationEntry[]>([]);
   protected readonly total = signal(0);
@@ -28,9 +37,38 @@ export class NotificationsPage implements OnInit {
   protected readonly status = signal('');
   protected readonly unreadCount = this.notifications.unreadCount;
   private readonly pendingDestinations = new Map<string, UrlTree>();
+  private readonly returnKeys = new Map<string, string>();
+  private request?: Subscription;
+  private generation = 0;
+  private visit = 0;
+  private accountId = '';
+  private restoreContext: NotificationsReturnContext | null = null;
+  private restorePages = 1;
 
   ngOnInit(): void {
-    this.load(1, false);
+    this.accountId = this.auth.user()?.id ?? '';
+    this.destroyRef.onDestroy(() => {
+      this.generation += 1;
+      this.visit += 1;
+      this.request?.unsubscribe();
+    });
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((query) => {
+      this.generation += 1;
+      this.visit += 1;
+      this.request?.unsubscribe();
+      const key = query.get('socialReturn');
+      const context =
+        key && this.accountId && this.returnContexts.validKey(key)
+          ? this.returnContexts.read(key, this.accountId)
+          : null;
+      this.restoreContext = context?.source === 'notifications' ? context : null;
+      this.restorePages = this.restoreContext?.pagesLoaded ?? 1;
+      this.entries.set([]);
+      this.total.set(0);
+      this.page.set(0);
+      this.error.set('');
+      this.load(1, false, this.restorePages, this.generation);
+    });
   }
 
   protected hasMore(): boolean {
@@ -49,7 +87,7 @@ export class NotificationsPage implements OnInit {
       return;
     }
     event.preventDefault();
-    const destination = this.sourceUrl(entry);
+    const destination = this.sourceUrl(entry, true);
     if (entry.is_read) {
       void this.router.navigateByUrl(destination);
       return;
@@ -59,7 +97,16 @@ export class NotificationsPage implements OnInit {
 
   protected sourceHref(entry: NotificationEntry): string {
     if (entry.kind !== 'notification') return '';
-    return this.location.prepareExternalUrl(this.router.serializeUrl(this.sourceUrl(entry)));
+    return this.location.prepareExternalUrl(this.router.serializeUrl(this.sourceUrl(entry, false)));
+  }
+
+  protected retry(): void {
+    this.generation += 1;
+    this.request?.unsubscribe();
+    this.entries.set([]);
+    this.total.set(0);
+    this.page.set(0);
+    this.load(1, false, this.restorePages, this.generation);
   }
 
   protected markRead(entry: NotificationEntry, destination?: UrlTree): void {
@@ -121,15 +168,28 @@ export class NotificationsPage implements OnInit {
       });
   }
 
-  private load(page: number, append: boolean): void {
+  private load(
+    page: number,
+    append: boolean,
+    restoreThrough = page,
+    generation = this.generation,
+  ): void {
+    const visit = this.visit;
+    const accountId = this.accountId;
     if (append) this.loadingMore.set(true);
     else this.loading.set(true);
     this.error.set('');
-    this.notifications
+    this.request = this.notifications
       .list(page)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (result) => {
+          if (
+            generation !== this.generation ||
+            visit !== this.visit ||
+            accountId !== this.accountId
+          )
+            return;
           this.entries.update((current) =>
             append ? [...current, ...result.notifications] : result.notifications,
           );
@@ -138,8 +198,19 @@ export class NotificationsPage implements OnInit {
           this.loading.set(false);
           this.loadingMore.set(false);
           this.notifications.loadUnreadCount();
+          if (result.page < restoreThrough && this.entries().length < result.total) {
+            this.load(result.page + 1, true, restoreThrough, generation);
+          } else {
+            this.finishReturnRestore(generation, visit, accountId);
+          }
         },
         error: (reason: unknown) => {
+          if (
+            generation !== this.generation ||
+            visit !== this.visit ||
+            accountId !== this.accountId
+          )
+            return;
           this.loading.set(false);
           this.loadingMore.set(false);
           this.error.set(this.notifications.errorMessage(reason));
@@ -161,8 +232,53 @@ export class NotificationsPage implements OnInit {
     if (destination) void this.router.navigateByUrl(destination);
   }
 
-  private sourceUrl(entry: Extract<NotificationEntry, { kind: 'notification' }>): UrlTree {
-    return this.router.parseUrl(entry.source.route);
+  private sourceUrl(
+    entry: Extract<NotificationEntry, { kind: 'notification' }>,
+    remember: boolean,
+  ): UrlTree {
+    const destination = this.router.parseUrl(entry.source.route);
+    if (!remember || !this.accountId) return destination;
+    let key = this.returnKeys.get(entry.id);
+    if (!key) {
+      key = this.returnContexts.createKey();
+      this.returnKeys.set(entry.id, key);
+    }
+    this.returnContexts.save(key, {
+      version: 1,
+      userId: this.accountId,
+      savedAt: Date.now(),
+      source: 'notifications',
+      pagesLoaded: Math.max(1, Math.min(this.page(), 5)),
+      scrollY: window.scrollY,
+      focusId: entry.id,
+    });
+    const origin = this.router.createUrlTree([], {
+      relativeTo: this.route,
+      queryParams: { socialReturn: key },
+      queryParamsHandling: 'merge',
+    });
+    this.location.replaceState(this.router.serializeUrl(origin));
+    destination.queryParams = { ...destination.queryParams, socialReturn: key };
+    return destination;
+  }
+
+  private finishReturnRestore(generation: number, visit: number, accountId: string): void {
+    const context = this.restoreContext;
+    this.restoreContext = null;
+    if (!context) return;
+    requestAnimationFrame(() => {
+      if (generation !== this.generation || visit !== this.visit || accountId !== this.accountId)
+        return;
+      const target = document.querySelector<HTMLElement>(
+        `[data-notification="${CSS.escape(context.focusId)}"] .source-link`,
+      );
+      if (target) {
+        target.focus({ preventScroll: true });
+        window.scrollTo({ top: context.scrollY, behavior: 'auto' });
+      } else {
+        document.querySelector<HTMLElement>('#notifications-heading')?.focus();
+      }
+    });
   }
 }
 

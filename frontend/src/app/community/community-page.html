@@ -173,7 +173,9 @@
       <div class="feed-heading">
         <div>
           <p class="ui-eyebrow" i18n="@@communityFeedEyebrow">Collector publication</p>
-          <h2 id="community-posts-heading" i18n="@@communityFeedHeading">Community posts</h2>
+          <h2 id="community-posts-heading" tabindex="-1" i18n="@@communityFeedHeading">
+            Community posts
+          </h2>
         </div>
         <div
           class="feed-tabs"
@@ -230,7 +232,17 @@
       @if (loading()) {
         <p class="state-card ui-surface" role="status" i18n="@@communityLoading">Loading posts…</p>
       } @else if (error()) {
-        <p class="state-card ui-surface" role="alert">{{ error() }}</p>
+        <div class="state-card ui-surface" role="alert">
+          <p>{{ error() }}</p>
+          <button
+            type="button"
+            class="secondary-action"
+            (click)="selectFeed(activeFeed())"
+            i18n="@@retryAction"
+          >
+            Retry
+          </button>
+        </div>
       } @else if (!posts().length) {
         @if (activeFeed() === 'following') {
           <div class="quiet-state ui-surface">
@@ -258,9 +270,11 @@
       } @else {
         <ol class="post-list">
           @for (post of posts(); track post.id) {
-            <li>
+            <li [attr.data-community-post]="post.id">
               <app-community-post-card
                 [post]="post"
+                [detailQueryParams]="postReturnQuery(post)"
+                [authorQueryParams]="postReturnQuery(post)"
                 [recommendationMode]="activeFeed() === 'for_you'"
                 [recommendationActionsPending]="recommendationPending()"
                 [impressionToken]="impressionTokens()[post.id] ?? null"
@@ -270,6 +284,8 @@
                 (notInterestedRequested)="setPostRecommendation(post, 'not_interested')"
                 (hideRequested)="setPostRecommendation(post, 'hide')"
                 (suppressAuthorRequested)="suppressRecommendationAuthor(post)"
+                (detailNavigation)="rememberPostReturn(post)"
+                (authorNavigation)="rememberPostReturn(post)"
               />
             </li>
           }

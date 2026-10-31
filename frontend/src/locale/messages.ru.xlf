@@ -33040,6 +33040,9 @@
       <trans-unit id="messagesViewerProfileRequired" datatype="html"><source>Create and activate your public profile to start new conversations.</source><target state="final">Создайте и активируйте публичный профиль, чтобы начинать новые переписки.</target></trans-unit>
       <trans-unit id="messagesNewConversationUnavailable" datatype="html"><source>A new ordinary conversation is not available with this collector.</source><target state="final">Новая обычная переписка с этим коллекционером недоступна.</target></trans-unit>
       <trans-unit id="messagesOpenOwnProfileAction" datatype="html"><source>Open my profile</source><target state="final">Открыть мой профиль</target></trans-unit>
+      <trans-unit id="socialReturnCommunity" datatype="html"><source>← Back to Community</source><target state="final">← Назад в Сообщество</target></trans-unit>
+      <trans-unit id="socialReturnProfile" datatype="html"><source>← Back to collector profile</source><target state="final">← Назад к профилю коллекционера</target></trans-unit>
+      <trans-unit id="socialReturnNotifications" datatype="html"><source>← Back to Notifications</source><target state="final">← Назад к уведомлениям</target></trans-unit>
     </body>
   </file>
 </xliff>

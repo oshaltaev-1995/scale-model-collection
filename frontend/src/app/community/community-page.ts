@@ -1,10 +1,12 @@
+import { Location } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom, finalize, forkJoin, Subscription } from 'rxjs';
 
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
+import { AuthService } from '../core/auth.service';
 import { CollectionService, CollectionSummary } from '../core/collection.service';
 import {
   CommunityPost,
@@ -15,6 +17,10 @@ import {
   RecommendationPostPreferenceKind,
 } from '../core/community.service';
 import { PublicProfileService } from '../core/public-profile.service';
+import {
+  CommunityReturnContext,
+  SocialJourneyContextService,
+} from '../core/social-journey-context.service';
 import { CommunityPostCard } from './community-post-card';
 
 type RecommendationUndo =
@@ -32,6 +38,11 @@ export class CommunityPage implements OnInit {
   private readonly profiles = inject(PublicProfileService);
   private readonly catalogue = inject(CatalogueService);
   private readonly collections = inject(CollectionService);
+  private readonly auth = inject(AuthService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
+  private readonly returnContexts = inject(SocialJourneyContextService);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly posts = signal<CommunityPost[]>([]);
@@ -62,11 +73,54 @@ export class CommunityPage implements OnInit {
   private readonly impressionQueue = new Set<string>();
   private impressionFlushTimer?: ReturnType<typeof setTimeout>;
   private recommendationUndoTimer?: ReturnType<typeof setTimeout>;
+  private readonly returnKeys = new Map<string, string>();
+  private loadedPageCursors: string[] = [];
+  private pendingReturn: CommunityReturnContext | null = null;
+  private prerequisitesReady = false;
+  private routeLoadPending = true;
+  private routeVisit = 0;
+  private accountId = '';
+  private pendingFeedNavigation: CommunityFeedSource | null = null;
 
   ngOnInit(): void {
+    this.accountId = this.auth.user()?.id ?? '';
     this.destroyRef.onDestroy(() => {
+      this.routeVisit += 1;
+      this.feedGeneration += 1;
+      this.feedRequest?.unsubscribe();
       if (this.impressionFlushTimer) clearTimeout(this.impressionFlushTimer);
       if (this.recommendationUndoTimer) clearTimeout(this.recommendationUndoTimer);
+    });
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((query) => {
+      const requestedFeed = query.get('feed');
+      const feed = this.isFeed(requestedFeed) ? requestedFeed : 'for_you';
+      if (requestedFeed !== null && !this.isFeed(requestedFeed)) {
+        void this.router.navigate([], {
+          relativeTo: this.route,
+          replaceUrl: true,
+          queryParams: { feed: 'for_you', socialReturn: null },
+          queryParamsHandling: 'merge',
+        });
+        return;
+      }
+      if (this.pendingFeedNavigation === feed && !query.get('socialReturn')) {
+        this.pendingFeedNavigation = null;
+        return;
+      }
+      this.routeVisit += 1;
+      this.feedGeneration += 1;
+      this.feedRequest?.unsubscribe();
+      this.activeFeed.set(feed);
+      this.resetFeedView();
+      const key = query.get('socialReturn');
+      const context =
+        key && this.accountId && this.returnContexts.validKey(key)
+          ? this.returnContexts.read(key, this.accountId)
+          : null;
+      this.pendingReturn =
+        context?.source === 'community' && context.feed === feed ? context : null;
+      this.routeLoadPending = true;
+      if (this.prerequisitesReady) this.loadRouteFeed();
     });
     forkJoin({ profile: this.profiles.getOwn(), collections: this.collections.listCollections() })
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -75,7 +129,8 @@ export class CommunityPage implements OnInit {
           this.publicCollections.set(
             collections.filter((row) => row.visibility === 'public' && !row.archived_at),
           );
-          this.loadPosts(null, false);
+          this.prerequisitesReady = true;
+          if (this.routeLoadPending) this.loadRouteFeed();
         },
         error: (reason) => {
           this.loading.set(false);
@@ -189,21 +244,63 @@ export class CommunityPage implements OnInit {
   }
 
   protected selectFeed(source: CommunityFeedSource): void {
-    if (source === this.activeFeed() && !this.error()) return;
+    if (source === this.activeFeed()) {
+      if (this.error()) {
+        this.resetFeedView();
+        this.loadPosts(null, false);
+      }
+      return;
+    }
+    this.pendingFeedNavigation = source;
+    this.routeVisit += 1;
+    this.pendingReturn = null;
     this.activeFeed.set(source);
-    this.posts.set([]);
-    this.impressionTokens.set({});
-    this.impressionQueue.clear();
-    if (this.impressionFlushTimer) clearTimeout(this.impressionFlushTimer);
-    this.impressionFlushTimer = undefined;
-    this.nextCursor.set(null);
-    this.error.set('');
-    this.loading.set(true);
+    this.loadedPageCursors = [];
+    this.resetFeedView();
     this.loadPosts(null, false);
+    void this.router
+      .navigate([], {
+        relativeTo: this.route,
+        queryParams: { feed: source, socialReturn: null },
+        queryParamsHandling: 'merge',
+      })
+      .catch(() => false);
+  }
+
+  protected postReturnQuery(post: CommunityPost): Record<string, string> | null {
+    if (!this.accountId) return null;
+    let key = this.returnKeys.get(post.id);
+    if (!key) {
+      key = this.returnContexts.createKey();
+      this.returnKeys.set(post.id, key);
+    }
+    return { socialReturn: key };
+  }
+
+  protected rememberPostReturn(post: CommunityPost): void {
+    const key = this.returnKeys.get(post.id);
+    if (!key || !this.accountId) return;
+    this.returnContexts.save(key, {
+      version: 1,
+      userId: this.accountId,
+      savedAt: Date.now(),
+      source: 'community',
+      feed: this.activeFeed(),
+      pageCursors: this.loadedPageCursors.slice(0, 5),
+      scrollY: window.scrollY,
+      focusId: post.id,
+    });
+    const origin = this.router.createUrlTree([], {
+      relativeTo: this.route,
+      queryParams: { feed: this.activeFeed(), socialReturn: key },
+      queryParamsHandling: 'merge',
+    });
+    this.location.replaceState(this.router.serializeUrl(origin));
   }
 
   protected toggleReaction(post: CommunityPost): void {
     if (this.interactionPending()) return;
+    const visit = this.routeVisit;
     this.interactionPending.set(post.id);
     const request = post.viewer_reacted
       ? this.community.unreact(post.id)
@@ -211,16 +308,23 @@ export class CommunityPage implements OnInit {
     request
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.interactionPending.set(null)),
+        finalize(() => {
+          if (visit === this.routeVisit) this.interactionPending.set(null);
+        }),
       )
       .subscribe({
-        next: (state) => this.patchPost(post.id, state),
-        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+        next: (state) => {
+          if (visit === this.routeVisit) this.patchPost(post.id, state);
+        },
+        error: (reason) => {
+          if (visit === this.routeVisit) this.error.set(this.community.errorMessage(reason));
+        },
       });
   }
 
   protected toggleSave(post: CommunityPost): void {
     if (this.interactionPending()) return;
+    const visit = this.routeVisit;
     this.interactionPending.set(post.id);
     const request = post.viewer_saved
       ? this.community.unsave(post.id)
@@ -228,13 +332,19 @@ export class CommunityPage implements OnInit {
     request
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.interactionPending.set(null)),
+        finalize(() => {
+          if (visit === this.routeVisit) this.interactionPending.set(null);
+        }),
       )
       .subscribe({
         next: (state) => {
-          this.patchPost(post.id, { viewer_saved: state.viewer_saved });
+          if (visit === this.routeVisit) {
+            this.patchPost(post.id, { viewer_saved: state.viewer_saved });
+          }
         },
-        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+        error: (reason) => {
+          if (visit === this.routeVisit) this.error.set(this.community.errorMessage(reason));
+        },
       });
   }
 
@@ -341,9 +451,15 @@ export class CommunityPage implements OnInit {
     }));
   }
 
-  private loadPosts(cursor: string | null, append: boolean): void {
+  private loadPosts(
+    cursor: string | null,
+    append: boolean,
+    restoreCursors: readonly string[] = [],
+  ): void {
     const source = this.activeFeed();
     const generation = append ? this.feedGeneration : ++this.feedGeneration;
+    const visit = this.routeVisit;
+    const accountId = this.accountId;
     if (!append) this.feedRequest?.unsubscribe();
     this.feedRequest = this.community
       .listFeed(source, cursor)
@@ -358,12 +474,27 @@ export class CommunityPage implements OnInit {
       )
       .subscribe({
         next: (page) => {
-          if (generation !== this.feedGeneration || source !== this.activeFeed()) return;
+          if (
+            generation !== this.feedGeneration ||
+            source !== this.activeFeed() ||
+            visit !== this.routeVisit ||
+            accountId !== this.accountId
+          )
+            return;
           this.posts.update((rows) => (append ? [...rows, ...page.items] : page.items));
           this.impressionTokens.update((tokens) =>
             append ? { ...tokens, ...page.impression_tokens } : page.impression_tokens,
           );
           this.nextCursor.set(page.next_cursor);
+          if (append && cursor && !this.loadedPageCursors.includes(cursor)) {
+            this.loadedPageCursors.push(cursor);
+          }
+          const nextRestore = restoreCursors[0];
+          if (nextRestore && page.next_cursor === nextRestore) {
+            this.loadPosts(nextRestore, true, restoreCursors.slice(1));
+          } else {
+            this.finishReturnRestore(generation, visit, accountId);
+          }
         },
         error: (reason) => {
           if (generation === this.feedGeneration && source === this.activeFeed()) {
@@ -371,6 +502,54 @@ export class CommunityPage implements OnInit {
           }
         },
       });
+  }
+
+  private loadRouteFeed(): void {
+    this.routeLoadPending = false;
+    this.loadedPageCursors = [];
+    const restoreCursors = this.pendingReturn?.pageCursors ?? [];
+    this.loading.set(true);
+    this.loadPosts(null, false, restoreCursors);
+  }
+
+  private resetFeedView(): void {
+    this.posts.set([]);
+    this.impressionTokens.set({});
+    this.impressionQueue.clear();
+    if (this.impressionFlushTimer) clearTimeout(this.impressionFlushTimer);
+    this.impressionFlushTimer = undefined;
+    this.nextCursor.set(null);
+    this.interactionPending.set(null);
+    this.error.set('');
+    this.loading.set(true);
+    this.loadingMore.set(false);
+  }
+
+  private finishReturnRestore(generation: number, visit: number, accountId: string): void {
+    const context = this.pendingReturn;
+    this.pendingReturn = null;
+    if (!context) return;
+    requestAnimationFrame(() => {
+      if (
+        generation !== this.feedGeneration ||
+        visit !== this.routeVisit ||
+        accountId !== this.accountId
+      )
+        return;
+      const card = document.querySelector<HTMLElement>(
+        `[data-community-post="${CSS.escape(context.focusId)}"] .post-open-link`,
+      );
+      if (card) {
+        card.focus({ preventScroll: true });
+        window.scrollTo({ top: context.scrollY, behavior: 'auto' });
+      } else {
+        document.querySelector<HTMLElement>('#community-posts-heading')?.focus();
+      }
+    });
+  }
+
+  private isFeed(value: string | null): value is CommunityFeedSource {
+    return value === 'for_you' || value === 'latest' || value === 'following';
   }
 
   private patchPost(postId: string, patch: Partial<CommunityPost>): void {

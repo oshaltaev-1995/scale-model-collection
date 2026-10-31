@@ -4,14 +4,13 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R5D Private Followers & Incoming Message Policy — local `PASS` on
-`codex/renovation-r5d`; tested application/browser harness
-`85095873f947ce5891250c6510025c32f70f16d7`; independent acceptance pending. Independent review
-accepted cumulative R5C/R5C.1/R5C.2 at exact base
-`2a5798fbd7931cbd03caf281dc343a1297988de7`; its earlier `NEEDS FIX` dispositions remain
-historical. ADR-R5-001 is now `ACCEPTED`: R5C owns Directory, while the 2026-10-31 R5D
-authorization accepts private Followers, symmetric social block suppression and recipient-directed
-ordinary initiation with exact Exchange as a separate invitation. Stop boundary active.
+**Current package:** R5D.1 Message Policy Freshness & Followers State Continuity — local `PASS` on
+`codex/renovation-r5d1`; tested application/browser harness
+`f6651ceace4361cffcfee3b30388a22024e9f0eb`; independent acceptance pending. Independent review
+marked R5D `NEEDS FIX` at `1a46f34b3c7fe2defe7ab7cf78ac946814638dec` for five finding groups:
+final-policy freshness (two schedules), Followers F1–F3 and independent profile/policy draft
+continuity. R5D.1 closes only those cases and two narrow evidence gaps; the accepted
+ADR-R5-001 policy and R5C boundary are unchanged. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -75,9 +74,11 @@ remaining Unicode provider mismatch at tested backend `979e07628fc130e2b69f78996
 with cumulative R5C independently accepted at `2a5798fbd7931cbd03caf281dc343a1297988de7`;
 R5D implements private incoming Followers, symmetric block-aware Follow effects and
 recipient-directed ordinary-message initiation at tested application/browser harness
-`85095873f947ce5891250c6510025c32f70f16d7`; not merged or deployed
+`85095873f947ce5891250c6510025c32f70f16d7`; independent review required R5D.1, which refreshes the
+authoritative final policy read and corrects Followers/profile state continuity at tested
+application/browser harness `f6651ceace4361cffcfee3b30388a22024e9f0eb`; not merged or deployed
 
-**Next package:** none authorized; independent R5D acceptance is the next gate. R5E consolidation,
+**Next package:** none authorized; independent R5D.1 acceptance is the next gate. R5E consolidation,
 local recovery and R6/R7/R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -1457,7 +1458,30 @@ evidence, not an SLA. Sole/current Alembic head is `20261031_0071`, round-trip i
 and drift is clean. Exact cleanup left zero synthetic users/follows/conversations/Catalogue items
 and zero storage objects.
 
-Independent R5D acceptance remains pending. Production remains unchanged, `NOT TESTED`, `NOT
+Independent review subsequently marked R5D `NEEDS FIX` at
+`1a46f34b3c7fe2defe7ab7cf78ac946814638dec`; the results above remain the historical R5D local
+disposition. Exact-source probes found five groups: stale final-policy evaluation demonstrated by
+two schedules, three Followers route/mutation continuity failures and an independent
+profile/message-policy draft collision.
+
+## R5D.1 Message Policy Freshness & Followers State Continuity outcome
+
+R5D.1 is local `PASS` at tested application/browser harness
+`f6651ceace4361cffcfee3b30388a22024e9f0eb`. The final locked profile read refreshes retained
+SQLAlchemy identity-map rows, preventing Send from combining an old recipient policy with a newly
+committed Follow. Followers rows, totals, notices and mutation state now belong to the exact route
+visit; exact-row reconciliation prevents double decrement, and a failed new cursor never renders
+the previous page. Profile and message-policy drafts adopt their own responses independently.
+
+Red evidence records `2` failing PostgreSQL policy races and `4 failed / 12 passed` focused Angular
+tests on the exact base. Final evidence records `52/52` focused PostgreSQL/security cases, `17/17`
+focused and `739/739` full Angular cases, Ruff/mypy/lint/Prettier, RU/EN `3771/3771`, optimized
+web/native builds and `4/4` real isolated browser journeys. The unchanged incoming query boundary
+inherits R5D's verified five-statement 10k evidence. Alembic remains sole/current
+`20261031_0071` with no drift and no new migration. Exact cleanup and stack removal left no package
+rows, objects, containers, volumes or network.
+
+Independent R5D.1 acceptance remains pending. Production remains unchanged, `NOT TESTED`, `NOT
 DEPLOYED`. R5E and later packages were not started.
 
 ## Production Freeze
@@ -1503,11 +1527,11 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
 - Separately authorize R5E functional social-journey consolidation and later R6 visual-system work.
   ADR-R5-001's bounded Directory, private Followers, symmetric block and ordinary-message choices
-  are accepted; R5D independent acceptance is still pending.
+  are accepted; R5D.1 independent acceptance is still pending.
 
 ## Next gate
 
-Stop after R5D and normal branch push. Independent R5D acceptance is the next gate. R5E, local
+Stop after R5D.1 and normal branch push. Independent R5D.1 acceptance is the next gate. R5E, local
 recovery, R6, R7, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

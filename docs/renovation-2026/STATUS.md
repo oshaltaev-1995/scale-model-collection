@@ -4,13 +4,11 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R4D Public Exchange Action Acceptance & Eligibility Consistency — local
-`PASS` on `codex/renovation-r4d`, independent R4D/cumulative R4 acceptance pending; R4C is
-independently accepted at `303b49c173827c82e49a71768d500624ade48543`; corrected
-R4B/R4B.1–R4B.3 is independently accepted at
-`137776238ab4e5b88c3a98e57994c406ca7a5776`; earlier local `PASS` / independent `NEEDS FIX`
-dispositions remain historical; the bounded current `AUD9-012` contract is locally satisfied;
-stop boundary active
+**Current package:** R5A Social, Discovery & Unified Saved Contracts — documentation/source
+discovery local `PASS` on `codex/renovation-r5a`; ADR-R5-001 and detailed ADR-R5-002 remain
+`PROPOSED`; high-level Unified Saved remains Owner-approved; independent R5A acceptance pending;
+R4D and cumulative functional R4 are independently accepted at
+`701539cda981590eddb3ebdd98bae2eda6a4211f`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -60,10 +58,14 @@ application `7471f434d361ec2d6f9a47d41c27e481a84f9f59`; independent review accep
 cumulative R4B slice at `137776238ab4e5b88c3a98e57994c406ca7a5776`; R4C reconciles the
 current capability/evidence matrix without runtime changes and is independently accepted at
 `303b49c173827c82e49a71768d500624ade48543`; R4D corrects the public Exchange proposal projection
-at tested application/harness `c71a37f2176db2819eb21fc4da7d4195eef82ba7`; not merged or deployed
+at tested application/harness `c71a37f2176db2819eb21fc4da7d4195eef82ba7` and is independently
+accepted with cumulative R4 at `701539cda981590eddb3ebdd98bae2eda6a4211f`; R5A adds only the
+Social/Discovery/Unified Saved source map, proposed ADRs and package sequence; not merged or
+deployed
 
-**Next package:** none authorized; R4D and cumulative R4 await independent acceptance; R5A,
-local recovery and R6/R7/R8 remain separate future approvals
+**Next package:** none authorized; after independent R5A acceptance and detailed ADR-R5-002
+approval, R5B Unified Saved is the recommended next slice; directory/follower/message policy,
+local recovery and R6/R7/R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1238,8 +1240,8 @@ unchanged and `NOT TESTED`.
 
 Independent review accepted R4C at `303b49c173827c82e49a71768d500624ade48543` and authorized the
 bounded current `AUD9-012` acceptance contract. R4D is a local `PASS` at tested application/browser
-harness `c71a37f2176db2819eb21fc4da7d4195eef82ba7`; independent R4D and cumulative R4 acceptance
-remain pending.
+harness `c71a37f2176db2819eb21fc4da7d4195eef82ba7`; later independent repository/source review accepts
+R4D and cumulative functional R4 at `701539cda981590eddb3ebdd98bae2eda6a4211f`.
 
 The exact-base API regression and real browser reproduced one current inconsistency: an
 authenticated collector without an active current-consent public profile received
@@ -1256,6 +1258,47 @@ integration is `20 passed`, focused Angular is `38 passed`, and the real browser
 Sole/current Alembic head remains `20261030_0069` with no drift. Production is unchanged,
 `NOT TESTED` and `NOT DEPLOYED`.
 
+Those runtime counts remain the supplied execution report, with test/harness source reviewed
+independently. The reviewer did not rerun the stack or inspect the raw evidence ZIP/original
+screenshots. The browser proves cancel-time focus restoration, not Tab/Enter activation; exact
+context policy also relies on the backend regression; its constant `private_sentinel_exposed` flag
+is not an independent privacy assertion; and residual-zero cleanup is attributed to actual
+residual-query evidence rather than intended cleanup counts.
+
+## R5A social/discovery/Saved contract outcome
+
+R5A is a documentation/source-discovery local `PASS`. It changes no application, test/harness,
+schema, migration, dependency, infrastructure, style, translation or runtime configuration. No
+stack, runtime test, build, database drift, benchmark or screenshot campaign is run.
+
+See the [R5A package](packages/R5A-social-discovery-unified-saved-contracts.md),
+[run report](reports/2026-10-31-R5A-social-discovery-unified-saved-contracts.md) and
+[source-discovered contract](design/R5-social-discovery-saved-contracts.md).
+
+Current source confirms optional consented profiles, outgoing private Following, legacy Feed,
+Community Posts/discussion, direct and contextual Exchange messages, blocks/reports/notifications,
+and both private save stores already exist. Missing/inconsistent scope is narrower: no opt-in
+directory, no incoming follower presentation, no recipient policy for a new ordinary conversation,
+a Profile Message action that does not preflight the sender's own active profile before Compose,
+inconsistent block integration between base Follow/legacy Feed and Community/messaging, and no one
+aggregate Saved read/UI over `SavedPublicContent` plus `SavedPost`. Server-authoritative Send still
+fails closed for a no-profile sender; the Profile action is a presentation/preflight gap, not an
+authorization bypass.
+
+[ADR-R5-001](adr/ADR-R5-001-discovery-followers-incoming-messages.md) recommends authenticated
+default-OFF discovery, private incoming follower presentation, no public graph/count, symmetric
+block suppression and `people_i_follow` as the default for new ordinary conversations while live
+Exchange offers remain separately contactable. It remains `PROPOSED — OWNER DECISION REQUIRED`.
+
+[ADR-R5-002](adr/ADR-R5-002-unified-saved.md) preserves the Owner-approved one Saved destination
+and proposes a typed deterministic aggregate over existing rows, neutral removable unavailable
+entries, source-specific unsave and URL/return continuity without Wishlist, Catalogue bookmarks or
+data migration. Its detailed unavailable-row semantics remain proposed.
+
+After independent R5A acceptance and ADR-R5-002 detail approval, R5B Unified Saved is recommended
+next because it has the smallest unresolved privacy surface. R5A does not authorize R5B or any
+later package. Production remains unchanged, `NOT TESTED` and `NOT DEPLOYED`.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -1267,15 +1310,16 @@ never automatic.
 
 ## Confirmed facts still requiring action
 
-1. The bounded current `AUD9-012` contract is locally satisfied by R4D; the historical private
-   screenshot/route/actor/state remains unavailable and is not claimed as reproduced. Independent
-   R4D/cumulative R4 acceptance is still required.
+1. The bounded current `AUD9-012` contract and cumulative functional R4 are independently accepted
+   at `701539c...`; the historical private screenshot/route/actor/state remains unavailable and is
+   not claimed as reproduced. Production remains `NOT TESTED`.
 2. Corrected R4B.3 resolves server mistaken-entry removal with an exact 30-day generation,
    attempt-owned Portable media, graceful upload cancellation reconciliation and an adoption
    commit/rollback fence; local/offline recovery remains a separate Owner decision.
 3. Unified Saved is Owner-approved as one high-level user-facing destination over existing save
-   stores, separate from Wishlist; R5 still must define sorting, pagination, unavailable states,
-   removal, refresh and navigation before implementation.
+   stores, separate from Wishlist. R5A now proposes typed identity/order/pagination, neutral
+   unavailable rows, removal, refresh and navigation in ADR-R5-002; detail approval and a separate
+   implementation package are still required.
 4. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
 5. Cumulative R3B, R3C, R3D/R3D.1, R3E/R3E.1 and corrected R3F/R3F.1 are independently accepted;
@@ -1296,14 +1340,17 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Owner decisions requested before later packages
 
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
-- Specify PRD-17 all-sort, pagination, unavailable states, removal, refresh and navigation in R5;
-  the high-level unified Saved destination is already approved and Wishlist remains separate.
-- Define opt-in discoverability and incoming-message policy for ADR-R5-001.
+- Accept or revise ADR-R5-002's recommended neutral removable unavailable rows; all other
+  high-level Unified Saved/Wishlist boundaries remain approved.
+- Decide ADR-R5-001's authenticated directory audience, private/public follower presentation and
+  default policy for new ordinary conversations. The recommendation is authenticated-only search,
+  no public graph/count and `people_i_follow` by default.
 
 ## Next gate
 
-Stop after R4D and normal branch push. Independent R4D/cumulative R4 acceptance is the next gate.
-Local recovery, R5A, R6, R7, R8, merge, release and deployment are not authorized automatically.
+Stop after R5A and normal branch push. Independent R5A acceptance and the relevant exact ADR
+approval are the next gates. R5B, local recovery, R6, R7, R8, merge, release and deployment are not
+authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

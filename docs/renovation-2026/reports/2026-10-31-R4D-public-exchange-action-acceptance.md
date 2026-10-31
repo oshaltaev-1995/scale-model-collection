@@ -2,7 +2,8 @@
 
 **Run date:** 2026-10-31 (Europe/Helsinki)
 
-**Verdict:** local `PASS`; independent acceptance pending
+**Verdict:** local `PASS`; subsequently independently accepted with cumulative functional R4 at
+`701539cda981590eddb3ebdd98bae2eda6a4211f`
 
 **Branch/base:** `codex/renovation-r4d` from independently accepted R4C
 `303b49c173827c82e49a71768d500624ade48543`
@@ -88,3 +89,21 @@ account, Catalogue record, item, storage object or production system was accesse
 The current `AUD9-012` acceptance criteria are satisfied locally; R4D and cumulative R4 closure
 remain pending independent review. No R5/R6/R7/R8 work, transfer engine, PR, merge, release or
 deployment was started.
+
+## Post-report acceptance clarification
+
+Independent repository/source review subsequently accepted R4D and cumulative functional R4 at
+`701539cda981590eddb3ebdd98bae2eda6a4211f`. It reviewed the implementation/test/harness source but
+did not rerun the stack or inspect the evidence ZIP, raw logs or original screenshots. The counts
+in this report therefore remain supplied execution results rather than independently re-executed
+ones.
+
+The real harness demonstrates focus restoration after cancelling the composer, not Tab/Enter
+activation of the CTA. The exact Exchange-context policy is also covered by the backend regression;
+the browser compares returned context with message history. The fixture's constant
+`private_sentinel_exposed` flag is not an independent privacy check. Cleanup residual zero is
+attributed to the recorded residual-query output rather than intended-target counts returned by the
+cleanup helper.
+
+The original private screenshot/route/actor/state remains unavailable. Production remains
+unchanged, `NOT TESTED` and `NOT DEPLOYED`.

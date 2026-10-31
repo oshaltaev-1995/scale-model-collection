@@ -225,12 +225,57 @@ route, actor and state remain unavailable, R4D defines a bounded current accepta
 than claiming historical reproduction. It corrects one real projection mismatch for an
 authenticated sender without an active current-consent public profile and locally verifies the
 current direct PublicItem/Profile/Catalogue proposal path, exact contextual send, cancellation and
-Guest/self/no-profile/blocked/stale boundaries. R4D is a local `PASS`; independent R4D/cumulative R4
-acceptance remains pending before any later package.
+Guest/self/no-profile/blocked/stale boundaries. Independent repository/source review accepts R4D
+and cumulative functional R4 at `701539cda981590eddb3ebdd98bae2eda6a4211f`; the reviewer did not
+rerun the stack or inspect its raw evidence ZIP/original screenshots, so supplied runtime and visual
+evidence retains that attribution.
 
 Immediate local deletion is the approved R4B distinction; recoverable local deletion and real
 cross-account/multi-item transfer remain separate decisions. Production is unchanged and
 `NOT TESTED`.
+
+## R5 discovery and proposed decomposition
+
+R5A is a documentation/source-discovery package. It confirms that optional public profiles,
+outgoing Following, legacy Feed, Community posts/discussion, direct and contextual Exchange
+messages, blocks/reports/notifications and both private save stores already exist. It does not
+describe all social behavior as missing merely because collector search and aggregation are absent.
+
+The bounded gaps are:
+
+- no default-OFF collector directory/search preference or route;
+- no incoming follower presentation/count policy;
+- no recipient preference for new ordinary conversations;
+- base Follow/legacy Feed and Community/messaging use inconsistent block integration;
+- `/saved` covers public Collections/physical Items while Community Posts remain in a separate
+  private Saved section;
+- functional navigation density needs R5 consolidation while broad typography/spacing remains R6.
+
+[ADR-R5-001](adr/ADR-R5-001-discovery-followers-incoming-messages.md) proposes authenticated
+default-OFF discovery, private incoming follower presentation with no public graph/count, symmetric
+block suppression and a conservative ordinary-message initiation preference while preserving live
+Exchange offers as separate exact invitations.
+
+[ADR-R5-002](adr/ADR-R5-002-unified-saved.md) preserves the already Owner-approved one Saved
+destination. It proposes a typed SQL aggregate over existing `SavedPublicContent` and `SavedPost`,
+original IDs/timestamps, deterministic keyset pagination, neutral removable unavailable rows and
+source-specific unsave without Wishlist or Catalogue bookmarks.
+
+Proposed dependency order after independent R5A acceptance and exact ADR approval:
+
+1. **R5B — Unified Saved vertical slice.** One aggregate `/saved` destination over the existing
+   stores; no data migration, Wishlist merge or Catalogue target. This is the recommended next
+   slice.
+2. **R5C — Opt-in collector directory.** Explicit default-OFF discovery and bounded authenticated
+   handle/display-name search; no avatar/recommendation/public graph.
+3. **R5D — Followers and incoming-message policy.** Private relationship presentation, coherent
+   block effectiveness and approved ordinary-versus-Exchange initiation.
+4. **R5E — Social journey consolidation.** Functional navigation/return/focus cleanup after the
+   data and permission contracts are stable; global visual polish remains R6.
+
+R5A changes no runtime or schema and authorizes none of those implementation packages. The full
+source/capability/interaction map is in
+[R5 Social, Discovery & Unified Saved Contracts](design/R5-social-discovery-saved-contracts.md).
 
 ## Cross-package invariants
 

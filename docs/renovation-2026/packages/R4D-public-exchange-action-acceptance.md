@@ -2,7 +2,8 @@
 
 **Date:** 2026-10-31 (Europe/Helsinki)
 
-**Status:** local `PASS`; independent R4D and cumulative R4 acceptance pending
+**Status:** local `PASS`; independently accepted with cumulative functional R4 at
+`701539cda981590eddb3ebdd98bae2eda6a4211f`
 
 **Base:** independently accepted R4C checkpoint
 `303b49c173827c82e49a71768d500624ade48543`
@@ -132,3 +133,23 @@ transfer engine, lifecycle policy, local recovery, public-media policy, frontend
 package. Independent R4D/R4 closeout is still pending review.
 
 OPS-01 remains active. No PR, main merge, production migration, release or deployment occurred.
+
+## Post-package independent acceptance and evidence attribution
+
+Independent repository/source review subsequently accepted R4D and cumulative functional R4 at
+`701539cda981590eddb3ebdd98bae2eda6a4211f`. This later disposition supersedes only the pending
+sentence above; the historical local report and original execution claims remain intact.
+
+The independent reviewer inspected the actual test/harness source but did not rerun the stack and
+did not receive or inspect the raw evidence ZIP, raw logs or original screenshots. Therefore:
+
+- the runtime counts and visual observations above remain supplied R4D execution evidence;
+- the real harness proves cancel-time focus restoration, but does not itself activate the CTA by
+  Tab/Enter;
+- exact context eligibility also relies on the backend regression, while the browser compares the
+  returned context with message history;
+- the fixture's constant `private_sentinel_exposed` flag is not an independent privacy assertion;
+- residual-zero cleanup is supported by the recorded residual queries, not by the cleanup
+  function's intended-target counts.
+
+Production remains unchanged, `NOT TESTED` and `NOT DEPLOYED`.

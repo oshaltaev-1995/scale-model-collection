@@ -112,7 +112,8 @@ reported `0/0/0`.
 
 - evidence directory: `artifacts/renovation-2026/R5C2-20261031-01/`
 - evidence ZIP: `artifacts/renovation-2026/R5C2-20261031-01.zip`
-- ZIP SHA-256: finalized after the documentation checkpoint and recorded in the final handoff
+- ZIP SHA-256: `f13289725f0b60ff9eca11c326f13660d38392ef3f74f47a19b5e5b31bc93263`
+- payload manifest: `34/34` entries verified successfully after extraction
 
 Independent acceptance remains pending. Production remains unchanged and was not accessed,
 tested, migrated or deployed. No PR, merge, real-data mutation or later package occurred.

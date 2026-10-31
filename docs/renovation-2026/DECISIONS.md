@@ -5,9 +5,10 @@ cumulative functional R4 at `701539cda981590eddb3ebdd98bae2eda6a4211f`; original
 findings remain historical. R5A maps current social/Saved behavior and proposes ADR-R5-001 and the
 detailed ADR-R5-002. The R5B authorization accepts ADR-R5-002's neutral-retention/OFF-management
 details; independent review retained the architecture, required R5B.1 corrections and then accepted
-cumulative R5B at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. ADR-R5-001 is partially accepted:
-the Directory slice is Owner-approved and implemented locally by R5C; all other decisions remain
-proposed.
+cumulative R5B at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. Cumulative R5C is independently
+accepted at `2a5798fbd7931cbd03caf281dc343a1297988de7`. ADR-R5-001 is accepted: R5C owns
+Directory and the 2026-10-31 R5D authorization accepts private Followers, symmetric social block
+suppression and the new ordinary-conversation policy while preserving exact Exchange invitations.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -25,7 +26,7 @@ package.
 | PRD-05 | `description` and `private_notes` remain distinct.                                                                                                | `BRIEF-RECORDED DIRECTION`, also implemented.                                                                                                                                                                                   | No schema collapse.                                                                                                                                                                                                                |
 | PRD-06 | Acquisition, packaging, tags, categories, and characteristics are retained.                                                                       | `BRIEF-RECORDED DIRECTION`, core implemented.                                                                                                                                                                                   | Regression coverage in R3/R4.                                                                                                                                                                                                      |
 | PRD-07 | One removal experience covers disposition and mistaken entry; recoverable deletion must not create a foreign item.                                | `OWNER-APPROVED`; implemented by R4B, corrected through R4B.3 and independently accepted at `1377762...`; not deployed.                                                                                                         | Preserve exact-generation same-UUID server recovery, unchanged terminal history, fresh Portable copy semantics and truthful immediate local deletion; local recovery remains a separate decision.                                  |
-| PRD-08 | Social relationship is subscription/follow, with optional public handle and opt-in search.                                                        | `BRIEF-RECORDED DIRECTION`; R5A confirms profile/follow core exists while directory/search and incoming presentation are missing.                                                                                               | Approve ADR-R5-001 directory, follower-visibility and ordinary-message policy before implementation.                                                                                                                               |
+| PRD-08 | Social relationship is subscription/follow, with optional public handle and opt-in search.                                                        | `OWNER-APPROVED`; R5C Directory is independently accepted and R5D private Followers/contact policy is implemented locally pending independent acceptance.                                                                       | Preserve private one-way Follow, no public graph/count, default-OFF search and recipient-directed ordinary-message policy; R5E/R6 remain separately scoped.                                                                         |
 | PRD-09 | Theme icons are semantically clear; Support heart stays terracotta; Wishlist heart is filled only when selected.                                  | `BRIEF-RECORDED DIRECTION`, polish pending.                                                                                                                                                                                     | R6 visual/accessibility evidence.                                                                                                                                                                                                  |
 | PRD-10 | Maker/series destinations are consistent, including NAP and Saratov.                                                                              | `BRIEF-RECORDED DIRECTION`, partial.                                                                                                                                                                                            | Define stable destination URLs and redirects.                                                                                                                                                                                      |
 | PRD-11 | Apps page presents web first.                                                                                                                     | `BRIEF-RECORDED DIRECTION`, not implemented.                                                                                                                                                                                    | R6 content/layout change.                                                                                                                                                                                                          |
@@ -564,27 +565,26 @@ recovery is not part of R4B. See
 
 ### ADR-R5-001 — Discoverability, followers, and incoming messages
 
-**Decision:** `PARTIALLY ACCEPTED`. R5C accepts only authenticated default-OFF discovery over
-public handle/display name. The owner preference is independent of publication consent and exact
-public-profile eligibility; every page rechecks account/profile/current-consent state and both
-block directions. Search may be used by an eligible participant without a PublicProfile and grants
-no Follow, message, Exchange or private-content permission.
+**Decision:** `OWNER-APPROVED`. R5C accepts authenticated default-OFF discovery over public
+handle/display name. The preference is independent of publication consent and exact public-profile
+eligibility; every page rechecks account/profile/current-consent state and both block directions.
+Search may be used by an eligible participant without a PublicProfile and grants no Follow,
+message, Exchange or private-content permission.
 
-R5C implements this slice at tested application/browser harness
-`3b8ebe7c62d58eb71a52021c8cd3950127066abb` with migration `20261031_0070`. Incoming follower
-presentation/counts, broad Follow/legacy-Feed block harmonization and ordinary-message defaults
-remain `PROPOSED` and require separate Owner authorization. See
+R5C implemented Directory with migration `20261031_0070`; cumulative R5C is independently accepted
+at `2a5798fbd7931cbd03caf281dc343a1297988de7`. On 2026-10-31 the Owner separately accepted for
+R5D: private incoming follower management with an exact owner-private retained total and no public
+graph/count; safe current identity or neutral **Private follower**; exact non-blocking removal;
+symmetric suppression of social Follow effects without changing public Collection/Item ACLs; and
+owner choice among `people_i_follow` (default, recipient → sender), `any_active_profile`, and
+`nobody` for a new ordinary conversation. Existing conversations remain independent of initiation
+preference. A live exact Exchange offer remains a separate contextual invitation and is rechecked
+at Send with no ordinary fallback.
+
+R5D implements that boundary locally at tested application
+`85095873f947ce5891250c6510025c32f70f16d7` with migration `20261031_0071`; independent
+acceptance remains pending. See
 [ADR-R5-001](adr/ADR-R5-001-discovery-followers-incoming-messages.md).
-
-The historical recommendation below remains applicable only to those unaccepted parts. Current
-source now has the R5C Directory in addition to optional consent-bound profiles and private
-outgoing Follow; it still has no incoming follower surface or recipient message preference, and
-ordinary DM initiation retains the prior any-active-profile policy.
-
-Remaining recommendation: private incoming follower management with no public graph/count,
-symmetric block suppression of effective social relationships, and `people_i_follow` as the
-default for new ordinary conversations, while a live exact Exchange offer remains a separate
-contextual invitation.
 
 ### ADR-R5-002 — Unified Saved semantics
 

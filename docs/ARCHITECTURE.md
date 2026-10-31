@@ -721,14 +721,19 @@ viewer state, bounded owner listing and an effective-target query that evaluates
 target-profile lifecycle. Database uniqueness makes concurrent creation safe; cascading foreign
 keys prevent permanent-deletion orphans.
 
-Authenticated `/api/v1/follows` endpoints never accept follower identity from the client. The
-anonymous PublicProfile projection remains viewer-invariant; Angular requests personalized state
-separately and exposes an authenticated `/following` management page. An unavailable retained edge
-uses a neutral removable placeholder without projecting its target identity.
+Authenticated `/api/v1/follows` endpoints never accept follower/target-owner identity from the
+client. The anonymous PublicProfile projection remains viewer-invariant; Angular requests
+personalized state separately and exposes authenticated `/following` and `/followers` management
+views. The incoming projection uses target/created keyset ordering, SQL limit before set-wise safe
+identity enrichment and an exact private retained-row count. An unavailable or pair-blocked edge
+uses a neutral removable placeholder without projecting identity or suppression reason.
 
-This boundary deliberately produces no Activity, Feed, notification, public graph/count, follower
-audience or private-content entitlement. `effective_followed_profile_ids()` is the only future-feed
-input exposed by P5.1; P5.2/P5.3 must still apply their own public-content policy. See
+Follow, Unfollow, target-owner removal and Block serialize on the same canonical User pair. Either
+block direction prevents new Follow and suppresses `effective_followed_profile_ids()` for legacy
+Feed; Community and Directory retain their matching block-aware predicates. Stored rows are not
+mass-deleted. This boundary deliberately produces no Activity, notification, public graph/count or
+private-content entitlement, and Block remains outside canonical public Collection/Item ACLs.
+P5.2/P5.3 still apply their own public-content policy. See
 `PLATFORM_P5_1_FOLLOW_MODEL.md`.
 
 ## 18.10 Social Activity boundary (Platform P5.2)
@@ -1230,6 +1235,16 @@ A directed `UserBlock` edge in either direction blocks new conversation/send in 
 Direct-message reports are a separate evidence/resolution aggregate but reuse the existing narrow
 moderator capability and audit philosophy; moderators receive only submitted minimal evidence, not
 arbitrary conversation access. Evidence has the approved 90-day post-resolution expiry lifecycle.
+
+R5D adds one owner-only `PublicProfile.incoming_message_policy` column through migration
+`20261031_0071`. A participant lookup first resolves an existing canonical conversation; only its
+absence invokes the advisory ordinary-initiation projection. `people_i_follow` means recipient →
+sender effective Follow, `any_active_profile` uses the live-profile base, and `nobody` denies new
+ordinary initiation. The actual first send rechecks profile, symmetric block, policy and exact
+directional Follow under the existing canonical User-pair lock in the same transaction as
+conversation/Message persistence, so a denied or stale request leaves no partial row. Existing
+conversations do not reapply initiation preference. Exact live Exchange context bypasses only the
+ordinary preference and retains its offer-owner/currentness checks and no-fallback rule.
 
 `CollectionItemExchangeOffer` is a one-to-one owner intent row whose public projection is derived
 from current Item, Catalogue, owner, profile, visibility, archive, and deletion state. The optional

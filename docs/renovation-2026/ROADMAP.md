@@ -15,7 +15,7 @@ conflict.
 | R2 — Catalogue administration          | Consolidate owner Catalogue authoring, review, duplicate, media, and publication work without weakening role enforcement.                                                                                   | Catalogue role contract approved.                                                                                                                               | Owner/reviewer authorization matrix, audit-history preservation, responsive workflow evidence.                                |
 | R3 — Personal collection workspace     | Make the physical item workspace coherent; implement private-photo priority/fallback; add a truthful Collection Navigator and owned multi-collection scope without exposing private media or finances.      | ADR-R2-002 display contract; R3 discovery/API/UX audit; item, ownership and financial privacy unchanged.                                                        | Owner-item/photo regressions, bounded navigation/scope/API tests, currency-safe analytics and web/native responsive evidence. |
 | R4 — Lifecycle and removal             | Unify disposition, archive, restore, and recoverable mistaken-entry removal.                                                                                                                                | Mistaken-entry ADR approved.                                                                                                                                    | State-transition tests, 30-day recovery evidence, import/export and history invariants.                                       |
-| R5 — Discovery, connections, and Saved | Add opt-in collector discovery, subscriptions/followers presentation, DM initiation policy, social simplification, and an aggregated Saved experience.                                                      | R5A and cumulative R5B accepted; ADR-R5-002 accepted; ADR-R5-001 Directory slice accepted and R5C implemented locally; remaining ADR-R5-001 decisions separate. | Multi-account privacy matrix, block/opt-out coverage, data-preserving aggregate Saved UI.                                     |
+| R5 — Discovery, connections, and Saved | Add opt-in collector discovery, subscriptions/followers presentation, DM initiation policy, social simplification, and an aggregated Saved experience.                                                      | R5A, cumulative R5B and cumulative R5C accepted; ADR-R5-001/R5-002 accepted; R5D implemented locally pending independent acceptance; R5E separate. | Multi-account privacy matrix, block/opt-out coverage, data-preserving aggregate Saved UI.                                     |
 | R6 — Shared design and accessibility   | Reconcile navigation, theme glyphs, footer, responsive layouts, analytics presentation, localization, and accessibility.                                                                                    | R1–R5 interaction contracts stable enough to avoid rework.                                                                                                      | RU/EN responsive matrix, keyboard/focus/screen-reader checks, visual regression evidence.                                     |
 | R7 — Controlled media recovery         | Integrate optional factory candidate creation/QA/recommendations into the same manual CatalogueMedia workflow; explicit Owner publication remains mandatory.                                                | R2 review tooling sufficient; narrow operational authority, source/rule/model provenance, backup and dry-run ready.                                             | Candidate manifest, rights/provenance, recommendation evidence, Owner review, bounded mutation log, rollback evidence.        |
 | R8 — Independent release acceptance    | Gate an explicitly authorized accumulated release candidate and, eventually, the public-launch candidate.                                                                                                   | A specific reviewable release candidate and explicit gate/deploy authorization; no blocker for that candidate.                                                  | Candidate-scoped backend/frontend/browser/i18n/security gates, backup/rollback proof, production smoke, residual register.    |
@@ -241,7 +241,7 @@ outgoing Following, legacy Feed, Community posts/discussion, direct and contextu
 messages, blocks/reports/notifications and both private save stores already exist. It does not
 describe all social behavior as missing merely because collector search and aggregation are absent.
 
-The bounded gaps are:
+The bounded gaps recorded by R5A were:
 
 - no default-OFF collector directory/search preference or route;
 - no incoming follower presentation/count policy;
@@ -251,7 +251,7 @@ The bounded gaps are:
   private Saved section;
 - functional navigation density needs R5 consolidation while broad typography/spacing remains R6.
 
-[ADR-R5-001](adr/ADR-R5-001-discovery-followers-incoming-messages.md) proposes authenticated
+[ADR-R5-001](adr/ADR-R5-001-discovery-followers-incoming-messages.md) now accepts authenticated
 default-OFF discovery, private incoming follower presentation with no public graph/count, symmetric
 block suppression and a conservative ordinary-message initiation preference while preserving live
 Exchange offers as separate exact invitations.
@@ -277,18 +277,20 @@ four bounded state/navigation/concurrency findings. R5B.1 corrects those finding
 frontend application `1bcae640a22e19b4a433b78525c57559d24e3bdc`, browser/evidence harness
 `e388fe29c438d312161b5b4ad8f468390c9e19e5` and tested backend source
 `a053a76834b0f38ca3494c3d69289e8af08f236e`; cumulative R5B/R5B.1 was independently accepted at
-`2e8949fce5e45f003cb917ba6951dd4861d085a8`. The remaining dependency order is:
+`2e8949fce5e45f003cb917ba6951dd4861d085a8`. The dependency sequence and current disposition are:
 
-1. **R5C — Opt-in collector directory.** Implemented locally at
+1. **R5C — Opt-in collector directory.** Cumulative R5C/R5C.1/R5C.2 independently accepted at
+   `2a5798fbd7931cbd03caf281dc343a1297988de7`; the original implementation was
    `3b8ebe7c62d58eb71a52021c8cd3950127066abb`: explicit default-OFF discovery and bounded
-   authenticated handle/display-name search; no avatar/recommendation/public graph. Independent
-   acceptance pending.
-2. **R5D — Followers and incoming-message policy.** Private relationship presentation, coherent
-   block effectiveness and approved ordinary-versus-Exchange initiation.
+   authenticated handle/display-name search; no avatar/recommendation/public graph.
+2. **R5D — Followers and incoming-message policy.** Implemented locally at tested application
+   `85095873f947ce5891250c6510025c32f70f16d7`: private incoming relationship presentation and
+   exact removal, coherent symmetric block effectiveness, owner-only new-conversation preference,
+   and exact ordinary-versus-Exchange initiation. Independent acceptance pending.
 3. **R5E — Social journey consolidation.** Functional navigation/return/focus cleanup after the
    data and permission contracts are stable; global visual polish remains R6.
 
-R5C authorizes none of the later packages. The full source/capability/interaction map is in
+R5D authorizes none of the later packages. The full source/capability/interaction map is in
 [R5 Social, Discovery & Unified Saved Contracts](design/R5-social-discovery-saved-contracts.md).
 
 ## Cross-package invariants

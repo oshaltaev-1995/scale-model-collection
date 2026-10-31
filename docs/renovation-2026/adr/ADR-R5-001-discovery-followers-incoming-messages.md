@@ -1,20 +1,20 @@
 # ADR-R5-001 — Discovery, Followers & Incoming Messages
 
-**Status:** `PARTIALLY ACCEPTED` — Directory accepted and implemented locally by R5C; remaining
-followers, block-harmonization and message-policy decisions remain `PROPOSED`
+**Status:** `ACCEPTED` — Directory accepted by R5C; private Followers, symmetric social block
+suppression and the ordinary-versus-Exchange initiation policy accepted for R5D on 2026-10-31
 
 **Proposal date:** 2026-10-31
 
-**Package:** R5A source discovery; R5C Directory implementation; later R5D decisions not authorized
+**Package:** R5A source discovery; R5C Directory implementation; R5D relationship/contact policy
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
 ## Context
 
-OMA VERSTAS already has optional consent-bound public profiles, private one-way follows, two feed
-families, Community discussion and participant-private direct messages. It does not have an opt-in
+At R5A, OMA VERSTAS already had optional consent-bound public profiles, private one-way follows, two
+feed families, Community discussion and participant-private direct messages, but no opt-in
 collector directory, target-facing followers presentation or recipient preference for new ordinary
-conversations.
+conversations. R5C and R5D close those bounded gaps without creating a public social graph.
 
 Those missing features must not be inferred from one another:
 
@@ -28,11 +28,10 @@ Those missing features must not be inferred from one another:
 
 The current implementation is summarized in
 [R5 Social, Discovery & Unified Saved Contracts](../design/R5-social-discovery-saved-contracts.md).
-Current security explicitly provides no target-follower enumeration and no public graph/count.
-Direct messaging currently permits a new conversation between any two active current-consent
-profiles unless self, blocked or otherwise ineligible. This ADR proposes deliberate changes; those
-rules remain authoritative until a later approved implementation updates the source-of-truth
-contracts and code.
+Security continues to provide no public target-follower enumeration or public graph/count. R5D
+changes only owner-private incoming management and the creation rule for a new ordinary
+conversation; existing conversations and exact contextual Exchange invitations keep their
+separate contracts.
 
 ## Accepted R5C decision
 
@@ -48,10 +47,39 @@ private-content authority. Opt-out removes later search results without hiding a
 eligible exact profile or deleting relationships. The API is authenticated and its cursor is bound
 to the normalized query; empty input never enumerates all opted-in profiles.
 
-Sections 2–5 remain proposals. R5C does not approve an incoming-follower surface/count, broad
-Follow/legacy-Feed block harmonization, an ordinary-message default or any Exchange-policy change.
+At the R5C checkpoint, sections 2–5 remained proposals. R5C itself did not approve an
+incoming-follower surface/count, broad Follow/legacy-Feed block harmonization, an ordinary-message
+default or any Exchange-policy change.
 
-## Current rule
+## Accepted R5D decision
+
+On 2026-10-31 the Owner accepted sections 2–5 for the bounded R5D package:
+
+- incoming relationships are visible only to the target profile owner through a bounded private
+  `/followers` projection with an exact retained-row total;
+- an eligible follower identity may expose only current safe handle/display name and its canonical
+  profile route; every other retained relationship is the detail-free **Private follower** row;
+- the target owner may remove only the exact relationship ID; removal is retry-safe, is not Block,
+  emits no notification and does not prevent a later independently valid refollow;
+- a block in either direction prevents new Follow and suppresses effective Follow for legacy Feed,
+  Community follower audiences, pairwise Directory results and contact actions while retaining the
+  stored edge for neutral owner management;
+- `PublicProfile.incoming_message_policy` is owner-only and defaults to `people_i_follow`; its other
+  values are `any_active_profile` and `nobody`;
+- `people_i_follow` means the **recipient currently effectively follows the sender**. The inverse
+  direction is insufficient;
+- the preference applies only to a new ordinary conversation. Existing participant history remains
+  readable and an existing conversation remains usable under the unchanged live-profile and
+  symmetric-block send checks;
+- a live exact Exchange offer remains a distinct contextual invitation under every ordinary
+  preference and is rechecked at Send; it never falls back to an ordinary message when stale.
+
+Migration `20261031_0071` adds only the conservative message preference. It neither changes
+directory opt-in nor backfills identity/consent. The implementation reuses canonical User-pair
+locking for Follow/Block/message races and preserves public Collection/Item policies: Block is not
+a universal public-resource ACL.
+
+## Pre-R5C/R5D rule (historical)
 
 ### Account and public identity
 
@@ -89,9 +117,10 @@ Follow/legacy-Feed block harmonization, an ordinary-message default or any Excha
   participant. The offer is rechecked at Send and never transfers ownership.
 - There is no recipient setting for who may start an ordinary conversation.
 
-## Proposed decision
+## Accepted decision
 
-Adopt five separate, composable policies.
+Adopt five separate, composable policies. Section 1 became authoritative in R5C; sections 2–5
+became authoritative for R5D on 2026-10-31.
 
 ### 1. Directory discovery is explicit and default-OFF
 
@@ -131,7 +160,7 @@ Users without a PublicProfile have no discoverable identity and receive no press
 Preserve the current ability for an active authenticated account without a profile to follow an
 eligible profile. Follow remains neither friendship nor publication/contact permission.
 
-Recommended presentation:
+Accepted presentation:
 
 - the follower keeps `/following`, current follow state and Unfollow;
 - the followed profile owner receives a private `/followers` management surface;
@@ -170,9 +199,9 @@ block into a universal public-resource ACL.
 
 Add a separate preference named in collector language as **Who can start a new conversation?**
 
-Recommended values:
+Accepted values:
 
-| Value                | New ordinary conversation allowed when                  | Recommendation     |
+| Value                | New ordinary conversation allowed when                  | Product role       |
 | -------------------- | ------------------------------------------------------- | ------------------ |
 | `people_i_follow`    | recipient currently effectively follows sender          | default            |
 | `any_active_profile` | sender and recipient satisfy current live-profile rules | opt-in wider reach |
@@ -189,7 +218,7 @@ uses the same neutral unavailable family and never reveals the chosen preference
 ### 5. Exchange initiation remains a separate explicit invitation
 
 Publishing a currently eligible Exchange offer already states that the owner accepts an exact
-contextual proposal about that physical Item. Recommended policy:
+contextual proposal about that physical Item. Accepted policy:
 
 - a live exact offer may initiate its contextual conversation even when the recipient's ordinary
   preference is `people_i_follow` or `nobody`;
@@ -258,7 +287,7 @@ match, but must not replace every surface policy with one overly broad helper.
 - existing messages remain immutable and participant-private;
 - no migration may manufacture follower identities or profile consent.
 
-## Alternatives and requested Owner decisions
+## Historical alternatives and Owner disposition
 
 ### Decision A — directory audience
 
@@ -287,23 +316,25 @@ recommended R5 option.
 **Alternative:** preserve current `any_active_profile` default. This minimizes behavior change but
 does not reduce unsolicited contact for newly discoverable profiles.
 
-## Remaining expected implementation shape, not authorization
+## Implemented R5D shape
 
-A later accepted package will still need, if separately approved:
+R5D implements the accepted boundary with:
 
-- additive ordinary-message initiation preference persistence;
-- a private owner-only incoming Follow projection and exact incoming-edge removal;
-- pairwise block-aware effective Follow/legacy Feed predicates;
-- a server-authoritative initiation-policy check immediately before conversation creation;
-- a matching non-authoritative Profile-action preflight so an ineligible/no-profile sender does not
-  enter a Compose flow that the server must reject, while server enforcement remains mandatory;
-- updates to DOMAIN_MODEL, ARCHITECTURE and SECURITY once the decision is approved.
+- additive `incoming_message_policy` persistence and owner-only stale-safe profile updates;
+- a bounded owner-derived incoming Follow projection and exact incoming-edge removal;
+- pairwise block-aware Follow creation/effective legacy Feed state while preserving the already
+  block-aware Community and Directory contracts;
+- an advisory non-mutating Profile-action preflight that resolves an existing conversation before
+  applying new-conversation policy;
+- a server-authoritative policy recheck under the canonical pair lock before the first ordinary
+  conversation/message commits;
+- exact Exchange revalidation in the existing contextual send path.
 
-An index should be added only after representative PostgreSQL plans establish need. No backfill
-may set discoverability true, publish a profile, infer a message preference from existing messages
-or expose a private follower identity.
+The existing target/created Follow index satisfied the measured page plan; no speculative index was
+added. No backfill sets discoverability true, publishes a profile, infers a preference from message
+history or exposes a private follower identity.
 
-## Required future evidence
+## R5D evidence contract
 
 - preserve the accepted R5C account/profile/consent/opt-in/block/search regression matrix;
 - following/follower owner isolation, private follower row, removal and no public graph/count;
@@ -316,7 +347,8 @@ or expose a private follower identity.
 
 ## Consequences and stop
 
-R5C implements only the accepted Directory slice and remains a local candidate pending independent
-acceptance. The other recommendations still add product choices and likely persistence, so their
-source code must not change until the Owner accepts the visible privacy semantics and separately
-authorizes an implementation package. Production remains unchanged, `NOT TESTED`, `NOT DEPLOYED`.
+Cumulative R5C was independently accepted at
+`2a5798fbd7931cbd03caf281dc343a1297988de7`. R5D is a local implementation candidate pending
+independent acceptance; its package report records the executed runtime, performance, browser and
+privacy evidence. Production remains unchanged, `NOT TESTED`, `NOT DEPLOYED`. R5E and later work
+still require separate authorization.

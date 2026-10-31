@@ -146,6 +146,7 @@ PublicProfile
   interests_json          ordered bounded list
   links_json              ordered bounded {label, safe URL} list
   directory_discoverable  explicit owner preference, default false
+  incoming_message_policy people_i_follow | any_active_profile | nobody
   status                  active | inactive
   created_at
   updated_at
@@ -165,6 +166,11 @@ Directory. Account/profile/consent suppression or a symmetric viewer/target bloc
 result. Opt-out does not hide an otherwise eligible exact profile route, delete Follow/message rows
 or grant/revoke any Collection, Item, Exchange or contact permission.
 
+`incoming_message_policy` is a separate owner-only preference for creating a new ordinary
+conversation. It defaults to `people_i_follow`, meaning the recipient effectively follows the
+sender; the inverse direction is not sufficient. It does not change an existing conversation,
+Directory membership or exact Exchange invitation policy.
+
 ### PublicProfileFollow (Platform P5.1)
 
 ```text
@@ -180,7 +186,11 @@ PublicProfile; the target is an active public identity rather than a raw User. S
 invalid. Deactivation preserves stored intent but suppresses effective use, while permanent User or
 PublicProfile deletion cascades the edge. Follow state does not grant visibility, create a
 ShareLink, activate a profile, or publish either party. The graph and target-side identities/counts
-remain non-public in P5.1.
+remain non-public. The target profile owner may privately page retained incoming rows and see their
+exact private total. A currently eligible follower profile contributes only safe handle/display
+name and route; no eligible identity, including either block direction, produces a neutral
+`Private follower` row. Exact owner removal deletes only that relationship and is neither Block nor
+a notification.
 
 ### SocialActivityLike (Platform P5.4)
 
@@ -1173,6 +1183,9 @@ Lock the immutable approved operation, verify it is not already applied, create 
 46. A retired publication Activity is permanently ineligible. Re-publication creates a distinct
     Activity and cannot inherit the earlier epoch's Likes, while a canonical Saved relationship may
     become available again only through the target's current Phase 4 public eligibility.
+47. A block in either direction preserves stored Follow intent but suppresses new Follow and all
+    effective pairwise Follow uses. It does not make canonical public Collection/Item resources
+    private and never reveals block direction.
 
 ## 24. Platform P4.2 visibility
 
@@ -1228,9 +1241,10 @@ P4.2/P4.4 commands. See `PLATFORM_P4_6_PRIVACY_CONTROLS_UX.md`.
 ## 29. Platform P5.1 follow relationship
 
 `PublicProfileFollow` is the durable input boundary for later Phase 5 work. The application service
-owns idempotent follow/unfollow, self-follow rejection, authenticated viewer state, the bounded
-owner list and the derived effective-target query. PublicProfile deactivation and account disable
-do not rewrite rows; permanent deletion uses foreign-key cleanup. See
+owns idempotent follow/unfollow, self-follow rejection, authenticated viewer state, bounded
+outgoing and incoming owner lists, exact target-owner removal and the derived block-aware effective
+target query. PublicProfile deactivation, account disable and either block direction do not rewrite
+rows; permanent deletion uses foreign-key cleanup. See
 `PLATFORM_P5_1_FOLLOW_MODEL.md`.
 
 ## 30. Platform P5.2 social Activity
@@ -1491,8 +1505,10 @@ a later package:
 - per-participant read-through sequence is monotonic; message/conversation edit, unsend and user
   delete do not exist in this extension;
 - `UserBlock` is directed, but an edge in either direction prevents conversation creation and send
-  in both directions; it initially affects no Follow, public, ShareLink, comment, Notification, or
-  exchange-eligibility state;
+  in both directions. R5D also suppresses new/effective Follow, legacy Feed, Community follower
+  audiences, pairwise Directory results and contact actions without deleting the Follow row; it
+  remains outside canonical public Collection/Item, ShareLink, comment, Notification and Exchange
+  resource-eligibility policy;
 - `DirectMessageReport` owns only the approved minimal immutable evidence and
   `DirectMessageReportResolution` records its separate terminal result; evidence expires 90 days
   after resolution unless a documented legal/safety hold applies;
@@ -1506,6 +1522,16 @@ a later package:
 - a message has a required body and at most one optional immutable typed exchange-offer context;
   current context projection fails closed to a detail-free unavailable marker without hiding the
   conversation or message body.
+
+R5D adds an owner-only `PublicProfile.incoming_message_policy` for **new ordinary** conversations.
+`people_i_follow` requires the recipient's current effective Follow of the sender;
+`any_active_profile` keeps the live-profile rule; `nobody` disables ordinary initiation. A
+non-mutating lookup resolves an existing canonical conversation before reporting new-conversation
+eligibility. Send rechecks live profiles, pair block, direction-specific Follow and preference under
+the existing canonical User-pair transaction, so denial rolls back both conversation and first
+Message. Existing participant history and send policy remain unchanged. A live exact Exchange offer
+is an independently authorized contextual invitation under every ordinary preference and is still
+rechecked at Send without ordinary fallback.
 
 Permanent account erasure deletes owned offer rows and all involving block edges, nullifies live
 identity/profile linkage, prevents future send, and preserves surviving-participant history through

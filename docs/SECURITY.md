@@ -519,6 +519,9 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   direction on every page. Its DTO contains only handle, display name and canonical profile path;
   it exposes no owner UUID, email, profile details, private content, suppression reason or media.
   Strict query-bound cursors grant no authority, and empty input never enumerates the directory.
+- `incoming_message_policy` is owner-only, absent from every public profile DTO and preserved when
+  omitted from unrelated profile updates. It defaults to `people_i_follow` and grants no Directory,
+  content or Exchange access.
 
 ## 17.2 Resource visibility security (Platform P4.2)
 
@@ -641,14 +644,24 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 
 - Follow mutation and list/state operations require an active authenticated session; unsafe
   operations retain same-origin Origin/Referer and session-bound CSRF enforcement.
-- The server derives `follower_user_id` from the session. Every list/removal query includes that
-  owner predicate, and no endpoint enumerates another user's follows or a target's followers.
+- The server derives `follower_user_id` for outgoing operations and target owner for incoming
+  operations from the session. Every list/removal query includes that owner predicate; no endpoint
+  enumerates another user's graph. Public and foreign viewers receive neither identities nor
+  counts.
 - A new target must be an active PublicProfile owned by an active account. Self-follow is rejected,
   database uniqueness prevents duplicate edges, and temporary profile/account suppression is
   derived without rewriting stored intent.
-- Active rows return only the existing safe PublicProfile summary. Unavailable rows expose only an
-  owner-authorized opaque relationship ID and no handle, display name, email, User ID or lifecycle
-  reason.
+- Active rows return only the existing safe PublicProfile summary. Incoming identity projection
+  additionally rechecks current consent/account/profile state and symmetric block without requiring
+  Directory opt-in. Unavailable rows expose only an owner-authorized opaque relationship ID and
+  relationship time, with no handle, display name, email, User ID, former identity, block direction
+  or lifecycle reason.
+- Incoming pagination is bounded and deterministic; the exact private total counts all retained
+  incoming rows, including neutral rows. Exact target-owner removal is retry-safe and cannot remove
+  a later refollow because relationship UUID, owner and row lock must all still match.
+- Follow/Unfollow/incoming removal and Block use one canonical User-pair lock order. Either block
+  direction neutrally denies new Follow and suppresses effective legacy Feed/Community/Directory/
+  contact use without deleting the edge or changing public Collection/Item authorization.
 - Following is not authorization: it never changes visibility, creates a ShareLink, bypasses
   PublicProfile gating, unlocks private Collections/Items/Media, or establishes a follower audience.
 - Follow/unfollow audits contain no private credentials and enqueue no Activity, Feed, notification
@@ -1174,6 +1187,17 @@ direction of a `UserBlock` fails conversation creation and send closed without e
 Messages are immutable, have bounded required plaintext bodies and sender-scoped idempotency, and
 use immutable participant/sender slots so a surviving participant can retain legitimate history
 after account erasure without retaining a live identity link.
+
+For a new ordinary conversation, the server applies the recipient's owner-private policy only after
+resolving that no canonical conversation exists. `people_i_follow` requires the recipient's current
+effective Follow of the sender; sender → recipient never substitutes. The profile action receives
+only `existing`, `available`, viewer-prerequisite or neutral unavailable state, never the recipient's
+policy or block direction. Send rechecks the policy and exact pair state under canonical locks in
+the same transaction as first-message persistence; rejection rolls back conversation, Message and
+abuse reservation. Existing conversation history remains readable and its sends retain live-profile
+and symmetric-block checks without reapplying initiation preference. A live exact Exchange offer is
+a separate contextual permission under every ordinary preference, but stale/withdrawn/foreign
+context fails closed and cannot fall back to ordinary initiation.
 
 Erasure deletes the User's offers and all involving block edges, prevents further messaging,
 nullifies User/profile linkage, renders only `Deleted collector` / `Удалённый коллекционер`, and

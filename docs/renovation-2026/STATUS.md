@@ -4,14 +4,14 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R5C.2 Consistent Unicode Collector Search — local `PASS` on
-`codex/renovation-r5c2`; tested backend application/test harness
-`979e07628fc130e2b69f789963c5544d6e97934d`; independent acceptance pending. Independent review
-accepted the R5C.1 navigation/privacy correction while assigning cumulative R5C/R5C.1 `NEEDS FIX`
-for the remaining libc Unicode inconsistency. Cumulative R5B/R5B.1 is
-independently accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. ADR-R5-001 is
-`PARTIALLY ACCEPTED`: only the Directory slice is accepted/implemented; follower presentation,
-broad block harmonization and ordinary-message policy remain `PROPOSED`. Stop boundary active.
+**Current package:** R5D Private Followers & Incoming Message Policy — local `PASS` on
+`codex/renovation-r5d`; tested application/browser harness
+`85095873f947ce5891250c6510025c32f70f16d7`; independent acceptance pending. Independent review
+accepted cumulative R5C/R5C.1/R5C.2 at exact base
+`2a5798fbd7931cbd03caf281dc343a1297988de7`; its earlier `NEEDS FIX` dispositions remain
+historical. ADR-R5-001 is now `ACCEPTED`: R5C owns Directory, while the 2026-10-31 R5D
+authorization accepts private Followers, symmetric social block suppression and recipient-directed
+ordinary initiation with exact Exchange as a separate invitation. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -71,12 +71,14 @@ accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`; R5C adds the default-OFF
 Directory at tested application/browser harness `3b8ebe7c62d58eb71a52021c8cd3950127066abb`; independent
 review required R5C.1, which corrects exact direct-history focus/scroll at tested
 application/browser harness `74f5a2f9ec627883684b9869870eedee7069996d`; R5C.2 closes the
-remaining Unicode provider mismatch at tested backend `979e07628fc130e2b69f789963c5544d6e97934d`;
-not merged or deployed
+remaining Unicode provider mismatch at tested backend `979e07628fc130e2b69f789963c5544d6e97934d`,
+with cumulative R5C independently accepted at `2a5798fbd7931cbd03caf281dc343a1297988de7`;
+R5D implements private incoming Followers, symmetric block-aware Follow effects and
+recipient-directed ordinary-message initiation at tested application/browser harness
+`85095873f947ce5891250c6510025c32f70f16d7`; not merged or deployed
 
-**Next package:** none authorized; independent R5C.2 acceptance is the next gate. R5D
-relationship/contact policy, R5E consolidation, local recovery and R6/R7/R8 remain separate
-approvals
+**Next package:** none authorized; independent R5D acceptance is the next gate. R5E consolidation,
+local recovery and R6/R7/R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1286,9 +1288,10 @@ See the [R5A package](packages/R5A-social-discovery-unified-saved-contracts.md),
 [run report](reports/2026-10-31-R5A-social-discovery-unified-saved-contracts.md) and
 [source-discovered contract](design/R5-social-discovery-saved-contracts.md).
 
-Current source confirms optional consented profiles, outgoing private Following, legacy Feed,
-Community Posts/discussion, direct and contextual Exchange messages, blocks/reports/notifications,
-and both private save stores already exist. Missing/inconsistent scope is narrower: no opt-in
+At the R5A checkpoint, source confirmed optional consented profiles, outgoing private Following,
+legacy Feed, Community Posts/discussion, direct and contextual Exchange messages,
+blocks/reports/notifications, and both private save stores already existed. Missing/inconsistent
+scope was narrower: no opt-in
 directory, no incoming follower presentation, no recipient policy for a new ordinary conversation,
 a Profile Message action that does not preflight the sender's own active profile before Compose,
 inconsistent block integration between base Follow/legacy Feed and Community/messaging, and no one
@@ -1299,7 +1302,8 @@ authorization bypass.
 [ADR-R5-001](adr/ADR-R5-001-discovery-followers-incoming-messages.md) recommends authenticated
 default-OFF discovery, private incoming follower presentation, no public graph/count, symmetric
 block suppression and `people_i_follow` as the default for new ordinary conversations while live
-Exchange offers remain separately contactable. It remains `PROPOSED — OWNER DECISION REQUIRED`.
+Exchange offers remain separately contactable. At R5A this remained
+`PROPOSED — OWNER DECISION REQUIRED`; R5C/R5D later accepted and implemented the bounded decisions.
 
 [ADR-R5-002](adr/ADR-R5-002-unified-saved.md) preserves the Owner-approved one Saved destination
 and accepts a typed deterministic aggregate over existing rows, neutral removable unavailable
@@ -1420,6 +1424,42 @@ volumes were removed.
 R5C.2 is pending independent acceptance. Production remains unchanged, `NOT TESTED`, `NOT
 DEPLOYED`. R5D/R5E and later packages are not authorized automatically.
 
+Independent review subsequently accepted cumulative R5C at
+`2a5798fbd7931cbd03caf281dc343a1297988de7`; the paragraph above remains the historical R5C.2
+local disposition.
+
+## R5D Private Followers & Incoming Message Policy outcome
+
+R5D is local `PASS` at tested application/browser harness
+`85095873f947ce5891250c6510025c32f70f16d7`. Owner-private `/followers` uses a bounded exact
+retained-row total, current safe follower identity when eligible and detail-free **Private
+follower** otherwise. Exact target-owner removal is idempotent, cannot delete a later refollow and
+is neither Block nor notification. No follower identities/counts became public.
+
+Follow, Unfollow, incoming removal and Block now share canonical User-pair lock order. Either block
+direction neutrally denies new Follow and suppresses effective legacy Feed, Community follower
+audience, pairwise Directory and contact behavior without deleting the edge or changing canonical
+public Collection/Item access.
+
+Migration `20261031_0071` adds owner-only `incoming_message_policy`, default
+`people_i_follow`. Its direction is recipient → sender; `any_active_profile` and `nobody` are the
+other choices. Existing conversations are resolved first and retain live-profile/block send rules.
+New ordinary Send atomically rechecks the exact policy/follow/block/profile state, so rejection
+leaves no conversation/message. Exact live Exchange remains a separate contextual invitation under
+all preferences and stale context cannot fall back to ordinary messaging.
+
+Executed evidence: `47/47` focused PostgreSQL policy/migration/Feed/Community cases; Ruff/mypy;
+`50/50` focused and `733/733` full Angular tests; lint/format; RU/EN `3771/3771`; optimized web and
+native builds; `3/3` real multi-account browser journeys; eight inspected originals across the
+required languages/themes/widths. The 10,000-row incoming fixture used five SQL statements at page
+sizes 24/48, with measured first/later 10k pages `13.081/11.912 ms`; this is local synthetic
+evidence, not an SLA. Sole/current Alembic head is `20261031_0071`, round-trip is integration-tested
+and drift is clean. Exact cleanup left zero synthetic users/follows/conversations/Catalogue items
+and zero storage objects.
+
+Independent R5D acceptance remains pending. Production remains unchanged, `NOT TESTED`, `NOT
+DEPLOYED`. R5E and later packages were not started.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -1461,13 +1501,13 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Owner decisions requested before later packages
 
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
-- Decide ADR-R5-001's remaining private/public follower presentation, broad block-harmonization and
-  default policy for new ordinary conversations. The Directory audience/fields are already
-  accepted in R5C; no public graph/count and `people_i_follow` remain proposals.
+- Separately authorize R5E functional social-journey consolidation and later R6 visual-system work.
+  ADR-R5-001's bounded Directory, private Followers, symmetric block and ordinary-message choices
+  are accepted; R5D independent acceptance is still pending.
 
 ## Next gate
 
-Stop after R5C and normal branch push. Independent R5C acceptance is the next gate. R5D/R5E, local
+Stop after R5D and normal branch push. Independent R5D acceptance is the next gate. R5E, local
 recovery, R6, R7, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

@@ -237,7 +237,10 @@ test('page 2 target return keeps a Saved predecessor independent of browser hist
   const returnLink = page.getByRole('link', { name: 'Back to Saved' });
   await returnLink.focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/saved\?kind=all&cursor=.*savedReturn=/u);
+  await expect(page).toHaveURL(/\/saved\?/u);
+  await expect.poll(() => new URL(page.url()).searchParams.get('savedReturn')).not.toBeNull();
+  expect(new URL(page.url()).searchParams.get('kind')).toBe('all');
+  expect(new URL(page.url()).searchParams.get('cursor')).not.toBeNull();
   await expect(page.getByRole('link', { name: 'R5B physical saved model' })).toBeFocused();
   await setTheme(page, 'light');
   await expectNoOverflow(page);

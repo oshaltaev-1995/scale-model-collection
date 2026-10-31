@@ -59,20 +59,24 @@ from scale_model_collection.models import (
     Notification,
     NotificationType,
     Post,
-    PostAudience,
     PostComment,
     PostReaction,
     PostReactionKind,
     PublicProfile,
-    PublicProfileFollow,
     PublicProfileStatus,
     SavedPost,
     User,
     UserBlock,
-    UserStatus,
 )
 from scale_model_collection.public_profile_consent import (
     current_public_profile_consent_predicate,
+)
+from scale_model_collection.saved_posts import (
+    readable_saved_post_contexts,
+    saved_post_contexts,
+)
+from scale_model_collection.saved_posts import (
+    remove_saved_post as remove_saved_post_relationship,
 )
 from scale_model_collection.security import utcnow
 
@@ -742,76 +746,26 @@ async def list_saved_posts(
                 and_(SavedPost.created_at == before_created, SavedPost.id < before_id),
             )
         )
-    rows = list(
-        (
-            await session.execute(
-                select(SavedPost, Post, PublicProfile, User)
-                .join(Post, Post.id == SavedPost.post_id)
-                .outerjoin(
-                    PublicProfile,
-                    and_(
-                        PublicProfile.id == Post.author_public_profile_id,
-                        current_public_profile_consent_predicate(PublicProfile),
-                    ),
-                )
-                .outerjoin(User, User.id == Post.author_user_id)
-                .where(*predicates)
-                .order_by(SavedPost.created_at.desc(), SavedPost.id.desc())
-                .limit(limit + 1)
-            )
-        ).all()
-    )
-    has_more = len(rows) > limit
-    rows = rows[:limit]
-    contexts = [(post, profile, user) for _saved, post, profile, user in rows]
-    author_ids = {
-        post.author_user_id for _saved, post, _profile, _user in rows if post.author_user_id
-    }
-    blocked_ids = set(
+    saved_rows = list(
         await session.scalars(
-            select(UserBlock.blocked_user_id).where(
-                UserBlock.blocker_user_id == auth.user.id, UserBlock.blocked_user_id.in_(author_ids)
-            )
-        )
-    ) | set(
-        await session.scalars(
-            select(UserBlock.blocker_user_id).where(
-                UserBlock.blocked_user_id == auth.user.id, UserBlock.blocker_user_id.in_(author_ids)
-            )
+            select(SavedPost)
+            .where(*predicates)
+            .order_by(SavedPost.created_at.desc(), SavedPost.id.desc())
+            .limit(limit + 1)
         )
     )
-    followed_profiles = set(
-        await session.scalars(
-            select(PublicProfileFollow.followed_public_profile_id).where(
-                PublicProfileFollow.follower_user_id == auth.user.id
-            )
-        )
+    has_more = len(saved_rows) > limit
+    saved_rows = saved_rows[:limit]
+    contexts_by_id = await saved_post_contexts(
+        session, post_ids=[saved.post_id for saved in saved_rows]
     )
-    available_contexts = [
-        context
-        for context in contexts
-        if context[0].deleted_at is None
-        and context[0].moderation_removed_at is None
-        and context[0].body is not None
-        and context[0].author_user_id not in blocked_ids
-        and (
-            context[0].author_user_id == auth.user.id
-            or (
-                context[1] is not None
-                and context[2] is not None
-                and context[1].status == PublicProfileStatus.ACTIVE
-                and context[2].status == UserStatus.ACTIVE
-                and context[2].deleted_at is None
-                and (
-                    context[0].audience == PostAudience.PUBLIC or context[1].id in followed_profiles
-                )
-            )
-            or (
-                context[0].author_erased_at is not None
-                and context[0].audience == PostAudience.PUBLIC
-            )
-        )
-    ]
+    available_contexts = await readable_saved_post_contexts(
+        session,
+        viewer_user_id=auth.user.id,
+        contexts=[
+            contexts_by_id[saved.post_id] for saved in saved_rows if saved.post_id in contexts_by_id
+        ],
+    )
     projected = {
         post.id: response
         for post, response in zip(
@@ -825,12 +779,16 @@ async def list_saved_posts(
             SavedPostEntry(
                 saved_id=saved.id,
                 saved_at=saved.created_at,
-                available=post.id in projected,
-                post=projected.get(post.id),
+                available=saved.post_id in projected,
+                post=projected.get(saved.post_id),
             )
-            for saved, post, _profile, _user in rows
+            for saved in saved_rows
         ],
-        next_cursor=_cursor(rows[-1][0].created_at, rows[-1][0].id) if has_more and rows else None,
+        next_cursor=(
+            _cursor(saved_rows[-1].created_at, saved_rows[-1].id)
+            if has_more and saved_rows
+            else None
+        ),
     )
 
 
@@ -842,19 +800,11 @@ async def remove_saved_post(
 
     try:
         async with session.begin():
-            existing = await session.scalar(
-                select(SavedPost.id).where(
-                    SavedPost.id == saved_id,
-                    SavedPost.user_id == auth.user.id,
-                )
+            await remove_saved_post_relationship(
+                session,
+                user_id=auth.user.id,
+                saved_id=saved_id,
             )
-            if existing is not None:
-                await enforce_community_interaction(
-                    session,
-                    user_id=auth.user.id,
-                    event_type=CommunityAbuseEventType.COMMUNITY_SAVE_CHANGED,
-                )
-                await session.execute(delete(SavedPost).where(SavedPost.id == existing))
         return SavedState(viewer_saved=False, saved_id=None)
     except (CommunityPostingRestrictedError, CommunityRateLimitedError) as exc:
         raise _interaction_error(exc) from exc

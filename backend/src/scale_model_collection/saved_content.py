@@ -277,6 +277,17 @@ async def list_saved(
             .limit(page_size)
         )
     )
+    entries = await saved_entries_for_relationships(session, relationships=relationships)
+    return SavedPage(entries=entries, total=total)
+
+
+async def saved_entries_for_relationships(
+    session: AsyncSession,
+    *,
+    relationships: list[SavedPublicContent],
+) -> list[SavedEntry]:
+    """Resolve one bounded page using the established current public policy."""
+
     collection_ids = [row.collection_id for row in relationships if row.collection_id]
     item_ids = [row.collection_item_id for row in relationships if row.collection_item_id]
     collections = {
@@ -341,4 +352,4 @@ async def list_saved(
                 item=item if item_available else None,
             )
         )
-    return SavedPage(entries=entries, total=total)
+    return entries

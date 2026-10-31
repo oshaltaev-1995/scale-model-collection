@@ -1,8 +1,11 @@
 """P5.5 Saved-content authorization, privacy, and independence tests."""
 
+from datetime import UTC, datetime
+from uuid import UUID
+
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_feed import _logout, _set_visibility
 from tests.integration.test_public_collection_views import (
@@ -10,11 +13,15 @@ from tests.integration.test_public_collection_views import (
     _profile_and_default_collection,
 )
 
+from scale_model_collection.api import saved_content as saved_content_api
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
     CollectionItem,
+    CommunityAbuseEvent,
+    CommunityAbuseEventType,
     PublicProfileFollow,
+    SavedPost,
     SavedPublicContent,
     ShareLink,
     SocialActivity,
@@ -305,6 +312,25 @@ async def test_saved_target_withdrawal_is_neutral_and_republication_restores_sam
     }
     assert "Lifecycle public model" not in str(unavailable)
     assert "LIFECYCLE PRIVATE NOTE" not in str(unavailable)
+    unified_unavailable_response = await client.get(
+        "/api/v1/saved/unified", params={"kind": "items"}
+    )
+    assert unified_unavailable_response.status_code == 200
+    unified_unavailable = unified_unavailable_response.json()["items"][0]
+    assert unified_unavailable == {
+        "source": "public_content",
+        "saved_id": saved.json()["saved_id"],
+        "saved_at": unified_unavailable["saved_at"],
+        "target_kind": "physical_item",
+        "available": False,
+        "can_remove": True,
+        "owner": None,
+        "collection": None,
+        "item": None,
+        "post": None,
+    }
+    assert "Lifecycle public model" not in unified_unavailable_response.text
+    assert "LIFECYCLE PRIVATE NOTE" not in unified_unavailable_response.text
 
     await _logout(client, viewer_headers)
     owner_headers = await _login(client, email="saved-lifecycle-owner@example.com")
@@ -320,6 +346,12 @@ async def test_saved_target_withdrawal_is_neutral_and_republication_restores_sam
     assert restored["saved_id"] == saved.json()["saved_id"]
     assert restored["available"] is True
     assert restored["item"]["name"] == "Lifecycle public model"
+    unified_restored = (await client.get("/api/v1/saved/unified", params={"kind": "items"})).json()[
+        "items"
+    ][0]
+    assert unified_restored["saved_id"] == saved.json()["saved_id"]
+    assert unified_restored["available"] is True
+    assert unified_restored["item"]["name"] == "Lifecycle public model"
 
     async with database.sessions.begin() as session:
         stored_item = await session.get(CollectionItem, public_item["id"])
@@ -389,3 +421,251 @@ async def test_saved_target_withdrawal_is_neutral_and_republication_restores_sam
     assert disabled["available"] is False
     assert disabled["owner"] is None
     assert disabled["item"] is None
+
+
+@pytest.mark.integration
+async def test_unified_saved_mixed_cursor_privacy_off_management_and_source_parity(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    owner_headers, collection = await _profile_and_default_collection(
+        client,
+        database,
+        settings,
+        email="unified-saved-owner@example.com",
+        handle="unified-saved-owner",
+    )
+    item = await _create_item(
+        client,
+        owner_headers,
+        str(collection["id"]),
+        name="Unified public model",
+        private_notes="UNIFIED PRIVATE SENTINEL",
+    )
+    await _set_visibility(
+        client,
+        owner_headers,
+        f"/api/v1/privacy/collections/{collection['id']}",
+        "public",
+    )
+    await _set_visibility(
+        client,
+        owner_headers,
+        f"/api/v1/privacy/items/{item['id']}",
+        "public",
+    )
+    post = await client.post(
+        "/api/v1/community/posts",
+        headers=owner_headers,
+        json={"body": "Unified saved Post", "audience": "public", "links": []},
+    )
+    assert post.status_code == 201, post.text
+    await _logout(client, owner_headers)
+    viewer_headers = await _register_verify_login(
+        client, database, settings, email="unified-saved-viewer@example.com"
+    )
+
+    collection_save = await client.put(
+        f"/api/v1/saved/collections/unified-saved-owner/{collection['slug']}",
+        headers=viewer_headers,
+        json={},
+    )
+    item_save = await client.put(
+        f"/api/v1/saved/items/unified-saved-owner/{item['id']}",
+        headers=viewer_headers,
+        json={},
+    )
+    post_save = await client.put(
+        f"/api/v1/community/posts/{post.json()['id']}/save",
+        headers=viewer_headers,
+        json={},
+    )
+    assert collection_save.status_code == item_save.status_code == post_save.status_code == 200
+
+    # Relationships from the two authoritative stores may legitimately have the
+    # same UUID. Equal timestamps additionally exercise the fixed kind-rank and
+    # UUID keyset ordering rather than relying on insertion timing.
+    collision_id = UUID("5a000000-0000-4000-8000-00000000005a")
+    shared_time = datetime(2026, 10, 30, 8, 0, tzinfo=UTC)
+    async with database.sessions() as session:
+        collection_relationship = await session.get(
+            SavedPublicContent, UUID(collection_save.json()["saved_id"])
+        )
+        item_relationship = await session.get(
+            SavedPublicContent, UUID(item_save.json()["saved_id"])
+        )
+        post_relationship = await session.get(SavedPost, UUID(post_save.json()["saved_id"]))
+        assert collection_relationship is not None
+        assert item_relationship is not None
+        assert post_relationship is not None
+        collection_relationship.id = collision_id
+        post_relationship.id = collision_id
+        collection_relationship.created_at = shared_time
+        item_relationship.created_at = shared_time
+        post_relationship.created_at = shared_time
+        await session.commit()
+    collection_saved_id = str(collision_id)
+    item_saved_id = item_save.json()["saved_id"]
+    post_saved_id = str(collision_id)
+
+    first = await client.get("/api/v1/saved/unified", params={"limit": 2})
+    assert first.status_code == 200, first.text
+    assert first.json()["total"] == 3
+    assert first.json()["next_cursor"] is not None
+    second = await client.get(
+        "/api/v1/saved/unified",
+        params={"limit": 2, "cursor": first.json()["next_cursor"]},
+    )
+    assert second.status_code == 200, second.text
+    rows = [*first.json()["items"], *second.json()["items"]]
+    assert {row["target_kind"] for row in rows} == {
+        "collection",
+        "physical_item",
+        "community_post",
+    }
+    assert len({(row["source"], row["saved_id"]) for row in rows}) == 3
+    assert "UNIFIED PRIVATE SENTINEL" not in first.text + second.text
+    assert all(row["available"] for row in rows)
+
+    mismatch = await client.get(
+        "/api/v1/saved/unified",
+        params={"kind": "posts", "cursor": first.json()["next_cursor"]},
+    )
+    assert mismatch.status_code == 422
+    assert mismatch.json()["detail"]["code"] == "SAVED_CURSOR_INVALID"
+    malformed = await client.get("/api/v1/saved/unified", params={"cursor": "not-base64!"})
+    assert malformed.status_code == 422
+    assert malformed.json()["detail"]["code"] == "SAVED_CURSOR_INVALID"
+
+    await _logout(client, viewer_headers)
+    intruder_headers = await _register_verify_login(
+        client, database, settings, email="unified-saved-intruder@example.com"
+    )
+    foreign_remove = await client.delete(
+        f"/api/v1/saved/unified/public_content/{collection_saved_id}",
+        headers=intruder_headers,
+    )
+    assert foreign_remove.status_code == 204
+    await _logout(client, intruder_headers)
+    assert (await client.get("/api/v1/saved/unified")).status_code == 401
+    viewer_headers = await _login(client, email="unified-saved-viewer@example.com")
+    assert (await client.get("/api/v1/saved/unified")).json()["total"] == 3
+
+    settings.community_network_enabled = False
+    posts_off = await client.get("/api/v1/saved/unified", params={"kind": "posts"})
+    assert posts_off.status_code == 200, posts_off.text
+    assert posts_off.json()["items"] == [
+        {
+            "source": "post",
+            "saved_id": post_saved_id,
+            "saved_at": posts_off.json()["items"][0]["saved_at"],
+            "target_kind": "community_post",
+            "available": False,
+            "can_remove": True,
+            "owner": None,
+            "collection": None,
+            "item": None,
+            "post": None,
+        }
+    ]
+    assert "Unified saved Post" not in posts_off.text
+    old_off = await client.get("/api/v1/community/saved")
+    assert old_off.status_code == 404
+
+    seeded_rate_event_ids = [
+        UUID(int=UUID("5b000000-0000-4000-8000-000000000000").int + index) for index in range(1, 60)
+    ]
+    async with database.sessions() as session, session.begin():
+        viewer = await session.scalar(
+            select(User).where(User.email == "unified-saved-viewer@example.com")
+        )
+        assert viewer is not None
+        session.add_all(
+            [
+                CommunityAbuseEvent(
+                    id=event_id,
+                    user_id=viewer.id,
+                    event_type=CommunityAbuseEventType.COMMUNITY_SAVE_CHANGED.value,
+                )
+                for event_id in seeded_rate_event_ids
+            ]
+        )
+    rate_limited = await client.delete(
+        f"/api/v1/saved/unified/post/{post_saved_id}",
+        headers=viewer_headers,
+    )
+    assert rate_limited.status_code == 429
+    assert rate_limited.json()["detail"]["code"] == "COMMUNITY_RATE_LIMITED"
+    async with database.sessions() as session:
+        assert await session.get(SavedPost, UUID(post_saved_id)) is not None
+    async with database.sessions() as session, session.begin():
+        await session.execute(
+            delete(CommunityAbuseEvent).where(CommunityAbuseEvent.id.in_(seeded_rate_event_ids))
+        )
+
+    removed = await client.delete(
+        f"/api/v1/saved/unified/post/{post_saved_id}",
+        headers=viewer_headers,
+    )
+    repeated = await client.delete(
+        f"/api/v1/saved/unified/post/{post_saved_id}",
+        headers=viewer_headers,
+    )
+    assert removed.status_code == repeated.status_code == 204
+    async with database.sessions() as session:
+        assert await session.get(SavedPost, UUID(post_saved_id)) is None
+        save_events = list(
+            await session.scalars(
+                select(CommunityAbuseEvent).where(
+                    CommunityAbuseEvent.event_type == CommunityAbuseEventType.COMMUNITY_SAVE_CHANGED
+                )
+            )
+        )
+        assert len(save_events) == 2
+
+    removed_public = await client.delete(
+        f"/api/v1/saved/unified/public_content/{item_saved_id}",
+        headers=viewer_headers,
+    )
+    assert removed_public.status_code == 204
+    source_page = await client.get("/api/v1/saved", params={"kind": "item"})
+    assert source_page.status_code == 200
+    assert source_page.json()["total"] == 0
+    old_item_saved_at = next(
+        row["saved_at"] for row in rows if row["target_kind"] == "physical_item"
+    )
+    resaved_item = await client.put(
+        f"/api/v1/saved/items/unified-saved-owner/{item['id']}",
+        headers=viewer_headers,
+        json={},
+    )
+    assert resaved_item.status_code == 200
+    assert resaved_item.json()["saved_id"] != item_saved_id
+    resaved_row = (await client.get("/api/v1/saved/unified", params={"kind": "items"})).json()[
+        "items"
+    ][0]
+    assert resaved_row["saved_id"] == resaved_item.json()["saved_id"]
+    assert datetime.fromisoformat(resaved_row["saved_at"]) >= datetime.fromisoformat(
+        old_item_saved_at
+    )
+
+
+@pytest.mark.integration
+async def test_unified_saved_required_query_failure_is_not_a_false_empty_page(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, database, settings, _storage = public_views_context
+    await _register_verify_login(
+        client, database, settings, email="unified-saved-query-failure@example.com"
+    )
+
+    async def fail_required_query(*_args: object, **_kwargs: object) -> object:
+        raise RuntimeError("synthetic required-query failure")
+
+    monkeypatch.setattr(saved_content_api, "list_unified_saved", fail_required_query)
+    response = await client.get("/api/v1/saved/unified")
+
+    assert response.status_code == 503
+    assert response.json()["detail"]["code"] == "SAVED_READ_UNAVAILABLE"
+    assert response.json().get("items") is None

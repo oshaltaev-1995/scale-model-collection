@@ -202,14 +202,6 @@ test('private incoming followers remain bounded, neutral, removable and navigabl
     'the new page must accept a removal after the old DELETE acknowledgement',
   ).toBeEnabled();
 
-  const laterProfile = page.getByRole('link', { name: 'R5D Active Follower', exact: true });
-  await laterProfile.click();
-  await expect(page).toHaveURL(new RegExp(`/en/u/${activeHandle}`));
-  await page.getByRole('link', { name: 'Back to followers' }).click();
-  await expect(page).toHaveURL(/\/en\/followers\?/u);
-  expect(new URL(page.url()).searchParams.get('cursor')).toBeTruthy();
-  expect(new URL(page.url()).searchParams.get('followersReturn')).toBeTruthy();
-  await expect(page.getByText('R5D Active Follower', { exact: true })).toBeVisible();
   const activeRemoval = page.waitForResponse(
     (response) =>
       response.url().endsWith('/api/v1/follows/incoming/75d60000-0000-4000-8000-000000000020') &&
@@ -219,8 +211,62 @@ test('private incoming followers remain bounded, neutral, removable and navigabl
   expect((await activeRemoval).status()).toBe(204);
   await expect(page.locator('.followers-count strong')).toHaveText('0');
   await expect(page.getByRole('heading', { name: 'No followers yet' })).toBeVisible();
+
+  // The continuous delayed-DELETE journey ends above. Seed two fresh, real relationships before
+  // exercising later-page profile return as a separate navigation step.
+  const activeFollower = await browser.newContext({ serviceWorkers: 'block' });
+  const senderFollower = await browser.newContext({ serviceWorkers: 'block' });
+  await login(activeFollower, activeEmail);
+  await login(senderFollower, senderEmail);
+  expect(
+    (
+      await activeFollower.request.post(`${gatewayOrigin}/api/v1/follows/profiles/${ownerHandle}`, {
+        headers: await unsafeHeaders(activeFollower),
+        data: {},
+      })
+    ).status(),
+  ).toBe(200);
+  expect(
+    (
+      await senderFollower.request.post(`${gatewayOrigin}/api/v1/follows/profiles/${ownerHandle}`, {
+        headers: await unsafeHeaders(senderFollower),
+        data: {},
+      })
+    ).status(),
+  ).toBe(200);
+  await activeFollower.close();
+  await senderFollower.close();
+
+  await page.goto(`${englishOrigin}/followers`);
+  await expect(page.locator('.followers-count strong')).toHaveText('2');
+  await page.getByRole('link', { name: 'Next' }).click();
+  await expect(page).toHaveURL(/\/en\/followers\?cursor=/u);
+  const laterProfile = page.getByRole('link', { name: 'R5D Active Follower', exact: true });
+  await laterProfile.click();
+  await expect(page).toHaveURL(new RegExp(`/en/u/${activeHandle}`));
+  await page.getByRole('link', { name: 'Back to followers' }).click();
+  await expect(page).toHaveURL(/\/en\/followers\?/u);
+  expect(new URL(page.url()).searchParams.get('cursor')).toBeTruthy();
+  expect(new URL(page.url()).searchParams.get('followersReturn')).toBeTruthy();
+  await expect(laterProfile).toBeFocused();
   await expectNoOverflow(page);
   await capture(page, '10-delayed-delete-next-page-en-light-390.png');
+
+  const remaining = await context.request.get(
+    `${gatewayOrigin}/api/v1/follows/incoming?page_size=48`,
+  );
+  expect(remaining.status()).toBe(200);
+  const remainingRows = (await remaining.json()) as {
+    items: { relationship_id: string }[];
+  };
+  expect(remainingRows.items).toHaveLength(2);
+  for (const row of remainingRows.items) {
+    const cleaned = await context.request.delete(
+      `${gatewayOrigin}/api/v1/follows/incoming/${row.relationship_id}`,
+      { headers: await unsafeHeaders(context), data: {} },
+    );
+    expect(cleaned.status()).toBe(204);
+  }
   await page.unroute('**/api/v1/follows/incoming?**');
   await page.unroute(`**/api/v1/follows/incoming/${firstRelationship}`);
 });

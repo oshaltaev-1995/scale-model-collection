@@ -209,6 +209,12 @@ export const routes: Routes = [
       import('./following/following-page').then((module) => module.FollowingPage),
   },
   {
+    path: 'followers',
+    canActivate: [authenticatedGuard],
+    loadComponent: () =>
+      import('./followers/followers-page').then((module) => module.FollowersPage),
+  },
+  {
     path: 'collectors',
     canActivate: [authenticatedGuard],
     loadComponent: () =>

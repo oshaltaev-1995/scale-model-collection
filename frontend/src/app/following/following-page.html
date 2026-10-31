@@ -16,6 +16,17 @@
     }
   </header>
 
+  <nav
+    class="relationship-tabs"
+    aria-label="Follow relationships"
+    i18n-aria-label="@@followRelationshipTabs"
+  >
+    <a routerLink="/following" aria-current="page" class="active" i18n="@@followingHeading"
+      >Following</a
+    >
+    <a routerLink="/followers" i18n="@@followersHeading">Followers</a>
+  </nav>
+
   @if (error()) {
     <p class="workspace-message error" role="alert">{{ error() }}</p>
   }

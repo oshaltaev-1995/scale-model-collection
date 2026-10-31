@@ -391,6 +391,36 @@
   color: var(--smc-danger);
 }
 
+.message-availability {
+  max-width: 20rem;
+  margin: 0;
+  color: var(--smc-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 58rem) {
+  .profile-identity {
+    flex-wrap: wrap;
+  }
+
+  .profile-actions {
+    display: grid;
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+    align-items: start;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .profile-actions > button {
+    white-space: nowrap;
+  }
+
+  .message-availability {
+    max-width: none;
+  }
+}
+
 .profile-initial {
   display: grid;
   place-items: center;
@@ -504,9 +534,13 @@ h1 {
 
   .profile-actions {
     grid-column: 1 / -1;
-    flex-wrap: wrap;
+    grid-template-columns: 1fr;
     width: 100%;
     margin-left: 0;
+  }
+
+  .profile-actions > button {
+    width: 100%;
   }
 
   .profile-details {

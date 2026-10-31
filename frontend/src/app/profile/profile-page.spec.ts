@@ -48,6 +48,11 @@ describe('ProfilePage', () => {
     expect(root.textContent).toContain('This is separate from the Terms.');
     expect(root.textContent).toContain('Show my profile in collector search');
     expect(root.textContent).toContain('does not hide an active profile from its direct link');
+    expect(root.textContent).toContain('Who can start a new conversation?');
+    expect(root.textContent).toContain('you currently follow them');
+    expect(root.querySelector<HTMLInputElement>('input[value="people_i_follow"]')?.checked).toBe(
+      true,
+    );
   });
 
   it('updates only the directory preference without discarding an unsaved profile draft', async () => {
@@ -95,6 +100,57 @@ describe('ProfilePage', () => {
     expect(root.textContent).toContain('Profile unavailable');
     expect(root.textContent).not.toContain('can now appear in collector search');
   });
+
+  it('updates only the incoming-message policy without discarding an unsaved profile draft', async () => {
+    update.mockReturnValueOnce(
+      of({
+        ...profile(),
+        incoming_message_policy: 'any_active_profile' as const,
+        updated_at: '2026-09-17T00:02:00Z',
+      }),
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    const displayName = root.querySelector<HTMLInputElement>('[name="displayName"]')!;
+    displayName.value = 'Unsaved messaging draft';
+    displayName.dispatchEvent(new Event('input'));
+    root.querySelector<HTMLInputElement>('input[value="any_active_profile"]')!.click();
+    fixture.detectChanges();
+    const save = [...root.querySelectorAll('button')].find((button) =>
+      button.textContent?.includes('Save conversation preference'),
+    )!;
+    save.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(update).toHaveBeenCalledWith({
+      expected_updated_at: '2026-09-17T00:00:00Z',
+      incoming_message_policy: 'any_active_profile',
+    });
+    expect(displayName.value).toBe('Unsaved messaging draft');
+    expect(root.textContent).toContain('preference for new conversations was saved');
+  });
+
+  it('restores the stored incoming-message policy and draft after a save failure', async () => {
+    update.mockReturnValueOnce(throwError(() => new Error('offline')));
+    const root = fixture.nativeElement as HTMLElement;
+    const displayName = root.querySelector<HTMLInputElement>('[name="displayName"]')!;
+    displayName.value = 'Message policy draft survives';
+    displayName.dispatchEvent(new Event('input'));
+    root.querySelector<HTMLInputElement>('input[value="nobody"]')!.click();
+    fixture.detectChanges();
+    const save = [...root.querySelectorAll('button')].find((button) =>
+      button.textContent?.includes('Save conversation preference'),
+    )!;
+    save.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(root.querySelector<HTMLInputElement>('input[value="people_i_follow"]')?.checked).toBe(
+      true,
+    );
+    expect(displayName.value).toBe('Message policy draft survives');
+    expect(root.textContent).toContain('Profile unavailable');
+  });
 });
 
 function profile() {
@@ -108,6 +164,7 @@ function profile() {
     joined_at: '2026-09-17T00:00:00Z',
     status: 'active' as const,
     directory_discoverable: false,
+    incoming_message_policy: 'people_i_follow' as const,
     updated_at: '2026-09-17T00:00:00Z',
     publication_consent_version: '2026-10-17',
     publication_consent_fields: ['handle', 'display_name'],

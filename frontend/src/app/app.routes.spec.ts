@@ -134,6 +134,9 @@ describe('authenticatedGuard', () => {
     expect(routes.find((route) => route.path === 'following')?.canActivate).toContain(
       authenticatedGuard,
     );
+    expect(routes.find((route) => route.path === 'followers')?.canActivate).toContain(
+      authenticatedGuard,
+    );
     expect(routes.find((route) => route.path === 'feed')?.canActivate).toContain(
       authenticatedGuard,
     );

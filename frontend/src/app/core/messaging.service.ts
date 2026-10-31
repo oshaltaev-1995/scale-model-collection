@@ -61,6 +61,8 @@ export interface InboxResponse {
 
 export interface ConversationLookupResponse {
   conversation: DirectConversation | null;
+  new_conversation_available: boolean;
+  reason: 'existing' | 'available' | 'viewer_profile_required' | 'unavailable';
 }
 
 export interface MessageHistoryResponse {

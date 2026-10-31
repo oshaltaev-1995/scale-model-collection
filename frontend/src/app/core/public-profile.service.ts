@@ -24,10 +24,13 @@ export interface PublicProfile {
 export interface OwnerPublicProfile extends PublicProfile {
   status: 'active' | 'inactive';
   directory_discoverable: boolean;
+  incoming_message_policy: IncomingMessagePolicy;
   updated_at: string;
   publication_consent_version: string | null;
   publication_consent_fields: string[];
 }
+
+export type IncomingMessagePolicy = 'people_i_follow' | 'any_active_profile' | 'nobody';
 
 export interface PublicationConsentInput {
   version: '2026-10-17';
@@ -77,6 +80,7 @@ export interface UpdatePublicProfileInput {
   links?: PublicProfileLink[];
   active?: boolean;
   directory_discoverable?: boolean;
+  incoming_message_policy?: IncomingMessagePolicy;
   publication_consent?: PublicationConsentInput;
 }
 

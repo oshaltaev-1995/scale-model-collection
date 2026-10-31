@@ -5,6 +5,7 @@ import { finalize } from 'rxjs';
 
 import {
   OwnerPublicProfile,
+  IncomingMessagePolicy,
   PublicationConsentInput,
   PublicProfileLink,
   PublicProfileService,
@@ -25,7 +26,9 @@ export class ProfilePage implements OnInit {
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
   protected readonly savingDirectory = signal(false);
+  protected readonly savingMessagePolicy = signal(false);
   protected readonly directoryDiscoverable = signal(false);
+  protected readonly incomingMessagePolicy = signal<IncomingMessagePolicy>('people_i_follow');
   protected readonly error = signal('');
   protected readonly notice = signal('');
 
@@ -183,6 +186,41 @@ export class ProfilePage implements OnInit {
       });
   }
 
+  protected saveIncomingMessagePolicy(): void {
+    const current = this.profile();
+    if (!current || this.savingMessagePolicy()) return;
+    const policy = this.incomingMessagePolicy();
+    const storedPolicy = current.incoming_message_policy;
+    if (policy === storedPolicy) return;
+    this.savingMessagePolicy.set(true);
+    this.error.set('');
+    this.notice.set('');
+    this.profiles
+      .update({
+        expected_updated_at: current.updated_at,
+        incoming_message_policy: policy,
+      })
+      .pipe(finalize(() => this.savingMessagePolicy.set(false)))
+      .subscribe({
+        next: (profile) => {
+          // This owner-only preference is independent from the editable public-profile draft.
+          this.profile.set(profile);
+          this.incomingMessagePolicy.set(profile.incoming_message_policy);
+          this.notice.set(
+            $localize`:@@incomingMessagePolicySaved:Your preference for new conversations was saved.`,
+          );
+        },
+        error: (error) => {
+          this.incomingMessagePolicy.set(storedPolicy);
+          this.error.set(this.profiles.errorMessage(error));
+        },
+      });
+  }
+
+  protected setIncomingMessagePolicy(value: string): void {
+    if (this.isIncomingMessagePolicy(value)) this.incomingMessagePolicy.set(value);
+  }
+
   protected toggleConsentField(field: PublicationField, checked: boolean): void {
     if (checked) this.consentFields.add(field);
     else this.consentFields.delete(field);
@@ -229,6 +267,7 @@ export class ProfilePage implements OnInit {
   private applyProfile(profile: OwnerPublicProfile): void {
     this.profile.set(profile);
     this.directoryDiscoverable.set(profile.directory_discoverable);
+    this.incomingMessagePolicy.set(profile.incoming_message_policy);
     this.handle = profile.handle;
     this.displayName = profile.display_name;
     this.bio = profile.bio ?? '';
@@ -310,5 +349,9 @@ export class ProfilePage implements OnInit {
 
   private isPublicationField(value: string): value is PublicationField {
     return ['handle', 'display_name', 'bio', 'location', 'interests', 'links'].includes(value);
+  }
+
+  private isIncomingMessagePolicy(value: string): value is IncomingMessagePolicy {
+    return ['people_i_follow', 'any_active_profile', 'nobody'].includes(value);
   }
 }

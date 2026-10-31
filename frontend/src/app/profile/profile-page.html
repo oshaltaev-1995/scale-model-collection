@@ -86,6 +86,75 @@
             >
           </label>
         </section>
+
+        <section class="message-preference" aria-labelledby="message-preference-heading">
+          <div class="message-preference-copy">
+            <h2 id="message-preference-heading" i18n="@@incomingMessagePolicyHeading">
+              New conversations
+            </h2>
+            <p i18n="@@incomingMessagePolicyBody">
+              Choose who may start a new ordinary conversation with you. Existing conversations
+              remain available, and live Exchange offers keep their own contact rules.
+            </p>
+            <a routerLink="/followers" i18n="@@incomingMessagePolicyFollowersLink"
+              >Manage followers</a
+            >
+          </div>
+          <fieldset class="message-policy-options">
+            <legend i18n="@@incomingMessagePolicyLegend">Who can start a new conversation?</legend>
+            <label>
+              <input
+                type="radio"
+                name="incomingMessagePolicy"
+                value="people_i_follow"
+                [checked]="incomingMessagePolicy() === 'people_i_follow'"
+                [disabled]="savingMessagePolicy()"
+                (change)="setIncomingMessagePolicy($any($event.target).value)"
+              />
+              <span i18n="@@incomingMessagePolicyPeopleIFollow">People I follow</span>
+            </label>
+            <small i18n="@@incomingMessagePolicyPeopleIFollowHelp">
+              The person can start a conversation when you currently follow them—not merely when
+              they follow you.
+            </small>
+            <label>
+              <input
+                type="radio"
+                name="incomingMessagePolicy"
+                value="any_active_profile"
+                [checked]="incomingMessagePolicy() === 'any_active_profile'"
+                [disabled]="savingMessagePolicy()"
+                (change)="setIncomingMessagePolicy($any($event.target).value)"
+              />
+              <span i18n="@@incomingMessagePolicyAnyActiveProfile"
+                >Anyone with an active profile</span
+              >
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="incomingMessagePolicy"
+                value="nobody"
+                [checked]="incomingMessagePolicy() === 'nobody'"
+                [disabled]="savingMessagePolicy()"
+                (change)="setIncomingMessagePolicy($any($event.target).value)"
+              />
+              <span i18n="@@incomingMessagePolicyNobody">Nobody</span>
+            </label>
+            <button
+              type="button"
+              class="secondary-action message-policy-save"
+              [disabled]="
+                savingMessagePolicy() ||
+                incomingMessagePolicy() === profile()?.incoming_message_policy
+              "
+              (click)="saveIncomingMessagePolicy()"
+              i18n="@@incomingMessagePolicySave"
+            >
+              Save conversation preference
+            </button>
+          </fieldset>
+        </section>
       }
 
       <div class="field-grid">

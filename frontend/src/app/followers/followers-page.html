@@ -1,0 +1,110 @@
+<section class="followers-page">
+  <header class="page-heading">
+    <div>
+      <p class="ui-eyebrow" i18n="@@followersEyebrow">Private relationships</p>
+      <h1 id="followers-heading" tabindex="-1" i18n="@@followersHeading">Followers</h1>
+      <p i18n="@@followersIntroduction">
+        Only you can see this list and its exact total. Following never unlocks private content.
+      </p>
+    </div>
+    @if (result(); as page) {
+      <p class="followers-count">
+        <strong>{{ page.total }}</strong>
+        <span i18n="@@followersCountLabel">followers</span>
+      </p>
+    }
+  </header>
+
+  <nav
+    class="relationship-tabs"
+    aria-label="Follow relationships"
+    i18n-aria-label="@@followRelationshipTabs"
+  >
+    <a routerLink="/following" i18n="@@followingHeading">Following</a>
+    <a routerLink="/followers" aria-current="page" class="active" i18n="@@followersHeading"
+      >Followers</a
+    >
+  </nav>
+
+  @if (error()) {
+    <div class="workspace-message error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" class="secondary-action" (click)="retry()" i18n="@@retryAction">
+        Retry
+      </button>
+    </div>
+  }
+  @if (status()) {
+    <p class="workspace-message success" role="status" aria-live="polite">{{ status() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="follower-card ui-surface" role="status" i18n="@@followersLoading">
+      Loading followers…
+    </p>
+  } @else if (result(); as page) {
+    @if (page.items.length === 0) {
+      <div class="follower-card ui-surface empty-state">
+        <h2 i18n="@@followersEmptyHeading">No followers yet</h2>
+        <p i18n="@@followersEmptyBody">New followers will appear here as private relationships.</p>
+      </div>
+    } @else {
+      <ul class="follower-list">
+        @for (entry of page.items; track entry.relationship_id) {
+          <li class="follower-card ui-surface" [attr.data-follower-id]="entry.relationship_id">
+            @if (entry.profile; as profile) {
+              <div class="profile-initial" aria-hidden="true">
+                {{ profile.display_name.trim().charAt(0).toLocaleUpperCase() || '•' }}
+              </div>
+              <div class="profile-summary">
+                <h2>
+                  <a
+                    [routerLink]="profile.profile_path"
+                    [queryParams]="profileQuery(entry)"
+                    (click)="rememberReturn(entry)"
+                    >{{ profile.display_name }}</a
+                  >
+                </h2>
+                <p class="handle">&#64;{{ profile.handle }}</p>
+              </div>
+            } @else {
+              <div class="profile-initial unavailable" aria-hidden="true">•</div>
+              <div class="profile-summary">
+                <h2 i18n="@@privateFollower">Private follower</h2>
+                <p i18n="@@privateFollowerBody">
+                  This relationship is retained without exposing private or unavailable identity
+                  details.
+                </p>
+              </div>
+            }
+            <div class="entry-actions">
+              <time [attr.datetime]="entry.followed_at">{{
+                entry.followed_at | date: 'mediumDate'
+              }}</time>
+              <button
+                type="button"
+                class="secondary-action"
+                [disabled]="removing() === entry.relationship_id"
+                (click)="remove(entry)"
+                i18n="@@removeFollowerAction"
+              >
+                Remove
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+      @if (page.next_cursor) {
+        <nav class="pagination" aria-label="Followers pages" i18n-aria-label="@@followersPages">
+          <a routerLink="/followers" i18n="@@followersFirstPage">First page</a>
+          <a
+            [routerLink]="['/followers']"
+            [queryParams]="{ cursor: page.next_cursor }"
+            i18n="@@nextPage"
+            >Next</a
+          >
+        </nav>
+      }
+    }
+  }
+</section>

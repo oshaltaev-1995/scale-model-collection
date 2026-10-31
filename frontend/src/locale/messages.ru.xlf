@@ -33009,6 +33009,37 @@
       <trans-unit id="collectorDirectoryOptInSaved" datatype="html"><source>Your profile can now appear in collector search.</source><target state="final">Теперь ваш профиль может появляться в поиске коллекционеров.</target></trans-unit>
       <trans-unit id="collectorDirectoryOptOutSaved" datatype="html"><source>Your profile was removed from collector search. Its direct public link still works while the profile remains active.</source><target state="final">Ваш профиль больше не показывается в поиске коллекционеров. Прямая публичная ссылка работает, пока профиль активен.</target></trans-unit>
       <trans-unit id="collectorDirectoryReturn" datatype="html"><source> ← Back to collector search </source><target state="final">← Назад к поиску коллекционеров</target></trans-unit>
+      <trans-unit id="followersEyebrow" datatype="html"><source>Private relationships</source><target state="final">Личные связи</target></trans-unit>
+      <trans-unit id="followersHeading" datatype="html"><source>Followers</source><target state="final">Подписчики</target></trans-unit>
+      <trans-unit id="followersIntroduction" datatype="html"><source> Only you can see this list and its exact total. Following never unlocks private content. </source><target state="final">Только вы видите этот список и точное количество подписчиков. Подписка не открывает доступ к личным материалам.</target></trans-unit>
+      <trans-unit id="followersCountLabel" datatype="html"><source>followers</source><target state="final">подписчиков</target></trans-unit>
+      <trans-unit id="followRelationshipTabs" datatype="html"><source>Follow relationships</source><target state="final">Подписки</target></trans-unit>
+      <trans-unit id="privateFollower" datatype="html"><source>Private follower</source><target state="final">Приватный подписчик</target></trans-unit>
+      <trans-unit id="privateFollowerBody" datatype="html"><source> This relationship is retained without exposing private or unavailable identity details. </source><target state="final">Связь сохранена без раскрытия личных или недоступных данных.</target></trans-unit>
+      <trans-unit id="removeFollowerAction" datatype="html"><source> Remove </source><target state="final">Удалить</target></trans-unit>
+      <trans-unit id="followersRemoved" datatype="html"><source>The follower was removed. They may follow again later unless either account blocks the other.</source><target state="final">Подписчик удалён. Он сможет подписаться снова, если ни один из аккаунтов не заблокировал другой.</target></trans-unit>
+      <trans-unit id="followersRemovedRefreshFailed" datatype="html"><source>The follower was removed, but the list could not be refreshed. Retry to load the current list.</source><target state="final">Подписчик удалён, но список не удалось обновить. Повторите загрузку актуального списка.</target></trans-unit>
+      <trans-unit id="followersLoading" datatype="html"><source> Loading followers… </source><target state="final">Загружаем подписчиков…</target></trans-unit>
+      <trans-unit id="followersEmptyHeading" datatype="html"><source>No followers yet</source><target state="final">Подписчиков пока нет</target></trans-unit>
+      <trans-unit id="followersEmptyBody" datatype="html"><source>New followers will appear here as private relationships.</source><target state="final">Новые подписчики появятся здесь как личные связи.</target></trans-unit>
+      <trans-unit id="followersPages" datatype="html"><source>Followers pages</source><target state="final">Страницы подписчиков</target></trans-unit>
+      <trans-unit id="followersFirstPage" datatype="html"><source>First page</source><target state="final">Первая страница</target></trans-unit>
+      <trans-unit id="followersCursorInvalid" datatype="html"><source>This followers page link is no longer valid. Return to the first page.</source><target state="final">Эта ссылка на страницу подписчиков больше недействительна. Вернитесь на первую страницу.</target></trans-unit>
+      <trans-unit id="followersReturn" datatype="html"><source> ← Back to followers </source><target state="final">← Назад к подписчикам</target></trans-unit>
+      <trans-unit id="incomingMessagePolicyHeading" datatype="html"><source> New conversations </source><target state="final">Новые переписки</target></trans-unit>
+      <trans-unit id="incomingMessagePolicyBody" datatype="html"><source> Choose who may start a new ordinary conversation with you. Existing conversations remain available, and live Exchange offers keep their own contact rules. </source><target state="final">Выберите, кто может начать с вами новую обычную переписку. Существующие переписки остаются доступными, а для действующих предложений обмена применяются отдельные правила связи.</target></trans-unit>
+      <trans-unit id="incomingMessagePolicyFollowersLink" datatype="html"><source>Manage followers</source><target state="final">Управлять подписчиками</target></trans-unit>
+      <trans-unit id="incomingMessagePolicyLegend" datatype="html"><source>Who can start a new conversation?</source><target state="final">Кто может начать со мной переписку?</target></trans-unit>
+      <trans-unit id="incomingMessagePolicyPeopleIFollow" datatype="html"><source>People I follow</source><target state="final">Те, на кого я подписан(а)</target></trans-unit>
+      <trans-unit id="incomingMessagePolicyPeopleIFollowHelp" datatype="html"><source> The person can start a conversation when you currently follow them—not merely when they follow you. </source><target state="final">Человек может начать переписку, когда вы подписаны на него, а не только он на вас.</target></trans-unit>
+      <trans-unit id="incomingMessagePolicyAnyActiveProfile" datatype="html"><source>Anyone with an active profile</source><target state="final">Все с активным профилем</target></trans-unit>
+      <trans-unit id="incomingMessagePolicyNobody" datatype="html"><source>Nobody</source><target state="final">Никто</target></trans-unit>
+      <trans-unit id="incomingMessagePolicySave" datatype="html"><source> Save conversation preference </source><target state="final">Сохранить настройку переписок</target></trans-unit>
+      <trans-unit id="incomingMessagePolicySaved" datatype="html"><source>Your preference for new conversations was saved.</source><target state="final">Настройка новых переписок сохранена.</target></trans-unit>
+      <trans-unit id="messagesOpenConversationAction" datatype="html"><source>Open conversation</source><target state="final">Открыть переписку</target></trans-unit>
+      <trans-unit id="messagesViewerProfileRequired" datatype="html"><source>Create and activate your public profile to start new conversations.</source><target state="final">Создайте и активируйте публичный профиль, чтобы начинать новые переписки.</target></trans-unit>
+      <trans-unit id="messagesNewConversationUnavailable" datatype="html"><source>A new ordinary conversation is not available with this collector.</source><target state="final">Новая обычная переписка с этим коллекционером недоступна.</target></trans-unit>
+      <trans-unit id="messagesOpenOwnProfileAction" datatype="html"><source>Open my profile</source><target state="final">Открыть мой профиль</target></trans-unit>
     </body>
   </file>
 </xliff>

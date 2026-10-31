@@ -29328,6 +29328,37 @@
       <trans-unit id="collectorDirectoryOptInSaved" datatype="html"><source>Your profile can now appear in collector search.</source></trans-unit>
       <trans-unit id="collectorDirectoryOptOutSaved" datatype="html"><source>Your profile was removed from collector search. Its direct public link still works while the profile remains active.</source></trans-unit>
       <trans-unit id="collectorDirectoryReturn" datatype="html"><source> ← Back to collector search </source></trans-unit>
+      <trans-unit id="followersEyebrow" datatype="html"><source>Private relationships</source></trans-unit>
+      <trans-unit id="followersHeading" datatype="html"><source>Followers</source></trans-unit>
+      <trans-unit id="followersIntroduction" datatype="html"><source> Only you can see this list and its exact total. Following never unlocks private content. </source></trans-unit>
+      <trans-unit id="followersCountLabel" datatype="html"><source>followers</source></trans-unit>
+      <trans-unit id="followRelationshipTabs" datatype="html"><source>Follow relationships</source></trans-unit>
+      <trans-unit id="privateFollower" datatype="html"><source>Private follower</source></trans-unit>
+      <trans-unit id="privateFollowerBody" datatype="html"><source> This relationship is retained without exposing private or unavailable identity details. </source></trans-unit>
+      <trans-unit id="removeFollowerAction" datatype="html"><source> Remove </source></trans-unit>
+      <trans-unit id="followersRemoved" datatype="html"><source>The follower was removed. They may follow again later unless either account blocks the other.</source></trans-unit>
+      <trans-unit id="followersRemovedRefreshFailed" datatype="html"><source>The follower was removed, but the list could not be refreshed. Retry to load the current list.</source></trans-unit>
+      <trans-unit id="followersLoading" datatype="html"><source> Loading followers… </source></trans-unit>
+      <trans-unit id="followersEmptyHeading" datatype="html"><source>No followers yet</source></trans-unit>
+      <trans-unit id="followersEmptyBody" datatype="html"><source>New followers will appear here as private relationships.</source></trans-unit>
+      <trans-unit id="followersPages" datatype="html"><source>Followers pages</source></trans-unit>
+      <trans-unit id="followersFirstPage" datatype="html"><source>First page</source></trans-unit>
+      <trans-unit id="followersCursorInvalid" datatype="html"><source>This followers page link is no longer valid. Return to the first page.</source></trans-unit>
+      <trans-unit id="followersReturn" datatype="html"><source> ← Back to followers </source></trans-unit>
+      <trans-unit id="incomingMessagePolicyHeading" datatype="html"><source> New conversations </source></trans-unit>
+      <trans-unit id="incomingMessagePolicyBody" datatype="html"><source> Choose who may start a new ordinary conversation with you. Existing conversations remain available, and live Exchange offers keep their own contact rules. </source></trans-unit>
+      <trans-unit id="incomingMessagePolicyFollowersLink" datatype="html"><source>Manage followers</source></trans-unit>
+      <trans-unit id="incomingMessagePolicyLegend" datatype="html"><source>Who can start a new conversation?</source></trans-unit>
+      <trans-unit id="incomingMessagePolicyPeopleIFollow" datatype="html"><source>People I follow</source></trans-unit>
+      <trans-unit id="incomingMessagePolicyPeopleIFollowHelp" datatype="html"><source> The person can start a conversation when you currently follow them—not merely when they follow you. </source></trans-unit>
+      <trans-unit id="incomingMessagePolicyAnyActiveProfile" datatype="html"><source>Anyone with an active profile</source></trans-unit>
+      <trans-unit id="incomingMessagePolicyNobody" datatype="html"><source>Nobody</source></trans-unit>
+      <trans-unit id="incomingMessagePolicySave" datatype="html"><source> Save conversation preference </source></trans-unit>
+      <trans-unit id="incomingMessagePolicySaved" datatype="html"><source>Your preference for new conversations was saved.</source></trans-unit>
+      <trans-unit id="messagesOpenConversationAction" datatype="html"><source>Open conversation</source></trans-unit>
+      <trans-unit id="messagesViewerProfileRequired" datatype="html"><source>Create and activate your public profile to start new conversations.</source></trans-unit>
+      <trans-unit id="messagesNewConversationUnavailable" datatype="html"><source>A new ordinary conversation is not available with this collector.</source></trans-unit>
+      <trans-unit id="messagesOpenOwnProfileAction" datatype="html"><source>Open my profile</source></trans-unit>
     </body>
   </file>
 </xliff>

@@ -1,0 +1,200 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.followers-page {
+  display: grid;
+  gap: 1.25rem;
+  width: min(100%, 76rem);
+  margin: 0 auto;
+}
+
+.page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.page-heading > div {
+  min-width: 0;
+  max-width: 46rem;
+}
+
+h1 {
+  margin: 0.2rem 0;
+  font-family: var(--smc-font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.followers-count {
+  display: grid;
+  min-width: 8rem;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--smc-border);
+  color: var(--smc-muted);
+}
+
+.followers-count strong {
+  color: var(--smc-text);
+  font-family: var(--smc-font-display);
+  font-size: 1.75rem;
+}
+
+.relationship-tabs {
+  display: flex;
+  gap: 0.4rem;
+  width: fit-content;
+  padding: 0.3rem;
+  border: 1px solid var(--smc-border);
+  border-radius: var(--smc-radius-md);
+  background: var(--smc-surface-soft);
+}
+
+.relationship-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: calc(var(--smc-radius-md) - 0.2rem);
+}
+
+.relationship-tabs a.active {
+  background: var(--smc-surface);
+  color: var(--smc-text);
+  box-shadow: var(--smc-shadow-sm);
+}
+
+.follower-list {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.follower-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-initial {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--smc-private-border);
+  border-radius: 50%;
+  background: var(--smc-private-surface);
+  color: var(--smc-walnut);
+  font-family: var(--smc-font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.profile-initial.unavailable,
+.profile-summary p,
+.entry-actions time {
+  color: var(--smc-muted);
+}
+
+.profile-summary,
+.entry-actions {
+  min-width: 0;
+}
+
+.profile-summary h2,
+.profile-summary p,
+.entry-actions time {
+  margin: 0.2rem 0;
+}
+
+.profile-summary h2 {
+  font-size: 1.15rem;
+}
+
+.entry-actions {
+  display: grid;
+  justify-items: end;
+  gap: 0.45rem;
+}
+
+.secondary-action {
+  min-height: 2.75rem;
+}
+
+.empty-state {
+  display: block;
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.pagination a {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+}
+
+.workspace-message {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--smc-radius-md);
+}
+
+.workspace-message p {
+  margin: 0 0 0.5rem;
+}
+
+.workspace-message.error {
+  background: var(--smc-danger-surface);
+  color: var(--smc-danger);
+}
+
+.workspace-message.success {
+  background: var(--smc-success-surface);
+  color: var(--smc-success);
+}
+
+@media (max-width: 38rem) {
+  .page-heading,
+  .follower-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .followers-count {
+    padding: 0.75rem 0 0;
+    border-top: 1px solid var(--smc-border);
+    border-left: 0;
+  }
+
+  .relationship-tabs,
+  .relationship-tabs a,
+  .secondary-action {
+    width: 100%;
+  }
+
+  .relationship-tabs a {
+    justify-content: center;
+  }
+
+  .entry-actions {
+    justify-items: stretch;
+  }
+
+  .pagination {
+    justify-content: space-between;
+  }
+}

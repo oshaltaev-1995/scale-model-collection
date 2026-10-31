@@ -20,7 +20,7 @@ import { AuthService } from '../core/auth.service';
 import { CommunityPost, CommunityService } from '../core/community.service';
 import { FollowService, FollowState } from '../core/follow.service';
 import { ExchangeService, PublicExchangeOffer } from '../core/exchange.service';
-import { MessagingService } from '../core/messaging.service';
+import { ConversationLookupResponse, MessagingService } from '../core/messaging.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import {
   PublicProfile,
@@ -32,6 +32,7 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CommunityPostCard } from '../community/community-post-card';
 import { CollectorDirectoryReturnLink } from '../ui/collector-directory-return-link';
+import { FollowersReturnLink } from '../ui/followers-return-link';
 
 @Component({
   imports: [
@@ -40,6 +41,7 @@ import { CollectorDirectoryReturnLink } from '../ui/collector-directory-return-l
     DatePipe,
     DialogFocusDirective,
     ExchangeMessageDialog,
+    FollowersReturnLink,
     FormsModule,
     RouterLink,
   ],
@@ -73,6 +75,7 @@ export class PublicProfilePage implements OnInit {
   protected readonly messageOpening = signal(false);
   protected readonly messageSending = signal(false);
   protected readonly messageError = signal('');
+  protected readonly messageLookup = signal<ConversationLookupResponse | null>(null);
   protected messageDraft = '';
   private pendingClientMessageId: string | null = null;
   private exchangeRequest?: Subscription;
@@ -110,6 +113,8 @@ export class PublicProfilePage implements OnInit {
           this.profilePosts.set([]);
           this.postsCursor.set(null);
           this.postsError.set('');
+          this.messageLookup.set(null);
+          this.messageError.set('');
         }),
         switchMap(([path, query]) => {
           const handle = path.get('handle') ?? '';
@@ -124,6 +129,10 @@ export class PublicProfilePage implements OnInit {
                 followState: user
                   ? this.follows.state(handle).pipe(catchError(() => of(null)))
                   : of(null),
+                messageLookup:
+                  user && this.capabilities.messagingExchangeEnabled()
+                    ? this.messaging.findConversationWith(handle).pipe(catchError(() => of(null)))
+                    : of(null),
                 exchange: this.exchange.listProfileOffers(handle).pipe(
                   catchError(() => {
                     this.exchangeError.set(this.exchange.publicErrorMessage());
@@ -146,6 +155,7 @@ export class PublicProfilePage implements OnInit {
             this.profile.set(result.profile);
             this.content.set(result.content);
             this.followState.set(result.followState);
+            this.messageLookup.set(result.messageLookup);
             if (result.exchange) this.adoptExchangePage(result.exchange, false);
             if (result.communityEnabled) this.loadProfilePosts(result.profile.handle, null, false);
             this.title.setTitle(`${result.profile.display_name} — OMA VERSTAS`);
@@ -154,6 +164,7 @@ export class PublicProfilePage implements OnInit {
           this.profile.set(null);
           this.content.set(null);
           this.followState.set(null);
+          this.messageLookup.set(null);
           if (this.profiles.isNotFound(error)) this.notFound.set(true);
           else this.error.set(this.profiles.errorMessage(error));
         },
@@ -276,15 +287,38 @@ export class PublicProfilePage implements OnInit {
       .findConversationWith(profile.handle)
       .pipe(finalize(() => this.messageOpening.set(false)))
       .subscribe({
-        next: ({ conversation }) => {
+        next: (lookup) => {
+          this.messageLookup.set(lookup);
+          const { conversation } = lookup;
           if (conversation) {
             void this.router.navigate(['/messages', conversation.id]);
+            return;
+          }
+          if (!lookup.new_conversation_available) {
+            this.messageError.set(this.messageUnavailableText(lookup.reason));
             return;
           }
           this.messageDialogOpen.set(true);
         },
         error: (error) => this.messageError.set(this.messaging.errorMessage(error)),
       });
+  }
+
+  protected messageActionAvailable(): boolean {
+    const lookup = this.messageLookup();
+    return Boolean(lookup?.conversation || lookup?.new_conversation_available);
+  }
+
+  protected messageActionLabel(): string {
+    return this.messageLookup()?.conversation
+      ? $localize`:@@messagesOpenConversationAction:Open conversation`
+      : $localize`:@@messagesStartAction:Message`;
+  }
+
+  protected messageAvailabilityText(): string {
+    const lookup = this.messageLookup();
+    if (!lookup || this.messageActionAvailable()) return '';
+    return this.messageUnavailableText(lookup.reason);
   }
 
   protected loadMorePosts(): void {
@@ -371,6 +405,12 @@ export class PublicProfilePage implements OnInit {
     if (value === 'base_vehicle') return $localize`:@@baseVehicle:Base vehicle`;
     if (value === 'vehicle_family') return $localize`:@@vehicleFamily:Vehicle family`;
     return '';
+  }
+
+  private messageUnavailableText(reason: ConversationLookupResponse['reason']): string {
+    return reason === 'viewer_profile_required'
+      ? $localize`:@@messagesViewerProfileRequired:Create and activate your public profile to start new conversations.`
+      : $localize`:@@messagesNewConversationUnavailable:A new ordinary conversation is not available with this collector.`;
   }
 
   private page(value: string | null): number {

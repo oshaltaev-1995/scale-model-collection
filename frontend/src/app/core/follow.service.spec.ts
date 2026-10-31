@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
@@ -50,5 +50,38 @@ describe('FollowService', () => {
     );
     expect(request.request.method).toBe('GET');
     request.flush({ items: [], page: 2, page_size: 24, total: 0 });
+  });
+
+  it('uses the private incoming cursor projection and exact owner-scoped removal', () => {
+    service.listIncoming('opaque-page', 12).subscribe();
+    let request = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/follows/incoming' &&
+        candidate.params.get('cursor') === 'opaque-page' &&
+        candidate.params.get('page_size') === '12',
+    );
+    expect(request.request.method).toBe('GET');
+    request.flush({ items: [], total: 0, next_cursor: null });
+
+    service.removeIncomingRelationship('relationship/43').subscribe();
+    request = http.expectOne('/api/v1/follows/incoming/relationship%2F43');
+    expect(request.request.method).toBe('DELETE');
+    request.flush(null);
+  });
+
+  it('recognizes only the bounded incoming-cursor validation response', () => {
+    expect(
+      service.isIncomingCursorInvalid(
+        new HttpErrorResponse({
+          status: 422,
+          error: { detail: { code: 'FOLLOWERS_CURSOR_INVALID' } },
+        }),
+      ),
+    ).toBe(true);
+    expect(
+      service.isIncomingCursorInvalid(
+        new HttpErrorResponse({ status: 422, error: { detail: { code: 'OTHER' } } }),
+      ),
+    ).toBe(false);
   });
 });

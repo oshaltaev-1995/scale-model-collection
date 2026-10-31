@@ -1,5 +1,6 @@
 <section class="public-profile-page">
   <app-collector-directory-return-link />
+  <app-followers-return-link />
   @if (loading()) {
     <p class="profile-card ui-surface" i18n="@@publicProfileLoading">Loading public profile…</p>
   } @else if (notFound()) {
@@ -48,15 +49,25 @@
                 <button
                   type="button"
                   class="primary"
-                  [disabled]="messageOpening()"
+                  [disabled]="messageOpening() || !messageActionAvailable()"
                   (click)="openMessageDialog()"
                 >
                   @if (messageOpening()) {
                     <span i18n="@@loading">Loading…</span>
                   } @else {
-                    <span i18n="@@messagesStartAction">Message</span>
+                    <span>{{ messageActionLabel() }}</span>
                   }
                 </button>
+                @if (messageAvailabilityText()) {
+                  <p class="message-availability">
+                    {{ messageAvailabilityText() }}
+                    @if (messageLookup()?.reason === 'viewer_profile_required') {
+                      <a routerLink="/profile" i18n="@@messagesOpenOwnProfileAction"
+                        >Open my profile</a
+                      >
+                    }
+                  </p>
+                }
               }
             </div>
           }

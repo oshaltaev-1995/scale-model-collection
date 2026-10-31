@@ -44,6 +44,30 @@ h1 {
   font-size: 1.75rem;
 }
 
+.relationship-tabs {
+  display: flex;
+  gap: 0.4rem;
+  width: fit-content;
+  padding: 0.3rem;
+  border: 1px solid var(--smc-border);
+  border-radius: var(--smc-radius-md);
+  background: var(--smc-surface-soft);
+}
+
+.relationship-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: calc(var(--smc-radius-md) - 0.2rem);
+}
+
+.relationship-tabs a.active {
+  background: var(--smc-surface);
+  color: var(--smc-text);
+  box-shadow: var(--smc-shadow-sm);
+}
+
 .following-list {
   display: grid;
   gap: 0.85rem;
@@ -155,6 +179,15 @@ h1 {
 
   .secondary-action {
     width: 100%;
+  }
+
+  .relationship-tabs,
+  .relationship-tabs a {
+    width: 100%;
+  }
+
+  .relationship-tabs a {
+    justify-content: center;
   }
 
   .pagination {

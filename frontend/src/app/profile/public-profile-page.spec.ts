@@ -150,7 +150,16 @@ describe('PublicProfilePage', () => {
         follow: vi.fn(),
         unfollow: vi.fn(),
       },
-      { startConversation },
+      {
+        startConversation,
+        findConversationWith: vi.fn(() =>
+          of({
+            conversation: null,
+            new_conversation_available: true,
+            reason: 'available' as const,
+          }),
+        ),
+      },
     );
     const messageButton = [...fixture.nativeElement.querySelectorAll('button')].find(
       (button: Element) => button.textContent?.trim() === 'Message',
@@ -171,6 +180,76 @@ describe('PublicProfilePage', () => {
       'Hello collector',
       expect.any(String),
     );
+  });
+
+  it('shows a neutral unavailable ordinary action without hiding contextual Exchange contact', async () => {
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'viewer-a' },
+        state: vi.fn(() =>
+          of({ is_following: false, may_follow: true, reason: 'available' as const }),
+        ),
+        follow: vi.fn(),
+        unfollow: vi.fn(),
+      },
+      {
+        startConversation: vi.fn(),
+        findConversationWith: vi.fn(() =>
+          of({
+            conversation: null,
+            new_conversation_available: false,
+            reason: 'unavailable' as const,
+          }),
+        ),
+      },
+      vi.fn(() => of({ items: [exchangeOffer], total: 1, next_cursor: null })),
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    const ordinary = [...root.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Message',
+    ) as HTMLButtonElement;
+    const contextual = [...root.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Propose exchange',
+    ) as HTMLButtonElement;
+    expect(ordinary.disabled).toBe(true);
+    expect(root.textContent).toContain(
+      'A new ordinary conversation is not available with this collector',
+    );
+    expect(contextual.disabled).toBe(false);
+  });
+
+  it('explains the viewer own profile prerequisite without revealing recipient policy', async () => {
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'viewer-a' },
+        state: vi.fn(() =>
+          of({ is_following: false, may_follow: true, reason: 'available' as const }),
+        ),
+        follow: vi.fn(),
+        unfollow: vi.fn(),
+      },
+      {
+        startConversation: vi.fn(),
+        findConversationWith: vi.fn(() =>
+          of({
+            conversation: null,
+            new_conversation_available: false,
+            reason: 'viewer_profile_required' as const,
+          }),
+        ),
+      },
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Create and activate your public profile');
+    expect(root.querySelector('a[href="/profile"]')).not.toBeNull();
+    expect(root.textContent).not.toContain('People I follow');
+    expect(root.textContent).not.toContain('Nobody');
   });
 
   it('shows eligible Exchange items with approved Catalogue media and omits a misleading zero section', async () => {
@@ -412,7 +491,14 @@ async function createFixture(
         provide: MessagingService,
         useValue: {
           findConversationWith:
-            messagingFixture?.findConversationWith ?? vi.fn(() => of({ conversation: null })),
+            messagingFixture?.findConversationWith ??
+            vi.fn(() =>
+              of({
+                conversation: null,
+                new_conversation_available: true,
+                reason: 'available' as const,
+              }),
+            ),
           startConversation: messagingFixture?.startConversation ?? vi.fn(),
           loadUnreadCount: vi.fn(),
           errorMessage: () => 'Messaging unavailable',

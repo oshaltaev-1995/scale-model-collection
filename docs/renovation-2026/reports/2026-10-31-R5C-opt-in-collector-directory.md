@@ -13,6 +13,15 @@
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
+> **Correction note:** independent review retained the recorded local gate outcomes but assigned
+> `NEEDS FIX` for direct original-history Back focus. It also identified imprecise evidence wording:
+> the 10k fixture has no incomplete-consent/block rows; its EXPLAIN is a representative handwritten
+> `SELECT p.id`; the original browser run numerically asserted no scroll value and first exercised
+> explicit return; the migration node was not individually named in the aggregate log; no storage
+> objects were created (there was no measured bucket inventory); and the old RU 320 screenshot did
+> not visibly contain its no-results message. Raw R5C evidence remains unchanged. R5C.1 supplies
+> the correction and new evidence.
+
 ## Result
 
 R5C adds explicit default-OFF collector discoverability, a strictly allowlisted authenticated

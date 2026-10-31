@@ -14,6 +14,13 @@
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
+> **Independent acceptance correction (2026-10-31):** R5C received `NEEDS FIX` because direct
+> browser Back from a result profile did not restore selected-result focus on the original list
+> history entry. The review verified lineage, the evidence archive and `22/22` payload hashes, and
+> ran a source-level stub probe; it did not rerun Angular, PostgreSQL or a browser. R5C.1 corrects
+> that bounded defect and the evidence descriptions below without erasing this historical local
+> result. See [R5C.1](R5C1-collector-return-context-acceptance-corrections.md).
+
 ## Disposition and boundary
 
 R5C implements only the Directory decision accepted from ADR-R5-001. An eligible Closed Alpha

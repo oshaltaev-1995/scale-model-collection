@@ -4,10 +4,11 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R5C Opt-in Collector Directory — local `PASS` on
-`codex/renovation-r5c`; tested application/browser harness
-`3b8ebe7c62d58eb71a52021c8cd3950127066abb`; independent acceptance pending. Cumulative R5B/R5B.1
-is independently accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. ADR-R5-001 is
+**Current package:** R5C.1 Collector Search Return Context & Acceptance Corrections — local `PASS`
+on `codex/renovation-r5c1`; tested application/browser harness
+`74f5a2f9ec627883684b9869870eedee7069996d`; independent acceptance pending. Independent review
+assigned R5C `NEEDS FIX` while retaining its supplied local results. Cumulative R5B/R5B.1 is
+independently accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. ADR-R5-001 is
 `PARTIALLY ACCEPTED`: only the Directory slice is accepted/implemented; follower presentation,
 broad block harmonization and ordinary-message policy remain `PROPOSED`. Stop boundary active.
 
@@ -66,10 +67,12 @@ bounded Unified Saved aggregate/UI at `35eed81a077790e89a37fe9430fe845353814fae`
 review found four bounded defects, and R5B.1 corrects list-state ownership, Saved predecessor
 navigation, removal reconciliation and Post mutation lock order; cumulative R5B independently
 accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`; R5C adds the default-OFF authenticated Collector
-Directory at tested application/browser harness `3b8ebe7c62d58eb71a52021c8cd3950127066abb`;
+Directory at tested application/browser harness `3b8ebe7c62d58eb71a52021c8cd3950127066abb`; independent
+review required R5C.1, which corrects exact direct-history focus/scroll and Unicode matching at
+tested application/browser harness `74f5a2f9ec627883684b9869870eedee7069996d`;
 not merged or deployed
 
-**Next package:** none authorized; independent R5C acceptance is the next gate. R5D
+**Next package:** none authorized; independent R5C.1 acceptance is the next gate. R5D
 relationship/contact policy, R5E consolidation, local recovery and R6/R7/R8 remain separate
 approvals
 
@@ -1363,6 +1366,30 @@ profiles, Collections and storage objects; it created no storage objects.
 
 R5C is pending independent acceptance. Production remains unchanged, `NOT TESTED`, `NOT DEPLOYED`.
 R5D/R5E and later packages are not authorized automatically.
+
+## R5C.1 Collector Search Return Context & Acceptance Corrections outcome
+
+Independent review marked R5C `NEEDS FIX` for the original-list browser Back path; it did not
+independently rerun Angular, PostgreSQL or Playwright. R5C.1 is local `PASS` at tested application
+and browser harness `74f5a2f9ec627883684b9869870eedee7069996d`.
+
+Activation now associates the bounded account/query/page/visit return key with the exact current
+directory history entry, preserves Angular history state and captures departure scroll at the
+actual pointer/keyboard event. A fresh direct Back restores exact query/cursor, selected-card focus
+and scroll; disappeared results use the heading fallback. Forward and explicit return remain valid,
+and the existing generation/account/destruction fences remain intact.
+
+The real PostgreSQL check reproduced a Unicode mismatch and now verifies `İpek` and `ΟΣ` through
+the endpoint and a later cursor page under PostgreSQL 18.6, libc provider, `en_US.utf8`. Shared
+current-consent consumers are explicitly covered for Saved Post outer joins, aliased comment
+replies and dual-profile notifications. Executed evidence is `22` focused backend passes plus one
+separate 10k pass, Ruff/mypy, `721` full Angular passes, lint/format/i18n, optimized web/native
+builds, two real-browser passes and two inspected originals. Sole/current Alembic head remains
+`20261031_0070` with no drift. Exact fixture cleanup reports zero remaining users, profiles and
+Collections; no storage objects were created.
+
+R5C.1 is pending independent acceptance. Production remains unchanged, `NOT TESTED`, `NOT
+DEPLOYED`. R5D/R5E and later packages are not authorized automatically.
 
 ## Production Freeze
 

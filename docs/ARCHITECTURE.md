@@ -695,6 +695,24 @@ exists yet. PublicProfile avatar media and public Wishlist rendering remain sepa
 production bearer-path log redaction remains Platform Phase 7 deployment hardening. See
 `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.
 
+## 18.8.1 Authenticated Collector Directory boundary (R5C)
+
+Migration `20261031_0070` adds one default-false owner preference to `PublicProfile`; it does not
+activate profiles or backfill discoverability. The owner profile PATCH keeps its existing
+stale-safe, tenant and unsafe-request boundary and audits only an actual preference transition.
+
+`GET /api/v1/collectors` is a dedicated Participant-authenticated read model. PostgreSQL applies
+active account/profile, correlated current publication consent, explicit opt-in, both block
+directions, normalized handle/display-name search, keyset boundary, deterministic ordering and
+limit before projection. The DTO allowlists only handle, display name and canonical profile path.
+There is no User/profile-ID lookup, full-profile enrichment, avatar/media grant, popularity count or
+unfiltered list. A versioned query-bound cursor is pagination state, never authority.
+
+Angular `/collectors` is a small URL-driven search surface. Bounded account-scoped session context
+records only query/cursor predecessor and return focus/scroll state; it cannot authorize a profile
+or redirect arbitrarily. Direct `/u/:handle` eligibility remains the existing P4.1 policy and does
+not consult Directory opt-in. R5C adds no Follow, message, Exchange or private-content permission.
+
 ## 18.9 Follow relationship boundary (Platform P5.1)
 
 The additive `public_profile_follows` relation connects an authenticated follower User to a target

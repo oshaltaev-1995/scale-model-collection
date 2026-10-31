@@ -2,8 +2,9 @@
 
 **Date:** 2026-10-31 (Europe/Helsinki)
 
-**Status:** R5A source discovery independently accepted; ADR-R5-002 accepted; R5B independent
-`NEEDS FIX` corrected locally by R5B.1; corrected acceptance pending; ADR-R5-001 remains `PROPOSED`
+**Status:** R5A source discovery and cumulative R5B/R5B.1 independently accepted; ADR-R5-002
+accepted; ADR-R5-001 Directory slice accepted and implemented locally by R5C; its remaining social
+and messaging decisions remain `PROPOSED`
 
 **High-level Saved direction:** `OWNER-APPROVED` by PRD-17 / OWNER-SOC-002
 
@@ -14,6 +15,8 @@
 **R5B.1 tested frontend application:** `1bcae640a22e19b4a433b78525c57559d24e3bdc`
 
 **R5B.1 browser/evidence harness:** `e388fe29c438d312161b5b4ad8f468390c9e19e5`
+
+**R5C tested application/browser harness:** `3b8ebe7c62d58eb71a52021c8cd3950127066abb`
 
 **Accepted application/harness inherited from R4D:**
 `c71a37f2176db2819eb21fc4da7d4195eef82ba7`
@@ -27,10 +30,10 @@ missing product decisions, and proposes bounded follow-up packages. It does not 
 directory, follower surface, message preference, aggregate endpoint, migration or UI.
 
 R5B subsequently implemented only the authorized Unified Saved aggregate/UI described in this
-document. Independent review retained that architecture and required the bounded R5B.1 state,
-pagination and Post-removal concurrency correction. Directory, follower presentation and
-message-preference policy remain unimplemented and under ADR-R5-001. Historical R5A/R5B statements
-below keep their original attribution.
+document. Independent review retained that architecture and accepted the bounded R5B.1 correction
+at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. R5C implements only ADR-R5-001's accepted Directory
+slice; follower presentation, broad Follow/legacy-Feed block harmonization and message-preference
+policy remain unimplemented proposals. Historical R5A/R5B statements below keep their attribution.
 
 This document is subordinate to the current authoritative
 [MVP scope](../../MVP_SCOPE.md), [domain model](../../DOMAIN_MODEL.md),
@@ -116,13 +119,13 @@ The proposed R5 predicates are composed, not collapsed:
 
 ### 4.1 Identity, discovery and relationships
 
-| Capability                 | Route and entry                                                                       | Actor/current eligibility                                                                                               | Authority and persistence                                                                              | What works now                                                                                               | Existing evidence inspected                                                               | Gap / planned slice                                                                 |
-| -------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| own public identity        | Angular `/profile`; `GET/POST/PATCH /api/v1/public-profile`; consent revoke endpoint  | authenticated Closed Alpha account; create/reactivate requires exact field consent                                      | `PublicProfile` plus append-only `PublicProfilePublicationConsent`; immutable normalized handle        | create, edit, activate/deactivate, revoke consent; explicit public-field allowlist                           | `test_public_profiles.py`, `profile-page.spec.ts`, `public-profile.spec.ts`; P4 contracts | no directory or message preference; ADR-R5-001, later discovery slice               |
-| exact public profile       | `/u/:handle`; `GET /api/v1/public-profiles/{handle}` plus public content/posts/offers | anonymous read when active account/profile/current consent; viewer-specific actions require authentication/capabilities | current PublicProfile/public-resource projections; no account DTO                                      | exact-link profile, public Collections/Items, optional Community posts, follow/message/Exchange entry points | public-profile integration/spec/E2E and accepted P4/P5/M4/I1 contracts                    | exact handle is not search; action density remains R5/R6                            |
-| collector directory/search | no route, entry point, endpoint, model field or test                                  | none                                                                                                                    | none                                                                                                   | nothing beyond exact handle resolution                                                                       | source absence confirmed across routes/APIs/models                                        | `MISSING`; ADR-R5-001 then opt-in directory package                                 |
-| outgoing Following         | `/following`; profile Follow button; `GET/POST/DELETE /api/v1/follows...`             | any authenticated alpha participant may follow an eligible non-self active profile; follower needs no profile           | `PublicProfileFollow`; one row per account/target; stored intent survives temporary target suppression | private paged list/state, idempotent follow/unfollow, neutral unavailable retained row/removal               | `test_follows.py`, `following-page.spec.ts`, `p5-1-follow-model.spec.ts`; P5.1            | no block predicate in base service; no incoming presentation; R5 relationship slice |
-| incoming followers/counts  | no route or endpoint                                                                  | none                                                                                                                    | target-side index exists, but no approved read projection                                              | no target dashboard, public identities or counts                                                             | P5.1 and SECURITY 17.9 explicitly defer it                                                | `MISSING`; ADR-R5-001 policy required                                               |
+| Capability                 | Route and entry                                                                       | Actor/current eligibility                                                                                                 | Authority and persistence                                                                                                              | What works now                                                                                                 | Existing evidence inspected                                                    | Gap / planned slice                                                                 |
+| -------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| own public identity        | Angular `/profile`; `GET/POST/PATCH /api/v1/public-profile`; consent revoke endpoint  | authenticated Closed Alpha account; create/reactivate requires exact field consent                                        | `PublicProfile` plus append-only `PublicProfilePublicationConsent`; immutable normalized handle and default-false directory preference | create, edit, activate/deactivate, revoke consent and opt in/out of Directory; explicit public-field allowlist | existing P4 tests plus R5C backend/profile-page regressions                    | no message preference; remaining ADR-R5-001 decisions stay proposed                 |
+| exact public profile       | `/u/:handle`; `GET /api/v1/public-profiles/{handle}` plus public content/posts/offers | anonymous read when active account/profile/current consent; viewer-specific actions require authentication/capabilities   | current PublicProfile/public-resource projections; no account DTO                                                                      | exact-link profile, public Collections/Items, optional Community posts, follow/message/Exchange entry points   | public-profile integration/spec/E2E and accepted P4/P5/M4/I1 contracts         | exact handle is not search; action density remains R5/R6                            |
+| collector directory/search | `/collectors`; `GET /api/v1/collectors`; owner preference in `/profile`               | authenticated eligible participant; target active account/profile/current consent, explicit opt-in and no symmetric block | `PublicProfile.directory_discoverable`; live bounded read projection; exact route remains independent                                  | normalized handle-prefix/display substring search, keyset pages and bounded profile return                     | R5C `25` backend, `718` Angular, `2` browser and 10k plan evidence             | implemented locally; independent R5C acceptance pending                             |
+| outgoing Following         | `/following`; profile Follow button; `GET/POST/DELETE /api/v1/follows...`             | any authenticated alpha participant may follow an eligible non-self active profile; follower needs no profile             | `PublicProfileFollow`; one row per account/target; stored intent survives temporary target suppression                                 | private paged list/state, idempotent follow/unfollow, neutral unavailable retained row/removal                 | `test_follows.py`, `following-page.spec.ts`, `p5-1-follow-model.spec.ts`; P5.1 | no block predicate in base service; no incoming presentation; R5 relationship slice |
+| incoming followers/counts  | no route or endpoint                                                                  | none                                                                                                                      | target-side index exists, but no approved read projection                                                                              | no target dashboard, public identities or counts                                                               | P5.1 and SECURITY 17.9 explicitly defer it                                     | `MISSING`; ADR-R5-001 policy required                                               |
 
 ### 4.2 Distribution, discussion and navigation
 
@@ -319,7 +322,8 @@ card, bounded R3 return-context conventions.
 migration, Feed/Community merge and broad R6 restyling.
 
 **Decision:** architecture accepted by the R5B authorization; original implementation received
-independent `NEEDS FIX`; R5B.1 correction is local `PASS`, independent acceptance pending.
+independent `NEEDS FIX`; R5B.1 correction and cumulative R5B are independently accepted at
+`2e8949fce5e45f003cb917ba6951dd4861d085a8`.
 
 **Executed evidence:** PostgreSQL owner/privacy/type/cursor/rate/removal tests; mixed-source ties;
 source parity; deterministic dual-order Post removal serialization; Angular route/list/remove
@@ -340,13 +344,26 @@ components and route return patterns.
 **Exclude:** avatar upload, recommendations, ranking, contacts import, public graph, message policy
 and Community redesign.
 
-**Decision needed:** ADR-R5-001 directory audience/fields.
+**Implemented contract:** `PublicProfile.directory_discoverable` defaults false; owner omission
+preserves it; authenticated Participant search uses NFKC/whitespace/case-normalized handle-prefix
+or display-name substring matching (`2..80`), literal wildcard characters, SQL eligibility and
+strict public allowlists. `GET /api/v1/collectors` returns only handle, display name and canonical
+profile route, in normalized-handle keyset order with page size 12/default and 24/max.
 
-**Future evidence:** mixed opt-in/opt-out/no-profile/deactivated/revoked/blocked multi-account
-matrix; enumeration-resistant errors; pagination/ties/races; real browser refresh/Back/Forward.
+**Eligibility:** active account/profile, authoritative current publication consent, explicit opt-in
+and no symmetric block. Empty input is not a list; direct public-profile policy remains independent.
 
-**Migration/index:** likely one additive default-false preference and a measured directory index;
-exact shape belongs to implementation discovery.
+**Navigation/UI:** `/collectors` owns applied `q`/cursor URL state, known account-scoped
+predecessors and bounded profile return context. Reads/finalizers/focus work are fenced across
+visits, account changes and destruction. The existing owner profile editor exposes the explicit
+preference without discarding other drafts.
+
+**Evidence:** `25` focused PostgreSQL/security/migration tests, `718` Angular tests, real two-case
+browser journey, six inspected originals and a 10,000-profile mixed-eligibility measurement with
+fixed two statements per page.
+
+**Migration/index:** additive `20261031_0070`; captured 10k plans did not justify a speculative
+Directory index.
 
 ### R5D — Follower presentation and incoming-message policy
 

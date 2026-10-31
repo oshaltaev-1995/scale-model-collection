@@ -4,13 +4,12 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R5B.1 Saved State, Pagination and Post Removal Concurrency — local `PASS` on
-`codex/renovation-r5b1`; tested frontend application
-`1bcae640a22e19b4a433b78525c57559d24e3bdc`, browser/evidence harness
-`e388fe29c438d312161b5b4ad8f468390c9e19e5`, final tested backend source
-`a053a76834b0f38ca3494c3d69289e8af08f236e`; independent acceptance pending. Original R5B local
-`PASS` at `85cb7b698a4627648da95a8cc29d223c8a2d8b62` received independent `NEEDS FIX`; accepted
-Unified Saved architecture remains unchanged. ADR-R5-001 remains `PROPOSED`; stop boundary active
+**Current package:** R5C Opt-in Collector Directory — local `PASS` on
+`codex/renovation-r5c`; tested application/browser harness
+`3b8ebe7c62d58eb71a52021c8cd3950127066abb`; independent acceptance pending. Cumulative R5B/R5B.1
+is independently accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. ADR-R5-001 is
+`PARTIALLY ACCEPTED`: only the Directory slice is accepted/implemented; follower presentation,
+broad block harmonization and ordinary-message policy remain `PROPOSED`. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -65,10 +64,13 @@ accepted with cumulative R4 at `701539cda981590eddb3ebdd98bae2eda6a4211f`; R5A a
 Social/Discovery/Unified Saved source map, proposed ADRs and package sequence; R5B implements the
 bounded Unified Saved aggregate/UI at `35eed81a077790e89a37fe9430fe845353814fae`; independent
 review found four bounded defects, and R5B.1 corrects list-state ownership, Saved predecessor
-navigation, removal reconciliation and Post mutation lock order; not merged or deployed
+navigation, removal reconciliation and Post mutation lock order; cumulative R5B independently
+accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`; R5C adds the default-OFF authenticated Collector
+Directory at tested application/browser harness `3b8ebe7c62d58eb71a52021c8cd3950127066abb`;
+not merged or deployed
 
-**Next package:** none authorized; independent R5B.1 acceptance is the next gate. R5C directory,
-R5D follower/message policy, R5E consolidation, local recovery and R6/R7/R8 remain separate
+**Next package:** none authorized; independent R5C acceptance is the next gate. R5D
+relationship/contact policy, R5E consolidation, local recovery and R6/R7/R8 remain separate
 approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -1337,8 +1339,30 @@ drift and no new index/migration.
 The initial bundle remains `685.73 kB`; inherited budget warnings remain visible. The Community
 stylesheet remains 4.49 kB, below the unchanged 8 kB hard limit. Changed-file formatting passes.
 
-R5B.1 is local `PASS`, independent acceptance pending. Production remains unchanged, `NOT TESTED`
-and `NOT DEPLOYED`. R5C/R5D/R5E and later packages are not authorized automatically.
+R5B.1 is independently accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. Production remains
+unchanged, `NOT TESTED` and `NOT DEPLOYED`.
+
+## R5C Opt-in Collector Directory outcome
+
+R5C is local `PASS` at tested application/browser harness
+`3b8ebe7c62d58eb71a52021c8cd3950127066abb`. Additive migration `20261031_0070` stores an explicit
+default-false `PublicProfile.directory_discoverable` preference; owner omission preserves it and
+preference transitions are audited without manufacturing consent or activating a profile.
+
+`GET /api/v1/collectors` is Participant-authenticated and SQL-filters active account/profile,
+authoritative current publication consent, opt-in, symmetric blocks, normalized query, keyset and
+limit before returning only handle, display name and canonical profile path. Angular `/collectors`
+adds URL-owned query/page state, bounded account-scoped predecessor/return context and fenced
+requests/focus callbacks. Direct public profile policy remains independent.
+
+Executed evidence: `25` focused backend tests; Ruff/mypy; 10,000-profile mixed-eligibility plans
+with two SQL statements/page; `718` Angular tests; lint/changed formatting and `3740/3740` i18n;
+optimized web/native builds; `2` real isolated browser cases; six inspected originals. Sole/current
+Alembic head is `20261031_0070` with no drift. Local fixture cleanup reports zero remaining users,
+profiles, Collections and storage objects; it created no storage objects.
+
+R5C is pending independent acceptance. Production remains unchanged, `NOT TESTED`, `NOT DEPLOYED`.
+R5D/R5E and later packages are not authorized automatically.
 
 ## Production Freeze
 
@@ -1359,8 +1383,8 @@ never automatic.
    commit/rollback fence; local/offline recovery remains a separate Owner decision.
 3. Unified Saved is implemented locally by R5B over the existing save stores, separate from
    Wishlist. ADR-R5-002 now fixes typed identity/order/pagination, neutral unavailable rows,
-   Community-OFF management, exact removal, Refresh and return navigation. Independent acceptance
-   remains required; production remains frozen.
+   Community-OFF management, exact removal, Refresh and return navigation. Cumulative R5B is
+   independently accepted at `2e8949f...`; production remains frozen.
 4. The owner-only Privacy overview reporting drift remains outside R1D and requires a separately
    scoped correction.
 5. Cumulative R3B, R3C, R3D/R3D.1, R3E/R3E.1 and corrected R3F/R3F.1 are independently accepted;
@@ -1381,14 +1405,14 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Owner decisions requested before later packages
 
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
-- Decide ADR-R5-001's authenticated directory audience, private/public follower presentation and
-  default policy for new ordinary conversations. The recommendation is authenticated-only search,
-  no public graph/count and `people_i_follow` by default.
+- Decide ADR-R5-001's remaining private/public follower presentation, broad block-harmonization and
+  default policy for new ordinary conversations. The Directory audience/fields are already
+  accepted in R5C; no public graph/count and `people_i_follow` remain proposals.
 
 ## Next gate
 
-Stop after R5B and normal branch push. Independent R5B acceptance is the next gate. R5C/R5D/R5E,
-local recovery, R6, R7, R8, merge, release and deployment are not authorized automatically.
+Stop after R5C and normal branch push. Independent R5C acceptance is the next gate. R5D/R5E, local
+recovery, R6, R7, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

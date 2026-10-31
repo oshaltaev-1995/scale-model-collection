@@ -4,8 +4,9 @@
 cumulative functional R4 at `701539cda981590eddb3ebdd98bae2eda6a4211f`; original `NEEDS FIX`
 findings remain historical. R5A maps current social/Saved behavior and proposes ADR-R5-001 and the
 detailed ADR-R5-002. The R5B authorization accepts ADR-R5-002's neutral-retention/OFF-management
-details; independent review retained the architecture and required R5B.1 corrections for four
-implementation findings. R5B.1 is local `PASS`, independent acceptance pending. ADR-R5-001 remains
+details; independent review retained the architecture, required R5B.1 corrections and then accepted
+cumulative R5B at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. ADR-R5-001 is partially accepted:
+the Directory slice is Owner-approved and implemented locally by R5C; all other decisions remain
 proposed.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
@@ -33,7 +34,7 @@ package.
 | PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history.                                                     | `BRIEF-RECORDED DIRECTION`.                                                                                                                                                                                                     | R6 presentation-only change plus regression.                                                                                                                                                                                       |
 | PRD-15 | R7 may prepare/QA/recommend candidates, but manual upload stays equal and Owner explicitly publishes.                                             | `OWNER-APPROVED` integration direction on 2026-10-27; factory not run or changed.                                                                                                                                               | One CatalogueMedia system, narrow service authority, source/rule/model evidence, no auto-publication, dry-run and rollback.                                                                                                        |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`; R5A records the target journeys and separates functional consolidation from R6 visual-system work.                                                                                                  | Implement only after the relevant R5 ADRs; preserve current routes/data until a bounded replacement is accepted.                                                                                                                   |
-| PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `OWNER-APPROVED`; ADR-R5-002 accepted; original R5B received independent `NEEDS FIX`; bounded R5B.1 correction local `PASS`, acceptance pending.                                                                                | Preserve typed source identity, neutral unavailable rows, Wishlist separation and no Catalogue bookmark/save-row migration; production remains frozen.                                                                             |
+| PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `OWNER-APPROVED`; ADR-R5-002 accepted; original R5B received independent `NEEDS FIX`; corrected cumulative R5B/R5B.1 independently accepted at `2e8949f...`.                                                                    | Preserve typed source identity, neutral unavailable rows, Wishlist separation and no Catalogue bookmark/save-row migration; production remains frozen.                                                                             |
 | PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 accepted at `4596932b...`, R3E/R3E.1 at `6b860f6...`, and corrected R3F/R3F.1 with cumulative functional R3 at `a413214f...`; original R3F `NEEDS FIX` remains historical; not deployed. | Preserve exact/date/price/seller/URL contracts, 50-unique/100-raw all-or-nothing scope, independent Analytics scope/settings drafts and exact applied membership; R6/native-device/release/production acceptance remains separate. |
 
 ## Owner-approved programme principle
@@ -563,22 +564,34 @@ recovery is not part of R4B. See
 
 ### ADR-R5-001 — Discoverability, followers, and incoming messages
 
-**State:** `PROPOSED — OWNER DECISION REQUIRED` by R5A. Current source has optional consent-bound
-profiles, private outgoing Follow and any-active-profile ordinary DM initiation, but no directory,
-incoming follower surface or recipient preference.
+**Decision:** `PARTIALLY ACCEPTED`. R5C accepts only authenticated default-OFF discovery over
+public handle/display name. The owner preference is independent of publication consent and exact
+public-profile eligibility; every page rechecks account/profile/current-consent state and both
+block directions. Search may be used by an eligible participant without a PublicProfile and grants
+no Follow, message, Exchange or private-content permission.
 
-Recommendation: authenticated default-OFF directory over handle/display name only; private incoming
-follower management with no public graph/count; symmetric block suppression of effective social
-relationships; and `people_i_follow` as the default for new ordinary conversations, while a live
-exact Exchange offer remains a separate contextual invitation. Directory opt-out does not
-deactivate the profile, delete follows or erase messages. See
+R5C implements this slice at tested application/browser harness
+`3b8ebe7c62d58eb71a52021c8cd3950127066abb` with migration `20261031_0070`. Incoming follower
+presentation/counts, broad Follow/legacy-Feed block harmonization and ordinary-message defaults
+remain `PROPOSED` and require separate Owner authorization. See
 [ADR-R5-001](adr/ADR-R5-001-discovery-followers-incoming-messages.md).
+
+The historical recommendation below remains applicable only to those unaccepted parts. Current
+source now has the R5C Directory in addition to optional consent-bound profiles and private
+outgoing Follow; it still has no incoming follower surface or recipient message preference, and
+ordinary DM initiation retains the prior any-active-profile policy.
+
+Remaining recommendation: private incoming follower management with no public graph/count,
+symmetric block suppression of effective social relationships, and `people_i_follow` as the
+default for new ordinary conversations, while a live exact Exchange offer remains a separate
+contextual invitation.
 
 ### ADR-R5-002 — Unified Saved semantics
 
 **Decision:** `OWNER-APPROVED`; detailed contract accepted for R5B. Original implementation at
-`35eed81a077790e89a37fe9430fe845353814fae` received independent `NEEDS FIX`; R5B.1 corrects the
-bounded findings locally and awaits independent acceptance. One user-facing Saved
+`35eed81a077790e89a37fe9430fe845353814fae` received independent `NEEDS FIX`; R5B.1 corrected the
+bounded findings and cumulative R5B was independently accepted at
+`2e8949fce5e45f003cb917ba6951dd4861d085a8`. One user-facing Saved
 destination aggregates existing public physical Item/Collection and Community Post relationships.
 Wishlist remains separate acquisition intent.
 

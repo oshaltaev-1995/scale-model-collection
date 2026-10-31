@@ -1,10 +1,11 @@
 # ADR-R5-001 — Discovery, Followers & Incoming Messages
 
-**Status:** `PROPOSED — OWNER DECISION REQUIRED`
+**Status:** `PARTIALLY ACCEPTED` — Directory accepted and implemented locally by R5C; remaining
+followers, block-harmonization and message-policy decisions remain `PROPOSED`
 
 **Proposal date:** 2026-10-31
 
-**Package:** R5A source discovery; no implementation authorized
+**Package:** R5A source discovery; R5C Directory implementation; later R5D decisions not authorized
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -32,6 +33,23 @@ Direct messaging currently permits a new conversation between any two active cur
 profiles unless self, blocked or otherwise ineligible. This ADR proposes deliberate changes; those
 rules remain authoritative until a later approved implementation updates the source-of-truth
 contracts and code.
+
+## Accepted R5C decision
+
+The Owner accepted only section 1, the authenticated default-OFF Directory, for R5C. Migration
+`20261031_0070` adds `PublicProfile.directory_discoverable = false`; no existing or new profile is
+implicitly opted in. Eligible Closed Alpha participants, including participants without their own
+PublicProfile, may use bounded handle-prefix/display-name-substring search. Every page rechecks
+active account/profile state, exact current publication consent, opt-in and `UserBlock` in either
+direction. Results expose only public handle, display name and canonical profile route.
+
+Directory opt-in is not publication consent, profile activation, Follow, messaging, Exchange or
+private-content authority. Opt-out removes later search results without hiding an otherwise
+eligible exact profile or deleting relationships. The API is authenticated and its cursor is bound
+to the normalized query; empty input never enumerates all opted-in profiles.
+
+Sections 2–5 remain proposals. R5C does not approve an incoming-follower surface/count, broad
+Follow/legacy-Feed block harmonization, an ordinary-message default or any Exchange-policy change.
 
 ## Current rule
 
@@ -269,14 +287,11 @@ recommended R5 option.
 **Alternative:** preserve current `any_active_profile` default. This minimizes behavior change but
 does not reduce unsolicited contact for newly discoverable profiles.
 
-## Expected implementation shape, not authorization
+## Remaining expected implementation shape, not authorization
 
-A later accepted package will likely need:
+A later accepted package will still need, if separately approved:
 
-- additive default-false PublicProfile discoverability persistence and an owner preference
-  mutation;
 - additive ordinary-message initiation preference persistence;
-- a bounded authenticated directory endpoint/page;
 - a private owner-only incoming Follow projection and exact incoming-edge removal;
 - pairwise block-aware effective Follow/legacy Feed predicates;
 - a server-authoritative initiation-policy check immediately before conversation creation;
@@ -290,8 +305,7 @@ or expose a private follower identity.
 
 ## Required future evidence
 
-- account without profile; active/inactive/revoked profile; discovery opt-in/out and exact route;
-- authenticated directory and anonymous denial; search exclusions and bounded cursor/ties;
+- preserve the accepted R5C account/profile/consent/opt-in/block/search regression matrix;
 - following/follower owner isolation, private follower row, removal and no public graph/count;
 - both block directions across Follow, legacy Feed, Community, directory and contact actions;
 - all three ordinary-message choices, existing conversation/history, profile lifecycle and neutral
@@ -302,9 +316,7 @@ or expose a private follower identity.
 
 ## Consequences and stop
 
-The recommendation makes discovery and incoming contact explicit while preserving optional public
-identity, existing data and exact Exchange intent. It adds product choices and likely additive
-schema, so source code must not change until the Owner accepts the visible privacy semantics and a
-separate implementation package is authorized.
-
-R5A does not approve this ADR, run tests, add migrations or change production.
+R5C implements only the accepted Directory slice and remains a local candidate pending independent
+acceptance. The other recommendations still add product choices and likely persistence, so their
+source code must not change until the Owner accepts the visible privacy semantics and separately
+authorizes an implementation package. Production remains unchanged, `NOT TESTED`, `NOT DEPLOYED`.

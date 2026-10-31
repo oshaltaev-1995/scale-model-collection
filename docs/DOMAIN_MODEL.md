@@ -145,6 +145,7 @@ PublicProfile
   location                optional coarse user-entered text
   interests_json          ordered bounded list
   links_json              ordered bounded {label, safe URL} list
+  directory_discoverable  explicit owner preference, default false
   status                  active | inactive
   created_at
   updated_at
@@ -157,6 +158,12 @@ profiles and disabled/deleted owners do not resolve. Handles are immutable and r
 through reversible deactivation. `created_at` means profile-created/public-community date, not
 private account registration date. Generic Collection/Item/Wishlist visibility remains P4.2/P4.3
 scope, and avatar awaits a dedicated public-profile media aggregate.
+
+`directory_discoverable` is independent from profile activation and publication consent. It only
+permits the active, currently consented identity to participate in the authenticated Collector
+Directory. Account/profile/consent suppression or a symmetric viewer/target block still removes a
+result. Opt-out does not hide an otherwise eligible exact profile route, delete Follow/message rows
+or grant/revoke any Collection, Item, Exchange or contact permission.
 
 ### PublicProfileFollow (Platform P5.1)
 

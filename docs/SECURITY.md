@@ -513,6 +513,12 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - Account disable/soft deletion suppresses the public profile. Private CollectionItem `Media` and
   Catalogue media cannot be used as a profile avatar; avatar remains deferred pending its own safe
   public-media aggregate.
+- `directory_discoverable` is a separate owner-only default-false preference. The authenticated
+  `/api/v1/collectors` projection requires Closed Alpha participant access and rechecks active
+  account/profile state, exact current publication consent, opt-in and `UserBlock` in either
+  direction on every page. Its DTO contains only handle, display name and canonical profile path;
+  it exposes no owner UUID, email, profile details, private content, suppression reason or media.
+  Strict query-bound cursors grant no authority, and empty input never enumerates the directory.
 
 ## 17.2 Resource visibility security (Platform P4.2)
 

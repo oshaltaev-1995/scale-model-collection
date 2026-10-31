@@ -96,7 +96,7 @@ async def _cleanup(database: Database) -> dict[str, int]:
             ),
             "remaining_items": int(
                 await session.scalar(
-                    select(func.count()).where(CollectionItem.id == TARGET_ITEM_ID)
+                    select(func.count()).where(CollectionItem.owner_user_id == TARGET_USER_ID)
                 )
                 or 0
             ),
@@ -118,7 +118,11 @@ async def _cleanup(database: Database) -> dict[str, int]:
         }
     if any(remaining.values()):
         raise RuntimeError(f"exact R5B fixture cleanup incomplete: {remaining}")
-    return {**remaining, "targeted_users": len(user_ids), "targeted_storage_objects": 0}
+    return {
+        **remaining,
+        "targeted_users": len(user_ids),
+        "storage_objects_created_by_fixture": 0,
+    }
 
 
 async def _assert_absent(database: Database) -> None:
@@ -289,8 +293,7 @@ async def _verify(database: Database) -> dict[str, object]:
             "post_soft_deleted": True,
             "surviving_public_relationships": public_saves,
             "surviving_post_relationships": post_saves,
-            "private_sentinel_exposed": False,
-            "storage_objects": 0,
+            "storage_objects_created_by_fixture": 0,
         }
 
 
@@ -299,7 +302,7 @@ async def _run(action: str) -> None:
     try:
         if action == "seed":
             await _seed(database)
-            print(json.dumps({"seeded": True, "storage_objects": 0}, indent=2))
+            print(json.dumps({"seeded": True, "storage_objects_created_by_fixture": 0}, indent=2))
         elif action == "verify":
             print(json.dumps(await _verify(database), indent=2))
         else:

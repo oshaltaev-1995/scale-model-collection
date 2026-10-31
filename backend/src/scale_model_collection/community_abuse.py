@@ -125,6 +125,13 @@ async def _lock_user(session: AsyncSession, user_id: UUID) -> User | None:
     )
 
 
+async def lock_community_interaction_user(session: AsyncSession, *, user_id: UUID) -> None:
+    """Serialize Community interactions for one participant before resource row locks."""
+
+    if await _lock_user(session, user_id) is None:
+        raise CommunityPostingRestrictedError(utcnow())
+
+
 async def active_posting_restriction(
     session: AsyncSession,
     *,
@@ -296,8 +303,7 @@ async def enforce_community_interaction(
     }
     if event_type not in allowed:
         raise ValueError("unsupported Community interaction event type")
-    if await _lock_user(session, user_id) is None:
-        raise CommunityPostingRestrictedError(utcnow())
+    await lock_community_interaction_user(session, user_id=user_id)
     now = utcnow()
     if apply_posting_restriction:
         restriction = await active_posting_restriction(session, user_id=user_id, now=now)

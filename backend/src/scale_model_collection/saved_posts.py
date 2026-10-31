@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
-from uuid import UUID
+from typing import cast
+from uuid import UUID, uuid4
 
 from sqlalchemy import and_, delete, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from scale_model_collection.community_abuse import enforce_community_interaction
+from scale_model_collection.community_abuse import (
+    enforce_community_interaction,
+    lock_community_interaction_user,
+)
 from scale_model_collection.models import (
     CommunityAbuseEventType,
     Post,
@@ -130,6 +135,7 @@ async def remove_saved_post(
 ) -> bool:
     """Remove an exact owner relationship using the shared Community save quota."""
 
+    await lock_community_interaction_user(session, user_id=user_id)
     existing = await session.scalar(
         select(SavedPost)
         .where(SavedPost.id == saved_id, SavedPost.user_id == user_id)
@@ -145,3 +151,76 @@ async def remove_saved_post(
     await session.execute(delete(SavedPost).where(SavedPost.id == existing.id))
     await session.flush()
     return True
+
+
+async def remove_saved_post_for_post(
+    session: AsyncSession,
+    *,
+    user_id: UUID,
+    post_id: UUID,
+) -> bool:
+    """Remove the current Post relationship after the shared owner serialization lock."""
+
+    await lock_community_interaction_user(session, user_id=user_id)
+    existing = cast(
+        SavedPost | None,
+        await session.scalar(
+            select(SavedPost)
+            .where(SavedPost.user_id == user_id, SavedPost.post_id == post_id)
+            .with_for_update()
+        ),
+    )
+    if existing is None:
+        return False
+    await enforce_community_interaction(
+        session,
+        user_id=user_id,
+        event_type=CommunityAbuseEventType.COMMUNITY_SAVE_CHANGED,
+    )
+    await session.execute(
+        delete(SavedPost).where(SavedPost.id == existing.id, SavedPost.user_id == user_id)
+    )
+    await session.flush()
+    return True
+
+
+async def save_saved_post(
+    session: AsyncSession,
+    *,
+    user_id: UUID,
+    post_id: UUID,
+) -> SavedPost:
+    """Idempotently save one Post with User -> SavedPost lock ordering."""
+
+    await lock_community_interaction_user(session, user_id=user_id)
+    existing = cast(
+        SavedPost | None,
+        await session.scalar(
+            select(SavedPost)
+            .where(SavedPost.user_id == user_id, SavedPost.post_id == post_id)
+            .with_for_update()
+        ),
+    )
+    if existing is not None:
+        return existing
+    await enforce_community_interaction(
+        session,
+        user_id=user_id,
+        event_type=CommunityAbuseEventType.COMMUNITY_SAVE_CHANGED,
+    )
+    await session.execute(
+        pg_insert(SavedPost)
+        .values(id=uuid4(), user_id=user_id, post_id=post_id)
+        .on_conflict_do_nothing(constraint="uq_saved_posts_user_post")
+    )
+    existing = cast(
+        SavedPost | None,
+        await session.scalar(
+            select(SavedPost)
+            .where(SavedPost.user_id == user_id, SavedPost.post_id == post_id)
+            .with_for_update()
+        ),
+    )
+    if existing is None:
+        raise RuntimeError("SavedPost upsert did not resolve")
+    return existing

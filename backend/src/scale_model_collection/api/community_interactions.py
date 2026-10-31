@@ -73,10 +73,10 @@ from scale_model_collection.public_profile_consent import (
 )
 from scale_model_collection.saved_posts import (
     readable_saved_post_contexts,
-    saved_post_contexts,
-)
-from scale_model_collection.saved_posts import (
     remove_saved_post as remove_saved_post_relationship,
+    remove_saved_post_for_post,
+    save_saved_post,
+    saved_post_contexts,
 )
 from scale_model_collection.security import utcnow
 
@@ -678,30 +678,7 @@ async def save_post(post_id: UUID, auth: ParticipantUnsafeAuth, session: DBSessi
     try:
         async with session.begin():
             await _readable_post(session, post_id=post_id, viewer_user_id=auth.user.id)
-            existing = await session.scalar(
-                select(SavedPost).where(
-                    SavedPost.user_id == auth.user.id, SavedPost.post_id == post_id
-                )
-            )
-            if existing is None:
-                await enforce_community_interaction(
-                    session,
-                    user_id=auth.user.id,
-                    event_type=CommunityAbuseEventType.COMMUNITY_SAVE_CHANGED,
-                )
-                saved_id = uuid4()
-                await session.execute(
-                    pg_insert(SavedPost)
-                    .values(id=saved_id, user_id=auth.user.id, post_id=post_id)
-                    .on_conflict_do_nothing(constraint="uq_saved_posts_user_post")
-                )
-                existing = await session.scalar(
-                    select(SavedPost).where(
-                        SavedPost.user_id == auth.user.id, SavedPost.post_id == post_id
-                    )
-                )
-            if existing is None:
-                raise RuntimeError("SavedPost upsert did not resolve")
+            existing = await save_saved_post(session, user_id=auth.user.id, post_id=post_id)
         return SavedState(viewer_saved=True, saved_id=existing.id)
     except (CommunityPostingRestrictedError, CommunityRateLimitedError) as exc:
         raise _interaction_error(exc) from exc
@@ -711,18 +688,11 @@ async def save_post(post_id: UUID, auth: ParticipantUnsafeAuth, session: DBSessi
 async def unsave_post(post_id: UUID, auth: ParticipantUnsafeAuth, session: DBSession) -> SavedState:
     try:
         async with session.begin():
-            existing = await session.scalar(
-                select(SavedPost.id).where(
-                    SavedPost.user_id == auth.user.id, SavedPost.post_id == post_id
-                )
+            await remove_saved_post_for_post(
+                session,
+                user_id=auth.user.id,
+                post_id=post_id,
             )
-            if existing is not None:
-                await enforce_community_interaction(
-                    session,
-                    user_id=auth.user.id,
-                    event_type=CommunityAbuseEventType.COMMUNITY_SAVE_CHANGED,
-                )
-                await session.execute(delete(SavedPost).where(SavedPost.id == existing))
         return SavedState(viewer_saved=False, saved_id=None)
     except (CommunityPostingRestrictedError, CommunityRateLimitedError) as exc:
         raise _interaction_error(exc) from exc

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { PublicProfileService } from '../core/public-profile.service';
@@ -150,6 +150,65 @@ describe('ProfilePage', () => {
     );
     expect(displayName.value).toBe('Message policy draft survives');
     expect(root.textContent).toContain('Profile unavailable');
+  });
+
+  it('preserves an unsaved conversation-policy draft when public profile fields are saved', async () => {
+    const response = new Subject<ReturnType<typeof profile>>();
+    update.mockReturnValueOnce(response.asObservable());
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLInputElement>('input[value="nobody"]')!.click();
+    const displayName = root.querySelector<HTMLInputElement>('[name="displayName"]')!;
+    displayName.value = 'Saved public name';
+    displayName.dispatchEvent(new Event('input'));
+    root.querySelector<HTMLInputElement>('[name="consentConfirmed"]')!.click();
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.includes('Save profile'))!
+      .click();
+    response.next({
+      ...profile(),
+      display_name: 'Saved public name',
+      updated_at: '2026-09-17T00:03:00Z',
+    });
+    response.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const component = fixture.componentInstance as unknown as {
+      incomingMessagePolicy(): 'people_i_follow' | 'any_active_profile' | 'nobody';
+    };
+    expect(component.incomingMessagePolicy()).toBe('nobody');
+    expect(root.querySelector<HTMLInputElement>('input[value="nobody"]')?.checked).toBe(true);
+    expect(root.querySelector<HTMLInputElement>('input[value="people_i_follow"]')?.checked).toBe(
+      false,
+    );
+    expect(root.textContent).toContain('public profile was saved');
+  });
+
+  it('does not replace newer public-profile edits with an older save response', async () => {
+    const response = new Subject<ReturnType<typeof profile>>();
+    update.mockReturnValueOnce(response.asObservable());
+    const root = fixture.nativeElement as HTMLElement;
+    const displayName = root.querySelector<HTMLInputElement>('[name="displayName"]')!;
+    displayName.value = 'Submitted name';
+    displayName.dispatchEvent(new Event('input'));
+    root.querySelector<HTMLInputElement>('[name="consentConfirmed"]')!.click();
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.includes('Save profile'))!
+      .click();
+
+    displayName.value = 'Newer unsaved name';
+    displayName.dispatchEvent(new Event('input'));
+    response.next({
+      ...profile(),
+      display_name: 'Submitted name',
+      updated_at: '2026-09-17T00:04:00Z',
+    });
+    response.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(displayName.value).toBe('Newer unsaved name');
+    expect(root.textContent).toContain('public profile was saved');
   });
 });
 

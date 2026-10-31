@@ -13,6 +13,17 @@ import {
 
 type PublicationField = PublicationConsentInput['fields'][number];
 
+interface ProfileDraftSnapshot {
+  handle: string;
+  displayName: string;
+  bio: string;
+  location: string;
+  interestsText: string;
+  linksText: string;
+  consentConfirmed: boolean;
+  consentFields: PublicationField[];
+}
+
 @Component({
   imports: [FormsModule, RouterLink],
   selector: 'app-profile-page',
@@ -94,6 +105,8 @@ export class ProfilePage implements OnInit {
     }
     const publication_consent = this.publicationConsent(requiredFields);
     const current = this.profile();
+    const submittedDraft = this.profileDraftSnapshot();
+    const storedMessagePolicy = current?.incoming_message_policy ?? this.incomingMessagePolicy();
     const request = current
       ? this.profiles.update({
           expected_updated_at: current.updated_at,
@@ -104,7 +117,7 @@ export class ProfilePage implements OnInit {
     this.saving.set(true);
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (profile) => {
-        this.applyProfile(profile);
+        this.applyProfileSaveResponse(profile, submittedDraft, storedMessagePolicy);
         this.notice.set($localize`:@@publicProfileSaved:Your public profile was saved.`);
       },
       error: (error) => this.error.set(this.profiles.errorMessage(error)),
@@ -268,6 +281,25 @@ export class ProfilePage implements OnInit {
     this.profile.set(profile);
     this.directoryDiscoverable.set(profile.directory_discoverable);
     this.incomingMessagePolicy.set(profile.incoming_message_policy);
+    this.applyProfileDraft(profile);
+  }
+
+  private applyProfileSaveResponse(
+    profile: OwnerPublicProfile,
+    submittedDraft: ProfileDraftSnapshot,
+    storedMessagePolicy: IncomingMessagePolicy,
+  ): void {
+    const profileDraftChanged = !this.sameProfileDraft(this.profileDraftSnapshot(), submittedDraft);
+    const messagePolicyDraftChanged = this.incomingMessagePolicy() !== storedMessagePolicy;
+    this.profile.set(profile);
+    this.directoryDiscoverable.set(profile.directory_discoverable);
+    if (!messagePolicyDraftChanged) {
+      this.incomingMessagePolicy.set(profile.incoming_message_policy);
+    }
+    if (!profileDraftChanged) this.applyProfileDraft(profile);
+  }
+
+  private applyProfileDraft(profile: OwnerPublicProfile): void {
     this.handle = profile.handle;
     this.displayName = profile.display_name;
     this.bio = profile.bio ?? '';
@@ -279,6 +311,35 @@ export class ProfilePage implements OnInit {
     for (const field of profile.publication_consent_fields ?? []) {
       if (this.isPublicationField(field)) this.consentFields.add(field);
     }
+  }
+
+  private profileDraftSnapshot(): ProfileDraftSnapshot {
+    return {
+      handle: this.handle,
+      displayName: this.displayName,
+      bio: this.bio,
+      location: this.location,
+      interestsText: this.interestsText,
+      linksText: this.linksText,
+      consentConfirmed: this.consentConfirmed,
+      consentFields: [...this.consentFields].sort(),
+    };
+  }
+
+  private sameProfileDraft(
+    current: ProfileDraftSnapshot,
+    submitted: ProfileDraftSnapshot,
+  ): boolean {
+    return (
+      current.handle === submitted.handle &&
+      current.displayName === submitted.displayName &&
+      current.bio === submitted.bio &&
+      current.location === submitted.location &&
+      current.interestsText === submitted.interestsText &&
+      current.linksText === submitted.linksText &&
+      current.consentConfirmed === submitted.consentConfirmed &&
+      current.consentFields.join('\u0000') === submitted.consentFields.join('\u0000')
+    );
   }
 
   protected consentFieldLabel(field: PublicationField): string {

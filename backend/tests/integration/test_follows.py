@@ -619,6 +619,19 @@ async def test_incoming_followers_are_private_bounded_neutral_and_exactly_remova
         row for row in refollowed if row["relationship_id"] != available["relationship_id"]
     )
     assert new_private["relationship_id"] != neutral["relationship_id"]
+    delayed_old_retry = await client.request(
+        "DELETE",
+        f"/api/v1/follows/incoming/{neutral['relationship_id']}",
+        headers=target_headers,
+        json={},
+    )
+    assert delayed_old_retry.status_code == 204
+    after_old_retry = (await client.get("/api/v1/follows/incoming")).json()
+    assert after_old_retry["total"] == 2
+    assert {row["relationship_id"] for row in after_old_retry["items"]} == {
+        available["relationship_id"],
+        new_private["relationship_id"],
+    }
 
     await _logout(client, target_headers)
     assert (await client.get("/api/v1/follows/incoming")).status_code == 401

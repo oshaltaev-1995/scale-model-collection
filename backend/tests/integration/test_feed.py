@@ -22,6 +22,7 @@ from scale_model_collection.models import (
     PublicProfileStatus,
     SocialActivity,
     User,
+    UserBlock,
     UserStatus,
 )
 from scale_model_collection.security import utcnow
@@ -165,17 +166,36 @@ async def test_feed_requires_auth_and_composes_followed_effective_activities_wit
     malformed = await client.get("/api/v1/feed?cursor=not-a-valid-cursor")
     assert malformed.status_code == 422
     assert malformed.json()["detail"]["code"] == "FEED_CURSOR_INVALID"
-    async with database.sessions() as session:
+    async with database.sessions.begin() as session:
         viewer = await session.scalar(
             select(User).where(User.email == "feed-viewer-no-profile@example.com")
         )
+        actor = await session.scalar(select(User).where(User.email == "feed-actor@example.com"))
         assert viewer is not None
+        assert actor is not None
         assert (
             await session.scalar(
                 select(PublicProfile).where(PublicProfile.owner_user_id == viewer.id)
             )
             is None
         )
+        session.add(UserBlock(blocker_user_id=viewer.id, blocked_user_id=actor.id))
+    assert (await client.get("/api/v1/feed")).json()["items"] == []
+
+    async with database.sessions.begin() as session:
+        block = await session.scalar(select(UserBlock))
+        assert block is not None
+        await session.delete(block)
+    assert len((await client.get("/api/v1/feed")).json()["items"]) == 2
+
+    async with database.sessions.begin() as session:
+        viewer = await session.scalar(
+            select(User).where(User.email == "feed-viewer-no-profile@example.com")
+        )
+        actor = await session.scalar(select(User).where(User.email == "feed-actor@example.com"))
+        assert viewer is not None and actor is not None
+        session.add(UserBlock(blocker_user_id=actor.id, blocked_user_id=viewer.id))
+    assert (await client.get("/api/v1/feed")).json()["items"] == []
 
 
 @pytest.mark.integration

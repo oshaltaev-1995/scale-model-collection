@@ -22,6 +22,7 @@ test.skip(
 );
 
 test('private incoming followers remain bounded, neutral, removable and navigable', async ({
+  browser,
   context,
   page,
 }) => {
@@ -69,7 +70,49 @@ test('private incoming followers remain bounded, neutral, removable and navigabl
   await expect(page.locator('.followers-count strong')).toHaveText('3');
   const neutralCards = page.locator('.follower-card').filter({ hasText: 'Приватный подписчик' });
   await expect(neutralCards).toHaveCount(2);
-  const removal = page.waitForResponse(
+
+  // Hold A's authoritative refresh until B has committed, then delay B's acknowledgement.
+  // This is a deterministic network-boundary schedule over real FastAPI/PostgreSQL operations.
+  const aRefreshStarted = deferred<void>();
+  const releaseARefresh = deferred<void>();
+  let holdNextList = true;
+  let failNextList = false;
+  await page.route('**/api/v1/follows/incoming?**', async (route) => {
+    if (route.request().method() !== 'GET') {
+      await route.continue();
+      return;
+    }
+    if (holdNextList) {
+      holdNextList = false;
+      aRefreshStarted.resolve();
+      await releaseARefresh.promise;
+      await route.continue();
+      return;
+    }
+    if (failNextList) {
+      failNextList = false;
+      await route.fulfill({
+        status: 503,
+        contentType: 'application/json',
+        body: JSON.stringify({ detail: { code: 'FOLLOW_UNAVAILABLE' } }),
+      });
+      return;
+    }
+    await route.continue();
+  });
+  const releaseBlockedRemoval = deferred<void>();
+  const blockedCommitted = deferred<void>();
+  await page.route(
+    '**/api/v1/follows/incoming/75d60000-0000-4000-8000-000000000022',
+    async (route) => {
+      const response = await route.fetch();
+      blockedCommitted.resolve();
+      await releaseBlockedRemoval.promise;
+      await route.fulfill({ response });
+    },
+  );
+
+  const privateRemoval = page.waitForResponse(
     (response) =>
       response.url().endsWith('/api/v1/follows/incoming/75d60000-0000-4000-8000-000000000021') &&
       response.request().method() === 'DELETE',
@@ -77,12 +120,142 @@ test('private incoming followers remain bounded, neutral, removable and navigabl
   const remove = neutralCards.first().getByRole('button', { name: 'Удалить' });
   await remove.focus();
   await page.keyboard.press('Space');
-  expect((await removal).status()).toBe(204);
+  expect((await privateRemoval).status()).toBe(204);
+  await aRefreshStarted.promise;
   await expect(page.locator('.followers-count strong')).toHaveText('2');
-  await expect(page.getByText(/подписчик удалён/iu)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Приватный подписчик' })).toHaveCount(1);
+
+  const blockedRemoval = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/v1/follows/incoming/75d60000-0000-4000-8000-000000000022') &&
+      response.request().method() === 'DELETE',
+  );
+  await page
+    .locator('.follower-card')
+    .filter({ hasText: 'Приватный подписчик' })
+    .getByRole('button', { name: 'Удалить' })
+    .click();
+  await blockedCommitted.promise;
+  const refreshed = page.waitForResponse(
+    (response) =>
+      response.url().includes('/api/v1/follows/incoming?') &&
+      response.request().method() === 'GET' &&
+      response.status() === 200,
+  );
+  releaseARefresh.resolve();
+  await refreshed;
+  await expect(page.locator('.followers-count strong')).toHaveText('1');
+  await expect(page.getByText('R5D Active Follower', { exact: true })).toBeVisible();
+  failNextList = true;
+  releaseBlockedRemoval.resolve();
+  expect((await blockedRemoval).status()).toBe(204);
+  await expect(page.getByRole('alert')).toContainText(/не удалось|повтор/iu);
+  await expect(page.locator('.followers-count strong')).toHaveText('1');
+  await expect(page.getByText('R5D Active Follower', { exact: true })).toBeVisible();
   await expectNoOverflow(page);
-  await capture(page, '03-neutral-removal-ru-dark-390.png');
+  await capture(page, '09-overlap-recovery-ru-dark-390.png');
+  await page.unroute('**/api/v1/follows/incoming?**');
+  await page.unroute('**/api/v1/follows/incoming/75d60000-0000-4000-8000-000000000022');
+
+  const privateFollower = await browser.newContext({ serviceWorkers: 'block' });
+  await login(privateFollower, 'r5d-private-follower@example.com');
+  const refollowed = await privateFollower.request.post(
+    `${gatewayOrigin}/api/v1/follows/profiles/${ownerHandle}`,
+    { headers: await unsafeHeaders(privateFollower), data: {} },
+  );
+  expect(refollowed.status()).toBe(200);
+  await privateFollower.close();
+
+  await page.route('**/api/v1/follows/incoming?**', async (route) => {
+    const url = new URL(route.request().url());
+    url.searchParams.set('page_size', '1');
+    await route.continue({ url: url.toString() });
+  });
+  await page.goto(`${englishOrigin}/followers`);
+  await chooseTheme(page, 'light');
+  await expect(page.locator('.followers-count strong')).toHaveText('2');
+  const firstRelationship = await page
+    .locator('[data-follower-id]')
+    .getAttribute('data-follower-id');
+  expect(firstRelationship).toBeTruthy();
+  const firstDeleteStarted = deferred<void>();
+  const releaseFirstDelete = deferred<void>();
+  await page.route(`**/api/v1/follows/incoming/${firstRelationship}`, async (route) => {
+    const response = await route.fetch();
+    firstDeleteStarted.resolve();
+    await releaseFirstDelete.promise;
+    await route.fulfill({ response });
+  });
+  const firstRemoval = page.waitForResponse(
+    (response) =>
+      response.url().endsWith(`/api/v1/follows/incoming/${firstRelationship}`) &&
+      response.request().method() === 'DELETE',
+  );
+  await page.getByRole('button', { name: 'Remove' }).click();
+  await firstDeleteStarted.promise;
+  await page.getByRole('link', { name: 'Next' }).click();
+  await expect(page).toHaveURL(/\/en\/followers\?cursor=/u);
+  await expect(page.getByText('R5D Active Follower', { exact: true })).toBeVisible();
+  releaseFirstDelete.resolve();
+  expect((await firstRemoval).status()).toBe(204);
+  await expect(
+    page.getByRole('button', { name: 'Remove' }),
+    'the new page must accept a removal after the old DELETE acknowledgement',
+  ).toBeEnabled();
+
+  const laterProfile = page.getByRole('link', { name: 'R5D Active Follower', exact: true });
+  await laterProfile.click();
+  await expect(page).toHaveURL(new RegExp(`/en/u/${activeHandle}`));
+  await page.getByRole('link', { name: 'Back to followers' }).click();
+  await expect(page).toHaveURL(/\/en\/followers\?/u);
+  expect(new URL(page.url()).searchParams.get('cursor')).toBeTruthy();
+  expect(new URL(page.url()).searchParams.get('followersReturn')).toBeTruthy();
+  await expect(page.getByText('R5D Active Follower', { exact: true })).toBeVisible();
+  const activeRemoval = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/v1/follows/incoming/75d60000-0000-4000-8000-000000000020') &&
+      response.request().method() === 'DELETE',
+  );
+  await page.getByRole('button', { name: 'Remove' }).click();
+  expect((await activeRemoval).status()).toBe(204);
+  await expect(page.locator('.followers-count strong')).toHaveText('0');
+  await expect(page.getByRole('heading', { name: 'No followers yet' })).toBeVisible();
+  await expectNoOverflow(page);
+  await capture(page, '10-delayed-delete-next-page-en-light-390.png');
+  await page.unroute('**/api/v1/follows/incoming?**');
+  await page.unroute(`**/api/v1/follows/incoming/${firstRelationship}`);
+});
+
+test('saving public fields preserves an independent unsaved message-policy draft', async ({
+  context,
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await login(context, ownerEmail);
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto(`${englishOrigin}/profile`);
+  await chooseTheme(page, 'dark');
+  await page.getByRole('radio', { name: 'Nobody', exact: true }).check();
+  await page
+    .getByRole('textbox', { name: 'Display name', exact: true })
+    .fill('R5D Draft-safe Owner');
+  await page
+    .getByText('I voluntarily consent to publication of this exact field selection')
+    .click();
+  const saved = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/v1/public-profile') && response.request().method() === 'PATCH',
+  );
+  await page.getByRole('button', { name: 'Save profile' }).click();
+  expect((await saved).status()).toBe(200);
+  await expect(page.getByText('Your public profile was saved.')).toBeVisible();
+  const nobody = page.getByRole('radio', { name: 'Nobody', exact: true });
+  await expect(nobody).toBeChecked();
+  await expect(page.getByRole('button', { name: 'Save conversation preference' })).toBeEnabled();
+  await nobody.scrollIntoViewIfNeeded();
+  await expectNoOverflow(page);
+  await capture(page, '11-policy-draft-en-dark-768.png');
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.getByRole('radio', { name: 'People I follow', exact: true })).toBeChecked();
 });
 
 test('ordinary initiation follows recipient policy while existing history remains usable', async ({
@@ -274,4 +447,15 @@ async function capture(page: Page, filename: string): Promise<void> {
   const path = join(evidenceDirectory, filename);
   await mkdir(join(path, '..'), { recursive: true });
   await page.screenshot({ path, fullPage: false });
+}
+
+function deferred<T>(): {
+  promise: Promise<T>;
+  resolve: (value: T) => void;
+} {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((complete) => {
+    resolve = complete;
+  });
+  return { promise, resolve };
 }

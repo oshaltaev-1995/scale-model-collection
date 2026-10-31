@@ -381,7 +381,9 @@ async def _active_profiles(
         .order_by(PublicProfile.owner_user_id)
     )
     if lock:
-        statement = statement.with_for_update(of=PublicProfile)
+        statement = statement.with_for_update(of=PublicProfile).execution_options(
+            populate_existing=True
+        )
     rows = await session.scalars(statement)
     return {row.owner_user_id: row for row in rows}
 

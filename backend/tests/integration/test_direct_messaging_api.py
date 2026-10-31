@@ -9,9 +9,10 @@ from io import BytesIO
 from uuid import UUID, uuid4
 
 import pytest
-from httpx import AsyncClient
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import event, func, or_, select
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_feed import _logout
 from tests.integration.test_public_collection_views import MemoryStorage
@@ -19,6 +20,7 @@ from tests.integration.test_public_exchange import _catalogue, _item
 from tests.integration.test_saved_content import _login
 
 from scale_model_collection.account_erasure import permanently_erase_account
+from scale_model_collection.api import direct_messaging as direct_messaging_api
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.direct_message_reports import (
@@ -332,6 +334,195 @@ async def test_new_ordinary_conversation_uses_recipient_follow_direction_and_exi
         json={"body": "Existing history continues.", "client_message_id": str(uuid4())},
     )
     assert continued.status_code == 200, continued.text
+
+
+@pytest.mark.integration
+async def test_new_conversation_rechecks_committed_recipient_policy_after_initial_profile_read(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, database, settings, _storage = public_views_context
+    recipient_headers, _recipient_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="policy-fresh-recipient@example.com",
+        handle="policy-fresh-recipient",
+        incoming_message_policy="any_active_profile",
+    )
+    await _logout(client, recipient_headers)
+    sender_headers, sender_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="policy-fresh-sender@example.com",
+        handle="policy-fresh-sender",
+    )
+
+    initial_profiles_read = asyncio.Event()
+    resume_send = asyncio.Event()
+    original = direct_messaging_api._require_send_profiles
+
+    async def controlled_profiles(
+        session: AsyncSession,
+        *,
+        first_user_id: UUID,
+        second_user_id: UUID,
+        lock: bool,
+    ) -> dict[UUID, PublicProfile]:
+        profiles = await original(
+            session,
+            first_user_id=first_user_id,
+            second_user_id=second_user_id,
+            lock=lock,
+        )
+        task = asyncio.current_task()
+        if not lock and task is not None and task.get_name() == "policy-fresh-send":
+            initial_profiles_read.set()
+            await asyncio.wait_for(resume_send.wait(), timeout=5)
+        return profiles
+
+    monkeypatch.setattr(direct_messaging_api, "_require_send_profiles", controlled_profiles)
+    app = client._transport.app  # type: ignore[attr-defined]
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver") as owner:
+        owner_headers = await _login(owner, email="policy-fresh-recipient@example.com")
+        send_task = asyncio.create_task(
+            _start(
+                client,
+                sender_headers,
+                target_handle="policy-fresh-recipient",
+                body="Must observe the committed restrictive policy.",
+            ),
+            name="policy-fresh-send",
+        )
+        await asyncio.wait_for(initial_profiles_read.wait(), timeout=5)
+        current = await owner.get("/api/v1/public-profile")
+        assert current.status_code == 200, current.text
+        restricted = await owner.patch(
+            "/api/v1/public-profile",
+            headers=owner_headers,
+            json={
+                "expected_updated_at": current.json()["updated_at"],
+                "incoming_message_policy": "nobody",
+            },
+        )
+        assert restricted.status_code == 200, restricted.text
+        resume_send.set()
+        denied = await asyncio.wait_for(send_task, timeout=10)
+
+    assert denied.status_code == 409, denied.text
+    assert denied.json()["detail"]["code"] == "MESSAGING_UNAVAILABLE"
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 0
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 0
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CommunityAbuseEvent)
+                .where(CommunityAbuseEvent.user_id == sender_id)
+            )
+            == 0
+        )
+
+
+@pytest.mark.integration
+async def test_new_conversation_never_combines_stale_policy_with_new_follow_edge(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, database, settings, _storage = public_views_context
+    recipient_headers, _recipient_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="mixed-state-recipient@example.com",
+        handle="mixed-state-recipient",
+        incoming_message_policy="people_i_follow",
+    )
+    await _logout(client, recipient_headers)
+    sender_headers, sender_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="mixed-state-sender@example.com",
+        handle="mixed-state-sender",
+    )
+
+    preflight = await client.get(
+        "/api/v1/direct-conversations/by-participant/mixed-state-recipient"
+    )
+    assert preflight.json()["new_conversation_available"] is False
+
+    initial_profiles_read = asyncio.Event()
+    resume_send = asyncio.Event()
+    original = direct_messaging_api._require_send_profiles
+
+    async def controlled_profiles(
+        session: AsyncSession,
+        *,
+        first_user_id: UUID,
+        second_user_id: UUID,
+        lock: bool,
+    ) -> dict[UUID, PublicProfile]:
+        profiles = await original(
+            session,
+            first_user_id=first_user_id,
+            second_user_id=second_user_id,
+            lock=lock,
+        )
+        task = asyncio.current_task()
+        if not lock and task is not None and task.get_name() == "mixed-state-send":
+            initial_profiles_read.set()
+            await asyncio.wait_for(resume_send.wait(), timeout=5)
+        return profiles
+
+    monkeypatch.setattr(direct_messaging_api, "_require_send_profiles", controlled_profiles)
+    app = client._transport.app  # type: ignore[attr-defined]
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver") as owner:
+        owner_headers = await _login(owner, email="mixed-state-recipient@example.com")
+        send_task = asyncio.create_task(
+            _start(
+                client,
+                sender_headers,
+                target_handle="mixed-state-recipient",
+                body="Old policy plus a new Follow must not authorize contact.",
+            ),
+            name="mixed-state-send",
+        )
+        await asyncio.wait_for(initial_profiles_read.wait(), timeout=5)
+        current = await owner.get("/api/v1/public-profile")
+        assert current.status_code == 200, current.text
+        restricted = await owner.patch(
+            "/api/v1/public-profile",
+            headers=owner_headers,
+            json={
+                "expected_updated_at": current.json()["updated_at"],
+                "incoming_message_policy": "nobody",
+            },
+        )
+        assert restricted.status_code == 200, restricted.text
+        followed = await owner.post(
+            "/api/v1/follows/profiles/mixed-state-sender",
+            headers=owner_headers,
+            json={},
+        )
+        assert followed.status_code == 200, followed.text
+        resume_send.set()
+        denied = await asyncio.wait_for(send_task, timeout=10)
+
+    assert denied.status_code == 409, denied.text
+    assert denied.json()["detail"]["code"] == "MESSAGING_UNAVAILABLE"
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 0
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 0
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CommunityAbuseEvent)
+                .where(CommunityAbuseEvent.user_id == sender_id)
+            )
+            == 0
+        )
 
 
 @pytest.mark.integration

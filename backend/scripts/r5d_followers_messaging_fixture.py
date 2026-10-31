@@ -363,7 +363,7 @@ async def _verify(database: Database) -> dict[str, object]:
     if owner_profile is None or owner_profile.incoming_message_policy != "nobody":
         raise RuntimeError("R5D browser journey did not persist the restrictive owner policy")
     incoming_ids = {row.id for row in incoming}
-    if incoming_ids != {ACTIVE_FOLLOW_ID, BLOCKED_FOLLOW_ID}:
+    if incoming_ids:
         raise RuntimeError(f"R5D incoming removal mismatch: {sorted(map(str, incoming_ids))}")
     if ordinary_conversation is None or ordinary_messages < 2:
         raise RuntimeError("R5D ordinary conversation continuity was not completed")

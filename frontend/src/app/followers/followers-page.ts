@@ -79,6 +79,9 @@ export class FollowersPage implements OnInit, OnDestroy {
         tap(({ cursor, returnKey, valid }) => {
           this.visit += 1;
           this.refreshRequest?.unsubscribe();
+          this.removing.set(null);
+          this.result.set(null);
+          this.status.set('');
           this.returnKeys.clear();
           this.currentReturnContext =
             valid && returnKey && this.accountId
@@ -143,17 +146,19 @@ export class FollowersPage implements OnInit, OnDestroy {
         next: () => {
           if (!this.current(visit, accountId)) return;
           this.confirmedRemoved.add(entry.relationship_id);
-          this.result.update((current) =>
-            current
-              ? {
-                  ...current,
-                  items: current.items.filter(
-                    (candidate) => candidate.relationship_id !== entry.relationship_id,
-                  ),
-                  total: Math.max(0, current.total - 1),
-                }
-              : current,
-          );
+          this.result.update((current) => {
+            if (!current) return current;
+            const relationshipWasPresent = current.items.some(
+              (candidate) => candidate.relationship_id === entry.relationship_id,
+            );
+            return {
+              ...current,
+              items: current.items.filter(
+                (candidate) => candidate.relationship_id !== entry.relationship_id,
+              ),
+              total: relationshipWasPresent ? Math.max(0, current.total - 1) : current.total,
+            };
+          });
           this.status.set(
             $localize`:@@followersRemoved:The follower was removed. They may follow again later unless either account blocks the other.`,
           );

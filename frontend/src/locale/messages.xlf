@@ -21515,7 +21515,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="savedUnavailableBody" datatype="html">
-        <source> This private reference is kept without showing its title, owner, image or reason. </source>
+        <source> This content is currently unavailable. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/saved/saved-page.html</context>
           <context context-type="linenumber">111,112</context>
@@ -29287,13 +29287,13 @@
       <trans-unit id="itemRemovalStale" datatype="html"><source>The item changed in another session. Review its current state before trying again.</source></trans-unit>
       <trans-unit id="communityOpenSavedPosts" datatype="html"><source> Open Saved Posts </source></trans-unit>
       <trans-unit id="communitySavedMoved" datatype="html"><source> All saved Items, Collections and Posts now live together. </source></trans-unit>
-      <trans-unit id="savedAllUnavailable" datatype="html"><source> These saved references are currently unavailable. You can keep them or remove them. </source></trans-unit>
+      <trans-unit id="savedAllUnavailable" datatype="html"><source> No available content on this page. </source></trans-unit>
       <trans-unit id="savedOpenDiscussion" datatype="html"><source>Open discussion</source></trans-unit>
       <trans-unit id="savedPostKind" datatype="html"><source>Community Post</source></trans-unit>
       <trans-unit id="savedPostsFilter" datatype="html"><source>Posts</source></trans-unit>
       <trans-unit id="savedReadUnavailable" datatype="html"><source>Saved content is temporarily unavailable. Try again.</source></trans-unit>
       <trans-unit id="savedRefresh" datatype="html"><source> Refresh </source></trans-unit>
-      <trans-unit id="savedRemoveAction" datatype="html"><source> Remove </source></trans-unit>
+      <trans-unit id="savedRemoveAction" datatype="html"><source> Remove from Saved </source></trans-unit>
       <trans-unit id="savedRetry" datatype="html"><source>Retry</source></trans-unit>
       <trans-unit id="savedReturn" datatype="html"><source> ← Back to Saved </source></trans-unit>
       <trans-unit id="savedReturnFirstPage" datatype="html"><source>Return to first page</source></trans-unit>

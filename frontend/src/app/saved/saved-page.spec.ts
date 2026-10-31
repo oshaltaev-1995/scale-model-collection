@@ -1,5 +1,6 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
@@ -66,7 +67,7 @@ describe('SavedPage', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('Public model');
     expect(text).toContain('Public Owner');
-    expect(text).toContain('Currently unavailable');
+    expect(text).toContain('This content is currently unavailable');
     expect(text).not.toContain('private title');
     expect(text).not.toContain('private owner');
     expect(text).toContain('Wishlist remains');
@@ -99,6 +100,39 @@ describe('SavedPage', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Nothing saved here yet');
     expect(fixture.nativeElement.textContent).not.toContain('Public model');
+  });
+
+  it('does not present rows, totals or pagination from another filter after a failed read', async () => {
+    const query = new BehaviorSubject(convertToParamMap({ kind: 'all' }));
+    const postsPage: UnifiedSavedPageResponse = {
+      items: [],
+      next_cursor: null,
+      total: 0,
+      kind: 'posts',
+    };
+    const listUnified = vi
+      .fn()
+      .mockReturnValueOnce(of(publicPage))
+      .mockReturnValueOnce(throwError(() => new Error('posts unavailable')))
+      .mockReturnValueOnce(of(postsPage));
+    const { fixture } = await render(publicPage, query, listUnified);
+
+    query.next(convertToParamMap({ kind: 'posts' }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const failedText = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(failedText).toContain('Saved unavailable');
+    expect(failedText).not.toContain('Public model');
+    expect(fixture.nativeElement.querySelector('.saved-count')).toBeNull();
+    expect(failedText).not.toContain('Next');
+
+    const retry = [...fixture.nativeElement.querySelectorAll('button')].find((button: Element) =>
+      button.textContent?.includes('Retry'),
+    ) as HTMLButtonElement;
+    retry.click();
+    await fixture.whenStable();
+    expect(listUnified).toHaveBeenLastCalledWith('posts', null);
   });
 
   it('keeps confirmed removal out when the following refresh fails', async () => {
@@ -140,7 +174,7 @@ describe('SavedPage', () => {
     );
 
     const buttons = [...fixture.nativeElement.querySelectorAll('button')].filter(
-      (button: Element) => button.textContent?.trim() === 'Remove',
+      (button: Element) => button.textContent?.trim() === 'Remove from Saved',
     ) as HTMLButtonElement[];
     buttons[0]?.click();
     await fixture.whenStable();
@@ -148,10 +182,10 @@ describe('SavedPage', () => {
 
     expect(removeUnified).toHaveBeenCalledWith('public_content', 'shared-saved-id');
     expect(fixture.nativeElement.textContent).not.toContain('Public model');
-    expect(fixture.nativeElement.textContent).toContain('Currently unavailable');
+    expect(fixture.nativeElement.textContent).toContain('This content is currently unavailable');
     expect(
       [...fixture.nativeElement.querySelectorAll('button')].filter(
-        (button: Element) => button.textContent?.trim() === 'Remove',
+        (button: Element) => button.textContent?.trim() === 'Remove from Saved',
       ),
     ).toHaveLength(1);
   });
@@ -173,6 +207,259 @@ describe('SavedPage', () => {
     expect(listUnified).toHaveBeenCalledTimes(2);
     expect(listUnified).toHaveBeenLastCalledWith('all', null);
   });
+
+  it('does not double-decrement a fresh visit when an old removal completes late', async () => {
+    const query = new BehaviorSubject(convertToParamMap({ kind: 'all' }));
+    const removeResponse = new Subject<undefined>();
+    const postsPage: UnifiedSavedPageResponse = {
+      items: [],
+      next_cursor: null,
+      total: 0,
+      kind: 'posts',
+    };
+    const freshAll: UnifiedSavedPageResponse = {
+      ...publicPage,
+      items: [publicPage.items[1]],
+      next_cursor: null,
+      total: 1,
+    };
+    const listUnified = vi
+      .fn()
+      .mockReturnValueOnce(of(publicPage))
+      .mockReturnValueOnce(of(postsPage))
+      .mockReturnValueOnce(of(freshAll))
+      .mockReturnValueOnce(throwError(() => new Error('refresh unavailable')));
+    const { fixture } = await render(
+      publicPage,
+      query,
+      listUnified,
+      vi.fn(() => removeResponse),
+    );
+
+    const remove = [...fixture.nativeElement.querySelectorAll('button')].find((button: Element) =>
+      button.textContent?.includes('Remove'),
+    ) as HTMLButtonElement;
+    remove.click();
+    query.next(convertToParamMap({ kind: 'posts' }));
+    query.next(convertToParamMap({ kind: 'all' }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    removeResponse.next(undefined);
+    removeResponse.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(fixture.nativeElement.querySelector('.saved-count strong')?.textContent).toBe('1');
+    expect(text).toContain('This content is currently unavailable');
+    expect(text).not.toContain('The content was removed from Saved.');
+    expect(listUnified).toHaveBeenCalledTimes(3);
+  });
+
+  it('does not double-decrement after a same-view refresh already reflects a pending removal', async () => {
+    const removeResponse = new Subject<undefined>();
+    const freshAll: UnifiedSavedPageResponse = {
+      ...publicPage,
+      items: [publicPage.items[1]],
+      next_cursor: null,
+      total: 1,
+    };
+    const listUnified = vi
+      .fn()
+      .mockReturnValueOnce(of(publicPage))
+      .mockReturnValueOnce(of(freshAll))
+      .mockReturnValueOnce(throwError(() => new Error('refresh unavailable')));
+    const { fixture } = await render(
+      publicPage,
+      new BehaviorSubject(convertToParamMap({ kind: 'all' })),
+      listUnified,
+      vi.fn(() => removeResponse),
+    );
+
+    const buttons = [...fixture.nativeElement.querySelectorAll('button')] as HTMLButtonElement[];
+    buttons.find((button) => button.textContent?.includes('Remove'))?.click();
+    buttons.find((button) => button.textContent?.includes('Refresh'))?.click();
+    await fixture.whenStable();
+    removeResponse.next(undefined);
+    removeResponse.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.saved-count strong')?.textContent).toBe('1');
+  });
+
+  it('does not use arbitrary browser history as the previous Saved page', async () => {
+    const historyBack = vi.spyOn(window.history, 'back').mockImplementation(() => undefined);
+    const query = new BehaviorSubject(convertToParamMap({ kind: 'all', cursor: 'direct-page' }));
+    const { fixture } = await render(
+      { ...publicPage, next_cursor: null },
+      query,
+      vi.fn(() => of({ ...publicPage, next_cursor: null })),
+    );
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    const previous = [...fixture.nativeElement.querySelectorAll('button')].find((button: Element) =>
+      button.textContent?.includes('Return to first page'),
+    ) as HTMLButtonElement;
+    previous.click();
+
+    expect(historyBack).not.toHaveBeenCalled();
+    expect(navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: { kind: 'all', cursor: null, savedReturn: null },
+    });
+  });
+
+  it('records the current Saved page as the predecessor before following Next', async () => {
+    const rememberPredecessor = vi.fn();
+    const { fixture } = await render(
+      publicPage,
+      new BehaviorSubject(convertToParamMap({ kind: 'all' })),
+      vi.fn(() => of(publicPage)),
+      vi.fn(() => of(undefined)),
+      { rememberPredecessor },
+    );
+
+    const next = [...fixture.nativeElement.querySelectorAll('a')].find((link: Element) =>
+      link.textContent?.includes('Next'),
+    ) as HTMLAnchorElement;
+    next.click();
+
+    expect(rememberPredecessor).toHaveBeenCalledWith('viewer-a', 'all', 'next-cursor', null);
+  });
+
+  it('uses the account-scoped Saved predecessor after returning from a target', async () => {
+    const query = new BehaviorSubject(
+      convertToParamMap({
+        kind: 'posts',
+        cursor: 'page-2',
+        savedReturn: '11111111-1111-4111-8111-111111111111',
+      }),
+    );
+    const { fixture } = await render(
+      { ...publicPage, kind: 'posts', next_cursor: null },
+      query,
+      vi.fn(() => of({ ...publicPage, kind: 'posts', next_cursor: null })),
+      vi.fn(() => of(undefined)),
+      { predecessor: vi.fn(() => ({ cursor: 'page-1' })), validKey: () => true },
+    );
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    const previous = [...fixture.nativeElement.querySelectorAll('button')].find((button: Element) =>
+      button.textContent?.includes('Previous'),
+    ) as HTMLButtonElement;
+    previous.click();
+
+    expect(navigate).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: { kind: 'posts', cursor: 'page-1', savedReturn: null },
+    });
+  });
+
+  it('keeps two overlapping confirmed removals authoritative when refreshes fail', async () => {
+    const first = new Subject<undefined>();
+    const second = new Subject<undefined>();
+    const listUnified = vi
+      .fn()
+      .mockReturnValueOnce(of(publicPage))
+      .mockReturnValue(throwError(() => new Error('refresh unavailable')));
+    const removeUnified = vi
+      .fn()
+      .mockImplementationOnce(() => first)
+      .mockImplementationOnce(() => second);
+    const { fixture } = await render(
+      publicPage,
+      new BehaviorSubject(convertToParamMap({ kind: 'all' })),
+      listUnified,
+      removeUnified,
+    );
+    const buttons = [
+      ...fixture.nativeElement.querySelectorAll('.remove-action'),
+    ] as HTMLButtonElement[];
+    buttons.forEach((button) => button.click());
+
+    first.next(undefined);
+    first.complete();
+    second.next(undefined);
+    second.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.saved-count strong')?.textContent).toBe('0');
+    expect(fixture.nativeElement.querySelectorAll('.saved-card')).toHaveLength(0);
+    expect(removeUnified).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves a relationship available for retry after Remove fails', async () => {
+    const failure = new Subject<undefined>();
+    const { fixture } = await render(
+      publicPage,
+      new BehaviorSubject(convertToParamMap({ kind: 'all' })),
+      vi.fn(() => of(publicPage)),
+      vi.fn(() => failure),
+    );
+    const remove = fixture.nativeElement.querySelector('.remove-action') as HTMLButtonElement;
+    remove.click();
+    failure.error(new Error('remove unavailable'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Public model');
+    expect(fixture.nativeElement.querySelector('.saved-count strong')?.textContent).toBe('2');
+    expect(remove.disabled).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain('Saved unavailable');
+  });
+
+  it('isolates a late Remove confirmation from a different signed-in account', async () => {
+    const response = new Subject<undefined>();
+    const listUnified = vi.fn(() => of(publicPage));
+    const { fixture, authUser } = await render(
+      publicPage,
+      new BehaviorSubject(convertToParamMap({ kind: 'all' })),
+      listUnified,
+      vi.fn(() => response),
+    );
+    (fixture.nativeElement.querySelector('.remove-action') as HTMLButtonElement).click();
+
+    authUser.set({ id: 'viewer-b' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    response.next(undefined);
+    response.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Public model');
+    expect(fixture.nativeElement.querySelector('.saved-count strong')?.textContent).toBe('2');
+    expect(fixture.nativeElement.textContent).not.toContain('The content was removed from Saved.');
+  });
+
+  it('drops pending list and Remove callbacks when the page is destroyed', async () => {
+    const listResponse = new Subject<UnifiedSavedPageResponse>();
+    const removeResponse = new Subject<undefined>();
+    const { fixture } = await render(
+      publicPage,
+      new BehaviorSubject(convertToParamMap({ kind: 'all' })),
+      vi.fn().mockReturnValueOnce(of(publicPage)).mockReturnValueOnce(listResponse),
+      vi.fn(() => removeResponse),
+    );
+    (fixture.nativeElement.querySelector('.remove-action') as HTMLButtonElement).click();
+    const refresh = [...fixture.nativeElement.querySelectorAll('button')].find((button: Element) =>
+      button.textContent?.includes('Refresh'),
+    ) as HTMLButtonElement;
+    refresh.click();
+    fixture.destroy();
+
+    expect(() => {
+      listResponse.next(publicPage);
+      listResponse.complete();
+      removeResponse.next(undefined);
+      removeResponse.complete();
+    }).not.toThrow();
+  });
 });
 
 async function render(
@@ -180,16 +467,19 @@ async function render(
   query = new BehaviorSubject(convertToParamMap({ kind: 'all' })),
   listUnified = vi.fn(() => of(result)),
   removeUnified = vi.fn(() => of(undefined)),
+  returnContextOverrides: Record<string, unknown> = {},
 ): Promise<{
   fixture: ComponentFixture<SavedPage>;
   listUnified: ReturnType<typeof vi.fn>;
+  authUser: ReturnType<typeof signal<{ id: string } | null>>;
 }> {
+  const authUser = signal<{ id: string } | null>({ id: 'viewer-a' });
   await TestBed.configureTestingModule({
     imports: [SavedPage],
     providers: [
       provideRouter([]),
       { provide: ActivatedRoute, useValue: { queryParamMap: query } },
-      { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
+      { provide: AuthService, useValue: { user: authUser } },
       {
         provide: SavedReturnContextService,
         useValue: {
@@ -197,6 +487,9 @@ async function render(
           createKey: () => '11111111-1111-4111-8111-111111111111',
           save: vi.fn(),
           read: vi.fn(() => null),
+          rememberPredecessor: vi.fn(),
+          predecessor: vi.fn(() => null),
+          ...returnContextOverrides,
         },
       },
       {
@@ -214,5 +507,5 @@ async function render(
   fixture.detectChanges();
   await fixture.whenStable();
   fixture.detectChanges();
-  return { fixture, listUnified };
+  return { fixture, listUnified, authUser };
 }

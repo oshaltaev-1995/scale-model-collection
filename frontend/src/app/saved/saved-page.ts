@@ -11,7 +11,10 @@ import {
   UnifiedSavedFilter,
   UnifiedSavedPageResponse,
 } from '../core/saved-content.service';
-import { SavedReturnContextService } from '../core/saved-return-context.service';
+import {
+  SavedPagePredecessor,
+  SavedReturnContextService,
+} from '../core/saved-return-context.service';
 
 interface SavedRouteState {
   kind: UnifiedSavedFilter;
@@ -38,7 +41,9 @@ export class SavedPage implements OnInit {
   private readonly confirmedRemoved = new Set<string>();
   private request?: Subscription;
   private generation = 0;
+  private visitId = 0;
   private appliedSignature = '';
+  private resultSignature = '';
   private accountId = '';
   private routeReady = false;
   private hasReturnContext = false;
@@ -53,6 +58,7 @@ export class SavedPage implements OnInit {
   protected readonly invalidState = signal(false);
   protected readonly refreshError = signal('');
   protected readonly status = signal('');
+  protected readonly previousPage = signal<SavedPagePredecessor | null>(null);
 
   constructor() {
     effect(() => {
@@ -63,13 +69,18 @@ export class SavedPage implements OnInit {
       }
       if (accountId === this.accountId) return;
       this.generation += 1;
+      this.visitId += 1;
       this.request?.unsubscribe();
       this.accountId = accountId;
       this.returnKeys.clear();
       this.confirmedRemoved.clear();
+      this.removing.set(new Set());
+      this.failedImages.set(new Set());
       this.result.set(null);
+      this.resultSignature = '';
       this.status.set('');
       this.error.set('');
+      this.updatePreviousPage();
       if (accountId && !this.invalidState()) this.reload();
       else this.loading.set(false);
     });
@@ -80,11 +91,13 @@ export class SavedPage implements OnInit {
     this.routeReady = true;
     this.destroyRef.onDestroy(() => {
       this.generation += 1;
+      this.visitId += 1;
       this.request?.unsubscribe();
     });
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((query) => {
       const state = this.parseState(query);
       this.generation += 1;
+      this.visitId += 1;
       this.request?.unsubscribe();
       this.hasReturnContext = state.returnKey !== null;
       this.filter.set(state.kind);
@@ -95,6 +108,8 @@ export class SavedPage implements OnInit {
         this.appliedSignature = '';
         this.loading.set(false);
         this.result.set(null);
+        this.resultSignature = '';
+        this.previousPage.set(null);
         this.invalidState.set(true);
         this.error.set(
           $localize`:@@savedStateInvalid:This Saved view is no longer valid. Return to the first page.`,
@@ -111,7 +126,13 @@ export class SavedPage implements OnInit {
       }
       this.invalidState.set(false);
       this.error.set('');
-      this.appliedSignature = this.signature(state.kind, state.cursor);
+      const signature = this.signature(state.kind, state.cursor);
+      if (this.resultSignature !== signature) {
+        this.result.set(null);
+        this.resultSignature = '';
+      }
+      this.appliedSignature = signature;
+      this.updatePreviousPage();
       this.load(state, state.returnKey);
     });
   }
@@ -119,7 +140,7 @@ export class SavedPage implements OnInit {
   protected remove(entry: UnifiedSavedEntry): void {
     const relationshipKey = this.entryKey(entry);
     if (this.removing().has(relationshipKey)) return;
-    const origin = this.appliedSignature;
+    const originVisit = this.visitId;
     const accountId = this.accountId;
     this.removing.update((current) => new Set(current).add(relationshipKey));
     this.error.set('');
@@ -128,26 +149,19 @@ export class SavedPage implements OnInit {
       .removeUnified(entry.source, entry.saved_id)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.finishRemove(relationshipKey)),
+        finalize(() => this.finishRemove(relationshipKey, accountId)),
       )
       .subscribe({
         next: () => {
-          if (origin !== this.appliedSignature || accountId !== this.currentAccountId()) return;
+          if (accountId !== this.currentAccountId()) return;
           this.confirmedRemoved.add(relationshipKey);
-          this.result.update((page) =>
-            page
-              ? {
-                  ...page,
-                  items: page.items.filter((row) => this.entryKey(row) !== relationshipKey),
-                  total: Math.max(0, page.total - 1),
-                }
-              : page,
-          );
+          this.reconcileConfirmedRemoval(relationshipKey);
+          if (originVisit !== this.visitId) return;
           this.status.set($localize`:@@savedRemoved:The content was removed from Saved.`);
           this.reload(true);
         },
         error: (error: unknown) => {
-          if (origin === this.appliedSignature && accountId === this.currentAccountId()) {
+          if (originVisit === this.visitId && accountId === this.currentAccountId()) {
             this.error.set(this.saved.errorMessage(error));
           }
         },
@@ -186,7 +200,25 @@ export class SavedPage implements OnInit {
   }
 
   protected previous(): void {
-    window.history.back();
+    if (!this.cursor()) return;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        kind: this.filter(),
+        cursor: this.previousPage()?.cursor ?? null,
+        savedReturn: null,
+      },
+    });
+  }
+
+  protected rememberNext(nextCursor: string): void {
+    if (!this.accountId) return;
+    this.returnContexts.rememberPredecessor(
+      this.accountId,
+      this.filter(),
+      nextCursor,
+      this.cursor(),
+    );
   }
 
   protected targetRoute(entry: UnifiedSavedEntry): string[] | null {
@@ -285,6 +317,7 @@ export class SavedPage implements OnInit {
             items: filtered,
             total: Math.max(0, page.total - (page.items.length - filtered.length)),
           });
+          this.resultSignature = signature;
           this.error.set('');
           this.refreshError.set('');
           this.restoreReturn(returnKey);
@@ -347,11 +380,32 @@ export class SavedPage implements OnInit {
     return this.auth.user()?.id ?? '';
   }
 
-  private finishRemove(relationshipKey: string): void {
+  private finishRemove(relationshipKey: string, accountId: string): void {
+    if (accountId !== this.currentAccountId()) return;
     this.removing.update((current) => {
       const next = new Set(current);
       next.delete(relationshipKey);
       return next;
     });
+  }
+
+  private reconcileConfirmedRemoval(relationshipKey: string): void {
+    this.result.update((page) => {
+      if (!page) return page;
+      const items = page.items.filter((row) => this.entryKey(row) !== relationshipKey);
+      const removedCount = page.items.length - items.length;
+      return removedCount
+        ? { ...page, items, total: Math.max(0, page.total - removedCount) }
+        : page;
+    });
+  }
+
+  private updatePreviousPage(): void {
+    const cursor = this.cursor();
+    this.previousPage.set(
+      cursor && this.accountId
+        ? this.returnContexts.predecessor(this.accountId, this.filter(), cursor)
+        : null,
+    );
   }
 }

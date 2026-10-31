@@ -11,6 +11,7 @@ const targetEmail = 'r5b-target@example.com';
 const viewerEmail = 'r5b-viewer@example.com';
 const targetHandle = 'r5b-target';
 const collectionSlug = 'r5b-public-collection';
+const targetCollectionId = '75b00000-0000-4000-8000-000000000002';
 const physicalItemId = '75b00000-0000-4000-8000-000000000003';
 const postId = '75b00000-0000-4000-8000-000000000005';
 
@@ -57,7 +58,29 @@ test('collector saves all three target types and returns through bounded Saved c
   ).toBeVisible();
   await expect(page.getByText('3', { exact: true }).first()).toBeVisible();
   await expectNoOverflow(page);
-  await capture(page, '01-mixed-all-en-light-1440.png');
+
+  await page.route('**/api/v1/saved/unified?kind=posts**', (route) =>
+    route.fulfill({
+      status: 503,
+      contentType: 'application/json',
+      body: JSON.stringify({ detail: { code: 'SAVED_READ_UNAVAILABLE' } }),
+    }),
+  );
+  await page
+    .getByRole('navigation', { name: 'Saved content filters' })
+    .getByRole('link', { name: 'Posts', exact: true })
+    .click();
+  await expect(page.getByRole('alert')).toContainText('Saved content is temporarily unavailable');
+  await expect(page.getByRole('heading', { name: 'R5B Public Collection' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'R5B physical saved model' })).toHaveCount(0);
+  await expect(page.locator('.saved-count')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Next', exact: true })).toHaveCount(0);
+  await capture(page, '02-posts-error-en-light-1440.png');
+  await page.unroute('**/api/v1/saved/unified?kind=posts**');
+  await page.getByRole('button', { name: 'Retry', exact: true }).click();
+  await expect(
+    page.getByText('R5B Community Post saved through the real interface.'),
+  ).toBeVisible();
 
   // Exact aggregate removal is reflected by the established source state. A
   // real subsequent source Save creates a fresh relationship without dual writes.
@@ -75,7 +98,7 @@ test('collector saves all three target types and returns through bounded Saved c
   const collectionCard = page
     .getByRole('heading', { name: 'R5B Public Collection' })
     .locator('xpath=ancestor::li');
-  await collectionCard.getByRole('button', { name: 'Remove', exact: true }).click();
+  await collectionCard.getByRole('button', { name: 'Remove from Saved', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Nothing saved here yet' })).toBeVisible();
   await page.goto(`${englishOrigin}/u/${targetHandle}/collections/${collectionSlug}`);
   await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
@@ -96,7 +119,6 @@ test('collector saves all three target types and returns through bounded Saved c
   await expect(page).toHaveURL(/saved\?kind=items&savedReturn=/u);
   await expect(page.getByRole('link', { name: 'R5B physical saved model' })).toBeFocused();
   await expectNoOverflow(page);
-  await capture(page, '02-returned-item-en-light-390.png');
   await page.goBack();
   await expect(page.getByRole('link', { name: 'Back to Saved' })).toBeVisible();
   await page.goForward();
@@ -127,15 +149,15 @@ test('Post becomes a neutral relationship and remains removable without content 
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto(`${russianOrigin}/saved?kind=posts`);
   await setTheme(page, 'dark');
-  await expect(page.getByText('Сейчас недоступно', { exact: true })).toBeVisible();
+  await expect(page.getByText('Материал сейчас недоступен.', { exact: true })).toBeVisible();
   await expect(page.getByText('R5B Community Post')).toHaveCount(0);
   await expect(page.getByText('R5B Target Collector')).toHaveCount(0);
   await expect(page.locator('a[href*="community/posts"]')).toHaveCount(0);
-  await page.getByText('Сейчас недоступно', { exact: true }).scrollIntoViewIfNeeded();
+  await page.getByText('Материал сейчас недоступен.', { exact: true }).scrollIntoViewIfNeeded();
   await expectNoOverflow(page);
-  await capture(page, '03-neutral-post-ru-dark-320.png');
+  await capture(page, '01-neutral-post-ru-dark-320.png');
 
-  const remove = page.getByRole('button', { name: 'Удалить', exact: true });
+  const remove = page.getByRole('button', { name: 'Убрать из сохранённого', exact: true });
   await remove.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Здесь пока ничего нет' })).toBeVisible();
@@ -148,7 +170,6 @@ test('Post becomes a neutral relationship and remains removable without content 
   await setTheme(page, 'dark');
   await expect(page.getByRole('alert')).toContainText('This Saved view is no longer valid.');
   await expectNoOverflow(page);
-  await capture(page, '04-invalid-state-en-dark-768.png');
   await page.getByRole('button', { name: 'Return to first page' }).click();
   await expect(page.getByRole('heading', { name: 'R5B physical saved model' })).toBeVisible();
 });
@@ -167,7 +188,71 @@ test('the Posts filter is localized and the duplicate Community list is gone', a
   await expect(page).toHaveURL(/\/ru\/saved\?kind=posts$/u);
   await expect(page.getByRole('heading', { name: 'Здесь пока ничего нет' })).toBeVisible();
   await expectNoOverflow(page);
-  await capture(page, '05-empty-posts-link-ru-dark-768.png');
+});
+
+test('page 2 target return keeps a Saved predecessor independent of browser history', async ({
+  browser,
+  context,
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await login(context, viewerEmail);
+  const owner = await browser.newContext({ serviceWorkers: 'block' });
+  await login(owner, targetEmail);
+  for (let index = 1; index <= 24; index += 1) {
+    const created = await owner.request.post(
+      `${gatewayOrigin}/api/v1/collections/${targetCollectionId}/items`,
+      {
+        headers: await unsafeHeaders(owner),
+        data: { name: `R5B page item ${String(index).padStart(2, '0')}` },
+      },
+    );
+    expect(created.status()).toBe(201);
+    const item = await created.json();
+    const published = await owner.request.put(`${gatewayOrigin}/api/v1/privacy/items/${item.id}`, {
+      headers: await unsafeHeaders(owner),
+      data: { visibility: 'public', expected_updated_at: item.updated_at },
+    });
+    expect(published.status()).toBe(200);
+    const saved = await context.request.put(
+      `${gatewayOrigin}/api/v1/saved/items/${targetHandle}/${item.id}`,
+      { headers: await unsafeHeaders(context), data: {} },
+    );
+    expect(saved.status()).toBe(200);
+  }
+  await owner.close();
+
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto(`${englishOrigin}/saved?kind=all`);
+  await expect(page.getByRole('heading', { name: 'R5B page item 24' })).toBeVisible();
+  const next = page.getByRole('link', { name: 'Next', exact: true });
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/saved\?kind=all&cursor=/u);
+  await expect(page.getByRole('heading', { name: 'R5B physical saved model' })).toBeVisible();
+
+  const itemLink = page.getByRole('link', { name: 'R5B physical saved model' });
+  await itemLink.focus();
+  await page.keyboard.press('Enter');
+  const returnLink = page.getByRole('link', { name: 'Back to Saved' });
+  await returnLink.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/saved\?kind=all&cursor=.*savedReturn=/u);
+  await expect(page.getByRole('link', { name: 'R5B physical saved model' })).toBeFocused();
+  await setTheme(page, 'light');
+  await expectNoOverflow(page);
+  await capture(page, '03-page-2-return-en-light-768.png');
+
+  const previous = page.getByRole('button', { name: 'Previous', exact: true });
+  await previous.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/saved\?kind=all$/u);
+  await expect(page.getByRole('heading', { name: 'R5B page item 24' })).toBeVisible();
+
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'R5B physical saved model' })).toBeVisible();
+  await page.goForward();
+  await expect(page.getByRole('heading', { name: 'R5B page item 24' })).toBeVisible();
 });
 
 async function login(context: BrowserContext, email: string): Promise<void> {

@@ -42,4 +42,29 @@ describe('SavedReturnContextService', () => {
     });
     expect(service.read(key, 'viewer-a')).toBeNull();
   });
+
+  it('keeps bounded page predecessors isolated by account and filter', () => {
+    const service = new SavedReturnContextService();
+    service.rememberPredecessor('viewer-a', 'all', 'page-2', null);
+    service.rememberPredecessor('viewer-a', 'all', 'page-3', 'page-2');
+    service.rememberPredecessor('viewer-a', 'posts', 'page-2', null);
+
+    expect(service.predecessor('viewer-a', 'all', 'page-2')).toEqual({ cursor: null });
+    expect(service.predecessor('viewer-a', 'all', 'page-3')).toEqual({ cursor: 'page-2' });
+    expect(service.predecessor('viewer-a', 'posts', 'page-2')).toEqual({ cursor: null });
+    expect(service.predecessor('viewer-b', 'all', 'page-2')).toBeNull();
+    expect(service.predecessor('viewer-a', 'items', 'page-2')).toBeNull();
+  });
+
+  it('bounds page predecessor storage and rejects malformed cursors', () => {
+    const service = new SavedReturnContextService();
+    for (let index = 0; index < 60; index += 1) {
+      service.rememberPredecessor('viewer-a', 'all', `page-${index}`, null);
+    }
+
+    expect(service.predecessor('viewer-a', 'all', 'page-0')).toBeNull();
+    expect(service.predecessor('viewer-a', 'all', 'page-59')).toEqual({ cursor: null });
+    service.rememberPredecessor('viewer-a', 'all', 'bad cursor!', null);
+    expect(service.predecessor('viewer-a', 'all', 'bad cursor!')).toBeNull();
+  });
 });

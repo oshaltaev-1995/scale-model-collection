@@ -101,7 +101,7 @@
     } @else if (page.items.length) {
       @if (allUnavailable(page)) {
         <p class="all-unavailable ui-surface" role="status" i18n="@@savedAllUnavailable">
-          These saved references are currently unavailable. You can keep them or remove them.
+          No available content on this page.
         </p>
       }
       <ul class="saved-grid">
@@ -175,9 +175,8 @@
               </div>
             } @else {
               <div class="card-copy unavailable-copy">
-                <p class="target-kind" i18n="@@savedUnavailable">Currently unavailable</p>
-                <p i18n="@@savedUnavailableBody">
-                  This private reference is kept without showing its title, owner, image or reason.
+                <p class="target-kind" i18n="@@savedUnavailableBody">
+                  This content is currently unavailable.
                 </p>
                 <time [attr.datetime]="entry.saved_at">{{
                   entry.saved_at | date: 'mediumDate'
@@ -191,7 +190,7 @@
               (click)="remove(entry)"
               i18n="@@savedRemoveAction"
             >
-              Remove
+              Remove from Saved
             </button>
           </li>
         }
@@ -200,13 +199,12 @@
       @if (page.next_cursor || cursor()) {
         <nav class="pagination" aria-label="Saved pages" i18n-aria-label="@@savedPages">
           @if (cursor()) {
-            <button
-              type="button"
-              class="secondary-action"
-              (click)="previous()"
-              i18n="@@previousPage"
-            >
-              Previous
+            <button type="button" class="secondary-action" (click)="previous()">
+              @if (previousPage()) {
+                <span i18n="@@previousPage">Previous</span>
+              } @else {
+                <span i18n="@@savedReturnFirstPage">Return to first page</span>
+              }
             </button>
           }
           @if (page.next_cursor) {
@@ -214,6 +212,7 @@
               class="primary-action"
               [routerLink]="[]"
               [queryParams]="{ kind: filter(), cursor: page.next_cursor }"
+              (click)="rememberNext(page.next_cursor)"
               i18n="@@nextPage"
               >Next</a
             >

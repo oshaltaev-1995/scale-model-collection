@@ -1,12 +1,13 @@
 # ADR-R5-002 — Unified Saved
 
-**Status:** `PROPOSED — DETAILED CONTRACT PENDING OWNER ACCEPTANCE`
+**Status:** `ACCEPTED AND IMPLEMENTED LOCALLY BY R5B`; independent package acceptance pending
 
 **High-level direction:** `OWNER-APPROVED` by PRD-17 / OWNER-SOC-002
 
 **Proposal date:** 2026-10-31
 
-**Package:** R5A source discovery; no implementation authorized
+**Package:** R5A source discovery; R5B bounded implementation at
+`35eed81a077790e89a37fe9430fe845353814fae`
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -52,8 +53,8 @@ messages, ShareLinks, private Media, comments and Wishlist entries are not Saved
 
 Every aggregate entry has two deliberately different identities:
 
-1. **relationship identity:** `(source, saved_id)`, where `source` is
-   `saved_public_content | saved_post` and `saved_id` is the original unchanged row UUID;
+1. **relationship identity:** `(source, saved_id)`, where the API source is
+   `public_content | post` and `saved_id` is the original unchanged source-row UUID;
 2. **target identity:** `(target_kind, target_id)`, returned only when the target is currently
    authorized and the source DTO already permits that target ID.
 
@@ -297,28 +298,39 @@ it risks downloading entire sources and filtering private eligibility after pagi
 Reduces neutral cards but silently loses owner intent during reversible privacy/moderation/block or
 feature-gate changes and destabilizes pages/counts. Hard deletion already removes rows by FK.
 
-## Owner decision requested
+## R5B implementation decision
 
-Approve the detailed recommendation that surviving but currently unavailable references remain as
-neutral removable entries and count toward the private filtered Saved total. The high-level unified
-destination, target set, Wishlist separation and non-destructive migration boundary are already
-approved and must not be reopened.
+The R5B Owner authorization accepts the detailed recommendation: surviving but currently
+unavailable references remain neutral removable entries and count toward the private filtered
+Saved total. It also accepts a narrow Community-OFF management path that can list only neutral Post
+relationships and remove the exact owner row without projecting Post content or enabling a new
+save. The high-level destination, target set, Wishlist separation and non-destructive persistence
+boundary remain unchanged.
 
-## Required future evidence
+R5B implements the aggregate GET and typed DELETE, moves `/saved` to the four-filter aggregate,
+replaces Community's duplicate Saved-post list with a link, and adds bounded URL/return state. The
+source APIs and schemas remain compatible. No table, backfill, dual-write or migration was added.
 
-- mixed Collection/physical Item/Post saves with equal timestamps and deterministic traversal;
-- owner isolation, Guest denial, foreign/guessed saved IDs and unavailable DTO sentinel absence;
-- every current privacy/lifecycle/moderation/block/capability transition and re-availability;
-- hard deletion/cascade limitation and no target/Wishlist/Like/Follow mutation on remove;
-- source-page and unified-state parity, concurrent save/unsave and stable timestamps;
-- cursor filter mismatch/malformed bounds, insertion/removal between pages and truthful total;
-- measured PostgreSQL query count/latency/response size and representative plans;
-- Angular races, loading/error/Retry, filter URL, refresh, Back/Forward and detail return/focus;
-- real isolated browser with all three types, neutral row and Remove;
-- RU/EN, Light/Dark, keyboard/screen reader, 1440/768/390/320 and no overflow.
+## R5B evidence
+
+- mixed Collection/physical Item/Post relationships, equal timestamps, typed UUID collisions and
+  deterministic cursor traversal are covered by PostgreSQL integration;
+- owner/Guest/foreign boundaries, unavailable DTO sentinel absence, reversible public-resource
+  eligibility, Community OFF and exact repeat-safe removal are covered;
+- source parity, genuine unsave/resave identity, stable idempotent save time, shared Post rate
+  events and required-query failure are covered;
+- cursor filter mismatch, malformed/oversized/type/rank/time/UUID bounds and truthful totals are
+  covered;
+- the guarded 10k fixture records fixed page query counts, response sizes, local latency and
+  representative plans without justifying a new index;
+- Angular covers request/remove races, exact Retry, filters/URL, same-URL Refresh, account
+  isolation, neutral rows and bounded return/focus;
+- a real isolated browser uses all three types, keyboard actions, source parity, target return,
+  Community OFF neutral removal and the compact Community link;
+- inspected originals cover RU/EN, Light/Dark and 1440/768/390/320 CSS px.
 
 ## Consequences and stop
 
-The proposal gives collectors one simple Saved destination while keeping the core typed,
-owner-private and reversible. It does not implement or authorize code, migration, benchmark,
-production access or R5B. Detailed acceptance and a separately authorized package remain required.
+The implemented decision gives collectors one simple Saved destination while keeping the core
+typed, owner-private and reversible. Local R5B is pending independent acceptance. It authorizes no
+production access, deployment, R5C, ADR-R5-001 policy or later package.

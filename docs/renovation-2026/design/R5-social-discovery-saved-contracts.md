@@ -2,11 +2,14 @@
 
 **Date:** 2026-10-31 (Europe/Helsinki)
 
-**Status:** source-discovered contract; ADR-R5-001 and ADR-R5-002 remain `PROPOSED`
+**Status:** R5A source discovery independently accepted; ADR-R5-002 implemented locally by R5B;
+ADR-R5-001 remains `PROPOSED`
 
 **High-level Saved direction:** `OWNER-APPROVED` by PRD-17 / OWNER-SOC-002
 
-**Source checkpoint:** `701539cda981590eddb3ebdd98bae2eda6a4211f`
+**R5A accepted checkpoint:** `4f208dc74426c769655c593aca6e00a5507b40ac`
+
+**R5B tested application/browser harness:** `35eed81a077790e89a37fe9430fe845353814fae`
 
 **Accepted application/harness inherited from R4D:**
 `c71a37f2176db2819eb21fc4da7d4195eef82ba7`
@@ -18,6 +21,10 @@
 R5A maps the social and private Saved capabilities that already exist, separates them from the
 missing product decisions, and proposes bounded follow-up packages. It does not implement a
 directory, follower surface, message preference, aggregate endpoint, migration or UI.
+
+R5B subsequently implements only the authorized Unified Saved aggregate/UI described in this
+document. Directory, follower presentation and message-preference policy remain unimplemented and
+under ADR-R5-001. Historical R5A discovery statements below stay attributed to R5A.
 
 This document is subordinate to the current authoritative
 [MVP scope](../../MVP_SCOPE.md), [domain model](../../DOMAIN_MODEL.md),
@@ -64,14 +71,12 @@ existing evidence whose scope was inspected.
 6. **Exchange contact is already a distinct, exact path.** A live public offer is a locator, not
    authority. An explicit send attaches the exact offer to a normal canonical conversation, and
    send time rechecks the offer, profiles and blocks.
-7. **Saved already has two durable stores.** `SavedPublicContent` stores private references to
-   public `Collection` or physical `CollectionItem`; `SavedPost` stores private references to
-   Community `Post`. `/saved` shows only the first store while Community embeds its own Saved-post
-   section.
-8. **Unified Saved needs a read model, not a destructive migration.** Existing IDs and timestamps
-   are sufficient for a typed SQL `UNION ALL`, deterministic keyset pagination, page-bounded
-   enrichment and source-specific unsave. Wishlist remains separate; no Catalogue bookmark is
-   implied.
+7. **Saved keeps two durable stores.** `SavedPublicContent` stores private references to public
+   `Collection` or physical `CollectionItem`; `SavedPost` stores private references to Community
+   `Post`. R5B now aggregates them at `/saved` without replacing either store.
+8. **Unified Saved is a read model, not a destructive migration.** R5B uses the original IDs and
+   timestamps in a typed SQL `UNION ALL`, deterministic keyset pagination, page-bounded enrichment
+   and source-specific unsave. Wishlist remains separate; no Catalogue bookmark is implied.
 9. **Broad density and typography remain R6.** R5 should make journeys coherent and remove
    redundant functional navigation, but OWNER-SOC-003/004, RU plurals, spacing and system-wide
    visual polish remain R6 work.
@@ -139,11 +144,11 @@ neutral surviving-participant message history.
 
 ### 4.4 Private Saved stores
 
-| Capability                            | Route and entry                                                                                                      | Actor/current eligibility                                                             | Authority and persistence                                                            | What works now                                                                                                                          | Existing evidence inspected                                                            | Gap / planned slice                                                                          |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| public Collection/physical-item Saved | `/saved`; Save controls on canonical public Collection/Item and legacy Feed; `/api/v1/saved`                         | authenticated alpha participant; target currently canonical-public, non-self          | `SavedPublicContent` points to exactly one `Collection` or physical `CollectionItem` | idempotent save, page/offset list, All/Collections/Items filters, exact total, neutral retained unavailable row, remove by saved-row ID | `test_saved_content.py`, Saved service/page specs, `p5-5-saved.spec.ts`; P5.5/P5.6     | `/saved` excludes Community posts; offset paging differs from Community; Unified Saved slice |
-| Community Post Saved                  | Post cards/profile/community; Community's private Saved section; `/api/v1/community/.../save` and `/community/saved` | authenticated Community participant; current Post audience and symmetric block policy | `SavedPost` points to one `Post`                                                     | idempotent save, keyset list, neutral retained unavailable row, remove by post or saved-row ID                                          | `test_community_interactions.py`, Community service/cards/page specs and Community E2E | separate destination/API/cursor; hidden when capability OFF; Unified Saved slice             |
-| Wishlist                              | `/wishlist` and Wishlist APIs                                                                                        | owner-private acquisition intent under its own visibility/mutation contract           | Wishlist aggregate                                                                   | acquisition planning and fulfillment remain independent                                                                                 | existing Wishlist contracts/tests, not reopened in R5A                                 | explicitly excluded from Unified Saved                                                       |
+| Capability                            | Route and entry                                                                                                                        | Actor/current eligibility                                                                                         | Authority and persistence                                                            | What works now                                                                                         | Existing evidence inspected                                     | Gap / planned slice                                                  |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------------- |
+| public Collection/physical-item Saved | `/saved`; Save controls on canonical public Collection/Item and legacy Feed; source `/api/v1/saved`; aggregate `/api/v1/saved/unified` | authenticated alpha participant; target currently canonical-public, non-self                                      | `SavedPublicContent` points to exactly one `Collection` or physical `CollectionItem` | idempotent source save plus R5B aggregate filters/keyset/neutral/remove                                | existing P5.5 tests plus R5B aggregate integration/browser      | R5B implemented locally; source API remains compatible               |
+| Community Post Saved                  | Post cards/profile/community; source Community APIs; aggregate `/api/v1/saved/unified`                                                 | authenticated participant; current Post audience and symmetric block policy; OFF aggregate is neutral/remove-only | `SavedPost` points to one `Post`                                                     | idempotent source save, R5B aggregate projection, neutral OFF management and shared removal rate event | existing Community tests plus R5B aggregate integration/browser | R5B implemented locally; duplicate Community list replaced by a link |
+| Wishlist                              | `/wishlist` and Wishlist APIs                                                                                                          | owner-private acquisition intent under its own visibility/mutation contract                                       | Wishlist aggregate                                                                   | acquisition planning and fulfillment remain independent                                                | existing Wishlist contracts/tests, not reopened in R5A          | explicitly excluded from Unified Saved                               |
 
 “Item” in existing Saved means a collector's physical `CollectionItem`, not the global reference
 `CatalogueItem`. There is no approved Catalogue bookmark target.
@@ -245,10 +250,10 @@ browser Back restores the query, page and focused result.
 5. **Remove from Saved** deletes only the typed owner relationship. It never deletes the target,
    changes Wishlist or mutates another source.
 
-## 7. Unified Saved read-model recommendation
+## 7. Unified Saved read model — implemented by R5B
 
-The detailed normative proposal is
-[ADR-R5-002](../adr/ADR-R5-002-unified-saved.md). Its smallest safe implementation is:
+The detailed normative contract is
+[ADR-R5-002](../adr/ADR-R5-002-unified-saved.md). R5B implements its smallest safe shape:
 
 1. keep `SavedPublicContent` and `SavedPost` unchanged as write authorities;
 2. add a new owner-private aggregate read endpoint rather than changing the existing response shape
@@ -262,15 +267,17 @@ The detailed normative proposal is
 7. retain ineligible rows as detail-free entries; count relationships, not only visible targets;
 8. dispatch unsave by typed owner relationship, never by untrusted target type/ID alone;
 9. return one page error rather than a silently partial page if aggregate retrieval fails; target
-   unavailability is a normal row state, not an endpoint failure.
+   unavailability is a normal row state, not an endpoint failure;
+10. preserve a narrow neutral/remove-only Post management boundary when Community is OFF.
 
 This avoids copying target snapshots, changing timestamps, re-keying rows or introducing a generic
-polymorphic save table. A later implementation should measure the union/count/enrichment query and
-add an index only if an actual plan demonstrates need.
+polymorphic save table. R5B measured the union/count/enrichment shape at 10,000 relationships; the
+representative local plans did not justify an index.
 
 ## 8. Product decisions that remain genuine
 
-R5A recommends the following; none becomes authoritative until ADR-R5-001/002 is approved.
+R5A recommended the following. Items 1–3 remain proposed under ADR-R5-001. Item 4 was explicitly
+accepted for R5B and is now authoritative for Unified Saved.
 
 1. **Directory audience and fields — recommend authenticated-only.** Search only opted-in active
    current-consent profiles by normalized handle prefix and display-name text. Do not search email,
@@ -286,16 +293,15 @@ R5A recommends the following; none becomes authoritative until ADR-R5-001/002 is
    conversation sending retains current profile/block checks. A live owner-created Exchange offer
    remains a separate explicit contextual invitation. Alternative: preserve today's
    `any_active_profile` default.
-4. **Unified Saved unavailable rows — recommend retain neutral removable entries.** This preserves
+4. **Unified Saved unavailable rows — accepted: retain neutral removable entries.** This preserves
    owner intent and reversible privacy. Alternative omission causes silent disappearance and page
-   instability and is not recommended. Hard target deletion still removes the FK relationship by
-   existing cascade.
+   instability. Hard target deletion still removes the FK relationship by existing cascade.
 
 The high-level decision to have one Saved destination is already approved and is not reopened.
 
 ## 9. Dependency-ordered R5 packages
 
-### R5B — Unified Saved vertical slice — recommended next
+### R5B — Unified Saved vertical slice — implemented locally
 
 **Outcome:** one `/saved` destination aggregates physical items, Collections and Community Posts;
 existing source mutations/data remain authoritative.
@@ -306,14 +312,14 @@ card, bounded R3 return-context conventions.
 **Exclude:** Wishlist, Catalogue bookmarks, folders/tags/notes, recommendation ranking, data
 migration, Feed/Community merge and broad R6 restyling.
 
-**Decision needed:** approve ADR-R5-002 detail, especially neutral unavailable rows. The high-level
-destination is already approved.
+**Decision:** accepted by the R5B authorization and implemented locally; independent acceptance is
+pending.
 
-**Future evidence:** PostgreSQL owner/privacy/type/cursor tests; mixed-source ties and lifecycle
-changes; source-page/unified unsave parity; real browser All/filter/detail-return/Back/Forward;
-RU/EN, Light/Dark, keyboard and 320/390 layouts. Benchmark the union at representative scale.
+**Executed evidence:** PostgreSQL owner/privacy/type/cursor/rate/removal tests; mixed-source ties;
+source parity; real browser filter/detail return/keyboard/OFF management; inspected RU/EN,
+Light/Dark, 1440/768/390/320 originals; guarded 10k union/count/enrichment measurement.
 
-**Migration/index:** none expected; add an index only from measured plan evidence.
+**Migration/index:** none; measured local plans did not justify a speculative index.
 
 ### R5C — Opt-in collector directory
 
@@ -382,14 +388,13 @@ are visual rather than functional.
 - Public-profile publication consent and directory discoverability are different choices. A new
   directory preference cannot publish an inactive/unconsented profile, and opting out cannot be
   treated as consent revocation.
-- Community capability OFF must not erase `SavedPost` rows. Unified Saved should render them
-  neutrally or otherwise follow the approved capability policy without leaking hidden Post data.
+- Community capability OFF does not erase `SavedPost` rows. R5B renders them neutrally and permits
+  exact owner removal without loading hidden Post data.
 - Permanent FK target deletion removes current save relationships; no source snapshot exists to
   reconstruct a neutral row afterward. R5 should state this honestly rather than promise complete
   historical bookmarks.
-- Existing saved public content uses offset pages while Community Saved uses keyset cursor. The
-  unified endpoint needs its own deterministic cursor but must preserve both source APIs for
-  compatibility.
+- Existing source APIs retain offset/keyset compatibility. R5B's aggregate has its own deterministic
+  filter-bound cursor and does not alter those source schemas.
 - Production capabilities, current production SHA, real account consent, data volumes and visual
   behavior are `NOT TESTED` by this package.
 

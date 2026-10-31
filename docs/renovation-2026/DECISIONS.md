@@ -3,8 +3,9 @@
 **Status:** updated through independent acceptance of the planned R2 and functional R3 scopes and
 cumulative functional R4 at `701539cda981590eddb3ebdd98bae2eda6a4211f`; original `NEEDS FIX`
 findings remain historical. R5A maps current social/Saved behavior and proposes ADR-R5-001 and the
-detailed ADR-R5-002 without implementing them. PRD-17's high-level Unified Saved direction remains
-Owner-approved.
+detailed ADR-R5-002. The R5B authorization accepts ADR-R5-002's neutral-retention/OFF-management
+details and implements Unified Saved locally; independent R5B acceptance is pending. ADR-R5-001
+remains proposed.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -31,7 +32,7 @@ package.
 | PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history.                                                     | `BRIEF-RECORDED DIRECTION`.                                                                                                                                                                                                     | R6 presentation-only change plus regression.                                                                                                                                                                                       |
 | PRD-15 | R7 may prepare/QA/recommend candidates, but manual upload stays equal and Owner explicitly publishes.                                             | `OWNER-APPROVED` integration direction on 2026-10-27; factory not run or changed.                                                                                                                                               | One CatalogueMedia system, narrow service authority, source/rule/model evidence, no auto-publication, dry-run and rollback.                                                                                                        |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`; R5A records the target journeys and separates functional consolidation from R6 visual-system work.                                                                                                  | Implement only after the relevant R5 ADRs; preserve current routes/data until a bounded replacement is accepted.                                                                                                                   |
-| PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `OWNER-APPROVED` at the high-level boundary; R5A proposes the complete non-destructive aggregate contract in ADR-R5-002.                                                                                                        | Approve detailed neutral-unavailable semantics, then implement a typed server aggregate; Wishlist remains separate, no Catalogue bookmark or save-row migration.                                                                   |
+| PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `OWNER-APPROVED`; ADR-R5-002 detailed semantics accepted and implemented locally by R5B at `35eed81...`; independent acceptance pending.                                                                                        | Preserve typed source identity, neutral unavailable rows, Wishlist separation and no Catalogue bookmark/save-row migration; production remains frozen.                                                                             |
 | PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 accepted at `4596932b...`, R3E/R3E.1 at `6b860f6...`, and corrected R3F/R3F.1 with cumulative functional R3 at `a413214f...`; original R3F `NEEDS FIX` remains historical; not deployed. | Preserve exact/date/price/seller/URL contracts, 50-unique/100-raw all-or-nothing scope, independent Analytics scope/settings drafts and exact applied membership; R6/native-device/release/production acceptance remains separate. |
 
 ## Owner-approved programme principle
@@ -574,15 +575,17 @@ deactivate the profile, delete follows or erase messages. See
 
 ### ADR-R5-002 — Unified Saved semantics
 
-**High-level decision:** `OWNER-APPROVED`. **Detailed state:** `PROPOSED` by R5A. One user-facing
-Saved destination aggregates existing public physical Item/Collection and Community Post
-relationships. Wishlist remains separate acquisition intent.
+**Decision:** `OWNER-APPROVED`; detailed contract accepted for R5B and implemented locally at
+`35eed81a077790e89a37fe9430fe845353814fae`; independent acceptance pending. One user-facing Saved
+destination aggregates existing public physical Item/Collection and Community Post relationships.
+Wishlist remains separate acquisition intent.
 
-Recommendation: preserve both stores/IDs/timestamps, add a bounded SQL aggregate read model with
+Implemented boundary: preserve both stores/IDs/timestamps, add a bounded SQL aggregate read model with
 typed identity and deterministic keyset order, retain surviving unavailable targets as neutral
 removable entries, dispatch owner-only unsave to the source relationship, and preserve URL/return
-state. No Catalogue bookmark, target snapshot, generic save-table migration or destructive rewrite
-is approved. See [ADR-R5-002](adr/ADR-R5-002-unified-saved.md).
+state. Community OFF permits only neutral relationship listing/removal, never Post projection or a
+new save. No Catalogue bookmark, target snapshot, generic save-table migration or destructive
+rewrite is approved. See [ADR-R5-002](adr/ADR-R5-002-unified-saved.md).
 
 ### ADR-R3-001 — Public personal photos, only if ever requested
 

@@ -13,6 +13,13 @@
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
+> **Later independent correction:** review accepted the navigation/privacy/evidence parts of this
+> run but established that Python full casefold and PostgreSQL libc casefold are not generally the
+> same transformation. The successful `İpek` and uppercase-`ΟΣ` evidence below remains historical
+> fact; [R5C.2](../packages/R5C2-unicode-search-normalization-consistency.md) adds the missing
+> `Weiß`, stored-final-sigma and `Νίκος` endpoint matrix and replaces the backend normalization
+> contract.
+
 ## Result
 
 The original Directory history entry now owns its exact bounded return key at link activation.
@@ -20,9 +27,10 @@ Direct browser Back after a fresh profile navigation restores the real later pag
 focus and activation-time scroll after results load. Angular history state is preserved, explicit
 profile return and Forward remain valid, and disappeared rows use the safe heading fallback.
 
-A real PostgreSQL endpoint regression also confirmed and fixed Python/SQL case-normalization drift
-for `İpek`; Greek final sigma is covered at the same canonical query/cursor boundary. The shared
-consent predicate is now explicitly exercised in Saved, aliased replies and dual-profile
+A real PostgreSQL endpoint regression confirmed and fixed the observed dotted-I drift for `İpek`;
+the tested uppercase Greek fixture also passed the canonical query/cursor boundary. It did not
+prove general Python/SQL casefold equivalence for stored lowercase final sigma or sharp S. The
+shared consent predicate is explicitly exercised in Saved, aliased replies and dual-profile
 notifications without a policy refactor.
 
 ## Red to green
@@ -143,6 +151,7 @@ from R5C (`686.20 kB`); estimated transfer is `161.17 kB`. Native passed as a bu
 test. Search stays live and intentionally excludes fuzzy search, transliteration and broad accent
 folding.
 
-Independent R5C.1 acceptance remains pending. No production access, production migration, real
-data mutation, PR, main merge, deployment or later package occurred. Production is unchanged,
-`NOT TESTED`, `NOT DEPLOYED`.
+At the original handoff, independent R5C.1 acceptance remained pending. Later review accepted the
+bounded navigation/privacy/evidence corrections and required only the R5C.2 Unicode-provider
+follow-up. No production access, production migration, real-data mutation, PR, main merge,
+deployment or later package occurred. Production is unchanged, `NOT TESTED`, `NOT DEPLOYED`.

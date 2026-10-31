@@ -4,10 +4,11 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R5C.1 Collector Search Return Context & Acceptance Corrections — local `PASS`
-on `codex/renovation-r5c1`; tested application/browser harness
-`74f5a2f9ec627883684b9869870eedee7069996d`; independent acceptance pending. Independent review
-assigned R5C `NEEDS FIX` while retaining its supplied local results. Cumulative R5B/R5B.1 is
+**Current package:** R5C.2 Consistent Unicode Collector Search — local `PASS` on
+`codex/renovation-r5c2`; tested backend application/test harness
+`979e07628fc130e2b69f789963c5544d6e97934d`; independent acceptance pending. Independent review
+accepted the R5C.1 navigation/privacy correction while assigning cumulative R5C/R5C.1 `NEEDS FIX`
+for the remaining libc Unicode inconsistency. Cumulative R5B/R5B.1 is
 independently accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. ADR-R5-001 is
 `PARTIALLY ACCEPTED`: only the Directory slice is accepted/implemented; follower presentation,
 broad block harmonization and ordinary-message policy remain `PROPOSED`. Stop boundary active.
@@ -68,11 +69,12 @@ review found four bounded defects, and R5B.1 corrects list-state ownership, Save
 navigation, removal reconciliation and Post mutation lock order; cumulative R5B independently
 accepted at `2e8949fce5e45f003cb917ba6951dd4861d085a8`; R5C adds the default-OFF authenticated Collector
 Directory at tested application/browser harness `3b8ebe7c62d58eb71a52021c8cd3950127066abb`; independent
-review required R5C.1, which corrects exact direct-history focus/scroll and Unicode matching at
-tested application/browser harness `74f5a2f9ec627883684b9869870eedee7069996d`;
+review required R5C.1, which corrects exact direct-history focus/scroll at tested
+application/browser harness `74f5a2f9ec627883684b9869870eedee7069996d`; R5C.2 closes the
+remaining Unicode provider mismatch at tested backend `979e07628fc130e2b69f789963c5544d6e97934d`;
 not merged or deployed
 
-**Next package:** none authorized; independent R5C.1 acceptance is the next gate. R5D
+**Next package:** none authorized; independent R5C.2 acceptance is the next gate. R5D
 relationship/contact policy, R5E consolidation, local recovery and R6/R7/R8 remain separate
 approvals
 
@@ -1388,7 +1390,34 @@ builds, two real-browser passes and two inspected originals. Sole/current Alembi
 `20261031_0070` with no drift. Exact fixture cleanup reports zero remaining users, profiles and
 Collections; no storage objects were created.
 
-R5C.1 is pending independent acceptance. Production remains unchanged, `NOT TESTED`, `NOT
+Independent review later accepted the bounded R5C.1 navigation/privacy/evidence corrections while
+requiring R5C.2 for the remaining Unicode-provider mismatch. Production remains unchanged, `NOT
+TESTED`, `NOT DEPLOYED`. R5D/R5E and later packages are not authorized automatically.
+
+## R5C.2 Consistent Unicode Collector Search outcome
+
+Independent review accepted R5C.1's direct-history navigation, activation-time scroll,
+account/visit/lifecycle fencing, missing-card fallback, consent-consumer evidence and report
+corrections. It retained the supplied `22` backend, `721` Angular and `2` browser passes, but found
+that Python full casefold and PostgreSQL 18.6 libc casefold are not generally equivalent. Its
+finding was exact-source/provider/documentation analysis, not a new runtime rerun.
+
+R5C.2 is local `PASS` at backend application/test harness
+`979e07628fc130e2b69f789963c5544d6e97934d`. Directory display-name matching now uses NFKC,
+collapsed whitespace, lowercase, explicit U+0307 removal and final-`ς` to `σ` mapping on both the
+query and SQL expression. Real endpoint fixtures verify `Weiß/WEIẞ`, `ος/ΟΣ`, `Νίκος/ΝΊΚΟΣ` and
+`İpek/İPEK`, page-size-one original/canonical cursor traversal and unrelated-query 422. Plain
+`weiss` remains distinct from `weiß`; no fuzzy, transliteration or accent folding was added.
+
+Executed evidence is one red and one green real-PostgreSQL endpoint matrix, `22` affected backend
+passes, one separate 10k pass, Ruff/mypy and sole/current/no-drift Alembic `20261031_0070`. The 10k
+run retained two SQL statements/page and `2,626/2,634 B`, measuring `173.27/38.39 ms`. Frontend
+source/build configuration is unchanged, so R5C.1's `721/721`, `3740/3740`, optimized web/native,
+two browser passes and screenshots are inherited under the approved conditional gate. Exact
+cleanup left zero synthetic rows; no storage objects were created; package containers/network/
+volumes were removed.
+
+R5C.2 is pending independent acceptance. Production remains unchanged, `NOT TESTED`, `NOT
 DEPLOYED`. R5D/R5E and later packages are not authorized automatically.
 
 ## Production Freeze

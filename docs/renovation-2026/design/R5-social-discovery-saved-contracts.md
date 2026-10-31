@@ -3,8 +3,8 @@
 **Date:** 2026-10-31 (Europe/Helsinki)
 
 **Status:** R5A source discovery and cumulative R5B/R5B.1 independently accepted; ADR-R5-002
-accepted; ADR-R5-001 Directory slice accepted and implemented locally by R5C; its remaining social
-and messaging decisions remain `PROPOSED`
+accepted; ADR-R5-001 Directory slice implemented through local R5C.2 and pending independent
+acceptance; its remaining social and messaging decisions remain `PROPOSED`
 
 **High-level Saved direction:** `OWNER-APPROVED` by PRD-17 / OWNER-SOC-002
 
@@ -20,6 +20,8 @@ and messaging decisions remain `PROPOSED`
 
 **R5C.1 tested application/browser harness:** `74f5a2f9ec627883684b9869870eedee7069996d`
 
+**R5C.2 tested backend application/test harness:** `979e07628fc130e2b69f789963c5544d6e97934d`
+
 **Accepted application/harness inherited from R4D:**
 `c71a37f2176db2819eb21fc4da7d4195eef82ba7`
 
@@ -34,8 +36,9 @@ directory, follower surface, message preference, aggregate endpoint, migration o
 R5B subsequently implemented only the authorized Unified Saved aggregate/UI described in this
 document. Independent review retained that architecture and accepted the bounded R5B.1 correction
 at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. R5C implements only ADR-R5-001's accepted Directory
-slice. Independent review assigned R5C `NEEDS FIX`; R5C.1 corrects direct browser-history return
-identity/focus and Unicode search normalization at the tested checkpoint above. Follower
+slice. Independent review assigned R5C `NEEDS FIX`; it then accepted R5C.1's direct browser-history
+and privacy corrections but found one remaining libc Unicode inconsistency. R5C.2 uses one explicit
+lowercase identity across Python/PostgreSQL while inheriting the unchanged R5C.1 frontend. Follower
 presentation, broad Follow/legacy-Feed block harmonization and message-preference policy remain
 unimplemented proposals. Historical R5A/R5B/R5C statements below keep their attribution.
 
@@ -362,13 +365,19 @@ predecessors and bounded profile return context. Reads/finalizers/focus work are
 visits, account changes and destruction. The existing owner profile editor exposes the explicit
 preference without discarding other drafts.
 
-**R5C.1 correction:** activation now writes the selected bounded return key onto the exact current
+**R5C.1 correction:** activation writes the selected bounded return key onto the exact current
 directory history entry while preserving Angular history state, then refreshes the same context
 with activation-time scroll. Direct Back waits for a fresh page before restoring the selected card;
 if it disappeared, focus and scroll move safely to the Directory heading. Forward, explicit return,
-account/query/page/lifetime fencing and known-predecessor pagination remain separate. Search uses
-the same NFKC/case identity across Angular, Python, SQL, returned query and cursor for the verified
-`İpek` and Greek sigma cases; no transliteration or accent folding was introduced.
+account/query/page/lifetime fencing and known-predecessor pagination remain separate. Its `İpek`
+and uppercase Greek results remain valid, but PostgreSQL libc casefold was not generally equivalent
+to Python full casefold.
+
+**R5C.2 correction:** query and stored display-name matching now use NFKC, collapsed whitespace,
+lowercase, U+0307 removal and final-`ς` to `σ` mapping explicitly. This finds `Weiß/WEIẞ`,
+`ος/ΟΣ`, `Νίκος/ΝΊΚΟΣ` and `İpek/İPEK` without rewriting names or adding fuzzy, transliteration,
+accent-folding or `ss` to `ß` expansion. Cursor identity stays bound to the returned canonical
+query; the Angular implementation already used this rule and is unchanged.
 
 **Evidence:** historical R5C evidence remains `25` focused PostgreSQL/security/migration tests,
 `718` Angular tests and two browser cases. R5C.1 adds a red direct-history regression, `22` final
@@ -376,6 +385,8 @@ focused backend cases plus a separate 10k run, `721` full Angular tests, two rea
 two inspected correction originals. The 10k shape mixes opt-in/out, active/inactive profiles,
 active/disabled accounts and grant/revoke consent; incomplete consent and block rows are separate
 API-matrix evidence. Its EXPLAIN is representative handwritten SQL, not a captured ORM statement.
+R5C.2 adds a red real-endpoint reproduction, `22` affected backend passes, one rerun 10k pass and
+Ruff/mypy/schema gates; R5C.1's unchanged frontend/browser/build evidence is inherited.
 
 **Migration/index:** additive `20261031_0070`; captured 10k plans did not justify a speculative
 Directory index.

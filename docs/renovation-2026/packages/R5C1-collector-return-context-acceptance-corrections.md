@@ -14,6 +14,13 @@
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
+> **R5C.2 correction (2026-10-31):** independent review accepted this package's navigation,
+> lifecycle-fencing, consent-consumer and evidence corrections, but found that Python full
+> `.casefold()` and PostgreSQL 18.6 libc `casefold()` were not generally equivalent. The recorded
+> `İpek` and uppercase `ΟΣ` results remain valid; stored `Weiß`, lowercase final sigma and `Νίκος`
+> required the bounded provider-compatible correction in
+> [R5C.2](R5C2-unicode-search-normalization-consistency.md).
+
 ## Disposition and boundary
 
 Independent review retained the R5C local evidence but assigned `NEEDS FIX` for one navigation
@@ -44,11 +51,14 @@ unchanged, and query/account/visit/destruction generation fences still reject ol
 ## Unicode and consent boundaries
 
 The real endpoint reproduced a normalization mismatch: Python lowercasing retained U+0307 for
-capital dotted I while PostgreSQL 18.6/libc `en_US.utf8` did not. The bounded correction uses NFKC,
-case folding and explicit U+0307 removal consistently in Python/SQL, with frontend canonicalization
-also mapping final sigma. Regression fixtures use unrelated handles and exact names `İpek` and
-`ΟΣ`; `İPEK` traverses a real later cursor page and Greek `ος` resolves correctly. Display values,
-Cyrillic/accented Latin, literal wildcard escaping, ordering and page bounds are unchanged.
+capital dotted I while PostgreSQL 18.6/libc `en_US.utf8` did not. R5C.1 used functions named
+casefold plus explicit U+0307 removal, which made `İpek` and the tested uppercase `ΟΣ` work but was
+not a general Python/SQL equivalence under libc. Frontend canonicalization also mapped final sigma.
+Regression fixtures use unrelated handles and exact names `İpek` and `ΟΣ`; `İPEK` traverses a real
+later cursor page and that uppercase Greek fixture resolves correctly. R5C.2 replaces the backend
+rule with explicit compatible lowercase semantics for stored lowercase/uppercase variants. Display
+values, Cyrillic/accented Latin, literal wildcard escaping, ordering and page bounds remain
+unchanged.
 
 The existing `.correlate(profile)` consent predicate remains unchanged. New focused tests prove its
 current optional-field suppression and re-availability in a Saved Post outer join and an aliased
@@ -110,6 +120,7 @@ intentionally has no fuzzy, transliteration or broad accent-folding behavior.
 Exact fixture cleanup reports zero remaining users, profiles and Collections. The fixture created
 no storage objects. The isolated stack/volumes are removed after the final evidence archive.
 
-R5C.1 is a local candidate pending independent acceptance. No production access, production
-migration, real-data mutation, PR, main merge, deployment, R5D/R5E/R6/R7/R8 or later package
-occurred.
+At this package's original handoff, R5C.1 was a local candidate pending independent acceptance.
+Later review accepted its bounded navigation/privacy/evidence corrections while requiring R5C.2
+for the remaining Unicode-provider mismatch. No production access, production migration,
+real-data mutation, PR, main merge, deployment, R5D/R5E/R6/R7/R8 or later package occurred.

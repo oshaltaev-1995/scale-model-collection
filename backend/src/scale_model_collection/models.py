@@ -41,6 +41,12 @@ class PublicProfileStatus(StrEnum):
     INACTIVE = "inactive"
 
 
+class IncomingMessagePolicy(StrEnum):
+    PEOPLE_I_FOLLOW = "people_i_follow"
+    ANY_ACTIVE_PROFILE = "any_active_profile"
+    NOBODY = "nobody"
+
+
 class ResourceVisibility(StrEnum):
     PRIVATE = "private"
     PUBLIC = "public"
@@ -574,6 +580,10 @@ class PublicProfile(TimestampMixin, Base):
             "char_length(btrim(display_name)) BETWEEN 1 AND 80",
             name="ck_public_profiles_display_name",
         ),
+        CheckConstraint(
+            "incoming_message_policy IN ('people_i_follow', 'any_active_profile', 'nobody')",
+            name="ck_public_profiles_incoming_message_policy",
+        ),
         Index("ix_public_profiles_status_handle", "status", "normalized_handle"),
     )
 
@@ -592,6 +602,12 @@ class PublicProfile(TimestampMixin, Base):
     links_json: Mapped[list[dict[str, str]]] = mapped_column(JSONB, nullable=False, default=list)
     directory_discoverable: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default=text("false"), nullable=False
+    )
+    incoming_message_policy: Mapped[str] = mapped_column(
+        String(32),
+        default=IncomingMessagePolicy.PEOPLE_I_FOLLOW,
+        server_default=text("'people_i_follow'"),
+        nullable=False,
     )
     status: Mapped[str] = mapped_column(
         String(16), default=PublicProfileStatus.ACTIVE, nullable=False

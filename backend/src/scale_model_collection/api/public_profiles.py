@@ -16,6 +16,7 @@ from scale_model_collection.legal import (
     public_profile_fields,
 )
 from scale_model_collection.models import (
+    IncomingMessagePolicy,
     PublicProfile,
     PublicProfilePublicationConsent,
     PublicProfileStatus,
@@ -82,6 +83,9 @@ class PublicProfileUpdate(StrictRequest):
     links: list[PublicLink] = Field(default_factory=list, max_length=PUBLIC_PROFILE_LINK_MAX_COUNT)
     active: bool = False
     directory_discoverable: bool = False
+    incoming_message_policy: Literal["people_i_follow", "any_active_profile", "nobody"] = (
+        "people_i_follow"
+    )
     publication_consent: PublicationConsent | None = None
 
     @model_validator(mode="after")
@@ -109,6 +113,7 @@ class PublicProfileResponse(BaseModel):
 class OwnerPublicProfileResponse(PublicProfileResponse):
     status: Literal["active", "inactive"]
     directory_discoverable: bool
+    incoming_message_policy: Literal["people_i_follow", "any_active_profile", "nobody"]
     updated_at: datetime
     publication_consent_version: str | None
     publication_consent_fields: list[str]
@@ -164,6 +169,10 @@ def _owner_response(
         **_public_response(row).model_dump(),
         status=cast(Literal["active", "inactive"], row.status),
         directory_discoverable=row.directory_discoverable,
+        incoming_message_policy=cast(
+            Literal["people_i_follow", "any_active_profile", "nobody"],
+            row.incoming_message_policy,
+        ),
         updated_at=row.updated_at,
         publication_consent_version=(
             consent.document_version if consent is not None and consent_is_current else None
@@ -378,6 +387,12 @@ async def update_public_profile(
             )
             if "directory_discoverable" in fields:
                 row.directory_discoverable = payload.directory_discoverable
+            incoming_policy_changed = (
+                "incoming_message_policy" in fields
+                and row.incoming_message_policy != payload.incoming_message_policy
+            )
+            if "incoming_message_policy" in fields:
+                row.incoming_message_policy = IncomingMessagePolicy(payload.incoming_message_policy)
             await session.flush()
             audit(
                 session,
@@ -402,6 +417,16 @@ async def update_public_profile(
                         if payload.directory_discoverable
                         else "public_profile.directory_opted_out"
                     ),
+                    target_user_id=auth.user.id,
+                    resource_type="public_profile",
+                    resource_id=row.id,
+                    request_id=_request_id(request),
+                    actor_user_id=auth.user.id,
+                )
+            if incoming_policy_changed:
+                audit(
+                    session,
+                    action="public_profile.incoming_message_policy_updated",
                     target_user_id=auth.user.id,
                     resource_type="public_profile",
                     resource_id=row.id,

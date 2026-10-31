@@ -63,6 +63,7 @@ from scale_model_collection.messaging_blocks import (
     UserBlockValidationError,
     create_block,
     remove_block,
+    user_block_exists_between,
 )
 from scale_model_collection.models import (
     DirectConversation,
@@ -70,7 +71,9 @@ from scale_model_collection.models import (
     DirectMessageReport,
     DirectMessageReportResolutionOutcome,
     DiscussionReportReason,
+    IncomingMessagePolicy,
     PublicProfile,
+    PublicProfileFollow,
     PublicProfileStatus,
     User,
     UserBlock,
@@ -170,6 +173,8 @@ class InboxResponse(BaseModel):
 
 class ConversationLookupResponse(BaseModel):
     conversation: ConversationResponse | None
+    new_conversation_available: bool
+    reason: Literal["existing", "available", "viewer_profile_required", "unavailable"]
 
 
 class MessageHistoryResponse(BaseModel):
@@ -559,7 +564,7 @@ async def _require_send_profiles(
     first_user_id: UUID,
     second_user_id: UUID,
     lock: bool,
-) -> None:
+) -> dict[UUID, PublicProfile]:
     profiles = await _active_profiles(
         session,
         {first_user_id, second_user_id},
@@ -567,6 +572,40 @@ async def _require_send_profiles(
     )
     if set(profiles) != {first_user_id, second_user_id}:
         raise auth_error("MESSAGING_UNAVAILABLE", status.HTTP_409_CONFLICT)
+    return profiles
+
+
+async def _ordinary_initiation_available(
+    session: DBSession,
+    *,
+    sender_user_id: UUID,
+    recipient_user_id: UUID,
+    profiles: dict[UUID, PublicProfile],
+    lock_follow: bool = False,
+) -> tuple[bool, Literal["available", "viewer_profile_required", "unavailable"]]:
+    sender_profile = profiles.get(sender_user_id)
+    recipient_profile = profiles.get(recipient_user_id)
+    if sender_profile is None:
+        return False, "viewer_profile_required"
+    if recipient_profile is None or await user_block_exists_between(
+        session,
+        first_user_id=sender_user_id,
+        second_user_id=recipient_user_id,
+    ):
+        return False, "unavailable"
+    policy = IncomingMessagePolicy(recipient_profile.incoming_message_policy)
+    if policy == IncomingMessagePolicy.ANY_ACTIVE_PROFILE:
+        return True, "available"
+    if policy == IncomingMessagePolicy.NOBODY:
+        return False, "unavailable"
+    statement = select(PublicProfileFollow.id).where(
+        PublicProfileFollow.follower_user_id == recipient_user_id,
+        PublicProfileFollow.followed_public_profile_id == sender_profile.id,
+    )
+    if lock_follow:
+        statement = statement.with_for_update()
+    follows_sender = await session.scalar(statement)
+    return (True, "available") if follows_sender is not None else (False, "unavailable")
 
 
 async def _reserve_send(
@@ -767,13 +806,26 @@ async def get_conversation_by_participant(
         ),
     )
     if conversation is None:
-        return ConversationLookupResponse(conversation=None)
+        profiles = await _active_profiles(session, {auth.user.id, target.owner_user_id})
+        available, reason = await _ordinary_initiation_available(
+            session,
+            sender_user_id=auth.user.id,
+            recipient_user_id=target.owner_user_id,
+            profiles=profiles,
+        )
+        return ConversationLookupResponse(
+            conversation=None,
+            new_conversation_available=available,
+            reason=reason,
+        )
     return ConversationLookupResponse(
         conversation=await _conversation_state(
             session,
             conversation=conversation,
             viewer_user_id=auth.user.id,
-        )
+        ),
+        new_conversation_available=False,
+        reason="existing",
     )
 
 
@@ -827,12 +879,22 @@ async def start_conversation(
                 intended_recipient_user_id=target.owner_user_id,
                 exchange_offer_id=payload.context.offer_id if payload.context else None,
             )
-            await _require_send_profiles(
+            profiles = await _require_send_profiles(
                 session,
                 first_user_id=auth.user.id,
                 second_user_id=target.owner_user_id,
                 lock=True,
             )
+            if result.conversation_created and payload.context is None:
+                ordinary_allowed, _ = await _ordinary_initiation_available(
+                    session,
+                    sender_user_id=auth.user.id,
+                    recipient_user_id=target.owner_user_id,
+                    profiles=profiles,
+                    lock_follow=True,
+                )
+                if not ordinary_allowed:
+                    raise auth_error("MESSAGING_UNAVAILABLE", status.HTTP_409_CONFLICT)
             await _reserve_send(session, sender_user_id=auth.user.id, result=result)
     except Exception as error:
         _raise_send_error(error)

@@ -1,4 +1,4 @@
-"""Directed User blocks with messaging-only bidirectional effect."""
+"""Directed User blocks with symmetric pairwise social suppression."""
 
 from __future__ import annotations
 
@@ -28,7 +28,9 @@ def _ordered_pair(first: UUID, second: UUID) -> tuple[UUID, UUID]:
     return (first, second) if first.int < second.int else (second, first)
 
 
-async def _lock_users(session: AsyncSession, first: UUID, second: UUID) -> None:
+async def lock_user_pair(session: AsyncSession, first: UUID, second: UUID) -> None:
+    """Serialize pairwise Follow/Block/Messaging mutations in one UUID order."""
+
     ordered = _ordered_pair(first, second)
     found = tuple(
         await session.scalars(
@@ -47,7 +49,7 @@ async def create_block(
 ) -> UserBlockResult:
     """Create one directed edge while serializing against messaging sends for the pair."""
 
-    await _lock_users(session, blocker_user_id, blocked_user_id)
+    await lock_user_pair(session, blocker_user_id, blocked_user_id)
     block_id = uuid4()
     inserted_id = await session.scalar(
         pg_insert(UserBlock)
@@ -78,7 +80,7 @@ async def remove_block(
 ) -> UserBlockResult:
     """Remove only the actor's exact directed edge; a reciprocal edge is untouched."""
 
-    await _lock_users(session, blocker_user_id, blocked_user_id)
+    await lock_user_pair(session, blocker_user_id, blocked_user_id)
     removed = await session.scalar(
         delete(UserBlock)
         .where(
@@ -111,13 +113,13 @@ async def is_blocked(
     )
 
 
-async def messaging_block_exists_between(
+async def user_block_exists_between(
     session: AsyncSession,
     *,
     first_user_id: UUID,
     second_user_id: UUID,
 ) -> bool:
-    """Return whether either directed edge disables messaging for the pair."""
+    """Return whether either directed edge suppresses pairwise social effects."""
 
     if first_user_id == second_user_id:
         return False
@@ -139,4 +141,19 @@ async def messaging_block_exists_between(
             .limit(1)
         )
         is not None
+    )
+
+
+async def messaging_block_exists_between(
+    session: AsyncSession,
+    *,
+    first_user_id: UUID,
+    second_user_id: UUID,
+) -> bool:
+    """Backward-compatible messaging name for the shared symmetric predicate."""
+
+    return await user_block_exists_between(
+        session,
+        first_user_id=first_user_id,
+        second_user_id=second_user_id,
     )

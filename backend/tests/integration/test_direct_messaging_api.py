@@ -58,6 +58,7 @@ async def _register_profile(
     email: str,
     handle: str,
     moderator: bool = False,
+    incoming_message_policy: str = "any_active_profile",
 ) -> tuple[dict[str, str], UUID]:
     headers = await _register_verify_login(client, database, settings, email=email)
     response = await client.post(
@@ -82,6 +83,11 @@ async def _register_profile(
         user = await session.scalar(select(User).where(User.email == email))
         assert user is not None
         user.is_community_moderator = moderator
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == user.id)
+        )
+        assert profile is not None
+        profile.incoming_message_policy = incoming_message_policy
         return headers, user.id
 
 
@@ -139,7 +145,11 @@ async def test_existing_conversation_can_be_resolved_without_sending_or_creating
     )
     empty = await client.get("/api/v1/direct-conversations/by-participant/lookup-first")
     assert empty.status_code == 200
-    assert empty.json() == {"conversation": None}
+    assert empty.json() == {
+        "conversation": None,
+        "new_conversation_available": True,
+        "reason": "available",
+    }
 
     started = await _start(
         client,
@@ -153,9 +163,211 @@ async def test_existing_conversation_can_be_resolved_without_sending_or_creating
     found = await client.get("/api/v1/direct-conversations/by-participant/LOOKUP-FIRST")
     assert found.status_code == 200, found.text
     assert found.json()["conversation"]["id"] == conversation_id
+    assert found.json()["reason"] == "existing"
+    assert found.json()["new_conversation_available"] is False
     async with database.sessions() as session:
         assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 1
         assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 1
+
+
+@pytest.mark.integration
+async def test_new_ordinary_conversation_uses_recipient_follow_direction_and_existing_history(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    recipient_headers, recipient_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="r5d-recipient@example.com",
+        handle="r5d-recipient",
+        incoming_message_policy="people_i_follow",
+    )
+    await _logout(client, recipient_headers)
+    sender_headers, _sender_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="r5d-sender@example.com",
+        handle="r5d-sender",
+    )
+
+    denied_preflight = await client.get("/api/v1/direct-conversations/by-participant/r5d-recipient")
+    assert denied_preflight.json() == {
+        "conversation": None,
+        "new_conversation_available": False,
+        "reason": "unavailable",
+    }
+    denied = await _start(
+        client,
+        sender_headers,
+        target_handle="r5d-recipient",
+        body="The recipient does not follow this sender yet.",
+    )
+    assert denied.status_code == 409
+    assert denied.json()["detail"]["code"] == "MESSAGING_UNAVAILABLE"
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 0
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 0
+
+    # The opposite direction is deliberately insufficient.
+    assert (
+        await client.post(
+            "/api/v1/follows/profiles/r5d-recipient",
+            headers=sender_headers,
+            json={},
+        )
+    ).status_code == 200
+    assert (
+        await _start(
+            client,
+            sender_headers,
+            target_handle="r5d-recipient",
+            body="Wrong Follow direction remains denied.",
+        )
+    ).status_code == 409
+
+    await _logout(client, sender_headers)
+    recipient_headers = await _login(client, email="r5d-recipient@example.com")
+    assert (
+        await client.post(
+            "/api/v1/follows/profiles/r5d-sender",
+            headers=recipient_headers,
+            json={},
+        )
+    ).status_code == 200
+    await _logout(client, recipient_headers)
+    sender_headers = await _login(client, email="r5d-sender@example.com")
+
+    allowed_preflight = await client.get(
+        "/api/v1/direct-conversations/by-participant/r5d-recipient"
+    )
+    assert allowed_preflight.json()["new_conversation_available"] is True
+
+    # Preflight is advisory: losing the exact recipient -> sender Follow before Send
+    # must fail atomically instead of falling back to the opposite Follow direction.
+    await _logout(client, sender_headers)
+    recipient_headers = await _login(client, email="r5d-recipient@example.com")
+    assert (
+        await client.request(
+            "DELETE",
+            "/api/v1/follows/profiles/r5d-sender",
+            headers=recipient_headers,
+            json={},
+        )
+    ).status_code == 200
+    await _logout(client, recipient_headers)
+    sender_headers = await _login(client, email="r5d-sender@example.com")
+    stale_follow = await _start(
+        client,
+        sender_headers,
+        target_handle="r5d-recipient",
+        body="A stale Follow preflight cannot authorize Send.",
+    )
+    assert stale_follow.status_code == 409
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 0
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 0
+
+    await _logout(client, sender_headers)
+    recipient_headers = await _login(client, email="r5d-recipient@example.com")
+    assert (
+        await client.post(
+            "/api/v1/follows/profiles/r5d-sender",
+            headers=recipient_headers,
+            json={},
+        )
+    ).status_code == 200
+    await _logout(client, recipient_headers)
+    sender_headers = await _login(client, email="r5d-sender@example.com")
+    assert (await client.get("/api/v1/direct-conversations/by-participant/r5d-recipient")).json()[
+        "new_conversation_available"
+    ] is True
+
+    # The recipient policy is rechecked under its row lock immediately before commit.
+    async with database.sessions.begin() as session:
+        recipient_profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == recipient_id)
+        )
+        assert recipient_profile is not None
+        recipient_profile.incoming_message_policy = "nobody"
+    stale_policy = await _start(
+        client,
+        sender_headers,
+        target_handle="r5d-recipient",
+        body="A stale policy preflight cannot authorize Send.",
+    )
+    assert stale_policy.status_code == 409
+    async with database.sessions.begin() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 0
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 0
+        recipient_profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == recipient_id)
+        )
+        assert recipient_profile is not None
+        recipient_profile.incoming_message_policy = "people_i_follow"
+
+    created = await _start(
+        client,
+        sender_headers,
+        target_handle="r5d-recipient",
+        body="Recipient follows sender, so this is allowed.",
+    )
+    assert created.status_code == 201, created.text
+    conversation_id = created.json()["conversation"]["id"]
+
+    # Preference changes do not retroactively close an established conversation.
+    async with database.sessions.begin() as session:
+        recipient_profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == recipient_id)
+        )
+        assert recipient_profile is not None
+        recipient_profile.incoming_message_policy = "nobody"
+    lookup = await client.get("/api/v1/direct-conversations/by-participant/r5d-recipient")
+    assert lookup.json()["conversation"]["id"] == conversation_id
+    assert lookup.json()["reason"] == "existing"
+    continued = await client.post(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        headers=sender_headers,
+        json={"body": "Existing history continues.", "client_message_id": str(uuid4())},
+    )
+    assert continued.status_code == 200, continued.text
+
+
+@pytest.mark.integration
+async def test_preflight_explains_only_the_viewers_missing_public_profile(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    target_headers, _target_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="r5d-preflight-target@example.com",
+        handle="r5d-preflight-target",
+    )
+    await _logout(client, target_headers)
+    no_profile_headers = await _register_verify_login(
+        client,
+        database,
+        settings,
+        email="r5d-no-profile@example.com",
+    )
+    preflight = await client.get("/api/v1/direct-conversations/by-participant/r5d-preflight-target")
+    assert preflight.status_code == 200
+    assert preflight.json() == {
+        "conversation": None,
+        "new_conversation_available": False,
+        "reason": "viewer_profile_required",
+    }
+    rejected = await _start(
+        client,
+        no_profile_headers,
+        target_handle="r5d-preflight-target",
+        body="No public identity must still fail server-side.",
+    )
+    assert rejected.status_code == 409
+    assert rejected.json()["detail"]["code"] == "MESSAGING_UNAVAILABLE"
 
 
 @pytest.mark.integration
@@ -525,6 +737,7 @@ async def test_contextual_exchange_message_is_authorized_live_retry_safe_and_set
         settings,
         email="i1-owner@example.com",
         handle="i1-owner",
+        incoming_message_policy="nobody",
     )
     async with database.sessions() as session:
         owner = await session.get(User, owner_id)

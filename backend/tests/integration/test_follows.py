@@ -1,5 +1,8 @@
 """P5.1 one-way follow model, lifecycle, and privacy integration tests."""
 
+import base64
+import json
+
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
@@ -9,6 +12,7 @@ from tests.integration.test_public_collection_views import (
     _create_item,
     _profile_and_default_collection,
 )
+from tests.integration.test_saved_content import _login
 
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
@@ -23,6 +27,7 @@ from scale_model_collection.models import (
     ShareLink,
     SocialActivity,
     User,
+    UserBlock,
     UserStatus,
 )
 
@@ -450,3 +455,170 @@ async def test_following_list_is_bounded_deterministic_and_contains_only_safe_pr
         "is_catalogue_reviewer",
     ):
         assert forbidden not in first_page.text + second_page.text
+
+
+@pytest.mark.integration
+async def test_incoming_followers_are_private_bounded_neutral_and_exactly_removable(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    target_headers, _collection = await _profile_and_default_collection(
+        client,
+        database,
+        settings,
+        email="incoming-target@example.com",
+        handle="incoming-target",
+    )
+    await _logout(client, target_headers)
+
+    active_headers, _active_collection = await _profile_and_default_collection(
+        client,
+        database,
+        settings,
+        email="incoming-active@example.com",
+        handle="incoming-active",
+    )
+    assert (
+        await client.post(
+            "/api/v1/follows/profiles/incoming-target",
+            headers=active_headers,
+            json={},
+        )
+    ).status_code == 200
+    await _logout(client, active_headers)
+
+    private_headers = await _register_verify_login(
+        client,
+        database,
+        settings,
+        email="incoming-private@example.com",
+    )
+    assert (
+        await client.post(
+            "/api/v1/follows/profiles/incoming-target",
+            headers=private_headers,
+            json={},
+        )
+    ).status_code == 200
+    await _logout(client, private_headers)
+
+    target_headers = await _login(client, email="incoming-target@example.com")
+    first = await client.get("/api/v1/follows/incoming", params={"page_size": 1})
+    assert first.status_code == 200, first.text
+    assert first.json()["total"] == 2
+    assert first.json()["next_cursor"]
+    second = await client.get(
+        "/api/v1/follows/incoming",
+        params={"page_size": 1, "cursor": first.json()["next_cursor"]},
+    )
+    assert second.status_code == 200, second.text
+    rows = first.json()["items"] + second.json()["items"]
+    assert len({row["relationship_id"] for row in rows}) == 2
+    available = next(row for row in rows if row["available"])
+    neutral = next(row for row in rows if not row["available"])
+    assert available["profile"] == {
+        "handle": "incoming-active",
+        "display_name": "Collector incoming-active",
+        "profile_path": "/u/incoming-active",
+    }
+    assert neutral["profile"] is None
+    assert "incoming-private@example.com" not in first.text + second.text
+    assert "owner_user_id" not in first.text + second.text
+
+    malformed = await client.get("/api/v1/follows/incoming", params={"cursor": "bad"})
+    assert malformed.status_code == 422
+    assert malformed.json()["detail"]["code"] == "FOLLOWERS_CURSOR_INVALID"
+    wrong_context = base64.urlsafe_b64encode(
+        json.dumps(
+            {
+                "v": 1,
+                "kind": "outgoing_following",
+                "at": available["followed_at"],
+                "id": available["relationship_id"],
+            }
+        ).encode()
+    ).decode()
+    context_mismatch = await client.get(
+        "/api/v1/follows/incoming", params={"cursor": wrong_context}
+    )
+    assert context_mismatch.status_code == 422
+    assert context_mismatch.json()["detail"]["code"] == "FOLLOWERS_CURSOR_INVALID"
+
+    async with database.sessions.begin() as session:
+        target = await session.scalar(
+            select(User).where(User.email == "incoming-target@example.com")
+        )
+        active = await session.scalar(
+            select(User).where(User.email == "incoming-active@example.com")
+        )
+        assert target is not None and active is not None
+        session.add(UserBlock(blocker_user_id=target.id, blocked_user_id=active.id))
+    blocked_rows = (await client.get("/api/v1/follows/incoming")).json()["items"]
+    blocked_active = next(
+        row for row in blocked_rows if row["relationship_id"] == available["relationship_id"]
+    )
+    assert blocked_active["available"] is False
+    assert blocked_active["profile"] is None
+
+    await _logout(client, target_headers)
+    active_headers = await _login(client, email="incoming-active@example.com")
+    blocked_state = await client.get("/api/v1/follows/profiles/incoming-target/state")
+    assert blocked_state.json() == {
+        "is_following": True,
+        "may_follow": False,
+        "reason": "unavailable",
+    }
+    blocked_retry = await client.post(
+        "/api/v1/follows/profiles/incoming-target",
+        headers=active_headers,
+        json={},
+    )
+    assert blocked_retry.status_code == 404
+    await _logout(client, active_headers)
+
+    foreign_headers = await _register_verify_login(
+        client,
+        database,
+        settings,
+        email="incoming-foreign@example.com",
+    )
+    assert (await client.get("/api/v1/follows/incoming")).json()["total"] == 0
+    assert (
+        await client.request(
+            "DELETE",
+            f"/api/v1/follows/incoming/{neutral['relationship_id']}",
+            headers=foreign_headers,
+            json={},
+        )
+    ).status_code == 204
+    await _logout(client, foreign_headers)
+
+    target_headers = await _login(client, email="incoming-target@example.com")
+    removed = await client.request(
+        "DELETE",
+        f"/api/v1/follows/incoming/{neutral['relationship_id']}",
+        headers=target_headers,
+        json={},
+    )
+    assert removed.status_code == 204
+    assert (await client.get("/api/v1/follows/incoming")).json()["total"] == 1
+    await _logout(client, target_headers)
+
+    private_headers = await _login(client, email="incoming-private@example.com")
+    assert (
+        await client.post(
+            "/api/v1/follows/profiles/incoming-target",
+            headers=private_headers,
+            json={},
+        )
+    ).status_code == 200
+    await _logout(client, private_headers)
+    target_headers = await _login(client, email="incoming-target@example.com")
+    refollowed = (await client.get("/api/v1/follows/incoming")).json()["items"]
+    new_private = next(
+        row for row in refollowed if row["relationship_id"] != available["relationship_id"]
+    )
+    assert new_private["relationship_id"] != neutral["relationship_id"]
+
+    await _logout(client, target_headers)
+    assert (await client.get("/api/v1/follows/incoming")).status_code == 401

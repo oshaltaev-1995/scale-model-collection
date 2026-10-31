@@ -570,6 +570,84 @@ async def test_owner_update_is_stale_safe_and_deactivation_or_disabled_account_h
 
 
 @pytest.mark.integration
+async def test_incoming_message_policy_is_owner_only_stale_safe_and_independent(
+    profile_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = profile_context
+    headers = await _register_verify_login(
+        client, database, settings, email="message-policy-owner@example.com"
+    )
+    created = await client.post(
+        "/api/v1/public-profile",
+        headers=headers,
+        json=_profile_payload("message-policy-owner"),
+    )
+    assert created.status_code == 201, created.text
+    assert created.json()["incoming_message_policy"] == "people_i_follow"
+
+    directory = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "expected_updated_at": created.json()["updated_at"],
+            "directory_discoverable": True,
+        },
+    )
+    assert directory.status_code == 200, directory.text
+    changed = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "expected_updated_at": directory.json()["updated_at"],
+            "incoming_message_policy": "any_active_profile",
+        },
+    )
+    assert changed.status_code == 200, changed.text
+    assert changed.json()["incoming_message_policy"] == "any_active_profile"
+    assert changed.json()["directory_discoverable"] is True
+    assert changed.json()["display_name"] == "Коллекционер 43"
+
+    unrelated = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "expected_updated_at": changed.json()["updated_at"],
+            "location": "Espoo, Finland",
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
+            },
+        },
+    )
+    assert unrelated.status_code == 200, unrelated.text
+    assert unrelated.json()["incoming_message_policy"] == "any_active_profile"
+
+    stale = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "expected_updated_at": directory.json()["updated_at"],
+            "incoming_message_policy": "nobody",
+        },
+    )
+    assert stale.status_code == 409
+    invalid = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "expected_updated_at": unrelated.json()["updated_at"],
+            "incoming_message_policy": "followers",
+        },
+    )
+    assert invalid.status_code == 422
+
+    public = await client.get("/api/v1/public-profiles/message-policy-owner")
+    assert public.status_code == 200
+    assert "incoming_message_policy" not in public.json()
+
+
+@pytest.mark.integration
 async def test_owner_boundary_csrf_and_database_cardinality_fail_closed(
     profile_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

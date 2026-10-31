@@ -288,14 +288,19 @@ async def test_directory_search_is_allowlisted_unicode_literal_and_keyset_bounde
 
 
 @pytest.mark.integration
-async def test_directory_display_name_case_matching_uses_database_unicode_semantics(
+async def test_directory_display_name_case_matching_is_consistent_with_database_locale(
     directory_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
     client, database, settings = directory_context
     for suffix, display_name in (
         ("ipek-a", "İpek"),
-        ("ipek-b", "İpek"),
-        ("greek", "ΟΣ"),
+        ("ipek-b", "İPEK"),
+        ("weiss-a", "Weiß"),
+        ("weiss-b", "WEIẞ"),
+        ("greek-final", "ος"),
+        ("greek-upper", "ΟΣ"),
+        ("nikos-final", "Νίκος"),
+        ("nikos-upper", "ΝΊΚΟΣ"),
     ):
         await _create_profile(
             client,
@@ -323,9 +328,45 @@ async def test_directory_display_name_case_matching_uses_database_unicode_semant
     assert later.status_code == 200, later.text
     assert [item["handle"] for item in later.json()["items"]] == ["unrelated-ipek-b"]
 
-    greek = await client.get("/api/v1/collectors", params={"q": "ος"})
+    weiss = await client.get(
+        "/api/v1/collectors",
+        params={"q": "WEIẞ", "page_size": 1},
+    )
+    assert weiss.status_code == 200, weiss.text
+    assert [item["handle"] for item in weiss.json()["items"]] == ["unrelated-weiss-a"]
+    assert weiss.json()["query"] == "weiß"
+    weiss_cursor = weiss.json()["next_cursor"]
+    assert weiss_cursor
+    weiss_later = await client.get(
+        "/api/v1/collectors",
+        params={"q": weiss.json()["query"], "page_size": 1, "cursor": weiss_cursor},
+    )
+    assert weiss_later.status_code == 200, weiss_later.text
+    assert [item["handle"] for item in weiss_later.json()["items"]] == ["unrelated-weiss-b"]
+    wrong_query = await client.get(
+        "/api/v1/collectors",
+        params={"q": "weiss", "page_size": 1, "cursor": weiss_cursor},
+    )
+    assert wrong_query.status_code == 422, wrong_query.text
+    assert wrong_query.json()["detail"]["code"] == "COLLECTOR_DIRECTORY_CURSOR_INVALID"
+
+    greek = await client.get("/api/v1/collectors", params={"q": "ΟΣ"})
     assert greek.status_code == 200, greek.text
-    assert [item["handle"] for item in greek.json()["items"]] == ["unrelated-greek"]
+    assert greek.json()["query"] == "οσ"
+    assert [item["handle"] for item in greek.json()["items"]] == [
+        "unrelated-greek-final",
+        "unrelated-greek-upper",
+        "unrelated-nikos-final",
+        "unrelated-nikos-upper",
+    ]
+
+    nikos = await client.get("/api/v1/collectors", params={"q": "ΝΊΚΟΣ"})
+    assert nikos.status_code == 200, nikos.text
+    assert nikos.json()["query"] == "νίκοσ"
+    assert [item["handle"] for item in nikos.json()["items"]] == [
+        "unrelated-nikos-final",
+        "unrelated-nikos-upper",
+    ]
 
     async with database.engine.connect() as connection:
         locale = (
@@ -661,8 +702,8 @@ async def test_directory_10k_projection_stays_page_bounded(
             "AND (jsonb_array_length(p.links_json) = 0 "
             "OR current_consent.fields_json @> '[\"links\"]'::jsonb)) "
             "AND (p.normalized_handle LIKE 'benchmark%' "
-            "OR regexp_replace(translate(casefold(normalize(p.display_name, NFKC)), "
-            "chr(775), ''), "
+            "OR regexp_replace(replace(replace(lower(normalize(p.display_name, NFKC)), "
+            "chr(775), ''), chr(962), chr(963)), "
             "'[[:space:]]+', ' ', 'g') LIKE '%benchmark%') "
             "AND (CAST(:after_handle AS text) IS NULL "
             "OR p.normalized_handle > CAST(:after_handle AS text)) "

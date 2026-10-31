@@ -209,6 +209,14 @@ export const routes: Routes = [
       import('./following/following-page').then((module) => module.FollowingPage),
   },
   {
+    path: 'collectors',
+    canActivate: [authenticatedGuard],
+    loadComponent: () =>
+      import('./collectors/collector-directory-page').then(
+        (module) => module.CollectorDirectoryPageComponent,
+      ),
+  },
+  {
     path: 'saved',
     canActivate: [authenticatedGuard],
     loadComponent: () => import('./saved/saved-page').then((module) => module.SavedPage),

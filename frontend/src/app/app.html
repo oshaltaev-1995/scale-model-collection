@@ -171,6 +171,15 @@
       ><span i18n="@@navFollowing">Following</span></a
     >
     <a
+      data-nav-icon="following"
+      routerLink="/collectors"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navCollectors">Find collectors</span></a
+    >
+    <a
       data-nav-icon="saved"
       routerLink="/saved"
       routerLinkActive="active"

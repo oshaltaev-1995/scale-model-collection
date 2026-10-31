@@ -61,6 +61,33 @@
         }
       </div>
 
+      @if (profile()) {
+        <section class="directory-preference" aria-labelledby="directory-preference-heading">
+          <div>
+            <h2 id="directory-preference-heading" i18n="@@collectorDirectoryPreferenceHeading">
+              Collector search
+            </h2>
+            <p i18n="@@collectorDirectoryPreferenceBody">
+              Let eligible Closed Alpha collectors find this profile by its public handle or display
+              name. Turning this off does not hide an active profile from its direct link.
+            </p>
+            <a routerLink="/collectors" i18n="@@collectorDirectoryOpen">Open collector search</a>
+          </div>
+          <label class="directory-toggle">
+            <input
+              type="checkbox"
+              name="directoryDiscoverable"
+              [checked]="directoryDiscoverable()"
+              [disabled]="savingDirectory()"
+              (change)="setDirectoryDiscoverable($any($event.target))"
+            />
+            <span i18n="@@collectorDirectoryPreferenceLabel"
+              >Show my profile in collector search</span
+            >
+          </label>
+        </section>
+      }
+
       <div class="field-grid">
         <label>
           <span i18n="@@publicProfileHandle">Public handle</span>

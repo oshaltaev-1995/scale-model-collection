@@ -1,0 +1,148 @@
+<section class="collector-directory">
+  <header class="directory-heading">
+    <div>
+      <p class="ui-eyebrow" i18n="@@collectorDirectoryEyebrow">Closed Alpha community</p>
+      <h1 id="collector-directory-heading" tabindex="-1" i18n="@@collectorDirectoryHeading">
+        Find collectors
+      </h1>
+      <p i18n="@@collectorDirectoryIntroduction">
+        Search profiles whose owners chose to appear here. Finding a profile does not unlock private
+        collections or contact options.
+      </p>
+    </div>
+    <a class="secondary-link" routerLink="/profile" i18n="@@collectorDirectoryManageProfile"
+      >Manage my profile</a
+    >
+  </header>
+
+  <form class="search-panel ui-surface" (ngSubmit)="applySearch()">
+    <label for="collector-search" i18n="@@collectorDirectorySearchLabel"
+      >Handle or display name</label
+    >
+    <div class="search-row">
+      <input
+        id="collector-search"
+        name="collectorSearch"
+        [(ngModel)]="draftQuery"
+        maxlength="80"
+        autocomplete="off"
+        placeholder="@handle or name"
+        i18n-placeholder="@@collectorDirectorySearchPlaceholder"
+      />
+      <button type="submit" class="primary-action" i18n="@@searchAction">Search</button>
+      @if (appliedQuery() || draftQuery) {
+        <button type="button" class="secondary-action" (click)="clearSearch()" i18n="@@clearAction">
+          Clear
+        </button>
+      }
+    </div>
+  </form>
+
+  @if (error()) {
+    <div class="directory-message error" role="alert">
+      <p>{{ error() }}</p>
+      @if (invalidState()) {
+        <button
+          type="button"
+          class="secondary-action"
+          (click)="clearSearch()"
+          i18n="@@collectorDirectoryNewSearch"
+        >
+          Start a new search
+        </button>
+      } @else if (appliedQuery()) {
+        <button type="button" class="secondary-action" (click)="retry()" i18n="@@retryAction">
+          Retry
+        </button>
+      }
+    </div>
+  }
+
+  @if (!appliedQuery() && !invalidState()) {
+    <div class="directory-state ui-surface">
+      <h2 i18n="@@collectorDirectoryStartHeading">Search by name or handle</h2>
+      <p i18n="@@collectorDirectoryStartBody">
+        Results include only active profiles that explicitly opted in. You can search without
+        creating your own public profile.
+      </p>
+    </div>
+  } @else if (loading()) {
+    <p class="directory-state ui-surface" role="status" i18n="@@collectorDirectoryLoading">
+      Searching collectors…
+    </p>
+  } @else if (result(); as page) {
+    <div class="results-heading">
+      <div>
+        <p class="ui-eyebrow" i18n="@@collectorDirectoryResultsEyebrow">Search results</p>
+        <h2>{{ page.query }}</h2>
+      </div>
+      <button type="button" class="text-action" (click)="refresh()" i18n="@@refreshAction">
+        Refresh
+      </button>
+    </div>
+    @if (!page.items.length) {
+      <div class="directory-state ui-surface">
+        <h2 i18n="@@collectorDirectoryNoResultsHeading">No opted-in profiles found</h2>
+        <p i18n="@@collectorDirectoryNoResultsBody">
+          Try another name or handle. Profiles available by direct link may not appear in search.
+        </p>
+      </div>
+    } @else {
+      <ul class="collector-list">
+        @for (collector of page.items; track collector.handle) {
+          <li
+            class="collector-card ui-surface"
+            tabindex="-1"
+            [attr.data-collector-handle]="collector.handle"
+          >
+            <span class="collector-initial" aria-hidden="true">{{
+              collector.display_name.trim().charAt(0).toLocaleUpperCase() || '•'
+            }}</span>
+            <div>
+              <h2>
+                <a
+                  [routerLink]="['/u', collector.handle]"
+                  [queryParams]="profileQuery(collector.handle)"
+                  >{{ collector.display_name }}</a
+                >
+              </h2>
+              <p>&#64;{{ collector.handle }}</p>
+            </div>
+            <a
+              class="secondary-link"
+              [routerLink]="['/u', collector.handle]"
+              [queryParams]="profileQuery(collector.handle)"
+              i18n="@@collectorDirectoryViewProfile"
+              >View profile</a
+            >
+          </li>
+        }
+      </ul>
+    }
+    @if (cursor() || page.next_cursor) {
+      <nav
+        class="directory-pagination"
+        aria-label="Collector search pages"
+        i18n-aria-label="@@collectorDirectoryPages"
+      >
+        @if (cursor()) {
+          <button
+            type="button"
+            class="secondary-action"
+            (click)="previousPage()"
+            i18n="@@previousPage"
+          >
+            Previous
+          </button>
+        } @else {
+          <span></span>
+        }
+        @if (page.next_cursor) {
+          <button type="button" class="secondary-action" (click)="nextPage()" i18n="@@nextPage">
+            Next
+          </button>
+        }
+      </nav>
+    }
+  }
+</section>

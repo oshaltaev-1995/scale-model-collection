@@ -31,10 +31,12 @@ import {
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CommunityPostCard } from '../community/community-post-card';
+import { CollectorDirectoryReturnLink } from '../ui/collector-directory-return-link';
 
 @Component({
   imports: [
     CommunityPostCard,
+    CollectorDirectoryReturnLink,
     DatePipe,
     DialogFocusDirective,
     ExchangeMessageDialog,

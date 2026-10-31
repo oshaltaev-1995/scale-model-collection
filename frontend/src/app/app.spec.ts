@@ -264,6 +264,7 @@ describe('App', () => {
     expect(communityLinks).toEqual([
       'Community',
       'Following',
+      'Find collectors',
       'Saved',
       'Messages99+',
       'Notifications',

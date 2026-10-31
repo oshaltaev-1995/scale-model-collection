@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { PublicProfileService } from '../core/public-profile.service';
@@ -8,8 +8,10 @@ import { ProfilePage } from './profile-page';
 
 describe('ProfilePage', () => {
   let fixture: ComponentFixture<ProfilePage>;
+  const update = vi.fn();
 
   beforeEach(async () => {
+    update.mockReset();
     await TestBed.configureTestingModule({
       imports: [ProfilePage],
       providers: [
@@ -19,7 +21,7 @@ describe('ProfilePage', () => {
           useValue: {
             getOwn: () => of(profile()),
             create: vi.fn(),
-            update: vi.fn(),
+            update,
             revokePublicationConsent: vi.fn(),
             isNotFound: () => false,
             errorMessage: () => 'Profile unavailable',
@@ -44,6 +46,54 @@ describe('ProfilePage', () => {
     const confirmation = root.querySelector<HTMLInputElement>('[name="consentConfirmed"]');
     expect(confirmation?.checked).toBe(false);
     expect(root.textContent).toContain('This is separate from the Terms.');
+    expect(root.textContent).toContain('Show my profile in collector search');
+    expect(root.textContent).toContain('does not hide an active profile from its direct link');
+  });
+
+  it('updates only the directory preference without discarding an unsaved profile draft', async () => {
+    update.mockReturnValueOnce(
+      of({
+        ...profile(),
+        directory_discoverable: true,
+        updated_at: '2026-09-17T00:01:00Z',
+      }),
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    const displayName = root.querySelector<HTMLInputElement>('[name="displayName"]');
+    const directory = root.querySelector<HTMLInputElement>('[name="directoryDiscoverable"]');
+    expect(displayName).not.toBeNull();
+    expect(directory).not.toBeNull();
+    displayName!.value = 'Unsaved collector draft';
+    displayName!.dispatchEvent(new Event('input'));
+    directory!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(update).toHaveBeenCalledWith({
+      expected_updated_at: '2026-09-17T00:00:00Z',
+      directory_discoverable: true,
+    });
+    expect(root.querySelector<HTMLInputElement>('[name="displayName"]')?.value).toBe(
+      'Unsaved collector draft',
+    );
+    expect(root.textContent).toContain('can now appear in collector search');
+  });
+
+  it('keeps the stored preference and draft intact when the preference save fails', async () => {
+    update.mockReturnValueOnce(throwError(() => new Error('offline')));
+    const root = fixture.nativeElement as HTMLElement;
+    const displayName = root.querySelector<HTMLInputElement>('[name="displayName"]');
+    const directory = root.querySelector<HTMLInputElement>('[name="directoryDiscoverable"]');
+    displayName!.value = 'Draft survives failure';
+    displayName!.dispatchEvent(new Event('input'));
+    directory!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(directory!.checked).toBe(false);
+    expect(displayName!.value).toBe('Draft survives failure');
+    expect(root.textContent).toContain('Profile unavailable');
+    expect(root.textContent).not.toContain('can now appear in collector search');
   });
 });
 
@@ -57,6 +107,7 @@ function profile() {
     links: [],
     joined_at: '2026-09-17T00:00:00Z',
     status: 'active' as const,
+    directory_discoverable: false,
     updated_at: '2026-09-17T00:00:00Z',
     publication_consent_version: '2026-10-17',
     publication_consent_fields: ['handle', 'display_name'],

@@ -29298,6 +29298,36 @@
       <trans-unit id="savedReturn" datatype="html"><source> ← Back to Saved </source></trans-unit>
       <trans-unit id="savedReturnFirstPage" datatype="html"><source>Return to first page</source></trans-unit>
       <trans-unit id="savedStateInvalid" datatype="html"><source>This Saved view is no longer valid. Return to the first page.</source></trans-unit>
+      <trans-unit id="navCollectors" datatype="html"><source>Find collectors</source></trans-unit>
+      <trans-unit id="clearAction" datatype="html"><source> Clear </source></trans-unit>
+      <trans-unit id="collectorDirectoryEyebrow" datatype="html"><source>Closed Alpha community</source></trans-unit>
+      <trans-unit id="collectorDirectoryHeading" datatype="html"><source> Find collectors </source></trans-unit>
+      <trans-unit id="collectorDirectoryIntroduction" datatype="html"><source> Search profiles whose owners chose to appear here. Finding a profile does not unlock private collections or contact options. </source></trans-unit>
+      <trans-unit id="collectorDirectoryManageProfile" datatype="html"><source>Manage my profile</source></trans-unit>
+      <trans-unit id="collectorDirectorySearchLabel" datatype="html"><source>Handle or display name</source></trans-unit>
+      <trans-unit id="collectorDirectorySearchPlaceholder" datatype="html"><source>@handle or name</source></trans-unit>
+      <trans-unit id="collectorDirectoryNewSearch" datatype="html"><source> Start a new search </source></trans-unit>
+      <trans-unit id="collectorDirectoryStartHeading" datatype="html"><source>Search by name or handle</source></trans-unit>
+      <trans-unit id="collectorDirectoryStartBody" datatype="html"><source> Results include only active profiles that explicitly opted in. You can search without creating your own public profile. </source></trans-unit>
+      <trans-unit id="collectorDirectoryLoading" datatype="html"><source> Searching collectors… </source></trans-unit>
+      <trans-unit id="collectorDirectoryResultsEyebrow" datatype="html"><source>Search results</source></trans-unit>
+      <trans-unit id="collectorDirectoryNoResultsHeading" datatype="html"><source>No opted-in profiles found</source></trans-unit>
+      <trans-unit id="collectorDirectoryNoResultsBody" datatype="html"><source> Try another name or handle. Profiles available by direct link may not appear in search. </source></trans-unit>
+      <trans-unit id="collectorDirectoryViewProfile" datatype="html"><source>View profile</source></trans-unit>
+      <trans-unit id="collectorDirectoryPages" datatype="html"><source>Collector search pages</source></trans-unit>
+      <trans-unit id="collectorDirectoryStateInvalid" datatype="html"><source>This collector search link is not valid. Start a new search.</source></trans-unit>
+      <trans-unit id="collectorDirectoryQueryInvalid" datatype="html"><source>Enter at least 2 characters and no more than 80.</source></trans-unit>
+      <trans-unit id="collectorDirectoryPageInvalid" datatype="html"><source>This result page is no longer valid. Return to the first page.</source></trans-unit>
+      <trans-unit id="collectorDirectoryLegalRequired" datatype="html"><source>Accept the current Terms and Privacy Notice before using collector search.</source></trans-unit>
+      <trans-unit id="collectorDirectoryNotEligible" datatype="html"><source>Collector search is available to eligible Closed Alpha participants.</source></trans-unit>
+      <trans-unit id="collectorDirectoryUnavailable" datatype="html"><source>Collector search is temporarily unavailable. Try again.</source></trans-unit>
+      <trans-unit id="collectorDirectoryPreferenceHeading" datatype="html"><source> Collector search </source></trans-unit>
+      <trans-unit id="collectorDirectoryPreferenceBody" datatype="html"><source> Let eligible Closed Alpha collectors find this profile by its public handle or display name. Turning this off does not hide an active profile from its direct link. </source></trans-unit>
+      <trans-unit id="collectorDirectoryOpen" datatype="html"><source>Open collector search</source></trans-unit>
+      <trans-unit id="collectorDirectoryPreferenceLabel" datatype="html"><source>Show my profile in collector search</source></trans-unit>
+      <trans-unit id="collectorDirectoryOptInSaved" datatype="html"><source>Your profile can now appear in collector search.</source></trans-unit>
+      <trans-unit id="collectorDirectoryOptOutSaved" datatype="html"><source>Your profile was removed from collector search. Its direct public link still works while the profile remains active.</source></trans-unit>
+      <trans-unit id="collectorDirectoryReturn" datatype="html"><source> ← Back to collector search </source></trans-unit>
     </body>
   </file>
 </xliff>

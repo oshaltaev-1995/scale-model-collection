@@ -1,4 +1,5 @@
 <section class="public-profile-page">
+  <app-collector-directory-return-link />
   @if (loading()) {
     <p class="profile-card ui-surface" i18n="@@publicProfileLoading">Loading public profile…</p>
   } @else if (notFound()) {

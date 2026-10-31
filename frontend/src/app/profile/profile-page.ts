@@ -24,6 +24,8 @@ export class ProfilePage implements OnInit {
   protected readonly profile = signal<OwnerPublicProfile | null>(null);
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
+  protected readonly savingDirectory = signal(false);
+  protected readonly directoryDiscoverable = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
 
@@ -146,6 +148,41 @@ export class ProfilePage implements OnInit {
       });
   }
 
+  protected setDirectoryDiscoverable(control: HTMLInputElement): void {
+    const current = this.profile();
+    if (!current || this.savingDirectory()) return;
+    const discoverable = control.checked;
+    const storedPreference = current.directory_discoverable;
+    this.directoryDiscoverable.set(discoverable);
+    this.savingDirectory.set(true);
+    this.error.set('');
+    this.notice.set('');
+    this.profiles
+      .update({
+        expected_updated_at: current.updated_at,
+        directory_discoverable: discoverable,
+      })
+      .pipe(finalize(() => this.savingDirectory.set(false)))
+      .subscribe({
+        next: (profile) => {
+          // This preference is independent from the editable profile draft. Adopt only the
+          // authoritative profile metadata so an unsaved biography or link edit is not lost.
+          this.profile.set(profile);
+          this.directoryDiscoverable.set(profile.directory_discoverable);
+          this.notice.set(
+            discoverable
+              ? $localize`:@@collectorDirectoryOptInSaved:Your profile can now appear in collector search.`
+              : $localize`:@@collectorDirectoryOptOutSaved:Your profile was removed from collector search. Its direct public link still works while the profile remains active.`,
+          );
+        },
+        error: (error) => {
+          this.directoryDiscoverable.set(storedPreference);
+          control.checked = storedPreference;
+          this.error.set(this.profiles.errorMessage(error));
+        },
+      });
+  }
+
   protected toggleConsentField(field: PublicationField, checked: boolean): void {
     if (checked) this.consentFields.add(field);
     else this.consentFields.delete(field);
@@ -191,6 +228,7 @@ export class ProfilePage implements OnInit {
 
   private applyProfile(profile: OwnerPublicProfile): void {
     this.profile.set(profile);
+    this.directoryDiscoverable.set(profile.directory_discoverable);
     this.handle = profile.handle;
     this.displayName = profile.display_name;
     this.bio = profile.bio ?? '';

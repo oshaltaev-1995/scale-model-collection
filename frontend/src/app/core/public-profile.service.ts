@@ -23,6 +23,7 @@ export interface PublicProfile {
 
 export interface OwnerPublicProfile extends PublicProfile {
   status: 'active' | 'inactive';
+  directory_discoverable: boolean;
   updated_at: string;
   publication_consent_version: string | null;
   publication_consent_fields: string[];
@@ -75,6 +76,7 @@ export interface UpdatePublicProfileInput {
   interests?: string[];
   links?: PublicProfileLink[];
   active?: boolean;
+  directory_discoverable?: boolean;
   publication_consent?: PublicationConsentInput;
 }
 

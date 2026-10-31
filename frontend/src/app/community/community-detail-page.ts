@@ -12,11 +12,12 @@ import {
   CommunityService,
 } from '../core/community.service';
 import { CommunityPostCard } from './community-post-card';
+import { SavedReturnLink } from '../ui/saved-return-link';
 
 type DetailLoad = { post: CommunityPost; error: null } | { post: null; error: string };
 
 @Component({
-  imports: [CommunityPostCard, DatePipe, FormsModule, RouterLink],
+  imports: [CommunityPostCard, DatePipe, FormsModule, RouterLink, SavedReturnLink],
   selector: 'app-community-detail-page',
   styleUrl: './community-detail-page.scss',
   templateUrl: './community-detail-page.html',

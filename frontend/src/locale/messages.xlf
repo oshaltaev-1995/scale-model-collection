@@ -21424,7 +21424,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="savedIntroduction" datatype="html">
-        <source> Saved keeps public collector content for later. Wishlist tracks models you may want to acquire. </source>
+        <source> Items, Collections and Posts you want to return to. Wishlist remains for models you may want to acquire. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/saved/saved-page.html</context>
           <context context-type="linenumber">7,10</context>
@@ -21473,28 +21473,28 @@
         </context-group>
       </trans-unit>
       <trans-unit id="savedEmptyHeading" datatype="html">
-        <source>Nothing saved yet</source>
+        <source>Nothing saved here yet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/saved/saved-page.html</context>
           <context context-type="linenumber">54,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="savedEmptyBody" datatype="html">
-        <source>Save public collections or items to find them here later.</source>
+        <source> Save a public Item, Collection or Community Post to find it here later. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/saved/saved-page.html</context>
           <context context-type="linenumber">55,57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="savedCollectionKind" datatype="html">
-        <source>Public collection</source>
+        <source>Collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/saved/saved-page.html</context>
           <context context-type="linenumber">71,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="savedItemKind" datatype="html">
-        <source>Public item</source>
+        <source>Physical item</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/saved/saved-page.html</context>
           <context context-type="linenumber">82,84</context>
@@ -21508,14 +21508,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="savedUnavailable" datatype="html">
-        <source>Content unavailable</source>
+        <source>Currently unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/saved/saved-page.html</context>
           <context context-type="linenumber">109,110</context>
         </context-group>
       </trans-unit>
       <trans-unit id="savedUnavailableBody" datatype="html">
-        <source> No title, owner, image, or reason is shown while this content is unavailable. </source>
+        <source> This private reference is kept without showing its title, owner, image or reason. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/saved/saved-page.html</context>
           <context context-type="linenumber">111,112</context>
@@ -29285,6 +29285,19 @@
       <trans-unit id="itemRecoveryExpired" datatype="html"><source>The 30-day recovery period has ended. This item can no longer be restored.</source></trans-unit>
       <trans-unit id="itemRecoveryExpiredShort" datatype="html"><source> Recovery period ended </source></trans-unit>
       <trans-unit id="itemRemovalStale" datatype="html"><source>The item changed in another session. Review its current state before trying again.</source></trans-unit>
+      <trans-unit id="communityOpenSavedPosts" datatype="html"><source> Open Saved Posts </source></trans-unit>
+      <trans-unit id="communitySavedMoved" datatype="html"><source> All saved Items, Collections and Posts now live together. </source></trans-unit>
+      <trans-unit id="savedAllUnavailable" datatype="html"><source> These saved references are currently unavailable. You can keep them or remove them. </source></trans-unit>
+      <trans-unit id="savedOpenDiscussion" datatype="html"><source>Open discussion</source></trans-unit>
+      <trans-unit id="savedPostKind" datatype="html"><source>Community Post</source></trans-unit>
+      <trans-unit id="savedPostsFilter" datatype="html"><source>Posts</source></trans-unit>
+      <trans-unit id="savedReadUnavailable" datatype="html"><source>Saved content is temporarily unavailable. Try again.</source></trans-unit>
+      <trans-unit id="savedRefresh" datatype="html"><source> Refresh </source></trans-unit>
+      <trans-unit id="savedRemoveAction" datatype="html"><source> Remove </source></trans-unit>
+      <trans-unit id="savedRetry" datatype="html"><source>Retry</source></trans-unit>
+      <trans-unit id="savedReturn" datatype="html"><source> ← Back to Saved </source></trans-unit>
+      <trans-unit id="savedReturnFirstPage" datatype="html"><source>Return to first page</source></trans-unit>
+      <trans-unit id="savedStateInvalid" datatype="html"><source>This Saved view is no longer valid. Return to the first page.</source></trans-unit>
     </body>
   </file>
 </xliff>

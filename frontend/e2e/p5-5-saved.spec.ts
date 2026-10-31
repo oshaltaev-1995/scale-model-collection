@@ -18,7 +18,7 @@ test('a public Item can be privately saved, revisited, and removed', async ({ pa
   await expect(page.getByRole('heading', { name: 'Public saved model' })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Public saved model' })).toBeVisible();
-  await page.getByRole('button', { name: 'Remove from Saved' }).click();
+  await page.getByRole('button', { name: 'Remove', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Nothing saved yet' })).toBeVisible();
 });
 
@@ -50,7 +50,7 @@ test('privacy withdrawal produces a detail-free placeholder and republication re
   await expect(page.getByRole('heading', { name: 'Public saved model' })).toBeVisible();
   fixture.makePrivate();
   await page.reload();
-  await expect(page.getByText('Content unavailable', { exact: true })).toBeVisible();
+  await expect(page.getByText('Currently unavailable', { exact: true })).toBeVisible();
   await expect(page.getByText('Public saved model')).toHaveCount(0);
   await expect(page.getByText('Saved Owner')).toHaveCount(0);
   fixture.makePublic();
@@ -62,7 +62,7 @@ test('Saved is localized, responsive, and accessible', async ({ page }) => {
   await mockSavedFixture(page, true);
   await page.goto(`${russianOrigin}/saved`);
   await expect(page.getByRole('heading', { name: 'Сохранённое' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Удалить из сохранённого' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Удалить', exact: true })).toBeVisible();
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 768, height: 1024 },
@@ -151,11 +151,11 @@ async function mockSavedFixture(
       saved = true;
       return route.fulfill(json({ saved_id: savedId, target_kind: 'item', viewer_saved: true }));
     }
-    if (path === `/api/v1/saved/${savedId}` && method === 'DELETE') {
+    if (path === `/api/v1/saved/unified/public_content/${savedId}` && method === 'DELETE') {
       saved = false;
       return route.fulfill({ status: 204, body: '' });
     }
-    if (path === '/api/v1/saved' && method === 'GET') {
+    if (path === '/api/v1/saved/unified' && method === 'GET') {
       return route.fulfill(json(savedPage(saved, available)));
     }
     if (path === '/api/v1/feed') {
@@ -207,19 +207,22 @@ function savedPage(saved: boolean, available: boolean) {
     items: saved
       ? [
           {
+            source: 'public_content',
             saved_id: savedId,
             saved_at: timestamp,
-            target_kind: 'item',
+            target_kind: 'physical_item',
             available,
+            can_remove: true,
             owner: available ? owner : null,
             collection: null,
             item: available ? publicItem() : null,
+            post: null,
           },
         ]
       : [],
-    page: 1,
-    page_size: 24,
+    next_cursor: null,
     total: saved ? 1 : 0,
+    kind: 'all',
   };
 }
 

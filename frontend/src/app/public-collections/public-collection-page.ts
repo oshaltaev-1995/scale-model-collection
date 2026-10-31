@@ -11,9 +11,10 @@ import {
   PublicCollectionService,
 } from '../core/public-collection.service';
 import { SavedContentService, SavedState } from '../core/saved-content.service';
+import { SavedReturnLink } from '../ui/saved-return-link';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, SavedReturnLink],
   selector: 'app-public-collection-page',
   styleUrl: './public-collection-page.scss',
   templateUrl: './public-collection-page.html',

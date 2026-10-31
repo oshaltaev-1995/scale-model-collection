@@ -42,6 +42,14 @@ h1 {
   font-size: 1.75rem;
 }
 
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -60,6 +68,10 @@ h1 {
   border-color: var(--smc-primary);
   background: var(--smc-primary);
   color: var(--smc-text-inverse);
+}
+
+.refresh-action {
+  flex: 0 0 auto;
 }
 
 .saved-grid {
@@ -114,6 +126,14 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.post-preview {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  white-space: pre-wrap;
+}
+
 .target-kind,
 .owner,
 time,
@@ -137,6 +157,12 @@ time,
   margin: 0 1rem 1rem;
 }
 
+.all-unavailable {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  color: var(--smc-muted);
+}
+
 .state-card {
   padding: 2rem;
   text-align: center;
@@ -146,6 +172,10 @@ time,
   margin: 0;
   padding: 0.8rem 1rem;
   border-radius: var(--smc-radius-md);
+}
+
+.workspace-message p {
+  margin: 0 0 0.6rem;
 }
 
 .workspace-message.error {
@@ -163,6 +193,10 @@ time,
   align-items: center;
   justify-content: flex-end;
   gap: 1rem;
+}
+
+.pagination:has(:only-child) {
+  justify-content: flex-end;
 }
 
 .pagination a {
@@ -189,5 +223,22 @@ time,
 
   .pagination {
     justify-content: space-between;
+  }
+
+  .toolbar {
+    display: grid;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters a {
+    text-align: center;
+  }
+
+  .refresh-action {
+    width: 100%;
   }
 }

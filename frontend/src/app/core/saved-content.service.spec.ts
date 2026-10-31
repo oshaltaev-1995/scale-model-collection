@@ -59,6 +59,21 @@ describe('SavedContentService', () => {
     state.flush({ can_save: true, viewer_saved: false, saved_id: null, reason: 'available' });
   });
 
+  it('uses a filter-bound cursor and typed relationship identity for Unified Saved', () => {
+    service.listUnified('posts', 'opaque-cursor').subscribe();
+    const list = http.expectOne((request) => request.url === '/api/v1/saved/unified');
+    expect(list.request.params.get('kind')).toBe('posts');
+    expect(list.request.params.get('cursor')).toBe('opaque-cursor');
+    expect(list.request.params.get('limit')).toBe('24');
+    list.flush({ items: [], next_cursor: null, total: 0, kind: 'posts' });
+
+    service.removeUnified('post', 'saved-post').subscribe();
+    const remove = http.expectOne('/api/v1/saved/unified/post/saved-post');
+    expect(remove.request.method).toBe('DELETE');
+    expect(remove.request.body).toEqual({});
+    remove.flush(null);
+  });
+
   it('recognizes the neutral unavailable response used to evict stale social content', () => {
     const unavailable = new HttpErrorResponse({
       status: 404,

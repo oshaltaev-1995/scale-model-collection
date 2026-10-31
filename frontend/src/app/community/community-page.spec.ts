@@ -38,6 +38,7 @@ describe('CommunityPage', () => {
     of({ id: 'author-preference-a', kind: 'suppress' as const }),
   );
   const clearRecommendationAuthor = vi.fn(() => of(undefined));
+  const listSaved = vi.fn(() => of({ items: [], next_cursor: null }));
   const listFeed = vi.fn(() =>
     of<CommunityFeedPage>({
       source: 'for_you',
@@ -55,6 +56,7 @@ describe('CommunityPage', () => {
     clearPostRecommendationPreference.mockClear();
     suppressRecommendationAuthor.mockClear();
     clearRecommendationAuthor.mockClear();
+    listSaved.mockClear();
     await TestBed.configureTestingModule({
       imports: [CommunityPage],
       providers: [
@@ -69,7 +71,7 @@ describe('CommunityPage', () => {
             clearPostRecommendationPreference,
             suppressRecommendationAuthor,
             clearRecommendationAuthor,
-            listSaved: () => of({ items: [], next_cursor: null }),
+            listSaved,
             errorMessage: () => 'Community unavailable',
           },
         },
@@ -113,6 +115,16 @@ describe('CommunityPage', () => {
       links: [],
     });
     expect(fixture.nativeElement.textContent).toContain('Your post was shared.');
+  });
+
+  it('uses Unified Saved as the only Saved destination without loading a duplicate list', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const link = [...fixture.nativeElement.querySelectorAll('a')].find((anchor: Element) =>
+      anchor.textContent?.includes('Open Saved Posts'),
+    ) as HTMLAnchorElement;
+    expect(link.getAttribute('href')).toContain('/saved?kind=posts');
+    expect(listSaved).not.toHaveBeenCalled();
   });
 
   it('keeps publish disabled when the body is blank', () => {

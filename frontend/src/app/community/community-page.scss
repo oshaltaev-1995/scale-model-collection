@@ -219,6 +219,28 @@ summary:focus-visible {
   margin-top: 2rem;
 }
 
+.saved-section {
+  padding: 1rem;
+}
+
+.saved-destination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.saved-destination h2,
+.saved-destination p {
+  margin: 0.25rem 0;
+}
+
+@media (max-width: 38rem) {
+  .saved-destination {
+    display: grid;
+  }
+}
+
 .posts-section > h2 {
   margin-bottom: 0.9rem;
   font-family: var(--smc-font-display);

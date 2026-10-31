@@ -2,45 +2,87 @@
   <header class="page-heading">
     <div>
       <p class="ui-eyebrow" i18n="@@savedEyebrow">Your private references</p>
-      <h1 i18n="@@savedHeading">Saved</h1>
+      <h1 tabindex="-1" i18n="@@savedHeading">Saved</h1>
       <p i18n="@@savedIntroduction">
-        Saved keeps public collector content for later. Wishlist tracks models you may want to
-        acquire.
+        Items, Collections and Posts you want to return to. Wishlist remains for models you may want
+        to acquire.
       </p>
     </div>
     @if (result(); as page) {
-      <p class="saved-count">
+      <p class="saved-count" aria-live="polite">
         <strong>{{ page.total }}</strong> <span i18n="@@savedCount">saved</span>
       </p>
     }
   </header>
 
-  <nav class="filters" aria-label="Saved content filters" i18n-aria-label="@@savedFilters">
-    <a
-      [class.active]="filter() === 'all'"
-      [routerLink]="[]"
-      [queryParams]="{ kind: 'all', page: 1 }"
-      i18n="@@allFilter"
-      >All</a
+  <div class="toolbar ui-surface">
+    <nav class="filters" aria-label="Saved content filters" i18n-aria-label="@@savedFilters">
+      <a
+        [class.active]="filter() === 'all'"
+        [attr.aria-current]="filter() === 'all' ? 'page' : null"
+        [routerLink]="[]"
+        [queryParams]="{ kind: 'all' }"
+        i18n="@@allFilter"
+        >All</a
+      >
+      <a
+        [class.active]="filter() === 'items'"
+        [attr.aria-current]="filter() === 'items' ? 'page' : null"
+        [routerLink]="[]"
+        [queryParams]="{ kind: 'items' }"
+        i18n="@@itemsFilter"
+        >Items</a
+      >
+      <a
+        [class.active]="filter() === 'collections'"
+        [attr.aria-current]="filter() === 'collections' ? 'page' : null"
+        [routerLink]="[]"
+        [queryParams]="{ kind: 'collections' }"
+        i18n="@@collectionsFilter"
+        >Collections</a
+      >
+      <a
+        [class.active]="filter() === 'posts'"
+        [attr.aria-current]="filter() === 'posts' ? 'page' : null"
+        [routerLink]="[]"
+        [queryParams]="{ kind: 'posts' }"
+        i18n="@@savedPostsFilter"
+        >Posts</a
+      >
+    </nav>
+    <button
+      type="button"
+      class="secondary-action refresh-action"
+      (click)="refresh()"
+      i18n="@@savedRefresh"
     >
-    <a
-      [class.active]="filter() === 'collection'"
-      [routerLink]="[]"
-      [queryParams]="{ kind: 'collection', page: 1 }"
-      i18n="@@collectionsFilter"
-      >Collections</a
-    >
-    <a
-      [class.active]="filter() === 'item'"
-      [routerLink]="[]"
-      [queryParams]="{ kind: 'item', page: 1 }"
-      i18n="@@itemsFilter"
-      >Items</a
-    >
-  </nav>
+      Refresh
+    </button>
+  </div>
 
   @if (error()) {
-    <p class="workspace-message error" role="alert">{{ error() }}</p>
+    <div class="workspace-message error" role="alert">
+      <p>{{ error() }}</p>
+      <button
+        type="button"
+        class="secondary-action"
+        (click)="invalidState() ? recover() : reload()"
+      >
+        @if (invalidState()) {
+          <span i18n="@@savedReturnFirstPage">Return to first page</span>
+        } @else {
+          <span i18n="@@savedRetry">Retry</span>
+        }
+      </button>
+    </div>
+  }
+  @if (refreshError()) {
+    <div class="workspace-message error" role="alert">
+      <p>{{ refreshError() }}</p>
+      <button type="button" class="secondary-action" (click)="reload()" i18n="@@savedRetry">
+        Retry
+      </button>
+    </div>
   }
   @if (status()) {
     <p class="workspace-message success" role="status" aria-live="polite">{{ status() }}</p>
@@ -49,66 +91,93 @@
   @if (loading()) {
     <p class="state-card ui-surface" role="status" i18n="@@savedLoading">Loading Saved content…</p>
   } @else if (result(); as page) {
-    @if (page.items.length === 0) {
+    @if (page.items.length === 0 && !error()) {
       <section class="state-card ui-surface empty-state">
-        <h2 i18n="@@savedEmptyHeading">Nothing saved yet</h2>
-        <p i18n="@@savedEmptyBody">Save public collections or items to find them here later.</p>
+        <h2 i18n="@@savedEmptyHeading">Nothing saved here yet</h2>
+        <p i18n="@@savedEmptyBody">
+          Save a public Item, Collection or Community Post to find it here later.
+        </p>
       </section>
-    } @else {
+    } @else if (page.items.length) {
+      @if (allUnavailable(page)) {
+        <p class="all-unavailable ui-surface" role="status" i18n="@@savedAllUnavailable">
+          These saved references are currently unavailable. You can keep them or remove them.
+        </p>
+      }
       <ul class="saved-grid">
-        @for (entry of page.items; track entry.saved_id) {
-          <li class="saved-card ui-surface" [class.unavailable]="!entry.available">
-            @if (entry.available && entry.owner; as owner) {
+        @for (entry of page.items; track entryKey(entry)) {
+          <li
+            class="saved-card ui-surface"
+            [class.unavailable]="!entry.available"
+            [attr.data-saved-entry]="entryKey(entry)"
+          >
+            @if (entry.available && targetRoute(entry); as route) {
               <div class="image-frame">
-                @if (image(entry); as imageUrl) {
-                  <img [src]="imageUrl" [alt]="imageAlt(entry)" />
+                @if (imageAvailable(entry)) {
+                  <img
+                    [src]="image(entry) ?? ''"
+                    [alt]="imageAlt(entry)"
+                    (error)="imageFailed(entry)"
+                  />
                 } @else {
                   <span class="placeholder" i18n="@@noPublicImage">No public image</span>
                 }
               </div>
               <div class="card-copy">
                 @if (entry.collection; as collection) {
-                  <p class="target-kind" i18n="@@savedCollectionKind">Public collection</p>
+                  <p class="target-kind" i18n="@@savedCollectionKind">Collection</p>
                   <h2>
-                    <a [routerLink]="['/u', owner.handle, 'collections', collection.slug]">{{
-                      collection.name
-                    }}</a>
+                    <a
+                      [routerLink]="route"
+                      [queryParams]="returnQuery(entry)"
+                      (click)="rememberReturn(entry)"
+                      >{{ collection.name }}</a
+                    >
                   </h2>
                   <p>
                     {{ collection.public_item_count }}
                     <span i18n="@@publicItemsCount">public items</span>
                   </p>
                 } @else if (entry.item; as item) {
-                  <p class="target-kind" i18n="@@savedItemKind">Public item</p>
+                  <p class="target-kind" i18n="@@savedItemKind">Physical item</p>
                   <h2>
-                    <a [routerLink]="['/u', owner.handle, 'items', item.public_id]">{{
-                      item.name
-                    }}</a>
+                    <a
+                      [routerLink]="route"
+                      [queryParams]="returnQuery(entry)"
+                      (click)="rememberReturn(entry)"
+                      >{{ item.name }}</a
+                    >
                   </h2>
                   @if (item.catalogue) {
                     <p>{{ item.catalogue.manufacturer }} — {{ item.catalogue.name }}</p>
                   }
-                  @if (item.collection) {
-                    <p>
-                      <a [routerLink]="['/u', owner.handle, 'collections', item.collection.slug]">{{
-                        item.collection.name
-                      }}</a>
-                    </p>
-                  }
+                } @else if (entry.post; as post) {
+                  <p class="target-kind" i18n="@@savedPostKind">Community Post</p>
+                  <h2 class="post-heading">
+                    <a
+                      [routerLink]="route"
+                      [queryParams]="returnQuery(entry)"
+                      (click)="rememberReturn(entry)"
+                      i18n="@@savedOpenDiscussion"
+                      >Open discussion</a
+                    >
+                  </h2>
+                  <p class="post-preview">{{ post.body }}</p>
                 }
-                <p class="owner">
-                  <span i18n="@@savedFrom">From</span>
-                  <a [routerLink]="['/u', owner.handle]">{{ owner.display_name }}</a>
-                </p>
+                @if (entry.owner; as owner) {
+                  <p class="owner"><span i18n="@@savedFrom">From</span> {{ owner.display_name }}</p>
+                } @else if (entry.post?.author?.display_name; as displayName) {
+                  <p class="owner"><span i18n="@@savedFrom">From</span> {{ displayName }}</p>
+                }
                 <time [attr.datetime]="entry.saved_at">{{
                   entry.saved_at | date: 'mediumDate'
                 }}</time>
               </div>
             } @else {
               <div class="card-copy unavailable-copy">
-                <p class="target-kind" i18n="@@savedUnavailable">Content unavailable</p>
+                <p class="target-kind" i18n="@@savedUnavailable">Currently unavailable</p>
                 <p i18n="@@savedUnavailableBody">
-                  No title, owner, image, or reason is shown while this content is unavailable.
+                  This private reference is kept without showing its title, owner, image or reason.
                 </p>
                 <time [attr.datetime]="entry.saved_at">{{
                   entry.saved_at | date: 'mediumDate'
@@ -117,38 +186,38 @@
             }
             <button
               type="button"
-              class="remove-action"
-              [disabled]="removing().has(entry.saved_id)"
+              class="remove-action secondary-action"
+              [disabled]="removing().has(entryKey(entry))"
               (click)="remove(entry)"
-              i18n="@@removeFromSaved"
+              i18n="@@savedRemoveAction"
             >
-              Remove from Saved
+              Remove
             </button>
           </li>
         }
       </ul>
 
-      @if (page.total > page.page_size) {
+      @if (page.next_cursor || cursor()) {
         <nav class="pagination" aria-label="Saved pages" i18n-aria-label="@@savedPages">
-          <a
-            [class.disabled]="page.page <= 1"
-            [attr.aria-disabled]="page.page <= 1"
-            [attr.tabindex]="page.page <= 1 ? -1 : null"
-            [routerLink]="[]"
-            [queryParams]="{ kind: filter(), page: page.page - 1 }"
-            i18n="@@previousPage"
-            >Previous</a
-          >
-          <span>{{ page.page }}</span>
-          <a
-            [class.disabled]="page.page * page.page_size >= page.total"
-            [attr.aria-disabled]="page.page * page.page_size >= page.total"
-            [attr.tabindex]="page.page * page.page_size >= page.total ? -1 : null"
-            [routerLink]="[]"
-            [queryParams]="{ kind: filter(), page: page.page + 1 }"
-            i18n="@@nextPage"
-            >Next</a
-          >
+          @if (cursor()) {
+            <button
+              type="button"
+              class="secondary-action"
+              (click)="previous()"
+              i18n="@@previousPage"
+            >
+              Previous
+            </button>
+          }
+          @if (page.next_cursor) {
+            <a
+              class="primary-action"
+              [routerLink]="[]"
+              [queryParams]="{ kind: filter(), cursor: page.next_cursor }"
+              i18n="@@nextPage"
+              >Next</a
+            >
+          }
         </nav>
       }
     }

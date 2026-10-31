@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { API_BASE_URL } from './api-base-url';
 import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 import type { PublicCollectionItem, PublicOwnerSummary } from './public-collection.service';
+import type { CommunityPost } from './community.service';
 
 export type SavedTargetKind = 'collection' | 'item';
 export type SavedFilter = 'all' | SavedTargetKind;
@@ -48,6 +49,30 @@ export interface SavedPageResponse {
   page: number;
   page_size: number;
   total: number;
+}
+
+export type UnifiedSavedFilter = 'all' | 'items' | 'collections' | 'posts';
+export type UnifiedSavedSource = 'public_content' | 'post';
+export type UnifiedSavedTargetKind = 'collection' | 'physical_item' | 'community_post';
+
+export interface UnifiedSavedEntry {
+  source: UnifiedSavedSource;
+  saved_id: string;
+  saved_at: string;
+  target_kind: UnifiedSavedTargetKind;
+  available: boolean;
+  can_remove: true;
+  owner: PublicOwnerSummary | null;
+  collection: SavedCollectionSummary | null;
+  item: SavedItemSummary | null;
+  post: CommunityPost | null;
+}
+
+export interface UnifiedSavedPageResponse {
+  items: UnifiedSavedEntry[];
+  next_cursor: string | null;
+  total: number;
+  kind: UnifiedSavedFilter;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -94,6 +119,23 @@ export class SavedContentService {
     });
   }
 
+  listUnified(
+    kind: UnifiedSavedFilter = 'all',
+    cursor: string | null = null,
+    limit = 24,
+  ): Observable<UnifiedSavedPageResponse> {
+    let params = new HttpParams().set('kind', kind).set('limit', limit);
+    if (cursor) params = params.set('cursor', cursor);
+    return this.http.get<UnifiedSavedPageResponse>(`${this.apiBase}/saved/unified`, { params });
+  }
+
+  removeUnified(source: UnifiedSavedSource, savedId: string): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiBase}/saved/unified/${encodeURIComponent(source)}/${encodeURIComponent(savedId)}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
+    );
+  }
+
   errorMessage(error: unknown): string {
     if (
       error instanceof HttpErrorResponse &&
@@ -107,7 +149,26 @@ export class SavedContentService {
     ) {
       return $localize`:@@savedSessionExpired:Sign in again to manage Saved content.`;
     }
+    if (
+      error instanceof HttpErrorResponse &&
+      ['SAVED_CURSOR_INVALID', 'SAVED_FILTER_INVALID'].includes(error.error?.detail?.code)
+    ) {
+      return $localize`:@@savedStateInvalid:This Saved view is no longer valid. Return to the first page.`;
+    }
+    if (
+      error instanceof HttpErrorResponse &&
+      error.error?.detail?.code === 'SAVED_READ_UNAVAILABLE'
+    ) {
+      return $localize`:@@savedReadUnavailable:Saved content is temporarily unavailable. Try again.`;
+    }
     return $localize`:@@savedActionError:Saved content could not be updated. Try again.`;
+  }
+
+  stateInvalid(error: unknown): boolean {
+    return (
+      error instanceof HttpErrorResponse &&
+      ['SAVED_CURSOR_INVALID', 'SAVED_FILTER_INVALID'].includes(error.error?.detail?.code)
+    );
   }
 
   targetUnavailable(error: unknown): boolean {

@@ -1514,9 +1514,32 @@ browser journeys. Four originals cover EN/RU, Light/Dark and 1440/768/390/320 CS
 query/schema changed, so accepted R5B/R5D 10k evidence is inherited. Sole/current Alembic remains
 `20261031_0071`; exact fixture and package-stack cleanup is zero.
 
-Independent R5E acceptance remains pending. The agreed functional R5 scope is a candidate for
-cumulative independent acceptance, not an accepted release candidate. Production remains
-unchanged, `NOT TESTED`, `NOT DEPLOYED`; R6/R7/R8 were not started.
+Independent review subsequently accepted R5E and cumulative functional R5 at
+`36bbf17834489b68d2270ee81c961235d5fb6ade`. It verified the submitted code/evidence lineage,
+manifest, raw logs and originals without independently rerunning the complete stack. Historical
+R5 `NEEDS FIX` records remain intact. This is not release-candidate or production acceptance;
+production remains unchanged, `NOT TESTED`, `NOT DEPLOYED`.
+
+## R6A Shared Design & Accessibility Reconciliation outcome
+
+R6A is local `PASS` as a documentation/current-state audit package against accepted checkpoint
+`36bbf17834489b68d2270ee81c961235d5fb6ade`; independent R6A acceptance remains pending. It adds
+one source-backed design/accessibility authority, a current route/surface inventory, explicit
+backlog reconciliation and bounded R6B–R6E implementation contracts. Application, SCSS, template,
+translation, dependency, schema and migration source remain unchanged.
+
+The isolated audit inspected 32 original viewport captures: EN `17`, RU `15`; Light `17`, Dark
+`15`; 1440 `8`, 768 `7`, 390 `10`, 320 `7`. No capture had document-level horizontal overflow,
+broken media or a navigation error. Axe on 16 representative states reproduced one serious current
+dark-Item Edit contrast failure and returned 28 incomplete/manual-review results. Target-size
+sampling, the physical-Item heading skip, oversized Saved no-image cards, social/admin mobile
+density, Analytics width use and shell/footer/token drift remain explicit R6 work; Firefox/WebKit,
+physical devices and screen readers are not claimed.
+
+Guarded synthetic fixtures were removed exactly, and the `oma-r6a` stack, volumes and network were
+stopped/removed. Isolated Alembic `heads/current/check` all pass at sole head
+`20261031_0071`. Accepted R5E full-suite/build evidence is inherited rather than rerun. Production
+remains unchanged, `NOT TESTED`, `NOT DEPLOYED`; R6B/R6C/R6D/R6E, R7 and R8 have not started.
 
 ## Production Freeze
 
@@ -1559,13 +1582,15 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Owner decisions requested before later packages
 
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
-- Separately authorize any R6 visual-system work. R5E has completed its bounded functional
-  consolidation locally and awaits independent acceptance; it does not authorize R6.
+- R6A identifies no new product decision before a proposed R6B. PRD-18 and recorded
+  PRD-09–12/14 are sufficient direction; R6B still requires separate authorization after R6A
+  independent acceptance.
 
 ## Next gate
 
-Stop after R5E and normal branch push. Independent R5E acceptance is the next gate. Local recovery,
-R6, R7, R8, merge, release and deployment are not authorized automatically.
+Stop after R6A and normal documentation-only branch push. Independent R6A acceptance is the next
+gate. R6B/R6C/R6D/R6E, local recovery, R7, R8, merge, release and deployment are not authorized
+automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

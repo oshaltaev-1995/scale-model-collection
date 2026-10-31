@@ -1,0 +1,461 @@
+# R6 Shared Design & Accessibility Contract
+
+**Date:** 2026-11-01 (Europe/Helsinki; runtime capture began 2026-10-31)
+
+**Status:** current source-backed contract proposed by R6A; local documentation/audit `PASS`,
+independent acceptance and every implementation slice remain pending
+
+**Application checkpoint audited:**
+`36bbf17834489b68d2270ee81c961235d5fb6ade`
+
+**Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
+
+## 1. Authority and boundary
+
+This document is the current design and accessibility authority for the R6 programme. It reconciles
+the accepted R1–R5 interaction contracts with the actual Angular source and the isolated appearance
+of the accepted checkpoint. It does not replace domain, privacy, publication, lifecycle, return-
+context or async-fencing contracts.
+
+Authority order for R6 presentation work is:
+
+1. current product, security and domain contracts;
+2. Owner-approved PRD-18 **Simple Surface, Powerful Core** and the recorded PRD directions;
+3. this source-backed R6 contract;
+4. current OMA VERSTAS theme and visual-system documents where they do not conflict;
+5. historical screenshots and older Collector Cabinet instructions as evidence, not current truth.
+
+The useful Collector Cabinet principles remain authoritative: **museum warmth, archival precision,
+media first, restrained accents and operational clarity**. Its old product name, old route lists,
+old brand wording and pixel-specific compositions are historical. The product identity is OMA
+VERSTAS. Later privacy and interaction contracts always win.
+
+R6A changes no application, style, template, translation, test, dependency, schema, migration or
+runtime setting. R6B–R6E require separate authorization.
+
+## 2. Evidence labels
+
+Findings use these labels:
+
+- **runtime-confirmed** — visible or measured in the 32-screen isolated current-checkpoint audit;
+- **source-confirmed** — current source establishes the condition, even if the bounded screenshot
+  set did not exercise every state;
+- **inherited-open** — earlier evidence remains relevant but the exact state was not reproduced;
+- **not tested** — physical device, unavailable browser or production behavior was not exercised.
+
+The current audit is not an accessibility certification. Axe, source inspection, keyboard-order
+sampling and geometry measurements support the manual review; none replaces assistive-technology
+or physical-device acceptance.
+
+## 3. Current product surface inventory
+
+Shell names used below:
+
+- **Public** — public wordmark/header, desktop links or mobile drawer, language/theme utilities and
+  public footer.
+- **Workspace** — authenticated desktop sidebar or compact mobile header/drawer plus account and
+  capability-aware navigation.
+- **Local** — on-device/native-adaptive shell, separate from server-account collections.
+- **Auth** — public shell framing an authentication/recovery form.
+
+`States` means the existing visible state families that R6 must preserve and present consistently;
+it is not permission to add domain states.
+
+| Class | Surface and current route(s)                                                                   | Shell; task; actions                                                       | States and shared pieces                                                              | Current risk / disposition                                                                                                            |
+| ----- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| A     | First impression `/`                                                                           | Public redirect to Login; orient and enter                                 | Redirect, session initialization                                                      | No separate landing exists. Catalogue, Apps, Login and Support sufficiently explain the product; do not invent About. R6B regression. |
+| B     | Login `/login`                                                                                 | Auth; sign in; Register/Forgot/Guidelines                                  | idle, validation, unavailable session, submitting, error                              | Coherent current identity. Keep form first on narrow screens. R6B.                                                                    |
+| B     | Registration `/register`                                                                       | Auth; create account; legal links                                          | invitation copy, required acknowledgements, validation/error/success                  | Long RU and legal controls need narrow target/focus review. R6B.                                                                      |
+| B     | Verify `/verify-email`                                                                         | Auth; verify or resend                                                     | token, pending, success, expired/error                                                | R6B shared auth/status treatment; R8 functional regression.                                                                           |
+| B     | Forgot/reset `/forgot-password`, `/reset-password`                                             | Auth; request/reset credential                                             | validation, submitted, expired/invalid, error                                         | R6B shared auth/status treatment; no auth policy change.                                                                              |
+| I     | Terms `/terms`; Privacy Policy `/privacy-policy`; Community Guidelines `/community-guidelines` | Public; read governing document                                            | loading/unavailable document                                                          | Current routes are sufficient. R6B footer/typography; R8 link regression.                                                             |
+| I     | Contacts `/contacts`                                                                           | Public; privacy/support request guidance                                   | channels available/unavailable                                                        | Historical label/email defect not reproduced with unavailable-channel fixture. R6B targeted RU/EN state; `AUD9-018`.                  |
+| I     | Support `/support-project`                                                                     | Public; understand voluntary support                                       | explanatory/illustrated state                                                         | Strong identity, but Support-heart color uses drifted tokens. R6B; PRD-09.                                                            |
+| I     | Apps `/apps`                                                                                   | Public; choose web/native entry                                            | platform cards, unavailable/release-preparation                                       | Current order is macOS/iPhone before web: PRD-11 remains open. R6B.                                                                   |
+| C     | Home `/home`                                                                                   | Workspace/adaptive; resume collection; Quick Add/add wanted                | populated, first-use/empty, delivery error                                            | Dense desktop action/list grid and many small targets. R6C.                                                                           |
+| C     | Onboarding `/getting-started`                                                                  | Workspace; understand collection/Catalogue/privacy                         | progress, complete, error                                                             | Existing first-run route is adequate; R6C consistency, R8 behavior.                                                                   |
+| C     | Collections `/collections`                                                                     | Workspace; navigate one/selected/all owned collections                     | loading, invalid scope, empty/no results, delivery error, photo/fallback/unavailable  | Preserve R3 Navigator URL and race contracts. R6C hierarchy/filters only.                                                             |
+| C     | Physical item `/items/:itemId`                                                                 | Workspace; inspect/edit one owned object; photo action, Edit, lifecycle    | private photo, Catalogue fallback, placeholder, delivery error, dirty/save/delete     | Runtime serious dark-theme Edit contrast and `h1`→`h3` skip. R6C; R6E verification.                                                   |
+| C     | Wishlist `/wishlist`                                                                           | Workspace; manage acquisition intent                                       | active/fulfilled/dismissed, empty, error                                              | Preserve separate intent. Selected heart semantics PRD-09; R6C.                                                                       |
+| C     | Analytics `/analytics`                                                                         | Workspace; inspect one/selected/all owned scope                            | populated/empty, invalid scope, delivery error, collapsed panels                      | Wide under-use and collapsed empty area remain; lost/disposed need de-emphasis. R6C; `AUD7-001`, `AUD9-022`, PRD-14.                  |
+| C     | Transfers `/transfers`                                                                         | Workspace; import/export/restore                                           | validation, processing, success/error/cancel                                          | Long mobile forms and disabled-action legibility. Preserve R3/R4 Portable semantics. R6C.                                             |
+| C     | Account `/account`                                                                             | Workspace; manage account/defaults/theme entry                             | loaded, validation, save/error                                                        | Appearance contrast needs token verification; shell footer differs. R6B/C.                                                            |
+| C     | Public identity settings `/profile`                                                            | Workspace; edit optional public profile                                    | no profile, draft, active/inactive, validation/error                                  | Preserve R1 consent and R5 search policy. R6C form hierarchy.                                                                         |
+| C     | Privacy & sharing `/privacy`                                                                   | Workspace; understand/revoke public access                                 | no profile, active grants, warning/revoke/error                                       | Long narrow copy is honest but tall. Preserve fail-closed semantics. R6C.                                                             |
+| D     | Local collection `/collections/local`                                                          | Local; manage on-device collections/photos/backups                         | first-use, populated, offline, restore/error                                          | Web capture covers local shell only; no native-device claim. R6B shell and R6C surface consistency; device R8.                        |
+| E     | Public profile `/u/:handle`                                                                    | Public/Workspace depending session; inspect collector; Follow/Message/Post | available, unavailable/private, long identity, blocked/action denied                  | Current `overflow-wrap:anywhere` can split natural names. R6D; `AUD9-011`.                                                            |
+| E     | Public collection `/u/:handle/collections/:collectionSlug`                                     | Public; browse currently authorized collection                             | loading, empty, unavailable, image unavailable                                        | Preserve consent/lifecycle projection and return context. R6D visual; R8 privacy regression.                                          |
+| E     | Public physical item `/u/:handle/items/:publicItemId`                                          | Public; inspect authorized physical item/contact action                    | photo/fallback, unavailable, proposal states                                          | Keep personal media boundary and exact Exchange action. R6D; R8 policy.                                                               |
+| E     | Share link `/s/:token`                                                                         | Public; open exact shared resource                                         | valid, expired/revoked/unavailable                                                    | R6B status treatment; R8 token/privacy regression.                                                                                    |
+| E     | Collector directory `/collectors`                                                              | Workspace; find opted-in profile                                           | search, no results, error, opt-out                                                    | Current 768 state is readable; preserve default-OFF R5 policy. R6D.                                                                   |
+| E     | Following `/following`; Followers `/followers`                                                 | Workspace; inspect/remove private relationships                            | populated, neutral unavailable, empty, error/pagination                               | Mobile cards/actions remain tall; RU plural matrix incomplete. R6D; `OWNER-SOC-003/004`, `OWNER-UX-022`.                              |
+| E     | Legacy Feed `/feed`                                                                            | Workspace; read legacy publication feed                                    | loading/empty/unavailable/error                                                       | Preserve store/route; do not merge with Community by appearance. R6D regression.                                                      |
+| E     | Community `/community`                                                                         | Workspace; publish/browse posts                                            | compose disabled/enabled, feed empty/error/pagination                                 | Mobile compose precedes content with a tall nested card. R6D; `OWNER-SOC-003/004`.                                                    |
+| E     | Discussion `/community/posts/:postId`                                                          | Public-capability route; read/respond                                      | available, deleted/moderated/unavailable, comment validation                          | Preserve exact anchors and R5 return context. R6D presentation; R8 policy.                                                            |
+| E     | Saved `/saved`                                                                                 | Workspace; return to saved items/collections/posts                         | mixed, neutral unavailable, no-image, empty/error, cursor                             | Runtime-confirmed oversized no-image panels. R6D; `OWNER-SOC-003`.                                                                    |
+| E     | Messages `/messages`, `/messages/:conversationId`                                              | Workspace; open/send allowed conversation                                  | no conversation, thread, sending/error/blocked                                        | Empty mobile frame is calm; detailed conversation density still needs matrix. R6D.                                                    |
+| E     | Notifications `/notifications`; preferences `/notifications/preferences`                       | Workspace; read/mark/configure                                             | empty, unread/read, unavailable target, error                                         | Empty state is clear; actor/text and RU plural combinations remain unproved. R6D; `OWNER-UX-023`.                                     |
+| F     | Catalogue `/catalogue`                                                                         | Public; search/filter published models                                     | populated, no results, loading/error                                                  | Public browse is coherent. Small filter/link targets and PRD-10 destinations need R6C/D regression.                                   |
+| F     | Catalogue detail `/catalogue/items/:catalogueItemId`                                           | Public; inspect model, Wishlist/sign-in, maker/series                      | published media/no media, Exchange invitation, error                                  | Guest continuity remains R1B. Validate Wishlist heart and prototype caption/CTA state. R6C; PRD-09, `AUD9-014`.                       |
+| F     | Maker `/catalogue/manufacturers/:manufacturerId`; series `/catalogue/series/:seriesId`         | Public; browse exact destination                                           | populated/empty/not found                                                             | NAP/Saratov route semantics remain only partial evidence. R6C; PRD-10.                                                                |
+| G     | Catalogue records `/catalogue/manage`                                                          | Workspace Owner; create/search/edit records                                | list/no results, create, validation/error                                             | Desktop uses width but form/list geometry is dense. R6D; `AUD9-019/021`.                                                              |
+| G     | Item workspace `/catalogue/manage/items/:catalogueItemId` including `new`                      | Workspace Owner/Reviewer read; author/review/publish one item              | draft/published/tombstone, candidate/no candidate, Quick Publish, stale/error/history | Guided path is strong; mobile title/action/status remains tall and technical disclosures remain. R6D; `AUD9-019/020/021`.             |
+| G     | Media audit `/catalogue/media-review`                                                          | Workspace Owner/Reviewer; Images/Attention/History/readiness               | loading/empty/no image/error, filters, history                                        | Functional and bounded but mobile controls/statuses are dense; calm published distinction is weak. R6D; `R2-UI-001/003`.              |
+| G     | Logos `/catalogue/logos`                                                                       | Workspace Owner; manage exact logo                                         | active/no-logo, processing/recovery/error                                             | Bounded empty-state fix retained; overall proportions remain R6D.                                                                     |
+| G     | Duplicates `/catalogue/duplicates`                                                             | Workspace Owner/Reviewer; compare/merge                                    | loading/no candidates/stale/conflict/result                                           | Specialist density is intentional, raw evidence still belongs under disclosure. R6D.                                                  |
+| G     | Legacy contributions `/catalogue/contributions`                                                | Workspace authenticated; inspect retained history                          | historical/empty/error, no ordinary write                                             | Preserve R1C governance/history; R6D labels only.                                                                                     |
+| G     | Legacy media `/catalogue/media`                                                                | Workspace Owner; existing media operations                                 | loading/processing/error/history                                                      | Do not create competing workflow. R6D source/route reconciliation.                                                                    |
+| H     | Owner administration `/admin`                                                                  | Workspace Owner; account/capability management                             | search, result, confirmation/error                                                    | Desktop table/form density is appropriate but target/label geometry needs shared language. R6D.                                       |
+| H     | Moderation `/moderation`                                                                       | Workspace capability-gated; inspect/act on reports                         | queue/empty/error/confirmation                                                        | Preserve capability and audit semantics. R6D; R8 role regression.                                                                     |
+| I     | Not found `**`                                                                                 | Public/adaptive; recover from unknown route                                | 404 with safe destination                                                             | Current 320 state is compact and clear. R6B regression only.                                                                          |
+
+Visible offline/update/session banners live in the shell rather than separate routes. R6B owns their
+shared geometry and announcements; R8 owns service-worker/network recovery behavior. Permission
+denial is mainly guard redirect or an in-surface unavailable state, not a dedicated route. R6 must
+not invent a generic access-denied screen unless a concrete journey demonstrates a need.
+
+## 4. Current visual system
+
+### 4.1 What is already coherent
+
+- OMA VERSTAS wordmark, warm ivory/graphite/forest/rust palette and restrained illustration style
+  make public, collector and administrative screens recognizably one product.
+- Light and Dark use semantic surface/text/accent tokens. The 32-screen runtime sample applied the
+  requested theme correctly; media was never inverted or recolored.
+- Public pages use editorial display typography selectively; dense controls and metadata generally
+  use the operational sans stack.
+- Shared focus rules, skip link, public/mobile drawers and semantic status copy already exist.
+- Photo-first physical-item hierarchy and the quiet Catalogue-source/explicit-credit exception
+  remain intact.
+- Specialist workspaces retain advanced evidence and audit history without placing it all on the
+  ordinary collector surface.
+
+### 4.2 Current drift
+
+The source contains two overlapping token vocabularies (`--smc-*` semantic aliases and `--ov-*`
+design primitives), route-local fallbacks and 166 literal color-function locations in current
+route/global SCSS. Literal values are not automatically defects, but they make cross-theme intent
+hard to audit. Three shell references — `--ov-rust-300`, `--ov-rust-400` and `--ov-rust-500` — have
+no current declaration. The Support link therefore depends on invalid/fallback behavior rather
+than a defined semantic role.
+
+There are 128 page TS/HTML/SCSS files and about 375.7 kB of component SCSS. Collections
+(33.6 kB), Item (28.4 kB), Transfers (15.8 kB), the shared shell (15.1 kB), Local Collections
+(14.6 kB), the design system (12.4 kB) and Analytics (11.8 kB) are the largest style owners. R6
+must consolidate roles incrementally; moving styles into a global file merely to evade budgets is
+not acceptable.
+
+Current divergence clusters:
+
+1. **Contrast and action state.** Axe reproduces one serious current failure: dark-theme physical
+   Item **Edit** (`button.primary`). Some muted labels and enabled secondary controls also resemble
+   disabled content.
+2. **Target size.** The heuristic found at least one sub-44 px target on 30/32 screens (482 target
+   occurrences; 121 under 24 px). Inline links and deliberately compact desktop controls need
+   case-by-case triage, but icon buttons, checkboxes and primary touch actions must not rely on that
+   exception.
+3. **Heading semantics.** Physical Item jumps from `h1` to the collapsed Share-link `h3` before an
+   `h2`. Visual hierarchy and DOM hierarchy are out of sync.
+4. **Density.** Social compose/cards, Followers, media audit filters/history and Owner workspaces
+   are particularly tall at 320/390. Specialist density is legitimate, but repeated headings,
+   nested bordered surfaces and status matrices obscure the current action.
+5. **Empty media.** Saved no-image cards reserve a large image-like panel even when the useful
+   information is text. Empty space increases scrolling without improving recognition.
+6. **Wide layouts.** Analytics and some management screens occupy only a left-biased portion of
+   the usable desktop workspace while still stacking panels vertically.
+7. **Typography and wrapping.** Display faces appear on some operational/social titles while other
+   peers use sans. `overflow-wrap:anywhere` on public-profile identity prevents overflow but can
+   split a human name mid-word.
+8. **Shell information architecture.** Public, workspace and local footers expose different subsets
+   of Apps, Terms, Privacy, Guidelines, Contacts and Support. Some difference is intentional, but
+   the current rule is undocumented. Apps is native-first despite PRD-11.
+9. **Icon semantics.** Several navigation glyphs are CSS text symbols. Meaning cannot depend on
+   shape alone; active state and accessible names must remain explicit.
+
+## 5. Backlog reconciliation
+
+No item below is closed merely because the page rendered. `Current state` is the evidence at the
+audited checkpoint.
+
+| ID              | Current state                                                                                                                              | Disposition                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `R2-UI-001`     | Source/runtime retain published text, but media review lacks a deliberate calm success distinction.                                        | `OPEN`; R6D.                                                             |
+| `R2-UI-002`     | Current Axe reproduces serious dark Item Edit contrast; Appearance remains a shared-token/manual state to verify.                          | `OPEN`, strengthened by current evidence; R6B token/shell then R6C Item. |
+| `R2-UI-003`     | Mobile media History/Attention/workspace controls consume the first viewport.                                                              | `OPEN`, runtime-confirmed; R6D.                                          |
+| `AUD7-001`      | Analytics at 1440 leaves avoidable workspace while stacking the report.                                                                    | `PARTIAL`, still visible; R6C.                                           |
+| `AUD9-011`      | Bounded fixture did not reproduce the original exact name, but current `anywhere` wrapping can split names.                                | `OPEN`, source-confirmed; R6D.                                           |
+| `AUD9-014`      | Current sampled item keeps source caption and CTA apart; the historical prototype state was not recreated.                                 | `OPEN` until targeted image-state/viewport regression; R6C.              |
+| `AUD9-015`      | Chromium focus path sampled; WebKit unavailable and physical Safari/iOS not tested.                                                        | `OPEN`; R6E automation where available, physical device in R8.           |
+| `AUD9-018`      | Current unavailable-channel Contacts state is stable; available email/label state was not exercised.                                       | `OPEN` with narrower reproduction need; R6B.                             |
+| `AUD9-019`      | Guided item path hides raw IDs; media History and specialist screens still expose dense technical evidence.                                | `PARTIAL`; R6D progressive disclosure, never delete audit data.          |
+| `AUD9-020`      | Guided state copy is truthful; aggregate/specialist status language remains dense.                                                         | `PARTIAL`; R6D copy hierarchy.                                           |
+| `AUD9-021`      | Guided workspace geometry is coherent; media History/management and Owner Admin remain inconsistent.                                       | `PARTIAL`; R6D shared label/value/filter geometry.                       |
+| `AUD9-022`      | Source/layout still permits collapsed Analytics panels to leave unused space; exact historical state not recaptured.                       | `OPEN`; R6C targeted collapsed-state tests.                              |
+| `OWNER-SOC-003` | Runtime confirms tall Community/Followers and oversized Saved no-image panels.                                                             | `OPEN`; R6D.                                                             |
+| `OWNER-SOC-004` | R5E action/return semantics remain accepted; narrow action density persists.                                                               | Functional part closed, presentation `OPEN`; R6D.                        |
+| `OWNER-UX-018`  | Item is photo-first, but edit/detail sections and controls remain visually heavy.                                                          | `OPEN`; R6C, preserving R3C behavior.                                    |
+| `OWNER-UX-019`  | Description/private notes remain correctly separate; presentation was not broadly reconciled.                                              | `OPEN`; R6C, no schema merge.                                            |
+| `OWNER-UX-020`  | Progressive disclosure exists; acquisition/packaging/Tags/characteristics remain tall and fragmented.                                      | `OPEN`; R6C, no false Save-all.                                          |
+| `OWNER-UX-022`  | Sampled `3 подписчиков` is correct; the singular and other nouns were not covered.                                                         | `OPEN`; R6D ICU/plural matrix.                                           |
+| `OWNER-UX-023`  | Empty Notifications is clear; populated actor/text and long RU/EN combinations were not sampled.                                           | `OPEN`; R6D.                                                             |
+| `PRD-09`        | Theme control has a text label, but glyph/state consistency and Support semantic color drift remain; Wishlist states need paired evidence. | `OPEN`; R6B shell/Support, R6C Wishlist.                                 |
+| `PRD-10`        | Generic maker/series routes exist; NAP/Saratov canonical-destination parity is not proved.                                                 | `PARTIAL`; R6C route/visual regression, no new taxonomy.                 |
+| `PRD-11`        | Apps visibly presents macOS and iPhone before web.                                                                                         | `OPEN`, runtime-confirmed; R6B.                                          |
+| `PRD-12`        | Three shells expose inconsistent footer/product/legal subsets without a documented rule.                                                   | `OPEN`, source-confirmed; R6B.                                           |
+| `PRD-14`        | Lost/disposed lifecycle summaries have peer visual weight in the main Analytics state row.                                                 | `OPEN`; R6C presentation only.                                           |
+
+## 6. Accessibility findings
+
+Current strengths:
+
+- a source-level skip link and `main` landmark exist;
+- sampled pages had one main landmark, meaningful `h1` text and no document-level horizontal
+  overflow;
+- the public/workspace mobile drawers implement Escape, focus containment and restoration in
+  source;
+- state labels accompany color; image alternatives/fallback copy kept cards readable;
+- shared `:focus-visible` styling exists, and sample keyboard order reached named controls;
+- reduced-motion rules are present for shared motion.
+
+Current findings and limits:
+
+- Axe ran on 16 representative states and found one serious current color-contrast violation
+  (dark Item Edit). It also returned 28 incomplete/manual-review results across color contrast and
+  ARIA value rules; those are not passes or failures until inspected in the implementation slice.
+- Target-size measurements require broad triage. Standalone icon controls measured 28–32 px in
+  several surfaces; compact tabs/chips commonly measured 38–40 px high.
+- The Item heading skip is current and affects outline navigation even though the visual grouping
+  appears understandable.
+- Desktop skip-link order was observed. The bounded audit did not prove every mobile starting-focus
+  case after drawer interaction.
+- Chromium rendered the representative item with no overflow or broken media. Firefox and WebKit
+  executables were not installed, so they are explicitly `NOT TESTED`; no browser download was
+  added for a documentation package.
+- WebKit automation, when available, is not physical Safari/iPhone evidence. Native devices,
+  screen readers, text zoom/reflow and production PWA behavior remain R8/device acceptance needs.
+
+## 7. Enforceable R6 target contract
+
+### 7.1 Layout and width
+
+- Use one narrow reading lane for legal/help/auth prose, one standard task lane for forms and
+  ordinary detail, and one wide workspace lane for tables, analytics and administration.
+- At desktop widths, wide workspaces must use the available content area deliberately: balanced
+  columns, full-width data regions or an intentional readable lane. Do not leave a half-empty
+  workspace by accident.
+- At 320/390, the primary task, current blocker or current result appears before secondary
+  diagnostics. No route may require document-level horizontal scrolling.
+- Responsive change is structural, not only smaller font: columns stack, dense filters disclose,
+  and secondary actions wrap beneath the primary action.
+
+### 7.2 Typography and hierarchy
+
+- Operational navigation, forms, tables, filters, item identities, analytics and admin workspaces
+  use the sans stack.
+- Display typography is reserved for authentication/public editorial hero titles and a small set
+  of high-level collection/community headings. It must not signal an action, status or technical
+  value.
+- Every page has one meaningful `h1`; sections descend without skipped levels. Visual size may
+  differ from semantic level through shared classes.
+- Human names wrap at spaces/hyphens. Emergency `anywhere` wrapping is limited to genuinely
+  unbreakable identifiers, URLs or email addresses.
+- Metadata is quieter than content but still meets contrast; enabled controls never use disabled
+  text styling.
+
+### 7.3 Surfaces, cards and status
+
+- Use the canvas, primary surface, raised surface, private surface and semantic status roles; do
+  not create route-local near-duplicates without a documented role.
+- One card frames one conceptual object or task. Avoid bordered card-within-card structures unless
+  the inner region is independently actionable or has a distinct state.
+- A no-image placeholder reserves the same bounded media ratio only when visual position helps
+  scanning. Text-first Saved/history/status rows use a compact natural-height fallback instead of
+  a large empty image field.
+- Empty, error and success states use natural height. They contain a short title, one useful line
+  and at most one primary recovery action; they do not fill a viewport merely to look balanced.
+- Success is calm but visible through text plus a semantic surface/border/icon. Warning/error is
+  reserved for action-requiring conditions, not read-only roles or ordinary absence.
+- Media remains in its original colors in every theme. Catalogue/private source truth and explicit
+  required credit remain unchanged.
+
+### 7.4 Controls and forms
+
+- A local task has one visually dominant primary action. Secondary, tertiary and destructive
+  actions have predictable shared roles; destructive styling is never used for neutral navigation.
+- Standalone touch controls target approximately 44×44 CSS px. WCAG exceptions for inline links or
+  sufficiently spaced compact targets must be deliberate, not accidental.
+- Icon-only controls have an accessible name, visible focus and a familiar symbol; ambiguous
+  glyphs also have adjacent text or a click/touch/keyboard explanation.
+- Theme control names the current choice semantically. Support uses the terracotta heart role.
+  Wishlist uses neutral outline when absent and filled terracotta only when saved.
+- Labels remain visible without opening help. Required/optional state, field error and materially
+  different publication/privacy consequences remain on the main surface.
+- Disabled controls retain legible labels and an adjacent reason where the reason is not obvious.
+- Draft/save boundaries from R3/R5 remain separate; visual consolidation must not invent one
+  transaction or one Save-all action.
+
+### 7.5 Filters, chips and dense workspaces
+
+- Search, applied scope and sort are the first-line controls. Advanced filters live under an
+  accessible disclosure; applied conditions remain visible and clearable.
+- Chips wrap without becoming an unbounded header. At narrow widths, labels may stack above values
+  while the main Apply/clear actions remain immediately discoverable.
+- Specialist/admin screens may be denser than collector browsing, but use the same heading,
+  control, status and focus roles. UUIDs, checksums and evidence remain available under disclosure,
+  not in ordinary task copy.
+- Dense tables must have headers and a card/list alternative or deliberate horizontal region at
+  narrow widths; the whole document may not become horizontally dependent.
+
+### 7.6 Color, theme and focus
+
+- Route styles consume semantic roles. `--ov-*` primitives may define the system; components
+  consume `--smc-*`/documented component roles. Undefined variables are defects.
+- Normal text meets WCAG AA 4.5:1, large text 3:1, and meaningful control boundaries/focus/state
+  indicators 3:1 against adjacent colors. Automated calculation supports, but does not replace,
+  state-by-state review.
+- Focus remains clearly visible in Light and Dark without relying on color alone. Dialogs, drawers
+  and viewers trap/restore focus and close on Escape unless doing so would discard work without the
+  established confirmation.
+- System/Light/Dark continue to use the existing local preference contract. Theme never changes
+  domain data or media bytes.
+
+### 7.7 Shells and information architecture
+
+- All shells use the same OMA VERSTAS identity, semantic theme/language controls and focus rules.
+- Public footer: Apps, Terms, Privacy, Community Guidelines, Contacts/privacy requests and Support.
+- Authenticated workspace may keep a compact footer, but Account or another predictable navigation
+  location must expose legal/privacy/contact destinations without duplicating the entire public
+  footer in every sidebar.
+- Local/native shell clearly states that data is on this device and exposes Apps, legal/privacy,
+  Contacts and backup/restore without implying a server account.
+- Current-page indication is text/`aria-current` plus visual marker. Capability-gated links appear
+  only when authorized; visual work does not broaden access.
+- Apps presents the web application first, then native/on-device options and their actual status.
+- No About page is required: Catalogue, Apps, authentication, Support and legal/contact pages
+  already cover the current user needs.
+
+### 7.8 Localization and content
+
+- RU and EN labels are natural, concise and equal in meaning. Russian counters use ICU/plural
+  rules, not concatenated suffixes.
+- Ordinary users never see UUID/checkpoint/fingerprint/storage terminology. Admin evidence may use
+  technical identifiers in a disclosure.
+- Privacy, unavailable/error and required-credit copy stays truthful. Internal illustration
+  generation/research provenance remains administrative.
+- Long user content must not collide with actions; test realistic long RU/EN names, titles,
+  descriptions and missing values.
+
+## 8. Bounded implementation sequence
+
+### R6B — Global Shell, Navigation & Product Information
+
+**Dependency:** independent acceptance of R6A.
+
+**Surfaces:** public/auth/workspace/local shells; mobile drawers; Login/Register/recovery; Apps,
+Support, Contacts, legal pages, 404 and shared offline/update/session banners.
+
+**Change:** reconcile shell/footer IA, put web first on Apps, define semantic theme/Support roles,
+remove undefined shell tokens, align navigation/target/focus/contrast and standard status geometry.
+
+**Must not change:** auth/session/capability guards, legal text meaning, local/server storage
+boundaries, PWA behavior or account policy.
+
+**Tests/evidence:** shell component and Router tests; drawer Escape/trap/return; current-page and
+capability matrix; RU/EN, Light/Dark at 1440/768/390/320; Login/Register/recovery/Apps/Support/
+Contacts/legal/short+long footer; Axe plus manual contrast/target checks. Backend expected unchanged.
+
+**CSS risk:** high shared blast radius in `app-shell.global.scss`, `design-system.global.scss` and
+`app.scss`; keep existing component and bundle budgets, change tokens before route overrides.
+
+### R6C — Collector Core & Analytics
+
+**Dependency:** R6B shared roles stable.
+
+**Surfaces:** Home, onboarding, Collections, physical Item/editor/photo viewer, Wishlist,
+Catalogue public browse/detail/maker/series, Analytics, Transfers, Account, Profile, Privacy and
+shared collector placeholders/forms.
+
+**Change:** repair Item contrast/heading outline; reconcile photo/source/CTA states; reduce nested
+sections; compact no-image/status treatment; use wide Analytics space and collapsed layout; de-
+emphasize lost/disposed; verify Wishlist hearts and maker/series destinations.
+
+**Must not change:** R1 privacy/guest rules; R3 scope, dirty-draft, photo priority, finances and
+return contexts; R4 lifecycle/Portable semantics; domain fields or backend aggregation.
+
+**Tests/evidence:** affected Angular/Router/component tests plus inherited functional regressions;
+targeted item image/source/PhotoViewer focus; Analytics wide/collapsed/empty; filters/forms/errors;
+RU/EN Light/Dark 1440/768/390/320 with photo/no-photo/long/missing data. Backend is expected
+unchanged unless PRD-10 discovery proves a genuine route-contract defect, which must be separately
+bounded rather than hidden in CSS.
+
+**CSS risk:** highest page-style budget risk in Collections, Item, Transfers and Analytics. Extract
+only genuinely shared primitives; do not move route bulk to global CSS.
+
+### R6D — Catalogue Administration & Social Presentation
+
+**Dependency:** R6B roles; R6C placeholder/form/filter primitives where shared.
+
+**Surfaces:** Catalogue Manage/item workspace/media audit/History/Attention/Logos/Duplicates/
+legacy Contributions/Media; Owner Admin/Moderation; Collectors/Profile/Following/Followers/Feed/
+Community/Discussion/Saved/Messages/Notifications.
+
+**Change:** calm success distinction; compact mobile headers/filter/chips/statuses; consistent
+label/value geometry; progressive technical disclosure; compact Saved no-image rows; social action
+hierarchy; natural name wrapping; RU plurals and notification typography.
+
+**Must not change:** Owner/Reviewer role matrix, publication/merge/history/audit semantics,
+Community/Saved/Follow/message/block policies, neutral unavailable rows, exact return contexts or
+any backend authority.
+
+**Tests/evidence:** focused admin/social components and current Router/return regressions;
+Owner/Reviewer/read-only/capability visual states; long RU/EN names/counters/notifications; media
+success/failure/no-image/history; social populated/empty/unavailable; 1440/768/390/320 Light/Dark;
+Axe, focus and target checks. Backend expected unchanged.
+
+**CSS risk:** medium-to-high across many near-budget admin components. Prefer small shared status,
+filter and media-fallback primitives; preserve 4/8 kB component budgets.
+
+### R6E — Accessibility & Responsive Visual Closeout
+
+**Dependency:** R6B–R6D complete and independently accepted or explicitly accumulated for review.
+
+**Surfaces:** representative cross-product matrix, not another redesign.
+
+**Change:** only defects discovered by cross-surface acceptance: keyboard/focus/semantics,
+contrast, target size, reflow/overflow, reduced motion, long localization and visual-regression
+stability. Freeze the implemented R6 contract for R7/R8.
+
+**Must not change:** product/domain policy or introduce broad new layout concepts.
+
+**Tests/evidence:** Chromium/Firefox/WebKit where installed; representative screen-reader checks;
+keyboard-only drawers/dialogs/viewers/forms; 200% text zoom/reflow; RU/EN, Light/Dark,
+1440/768/390/320; settled originals and comparison baselines. Physical Safari/iOS/native devices
+remain separately attributed R8 evidence. Backend expected unchanged.
+
+**CSS risk:** cross-surface regression rather than size growth; no budget relaxation.
+
+## 9. R7 and R8 boundary
+
+R6 does not implement, run or authorize the R7 factory. It leaves Catalogue review surfaces able
+to present future candidates/recommendations inside the existing Owner-authorized media system.
+
+R8 is independent accumulated-candidate acceptance in two explicit stages:
+
+1. **Renovation requirements traceability** — every approved requirement/backlog disposition is
+   mapped to exact source, tests, evidence and residual risk.
+2. **Whole-product end-to-end/UX/UI acceptance** — exact candidate digests, roles/accounts,
+   migrations, backup/rollback, browsers/devices, storage/email/worker, accessibility and
+   production-deployment gates are exercised under separate authorization.
+
+R6 screenshots do not prove full functionality, migration/deployment safety, production state,
+physical devices, mail/storage/worker behavior, backup/rollback or the final release SHA.
+
+## 10. Owner decisions
+
+No new Owner product decision is required before proposing R6B. PRD-18 and recorded PRD-09–12/14
+already define the product direction. Exact spacing, tokens, component extraction, footer placement
+and responsive engineering are implementation decisions, not new approval gates.
+
+Any proposal for a new About/Help route, changed privacy/publication behavior, merged domain state,
+new social policy or backend route semantics would be outside this contract and require separate
+justification. R6A recommends none of them.

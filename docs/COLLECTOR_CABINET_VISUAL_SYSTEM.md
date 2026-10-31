@@ -1,5 +1,15 @@
 # Collector Cabinet — App-wide visual system
 
+> **Authority note (R6A, 2026-11-01):** this document preserves the historical rollout and its
+> evidence. The current product name and identity are **OMA VERSTAS**. Its useful visual principles
+> — museum warmth, archival precision, media first, restrained accents and operational clarity —
+> remain inputs. Historical product-name references, route lists, brand wording and fixed
+> compositions are not current requirements. The source-backed
+> [R6 Shared Design & Accessibility Contract](renovation-2026/design/R6-shared-design-accessibility-contract.md)
+> governs R6 presentation work together with current product/security/domain contracts and
+> PRD-18. This note does not rewrite the historical screenshots or claim that later R6 corrections
+> are already implemented.
+
 ## Direction and boundary
 
 Collector Cabinet gives the existing private collection application a coherent identity: **modern collector’s cabinet; museum warmth, archival precision**. It is a presentation system over the Product UX Simplification information architecture. The unified Item Detail, domain operations, privacy, security, EN/RU behaviour, import/export semantics and analytics calculations are unchanged.

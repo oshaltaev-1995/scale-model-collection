@@ -590,6 +590,9 @@ class PublicProfile(TimestampMixin, Base):
     location: Mapped[str | None] = mapped_column(String(100))
     interests_json: Mapped[list[str]] = mapped_column(JSONB, nullable=False, default=list)
     links_json: Mapped[list[dict[str, str]]] = mapped_column(JSONB, nullable=False, default=list)
+    directory_discoverable: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
     status: Mapped[str] = mapped_column(
         String(16), default=PublicProfileStatus.ACTIVE, nullable=False
     )

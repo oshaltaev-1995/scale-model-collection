@@ -41,6 +41,7 @@ from scale_model_collection.api.catalogue_quick_publish import (
 from scale_model_collection.api.catalogue_timeline import router as catalogue_timeline_router
 from scale_model_collection.api.closed_alpha_auth import require_alpha_participant
 from scale_model_collection.api.collections import router as collections_router
+from scale_model_collection.api.collector_directory import router as collector_directory_router
 from scale_model_collection.api.comments import comment_router
 from scale_model_collection.api.comments import item_router as comments_item_router
 from scale_model_collection.api.community_abuse import router as community_abuse_router
@@ -230,6 +231,7 @@ def create_app(
     app.include_router(public_exchange_catalogue_router, dependencies=messaging_extension)
     app.include_router(public_exchange_public_router, dependencies=messaging_extension)
     app.include_router(follows_router, dependencies=alpha_extension)
+    app.include_router(collector_directory_router)
     app.include_router(feed_router, dependencies=alpha_extension)
     app.include_router(history_router)
     app.include_router(media_router)

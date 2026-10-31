@@ -81,6 +81,7 @@ class PublicProfileUpdate(StrictRequest):
     interests: list[str] = Field(default_factory=list, max_length=PUBLIC_PROFILE_INTEREST_MAX_COUNT)
     links: list[PublicLink] = Field(default_factory=list, max_length=PUBLIC_PROFILE_LINK_MAX_COUNT)
     active: bool = False
+    directory_discoverable: bool = False
     publication_consent: PublicationConsent | None = None
 
     @model_validator(mode="after")
@@ -107,6 +108,7 @@ class PublicProfileResponse(BaseModel):
 
 class OwnerPublicProfileResponse(PublicProfileResponse):
     status: Literal["active", "inactive"]
+    directory_discoverable: bool
     updated_at: datetime
     publication_consent_version: str | None
     publication_consent_fields: list[str]
@@ -161,6 +163,7 @@ def _owner_response(
     return OwnerPublicProfileResponse(
         **_public_response(row).model_dump(),
         status=cast(Literal["active", "inactive"], row.status),
+        directory_discoverable=row.directory_discoverable,
         updated_at=row.updated_at,
         publication_consent_version=(
             consent.document_version if consent is not None and consent_is_current else None
@@ -369,6 +372,12 @@ async def update_public_profile(
                 row.status = (
                     PublicProfileStatus.ACTIVE if payload.active else PublicProfileStatus.INACTIVE
                 )
+            directory_changed = (
+                "directory_discoverable" in fields
+                and row.directory_discoverable != payload.directory_discoverable
+            )
+            if "directory_discoverable" in fields:
+                row.directory_discoverable = payload.directory_discoverable
             await session.flush()
             audit(
                 session,
@@ -385,6 +394,20 @@ async def update_public_profile(
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
             )
+            if directory_changed:
+                audit(
+                    session,
+                    action=(
+                        "public_profile.directory_opted_in"
+                        if payload.directory_discoverable
+                        else "public_profile.directory_opted_out"
+                    ),
+                    target_user_id=auth.user.id,
+                    resource_type="public_profile",
+                    resource_id=row.id,
+                    request_id=_request_id(request),
+                    actor_user_id=auth.user.id,
+                )
     except PublicProfileValidationError as error:
         raise _validation_error(error) from error
     return _owner_response(row, consent)

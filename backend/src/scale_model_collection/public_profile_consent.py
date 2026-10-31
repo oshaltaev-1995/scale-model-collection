@@ -97,6 +97,7 @@ def current_public_profile_consent_predicate(profile: Any) -> ColumnElement[bool
     latest_id = (
         select(latest.id)
         .where(latest.user_id == profile.owner_user_id)
+        .correlate(profile)
         .order_by(
             latest.created_at.desc(),
             latest.id.desc(),

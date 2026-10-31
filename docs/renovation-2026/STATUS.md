@@ -4,13 +4,13 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R5D.1 Message Policy Freshness & Followers State Continuity — local `PASS` on
-`codex/renovation-r5d1`; tested application/browser harness
-`f6651ceace4361cffcfee3b30388a22024e9f0eb`; independent acceptance pending. Independent review
-marked R5D `NEEDS FIX` at `1a46f34b3c7fe2defe7ab7cf78ac946814638dec` for five finding groups:
-final-policy freshness (two schedules), Followers F1–F3 and independent profile/policy draft
-continuity. R5D.1 closes only those cases and two narrow evidence gaps; the accepted
-ADR-R5-001 policy and R5C boundary are unchanged. Stop boundary active.
+**Current package:** R5E Social Journey Consolidation — local `PASS` on
+`codex/renovation-r5e`; tested frontend application
+`54863d799ebe6836637ae4485dd5001161ffca36`; final browser/evidence harness
+`5a2f1bb1682942cd891f57ea0259d74b61045c8f`; independent acceptance pending. Cumulative R5B, R5C
+and corrected R5D are independently accepted at their recorded checkpoints. R5E changes only
+functional navigation, return, focus and stale-work ownership over those accepted contracts. Stop
+boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -76,10 +76,14 @@ R5D implements private incoming Followers, symmetric block-aware Follow effects 
 recipient-directed ordinary-message initiation at tested application/browser harness
 `85095873f947ce5891250c6510025c32f70f16d7`; independent review required R5D.1, which refreshes the
 authoritative final policy read and corrects Followers/profile state continuity at tested
-application/browser harness `f6651ceace4361cffcfee3b30388a22024e9f0eb`; not merged or deployed
+application/browser harness `f6651ceace4361cffcfee3b30388a22024e9f0eb`; corrected cumulative R5D
+is independently accepted at `ff3ed4e9994f2a6a650f159a93c3704c502a716c`; R5E consolidates bounded
+Community/Profile/Notifications/Saved/Messages return and focus at tested frontend application
+`54863d799ebe6836637ae4485dd5001161ffca36` and final browser/evidence harness
+`5a2f1bb1682942cd891f57ea0259d74b61045c8f`; not merged or deployed
 
-**Next package:** none authorized; independent R5D.1 acceptance is the next gate. R5E consolidation,
-local recovery and R6/R7/R8 remain separate approvals
+**Next package:** none authorized; independent R5E acceptance is the next gate. Local recovery and
+R6/R7/R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1481,8 +1485,38 @@ inherits R5D's verified five-statement 10k evidence. Alembic remains sole/curren
 `20261031_0071` with no drift and no new migration. Exact cleanup and stack removal left no package
 rows, objects, containers, volumes or network.
 
-Independent R5D.1 acceptance remains pending. Production remains unchanged, `NOT TESTED`, `NOT
-DEPLOYED`. R5E and later packages were not started.
+Independent review subsequently accepted corrected cumulative R5D at
+`ff3ed4e9994f2a6a650f159a93c3704c502a716c`; the paragraphs above retain R5D/R5D.1's historical
+local and `NEEDS FIX` dispositions. Production remains unchanged, `NOT TESTED`, `NOT DEPLOYED`.
+
+## R5E Social Journey Consolidation outcome
+
+R5E is local `PASS` at tested frontend application
+`54863d799ebe6836637ae4485dd5001161ffca36` and final browser/evidence harness
+`5a2f1bb1682942cd891f57ea0259d74b61045c8f`. A strict account-scoped, 24-hour bounded context now
+connects Community, public Profile and Notifications to canonical Post/discussion/Profile/Messages
+targets and explicit return. Community/Profile retain at most five cursors; Notifications retains
+at most five loaded pages. Canonical deep links work without context; invalid, expired or
+account-mismatched keys are ignored rather than becoming authority or arbitrary redirects.
+
+Community feed identity is canonical in the URL, source actions restore bounded pages/scroll/focus,
+and late reads/errors/finalizers cannot replace a new feed or route visit. Public Profile Compose
+cancel creates no conversation; opening an existing conversation issues no create request; Messages
+retains an available source context. Notifications preserve exact anchors/read semantics. Saved
+keeps its typed/filter/cursor contract while restoring known Previous on an empty cursor page and
+rechecking queued focus after the second animation frame. Legacy Feed and exact Exchange semantics
+remain unchanged.
+
+Exact-base Saved evidence is `2 failed / 16 passed`; final evidence is `83/83` focused, `18/18`
+Saved and `751/751` full Angular, `50/50` affected PostgreSQL/security, Ruff/mypy/lint/Prettier,
+RU/EN `3774/3774`, optimized web/native, `4/4` R5E browser and `4/4` strengthened R5D carry-over
+browser journeys. Four originals cover EN/RU, Light/Dark and 1440/768/390/320 CSS px. No backend
+query/schema changed, so accepted R5B/R5D 10k evidence is inherited. Sole/current Alembic remains
+`20261031_0071`; exact fixture and package-stack cleanup is zero.
+
+Independent R5E acceptance remains pending. The agreed functional R5 scope is a candidate for
+cumulative independent acceptance, not an accepted release candidate. Production remains
+unchanged, `NOT TESTED`, `NOT DEPLOYED`; R6/R7/R8 were not started.
 
 ## Production Freeze
 
@@ -1525,14 +1559,13 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Owner decisions requested before later packages
 
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
-- Separately authorize R5E functional social-journey consolidation and later R6 visual-system work.
-  ADR-R5-001's bounded Directory, private Followers, symmetric block and ordinary-message choices
-  are accepted; R5D.1 independent acceptance is still pending.
+- Separately authorize any R6 visual-system work. R5E has completed its bounded functional
+  consolidation locally and awaits independent acceptance; it does not authorize R6.
 
 ## Next gate
 
-Stop after R5D.1 and normal branch push. Independent R5D.1 acceptance is the next gate. R5E, local
-recovery, R6, R7, R8, merge, release and deployment are not authorized automatically.
+Stop after R5E and normal branch push. Independent R5E acceptance is the next gate. Local recovery,
+R6, R7, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

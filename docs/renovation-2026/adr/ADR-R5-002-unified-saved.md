@@ -1,7 +1,8 @@
 # ADR-R5-002 — Unified Saved
 
-**Status:** `ACCEPTED`; R5B implementation received independent `NEEDS FIX`; R5B.1 correction
-local `PASS`, independent acceptance pending
+**Status:** `ACCEPTED`; the original R5B implementation received independent `NEEDS FIX`, and
+corrected cumulative R5B/R5B.1 is independently accepted at
+`2e8949fce5e45f003cb917ba6951dd4861d085a8`
 
 **High-level direction:** `OWNER-APPROVED` by PRD-17 / OWNER-SOC-002
 
@@ -9,7 +10,7 @@ local `PASS`, independent acceptance pending
 
 **Package:** R5A source discovery; R5B bounded implementation at
 `35eed81a077790e89a37fe9430fe845353814fae`; R5B.1 correction on
-`codex/renovation-r5b1`
+`codex/renovation-r5b1`; R5E preserves and regression-tests its return contract
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -341,5 +342,6 @@ pass. No schema, aggregate SQL shape or accepted product policy changed.
 ## Consequences and stop
 
 The implemented decision gives collectors one simple Saved destination while keeping the core
-typed, owner-private and reversible. R5B.1 is pending independent acceptance. It authorizes no
-production access, deployment, R5C, ADR-R5-001 policy or later package.
+typed, owner-private and reversible. Corrected cumulative R5B/R5B.1 is independently accepted at
+`2e8949fce5e45f003cb917ba6951dd4861d085a8`. R5E preserves the decision and closes only two bounded
+Saved return/focus observations. Neither package authorizes production access or deployment.

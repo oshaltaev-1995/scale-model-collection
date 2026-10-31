@@ -2,9 +2,9 @@
 
 **Date:** 2026-10-31 (Europe/Helsinki)
 
-**Status:** R5A source discovery and cumulative R5B/R5B.1 independently accepted; ADR-R5-002
-accepted; ADR-R5-001 Directory slice implemented through local R5C.2 and pending independent
-acceptance; its remaining social and messaging decisions remain `PROPOSED`
+**Status:** R5A source discovery and cumulative R5B, R5C and R5D independently accepted;
+ADR-R5-001 and ADR-R5-002 accepted; R5E functional consolidation local `PASS`, independent
+acceptance pending
 
 **High-level Saved direction:** `OWNER-APPROVED` by PRD-17 / OWNER-SOC-002
 
@@ -22,6 +22,12 @@ acceptance; its remaining social and messaging decisions remain `PROPOSED`
 
 **R5C.2 tested backend application/test harness:** `979e07628fc130e2b69f789963c5544d6e97934d`
 
+**R5D.1 accepted final checkpoint:** `ff3ed4e9994f2a6a650f159a93c3704c502a716c`
+
+**R5E tested frontend application:** `54863d799ebe6836637ae4485dd5001161ffca36`
+
+**R5E final browser/evidence harness:** `5a2f1bb1682942cd891f57ea0259d74b61045c8f`
+
 **Accepted application/harness inherited from R4D:**
 `c71a37f2176db2819eb21fc4da7d4195eef82ba7`
 
@@ -33,14 +39,14 @@ R5A maps the social and private Saved capabilities that already exist, separates
 missing product decisions, and proposes bounded follow-up packages. It does not implement a
 directory, follower surface, message preference, aggregate endpoint, migration or UI.
 
-R5B subsequently implemented only the authorized Unified Saved aggregate/UI described in this
-document. Independent review retained that architecture and accepted the bounded R5B.1 correction
-at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. R5C implements only ADR-R5-001's accepted Directory
-slice. Independent review assigned R5C `NEEDS FIX`; it then accepted R5C.1's direct browser-history
-and privacy corrections but found one remaining libc Unicode inconsistency. R5C.2 uses one explicit
-lowercase identity across Python/PostgreSQL while inheriting the unchanged R5C.1 frontend. Follower
-presentation, broad Follow/legacy-Feed block harmonization and message-preference policy remain
-unimplemented proposals. Historical R5A/R5B/R5C statements below keep their attribution.
+R5B subsequently implemented the authorized Unified Saved aggregate/UI. Independent review
+accepted its bounded R5B.1 correction at `2e8949fce5e45f003cb917ba6951dd4861d085a8`. Corrected R5C
+implements authenticated default-OFF Directory and is accepted at
+`2a5798fbd7931cbd03caf281dc343a1297988de7`. Corrected R5D implements private incoming Followers,
+symmetric social block effects and recipient-directed ordinary-message initiation while preserving
+exact Exchange contact; it is accepted at `ff3ed4e9994f2a6a650f159a93c3704c502a716c`. R5E now
+consolidates only the functional navigation/return/focus layer at local `PASS`. Historical package
+findings below keep their attribution; they are not current pending product decisions.
 
 This document is subordinate to the current authoritative
 [MVP scope](../../MVP_SCOPE.md), [domain model](../../DOMAIN_MODEL.md),
@@ -67,23 +73,17 @@ existing evidence whose scope was inspected.
 1. **Social is not missing.** Optional public profiles, exact public-handle routes, outgoing
    Following, legacy publication Feed, Community posts/discussion/recommendations, direct messages,
    contextual Exchange messages, blocks, reports and adjacent notifications already exist.
-2. **Discovery is missing.** There is no collector-directory/search route, backend endpoint,
-   discoverability preference or index. An exact `/u/:handle` link is the only profile lookup.
-3. **The graph is deliberately private.** The current API exposes only the authenticated user's
-   outgoing Following list and viewer state. It exposes no incoming followers list, target-facing
-   follower dashboard or public graph/count.
-4. **Follow and block semantics are not yet one coherent R5 policy.** Direct messaging and
-   Community reads enforce symmetric block checks. The base Follow service and legacy Feed do not
-   consult `UserBlock`; stored follows can therefore remain while downstream Community visibility
-   is suppressed. This is a source-backed policy gap, not a newly reproduced runtime defect.
-5. **Ordinary messaging has no recipient preference.** Any authenticated participant with an
-   active current-consent PublicProfile may currently start a conversation with another such
-   profile unless self/blocked/ineligible. The public Profile UI first opens an existing
-   conversation or offers a first-message dialog. Its action checks authentication, non-self and
-   capability state, but does not preflight the sender's own active profile, so a no-profile sender
-   can reach Compose before the server rejects Send. This is a presentation/preflight gap, not an
-   authorization bypass. Existing history remains readable after a block or profile suppression;
-   sending then fails closed.
+2. **Discovery is explicit and bounded.** R5C adds an authenticated Directory over explicitly
+   opted-in eligible profiles while exact `/u/:handle` links remain independent of discovery.
+3. **The graph remains deliberately private.** Outgoing Following and owner-private incoming
+   Followers exist; there is still no public follower graph/count or target enumeration.
+4. **Follow and block now share the accepted R5 policy.** Either block direction denies new Follow
+   and suppresses effective social Follow consumers while retaining the edge for neutral owner
+   management. Canonical public Collection/Item ACLs remain separate.
+5. **Ordinary messaging follows recipient policy.** New ordinary conversations use the current
+   owner-only preference (`people_i_follow`, `any_active_profile` or `nobody`) and final Send
+   rechecks it under canonical locking. Existing conversations retain their separate continuity
+   contract. No-profile and unavailable states remain neutral rather than revealing target policy.
 6. **Exchange contact is already a distinct, exact path.** A live public offer is a locator, not
    authority. An explicit send attaches the exact offer to a normal canonical conversation, and
    send time rechecks the offer, profiles and blocks.
@@ -105,11 +105,11 @@ than using a directory checkbox as authority for unrelated resources.
 | Predicate                            | Current source meaning                                                                                              | Current consumers                                                                                       | R5 rule                                                                                   |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | public identity eligible             | active `User`, active `PublicProfile`, latest exact publication consent covers populated fields                     | exact profile, public content, Follow target, Feed actor, Saved owner projection, messaging participant | remain the shared public-identity base                                                    |
-| directory discoverable               | **absent**                                                                                                          | none                                                                                                    | add only after explicit default-OFF owner preference; never infer from profile activation |
+| directory discoverable               | explicit default-false `PublicProfile.directory_discoverable` plus live identity/consent/block checks             | authenticated `/collectors` search                                                                      | never infer from profile activation or reuse as unrelated authority                       |
 | effective follow                     | stored edge plus live follower account and live consented target profile/account                                    | legacy Feed and follower-audience consumers                                                             | keep stored intent separate; add pairwise block suppression only after ADR approval       |
 | canonical public resource eligible   | public visibility plus owner/profile/account and lifecycle rules                                                    | public Collection/Item, legacy Saved, Feed subject                                                      | directory opt-out must not change this existing direct-public contract                    |
 | Community audience eligible          | live Post, current public/follower audience, author/profile/account, current Follow where required, symmetric block | Community feeds/detail/interactions/Saved Post projection                                               | retain as Community authority                                                             |
-| ordinary message initiation eligible | both participants have live current-consent profiles, not self, no block in either direction                        | public Profile Message action and `POST /direct-conversations`                                          | add recipient initiation preference only as an explicit approved policy                   |
+| ordinary message initiation eligible | both participants have live current-consent profiles, not self, no block; current recipient policy authorizes a new ordinary conversation | public Profile Message action and `POST /direct-conversations` | existing conversations remain separate; final Send is authoritative                       |
 | Exchange message eligible            | ordinary message eligibility plus exact live offer owned by the other participant                                   | PublicItem/Profile/Catalogue Exchange actions and message context                                       | keep separate from ordinary discovery/contact preference                                  |
 
 The proposed R5 predicates are composed, not collapsed:
@@ -132,7 +132,7 @@ The proposed R5 predicates are composed, not collapsed:
 | exact public profile       | `/u/:handle`; `GET /api/v1/public-profiles/{handle}` plus public content/posts/offers | anonymous read when active account/profile/current consent; viewer-specific actions require authentication/capabilities   | current PublicProfile/public-resource projections; no account DTO                                                                      | exact-link profile, public Collections/Items, optional Community posts, follow/message/Exchange entry points   | public-profile integration/spec/E2E and accepted P4/P5/M4/I1 contracts         | exact handle is not search; action density remains R5/R6                            |
 | collector directory/search | `/collectors`; `GET /api/v1/collectors`; owner preference in `/profile`               | authenticated eligible participant; target active account/profile/current consent, explicit opt-in and no symmetric block | `PublicProfile.directory_discoverable`; live bounded read projection; exact route remains independent                                  | normalized handle-prefix/display substring search, keyset pages and bounded profile return                     | cumulative R5C independently accepted at `2a5798f...`                          | preserve; broader discovery/recommendations excluded                                |
 | outgoing Following         | `/following`; profile Follow button; `GET/POST/DELETE /api/v1/follows...`             | authenticated participant; eligible non-self target; follower needs no profile; either block direction denies creation    | `PublicProfileFollow`; stored intent survives temporary target suppression/block and effective use is derived                         | private paged state, idempotent mutation, neutral retained row/removal, block-aware effective Follow           | R5D PostgreSQL/Angular/browser evidence                                         | preserve; no public graph or notification                                           |
-| incoming followers/counts  | `/followers`; `GET /api/v1/follows/incoming`; exact relationship DELETE               | target profile owner only; eligible identity rechecked per page; blocked/ineligible identity neutral                      | existing `PublicProfileFollow` and target/created index; no snapshot or second graph                                                    | exact private total, keyset pages, safe identity/neutral row, exact retry-safe removal                          | R5D/R5D.1 PostgreSQL/Angular/browser and inherited 10k plan evidence             | corrected locally; independent R5D.1 acceptance pending                             |
+| incoming followers/counts  | `/followers`; `GET /api/v1/follows/incoming`; exact relationship DELETE               | target profile owner only; eligible identity rechecked per page; blocked/ineligible identity neutral                      | existing `PublicProfileFollow` and target/created index; no snapshot or second graph                                                    | exact private total, keyset pages, safe identity/neutral row, exact retry-safe removal                          | cumulative R5D independently accepted at `ff3ed4e...`; R5E preserves the contract | preserve; no public graph or count                                                   |
 
 ### 4.2 Distribution, discussion and navigation
 
@@ -151,7 +151,7 @@ shown. R5A does not deprecate either data source or route.
 | Capability                  | Route and entry                                                                                                          | Actor/current eligibility                                                                                             | Authority and persistence                                                                             | What works now                                                                                                                               | Existing evidence inspected                                                        | Gap / planned slice                                                                                                                   |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | ordinary direct message     | `/messages`, `/messages/:id`; Message on another active profile; direct-conversation APIs; Messaging/Exchange capability | existing pair first; otherwise both live profiles, no pair block and recipient policy (`people_i_follow` is recipient → sender) | canonical `DirectConversation`, immutable ordered `DirectMessage`, owner-only profile preference, reports | non-mutating action preflight, atomic authoritative first Send, history/unread/idempotency, existing conversation continuity | R5D backend/Profile/UI/browser plus M3/M4 evidence                                 | implemented locally; preference does not close existing history                                  |
-| contextual Exchange message | PublicItem/Profile/Catalogue offer action and same Messages route                                                        | both live profiles, no pair block and exact currently eligible offer owned by other participant; ordinary preference ignored | message `exchange_offer` context; current projection re-authorized set-wise                           | cancel creates nothing; exact send creates/reuses conversation; stale offer fails with no ordinary fallback; history bounded                | R5D/R5D.1 real browser/backend plus I1 and accepted R4D                           | no transaction/transfer engine; independent R5D.1 acceptance pending                              |
+| contextual Exchange message | PublicItem/Profile/Catalogue offer action and same Messages route                                                        | both live profiles, no pair block and exact currently eligible offer owned by other participant; ordinary preference ignored | message `exchange_offer` context; current projection re-authorized set-wise                           | cancel creates nothing; exact send creates/reuses conversation; stale offer fails with no ordinary fallback; history bounded                | accepted cumulative R5D plus I1 and accepted R4D                                 | no transaction/transfer engine; preserve through R5E                                               |
 
 The existing block is symmetric for start/send: either directed edge produces the same neutral
 unavailable outcome. It does not erase participant-authorized history. Account erasure removes live
@@ -208,8 +208,9 @@ Relevant accepted contracts are
 
 ## 6. R5 interaction map and disposition
 
-Sections 6.1/6.2/6.3/6.5 are implemented by R5C/R5D/R5B respectively; 6.4 still carries functional
-consolidation into R5E without authorizing a persistence merge or broad R6 redesign.
+Sections 6.1/6.2/6.3/6.5 are implemented by R5C/R5D/R5B respectively. R5E implements the bounded
+functional route/return/focus part of 6.4 without authorizing a persistence merge or broad R6
+redesign.
 
 ### 6.1 Find an opted-in collector
 
@@ -432,7 +433,8 @@ Followers rows, totals, notices and mutation state are now owned by the exact ro
 relationship presence prevents double decrement after a newer authoritative refresh, and a failed
 new cursor cannot display the previous page. Profile and message-policy drafts adopt their own
 responses independently. Deterministic red/green PostgreSQL/Router tests and the real isolated
-browser harness cover these transitions. Independent acceptance remains pending.
+browser harness cover these transitions. Corrected cumulative R5D is independently accepted at
+`ff3ed4e9994f2a6a650f159a93c3704c502a716c`.
 
 **Migration/index:** additive `20261031_0071`; upgrade/downgrade/re-upgrade is integration-tested,
 sole/current head and drift are clean. The existing target/created Follow index serves bounded page
@@ -449,11 +451,26 @@ discussion, Messages, Notifications and Saved; duplicate actions removed only wh
 **Exclude:** data model merge, new ranking/notifications, global header/footer/typography overhaul,
 avatar and broad R6 visual changes.
 
-**Decision needed:** none beyond accepted ADRs and source-specific route deprecation, if any.
+**Implemented contract:** strict account-scoped, 24-hour bounded return contexts now connect
+Community/Profile/Notifications to canonical details and Messages while preserving route-specific
+meaning. Community/Profile retain at most five page cursors; Notifications retains at most five
+loaded pages. Browser Back/Forward, explicit return and a plain section link remain distinct.
+Canonical deep links work without stored context. List/detail reads, finalizers and deferred focus
+are fenced by account, navigation generation and component lifetime.
 
-**Future evidence:** role/capability route matrix, deep links, Back/Forward/focus, actual Tab/Enter,
-RU/EN, Light/Dark and narrow layouts. Carry OWNER-SOC-003/004 and OWNER-UX-022/023 to R6 when they
-are visual rather than functional.
+Saved retains its existing typed return contract but now exposes a known Previous action on an
+empty cursor page and rechecks queued focus after the second animation frame. Public Profile
+Compose cancel creates no conversation; an existing conversation opens without a create request.
+Notifications keep exact anchors/read semantics. Legacy Feed and exact Exchange are preserved.
+
+**Evidence:** exact-base Saved red `2 failed / 16 passed`; final `83/83` focused, `18/18` Saved and
+`751/751` full Angular; `50/50` affected PostgreSQL/security; `4/4` R5E and `4/4` strengthened R5D
+real-browser journeys; optimized web/native and four inspected originals. Tested frontend
+application is `54863d799ebe6836637ae4485dd5001161ffca36`; final browser/evidence harness is
+`5a2f1bb1682942cd891f57ea0259d74b61045c8f`.
+
+**Disposition:** local `PASS`; independent acceptance pending. Carry broad OWNER-SOC-003/004 and
+OWNER-UX-022/023 presentation work to R6.
 
 ## 10. Unresolved facts and constraints
 

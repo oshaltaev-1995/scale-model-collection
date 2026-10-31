@@ -348,7 +348,8 @@ history or exposes a private follower identity.
 ## Consequences and stop
 
 Cumulative R5C was independently accepted at
-`2a5798fbd7931cbd03caf281dc343a1297988de7`. R5D is a local implementation candidate pending
-independent acceptance; its package report records the executed runtime, performance, browser and
-privacy evidence. Production remains unchanged, `NOT TESTED`, `NOT DEPLOYED`. R5E and later work
-still require separate authorization.
+`2a5798fbd7931cbd03caf281dc343a1297988de7`; corrected cumulative R5D was independently accepted at
+`ff3ed4e9994f2a6a650f159a93c3704c502a716c`. Their package reports retain the original local and
+`NEEDS FIX` history plus executed runtime, performance, browser and privacy evidence. R5E preserves
+this policy while consolidating only navigation/return/focus. Production remains unchanged,
+`NOT TESTED`, `NOT DEPLOYED`.

@@ -57,7 +57,11 @@ def normalize_directory_query(value: str) -> str:
     """Normalize search identity while keeping wildcard characters literal."""
 
     normalized = unicodedata.normalize("NFKC", value)
-    normalized = _WHITESPACE.sub(" ", normalized.strip()).lower()
+    # PostgreSQL's locale-aware case folding maps both dotted capital I and
+    # Greek final sigma to their search form.  Python's Unicode casefold keeps
+    # U+0307 after capital dotted I, so remove that mark explicitly to keep the
+    # returned query/cursor identity identical to the SQL expression below.
+    normalized = _WHITESPACE.sub(" ", normalized.strip()).casefold().replace("\u0307", "")
     if not DIRECTORY_QUERY_MIN_LENGTH <= len(normalized) <= DIRECTORY_QUERY_MAX_LENGTH or any(
         unicodedata.category(character).startswith("C") for character in normalized
     ):
@@ -137,7 +141,11 @@ async def search_collectors(
     after_handle = _decode_cursor(cursor, query=query) if cursor is not None else None
     handle_query = query[1:] if query.startswith("@") else query
     normalized_display_name = func.regexp_replace(
-        func.lower(func.normalize(PublicProfile.display_name, literal_column("NFKC"))),
+        func.translate(
+            func.casefold(func.normalize(PublicProfile.display_name, literal_column("NFKC"))),
+            "\u0307",
+            "",
+        ),
         "[[:space:]]+",
         " ",
         "g",

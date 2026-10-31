@@ -103,6 +103,8 @@
                 <a
                   [routerLink]="['/u', collector.handle]"
                   [queryParams]="profileQuery(collector.handle)"
+                  (click)="recordProfileDeparture(collector.handle, $event)"
+                  (auxclick)="recordProfileDeparture(collector.handle, $event)"
                   >{{ collector.display_name }}</a
                 >
               </h2>
@@ -112,6 +114,8 @@
               class="secondary-link"
               [routerLink]="['/u', collector.handle]"
               [queryParams]="profileQuery(collector.handle)"
+              (click)="recordProfileDeparture(collector.handle, $event)"
+              (auxclick)="recordProfileDeparture(collector.handle, $event)"
               i18n="@@collectorDirectoryViewProfile"
               >View profile</a
             >

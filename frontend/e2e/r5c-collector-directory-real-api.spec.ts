@@ -1,4 +1,4 @@
-import { BrowserContext, expect, Page, test } from '@playwright/test';
+import { BrowserContext, expect, Locator, Page, test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -39,7 +39,6 @@ test('owner opt-in and participant search preserve an exact later-page return', 
   await expect(preference).toBeChecked();
   await expect(ownerPage.getByText('can now appear in collector search')).toBeVisible();
   await expectNoOverflow(ownerPage);
-  await capture(ownerPage, '01-owner-opt-in-en-light-1440.png');
 
   await login(context, viewerEmail);
   await page.setViewportSize({ width: 768, height: 900 });
@@ -54,7 +53,6 @@ test('owner opt-in and participant search preserve an exact later-page return', 
   await expect(page.getByText('R5C Collector 01', { exact: true })).toBeVisible();
   await expect(page.getByText('R5C Target Collector', { exact: true })).toHaveCount(0);
   await expectNoOverflow(page);
-  await capture(page, '02-results-page-1-en-dark-768.png');
 
   const next = page.getByRole('button', { name: 'Next', exact: true });
   await next.focus();
@@ -65,12 +63,29 @@ test('owner opt-in and participant search preserve an exact later-page return', 
   await page.setViewportSize({ width: 390, height: 844 });
   await chooseTheme(page, 'light');
   await expectNoOverflow(page);
-  await capture(page, '03-results-page-2-en-light-390.png');
-  await target.focus();
-  await page.keyboard.press('Enter');
+  expect(await page.locator('.collector-card').count()).toBeGreaterThan(1);
+  await target.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+  const departureScrollY = await page.evaluate(() => window.scrollY);
+  expect(departureScrollY).toBeGreaterThan(0);
+  await target.click();
   await expect(page).toHaveURL(new RegExp(`/en/u/${ownerHandle}`));
   await expect(page.getByRole('heading', { name: 'R5C Target Collector' })).toBeVisible();
 
+  await page.goBack();
+  await expect(page).toHaveURL(/\/collectors\?/u);
+  const directBackUrl = new URL(page.url());
+  expect(directBackUrl.searchParams.get('q')).toBe('r5c');
+  expect(directBackUrl.searchParams.get('cursor')).toBeTruthy();
+  expect(directBackUrl.searchParams.get('directoryReturn')).toBeTruthy();
+  const returnedCard = page.locator(`[data-collector-handle="${ownerHandle}"]`);
+  await expect(returnedCard).toBeFocused();
+  const restoredScrollY = await page.evaluate(() => window.scrollY);
+  expect(Math.abs(restoredScrollY - departureScrollY)).toBeLessThanOrEqual(8);
+  await capture(page, '01-direct-back-focus-en-light-390.png');
+
+  await page.goForward();
+  await expect(page).toHaveURL(new RegExp(`/en/u/${ownerHandle}`));
+  await expect(page.getByRole('heading', { name: 'R5C Target Collector' })).toBeVisible();
   const returnLink = page.getByRole('link', { name: 'Back to collector search' });
   await returnLink.focus();
   await page.keyboard.press('Enter');
@@ -79,7 +94,6 @@ test('owner opt-in and participant search preserve an exact later-page return', 
   expect(returnedUrl.searchParams.get('q')).toBe('r5c');
   expect(returnedUrl.searchParams.get('cursor')).toBeTruthy();
   expect(returnedUrl.searchParams.get('directoryReturn')).toBeTruthy();
-  const returnedCard = page.locator(`[data-collector-handle="${ownerHandle}"]`);
   await expect(returnedCard).toBeFocused();
   await page.reload();
   await expect(page.getByRole('link', { name: 'R5C Target Collector', exact: true })).toBeVisible();
@@ -98,7 +112,9 @@ test('owner opt-in and participant search preserve an exact later-page return', 
   await page.goto(`${englishOrigin}/collectors?q=r5c`);
   await expect(page.getByText('R5C Collector 01', { exact: true })).toBeVisible();
   await expect(page.getByText('R5C Target Collector', { exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Next', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByText('R5C Collector 17', { exact: true })).toBeVisible();
+  await expect(page.getByText('R5C Target Collector', { exact: true })).toHaveCount(0);
   await page.goto(`${englishOrigin}/u/${ownerHandle}`);
   await expect(page.getByRole('heading', { name: 'R5C Target Collector' })).toBeVisible();
 });
@@ -116,15 +132,16 @@ test('localized narrow start, no-results and injected delivery error stay truthf
     page.getByRole('heading', { name: 'Поиск по имени или имени профиля' }),
   ).toBeVisible();
   await expectNoOverflow(page);
-  await capture(page, '04-search-start-ru-dark-320.png');
 
   const search = page.getByLabel('Имя профиля или отображаемое имя');
   await search.fill('нет такого профиля');
   await search.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: /не найдены/u })).toBeVisible();
+  await page.getByRole('heading', { name: /не найдены/u }).scrollIntoViewIfNeeded();
+  await expectInViewport(page, page.getByRole('heading', { name: /не найдены/u }));
   await expectNoOverflow(page);
-  await capture(page, '05-no-results-ru-dark-320.png');
+  await capture(page, '02-no-results-ru-dark-320.png');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await chooseTheme(page, 'light');
@@ -140,7 +157,6 @@ test('localized narrow start, no-results and injected delivery error stay truthf
   await page.keyboard.press('Enter');
   await expect(page.getByRole('alert')).toContainText('временно недоступен');
   await expectNoOverflow(page);
-  await capture(page, '06-search-error-ru-light-390.png');
   await page.unroute('**/api/v1/collectors?q=error-state&page_size=12');
   await page.getByRole('button', { name: 'Повторить', exact: true }).click();
   await expect(page.getByRole('heading', { name: /не найдены/u })).toBeVisible();
@@ -197,6 +213,15 @@ async function expectNoOverflow(page: Page): Promise<void> {
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
   ).toBe(true);
+}
+
+async function expectInViewport(page: Page, locator: Locator): Promise<void> {
+  const bounds = await locator.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds?.y ?? -1).toBeGreaterThanOrEqual(0);
+  expect((bounds?.y ?? 0) + (bounds?.height ?? 0)).toBeLessThanOrEqual(
+    await page.evaluate(() => window.innerHeight),
+  );
 }
 
 async function capture(page: Page, filename: string): Promise<void> {

@@ -16,11 +16,14 @@ from tests.integration.test_public_collection_views import (
 from scale_model_collection.api import saved_content as saved_content_api
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
+from scale_model_collection.legal import PUBLIC_PROFILE_CONSENT_VERSION
 from scale_model_collection.models import (
     CollectionItem,
     CommunityAbuseEvent,
     CommunityAbuseEventType,
+    PublicProfile,
     PublicProfileFollow,
+    PublicProfilePublicationConsent,
     SavedPost,
     SavedPublicContent,
     ShareLink,
@@ -52,6 +55,76 @@ async def _login(client: AsyncClient, *, email: str) -> dict[str, str]:
     assert response.status_code == 200
     headers["X-XSRF-TOKEN"] = client.cookies.get("XSRF-TOKEN", "")
     return headers
+
+
+@pytest.mark.integration
+async def test_saved_post_projection_rechecks_current_optional_field_consent(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    owner_headers, _collection = await _profile_and_default_collection(
+        client,
+        database,
+        settings,
+        email="saved-consent-owner@example.com",
+        handle="saved-consent-owner",
+    )
+    post = await client.post(
+        "/api/v1/community/posts",
+        headers=owner_headers,
+        json={"body": "Consent-bound saved Post", "audience": "public", "links": []},
+    )
+    assert post.status_code == 201, post.text
+    await _logout(client, owner_headers)
+    viewer_headers = await _register_verify_login(
+        client,
+        database,
+        settings,
+        email="saved-consent-viewer@example.com",
+    )
+    saved = await client.put(
+        f"/api/v1/community/posts/{post.json()['id']}/save",
+        headers=viewer_headers,
+        json={},
+    )
+    assert saved.status_code == 200, saved.text
+
+    async def saved_row() -> dict[str, object]:
+        response = await client.get("/api/v1/saved/unified", params={"kind": "posts"})
+        assert response.status_code == 200, response.text
+        return response.json()["items"][0]
+
+    available = await saved_row()
+    assert available["available"] is True
+    relationship_id = available["saved_id"]
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.normalized_handle == "saved-consent-owner")
+        )
+        assert profile is not None
+        profile.location = "Helsinki"
+    unavailable = await saved_row()
+    assert unavailable["saved_id"] == relationship_id
+    assert unavailable["available"] is False
+    assert unavailable["post"] is None
+
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.normalized_handle == "saved-consent-owner")
+        )
+        assert profile is not None
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=profile.owner_user_id,
+                document_version=PUBLIC_PROFILE_CONSENT_VERSION,
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+    restored = await saved_row()
+    assert restored["saved_id"] == relationship_id
+    assert restored["available"] is True
+    assert restored["post"]["body"] == "Consent-bound saved Post"
 
 
 @pytest.mark.integration

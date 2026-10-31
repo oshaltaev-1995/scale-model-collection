@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -34,6 +35,7 @@ export class CollectorDirectoryPageComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly contexts = inject(CollectorDirectoryContextService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly returnKeys = new Map<string, string>();
@@ -160,12 +162,42 @@ export class CollectorDirectoryPageComponent implements OnInit {
   }
 
   protected profileQuery(handle: string): Record<string, string> {
+    const key = this.returnKey(handle);
+    this.saveReturnContext(key, handle);
+    return {
+      directoryQ: this.appliedQuery(),
+      directoryReturn: key,
+      ...(this.cursor() ? { directoryCursor: this.cursor() as string } : {}),
+    };
+  }
+
+  protected recordProfileDeparture(handle: string, event?: MouseEvent): void {
+    if (event?.type === 'auxclick' && event.button !== 1) return;
+    const key = this.returnKey(handle);
+    this.saveReturnContext(key, handle);
+    const directoryUrl = this.router.serializeUrl(
+      this.router.createUrlTree(['/collectors'], {
+        queryParams: {
+          q: this.appliedQuery(),
+          ...(this.cursor() ? { cursor: this.cursor() } : {}),
+          directoryReturn: key,
+        },
+      }),
+    );
+    this.location.replaceState(directoryUrl, '', this.location.getState());
+  }
+
+  private returnKey(handle: string): string {
     const identity = `${this.appliedQuery()}|${this.cursor() ?? ''}|${handle}`;
     let key = this.returnKeys.get(identity);
     if (!key) {
       key = this.contexts.createKey();
       this.returnKeys.set(identity, key);
     }
+    return key;
+  }
+
+  private saveReturnContext(key: string, handle: string): void {
     this.contexts.save(key, {
       version: 1,
       userId: this.accountId,
@@ -175,11 +207,6 @@ export class CollectorDirectoryPageComponent implements OnInit {
       scrollY: Math.max(0, Math.round(window.scrollY)),
       focusHandle: handle,
     });
-    return {
-      directoryQ: this.appliedQuery(),
-      directoryReturn: key,
-      ...(this.cursor() ? { directoryCursor: this.cursor() as string } : {}),
-    };
   }
 
   private load(): void {
@@ -232,7 +259,7 @@ export class CollectorDirectoryPageComponent implements OnInit {
       );
       const target = result ?? document.querySelector<HTMLElement>('#collector-directory-heading');
       target?.focus({ preventScroll: true });
-      window.scrollTo({ top: context.scrollY, behavior: 'auto' });
+      window.scrollTo({ top: result ? context.scrollY : 0, behavior: 'auto' });
       this.currentReturnContext = null;
     });
   }
@@ -286,7 +313,13 @@ export class CollectorDirectoryPageComponent implements OnInit {
   }
 
   private normalizeQuery(value: string): string {
-    return value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
+    return value
+      .normalize('NFKC')
+      .trim()
+      .replace(/\s+/gu, ' ')
+      .toLocaleLowerCase('und')
+      .replaceAll('\u0307', '')
+      .replaceAll('\u03c2', '\u03c3');
   }
 
   private validQuery(value: string): boolean {

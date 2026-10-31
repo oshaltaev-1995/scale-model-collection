@@ -1,7 +1,16 @@
-import { signal } from '@angular/core';
+import { Location } from '@angular/common';
+import { provideLocationMocks } from '@angular/common/testing';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  NavigationEnd,
+  provideRouter,
+  Router,
+} from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { BehaviorSubject, filter, firstValueFrom, of, Subject, take, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
@@ -23,6 +32,9 @@ const page: CollectorDirectoryPage = {
   ],
   next_cursor: 'next-page',
 };
+
+@Component({ template: '<h1>Collector profile</h1>' })
+class CollectorProfileRouteTarget {}
 
 describe('CollectorDirectoryPageComponent', () => {
   afterEach(() => {
@@ -48,6 +60,28 @@ describe('CollectorDirectoryPageComponent', () => {
 
     const router = TestBed.inject(Router);
     expect(router.url).toBe('/collectors?q=collector');
+  });
+
+  it('uses the same dotted-I and Greek-sigma search identity as the API cursor', async () => {
+    const query = new BehaviorSubject(convertToParamMap({}));
+    const fixture = await render(
+      query,
+      vi.fn(() => of(page)),
+    );
+    const input = fixture.nativeElement.querySelector('#collector-search') as HTMLInputElement;
+    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+
+    input.value = 'İPEK';
+    input.dispatchEvent(new Event('input'));
+    form.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/collectors?q=ipek');
+
+    input.value = 'ΟΣ';
+    input.dispatchEvent(new Event('input'));
+    form.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+    expect(decodeURIComponent(TestBed.inject(Router).url)).toBe('/collectors?q=οσ');
   });
 
   it('rejects malformed URL state without a request and recovers only through a new search', async () => {
@@ -260,9 +294,146 @@ describe('CollectorDirectoryPageComponent', () => {
     queued.forEach((callback) => callback(0));
 
     expect(focus).toHaveBeenCalledWith({ preventScroll: true });
-    expect(scrollTo).toHaveBeenCalledWith({ top: 320, behavior: 'auto' });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });
     fixture.destroy();
     fixture.nativeElement.remove();
+  });
+
+  it('records the activation-time scroll and direct-Back return key on the original list entry', async () => {
+    const scrollY = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(0);
+    const queued: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      queued.push(callback);
+      return queued.length;
+    });
+    vi.stubGlobal('CSS', { escape: (value: string) => value });
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const harness = await renderWithRouter(
+      '/collectors?q=collector&cursor=page-two',
+      vi.fn(() => of({ ...page, next_cursor: null })),
+    );
+    const location = TestBed.inject(Location);
+    const stateBeforeDeparture = {
+      ...(location.getState() as Record<string, unknown>),
+      retainedMarker: 'directory-visit',
+    };
+    location.replaceState(location.path(), '', stateBeforeDeparture);
+    harness.detectChanges();
+    scrollY.mockReturnValue(640);
+
+    const link = harness.routeNativeElement?.querySelector(
+      'a[href*="/u/collector-one"]',
+    ) as HTMLAnchorElement;
+    await waitForNavigation(() => link.click());
+    harness.detectChanges();
+
+    const profileUrl = new URL(TestBed.inject(Router).url, 'https://example.test');
+    const returnKey = profileUrl.searchParams.get('directoryReturn');
+    expect(returnKey).toBeTruthy();
+    const context = TestBed.inject(CollectorDirectoryContextService).read(returnKey!, 'viewer-a');
+    expect(context?.scrollY).toBe(640);
+
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    queued.splice(0).forEach((callback) => callback(0));
+    expect(location.path()).toContain('cursor=page-two');
+    expect(location.path()).toContain(`directoryReturn=${returnKey}`);
+    expect(location.getState()).toEqual(
+      expect.objectContaining({ retainedMarker: 'directory-visit' }),
+    );
+    expect(
+      harness.routeNativeElement?.querySelector('[data-collector-handle="collector-one"]'),
+    ).toBe(document.activeElement);
+
+    await waitForNavigation(() => location.forward());
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.textContent).toContain('Collector profile');
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    queued.splice(0).forEach((callback) => callback(0));
+    expect(
+      harness.routeNativeElement?.querySelector('[data-collector-handle="collector-one"]'),
+    ).toBe(document.activeElement);
+  });
+
+  it('keeps selected focus isolated across same-query visits to different cursor pages', async () => {
+    const queued: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      queued.push(callback);
+      return queued.length;
+    });
+    vi.stubGlobal('CSS', { escape: (value: string) => value });
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const firstPage: CollectorDirectoryPage = {
+      query: 'collector',
+      items: [
+        {
+          handle: 'collector-one',
+          display_name: 'Collector One',
+          profile_path: '/u/collector-one',
+        },
+      ],
+      next_cursor: 'page-two',
+    };
+    const secondPage: CollectorDirectoryPage = {
+      query: 'collector',
+      items: [
+        {
+          handle: 'collector-two',
+          display_name: 'Collector Two',
+          profile_path: '/u/collector-two',
+        },
+      ],
+      next_cursor: null,
+    };
+    const search = vi.fn((_query: string, cursor: string | null) =>
+      of(cursor === 'page-two' ? secondPage : firstPage),
+    );
+    const harness = await renderWithRouter('/collectors?q=collector', search);
+    const location = TestBed.inject(Location);
+
+    const firstLink = harness.routeNativeElement?.querySelector(
+      'a[href*="/u/collector-one"]',
+    ) as HTMLAnchorElement;
+    await waitForNavigation(() => firstLink.click());
+    const firstProfileUrl = new URL(TestBed.inject(Router).url, 'https://example.test');
+    const firstKey = firstProfileUrl.searchParams.get('directoryReturn');
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    queued.splice(0).forEach((callback) => callback(0));
+    expect(
+      harness.routeNativeElement?.querySelector('[data-collector-handle="collector-one"]'),
+    ).toBe(document.activeElement);
+
+    await harness.navigateByUrl(
+      '/collectors?q=collector&cursor=page-two',
+      CollectorDirectoryPageComponent,
+    );
+    harness.detectChanges();
+    const secondLink = harness.routeNativeElement?.querySelector(
+      'a[href*="/u/collector-two"]',
+    ) as HTMLAnchorElement;
+    await waitForNavigation(() => secondLink.click());
+    const secondProfileUrl = new URL(TestBed.inject(Router).url, 'https://example.test');
+    const secondKey = secondProfileUrl.searchParams.get('directoryReturn');
+    expect(secondKey).not.toBe(firstKey);
+
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    queued.splice(0).forEach((callback) => callback(0));
+    expect(location.path()).toContain('cursor=page-two');
+    expect(
+      harness.routeNativeElement?.querySelector('[data-collector-handle="collector-two"]'),
+    ).toBe(document.activeElement);
+
+    await waitForNavigation(() => location.back());
+    harness.detectChanges();
+    queued.splice(0).forEach((callback) => callback(0));
+    expect(location.path()).not.toContain('cursor=page-two');
+    expect(location.path()).toContain(`directoryReturn=${firstKey}`);
+    expect(
+      harness.routeNativeElement?.querySelector('[data-collector-handle="collector-one"]'),
+    ).toBe(document.activeElement);
   });
 });
 
@@ -302,4 +473,43 @@ async function render(
   await fixture.whenStable();
   fixture.detectChanges();
   return fixture;
+}
+
+async function renderWithRouter(
+  initialUrl: string,
+  search: ReturnType<typeof vi.fn>,
+): Promise<RouterTestingHarness> {
+  await TestBed.configureTestingModule({
+    providers: [
+      provideRouter([
+        { path: 'collectors', component: CollectorDirectoryPageComponent },
+        { path: 'u/:handle', component: CollectorProfileRouteTarget },
+      ]),
+      provideLocationMocks(),
+      {
+        provide: CollectorDirectoryService,
+        useValue: {
+          search,
+          errorMessage: () => 'Collector search is temporarily unavailable. Try again.',
+        },
+      },
+      { provide: AuthService, useValue: { user: signal({ id: 'viewer-a' }) } },
+    ],
+  }).compileComponents();
+  TestBed.inject(Router).setUpLocationChangeListener();
+  const harness = await RouterTestingHarness.create(initialUrl);
+  harness.detectChanges();
+  return harness;
+}
+
+async function waitForNavigation(action: () => void): Promise<void> {
+  const router = TestBed.inject(Router);
+  const complete = firstValueFrom(
+    router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      take(1),
+    ),
+  );
+  action();
+  await complete;
 }

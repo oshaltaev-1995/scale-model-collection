@@ -49,10 +49,10 @@ DECOYS = tuple(
         UUID(f"75c00000-0000-4000-8000-{200 + index:012d}"),
         UUID(f"75c00000-0000-4000-8000-{300 + index:012d}"),
         f"r5c-decoy-{index:02d}@example.com",
-        f"r5c-a{index:02d}",
+        (f"r5c-a{index:02d}" if index <= 12 else f"r5c-y{index - 12:02d}"),
         f"R5C Collector {index:02d}",
     )
-    for index in range(1, 13)
+    for index in range(1, 18)
 )
 
 
@@ -106,7 +106,7 @@ async def _assert_absent(database: Database) -> None:
         raise RuntimeError("exact R5C fixture already exists; run cleanup before reseeding")
 
 
-async def _seed(database: Database) -> dict[str, int]:
+async def _seed(database: Database) -> dict[str, object]:
     await _assert_absent(database)
     now = utcnow()
     settings = Settings()
@@ -188,11 +188,11 @@ async def _seed(database: Database) -> dict[str, int]:
         "users": len(actors),
         "profiles": len(actors) - 1,
         "discoverable_profiles": len(DECOYS),
-        "storage_objects_created": 0,
+        "storage_scope": "none_created",
     }
 
 
-async def _verify(database: Database) -> dict[str, int | bool]:
+async def _verify(database: Database) -> dict[str, object]:
     async with database.sessions() as session:
         owner = await session.scalar(select(User).where(User.id == OWNER_ID))
         owner_profile = await session.scalar(
@@ -230,11 +230,11 @@ async def _verify(database: Database) -> dict[str, int | bool]:
         "discoverable_after_owner_opt_out": discoverable,
         "owner_profile_active": True,
         "owner_directory_discoverable": False,
-        "storage_objects_created": 0,
+        "storage_scope": "none_created",
     }
 
 
-async def _cleanup(database: Database) -> dict[str, int]:
+async def _cleanup(database: Database) -> dict[str, object]:
     actors = _actors()
     user_ids = [actor[0] for actor in actors]
     emails = [actor[3] for actor in actors]
@@ -271,8 +271,7 @@ async def _cleanup(database: Database) -> dict[str, int]:
     return {
         **residuals,
         "targeted_users": len(user_ids),
-        "storage_objects_created_by_fixture": 0,
-        "remaining_storage_objects": 0,
+        "storage_scope": "none_created",
     }
 
 

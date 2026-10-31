@@ -288,6 +288,61 @@ async def test_directory_search_is_allowlisted_unicode_literal_and_keyset_bounde
 
 
 @pytest.mark.integration
+async def test_directory_display_name_case_matching_uses_database_unicode_semantics(
+    directory_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = directory_context
+    for suffix, display_name in (
+        ("ipek-a", "İpek"),
+        ("ipek-b", "İpek"),
+        ("greek", "ΟΣ"),
+    ):
+        await _create_profile(
+            client,
+            database,
+            settings,
+            email=f"unicode-{suffix}@example.com",
+            handle=f"unrelated-{suffix}",
+            display_name=display_name,
+        )
+    await _register_verify_login(client, database, settings, email="unicode-searcher@example.com")
+
+    ipek = await client.get(
+        "/api/v1/collectors",
+        params={"q": "İPEK", "page_size": 1},
+    )
+    assert ipek.status_code == 200, ipek.text
+    assert ipek.json()["query"] == "ipek"
+    assert [item["handle"] for item in ipek.json()["items"]] == ["unrelated-ipek-a"]
+    cursor = ipek.json()["next_cursor"]
+    assert cursor
+    later = await client.get(
+        "/api/v1/collectors",
+        params={"q": ipek.json()["query"], "page_size": 1, "cursor": cursor},
+    )
+    assert later.status_code == 200, later.text
+    assert [item["handle"] for item in later.json()["items"]] == ["unrelated-ipek-b"]
+
+    greek = await client.get("/api/v1/collectors", params={"q": "ος"})
+    assert greek.status_code == 200, greek.text
+    assert [item["handle"] for item in greek.json()["items"]] == ["unrelated-greek"]
+
+    async with database.engine.connect() as connection:
+        locale = (
+            await connection.execute(
+                text(
+                    "SELECT current_setting('server_version'), datlocprovider::text, "
+                    "datcollate, datctype FROM pg_database WHERE datname = current_database()"
+                )
+            )
+        ).one()
+    print(
+        "R5C1_POSTGRES_LOCALE "
+        f"server={locale[0]} provider={locale[1]} collate={locale[2]} ctype={locale[3]}"
+    )
+
+
+@pytest.mark.integration
 async def test_directory_fails_closed_for_lifecycle_consent_and_symmetric_blocks(
     directory_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
@@ -606,7 +661,8 @@ async def test_directory_10k_projection_stays_page_bounded(
             "AND (jsonb_array_length(p.links_json) = 0 "
             "OR current_consent.fields_json @> '[\"links\"]'::jsonb)) "
             "AND (p.normalized_handle LIKE 'benchmark%' "
-            "OR regexp_replace(lower(normalize(p.display_name, NFKC)), "
+            "OR regexp_replace(translate(casefold(normalize(p.display_name, NFKC)), "
+            "chr(775), ''), "
             "'[[:space:]]+', ' ', 'g') LIKE '%benchmark%') "
             "AND (CAST(:after_handle AS text) IS NULL "
             "OR p.normalized_handle > CAST(:after_handle AS text)) "

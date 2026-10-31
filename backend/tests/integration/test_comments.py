@@ -17,12 +17,14 @@ from tests.integration.test_saved_content import _login
 
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
+from scale_model_collection.legal import PUBLIC_PROFILE_CONSENT_VERSION
 from scale_model_collection.models import (
     BackgroundJob,
     CollectionItem,
     PublicItemComment,
     PublicProfile,
     PublicProfileFollow,
+    PublicProfilePublicationConsent,
     PublicProfileStatus,
     SavedPublicContent,
     ShareLink,
@@ -59,6 +61,71 @@ async def _public_item(
 
 def _comments_path(handle: str, item: dict[str, object]) -> str:
     return f"/api/v1/public-profiles/{handle}/items/{item['id']}/comments"
+
+
+@pytest.mark.integration
+async def test_aliased_reply_projection_rechecks_current_optional_field_consent(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    owner_headers, item = await _public_item(
+        client,
+        database,
+        settings,
+        email="reply-consent-owner@example.com",
+        handle="reply-consent-owner",
+    )
+    path = _comments_path("reply-consent-owner", item)
+    root = await client.post(path, headers=owner_headers, json={"body": "Root comment"})
+    assert root.status_code == 201, root.text
+    await _logout(client, owner_headers)
+    reply_headers, _collection = await _profile_and_default_collection(
+        client,
+        database,
+        settings,
+        email="reply-consent-author@example.com",
+        handle="reply-consent-author",
+    )
+    reply = await client.post(
+        f"/api/v1/comments/{root.json()['id']}/replies",
+        headers=reply_headers,
+        json={"body": "Consent-bound reply"},
+    )
+    assert reply.status_code == 201, reply.text
+    await _logout(client, reply_headers)
+
+    replies_path = f"/api/v1/comments/{root.json()['id']}/replies"
+    visible = await client.get(replies_path)
+    assert visible.status_code == 200
+    assert visible.json()["total"] == 1
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.normalized_handle == "reply-consent-author")
+        )
+        assert profile is not None
+        profile.location = "Helsinki"
+    hidden = await client.get(replies_path)
+    assert hidden.status_code == 200
+    assert hidden.json()["total"] == 0
+    assert "Consent-bound reply" not in hidden.text
+
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.normalized_handle == "reply-consent-author")
+        )
+        assert profile is not None
+        session.add(
+            PublicProfilePublicationConsent(
+                user_id=profile.owner_user_id,
+                document_version=PUBLIC_PROFILE_CONSENT_VERSION,
+                fields_json=["display_name", "handle", "location"],
+                action="grant",
+            )
+        )
+    restored = await client.get(replies_path)
+    assert restored.status_code == 200
+    assert restored.json()["total"] == 1
+    assert restored.json()["replies"][0]["body"] == "Consent-bound reply"
 
 
 @pytest.mark.integration

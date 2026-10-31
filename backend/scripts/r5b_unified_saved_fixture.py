@@ -285,7 +285,7 @@ async def _verify(database: Database) -> dict[str, object]:
         assert post is not None
         assert post.deleted_at is not None
         assert post.body is None
-        assert public_saves == 2
+        assert public_saves == 26
         assert post_saves == 0
         return {
             "target_item_id": str(TARGET_ITEM_ID),

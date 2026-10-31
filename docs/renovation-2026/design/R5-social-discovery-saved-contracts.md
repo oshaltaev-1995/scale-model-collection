@@ -2,14 +2,16 @@
 
 **Date:** 2026-10-31 (Europe/Helsinki)
 
-**Status:** R5A source discovery independently accepted; ADR-R5-002 implemented locally by R5B;
-ADR-R5-001 remains `PROPOSED`
+**Status:** R5A source discovery independently accepted; ADR-R5-002 accepted; R5B independent
+`NEEDS FIX` corrected locally by R5B.1; corrected acceptance pending; ADR-R5-001 remains `PROPOSED`
 
 **High-level Saved direction:** `OWNER-APPROVED` by PRD-17 / OWNER-SOC-002
 
 **R5A accepted checkpoint:** `4f208dc74426c769655c593aca6e00a5507b40ac`
 
 **R5B tested application/browser harness:** `35eed81a077790e89a37fe9430fe845353814fae`
+
+**R5B.1 tested frontend/browser harness:** `e388fe29c438d312161b5b4ad8f468390c9e19e5`
 
 **Accepted application/harness inherited from R4D:**
 `c71a37f2176db2819eb21fc4da7d4195eef82ba7`
@@ -22,9 +24,11 @@ R5A maps the social and private Saved capabilities that already exist, separates
 missing product decisions, and proposes bounded follow-up packages. It does not implement a
 directory, follower surface, message preference, aggregate endpoint, migration or UI.
 
-R5B subsequently implements only the authorized Unified Saved aggregate/UI described in this
-document. Directory, follower presentation and message-preference policy remain unimplemented and
-under ADR-R5-001. Historical R5A discovery statements below stay attributed to R5A.
+R5B subsequently implemented only the authorized Unified Saved aggregate/UI described in this
+document. Independent review retained that architecture and required the bounded R5B.1 state,
+pagination and Post-removal concurrency correction. Directory, follower presentation and
+message-preference policy remain unimplemented and under ADR-R5-001. Historical R5A/R5B statements
+below keep their original attribution.
 
 This document is subordinate to the current authoritative
 [MVP scope](../../MVP_SCOPE.md), [domain model](../../DOMAIN_MODEL.md),
@@ -301,7 +305,7 @@ The high-level decision to have one Saved destination is already approved and is
 
 ## 9. Dependency-ordered R5 packages
 
-### R5B — Unified Saved vertical slice — implemented locally
+### R5B / R5B.1 — Unified Saved vertical slice and bounded correction
 
 **Outcome:** one `/saved` destination aggregates physical items, Collections and Community Posts;
 existing source mutations/data remain authoritative.
@@ -312,12 +316,14 @@ card, bounded R3 return-context conventions.
 **Exclude:** Wishlist, Catalogue bookmarks, folders/tags/notes, recommendation ranking, data
 migration, Feed/Community merge and broad R6 restyling.
 
-**Decision:** accepted by the R5B authorization and implemented locally; independent acceptance is
-pending.
+**Decision:** architecture accepted by the R5B authorization; original implementation received
+independent `NEEDS FIX`; R5B.1 correction is local `PASS`, independent acceptance pending.
 
 **Executed evidence:** PostgreSQL owner/privacy/type/cursor/rate/removal tests; mixed-source ties;
-source parity; real browser filter/detail return/keyboard/OFF management; inspected RU/EN,
-Light/Dark, 1440/768/390/320 originals; guarded 10k union/count/enrichment measurement.
+source parity; deterministic dual-order Post removal serialization; Angular route/list/remove
+races; a Community-ON browser with actual page-two/target/Saved predecessor/Back/Forward and
+injected Posts read failure; separate PostgreSQL Community-OFF coverage; inspected RU/EN,
+Light/Dark, 1440/768/390/320 originals; inherited guarded 10k union/count/enrichment measurement.
 
 **Migration/index:** none; measured local plans did not justify a speculative index.
 
@@ -395,6 +401,11 @@ are visual rather than functional.
   historical bookmarks.
 - Existing source APIs retain offset/keyset compatibility. R5B's aggregate has its own deterministic
   filter-bound cursor and does not alter those source schemas.
+- Saved pagination Previous is an account-scoped bounded Saved predecessor, not arbitrary browser
+  history. Rows/count/cursor belong to an exact applied route state, and confirmed typed removals
+  reconcile idempotently across reads without granting stale callbacks UI authority.
+- Affected SavedPost mutations serialize User/quota state before re-reading the relationship;
+  source Unsave and typed saved-ID Remove cannot hold those locks in opposite order.
 - Production capabilities, current production SHA, real account consent, data volumes and visual
   behavior are `NOT TESTED` by this package.
 

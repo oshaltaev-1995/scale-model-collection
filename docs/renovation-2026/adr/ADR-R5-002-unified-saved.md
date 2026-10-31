@@ -1,13 +1,15 @@
 # ADR-R5-002 — Unified Saved
 
-**Status:** `ACCEPTED AND IMPLEMENTED LOCALLY BY R5B`; independent package acceptance pending
+**Status:** `ACCEPTED`; R5B implementation received independent `NEEDS FIX`; R5B.1 correction
+local `PASS`, independent acceptance pending
 
 **High-level direction:** `OWNER-APPROVED` by PRD-17 / OWNER-SOC-002
 
 **Proposal date:** 2026-10-31
 
 **Package:** R5A source discovery; R5B bounded implementation at
-`35eed81a077790e89a37fe9430fe845353814fae`
+`35eed81a077790e89a37fe9430fe845353814fae`; R5B.1 correction on
+`codex/renovation-r5b1`
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -311,7 +313,7 @@ R5B implements the aggregate GET and typed DELETE, moves `/saved` to the four-fi
 replaces Community's duplicate Saved-post list with a link, and adds bounded URL/return state. The
 source APIs and schemas remain compatible. No table, backfill, dual-write or migration was added.
 
-## R5B evidence
+## R5B and R5B.1 evidence
 
 - mixed Collection/physical Item/Post relationships, equal timestamps, typed UUID collisions and
   deterministic cursor traversal are covered by PostgreSQL integration;
@@ -325,12 +327,19 @@ source APIs and schemas remain compatible. No table, backfill, dual-write or mig
   representative plans without justifying a new index;
 - Angular covers request/remove races, exact Retry, filters/URL, same-URL Refresh, account
   isolation, neutral rows and bounded return/focus;
-- a real isolated browser uses all three types, keyboard actions, source parity, target return,
-  Community OFF neutral removal and the compact Community link;
+- the R5B browser used all three types with Community ON, keyboard actions, source parity, target
+  return, a soft-deleted neutral Post and the compact Community link; Community OFF neutral DTO,
+  guarded source, quota and removal are PostgreSQL integration evidence;
 - inspected originals cover RU/EN, Light/Dark and 1440/768/390/320 CSS px.
+
+Independent review retained this ADR boundary but marked R5B `NEEDS FIX`. R5B.1 adds exact
+route-state ownership for rows/count/cursor, bounded account-scoped Saved predecessors,
+idempotent confirmed-removal reconciliation and one User-first SavedPost serialization order. Its
+red baseline reproduces all four findings, and its final focused PostgreSQL/Angular/browser gates
+pass. No schema, aggregate SQL shape or accepted product policy changed.
 
 ## Consequences and stop
 
 The implemented decision gives collectors one simple Saved destination while keeping the core
-typed, owner-private and reversible. Local R5B is pending independent acceptance. It authorizes no
+typed, owner-private and reversible. R5B.1 is pending independent acceptance. It authorizes no
 production access, deployment, R5C, ADR-R5-001 policy or later package.

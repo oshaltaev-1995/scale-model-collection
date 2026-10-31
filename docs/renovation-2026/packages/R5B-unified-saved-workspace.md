@@ -2,7 +2,8 @@
 
 **Date:** 2026-10-31 (Europe/Helsinki)
 
-**Status:** local `PASS`; independent acceptance pending
+**Status:** historical local `PASS`; independent review `NEEDS FIX`, corrected by R5B.1;
+corrected package acceptance pending
 
 **Accepted base:** `4f208dc74426c769655c593aca6e00a5507b40ac`
 
@@ -26,6 +27,12 @@ R5A was independently accepted only as documentation/source discovery at the req
 accepts and implements the precise ADR-R5-002 choices authorized by the Owner prompt: neutral
 retention of surviving unavailable references, an OFF-safe Post management boundary and typed
 owner-scoped removal. ADR-R5-001 remains proposed; R5C and later social packages are not started.
+
+Independent review retained that product/architecture boundary but found four implementation
+defects in list-state isolation, Saved-page predecessor navigation, late Remove reconciliation and
+SavedPost lock ordering. The bounded [R5B.1 correction](R5B1-saved-state-navigation-concurrency.md)
+records their red/green evidence. This notice preserves R5B's original local result rather than
+retroactively presenting it as independently accepted.
 
 ## Source-to-section checklist
 
@@ -98,32 +105,35 @@ error and Retry remain visible.
 
 ## Verification summary
 
-| Evidence                                     | Result                                                                                  |
-| -------------------------------------------- | --------------------------------------------------------------------------------------- |
-| backend cursor + Saved/Community integration | `28 passed` across four focused files                                                   |
-| backend static                               | Ruff format/check pass; strict mypy pass for `179` source files                         |
-| focused Angular                              | `35 passed` in `7` files                                                                |
-| full Angular                                 | `691 passed` in `95` files                                                              |
-| frontend static/localization                 | lint pass; changed files formatted; `3,710 EN / 3,710 RU`                               |
-| optimized localized builds                   | web/native pass; initial bundle `685.73 kB`                                             |
-| real isolated browser                        | `3 passed`; actual PostgreSQL/FastAPI/optimized Angular, real APIs and keyboard actions |
-| schema                                       | sole/current `20261030_0069`; `alembic check` reports no new operations                 |
-| exact fixture cleanup                        | all named database residuals `0`; storage objects `0`; isolated stack/volumes removed   |
+| Evidence                                     | Result                                                                                    |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| backend cursor + Saved/Community integration | `28 passed`: `14` unit + `14` integration                                                 |
+| backend static                               | Ruff format/check pass; strict mypy pass for `179` source files                           |
+| focused Angular                              | `35 passed` in `7` files                                                                  |
+| full Angular                                 | `691 passed` in `95` files                                                                |
+| frontend static/localization                 | lint pass; changed files formatted; `3,710 EN / 3,710 RU`                                 |
+| optimized localized builds                   | web/native pass; initial bundle `685.73 kB`                                               |
+| real isolated browser                        | `3 passed`; Community ON, actual PostgreSQL/FastAPI/optimized Angular, real APIs/keyboard |
+| schema                                       | sole/current `20261030_0069`; `alembic check` reports no new operations                   |
+| exact fixture cleanup                        | all named database residuals `0`; fixtures create no storage objects; stack removed       |
 
-The real journey creates all three source relationships through current APIs/UI, changes filter,
-opens an exact target and restores scroll/focus, removes an exact public relationship and confirms
-source parity, turns one Post into a neutral relationship, removes it while Community is OFF, and
-verifies that Community contains only the compact Saved destination link. It uses Enter/Space for
-real save/remove interaction. Successful application responses are not mocked.
+The real journey ran with Community ON. It creates all three source relationships through current
+APIs/UI, changes filter, opens an exact target and restores scroll/focus, removes an exact public
+relationship and confirms source parity, soft-deletes one Post and removes the resulting neutral
+relationship, and verifies that Community contains only the compact Saved destination link. Its
+source `/api/v1/community/saved` requests returned `200` before and after removal. It uses
+Enter/Space for real save/remove interaction. Community OFF is PostgreSQL integration evidence:
+neutral DTO, guarded source `404`, shared quota `429`, successful Remove and sequential no-op retry.
 
 ## Bounded performance
 
-The guarded PostgreSQL fixture contains 10,000 owned relationships: 200 Collections, 6,800
-physical Items and 3,000 Posts. No storage objects are generated. At page size 24, both the
+The guarded PostgreSQL fixture contains 10,000 owned relationships for one synthetic author and
+one viewer: 200 Collections, 6,800 physical Items and 3,000 Posts, without media. The fixture
+creates no storage objects. At page size 24, both the
 100-row and 10,000-row mixed sets use 20 SQL statements; page size 48 also uses 20. Type-specific
 48-row pages use 10 statements for Items/Collections and 19 for Posts. The measured large-set
-latencies were 13.496–26.742 ms and responses 19,883–36,238 bytes on the local synthetic stack;
-these are evidence, not a production SLA.
+latencies were 13.496–26.742 ms and responses 19,883–36,238 bytes on that local synthetic stack;
+these are shape-specific observations, not universal query guarantees or a production SLA.
 
 Representative hand-written equivalent plans show mixed page/count execution at 2.529/2.733 ms
 and the Post page index-only path at 0.035 ms. The 10k sequential scans remain small in this local
@@ -147,6 +157,6 @@ full-text search, folder/tag/note/ranking system, local/offline Saved or Communi
 
 ## Stop
 
-R5B is a local package candidate pending independent acceptance. OPS-01 remains active. No PR,
-main merge, production migration, release or deployment occurred. R5C/R5D/R5E/R6/R7/R8 have not
-started.
+R5B's local result is retained, but independent review required R5B.1. OPS-01 remains active. No
+PR, main merge, production migration, release or deployment occurred. R5C/R5D/R5E/R6/R7/R8 have
+not started.

@@ -2,7 +2,8 @@
 
 **Run date:** 2026-10-31 (Europe/Helsinki)
 
-**Verdict:** local `PASS`; independent R5B acceptance pending
+**Verdict:** historical local `PASS`; independent review `NEEDS FIX`, corrected by R5B.1;
+corrected package acceptance pending
 
 **Branch/base:** `codex/renovation-r5b` from independently accepted R5A
 `4f208dc74426c769655c593aca6e00a5507b40ac`
@@ -24,6 +25,11 @@ R5A's independent PASS covered documentation/source discovery only. The Owner pr
 accepted ADR-R5-002's neutral-retention boundary for this package. ADR-R5-001 remains proposed and
 no directory/follower/new-message policy was implemented.
 
+Independent review subsequently found four bounded implementation issues. R5B.1 corrects
+filter/page result ownership, Saved-page predecessor navigation, delayed Remove reconciliation and
+SavedPost lock ordering. This report keeps the original local results and corrects evidence
+wording; it does not claim independent R5B acceptance.
+
 The complete source checklist, API/cursor contract, privacy matrix and performance interpretation
 are in the [R5B package](../packages/R5B-unified-saved-workspace.md) and updated
 [ADR-R5-002](../adr/ADR-R5-002-unified-saved.md).
@@ -32,7 +38,7 @@ are in the [R5B package](../packages/R5B-unified-saved-workspace.md) and updated
 
 | Gate                                                                   | Actual result                                                                                                                               |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `test_unified_saved.py`, Saved, Community interaction/Post integration | `28 passed`                                                                                                                                 |
+| `test_unified_saved.py`, Saved, Community interaction/Post integration | `28 passed`: `14` unit + `14` integration                                                                                                   |
 | Ruff format/check                                                      | pass on all changed backend files                                                                                                           |
 | strict mypy                                                            | pass, `179` source files                                                                                                                    |
 | focused Saved/return/Community/public-target Angular                   | `35 passed`, `7` files                                                                                                                      |
@@ -42,9 +48,9 @@ are in the [R5B package](../packages/R5B-unified-saved-workspace.md) and updated
 | full repository frontend formatting                                    | inherited failure in unchanged `r2c2-selective-batch-publication-real-api.spec.ts` and `catalogue-item-workspace-page.html`; R5B files pass |
 | i18n parity                                                            | `3,710 EN / 3,710 RU`                                                                                                                       |
 | optimized localized web/native                                         | pass/pass; initial `685.73 kB`                                                                                                              |
-| real isolated browser                                                  | `3 passed`                                                                                                                                  |
+| real isolated browser                                                  | `3 passed`; Community ON                                                                                                                    |
 | Alembic heads/current/check                                            | sole/current `20261030_0069`; no upgrade operations                                                                                         |
-| exact fixture cleanup                                                  | named residual database rows all `0`; storage objects `0`                                                                                   |
+| exact fixture cleanup                                                  | named residual database rows all `0`; these fixtures create no storage objects                                                              |
 | stack cleanup                                                          | automation containers, network and package volumes removed                                                                                  |
 
 No unchanged R1–R4 campaign, production gate or device suite was rerun. Existing public-resource,
@@ -54,12 +60,15 @@ rate event and removal/source parity boundaries.
 
 ## Real journey and screenshots
 
-The browser journey uses an ordinary eligible collector, actual PostgreSQL/FastAPI endpoints and
-the optimized localized Angular output. It saves one Collection with Enter, one physical Item with
-Space and one Post with Enter; verifies the mixed/filter projections; removes an exact Collection
-relationship and confirms source state; opens/returns from the Item with restored focus; soft
-deletes the Post and verifies a target-free neutral row; removes that row while Community is OFF;
-and confirms the duplicate Community list is gone. API fixture setup and exact cleanup are not
+The browser journey ran with Community ON and uses an ordinary eligible collector, actual
+PostgreSQL/FastAPI endpoints and the optimized localized Angular output. It saves one Collection
+with Enter, one physical Item with Space and one Post with Enter; verifies the mixed/filter
+projections; removes an exact Collection relationship and confirms source state; opens/returns
+from the Item with restored focus; soft-deletes the Post and verifies a target-free neutral row;
+removes that row; and confirms the duplicate Community list is gone. Source
+`/api/v1/community/saved` requests returned `200` before and after removal. Community OFF was
+verified separately by PostgreSQL integration: neutral DTO, guarded source `404`, shared quota
+`429`, successful Remove and sequential no-op retry. API fixture setup and exact cleanup are not
 counted as UI coverage.
 
 Inspected originals:
@@ -78,8 +87,8 @@ matrix. All originals were inspected at source resolution. Inherited shell/heade
 
 ## Performance evidence
 
-The exact 10,000-row fixture contains 200 Collection, 6,800 physical Item and 3,000 Post
-relationships. Final measurements:
+The exact 10,000-row, no-media fixture contains one synthetic author/viewer pair with 200
+Collection, 6,800 physical Item and 3,000 Post relationships. Final measurements:
 
 | View        | Rows / limit | SQL |   Local elapsed | Response |
 | ----------- | -----------: | --: | --------------: | -------: |
@@ -90,9 +99,11 @@ relationships. Final measurements:
 | Collections |     200 / 48 |  10 |       13.496 ms | 19,883 B |
 | Posts       |   3,000 / 48 |  19 |       20.039 ms | 31,246 B |
 
-Query counts do not grow with relationship count or page size. The local numbers are not a
-production SLA. Representative plan evidence did not justify a new index. Exact fixture cleanup
-reports zero users/Collections/Items/Posts/public saves/Post saves and zero storage objects.
+Query counts did not grow with relationship count or page size in this recorded dataset. These
+local observations are not universal production guarantees or an SLA. Representative plan
+evidence did not justify a new index. Exact fixture cleanup reports zero residual
+users/Collections/Items/Posts/public saves/Post saves; the fixture creates no storage objects, so
+that statement is fixture scope rather than an independent object-store inventory.
 
 ## Evidence paths
 
@@ -113,6 +124,6 @@ composition screenshot.
 The optimized build retains existing budget warnings. `community-page.scss` is 4.49 kB; no budget
 was raised and no styles were moved globally to hide it. Native is build evidence only.
 
-R5B is locally complete but not independently accepted. Production remains unchanged and
-`NOT TESTED / NOT DEPLOYED`. No R5C/R5D/R5E/R6/R7/R8, PR, main merge, release or deployment was
-started.
+R5B's local result remains historical; independent review required the bounded R5B.1 correction.
+Production remains unchanged and `NOT TESTED / NOT DEPLOYED`. No R5C/R5D/R5E/R6/R7/R8, PR, main
+merge, release or deployment was started.

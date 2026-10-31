@@ -4,11 +4,12 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R5B Unified Saved Workspace — local `PASS` on `codex/renovation-r5b` at tested
-application/browser harness `35eed81a077790e89a37fe9430fe845353814fae`; independent R5B
-acceptance pending; R5A documentation/source discovery independently accepted at
-`4f208dc74426c769655c593aca6e00a5507b40ac`; ADR-R5-002 accepted/implemented locally;
-ADR-R5-001 remains `PROPOSED`; stop boundary active
+**Current package:** R5B.1 Saved State, Pagination and Post Removal Concurrency — local `PASS` on
+`codex/renovation-r5b1`; tested frontend/browser harness
+`e388fe29c438d312161b5b4ad8f468390c9e19e5`, final tested backend source
+`a053a76834b0f38ca3494c3d69289e8af08f236e`; independent acceptance pending. Original R5B local
+`PASS` at `85cb7b698a4627648da95a8cc29d223c8a2d8b62` received independent `NEEDS FIX`; accepted
+Unified Saved architecture remains unchanged. ADR-R5-001 remains `PROPOSED`; stop boundary active
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -61,10 +62,11 @@ current capability/evidence matrix without runtime changes and is independently 
 at tested application/harness `c71a37f2176db2819eb21fc4da7d4195eef82ba7` and is independently
 accepted with cumulative R4 at `701539cda981590eddb3ebdd98bae2eda6a4211f`; R5A adds only the
 Social/Discovery/Unified Saved source map, proposed ADRs and package sequence; R5B implements the
-bounded Unified Saved aggregate/UI at `35eed81a077790e89a37fe9430fe845353814fae`; not merged or
-deployed
+bounded Unified Saved aggregate/UI at `35eed81a077790e89a37fe9430fe845353814fae`; independent
+review found four bounded defects, and R5B.1 corrects list-state ownership, Saved predecessor
+navigation, removal reconciliation and Post mutation lock order; not merged or deployed
 
-**Next package:** none authorized; independent R5B acceptance is the next gate. R5C directory,
+**Next package:** none authorized; independent R5B.1 acceptance is the next gate. R5C directory,
 R5D follower/message policy, R5E consolidation, local recovery and R6/R7/R8 remain separate
 approvals
 
@@ -1292,19 +1294,20 @@ block suppression and `people_i_follow` as the default for new ordinary conversa
 Exchange offers remain separately contactable. It remains `PROPOSED — OWNER DECISION REQUIRED`.
 
 [ADR-R5-002](adr/ADR-R5-002-unified-saved.md) preserves the Owner-approved one Saved destination
-and proposes a typed deterministic aggregate over existing rows, neutral removable unavailable
+and accepts a typed deterministic aggregate over existing rows, neutral removable unavailable
 entries, source-specific unsave and URL/return continuity without Wishlist, Catalogue bookmarks or
-data migration. Its detailed unavailable-row semantics remain proposed.
+data migration. R5B.1 does not change those accepted semantics.
 
 R5A was subsequently accepted at `4f208dc74426c769655c593aca6e00a5507b40ac` for documentation
 and source discovery only. Its historical no-runtime-evidence statements remain correctly scoped.
 
 ## R5B Unified Saved outcome
 
-R5B is local `PASS` at tested application/browser harness
-`35eed81a077790e89a37fe9430fe845353814fae`; independent acceptance is pending. It accepts the
-authorized ADR-R5-002 detail and implements one private `/saved` workspace over the unchanged
-`SavedPublicContent` and `SavedPost` stores.
+R5B recorded local `PASS` at tested application/browser harness
+`35eed81a077790e89a37fe9430fe845353814fae`, then independent review marked the implementation
+`NEEDS FIX` for four bounded findings. Its accepted ADR-R5-002 product/architecture boundary
+remains unchanged: one private `/saved` workspace over the unchanged `SavedPublicContent` and
+`SavedPost` stores.
 
 The new owner-qualified SQL aggregate provides All/Items/Collections/Posts, deterministic typed
 keyset traversal, exact private totals, page-bounded current-policy enrichment and detail-free
@@ -1313,23 +1316,27 @@ removal reuses `COMMUNITY_SAVE_CHANGED`; Community OFF permits only neutral list
 never projects Post content or enables new saving. Wishlist, Catalogue bookmarks, source schemas,
 IDs/timestamps, account-erasure/export boundaries and hard-delete cascades are unchanged.
 
-The Angular workspace uses canonical filter/cursor URL state, exact Retry and genuine first-page
-Refresh, account/navigation/lifetime fencing and a bounded target return context. Confirmed removal
-cannot be reinserted by a failed refresh. Community's duplicate full Saved-post section is replaced
-with a compact Posts-filter link. RU/EN, Light/Dark and 1440/768/390/320 originals were inspected.
+R5B.1 corrects the implementation at frontend/browser harness
+`e388fe29c438d312161b5b4ad8f468390c9e19e5` and tested backend source
+`a053a76834b0f38ca3494c3d69289e8af08f236e`: foreign rows/count/cursor cannot survive a route
+change and failed read; Previous uses a bounded account-scoped Saved predecessor rather than
+arbitrary browser history; confirmed removal reconciles idempotently without giving a stale
+callback another visit's UI; and every affected SavedPost mutation uses one User-first lock order.
+Community's duplicate full Saved-post section remains replaced by a compact Posts-filter link.
 
-Final executed gates are backend `28 passed`, focused Angular `35 passed`, full Angular
-`691 passed`, real isolated browser `3 passed`, Ruff/mypy/lint/i18n/build pass, and RU/EN
-`3710/3710`. The guarded 10k mixed fixture keeps 20 SQL statements at 100 and 10,000 rows for a
-24-row All page and at page size 48; exact database/storage residuals are zero. Sole/current
-Alembic head remains `20261030_0069` with no drift and no new index/migration.
+R5B.1 red evidence is frontend `4 failed / 6 passed` and a deterministic PostgreSQL deadlock.
+Final gates are backend `29 passed`, focused Angular `47 passed`, full Angular `703 passed`, real
+isolated browser `4 passed`, Ruff/mypy/lint/i18n/build pass and RU/EN `3710/3710`. The R5B 10k
+campaign is inherited because aggregate query/enrichment shape is unchanged; it applies to the
+recorded one-author/one-viewer dataset without media, not universal production performance. The
+R5B.1 fixture creates no storage objects. Sole/current Alembic head remains `20261030_0069` with no
+drift and no new index/migration.
 
-The initial bundle remains `685.73 kB`; inherited budget warnings remain visible. The changed
-Community stylesheet is 4.49 kB, below the unchanged 8 kB hard limit. The whole-repository
-Prettier check still reports two unrelated inherited files; every R5B frontend file passes.
+The initial bundle remains `685.73 kB`; inherited budget warnings remain visible. The Community
+stylesheet remains 4.49 kB, below the unchanged 8 kB hard limit. Changed-file formatting passes.
 
-Production remains unchanged, `NOT TESTED` and `NOT DEPLOYED`. R5C/R5D/R5E and later packages are
-not authorized automatically.
+R5B.1 is local `PASS`, independent acceptance pending. Production remains unchanged, `NOT TESTED`
+and `NOT DEPLOYED`. R5C/R5D/R5E and later packages are not authorized automatically.
 
 ## Production Freeze
 

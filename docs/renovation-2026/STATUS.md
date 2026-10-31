@@ -5,7 +5,8 @@
 **Programme:** `PARTIAL`
 
 **Current package:** R5B.1 Saved State, Pagination and Post Removal Concurrency — local `PASS` on
-`codex/renovation-r5b1`; tested frontend/browser harness
+`codex/renovation-r5b1`; tested frontend application
+`1bcae640a22e19b4a433b78525c57559d24e3bdc`, browser/evidence harness
 `e388fe29c438d312161b5b4ad8f468390c9e19e5`, final tested backend source
 `a053a76834b0f38ca3494c3d69289e8af08f236e`; independent acceptance pending. Original R5B local
 `PASS` at `85cb7b698a4627648da95a8cc29d223c8a2d8b62` received independent `NEEDS FIX`; accepted
@@ -1316,7 +1317,8 @@ removal reuses `COMMUNITY_SAVE_CHANGED`; Community OFF permits only neutral list
 never projects Post content or enables new saving. Wishlist, Catalogue bookmarks, source schemas,
 IDs/timestamps, account-erasure/export boundaries and hard-delete cascades are unchanged.
 
-R5B.1 corrects the implementation at frontend/browser harness
+R5B.1 corrects the implementation at frontend application
+`1bcae640a22e19b4a433b78525c57559d24e3bdc`, browser/evidence harness
 `e388fe29c438d312161b5b4ad8f468390c9e19e5` and tested backend source
 `a053a76834b0f38ca3494c3d69289e8af08f236e`: foreign rows/count/cursor cannot survive a route
 change and failed read; Previous uses a bounded account-scoped Saved predecessor rather than

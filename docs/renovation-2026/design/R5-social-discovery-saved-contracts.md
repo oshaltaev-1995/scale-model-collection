@@ -11,7 +11,9 @@
 
 **R5B tested application/browser harness:** `35eed81a077790e89a37fe9430fe845353814fae`
 
-**R5B.1 tested frontend/browser harness:** `e388fe29c438d312161b5b4ad8f468390c9e19e5`
+**R5B.1 tested frontend application:** `1bcae640a22e19b4a433b78525c57559d24e3bdc`
+
+**R5B.1 browser/evidence harness:** `e388fe29c438d312161b5b4ad8f468390c9e19e5`
 
 **Accepted application/harness inherited from R4D:**
 `c71a37f2176db2819eb21fc4da7d4195eef82ba7`

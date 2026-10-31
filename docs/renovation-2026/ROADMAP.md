@@ -274,7 +274,8 @@ boundary and implemented the first slice locally at tested application/browser h
 
 Independent review retained the R5B architecture but marked its implementation `NEEDS FIX` for
 four bounded state/navigation/concurrency findings. R5B.1 corrects those findings locally at
-frontend/browser harness `e388fe29c438d312161b5b4ad8f468390c9e19e5` and tested backend source
+frontend application `1bcae640a22e19b4a433b78525c57559d24e3bdc`, browser/evidence harness
+`e388fe29c438d312161b5b4ad8f468390c9e19e5` and tested backend source
 `a053a76834b0f38ca3494c3d69289e8af08f236e`; independent acceptance remains pending. The
 remaining dependency order is:
 

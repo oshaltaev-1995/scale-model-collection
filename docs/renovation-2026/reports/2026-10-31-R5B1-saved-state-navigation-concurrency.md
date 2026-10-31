@@ -7,7 +7,9 @@
 **Branch/base:** `codex/renovation-r5b1` from exact R5B checkpoint
 `85cb7b698a4627648da95a8cc29d223c8a2d8b62`
 
-**Tested frontend/browser harness:** `e388fe29c438d312161b5b4ad8f468390c9e19e5`
+**Tested frontend application:** `1bcae640a22e19b4a433b78525c57559d24e3bdc`
+
+**Browser/evidence harness:** `e388fe29c438d312161b5b4ad8f468390c9e19e5`
 
 **Final tested backend source:** `a053a76834b0f38ca3494c3d69289e8af08f236e`
 

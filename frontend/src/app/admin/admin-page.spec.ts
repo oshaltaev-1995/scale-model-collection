@@ -70,6 +70,11 @@ describe('AdminPage', () => {
     expect(text).toContain('Community moderation');
     const ownerFieldset = fixture.nativeElement.querySelector('.user-card.owner fieldset');
     expect(ownerFieldset.disabled).toBe(true);
+    const emptyInvitationCell = fixture.nativeElement.querySelector(
+      '.empty-invitations td',
+    ) as HTMLTableCellElement | null;
+    expect(emptyInvitationCell?.textContent).toContain('No invitations yet.');
+    expect(emptyInvitationCell?.colSpan).toBe(5);
   });
 
   it('saves the three delegated capabilities independently', () => {

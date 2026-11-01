@@ -83,6 +83,9 @@ describe('CommunityPostCard', () => {
     fixture.componentInstance.saveRequested.subscribe(save);
     fixture.componentInstance.reportRequested.subscribe(report);
     fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.interaction-actions')?.getAttribute('role')).toBe(
+      'group',
+    );
     const buttons = Array.from(
       fixture.nativeElement.querySelectorAll('.quiet-action'),
     ) as HTMLButtonElement[];

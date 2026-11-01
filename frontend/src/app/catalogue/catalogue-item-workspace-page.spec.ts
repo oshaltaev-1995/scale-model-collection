@@ -875,6 +875,7 @@ describe('CatalogueItemWorkspacePage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Images: 2');
+    expect(root.querySelector('.candidate-strip')?.getAttribute('role')).toBe('group');
     const options = root.querySelectorAll<HTMLButtonElement>('.candidate-card');
     options[1]?.click();
     fixture.detectChanges();

@@ -385,6 +385,7 @@ describe('CollectionsPage collection management', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('selects only the real default, reports malformed data, and clears the warning after repair', () => {
+    expect(fixture.nativeElement.querySelector('.view-switch')?.getAttribute('role')).toBe('group');
     expect(page.selectedId()).toBe('default');
     expect(page.defaultInvariantViolation()).toBe(false);
     expect(fixture.nativeElement.querySelector('#collection').textContent).toContain(

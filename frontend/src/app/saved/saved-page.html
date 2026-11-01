@@ -10,7 +10,7 @@
     </div>
     @if (result(); as page) {
       <p class="saved-count" aria-live="polite">
-        <strong>{{ page.total }}</strong> <span i18n="@@savedCount">saved</span>
+        <strong>{{ page.total }}</strong> <span>{{ countNoun(page.total) }}</span>
       </p>
     }
   </header>
@@ -109,20 +109,19 @@
           <li
             class="saved-card ui-surface"
             [class.unavailable]="!entry.available"
+            [class.no-media]="!imageAvailable(entry)"
             [attr.data-saved-entry]="entryKey(entry)"
           >
             @if (entry.available && targetRoute(entry); as route) {
-              <div class="image-frame">
-                @if (imageAvailable(entry)) {
+              @if (imageAvailable(entry)) {
+                <div class="image-frame">
                   <img
                     [src]="image(entry) ?? ''"
                     [alt]="imageAlt(entry)"
                     (error)="imageFailed(entry)"
                   />
-                } @else {
-                  <span class="placeholder" i18n="@@noPublicImage">No public image</span>
-                }
-              </div>
+                </div>
+              }
               <div class="card-copy">
                 @if (entry.collection; as collection) {
                   <p class="target-kind" i18n="@@savedCollectionKind">Collection</p>
@@ -136,7 +135,7 @@
                   </h2>
                   <p>
                     {{ collection.public_item_count }}
-                    <span i18n="@@publicItemsCount">public items</span>
+                    <span>{{ itemCountNoun(collection.public_item_count) }}</span>
                   </p>
                 } @else if (entry.item; as item) {
                   <p class="target-kind" i18n="@@savedItemKind">Physical item</p>

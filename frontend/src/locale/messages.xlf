@@ -29383,6 +29383,12 @@
       <trans-unit id="socialReturnCommunity" datatype="html"><source>← Back to Community</source></trans-unit>
       <trans-unit id="socialReturnProfile" datatype="html"><source>← Back to collector profile</source></trans-unit>
       <trans-unit id="socialReturnNotifications" datatype="html"><source>← Back to Notifications</source></trans-unit>
+      <trans-unit id="communityComposerSummary" datatype="html"><source>Share with the community</source></trans-unit>
+      <trans-unit id="notificationItemCommentAction" datatype="html"><source>commented on your item</source></trans-unit>
+      <trans-unit id="notificationCommentReplyAction" datatype="html"><source>replied to your comment</source></trans-unit>
+      <trans-unit id="notificationMentionAction" datatype="html"><source>mentioned you</source></trans-unit>
+      <trans-unit id="notificationCommunityCommentAction" datatype="html"><source>commented on your Community post</source></trans-unit>
+      <trans-unit id="notificationCommunityReplyAction" datatype="html"><source>replied to your Community comment</source></trans-unit>
     </body>
   </file>
 </xliff>

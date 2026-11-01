@@ -30,7 +30,15 @@
           {{ candidateSourceLabel(item.candidate_source) }} · {{ item.candidate_count }}
           {{ candidateCountNoun(item.candidate_count) }}
         </span>
-        <span class="publication-state">{{ publicationStateLabel(item.publication_state) }}</span>
+        <span
+          class="publication-state"
+          [class.ui-status-current]="item.publication_state === 'active'"
+        >
+          @if (item.publication_state === 'active') {
+            <span aria-hidden="true">✓</span>
+          }
+          {{ publicationStateLabel(item.publication_state) }}
+        </span>
         <span class="owner-action">{{ ownerActionLabel(item) }}</span>
         <button
           class="open-item"

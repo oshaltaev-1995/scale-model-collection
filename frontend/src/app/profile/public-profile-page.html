@@ -21,8 +21,8 @@
         <div class="profile-initial" aria-hidden="true">{{ initial() }}</div>
         <div class="identity-copy">
           <p class="eyebrow ui-eyebrow" i18n="@@collectorPublicProfile">Collector profile</p>
-          <h1 tabindex="-1">{{ publicProfile.display_name }}</h1>
-          <p class="handle">&#64;{{ publicProfile.handle }}</p>
+          <h1 class="display-name" tabindex="-1">{{ publicProfile.display_name }}</h1>
+          <p class="handle technical-identity">&#64;{{ publicProfile.handle }}</p>
         </div>
         @if (followState(); as state) {
           @if (state.reason !== 'self') {
@@ -199,7 +199,7 @@
             </div>
             <p class="public-count">
               <strong>{{ publicContent.collections_total }}</strong>
-              <span i18n="@@publicCollectionsCount">public collections</span>
+              <span>{{ collectionCountNoun(publicContent.collections_total) }}</span>
             </p>
           </header>
 
@@ -238,7 +238,7 @@
                     }
                     <p class="card-meta">
                       <strong>{{ collection.public_item_count }}</strong>
-                      <span i18n="@@publicItemsCount">public items</span>
+                      <span>{{ itemCountNoun(collection.public_item_count) }}</span>
                     </p>
                     <span class="card-action" i18n="@@viewCollection">View collection</span>
                   </div>
@@ -303,7 +303,7 @@
             </div>
             <p class="public-count">
               <strong>{{ publicContent.items_total }}</strong>
-              <span i18n="@@publicItemsCount">public items</span>
+              <span>{{ itemCountNoun(publicContent.items_total) }}</span>
             </p>
           </header>
 

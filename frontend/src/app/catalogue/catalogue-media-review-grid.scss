@@ -93,6 +93,13 @@
   font-size: 0.84rem;
 }
 
+.publication-state.ui-status-current {
+  border: 1px solid var(--smc-success-border);
+  border-radius: 999px;
+  justify-self: start;
+  padding: 0.25rem 0.5rem;
+}
+
 .owner-action {
   border-block-start: 1px solid var(--smc-border);
   font-weight: 700;

@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap, tap } from 'rxjs';
 
 import { FollowingEntry, FollowingPageResponse, FollowService } from '../core/follow.service';
+import { localizedCountNoun } from '../core/localized-count';
 
 @Component({
   imports: [RouterLink],
@@ -58,6 +59,10 @@ export class FollowingPage implements OnInit {
         this.error.set(this.follows.errorMessage(error));
       },
     });
+  }
+
+  protected profileCountNoun(count: number): string {
+    return localizedCountNoun(count, 'profile');
   }
 
   private reloadCurrentPage(): void {

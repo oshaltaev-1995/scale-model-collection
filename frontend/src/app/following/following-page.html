@@ -11,7 +11,7 @@
     @if (result(); as page) {
       <p class="following-count">
         <strong>{{ page.total }}</strong>
-        <span i18n="@@followingCountLabel">followed profiles</span>
+        <span>{{ profileCountNoun(page.total) }}</span>
       </p>
     }
   </header>
@@ -54,10 +54,10 @@
                 {{ profile.display_name.trim().charAt(0).toLocaleUpperCase() || '•' }}
               </div>
               <div class="profile-summary">
-                <h2>
+                <h2 class="display-name">
                   <a [routerLink]="['/u', profile.handle]">{{ profile.display_name }}</a>
                 </h2>
-                <p class="handle">&#64;{{ profile.handle }}</p>
+                <p class="handle technical-identity">&#64;{{ profile.handle }}</p>
                 @if (profile.bio) {
                   <p>{{ profile.bio }}</p>
                 } @else if (profile.location) {

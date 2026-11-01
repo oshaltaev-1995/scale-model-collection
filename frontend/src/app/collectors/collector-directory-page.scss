@@ -97,7 +97,7 @@ h1 {
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .collector-card h2,
@@ -107,6 +107,13 @@ h1 {
 
 .collector-card h2 {
   font-size: 1.15rem;
+  hyphens: manual;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.collector-card .handle {
+  overflow-wrap: anywhere;
 }
 
 .collector-card p {
@@ -136,11 +143,16 @@ h1 {
 @media (max-width: 40rem) {
   .directory-heading,
   .results-heading,
-  .directory-message,
-  .collector-card {
+  .directory-message {
     display: grid;
     grid-template-columns: 1fr;
     align-items: start;
+  }
+
+  .collector-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
   }
 
   .search-row {
@@ -156,6 +168,7 @@ h1 {
   }
 
   .collector-card .secondary-link {
+    grid-column: 1 / -1;
     justify-self: start;
   }
 }

@@ -5,6 +5,7 @@ import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { finalize, Subscription } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { localizedCountNoun } from '../core/localized-count';
 import {
   SavedContentService,
   UnifiedSavedEntry,
@@ -285,6 +286,14 @@ export class SavedPage implements OnInit {
 
   protected imageFailed(entry: UnifiedSavedEntry): void {
     this.failedImages.update((current) => new Set(current).add(this.entryKey(entry)));
+  }
+
+  protected countNoun(count: number): string {
+    return localizedCountNoun(count, 'saved_entry');
+  }
+
+  protected itemCountNoun(count: number): string {
+    return localizedCountNoun(count, 'item');
   }
 
   protected allUnavailable(page: UnifiedSavedPageResponse): boolean {

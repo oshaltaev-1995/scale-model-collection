@@ -77,6 +77,18 @@ describe('SavedPage', () => {
     expect(text).toContain('Wishlist remains');
   });
 
+  it('uses compact text-first rows when Saved content has no image', async () => {
+    const { fixture } = await render(publicPage);
+    const cards = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.saved-card'),
+    ];
+    expect(cards).toHaveLength(2);
+    expect(cards[0]?.classList).toContain('no-media');
+    expect(cards[0]?.querySelector('.image-frame')).toBeNull();
+    expect(cards[1]?.classList).toContain('unavailable');
+    expect(cards[1]?.querySelector('.image-frame')).toBeNull();
+  });
+
   it('does not request a fallback for invalid URL state and recovers explicitly', async () => {
     const query = new BehaviorSubject(convertToParamMap({ kind: 'unknown', cursor: 'bad!' }));
     const { fixture, listUnified } = await render(publicPage, query);

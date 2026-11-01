@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, finalize, map, of, Subscription, switchMap, tap } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { localizedCountNoun } from '../core/localized-count';
 import {
   FollowService,
   IncomingFollowerEntry,
@@ -212,6 +213,10 @@ export class FollowersPage implements OnInit, OnDestroy {
       return;
     }
     this.reload();
+  }
+
+  protected followerCountNoun(count: number): string {
+    return localizedCountNoun(count, 'follower');
   }
 
   private reload(): void {

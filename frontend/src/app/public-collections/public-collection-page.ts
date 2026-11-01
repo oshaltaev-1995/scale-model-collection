@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize, map, Observable, of, switchMap } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { localizedCountNoun } from '../core/localized-count';
 import {
   PublicCollectionItem,
   PublicCollectionPage as PublicCollectionProjection,
@@ -34,6 +35,10 @@ export class PublicCollectionPage implements OnInit {
   protected readonly savedState = signal<SavedState | null>(null);
   protected readonly savePending = signal(false);
   protected readonly saveMessage = signal('');
+
+  protected itemCountNoun(count: number): string {
+    return localizedCountNoun(count, 'item');
+  }
 
   ngOnInit(): void {
     this.route.queryParamMap.subscribe((params) => this.load(Number(params.get('page') ?? '1')));

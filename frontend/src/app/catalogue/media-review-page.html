@@ -124,9 +124,15 @@
             </div>
             <div>
               <span i18n="@@catalogueIllustrationPublicStatus">Public status</span>
-              <strong [attr.data-state]="item.public_state">{{
-                publicLabel(item.public_state)
-              }}</strong>
+              <strong
+                [attr.data-state]="item.public_state"
+                [class.ui-status-current]="item.public_state === 'published'"
+              >
+                @if (item.public_state === 'published') {
+                  <span aria-hidden="true">✓</span>
+                }
+                {{ publicLabel(item.public_state) }}
+              </strong>
             </div>
           </div>
           <p class="public-reason">{{ publicReason(item.public_reason) }}</p>
@@ -143,7 +149,12 @@
               ></textarea>
             </label>
             <div class="decision-actions">
-              <button type="button" (click)="decide('suitable')" [disabled]="pending()">
+              <button
+                class="primary"
+                type="button"
+                (click)="decide('suitable')"
+                [disabled]="pending()"
+              >
                 <span i18n="@@catalogueIllustrationMarkSuitable">Mark suitable</span>
               </button>
               <button
@@ -243,6 +254,7 @@
                     </button>
                   } @else {
                     <button
+                      class="primary"
                       type="button"
                       (click)="publishCohort(true)"
                       [disabled]="pending() || !activeCohort.ready"

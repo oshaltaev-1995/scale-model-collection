@@ -90,6 +90,14 @@ h1 {
   overflow: hidden;
 }
 
+.saved-card.no-media {
+  grid-template-rows: 1fr auto;
+}
+
+.saved-card.no-media .card-copy {
+  padding-block: 1.15rem 0.75rem;
+}
+
 .image-frame {
   position: relative;
   display: grid;
@@ -149,7 +157,7 @@ time,
 }
 
 .unavailable-copy {
-  min-height: 12rem;
+  min-height: 0;
 }
 
 .remove-action {

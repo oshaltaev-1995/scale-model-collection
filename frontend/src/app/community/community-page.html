@@ -16,7 +16,9 @@
       <a class="primary-action" routerLink="/profile" i18n="@@communityOpenProfile">Open profile</a>
     </section>
   } @else {
-    <section class="composer ui-surface" aria-labelledby="community-composer-heading">
+    <details class="composer ui-surface">
+      <summary i18n="@@communityComposerSummary">Share with the community</summary>
+      <div class="composer-content">
       <div class="composer-heading">
         <div>
           <p class="ui-eyebrow" i18n="@@communityComposerEyebrow">New post</p>
@@ -150,7 +152,7 @@
         }
         <button
           type="button"
-          class="primary-action"
+          class="primary primary-action"
           [disabled]="publishing() || !body.trim()"
           (click)="publish()"
         >
@@ -167,7 +169,8 @@
       @if (notice()) {
         <p class="workspace-message success" role="status">{{ notice() }}</p>
       }
-    </section>
+      </div>
+    </details>
 
     <section class="posts-section feed-section" aria-labelledby="community-posts-heading">
       <div class="feed-heading">

@@ -82,7 +82,7 @@ h1 {
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .profile-initial {
@@ -114,6 +114,16 @@ h1 {
 
 .profile-summary h2 {
   font-size: 1.15rem;
+}
+
+.display-name {
+  hyphens: manual;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.technical-identity {
+  overflow-wrap: anywhere;
 }
 
 .profile-summary .handle,
@@ -164,11 +174,20 @@ h1 {
 }
 
 @media (max-width: 38rem) {
-  .page-heading,
-  .following-card {
+  .page-heading {
     display: grid;
     grid-template-columns: 1fr;
     align-items: start;
+  }
+
+  .following-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+  }
+
+  .following-card > .secondary-action {
+    grid-column: 1 / -1;
   }
 
   .following-count {

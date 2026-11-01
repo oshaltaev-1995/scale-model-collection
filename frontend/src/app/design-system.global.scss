@@ -438,6 +438,15 @@ button.danger {
   padding: 0.25rem 0.6rem;
 }
 
+.ui-status-current {
+  align-items: center;
+  background: var(--smc-success-surface);
+  border-color: var(--smc-success-border) !important;
+  color: var(--smc-success) !important;
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
 .alert,
 .workspace-message,
 .flash,

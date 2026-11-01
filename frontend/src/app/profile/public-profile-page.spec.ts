@@ -54,6 +54,10 @@ describe('PublicProfilePage', () => {
     expect(root.textContent).not.toContain('Prototype illustration');
     expect(root.textContent).not.toContain('Private shelf');
     expect(root.textContent).not.toContain('Purchase price');
+    expect(root.querySelector('h1.display-name')?.textContent).toContain('Коллекционер 43');
+    expect(root.querySelector('.handle.technical-identity')?.textContent).toContain(
+      '@collector-43',
+    );
   });
 
   it('shows identity-safe empty states without suggesting hidden holdings', async () => {

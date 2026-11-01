@@ -19,6 +19,7 @@ import {
 import { AuthService } from '../core/auth.service';
 import { CommunityPost, CommunityService } from '../core/community.service';
 import { FollowService, FollowState } from '../core/follow.service';
+import { localizedCountNoun } from '../core/localized-count';
 import { ExchangeService, PublicExchangeOffer } from '../core/exchange.service';
 import { ConversationLookupResponse, MessagingService } from '../core/messaging.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
@@ -88,6 +89,14 @@ export class PublicProfilePage implements OnInit {
   private pendingClientMessageId: string | null = null;
   private exchangeRequest?: Subscription;
   private requestGeneration = 0;
+
+  protected collectionCountNoun(count: number): string {
+    return localizedCountNoun(count, 'collection');
+  }
+
+  protected itemCountNoun(count: number): string {
+    return localizedCountNoun(count, 'item');
+  }
   private currentHandle = '';
 
   protected readonly exchangeOffers = signal<PublicExchangeOffer[]>([]);

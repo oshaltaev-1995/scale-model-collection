@@ -38,7 +38,9 @@
             maxlength="320"
             autocomplete="off"
           />
-          <button type="submit" [disabled]="loading()" i18n="@@adminSearchButton">Search</button>
+          <button class="primary" type="submit" [disabled]="loading()" i18n="@@adminSearchButton">
+            Search
+          </button>
         </div>
       </form>
     </div>
@@ -113,6 +115,7 @@
 
             <div class="card-actions">
               <button
+                class="primary"
                 type="button"
                 (click)="saveRoles(user)"
                 [disabled]="
@@ -164,7 +167,12 @@
             autocomplete="off"
             required
           />
-          <button type="submit" [disabled]="pendingInvitationId() === 'new'" i18n="@@adminInvite">
+          <button
+            class="primary"
+            type="submit"
+            [disabled]="pendingInvitationId() === 'new'"
+            i18n="@@adminInvite"
+          >
             Invite
           </button>
         </div>

@@ -19,6 +19,17 @@
   width: min(100%, 76rem);
   min-width: 0;
   padding: clamp(1.25rem, 4vw, 2.5rem);
+  overflow-wrap: break-word;
+}
+
+.display-name {
+  hyphens: manual;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.technical-identity,
+.link-list a {
   overflow-wrap: anywhere;
 }
 

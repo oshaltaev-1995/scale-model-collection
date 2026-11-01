@@ -33067,6 +33067,12 @@
       <trans-unit id="socialReturnCommunity" datatype="html"><source>← Back to Community</source><target state="final">← Назад в Сообщество</target></trans-unit>
       <trans-unit id="socialReturnProfile" datatype="html"><source>← Back to collector profile</source><target state="final">← Назад к профилю коллекционера</target></trans-unit>
       <trans-unit id="socialReturnNotifications" datatype="html"><source>← Back to Notifications</source><target state="final">← Назад к уведомлениям</target></trans-unit>
+      <trans-unit id="communityComposerSummary" datatype="html"><source>Share with the community</source><target state="final">Поделиться с сообществом</target></trans-unit>
+      <trans-unit id="notificationItemCommentAction" datatype="html"><source>commented on your item</source><target state="final">— новый комментарий к вашей модели</target></trans-unit>
+      <trans-unit id="notificationCommentReplyAction" datatype="html"><source>replied to your comment</source><target state="final">— новый ответ на ваш комментарий</target></trans-unit>
+      <trans-unit id="notificationMentionAction" datatype="html"><source>mentioned you</source><target state="final">упоминает вас</target></trans-unit>
+      <trans-unit id="notificationCommunityCommentAction" datatype="html"><source>commented on your Community post</source><target state="final">— новый комментарий к вашей публикации в Сообществе</target></trans-unit>
+      <trans-unit id="notificationCommunityReplyAction" datatype="html"><source>replied to your Community comment</source><target state="final">— новый ответ на ваш комментарий в Сообществе</target></trans-unit>
     </body>
   </file>
 </xliff>

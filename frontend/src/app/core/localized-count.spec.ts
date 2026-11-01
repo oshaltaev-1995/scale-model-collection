@@ -22,4 +22,56 @@ describe('localizedCountNoun', () => {
     expect(localizedCountNoun(1, 'record')).toBe('record');
     expect(localizedCountNoun(3, 'variant')).toBe('variants');
   });
+
+  it.each([
+    [0, 'подписчиков'],
+    [1, 'подписчик'],
+    [2, 'подписчика'],
+    [5, 'подписчиков'],
+    [11, 'подписчиков'],
+    [21, 'подписчик'],
+    [22, 'подписчика'],
+    [25, 'подписчиков'],
+  ])('uses the complete Russian follower matrix for %i', (count, expected) => {
+    document.documentElement.lang = 'ru';
+    expect(localizedCountNoun(count as number, 'follower')).toBe(expected);
+  });
+
+  it.each([
+    [
+      'collection',
+      [
+        'коллекций',
+        'коллекция',
+        'коллекции',
+        'коллекций',
+        'коллекций',
+        'коллекция',
+        'коллекции',
+        'коллекций',
+      ],
+    ],
+    ['item', ['моделей', 'модель', 'модели', 'моделей', 'моделей', 'модель', 'модели', 'моделей']],
+    [
+      'profile',
+      ['профилей', 'профиль', 'профиля', 'профилей', 'профилей', 'профиль', 'профиля', 'профилей'],
+    ],
+    [
+      'saved_entry',
+      [
+        'сохранённых',
+        'сохранённое',
+        'сохранённых',
+        'сохранённых',
+        'сохранённых',
+        'сохранённое',
+        'сохранённых',
+        'сохранённых',
+      ],
+    ],
+  ] as const)('uses complete Russian forms for %s counters', (noun, expected) => {
+    document.documentElement.lang = 'ru';
+    const counts = [0, 1, 2, 5, 11, 21, 22, 25];
+    expect(counts.map((count) => localizedCountNoun(count, noun))).toEqual(expected);
+  });
 });

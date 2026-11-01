@@ -432,9 +432,15 @@
               <span [attr.data-state]="row.relationship.selection_state">{{
                 selectionLabel(row.relationship.selection_state)
               }}</span>
-              <span [attr.data-state]="row.relationship.publication_state">{{
-                publicationLabel(row.relationship.publication_state)
-              }}</span>
+              <span
+                [attr.data-state]="row.relationship.publication_state"
+                [class.ui-status-current]="row.relationship.publication_state === 'current'"
+              >
+                @if (row.relationship.publication_state === 'current') {
+                  <span aria-hidden="true">✓</span>
+                }
+                {{ publicationLabel(row.relationship.publication_state) }}
+              </span>
             </div>
             @if (view() === 'attention' && row.attention_reasons.length) {
               <ul class="attention-list">

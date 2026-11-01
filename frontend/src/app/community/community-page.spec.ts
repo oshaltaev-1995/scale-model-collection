@@ -125,6 +125,18 @@ describe('CommunityPage', () => {
     expect(fixture.nativeElement.textContent).toContain('Your post was shared.');
   });
 
+  it('keeps the feed content-first behind a compact accessible composer disclosure', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const composer = (fixture.nativeElement as HTMLElement).querySelector<HTMLDetailsElement>(
+      'details.composer',
+    );
+    expect(composer).not.toBeNull();
+    expect(composer?.open).toBe(false);
+    expect(composer?.querySelector('summary')?.textContent).toContain('Share with the community');
+    expect(composer?.querySelector('button.primary')?.textContent).toContain('Publish');
+  });
+
   it('uses Unified Saved as the only Saved destination without loading a duplicate list', async () => {
     await fixture.whenStable();
     fixture.detectChanges();

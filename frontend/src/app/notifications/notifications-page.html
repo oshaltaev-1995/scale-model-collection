@@ -57,25 +57,11 @@
           </span>
           @if (entry.kind === 'notification') {
             <div class="notification-copy">
-              <p>
-                @if (entry.notification_type === 'item_comment_created') {
-                  <span i18n="@@notificationItemComment">New comment on your item from</span>
-                } @else if (entry.notification_type === 'comment_reply_created') {
-                  <span i18n="@@notificationCommentReply">New reply to your comment from</span>
-                } @else if (entry.notification_type === 'mention_created') {
-                  <span i18n="@@notificationMention">New mention from</span>
-                } @else if (entry.notification_type === 'community_post_comment_created') {
-                  <span i18n="@@notificationCommunityComment"
-                    >New comment on your Community post from</span
-                  >
-                } @else {
-                  <span i18n="@@notificationCommunityReply"
-                    >New reply to your Community comment from</span
-                  >
-                }
+              <p class="notification-sentence">
                 <a class="actor-link" [routerLink]="['/u', entry.actor.handle]">{{
                   entry.actor.display_name
                 }}</a>
+                <span>{{ actionLabel(entry.notification_type) }}</span>
               </p>
               <a class="source-link" [href]="sourceHref(entry)" (click)="open($event, entry)">
                 @if (entry.source.post_id) {

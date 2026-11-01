@@ -100,6 +100,9 @@ describe('CatalogueMediaAuditPanel', () => {
     expect(api.listMediaAudit).toHaveBeenCalledWith(
       expect.objectContaining({ view: 'images', limit: 25 }),
     );
+    const current = root.querySelector('[data-state="current"]');
+    expect(current?.classList).toContain('ui-status-current');
+    expect(current?.querySelector('[aria-hidden="true"]')?.textContent).toContain('✓');
   });
 
   it('switches to server-derived attention filtering and preserves exact URL filters', () => {

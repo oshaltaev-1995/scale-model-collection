@@ -77,7 +77,9 @@ describe('NotificationsPage', () => {
       total: 2,
     });
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    expect(text).toContain('New comment on your item from');
+    const sentence = (fixture.nativeElement as HTMLElement).querySelector('.notification-sentence');
+    expect(sentence?.querySelector('.actor-link')?.textContent).toContain('Public Author');
+    expect(sentence?.querySelector('span')?.textContent).toContain('commented on your item');
     expect(text).toContain('Public Author');
     expect(text).toContain('Public model');
     expect(text).toContain('Notification unavailable');
@@ -108,7 +110,9 @@ describe('NotificationsPage', () => {
       total: 1,
     });
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    expect(text).toContain('New mention from');
+    const sentence = (fixture.nativeElement as HTMLElement).querySelector('.notification-sentence');
+    expect(sentence?.querySelector('.actor-link')?.textContent).toContain('Mention Author');
+    expect(sentence?.querySelector('span')?.textContent).toContain('mentioned you');
     expect(text).toContain('Mention Author');
     expect(text).not.toContain('@owner');
     expect(text).not.toContain('comment body');

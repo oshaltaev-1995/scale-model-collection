@@ -48,7 +48,7 @@ h1 {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.75rem 1rem;
   padding: 1rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .notification-card.unread {
@@ -74,13 +74,23 @@ h1 {
   margin: 0;
 }
 
+.notification-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
+}
+
 .actor-link {
-  margin-inline-start: 0.25em;
+  font-weight: 750;
+  hyphens: manual;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .source-link {
   width: fit-content;
   font-weight: 750;
+  overflow-wrap: anywhere;
 }
 
 time,

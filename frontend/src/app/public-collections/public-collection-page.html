@@ -30,7 +30,7 @@
       </div>
       <p class="count">
         <strong>{{ current.total }}</strong>
-        <span i18n="@@publicItemsCount">public items</span>
+        <span>{{ itemCountNoun(current.total) }}</span>
       </p>
       @if (savedState(); as state) {
         @if (state.can_save) {

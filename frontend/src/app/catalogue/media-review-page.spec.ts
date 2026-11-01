@@ -117,6 +117,42 @@ describe('CatalogueMediaReviewPage', () => {
     );
   });
 
+  it('marks a current public image with calm text and a non-colour cue', () => {
+    const currentItem = item({
+      image_state: 'published',
+      owner_action_required: false,
+      public_state: 'published',
+      publication_state: 'active',
+      review_state: 'suitable',
+    });
+    api.listIllustrationReviewItems.mockReturnValue(of(page([currentItem])));
+    api.getIllustrationReviewItem.mockReturnValue(
+      of(
+        detail({
+          ...currentItem,
+          public_state: 'published',
+          publication_state: 'active',
+        }),
+      ),
+    );
+
+    queryParams.next(convertToParamMap({}));
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const gridStatus = root.querySelector('.publication-state.ui-status-current');
+    expect(gridStatus?.textContent).toContain('Current public image');
+    expect(gridStatus?.querySelector('[aria-hidden="true"]')?.textContent).toContain('✓');
+
+    queryParams.next(convertToParamMap({ item: 'item-a' }));
+    fixture.detectChanges();
+    const detailStatus = root.querySelector(
+      '.status-pair [data-state="published"].ui-status-current',
+    );
+    expect(detailStatus?.textContent).toContain('Published');
+    expect(detailStatus?.querySelector('[aria-hidden="true"]')?.textContent).toContain('✓');
+  });
+
   it('preserves filters in URL navigation and opens an item without losing the list state', () => {
     const root = fixture.nativeElement as HTMLElement;
     root.querySelector<HTMLButtonElement>('.open-item')?.click();

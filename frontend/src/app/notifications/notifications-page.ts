@@ -5,7 +5,11 @@ import { ActivatedRoute, Router, RouterLink, UrlTree } from '@angular/router';
 import { Subscription } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
-import { NotificationEntry, NotificationService } from '../core/notification.service';
+import {
+  NotificationEntry,
+  NotificationService,
+  NotificationType,
+} from '../core/notification.service';
 import {
   NotificationsReturnContext,
   SocialJourneyContextService,
@@ -166,6 +170,21 @@ export class NotificationsPage implements OnInit {
           this.error.set(this.notifications.mutationErrorMessage());
         },
       });
+  }
+
+  protected actionLabel(type: NotificationType): string {
+    switch (type) {
+      case 'item_comment_created':
+        return $localize`:@@notificationItemCommentAction:commented on your item`;
+      case 'comment_reply_created':
+        return $localize`:@@notificationCommentReplyAction:replied to your comment`;
+      case 'mention_created':
+        return $localize`:@@notificationMentionAction:mentioned you`;
+      case 'community_post_comment_created':
+        return $localize`:@@notificationCommunityCommentAction:commented on your Community post`;
+      case 'community_comment_reply_created':
+        return $localize`:@@notificationCommunityReplyAction:replied to your Community comment`;
+    }
   }
 
   private load(

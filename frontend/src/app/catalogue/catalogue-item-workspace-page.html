@@ -12,9 +12,16 @@
         <p class="context-line">{{ contextLine() }}</p>
       }
     </div>
-    <span class="status-badge record-state" [attr.data-state]="recordState()">{{
-      recordStateLabel()
-    }}</span>
+    <span
+      class="status-badge record-state"
+      [class.ui-status-current]="recordState() === 'published'"
+      [attr.data-state]="recordState()"
+    >
+      @if (recordState() === 'published') {
+        <span aria-hidden="true">✓</span>
+      }
+      {{ recordStateLabel() }}
+    </span>
   </header>
 
   @if (error()) {

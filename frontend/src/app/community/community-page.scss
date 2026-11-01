@@ -33,6 +33,25 @@
   padding: clamp(1rem, 3vw, 1.5rem);
 }
 
+.composer > summary {
+  align-items: center;
+  color: var(--smc-text);
+  display: flex;
+  font-family: var(--smc-font-display);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  min-height: 2.75rem;
+}
+
+.composer[open] > summary {
+  border-bottom: 1px solid var(--smc-border);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+}
+
+.composer-content {
+  min-width: 0;
+}
+
 .composer-heading {
   display: flex;
   align-items: end;

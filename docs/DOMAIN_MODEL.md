@@ -555,6 +555,12 @@ factory history and is not evidence that an image is currently public; only the 
 CatalogueMedia projector and publication events establish that fact. See the R7 controlled-media-
 recovery contract.
 
+R7B supplies this additive typed graph and its exact state/immutability/transition-audit foundation
+without creating a second media or publication aggregate. The operation rows may reference the
+existing downstream Owner decision, selection, suitability and item-publication identities, but do
+not replace or synthesize them. No R7B state makes a candidate public, and no candidate-registration
+executor or storage mutation exists until a separately accepted later package.
+
 A generated candidate is actionable in the normal moderation queue only while it is the selected
 QA-pass attempt of a `needs_human_review` job with at least one current targeted Item plan. A
 candidate whose plans move to a replacement target remains historical generation evidence and is

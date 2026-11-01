@@ -208,6 +208,12 @@ Candidate registration verifies the complete rights/packet/result/QA checksum ch
 only a normal non-public CatalogueMedia candidate plus its processing job. Every operation,
 cancellation, retry, cleanup and compensation is auditable and exact-key scoped.
 
+R7B implements only the typed identities, exact operation-family policy, immutable evidence graph,
+FSM/idempotency/conflict fields and transition audit. Database and Python policy both deny unknown
+non-user identities/operations. No R7B operation grants private `Media`/`CollectionItem` access or
+an Owner product-effect transition, and no execution endpoint, raster/storage path, provider call
+or candidate-processing enqueue exists at this boundary.
+
 Expiry, processing retries, hiding, withdrawal, and merge consolidation use deterministic per-row
 keys and never content-address across private/Catalogue boundaries. A recoverable processing job is
 not destroyed by expiry cleanup. Restrictive submitter/reviewer FKs conservatively retain rights
@@ -240,13 +246,13 @@ Generated-candidate moderation also locks and rechecks the selected QA-pass atte
 `needs_human_review` job, and at least one targeted Item plan. A retained candidate whose plans were
 superseded cannot be approved through a stale queue response or a direct API request.
 
-The retained historical assistant-campaign implementation accepts an active Catalogue Reviewer and
-can mutate technical approval/rejection under `--apply`. That behavior is superseded by
-ADR-R1-001 and the Owner-only media APIs: it is not an authorized R7 path. Before any R7 pilot, the
-executable path must be fenced or replaced with an append-only Reviewer recommendation that cannot
-change CatalogueMedia moderation, selection, suitability or publication. Historical decisions and
-audit evidence remain immutable; removing current authority does not rewrite them. Direct negative
-tests must prove Reviewer, service and worker denial for every Owner-only transition.
+The retained historical assistant-campaign implementation previously accepted an active Catalogue
+Reviewer for technical approval/rejection under `--apply`. R7B fences that mutation and replay path
+to active Owner authority before any row lock or effect; Reviewer preview remains read-only.
+Historical decisions and audit evidence remain immutable. A future R7F append-only Reviewer
+recommendation surface still must not change CatalogueMedia moderation, selection, suitability or
+publication. Direct negative tests continue to require Reviewer, service and worker denial for
+every Owner-only transition.
 
 P3.7 Catalogue fact provenance is authenticated, read-only to collectors, bounded to 200 assertions,
 and projected from global Catalogue evidence only. It never joins or serializes CollectionItem,

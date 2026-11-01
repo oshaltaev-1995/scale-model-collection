@@ -2,7 +2,8 @@
 
 **Date:** 2026-11-01
 
-**Status:** proposed implementation contract; R7 implementation has not started
+**Status:** R7A contract independently accepted; R7B foundation locally implemented and pending
+independent acceptance; R7C–R7I not started
 
 **Decision:** R7 is included in the next accumulated release by Owner decision
 
@@ -40,6 +41,27 @@ storage object, provider request, generation attempt or pilot. **[directly verif
 
 Manual CatalogueMedia upload remains a first-class fallback and uses the same downstream gates.
 It does not satisfy the mandatory R7 integration by itself. **[source-confirmed]**
+
+### 2.1 R7B implementation checkpoint
+
+R7B starts from independently accepted R7A SHA
+`4ce9b725dfaf8be7cfd553c61ee88466189d3344` and locally implements the contract/schema/authority
+foundation at tested application/test SHA `ac7b32aa4ee40b6da60a7dd56d38a9a88a467227`.
+Migration `20261101_0072` is the sole additive successor to `20261031_0071`. The implementation
+adds typed provider-neutral state/evidence, exact database-enforced FSM transitions, immutable
+checksummed records, restrictive relationships, typed transition audit and deny-by-default exact
+service/worker/recovery identities. **[source-confirmed] [migration/schema-confirmed]
+[test-confirmed]**
+
+R7B also fences the retained campaign apply path to active Owner authority, leaves Reviewer preview
+read-only, and proves that legacy factory status `published` cannot create a public projection.
+It adds no endpoint, frontend, provider call, render, raster/storage ingress, processing enqueue,
+candidate-registration executor, recommendation UI/API, pilot or production mutation.
+Independent acceptance is pending. **[source-confirmed] [test-confirmed]**
+
+R7A's historical report text said “17 entities/equivalents”; its actual matrix has 19 rows: 15 new
+R7 concepts and four retained downstream CatalogueMedia concepts. R7B records this correction
+prospectively without rewriting the historical R7A evidence.
 
 ## 3. Reconciliation result
 
@@ -324,8 +346,9 @@ The convergence point is the ordinary `CatalogueMedia` quarantine/processing bou
 | Failure/outage     | remains usable                           | may pause/fail                                                  | manual path never depends on provider/R7 worker                |
 
 Current source and tests already prove that a manual generated image can enter review without a
-factory job and that publication needs no factory. **[test-confirmed]** R7 implementation must add
-the symmetric proof that factory lineage confers no additional authority.
+factory job and that publication needs no factory. **[test-confirmed]** R7B adds the symmetric
+authority/public-projection proof for the new foundation; later registration and workflow stages
+must retain it.
 
 ## 11. Dry-run, retry, idempotency and cleanup
 
@@ -422,6 +445,9 @@ later stage starts from the exact independently accepted final SHA of its predec
 | R7H Controlled non-production pilot      | execute ≤10 isolated subjects through interactive handoff and all required lifecycle cases      | no production/real-data mutation, no automatic publication, no CI live calls  | exact accepted R7G SHA; explicit pilot authorization; legal cases resolved | original manifests/logs/checksums, role/audit/cleanup proof, manual fallback/provider-outage case, zero residuals; stop on any release blocker |
 | R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA             | no new behavior, release assembly, R8 or deployment                           | exact accepted R7H SHA                                                     | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                          |
 
+R7B is locally complete at `ac7b32aa4ee40b6da60a7dd56d38a9a88a467227` and awaits independent
+acceptance. R7C has not started and must be authorized from the exact accepted R7B checkpoint.
+
 Each stage uses focused commits and a separate branch, documents application/harness/documentation
 SHAs, cleans exact isolated fixtures and stops for independent review. Deployment relevance is
 `none` through R7I; accumulated candidate assembly remains a separate authorization.
@@ -470,8 +496,10 @@ These questions do not reopen the inclusion decision:
    attribution-complete CC BY allowlist? **[requires qualified legal review]**
 3. Should protected prompt/instruction text be retained encrypted, or only its checksum plus a
    separately controlled evidence object? **[requires implementation decision]**
-4. Which current illustration tables are extended versus complemented by new versioned operation
-   tables? **[requires implementation ADR]**
+4. Resolved by ADR-R7-001: retained illustration and CatalogueMedia history is complemented by
+   additive versioned `r7_*` operation/evidence tables; downstream moderation, selection,
+   suitability and publication remain authoritative. **[source-confirmed]
+   [migration/schema-confirmed]**
 5. Is an internal authenticated API required, or is an operator CLI over the same service sufficient
    for the first bounded release? **[requires implementation decision]**
 6. What exact retention periods apply to failed render bytes, temporary handoff objects and provider

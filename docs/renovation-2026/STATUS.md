@@ -4,13 +4,14 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7A Controlled Media Recovery Reconciliation — documentation/read-only on
-`codex/renovation-r7a`, based exactly on cumulative R6 documentation SHA
-`64e208acbaf1091ae143f901251096dc058ca6cd`; tested application remains unchanged at
-`38f0cf375333045a8d97cb54d44546ca22a42671`. Cumulative R6 is independently accepted at this
-repository/application boundary. Owner has decided that R7 is included in the next accumulated
-release. R7A inventories the existing factory/media graph and defines the provider-neutral,
-Owner-controlled implementation contract; R7 implementation has not started. Stop boundary active.
+**Current package:** R7B Contract, Schema and Authority Foundation — local `PASS` on
+`codex/renovation-r7b`, based exactly on independently accepted R7A documentation SHA
+`4ce9b725dfaf8be7cfd553c61ee88466189d3344`. Tested application/test SHA is
+`ac7b32aa4ee40b6da60a7dd56d38a9a88a467227`; sole/current Alembic head is
+`20261101_0072`. R7B implements only the additive provider-neutral state, evidence and
+deny-by-default authority foundation. It performs no provider call, render, raster/storage ingress,
+candidate registration, publication or pilot. Independent R7B acceptance is pending. Owner has
+decided that R7 is included in the next accumulated release. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -88,13 +89,13 @@ local closeout at `66f8e00...`; R6E.1 corrects its mobile Menu/evidence boundary
 application `0b4d2ed...` but was independently marked `NEEDS FIX`; R6E.2 corrects inherited
 Messages reflow at tested frontend application `38f0cf3...` and received application `PASS` /
 package `PARTIAL`; R6E.3 retains that exact application and closes authority/ledger/focus evidence;
-cumulative R6 is independently accepted at documentation SHA `64e208ac...`; R7A is documentation
-only and leaves the application unchanged; not merged or deployed
+cumulative R6 is independently accepted at documentation SHA `64e208ac...`; R7A is independently
+accepted at `4ce9b72...`; R7B adds the bounded state/schema/authority foundation at tested
+application/test SHA `ac7b32a...` and is pending independent acceptance; not merged or deployed
 
-**Next gate:** independent acceptance of the R7A contract. Bounded R7 implementation is required for
-the next accumulated release but each implementation stage still needs an exact-SHA authorization
-and independent review. R8, accumulated-candidate assembly, release and deployment are not
-authorized
+**Next gate:** independent acceptance of the exact R7B checkpoint. R7C candidate registration may
+start only from the independently accepted R7B SHA and under separate authorization. R8,
+accumulated-candidate assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1827,6 +1828,38 @@ R7A recommends `PROCEED TO BOUNDED R7 IMPLEMENTATION`, pending independent accep
 contract. No implementation stage, provider call, factory run, candidate, database/storage
 mutation, pilot, accumulated candidate or R8 work was started.
 
+## R7B Contract, Schema and Authority Foundation outcome
+
+R7A was independently accepted at exact documentation SHA
+`4ce9b725dfaf8be7cfd553c61ee88466189d3344`. R7B starts exactly there and records local `PASS` at
+tested application/test SHA `ac7b32aa4ee40b6da60a7dd56d38a9a88a467227`.
+
+R7B adds one additive migration, `20261101_0072`, and a typed provider-neutral foundation for the
+R7 job, subject/reference/rights/packet, handoff/attempt/result, QA/correction, candidate-
+registration, recommendation and cleanup/rollback contracts. Immutable evidence, exact FSM edges,
+optimistic versions, idempotency/conflict facts and restrictive foreign keys are enforced in both
+the repository policy and PostgreSQL. The historical R7A “17 entities/equivalents” wording is
+corrected prospectively: its matrix contains 19 concepts, represented by 15 new domain concepts and
+four retained downstream CatalogueMedia concepts.
+
+The non-user authority is deny-by-default and limited to exact named service/worker/recovery
+identities and operation families. It grants no Owner credential, private-media access,
+moderation, selection, suitability, publication or revocation. The retained historical campaign
+apply path now requires active Owner authority before replay or mutation; Reviewer preview remains
+read-only. New R7 states never use `published`, and the legacy illustration-job status remains
+factory history rather than proof of a public Catalogue projection.
+
+Executed evidence includes the additive migration round-trip/current/no-drift checks, R7
+unit/PostgreSQL/security tests, adjacent factory/media/worker regressions, Ruff, mypy and the full
+backend suite (`1915 passed`, `2 skipped`, `2 inherited warnings`). No frontend/API presentation
+surface changed, so frontend/browser/build gates are explicitly excluded rather than claimed.
+Production is unchanged, `NOT TESTED` and `NOT DEPLOYED`.
+
+R7B does not implement candidate-registration execution, provider/research/render handoff, raster
+or storage ingress, processing enqueue, Reviewer recommendation UI/API, executable cleanup/dry-run,
+pilot, R7C–R7I, accumulated candidate, R8, release or deployment. Independent R7B acceptance and a
+separate exact-SHA authorization are required before R7C.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -1877,10 +1910,9 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7A and normal documentation-only branch push. Independent R7A contract acceptance is
-the next gate. The first bounded R7 implementation stage requires a separate exact-SHA
-authorization. R8, accumulated-candidate assembly, merge, release and deployment are not authorized
-automatically.
+Stop after R7B and normal branch push. Independent R7B acceptance is the next gate. R7C requires a
+separate authorization pinned to the accepted R7B SHA. R8, accumulated-candidate assembly, merge,
+release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

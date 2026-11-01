@@ -335,6 +335,13 @@ Owner moderation, selection, suitability and publication. Reviewer can append a 
 cannot perform those mutations. Provider outage therefore pauses only affected R7 jobs and never
 blocks manual upload, current media processing or public Catalogue reads.
 
+R7B implements the additive foundation for that design in `r7_*` tables: versioned subject/source/
+rights/packet evidence, typed handoff/attempt/result/QA/correction/registration/recommendation/
+cleanup records, exact FSM transitions and immutable transition audit. It complements rather than
+rewrites retained illustration and CatalogueMedia history. R7B exposes no execution endpoint and
+does not read/write raster storage, enqueue media processing or call a provider; those boundaries
+remain R7C and later.
+
 ADR-R2-002 adds `CatalogueMediaItemPublication`, an append-only per-item publish/revoke event stream.
 The Owner publishes the exact preview token in a transaction locked with the CatalogueItem. A
 different replacement selection may be staged while the frozen prior checkpoint remains valid; a

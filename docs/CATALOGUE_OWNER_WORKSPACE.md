@@ -195,6 +195,11 @@ rights-qualified candidate and append a Reviewer recommendation through narrow, 
 operations, but only Owner may approve, select, mark suitable or publish. Manual upload remains a
 complete equal fallback and needs no provider or factory rerun.
 
+R7B changes no Owner/Reviewer screen or manual CatalogueMedia action. It adds only the durable
+state/evidence/authority foundation behind future bounded integration. Reviewer remains read-only
+for product-effect media operations, Owner retains every moderation/selection/suitability/
+publication action, and manual upload remains independent of the R7 state graph.
+
 ## Material export
 
 The Owner can export a series or manufacturer from the management screen. The

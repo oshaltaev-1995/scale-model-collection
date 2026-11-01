@@ -1,9 +1,10 @@
 # OMA VERSTAS Renovation 2026
 
 **Programme status:** cumulative R1–R6 repository/application work is independently accepted at
-documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`, with unchanged tested application
-`38f0cf375333045a8d97cb54d44546ca22a42671`; R7A is the current documentation/read-only package and
-the wider programme remains `PARTIAL`.
+documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`; R7A is independently accepted at
+`4ce9b725dfaf8be7cfd553c61ee88466189d3344`. R7B is the current bounded implementation package,
+locally `PASS` at tested application/test SHA `ac7b32aa4ee40b6da60a7dd56d38a9a88a467227`
+and pending independent acceptance. The wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -17,11 +18,12 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7A branch: `codex/renovation-r7a`, created exactly from the cumulative R6 documentation
-  checkpoint; R7A changes documentation only.
-- Owner decision: **R7 is included in the next accumulated release**. R7 implementation has not
-  started; R7A defines its provider-neutral authority/rights/state/recovery contract.
-- Current repository migration head remains `20261031_0071`; R7A creates no migration.
+- Current R7B branch: `codex/renovation-r7b`, created exactly from accepted R7A SHA
+  `4ce9b725dfaf8be7cfd553c61ee88466189d3344`.
+- Owner decision: **R7 is included in the next accumulated release**. R7B implements only the
+  provider-neutral state/evidence/authority foundation; execution stages remain separately gated.
+- Current repository migration head is `20261101_0072`, the sole additive successor to
+  `20261031_0071`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
 - R1A package commit: `685582b7e990b99c372544a2880cc940e3d1014b`.
 - R1B package commit: `2808de25cbc36c935b5b97de1d28c7324bce69ef`.
@@ -54,7 +56,8 @@ domain and security documents by itself.
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
 - The earlier R2D.2B checkpoint had migration head `20261028_0065`; the current cumulative
-  repository head is `20261031_0071`. No programme migration has been applied to production.
+  pre-R7B repository head was `20261031_0071`; current head is `20261101_0072`. No programme
+  migration has been applied to production.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.
 - R1C Owner-Admin-Only Catalogue Governance: work-branch package `PASS`; not merged or deployed.
@@ -88,9 +91,9 @@ domain and security documents by itself.
   continue, while the next accumulated release gate and any deployment require separate approval.
 - ADR-R2-001's layered basis is retained, ADR-R2-002's per-item foundation is implemented, and the
   polished one-item Owner workspace consumes it. ADR-R2-003's bounded durable Quick Publish and
-  ADR-R2-004's bounded selective publication are implemented. R7A is authorized and active;
-  bounded R7 implementation stages, R8, accumulated-candidate assembly and deployment still require
-  separate exact-SHA authorization.
+  ADR-R2-004's bounded selective publication are implemented. R7A is accepted and R7B is locally
+  complete pending independent acceptance; R7C–R7I, R8, accumulated-candidate assembly and
+  deployment still require separate exact-SHA authorization.
 
 ## Documents
 
@@ -168,6 +171,12 @@ domain and security documents by itself.
   reconciliation result, release scope, limitations and stop boundary.
 - [R7A evidence index](evidence/R7A-evidence-index.md) — Git lineage, inspected source/tests/
   migrations/manifests and no-mutation evidence.
+- [ADR-R7-001](adr/ADR-R7-001-controlled-media-recovery-foundation.md) — additive typed state,
+  immutable evidence and deny-by-default non-user authority foundation.
+- [R7B package](packages/R7B-contract-schema-authority-foundation.md) — bounded schema/FSM/
+  authority implementation and explicit R7C deferrals.
+- [R7B report](reports/2026-11-01-R7B-contract-schema-authority-foundation.md) — migration,
+  security, regression, full-backend and cleanup evidence.
 - [Evidence policy](evidence/README.md) — privacy-safe evidence handling and naming.
 
 ## Authority and change control

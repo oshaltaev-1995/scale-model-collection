@@ -358,17 +358,20 @@ route/domain defect must be scoped separately rather than hidden as visual work.
 
 ## R7 decomposition
 
-Owner decision requires R7 in the next accumulated release. R7A is the current documentation-only
-reconciliation and contract package; it does not implement or run the factory. The authoritative
-contract is [R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
+Owner decision requires R7 in the next accumulated release. R7A reconciliation/contract is
+independently accepted at `4ce9b725dfaf8be7cfd553c61ee88466189d3344`. R7B locally implements the
+bounded schema/state/authority foundation at tested SHA
+`ac7b32aa4ee40b6da60a7dd56d38a9a88a467227`; independent acceptance is pending. It does not run
+the factory, register a candidate, call a provider or execute a pilot. The authoritative contract
+is [R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
 
 The bounded sequence is:
 
-1. **R7A — Reconciliation, contract and mandatory-integration plan.** Inventory current source,
-   schema, tests and history; settle provider, authority, rights, retry, cleanup, release-scope and
-   acceptance contracts. Documentation only; independent acceptance required.
-2. **R7B — Contract/schema/authority implementation.** Add only the required durable entities and
-   non-user deny-by-default service capability. No provider calls, candidate import or pilot.
+1. **R7A — Reconciliation, contract and mandatory-integration plan.** Independently accepted;
+   inventory and provider/authority/rights/retry/cleanup/release contracts are fixed.
+2. **R7B — Contract/schema/authority implementation.** Locally complete and pending independent
+   acceptance: additive typed entities, exact FSM/evidence and non-user deny-by-default authority;
+   no provider calls, candidate import or pilot.
 3. **R7C — Provider-neutral candidate registration/state machine.** Bind exact render results and
    complete provenance to normal CatalogueMedia quarantine without approval/publication effects.
 4. **R7D — Bounded worker and external/interactive handoff.** Export sanitized packets, accept exact

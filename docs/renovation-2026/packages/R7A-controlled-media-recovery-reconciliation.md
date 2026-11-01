@@ -1,11 +1,17 @@
 # R7A — Controlled Media Recovery Reconciliation
 
-**Date:** 2026-11-01  
-**Package type:** documentation/read-only  
-**Branch:** `codex/renovation-r7a`  
-**Exact base:** `64e208acbaf1091ae143f901251096dc058ca6cd`  
-**Unchanged application:** `38f0cf375333045a8d97cb54d44546ca22a42671`  
-**Starting Alembic head:** `20261031_0071`  
+**Date:** 2026-11-01
+
+**Package type:** documentation/read-only
+
+**Branch:** `codex/renovation-r7a`
+
+**Exact base:** `64e208acbaf1091ae143f901251096dc058ca6cd`
+
+**Unchanged application:** `38f0cf375333045a8d97cb54d44546ca22a42671`
+
+**Starting Alembic head:** `20261031_0071`
+
 **Production:** unchanged; `NOT TESTED`, `NOT DEPLOYED`
 
 ## Decision and outcome

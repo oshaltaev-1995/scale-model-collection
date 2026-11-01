@@ -1,10 +1,14 @@
 # R7 Controlled Media Recovery Contract
 
-**Date:** 2026-11-01  
-**Status:** proposed implementation contract; R7 implementation has not started  
-**Decision:** R7 is included in the next accumulated release by Owner decision  
+**Date:** 2026-11-01
+
+**Status:** proposed implementation contract; R7 implementation has not started
+
+**Decision:** R7 is included in the next accumulated release by Owner decision
+
 **Scope:** provider-neutral recovery, candidate preparation and controlled handoff into the existing
-CatalogueMedia workflow  
+CatalogueMedia workflow
+
 **Production:** unchanged; `NOT TESTED`, `NOT DEPLOYED`
 
 ## 1. Evidence labels

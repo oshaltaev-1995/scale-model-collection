@@ -1,9 +1,13 @@
 # R7A Source and Capability Inventory
 
-**Repository checkpoint:** `64e208acbaf1091ae143f901251096dc058ca6cd`  
-**Application checkpoint:** `38f0cf375333045a8d97cb54d44546ca22a42671`  
-**Inventory date:** 2026-11-01  
-**Method:** source, test, migration, manifest and documentation inspection only  
+**Repository checkpoint:** `64e208acbaf1091ae143f901251096dc058ca6cd`
+
+**Application checkpoint:** `38f0cf375333045a8d97cb54d44546ca22a42671`
+
+**Inventory date:** 2026-11-01
+
+**Method:** source, test, migration, manifest and documentation inspection only
+
 **Production:** `NOT TESTED`, `NOT DEPLOYED`
 
 This inventory uses only `COMPLETE`, `PARTIAL`, `MISSING`, `CONFLICT`, `OBSOLETE` and

@@ -499,7 +499,7 @@ app-root:has(.site-header) main {
     width: 1.8rem;
   }
 
-  .mobile-menu-button {
+  .mobile-header .mobile-menu-button {
     align-items: center;
     background: rgb(255 255 255 / 5%);
     border: 1px solid rgb(255 255 255 / 20%);
@@ -511,9 +511,18 @@ app-root:has(.site-header) main {
     padding: 0 0.8rem;
   }
 
-  .mobile-menu-button:hover {
+  .mobile-header .mobile-menu-button:hover:not(:disabled),
+  .mobile-header .mobile-menu-button:focus-visible {
     background: rgb(255 255 255 / 10%);
     border-color: rgb(255 255 255 / 30%);
+    color: var(--ov-white);
+  }
+
+  .mobile-header .mobile-menu-button:active:not(:disabled),
+  .mobile-header .mobile-menu-button[aria-expanded='true'] {
+    background: rgb(255 255 255 / 15%);
+    border-color: rgb(255 255 255 / 40%);
+    color: var(--ov-white);
   }
 
   .menu-icon,

@@ -432,7 +432,8 @@ describe('App', () => {
     await router.navigateByUrl('/collections');
     fixture.detectChanges();
     await fixture.whenStable();
-    (fixture.nativeElement.querySelector('.mobile-menu-button') as HTMLButtonElement).click();
+    const menu = fixture.nativeElement.querySelector('.mobile-menu-button') as HTMLButtonElement;
+    menu.click();
     fixture.detectChanges();
     await fixture.whenStable();
 
@@ -449,5 +450,13 @@ describe('App', () => {
       fixture.nativeElement.querySelector('.mobile-drawer a[routerlink="/support-project"]')
         ?.textContent,
     ).toContain('Support OMA VERSTAS');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(fixture.nativeElement.querySelector('#mobile-navigation')).toBeNull();
+    expect(menu.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(menu);
   });
 });

@@ -4,12 +4,13 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R6E.1 Accessibility Evidence & Mobile Shell Closeout — local `PASS` on
-`codex/renovation-r6e1`; tested frontend application
-`0b4d2ed2f929ffb4b47e11236c9a7261ffbe3e37`; independent acceptance pending. R6D and cumulative
+**Current package:** R6E.2 Messages Reflow, Target Geometry & Evidence Repair — local `PASS` on
+`codex/renovation-r6e2`; tested frontend application
+`38f0cf375333045a8d97cb54d44546ca22a42671`; independent acceptance pending. Independent review
+marked R6E.1 `NEEDS FIX` without invalidating its successful unaffected gates. R6D and cumulative
 R6B–R6D remain independently accepted at the R6E base
-`cc9422be4c3cbcd35aa51125113dc1bd959653b7`; R6E.1 corrects R6E implementation/evidence but does
-not declare cumulative R6 accepted. Stop boundary active.
+`cc9422be4c3cbcd35aa51125113dc1bd959653b7`; R6E.2 closes the reproduced Messages defect and
+evidence findings but does not declare cumulative R6 accepted. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -84,9 +85,11 @@ at `9da4516...`, and R6C implements the bounded collector-core/Analytics slice a
 application `0bb4dc3...`; R6D implements the bounded Catalogue-admin/social presentation at tested
 frontend application `93c5ad7...` and is independently accepted at `cc9422b...`; R6E recorded a
 local closeout at `66f8e00...`; R6E.1 corrects its mobile Menu/evidence boundary at tested frontend
-application `0b4d2ed...`; not merged or deployed
+application `0b4d2ed...` but was independently marked `NEEDS FIX`; R6E.2 corrects inherited
+Messages reflow and evidence geometry at tested frontend application `38f0cf3...`; not merged or
+deployed
 
-**Next package:** none authorized; independent R6E.1/cumulative R6 acceptance is the next gate.
+**Next package:** none authorized; independent R6E.2/cumulative R6 acceptance is the next gate.
 R7A and R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -1707,6 +1710,43 @@ Exact fixture/object cleanup passed. The `oma-r6e1` containers, volumes and netw
 and ports `18110`, `13910`, `11035`, `18035`, `55442`, `14310` are absent. Production, actual zoom,
 screen readers, physical Safari/iPhone, native-device runtime and release behavior remain
 `NOT TESTED`. Cumulative R6 is not declared accepted, and R7A did not start.
+
+## R6E.2 Messages Reflow, Target Geometry & Evidence Repair outcome
+
+Independent review marked R6E.1 `NEEDS FIX` after reproducing one inherited application defect and
+evidence-methodology inaccuracies. R6E.2 is local `PASS` at tested frontend application
+`38f0cf375333045a8d97cb54d44546ca22a42671`; independent acceptance remains pending.
+
+At the exact inherited application, 720×450 CSS/DPR 2 compressed message history beneath the
+composer: a click at Report centre hit the textarea. The two-file correction keeps a 34 rem
+short-viewport workspace in document flow and gives Report a real 24 px target. The exact green
+run has 182 px usable history, no history/composer or Report/composer overlap, no horizontal
+overflow and successful pointer/Enter activation. No Messages source changed in R6E or R6E.1, so
+the defect is recorded as inherited.
+
+The corrected geometry compares a 12 px target circle with an undersized peer circle or a larger
+target's real/effective rectangle, including checkbox-label unions, with a 0.25 px tolerance. Tests
+pass `9/9`; the 14 declarative routes pass `194/194` with 895 records and zero failures. This is
+**200%-equivalent geometry**, not browser/text zoom.
+
+Exact pre-fix Menu Chromium is `16/17`; final Chromium/Firefox/WebKit are `68/68`, `34/34`,
+`34/34`. Fourteen Axe scans have zero violations; all 240 incomplete nodes resolve to 175 pass,
+65 not applicable and zero unresolved, with 171/171 owning controls verified.
+
+Atomic PhotoViewer is canonical `45/45`, including real Garage/worker derivatives, guest `401`,
+other-user `404`, Chromium/WebKit focus paths and exact cleanup. One earlier focus wait timed out
+after successful processing/cleanup; it is retained, while two immediate full reruns passed
+`45/45` without application change. Atomic Community is `12/12` and truthfully records Discuss →
+the same card's stable Open post focus, not exact source-control focus.
+
+Final gates are focused Angular `8/8`, full Angular `779/779`, lint/Prettier pass, RU/EN
+`3784/3784`, optimized web/native `692.87 kB / 162.10 kB`, unchanged 24 warnings and thresholds,
+PostgreSQL privacy `2/2`, and sole/current/no-drift Alembic `20261031_0071`. Cleanup found zero
+synthetic rows and storage objects, removed the isolated stack and freed all six package ports.
+
+Production, actual browser/text zoom, VoiceOver/NVDA, physical Safari/iPhone/touch, native-device
+runtime and release behavior remain `NOT TESTED`. Cumulative R6 is not accepted. R7A/R8 did not
+start.
 
 ## Production Freeze
 

@@ -228,6 +228,23 @@ Actual VoiceOver/NVDA, actual browser/text zoom, physical Safari/iPhone, physica
 native-device runtime and production/release acceptance remain intentionally `DEFERRED` to R8 and
 must not be inferred from automation.
 
+## R6E.2 Messages/evidence correction overlay
+
+Independent review marked R6E.1 `NEEDS FIX`; R6E.2 is local `PASS` at tested application
+`38f0cf375333045a8d97cb54d44546ca22a42671`. Historical R6E/R6E.1 rows remain visible and are not
+rewritten as if their evidence had been sufficient.
+
+| Finding                             | R6E.2 evidence                                                                                                                                                  | Current disposition                                                       |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Short-height Messages actionability | Exact inherited red centre hit is textarea; final Report is 47.06×24 px, usable history is 182 px, overlap/overflow absent, pointer and Enter work.             | `CLOSED` locally; independent acceptance pending.                         |
+| Target spacing geometry             | Circle-circle for undersized peers; circle-effective-rectangle for large/label-union peers; 0.25 px tolerance; `9/9` unit tests and 895-record route inventory. | `CLOSED` locally for automated geometry; physical touch remains deferred. |
+| Declarative 14-route reflow         | Named heading/content/control, intersection, overflow, clipping, settled image and real keyboard/pointer checks; `194/194`.                                     | `CLOSED` locally for **200%-equivalent geometry only**.                   |
+| Menu command/current/focus evidence | Actual `R6E1_PHASE` baseline `16/17`; final three-engine `136/136`; exact one current Collections link; Tab versus programmatic focus labelled separately.      | `CLOSED` locally.                                                         |
+| Axe incomplete owner/applicability  | 240/240 mapped: 175 pass, 65 N/A, zero unresolved; 171/171 owner names/snapshots verified.                                                                      | `CLOSED` locally for recorded matrix.                                     |
+| Community return wording            | Raw evidence records `Discuss` origin and same-card stable `Open post` restoration.                                                                             | Documentation/evidence corrected; no implementation change.               |
+| PhotoViewer repeated evidence       | Final `45/45`; one retained earlier focus-wait timeout followed by two complete `45/45` runs without application change.                                        | `CLOSED` locally with timing observation retained for independent review. |
+| Physical/device/AT acceptance       | No physical Safari/iPhone/touch, VoiceOver/NVDA, native device or actual zoom run.                                                                              | **`OPEN/DEFERRED` to R8; must not be inferred from automation.**          |
+
 ## Redacted QA-object inventory
 
 This is a historical, read-only inventory from the supplied reports. Current existence/counts are

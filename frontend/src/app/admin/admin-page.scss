@@ -98,7 +98,7 @@ code {
 }
 
 .status[data-status='active'] {
-  color: var(--color-success, #24734f);
+  color: var(--smc-success);
 }
 
 .status[data-status='disabled'] {

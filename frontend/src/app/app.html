@@ -323,7 +323,12 @@
         </a>
         <app-theme-selector />
         <div class="shell-utilities">
-          <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
+          <div
+            class="languages"
+            role="group"
+            aria-label="Language"
+            i18n-aria-label="Language switcher label"
+          >
             <a
               [href]="locale.url('en')"
               lang="en"
@@ -369,7 +374,7 @@
         id="mobile-menu-button"
         class="mobile-menu-button"
         type="button"
-        aria-controls="mobile-navigation"
+        [attr.aria-controls]="mobileMenuOpen() ? 'mobile-navigation' : null"
         aria-haspopup="dialog"
         [attr.aria-expanded]="mobileMenuOpen()"
         (click)="openMobileMenu()"
@@ -431,7 +436,12 @@
           </a>
           <app-theme-selector [compact]="true" />
           <div class="shell-utilities">
-            <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
+            <div
+              class="languages"
+              role="group"
+              aria-label="Language"
+              i18n-aria-label="Language switcher label"
+            >
               <a
                 [href]="locale.url('en')"
                 lang="en"
@@ -504,6 +514,7 @@
       <div class="native-utilities">
         <div
           class="native-language-switch"
+          role="group"
           aria-label="Language"
           i18n-aria-label="Language switcher label"
         >
@@ -617,7 +628,7 @@
       id="public-menu-button"
       class="public-menu-button"
       type="button"
-      aria-controls="public-navigation"
+      [attr.aria-controls]="publicMenuOpen() ? 'public-navigation' : null"
       aria-haspopup="dialog"
       [attr.aria-expanded]="publicMenuOpen()"
       (click)="openPublicMenu()"
@@ -672,7 +683,12 @@
         </a>
       </nav>
       <div class="public-drawer-utilities">
-        <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
+        <div
+          class="languages"
+          role="group"
+          aria-label="Language"
+          i18n-aria-label="Language switcher label"
+        >
           <a
             [href]="locale.url('en')"
             lang="en"

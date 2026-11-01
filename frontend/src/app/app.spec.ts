@@ -169,9 +169,11 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const menu = fixture.nativeElement.querySelector('#public-menu-button') as HTMLButtonElement;
+    expect(menu.getAttribute('aria-controls')).toBeNull();
     menu.click();
     fixture.detectChanges();
     await fixture.whenStable();
+    expect(menu.getAttribute('aria-controls')).toBe('public-navigation');
     expect(fixture.nativeElement.querySelector('#public-navigation')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.site-header')?.hasAttribute('inert')).toBe(true);
     expect(fixture.nativeElement.querySelector('#main-content')?.hasAttribute('inert')).toBe(true);
@@ -188,6 +190,7 @@ describe('App', () => {
     await new Promise((resolve) => setTimeout(resolve));
     expect(fixture.nativeElement.querySelector('#public-navigation')).toBeNull();
     expect(fixture.nativeElement.querySelector('.site-header')?.hasAttribute('inert')).toBe(false);
+    expect(menu.getAttribute('aria-controls')).toBeNull();
     expect(document.activeElement).toBe(menu);
   });
 
@@ -198,6 +201,7 @@ describe('App', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('.native-site-header')).not.toBeNull();
+    expect(root.querySelector('.native-language-switch')?.getAttribute('role')).toBe('group');
     expect(root.querySelector('.native-mode-switch a')?.textContent).toContain('On this device');
     const accountButton = root.querySelector('.native-account-link') as HTMLButtonElement;
     expect(accountButton.textContent).toContain('OMA account');

@@ -1421,7 +1421,7 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
                     )
                 )
                 await session.flush()
-        with pytest.raises(IntegrityError):
+        with pytest.raises(DBAPIError, match="durable evidence cannot be deleted"):
             async with session.begin_nested():
                 await session.execute(
                     delete(R7MediaRecoveryJob).where(R7MediaRecoveryJob.id == job.id)

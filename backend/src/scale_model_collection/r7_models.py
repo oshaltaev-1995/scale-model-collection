@@ -125,7 +125,7 @@ class R7OperationActor(Base):
             "'attempt_transition', 'correction_transition', "
             "'candidate_registration_transition')) OR "
             "(actor_kind = 'worker' AND non_user_identity = 'r7-ingress-worker' AND "
-            "operation_kind IN ('attempt_transition', 'result_transition', "
+            "operation_kind IN ('result_transition', "
             "'technical_qa_record', 'factual_qa_record', 'cleanup_transition')) OR "
             "(actor_kind = 'system_recovery' AND non_user_identity = 'r7-recovery' AND "
             "operation_kind IN ('cleanup_transition', 'rollback_transition'))",
@@ -943,6 +943,12 @@ class R7StateTransitionAudit(Base):
     __tablename__ = "r7_state_transition_audits"
     __table_args__ = (
         UniqueConstraint("idempotency_key", name="uq_r7_transition_audit_idempotency"),
+        UniqueConstraint(
+            "resource_kind",
+            "resource_id",
+            "to_version",
+            name="uq_r7_transition_audit_resource_version",
+        ),
         CheckConstraint("schema_version > 0", name="ck_r7_transition_audit_schema_version"),
         CheckConstraint(
             "resource_kind IN ('job', 'handoff', 'attempt', 'external_result', "

@@ -129,7 +129,6 @@ def test_service_worker_and_recovery_allowlists_are_exact() -> None:
         ),
         (R7ActorKind.WORKER, "r7-ingress-worker"): frozenset(
             {
-                R7OperationKind.ATTEMPT_TRANSITION,
                 R7OperationKind.RESULT_TRANSITION,
                 R7OperationKind.TECHNICAL_QA_RECORD,
                 R7OperationKind.FACTUAL_QA_RECORD,

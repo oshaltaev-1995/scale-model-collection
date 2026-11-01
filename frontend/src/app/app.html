@@ -353,7 +353,7 @@
       </div>
     </aside>
 
-    <header class="mobile-header">
+    <header class="mobile-header" [attr.inert]="mobileMenuOpen() ? '' : null">
       <a class="brand app-brand" routerLink="/home">
         <img
           class="brand-wordmark-image mobile-brand-wordmark"
@@ -465,7 +465,7 @@
         </div>
       </aside>
     }
-    <div class="workspace-stage">
+    <div class="workspace-stage" [attr.inert]="mobileMenuOpen() ? '' : null">
       <main id="main-content" tabindex="-1"><router-outlet /></main>
       <footer class="workspace-footer">
         <nav aria-label="Product information" i18n-aria-label="@@productInformationNavigation">
@@ -556,7 +556,7 @@
     </nav>
   </footer>
 } @else {
-  <header class="site-header">
+  <header class="site-header" [attr.inert]="publicMenuOpen() ? '' : null">
     <a class="brand site-brand-full" routerLink="/">
       <img
         class="brand-wordmark-image site-brand-wordmark"
@@ -695,8 +695,10 @@
       </div>
     </aside>
   }
-  <main id="main-content" tabindex="-1"><router-outlet /></main>
-  <footer class="site-footer">
+  <main id="main-content" tabindex="-1" [attr.inert]="publicMenuOpen() ? '' : null">
+    <router-outlet />
+  </main>
+  <footer class="site-footer" [attr.inert]="publicMenuOpen() ? '' : null">
     <div class="site-footer-intro">
       <img
         class="brand-wordmark-image site-footer-wordmark"

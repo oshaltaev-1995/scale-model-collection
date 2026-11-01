@@ -173,6 +173,8 @@ describe('App', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('#public-navigation')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.site-header')?.hasAttribute('inert')).toBe(true);
+    expect(fixture.nativeElement.querySelector('#main-content')?.hasAttribute('inert')).toBe(true);
     expect(
       fixture.nativeElement.querySelector('#public-navigation a[routerlink="/catalogue"]'),
     ).not.toBeNull();
@@ -185,6 +187,7 @@ describe('App', () => {
     await fixture.whenStable();
     await new Promise((resolve) => setTimeout(resolve));
     expect(fixture.nativeElement.querySelector('#public-navigation')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.site-header')?.hasAttribute('inert')).toBe(false);
     expect(document.activeElement).toBe(menu);
   });
 
@@ -428,6 +431,11 @@ describe('App', () => {
     (fixture.nativeElement.querySelector('.mobile-menu-button') as HTMLButtonElement).click();
     fixture.detectChanges();
     await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.mobile-header')?.hasAttribute('inert')).toBe(true);
+    expect(fixture.nativeElement.querySelector('.workspace-stage')?.hasAttribute('inert')).toBe(
+      true,
+    );
 
     const current = fixture.nativeElement.querySelector(
       '.mobile-drawer a[aria-current="page"]',

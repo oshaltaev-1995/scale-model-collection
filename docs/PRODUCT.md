@@ -135,6 +135,15 @@ stale, blocked or failed members receive honest individual results. The batch ca
 select, create suitability, publish a draft record or invoke the factory. Reviewer may inspect the
 protected result read-only but cannot execute it.
 
+PRD-15 requires R7 in the next accumulated release as a bounded provider-neutral preparation,
+QA and recommendation integration. Render remains an explicit external or interactive handoff;
+the production backend does not depend on a generator. R7 may register an exact, rights-qualified,
+checksummed result as a normal CatalogueMedia candidate, but cannot approve, select, mark suitable
+or publish it. Reviewer remains read/recommend only; Owner retains every product-effect media and
+publication decision. Manual upload remains a complete equal fallback and continues to work during
+provider or R7 failure. R7 implementation and its controlled non-production pilot require separate
+bounded packages; R7A changes documentation only.
+
 ADR-R2-005 makes Catalogue duplicate merge compatible with those publication workflows. Owner
 chooses the survivor and executes an exact reviewed plan; Reviewer may compare and preview only.
 Selections, suitability and publication history retain their original CatalogueItem identities.

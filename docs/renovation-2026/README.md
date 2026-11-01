@@ -1,7 +1,9 @@
 # OMA VERSTAS Renovation 2026
 
-**Programme status:** R1A–R2D.2B work-branch packages complete with `PASS`; the wider programme
-remains `PARTIAL`.
+**Programme status:** cumulative R1–R6 repository/application work is independently accepted at
+documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`, with unchanged tested application
+`38f0cf375333045a8d97cb54d44546ca22a42671`; R7A is the current documentation/read-only package and
+the wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -11,6 +13,15 @@ domain and security documents by itself.
 ## Current position
 
 - Working repository: `oshaltaev-1995/scale-model-collection`.
+- Cumulative R6 independently accepted documentation checkpoint:
+  `64e208acbaf1091ae143f901251096dc058ca6cd`.
+- Unchanged cumulative R6 tested application:
+  `38f0cf375333045a8d97cb54d44546ca22a42671`.
+- Current R7A branch: `codex/renovation-r7a`, created exactly from the cumulative R6 documentation
+  checkpoint; R7A changes documentation only.
+- Owner decision: **R7 is included in the next accumulated release**. R7 implementation has not
+  started; R7A defines its provider-neutral authority/rights/state/recovery contract.
+- Current repository migration head remains `20261031_0071`; R7A creates no migration.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
 - R1A package commit: `685582b7e990b99c372544a2880cc940e3d1014b`.
 - R1B package commit: `2808de25cbc36c935b5b97de1d28c7324bce69ef`.
@@ -42,8 +53,8 @@ domain and security documents by itself.
 - Recorded production release and locally inspected matching application tree:
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
-- Repository migration head: `20261028_0065` (single head); not applied to production by this
-  programme.
+- The earlier R2D.2B checkpoint had migration head `20261028_0065`; the current cumulative
+  repository head is `20261031_0071`. No programme migration has been applied to production.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.
 - R1C Owner-Admin-Only Catalogue Governance: work-branch package `PASS`; not merged or deployed.
@@ -77,8 +88,9 @@ domain and security documents by itself.
   continue, while the next accumulated release gate and any deployment require separate approval.
 - ADR-R2-001's layered basis is retained, ADR-R2-002's per-item foundation is implemented, and the
   polished one-item Owner workspace consumes it. ADR-R2-003's bounded durable Quick Publish and
-  ADR-R2-004's bounded selective publication are implemented; R2D, R3 and R7 are not authorized
-  automatically.
+  ADR-R2-004's bounded selective publication are implemented. R7A is authorized and active;
+  bounded R7 implementation stages, R8, accumulated-candidate assembly and deployment still require
+  separate exact-SHA authorization.
 
 ## Documents
 
@@ -146,6 +158,16 @@ domain and security documents by itself.
   lifecycle and proposed R2B-R2D information architecture.
 - [ADR-R2-001](adr/ADR-R2-001-catalogue-media-publication-boundary.md) — retained layered/historical
   cohort boundary and supersession status.
+- [R7 controlled-media-recovery contract](design/R7-controlled-media-recovery-contract.md) —
+  provider-neutral state, authority, rights, registration, retry/cleanup, release scope and gates.
+- [R7A source/capability inventory](design/R7A-source-capability-inventory.md) — current factory,
+  media, schema, tests, manifests and classified implementation gaps.
+- [R7A package](packages/R7A-controlled-media-recovery-reconciliation.md) — documentation-only
+  scope, findings and bounded implementation sequence.
+- [R7A report](reports/2026-11-01-R7A-controlled-media-recovery-reconciliation.md) — preflight,
+  reconciliation result, release scope, limitations and stop boundary.
+- [R7A evidence index](evidence/R7A-evidence-index.md) — Git lineage, inspected source/tests/
+  migrations/manifests and no-mutation evidence.
 - [Evidence policy](evidence/README.md) — privacy-safe evidence handling and naming.
 
 ## Authority and change control

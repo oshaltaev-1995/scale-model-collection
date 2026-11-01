@@ -6,6 +6,11 @@
 VERSTAS Catalogue illustration work. It recovers the accepted late V2/R4 factory presentation; it
 does not introduce a new art direction or reopen the completed illustration factory.
 
+R7 is included in the next accumulated release through a new bounded provider-neutral integration.
+This visual standard is one versioned QA input to that contract, not generation authority and not a
+publication decision. R7 may replace it only through an explicit versioned standard/checksum; old
+attempts retain the standard version under which they were assessed.
+
 The historical evidence is:
 
 - `docs/PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`: V2 fixed the museum-catalogue viewpoint,
@@ -89,15 +94,15 @@ their pixels may be supplied to generation only when the existing rights policy 
 
 Before this recovery, active prompt builders repeated similar but non-identical fragments:
 
-| Previous active behavior | Recovered behavior |
-| --- | --- |
-| `1536×1024 landscape preferred` | exact 1536×1024 opaque 3:2 contract |
-| V2 used approximately 78% width; no common height band | shared 80–88% width guidance and natural 55–75% height calibration; height is never a distortion target |
-| R4 added orientation metadata but did not guarantee that the prompt contained the full style block | R4 now carries the common version, style anchor, output specification and idempotently appended prompt block |
-| Text-only research duplicated weaker scene/framing wording | text-only packets consume the same canonical style/output helpers |
-| Technical QA accepted any raster with a minimum dimension of 768 and treated transparent or broadly neutral backgrounds as acceptable | factory imports now require the exact canvas and canonical ivory border/background |
-| Crop QA only checked an approximate 2% margin | canonical QA records scale and margins, rejects clipping and routes borderline cases to review |
-| High average semantic score could hide missing orientation/style review | a missing or uncertain canonical manual review can no longer auto-pass |
+| Previous active behavior                                                                                                              | Recovered behavior                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `1536×1024 landscape preferred`                                                                                                       | exact 1536×1024 opaque 3:2 contract                                                                          |
+| V2 used approximately 78% width; no common height band                                                                                | shared 80–88% width guidance and natural 55–75% height calibration; height is never a distortion target      |
+| R4 added orientation metadata but did not guarantee that the prompt contained the full style block                                    | R4 now carries the common version, style anchor, output specification and idempotently appended prompt block |
+| Text-only research duplicated weaker scene/framing wording                                                                            | text-only packets consume the same canonical style/output helpers                                            |
+| Technical QA accepted any raster with a minimum dimension of 768 and treated transparent or broadly neutral backgrounds as acceptable | factory imports now require the exact canvas and canonical ivory border/background                           |
+| Crop QA only checked an approximate 2% margin                                                                                         | canonical QA records scale and margins, rejects clipping and routes borderline cases to review               |
+| High average semantic score could hide missing orientation/style review                                                               | a missing or uncertain canonical manual review can no longer auto-pass                                       |
 
 The original V1 feasibility path remains historical and unchanged. New factory candidate imports and
 R4 replacements enforce the recovered standard. Previously recorded binaries and QA are not

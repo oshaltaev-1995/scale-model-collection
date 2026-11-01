@@ -531,6 +531,10 @@ non-publishing review action and record illustration suitability. Only approved,
 rows can appear in bounded gallery and primary projections; exact-byte duplicates remain
 non-published evidence records, and PostgreSQL enforces zero/one approved primary.
 
+The R2B.2A amendment supersedes that historical Reviewer mutation sentence: current Catalogue
+Reviewer access to global media is read-only, and only Owner may reject with product effect or
+change suitability, selection or publication. Historical Reviewer decisions remain evidence.
+
 Private CollectionItem photos are never promoted or used as fallback. P3.5 merge preview and
 execution preserve Catalogue-media rights/history and deterministic primary behavior. Existing P3.3
 surfaces receive only an approved primary thumbnail. Historical records remain retained and the
@@ -596,6 +600,14 @@ provenance, a fail-closed delegated-approval policy, deterministic coverage-firs
 selection, and database-backed wave summaries/checkpoints. It does not start generation or weaken
 the existing human escalation path; ambiguous and deep-research targets remain separate while
 routine fully verified candidates can receive an auditable delegated moderation decision.
+
+The R7A reconciliation on 2026-11-01 supersedes that delegated-moderation policy for all future
+execution without rewriting its historical evidence. Catalogue Reviewer is now read/recommend only;
+only Owner can approve/reject with product effect, select, decide suitability or publish/unpublish.
+R7 is included in the next accumulated release through a new provider-neutral external/interactive
+handoff and candidate-registration contract. The production backend does not call a generator,
+manual upload remains an equal fallback and no candidate becomes public automatically. See
+`docs/renovation-2026/design/R7-controlled-media-recovery-contract.md`.
 
 The 2026-10-04 operational completion supersedes the historical coverage snapshot above without
 rewriting it: source-release-first reconciliation and audited atomic R4 replacements finish the

@@ -198,6 +198,16 @@ Factory/background tooling, if authorized in R7, receives narrow operational cap
 its source/rule/model/evidence; it is not an ordinary user account with Owner rights and cannot
 autonomously publish. Manual and factory candidates pass the same rights and public checks.
 
+R7 is included in the next accumulated release, but implementation must use a non-user,
+deny-by-default operation identity bound to one exact job/resource/state/fingerprint. The service
+and worker cannot call Owner endpoints, hold an Owner session/token, read private `Media` or
+CollectionItem fields, or approve, reject with product effect, select, mark suitable, publish or
+unpublish. External providers receive only a versioned sanitized packet and no application/storage
+credential, personal data or private media. Live research/generation calls are forbidden in CI.
+Candidate registration verifies the complete rights/packet/result/QA checksum chain and creates
+only a normal non-public CatalogueMedia candidate plus its processing job. Every operation,
+cancellation, retry, cleanup and compensation is auditable and exact-key scoped.
+
 Expiry, processing retries, hiding, withdrawal, and merge consolidation use deterministic per-row
 keys and never content-address across private/Catalogue boundaries. A recoverable processing job is
 not destroyed by expiry cleanup. Restrictive submitter/reviewer FKs conservatively retain rights
@@ -230,13 +240,13 @@ Generated-candidate moderation also locks and rechecks the selected QA-pass atte
 `needs_human_review` job, and at least one targeted Item plan. A retained candidate whose plans were
 superseded cannot be approved through a stale queue response or a direct API request.
 
-Delegated assistant-campaign moderation uses an active Catalogue reviewer identity distinct from
-the submitter and records its non-owner provenance in an append-only audit event. Approval fails
-closed on stale fingerprints, unresolved identity/geometry/variants, incomplete research or
-generation packets, non-passing technical/factual QA, missing publication derivatives, exhausted
-retry policy, or an explicit owner-review flag. Preview is the default; mutation requires
-`--apply`. Campaign replay is idempotent only for the same actor, decision, and fingerprint, and a
-conflicting replay is rejected.
+The retained historical assistant-campaign implementation accepts an active Catalogue Reviewer and
+can mutate technical approval/rejection under `--apply`. That behavior is superseded by
+ADR-R1-001 and the Owner-only media APIs: it is not an authorized R7 path. Before any R7 pilot, the
+executable path must be fenced or replaced with an append-only Reviewer recommendation that cannot
+change CatalogueMedia moderation, selection, suitability or publication. Historical decisions and
+audit evidence remain immutable; removing current authority does not rewrite them. Direct negative
+tests must prove Reviewer, service and worker denial for every Owner-only transition.
 
 P3.7 Catalogue fact provenance is authenticated, read-only to collectors, bounded to 200 assertions,
 and projected from global Catalogue evidence only. It never joins or serializes CollectionItem,

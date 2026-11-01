@@ -544,6 +544,17 @@ It uses narrow Owner-authorized operational tooling, not application Reviewer au
 ordinary account with Owner permissions. It cannot autonomously publish. Manual upload and factory
 candidates converge in this same aggregate; Owner may replace either without rerunning the factory.
 
+R7 formalizes that future boundary with durable versioned job, subject, source-rights, generation
+packet, external/interactive handoff, attempt/result, QA, correction, candidate-registration,
+Reviewer-recommendation and cleanup/rollback evidence. Provider/model/model version are provenance,
+not a backend runtime dependency. A bounded service or worker may only execute an exact allowlisted
+operation for an authorized job; it cannot impersonate Owner or mutate moderation, selection,
+suitability or publication. Reviewer recommendations are append-only advice and never change
+CatalogueMedia product state. Historical illustration-job status such as `published` remains
+factory history and is not evidence that an image is currently public; only the layered
+CatalogueMedia projector and publication events establish that fact. See the R7 controlled-media-
+recovery contract.
+
 A generated candidate is actionable in the normal moderation queue only while it is the selected
 QA-pass attempt of a `needs_human_review` job with at least one current targeted Item plan. A
 candidate whose plans move to a replacement target remains historical generation evidence and is

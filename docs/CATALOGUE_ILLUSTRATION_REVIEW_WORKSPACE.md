@@ -27,12 +27,14 @@ Owner/Admin and Catalogue Reviewer accounts; Community Moderator alone does not 
    Every release appears once, including releases with no selected image.
 4. Open a release for the large selected image, archived alternatives, related releases, evidence,
    QA and decision history.
-5. A technically approved alternative can be selected only by Owner/Admin. The prior selection and
-   its suitability decision remain in history; technical primary status is not silently reused as
-   owner selection.
-6. Choose **Suitable for this release** or **Replacement required**. A replacement decision needs a
-   comment. The request includes the exact selection fingerprint and Catalogue item lock version;
-   a stale browser card receives a conflict after either bytes or image-significant facts change.
+5. A Catalogue Reviewer inspects evidence and current state read-only. In R7 the Reviewer may append
+   a bounded recommendation, but it cannot change technical approval, selection, suitability or
+   publication.
+6. Owner/Admin may select a technically approved alternative and then choose **Suitable for this
+   release** or **Replacement required**. A replacement decision needs a comment. The request
+   includes the exact selection fingerprint and Catalogue item lock version; a stale browser card
+   receives a conflict after either bytes or image-significant facts change. Prior selections and
+   decisions remain in history; technical primary status is not silently reused as Owner selection.
 7. Return to the grid. Filters, page and focused release remain in the URL.
 
 The readiness strip is a server-computed summary for the selected Catalogue, manufacturer,
@@ -53,8 +55,8 @@ The decision is independent for each release even where several releases reuse t
 ## Complete-cohort publication
 
 Readiness is computed over the full cohort, not the visible page. It reports total, suitable,
-requires review, replacement required and missing image counts. A Catalogue Reviewer may complete
-decisions; only Owner/Admin may explicitly publish or unpublish a cohort.
+requires review, replacement required and missing image counts. Catalogue Reviewer is read-only;
+only Owner/Admin may complete product-effect decisions and explicitly publish or unpublish a cohort.
 
 Publication uses `complete-reviewed-series-v1` and is fail-closed. Real manufacturer scope supports
 catalogues such as «Наш автопром» whose records do not have `series_id`; no fictitious journal

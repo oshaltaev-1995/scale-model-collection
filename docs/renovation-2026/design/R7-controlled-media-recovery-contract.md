@@ -1,0 +1,512 @@
+# R7 Controlled Media Recovery Contract
+
+**Date:** 2026-11-01  
+**Status:** proposed implementation contract; R7 implementation has not started  
+**Decision:** R7 is included in the next accumulated release by Owner decision  
+**Scope:** provider-neutral recovery, candidate preparation and controlled handoff into the existing
+CatalogueMedia workflow  
+**Production:** unchanged; `NOT TESTED`, `NOT DEPLOYED`
+
+## 1. Evidence labels
+
+Every material conclusion in this contract uses one of these labels:
+
+- **[directly verified]** — inspected in the exact R7A repository checkout;
+- **[source-confirmed]** — established by current application source;
+- **[test-confirmed]** — asserted by a current repository test, without rerunning it in R7A;
+- **[migration/schema-confirmed]** — established by models or Alembic history;
+- **[historical-evidence-confirmed]** — present only in retained historical manifests/reports;
+- **[not verified]** — not established at the R7A boundary;
+- **[requires implementation]** — a required R7 capability not yet present;
+- **[requires qualified legal review]** — a legal conclusion that engineering evidence cannot make.
+
+R7A is read-only with respect to application state. Historical reports, manifests and ignored
+artifacts are evidence inputs, not executable instructions or current production truth.
+
+## 2. Owner decision and package boundary
+
+**RELEASE SCOPE: R7 INCLUDED BY OWNER DECISION.**
+
+The inclusion decision is final for this programme stage. R7A narrows R7 into safe, bounded,
+independently reviewable implementation slices; it does not reconsider inclusion, substitute a
+manual-only process or authorize R8. **[directly verified]**
+
+R7A changes documentation only. It does not create a schema, API, service identity, media candidate,
+storage object, provider request, generation attempt or pilot. **[directly verified]**
+
+Manual CatalogueMedia upload remains a first-class fallback and uses the same downstream gates.
+It does not satisfy the mandatory R7 integration by itself. **[source-confirmed]**
+
+## 3. Reconciliation result
+
+### 3.1 Foundations that already exist
+
+- The manual Owner upload/finalize flow validates rights declarations, uploads to a bounded
+  quarantine namespace, processes exact bytes, creates derivatives and leaves a candidate at a
+  non-public review boundary. **[source-confirmed] [test-confirmed]**
+- `CatalogueMedia`, derivatives, explicit selection, suitability and append-only item publication
+  form the authoritative public-media boundary. Technical approval alone is not publication.
+  **[source-confirmed] [migration/schema-confirmed] [test-confirmed]**
+- Quick Publish and selective batch publication already demonstrate durable, idempotent Owner
+  authorization without giving the worker general Owner credentials. They are patterns, not R7
+  authorization primitives. **[source-confirmed] [test-confirmed]**
+- `CatalogueIllustrationJob`, item plans, references and attempts preserve useful historical
+  identity, reference, provider/model and QA evidence. **[migration/schema-confirmed]**
+- The current factory source contains no backend image-generator call. Provider/model are metadata;
+  current network code performs reference discovery only. **[source-confirmed]**
+- A `record-candidate` CLI exists. It validates a raster, records an attempt, writes candidate bytes
+  and, for a QA-pass result, creates a quarantined `CatalogueMedia` plus the normal processing job.
+  It does not approve, select, mark suitable or publish. **[source-confirmed] [test-confirmed]**
+- The shared background-job system has durable idempotency keys, bounded attempts, leases, fencing,
+  retry scheduling, redacted failures and operator visibility. **[source-confirmed]
+  [migration/schema-confirmed] [test-confirmed]**
+
+### 3.2 Gaps and conflicts that R7 must close
+
+- Existing `record-candidate` combines attempt recording, candidate-object persistence, QA outcome,
+  CatalogueMedia registration and worker enqueueing. It lacks a standalone durable R7 operation,
+  cancellation/resume contract, explicit service identity and cross-database/storage rollback
+  protocol. It is a partial foundation, not the approved R7 boundary. **[source-confirmed]
+  [requires implementation]**
+- Historical factory job states include `published`, but current publication authority is the
+  layered CatalogueMedia selection/suitability/publication graph. R7 must not use the factory job
+  word `published` as evidence of public availability. **[source-confirmed] [CONFLICT]**
+- The executable historical assistant campaign accepts Catalogue Reviewer or Owner and can directly
+  approve/reject `CatalogueMedia`. Current ADR-R1-001 and current API enforcement make Reviewer
+  global-media access read-only and reserve product-effect moderation for Owner. That legacy write
+  path must be fenced from R7 and removed or converted to recommendation-only before any pilot.
+  **[source-confirmed] [test-confirmed] [CONFLICT]**
+- Existing references cover a useful licence allowlist, URLs, creator, retrieval time and checksum,
+  but the complete R7 chain does not yet durably bind a versioned packet checksum, instruction
+  checksum, external handoff, result receipt, correction chain, recommendation and cleanup/rollback
+  events. **[migration/schema-confirmed] [requires implementation]**
+- There is no bounded application service principal/capability for R7 and no deny-by-default
+  service-operation matrix proven by tests. **[source-confirmed] [requires implementation]**
+- There is no end-to-end no-write dry-run proving zero database, storage and provider effects, and
+  no controlled non-production R7 pilot evidence. **[source-confirmed] [requires implementation]**
+
+None of these findings blocks inclusion. They are mandatory implementation and exit gates.
+
+## 4. Architectural invariants
+
+1. Production backend never calls an image generator. Render is an explicit external or interactive
+   handoff. **[Owner decision]**
+2. Provider/model/model version are provenance; provider availability is not a runtime dependency
+   of Catalogue reads, manual upload, media processing or publication. **[Owner decision]**
+3. External providers receive no production credentials, private media, personal data or storage
+   authority. **[Owner decision]**
+4. Every render result enters through a provider-neutral candidate-registration boundary.
+   Registration is not approval, selection, suitability or publication. **[Owner decision]**
+5. Manual and R7-produced candidates converge before technical processing and thereafter use the
+   same CatalogueMedia gates. Factory lineage never raises priority or authority. **[Owner decision]**
+6. Reviewer can read and append a recommendation only. Owner alone can approve/reject with product
+   effect, select, record suitability, replace, publish and unpublish. **[Owner decision]**
+7. Service and worker operations are allowlisted, resource-scoped, auditable and deny by default.
+   Neither identity receives Owner-equivalent permission. **[Owner decision]**
+8. No candidate becomes public automatically. **[Owner decision]**
+9. Rights-qualified generation inputs and complete provenance are prerequisites for registration as
+   an R7 candidate. Unknown or forbidden rights fail closed. **[Owner decision]**
+10. Attempts, retries, cancellation, cleanup and resume are durable state, not one mutable Markdown
+    file per image. **[Owner decision]**
+11. CI uses deterministic provider stubs/fixtures only and performs no live research or generation.
+    **[Owner decision]**
+12. Existing published images and manual operations remain available during provider outage or R7
+    failure. **[Owner decision]**
+
+## 5. Required workflow and transition contract
+
+The target workflow is:
+
+`identity → research → rights-qualified references → bounded generation packet → external or
+interactive render → technical QA → factual/visual QA → correction → CatalogueMedia candidate →
+Reviewer recommendation → Owner review → selection/suitability → publication`
+
+The table specifies the minimum transition evidence. “DB” and “storage” mean only the R7 service's
+explicitly allowlisted resources.
+
+| Transition              | Input → output                                                                        | Actor / authority                                                                 | Mutations and provenance                                                                                                               | Validation, retry and idempotency                                                                                 | Failure, cleanup, resume and Owner boundary                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity                | exact CatalogueItem/item-plan facts → versioned subject identity                      | Owner starts bounded job; service may derive                                      | DB: job + immutable subject snapshot/fingerprint; no storage                                                                           | deterministic subject fingerprint; one active job per idempotency key; replay returns same job                    | conflict/ambiguous identity → `identity_review_required`; resume after Owner correction; no media/publication mutation                                            |
+| Research                | subject version → bounded research dossier                                            | bounded operator/service; external research only through approved adapter/handoff | DB: source-reference metadata and factual assertions for this job; no private media                                                    | credential-free public source policy, size/time/source caps, deterministic ordering/checksum; bounded retry       | transport failure remains distinct from no lawful source; cancel closes requests; Owner may stop/replace sources                                                  |
+| Rights qualification    | source references → versioned rights dispositions                                     | Owner or qualified legal/operator review; service validates shape only            | DB: immutable disposition version linked to reference checksum                                                                         | allowlisted disposition, restrictions and attribution completeness; correction creates new version                | `unknown`/`forbidden` cannot be generation input; no automatic retry to permissive state; legal ambiguity requires qualified review                               |
+| Generation packet       | subject + facts + qualified references → immutable packet                             | service under narrow capability                                                   | DB: packet manifest/version/checksum; optional bounded handoff object contains no secret/private data                                  | canonical serialization, input checksums, max references, deterministic order; same inputs/key return same packet | incomplete geometry/facts/rights → blocked; packet is superseded, never edited; Owner authorizes handoff, not publication                                         |
+| Render handoff          | packet → external/interactive request receipt                                         | Owner-authorized operator or bounded service; provider has no app authority       | DB: handoff event; external provider receives sanitized packet only; no app storage grant                                              | timeout, provider allowlist metadata, request checksum, max attempts; idempotency key per packet+attempt          | outage/cancel produces terminal/paused state; no CatalogueMedia effect; resume needs explicit next attempt within ceiling                                         |
+| External result         | provider result → immutable result receipt + quarantined bytes                        | operator/bounded ingress service                                                  | storage: exact bounded quarantine object; DB: result checksum/size/type/provider receipt                                               | upload constraints, checksum ownership, one result per attempt key; duplicate checksum is idempotent              | malformed/missing result fails; exact orphan key is cleanup target; retry cannot change prior result evidence                                                     |
+| Technical QA            | result bytes → technical QA result and permitted derivatives                          | existing media worker or bounded R7 preflight                                     | DB: QA event; storage: validated derivatives only after candidate registration path permits it                                         | decoder/MIME/size/pixel/animation/malware/style checks; deterministic checksum; bounded worker retry              | failure is explicit and non-public; invalid bytes quarantined/expired by exact keys; worker resumes by durable job                                                |
+| Factual/visual QA       | subject + packet + result → versioned QA result                                       | bounded tooling may calculate; human Reviewer may recommend                       | DB: structured QA evidence, rule/model version and result checksum; no publication state                                               | exact subject/result/packet binding; allowlisted outcomes; rerun creates new result version                       | `fail`/`needs_review` blocks candidate or recommendation; correction links to failed result; Owner decision still required                                        |
+| Correction              | failed/needs-review result → correction request + next attempt                        | Reviewer recommends; Owner/operator authorizes next attempt                       | DB: append-only correction request; no rewrite of previous attempt; no publication mutation                                            | explicit reason, target fields, previous result checksum, attempt ceiling; deterministic next ordinal             | exhaustion → terminal human decision; cleanup keeps evidence and removes only orphan/transient bytes; resume at next authorized handoff                           |
+| Candidate registration  | QA-qualified exact result → one CatalogueMedia candidate + processing job             | bounded service operation; no user impersonation                                  | DB: candidate-registration event, CatalogueMedia, normal processing job; storage: transfer/copy into normal quarantine under exact key | full provenance/rights/packet/result checksums; exact item and bytes; idempotency key; duplicate-safe             | atomic DB transaction plus compensating exact-key cleanup; registration failure creates no approval/selection/publication; resume from durable registration state |
+| Reviewer recommendation | processed candidate/evidence → append-only recommendation                             | Reviewer read/recommend only                                                      | DB: recommendation event; zero CatalogueMedia moderation/selection/publication writes                                                  | exact candidate/review fingerprint; stale evidence rejected; one versioned recommendation per actor/key           | recommendation may be superseded; failure changes nothing; Owner is not bound by it                                                                               |
+| Owner review            | exact candidate/evidence/recommendation → Owner decision                              | Owner only                                                                        | existing Owner moderation event and CatalogueMedia state                                                                               | row lock, current review fingerprint, rights/QA completeness, explicit reason                                     | reject/approve is product effect; stale conflict fails closed; manual recovery remains available                                                                  |
+| Selection/suitability   | approved candidate + item facts → exact selection and decision                        | Owner only                                                                        | existing append-only selection and suitability rows                                                                                    | exact checksums/fingerprints; replacement safety; concurrency checks                                              | stale state fails closed; existing public image remains where ADR-R2-002 allows; no worker autonomy                                                               |
+| Publication             | ready exact item/media → append-only publication event and verified public projection | Owner only                                                                        | existing item publication event; public derivative grant only after fail-closed projector                                              | exact readiness/optimistic token; public DTO + derivative verification; idempotent recovery                       | verification failure is not success; existing image preserved by safe cutover; revoke requires Owner                                                              |
+
+## 6. Provider-neutral state contract
+
+All identifiers are UUIDs unless the implementation ADR establishes a stronger typed identifier.
+Every entity has `schema_version`, UTC `created_at`, an immutable audit correlation ID and the exact
+actor user ID or non-user service/worker operation identity that created it. Mutable orchestration
+entities additionally have `updated_at`, lock/version and last-transition actor; immutable evidence
+entities do not pretend to have editable state. JSON payloads use canonical serialization before
+SHA-256.
+
+| Entity                       | Required immutable fields                                                                                              | Mutable state / transitions                                                                                                      | Retention, privacy and audit                                                                               |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Job                          | id, owner authorization reference, idempotency key, manifest version, created subject ID                               | `draft → ready → running → paused/cancel_requested/cancelled → completed/failed`; terminal states never reopen without a new job | retain with attempts/events; Owner/Reviewer protected projection; audit every transition                   |
+| Subject identity             | id, CatalogueItem ID, relevant fact/version fingerprint, normalized identity, granularity                              | correction creates a new version and supersedes prior version                                                                    | no personal data; immutable historical versions; audit reason/actor                                        |
+| Source reference             | id, job/subject version, source URL or local source ID, source type, author/publisher, access date, reference checksum | metadata correction creates a new version; bytes are not silently replaced                                                       | protected admin evidence; third-party bytes retained only if policy explicitly allows; audit access/import |
+| Rights disposition           | id, reference version, disposition, restrictions, reviewer/authority, decision timestamp                               | new decision version may supersede; `unknown/forbidden` never mutates into allowed in place                                      | protected legal evidence; qualified legal-review marker where applicable                                   |
+| Generation packet            | id, packet version, subject/reference/disposition IDs, canonical payload checksum, instruction checksum                | immutable; later packet supersedes                                                                                               | provider-visible sanitized subset; no secrets/personal/private media; audit creation/handoff               |
+| Render handoff               | id, packet ID/checksum, attempt number, provider/model/model version, handoff mode, idempotency key, deadline          | `prepared → dispatched → acknowledged → result_received/cancelled/timed_out/failed`                                              | protected operational data; provider receipt sanitized; audit dispatch/cancel                              |
+| Attempt                      | id, job, packet, ordinal, handoff ID, max-attempt policy version                                                       | status follows handoff/QA/correction; never changes ordinal or parent                                                            | retain full lineage; protected admin projection; audit every state transition                              |
+| External render result       | id, attempt, provider result reference (sanitized), output checksum, size/type/dimensions, receipt time                | `received → quarantined → rejected/accepted_for_qa`; bytes immutable                                                             | exact quarantine key hidden from DTO; bounded retention; audit ingress/cleanup                             |
+| Technical QA result          | id, result checksum, ruleset/version, checks and outcome                                                               | immutable; rerun is a new result linked to predecessor                                                                           | protected evidence; no provider secrets; audit actor/service and tool version                              |
+| Factual/visual QA result     | id, subject/packet/result checksums, rule/model version, findings, outcome                                             | immutable; correction or re-evaluation is a new version                                                                          | protected evidence; explainable allowlisted findings; audit                                                |
+| Correction request           | id, failed QA IDs, bounded instructions, requested-by, authorized-by, next-attempt ceiling                             | `open → accepted/rejected → consumed/cancelled`                                                                                  | append-only lineage; no hidden prompt rewrite; audit decision                                              |
+| Media candidate registration | id, exact item/result/rights/QA IDs, idempotency key, expected checksum                                                | `prepared → registering → registered/failed/cleanup_required`; never implies moderation                                          | retained with CatalogueMedia ID; protected operation details; audit DB/storage outcomes                    |
+| Reviewer recommendation      | id, candidate ID, exact review fingerprint, outcome `recommend_approve/recommend_reject/needs_owner_review`, reason    | immutable; newer recommendation may supersede                                                                                    | Reviewer-visible/Owner-visible; no public exposure; audit actor and evidence                               |
+| Owner decision               | existing moderation event/row bound to candidate fingerprint and reason                                                | existing Owner-only approve/reject/hide/restore semantics                                                                        | existing protected history; no R7 shortcut                                                                 |
+| Selection                    | existing append-only exact media selection and fingerprint                                                             | superseded only by new Owner selection                                                                                           | existing protected/public-safe projection rules                                                            |
+| Suitability                  | existing append-only decision bound to selection and item facts                                                        | superseded only by new Owner decision                                                                                            | existing protected history; no R7 auto-write                                                               |
+| Publication event            | existing append-only item publish/revoke checkpoint                                                                    | immutable event stream; latest event controls                                                                                    | public projection remains fail closed; Owner only                                                          |
+| Cleanup event                | id, operation/job, exact DB/storage target set, reason, actor/service, precondition fingerprints                       | `planned → executing → complete/partial/failed`                                                                                  | retain result and residual keys; never broad-prefix delete; audit                                          |
+| Rollback event               | id, operation/job, committed boundary, compensating actions, actor, reason                                             | `planned → executing → complete/partial/failed`                                                                                  | cannot erase immutable evidence or published history; audit every compensation                             |
+
+Checksums bind bytes, canonical manifests and instructions separately. A provider/model name is not a
+checksum and does not prove which instructions or bytes were used.
+
+## 7. Rights and provenance contract
+
+### 7.1 Minimum required fields
+
+Every candidate-registration operation must trace to:
+
+- exact subject identity and version;
+- source URL or bounded local source identifier;
+- source type and role (`generation_input` or `visual_verification_only`);
+- author/publisher and access date;
+- rights/licence disposition, restrictions and decision authority;
+- reference checksum where reference bytes were lawfully retained/assessed;
+- transformation description;
+- generation-packet version and checksum;
+- provider, model and model version;
+- prompt/instruction checksum (the protected instruction may be separately retained);
+- attempt number and parent attempt/correction links;
+- output checksum, dimensions, media type and ingress receipt;
+- technical QA result/version;
+- factual/visual QA result/version;
+- Reviewer recommendation, if one exists;
+- Owner decision and existing selection/suitability/publication history.
+
+### 7.2 Immutability and correction
+
+- Subject snapshots, reference checksums, packet checksums, instruction checksums, attempts, results,
+  QA results, recommendations, Owner decisions and publication events are immutable.
+- Display corrections to source title/author/licence do not overwrite a used version. They create a
+  successor version linked to the predecessor and state whether the old disposition remains valid.
+- A new packet or corrected instruction creates a new packet version and normally a new attempt.
+- Repeated attempts share the job/subject lineage but retain distinct handoff, result and QA IDs.
+- `unknown`, `unverified`, `restricted` or `forbidden` rights cannot become generation-eligible by a
+  service default. A qualified human decision and new disposition version are required.
+- Engineering validates completeness and policy shape; it does not decide whether ambiguous rights
+  are legally sufficient. Such cases are **[requires qualified legal review]**.
+
+## 8. Candidate-registration contract
+
+R7 must expose one internal provider-neutral command/service operation; the final transport (API,
+operator CLI or both) is chosen in the implementation ADR. It is not a public participant endpoint.
+
+### 8.1 Request
+
+Required request fields:
+
+- registration idempotency key;
+- R7 job, subject version, packet and attempt IDs;
+- exact CatalogueItem ID and expected item identity/facts fingerprint;
+- render-result ID and output SHA-256;
+- rights-disposition and reference-set fingerprints;
+- technical and factual/visual QA result IDs;
+- content kind and granularity;
+- submitter/service operation identity;
+- expected quarantine object receipt/ownership token;
+- operation version.
+
+### 8.2 Server checks
+
+The server must verify current item existence, exact lineage, allowed job state, attempt ceiling,
+rights eligibility, result checksum/size/type, QA completeness, object ownership, absence of private
+media, idempotency and duplicate semantics. It must reject a changed subject/packet/result rather
+than broadening authority.
+
+### 8.3 Result
+
+Success returns the stable registration ID, `CatalogueMedia` ID, processing-job ID and a sanitized
+state. It creates no Owner decision, selection, suitability or publication. A retry with the same
+key and identical request returns the same result; the same key with different facts is a conflict.
+
+### 8.4 Atomicity and cleanup
+
+Database rows are committed in one transaction. Storage cannot share that transaction, so the
+operation uses prepare/commit/compensate:
+
+1. verify an exact temporary object receipt;
+2. persist a durable `registering` operation and intended final key;
+3. copy/promote to the normal Catalogue quarantine namespace;
+4. create `CatalogueMedia` and normal processing job atomically;
+5. mark registration `registered`;
+6. delete only the exact temporary object after proof of committed ownership.
+
+On interruption, the durable operation determines whether to resume, verify, compensate or mark
+`cleanup_required`. An orphan detector examines only operation-owned exact keys. No prefix-wide or
+bucket-wide delete is permitted.
+
+## 9. Authority and mutation matrix
+
+`R` means protected read, `W` means the exact bounded write described, and `—` means forbidden.
+
+| Operation                          | Anonymous | Ordinary | Reviewer         | Owner                     | Bounded service                   | Worker            | External provider             |
+| ---------------------------------- | --------- | -------- | ---------------- | ------------------------- | --------------------------------- | ----------------- | ----------------------------- |
+| Public published Catalogue image   | R         | R        | R                | R                         | R only if needed                  | R only if needed  | —                             |
+| Protected R7 job/evidence read     | —         | —        | R (sanitized)    | R                         | exact job only                    | exact job only    | sanitized packet/receipt only |
+| Create/cancel bounded R7 job       | —         | —        | —                | W                         | execute exact authorized job only | —                 | —                             |
+| Record subject/research metadata   | —         | —        | recommend/read   | W                         | W allowlist                       | W allowlist       | return bounded result only    |
+| Decide rights/legal disposition    | —         | —        | recommend only   | W                         | validate only                     | validate only     | —                             |
+| Create packet/handoff              | —         | —        | read             | authorize W               | W exact job                       | W exact job       | receive sanitized packet      |
+| Upload/return rendered bytes       | —         | —        | —                | interactive W             | W exact receipt                   | W exact receipt   | bytes to bounded handoff only |
+| Record technical/factual QA        | —         | —        | recommend/read   | W                         | W versioned QA                    | W exact operation | —                             |
+| Register candidate                 | —         | —        | —                | W                         | W exact operation                 | W exact operation | —                             |
+| Recommend approve/reject           | —         | —        | W recommendation | W recommendation/decision | —                                 | —                 | —                             |
+| Approve/reject with product effect | —         | —        | —                | W                         | —                                 | —                 | —                             |
+| Select / suitability               | —         | —        | —                | W                         | —                                 | —                 | —                             |
+| Publish / unpublish                | —         | —        | —                | W                         | —                                 | —                 | —                             |
+| Cleanup exact operation objects    | —         | —        | —                | authorize/execute         | W allowlist                       | W allowlist       | —                             |
+
+Allowed service/worker writes require a non-user operation identity, exact job/resource ID,
+operation kind, expected state/fingerprint and audit correlation. The authorization layer denies all
+unlisted operation kinds. The service cannot call existing Owner endpoints and cannot carry an
+Owner session/token. Private `Media` and `CollectionItem` data are outside every R7 query and
+provider payload. These properties require direct negative tests before a pilot.
+
+### 9.1 Operation constraints
+
+| Operation                   | Allowed input → output                                                | DB/storage and audit                                                           | Forbidden transition / Owner boundary                                                    |
+| --------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Create job                  | valid manifest + exact subjects → `draft/ready` job                   | insert job/subject snapshots; no storage; `r7.job_created`                     | service/provider cannot self-authorize; Owner authorization required                     |
+| Research/reference          | authorized job → versioned references/dossier                         | reference metadata only; bounded external adapter; `r7.reference_recorded`     | no private media, credentials or automatic lawful-use decision                           |
+| Rights disposition          | exact reference version → allowed/blocked disposition version         | insert immutable disposition; no storage; `r7.rights_decided`                  | service cannot convert unknown/forbidden to allowed; qualified human boundary            |
+| Packet/handoff              | ready facts/rights → immutable packet and prepared/dispatched handoff | packet/handoff rows; optional sanitized evidence object; audit create/dispatch | no dispatch after cancel/stale facts; Owner authorizes handoff                           |
+| Result ingress              | active handoff → exact quarantined result                             | exact temp object + result receipt; audit checksum/size/outcome                | provider gets no direct DB/general storage access; no changed bytes under same result ID |
+| QA/correction               | exact result → immutable QA and optional correction/next attempt      | QA/correction rows; no public storage; audit rule/model/version                | no invented human/AI result; next attempt requires ceiling and authorization             |
+| Candidate registration      | qualified result in expected state → registered media/processing job  | exact storage promotion + transactional rows + audit/cleanup state             | no moderation/selection/suitability/publication; Owner approval not delegated            |
+| Reviewer recommendation     | processed exact candidate → recommendation                            | append-only recommendation; no storage; audit actor/fingerprint                | cannot call moderation or change candidate state                                         |
+| Owner moderation            | current candidate fingerprint → approved/rejected/hidden/restored     | existing media/audit rows                                                      | Owner only; stale input conflicts                                                        |
+| Owner selection/suitability | approved exact media/item facts → append-only selection/decision      | existing rows/audit                                                            | Owner only; service/worker/Reviewer forbidden                                            |
+| Owner publish/unpublish     | ready exact checkpoint → publication/revocation + verification        | existing event and derivative grant/verification; audit                        | Owner only; registration/QA cannot imply publication                                     |
+| Cancel/cleanup/rollback     | active/failed exact operation → terminal/compensated state            | operation row + exact-key storage actions + audit residuals                    | no broad delete, no erasure of immutable history, no implicit resume                     |
+
+## 10. Manual-upload parity and fallback proof
+
+The convergence point is the ordinary `CatalogueMedia` quarantine/processing boundary:
+
+| Gate               | Manual candidate                         | R7 candidate                                                    | Required parity                                                |
+| ------------------ | ---------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------- |
+| Rights/provenance  | Owner enters bounded rights declaration  | R7 registration references complete versioned rights/provenance | both fail closed when incomplete                               |
+| Byte validation    | upload intent/finalize then media worker | exact render receipt/registration then same media worker        | same decoder, type, size, pixel, derivative and checksum rules |
+| Technical approval | Owner only                               | Owner only                                                      | no factory/service priority                                    |
+| Reviewer           | protected read only                      | protected read + append-only recommendation                     | never product-effect moderation                                |
+| Selection          | Owner exact selection                    | Owner exact selection                                           | same append-only selection/fingerprint                         |
+| Suitability        | Owner decision                           | Owner decision                                                  | same item-facts/selection binding                              |
+| Publication        | Owner checkpoint                         | Owner checkpoint                                                | same ADR-R2-002 projector and safe replacement                 |
+| Failure/outage     | remains usable                           | may pause/fail                                                  | manual path never depends on provider/R7 worker                |
+
+Current source and tests already prove that a manual generated image can enter review without a
+factory job and that publication needs no factory. **[test-confirmed]** R7 implementation must add
+the symmetric proof that factory lineage confers no additional authority.
+
+## 11. Dry-run, retry, idempotency and cleanup
+
+### 11.1 Dry-run
+
+A complete dry-run accepts the same bounded manifest and performs validation, planning, rights and
+authority checks against a read-only snapshot. It must create zero database rows, zero storage
+objects and zero provider/research/render requests. It emits a deterministic sanitized plan with
+would-create/would-block counts, exact subject IDs, versions/checksums and reason codes. A dry-run
+result is never reusable as mutation authorization.
+
+### 11.2 Bounded execution
+
+- default maximum batch: 10 subjects; hard maximum: 25 for R7 release scope;
+- deterministic order: normalized subject key, CatalogueItem UUID;
+- maximum render attempts: 3 per packet version unless a separate Owner-authorized recovery record
+  grants one bounded additional attempt;
+- per-handoff deadline and provider timeout are explicit in the manifest;
+- cancellation is durable, cooperative and checked before every external/storage/DB effect;
+- a cancelled job never resumes implicitly; Owner creates an explicit resume authorization bound to
+  unchanged facts or a new job/version;
+- each operation has a unique idempotency key and conflicting replay is rejected;
+- duplicate output checksums preserve separate provenance but do not multiply media/publication;
+- partial jobs expose per-subject state and never report aggregate success while work is blocked,
+  failed, stale or cleanup-required;
+- retries resume only from a proven committed boundary; they never repeat Owner decisions;
+- orphan detection is scoped to recorded exact keys and operation IDs;
+- database rollback never deletes immutable audit/history; storage rollback removes only uncommitted
+  operation-owned objects;
+- operator status contains no raw prompts, credentials, private data, storage keys or provider
+  secrets.
+
+## 12. Minimum R7 scope for the next accumulated release
+
+The following capabilities are mandatory:
+
+1. durable provider-neutral R7 job/subject/reference/rights/packet/handoff/attempt/result/QA/
+   correction/registration/recommendation/cleanup state with one sole Alembic head;
+2. non-user bounded service identity and deny-by-default operation allowlist;
+3. provider-neutral candidate registration that converges into normal CatalogueMedia processing;
+4. explicit external/interactive render handoff; no backend generator dependency;
+5. complete rights/provenance/checksum chain and unknown/forbidden fail-closed behavior;
+6. Reviewer read/recommend only and Owner-only product-effect decisions, including fencing the
+   legacy executable reviewer-write campaign path;
+7. no-write dry-run, deterministic manifest, bounded batch/attempts and durable cancellation;
+8. exact idempotency, restart recovery, orphan detection and DB/storage cleanup evidence;
+9. controlled isolated non-production pilot with at most 10 subjects and at least these lifecycle
+   cases: licensed-reference success, text-only/research-grounded success, QA correction/retry,
+   cancellation/resume and manual fallback during provider unavailability;
+10. direct role/security/privacy tests, real PostgreSQL/object-storage/worker integration, provider
+    stub CI, and separately recorded interactive handoff pilot evidence;
+11. unchanged existing public projection and an explicit Owner decision before any public
+    publication; the pilot itself must not mutate production or real Catalogue records.
+
+Permitted documented residuals:
+
+- only one interactive/provider adapter in the first release, provided the contract is neutral;
+- operator-assisted handoff rather than unattended dispatch;
+- batch hard limit 25 and attempt ceiling 3;
+- no autonomous research/generation, no public factory UI and no bulk auto-approval;
+- unresolved lawful-use cases remain blocked for qualified legal review.
+
+Release-blocking failures:
+
+- any service/Reviewer path can approve, select, mark suitable, publish or unpublish;
+- provider/backend runtime coupling or production credentials in a packet;
+- private media/personal data in research or provider payloads;
+- incomplete rights/provenance accepted for registration;
+- replay creates duplicate attempts/media/events or widens stale authorization;
+- cancellation/restart loses state or leaves unbounded unknown objects;
+- current manual workflow or existing public images regress;
+- pilot cleanup is incomplete or production is touched;
+- missing independent R7 cumulative acceptance.
+
+R8 receives cross-browser/device/assistive-technology, accumulated release-candidate, production
+configuration/secret, backup/rollback and post-deploy smoke verification. R8 cannot replace the R7
+security, state, pilot or cleanup gates.
+
+## 13. Bounded implementation sequence
+
+Future commit SHAs cannot be known honestly during R7A. Therefore every implementation
+authorization must pin the exact accepted predecessor SHA; a stage may not start from a moving
+branch name. Stage 1 starts from the final R7A documentation SHA reported in the R7A handoff. Every
+later stage starts from the exact independently accepted final SHA of its predecessor.
+
+| Stage                                    | Goal and allowed changes                                                                        | Forbidden / impact                                                            | Entry criteria                                                             | Exit/evidence/stop                                                                                                                             |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| R7B Contract/schema/authority            | additive schema, enums, repository/service interfaces, service-operation auth; update ADRs      | no provider call, raster import, pilot or publication; schema/security impact | exact accepted R7A SHA; contract accepted; one planned Alembic successor   | upgrade/downgrade, one head/no drift, role denial matrix, model/repository tests, docs/evidence; stop if service isolation cannot be proven    |
+| R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence  | no render/provider adapter; no approve/select/suitable/publish                | exact accepted R7B SHA                                                     | real PostgreSQL+storage+worker registration, idempotency/conflict/restart/atomic cleanup, manual parity; independent review                    |
+| R7D Bounded worker/handoff               | sanitized packet export, interactive/external receipt, operation allowlist, cancellation/resume | backend generator calls, broad provider credentials, unattended bulk run      | exact accepted R7C SHA                                                     | stubbed provider contract tests, lease/restart/cancel/timeout, zero private data, operator status; stop on credential/runtime coupling         |
+| R7E Rights/provenance validation         | versioned references/dispositions/packet and instruction checksums, legal-review blockers       | no permissive default or historical backfill without evidence                 | exact accepted R7D SHA                                                     | unknown/forbidden negative tests, correction versioning, qualified-review queue, DTO privacy; independent review                               |
+| R7F Reviewer/Owner workflow              | Reviewer recommendation UI/API and Owner review integration; fence legacy reviewer mutation     | no reviewer product-effect write, UI auto-publication or new publication path | exact accepted R7E SHA                                                     | direct Reviewer/Owner security tests, stale fingerprints, audit lineage, existing Owner/manual regressions; independent review                 |
+| R7G Dry-run/cleanup/recovery             | deterministic dry-run, bounded manifests, orphan detector, compensation and operator recovery   | no broad bucket/prefix delete or production cleanup                           | exact accepted R7F SHA                                                     | proof of zero dry-run writes/calls, injected partial failures, exact residual inventory, retry/cancel/resume; independent review               |
+| R7H Controlled non-production pilot      | execute ≤10 isolated subjects through interactive handoff and all required lifecycle cases      | no production/real-data mutation, no automatic publication, no CI live calls  | exact accepted R7G SHA; explicit pilot authorization; legal cases resolved | original manifests/logs/checksums, role/audit/cleanup proof, manual fallback/provider-outage case, zero residuals; stop on any release blocker |
+| R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA             | no new behavior, release assembly, R8 or deployment                           | exact accepted R7H SHA                                                     | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                          |
+
+Each stage uses focused commits and a separate branch, documents application/harness/documentation
+SHAs, cleans exact isolated fixtures and stops for independent review. Deployment relevance is
+`none` through R7I; accumulated candidate assembly remains a separate authorization.
+
+## 14. R7 acceptance criteria
+
+R7 is acceptable only when all of the following are evidenced at one exact cumulative SHA:
+
+- all mandatory scope items in section 12 are implemented;
+- authority matrix negative tests pass for Anonymous, Ordinary, Reviewer, service, worker and
+  provider boundaries; Owner-only product-effect paths remain intact;
+- provider outage, cancellation and worker restart do not affect manual media or existing public
+  images;
+- each candidate has a complete immutable lineage from subject/reference/rights through output/QA/
+  recommendation/Owner decision;
+- dry-run proves zero writes and zero provider calls;
+- registration is idempotent, stale-safe and cleanup-complete under injected partial failure;
+- a controlled non-production pilot covers the required lifecycle cases with zero residuals;
+- current CatalogueMedia/Quick Publish/batch/public projection regressions pass;
+- no private data, storage keys, credentials or raw protected evidence enter public DTOs/logs;
+- migrations have one head, documented rollback and no production execution;
+- R7 receives explicit independent cumulative acceptance.
+
+## 15. R7-to-R8 handoff
+
+R8 must receive:
+
+- exact accepted R7 application/schema/documentation SHA and migration head;
+- operation and provider configuration allowlists with secret locations but no secret values;
+- pilot manifest/checksum/audit/cleanup package and qualified legal-review dispositions;
+- threat-model results, dependency/SBOM changes and negative role/privacy tests;
+- manual fallback/provider-outage/restart/rollback procedures;
+- documented residual limits (adapter count, batch size, attempts, interactive steps);
+- production migration, backup, rollback, observability and post-deploy smoke plan;
+- accessibility/device/browser checks for any new Owner/Reviewer UI.
+
+R8 must not treat an optimized build, provider-stub CI or non-production pilot as production proof.
+
+## 16. Unresolved questions
+
+These questions do not reopen the inclusion decision:
+
+1. Which first interactive/provider adapter is approved, and what exact provider terms/data
+   retention apply? **[requires qualified legal review]**
+2. Which reference licences and transformation uses are acceptable beyond the current PD/CC0/
+   attribution-complete CC BY allowlist? **[requires qualified legal review]**
+3. Should protected prompt/instruction text be retained encrypted, or only its checksum plus a
+   separately controlled evidence object? **[requires implementation decision]**
+4. Which current illustration tables are extended versus complemented by new versioned operation
+   tables? **[requires implementation ADR]**
+5. Is an internal authenticated API required, or is an operator CLI over the same service sufficient
+   for the first bounded release? **[requires implementation decision]**
+6. What exact retention periods apply to failed render bytes, temporary handoff objects and provider
+   receipts? **[requires qualified legal/privacy review]**
+7. Which non-production subjects are licensed and suitable for the controlled pilot? **[not
+   verified]**
+8. Current production data, factory state, object inventory and credentials remain unknown and must
+   not be inferred from historical reports. **[not verified]**
+
+## 17. Independent-review handoff
+
+Independent review should verify, from the exact R7A branch:
+
+1. every application/schema/test/manifest assertion maps to the source inventory;
+2. the current Reviewer-write conflict is described accurately and no historical decision is
+   rewritten;
+3. provider independence, candidate registration and manual parity do not create a second media or
+   publication system;
+4. service/worker authority ends before every Owner-only transition and private media is excluded;
+5. rights/provenance fields and versioning are sufficient to bind references, packet, instructions,
+   result, QA and decisions;
+6. dry-run, retry, cancellation, compensation and orphan cleanup are testable rather than
+   aspirational;
+7. minimum release scope includes a controlled pilot and cumulative R7 acceptance;
+8. R8 receives only later release/device/production gates and is not used to defer missing R7 work;
+9. the branch diff is documentation-only and production was neither accessed nor tested.
+
+Review acceptance authorizes only the next separately scoped implementation prompt. A requested
+contract revision yields `REVISE R7 CONTRACT`; a proven evidence gap that makes inclusion unsafe and
+cannot be bounded yields `STOP: R7 INCLUSION BLOCKED BY MISSING EVIDENCE`. Neither outcome is inferred
+silently.
+
+## 18. R7A disposition
+
+No inclusion-blocking evidence gap was found. Existing conflicts are concrete and bounded by the
+mandatory implementation gates above. R7A therefore recommends:
+
+**PROCEED TO BOUNDED R7 IMPLEMENTATION**
+
+This means only that the contract is ready for independent review and later separate implementation
+authorization. It does not authorize any R7 implementation, pilot, accumulated candidate, R8,
+release or deployment.

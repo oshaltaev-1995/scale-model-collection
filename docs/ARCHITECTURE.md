@@ -325,6 +325,16 @@ boundary, and Owner may replace either without rerunning the factory.
 Those events and current job state provide replay-safe checkpoints and a separate deep-research
 queue without changing normal reads.
 
+R7 makes this integration provider-neutral and release-required without coupling the production
+backend to a generator. A versioned sanitized packet crosses an explicit external/interactive
+handoff; an exact checksummed result returns through a durable registration operation and enters
+the existing CatalogueMedia quarantine/worker boundary. Database and object storage are coordinated
+through prepare/commit/compensate state plus exact-key orphan cleanup, not a claimed distributed
+transaction. The R7 service identity is non-user and deny-by-default; its allowlist ends before
+Owner moderation, selection, suitability and publication. Reviewer can append a recommendation but
+cannot perform those mutations. Provider outage therefore pauses only affected R7 jobs and never
+blocks manual upload, current media processing or public Catalogue reads.
+
 ADR-R2-002 adds `CatalogueMediaItemPublication`, an append-only per-item publish/revoke event stream.
 The Owner publishes the exact preview token in a transaction locked with the CatalogueItem. A
 different replacement selection may be staged while the frozen prior checkpoint remains valid; a

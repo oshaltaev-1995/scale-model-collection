@@ -17,6 +17,14 @@
 > rule/model/evidence, never an ordinary Owner account or autonomous publisher. Manual external
 > upload remains equal and never requires a factory rerun. Historical commands and results below
 > are evidence, not current authorization.
+>
+> **R7A mandatory-integration reconciliation — 2026-11-01.** Owner has included R7 in the next
+> accumulated release. This does not reopen the historical P3.6B campaign or authorize the commands
+> below. R7 uses a new provider-neutral, bounded job/handoff/registration contract; Reviewer is
+> read/recommend only and all product-effect media/publication decisions remain Owner-only. The
+> executable historical assistant-campaign Reviewer mutation is a conflict that must be fenced
+> before any R7 pilot. Manual upload remains an equal full fallback. See
+> `docs/renovation-2026/design/R7-controlled-media-recovery-contract.md`.
 
 ## Status and reason for insertion
 

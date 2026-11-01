@@ -19,7 +19,9 @@ and independently accepted with cumulative functional R5 at
 `cc9422be4c3cbcd35aa51125113dc1bd959653b7`. Independent review marked R6E.1 `NEEDS FIX`, accepted
 the bounded R6E.2 Messages application correction as `PASS`, and marked its package `PARTIAL`.
 R6E.3 closes only the authority/ledger/focus-evidence boundary at unchanged tested application
-`38f0cf375333045a8d97cb54d44546ca22a42671`; cumulative independent R6 acceptance remains pending.
+`38f0cf375333045a8d97cb54d44546ca22a42671`; cumulative R6 was subsequently independently accepted
+at documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`. R7A begins from that exact
+checkpoint and records the Owner's mandatory R7 inclusion decision.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -44,7 +46,7 @@ package.
 | PRD-12 | Footer information architecture is improved consistently.                                                                                         | `OWNER-APPROVED` in the R6B authorization; the detailed public/workspace/local contract is implemented and independently accepted at `9da4516...`.                                                                              | Preserve the exact information architecture through R6C–R8.                                                                                                                                                                        |
 | PRD-13 | Do not introduce avatar upload automatically.                                                                                                     | `BRIEF-RECORDED CONSTRAINT`.                                                                                                                                                                                                    | Any avatar work needs a separate owner decision and privacy/storage design.                                                                                                                                                        |
 | PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history.                                                     | R6C applies secondary visual emphasis while preserving rows, counts, history and backend semantics; R6E 200% Analytics reflow passes without changing that contract.                                                            | `CLOSED` for R6; preserve through R8 and release acceptance.                                                                                                                                                                       |
-| PRD-15 | R7 may prepare/QA/recommend candidates, but manual upload stays equal and Owner explicitly publishes.                                             | `OWNER-APPROVED` integration direction on 2026-10-27; factory not run or changed.                                                                                                                                               | One CatalogueMedia system, narrow service authority, source/rule/model evidence, no auto-publication, dry-run and rollback.                                                                                                        |
+| PRD-15 | R7 must provide bounded provider-neutral candidate preparation/QA/recommendation; manual upload stays equal and Owner explicitly publishes.       | `OWNER-APPROVED`; on 2026-11-01 Owner explicitly included R7 in the next accumulated release. R7A is documentation-only; implementation has not started.                                                                        | One CatalogueMedia system, external/interactive render handoff, narrow service authority, full rights/provenance, no auto-publication, dry-run, recovery and controlled non-production pilot.                                      |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`; R5E bounded functional route/return/focus consolidation is independently accepted with cumulative functional R5, while R6 presentation remains separate.                                            | Preserve current routes/data, exact capabilities and source-specific meaning; R6D may simplify presentation only.                                                                                                                  |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `OWNER-APPROVED`; ADR-R5-002 accepted; original R5B received independent `NEEDS FIX`; corrected cumulative R5B/R5B.1 independently accepted at `2e8949f...`.                                                                    | Preserve typed source identity, neutral unavailable rows, Wishlist separation and no Catalogue bookmark/save-row migration; production remains frozen.                                                                             |
 | PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 accepted at `4596932b...`, R3E/R3E.1 at `6b860f6...`, and corrected R3F/R3F.1 with cumulative functional R3 at `a413214f...`; original R3F `NEEDS FIX` remains historical; not deployed. | Preserve exact/date/price/seller/URL contracts, 50-unique/100-raw all-or-nothing scope, independent Analytics scope/settings drafts and exact applied membership; R6/native-device/release/production acceptance remains separate. |
@@ -106,9 +108,42 @@ R6 evidence authority uses corrected circle-versus-effective-rectangle target ge
 genuinely distinct Menu normal/hover/focus matrix, evidence-backed Axe glyph dispositions and three
 consecutive exact-opener PhotoViewer runs. Historical R6E/R6E.1/R6E.2 records remain intact.
 
-Cumulative R6 independent acceptance is still pending. Actual browser/text zoom, assistive-
-technology, physical-device, native-runtime, production, deployment and release acceptance remain
-outside the R6E.3 boundary. R7A, R7B and R8 require separate authorization.
+Cumulative R6 independent acceptance was still pending at the R6E.3 package boundary; subsequent
+review accepted it at `64e208ac...`. Actual browser/text zoom, assistive-technology,
+physical-device, native-runtime, production, deployment and release acceptance remain outside the
+R6E.3 boundary. R7A is now separately authorized; bounded implementation stages and R8 still need
+their own exact-SHA authorizations.
+
+### PRD-15 — R7 mandatory inclusion and provider-neutral boundary
+
+**Decision:** `OWNER-APPROVED` on 2026-11-01.
+
+R7 is included in the next accumulated release. This decision is an input to R7A and is not an open
+gate. R7A may limit and sequence the implementation for safety, but it must not recommend deferral,
+manual-only substitution or an R8 start before cumulative R7 acceptance.
+
+- Production backend does not call an image generator. A real render uses an explicitly bounded
+  external or interactive handoff; provider/model/model version are provenance metadata.
+- R7 registers an exact already-rendered raster as a normal CatalogueMedia candidate only after a
+  complete subject/reference/rights/packet/result/QA chain. Registration never approves, selects,
+  marks suitable or publishes.
+- Manual and R7 candidates have identical technical, rights, Owner review, selection, suitability
+  and publication gates. Manual upload remains fully usable during provider/R7 failure.
+- Reviewer is read/recommend only. Owner alone performs every product-effect media/publication
+  mutation. A service/worker gets a non-user, deny-by-default exact-operation capability and no
+  Owner-equivalent credential.
+- Private media, personal data and production credentials never enter research/provider packets.
+  Live provider/generation calls never run in CI.
+- Each job has deterministic manifests/checksums, bounded attempts, durable cancellation/resume,
+  idempotency, audit, exact cleanup and rollback evidence. Dry-run has zero DB/storage/provider
+  effects.
+- R7 enters the accumulated candidate only after a controlled non-production pilot and independent
+  cumulative acceptance. R8 and deployment remain separately authorized.
+
+The detailed contract is
+[R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md). A real technical
+or legal blocker is reported against the affected stage; it does not silently change this decision
+to `DEFER R7`.
 
 ### PRD-12 — R6B product-information architecture
 

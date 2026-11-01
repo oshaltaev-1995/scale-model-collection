@@ -9,6 +9,10 @@ unused because no source issue was found. Status is one of `OPEN`, `REOPENED`, `
 “Brief-recorded” means the supplied roadmap describes a prior owner decision; it is not new R0
 authorization to implement. Every later package still requires explicit approval.
 
+R7 inclusion is an explicit exception to the earlier planning uncertainty: on 2026-11-01 the Owner
+decided that R7 is included in the next accumulated release. R7A defines the bounded contract;
+implementation stages still require exact-SHA authorization and independent review.
+
 ## Active safety and reliability issues
 
 | ID            | Source / severity                                                                                                      | Confidence / status                                                                                                                     | Expected → actual                                                                                                                                                                                                                                                                                                                             | Evidence                                                                                                                                                                                                                                                          | Owner decision                                                                                                                                                                                                                                             | Package / tests / deployment                                                                                                                                                                                    |
@@ -264,6 +268,32 @@ pending. No application/backend/schema/dependency/budget change is part of this 
 | Axe glyph evidence                    | 14 zero-violation scans; `240/240` mapped, 175 pass / 65 N/A / 0 unresolved, `171/171` owner names; no generic no-owner hidden-glyph rule; history-preview diamonds explicitly mapped from source/rendered context.                                                           | `CLOSED` locally for the recorded matrix.                                                                      |
 | Target/reflow terminology             | `9/9` geometry; 895 records, 559 evaluation-eligible, 91 current-viewport centre hits, 468 eligible offscreen/not centre-hit and zero failures; named routes `194/194`.                                                                                                       | `CLOSED` locally for automated **200%-equivalent geometry**; eligibility is not current pointer actionability. |
 | Physical/device/AT/release acceptance | No actual browser/text zoom, VoiceOver/NVDA, physical Safari/iPhone/touch, native runtime, production, deploy or release run.                                                                                                                                                 | **`OPEN/DEFERRED`; separate R8/production authorization required.**                                            |
+
+Subsequent independent review accepted cumulative R6 at documentation SHA `64e208ac...`; the
+R6E.3 rows above remain historical at their package boundary.
+
+## R7A controlled-media-recovery implementation backlog
+
+Owner has included R7 in the next accumulated release. R7A is documentation/read-only and records
+the implementation gates below; it does not execute them.
+
+| ID     | Finding / source                                                                                                | Status                         | Required result before cumulative R7 acceptance                                                                                                                | Planned slice |
+| ------ | --------------------------------------------------------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| R7-001 | Existing `record-candidate` combines attempt, object write, QA, CatalogueMedia creation and processing enqueue. | `OPEN`                         | Provider-neutral durable registration with exact lineage, idempotency, stale conflict and DB/storage compensation.                                             | R7C           |
+| R7-002 | Executable historical campaign accepts Reviewer and performs product-effect approval/rejection.                 | `OPEN`, authority `CONFLICT`   | Reviewer path becomes recommendation-only; direct Reviewer/service/worker writes to approval/selection/suitability/publication are denied and tested.          | R7B/R7F       |
+| R7-003 | No non-user bounded R7 service principal/capability exists.                                                     | `OPEN`                         | Deny-by-default exact operation allowlist; no Owner credential or private-media access; complete audit.                                                        | R7B/R7D       |
+| R7-004 | Existing job/reference/attempt graph lacks complete versioned handoff/result/cancel/cleanup state.              | `OPEN`                         | Durable provider-neutral subject/reference/rights/packet/handoff/attempt/result/QA/correction/cleanup graph with one schema head.                              | R7B–R7E       |
+| R7-005 | Provider render is not a formal boundary.                                                                       | `OPEN`                         | Explicit external/interactive sanitized handoff; backend has no generator runtime dependency; CI has no live calls.                                            | R7D           |
+| R7-006 | Rights/provenance do not bind every packet/instruction/result/recommendation/cleanup version.                   | `OPEN`                         | Complete checksummed chain; unknown/forbidden rights fail closed; legal-review queue for ambiguity.                                                            | R7E           |
+| R7-007 | Preview/apply behavior is command-specific; no end-to-end zero-effect dry-run proof.                            | `OPEN`                         | Deterministic bounded dry-run with zero DB rows, storage objects and research/provider requests.                                                               | R7G           |
+| R7-008 | Cross-DB/storage partial failure and orphan cleanup are incomplete at registration boundary.                    | `OPEN`                         | Prepare/commit/compensate flow, exact-key orphan detector, restart/cancel/resume and zero residual evidence.                                                   | R7C/R7G       |
+| R7-009 | Historical factory `published` state can be confused with actual Catalogue publication.                         | `OPEN`, terminology `CONFLICT` | Factory state cannot imply public availability; only current layered projector/publication events do.                                                          | R7B/R7F       |
+| R7-010 | No controlled pilot exists for the new contract.                                                                | `OPEN`                         | Explicitly authorized ≤10-subject isolated pilot covering both generation modes, correction, cancellation and provider-outage/manual fallback; zero residuals. | R7H           |
+| R7-011 | Current production factory/media/data/storage/provider state is unknown.                                        | `NOT_TESTED`                   | Remains outside implementation packages until an explicitly authorized accumulated/R8 production gate; no inference from old counts.                           | R8            |
+| R7-012 | Provider terms, extended licence/transformation policy and evidence retention need qualified decisions.         | `OPEN`                         | Affected subjects remain blocked until qualified legal/privacy review; inclusion decision remains unchanged.                                                   | R7E/R7H       |
+
+R7I must reconcile every row at one exact cumulative SHA and receive independent acceptance before
+accumulated-candidate assembly. R8 cannot compensate for an unresolved R7-001 through R7-010 gate.
 
 ## Redacted QA-object inventory
 

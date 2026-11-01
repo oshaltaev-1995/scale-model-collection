@@ -4,14 +4,13 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R6E.3 R6 Authority, Evidence Ledger & Focus Reliability Closeout — local
-`PASS` on `codex/renovation-r6e3`; unchanged tested frontend application
-`38f0cf375333045a8d97cb54d44546ca22a42671`; renewed cumulative independent R6 acceptance pending.
-Independent review marked R6E.1 `NEEDS FIX`, accepted the bounded R6E.2 Messages application
-correction as `PASS`, and marked the R6E.2 package `PARTIAL`. R6E.3 reconciles current authority,
-records a complete retained-attempt ledger and closes the focus-evidence uncertainty without an
-application change. R6D and cumulative R6B–R6D remain independently accepted at
-`cc9422be4c3cbcd35aa51125113dc1bd959653b7`. Stop boundary active.
+**Current package:** R7A Controlled Media Recovery Reconciliation — documentation/read-only on
+`codex/renovation-r7a`, based exactly on cumulative R6 documentation SHA
+`64e208acbaf1091ae143f901251096dc058ca6cd`; tested application remains unchanged at
+`38f0cf375333045a8d97cb54d44546ca22a42671`. Cumulative R6 is independently accepted at this
+repository/application boundary. Owner has decided that R7 is included in the next accumulated
+release. R7A inventories the existing factory/media graph and defines the provider-neutral,
+Owner-controlled implementation contract; R7 implementation has not started. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -89,10 +88,13 @@ local closeout at `66f8e00...`; R6E.1 corrects its mobile Menu/evidence boundary
 application `0b4d2ed...` but was independently marked `NEEDS FIX`; R6E.2 corrects inherited
 Messages reflow at tested frontend application `38f0cf3...` and received application `PASS` /
 package `PARTIAL`; R6E.3 retains that exact application and closes authority/ledger/focus evidence;
-not merged or deployed
+cumulative R6 is independently accepted at documentation SHA `64e208ac...`; R7A is documentation
+only and leaves the application unchanged; not merged or deployed
 
-**Next package:** none authorized; renewed independent cumulative R6 acceptance of the R6E.3
-closeout is the next gate. R7A, R7B and R8 remain separate approvals
+**Next gate:** independent acceptance of the R7A contract. Bounded R7 implementation is required for
+the next accumulated release but each implementation stage still needs an exact-SHA authorization
+and independent review. R8, accumulated-candidate assembly, release and deployment are not
+authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1713,7 +1715,8 @@ follower/profile/item/collection/saved-entry; pre-existing record/variant remain
 Exact fixture/object cleanup passed. The `oma-r6e1` containers, volumes and network were removed,
 and ports `18110`, `13910`, `11035`, `18035`, `55442`, `14310` are absent. Production, actual zoom,
 screen readers, physical Safari/iPhone, native-device runtime and release behavior remain
-`NOT TESTED`. Cumulative R6 is not declared accepted, and R7A did not start.
+`NOT TESTED`. At this historical R6E.1 boundary cumulative R6 was not declared accepted and R7A had
+not started; the later disposition is recorded in the current status and R7A outcome below.
 
 ## R6E.2 Messages Reflow, Target Geometry & Evidence Repair outcome
 
@@ -1787,8 +1790,42 @@ scoped formatting and RU/EN `3784/3784`; optimized web/native `692.38 kB / 162.0
 container/volume/network and all six ports free.
 
 Actual browser/text zoom, VoiceOver/NVDA, physical Safari/iPhone/touch, native-device runtime,
-production, deployment and release-candidate behavior remain `NOT TESTED`. Cumulative R6 is not
-declared independently accepted. R7A, R7B and R8 did not start.
+production, deployment and release-candidate behavior remain `NOT TESTED`. At the R6E.3 package
+boundary cumulative R6 acceptance was still pending and R7A/R8 had not started. Subsequent
+independent review accepted cumulative R6 at documentation SHA
+`64e208acbaf1091ae143f901251096dc058ca6cd` with unchanged application
+`38f0cf375333045a8d97cb54d44546ca22a42671`; that later disposition does not rewrite the historical
+R6E.3 report.
+
+## R7A Controlled Media Recovery Reconciliation outcome
+
+R7A is a documentation/read-only package on `codex/renovation-r7a` from exact cumulative R6
+documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`. The application, backend, frontend,
+schema, migrations, dependencies, lockfiles, media and storage remain unchanged at application SHA
+`38f0cf375333045a8d97cb54d44546ca22a42671` and Alembic head `20261031_0071`.
+
+Owner decision is binding: **R7 is included in the next accumulated release**. R7A does not reopen
+that choice. It establishes:
+
+- the current manual CatalogueMedia, selection, suitability and item-publication boundaries are
+  suitable downstream foundations;
+- an existing `record-candidate` command is only a partial registration foundation because it
+  combines attempt, storage, QA, media creation and enqueueing without a complete durable R7
+  operation/cancel/rollback/service-identity contract;
+- production backend currently makes no image-generator call, while provider/model remain
+  provenance metadata and render must stay external/interactive;
+- current API authority makes Reviewer global-media access read-only, but the executable historical
+  assistant-campaign path still permits Reviewer approval/rejection and must be fenced or converted
+  to recommendation-only before any pilot;
+- R7 requires a versioned subject/reference/rights/packet/handoff/result/QA/correction/registration/
+  recommendation/cleanup chain, deny-by-default service authority, zero-effect dry-run, exact
+  idempotency/recovery and a controlled non-production pilot;
+- manual upload remains an equal full fallback and no candidate becomes public without the existing
+  explicit Owner moderation, selection, suitability and publication checkpoints.
+
+R7A recommends `PROCEED TO BOUNDED R7 IMPLEMENTATION`, pending independent acceptance of the
+contract. No implementation stage, provider call, factory run, candidate, database/storage
+mutation, pilot, accumulated candidate or R8 work was started.
 
 ## Production Freeze
 
@@ -1834,11 +1871,16 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 - R6B records the approved PRD-12 information architecture; R6C and R6D are independently accepted;
   R6E implements only its authorized accessibility/responsive closeout. No new product decision is
   inferred from the local R6E `PASS`.
+- R7 inclusion is no longer an open decision. Provider terms, licence/transformation policy beyond
+  the current allowlist, protected instruction retention and pilot subjects still require their
+  named implementation/legal gates without changing the inclusion decision.
 
 ## Next gate
 
-Stop after R6E.3 and normal branch push. Renewed independent cumulative R6 acceptance is the next
-gate. Local recovery, R7A, R7B, R8, merge, release and deployment are not authorized automatically.
+Stop after R7A and normal documentation-only branch push. Independent R7A contract acceptance is
+the next gate. The first bounded R7 implementation stage requires a separate exact-SHA
+authorization. R8, accumulated-candidate assembly, merge, release and deployment are not authorized
+automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

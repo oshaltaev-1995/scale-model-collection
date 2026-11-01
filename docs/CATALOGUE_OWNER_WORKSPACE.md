@@ -188,11 +188,12 @@ grants and expose no original/storage key. See ADR-R2-005.
 - Previously issued signed grants can remain usable until their short expiry;
   the application cannot revoke bytes already delivered to a client cache.
 
-Factory artefacts remain optional preparation inputs. The factory is not
-restarted automatically, no mass generation is performed, and Owner upload does
-not require a provider API key or factory rerun. Future R7 automation may
-recommend candidates through narrow, provenance-recorded operations but cannot
-publish without explicit Owner authorization.
+Existing factory artefacts remain optional inputs for an individual Owner action, while R7 itself
+is included in the next accumulated release. R7 is not restarted automatically and does not make
+mass generation or a provider key a dependency of this workspace. It may prepare/register a
+rights-qualified candidate and append a Reviewer recommendation through narrow, provenance-recorded
+operations, but only Owner may approve, select, mark suitable or publish. Manual upload remains a
+complete equal fallback and needs no provider or factory rerun.
 
 ## Material export
 

@@ -355,8 +355,10 @@
 }
 
 .report-action {
-  min-height: auto;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0 0.15rem;
   border: 0;
   background: transparent;
   color: var(--smc-muted);
@@ -450,6 +452,17 @@
 
   .message-bubble {
     max-width: 88%;
+  }
+}
+
+@media (max-width: 50rem) and (max-height: 35rem) {
+  .messages-page {
+    height: auto;
+    min-height: calc(100dvh - 4.75rem);
+  }
+
+  .messages-workspace {
+    min-height: 34rem;
   }
 }
 

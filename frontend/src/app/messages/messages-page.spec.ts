@@ -72,6 +72,27 @@ describe('MessagesPage', () => {
     );
   });
 
+  it('keeps history actions in the scrollable history before the independent composer', async () => {
+    const { fixture } = await render();
+    const root = fixture.nativeElement as HTMLElement;
+    const pane = root.querySelector('.conversation-pane') as HTMLElement;
+    const header = pane.querySelector('.conversation-header') as HTMLElement;
+    const history = pane.querySelector('.message-history') as HTMLElement;
+    const report = history.querySelector('.report-action') as HTMLButtonElement;
+    const composer = pane.querySelector('.composer') as HTMLFormElement;
+
+    expect([...pane.children]).toEqual([header, history, composer]);
+    expect(report.closest('.message-history')).toBe(history);
+    expect(composer.contains(report)).toBe(false);
+    expect(report.type).toBe('button');
+
+    report.focus();
+    expect(document.activeElement).toBe(report);
+    report.click();
+    fixture.detectChanges();
+    expect(root.querySelector('[role="dialog"]')).not.toBeNull();
+  });
+
   it('renders available and detail-free unavailable Exchange context per message', async () => {
     const available = {
       ...olderMessage,

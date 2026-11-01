@@ -247,6 +247,7 @@ async def test_r7b1_red_terminal_outcome_fields_are_written_atomically(
         )
         persisted = await session.get(R7CleanupEvent, cleanup.id)
         assert persisted is not None
+        await session.refresh(persisted)
         assert persisted.state == "completed"
         assert persisted.result_fingerprint == b"o" * 32
         assert persisted.residual_count == 0
@@ -264,6 +265,13 @@ async def test_r7b1_red_cross_job_subject_reference_is_rejected(
             manufacturer_id=manufacturer.id,
             name=f"R7B.1 second item {uuid4()}",
         )
+    create_actor = await _actor(
+        r7b1_database,
+        actor_kind=R7ActorKind.USER,
+        authority_kind=R7AuthorityKind.OWNER,
+        operation_kind=R7OperationKind.JOB_CREATE,
+        user_id=owner_id,
+    )
     actor = await _actor(
         r7b1_database,
         actor_kind=R7ActorKind.USER,
@@ -272,8 +280,8 @@ async def test_r7b1_red_cross_job_subject_reference_is_rejected(
         user_id=owner_id,
     )
     async with r7b1_database.sessions.begin() as session:
-        first_job = _job(owner_id=owner_id, item_id=first_item_id, actor_id=actor.id)
-        second_job = _job(owner_id=owner_id, item_id=second_item.id, actor_id=actor.id)
+        first_job = _job(owner_id=owner_id, item_id=first_item_id, actor_id=create_actor.id)
+        second_job = _job(owner_id=owner_id, item_id=second_item.id, actor_id=create_actor.id)
         session.add_all([first_job, second_job])
         await session.flush([first_job, second_job])
         subject = R7SubjectIdentityVersion(

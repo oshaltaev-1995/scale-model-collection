@@ -123,6 +123,7 @@ def test_service_worker_and_recovery_allowlists_are_exact() -> None:
                 R7OperationKind.JOB_TRANSITION,
                 R7OperationKind.HANDOFF_TRANSITION,
                 R7OperationKind.ATTEMPT_TRANSITION,
+                R7OperationKind.CORRECTION_TRANSITION,
                 R7OperationKind.CANDIDATE_REGISTRATION_TRANSITION,
             }
         ),
@@ -251,7 +252,7 @@ def test_unknown_and_disallowed_transitions_are_sanitized() -> None:
 
 def test_canonical_reference_record_and_byte_checksum_semantics_are_separate() -> None:
     first = canonical_reference_record_checksum(
-        source_identifier=" HTTPS://EXAMPLE.TEST/Model ",
+        source_identifier=" HTTPS://EXAMPLE.TEST/model ",
         source_type="url",
         source_role="visual_verification_only",
         author_publisher=" Archive ",

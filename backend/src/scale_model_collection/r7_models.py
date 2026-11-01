@@ -122,7 +122,8 @@ class R7OperationActor(Base):
             "actor_kind = 'user' OR "
             "(actor_kind = 'service' AND non_user_identity = 'r7-orchestrator' AND "
             "operation_kind IN ('job_transition', 'handoff_transition', "
-            "'attempt_transition', 'candidate_registration_transition')) OR "
+            "'attempt_transition', 'correction_transition', "
+            "'candidate_registration_transition')) OR "
             "(actor_kind = 'worker' AND non_user_identity = 'r7-ingress-worker' AND "
             "operation_kind IN ('attempt_transition', 'result_transition', "
             "'technical_qa_record', 'factual_qa_record', 'cleanup_transition')) OR "
@@ -708,8 +709,14 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
             name="ck_r7_registration_state",
         ),
         CheckConstraint(
-            "state <> 'registered' OR catalogue_media_id IS NOT NULL",
+            "(state = 'registered' AND catalogue_media_id IS NOT NULL) OR "
+            "(state <> 'registered' AND catalogue_media_id IS NULL)",
             name="ck_r7_registration_registered_shape",
+        ),
+        CheckConstraint(
+            "owner_moderation_audit_event_id IS NULL AND selection_id IS NULL AND "
+            "suitability_decision_id IS NULL AND publication_event_id IS NULL",
+            name="ck_r7_registration_r7b_no_product_effect",
         ),
         CheckConstraint(
             "failure_code IS NULL OR failure_code ~ '^[a-z0-9_]{1,80}$'",
@@ -831,6 +838,17 @@ class R7CleanupEvent(R7MutableMixin, Base):
         CheckConstraint(
             "residual_count IS NULL OR residual_count >= 0", name="ck_r7_cleanup_residual_count"
         ),
+        CheckConstraint(
+            "(state IN ('planned', 'executing', 'cancelled') AND "
+            "result_fingerprint IS NULL AND residual_count IS NULL AND failure_code IS NULL) OR "
+            "(state = 'completed' AND result_fingerprint IS NOT NULL AND residual_count = 0 "
+            "AND failure_code IS NULL) OR "
+            "(state = 'partial' AND result_fingerprint IS NOT NULL AND residual_count > 0 "
+            "AND failure_code IS NOT NULL) OR "
+            "(state = 'failed' AND result_fingerprint IS NOT NULL AND residual_count >= 0 "
+            "AND failure_code IS NOT NULL)",
+            name="ck_r7_cleanup_outcome_shape",
+        ),
         _sha256("request_fingerprint"),
         _sha256("target_manifest_fingerprint"),
         _optional_sha256("result_fingerprint"),
@@ -877,6 +895,17 @@ class R7RollbackEvent(R7MutableMixin, Base):
         CheckConstraint("reason_code ~ '^[a-z0-9_]{1,80}$'", name="ck_r7_rollback_reason_code"),
         CheckConstraint(
             "residual_count IS NULL OR residual_count >= 0", name="ck_r7_rollback_residual_count"
+        ),
+        CheckConstraint(
+            "(state IN ('planned', 'executing', 'cancelled') AND "
+            "result_fingerprint IS NULL AND residual_count IS NULL AND failure_code IS NULL) OR "
+            "(state = 'completed' AND result_fingerprint IS NOT NULL AND residual_count = 0 "
+            "AND failure_code IS NULL) OR "
+            "(state = 'partial' AND result_fingerprint IS NOT NULL AND residual_count > 0 "
+            "AND failure_code IS NOT NULL) OR "
+            "(state = 'failed' AND result_fingerprint IS NOT NULL AND residual_count >= 0 "
+            "AND failure_code IS NOT NULL)",
+            name="ck_r7_rollback_outcome_shape",
         ),
         _sha256("request_fingerprint"),
         _sha256("compensation_manifest_fingerprint"),

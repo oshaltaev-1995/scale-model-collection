@@ -19,16 +19,24 @@ from scale_model_collection.models import (
     CatalogueMediaStatus,
 )
 from scale_model_collection.r7_media_recovery import (
+    MACHINES,
     R7ActorKind,
+    R7AttemptCorrectionOutcome,
     R7AuthorityDenied,
     R7AuthorityKind,
+    R7CandidateRegistrationOutcome,
+    R7CompensationOutcome,
     R7Conflict,
+    R7ConsumeCorrectionCommand,
     R7CreateJobCommand,
+    R7ExternalResultQuarantineOutcome,
     R7FoundationRepository,
+    R7HandoffDispatchOutcome,
     R7InvalidTransition,
     R7OperationKind,
     R7OperationRequest,
     R7ResourceKind,
+    R7TransitionOutcome,
     canonical_reference_record_checksum,
     canonical_sha256,
 )
@@ -169,6 +177,45 @@ async def _actor(
     return actor
 
 
+@pytest.mark.integration
+async def test_postgresql_transition_matrix_matches_every_python_edge(
+    r7_database: Database,
+) -> None:
+    table_by_resource = {
+        R7ResourceKind.JOB: "r7_media_recovery_jobs",
+        R7ResourceKind.HANDOFF: "r7_render_handoffs",
+        R7ResourceKind.ATTEMPT: "r7_render_attempts",
+        R7ResourceKind.EXTERNAL_RESULT: "r7_external_result_receipts",
+        R7ResourceKind.CORRECTION: "r7_correction_requests",
+        R7ResourceKind.CANDIDATE_REGISTRATION: "r7_candidate_registration_operations",
+        R7ResourceKind.CLEANUP: "r7_cleanup_events",
+        R7ResourceKind.ROLLBACK: "r7_rollback_events",
+    }
+    checked = 0
+    async with r7_database.sessions() as session:
+        for resource_kind, machine in MACHINES.items():
+            states = set(machine.transitions) | set(machine.terminal)
+            for current in states:
+                for target in states:
+                    postgres_allows = await session.scalar(
+                        text("SELECT r7_state_transition_allowed(:table, :current, :target)"),
+                        {
+                            "table": table_by_resource[resource_kind],
+                            "current": current.value,
+                            "target": target.value,
+                        },
+                    )
+                    assert postgres_allows is machine.allows(current, target), (
+                        resource_kind,
+                        current,
+                        target,
+                    )
+                    checked += 1
+    assert checked == sum(
+        len(set(machine.transitions) | set(machine.terminal)) ** 2 for machine in MACHINES.values()
+    )
+
+
 def _job_command(owner_id: UUID, item_id: UUID, *, key: UUID | None = None) -> R7CreateJobCommand:
     return R7CreateJobCommand(
         catalogue_item_id=item_id,
@@ -198,6 +245,7 @@ def _transition(
     key: UUID | None = None,
     fingerprint: bytes = b"t" * 32,
     failure_code: str | None = None,
+    outcome: R7TransitionOutcome | None = None,
 ) -> R7OperationRequest:
     return R7OperationRequest(
         operation_kind=operation,
@@ -212,6 +260,7 @@ def _transition(
         authorization_reference=authorization_reference,
         audit_correlation_id=uuid4(),
         failure_code=failure_code,
+        outcome=outcome,
     )
 
 
@@ -277,6 +326,23 @@ async def test_job_idempotency_exact_transitions_audit_and_terminal_behavior(
         authorization_reference=authorization_reference,
         key=ready_key,
     )
+    async with r7_database.sessions.begin() as session:
+        with pytest.raises(DBAPIError, match="transition actor authority"):
+            async with session.begin_nested():
+                await session.execute(
+                    update(R7MediaRecoveryJob)
+                    .where(R7MediaRecoveryJob.id == job_id)
+                    .values(
+                        state="ready",
+                        lock_version=2,
+                        last_transition_actor_id=service_transition.id,
+                        last_audit_correlation_id=uuid4(),
+                        last_transition_idempotency_key=uuid4(),
+                        last_transition_fingerprint=b"d" * 32,
+                        last_transition_from_state="draft",
+                        last_transition_at=datetime.now(UTC),
+                    )
+                )
     async with r7_database.sessions.begin() as session:
         actor = await session.get(R7OperationActor, owner_transition.id)
         assert actor is not None
@@ -424,6 +490,13 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             user_id=user_id,
             identity=identity,
         )
+    correction_service_actor = await _actor(
+        r7_database,
+        actor_kind=R7ActorKind.SERVICE,
+        authority_kind=R7AuthorityKind.BOUNDED_SERVICE,
+        operation_kind=R7OperationKind.CORRECTION_TRANSITION,
+        identity="r7-orchestrator",
+    )
 
     repository = R7FoundationRepository()
     command = _job_command(owner_id, item_id)
@@ -546,6 +619,72 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         )
         session.add(handoff)
         await session.flush([handoff])
+        handoff_actor = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.HANDOFF_TRANSITION].id
+        )
+        assert handoff_actor is not None
+        dispatch_key = uuid4()
+        dispatch = _transition(
+            operation=R7OperationKind.HANDOFF_TRANSITION,
+            resource=R7ResourceKind.HANDOFF,
+            job_id=job.id,
+            resource_id=handoff.id,
+            current="prepared",
+            target="dispatched",
+            version=1,
+            authorization_reference=job.authorization_reference,
+            key=dispatch_key,
+            outcome=R7HandoffDispatchOutcome(provider_receipt_fingerprint=b"h" * 32),
+        )
+        transitioned_handoff, replayed = await repository.transition(
+            session, actor=handoff_actor, request=dispatch
+        )
+        assert isinstance(transitioned_handoff, R7RenderHandoff)
+        assert transitioned_handoff.provider_receipt_fingerprint == b"h" * 32
+        assert replayed is False
+        transitioned_handoff, replayed = await repository.transition(
+            session, actor=handoff_actor, request=dispatch
+        )
+        assert transitioned_handoff.state == "dispatched" and replayed is True
+        with pytest.raises(R7Conflict, match="idempotency_conflict"):
+            await repository.transition(
+                session,
+                actor=handoff_actor,
+                request=R7OperationRequest(
+                    **{
+                        **dispatch.__dict__,
+                        "outcome": R7HandoffDispatchOutcome(provider_receipt_fingerprint=b"x" * 32),
+                    }
+                ),
+            )
+        await repository.transition(
+            session,
+            actor=handoff_actor,
+            request=_transition(
+                operation=R7OperationKind.HANDOFF_TRANSITION,
+                resource=R7ResourceKind.HANDOFF,
+                job_id=job.id,
+                resource_id=handoff.id,
+                current="dispatched",
+                target="acknowledged",
+                version=2,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
+        await repository.transition(
+            session,
+            actor=handoff_actor,
+            request=_transition(
+                operation=R7OperationKind.HANDOFF_TRANSITION,
+                resource=R7ResourceKind.HANDOFF,
+                job_id=job.id,
+                resource_id=handoff.id,
+                current="acknowledged",
+                target="result_received",
+                version=3,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
         external_result = R7ExternalResultReceipt(
             job_id=job.id,
             attempt_id=attempt.id,
@@ -567,6 +706,39 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         )
         session.add(external_result)
         await session.flush([external_result])
+        result_actor = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.RESULT_TRANSITION].id
+        )
+        assert result_actor is not None
+        await repository.transition(
+            session,
+            actor=result_actor,
+            request=_transition(
+                operation=R7OperationKind.RESULT_TRANSITION,
+                resource=R7ResourceKind.EXTERNAL_RESULT,
+                job_id=job.id,
+                resource_id=external_result.id,
+                current="received",
+                target="quarantined",
+                version=1,
+                authorization_reference=job.authorization_reference,
+                outcome=R7ExternalResultQuarantineOutcome(quarantine_locator_fingerprint=b"l" * 32),
+            ),
+        )
+        await repository.transition(
+            session,
+            actor=result_actor,
+            request=_transition(
+                operation=R7OperationKind.RESULT_TRANSITION,
+                resource=R7ResourceKind.EXTERNAL_RESULT,
+                job_id=job.id,
+                resource_id=external_result.id,
+                current="quarantined",
+                target="accepted_for_qa",
+                version=2,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
         technical = R7TechnicalQaResult(
             job_id=job.id,
             external_result_id=external_result.id,
@@ -597,6 +769,30 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         )
         session.add_all([technical, factual])
         await session.flush([technical, factual])
+        attempt_actor = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.ATTEMPT_TRANSITION].id
+        )
+        assert attempt_actor is not None
+        for version, current, target in (
+            (1, "prepared", "handoff_pending"),
+            (2, "handoff_pending", "rendering"),
+            (3, "rendering", "result_received"),
+            (4, "result_received", "qa_pending"),
+        ):
+            await repository.transition(
+                session,
+                actor=attempt_actor,
+                request=_transition(
+                    operation=R7OperationKind.ATTEMPT_TRANSITION,
+                    resource=R7ResourceKind.ATTEMPT,
+                    job_id=job.id,
+                    resource_id=attempt.id,
+                    current=current,
+                    target=target,
+                    version=version,
+                    authorization_reference=job.authorization_reference,
+                ),
+            )
         correction = R7CorrectionRequest(
             job_id=job.id,
             failed_attempt_id=attempt.id,
@@ -614,6 +810,78 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         )
         session.add(correction)
         await session.flush([correction])
+        await repository.transition(
+            session,
+            actor=attempt_actor,
+            request=_transition(
+                operation=R7OperationKind.ATTEMPT_TRANSITION,
+                resource=R7ResourceKind.ATTEMPT,
+                job_id=job.id,
+                resource_id=attempt.id,
+                current="qa_pending",
+                target="correction_required",
+                version=5,
+                authorization_reference=job.authorization_reference,
+                outcome=R7AttemptCorrectionOutcome(correction_request_id=correction.id),
+            ),
+        )
+        owner_correction_actor = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.CORRECTION_TRANSITION].id
+        )
+        service_correction_actor = await session.get(R7OperationActor, correction_service_actor.id)
+        assert owner_correction_actor is not None and service_correction_actor is not None
+        await repository.transition(
+            session,
+            actor=owner_correction_actor,
+            request=_transition(
+                operation=R7OperationKind.CORRECTION_TRANSITION,
+                resource=R7ResourceKind.CORRECTION,
+                job_id=job.id,
+                resource_id=correction.id,
+                current="open",
+                target="accepted",
+                version=1,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
+        consume_command = R7ConsumeCorrectionCommand(
+            job_id=job.id,
+            correction_request_id=correction.id,
+            expected_version=2,
+            idempotency_key=uuid4(),
+            request_fingerprint=b"z" * 32,
+            authorization_reference=job.authorization_reference,
+            audit_correlation_id=uuid4(),
+        )
+        consumed = await repository.consume_correction_and_create_attempt(
+            session,
+            correction_actor=service_correction_actor,
+            attempt_actor=attempt_actor,
+            command=consume_command,
+        )
+        assert consumed.correction.state == "consumed"
+        assert consumed.next_attempt.ordinal == 2
+        assert consumed.next_attempt.correction_request_id == correction.id
+        assert consumed.replayed is False
+        replayed_consumption = await repository.consume_correction_and_create_attempt(
+            session,
+            correction_actor=service_correction_actor,
+            attempt_actor=attempt_actor,
+            command=consume_command,
+        )
+        assert replayed_consumption.replayed is True
+        with pytest.raises(R7Conflict, match="idempotency_conflict"):
+            await repository.consume_correction_and_create_attempt(
+                session,
+                correction_actor=service_correction_actor,
+                attempt_actor=attempt_actor,
+                command=R7ConsumeCorrectionCommand(
+                    **{
+                        **consume_command.__dict__,
+                        "request_fingerprint": b"X" * 32,
+                    }
+                ),
+            )
 
         media_id = uuid4()
         media = CatalogueMedia(
@@ -644,8 +912,8 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             expected_output_checksum=external_result.output_checksum,
             rights_set_fingerprint=canonical_sha256([str(rights.id)]),
             qa_set_fingerprint=canonical_sha256([str(technical.id), str(factual.id)]),
-            state="registered",
-            catalogue_media_id=media.id,
+            state="prepared",
+            catalogue_media_id=None,
             request_fingerprint=b"5" * 32,
             authorization_reference=job.authorization_reference,
             created_by_actor_id=operation_actors[
@@ -655,6 +923,40 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         )
         session.add(registration)
         await session.flush([registration])
+        registration_actor = await session.get(
+            R7OperationActor,
+            operation_actors[R7OperationKind.CANDIDATE_REGISTRATION_TRANSITION].id,
+        )
+        assert registration_actor is not None
+        await repository.transition(
+            session,
+            actor=registration_actor,
+            request=_transition(
+                operation=R7OperationKind.CANDIDATE_REGISTRATION_TRANSITION,
+                resource=R7ResourceKind.CANDIDATE_REGISTRATION,
+                job_id=job.id,
+                resource_id=registration.id,
+                current="prepared",
+                target="registering",
+                version=1,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
+        await repository.transition(
+            session,
+            actor=registration_actor,
+            request=_transition(
+                operation=R7OperationKind.CANDIDATE_REGISTRATION_TRANSITION,
+                resource=R7ResourceKind.CANDIDATE_REGISTRATION,
+                job_id=job.id,
+                resource_id=registration.id,
+                current="registering",
+                target="registered",
+                version=2,
+                authorization_reference=job.authorization_reference,
+                outcome=R7CandidateRegistrationOutcome(catalogue_media_id=media.id),
+            ),
+        )
         recommendation = R7ReviewerRecommendation(
             job_id=job.id,
             candidate_registration_id=registration.id,
@@ -695,6 +997,78 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             audit_correlation_id=uuid4(),
         )
         session.add(rollback)
+        await session.flush([rollback])
+        cleanup_actor = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.CLEANUP_TRANSITION].id
+        )
+        rollback_actor = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.ROLLBACK_TRANSITION].id
+        )
+        assert cleanup_actor is not None and rollback_actor is not None
+        await repository.transition(
+            session,
+            actor=cleanup_actor,
+            request=_transition(
+                operation=R7OperationKind.CLEANUP_TRANSITION,
+                resource=R7ResourceKind.CLEANUP,
+                job_id=job.id,
+                resource_id=cleanup.id,
+                current="planned",
+                target="executing",
+                version=1,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
+        await repository.transition(
+            session,
+            actor=cleanup_actor,
+            request=_transition(
+                operation=R7OperationKind.CLEANUP_TRANSITION,
+                resource=R7ResourceKind.CLEANUP,
+                job_id=job.id,
+                resource_id=cleanup.id,
+                current="executing",
+                target="completed",
+                version=2,
+                authorization_reference=job.authorization_reference,
+                outcome=R7CompensationOutcome(
+                    result_fingerprint=b"j" * 32,
+                    residual_count=0,
+                ),
+            ),
+        )
+        await repository.transition(
+            session,
+            actor=rollback_actor,
+            request=_transition(
+                operation=R7OperationKind.ROLLBACK_TRANSITION,
+                resource=R7ResourceKind.ROLLBACK,
+                job_id=job.id,
+                resource_id=rollback.id,
+                current="planned",
+                target="executing",
+                version=1,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
+        await repository.transition(
+            session,
+            actor=rollback_actor,
+            request=_transition(
+                operation=R7OperationKind.ROLLBACK_TRANSITION,
+                resource=R7ResourceKind.ROLLBACK,
+                job_id=job.id,
+                resource_id=rollback.id,
+                current="executing",
+                target="completed",
+                version=2,
+                authorization_reference=job.authorization_reference,
+                outcome=R7CompensationOutcome(
+                    result_fingerprint=b"y" * 32,
+                    residual_count=0,
+                ),
+            ),
+        )
 
     async with r7_database.sessions.begin() as session:
         assert await session.scalar(select(func.count()).select_from(R7MediaRecoveryJob)) == 1
@@ -714,7 +1088,257 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             R7CleanupEvent,
             R7RollbackEvent,
         ):
-            assert await session.scalar(select(func.count()).select_from(model)) == 1
+            expected = 2 if model is R7RenderAttempt else 1
+            assert await session.scalar(select(func.count()).select_from(model)) == expected
+
+        for table_name, source_id, invalid_state in (
+            ("r7_media_recovery_jobs", job.id, "completed"),
+            ("r7_render_handoffs", handoff.id, "result_received"),
+            ("r7_render_attempts", attempt.id, "completed"),
+            ("r7_external_result_receipts", external_result.id, "accepted_for_qa"),
+            ("r7_correction_requests", correction.id, "consumed"),
+            ("r7_candidate_registration_operations", registration.id, "registered"),
+            ("r7_cleanup_events", cleanup.id, "completed"),
+            ("r7_rollback_events", rollback.id, "completed"),
+        ):
+            with pytest.raises(IntegrityError, match="initial state"):
+                async with session.begin_nested():
+                    await session.execute(
+                        text(
+                            f"INSERT INTO {table_name} SELECT "  # noqa: S608 - fixed test table
+                            f"(jsonb_populate_record(NULL::{table_name}, to_jsonb(source) || "
+                            "jsonb_build_object('id', CAST(:new_id AS text), "
+                            "'idempotency_key', CAST(:key AS text), "
+                            "'state', CAST(:state AS text)))).* "
+                            f"FROM {table_name} source "
+                            "WHERE source.id = CAST(:source_id AS uuid)"
+                        ),
+                        {
+                            "new_id": uuid4(),
+                            "key": uuid4(),
+                            "state": invalid_state,
+                            "source_id": source_id,
+                        },
+                    )
+
+        subject_two = R7SubjectIdentityVersion(
+            job_id=job.id,
+            catalogue_item_id=item_id,
+            version_number=2,
+            normalized_identity="synthetic alternate subject",
+            granularity="base_vehicle",
+            facts_fingerprint=b"A" * 32,
+            identity_fingerprint=b"B" * 32,
+            identity_json={"name": "Synthetic alternate subject"},
+            created_by_actor_id=operation_actors[R7OperationKind.SUBJECT_RECORD].id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add(subject_two)
+        await session.flush([subject_two])
+        reference_two = R7SourceReferenceVersion(
+            job_id=job.id,
+            subject_identity_version_id=subject_two.id,
+            reference_key="reference-2",
+            version_number=1,
+            source_identifier="https://example.test/reference-2",
+            source_type="url",
+            source_role="visual_verification_only",
+            author_publisher="Synthetic archive",
+            accessed_on=date(2026, 11, 1),
+            rights_metadata_json={"status": "allowed"},
+            restrictions_json=[],
+            reference_record_checksum=canonical_reference_record_checksum(
+                source_identifier="https://example.test/reference-2",
+                source_type="url",
+                source_role="visual_verification_only",
+                author_publisher="Synthetic archive",
+                accessed_on="2026-11-01",
+                rights_metadata={"status": "allowed"},
+                restrictions=[],
+                version=1,
+            ),
+            retained_asset_checksum=None,
+            retained_asset_allowed=False,
+            created_by_actor_id=operation_actors[R7OperationKind.SOURCE_REFERENCE_RECORD].id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add(reference_two)
+        await session.flush([reference_two])
+        rights_two = R7RightsDisposition(
+            source_reference_version_id=reference_two.id,
+            version_number=1,
+            disposition="allowed",
+            restrictions_json=[],
+            decision_authority="owner",
+            decision_authority_user_id=owner_id,
+            decision_reference="synthetic-owner-decision-2",
+            decided_at=datetime.now(UTC),
+            disposition_fingerprint=b"C" * 32,
+            created_by_actor_id=operation_actors[R7OperationKind.RIGHTS_DISPOSITION_RECORD].id,
+            audit_correlation_id=uuid4(),
+        )
+        packet_two = R7GenerationPacket(
+            job_id=job.id,
+            subject_identity_version_id=subject_two.id,
+            packet_version=2,
+            packet_checksum=b"D" * 32,
+            instruction_checksum=b"E" * 32,
+            reference_set_fingerprint=b"F" * 32,
+            transformation_description="Second synthetic packet for lineage rejection.",
+            sanitized_for_provider=True,
+            packet_json={"subject": "alternate"},
+            created_by_actor_id=operation_actors[R7OperationKind.PACKET_RECORD].id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add_all([rights_two, packet_two])
+        await session.flush([rights_two, packet_two])
+
+        with pytest.raises(IntegrityError, match="lineage"):
+            async with session.begin_nested():
+                session.add(
+                    R7GenerationPacketReference(
+                        packet_id=packet.id,
+                        source_reference_version_id=reference_two.id,
+                        rights_disposition_id=rights_two.id,
+                        ordinal=2,
+                    )
+                )
+                await session.flush()
+
+        attempt_three = R7RenderAttempt(
+            job_id=job.id,
+            generation_packet_id=packet_two.id,
+            idempotency_key=uuid4(),
+            ordinal=3,
+            attempt_ceiling=3,
+            packet_checksum=packet_two.packet_checksum,
+            state="prepared",
+            request_fingerprint=b"G" * 32,
+            authorization_reference=job.authorization_reference,
+            created_by_actor_id=operation_actors[R7OperationKind.ATTEMPT_TRANSITION].id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add(attempt_three)
+        await session.flush([attempt_three])
+        handoff_two = R7RenderHandoff(
+            job_id=job.id,
+            attempt_id=attempt_three.id,
+            generation_packet_id=packet_two.id,
+            idempotency_key=uuid4(),
+            provider="synthetic-provider-metadata",
+            model="synthetic-model-metadata",
+            model_version="test-v2",
+            handoff_mode="interactive",
+            expected_packet_checksum=packet_two.packet_checksum,
+            deadline_at=datetime.now(UTC) + timedelta(hours=1),
+            state="prepared",
+            request_fingerprint=b"H" * 32,
+            authorization_reference=job.authorization_reference,
+            created_by_actor_id=operation_actors[R7OperationKind.HANDOFF_TRANSITION].id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add(handoff_two)
+        await session.flush([handoff_two])
+
+        with pytest.raises(IntegrityError, match="lineage"):
+            async with session.begin_nested():
+                session.add(
+                    R7ExternalResultReceipt(
+                        job_id=job.id,
+                        attempt_id=attempt_three.id,
+                        handoff_id=handoff.id,
+                        idempotency_key=uuid4(),
+                        provider_result_reference="synthetic:cross-attempt",
+                        output_checksum=b"I" * 32,
+                        byte_size=100,
+                        media_type="image/png",
+                        width=100,
+                        height=100,
+                        received_at=datetime.now(UTC),
+                        state="received",
+                        request_fingerprint=b"J" * 32,
+                        authorization_reference=job.authorization_reference,
+                        created_by_actor_id=operation_actors[R7OperationKind.RESULT_TRANSITION].id,
+                        audit_correlation_id=uuid4(),
+                    )
+                )
+                await session.flush()
+
+        result_two = R7ExternalResultReceipt(
+            job_id=job.id,
+            attempt_id=attempt_three.id,
+            handoff_id=handoff_two.id,
+            idempotency_key=uuid4(),
+            provider_result_reference="synthetic:receipt:2",
+            output_checksum=b"K" * 32,
+            byte_size=100,
+            media_type="image/png",
+            width=100,
+            height=100,
+            received_at=datetime.now(UTC),
+            state="received",
+            request_fingerprint=b"L" * 32,
+            authorization_reference=job.authorization_reference,
+            created_by_actor_id=operation_actors[R7OperationKind.RESULT_TRANSITION].id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add(result_two)
+        await session.flush([result_two])
+        technical_two = R7TechnicalQaResult(
+            job_id=job.id,
+            external_result_id=result_two.id,
+            result_checksum=result_two.output_checksum,
+            ruleset_version="technical-test-v2",
+            tool_version="fixture-v1",
+            outcome="pass",
+            evidence_checksum=b"M" * 32,
+            checks_json=[],
+            created_by_actor_id=operation_actors[R7OperationKind.TECHNICAL_QA_RECORD].id,
+            audit_correlation_id=uuid4(),
+        )
+        factual_two = R7FactualVisualQaResult(
+            job_id=job.id,
+            subject_identity_version_id=subject_two.id,
+            generation_packet_id=packet_two.id,
+            external_result_id=result_two.id,
+            subject_fingerprint=subject_two.identity_fingerprint,
+            packet_checksum=packet_two.packet_checksum,
+            result_checksum=result_two.output_checksum,
+            ruleset_version="factual-test-v2",
+            model_version="fixture-v2",
+            outcome="pass",
+            evidence_checksum=b"N" * 32,
+            findings_json=[],
+            created_by_actor_id=operation_actors[R7OperationKind.FACTUAL_QA_RECORD].id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add_all([technical_two, factual_two])
+        await session.flush([technical_two, factual_two])
+
+        with pytest.raises(IntegrityError, match="lineage"):
+            async with session.begin_nested():
+                session.add(
+                    R7CandidateRegistrationOperation(
+                        job_id=job.id,
+                        catalogue_item_id=item_id,
+                        external_result_id=external_result.id,
+                        technical_qa_result_id=technical_two.id,
+                        factual_visual_qa_result_id=factual_two.id,
+                        idempotency_key=uuid4(),
+                        expected_item_facts_fingerprint=subject.facts_fingerprint,
+                        expected_output_checksum=external_result.output_checksum,
+                        rights_set_fingerprint=b"O" * 32,
+                        qa_set_fingerprint=b"P" * 32,
+                        state="prepared",
+                        request_fingerprint=b"Q" * 32,
+                        authorization_reference=job.authorization_reference,
+                        created_by_actor_id=operation_actors[
+                            R7OperationKind.CANDIDATE_REGISTRATION_TRANSITION
+                        ].id,
+                        audit_correlation_id=uuid4(),
+                    )
+                )
+                await session.flush()
 
         with pytest.raises(DBAPIError, match="immutable orchestration facts"):
             async with session.begin_nested():

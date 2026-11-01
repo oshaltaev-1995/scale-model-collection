@@ -55,7 +55,8 @@ def upgrade() -> None:
             "actor_kind = 'user' OR "
             "(actor_kind = 'service' AND non_user_identity = 'r7-orchestrator' AND "
             "operation_kind IN ('job_transition', 'handoff_transition', "
-            "'attempt_transition', 'candidate_registration_transition')) OR "
+            "'attempt_transition', 'correction_transition', "
+            "'candidate_registration_transition')) OR "
             "(actor_kind = 'worker' AND non_user_identity = 'r7-ingress-worker' AND "
             "operation_kind IN ('attempt_transition', 'result_transition', "
             "'technical_qa_record', 'factual_qa_record', 'cleanup_transition')) OR "
@@ -916,8 +917,14 @@ def upgrade() -> None:
             nullable=False,
         ),
         sa.CheckConstraint(
-            "state <> 'registered' OR catalogue_media_id IS NOT NULL",
+            "(state = 'registered' AND catalogue_media_id IS NOT NULL) OR "
+            "(state <> 'registered' AND catalogue_media_id IS NULL)",
             name="ck_r7_registration_registered_shape",
+        ),
+        sa.CheckConstraint(
+            "owner_moderation_audit_event_id IS NULL AND selection_id IS NULL AND "
+            "suitability_decision_id IS NULL AND publication_event_id IS NULL",
+            name="ck_r7_registration_r7b_no_product_effect",
         ),
         sa.CheckConstraint(
             "failure_code IS NULL OR failure_code ~ '^[a-z0-9_]{1,80}$'",
@@ -1143,6 +1150,17 @@ def upgrade() -> None:
             name="ck_r7_cleanup_residual_count",
         ),
         sa.CheckConstraint(
+            "(state IN ('planned', 'executing', 'cancelled') AND "
+            "result_fingerprint IS NULL AND residual_count IS NULL AND failure_code IS NULL) OR "
+            "(state = 'completed' AND result_fingerprint IS NOT NULL AND residual_count = 0 "
+            "AND failure_code IS NULL) OR "
+            "(state = 'partial' AND result_fingerprint IS NOT NULL AND residual_count > 0 "
+            "AND failure_code IS NOT NULL) OR "
+            "(state = 'failed' AND result_fingerprint IS NOT NULL AND residual_count >= 0 "
+            "AND failure_code IS NOT NULL)",
+            name="ck_r7_cleanup_outcome_shape",
+        ),
+        sa.CheckConstraint(
             "last_transition_fingerprint IS NULL OR octet_length(last_transition_fingerprint) = 32",
             name="ck_last_transition_fingerprint_sha256",
         ),
@@ -1295,6 +1313,17 @@ def upgrade() -> None:
             name="ck_r7_rollback_residual_count",
         ),
         sa.CheckConstraint(
+            "(state IN ('planned', 'executing', 'cancelled') AND "
+            "result_fingerprint IS NULL AND residual_count IS NULL AND failure_code IS NULL) OR "
+            "(state = 'completed' AND result_fingerprint IS NOT NULL AND residual_count = 0 "
+            "AND failure_code IS NULL) OR "
+            "(state = 'partial' AND result_fingerprint IS NOT NULL AND residual_count > 0 "
+            "AND failure_code IS NOT NULL) OR "
+            "(state = 'failed' AND result_fingerprint IS NOT NULL AND residual_count >= 0 "
+            "AND failure_code IS NOT NULL)",
+            name="ck_r7_rollback_outcome_shape",
+        ),
+        sa.CheckConstraint(
             "last_transition_fingerprint IS NULL OR octet_length(last_transition_fingerprint) = 32",
             name="ck_last_transition_fingerprint_sha256",
         ),
@@ -1363,84 +1392,6 @@ def upgrade() -> None:
             f"BEFORE UPDATE OR DELETE ON {table_name} "
             "FOR EACH ROW EXECUTE FUNCTION r7_reject_immutable_mutation()"
         )
-    op.execute(
-        """
-        CREATE FUNCTION r7_validate_state_transition() RETURNS trigger AS $$
-        DECLARE
-            allowed boolean := false;
-        BEGIN
-            IF (to_jsonb(NEW) - ARRAY[
-                    'state', 'lock_version', 'last_transition_actor_id',
-                    'last_audit_correlation_id', 'last_transition_idempotency_key',
-                    'last_transition_fingerprint', 'last_transition_from_state',
-                    'last_transition_at', 'failure_code', 'updated_at'
-                ]) IS DISTINCT FROM
-               (to_jsonb(OLD) - ARRAY[
-                    'state', 'lock_version', 'last_transition_actor_id',
-                    'last_audit_correlation_id', 'last_transition_idempotency_key',
-                    'last_transition_fingerprint', 'last_transition_from_state',
-                    'last_transition_at', 'failure_code', 'updated_at'
-                ]) THEN
-                RAISE EXCEPTION 'R7 immutable orchestration facts cannot be changed'
-                    USING ERRCODE = '55000';
-            END IF;
-
-            IF NEW.lock_version <> OLD.lock_version + 1
-               OR NEW.state = OLD.state
-               OR NEW.last_transition_actor_id IS NULL
-               OR NEW.last_audit_correlation_id IS NULL
-               OR NEW.last_transition_idempotency_key IS NULL
-               OR NEW.last_transition_fingerprint IS NULL
-               OR NEW.last_transition_from_state IS DISTINCT FROM OLD.state
-               OR NEW.last_transition_at IS NULL THEN
-                RAISE EXCEPTION 'R7 state transition evidence is incomplete'
-                    USING ERRCODE = '55000';
-            END IF;
-
-            CASE TG_TABLE_NAME
-                WHEN 'r7_media_recovery_jobs' THEN
-                    allowed := (OLD.state = 'draft' AND NEW.state = 'ready')
-                        OR (OLD.state = 'ready' AND NEW.state IN ('running', 'cancel_requested', 'failed'))
-                        OR (OLD.state = 'running' AND NEW.state IN ('paused', 'cancel_requested', 'completed', 'failed'))
-                        OR (OLD.state = 'paused' AND NEW.state IN ('running', 'cancel_requested', 'failed'))
-                        OR (OLD.state = 'cancel_requested' AND NEW.state IN ('cancelled', 'failed'));
-                WHEN 'r7_render_handoffs' THEN
-                    allowed := (OLD.state = 'prepared' AND NEW.state IN ('dispatched', 'cancelled', 'failed'))
-                        OR (OLD.state = 'dispatched' AND NEW.state IN ('acknowledged', 'result_received', 'cancelled', 'timed_out', 'failed'))
-                        OR (OLD.state = 'acknowledged' AND NEW.state IN ('result_received', 'cancelled', 'timed_out', 'failed'));
-                WHEN 'r7_render_attempts' THEN
-                    allowed := (OLD.state = 'prepared' AND NEW.state IN ('handoff_pending', 'cancelled', 'failed'))
-                        OR (OLD.state = 'handoff_pending' AND NEW.state IN ('rendering', 'cancelled', 'failed'))
-                        OR (OLD.state = 'rendering' AND NEW.state IN ('result_received', 'cancelled', 'failed'))
-                        OR (OLD.state = 'result_received' AND NEW.state IN ('qa_pending', 'rejected', 'failed'))
-                        OR (OLD.state = 'qa_pending' AND NEW.state IN ('correction_required', 'completed', 'rejected', 'failed'))
-                        OR (OLD.state = 'correction_required' AND NEW.state IN ('completed', 'rejected', 'cancelled', 'failed'));
-                WHEN 'r7_external_result_receipts' THEN
-                    allowed := (OLD.state = 'received' AND NEW.state IN ('quarantined', 'rejected', 'failed'))
-                        OR (OLD.state = 'quarantined' AND NEW.state IN ('accepted_for_qa', 'rejected', 'failed'));
-                WHEN 'r7_correction_requests' THEN
-                    allowed := (OLD.state = 'open' AND NEW.state IN ('accepted', 'rejected', 'cancelled'))
-                        OR (OLD.state = 'accepted' AND NEW.state IN ('consumed', 'cancelled'));
-                WHEN 'r7_candidate_registration_operations' THEN
-                    allowed := (OLD.state = 'prepared' AND NEW.state IN ('registering', 'cancelled', 'failed'))
-                        OR (OLD.state = 'registering' AND NEW.state IN ('registered', 'failed', 'cleanup_required'))
-                        OR (OLD.state = 'cleanup_required' AND NEW.state = 'failed');
-                WHEN 'r7_cleanup_events', 'r7_rollback_events' THEN
-                    allowed := (OLD.state = 'planned' AND NEW.state IN ('executing', 'cancelled'))
-                        OR (OLD.state = 'executing' AND NEW.state IN ('completed', 'partial', 'failed'));
-                ELSE
-                    allowed := false;
-            END CASE;
-
-            IF NOT allowed THEN
-                RAISE EXCEPTION 'R7 state transition is not allowed'
-                    USING ERRCODE = '55000';
-            END IF;
-            RETURN NEW;
-        END;
-        $$ LANGUAGE plpgsql
-        """
-    )
     mutable_tables = (
         "r7_media_recovery_jobs",
         "r7_render_handoffs",
@@ -1451,12 +1402,777 @@ def upgrade() -> None:
         "r7_cleanup_events",
         "r7_rollback_events",
     )
+    op.execute(
+        """
+        CREATE FUNCTION r7_validate_initial_state() RETURNS trigger AS $$
+        DECLARE
+            expected_state text;
+            expected_operation text;
+            actor record;
+            actor_valid boolean := false;
+        BEGIN
+            CASE TG_TABLE_NAME
+                WHEN 'r7_media_recovery_jobs' THEN
+                    expected_state := 'draft'; expected_operation := 'job_create';
+                WHEN 'r7_render_handoffs' THEN
+                    expected_state := 'prepared'; expected_operation := 'handoff_transition';
+                WHEN 'r7_render_attempts' THEN
+                    expected_state := 'prepared'; expected_operation := 'attempt_transition';
+                WHEN 'r7_external_result_receipts' THEN
+                    expected_state := 'received'; expected_operation := 'result_transition';
+                WHEN 'r7_correction_requests' THEN
+                    expected_state := 'open'; expected_operation := 'correction_transition';
+                WHEN 'r7_candidate_registration_operations' THEN
+                    expected_state := 'prepared';
+                    expected_operation := 'candidate_registration_transition';
+                WHEN 'r7_cleanup_events' THEN
+                    expected_state := 'planned'; expected_operation := 'cleanup_transition';
+                WHEN 'r7_rollback_events' THEN
+                    expected_state := 'planned'; expected_operation := 'rollback_transition';
+                ELSE
+                    RAISE EXCEPTION 'R7 initial state table is unsupported'
+                        USING ERRCODE = '23514';
+            END CASE;
+
+            IF NEW.state IS DISTINCT FROM expected_state
+               OR NEW.lock_version <> 1
+               OR NEW.last_transition_actor_id IS NOT NULL
+               OR NEW.last_audit_correlation_id IS NOT NULL
+               OR NEW.last_transition_idempotency_key IS NOT NULL
+               OR NEW.last_transition_fingerprint IS NOT NULL
+               OR NEW.last_transition_from_state IS NOT NULL
+               OR NEW.last_transition_at IS NOT NULL
+               OR NEW.failure_code IS NOT NULL THEN
+                RAISE EXCEPTION 'R7 initial state is invalid for %', TG_TABLE_NAME
+                    USING ERRCODE = '23514';
+            END IF;
+
+            IF TG_TABLE_NAME = 'r7_render_handoffs'
+               AND (to_jsonb(NEW) ->> 'provider_receipt_fingerprint') IS NOT NULL THEN
+                RAISE EXCEPTION 'R7 initial state contains handoff outcome'
+                    USING ERRCODE = '23514';
+            ELSIF TG_TABLE_NAME = 'r7_external_result_receipts'
+               AND (to_jsonb(NEW) ->> 'quarantine_locator_fingerprint') IS NOT NULL THEN
+                RAISE EXCEPTION 'R7 initial state contains result outcome'
+                    USING ERRCODE = '23514';
+            ELSIF TG_TABLE_NAME = 'r7_candidate_registration_operations'
+               AND ((to_jsonb(NEW) ->> 'catalogue_media_id') IS NOT NULL
+                    OR (to_jsonb(NEW) ->> 'owner_moderation_audit_event_id') IS NOT NULL
+                    OR (to_jsonb(NEW) ->> 'selection_id') IS NOT NULL
+                    OR (to_jsonb(NEW) ->> 'suitability_decision_id') IS NOT NULL
+                    OR (to_jsonb(NEW) ->> 'publication_event_id') IS NOT NULL) THEN
+                RAISE EXCEPTION 'R7 initial state contains registration outcome'
+                    USING ERRCODE = '23514';
+            ELSIF TG_TABLE_NAME IN ('r7_cleanup_events', 'r7_rollback_events')
+               AND ((to_jsonb(NEW) ->> 'result_fingerprint') IS NOT NULL
+                    OR (to_jsonb(NEW) ->> 'residual_count') IS NOT NULL) THEN
+                RAISE EXCEPTION 'R7 initial state contains compensation outcome'
+                    USING ERRCODE = '23514';
+            END IF;
+
+            SELECT actor_kind, authority_kind, user_id, non_user_identity, operation_kind
+              INTO actor
+              FROM r7_operation_actors
+             WHERE id = NEW.created_by_actor_id;
+            IF NOT FOUND OR actor.operation_kind IS DISTINCT FROM expected_operation THEN
+                RAISE EXCEPTION 'R7 initial state actor operation is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+
+            IF TG_TABLE_NAME = 'r7_media_recovery_jobs' THEN
+                actor_valid := actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
+                    AND actor.user_id = NEW.authorized_owner_user_id
+                    AND EXISTS (
+                        SELECT 1 FROM users u WHERE u.id = actor.user_id
+                        AND u.status = 'active' AND u.is_owner_admin
+                    );
+            ELSIF TG_TABLE_NAME IN ('r7_render_handoffs', 'r7_render_attempts',
+                                     'r7_candidate_registration_operations') THEN
+                actor_valid := actor.actor_kind = 'service'
+                    AND actor.non_user_identity = 'r7-orchestrator';
+            ELSIF TG_TABLE_NAME = 'r7_external_result_receipts' THEN
+                actor_valid := actor.actor_kind = 'worker'
+                    AND actor.non_user_identity = 'r7-ingress-worker';
+            ELSIF TG_TABLE_NAME = 'r7_correction_requests' THEN
+                actor_valid := actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
+                    AND EXISTS (
+                        SELECT 1 FROM users u WHERE u.id = actor.user_id
+                        AND u.status = 'active' AND u.is_owner_admin
+                    );
+            ELSIF TG_TABLE_NAME = 'r7_cleanup_events' THEN
+                actor_valid := (actor.actor_kind = 'worker'
+                        AND actor.non_user_identity = 'r7-ingress-worker')
+                    OR (actor.actor_kind = 'system_recovery'
+                        AND actor.non_user_identity = 'r7-recovery')
+                    OR (actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
+                        AND EXISTS (
+                            SELECT 1 FROM users u WHERE u.id = actor.user_id
+                            AND u.status = 'active' AND u.is_owner_admin
+                        ));
+            ELSIF TG_TABLE_NAME = 'r7_rollback_events' THEN
+                actor_valid := (actor.actor_kind = 'system_recovery'
+                        AND actor.non_user_identity = 'r7-recovery')
+                    OR (actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
+                        AND EXISTS (
+                            SELECT 1 FROM users u WHERE u.id = actor.user_id
+                            AND u.status = 'active' AND u.is_owner_admin
+                        ));
+            END IF;
+            IF NOT actor_valid THEN
+                RAISE EXCEPTION 'R7 initial state actor authority is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql
+        """
+    )
+    op.execute(
+        """
+        CREATE FUNCTION r7_state_transition_allowed(
+            resource_table text,
+            from_state text,
+            to_state text
+        ) RETURNS boolean AS $$
+            SELECT CASE resource_table
+                WHEN 'r7_media_recovery_jobs' THEN
+                    (from_state = 'draft' AND to_state = 'ready')
+                    OR (from_state = 'ready' AND to_state IN ('running', 'cancel_requested', 'failed'))
+                    OR (from_state = 'running' AND to_state IN ('paused', 'cancel_requested', 'completed', 'failed'))
+                    OR (from_state = 'paused' AND to_state IN ('running', 'cancel_requested', 'failed'))
+                    OR (from_state = 'cancel_requested' AND to_state IN ('cancelled', 'failed'))
+                WHEN 'r7_render_handoffs' THEN
+                    (from_state = 'prepared' AND to_state IN ('dispatched', 'cancelled', 'failed'))
+                    OR (from_state = 'dispatched' AND to_state IN ('acknowledged', 'result_received', 'cancelled', 'timed_out', 'failed'))
+                    OR (from_state = 'acknowledged' AND to_state IN ('result_received', 'cancelled', 'timed_out', 'failed'))
+                WHEN 'r7_render_attempts' THEN
+                    (from_state = 'prepared' AND to_state IN ('handoff_pending', 'cancelled', 'failed'))
+                    OR (from_state = 'handoff_pending' AND to_state IN ('rendering', 'cancelled', 'failed'))
+                    OR (from_state = 'rendering' AND to_state IN ('result_received', 'cancelled', 'failed'))
+                    OR (from_state = 'result_received' AND to_state IN ('qa_pending', 'rejected', 'failed'))
+                    OR (from_state = 'qa_pending' AND to_state IN ('correction_required', 'completed', 'rejected', 'failed'))
+                WHEN 'r7_external_result_receipts' THEN
+                    (from_state = 'received' AND to_state IN ('quarantined', 'rejected', 'failed'))
+                    OR (from_state = 'quarantined' AND to_state IN ('accepted_for_qa', 'rejected', 'failed'))
+                WHEN 'r7_correction_requests' THEN
+                    (from_state = 'open' AND to_state IN ('accepted', 'rejected', 'cancelled'))
+                    OR (from_state = 'accepted' AND to_state IN ('consumed', 'cancelled'))
+                WHEN 'r7_candidate_registration_operations' THEN
+                    (from_state = 'prepared' AND to_state IN ('registering', 'cancelled', 'failed'))
+                    OR (from_state = 'registering' AND to_state IN ('registered', 'failed', 'cleanup_required'))
+                    OR (from_state = 'cleanup_required' AND to_state = 'failed')
+                WHEN 'r7_cleanup_events' THEN
+                    (from_state = 'planned' AND to_state IN ('executing', 'cancelled'))
+                    OR (from_state = 'executing' AND to_state IN ('completed', 'partial', 'failed'))
+                WHEN 'r7_rollback_events' THEN
+                    (from_state = 'planned' AND to_state IN ('executing', 'cancelled'))
+                    OR (from_state = 'executing' AND to_state IN ('completed', 'partial', 'failed'))
+                ELSE false
+            END
+        $$ LANGUAGE sql IMMUTABLE STRICT
+        """
+    )
+    op.execute(
+        """
+        CREATE FUNCTION r7_validate_state_transition() RETURNS trigger AS $$
+        DECLARE
+            allowed boolean := false;
+            actor_valid boolean := false;
+            failure_required boolean := false;
+            expected_operation text;
+            actor record;
+            immutable_new jsonb;
+            immutable_old jsonb;
+        BEGIN
+            immutable_new := to_jsonb(NEW) - ARRAY[
+                'state', 'lock_version', 'last_transition_actor_id',
+                'last_audit_correlation_id', 'last_transition_idempotency_key',
+                'last_transition_fingerprint', 'last_transition_from_state',
+                'last_transition_at', 'failure_code', 'updated_at'
+            ];
+            immutable_old := to_jsonb(OLD) - ARRAY[
+                'state', 'lock_version', 'last_transition_actor_id',
+                'last_audit_correlation_id', 'last_transition_idempotency_key',
+                'last_transition_fingerprint', 'last_transition_from_state',
+                'last_transition_at', 'failure_code', 'updated_at'
+            ];
+            IF TG_TABLE_NAME = 'r7_render_handoffs' THEN
+                immutable_new := immutable_new - 'provider_receipt_fingerprint';
+                immutable_old := immutable_old - 'provider_receipt_fingerprint';
+            ELSIF TG_TABLE_NAME = 'r7_external_result_receipts' THEN
+                immutable_new := immutable_new - 'quarantine_locator_fingerprint';
+                immutable_old := immutable_old - 'quarantine_locator_fingerprint';
+            ELSIF TG_TABLE_NAME = 'r7_render_attempts' THEN
+                immutable_new := immutable_new - 'correction_request_id';
+                immutable_old := immutable_old - 'correction_request_id';
+            ELSIF TG_TABLE_NAME = 'r7_candidate_registration_operations' THEN
+                immutable_new := immutable_new - 'catalogue_media_id';
+                immutable_old := immutable_old - 'catalogue_media_id';
+            ELSIF TG_TABLE_NAME IN ('r7_cleanup_events', 'r7_rollback_events') THEN
+                immutable_new := immutable_new - ARRAY['result_fingerprint', 'residual_count'];
+                immutable_old := immutable_old - ARRAY['result_fingerprint', 'residual_count'];
+            END IF;
+            IF immutable_new IS DISTINCT FROM immutable_old THEN
+                RAISE EXCEPTION 'R7 immutable orchestration facts cannot be changed'
+                    USING ERRCODE = '55000';
+            END IF;
+
+            IF NEW.lock_version <> OLD.lock_version + 1
+               OR NEW.state = OLD.state
+               OR NEW.last_transition_actor_id IS NULL
+               OR NEW.last_audit_correlation_id IS NULL
+               OR NEW.last_transition_idempotency_key IS NULL
+               OR NEW.last_transition_fingerprint IS NULL
+               OR octet_length(NEW.last_transition_fingerprint) <> 32
+               OR NEW.last_transition_from_state IS DISTINCT FROM OLD.state
+               OR NEW.last_transition_at IS NULL THEN
+                RAISE EXCEPTION 'R7 state transition evidence is incomplete'
+                    USING ERRCODE = '55000';
+            END IF;
+
+            CASE TG_TABLE_NAME
+                WHEN 'r7_media_recovery_jobs' THEN
+                    expected_operation := 'job_transition';
+                    failure_required := NEW.state = 'failed';
+                WHEN 'r7_render_handoffs' THEN
+                    expected_operation := 'handoff_transition';
+                    failure_required := NEW.state IN ('timed_out', 'failed');
+                WHEN 'r7_render_attempts' THEN
+                    expected_operation := 'attempt_transition';
+                    failure_required := NEW.state IN ('rejected', 'failed');
+                WHEN 'r7_external_result_receipts' THEN
+                    expected_operation := 'result_transition';
+                    failure_required := NEW.state IN ('rejected', 'failed');
+                WHEN 'r7_correction_requests' THEN
+                    expected_operation := 'correction_transition';
+                WHEN 'r7_candidate_registration_operations' THEN
+                    expected_operation := 'candidate_registration_transition';
+                    failure_required := NEW.state IN ('failed', 'cleanup_required');
+                WHEN 'r7_cleanup_events' THEN
+                    expected_operation := 'cleanup_transition';
+                    failure_required := NEW.state IN ('partial', 'failed');
+                WHEN 'r7_rollback_events' THEN
+                    expected_operation := 'rollback_transition';
+                    failure_required := NEW.state IN ('partial', 'failed');
+            END CASE;
+            allowed := r7_state_transition_allowed(TG_TABLE_NAME, OLD.state, NEW.state);
+            IF NOT allowed THEN
+                RAISE EXCEPTION 'R7 state transition is not allowed'
+                    USING ERRCODE = '55000';
+            END IF;
+            IF failure_required <> (NEW.failure_code IS NOT NULL)
+               OR (NEW.failure_code IS NOT NULL
+                   AND NEW.failure_code !~ '^[a-z0-9_]{1,80}$') THEN
+                RAISE EXCEPTION 'R7 transition failure outcome is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+
+            IF TG_TABLE_NAME = 'r7_render_handoffs' THEN
+                IF OLD.state = 'prepared' AND NEW.state = 'dispatched' THEN
+                    IF OLD.provider_receipt_fingerprint IS NOT NULL
+                       OR octet_length(NEW.provider_receipt_fingerprint) <> 32 THEN
+                        RAISE EXCEPTION 'R7 handoff outcome is invalid' USING ERRCODE = '23514';
+                    END IF;
+                ELSIF NEW.provider_receipt_fingerprint IS DISTINCT FROM OLD.provider_receipt_fingerprint THEN
+                    RAISE EXCEPTION 'R7 handoff outcome edge is invalid' USING ERRCODE = '23514';
+                END IF;
+            ELSIF TG_TABLE_NAME = 'r7_external_result_receipts' THEN
+                IF OLD.state = 'received' AND NEW.state = 'quarantined' THEN
+                    IF OLD.quarantine_locator_fingerprint IS NOT NULL
+                       OR octet_length(NEW.quarantine_locator_fingerprint) <> 32 THEN
+                        RAISE EXCEPTION 'R7 result outcome is invalid' USING ERRCODE = '23514';
+                    END IF;
+                ELSIF NEW.quarantine_locator_fingerprint IS DISTINCT FROM OLD.quarantine_locator_fingerprint THEN
+                    RAISE EXCEPTION 'R7 result outcome edge is invalid' USING ERRCODE = '23514';
+                END IF;
+            ELSIF TG_TABLE_NAME = 'r7_render_attempts' THEN
+                IF OLD.state = 'qa_pending' AND NEW.state = 'correction_required' THEN
+                    IF OLD.correction_request_id IS NOT NULL OR NEW.correction_request_id IS NULL THEN
+                        RAISE EXCEPTION 'R7 attempt correction outcome is invalid'
+                            USING ERRCODE = '23514';
+                    END IF;
+                ELSIF NEW.correction_request_id IS DISTINCT FROM OLD.correction_request_id THEN
+                    RAISE EXCEPTION 'R7 attempt correction edge is invalid' USING ERRCODE = '23514';
+                END IF;
+            ELSIF TG_TABLE_NAME = 'r7_candidate_registration_operations' THEN
+                IF OLD.state = 'registering' AND NEW.state = 'registered' THEN
+                    IF OLD.catalogue_media_id IS NOT NULL OR NEW.catalogue_media_id IS NULL THEN
+                        RAISE EXCEPTION 'R7 registration outcome is invalid' USING ERRCODE = '23514';
+                    END IF;
+                ELSIF NEW.catalogue_media_id IS DISTINCT FROM OLD.catalogue_media_id THEN
+                    RAISE EXCEPTION 'R7 registration outcome edge is invalid' USING ERRCODE = '23514';
+                END IF;
+            ELSIF TG_TABLE_NAME IN ('r7_cleanup_events', 'r7_rollback_events') THEN
+                IF OLD.state = 'executing' AND NEW.state IN ('completed', 'partial', 'failed') THEN
+                    IF OLD.result_fingerprint IS NOT NULL OR OLD.residual_count IS NOT NULL
+                       OR octet_length(NEW.result_fingerprint) <> 32
+                       OR NEW.residual_count IS NULL OR NEW.residual_count < 0
+                       OR (NEW.state = 'completed' AND NEW.residual_count <> 0)
+                       OR (NEW.state = 'partial' AND NEW.residual_count = 0) THEN
+                        RAISE EXCEPTION 'R7 compensation outcome is invalid'
+                            USING ERRCODE = '23514';
+                    END IF;
+                ELSIF NEW.result_fingerprint IS DISTINCT FROM OLD.result_fingerprint
+                   OR NEW.residual_count IS DISTINCT FROM OLD.residual_count THEN
+                    RAISE EXCEPTION 'R7 compensation outcome edge is invalid'
+                        USING ERRCODE = '23514';
+                END IF;
+            END IF;
+
+            SELECT actor_kind, authority_kind, user_id, non_user_identity, operation_kind
+              INTO actor FROM r7_operation_actors WHERE id = NEW.last_transition_actor_id;
+            IF NOT FOUND OR actor.operation_kind IS DISTINCT FROM expected_operation THEN
+                RAISE EXCEPTION 'R7 transition actor operation is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+            IF TG_TABLE_NAME = 'r7_media_recovery_jobs' THEN
+                IF (OLD.state = 'draft' AND NEW.state = 'ready')
+                   OR NEW.state = 'cancel_requested' THEN
+                    actor_valid := actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
+                        AND EXISTS (SELECT 1 FROM users u WHERE u.id = actor.user_id
+                            AND u.status = 'active' AND u.is_owner_admin);
+                ELSE
+                    actor_valid := actor.actor_kind = 'service'
+                        AND actor.non_user_identity = 'r7-orchestrator';
+                END IF;
+            ELSIF TG_TABLE_NAME IN ('r7_render_handoffs', 'r7_candidate_registration_operations') THEN
+                actor_valid := actor.actor_kind = 'service'
+                    AND actor.non_user_identity = 'r7-orchestrator';
+            ELSIF TG_TABLE_NAME = 'r7_render_attempts' THEN
+                actor_valid := (actor.actor_kind = 'service'
+                        AND actor.non_user_identity = 'r7-orchestrator')
+                    OR (actor.actor_kind = 'worker'
+                        AND actor.non_user_identity = 'r7-ingress-worker');
+            ELSIF TG_TABLE_NAME = 'r7_external_result_receipts' THEN
+                actor_valid := actor.actor_kind = 'worker'
+                    AND actor.non_user_identity = 'r7-ingress-worker';
+            ELSIF TG_TABLE_NAME = 'r7_correction_requests' THEN
+                IF NEW.state = 'consumed' THEN
+                    actor_valid := actor.actor_kind = 'service'
+                        AND actor.non_user_identity = 'r7-orchestrator';
+                ELSE
+                    actor_valid := actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
+                        AND EXISTS (SELECT 1 FROM users u WHERE u.id = actor.user_id
+                            AND u.status = 'active' AND u.is_owner_admin);
+                END IF;
+            ELSIF TG_TABLE_NAME = 'r7_cleanup_events' THEN
+                actor_valid := (actor.actor_kind = 'worker'
+                        AND actor.non_user_identity = 'r7-ingress-worker')
+                    OR (actor.actor_kind = 'system_recovery'
+                        AND actor.non_user_identity = 'r7-recovery')
+                    OR (actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
+                        AND EXISTS (SELECT 1 FROM users u WHERE u.id = actor.user_id
+                            AND u.status = 'active' AND u.is_owner_admin));
+            ELSIF TG_TABLE_NAME = 'r7_rollback_events' THEN
+                actor_valid := (actor.actor_kind = 'system_recovery'
+                        AND actor.non_user_identity = 'r7-recovery')
+                    OR (actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
+                        AND EXISTS (SELECT 1 FROM users u WHERE u.id = actor.user_id
+                            AND u.status = 'active' AND u.is_owner_admin));
+            END IF;
+            IF NOT actor_valid THEN
+                RAISE EXCEPTION 'R7 transition actor authority is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql
+        """
+    )
     for table_name in mutable_tables:
+        op.execute(
+            f"CREATE TRIGGER trg_{table_name}_initial_state "
+            f"BEFORE INSERT ON {table_name} "
+            "FOR EACH ROW EXECUTE FUNCTION r7_validate_initial_state()"
+        )
         op.execute(
             f"CREATE TRIGGER trg_{table_name}_state_transition "
             f"BEFORE UPDATE ON {table_name} "
             "FOR EACH ROW EXECUTE FUNCTION r7_validate_state_transition()"
         )
+    op.execute(
+        """
+        CREATE FUNCTION r7_validate_lineage() RETURNS trigger AS $$
+        DECLARE
+            valid boolean := false;
+            expected_operation text;
+            correction_id uuid;
+        BEGIN
+            CASE TG_TABLE_NAME
+                WHEN 'r7_subject_identity_versions' THEN
+                    expected_operation := 'subject_record';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_media_recovery_jobs j
+                        WHERE j.id = NEW.job_id
+                          AND j.catalogue_item_id = NEW.catalogue_item_id
+                    ) AND (
+                        NEW.supersedes_id IS NULL OR EXISTS (
+                            SELECT 1 FROM r7_subject_identity_versions p
+                            WHERE p.id = NEW.supersedes_id AND p.job_id = NEW.job_id
+                              AND p.catalogue_item_id = NEW.catalogue_item_id
+                              AND p.version_number < NEW.version_number
+                        )
+                    );
+                WHEN 'r7_source_reference_versions' THEN
+                    expected_operation := 'source_reference_record';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_subject_identity_versions s
+                        WHERE s.id = NEW.subject_identity_version_id AND s.job_id = NEW.job_id
+                    ) AND (
+                        NEW.supersedes_id IS NULL OR EXISTS (
+                            SELECT 1 FROM r7_source_reference_versions p
+                            WHERE p.id = NEW.supersedes_id AND p.job_id = NEW.job_id
+                              AND p.subject_identity_version_id = NEW.subject_identity_version_id
+                              AND p.reference_key = NEW.reference_key
+                              AND p.version_number < NEW.version_number
+                        )
+                    );
+                WHEN 'r7_rights_dispositions' THEN
+                    expected_operation := 'rights_disposition_record';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_source_reference_versions s
+                        WHERE s.id = NEW.source_reference_version_id
+                    ) AND (
+                        NEW.supersedes_id IS NULL OR EXISTS (
+                            SELECT 1 FROM r7_rights_dispositions p
+                            WHERE p.id = NEW.supersedes_id
+                              AND p.source_reference_version_id = NEW.source_reference_version_id
+                              AND p.version_number < NEW.version_number
+                        )
+                    );
+                WHEN 'r7_generation_packets' THEN
+                    expected_operation := 'packet_record';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_subject_identity_versions s
+                        WHERE s.id = NEW.subject_identity_version_id AND s.job_id = NEW.job_id
+                    ) AND (
+                        NEW.supersedes_id IS NULL OR EXISTS (
+                            SELECT 1 FROM r7_generation_packets p
+                            WHERE p.id = NEW.supersedes_id AND p.job_id = NEW.job_id
+                              AND p.subject_identity_version_id = NEW.subject_identity_version_id
+                              AND p.packet_version < NEW.packet_version
+                        )
+                    );
+                WHEN 'r7_generation_packet_references' THEN
+                    valid := EXISTS (
+                        SELECT 1
+                        FROM r7_generation_packets p
+                        JOIN r7_source_reference_versions s
+                          ON s.id = NEW.source_reference_version_id
+                         AND s.job_id = p.job_id
+                         AND s.subject_identity_version_id = p.subject_identity_version_id
+                        JOIN r7_rights_dispositions r
+                          ON r.id = NEW.rights_disposition_id
+                         AND r.source_reference_version_id = s.id
+                        WHERE p.id = NEW.packet_id
+                    );
+                WHEN 'r7_render_attempts' THEN
+                    expected_operation := 'attempt_transition';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_generation_packets p
+                        WHERE p.id = NEW.generation_packet_id AND p.job_id = NEW.job_id
+                          AND p.packet_checksum = NEW.packet_checksum
+                    );
+                    IF valid AND NEW.correction_request_id IS NOT NULL THEN
+                        IF EXISTS (
+                            SELECT 1 FROM r7_correction_requests c
+                            WHERE c.id = NEW.correction_request_id
+                              AND c.failed_attempt_id = NEW.id
+                              AND c.job_id = NEW.job_id
+                        ) THEN
+                            valid := NEW.state = 'correction_required';
+                        ELSE
+                            valid := EXISTS (
+                                SELECT 1
+                                FROM r7_correction_requests c
+                                JOIN r7_render_attempts failed
+                                  ON failed.id = c.failed_attempt_id
+                                 AND failed.job_id = c.job_id
+                                 AND failed.generation_packet_id = NEW.generation_packet_id
+                                WHERE c.id = NEW.correction_request_id
+                                  AND c.job_id = NEW.job_id
+                                  AND c.state IN ('accepted', 'consumed')
+                                  AND NEW.ordinal = failed.ordinal + 1
+                                  AND NEW.attempt_ceiling = c.next_attempt_ceiling
+                            );
+                        END IF;
+                    END IF;
+                WHEN 'r7_render_handoffs' THEN
+                    expected_operation := 'handoff_transition';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_render_attempts a
+                        JOIN r7_generation_packets p
+                          ON p.id = NEW.generation_packet_id
+                         AND p.id = a.generation_packet_id
+                         AND p.job_id = NEW.job_id
+                        WHERE a.id = NEW.attempt_id AND a.job_id = NEW.job_id
+                          AND p.packet_checksum = NEW.expected_packet_checksum
+                    );
+                WHEN 'r7_external_result_receipts' THEN
+                    expected_operation := 'result_transition';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_render_attempts a
+                        JOIN r7_render_handoffs h
+                          ON h.id = NEW.handoff_id AND h.attempt_id = a.id
+                         AND h.job_id = NEW.job_id
+                        WHERE a.id = NEW.attempt_id AND a.job_id = NEW.job_id
+                    );
+                WHEN 'r7_technical_qa_results' THEN
+                    expected_operation := 'technical_qa_record';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_external_result_receipts r
+                        WHERE r.id = NEW.external_result_id AND r.job_id = NEW.job_id
+                          AND r.output_checksum = NEW.result_checksum
+                    ) AND (
+                        NEW.supersedes_id IS NULL OR EXISTS (
+                            SELECT 1 FROM r7_technical_qa_results p
+                            WHERE p.id = NEW.supersedes_id AND p.job_id = NEW.job_id
+                              AND p.external_result_id = NEW.external_result_id
+                        )
+                    );
+                WHEN 'r7_factual_visual_qa_results' THEN
+                    expected_operation := 'factual_qa_record';
+                    valid := EXISTS (
+                        SELECT 1
+                        FROM r7_external_result_receipts r
+                        JOIN r7_render_attempts a
+                          ON a.id = r.attempt_id AND a.job_id = NEW.job_id
+                        JOIN r7_generation_packets p
+                          ON p.id = NEW.generation_packet_id
+                         AND p.id = a.generation_packet_id
+                         AND p.job_id = NEW.job_id
+                        JOIN r7_subject_identity_versions s
+                          ON s.id = NEW.subject_identity_version_id
+                         AND s.id = p.subject_identity_version_id
+                         AND s.job_id = NEW.job_id
+                        WHERE r.id = NEW.external_result_id AND r.job_id = NEW.job_id
+                          AND r.output_checksum = NEW.result_checksum
+                          AND p.packet_checksum = NEW.packet_checksum
+                          AND s.identity_fingerprint = NEW.subject_fingerprint
+                    ) AND (
+                        NEW.supersedes_id IS NULL OR EXISTS (
+                            SELECT 1 FROM r7_factual_visual_qa_results p
+                            WHERE p.id = NEW.supersedes_id AND p.job_id = NEW.job_id
+                              AND p.external_result_id = NEW.external_result_id
+                              AND p.subject_identity_version_id = NEW.subject_identity_version_id
+                              AND p.generation_packet_id = NEW.generation_packet_id
+                        )
+                    );
+                WHEN 'r7_correction_requests' THEN
+                    expected_operation := 'correction_transition';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_render_attempts a
+                        WHERE a.id = NEW.failed_attempt_id AND a.job_id = NEW.job_id
+                          AND a.state IN ('qa_pending', 'correction_required')
+                    ) AND (
+                        NEW.technical_qa_result_id IS NULL OR EXISTS (
+                            SELECT 1 FROM r7_technical_qa_results q
+                            JOIN r7_external_result_receipts r ON r.id = q.external_result_id
+                            WHERE q.id = NEW.technical_qa_result_id AND q.job_id = NEW.job_id
+                              AND r.attempt_id = NEW.failed_attempt_id
+                        )
+                    ) AND (
+                        NEW.factual_visual_qa_result_id IS NULL OR EXISTS (
+                            SELECT 1 FROM r7_factual_visual_qa_results q
+                            JOIN r7_external_result_receipts r ON r.id = q.external_result_id
+                            WHERE q.id = NEW.factual_visual_qa_result_id AND q.job_id = NEW.job_id
+                              AND r.attempt_id = NEW.failed_attempt_id
+                        )
+                    );
+                WHEN 'r7_candidate_registration_operations' THEN
+                    expected_operation := 'candidate_registration_transition';
+                    valid := EXISTS (
+                        SELECT 1
+                        FROM r7_media_recovery_jobs j
+                        JOIN r7_external_result_receipts r
+                          ON r.id = NEW.external_result_id AND r.job_id = NEW.job_id
+                        JOIN r7_technical_qa_results tq
+                          ON tq.id = NEW.technical_qa_result_id
+                         AND tq.job_id = NEW.job_id AND tq.external_result_id = r.id
+                        JOIN r7_factual_visual_qa_results fq
+                          ON fq.id = NEW.factual_visual_qa_result_id
+                         AND fq.job_id = NEW.job_id AND fq.external_result_id = r.id
+                        JOIN r7_subject_identity_versions s
+                          ON s.id = fq.subject_identity_version_id
+                         AND s.job_id = NEW.job_id
+                        WHERE j.id = NEW.job_id AND j.catalogue_item_id = NEW.catalogue_item_id
+                          AND r.output_checksum = NEW.expected_output_checksum
+                          AND s.facts_fingerprint = NEW.expected_item_facts_fingerprint
+                    ) AND (
+                        NEW.catalogue_media_id IS NULL OR EXISTS (
+                            SELECT 1 FROM catalogue_media m
+                            WHERE m.id = NEW.catalogue_media_id
+                              AND m.catalogue_item_id = NEW.catalogue_item_id
+                        )
+                    );
+                WHEN 'r7_reviewer_recommendations' THEN
+                    expected_operation := 'reviewer_recommendation_record';
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_candidate_registration_operations r
+                        WHERE r.id = NEW.candidate_registration_id
+                          AND r.job_id = NEW.job_id AND r.state = 'registered'
+                          AND r.catalogue_media_id = NEW.catalogue_media_id
+                    ) AND (
+                        NEW.supersedes_id IS NULL OR EXISTS (
+                            SELECT 1 FROM r7_reviewer_recommendations p
+                            WHERE p.id = NEW.supersedes_id AND p.job_id = NEW.job_id
+                              AND p.candidate_registration_id = NEW.candidate_registration_id
+                              AND p.catalogue_media_id = NEW.catalogue_media_id
+                        )
+                    ) AND EXISTS (
+                        SELECT 1 FROM r7_operation_actors a JOIN users u ON u.id = a.user_id
+                        WHERE a.id = NEW.created_by_actor_id
+                          AND a.operation_kind = 'reviewer_recommendation_record'
+                          AND a.actor_kind = 'user' AND a.authority_kind = 'reviewer'
+                          AND u.status = 'active' AND u.is_catalogue_reviewer
+                    );
+                WHEN 'r7_cleanup_events' THEN
+                    expected_operation := 'cleanup_transition';
+                    valid := NEW.candidate_registration_id IS NULL OR EXISTS (
+                        SELECT 1 FROM r7_candidate_registration_operations r
+                        WHERE r.id = NEW.candidate_registration_id AND r.job_id = NEW.job_id
+                    );
+                WHEN 'r7_rollback_events' THEN
+                    expected_operation := 'rollback_transition';
+                    valid := (NEW.candidate_registration_id IS NULL OR EXISTS (
+                        SELECT 1 FROM r7_candidate_registration_operations r
+                        WHERE r.id = NEW.candidate_registration_id AND r.job_id = NEW.job_id
+                    )) AND (NEW.cleanup_event_id IS NULL OR EXISTS (
+                        SELECT 1 FROM r7_cleanup_events c
+                        WHERE c.id = NEW.cleanup_event_id AND c.job_id = NEW.job_id
+                          AND c.candidate_registration_id IS NOT DISTINCT FROM
+                              NEW.candidate_registration_id
+                    ));
+                WHEN 'r7_state_transition_audits' THEN
+                    valid := EXISTS (
+                        SELECT 1 FROM r7_operation_actors a
+                        WHERE a.id = NEW.actor_id AND a.operation_kind = NEW.operation_kind
+                    ) AND (
+                        (NEW.resource_kind = 'job' AND NEW.resource_id = NEW.job_id
+                         AND EXISTS (SELECT 1 FROM r7_media_recovery_jobs r
+                                     WHERE r.id = NEW.resource_id))
+                        OR (NEW.resource_kind = 'handoff' AND EXISTS (
+                            SELECT 1 FROM r7_render_handoffs r WHERE r.id = NEW.resource_id
+                              AND r.job_id = NEW.job_id))
+                        OR (NEW.resource_kind = 'attempt' AND EXISTS (
+                            SELECT 1 FROM r7_render_attempts r WHERE r.id = NEW.resource_id
+                              AND r.job_id = NEW.job_id))
+                        OR (NEW.resource_kind = 'external_result' AND EXISTS (
+                            SELECT 1 FROM r7_external_result_receipts r
+                            WHERE r.id = NEW.resource_id AND r.job_id = NEW.job_id))
+                        OR (NEW.resource_kind = 'correction' AND EXISTS (
+                            SELECT 1 FROM r7_correction_requests r WHERE r.id = NEW.resource_id
+                              AND r.job_id = NEW.job_id))
+                        OR (NEW.resource_kind = 'candidate_registration' AND EXISTS (
+                            SELECT 1 FROM r7_candidate_registration_operations r
+                            WHERE r.id = NEW.resource_id AND r.job_id = NEW.job_id))
+                        OR (NEW.resource_kind = 'cleanup' AND EXISTS (
+                            SELECT 1 FROM r7_cleanup_events r WHERE r.id = NEW.resource_id
+                              AND r.job_id = NEW.job_id))
+                        OR (NEW.resource_kind = 'rollback' AND EXISTS (
+                            SELECT 1 FROM r7_rollback_events r WHERE r.id = NEW.resource_id
+                              AND r.job_id = NEW.job_id))
+                    );
+                ELSE
+                    RAISE EXCEPTION 'R7 lineage table is unsupported' USING ERRCODE = '23514';
+            END CASE;
+
+            IF NOT valid THEN
+                RAISE EXCEPTION 'R7 lineage is invalid for %', TG_TABLE_NAME
+                    USING ERRCODE = '23514';
+            END IF;
+            IF expected_operation IS NOT NULL
+               AND TG_TABLE_NAME <> 'r7_reviewer_recommendations'
+               AND NOT EXISTS (
+                    SELECT 1 FROM r7_operation_actors a
+                    WHERE a.id = ((to_jsonb(NEW) ->> 'created_by_actor_id')::uuid)
+                      AND a.operation_kind = expected_operation
+               ) THEN
+                RAISE EXCEPTION 'R7 lineage actor operation is invalid for %', TG_TABLE_NAME
+                    USING ERRCODE = '23514';
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql
+        """
+    )
+    lineage_tables = (
+        "r7_subject_identity_versions",
+        "r7_source_reference_versions",
+        "r7_rights_dispositions",
+        "r7_generation_packets",
+        "r7_generation_packet_references",
+        "r7_render_attempts",
+        "r7_render_handoffs",
+        "r7_external_result_receipts",
+        "r7_technical_qa_results",
+        "r7_factual_visual_qa_results",
+        "r7_correction_requests",
+        "r7_candidate_registration_operations",
+        "r7_reviewer_recommendations",
+        "r7_cleanup_events",
+        "r7_rollback_events",
+        "r7_state_transition_audits",
+    )
+    for table_name in lineage_tables:
+        op.execute(
+            f"CREATE TRIGGER trg_{table_name}_lineage "
+            f"BEFORE INSERT OR UPDATE ON {table_name} "
+            "FOR EACH ROW EXECUTE FUNCTION r7_validate_lineage()"
+        )
+    op.execute(
+        """
+        CREATE FUNCTION r7_validate_correction_attempt_cardinality() RETURNS trigger AS $$
+        DECLARE
+            correction_id uuid;
+            correction_state text;
+            failed_id uuid;
+            failed_link_count integer;
+            successor_count integer;
+        BEGIN
+            IF TG_TABLE_NAME = 'r7_correction_requests' THEN
+                correction_id := NEW.id;
+            ELSE
+                correction_id := NEW.correction_request_id;
+                IF correction_id IS NULL AND TG_OP = 'UPDATE' THEN
+                    correction_id := OLD.correction_request_id;
+                END IF;
+            END IF;
+            IF correction_id IS NULL THEN
+                RETURN NULL;
+            END IF;
+            SELECT c.state, c.failed_attempt_id INTO correction_state, failed_id
+              FROM r7_correction_requests c WHERE c.id = correction_id;
+            IF NOT FOUND THEN
+                RAISE EXCEPTION 'R7 correction attempt lineage is missing'
+                    USING ERRCODE = '23514';
+            END IF;
+            SELECT count(*) INTO failed_link_count FROM r7_render_attempts
+             WHERE id = failed_id AND correction_request_id = correction_id
+               AND state = 'correction_required';
+            SELECT count(*) INTO successor_count FROM r7_render_attempts
+             WHERE correction_request_id = correction_id AND id <> failed_id;
+            IF failed_link_count <> 1
+               OR (correction_state = 'consumed' AND successor_count <> 1)
+               OR (correction_state <> 'consumed' AND successor_count <> 0) THEN
+                RAISE EXCEPTION 'R7 correction attempt cardinality is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+            RETURN NULL;
+        END;
+        $$ LANGUAGE plpgsql
+        """
+    )
+    op.execute(
+        "CREATE CONSTRAINT TRIGGER trg_r7_correction_attempt_cardinality "
+        "AFTER INSERT OR UPDATE ON r7_correction_requests DEFERRABLE INITIALLY DEFERRED "
+        "FOR EACH ROW EXECUTE FUNCTION r7_validate_correction_attempt_cardinality()"
+    )
+    op.execute(
+        "CREATE CONSTRAINT TRIGGER trg_r7_attempt_correction_cardinality "
+        "AFTER INSERT OR UPDATE ON r7_render_attempts DEFERRABLE INITIALLY DEFERRED "
+        "FOR EACH ROW EXECUTE FUNCTION r7_validate_correction_attempt_cardinality()"
+    )
     # ### end Alembic commands ###
 
 
@@ -1503,6 +2219,10 @@ def downgrade() -> None:
     op.drop_index("ix_r7_actor_user_created", table_name="r7_operation_actors")
     op.drop_index("ix_r7_actor_non_user_created", table_name="r7_operation_actors")
     op.drop_table("r7_operation_actors")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_correction_attempt_cardinality()")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_lineage()")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_initial_state()")
     op.execute("DROP FUNCTION IF EXISTS r7_validate_state_transition()")
+    op.execute("DROP FUNCTION IF EXISTS r7_state_transition_allowed(text, text, text)")
     op.execute("DROP FUNCTION IF EXISTS r7_reject_immutable_mutation()")
     # ### end Alembic commands ###

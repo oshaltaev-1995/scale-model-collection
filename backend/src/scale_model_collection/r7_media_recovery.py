@@ -7,12 +7,14 @@ CatalogueMedia registration execution, or publication command.
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import re
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 from typing import Any, Final, Protocol, TypeVar, cast
+from urllib.parse import SplitResult, urlsplit, urlunsplit
 from uuid import UUID
 
 from sqlalchemy import select
@@ -25,6 +27,7 @@ from scale_model_collection.r7_models import (
     R7CleanupEvent,
     R7CorrectionRequest,
     R7ExternalResultReceipt,
+    R7GenerationPacket,
     R7MediaRecoveryJob,
     R7OperationActor,
     R7RenderAttempt,
@@ -236,17 +239,10 @@ ATTEMPT_STATE_MACHINE = R7StateMachine(
                 R7AttemptState.FAILED,
             }
         ),
-        R7AttemptState.CORRECTION_REQUIRED: frozenset(
-            {
-                R7AttemptState.COMPLETED,
-                R7AttemptState.REJECTED,
-                R7AttemptState.CANCELLED,
-                R7AttemptState.FAILED,
-            }
-        ),
     },
     terminal=frozenset(
         {
+            R7AttemptState.CORRECTION_REQUIRED,
             R7AttemptState.COMPLETED,
             R7AttemptState.REJECTED,
             R7AttemptState.CANCELLED,
@@ -416,6 +412,52 @@ class R7OperationRequest:
     authorization_reference: str
     audit_correlation_id: UUID
     failure_code: str | None = None
+    outcome: R7TransitionOutcome | None = None
+
+
+@dataclass(frozen=True)
+class R7HandoffDispatchOutcome:
+    """Receipt binding written exactly when a prepared handoff is dispatched."""
+
+    provider_receipt_fingerprint: bytes
+
+
+@dataclass(frozen=True)
+class R7ExternalResultQuarantineOutcome:
+    """Quarantine locator binding written on received -> quarantined."""
+
+    quarantine_locator_fingerprint: bytes
+
+
+@dataclass(frozen=True)
+class R7AttemptCorrectionOutcome:
+    """Exact correction request bound to the attempt that needs correction."""
+
+    correction_request_id: UUID
+
+
+@dataclass(frozen=True)
+class R7CandidateRegistrationOutcome:
+    """Exact CatalogueMedia row produced by registering one candidate."""
+
+    catalogue_media_id: UUID
+
+
+@dataclass(frozen=True)
+class R7CompensationOutcome:
+    """Bounded cleanup/rollback result written on an executing terminal edge."""
+
+    result_fingerprint: bytes
+    residual_count: int
+
+
+R7TransitionOutcome = (
+    R7HandoffDispatchOutcome
+    | R7ExternalResultQuarantineOutcome
+    | R7AttemptCorrectionOutcome
+    | R7CandidateRegistrationOutcome
+    | R7CompensationOutcome
+)
 
 
 @dataclass(frozen=True)
@@ -434,6 +476,7 @@ NON_USER_ALLOWLIST: Final[dict[tuple[R7ActorKind, str], frozenset[R7OperationKin
             R7OperationKind.JOB_TRANSITION,
             R7OperationKind.HANDOFF_TRANSITION,
             R7OperationKind.ATTEMPT_TRANSITION,
+            R7OperationKind.CORRECTION_TRANSITION,
             R7OperationKind.CANDIDATE_REGISTRATION_TRANSITION,
         }
     ),
@@ -499,6 +542,8 @@ class R7AuthorityPolicy:
         target = self._state_member(machine, request.target_state)
         if not machine.allows(current, target):
             raise R7InvalidTransition("transition_not_allowed")
+        self._validate_failure_shape(request)
+        self._validate_outcome(request)
         self._authorize_transition_actor(principal, request)
 
     def authorize_evidence(
@@ -571,13 +616,11 @@ class R7AuthorityPolicy:
                 service or recovery
             ):
                 raise R7AuthorityDenied("job_execution_service_required")
-        elif request.resource_kind == R7ResourceKind.HANDOFF and not (service or recovery):
+        elif request.resource_kind == R7ResourceKind.HANDOFF and not service:
             raise R7AuthorityDenied("handoff_service_required")
-        elif request.resource_kind == R7ResourceKind.ATTEMPT and not (
-            service or worker or recovery
-        ):
+        elif request.resource_kind == R7ResourceKind.ATTEMPT and not (service or worker):
             raise R7AuthorityDenied("attempt_operation_denied")
-        elif request.resource_kind == R7ResourceKind.EXTERNAL_RESULT and not (worker or recovery):
+        elif request.resource_kind == R7ResourceKind.EXTERNAL_RESULT and not worker:
             raise R7AuthorityDenied("result_worker_required")
         elif request.resource_kind == R7ResourceKind.CORRECTION:
             if request.target_state in {R7CorrectionState.ACCEPTED, R7CorrectionState.REJECTED}:
@@ -585,16 +628,122 @@ class R7AuthorityPolicy:
                     raise R7AuthorityDenied("correction_owner_required")
             elif request.target_state == R7CorrectionState.CONSUMED and not service:
                 raise R7AuthorityDenied("correction_service_required")
-            elif request.target_state == R7CorrectionState.CANCELLED and not (owner or recovery):
+            elif request.target_state == R7CorrectionState.CANCELLED and not owner:
                 raise R7AuthorityDenied("correction_cancel_denied")
-        elif request.resource_kind == R7ResourceKind.CANDIDATE_REGISTRATION and not (
-            service or recovery
-        ):
+        elif request.resource_kind == R7ResourceKind.CANDIDATE_REGISTRATION and not service:
             raise R7AuthorityDenied("registration_service_required")
         elif request.resource_kind == R7ResourceKind.CLEANUP and not (owner or worker or recovery):
             raise R7AuthorityDenied("cleanup_operation_denied")
         elif request.resource_kind == R7ResourceKind.ROLLBACK and not (owner or recovery):
             raise R7AuthorityDenied("rollback_operation_denied")
+
+    @staticmethod
+    def _validate_failure_shape(request: R7OperationRequest) -> None:
+        failure_targets: Final[dict[R7ResourceKind, frozenset[str]]] = {
+            R7ResourceKind.JOB: frozenset({R7JobState.FAILED}),
+            R7ResourceKind.HANDOFF: frozenset({R7HandoffState.TIMED_OUT, R7HandoffState.FAILED}),
+            R7ResourceKind.ATTEMPT: frozenset({R7AttemptState.REJECTED, R7AttemptState.FAILED}),
+            R7ResourceKind.EXTERNAL_RESULT: frozenset(
+                {R7ExternalResultState.REJECTED, R7ExternalResultState.FAILED}
+            ),
+            R7ResourceKind.CORRECTION: frozenset(),
+            R7ResourceKind.CANDIDATE_REGISTRATION: frozenset(
+                {R7RegistrationState.FAILED, R7RegistrationState.CLEANUP_REQUIRED}
+            ),
+            R7ResourceKind.CLEANUP: frozenset(
+                {R7CompensationState.PARTIAL, R7CompensationState.FAILED}
+            ),
+            R7ResourceKind.ROLLBACK: frozenset(
+                {R7CompensationState.PARTIAL, R7CompensationState.FAILED}
+            ),
+        }
+        requires_failure = request.target_state in failure_targets[request.resource_kind]
+        if requires_failure != (request.failure_code is not None):
+            raise R7Conflict("failure_code_shape_invalid")
+        if request.failure_code is not None and not re.fullmatch(
+            r"[a-z0-9_]{1,80}", request.failure_code
+        ):
+            raise R7Conflict("failure_code_invalid")
+
+    @staticmethod
+    def _validate_outcome(request: R7OperationRequest) -> None:
+        expected_type: type[object] | None = None
+        if (
+            request.resource_kind == R7ResourceKind.HANDOFF
+            and request.expected_state == R7HandoffState.PREPARED
+            and request.target_state == R7HandoffState.DISPATCHED
+        ):
+            expected_type = R7HandoffDispatchOutcome
+        elif (
+            request.resource_kind == R7ResourceKind.EXTERNAL_RESULT
+            and request.expected_state == R7ExternalResultState.RECEIVED
+            and request.target_state == R7ExternalResultState.QUARANTINED
+        ):
+            expected_type = R7ExternalResultQuarantineOutcome
+        elif (
+            request.resource_kind == R7ResourceKind.ATTEMPT
+            and request.expected_state == R7AttemptState.QA_PENDING
+            and request.target_state == R7AttemptState.CORRECTION_REQUIRED
+        ):
+            expected_type = R7AttemptCorrectionOutcome
+        elif (
+            request.resource_kind == R7ResourceKind.CANDIDATE_REGISTRATION
+            and request.expected_state == R7RegistrationState.REGISTERING
+            and request.target_state == R7RegistrationState.REGISTERED
+        ):
+            expected_type = R7CandidateRegistrationOutcome
+        elif request.resource_kind in {R7ResourceKind.CLEANUP, R7ResourceKind.ROLLBACK} and (
+            request.expected_state == R7CompensationState.EXECUTING
+            and request.target_state
+            in {
+                R7CompensationState.COMPLETED,
+                R7CompensationState.PARTIAL,
+                R7CompensationState.FAILED,
+            }
+        ):
+            expected_type = R7CompensationOutcome
+
+        if expected_type is None:
+            if request.outcome is not None:
+                raise R7Conflict("transition_outcome_not_allowed")
+            return
+        if not isinstance(request.outcome, expected_type):
+            raise R7Conflict("transition_outcome_required")
+
+        outcome = request.outcome
+        if (
+            isinstance(
+                outcome,
+                (R7HandoffDispatchOutcome, R7ExternalResultQuarantineOutcome),
+            )
+            and len(
+                outcome.provider_receipt_fingerprint
+                if isinstance(outcome, R7HandoffDispatchOutcome)
+                else outcome.quarantine_locator_fingerprint
+            )
+            != 32
+        ):
+            raise R7Conflict("transition_outcome_fingerprint_invalid")
+        if (
+            isinstance(outcome, R7AttemptCorrectionOutcome)
+            and outcome.correction_request_id.int == 0
+        ):
+            raise R7Conflict("transition_outcome_identity_invalid")
+        if (
+            isinstance(outcome, R7CandidateRegistrationOutcome)
+            and outcome.catalogue_media_id.int == 0
+        ):
+            raise R7Conflict("transition_outcome_identity_invalid")
+        if isinstance(outcome, R7CompensationOutcome):
+            if len(outcome.result_fingerprint) != 32 or outcome.residual_count < 0:
+                raise R7Conflict("transition_outcome_shape_invalid")
+            if (
+                request.target_state == R7CompensationState.COMPLETED
+                and outcome.residual_count != 0
+            ):
+                raise R7Conflict("transition_outcome_shape_invalid")
+            if request.target_state == R7CompensationState.PARTIAL and outcome.residual_count == 0:
+                raise R7Conflict("transition_outcome_shape_invalid")
 
 
 def canonical_json_bytes(value: object) -> bytes:
@@ -613,6 +762,82 @@ def canonical_sha256(value: object) -> bytes:
     return hashlib.sha256(canonical_json_bytes(value)).digest()
 
 
+_URL_CONTROL_OR_SPACE = re.compile(r"[\x00-\x20\x7f]")
+_PERCENT_TRIPLET = re.compile(r"%[0-9A-Fa-f]{2}")
+
+
+def _canonical_percent_encoding(value: str) -> str:
+    """Preserve escaped bytes while normalizing only percent-triplet hex case."""
+
+    index = 0
+    parts: list[str] = []
+    while index < len(value):
+        if value[index] != "%":
+            parts.append(value[index])
+            index += 1
+            continue
+        triplet = value[index : index + 3]
+        if not _PERCENT_TRIPLET.fullmatch(triplet):
+            raise R7Conflict("source_url_percent_encoding_invalid")
+        parts.append("%" + triplet[1:].upper())
+        index += 3
+    return "".join(parts)
+
+
+def canonical_source_url(source_identifier: str) -> str:
+    """Canonicalize an HTTP(S) evidence URL without changing path/query meaning.
+
+    The contract uses Python's built-in IDNA codec for DNS names, lowercases only
+    scheme and host, removes the scheme's default port, preserves path/query case,
+    and uppercases percent-triplet hex without decoding it.  Userinfo, fragments,
+    control/space characters and backslashes are rejected as ambiguous evidence.
+    """
+
+    candidate = source_identifier.strip()
+    if (
+        not candidate
+        or _URL_CONTROL_OR_SPACE.search(candidate)
+        or "\\" in candidate
+        or "#" in candidate
+    ):
+        raise R7Conflict("source_url_invalid")
+    try:
+        parsed = urlsplit(candidate)
+        port = parsed.port
+        hostname = parsed.hostname
+    except (UnicodeError, ValueError) as exc:
+        raise R7Conflict("source_url_invalid") from exc
+    scheme = parsed.scheme.lower()
+    if scheme not in {"http", "https"} or not parsed.netloc or hostname is None:
+        raise R7Conflict("source_url_invalid")
+    if parsed.username is not None or parsed.password is not None:
+        raise R7Conflict("source_url_userinfo_forbidden")
+
+    try:
+        canonical_host = hostname.encode("idna").decode("ascii").lower()
+    except UnicodeError as exc:
+        raise R7Conflict("source_url_idna_invalid") from exc
+    if not canonical_host or canonical_host.startswith(".") or canonical_host.endswith("."):
+        raise R7Conflict("source_url_host_invalid")
+    if ":" in canonical_host:
+        try:
+            ipaddress.IPv6Address(canonical_host)
+        except ValueError as exc:
+            raise R7Conflict("source_url_host_invalid") from exc
+        canonical_host = f"[{canonical_host}]"
+    else:
+        labels = canonical_host.split(".")
+        if len(canonical_host) > 253 or any(
+            not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label) for label in labels
+        ):
+            raise R7Conflict("source_url_host_invalid")
+    default_port = (scheme == "http" and port == 80) or (scheme == "https" and port == 443)
+    netloc = canonical_host if port is None or default_port else f"{canonical_host}:{port}"
+    path = _canonical_percent_encoding(parsed.path or "/")
+    query = _canonical_percent_encoding(parsed.query)
+    return urlunsplit(SplitResult(scheme, netloc, path, query, ""))
+
+
 def canonical_reference_record_checksum(
     *,
     source_identifier: str,
@@ -628,7 +853,7 @@ def canonical_reference_record_checksum(
 
     normalized_identifier = source_identifier.strip()
     if source_type == "url":
-        normalized_identifier = normalized_identifier.casefold()
+        normalized_identifier = canonical_source_url(normalized_identifier)
     return canonical_sha256(
         {
             "accessed_on": accessed_on,
@@ -664,6 +889,24 @@ class R7ReplayResult:
     replayed: bool
 
 
+@dataclass(frozen=True)
+class R7ConsumeCorrectionCommand:
+    job_id: UUID
+    correction_request_id: UUID
+    expected_version: int
+    idempotency_key: UUID
+    request_fingerprint: bytes
+    authorization_reference: str
+    audit_correlation_id: UUID
+
+
+@dataclass(frozen=True)
+class R7CorrectionConsumptionResult:
+    correction: R7CorrectionRequest
+    next_attempt: R7RenderAttempt
+    replayed: bool
+
+
 class R7MutableMixinProtocol(Protocol):
     id: UUID
     job_id: UUID
@@ -678,6 +921,67 @@ class R7MutableMixinProtocol(Protocol):
     last_transition_from_state: str | None
     last_transition_at: Any
     failure_code: str | None
+
+
+def _outcome_fingerprint_value(outcome: R7TransitionOutcome | None) -> object:
+    if outcome is None:
+        return None
+    if isinstance(outcome, R7HandoffDispatchOutcome):
+        return {"provider_receipt_fingerprint": outcome.provider_receipt_fingerprint.hex()}
+    if isinstance(outcome, R7ExternalResultQuarantineOutcome):
+        return {"quarantine_locator_fingerprint": outcome.quarantine_locator_fingerprint.hex()}
+    if isinstance(outcome, R7AttemptCorrectionOutcome):
+        return {"correction_request_id": str(outcome.correction_request_id)}
+    if isinstance(outcome, R7CandidateRegistrationOutcome):
+        return {"catalogue_media_id": str(outcome.catalogue_media_id)}
+    return {
+        "residual_count": outcome.residual_count,
+        "result_fingerprint": outcome.result_fingerprint.hex(),
+    }
+
+
+def transition_request_fingerprint(request: R7OperationRequest) -> bytes:
+    """Bind replay identity to both the caller request and typed edge outcome."""
+
+    return canonical_sha256(
+        {
+            "audit_correlation_id": str(request.audit_correlation_id),
+            "authorization_reference": request.authorization_reference,
+            "base_request_fingerprint": request.request_fingerprint.hex(),
+            "expected_state": request.expected_state,
+            "expected_version": request.expected_version,
+            "failure_code": request.failure_code,
+            "idempotency_key": str(request.idempotency_key),
+            "job_id": str(request.job_id),
+            "operation_kind": request.operation_kind,
+            "outcome": _outcome_fingerprint_value(request.outcome),
+            "resource_id": str(request.resource_id),
+            "resource_kind": request.resource_kind,
+            "target_state": request.target_state,
+            "version": 1,
+        }
+    )
+
+
+def _apply_transition_outcome(
+    row: R7MutableMixinProtocol, outcome: R7TransitionOutcome | None
+) -> None:
+    if isinstance(outcome, R7HandoffDispatchOutcome):
+        cast(
+            R7RenderHandoff, row
+        ).provider_receipt_fingerprint = outcome.provider_receipt_fingerprint
+    elif isinstance(outcome, R7ExternalResultQuarantineOutcome):
+        cast(
+            R7ExternalResultReceipt, row
+        ).quarantine_locator_fingerprint = outcome.quarantine_locator_fingerprint
+    elif isinstance(outcome, R7AttemptCorrectionOutcome):
+        cast(R7RenderAttempt, row).correction_request_id = outcome.correction_request_id
+    elif isinstance(outcome, R7CandidateRegistrationOutcome):
+        cast(R7CandidateRegistrationOperation, row).catalogue_media_id = outcome.catalogue_media_id
+    elif isinstance(outcome, R7CompensationOutcome):
+        compensation = cast(R7CleanupEvent | R7RollbackEvent, row)
+        compensation.result_fingerprint = outcome.result_fingerprint
+        compensation.residual_count = outcome.residual_count
 
 
 RESOURCE_MODEL.update(
@@ -817,10 +1121,11 @@ class R7FoundationRepository:
         # idempotency key must never turn a denied actor into a successful caller.
         principal = await self.principal(session, actor)
         self.policy.authorize(principal, request)
+        effective_fingerprint = transition_request_fingerprint(request)
 
         if row.last_transition_idempotency_key == request.idempotency_key:
             if (
-                row.last_transition_fingerprint == request.request_fingerprint
+                row.last_transition_fingerprint == effective_fingerprint
                 and row.last_transition_from_state == request.expected_state
                 and row.state == request.target_state
                 and row.lock_version == request.expected_version + 1
@@ -830,19 +1135,15 @@ class R7FoundationRepository:
         if row.state != request.expected_state or row.lock_version != request.expected_version:
             raise R7Conflict("stale_state_version")
 
-        if request.failure_code is not None and not re.fullmatch(
-            r"[a-z0-9_]{1,80}", request.failure_code
-        ):
-            raise R7Conflict("failure_code_invalid")
-
         from_state = row.state
         from_version = row.lock_version
+        _apply_transition_outcome(row, request.outcome)
         row.state = request.target_state
         row.lock_version += 1
         row.last_transition_actor_id = actor.id
         row.last_audit_correlation_id = request.audit_correlation_id
         row.last_transition_idempotency_key = request.idempotency_key
-        row.last_transition_fingerprint = request.request_fingerprint
+        row.last_transition_fingerprint = effective_fingerprint
         row.last_transition_from_state = from_state
         row.last_transition_at = datetime.now().astimezone()
         row.failure_code = request.failure_code
@@ -858,7 +1159,7 @@ class R7FoundationRepository:
                 from_version=from_version,
                 to_version=row.lock_version,
                 idempotency_key=request.idempotency_key,
-                request_fingerprint=request.request_fingerprint,
+                request_fingerprint=effective_fingerprint,
                 authorization_reference=request.authorization_reference,
                 audit_correlation_id=request.audit_correlation_id,
                 outcome_code="transition_applied",
@@ -866,3 +1167,127 @@ class R7FoundationRepository:
         )
         await session.flush()
         return row, False
+
+    async def consume_correction_and_create_attempt(
+        self,
+        session: AsyncSession,
+        *,
+        correction_actor: R7OperationActor,
+        attempt_actor: R7OperationActor,
+        command: R7ConsumeCorrectionCommand,
+    ) -> R7CorrectionConsumptionResult:
+        """Consume one accepted correction and create its sole successor attempt atomically."""
+
+        correction = await session.scalar(
+            select(R7CorrectionRequest)
+            .where(R7CorrectionRequest.id == command.correction_request_id)
+            .with_for_update()
+        )
+        if correction is None:
+            raise R7Conflict("resource_not_found")
+        failed_attempt = await session.get(R7RenderAttempt, correction.failed_attempt_id)
+        if failed_attempt is None:  # pragma: no cover - protected by the foreign key
+            raise R7Conflict("correction_lineage_missing")
+        packet = await session.get(R7GenerationPacket, failed_attempt.generation_packet_id)
+        job = await session.get(R7MediaRecoveryJob, command.job_id)
+        if packet is None or job is None:  # pragma: no cover - protected by foreign keys
+            raise R7Conflict("correction_lineage_missing")
+        if (
+            correction.job_id != command.job_id
+            or failed_attempt.job_id != command.job_id
+            or packet.job_id != command.job_id
+            or correction.authorization_reference != command.authorization_reference
+        ):
+            raise R7AuthorityDenied("resource_authorization_mismatch")
+
+        transition = R7OperationRequest(
+            operation_kind=R7OperationKind.CORRECTION_TRANSITION,
+            job_id=command.job_id,
+            resource_kind=R7ResourceKind.CORRECTION,
+            resource_id=correction.id,
+            expected_state=R7CorrectionState.ACCEPTED,
+            target_state=R7CorrectionState.CONSUMED,
+            expected_version=command.expected_version,
+            idempotency_key=command.idempotency_key,
+            request_fingerprint=command.request_fingerprint,
+            authorization_reference=command.authorization_reference,
+            audit_correlation_id=command.audit_correlation_id,
+        )
+        correction_principal = await self.principal(session, correction_actor)
+        self.policy.authorize(correction_principal, transition)
+        attempt_principal = await self.principal(session, attempt_actor)
+        self.policy._authorize_actor_operation(
+            attempt_principal, R7OperationKind.ATTEMPT_TRANSITION
+        )
+        if (
+            attempt_principal.actor_kind != R7ActorKind.SERVICE
+            or attempt_principal.non_user_identity != "r7-orchestrator"
+        ):
+            raise R7AuthorityDenied("attempt_creation_service_required")
+
+        next_ordinal = failed_attempt.ordinal + 1
+        if (
+            failed_attempt.state != R7AttemptState.CORRECTION_REQUIRED
+            or failed_attempt.correction_request_id != correction.id
+            or next_ordinal > correction.next_attempt_ceiling
+            or next_ordinal > job.attempt_ceiling
+        ):
+            raise R7Conflict("correction_retry_boundary_invalid")
+        attempt_fingerprint = canonical_sha256(
+            {
+                "authorization_reference": command.authorization_reference,
+                "base_request_fingerprint": command.request_fingerprint.hex(),
+                "correction_request_id": str(correction.id),
+                "generation_packet_id": str(packet.id),
+                "idempotency_key": str(command.idempotency_key),
+                "job_id": str(command.job_id),
+                "ordinal": next_ordinal,
+                "packet_checksum": packet.packet_checksum.hex(),
+                "version": 1,
+            }
+        )
+        existing_attempt = await session.scalar(
+            select(R7RenderAttempt).where(
+                R7RenderAttempt.correction_request_id == correction.id,
+                R7RenderAttempt.id != correction.failed_attempt_id,
+            )
+        )
+        if correction.state == R7CorrectionState.CONSUMED:
+            if (
+                existing_attempt is None
+                or correction.last_transition_idempotency_key != command.idempotency_key
+                or correction.last_transition_fingerprint
+                != transition_request_fingerprint(transition)
+                or existing_attempt.idempotency_key != command.idempotency_key
+                or existing_attempt.request_fingerprint != attempt_fingerprint
+            ):
+                raise R7Conflict("idempotency_conflict")
+            return R7CorrectionConsumptionResult(correction, existing_attempt, True)
+        if correction.state != R7CorrectionState.ACCEPTED or existing_attempt is not None:
+            raise R7Conflict("stale_state_version")
+
+        transitioned, replayed = await self.transition(
+            session,
+            actor=correction_actor,
+            request=transition,
+        )
+        if replayed:  # pragma: no cover - consumed replay returns through the branch above
+            raise R7Conflict("correction_replay_inconsistent")
+        correction = cast(R7CorrectionRequest, transitioned)
+        next_attempt = R7RenderAttempt(
+            job_id=command.job_id,
+            generation_packet_id=packet.id,
+            correction_request_id=correction.id,
+            idempotency_key=command.idempotency_key,
+            ordinal=next_ordinal,
+            attempt_ceiling=correction.next_attempt_ceiling,
+            packet_checksum=packet.packet_checksum,
+            state=R7AttemptState.PREPARED,
+            request_fingerprint=attempt_fingerprint,
+            authorization_reference=command.authorization_reference,
+            created_by_actor_id=attempt_actor.id,
+            audit_correlation_id=command.audit_correlation_id,
+        )
+        session.add(next_attempt)
+        await session.flush([next_attempt])
+        return R7CorrectionConsumptionResult(correction, next_attempt, False)

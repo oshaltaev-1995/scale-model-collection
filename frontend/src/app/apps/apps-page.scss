@@ -172,6 +172,14 @@ h1 {
 
 .web-card {
   align-items: center;
+  background:
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--smc-accent-soft) 48%, transparent),
+      transparent 48%
+    ),
+    var(--smc-surface-raised);
+  border-color: color-mix(in srgb, var(--smc-accent) 34%, var(--smc-border));
   display: grid;
   gap: 1.25rem;
   grid-template-columns: auto minmax(0, 1fr) auto;

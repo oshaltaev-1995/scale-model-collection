@@ -56,7 +56,7 @@ p {
 }
 
 .lead {
-  color: var(--smc-text-muted);
+  color: var(--smc-muted);
   font-size: clamp(1.05rem, 2vw, 1.3rem);
   margin: 0;
   max-width: 52rem;
@@ -100,7 +100,7 @@ p {
 }
 
 .payment-unavailable p:last-child {
-  color: var(--smc-text-muted);
+  color: var(--smc-muted);
 }
 
 .cost-grid {
@@ -124,7 +124,7 @@ p {
 }
 
 .cost-grid p {
-  color: var(--smc-text-muted);
+  color: var(--smc-muted);
   margin: 0;
 }
 
@@ -152,12 +152,12 @@ p {
 }
 
 .payment-link:focus-visible {
-  outline: 3px solid var(--brand-focus);
+  outline: 3px solid var(--smc-focus);
   outline-offset: 3px;
 }
 
 .provider-note {
-  color: var(--smc-text-muted);
+  color: var(--smc-muted);
   font-size: var(--ov-text-sm);
 }
 
@@ -176,7 +176,7 @@ figure img {
 }
 
 figcaption {
-  color: var(--smc-text-muted);
+  color: var(--smc-muted);
   font-size: var(--ov-text-sm);
   margin-top: 0.65rem;
   text-align: center;

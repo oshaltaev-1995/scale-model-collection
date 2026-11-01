@@ -67,6 +67,29 @@
   padding: clamp(2rem, 5vw, 5rem);
 }
 
+.auth-session-warning {
+  align-items: center;
+  background: var(--smc-danger-surface);
+  border: 1px solid var(--smc-danger-border);
+  border-radius: var(--ov-radius-md);
+  color: var(--smc-danger);
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+}
+
+.auth-session-warning p {
+  margin: 0;
+}
+
+.auth-session-warning button {
+  background: var(--smc-control-background);
+  border-color: currentColor;
+  color: currentColor;
+}
+
 .eyebrow {
   color: var(--smc-walnut);
   font-size: 0.75rem;
@@ -142,6 +165,8 @@ select {
   grid-template-columns: 1.15rem minmax(0, 1fr);
   line-height: 1.45;
   margin-top: 0.65rem;
+  min-height: var(--ov-control-height);
+  padding-block: 0.35rem;
 }
 
 .legal-check input {
@@ -198,6 +223,7 @@ button:disabled {
 }
 
 .message {
+  border: 1px solid currentColor;
   border-radius: var(--smc-radius-sm);
   line-height: 1.4;
   margin: 0.5rem 0 0;
@@ -286,6 +312,15 @@ nav a {
 
   form {
     margin-top: 1.15rem;
+  }
+
+  .auth-session-warning {
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-session-warning button {
+    justify-self: start;
   }
 }
 

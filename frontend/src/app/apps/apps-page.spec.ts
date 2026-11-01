@@ -30,6 +30,11 @@ describe('AppsPage', () => {
     expect(root.querySelectorAll('.platform-card a')).toHaveLength(0);
     expect(root.querySelectorAll('.availability')).toHaveLength(2);
     expect(root.querySelector('a[href="/login"]')?.textContent).toContain('Open web version');
+    expect(
+      [...root.querySelectorAll('section')]
+        .find((section) => section.querySelector('h2'))
+        ?.querySelector('h2')?.textContent,
+    ).toContain('OMA VERSTAS in your browser');
     expect(APP_PLATFORM_RELEASES.macos.publicUrl).toBeNull();
     expect(APP_PLATFORM_RELEASES.ios.publicUrl).toBeNull();
   });

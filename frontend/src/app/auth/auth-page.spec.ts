@@ -8,7 +8,11 @@ import { AuthPage } from './auth-page';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 
-async function render(mode: AuthMode, token = ''): Promise<ComponentFixture<AuthPage>> {
+async function render(
+  mode: AuthMode,
+  token = '',
+  sessionUnavailable = false,
+): Promise<ComponentFixture<AuthPage>> {
   const auth = {
     handleError: () => 'error',
     login: () => of({}),
@@ -16,6 +20,8 @@ async function render(mode: AuthMode, token = ''): Promise<ComponentFixture<Auth
     requestPasswordReset: () => of({ code: 'AUTH_RESET_ACCEPTED' }),
     resendVerification: () => of({ code: 'AUTH_VERIFICATION_ACCEPTED' }),
     resetPassword: () => of({ code: 'AUTH_PASSWORD_RESET' }),
+    retryInitialization: () => of(null),
+    initializationFailed: () => false,
     verifyEmail: () => of({ code: 'AUTH_EMAIL_VERIFIED' }),
   };
   await TestBed.configureTestingModule({
@@ -32,7 +38,10 @@ async function render(mode: AuthMode, token = ''): Promise<ComponentFixture<Auth
         useValue: {
           snapshot: {
             data: { mode },
-            queryParamMap: convertToParamMap(token ? { token } : {}),
+            queryParamMap: convertToParamMap({
+              ...(token ? { token } : {}),
+              ...(sessionUnavailable ? { session: 'unavailable' } : {}),
+            }),
           },
         },
       },
@@ -136,5 +145,14 @@ describe('AuthPage mode-specific submission', () => {
 
     expect(input.value).toBe(token);
     expect(submitButton(fixture).disabled).toBe(false);
+  });
+
+  it('presents an unavailable session check as a bounded alert with one retry action', async () => {
+    const fixture = await render('login', '', true);
+    const warning = fixture.nativeElement.querySelector('.auth-session-warning');
+
+    expect(warning?.getAttribute('role')).toBe('alert');
+    expect(warning?.textContent).toContain('could not check your session');
+    expect(warning?.querySelectorAll('button')).toHaveLength(1);
   });
 });

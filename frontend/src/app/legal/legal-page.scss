@@ -53,14 +53,47 @@ p {
 
 .contact-unavailable {
   background: var(--smc-warning-surface);
+  border: 1px solid var(--smc-warning-border);
   border-radius: var(--ov-radius-md);
   color: var(--smc-text);
   padding: 1rem;
+}
+
+.contact-channels {
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-md);
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.25rem;
+  max-width: 48rem;
+  padding: 1rem;
+}
+
+.contact-channel {
+  display: grid;
+  gap: 0.25rem 1rem;
+  grid-template-columns: minmax(9rem, max-content) minmax(0, 1fr);
+  margin: 0;
+}
+
+.contact-channel span {
+  color: var(--smc-text-secondary);
+  font-weight: 700;
+}
+
+.contact-channel a {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 46rem) {
   .legal-document {
     border-radius: var(--smc-radius-lg);
     padding: 1.2rem;
+  }
+
+  .contact-channel {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

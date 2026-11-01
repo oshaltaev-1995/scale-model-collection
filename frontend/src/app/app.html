@@ -254,24 +254,6 @@
       ><span class="nav-icon" aria-hidden="true"></span
       ><span i18n="@@navPrivacySharing">Privacy & sharing</span></a
     >
-    <a routerLink="/terms" (click)="mobile && closeMobileMenu(false)" i18n="@@termsLink"
-      >Terms of Use</a
-    >
-    <a
-      routerLink="/privacy-policy"
-      (click)="mobile && closeMobileMenu(false)"
-      i18n="@@privacyPolicyLink"
-      >Privacy Policy</a
-    >
-    <a
-      routerLink="/community-guidelines"
-      (click)="mobile && closeMobileMenu(false)"
-      i18n="@@communityGuidelinesLink"
-      >Community Guidelines</a
-    >
-    <a routerLink="/contacts" (click)="mobile && closeMobileMenu(false)" i18n="@@contactsLink"
-      >Contacts & privacy requests</a
-    >
     <a
       data-nav-icon="apps"
       routerLink="/apps"
@@ -488,8 +470,16 @@
       <footer class="workspace-footer">
         <nav aria-label="Product information" i18n-aria-label="@@productInformationNavigation">
           <a routerLink="/apps" i18n="@@navApps">Apps</a>
-          <a routerLink="/support-project" i18n="@@supportProjectLink">Support OMA VERSTAS</a>
+          <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
+          <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
+          <a routerLink="/community-guidelines" i18n="@@communityGuidelinesLink"
+            >Community Guidelines</a
+          >
           <a routerLink="/contacts" i18n="@@contactsLink">Contacts &amp; privacy requests</a>
+          <a class="footer-support-link" routerLink="/support-project">
+            <span aria-hidden="true">♥</span>
+            <span i18n="@@supportProjectLink">Support OMA VERSTAS</span>
+          </a>
         </nav>
       </footer>
     </div>
@@ -673,11 +663,13 @@
         <a routerLink="/login" (click)="closePublicMenu(false)" i18n="@@navLogin">Log in</a>
         <a routerLink="/register" (click)="closePublicMenu(false)" i18n="@@navRegister">Register</a>
         <a
+          class="public-support-link"
           routerLink="/support-project"
           (click)="closePublicMenu(false)"
-          i18n="@@supportProjectLink"
-          >Support OMA VERSTAS</a
         >
+          <span aria-hidden="true">♥</span>
+          <span i18n="@@supportProjectLink">Support OMA VERSTAS</span>
+        </a>
       </nav>
       <div class="public-drawer-utilities">
         <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
@@ -730,7 +722,10 @@
         >Community Guidelines</a
       >
       <a routerLink="/contacts" i18n="@@contactsLink">Contacts & privacy requests</a>
-      <a routerLink="/support-project" i18n="@@supportProjectLink">Support OMA VERSTAS</a>
+      <a class="footer-support-link" routerLink="/support-project">
+        <span aria-hidden="true">♥</span>
+        <span i18n="@@supportProjectLink">Support OMA VERSTAS</span>
+      </a>
     </nav>
   </footer>
 }

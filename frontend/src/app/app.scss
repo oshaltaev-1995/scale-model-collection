@@ -1,16 +1,38 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
 }
 
 .network-status {
   align-items: center;
+  border-bottom: 1px solid currentColor;
   display: flex;
   gap: 1rem;
   justify-content: center;
+  line-height: 1.45;
   padding: 0.65rem 1rem;
   position: relative;
   z-index: 20;
+}
+
+.network-status > span {
+  max-width: 78rem;
+}
+
+.network-status a,
+.network-status button {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-weight: 750;
+  justify-content: center;
+  min-height: var(--ov-control-height);
+}
+
+.network-status a {
+  color: currentColor;
+  padding-inline: 0.35rem;
 }
 
 .network-status.offline {
@@ -32,6 +54,13 @@
   .network-status {
     align-items: stretch;
     flex-direction: column;
+    gap: 0.6rem;
+    padding-block: 0.8rem;
+  }
+
+  .network-status a,
+  .network-status button {
+    align-self: flex-start;
   }
 }
 
@@ -88,6 +117,8 @@
 
 .workspace-stage {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 100dvh;
   min-width: 0;
 }
 
@@ -112,6 +143,18 @@
   place-content: center;
 }
 
+.footer-support-link {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.footer-support-link > span:first-child {
+  color: var(--smc-support-accent);
+  font-size: 1rem;
+  line-height: 1;
+}
+
 @media (max-width: 40rem) {
   .site-footer {
     align-items: start;
@@ -123,6 +166,10 @@
     gap: 0.25rem 1rem;
     justify-content: flex-start;
   }
+
+  .workspace-footer nav {
+    justify-content: flex-start;
+  }
 }
 
 .site-footer a {
@@ -131,12 +178,6 @@
   font-weight: 700;
   min-height: 2.75rem;
   place-content: center;
-}
-
-:host.native-runtime {
-  display: flex;
-  min-height: 100dvh;
-  flex-direction: column;
 }
 
 :host.native-runtime main {
@@ -226,8 +267,13 @@
 }
 
 :host.native-runtime .site-footer {
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 0;
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+:host.native-runtime .site-footer nav {
+  justify-content: flex-end;
 }
 
 @media (max-width: 40rem) {
@@ -268,6 +314,7 @@
     align-items: stretch;
     display: grid;
     gap: 0;
+    justify-content: stretch;
   }
 
   :host.native-runtime .site-footer a {

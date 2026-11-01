@@ -153,16 +153,18 @@
         tokens, passport scans or payment-card data.
       </p>
       @if (configuration()?.privacy_contact_email; as email) {
-        <p>
-          <span i18n="@@contactsSupportChannel">Product support:</span>
-          <a href="mailto:support@omaverstas.com" i18n="@@contactsSupportAddress"
-            >support@omaverstas.com</a
-          >
-        </p>
-        <p>
-          <span i18n="@@contactsPrivacyChannel">Privacy requests:</span>
-          <a [href]="'mailto:' + email">{{ email }}</a>
-        </p>
+        <div class="contact-channels">
+          <p class="contact-channel">
+            <span i18n="@@contactsSupportChannel">Product support:</span>
+            <a href="mailto:support@omaverstas.com" i18n="@@contactsSupportAddress"
+              >support@omaverstas.com</a
+            >
+          </p>
+          <p class="contact-channel">
+            <span i18n="@@contactsPrivacyChannel">Privacy requests:</span>
+            <a [href]="'mailto:' + email">{{ email }}</a>
+          </p>
+        </div>
         <p i18n="@@contactsClosedAlphaStatus">
           OMA VERSTAS is in Closed Alpha. Community and Messaging/Exchange are available only to
           admitted participants with an active account and the required access.

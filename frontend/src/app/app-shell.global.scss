@@ -327,8 +327,8 @@ app-root {
   color: rgb(255 254 250 / 68%);
   font-size: var(--ov-text-xs);
   font-weight: 720;
-  min-height: 1.85rem;
-  min-width: 2rem;
+  min-height: var(--ov-control-height);
+  min-width: var(--ov-control-height);
   padding: 0.35rem 0.45rem;
   place-content: center;
   text-align: center;
@@ -352,9 +352,9 @@ app-root {
 
 .support-project-link {
   align-items: center;
-  border: 1px solid color-mix(in srgb, var(--ov-rust-500) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--smc-support-accent-on-shell) 55%, transparent);
   border-radius: var(--ov-radius-sm);
-  color: var(--ov-rust-400);
+  color: var(--smc-support-accent-on-shell);
   display: flex;
   font-size: var(--ov-text-sm);
   font-weight: 760;
@@ -366,8 +366,8 @@ app-root {
 }
 
 .support-project-link:hover {
-  background: rgb(197 99 64 / 12%);
-  color: var(--ov-rust-300);
+  background: color-mix(in srgb, var(--smc-support-accent-on-shell) 13%, transparent);
+  color: var(--smc-support-accent-on-shell);
 }
 
 .app-sidebar .support-project-link > span:last-child {
@@ -434,6 +434,7 @@ nav a {
 
 main {
   display: grid;
+  flex: 1 0 auto;
   min-height: calc(100dvh - 5rem);
   padding: clamp(1.25rem, 3.5vw, 3rem);
   place-items: start center;
@@ -441,6 +442,7 @@ main {
 
 .app-shell main {
   background: var(--surface-canvas);
+  min-height: 0;
   min-width: 0;
 }
 
@@ -461,7 +463,7 @@ app-root:has(.site-header) .site-header .brand {
 }
 
 app-root:has(.site-header) main {
-  min-height: calc(100dvh - 4.75rem);
+  min-height: 0;
   padding-top: 0.5rem;
 }
 
@@ -598,6 +600,7 @@ app-root:has(.site-header) main {
 
   .mobile-drawer .shell-navigation a {
     color: var(--smc-text-secondary);
+    min-height: var(--ov-control-height);
   }
 
   .mobile-drawer .shell-navigation a:hover {
@@ -657,7 +660,8 @@ app-root:has(.site-header) main {
   }
 
   .mobile-drawer .support-project-link {
-    color: var(--smc-accent-strong);
+    border-color: color-mix(in srgb, var(--smc-support-accent) 50%, var(--smc-border));
+    color: var(--smc-support-accent);
   }
 
   .drawer-logout {
@@ -764,6 +768,15 @@ app-root:has(.site-header) main {
 .public-drawer-links a:hover,
 .public-drawer-links a:focus-visible {
   background: var(--smc-control-hover);
+}
+
+.public-drawer-links .public-support-link {
+  gap: 0.55rem;
+}
+
+.public-support-link > span:first-child {
+  color: var(--smc-support-accent);
+  font-size: 1rem;
 }
 
 .public-drawer-utilities {

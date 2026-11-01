@@ -68,6 +68,9 @@
   --brand-accent: var(--ov-rust-600);
   --brand-accent-strong: var(--ov-rust-700);
   --brand-accent-surface: var(--ov-rust-100);
+  --support-accent: var(--ov-rust-700);
+  --support-accent-surface: var(--ov-rust-100);
+  --support-accent-on-shell: #efa08d;
   --focus: #c35f49;
   --focus-edge: rgb(23 63 53 / 32%);
   --shadow-subtle: 0 0.5rem 1.6rem rgb(20 45 38 / 6%);
@@ -115,6 +118,9 @@
   --smc-accent: var(--brand-accent);
   --smc-accent-strong: var(--brand-accent-strong);
   --smc-accent-soft: var(--brand-accent-surface);
+  --smc-support-accent: var(--support-accent);
+  --smc-support-accent-soft: var(--support-accent-surface);
+  --smc-support-accent-on-shell: var(--support-accent-on-shell);
   --smc-ivory: var(--ov-ivory-100);
   --smc-paper: var(--surface-primary);
   --smc-paper-raised: var(--surface-raised);
@@ -203,6 +209,9 @@ html[data-theme='dark'] {
   --brand-accent: #e1846f;
   --brand-accent-strong: #efa08d;
   --brand-accent-surface: #3a2824;
+  --support-accent: #efa08d;
+  --support-accent-surface: #3a2824;
+  --support-accent-on-shell: #efa08d;
   --focus: #f09a82;
   --focus-edge: rgb(240 154 130 / 30%);
   --shadow-subtle: 0 0.65rem 1.7rem rgb(0 0 0 / 18%);

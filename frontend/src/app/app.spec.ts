@@ -18,6 +18,7 @@ import { ModerationService } from './core/moderation.service';
 import { NavigationScrollService } from './core/navigation-scroll.service';
 import { NativeRuntimeService } from './core/native-runtime.service';
 import { NotificationService } from './core/notification.service';
+import { PwaStatusService } from './core/pwa-status.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 
 @Component({ template: '<h1>Home test page</h1>' })
@@ -31,6 +32,10 @@ describe('App', () => {
   const unreadConversations = signal(0);
   const extensionEnabled = signal(true);
   const communityEnabled = signal(true);
+  const online = signal(true);
+  const updateAvailable = signal(false);
+  const updateError = signal(false);
+  const activateUpdate = vi.fn();
   const nativeRuntime = { isNative: false, openExternal: vi.fn().mockResolvedValue(true) };
   const navigationScroll = { start: vi.fn(), stop: vi.fn() };
 
@@ -39,6 +44,10 @@ describe('App', () => {
     unreadConversations.set(0);
     extensionEnabled.set(true);
     communityEnabled.set(true);
+    online.set(true);
+    updateAvailable.set(false);
+    updateError.set(false);
+    activateUpdate.mockClear();
     nativeRuntime.isNative = false;
     nativeRuntime.openExternal.mockClear();
     navigationScroll.start.mockClear();
@@ -86,6 +95,10 @@ describe('App', () => {
         },
         { provide: NavigationScrollService, useValue: navigationScroll },
         { provide: NativeRuntimeService, useValue: nativeRuntime },
+        {
+          provide: PwaStatusService,
+          useValue: { online, updateAvailable, updateError, activateUpdate },
+        },
       ],
     }).compileComponents();
   });
@@ -117,6 +130,39 @@ describe('App', () => {
     expect(
       fixture.nativeElement.querySelector('footer a[routerlink="/apps"]')?.textContent,
     ).toContain('Apps');
+    expect(
+      [...fixture.nativeElement.querySelectorAll('.site-footer nav a')].map((link: Element) =>
+        link.getAttribute('routerlink'),
+      ),
+    ).toEqual([
+      '/apps',
+      '/terms',
+      '/privacy-policy',
+      '/community-guidelines',
+      '/contacts',
+      '/support-project',
+    ]);
+    expect(
+      fixture.nativeElement.querySelector('.footer-support-link > span:first-child')?.textContent,
+    ).toBe('♥');
+  });
+
+  it('announces bounded offline and update states without changing shell destinations', () => {
+    online.set(false);
+    updateAvailable.set(true);
+    updateError.set(true);
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    const statuses = fixture.nativeElement.querySelectorAll('.network-status');
+    expect(statuses).toHaveLength(3);
+    expect([...statuses].every((status: Element) => status.getAttribute('role') === 'status')).toBe(
+      true,
+    );
+    expect(statuses[0].querySelector('a')?.getAttribute('routerlink')).toBe('/collections/local');
+    const update = statuses[1].querySelector('button') as HTMLButtonElement;
+    update.click();
+    expect(activateUpdate).toHaveBeenCalledOnce();
   });
 
   it('opens the public mobile navigation and closes it with Escape', async () => {
@@ -136,7 +182,10 @@ describe('App', () => {
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve));
     expect(fixture.nativeElement.querySelector('#public-navigation')).toBeNull();
+    expect(document.activeElement).toBe(menu);
   });
 
   it('uses a compact native mode switch and opens account mode in the system browser', async () => {
@@ -149,6 +198,11 @@ describe('App', () => {
     expect(root.querySelector('.native-mode-switch a')?.textContent).toContain('On this device');
     const accountButton = root.querySelector('.native-account-link') as HTMLButtonElement;
     expect(accountButton.textContent).toContain('OMA account');
+    expect(
+      [...root.querySelectorAll('.site-footer nav a')].map((link) =>
+        link.getAttribute('routerlink'),
+      ),
+    ).toEqual(['/apps', '/terms', '/privacy-policy', '/contacts']);
     accountButton.click();
     await fixture.whenStable();
     expect(nativeRuntime.openExternal).toHaveBeenCalledWith('https://omaverstas.com/en/login');
@@ -241,6 +295,23 @@ describe('App', () => {
     expect(
       fixture.nativeElement.querySelector('.app-sidebar a[routerlink="/apps"]')?.textContent,
     ).toContain('Apps');
+    expect(
+      [...fixture.nativeElement.querySelectorAll('.app-sidebar .nav-group:last-child a')].map(
+        (link: Element) => link.getAttribute('routerlink'),
+      ),
+    ).toEqual(['/transfers', '/profile', '/privacy', '/apps']);
+    expect(
+      [...fixture.nativeElement.querySelectorAll('.workspace-footer nav a')].map((link: Element) =>
+        link.getAttribute('routerlink'),
+      ),
+    ).toEqual([
+      '/apps',
+      '/terms',
+      '/privacy-policy',
+      '/community-guidelines',
+      '/contacts',
+      '/support-project',
+    ]);
   });
 
   it('places Messages before Notifications and caps its unread badge visibly at 99+', () => {

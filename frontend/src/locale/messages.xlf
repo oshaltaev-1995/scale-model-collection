@@ -2433,6 +2433,27 @@
           <context context-type="linenumber">19,20</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="themeAppearanceLight" datatype="html">
+        <source>Appearance: Light</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/theme-selector.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeAppearanceDark" datatype="html">
+        <source>Appearance: Dark</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/theme-selector.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeAppearanceSystem" datatype="html">
+        <source>Appearance: System</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/theme-selector.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="themeAppearanceHelp" datatype="html">
         <source> Follow your device theme or choose a light or dark appearance for this browser. </source>
         <context-group purpose="location">

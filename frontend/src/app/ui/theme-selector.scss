@@ -20,6 +20,16 @@
   text-align: center;
 }
 
+.theme-current-icon svg {
+  fill: none;
+  height: 1.45rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 1.45rem;
+}
+
 select {
   min-width: 0;
   width: 100%;
@@ -78,6 +88,11 @@ select {
   place-items: center;
   pointer-events: none;
   width: 100%;
+}
+
+.icon-only .theme-current-icon svg {
+  height: 1.65rem;
+  width: 1.65rem;
 }
 
 .icon-only select {

@@ -18,6 +18,24 @@
     </div>
   </header>
 
+  <section class="web-card" aria-labelledby="apps-web-title">
+    <img class="platform-icon" src="apps/icons/web.svg" width="96" height="96" alt="" />
+    <div>
+      <p class="status" i18n="@@appsWebStatus">Web version</p>
+      <h2 id="apps-web-title" i18n="@@appsWebTitle">OMA VERSTAS in your browser</h2>
+      <p i18n="@@appsWebBody">Use the web version without installing a separate application.</p>
+      <p class="install-note" i18n="@@appsPwaNote">
+        After the combined Web/PWA release is published and verified, supported desktop browsers can
+        install the web app. On iPhone, Safari can add it to the Home Screen.
+      </p>
+    </div>
+    @if (hasPublicAction(releases.web)) {
+      <a class="platform-action primary" [routerLink]="releases.web.publicUrl" i18n="@@appsOpenWeb">
+        Open web version
+      </a>
+    }
+  </section>
+
   <section
     class="platform-grid"
     aria-label="Native applications"
@@ -74,24 +92,6 @@
         </p>
       }
     </article>
-  </section>
-
-  <section class="web-card" aria-labelledby="apps-web-title">
-    <img class="platform-icon" src="apps/icons/web.svg" width="96" height="96" alt="" />
-    <div>
-      <p class="status" i18n="@@appsWebStatus">Web version</p>
-      <h2 id="apps-web-title" i18n="@@appsWebTitle">OMA VERSTAS in your browser</h2>
-      <p i18n="@@appsWebBody">Use the web version without installing a separate application.</p>
-      <p class="install-note" i18n="@@appsPwaNote">
-        After the combined Web/PWA release is published and verified, supported desktop browsers can
-        install the web app. On iPhone, Safari can add it to the Home Screen.
-      </p>
-    </div>
-    @if (hasPublicAction(releases.web)) {
-      <a class="platform-action primary" [routerLink]="releases.web.publicUrl" i18n="@@appsOpenWeb">
-        Open web version
-      </a>
-    }
   </section>
 
   <section class="storage-section" aria-labelledby="apps-storage-title">

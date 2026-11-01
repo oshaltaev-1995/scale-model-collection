@@ -69,6 +69,7 @@ from scale_model_collection.models import (
     CatalogueSource,
     JobStatus,
     User,
+    UserStatus,
 )
 from scale_model_collection.security import encrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage
@@ -2440,7 +2441,7 @@ async def record_campaign_review(
     reason: str,
     apply: bool,
 ) -> CampaignReviewResult:
-    """Record one delegated decision through existing P3.6 moderation state."""
+    """Preview or apply one legacy campaign decision; product effect is Owner-only."""
 
     campaign_id = _campaign_id(campaign_id)
     reason = reason.strip()
@@ -2448,6 +2449,18 @@ async def record_campaign_review(
         raise FactoryError("campaign review reason must contain 1-1000 characters")
     if not re.fullmatch(r"[a-f0-9]{64}", evidence_fingerprint):
         raise FactoryError("evidence fingerprint must be 64 lowercase hexadecimal characters")
+
+    reviewer = await session.get(User, reviewer_user_id)
+    if (
+        reviewer is None
+        or reviewer.status != UserStatus.ACTIVE
+        or not (reviewer.is_catalogue_reviewer or reviewer.is_owner_admin)
+    ):
+        raise FactoryError("campaign review requires an active Catalogue reviewer or Owner")
+    # This fence intentionally precedes replay lookup.  A Reviewer cannot obtain an apparent
+    # successful apply result for a historical event, and no product-effect row is read or locked.
+    if apply and not reviewer.is_owner_admin:
+        raise FactoryError("campaign review apply requires an active Owner Admin")
 
     prior_events = list(
         await session.scalars(
@@ -2491,13 +2504,6 @@ async def record_campaign_review(
                 dry_run=not apply,
             )
 
-    reviewer = await session.get(User, reviewer_user_id)
-    if (
-        reviewer is None
-        or reviewer.status != "active"
-        or not (reviewer.is_catalogue_reviewer or reviewer.is_owner_admin)
-    ):
-        raise FactoryError("assistant campaign reviewer must be an active Catalogue reviewer")
     job = await session.scalar(
         select(CatalogueIllustrationJob)
         .where(CatalogueIllustrationJob.prototype_key == prototype_key)

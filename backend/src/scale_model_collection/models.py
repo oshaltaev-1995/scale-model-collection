@@ -6405,3 +6405,9 @@ class AuthRateLimit(Base):
     key_hash: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     window_started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     attempts: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+# Import the complementary R7 mappings after all existing downstream tables are registered.  This
+# keeps the historical model module stable while ensuring Alembic and application metadata include
+# the provider-neutral controlled-media-recovery foundation.
+from scale_model_collection import r7_models as _r7_models  # noqa: E402, F401

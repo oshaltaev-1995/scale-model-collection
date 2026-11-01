@@ -4,15 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7B.1 FSM lifecycle, provenance and lineage corrective closeout — local `PASS`
-on `codex/renovation-r7b1`, based exactly on final R7B documentation SHA
-`b02ba5dc6d87997771d1a1563dab14123179a7f0`. Independent review marked original R7B `NEEDS FIX`.
-R7B.1 tested application/tests SHA is `82d462900e6ca07334cfacd769bfd4e6f95309dc`;
-sole/current Alembic head remains corrected unreleased `20261101_0072`. R7B.1 makes initial states,
-edge outcomes, correction continuation, URL identity and cross-lineage enforcement fail closed in
-PostgreSQL and Python. It performs no provider call, render, raster/storage ingress, candidate
-registration execution, publication or pilot. Independent R7B.1 acceptance is pending. Owner has
-decided that R7 is included in the next accumulated release. Stop boundary active.
+**Current package:** R7B.2 durable audit, replay, grant and transition-parity closeout — local
+`PASS` on `codex/renovation-r7b2`, based exactly on final R7B.1 SHA
+`88900daf5a98659bb92046bb6e2a6d8a68f01c54`. Independent review marked both original R7B and
+R7B.1 `NEEDS FIX`. R7B.2 tested application/tests SHA is
+`55946db978be6eca815edcfdb64c3ac7d0af485d`; sole/current Alembic head remains corrected
+unreleased `20261101_0072`. PostgreSQL now owns exact immutable transition receipts; authorized
+historical replay, actor/authority parity, job grant/state, correction/cancellation serialization
+and durable deletion fences fail closed. It performs no provider call, render, raster/storage
+ingress, candidate registration execution, publication or pilot. Independent R7B.2 acceptance is
+pending. Owner has decided that R7 is included in the next accumulated release. Stop boundary
+active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -92,11 +94,13 @@ Messages reflow at tested frontend application `38f0cf3...` and received applica
 package `PARTIAL`; R6E.3 retains that exact application and closes authority/ledger/focus evidence;
 cumulative R6 is independently accepted at documentation SHA `64e208ac...`; R7A is independently
 accepted at `4ce9b72...`; original R7B at tested application/test SHA `ac7b32a...` was independently
-marked `NEEDS FIX`; R7B.1 corrects the bounded foundation at tested application/tests SHA
-`82d4629...` and is pending independent acceptance; not merged or deployed
+marked `NEEDS FIX`; R7B.1 at tested application/tests SHA `82d4629...` was also independently
+marked `NEEDS FIX`; R7B.2 preserves its corrections and closes the remaining foundation defects at
+tested application/tests SHA `55946db...`; independent R7B.2 acceptance is pending; not merged or
+deployed
 
-**Next gate:** independent acceptance of the exact R7B.1 checkpoint. R7C candidate registration may
-start only from the independently accepted corrective SHA and under separate authorization. R8,
+**Next gate:** independent acceptance of the exact R7B.2 checkpoint. R7C candidate registration may
+start only from the independently accepted R7B.2 SHA and under separate authorization. R8,
 accumulated-candidate assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -1888,9 +1892,45 @@ focused R7/Reviewer/factory gate, and full backend suite `1935 passed, 2 skipped
 warnings`; Ruff, mypy, documentation links, Prettier and diff checks pass. The isolated database,
 bucket, Docker resources and ports are cleaned after evidence assembly.
 
-R7B.1 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. It adds no provider/generation,
-raster/storage ingress, CatalogueMedia registration executor, endpoint/UI or pilot. Production is
-unchanged, `NOT TESTED` and `NOT DEPLOYED`. R7C has not started and requires independent R7B.1
+R7B.1 recorded local `PASS`, but its later independent disposition is `NEEDS FIX`. It added no
+provider/generation, raster/storage ingress, CatalogueMedia registration executor, endpoint/UI or
+pilot. Production remained unchanged, `NOT TESTED` and `NOT DEPLOYED`; R7B.2 below is the bounded
+corrective checkpoint.
+
+## R7B.2 Durable audit, replay, grant and transition-parity outcome
+
+Independent review retained R7B.1's implemented corrections but marked it `NEEDS FIX`. R7B.2 starts
+exactly from `88900daf5a98659bb92046bb6e2a6d8a68f01c54`. Required representative RED tests were
+committed first at `ae3617d`; tested implementation/tests SHA is
+`55946db978be6eca815edcfdb64c3ac7d0af485d`.
+
+PostgreSQL now creates the exact immutable audit receipt for every accepted transition in the same
+transaction and rejects forged/duplicate receipts. Repository replay authorizes before looking up
+immutable audit history, so an exact old request remains a replay after later transitions without
+rewinding current state. Changed actor, edge, versions, outcome, fingerprint, grant or correlation
+conflicts deterministically. Explicit NULL/length/edge/immutability checks close every required
+typed-outcome SQL bypass.
+
+Actor kind/authority pairs and every operation family now agree in Python and PostgreSQL. Mutable
+children must carry the exact parent job grant; forward child work is blocked under
+`cancel_requested`, cancelled and terminal jobs. Correction consumption locks/rechecks job,
+attempt, correction, packet and successor in fixed order. Two-session tests prove cancellation-first,
+consume-first and duplicate-consume outcomes without partial mutations. Every one of the 18 R7
+tables rejects ordinary hard DELETE.
+
+The delete fence does not claim protection against a schema owner disabling triggers or using
+`TRUNCATE`; a separately proven least-privilege runtime DB role does not yet exist. Cleanup and
+rollback remain explicit compensation FSMs and cannot revive a terminal job. R7B.1 initial state,
+typed outcome, URL, lineage, Reviewer and legacy-publication fences remain covered.
+
+Migration `20261101_0072` remains sole/current and is corrected in place because it remains
+unreleased, independently unaccepted and has no shared/non-ephemeral consumer. Fresh/upgrade/
+downgrade/re-upgrade and no-drift gates pass. Final focused gate is `64 passed`; complete backend is
+`1941 passed, 16 skipped, 2 inherited warnings`; Ruff, mypy and final documentation gates pass.
+
+R7B.2 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. It adds no provider/generation,
+raster/media/storage ingress, candidate-registration executor, endpoint/UI or pilot. Production is
+unchanged, `NOT TESTED` and `NOT DEPLOYED`. R7C has not started and requires independent R7B.2
 acceptance plus separate exact-SHA authorization.
 
 ## Production Freeze
@@ -1943,8 +1983,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7B.1 and normal branch push. Independent R7B.1 acceptance is the next gate. R7C requires
-a separate authorization pinned to the accepted corrective SHA. R8, accumulated-candidate
+Stop after R7B.2 and normal branch push. Independent R7B.2 acceptance is the next gate. R7C requires
+a separate authorization pinned to the accepted R7B.2 SHA. R8, accumulated-candidate
 assembly, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

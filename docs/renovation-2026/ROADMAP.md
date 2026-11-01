@@ -360,20 +360,21 @@ route/domain defect must be scoped separately rather than hidden as visual work.
 
 Owner decision requires R7 in the next accumulated release. R7A reconciliation/contract is
 independently accepted at `4ce9b725dfaf8be7cfd553c61ee88466189d3344`. Independent review marked
-original R7B `NEEDS FIX`. R7B.1 locally corrects the bounded schema/state/authority foundation at
-tested SHA `82d462900e6ca07334cfacd769bfd4e6f95309dc`; independent acceptance is pending. It
-does not run the factory, register a candidate, call a provider or execute a pilot. The authoritative
-contract is [R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
+original R7B and R7B.1 `NEEDS FIX`. R7B.2 preserves the R7B.1 corrections and locally closes the
+remaining durable-transition foundation at tested SHA
+`55946db978be6eca815edcfdb64c3ac7d0af485d`; independent acceptance is pending. It does not run
+the factory, register a candidate, call a provider or execute a pilot. The authoritative contract is
+[R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
 
 The bounded sequence is:
 
 1. **R7A — Reconciliation, contract and mandatory-integration plan.** Independently accepted;
    inventory and provider/authority/rights/retry/cleanup/release contracts are fixed.
-2. **R7B/R7B.1 — Contract/schema/authority implementation and corrective closeout.** Original R7B
-   was independently `NEEDS FIX`; R7B.1 is locally complete and pending independent acceptance.
-   Exact initial states, typed edge outcomes, correction continuation, structural URL identity,
-   cross-lineage enforcement and non-user deny-by-default authority now agree in Python and
-   PostgreSQL; no provider calls, candidate import or pilot.
+2. **R7B/R7B.1/R7B.2 — Contract/schema/authority implementation and corrective closeout.** Original
+   R7B and R7B.1 were independently `NEEDS FIX`; R7B.2 is locally complete and pending independent
+   acceptance. Exact initial states/outcomes/lineage, DB-owned immutable audit, historical replay,
+   exact actor authority, job grant/state, correction/cancellation serialization and durable-delete
+   fences now agree in Python and PostgreSQL; no provider calls, candidate import or pilot.
 3. **R7C — Provider-neutral candidate registration/state machine.** Bind exact render results and
    complete provenance to normal CatalogueMedia quarantine without approval/publication effects.
 4. **R7D — Bounded worker and external/interactive handoff.** Export sanitized packets, accept exact

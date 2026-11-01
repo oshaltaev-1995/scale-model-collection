@@ -4,13 +4,14 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R6E.2 Messages Reflow, Target Geometry & Evidence Repair — local `PASS` on
-`codex/renovation-r6e2`; tested frontend application
-`38f0cf375333045a8d97cb54d44546ca22a42671`; independent acceptance pending. Independent review
-marked R6E.1 `NEEDS FIX` without invalidating its successful unaffected gates. R6D and cumulative
-R6B–R6D remain independently accepted at the R6E base
-`cc9422be4c3cbcd35aa51125113dc1bd959653b7`; R6E.2 closes the reproduced Messages defect and
-evidence findings but does not declare cumulative R6 accepted. Stop boundary active.
+**Current package:** R6E.3 R6 Authority, Evidence Ledger & Focus Reliability Closeout — local
+`PASS` on `codex/renovation-r6e3`; unchanged tested frontend application
+`38f0cf375333045a8d97cb54d44546ca22a42671`; renewed cumulative independent R6 acceptance pending.
+Independent review marked R6E.1 `NEEDS FIX`, accepted the bounded R6E.2 Messages application
+correction as `PASS`, and marked the R6E.2 package `PARTIAL`. R6E.3 reconciles current authority,
+records a complete retained-attempt ledger and closes the focus-evidence uncertainty without an
+application change. R6D and cumulative R6B–R6D remain independently accepted at
+`cc9422be4c3cbcd35aa51125113dc1bd959653b7`. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -86,11 +87,12 @@ application `0bb4dc3...`; R6D implements the bounded Catalogue-admin/social pres
 frontend application `93c5ad7...` and is independently accepted at `cc9422b...`; R6E recorded a
 local closeout at `66f8e00...`; R6E.1 corrects its mobile Menu/evidence boundary at tested frontend
 application `0b4d2ed...` but was independently marked `NEEDS FIX`; R6E.2 corrects inherited
-Messages reflow and evidence geometry at tested frontend application `38f0cf3...`; not merged or
-deployed
+Messages reflow at tested frontend application `38f0cf3...` and received application `PASS` /
+package `PARTIAL`; R6E.3 retains that exact application and closes authority/ledger/focus evidence;
+not merged or deployed
 
-**Next package:** none authorized; independent R6E.2/cumulative R6 acceptance is the next gate.
-R7A and R8 remain separate approvals
+**Next package:** none authorized; renewed independent cumulative R6 acceptance of the R6E.3
+closeout is the next gate. R7A, R7B and R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1674,8 +1676,10 @@ cumulative independent acceptance, not independently accepted by the local packa
 
 Independent evidence review retained the R6E application work but found a real mobile Menu Light-
 hover contrast defect (`~1.0885:1`) and gaps in theme identity, atomic browser journeys, incomplete
-node mapping, target classification and evidence wording. R6E.1 is local `PASS` at tested frontend
-application `0b4d2ed2f929ffb4b47e11236c9a7261ffbe3e37`; independent acceptance remains pending.
+node mapping, target classification and evidence wording. R6E.1 recorded local `PASS` at tested
+frontend application `0b4d2ed2f929ffb4b47e11236c9a7261ffbe3e37`; later independent review
+marked the package `NEEDS FIX`. The local results below remain historical evidence, not the current
+acceptance state.
 
 The shell-specific Menu now controls foreground, background and border without `!important` in
 normal, pointer-hover, keyboard-focus-visible and active/open states. Final assertions are Chromium
@@ -1715,7 +1719,8 @@ screen readers, physical Safari/iPhone, native-device runtime and release behavi
 
 Independent review marked R6E.1 `NEEDS FIX` after reproducing one inherited application defect and
 evidence-methodology inaccuracies. R6E.2 is local `PASS` at tested frontend application
-`38f0cf375333045a8d97cb54d44546ca22a42671`; independent acceptance remains pending.
+`38f0cf375333045a8d97cb54d44546ca22a42671`; independent review accepted the bounded Messages
+application correction as `PASS` and marked the package `PARTIAL`.
 
 At the exact inherited application, 720×450 CSS/DPR 2 compressed message history beneath the
 composer: a click at Report centre hit the textarea. The two-file correction keeps a 34 rem
@@ -1733,11 +1738,12 @@ Exact pre-fix Menu Chromium is `16/17`; final Chromium/Firefox/WebKit are `68/68
 `34/34`. Fourteen Axe scans have zero violations; all 240 incomplete nodes resolve to 175 pass,
 65 not applicable and zero unresolved, with 171/171 owning controls verified.
 
-Atomic PhotoViewer is canonical `45/45`, including real Garage/worker derivatives, guest `401`,
+Atomic PhotoViewer has a canonical `45/45`, including real Garage/worker derivatives, guest `401`,
 other-user `404`, Chromium/WebKit focus paths and exact cleanup. One earlier focus wait timed out
-after successful processing/cleanup; it is retained, while two immediate full reruns passed
-`45/45` without application change. Atomic Community is `12/12` and truthfully records Discuss →
-the same card's stable Open post focus, not exact source-control focus.
+after successful processing/cleanup; two immediate full reruns passed `45/45` without application
+change, but independent review retained focus reliability as an R6E.3 evidence condition. Atomic
+Community is `12/12` and truthfully records Discuss → the same card's stable Open post focus, not
+exact source-control focus.
 
 Final gates are focused Angular `8/8`, full Angular `779/779`, lint/Prettier pass, RU/EN
 `3784/3784`, optimized web/native `692.87 kB / 162.10 kB`, unchanged 24 warnings and thresholds,
@@ -1745,8 +1751,44 @@ PostgreSQL privacy `2/2`, and sole/current/no-drift Alembic `20261031_0071`. Cle
 synthetic rows and storage objects, removed the isolated stack and freed all six package ports.
 
 Production, actual browser/text zoom, VoiceOver/NVDA, physical Safari/iPhone/touch, native-device
-runtime and release behavior remain `NOT TESTED`. Cumulative R6 is not accepted. R7A/R8 did not
-start.
+runtime and release behavior remain `NOT TESTED`. R6E.2 did not establish cumulative R6 acceptance.
+R7A/R8 did not start.
+
+## R6E.3 R6 Authority, Evidence Ledger & Focus Reliability Closeout outcome
+
+R6E.3 is local `PASS` on `codex/renovation-r6e3` with the application unchanged at
+`38f0cf375333045a8d97cb54d44546ca22a42671`. No application, backend, schema, migration,
+dependency, lockfile, budget or product contract changed.
+
+The closeout reconciles this STATUS, the R6 shared contract, DECISIONS, ROADMAP and BACKLOG with
+the independent R6E.1 `NEEDS FIX` and R6E.2 application `PASS` / package `PARTIAL` dispositions.
+The portable ledger includes the four historical R6E.2 PhotoViewer commands and every retained
+R6E.3 setup, infrastructure/auth failure, red/green execution, gate and cleanup with exact command,
+working directory, relevant environment, checkout/SHA, resource identity, timestamps, exit code,
+log and result artifact.
+
+Three consecutive new-media PhotoViewer runs pass `45/45` each with real Garage/worker processing,
+five exact-opener focus traces per run, Chromium/WebKit Escape and visible-Close restoration,
+privacy `401/404`, and exact 1-row/11-object cleanup per graph. The original R6E.2 focus timeout is
+retained as a non-reproduced observation because no product root cause was established.
+
+The corrected Menu harness records genuinely distinct normal/hover/focus state and passes
+Chromium `80/80`, Firefox `40/40`, WebKit `40/40`; this new `160/160` includes added state-validity
+assertions and does not rewrite the historical R6E.2 `136/136`. Axe is 14 zero-violation scans,
+240/240 evidence-backed dispositions, 175 pass / 65 N/A / 0 unresolved and 171/171 named owning
+controls. Target geometry is `9/9`; the 895-record inventory has 559 target-size-eligible records,
+91 current-viewport centre hits, 468 eligible offscreen/not centre-hit and zero failures. Reflow is
+`194/194` on 14 routes and remains **200%-equivalent geometry**, not actual zoom.
+
+Unchanged-code gates pass: focused Angular `8/8`; full Angular `779/779` in 102 files; lint,
+scoped formatting and RU/EN `3784/3784`; optimized web/native `692.38 kB / 162.08 kB` with the same
+24 warnings and budgets; PostgreSQL privacy `2/2`; sole/current/no-drift Alembic
+`20261031_0071`; Community `12/12`. Final cleanup reports zero synthetic rows/objects, no isolated
+container/volume/network and all six ports free.
+
+Actual browser/text zoom, VoiceOver/NVDA, physical Safari/iPhone/touch, native-device runtime,
+production, deployment and release-candidate behavior remain `NOT TESTED`. Cumulative R6 is not
+declared independently accepted. R7A, R7B and R8 did not start.
 
 ## Production Freeze
 
@@ -1795,8 +1837,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R6E and normal branch push. Independent cumulative R6 acceptance is the next gate. Local
-recovery, R7, R8, merge, release and deployment are not authorized automatically.
+Stop after R6E.3 and normal branch push. Renewed independent cumulative R6 acceptance is the next
+gate. Local recovery, R7A, R7B, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

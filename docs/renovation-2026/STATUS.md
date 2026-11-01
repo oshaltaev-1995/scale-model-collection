@@ -4,11 +4,11 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R6C Collector Core & Analytics — local `PASS` on
-`codex/renovation-r6c`; tested frontend application
-`0bb4dc37d4865770168a0721f9e68a72d2ef0587`; independent acceptance pending. R6B is independently
-accepted at `9da45167d026e9a1900563f650178a4855521ef5`. R6C changes only the authorized collector-core,
-Analytics and related presentation/accessibility boundary. Stop boundary active.
+**Current package:** R6D Catalogue Administration & Social Presentation — local `PASS` on
+`codex/renovation-r6d`; tested frontend application
+`93c5ad77e28d30f746d7428adea7bed440906306`; independent acceptance pending. R6C is independently
+accepted at the package base `253ec4fc2e742b8968edeb98d1690109b5e08730`. R6D changes only the
+authorized Catalogue-admin/social presentation and accessibility boundary. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -80,11 +80,12 @@ Community/Profile/Notifications/Saved/Messages return and focus at tested fronte
 `54863d799ebe6836637ae4485dd5001161ffca36` and final browser/evidence harness
 `5a2f1bb1682942cd891f57ea0259d74b61045c8f`; R6A is independently accepted at `ed88158...`, R6B
 at `9da4516...`, and R6C implements the bounded collector-core/Analytics slice at tested frontend
-application `0bb4dc3...`;
+application `0bb4dc3...`; R6D implements the bounded Catalogue-admin/social presentation at tested
+frontend application `93c5ad7...`;
 not merged or deployed
 
-**Next package:** none authorized; independent R6C acceptance is the next gate. R6D/R6E,
-local recovery, R7 and R8 remain separate approvals
+**Next package:** none authorized; independent R6D acceptance is the next gate. R6E, local
+recovery, R7 and R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1596,6 +1597,34 @@ partial for deliberately long independent specialist workflows and final R6E ass
 review. R6D and R6E remain separate packages. Production remains unchanged, `NOT TESTED`,
 `NOT DEPLOYED`.
 
+## R6D Catalogue Administration & Social Presentation outcome
+
+R6C is independently accepted at `253ec4fc2e742b8968edeb98d1690109b5e08730`. R6D is local
+`PASS` at tested frontend application `93c5ad77e28d30f746d7428adea7bed440906306`; independent R6D
+acceptance remains pending. It adds no backend product source, DTO, schema or migration change.
+
+Catalogue administration now uses a calm current/published treatment, task-first narrow audit
+hierarchy, predictable status/label/filter geometry and progressive technical disclosure while
+retaining every independent publication, rights, merge, batch, Quick Publish, logo and historical
+state. Owner mutation actions remain distinct from a calm Reviewer read-only presentation.
+
+Social surfaces now use natural display-name wrapping, compact Followers/Following and Saved
+no-image rows, a content-first Community composer, actor-first Notifications and localized RU/EN
+counter forms. Messages/Discussion/Logos/Duplicates were exercised in populated or representative
+states without unnecessary policy/domain rewrites. Real visual review additionally corrected the
+Owner Admin accent contrast and item-workspace unavailable-image fallback.
+
+Fresh gates are `143/143` focused and `778/778` full Angular, lint, scoped formatting, RU/EN
+`3783/3783`, optimized web/native at `692.57 kB / 162.02 kB`, `10/10` bounded PostgreSQL contracts,
+`53` browser assertions, 20 inspected originals and 16 Axe scans. Sole/current Alembic remains
+`20261031_0071` with no drift. Exact synthetic cleanup removed all fixture rows/objects plus the
+isolated stack and ports.
+
+R2-UI-001/003, AUD9-011/019/020/021, OWNER-SOC-003/004 and OWNER-UX-023 close locally at their
+current R6D inventories; OWNER-UX-022 closes only for the explicitly tested affected noun
+inventory. OWNER-UX-020 remains partial. Firefox/WebKit runtime, screen readers, full 200% reflow,
+physical/native devices and production remain untested and belong to separately authorized R6E/R8.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -1637,14 +1666,14 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Owner decisions requested before later packages
 
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
-- R6B records the approved PRD-12 information architecture and is independently accepted. R6C
-  implements only its separately authorized collector presentation. No new product decision is
-  inferred for R6D/R6E; each still needs separate authorization and acceptance.
+- R6B records the approved PRD-12 information architecture; R6C is independently accepted; R6D
+  implements only its separately authorized Catalogue-admin/social presentation and now awaits
+  independent acceptance. No new product decision is inferred for R6E.
 
 ## Next gate
 
-Stop after R6C and normal branch push. Independent R6C acceptance is the next gate. R6D/R6E,
-local recovery, R7, R8, merge, release and deployment are not authorized automatically.
+Stop after R6D and normal branch push. Independent R6D acceptance is the next gate. R6E, local
+recovery, R7, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

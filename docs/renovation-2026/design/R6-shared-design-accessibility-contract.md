@@ -2,11 +2,11 @@
 
 **Date:** 2026-11-01 (Europe/Helsinki; runtime capture began 2026-10-31)
 
-**Status:** current source-backed contract proposed by R6A; local documentation/audit `PASS`,
-independent acceptance and every implementation slice remain pending
+**Status:** current source-backed contract; R6A–R6C independently accepted, R6D local `PASS` with
+independent acceptance pending; R6E remains separately authorized future work
 
-**Application checkpoint audited:**
-`36bbf17834489b68d2270ee81c961235d5fb6ade`
+**Current tested application checkpoint:**
+`93c5ad77e28d30f746d7428adea7bed440906306`
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -30,8 +30,10 @@ media first, restrained accents and operational clarity**. Its old product name,
 old brand wording and pixel-specific compositions are historical. The product identity is OMA
 VERSTAS. Later privacy and interaction contracts always win.
 
-R6A changes no application, style, template, translation, test, dependency, schema, migration or
-runtime setting. R6B–R6E require separate authorization.
+R6A changed no application, style, template, translation, test, dependency, schema, migration or
+runtime setting. R6B and R6C are independently accepted. R6D is implemented locally under its
+separate authorization and remains pending independent acceptance. R6E still requires separate
+authorization; none of these packages authorizes R7, R8 or production work.
 
 ## 2. Evidence labels
 
@@ -130,7 +132,11 @@ not invent a generic access-denied screen unless a concrete journey demonstrates
 - Specialist workspaces retain advanced evidence and audit history without placing it all on the
   ordinary collector surface.
 
-### 4.2 Current drift
+### 4.2 R6A checkpoint drift and later disposition
+
+The numbered observations below describe the audited R6A checkpoint. R6B–R6D dispositions are
+authoritative in section 5 and the package reports; retaining this baseline explains why each
+bounded correction exists without misrepresenting it as still open.
 
 The source contains two overlapping token vocabularies (`--smc-*` semantic aliases and `--ov-*`
 design primitives), route-local fallbacks and 166 literal color-function locations in current
@@ -180,30 +186,55 @@ audited checkpoint.
 
 | ID              | Current state                                                                                                        | Disposition                                                     |
 | --------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `R2-UI-001`     | Source/runtime retain published text, but media review lacks a deliberate calm success distinction.                  | `OPEN`; R6D.                                                    |
+| `R2-UI-001`     | R6D adds a restrained text + check + semantic current treatment to exact current/published media in both themes.      | `CLOSED` locally; R6D independent acceptance pending.           |
 | `R2-UI-002`     | R6C applies the shared primary-action role to Item and directly measures Light/Dark normal, hover, focus and disabled states above `4.5:1`. | `CLOSED` locally for the Item/shared-primary boundary.          |
-| `R2-UI-003`     | Mobile media History/Attention/workspace controls consume the first viewport.                                        | `OPEN`, runtime-confirmed; R6D.                                 |
+| `R2-UI-003`     | R6D puts current task/result before compact filters and defers secondary evidence on sampled 320/390 admin states.     | `CLOSED` locally for R6D inventory; final R6E reflow remains.   |
 | `AUD7-001`      | R6C gives Analytics the wide workspace and a balanced responsive panel grid at 1440.                                 | `CLOSED` locally; cross-browser closeout remains R6E.           |
-| `AUD9-011`      | Bounded fixture did not reproduce the original exact name, but current `anywhere` wrapping can split names.          | `OPEN`, source-confirmed; R6D.                                  |
+| `AUD9-011`      | R6D uses natural human-name wrapping and separately preserves emergency handle/identifier wrapping.                  | `CLOSED` locally with EN/RU long-name captures.                 |
 | `AUD9-014`      | R6C tests photograph/prototype, required/no credit, processing fallback and 320/390 source-credit-action flow; inspected originals do not overlap. | `CLOSED` locally.                                               |
 | `AUD9-015`      | Chromium focus path sampled; WebKit unavailable and physical Safari/iOS not tested.                                  | `OPEN`; R6E automation where available, physical device in R8.  |
 | `AUD9-018`      | R6B verifies configured and unavailable Contacts in EN/RU, including mailto semantics and long-value wrapping.       | `CLOSED`; R6B independently accepted.                           |
-| `AUD9-019`      | Guided item path hides raw IDs; media History and specialist screens still expose dense technical evidence.          | `PARTIAL`; R6D progressive disclosure, never delete audit data. |
-| `AUD9-020`      | Guided state copy is truthful; aggregate/specialist status language remains dense.                                   | `PARTIAL`; R6D copy hierarchy.                                  |
-| `AUD9-021`      | Guided workspace geometry is coherent; media History/management and Owner Admin remain inconsistent.                 | `PARTIAL`; R6D shared label/value/filter geometry.              |
+| `AUD9-019`      | R6D keeps IDs/fingerprints out of ordinary task headlines while retaining protected technical disclosures/history.   | `CLOSED` locally for current R6D admin inventory.               |
+| `AUD9-020`      | R6D keeps processing, relationship, selection, suitability and publication states separately and truthfully labelled. | `CLOSED` locally for current R6D admin inventory.              |
+| `AUD9-021`      | R6D aligns status, label/value and filter geometry across the sampled Catalogue administration surfaces.             | `CLOSED` locally for current R6D admin inventory.               |
 | `AUD9-022`      | R6C reflows the remaining Analytics panel after collapse and verifies the 768 state.                                 | `CLOSED` locally.                                               |
-| `OWNER-SOC-003` | Runtime confirms tall Community/Followers and oversized Saved no-image panels.                                       | `OPEN`; R6D.                                                    |
-| `OWNER-SOC-004` | R5E action/return semantics remain accepted; narrow action density persists.                                         | Functional part closed, presentation `OPEN`; R6D.               |
+| `OWNER-SOC-003` | R6D makes Community content-first and Saved no-image/Followers rows compact while preserving all R5 contracts.        | `CLOSED` locally; R6D independent acceptance pending.           |
+| `OWNER-SOC-004` | R6D wraps compact action groups and preserves distinct Follow/Remove/Message/Post actions and R5E return semantics.   | `CLOSED` locally for presentation.                              |
 | `OWNER-UX-018`  | R6C orders Item media/name/facts/context/actions before specialist material and uses the standard task lane.          | `CLOSED` locally for the authorized Item hierarchy.             |
 | `OWNER-UX-019`  | R6C gives description/private notes a calmer labelled disclosure while preserving distinct fields and save semantics. | `CLOSED` locally for presentation; no schema merge.             |
 | `OWNER-UX-020`  | R6C reduces repeated visual weight and aligns specialist disclosures, but deliberately retains long independent workflows. | `PARTIAL`; no false Save-all; final assistive/reflow review R6E. |
-| `OWNER-UX-022`  | Sampled `3 подписчиков` is correct; the singular and other nouns were not covered.                                   | `OPEN`; R6D ICU/plural matrix.                                  |
-| `OWNER-UX-023`  | Empty Notifications is clear; populated actor/text and long RU/EN combinations were not sampled.                     | `OPEN`; R6D.                                                    |
+| `OWNER-UX-022`  | R6D tests `0/1/2/5/11/21/22/25` for affected follower/profile/item/collection/saved/post/comment/result/image nouns. | `CLOSED` for the affected R6D counter inventory.                |
+| `OWNER-UX-023`  | R6D renders populated Notifications actor-first with localized spacing, quiet redundant unread state and exact links. | `CLOSED` locally.                                              |
 | `PRD-09`        | R6C verifies neutral outline versus filled terracotta Wishlist states with changing text and `aria-pressed`.          | `CLOSED` locally; Wishlist remains separate from Saved.         |
 | `PRD-10`        | R6C verifies canonical maker/series navigation plus NAP/Saratov query-backed groups, legacy mapping and exact registry contract. | `CLOSED` locally; no new taxonomy or alias model.                |
 | `PRD-11`        | R6B presents Web first while retaining truthful native preparation states.                                           | `CLOSED`; R6B independently accepted.                           |
 | `PRD-12`        | The R6B authorization approves and implements exact public/workspace/local information architecture.                 | `CLOSED`; R6B independently accepted.                           |
 | `PRD-14`        | R6C retains lost/disposed values and history while applying explicit secondary visual weight.                        | `CLOSED` locally; backend/history unchanged.                    |
+
+### R6D implementation overlay
+
+At application `93c5ad77e28d30f746d7428adea7bed440906306`, the shared contract is concretely
+applied to the current Catalogue-administration and social inventories:
+
+- `ui-status-current` is the shared calm current/published role: text and check remain visible,
+  color is redundant, and the role is not used for an action or Reviewer permission signal;
+- human display names wrap at normal word boundaries; handles, URLs and technical identifiers are
+  the only fields allowed emergency breaks;
+- text-first Saved, Followers and history rows use natural height; media space is reserved only
+  where it materially helps recognition;
+- mobile administration presents current task/result, essential action/filter controls, then
+  secondary evidence; independent domain states are never collapsed into a synthetic progress
+  state;
+- technical IDs, checksums, fingerprints, provenance and raw history remain in authorized
+  disclosures rather than being deleted or copied to ordinary/public DTOs;
+- affected EN/RU counters use centralized noun-form helpers with a recorded Russian
+  `0/1/2/5/11/21/22/25` matrix;
+- unavailable image delivery preserves text and an explicit placeholder; it is never treated as
+  evidence that a candidate or publication does not exist.
+
+The bounded Chromium matrix contains 20 inspected originals and 16 Axe scans, but it is not final
+cross-browser, screen-reader, 200% reflow, physical-device or production acceptance. Those claims
+remain explicitly outside R6D.
 
 ## 6. Accessibility findings
 

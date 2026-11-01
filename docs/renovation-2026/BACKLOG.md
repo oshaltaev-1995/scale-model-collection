@@ -153,8 +153,29 @@ is pending. Historical rows above remain intact; this table records the current 
 | `PRD-10` | Canonical maker/series browser navigation and Back; NAP/Saratov query groups, legacy Saratov mapping and exact 52-ID registry regressions. | `CLOSED` locally; existing taxonomy retained. |
 | `PRD-14` | Lost/disposed remain present but receive secondary visual emphasis; backend/history unchanged. | `CLOSED` locally. |
 
-R2-UI-001/003, AUD9-011/019/020/021, OWNER-SOC-003/004 and OWNER-UX-022/023 remain R6D.
-Firefox/WebKit, screen-reader, full 200% zoom and physical-device closeout remain R6E/R8.
+## R6D Catalogue-admin/social reconciliation overlay
+
+R6C is independently accepted at the R6D base
+`253ec4fc2e742b8968edeb98d1690109b5e08730`. R6D is local `PASS` at tested frontend application
+`93c5ad77e28d30f746d7428adea7bed440906306`; independent acceptance is pending. Historical rows
+above remain intact.
+
+| ID | R6D evidence | Current disposition |
+| --- | --- | --- |
+| `R2-UI-001` | Exact current/published media uses a shared restrained text + check + semantic surface in Light/Dark; Reviewer receives truthful read-only state, not an action. | `CLOSED` locally. |
+| `R2-UI-003` | Task-first 320/390 Attention, History, workspace and Reviewer captures retain blockers/actions while deferring advanced evidence. | `CLOSED` locally for current R6D admin inventory; full reflow remains R6E. |
+| `AUD9-011` | Long RU/EN display names wrap at words on Directory/Profile/Following/Followers/Notifications; handles retain emergency wrapping. | `CLOSED` locally. |
+| `AUD9-019` | IDs/fingerprints remain available in technical disclosure/history but do not lead the ordinary admin task. | `CLOSED` locally for current R6D admin inventory. |
+| `AUD9-020` | Processing, relationship, approval, selection, suitability and publication remain separately and truthfully labelled. | `CLOSED` locally for current R6D admin inventory. |
+| `AUD9-021` | Shared status, label/value and filter geometry is directly inspected across Catalogue records/workspace/media/Logos/Duplicates/Admin. | `CLOSED` locally for current R6D admin inventory. |
+| `OWNER-SOC-003` | Community is content-first; Followers and Saved no-image/unavailable rows use compact natural-height geometry without removing content or actions. | `CLOSED` locally. |
+| `OWNER-SOC-004` | Narrow action groups wrap while Follow/Remove/Message/Post/return semantics remain distinct and R5E behavior is regression-tested. | `CLOSED` locally for presentation. |
+| `OWNER-UX-022` | Affected follower/profile/item/collection/saved/post/comment/result/image counters cover Russian `0/1/2/5/11/21/22/25` and natural English. | `CLOSED` for the affected R6D inventory; out-of-scope nouns are not claimed. |
+| `OWNER-UX-023` | Populated actor-first Notifications, long names, read/unread and unavailable destination states are tested and visually inspected. | `CLOSED` locally. |
+| `OWNER-UX-020` | Specialist framing is reduced and evidence disclosed progressively, but independent long workflows and final assistive/reflow proof remain. | `PARTIAL`; R6E. |
+
+`AUD9-015`, Firefox/WebKit runtime, screen readers, full 200% zoom/reflow, native-device and physical
+Safari/iPhone acceptance remain R6E/R8. Chromium R6D evidence does not close them.
 
 ## Redacted QA-object inventory
 

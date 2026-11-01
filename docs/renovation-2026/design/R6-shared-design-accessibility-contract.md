@@ -485,11 +485,12 @@ remain separately attributed R8 evidence. Backend expected unchanged.
 
 R6E is local `PASS` at tested frontend application
 `66f8e0062c3d0b3426a389f8ddd9ffa41ea10a6b`. Playwright 1.62.1 exercised Chromium
-151.0.7922.34, Firefox 153.0 and WebKit 26.5 against one isolated optimized stack. The final
-representative run records `77/77` cross-browser assertions, `23` ARIA snapshots, `23` target
-samples and `26` inspected originals. Automated Chromium/WebKit PhotoViewer focus-in, Escape and
-visible-Close restoration passed; this closes `AUD9-015` only for automation, not physical
-Safari/iPhone.
+151.0.7922.34, Firefox 153.0 and WebKit 26.5 against an isolated optimized stack. The final
+representative run records `77/77` broad assertions plus `13/13` physical-Item PhotoViewer
+assertions, `23` ARIA snapshots, `23` target samples and `29` inspected originals. A personal photo
+was uploaded through the real `/items/:id` UI, Garage and worker; Chromium/WebKit focus-in, Escape
+and visible-Close restoration then passed against that private derivative. This closes `AUD9-015`
+only for automation, not physical Safari/iPhone.
 
 The closeout corrected four bounded semantic patterns: Community post action grouping, Catalogue
 candidate grouping, Collections view grouping and the Admin invitations empty table. Final sampled

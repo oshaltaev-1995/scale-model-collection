@@ -16,6 +16,9 @@
 **Reflow/keyboard harness SHA-256:**
 `686f89d392ae830f921f8e2064409b887c7b1fbc01753cd47371fb3977834686`
 
+**Physical-Item PhotoViewer harness SHA-256:**
+`2fb85f38bce444a073adc515fd779a37debe7a53c6d82c4864d26b2380bd84e5`
+
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
 ## Outcome
@@ -34,11 +37,14 @@ changes. Versions were Playwright `1.62.1`, Chromium `151.0.7922.34`, Firefox `1
 
 ### Browser, focus and real interactions
 
-- Cross-browser harness: `77/77` assertions.
-- Original screenshots: `26` total — Chromium `15`, Firefox `5`, WebKit `6`.
+- Cross-browser harness: `77/77` broad-matrix assertions plus `13/13` exact physical-Item
+  PhotoViewer assertions.
+- Original screenshots: `29` total — Chromium `16`, Firefox `5`, WebKit `8`.
 - ARIA snapshots: `23`; target-size page samples: `23`.
-- PhotoViewer: automated Chromium and WebKit focus-in, Escape restore, visible-Close restore and
-  narrow resize pass; WebKit unavailable delivery and reduced motion pass.
+- PhotoViewer: one personal photo was uploaded through the real physical-Item UI, Garage finalize
+  and worker; the real detail DTO selected it as `source=personal`. Chromium and WebKit focus-in,
+  Escape restore, visible-Close restore and narrow resize pass on `/items/:id`; WebKit unavailable
+  private-derivative delivery and reduced motion pass.
 - Real synthetic mutations: Followers remove, Community publish/reaction-or-save, Saved neutral
   remove, Notification mark-read/target and Message send. Return/focus/fragment assertions passed.
 - All final screenshot states were settled and inspected at original resolution. No captured page
@@ -94,7 +100,8 @@ Exact reverse-order cleanup passed:
 - R5D: six targeted users plus conversations/follows/Catalogue rows absent;
 - R5C: `19` targeted users plus profiles/Collections absent;
 - R5B: two targeted users plus Items/Posts/saves absent;
-- R3B: private-media rows absent and `6/6` exact object deletions completed;
+- R3B: initial Catalogue fixture cleanup completed `6/6` exact object deletions; the supplemental
+  physical-photo run removed its one private-media row and completed `11/11` exact object deletions;
 - R2D2D: exact rows and objects removed;
 - optimized frontend listener stopped;
 - `oma-r6e` containers, test volumes and network removed;

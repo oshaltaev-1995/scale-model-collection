@@ -1635,11 +1635,13 @@ R6E is local `PASS` at tested frontend application
 It installs only Playwright-matched Firefox/WebKit binaries in the local cache and changes no
 dependency, backend, schema, policy or route contract.
 
-The real isolated optimized application passes `77/77` cross-browser assertions on Chromium
-151.0.7922.34, Firefox 153.0 and WebKit 26.5, with `23` ARIA snapshots, `23` target samples and
-`26` inspected originals. Automated Chromium/WebKit PhotoViewer focus, Escape/Close restoration,
-narrow resize, unavailable delivery and reduced motion pass. Twenty-six captures cover EN/RU,
-Light/Dark and 1440/768/390/320 risk states without document overflow or broken settled images.
+The real isolated optimized application passes `77/77` broad cross-browser assertions plus `13/13`
+physical-Item PhotoViewer assertions on Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5, with
+`23` ARIA snapshots, `23` target samples and `29` inspected originals. A personal photo uploaded
+through the real `/items/:id` UI, Garage and worker became `display_image.source=personal` before
+the Chromium/WebKit focus, Escape/Close, narrow resize and unavailable-delivery checks. The captures
+cover EN/RU, Light/Dark and 1440/768/390/320 risk states without document overflow or broken settled
+images.
 
 Four bounded semantic defects were corrected: Community actions, candidate strip and Collections
 view switch now use labelled groups; the empty Admin invitations table now has a localized data

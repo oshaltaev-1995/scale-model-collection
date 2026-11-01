@@ -43,8 +43,9 @@ backend, schema, product-state or permission change.
 The real isolated PostgreSQL + Garage + FastAPI + worker + optimized Angular stack used exact
 synthetic R2D2D/R3B/R5B/R5C/R5D/R5E fixtures.
 
-- Cross-browser closeout: `77/77` assertions, `26` originals (`15` Chromium, `5` Firefox,
-  `6` WebKit), `23` ARIA snapshots and `23` target samples.
+- Cross-browser closeout: `77/77` broad-matrix assertions plus `13/13` exact physical-Item
+  PhotoViewer assertions; `29` originals (`16` Chromium, `5` Firefox, `8` WebKit), `23` ARIA
+  snapshots and `23` target samples.
 - Chromium retained the broad 1440/768/390/320 matrix. Firefox and WebKit covered meaningful
   public, collector, social, Owner and Reviewer states in both themes/locales.
 - Every settled capture had no document-level horizontal overflow and no broken final image.
@@ -56,10 +57,13 @@ synthetic R2D2D/R3B/R5B/R5C/R5D/R5E fixtures.
 
 ### AUD9-015
 
-Automated WebKit/Chromium PhotoViewer regression passed. Keyboard activation moved focus inside the
-named dialog; Escape and visible Close returned focus to the exact opening control; the contract
-also passed after narrowing to 390 CSS px. WebKit exercised truthful unavailable delivery and
-`prefers-reduced-motion: reduce`. This is not physical Safari/iPhone acceptance.
+Automated WebKit/Chromium PhotoViewer regression passed. A real UI upload to a synthetic physical
+`CollectionItem` passed through Garage, finalize and the real worker; its detail projection then
+reported `display_image.source=personal`. Keyboard activation on `/items/:id` moved focus inside
+the named dialog; Escape and visible Close returned focus to the exact opening control; the
+contract also passed after narrowing to 390 CSS px. WebKit exercised truthful unavailable private-
+derivative delivery and `prefers-reduced-motion: reduce`. This is not physical Safari/iPhone
+acceptance.
 
 ## Accessibility incomplete disposition
 

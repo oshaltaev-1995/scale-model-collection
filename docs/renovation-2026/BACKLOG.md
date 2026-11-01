@@ -189,7 +189,7 @@ Historical rows above remain intact.
 | `AUD7-001` | Wide Analytics layout and 200% equivalent reflow both pass with reachable controls. | `CLOSED` for the R6 presentation slice. |
 | `AUD9-011` | Long RU/EN human names retain natural wrapping in social samples; identifiers keep emergency wrapping. | `CLOSED` for the R6 presentation slice. |
 | `AUD9-014` | Item media/source/credit/action states remain separated in 320 and 200% tests. | `CLOSED` for the R6 presentation slice. |
-| `AUD9-015` | Automated Chromium/WebKit PhotoViewer focus-in, Escape and visible-Close restoration pass after narrow resize and unavailable delivery. | Automated regression `CLOSED`; physical Safari/iOS intentionally `DEFERRED` to R8. |
+| `AUD9-015` | A personal photo uploaded through the real physical-Item UI/Garage/worker; Chromium/WebKit focus-in, Escape and visible-Close restoration pass after narrow resize and unavailable private delivery. | Automated regression `CLOSED`; physical Safari/iOS intentionally `DEFERRED` to R8. |
 | `AUD9-018` | R6B Contacts wrapping/channel states remain accepted; cross-browser shell/reflow adds no regression. | `CLOSED`. |
 | `AUD9-019` | Technical identifiers remain under disclosure in Owner/Reviewer ARIA and keyboard journeys. | `CLOSED` for the R6 presentation slice. |
 | `AUD9-020` | Independent media states remain truthfully labelled through Owner/Reviewer cross-browser evidence. | `CLOSED` for the R6 presentation slice. |

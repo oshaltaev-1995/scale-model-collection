@@ -174,8 +174,43 @@ above remain intact.
 | `OWNER-UX-023` | Populated actor-first Notifications, long names, read/unread and unavailable destination states are tested and visually inspected. | `CLOSED` locally. |
 | `OWNER-UX-020` | Specialist framing is reduced and evidence disclosed progressively, but independent long workflows and final assistive/reflow proof remain. | `PARTIAL`; R6E. |
 
-`AUD9-015`, Firefox/WebKit runtime, screen readers, full 200% zoom/reflow, native-device and physical
-Safari/iPhone acceptance remain R6E/R8. Chromium R6D evidence does not close them.
+## R6E final closeout overlay
+
+R6D and cumulative R6B–R6D are independently accepted at
+`cc9422be4c3cbcd35aa51125113dc1bd959653b7`. R6E is local `PASS` at tested frontend application
+`66f8e0062c3d0b3426a389f8ddd9ffa41ea10a6b`; cumulative independent R6 acceptance is pending.
+Historical rows above remain intact.
+
+| ID | Final R6 evidence | R6 disposition |
+| --- | --- | --- |
+| `R2-UI-001` | Calm exact current/published state is preserved in Light/Dark and Owner/Reviewer cross-browser samples. | `CLOSED` for the R6 presentation slice. |
+| `R2-UI-002` | Item primary action contrast/focus remains valid through narrow, 200% and cross-browser checks. | `CLOSED` for the R6 presentation slice. |
+| `R2-UI-003` | Admin task-first 320/390 geometry plus 200% Owner/Reviewer reflow pass without clipped actions or page overflow. | `CLOSED` for the R6 presentation slice. |
+| `AUD7-001` | Wide Analytics layout and 200% equivalent reflow both pass with reachable controls. | `CLOSED` for the R6 presentation slice. |
+| `AUD9-011` | Long RU/EN human names retain natural wrapping in social samples; identifiers keep emergency wrapping. | `CLOSED` for the R6 presentation slice. |
+| `AUD9-014` | Item media/source/credit/action states remain separated in 320 and 200% tests. | `CLOSED` for the R6 presentation slice. |
+| `AUD9-015` | Automated Chromium/WebKit PhotoViewer focus-in, Escape and visible-Close restoration pass after narrow resize and unavailable delivery. | Automated regression `CLOSED`; physical Safari/iOS intentionally `DEFERRED` to R8. |
+| `AUD9-018` | R6B Contacts wrapping/channel states remain accepted; cross-browser shell/reflow adds no regression. | `CLOSED`. |
+| `AUD9-019` | Technical identifiers remain under disclosure in Owner/Reviewer ARIA and keyboard journeys. | `CLOSED` for the R6 presentation slice. |
+| `AUD9-020` | Independent media states remain truthfully labelled through Owner/Reviewer cross-browser evidence. | `CLOSED` for the R6 presentation slice. |
+| `AUD9-021` | Shared status/label/filter geometry survives Chromium/Firefox/WebKit and 200% reflow. | `CLOSED` for the R6 presentation slice. |
+| `AUD9-022` | Analytics uses available width and reflows without whole-page horizontal scrolling. | `CLOSED` for the R6 presentation slice. |
+| `OWNER-SOC-003` | Community/Followers/Saved compact geometry passes narrow Firefox/WebKit/Chromium samples. | `CLOSED` for the R6 presentation slice. |
+| `OWNER-SOC-004` | Real Follow removal, Community mutation, Saved removal and return/focus smokes preserve distinct actions. | `CLOSED` for the R6 presentation slice. |
+| `OWNER-UX-018` | Item media-first hierarchy and Edit/Cancel keyboard path pass narrow and 200% reflow. | `CLOSED` for the R6 presentation slice. |
+| `OWNER-UX-019` | Description/private notes remain distinct; no field/domain merge was introduced. | `CLOSED` for the R6 presentation slice. |
+| `OWNER-UX-020` | 200% reflow, keyboard traversal, section boundaries and independent saves remain coherent. | **presentation/accessibility slice `CLOSED`; independent transactional sections intentionally preserved.** |
+| `OWNER-UX-022` | Accepted affected RU plural inventory remains `3784/3784` parity and long-copy samples pass. | `CLOSED` for the affected R6 inventory. |
+| `OWNER-UX-023` | Populated Notification mark-read/target/fragment/return and long RU state pass. | `CLOSED` for the R6 presentation slice. |
+| `PRD-09` | Theme/Support/Wishlist semantics remain distinct through Light/Dark/System and pressed-state inspection. | `CLOSED` for R6. |
+| `PRD-10` | Accepted maker/series destinations remain unchanged in real Catalogue navigation. | `CLOSED` for R6. |
+| `PRD-11` | Accepted Web-first Apps contract remains unchanged through public-shell checks. | `CLOSED` for R6. |
+| `PRD-12` | Accepted public/workspace/local information architecture remains intact in representative shell/drawer/keyboard checks. | `CLOSED` for R6. |
+| `PRD-14` | Lost/disposed remain present but secondary; Analytics backend/history semantics are unchanged. | `CLOSED` for R6. |
+
+No item is reopened by R6E. Actual VoiceOver/NVDA, physical Safari/iPhone, physical touch targets,
+native-device runtime and production/release acceptance remain intentionally `DEFERRED` to R8 and
+must not be inferred from automation.
 
 ## Redacted QA-object inventory
 

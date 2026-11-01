@@ -2,11 +2,11 @@
 
 **Date:** 2026-11-01 (Europe/Helsinki; runtime capture began 2026-10-31)
 
-**Status:** current source-backed contract; R6A–R6C independently accepted, R6D local `PASS` with
-independent acceptance pending; R6E remains separately authorized future work
+**Status:** current source-backed contract; R6A–R6D independently accepted; R6E local `PASS` and
+cumulative R6 candidate for independent acceptance
 
 **Current tested application checkpoint:**
-`93c5ad77e28d30f746d7428adea7bed440906306`
+`66f8e0062c3d0b3426a389f8ddd9ffa41ea10a6b`
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -31,9 +31,9 @@ old brand wording and pixel-specific compositions are historical. The product id
 VERSTAS. Later privacy and interaction contracts always win.
 
 R6A changed no application, style, template, translation, test, dependency, schema, migration or
-runtime setting. R6B and R6C are independently accepted. R6D is implemented locally under its
-separate authorization and remains pending independent acceptance. R6E still requires separate
-authorization; none of these packages authorizes R7, R8 or production work.
+runtime setting. R6B–R6D are independently accepted. R6E is implemented locally under its separate
+authorization and remains pending independent acceptance. None of these packages authorizes R7,
+R8 or production work.
 
 ## 2. Evidence labels
 
@@ -480,6 +480,34 @@ keyboard-only drawers/dialogs/viewers/forms; 200% text zoom/reflow; RU/EN, Light
 remain separately attributed R8 evidence. Backend expected unchanged.
 
 **CSS risk:** cross-surface regression rather than size growth; no budget relaxation.
+
+### R6 final closeout result (2026-11-01)
+
+R6E is local `PASS` at tested frontend application
+`66f8e0062c3d0b3426a389f8ddd9ffa41ea10a6b`. Playwright 1.62.1 exercised Chromium
+151.0.7922.34, Firefox 153.0 and WebKit 26.5 against one isolated optimized stack. The final
+representative run records `77/77` cross-browser assertions, `23` ARIA snapshots, `23` target
+samples and `26` inspected originals. Automated Chromium/WebKit PhotoViewer focus-in, Escape and
+visible-Close restoration passed; this closes `AUD9-015` only for automation, not physical
+Safari/iPhone.
+
+The closeout corrected four bounded semantic patterns: Community post action grouping, Catalogue
+candidate grouping, Collections view grouping and the Admin invitations empty table. Final sampled
+Axe has zero violations and no unresolved invalid ARIA/table pattern. Its `575` Chromium contrast
+incomplete nodes remain raw tool output, grouped into gradient, decorative glyph, obscured and
+background-image causes; six text roles measured at both gradient endpoints pass at a minimum
+`4.59:1`, and zero material text/control contrast pattern remains unresolved.
+
+The documented 200% equivalent reflow matrix passes `14/14` routes; keyboard, Light/Dark/System,
+reduced-motion, long RU/EN and capability presentation remain coherent. `OWNER-UX-020` is therefore
+recorded as **presentation/accessibility slice CLOSED; independent transactional sections
+intentionally preserved.** The final application keeps the accepted `692.57 kB` raw initial bundle
+(`162.00 kB` estimated transfer), unchanged 4/8 kB budgets and sole/current Alembic head
+`20261031_0071`.
+
+Actual VoiceOver/NVDA interaction, physical Safari/iPhone, native-device runtime and production/
+release acceptance remain explicitly outside R6E and belong to R8. R6 is a candidate for cumulative
+independent acceptance, not independently accepted by this local report.
 
 ## 9. R7 and R8 boundary
 

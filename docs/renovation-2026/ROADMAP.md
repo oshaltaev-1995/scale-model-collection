@@ -302,13 +302,18 @@ R6A audits the accepted integrated checkpoint without changing application sourc
 `PASS` establishes the current route/surface inventory, visual-system authority, open issue matrix
 and acceptance boundaries in
 [R6 Shared Design & Accessibility Contract](design/R6-shared-design-accessibility-contract.md).
-Independent R6A acceptance remains pending; no implementation slice starts automatically.
+Independent review accepts R6A at `ed88158de27e2652cbe79e950b55670205dd9964`. R6B was then
+separately authorized and is local `PASS`; independent R6B acceptance remains pending and no next
+slice starts automatically.
 
 The dependency order is:
 
 1. **R6B — Global Shell, Navigation & Product Information.** Public/auth/workspace/local shells,
    footer/legal/support, Apps web-first, theme/Support/Wishlist shell semantics and shared shell
-   contrast. Preserve guards, legal meaning, PWA behavior and local/server boundaries.
+   contrast. Local `PASS` at tested application
+   `9689b6f36de731b05b4070825418660344d3f640`; preserve guards, legal meaning, PWA behavior and
+   local/server boundaries. PRD-12's detailed public/workspace/local footer split is approved from
+   this package onward.
 2. **R6C — Collector Core & Analytics.** Home, Collections, physical Item/editor, Wishlist,
    public Catalogue, Analytics, Transfers, Account/Profile/Privacy, forms/placeholders and wide
    layout. Preserve R1 privacy and R3/R4 domain/state/return contracts.
@@ -321,8 +326,9 @@ The dependency order is:
    where available. Physical-device evidence remains separately attributed.
 
 Each package requires separate authorization and must retain current 4/8 kB component budgets and
-optimized builds. R6A expects no backend change; any discovered route/domain defect must be scoped
-separately rather than hidden as visual work.
+optimized builds. R6B changes no backend/schema contract and retains the sole Alembic head
+`20261031_0071`. Any discovered route/domain defect must be scoped separately rather than hidden
+as visual work.
 
 ## Cross-package invariants
 

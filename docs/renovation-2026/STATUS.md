@@ -1,16 +1,14 @@
 # Renovation Programme Status
 
-**As of:** 2026-10-31
+**As of:** 2026-11-01
 
 **Programme:** `PARTIAL`
 
-**Current package:** R5E Social Journey Consolidation — local `PASS` on
-`codex/renovation-r5e`; tested frontend application
-`54863d799ebe6836637ae4485dd5001161ffca36`; final browser/evidence harness
-`5a2f1bb1682942cd891f57ea0259d74b61045c8f`; independent acceptance pending. Cumulative R5B, R5C
-and corrected R5D are independently accepted at their recorded checkpoints. R5E changes only
-functional navigation, return, focus and stale-work ownership over those accepted contracts. Stop
-boundary active.
+**Current package:** R6B Global Shell, Navigation & Product Information — local `PASS` on
+`codex/renovation-r6b`; tested frontend application
+`9689b6f36de731b05b4070825418660344d3f640`; independent acceptance pending. R6A is independently
+accepted at `ed88158de27e2652cbe79e950b55670205dd9964`. R6B changes only the authorized shell,
+product-information and related presentation/accessibility boundary. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -80,10 +78,12 @@ application/browser harness `f6651ceace4361cffcfee3b30388a22024e9f0eb`; correcte
 is independently accepted at `ff3ed4e9994f2a6a650f159a93c3704c502a716c`; R5E consolidates bounded
 Community/Profile/Notifications/Saved/Messages return and focus at tested frontend application
 `54863d799ebe6836637ae4485dd5001161ffca36` and final browser/evidence harness
-`5a2f1bb1682942cd891f57ea0259d74b61045c8f`; not merged or deployed
+`5a2f1bb1682942cd891f57ea0259d74b61045c8f`; R6A is independently accepted at `ed88158...`, and
+R6B implements the bounded shell/product-information slice at tested application `9689b6f...`;
+not merged or deployed
 
-**Next package:** none authorized; independent R5E acceptance is the next gate. Local recovery and
-R6/R7/R8 remain separate approvals
+**Next package:** none authorized; independent R6B acceptance is the next gate. R6C/R6D/R6E,
+local recovery, R7 and R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1522,11 +1522,11 @@ production remains unchanged, `NOT TESTED`, `NOT DEPLOYED`.
 
 ## R6A Shared Design & Accessibility Reconciliation outcome
 
-R6A is local `PASS` as a documentation/current-state audit package against accepted checkpoint
-`36bbf17834489b68d2270ee81c961235d5fb6ade`; independent R6A acceptance remains pending. It adds
-one source-backed design/accessibility authority, a current route/surface inventory, explicit
-backlog reconciliation and bounded R6B–R6E implementation contracts. Application, SCSS, template,
-translation, dependency, schema and migration source remain unchanged.
+R6A is independently accepted at `ed88158de27e2652cbe79e950b55670205dd9964` as a documentation/
+current-state audit package against checkpoint `36bbf17834489b68d2270ee81c961235d5fb6ade`.
+It adds one source-backed design/accessibility authority, a current route/surface inventory,
+explicit backlog reconciliation and bounded R6B–R6E implementation contracts. Application, SCSS,
+template, translation, dependency, schema and migration source remained unchanged in R6A.
 
 The isolated audit inspected 32 original viewport captures: EN `17`, RU `15`; Light `17`, Dark
 `15`; 1440 `8`, 768 `7`, 390 `10`, 320 `7`. No capture had document-level horizontal overflow,
@@ -1539,7 +1539,31 @@ physical devices and screen readers are not claimed.
 Guarded synthetic fixtures were removed exactly, and the `oma-r6a` stack, volumes and network were
 stopped/removed. Isolated Alembic `heads/current/check` all pass at sole head
 `20261031_0071`. Accepted R5E full-suite/build evidence is inherited rather than rerun. Production
-remains unchanged, `NOT TESTED`, `NOT DEPLOYED`; R6B/R6C/R6D/R6E, R7 and R8 have not started.
+remains unchanged, `NOT TESTED`, `NOT DEPLOYED`.
+
+## R6B Global Shell, Navigation & Product Information outcome
+
+R6B is local `PASS` at tested frontend application
+`9689b6f36de731b05b4070825418660344d3f640`; independent acceptance remains pending. It implements
+the Owner-approved PRD-12 split: authenticated work navigation contains tasks, public/workspace
+footers contain the exact six product-information destinations, and local/native contains the
+deliberate four-link subset. Apps is Web-first; no About page was added.
+
+The package replaces undefined rust shell references with a semantic terracotta Support role,
+preserves System/Light/Dark with monitor/sun/moon semantics, brings compact shell controls to 44 px,
+and corrects modal background isolation, conditional ARIA relationships and named language groups.
+Contacts configured and unavailable states are both evidenced, closing `AUD9-018` locally. No
+backend, DTO, auth/session, capability, PWA, storage, schema or migration contract changed.
+
+Final gates are `26/26` focused and `755/755` full Angular, lint/format, RU/EN `3777/3777`, optimized
+web/native at `690.29 kB`, 50 real browser assertions, 13 original captures and 13 Axe scans with
+zero violations. The remaining 43 Axe incomplete nodes are manually reviewed gradient/composited
+contrast cases. There is no sampled horizontal overflow or broken image. Sole/current Alembic
+remains `20261031_0071`, exact fixture residuals are zero and the `oma-r6b` stack/volumes/network
+are removed.
+
+R2-UI-002 Item Edit and all other R6C/R6D/R6E findings retain their assigned boundaries. Production
+remains unchanged, `NOT TESTED`, `NOT DEPLOYED`; R6C/R6D/R6E, R7 and R8 have not started.
 
 ## Production Freeze
 
@@ -1582,15 +1606,13 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Owner decisions requested before later packages
 
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
-- R6A identifies no new product decision before a proposed R6B. PRD-18 and recorded
-  PRD-09–12/14 are sufficient direction; R6B still requires separate authorization after R6A
-  independent acceptance.
+- R6B records the now-approved exact PRD-12 information architecture. No new product decision is
+  inferred for R6C/R6D/R6E; each still needs separate authorization and acceptance.
 
 ## Next gate
 
-Stop after R6A and normal documentation-only branch push. Independent R6A acceptance is the next
-gate. R6B/R6C/R6D/R6E, local recovery, R7, R8, merge, release and deployment are not authorized
-automatically.
+Stop after R6B and normal branch push. Independent R6B acceptance is the next gate. R6C/R6D/R6E,
+local recovery, R7, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

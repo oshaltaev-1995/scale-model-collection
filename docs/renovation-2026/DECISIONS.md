@@ -12,9 +12,9 @@ suppression and the new ordinary-conversation policy while preserving exact Exch
 corrected cumulative R5D is independently accepted at
 `ff3ed4e9994f2a6a650f159a93c3704c502a716c`. R5E functional journey consolidation is local `PASS`
 and independently accepted with cumulative functional R5 at
-`36bbf17834489b68d2270ee81c961235d5fb6ade`. R6A is a local `PASS` documentation/current-state
-audit package; its design contract and later implementation slices remain pending independent
-acceptance/separate authorization.
+`36bbf17834489b68d2270ee81c961235d5fb6ade`. R6A is independently accepted at
+`ed88158de27e2652cbe79e950b55670205dd9964`. R6B implements the separately authorized shell and
+product-information slice with local `PASS`; independent R6B acceptance remains pending.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -33,10 +33,10 @@ package.
 | PRD-06 | Acquisition, packaging, tags, categories, and characteristics are retained.                                                                       | `BRIEF-RECORDED DIRECTION`, core implemented.                                                                                                                                                                                   | Regression coverage in R3/R4.                                                                                                                                                                                                      |
 | PRD-07 | One removal experience covers disposition and mistaken entry; recoverable deletion must not create a foreign item.                                | `OWNER-APPROVED`; implemented by R4B, corrected through R4B.3 and independently accepted at `1377762...`; not deployed.                                                                                                         | Preserve exact-generation same-UUID server recovery, unchanged terminal history, fresh Portable copy semantics and truthful immediate local deletion; local recovery remains a separate decision.                                  |
 | PRD-08 | Social relationship is subscription/follow, with optional public handle and opt-in search.                                                        | `OWNER-APPROVED`; R5C Directory and corrected R5D private Followers/contact policy are independently accepted; R5E functional consolidation is local `PASS`.                                                                    | Preserve private one-way Follow, no public graph/count, default-OFF search and recipient-directed ordinary-message policy; R6 remains separately scoped.                                                                           |
-| PRD-09 | Theme icons are semantically clear; Support heart stays terracotta; Wishlist heart is filled only when selected.                                  | `BRIEF-RECORDED DIRECTION`; R6A confirms semantic-label progress but undefined Support color tokens and incomplete paired Wishlist evidence.                                                                                    | R6B shell/Support and R6C Wishlist visual/accessibility evidence.                                                                                                                                                                  |
+| PRD-09 | Theme icons are semantically clear; Support heart stays terracotta; Wishlist heart is filled only when selected.                                  | R6B locally implements monitor/sun/moon theme states and one semantic terracotta Support role; paired Wishlist evidence remains open.                                                                                           | Preserve R6B shell roles; complete Wishlist visual/accessibility evidence in R6C.                                                                                                                                                  |
 | PRD-10 | Maker/series destinations are consistent, including NAP and Saratov.                                                                              | `BRIEF-RECORDED DIRECTION`, partial; generic current routes exist, special-case parity is not proved by R6A.                                                                                                                    | R6C defines/tests stable existing destinations; no new taxonomy by visual implication.                                                                                                                                             |
-| PRD-11 | Apps page presents web first.                                                                                                                     | `BRIEF-RECORDED DIRECTION`; R6A runtime confirms it is not implemented because macOS/iPhone precede web.                                                                                                                        | R6B content/layout change.                                                                                                                                                                                                         |
-| PRD-12 | Footer information architecture is improved consistently.                                                                                         | `BRIEF-RECORDED DIRECTION`; R6A confirms three undocumented public/workspace/local variants and defines the target rule.                                                                                                        | R6B implementation and responsive/keyboard checks.                                                                                                                                                                                 |
+| PRD-11 | Apps page presents web first.                                                                                                                     | R6B locally implements Web first while retaining truthful macOS/iPhone preparation states.                                                                                                                                      | Preserve through independent R6B review and later R6/R8 acceptance.                                                                                                                                                                |
+| PRD-12 | Footer information architecture is improved consistently.                                                                                         | `OWNER-APPROVED` in the R6B authorization on 2026-11-01; the detailed public/workspace/local contract is locally implemented by R6B.                                                                                            | Independent R6B acceptance, then preserve the exact information architecture through R6C–R8.                                                                                                                                       |
 | PRD-13 | Do not introduce avatar upload automatically.                                                                                                     | `BRIEF-RECORDED CONSTRAINT`.                                                                                                                                                                                                    | Any avatar work needs a separate owner decision and privacy/storage design.                                                                                                                                                        |
 | PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history.                                                     | `BRIEF-RECORDED DIRECTION`; R6A confirms the main summary still gives lifecycle peers comparable visual weight.                                                                                                                 | R6C presentation-only change plus regression; backend/history unchanged.                                                                                                                                                           |
 | PRD-15 | R7 may prepare/QA/recommend candidates, but manual upload stays equal and Owner explicitly publishes.                                             | `OWNER-APPROVED` integration direction on 2026-10-27; factory not run or changed.                                                                                                                                               | One CatalogueMedia system, narrow service authority, source/rule/model evidence, no auto-publication, dry-run and rollback.                                                                                                        |
@@ -72,8 +72,8 @@ and caused no redesign in R1A.
 
 ### R6A — Current visual authority and implementation sequencing
 
-**State:** local documentation/current-state audit `PASS` on 2026-11-01; independent acceptance
-pending; no implementation authorized.
+**State:** independently accepted at `ed88158de27e2652cbe79e950b55670205dd9964`; its bounded
+implementation slices still require their own authorization and acceptance.
 
 The source-backed
 [R6 Shared Design & Accessibility Contract](design/R6-shared-design-accessibility-contract.md)
@@ -86,6 +86,23 @@ R6A requests no new Owner decision. Footer placement, token repair, spacing, com
 and responsive geometry are routine implementation choices inside the recorded directions. New
 routes, changed domain/privacy policy or backend semantics remain out of scope and would need a
 separate decision.
+
+### PRD-12 — R6B product-information architecture
+
+**Decision:** `OWNER-APPROVED` by the R6B implementation authorization on 2026-11-01; locally
+implemented on `codex/renovation-r6b`; independent acceptance pending.
+
+- Authenticated work navigation contains work. Terms, Privacy Policy, Community Guidelines and
+  Contacts are not duplicated in its desktop sidebar/mobile drawer; Privacy & sharing and Apps
+  remain tasks.
+- The authenticated workspace footer and public footer each contain exactly Apps, Terms, Privacy,
+  Guidelines, Contacts and Support.
+- The local/native footer contains exactly Apps, Terms, Privacy and Contacts. Local backup/restore
+  remains a workspace function, and local mode does not imply Community or server privileges.
+- No About page or replacement settings architecture is required.
+- Capability/role visibility, route authorization, legal meaning and local/server boundaries are
+  unchanged. This exact resolution is approved from R6B onward and is not retroactive evidence of
+  approval before the R6B prompt.
 
 ### PRD-19 — Personal Collection Navigation and Scope
 

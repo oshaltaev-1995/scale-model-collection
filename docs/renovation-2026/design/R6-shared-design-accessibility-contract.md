@@ -135,9 +135,9 @@ not invent a generic access-denied screen unless a concrete journey demonstrates
 The source contains two overlapping token vocabularies (`--smc-*` semantic aliases and `--ov-*`
 design primitives), route-local fallbacks and 166 literal color-function locations in current
 route/global SCSS. Literal values are not automatically defects, but they make cross-theme intent
-hard to audit. Three shell references — `--ov-rust-300`, `--ov-rust-400` and `--ov-rust-500` — have
-no current declaration. The Support link therefore depends on invalid/fallback behavior rather
-than a defined semantic role.
+hard to audit. At the R6A checkpoint three shell references — `--ov-rust-300`, `--ov-rust-400` and
+`--ov-rust-500` — had no declaration. R6B removes those references and defines one semantic
+Support accent family; broader token-vocabulary consolidation remains incremental R6 work.
 
 There are 128 page TS/HTML/SCSS files and about 375.7 kB of component SCSS. Collections
 (33.6 kB), Item (28.4 kB), Transfers (15.8 kB), the shared shell (15.1 kB), Local Collections
@@ -168,7 +168,8 @@ Current divergence clusters:
    split a human name mid-word.
 8. **Shell information architecture.** Public, workspace and local footers expose different subsets
    of Apps, Terms, Privacy, Guidelines, Contacts and Support. Some difference is intentional, but
-   the current rule is undocumented. Apps is native-first despite PRD-11.
+   the R6A rule was undocumented and Apps was native-first despite PRD-11. R6B resolves this cluster
+   under the Owner-approved exact footer/navigation contract and Web-first order.
 9. **Icon semantics.** Several navigation glyphs are CSS text symbols. Meaning cannot depend on
    shape alone; active state and accessible names must remain explicit.
 
@@ -177,32 +178,32 @@ Current divergence clusters:
 No item below is closed merely because the page rendered. `Current state` is the evidence at the
 audited checkpoint.
 
-| ID              | Current state                                                                                                                              | Disposition                                                              |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `R2-UI-001`     | Source/runtime retain published text, but media review lacks a deliberate calm success distinction.                                        | `OPEN`; R6D.                                                             |
-| `R2-UI-002`     | Current Axe reproduces serious dark Item Edit contrast; Appearance remains a shared-token/manual state to verify.                          | `OPEN`, strengthened by current evidence; R6B token/shell then R6C Item. |
-| `R2-UI-003`     | Mobile media History/Attention/workspace controls consume the first viewport.                                                              | `OPEN`, runtime-confirmed; R6D.                                          |
-| `AUD7-001`      | Analytics at 1440 leaves avoidable workspace while stacking the report.                                                                    | `PARTIAL`, still visible; R6C.                                           |
-| `AUD9-011`      | Bounded fixture did not reproduce the original exact name, but current `anywhere` wrapping can split names.                                | `OPEN`, source-confirmed; R6D.                                           |
-| `AUD9-014`      | Current sampled item keeps source caption and CTA apart; the historical prototype state was not recreated.                                 | `OPEN` until targeted image-state/viewport regression; R6C.              |
-| `AUD9-015`      | Chromium focus path sampled; WebKit unavailable and physical Safari/iOS not tested.                                                        | `OPEN`; R6E automation where available, physical device in R8.           |
-| `AUD9-018`      | Current unavailable-channel Contacts state is stable; available email/label state was not exercised.                                       | `OPEN` with narrower reproduction need; R6B.                             |
-| `AUD9-019`      | Guided item path hides raw IDs; media History and specialist screens still expose dense technical evidence.                                | `PARTIAL`; R6D progressive disclosure, never delete audit data.          |
-| `AUD9-020`      | Guided state copy is truthful; aggregate/specialist status language remains dense.                                                         | `PARTIAL`; R6D copy hierarchy.                                           |
-| `AUD9-021`      | Guided workspace geometry is coherent; media History/management and Owner Admin remain inconsistent.                                       | `PARTIAL`; R6D shared label/value/filter geometry.                       |
-| `AUD9-022`      | Source/layout still permits collapsed Analytics panels to leave unused space; exact historical state not recaptured.                       | `OPEN`; R6C targeted collapsed-state tests.                              |
-| `OWNER-SOC-003` | Runtime confirms tall Community/Followers and oversized Saved no-image panels.                                                             | `OPEN`; R6D.                                                             |
-| `OWNER-SOC-004` | R5E action/return semantics remain accepted; narrow action density persists.                                                               | Functional part closed, presentation `OPEN`; R6D.                        |
-| `OWNER-UX-018`  | Item is photo-first, but edit/detail sections and controls remain visually heavy.                                                          | `OPEN`; R6C, preserving R3C behavior.                                    |
-| `OWNER-UX-019`  | Description/private notes remain correctly separate; presentation was not broadly reconciled.                                              | `OPEN`; R6C, no schema merge.                                            |
-| `OWNER-UX-020`  | Progressive disclosure exists; acquisition/packaging/Tags/characteristics remain tall and fragmented.                                      | `OPEN`; R6C, no false Save-all.                                          |
-| `OWNER-UX-022`  | Sampled `3 подписчиков` is correct; the singular and other nouns were not covered.                                                         | `OPEN`; R6D ICU/plural matrix.                                           |
-| `OWNER-UX-023`  | Empty Notifications is clear; populated actor/text and long RU/EN combinations were not sampled.                                           | `OPEN`; R6D.                                                             |
-| `PRD-09`        | Theme control has a text label, but glyph/state consistency and Support semantic color drift remain; Wishlist states need paired evidence. | `OPEN`; R6B shell/Support, R6C Wishlist.                                 |
-| `PRD-10`        | Generic maker/series routes exist; NAP/Saratov canonical-destination parity is not proved.                                                 | `PARTIAL`; R6C route/visual regression, no new taxonomy.                 |
-| `PRD-11`        | Apps visibly presents macOS and iPhone before web.                                                                                         | `OPEN`, runtime-confirmed; R6B.                                          |
-| `PRD-12`        | Three shells expose inconsistent footer/product/legal subsets without a documented rule.                                                   | `OPEN`, source-confirmed; R6B.                                           |
-| `PRD-14`        | Lost/disposed lifecycle summaries have peer visual weight in the main Analytics state row.                                                 | `OPEN`; R6C presentation only.                                           |
+| ID              | Current state                                                                                                        | Disposition                                                     |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `R2-UI-001`     | Source/runtime retain published text, but media review lacks a deliberate calm success distinction.                  | `OPEN`; R6D.                                                    |
+| `R2-UI-002`     | R6B verifies/corrects changed shell Appearance contrast; serious dark Item Edit remains outside that shell slice.    | `PARTIAL`; Item closure remains R6C.                            |
+| `R2-UI-003`     | Mobile media History/Attention/workspace controls consume the first viewport.                                        | `OPEN`, runtime-confirmed; R6D.                                 |
+| `AUD7-001`      | Analytics at 1440 leaves avoidable workspace while stacking the report.                                              | `PARTIAL`, still visible; R6C.                                  |
+| `AUD9-011`      | Bounded fixture did not reproduce the original exact name, but current `anywhere` wrapping can split names.          | `OPEN`, source-confirmed; R6D.                                  |
+| `AUD9-014`      | Current sampled item keeps source caption and CTA apart; the historical prototype state was not recreated.           | `OPEN` until targeted image-state/viewport regression; R6C.     |
+| `AUD9-015`      | Chromium focus path sampled; WebKit unavailable and physical Safari/iOS not tested.                                  | `OPEN`; R6E automation where available, physical device in R8.  |
+| `AUD9-018`      | R6B verifies configured and unavailable Contacts in EN/RU, including mailto semantics and long-value wrapping.       | `CLOSED` locally; independent R6B acceptance pending.           |
+| `AUD9-019`      | Guided item path hides raw IDs; media History and specialist screens still expose dense technical evidence.          | `PARTIAL`; R6D progressive disclosure, never delete audit data. |
+| `AUD9-020`      | Guided state copy is truthful; aggregate/specialist status language remains dense.                                   | `PARTIAL`; R6D copy hierarchy.                                  |
+| `AUD9-021`      | Guided workspace geometry is coherent; media History/management and Owner Admin remain inconsistent.                 | `PARTIAL`; R6D shared label/value/filter geometry.              |
+| `AUD9-022`      | Source/layout still permits collapsed Analytics panels to leave unused space; exact historical state not recaptured. | `OPEN`; R6C targeted collapsed-state tests.                     |
+| `OWNER-SOC-003` | Runtime confirms tall Community/Followers and oversized Saved no-image panels.                                       | `OPEN`; R6D.                                                    |
+| `OWNER-SOC-004` | R5E action/return semantics remain accepted; narrow action density persists.                                         | Functional part closed, presentation `OPEN`; R6D.               |
+| `OWNER-UX-018`  | Item is photo-first, but edit/detail sections and controls remain visually heavy.                                    | `OPEN`; R6C, preserving R3C behavior.                           |
+| `OWNER-UX-019`  | Description/private notes remain correctly separate; presentation was not broadly reconciled.                        | `OPEN`; R6C, no schema merge.                                   |
+| `OWNER-UX-020`  | Progressive disclosure exists; acquisition/packaging/Tags/characteristics remain tall and fragmented.                | `OPEN`; R6C, no false Save-all.                                 |
+| `OWNER-UX-022`  | Sampled `3 подписчиков` is correct; the singular and other nouns were not covered.                                   | `OPEN`; R6D ICU/plural matrix.                                  |
+| `OWNER-UX-023`  | Empty Notifications is clear; populated actor/text and long RU/EN combinations were not sampled.                     | `OPEN`; R6D.                                                    |
+| `PRD-09`        | R6B implements explicit monitor/sun/moon states and semantic Support color; paired Wishlist evidence remains.        | `PARTIAL`; shell/Support local `PASS`, Wishlist R6C.            |
+| `PRD-10`        | Generic maker/series routes exist; NAP/Saratov canonical-destination parity is not proved.                           | `PARTIAL`; R6C route/visual regression, no new taxonomy.        |
+| `PRD-11`        | R6B presents Web first while retaining truthful native preparation states.                                           | `CLOSED` locally; independent R6B acceptance pending.           |
+| `PRD-12`        | The R6B authorization approves and implements exact public/workspace/local information architecture.                 | `CLOSED` locally; independent R6B acceptance pending.           |
+| `PRD-14`        | Lost/disposed lifecycle summaries have peer visual weight in the main Analytics state row.                           | `OPEN`; R6C presentation only.                                  |
 
 ## 6. Accessibility findings
 
@@ -367,6 +368,13 @@ Contacts/legal/short+long footer; Axe plus manual contrast/target checks. Backen
 **CSS risk:** high shared blast radius in `app-shell.global.scss`, `design-system.global.scss` and
 `app.scss`; keep existing component and bundle budgets, change tokens before route overrides.
 
+**Implementation status (2026-11-01):** local `PASS` at tested application
+`9689b6f36de731b05b4070825418660344d3f640`; independent acceptance pending. The approved six-link
+public/workspace and four-link local footer contracts, work-only authenticated navigation,
+Web-first Apps, semantic Support role, three-state ThemeSelector, Contacts boundary and changed
+shell accessibility checks are implemented. Backend/schema/PWA/auth policy remain unchanged;
+sole/current Alembic is `20261031_0071`. R6C–R6E boundaries remain active.
+
 ### R6C — Collector Core & Analytics
 
 **Dependency:** R6B shared roles stable.
@@ -452,9 +460,11 @@ physical devices, mail/storage/worker behavior, backup/rollback or the final rel
 
 ## 10. Owner decisions
 
-No new Owner product decision is required before proposing R6B. PRD-18 and recorded PRD-09–12/14
-already define the product direction. Exact spacing, tokens, component extraction, footer placement
-and responsive engineering are implementation decisions, not new approval gates.
+The R6B authorization subsequently accepted the detailed PRD-12 information architecture: six
+product-information destinations in public/workspace footers, four in local/native, and legal
+information outside authenticated work navigation. That decision applies from R6B onward and is
+not retroactive evidence that the exact layout was approved before R6B. Exact spacing, tokens,
+component extraction and responsive engineering remain implementation decisions.
 
 Any proposal for a new About/Help route, changed privacy/publication behavior, merged domain state,
 new social policy or backend route semantics would be outside this contract and require separate

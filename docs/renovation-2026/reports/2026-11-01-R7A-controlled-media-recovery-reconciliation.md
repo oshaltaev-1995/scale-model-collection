@@ -183,6 +183,10 @@ headers; `git show --check 937a3b0...` returned `2`. The closeout commit replace
 with blank-separated metadata paragraphs. Final cumulative `git diff 64e208ac... --check` must pass;
 the failed intermediate check is retained here rather than hidden.
 
+One cumulative formatting invocation passed a newline-delimited zsh variable as one filename and
+stopped without changing files. The corrected gate pipes the exact 19-path list through `xargs` and
+passes; the evidence index records both the harness error and final command shape.
+
 Exact commands and exit codes are listed in the evidence index. Application tests, live database,
 object storage, provider behavior, production state and deployment remain `NOT TESTED` in R7A.
 

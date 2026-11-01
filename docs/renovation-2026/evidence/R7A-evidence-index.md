@@ -167,6 +167,11 @@ An initial diagnostic completeness loop exited `1` because it searched the singl
 lines. The check was corrected to require `external` and `interactive render` independently; no
 contract content changed to satisfy the harness. The final loop above exited `0`.
 
+The first cumulative gate invocation also stopped at Prettier because zsh passed a newline-delimited
+`changed` variable as one filename. It changed no file. The final invocation pipes
+`git diff --name-only 64e208ac...HEAD` through `xargs`; it checks all 19 documentation paths and
+exits `0`.
+
 Final local/upstream/remote SHA equality, divergence `0/0` and clean worktree are recorded only after
 commit/push. No application gate is claimed.
 

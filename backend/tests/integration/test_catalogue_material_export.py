@@ -147,16 +147,16 @@ async def test_material_export_is_owner_only_and_contains_real_selected_files(
             "licence_url": "https://example.test/licence",
         },
     )
-    await _approve_primary(reviewer, reviewer_headers, submitted)
+    await _approve_primary(owner, owner_headers, submitted)
     review_page = await reviewer.get(
         "/api/v1/catalogue/review/illustrations/items",
         headers=reviewer_headers,
         params={"series_id": str(series_id)},
     )
     fingerprint = review_page.json()["items"][0]["selection"]["selection_fingerprint"]
-    decision = await reviewer.put(
+    decision = await owner.put(
         f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
-        headers=reviewer_headers,
+        headers=owner_headers,
         json={
             "expected_selection_fingerprint": fingerprint,
             "expected_item_lock_version": review_page.json()["items"][0]["item_lock_version"],

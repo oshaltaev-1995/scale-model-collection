@@ -14,6 +14,7 @@ from tests.destructive_safety import isolated_database_url
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_illustration_factory import (
     CAMPAIGN_REVIEW_ACTION,
+    FactoryError,
     FactoryPaths,
     build_plan,
     campaign_next_candidates,
@@ -37,6 +38,7 @@ from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
     AuditEvent,
+    BackgroundJob,
     CatalogueIllustrationAttempt,
     CatalogueIllustrationItemPlan,
     CatalogueIllustrationJob,
@@ -799,35 +801,44 @@ async def test_assistant_campaign_review_is_auditable_resumable_and_excludes_com
         )
     submitter_id, submitter_collection_id = uuid4(), uuid4()
     reviewer_id, reviewer_collection_id = uuid4(), uuid4()
+    owner_id, owner_collection_id = uuid4(), uuid4()
     async with database.engine.begin() as connection:
         await connection.execute(text("SET CONSTRAINTS ALL DEFERRED"))
         await connection.execute(
             text(
                 "INSERT INTO users (id, default_collection_id, email, password_hash, "
-                "preferred_locale, preferred_currency, status, is_catalogue_reviewer) VALUES "
+                "preferred_locale, preferred_currency, status, is_catalogue_reviewer, "
+                "is_owner_admin) VALUES "
                 "(:submitter, :submitter_collection, 'campaign-submit@example.test', 'hash', "
-                "'en', 'EUR', 'active', false), "
+                "'en', 'EUR', 'active', false, false), "
                 "(:reviewer, :reviewer_collection, 'campaign-review@example.test', 'hash', "
-                "'en', 'EUR', 'active', true)"
+                "'en', 'EUR', 'active', true, false), "
+                "(:owner, :owner_collection, 'campaign-owner@example.test', 'hash', "
+                "'en', 'EUR', 'active', false, true)"
             ),
             {
                 "submitter": submitter_id,
                 "submitter_collection": submitter_collection_id,
                 "reviewer": reviewer_id,
                 "reviewer_collection": reviewer_collection_id,
+                "owner": owner_id,
+                "owner_collection": owner_collection_id,
             },
         )
         await connection.execute(
             text(
                 "INSERT INTO collections (id, owner_user_id, name, slug, is_default) VALUES "
                 "(:submitter_collection, :submitter, 'Submitter', 'campaign-submit', true), "
-                "(:reviewer_collection, :reviewer, 'Reviewer', 'campaign-review', true)"
+                "(:reviewer_collection, :reviewer, 'Reviewer', 'campaign-review', true), "
+                "(:owner_collection, :owner, 'Owner', 'campaign-owner', true)"
             ),
             {
                 "submitter": submitter_id,
                 "submitter_collection": submitter_collection_id,
                 "reviewer": reviewer_id,
                 "reviewer_collection": reviewer_collection_id,
+                "owner": owner_id,
+                "owner_collection": owner_collection_id,
             },
         )
     async with database.sessions.begin() as session:
@@ -984,13 +995,72 @@ async def test_assistant_campaign_review_is_auditable_resumable_and_excludes_com
         assert candidates[0]["coverage_gain"] == 2
         assert candidates[0]["delegated_approval_eligible"] is True
         assert candidates[0]["delegated_approval_blockers"] == []
+    async with database.sessions() as session:
+        preview = await record_campaign_review(
+            session,
+            settings,
+            prototype_key="campaign-vehicle",
+            decision="approved",
+            reviewer_user_id=reviewer_id,
+            campaign_id="reviewer-preview",
+            confidence="high",
+            evidence_fingerprint=(b"f" * 32).hex(),
+            reason="Read-only Reviewer preview must leave every durable row unchanged.",
+            apply=False,
+        )
+        assert preview.dry_run is True
+        assert preview.already_recorded is False
+    for denied_decision in ("approved", "rejected", "retry", "deep_research_required"):
+        async with database.sessions() as session:
+            with pytest.raises(
+                FactoryError, match="campaign review apply requires an active Owner Admin"
+            ):
+                await record_campaign_review(
+                    session,
+                    settings,
+                    prototype_key="campaign-vehicle",
+                    decision=denied_decision,
+                    reviewer_user_id=reviewer_id,
+                    campaign_id=f"reviewer-denied-{denied_decision}",
+                    confidence="high",
+                    evidence_fingerprint=(b"f" * 32).hex(),
+                    reason="Reviewer preview is allowed, but product-effect apply is not.",
+                    apply=True,
+                )
+    async with database.sessions() as session:
+        unchanged_media = await session.get(CatalogueMedia, media_id)
+        unchanged_job = await session.get(CatalogueIllustrationJob, job.id)
+        assert unchanged_media is not None
+        assert unchanged_job is not None
+        assert unchanged_media.processing_status == CatalogueMediaStatus.PENDING_REVIEW
+        assert unchanged_media.reviewer_user_id is None
+        assert unchanged_job.status == CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW
+        unchanged_plans = list(
+            await session.scalars(
+                select(CatalogueIllustrationItemPlan).where(
+                    CatalogueIllustrationItemPlan.illustration_job_id == job.id
+                )
+            )
+        )
+        unchanged_attempt = await session.scalar(
+            select(CatalogueIllustrationAttempt).where(
+                CatalogueIllustrationAttempt.illustration_job_id == job.id,
+                CatalogueIllustrationAttempt.attempt_number == 1,
+            )
+        )
+        assert unchanged_plans and all(row.planning_status == "targeted" for row in unchanged_plans)
+        assert unchanged_attempt is not None
+        assert unchanged_attempt.catalogue_media_id == media_id
+        assert unchanged_attempt.qa_recommendation == "pass"
+        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 0
+        assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == 0
     async with database.sessions.begin() as session:
         reviewed = await record_campaign_review(
             session,
             settings,
             prototype_key="campaign-vehicle",
             decision="approved",
-            reviewer_user_id=reviewer_id,
+            reviewer_user_id=owner_id,
             campaign_id="wave-001",
             confidence="high",
             evidence_fingerprint=(b"f" * 32).hex(),
@@ -999,13 +1069,30 @@ async def test_assistant_campaign_review_is_auditable_resumable_and_excludes_com
         )
         assert reviewed.reviewer_type == "assistant_campaign"
         assert reviewed.coverage_gain == 2
+    async with database.sessions() as session:
+        with pytest.raises(
+            FactoryError, match="campaign review apply requires an active Owner Admin"
+        ):
+            await record_campaign_review(
+                session,
+                settings,
+                prototype_key="campaign-vehicle",
+                decision="approved",
+                reviewer_user_id=reviewer_id,
+                campaign_id="wave-001",
+                confidence="high",
+                evidence_fingerprint=(b"f" * 32).hex(),
+                reason="A historical Owner decision cannot be replayed as Reviewer success.",
+                apply=True,
+            )
+        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 1
     async with database.sessions.begin() as session:
         replayed = await record_campaign_review(
             session,
             settings,
             prototype_key="campaign-vehicle",
             decision="approved",
-            reviewer_user_id=reviewer_id,
+            reviewer_user_id=owner_id,
             campaign_id="wave-001",
             confidence="high",
             evidence_fingerprint=(b"f" * 32).hex(),
@@ -1019,7 +1106,7 @@ async def test_assistant_campaign_review_is_auditable_resumable_and_excludes_com
             select(AuditEvent).where(AuditEvent.action == CAMPAIGN_REVIEW_ACTION)
         )
         assert event is not None
-        assert event.actor_user_id == reviewer_id
+        assert event.actor_user_id == owner_id
         assert event.metadata_json["reviewer_type"] == "assistant_campaign"
         assert event.metadata_json["catalogue_item_ids"] == sorted([str(first.id), str(second.id)])
         summary = await campaign_wave_summary(session, campaign_id="wave-001")
@@ -1116,7 +1203,7 @@ async def test_assistant_campaign_review_is_auditable_resumable_and_excludes_com
             settings,
             prototype_key="campaign-legacy-superseded",
             decision="rejected",
-            reviewer_user_id=reviewer_id,
+            reviewer_user_id=owner_id,
             campaign_id="legacy-recovery-001",
             confidence="high",
             evidence_fingerprint=(b"s" * 32).hex(),

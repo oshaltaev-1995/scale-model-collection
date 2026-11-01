@@ -16,8 +16,8 @@ and independently accepted with cumulative functional R5 at
 `ed88158de27e2652cbe79e950b55670205dd9964`. R6B is independently accepted at
 `9da45167d026e9a1900563f650178a4855521ef5`. R6C is independently accepted at
 `253ec4fc2e742b8968edeb98d1690109b5e08730`, and R6D at
-`cc9422be4c3cbcd35aa51125113dc1bd959653b7`. R6E closes the authorized repository-level
-accessibility/responsive matrix with local `PASS`; cumulative independent R6 acceptance is pending.
+`cc9422be4c3cbcd35aa51125113dc1bd959653b7`. R6E.1 corrects the authorized R6E mobile-shell and
+evidence boundary with local `PASS`; cumulative independent R6 acceptance is pending.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a

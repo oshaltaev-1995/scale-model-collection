@@ -170,7 +170,7 @@ above remain intact.
 | `AUD9-021` | Shared status, label/value and filter geometry is directly inspected across Catalogue records/workspace/media/Logos/Duplicates/Admin. | `CLOSED` locally for current R6D admin inventory. |
 | `OWNER-SOC-003` | Community is content-first; Followers and Saved no-image/unavailable rows use compact natural-height geometry without removing content or actions. | `CLOSED` locally. |
 | `OWNER-SOC-004` | Narrow action groups wrap while Follow/Remove/Message/Post/return semantics remain distinct and R5E behavior is regression-tested. | `CLOSED` locally for presentation. |
-| `OWNER-UX-022` | Affected follower/profile/item/collection/saved/post/comment/result/image counters cover Russian `0/1/2/5/11/21/22/25` and natural English. | `CLOSED` for the affected R6D inventory; out-of-scope nouns are not claimed. |
+| `OWNER-UX-022` | Affected follower/profile/item/collection/saved-entry counters cover Russian `0/1/2/5/11/21/22/25` and natural English. Pre-existing record/variant forms remain separate. | `CLOSED` for that exact R6D inventory; post/comment/result/image counters are not claimed. |
 | `OWNER-UX-023` | Populated actor-first Notifications, long names, read/unread and unavailable destination states are tested and visually inspected. | `CLOSED` locally. |
 | `OWNER-UX-020` | Specialist framing is reduced and evidence disclosed progressively, but independent long workflows and final assistive/reflow proof remain. | `PARTIAL`; R6E. |
 
@@ -200,7 +200,7 @@ Historical rows above remain intact.
 | `OWNER-UX-018` | Item media-first hierarchy and Edit/Cancel keyboard path pass narrow and 200% reflow. | `CLOSED` for the R6 presentation slice. |
 | `OWNER-UX-019` | Description/private notes remain distinct; no field/domain merge was introduced. | `CLOSED` for the R6 presentation slice. |
 | `OWNER-UX-020` | 200% reflow, keyboard traversal, section boundaries and independent saves remain coherent. | **presentation/accessibility slice `CLOSED`; independent transactional sections intentionally preserved.** |
-| `OWNER-UX-022` | Accepted affected RU plural inventory remains `3784/3784` parity and long-copy samples pass. | `CLOSED` for the affected R6 inventory. |
+| `OWNER-UX-022` | The exact affected follower/profile/item/collection/saved-entry RU matrix remains covered and parity is `3784/3784`; pre-existing record/variant forms remain separate. | `CLOSED` for that exact R6 inventory; no post/comment/result/image claim. |
 | `OWNER-UX-023` | Populated Notification mark-read/target/fragment/return and long RU state pass. | `CLOSED` for the R6 presentation slice. |
 | `PRD-09` | Theme/Support/Wishlist semantics remain distinct through Light/Dark/System and pressed-state inspection. | `CLOSED` for R6. |
 | `PRD-10` | Accepted maker/series destinations remain unchanged in real Catalogue navigation. | `CLOSED` for R6. |
@@ -208,7 +208,23 @@ Historical rows above remain intact.
 | `PRD-12` | Accepted public/workspace/local information architecture remains intact in representative shell/drawer/keyboard checks. | `CLOSED` for R6. |
 | `PRD-14` | Lost/disposed remain present but secondary; Analytics backend/history semantics are unchanged. | `CLOSED` for R6. |
 
-No item is reopened by R6E. Actual VoiceOver/NVDA, physical Safari/iPhone, physical touch targets,
+## R6E.1 evidence and mobile-shell correction overlay
+
+R6E.1 corrects the R6E mobile Menu cascade and evidence scope at tested application
+`0b4d2ed2f929ffb4b47e11236c9a7261ffbe3e37`; independent acceptance remains pending. Historical
+R6E results above remain visible and are not treated as sufficient evidence on their own.
+
+| Finding | R6E.1 evidence | Current disposition |
+| --- | --- | --- |
+| Mobile Menu contrast/theme capture | Retained red Light-hover `~1.0885:1`; final Chromium `44/44`, Firefox `22/22`, WebKit `22/22`, minimum `9.6002:1`; actual theme/computed colours recorded. | `CLOSED` locally; independent acceptance pending. |
+| PhotoViewer atomicity/privacy | `45/45` one-run UI/Garage/worker/DTO/derivative/focus/cleanup assertions; guest `401`, other-user `404`; unavailable capture honestly labelled UI simulation. | `CLOSED` locally for automated regression; physical Safari remains deferred. |
+| Community no-recovery journey | `12/12`; unique post/reaction/save/discussion/return and exact zero residual graph. | `CLOSED` locally. |
+| Axe incomplete mapping | `240/240` raw nodes mapped, `0` unresolved; 14 zero-violation scans; dynamic Menu states separate. | `CLOSED` locally for the recorded automated matrix. |
+| Target classifier | Full 625-target inventory distinguishes inline/standalone anchors and checkbox/spacing exceptions; Collection-title minimum `24px`; zero failures. | `CLOSED` locally for automated geometry; physical touch remains deferred. |
+| Actual 200% browser/text zoom | R6E.1 proves `171/171` checks on 14 route families only at 720×450 CSS + DPR 2. | **`OPEN/DEFERRED`: evidence is 200%-equivalent geometry, not actual zoom.** |
+| `OWNER-UX-022` documentation accuracy | Full matrix is follower/profile/item/collection/saved-entry; pre-existing record/variant separate; no post/comment/result/image claim. | Documentation corrected; no unused counters added. |
+
+Actual VoiceOver/NVDA, actual browser/text zoom, physical Safari/iPhone, physical touch targets,
 native-device runtime and production/release acceptance remain intentionally `DEFERRED` to R8 and
 must not be inferred from automation.
 

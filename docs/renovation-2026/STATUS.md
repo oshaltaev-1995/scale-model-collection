@@ -4,12 +4,12 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R6E Accessibility & Responsive Visual Closeout — local `PASS` on
-`codex/renovation-r6e`; tested frontend application
-`66f8e0062c3d0b3426a389f8ddd9ffa41ea10a6b`; independent acceptance pending. R6D and cumulative
-R6B–R6D are independently accepted at the package base
-`cc9422be4c3cbcd35aa51125113dc1bd959653b7`. R6 is a candidate for cumulative independent
-acceptance. Stop boundary active.
+**Current package:** R6E.1 Accessibility Evidence & Mobile Shell Closeout — local `PASS` on
+`codex/renovation-r6e1`; tested frontend application
+`0b4d2ed2f929ffb4b47e11236c9a7261ffbe3e37`; independent acceptance pending. R6D and cumulative
+R6B–R6D remain independently accepted at the R6E base
+`cc9422be4c3cbcd35aa51125113dc1bd959653b7`; R6E.1 corrects R6E implementation/evidence but does
+not declare cumulative R6 accepted. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -82,12 +82,12 @@ Community/Profile/Notifications/Saved/Messages return and focus at tested fronte
 `5a2f1bb1682942cd891f57ea0259d74b61045c8f`; R6A is independently accepted at `ed88158...`, R6B
 at `9da4516...`, and R6C implements the bounded collector-core/Analytics slice at tested frontend
 application `0bb4dc3...`; R6D implements the bounded Catalogue-admin/social presentation at tested
-frontend application `93c5ad7...` and is independently accepted at `cc9422b...`; R6E closes the
-repository-level cross-browser/accessibility matrix at tested frontend application `66f8e00...`;
-not merged or deployed
+frontend application `93c5ad7...` and is independently accepted at `cc9422b...`; R6E recorded a
+local closeout at `66f8e00...`; R6E.1 corrects its mobile Menu/evidence boundary at tested frontend
+application `0b4d2ed...`; not merged or deployed
 
-**Next package:** none authorized; independent cumulative R6 acceptance is the next gate. Local
-recovery, R7 and R8 remain separate approvals
+**Next package:** none authorized; independent R6E.1/cumulative R6 acceptance is the next gate.
+R7A and R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -1613,7 +1613,9 @@ state. Owner mutation actions remain distinct from a calm Reviewer read-only pre
 
 Social surfaces now use natural display-name wrapping, compact Followers/Following and Saved
 no-image rows, a content-first Community composer, actor-first Notifications and localized RU/EN
-counter forms. Messages/Discussion/Logos/Duplicates were exercised in populated or representative
+counter forms. The exact R6D full matrix covers follower/profile/item/collection/saved-entry;
+pre-existing record/variant forms remain separate, and post/comment/result/image are not claimed.
+Messages/Discussion/Logos/Duplicates were exercised in populated or representative
 states without unnecessary policy/domain rewrites. Real visual review additionally corrected the
 Owner Admin accent contrast and item-workspace unavailable-image fallback.
 
@@ -1664,6 +1666,47 @@ of the `oma-r6e` stack/volumes/network left all six package ports absent.
 Physical Safari/iPhone, actual VoiceOver/NVDA, native-device runtime, production, deployment,
 backup/rollback and exact release-candidate acceptance remain R8 boundaries. R6 is a candidate for
 cumulative independent acceptance, not independently accepted by the local package.
+
+## R6E.1 Accessibility Evidence & Mobile Shell Closeout outcome
+
+Independent evidence review retained the R6E application work but found a real mobile Menu Light-
+hover contrast defect (`~1.0885:1`) and gaps in theme identity, atomic browser journeys, incomplete
+node mapping, target classification and evidence wording. R6E.1 is local `PASS` at tested frontend
+application `0b4d2ed2f929ffb4b47e11236c9a7261ffbe3e37`; independent acceptance remains pending.
+
+The shell-specific Menu now controls foreground, background and border without `!important` in
+normal, pointer-hover, keyboard-focus-visible and active/open states. Final assertions are Chromium
+`44/44`, Firefox `22/22`, WebKit `22/22`; 32 captured state samples have a minimum measured contrast
+of `9.6002:1`, and Escape restores the exact opener. The corrected harness hard-fails without
+ThemeSelector and records requested/actual theme plus computed canvas/text/control colours.
+
+Fourteen final Axe scans have zero violations. All `240` raw incomplete nodes are mapped to exact
+selectors, colours/compositing, ratios, screenshots and dispositions: `240` pass and `0`
+unresolved. The repeated Firefox dark Admin scan discovered a separate `2.91:1` active-status
+defect; the themed semantic success token closes it in the fixed application.
+
+The atomic PhotoViewer run passes `45/45`: zero initial private media, real UI/Garage/worker
+processing, personal DTO/derivative, Chromium/WebKit focus behavior, guest `401`, other-user `404`
+and exact one-row/`11/11` object cleanup. Its narrow WebKit unavailable-image capture is explicitly
+a UI error-state simulation, not a protected-delivery outage. The fresh Community run passes
+`12/12`, creates a unique `201` post, exercises reaction/save/discussion/return and leaves exact
+post/reaction/save residual counts at zero.
+
+The reflow evidence is explicitly **200%-equivalent geometry**, not actual zoom: all 14 route
+families pass `171/171` strengthened checks and retain distinct originals. The target inventory
+contains 625 raw targets and zero failures; Collection-title anchors now measure at least 24 CSS
+px. Actual browser/text zoom remains open/deferred.
+
+Final repository gates are focused Angular `93/93`, full Angular `778/778`, lint/format/diff pass,
+RU/EN `3784/3784`, optimized web/native `692.87 kB / 162.13 kB`, unchanged 500 kB initial warning
+and 4/8 kB component thresholds, exact PostgreSQL role/privacy `2/2`, and sole/current Alembic
+`20261031_0071` with no drift. R6D documentation now claims only the proven full counter matrix:
+follower/profile/item/collection/saved-entry; pre-existing record/variant remain separate.
+
+Exact fixture/object cleanup passed. The `oma-r6e1` containers, volumes and network were removed,
+and ports `18110`, `13910`, `11035`, `18035`, `55442`, `14310` are absent. Production, actual zoom,
+screen readers, physical Safari/iPhone, native-device runtime and release behavior remain
+`NOT TESTED`. Cumulative R6 is not declared accepted, and R7A did not start.
 
 ## Production Freeze
 

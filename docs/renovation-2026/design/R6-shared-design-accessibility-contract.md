@@ -2,11 +2,11 @@
 
 **Date:** 2026-11-01 (Europe/Helsinki; runtime capture began 2026-10-31)
 
-**Status:** current source-backed contract; R6A–R6D independently accepted; R6E local `PASS` and
-cumulative R6 candidate for independent acceptance
+**Status:** current source-backed contract; R6A–R6D independently accepted; R6E.1 local `PASS` and
+cumulative R6 independent acceptance pending
 
 **Current tested application checkpoint:**
-`66f8e0062c3d0b3426a389f8ddd9ffa41ea10a6b`
+`0b4d2ed2f929ffb4b47e11236c9a7261ffbe3e37`
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 
@@ -31,9 +31,9 @@ old brand wording and pixel-specific compositions are historical. The product id
 VERSTAS. Later privacy and interaction contracts always win.
 
 R6A changed no application, style, template, translation, test, dependency, schema, migration or
-runtime setting. R6B–R6D are independently accepted. R6E is implemented locally under its separate
-authorization and remains pending independent acceptance. None of these packages authorizes R7,
-R8 or production work.
+runtime setting. R6B–R6D are independently accepted. R6E.1 corrects the local R6E application and
+evidence under separate authorization and remains pending independent acceptance. None of these
+packages authorizes R7, R8 or production work.
 
 ## 2. Evidence labels
 
@@ -203,7 +203,7 @@ audited checkpoint.
 | `OWNER-UX-018`  | R6C orders Item media/name/facts/context/actions before specialist material and uses the standard task lane.          | `CLOSED` locally for the authorized Item hierarchy.             |
 | `OWNER-UX-019`  | R6C gives description/private notes a calmer labelled disclosure while preserving distinct fields and save semantics. | `CLOSED` locally for presentation; no schema merge.             |
 | `OWNER-UX-020`  | R6C reduces repeated visual weight and aligns specialist disclosures, but deliberately retains long independent workflows. | `PARTIAL`; no false Save-all; final assistive/reflow review R6E. |
-| `OWNER-UX-022`  | R6D tests `0/1/2/5/11/21/22/25` for affected follower/profile/item/collection/saved/post/comment/result/image nouns. | `CLOSED` for the affected R6D counter inventory.                |
+| `OWNER-UX-022`  | R6D tests `0/1/2/5/11/21/22/25` for affected follower/profile/item/collection/saved-entry nouns; pre-existing record/variant forms remain separate. | `CLOSED` for that exact R6D inventory; no post/comment/result/image claim. |
 | `OWNER-UX-023`  | R6D renders populated Notifications actor-first with localized spacing, quiet redundant unread state and exact links. | `CLOSED` locally.                                              |
 | `PRD-09`        | R6C verifies neutral outline versus filled terracotta Wishlist states with changing text and `aria-pressed`.          | `CLOSED` locally; Wishlist remains separate from Saved.         |
 | `PRD-10`        | R6C verifies canonical maker/series navigation plus NAP/Saratov query-backed groups, legacy mapping and exact registry contract. | `CLOSED` locally; no new taxonomy or alias model.                |
@@ -509,6 +509,26 @@ intentionally preserved.** The final application keeps the accepted `692.57 kB` 
 Actual VoiceOver/NVDA interaction, physical Safari/iPhone, native-device runtime and production/
 release acceptance remain explicitly outside R6E and belong to R8. R6 is a candidate for cumulative
 independent acceptance, not independently accepted by this local report.
+
+### R6E.1 corrective overlay (2026-11-01)
+
+R6E.1 is local `PASS` at tested frontend application
+`0b4d2ed2f929ffb4b47e11236c9a7261ffbe3e37`; independent acceptance remains pending. It corrects
+the shell Menu cascade without `!important`, adds a 24 px minimum to Collection-title targets and
+uses the themed success token for the Firefox dark Owner Admin state discovered during the final
+Axe matrix. There is no backend, schema, role, privacy or product-state change.
+
+The final Menu evidence is engine-specific: Chromium `44/44`, Firefox `22/22`, WebKit `22/22`,
+with 32 Light/Dark normal/hover/focus/open captures and minimum contrast `9.6002:1`. The 14-scan Axe
+matrix has zero violations; all `240/240` incomplete nodes are deterministically mapped with zero
+unresolved. The target classifier retains all 625 raw targets and distinguishes standalone anchors,
+inline text links, checkbox/label and spacing exceptions.
+
+The 14-route, `171/171` reflow result is strictly **200%-equivalent geometry** at 720×450 CSS and
+DPR 2. It is not actual browser or text zoom. Actual zoom, VoiceOver/NVDA, physical Safari/iPhone,
+physical touch and native-device acceptance remain open/deferred. The atomic PhotoViewer and
+Community evidence, exact cleanup and the R6D counter-inventory correction are recorded in the
+R6E.1 package/report. R7A remains unauthorized.
 
 ## 9. R7 and R8 boundary
 

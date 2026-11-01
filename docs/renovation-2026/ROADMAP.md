@@ -16,7 +16,7 @@ conflict.
 | R3 — Personal collection workspace     | Make the physical item workspace coherent; implement private-photo priority/fallback; add a truthful Collection Navigator and owned multi-collection scope without exposing private media or finances.      | ADR-R2-002 display contract; R3 discovery/API/UX audit; item, ownership and financial privacy unchanged.                         | Owner-item/photo regressions, bounded navigation/scope/API tests, currency-safe analytics and web/native responsive evidence.                                      |
 | R4 — Lifecycle and removal             | Unify disposition, archive, restore, and recoverable mistaken-entry removal.                                                                                                                                | Mistaken-entry ADR approved.                                                                                                     | State-transition tests, 30-day recovery evidence, import/export and history invariants.                                                                            |
 | R5 — Discovery, connections, and Saved | Add opt-in collector discovery, subscriptions/followers presentation, DM initiation policy, social simplification, and an aggregated Saved experience.                                                      | R5A and cumulative R5B/R5C/R5D accepted; ADR-R5-001/R5-002 accepted; R5E and cumulative functional R5 accepted at `36bbf178...`. | Multi-account privacy matrix, block/opt-out coverage, data-preserving aggregate Saved UI and bounded social return/focus.                                          |
-| R6 — Shared design and accessibility   | Reconcile navigation, theme glyphs, footer, responsive layouts, analytics presentation, localization, and accessibility.                                                                                    | R1–R5 stable; R6A–R6D independently accepted; R6E local `PASS`, cumulative independent acceptance pending.                       | RU/EN responsive matrix, keyboard/focus/ARIA checks, Chromium/Firefox/WebKit visual evidence; physical device/AT stays R8.                                          |
+| R6 — Shared design and accessibility   | Reconcile navigation, theme glyphs, footer, responsive layouts, analytics presentation, localization, and accessibility.                                                                                    | R1–R5 stable; R6A–R6D independently accepted; R6E.1 corrective package local `PASS`, cumulative independent acceptance pending. | RU/EN responsive matrix, keyboard/focus/ARIA checks, Chromium/Firefox/WebKit visual evidence; actual zoom, physical device/AT stay R8.                              |
 | R7 — Controlled media recovery         | Integrate optional factory candidate creation/QA/recommendations into the same manual CatalogueMedia workflow; explicit Owner publication remains mandatory.                                                | R2 review tooling sufficient; narrow operational authority, source/rule/model provenance, backup and dry-run ready.              | Candidate manifest, rights/provenance, recommendation evidence, Owner review, bounded mutation log, rollback evidence.                                             |
 | R8 — Independent release acceptance    | First trace every Renovation requirement to the exact candidate, then run whole-product end-to-end/UX/UI acceptance for an explicitly authorized release/public-launch candidate.                           | A specific reviewable release candidate and explicit gate/deploy authorization; no blocker for that candidate.                   | Requirements traceability plus candidate-scoped backend/frontend/browser/i18n/security/UX/UI gates, backup/rollback proof, production smoke and residual register. |
 
@@ -305,9 +305,9 @@ and acceptance boundaries in
 Independent review accepts R6A at `ed88158de27e2652cbe79e950b55670205dd9964` and R6B at
 `9da45167d026e9a1900563f650178a4855521ef5`. R6C is independently accepted at
 `253ec4fc2e742b8968edeb98d1690109b5e08730`. R6D is independently accepted at the R6E base
-`cc9422be4c3cbcd35aa51125113dc1bd959653b7`. R6E is local `PASS` at tested application
-`66f8e0062c3d0b3426a389f8ddd9ffa41ea10a6b`; cumulative independent R6 acceptance remains pending
-and no next package starts automatically.
+`cc9422be4c3cbcd35aa51125113dc1bd959653b7`. R6E.1 corrects the local R6E implementation/evidence
+and is local `PASS` at tested application `0b4d2ed2f929ffb4b47e11236c9a7261ffbe3e37`; cumulative
+independent R6 acceptance remains pending and no next package starts automatically.
 
 The dependency order is:
 
@@ -332,9 +332,14 @@ The dependency order is:
    pass locally at `66f8e00...`. Automated WebKit/Chromium PhotoViewer, 200% equivalent reflow,
    ARIA/table/contrast disposition and exact cleanup are recorded. Physical Safari/iPhone,
    screen-reader and native-device evidence remains separately attributed to R8.
+5. **R6E.1 — Accessibility Evidence & Mobile Shell Closeout.** Corrects the Menu cascade and R6E
+   evidence at `0b4d2ed...`: engine-specific Menu assertions, atomic PhotoViewer/Community runs,
+   complete Axe incomplete mapping, 625-target classification and strengthened 14-route equivalent
+   geometry. Actual browser/text zoom, physical device and assistive-technology acceptance remain
+   deferred; R7A does not start automatically.
 
 Each package requires separate authorization and must retain current 4/8 kB component budgets and
-optimized builds. R6B–R6E change no backend/schema contract and retain the sole Alembic head
+optimized builds. R6B–R6E.1 change no backend/schema contract and retain the sole Alembic head
 `20261031_0071`. R6 is a candidate for cumulative independent acceptance, not independently
 accepted by the local package. Any later route/domain defect must be scoped separately rather than
 hidden as visual work.

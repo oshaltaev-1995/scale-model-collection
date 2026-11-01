@@ -72,9 +72,10 @@ component warning/error limits remain `4/8 kB`; no limit or optimization change 
   behavior.
 - Rebuilt populated Notification text as localized actor-first content rather than adjacent visual
   fragments. Unread state keeps text plus a non-color marker and exact target/fragment semantics.
-- Centralized affected EN/RU counter forms for follower, profile, item, collection, saved item,
-  post, comment, result and image. Tests cover `0, 1, 2, 5, 11, 21, 22, 25` in Russian and natural
-  English singular/plural.
+- Centralized the affected EN/RU counter forms for follower, profile, item, collection and saved
+  entry. Tests cover `0, 1, 2, 5, 11, 21, 22, 25` in Russian and natural English singular/plural.
+  The pre-existing `record` and `variant` helper forms remain separate; R6D did not implement or
+  claim post/comment/result/image counters.
 - During real visual review, corrected the Owner Admin eyebrow contrast and added a bounded
   candidate-image failure set to the item workspace. Failed public/candidate delivery now leaves
   readable text and placeholders rather than broken-image icons or false verification.

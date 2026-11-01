@@ -1945,6 +1945,25 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Collector details');
   });
 
+  it('keeps the primary item action before specialist controls and uses a valid heading outline', async () => {
+    const { fixture } = await render();
+    const summary = fixture.nativeElement.querySelector('.item-summary') as HTMLElement;
+    const edit = summary.querySelector('[data-edit-item]') as HTMLButtonElement;
+    const visibility = summary.querySelector('.visibility-control') as HTMLDetailsElement;
+    const headings = [...summary.querySelectorAll('h1, h2, h3')].map(
+      (heading) => `${heading.tagName}:${heading.textContent?.trim()}`,
+    );
+
+    expect(edit).not.toBeNull();
+    expect(edit.classList).toContain('primary');
+    expect(visibility).not.toBeNull();
+    expect(
+      edit.compareDocumentPosition(visibility) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(headings[0]).toMatch(/^H1:/);
+    expect(summary.querySelector('.share-control > h2')?.textContent).toContain('Share link');
+  });
+
   it('consolidates advanced fields, custom history and valuation records in one disclosure', async () => {
     const { fixture } = await render(baseItem, true, true, true);
     const additional = fixture.nativeElement.querySelector(
@@ -2068,6 +2087,11 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(fixture.nativeElement.querySelector('.catalogue-image-context').textContent).toContain(
       'From Catalogue',
     );
+    expect(
+      fixture.nativeElement
+        .querySelector('.catalogue-image-context')
+        .getAttribute('data-content-kind'),
+    ).toBe('prototype_illustration');
     const information = fixture.nativeElement.querySelector(
       'app-info-disclosure button',
     ) as HTMLButtonElement;
@@ -2110,6 +2134,12 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Catalogue photograph');
     expect(fixture.nativeElement.textContent).toContain('remains visible for now');
     expect(fixture.nativeElement.textContent).toContain('OMA VERSTAS fixture');
+    const context = fixture.nativeElement.querySelector('.catalogue-image-context') as HTMLElement;
+    expect(context.getAttribute('data-content-kind')).toBe('photograph');
+    expect(context.classList).toContain('has-required-credit');
+    expect(context.querySelector('.catalogue-image-attribution')?.textContent).toContain(
+      'OMA VERSTAS fixture',
+    );
   });
 
   it('keeps a known but unavailable Catalogue source distinct from no image', async () => {

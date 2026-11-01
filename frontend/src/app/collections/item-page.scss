@@ -1,7 +1,7 @@
 app-item-page {
   box-sizing: border-box;
   display: block;
-  max-width: 84rem;
+  max-width: var(--smc-task-width);
   min-width: 0;
   width: 100%;
   .share-control {
@@ -60,7 +60,7 @@ app-item-page {
     gap: clamp(1.5rem, 3vw, 2.75rem);
     grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.85fr);
     padding: clamp(0.8rem, 2vw, 1.4rem);
-    box-shadow: var(--smc-shadow);
+    box-shadow: var(--smc-shadow-subtle);
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
@@ -579,9 +579,9 @@ app-item-page {
   }
 
   .identity-grid {
-    border-bottom: 1px solid var(--smc-border);
-    border-top: 1px solid var(--smc-border);
-    padding-block: 1rem;
+    background: var(--smc-surface-subtle);
+    border-radius: var(--ov-radius-md);
+    padding: 0.85rem;
   }
 
   .identity-grid div,
@@ -1092,9 +1092,9 @@ app-item-page {
   }
 
   .upload-button {
-    background: var(--smc-primary);
+    background: var(--smc-control-primary-background);
     border-radius: 0.65rem;
-    color: var(--smc-surface);
+    color: var(--smc-control-primary-text);
     cursor: pointer;
     font-weight: 800;
     padding: 0.8rem 1rem;

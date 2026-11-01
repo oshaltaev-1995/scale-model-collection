@@ -56,20 +56,31 @@
   } @else if (item(); as record) {
     <header class="detail-header">
       <div class="detail-image">
-        @if (record.primary_image; as image) {
-          <img
-            [src]="image.url"
-            [alt]="image.alt_text"
-            [attr.width]="image.width"
-            [attr.height]="image.height"
-            decoding="async"
-            fetchpriority="high"
-          />
-          @if (image.attribution_required && image.public_attribution) {
-            <small>{{ image.public_attribution }}</small>
+        <div class="detail-image-frame">
+          @if (record.primary_image; as image) {
+            <img
+              [src]="image.url"
+              [alt]="image.alt_text"
+              [attr.width]="image.width"
+              [attr.height]="image.height"
+              decoding="async"
+              fetchpriority="high"
+            />
+          } @else {
+            <app-catalogue-media-placeholder variant="detail" />
           }
-        } @else {
-          <app-catalogue-media-placeholder variant="detail" />
+        </div>
+        @if (record.primary_image; as image) {
+          <div class="detail-image-caption">
+            @if (image.content_kind === 'prototype_illustration') {
+              <span class="image-kind-label" i18n="@@cataloguePrototypeIllustration"
+                >Prototype illustration</span
+              >
+            }
+            @if (image.attribution_required && image.public_attribution) {
+              <small class="catalogue-image-credit">{{ image.public_attribution }}</small>
+            }
+          </div>
         }
       </div>
       <div class="detail-heading">
@@ -88,7 +99,20 @@
           }
         </div>
         <h1>{{ record.name }}</h1>
-        <p class="record-maker">{{ record.manufacturer.name }}</p>
+        @if (record.catalogue_section; as section) {
+          <a class="record-maker" routerLink="/catalogue" [queryParams]="{ maker: section.key }">{{
+            record.manufacturer.name
+          }}</a>
+        } @else {
+          <a
+            class="record-maker"
+            [routerLink]="[
+              '/catalogue/manufacturers',
+              record.manufacturer.public_slug || record.manufacturer.id,
+            ]"
+            >{{ record.manufacturer.name }}</a
+          >
+        }
         <p class="reference-note" i18n="@@catalogueReferenceNote">
           This shared record describes the scale model. It is not a sale listing or a collector’s
           physical item.
@@ -106,9 +130,12 @@
               type="button"
               [class.active]="record.wishlist_state === 'active'"
               [disabled]="wishlistBusy()"
+              [attr.aria-pressed]="record.wishlist_state === 'active'"
               (click)="toggleWishlist()"
             >
-              <span aria-hidden="true">{{ record.wishlist_state === 'active' ? '♥' : '♡' }}</span>
+              <span class="wishlist-heart" aria-hidden="true">{{
+                record.wishlist_state === 'active' ? '♥' : '♡'
+              }}</span>
               @if (record.wishlist_state === 'active') {
                 <span i18n="@@catalogueInWishlist">In Wishlist</span>
               } @else {
@@ -135,9 +162,23 @@
       <section class="facts ui-surface" aria-labelledby="catalogue-facts-title">
         <h2 id="catalogue-facts-title" i18n="@@catalogueFactsTitle">Reference facts</h2>
         <dl>
-          <div>
+          <div data-catalogue-fact="manufacturer">
             <dt i18n="@@catalogueFactManufacturer">Scale-model maker / publisher</dt>
-            <dd>{{ record.manufacturer.name }}</dd>
+            <dd>
+              @if (record.catalogue_section; as section) {
+                <a routerLink="/catalogue" [queryParams]="{ maker: section.key }">{{
+                  record.manufacturer.name
+                }}</a>
+              } @else {
+                <a
+                  [routerLink]="[
+                    '/catalogue/manufacturers',
+                    record.manufacturer.public_slug || record.manufacturer.id,
+                  ]"
+                  >{{ record.manufacturer.name }}</a
+                >
+              }
+            </dd>
           </div>
           @if (record.brand) {
             <div>
@@ -146,9 +187,21 @@
             </div>
           }
           @if (record.series) {
-            <div>
+            <div data-catalogue-fact="series">
               <dt i18n="@@catalogueFactSeries">Series</dt>
-              <dd>{{ record.series.name }}</dd>
+              <dd>
+                @if (record.catalogue_section) {
+                  {{ record.series.name }}
+                } @else {
+                  <a
+                    [routerLink]="[
+                      '/catalogue/series',
+                      record.series.public_slug || record.series.id,
+                    ]"
+                    >{{ record.series.name }}</a
+                  >
+                }
+              </dd>
             </div>
           }
           @if (record.scale) {

@@ -814,4 +814,15 @@ describe('AnalyticsPage', () => {
     expect(harness.routeNativeElement?.textContent).toContain('No current items added yet');
     expect(harness.routeNativeElement?.textContent).not.toContain('NaN');
   });
+
+  it('distinguishes primary collection state from subdued loss outcomes', async () => {
+    const harness = await createHarness('/analytics');
+    const root = harness.routeNativeElement as HTMLElement;
+    expect(root.querySelector('[data-state="curated"]')?.classList).toContain('primary-state');
+    expect(root.querySelector('[data-state="duplicates"]')?.classList).toContain('primary-state');
+    expect(root.querySelector('[data-state="lost"]')?.classList).toContain('deemphasized-state');
+    expect(root.querySelector('[data-state="disposed"]')?.classList).toContain(
+      'deemphasized-state',
+    );
+  });
 });

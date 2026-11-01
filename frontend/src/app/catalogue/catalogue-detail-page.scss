@@ -1,6 +1,6 @@
 :host {
   display: block;
-  width: min(100%, 76rem);
+  width: min(100%, var(--smc-task-width));
 }
 
 .detail-breadcrumbs ol {
@@ -37,31 +37,45 @@
 }
 
 .detail-image {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.detail-image-frame {
   align-items: center;
   aspect-ratio: 4 / 3;
   background: var(--smc-surface);
   border: 1px solid var(--smc-border);
   border-radius: 1.25rem;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  position: relative;
 }
 
-.detail-image img {
+.detail-image-frame img {
   height: 100%;
   object-fit: contain;
   width: 100%;
 }
 
-.detail-image small {
-  background: var(--media-label-background);
-  bottom: 0;
-  left: 0;
-  padding: 0.4rem 0.6rem;
-  position: absolute;
-  right: 0;
+.detail-image-caption {
+  align-items: baseline;
+  color: var(--smc-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  gap: 0.35rem 0.75rem;
+  min-height: 1.25rem;
+  padding-inline: 0.2rem;
+}
+
+.image-kind-label {
+  font-weight: 750;
+}
+
+.catalogue-image-credit {
+  color: inherit;
 }
 
 .detail-eyebrow-row {
@@ -90,9 +104,11 @@
 
 .record-maker {
   color: var(--smc-green-700);
+  display: inline-block;
   font-size: 1.1rem;
   font-weight: 800;
   margin: 0;
+  width: fit-content;
 }
 
 .reference-note {
@@ -116,11 +132,13 @@
 
 .detail-actions button > span[aria-hidden='true'] {
   color: var(--smc-muted);
+  font-size: 1.15rem;
   line-height: 1;
 }
 
 .detail-actions button.active {
-  border-color: var(--smc-accent);
+  background: var(--smc-accent-soft);
+  border-color: var(--smc-accent-strong);
 }
 
 .detail-actions button.active > span[aria-hidden='true'] {
@@ -299,10 +317,10 @@ dd {
 
 .button-link,
 button {
-  background: var(--smc-primary);
-  border: 1px solid var(--smc-primary);
+  background: var(--smc-control-primary-background);
+  border: 1px solid var(--smc-control-primary-background);
   border-radius: 0.65rem;
-  color: var(--smc-ivory);
+  color: var(--smc-control-primary-text);
   display: inline-flex;
   font: inherit;
   font-weight: 800;

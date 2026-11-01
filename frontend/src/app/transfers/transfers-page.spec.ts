@@ -330,6 +330,21 @@ describe('TransfersPage import state', () => {
     expect(fixture.nativeElement.textContent).toContain('Your collection has started.');
   });
 
+  it('keeps the current transfer action before the secondary job history', () => {
+    fixture.detectChanges();
+    const currentTask = fixture.nativeElement.querySelector(
+      '.two-column .start-panel',
+    ) as HTMLElement;
+    const history = fixture.nativeElement.querySelector('.two-column .jobs-panel') as HTMLElement;
+
+    expect(currentTask).not.toBeNull();
+    expect(history).not.toBeNull();
+    expect(
+      currentTask.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(history.textContent).toContain('Recent imports');
+  });
+
   it('renders stable issue and terminal worker codes without raw backend detail', () => {
     expect(page.issueLabel('DUPLICATE_NORMALIZED_ROW')).toContain('same normalized payload');
     expect(page.errorLabel('IMPORT_CSV_ENCODING')).toContain('UTF-8');

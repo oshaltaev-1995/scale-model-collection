@@ -106,9 +106,9 @@ app-home-page .introduction-actions {
 }
 app-home-page .introduction-actions a {
   align-items: center;
-  background: var(--smc-primary);
+  background: var(--smc-control-primary-background);
   border-radius: var(--ov-radius-sm);
-  color: var(--smc-text-inverse);
+  color: var(--smc-control-primary-text);
   display: inline-flex;
   font-weight: var(--ov-weight-semibold);
   min-height: var(--ov-control-height);
@@ -462,9 +462,9 @@ app-transfers-page .primary,
 app-collections-page .primary,
 app-wishlist-page .primary,
 app-home-page .primary {
-  background: var(--smc-primary);
-  border-color: var(--smc-primary);
-  color: var(--smc-ivory);
+  background: var(--smc-control-primary-background);
+  border-color: var(--smc-control-primary-background);
+  color: var(--smc-control-primary-text);
 }
 
 app-item-page .modal-backdrop,
@@ -542,8 +542,9 @@ app-item-page button {
 
 app-item-page .primary,
 app-transfers-page .primary {
-  background: var(--smc-primary);
-  color: var(--smc-ivory);
+  background: var(--smc-control-primary-background);
+  border-color: var(--smc-control-primary-background);
+  color: var(--smc-control-primary-text);
 }
 
 app-item-page .media-panel {

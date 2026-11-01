@@ -2,7 +2,7 @@
 
 app-analytics-page {
   display: block;
-  width: min(100%, 78rem);
+  width: min(100%, var(--smc-workspace-width));
   .analytics {
     display: grid;
     gap: 1.5rem;
@@ -198,6 +198,18 @@ app-analytics-page {
     min-width: 0;
     padding: 1rem;
   }
+  .stat-grid article.primary-state {
+    background: color-mix(in srgb, var(--smc-accent-soft) 48%, var(--smc-surface));
+    border-color: color-mix(in srgb, var(--smc-accent) 48%, var(--smc-border));
+  }
+  .stat-grid article.deemphasized-state {
+    background: transparent;
+    border-style: dashed;
+  }
+  .stat-grid article.deemphasized-state strong {
+    color: var(--smc-muted);
+    font-size: 1.45rem;
+  }
   .stat-grid strong {
     color: var(--smc-graphite);
     font-size: 1.8rem;
@@ -217,6 +229,12 @@ app-analytics-page {
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .section-grid:has(> .analytics-section:not([open])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section-grid:has(> .analytics-section:not([open])) > .analytics-section[open] {
+    width: 100%;
   }
   .panel {
     background: var(--smc-surface);
@@ -408,9 +426,9 @@ app-analytics-page {
     padding: 0.6rem 1rem;
   }
   .primary {
-    background: var(--smc-primary);
-    border-color: var(--smc-primary);
-    color: var(--smc-surface);
+    background: var(--smc-control-primary-background);
+    border-color: var(--smc-control-primary-background);
+    color: var(--smc-control-primary-text);
   }
   .secondary {
     background: var(--smc-surface);
@@ -422,7 +440,7 @@ app-analytics-page {
   }
   button:disabled {
     cursor: wait;
-    opacity: 0.6;
+    opacity: 1;
   }
   @media (max-width: 62rem) {
     .analytics-filters {
@@ -541,5 +559,20 @@ app-analytics-page {
     .stat-grid article {
       border: 1px solid var(--smc-border);
     }
+  }
+
+  .stat-grid article.primary-state {
+    background: color-mix(in srgb, var(--smc-accent-soft) 48%, var(--smc-surface));
+    border-color: color-mix(in srgb, var(--smc-accent) 48%, var(--smc-border));
+  }
+
+  .stat-grid article.deemphasized-state {
+    background: transparent;
+    border-style: dashed;
+  }
+
+  .stat-grid article.deemphasized-state strong {
+    color: var(--smc-muted);
+    font-size: 1.45rem;
   }
 }

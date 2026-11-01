@@ -227,35 +227,35 @@
         </app-info-disclosure>
       </div>
       <div class="stat-grid" data-testid="analytics-state-grid">
-        <article>
+        <article class="primary-state" data-state="curated">
           <strong>{{ data.overview.state.curated }}</strong
           ><span i18n="@@curatedItems">Curated items</span>
         </article>
-        <article>
+        <article class="primary-state" data-state="duplicates">
           <strong>{{ data.overview.state.duplicates }}</strong
           ><span i18n="@@duplicates">Duplicates</span>
         </article>
-        <article>
+        <article class="secondary-state" data-state="sold">
           <strong>{{ data.overview.state.sold }}</strong
           ><span i18n="@@lifecycleSold">Sold</span>
         </article>
-        <article>
+        <article class="secondary-state" data-state="exchanged">
           <strong>{{ data.overview.state.exchanged }}</strong
           ><span i18n="@@lifecycleExchanged">Exchanged</span>
         </article>
-        <article>
+        <article class="secondary-state" data-state="gifted">
           <strong>{{ data.overview.state.gifted }}</strong
           ><span i18n="@@lifecycleGifted">Gifted</span>
         </article>
-        <article>
+        <article class="deemphasized-state" data-state="lost">
           <strong>{{ data.overview.state.lost }}</strong
           ><span i18n="@@lifecycleLost">Lost</span>
         </article>
-        <article>
+        <article class="deemphasized-state" data-state="disposed">
           <strong>{{ data.overview.state.disposed }}</strong
           ><span i18n="@@lifecycleDisposed">Disposed</span>
         </article>
-        <article>
+        <article class="secondary-state" data-state="archived">
           <strong>{{ data.overview.state.archived }}</strong
           ><span i18n="@@archivedItems">Archived</span>
         </article>

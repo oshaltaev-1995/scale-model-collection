@@ -112,12 +112,25 @@
   grid-template-rows: 1fr auto;
 }
 .item-grid .wishlist-action {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.45rem;
+  justify-content: center;
   min-height: 2.6rem;
   width: 100%;
 }
 .item-grid .wishlist-action.active {
-  border-color: var(--smc-terracotta);
-  color: var(--smc-terracotta);
+  background: var(--smc-accent-soft);
+  border-color: var(--smc-accent-strong);
+  color: var(--smc-text);
+}
+.item-grid .wishlist-heart {
+  color: var(--smc-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.item-grid .wishlist-action.active .wishlist-heart {
+  color: var(--smc-accent-strong);
 }
 .item-grid a.guest-wishlist-action {
   align-items: center;

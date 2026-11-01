@@ -144,7 +144,11 @@
         </div>
         @if (ownerHeroImage(); as displayImage) {
           @if (displayImage.source === 'catalogue') {
-            <div class="catalogue-image-context">
+            <div
+              class="catalogue-image-context"
+              [class.has-required-credit]="displayImage.attribution_required"
+              [attr.data-content-kind]="displayImage.content_kind"
+            >
               <div class="catalogue-image-copy">
                 <span class="catalogue-image-label" i18n="@@ownerImageFromCatalogue"
                   >From Catalogue</span
@@ -332,6 +336,135 @@
             </div>
           }
         </dl>
+        <div class="item-actions">
+          @if (!current.deleted_at) {
+            <button
+              class="primary"
+              data-edit-item
+              type="button"
+              (click)="startEdit()"
+              [disabled]="editorDataLoading() || editorDataError()"
+              i18n="@@editItemAction"
+            >
+              Edit
+            </button>
+            <div class="action-menu">
+              <button
+                type="button"
+                class="icon-action"
+                aria-label="More item actions"
+                i18n-aria-label="@@moreItemActions"
+                aria-controls="item-action-disclosure"
+                [attr.aria-expanded]="actionMenuOpen()"
+                (click)="toggleActionMenu()"
+              >
+                •••
+              </button>
+              @if (actionMenuOpen()) {
+                <div id="item-action-disclosure" class="menu">
+                  <button
+                    type="button"
+                    (click)="openCustomEvent($event.currentTarget)"
+                    [disabled]="historyActionPending()"
+                    i18n="@@addEventAction"
+                  >
+                    Add event
+                  </button>
+                  @if (current.lifecycle_status === 'owned') {
+                    <button
+                      type="button"
+                      (click)="move()"
+                      [disabled]="holdingRolePending()"
+                      [attr.aria-busy]="holdingRolePending()"
+                    >
+                      {{ moveLabel() }}
+                    </button>
+                    <button
+                      type="button"
+                      (click)="openValuation($event.currentTarget)"
+                      [disabled]="historyActionPending()"
+                      i18n="@@addValuation"
+                    >
+                      Add valuation
+                    </button>
+                    <button
+                      type="button"
+                      (click)="openRemove($event.currentTarget)"
+                      [disabled]="historyActionPending()"
+                      i18n="@@removeItemAction"
+                    >
+                      Remove
+                    </button>
+                  } @else if (current.archived_at) {
+                    <button
+                      type="button"
+                      (click)="unarchive()"
+                      [disabled]="historyActionPending()"
+                      i18n="@@unarchiveAction"
+                    >
+                      Unarchive
+                    </button>
+                    <button
+                      class="danger"
+                      type="button"
+                      (click)="softDelete()"
+                      [disabled]="historyActionPending()"
+                      i18n="@@delete"
+                    >
+                      Delete
+                    </button>
+                    @if (dispositions().length) {
+                      <button
+                        type="button"
+                        (click)="openVoidDisposition($event.currentTarget)"
+                        [disabled]="historyActionPending()"
+                        i18n="@@voidDispositionShort"
+                      >
+                        Void disposition
+                      </button>
+                    }
+                  } @else {
+                    <button
+                      type="button"
+                      (click)="archive()"
+                      [disabled]="historyActionPending()"
+                      i18n="@@archiveAction"
+                    >
+                      Archive
+                    </button>
+                    @if (dispositions().length) {
+                      <button
+                        type="button"
+                        (click)="openVoidDisposition($event.currentTarget)"
+                        [disabled]="historyActionPending()"
+                        i18n="@@voidDispositionShort"
+                      >
+                        Void disposition
+                      </button>
+                    }
+                  }
+                </div>
+              }
+            </div>
+          } @else {
+            @if (recoveryAvailable(current)) {
+              <button
+                class="primary"
+                type="button"
+                (click)="restore()"
+                [disabled]="historyActionPending()"
+                [attr.aria-busy]="historyActionPending()"
+                i18n="@@restoreAction"
+              >
+                Restore
+              </button>
+            } @else {
+              <p class="expired-recovery" role="status" i18n="@@itemRecoveryExpired">
+                The 30-day recovery period has ended. This item can no longer be restored.
+              </p>
+            }
+          }
+        </div>
         @if (!current.deleted_at) {
           <details class="visibility-control" (toggle)="loadItemSharingContext($event)">
             <summary id="item-visibility-heading" i18n="@@visibilityAndSharing">
@@ -364,7 +497,7 @@
               </p>
             }
             <div class="share-control">
-              <h3 i18n="@@shareLink">Share link</h3>
+              <h2 i18n="@@shareLink">Share link</h2>
               <p i18n="@@itemShareLinkDifference">
                 A share link gives unlisted read-only access to this item. It does not make the item
                 public. Private photos, prices, seller data, notes, and a private parent collection
@@ -548,135 +681,6 @@
             <button type="button" (click)="retryCollectionContext()" i18n="@@retry">Retry</button>
           </div>
         }
-        <div class="item-actions">
-          @if (!current.deleted_at) {
-            <button
-              class="primary"
-              data-edit-item
-              type="button"
-              (click)="startEdit()"
-              [disabled]="editorDataLoading() || editorDataError()"
-              i18n="@@editItemAction"
-            >
-              Edit
-            </button>
-            <div class="action-menu">
-              <button
-                type="button"
-                class="icon-action"
-                aria-label="More item actions"
-                i18n-aria-label="@@moreItemActions"
-                aria-controls="item-action-disclosure"
-                [attr.aria-expanded]="actionMenuOpen()"
-                (click)="toggleActionMenu()"
-              >
-                •••
-              </button>
-              @if (actionMenuOpen()) {
-                <div id="item-action-disclosure" class="menu">
-                  <button
-                    type="button"
-                    (click)="openCustomEvent($event.currentTarget)"
-                    [disabled]="historyActionPending()"
-                    i18n="@@addEventAction"
-                  >
-                    Add event
-                  </button>
-                  @if (current.lifecycle_status === 'owned') {
-                    <button
-                      type="button"
-                      (click)="move()"
-                      [disabled]="holdingRolePending()"
-                      [attr.aria-busy]="holdingRolePending()"
-                    >
-                      {{ moveLabel() }}
-                    </button>
-                    <button
-                      type="button"
-                      (click)="openValuation($event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@addValuation"
-                    >
-                      Add valuation
-                    </button>
-                    <button
-                      type="button"
-                      (click)="openRemove($event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@removeItemAction"
-                    >
-                      Remove
-                    </button>
-                  } @else if (current.archived_at) {
-                    <button
-                      type="button"
-                      (click)="unarchive()"
-                      [disabled]="historyActionPending()"
-                      i18n="@@unarchiveAction"
-                    >
-                      Unarchive
-                    </button>
-                    <button
-                      class="danger"
-                      type="button"
-                      (click)="softDelete()"
-                      [disabled]="historyActionPending()"
-                      i18n="@@delete"
-                    >
-                      Delete
-                    </button>
-                    @if (dispositions().length) {
-                      <button
-                        type="button"
-                        (click)="openVoidDisposition($event.currentTarget)"
-                        [disabled]="historyActionPending()"
-                        i18n="@@voidDispositionShort"
-                      >
-                        Void disposition
-                      </button>
-                    }
-                  } @else {
-                    <button
-                      type="button"
-                      (click)="archive()"
-                      [disabled]="historyActionPending()"
-                      i18n="@@archiveAction"
-                    >
-                      Archive
-                    </button>
-                    @if (dispositions().length) {
-                      <button
-                        type="button"
-                        (click)="openVoidDisposition($event.currentTarget)"
-                        [disabled]="historyActionPending()"
-                        i18n="@@voidDispositionShort"
-                      >
-                        Void disposition
-                      </button>
-                    }
-                  }
-                </div>
-              }
-            </div>
-          } @else {
-            @if (recoveryAvailable(current)) {
-              <button
-                class="primary"
-                type="button"
-                (click)="restore()"
-                [disabled]="historyActionPending()"
-                [attr.aria-busy]="historyActionPending()"
-                i18n="@@restoreAction"
-              >
-                Restore
-              </button>
-            } @else {
-              <p class="expired-recovery" role="status" i18n="@@itemRecoveryExpired">
-                The 30-day recovery period has ended. This item can no longer be restored.
-              </p>
-            }
-          }
-        </div>
       </div>
     </section>
 

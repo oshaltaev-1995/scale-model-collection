@@ -1,6 +1,6 @@
 :host {
   display: block;
-  width: min(100%, 76rem);
+  width: min(100%, var(--smc-workspace-width));
 }
 
 .catalogue-overview {
@@ -184,9 +184,9 @@ button {
 }
 
 button.primary {
-  background: var(--smc-primary);
-  border-color: var(--smc-primary);
-  color: var(--smc-ivory);
+  background: var(--smc-control-primary-background);
+  border-color: var(--smc-control-primary-background);
+  color: var(--smc-control-primary-text);
 }
 
 button:disabled {
@@ -248,8 +248,19 @@ button:disabled {
 }
 
 .wishlist-action.active {
-  border-color: var(--smc-terracotta);
-  color: var(--smc-terracotta);
+  background: var(--smc-accent-soft);
+  border-color: var(--smc-accent-strong);
+  color: var(--smc-text);
+}
+
+.wishlist-heart {
+  color: var(--smc-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.wishlist-action.active .wishlist-heart {
+  color: var(--smc-accent-strong);
 }
 
 .guest-wishlist-action {

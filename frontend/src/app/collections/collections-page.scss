@@ -22,7 +22,7 @@ app-collections-page {
   }
 
   display: block;
-  width: min(100%, 76rem);
+  width: min(100%, var(--smc-workspace-width));
   .expired-recovery {
     color: var(--smc-muted);
     font-size: 0.9rem;
@@ -94,9 +94,9 @@ app-collections-page {
     font-weight: 750;
   }
   .primary {
-    background: var(--smc-primary);
-    border-color: var(--smc-primary);
-    color: var(--smc-ivory);
+    background: var(--smc-control-primary-background);
+    border-color: var(--smc-control-primary-background);
+    color: var(--smc-control-primary-text);
   }
   .collection-bar,
   .toolbar,

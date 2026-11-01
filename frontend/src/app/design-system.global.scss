@@ -46,6 +46,9 @@
   --ov-radius-xl: 1.35rem;
   --ov-control-height: 2.75rem;
   --ov-content-width: 80rem;
+  --ov-reading-width: 52rem;
+  --ov-task-width: 72rem;
+  --ov-workspace-width: 90rem;
 
   /* Semantic light-theme contract. Raw brand colours above remain stable. */
   --surface-canvas: var(--ov-ivory-100);
@@ -62,6 +65,9 @@
   --control-background: var(--ov-white);
   --control-hover: var(--ov-ivory-100);
   --control-active: var(--ov-rust-100);
+  --control-primary-background: var(--brand-primary);
+  --control-primary-hover: var(--brand-primary-hover);
+  --control-primary-text: var(--text-inverse);
   --brand-primary: var(--ov-forest-900);
   --brand-primary-hover: var(--ov-forest-800);
   --brand-link: var(--ov-forest-800);
@@ -141,6 +147,9 @@
   --smc-control-background: var(--control-background);
   --smc-control-hover: var(--control-hover);
   --smc-control-active: var(--control-active);
+  --smc-control-primary-background: var(--control-primary-background);
+  --smc-control-primary-hover: var(--control-primary-hover);
+  --smc-control-primary-text: var(--control-primary-text);
   --smc-text: var(--text-primary);
   --smc-text-secondary: var(--text-secondary);
   --smc-text-inverse: var(--text-inverse);
@@ -170,6 +179,9 @@
   --smc-shadow-raised: var(--ov-shadow-raised);
   --smc-control-height: var(--ov-control-height);
   --smc-content-width: var(--ov-content-width);
+  --smc-reading-width: var(--ov-reading-width);
+  --smc-task-width: var(--ov-task-width);
+  --smc-workspace-width: var(--ov-workspace-width);
   --smc-font-ui: var(--ov-font-ui);
   --smc-font-display: var(--ov-font-editorial);
   --smc-space-1: var(--ov-space-1);
@@ -363,16 +375,23 @@ button:disabled {
 
 button.primary,
 a.primary {
-  background: var(--smc-primary);
-  border-color: var(--smc-primary);
-  color: var(--smc-text-inverse);
+  background: var(--smc-control-primary-background);
+  border-color: var(--smc-control-primary-background);
+  color: var(--smc-control-primary-text);
 }
 
 button.primary:hover:not(:disabled),
 a.primary:hover {
-  background: var(--smc-primary-hover);
-  border-color: var(--smc-primary-hover);
-  color: var(--smc-text-inverse);
+  background: var(--smc-control-primary-hover);
+  border-color: var(--smc-control-primary-hover);
+  color: var(--smc-control-primary-text);
+}
+
+button.primary:disabled {
+  background: var(--smc-surface-subtle);
+  border-color: var(--smc-border-strong);
+  color: var(--smc-muted);
+  opacity: 1;
 }
 
 button.secondary,

@@ -193,9 +193,35 @@ describe('CatalogueDetailPage', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).not.toContain(
       'Catalogue illustration',
     );
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Prototype illustration');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.catalogue-image-credit'),
+    ).toBeNull();
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('app-info-disclosure'),
     ).not.toBeNull();
+  });
+
+  it('keeps explicit image credit in the caption flow instead of covering the artwork', async () => {
+    await configure({
+      ...record,
+      primary_image: {
+        ...detailImage,
+        content_kind: 'photograph',
+        prototype_granularity: null,
+        attribution_required: true,
+        public_attribution: 'Archive image · permitted credit',
+      },
+    });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const credit = root.querySelector('.detail-image-caption .catalogue-image-credit');
+    expect(credit?.textContent).toContain('Archive image · permitted credit');
+    expect(root.querySelector('.detail-image-frame .catalogue-image-credit')).toBeNull();
+    expect(root.querySelector('.image-kind-label')).toBeNull();
   });
 
   it('keeps the Wishlist heart separate from its label in neutral and active states', async () => {
@@ -212,6 +238,7 @@ describe('CatalogueDetailPage', () => {
     expect(button.querySelectorAll(':scope > span')).toHaveLength(2);
     expect(button.querySelector('span[aria-hidden="true"]')?.textContent).toBe('♡');
     expect(button.classList.contains('active')).toBe(false);
+    expect(button.getAttribute('aria-pressed')).toBe('false');
 
     button.click();
     fixture.detectChanges();
@@ -221,6 +248,38 @@ describe('CatalogueDetailPage', () => {
     expect(button.querySelector('span[aria-hidden="true"]')?.textContent).toBe('♥');
     expect(button.textContent).toContain('In Wishlist');
     expect(button.classList.contains('active')).toBe(true);
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('links the visible maker and series facts to their canonical Catalogue destinations', async () => {
+    await configure({
+      ...record,
+      manufacturer: { ...record.manufacturer, public_slug: 'tantal' },
+      series: {
+        id: 'series-a',
+        manufacturer_id: 'maker-a',
+        name: 'Numbered',
+        public_slug: 'numbered',
+        created_at: '',
+        updated_at: '',
+      },
+    });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(
+      root.querySelector('.record-maker[href="/catalogue/manufacturers/tantal"]'),
+    ).not.toBeNull();
+    expect(
+      root.querySelector(
+        '[data-catalogue-fact="manufacturer"] a[href="/catalogue/manufacturers/tantal"]',
+      ),
+    ).not.toBeNull();
+    expect(
+      root.querySelector('[data-catalogue-fact="series"] a[href="/catalogue/series/numbered"]'),
+    ).not.toBeNull();
   });
 
   it('loads a guest detail without private profile calls and offers sign-in actions', async () => {

@@ -100,8 +100,12 @@
                 class="wishlist-action"
                 [class.active]="item.wishlist_state === 'active'"
                 [disabled]="wishlistBusy().has(item.id)"
+                [attr.aria-pressed]="item.wishlist_state === 'active'"
                 (click)="toggleWishlist(item)"
               >
+                <span class="wishlist-heart" aria-hidden="true">{{
+                  item.wishlist_state === 'active' ? '♥' : '♡'
+                }}</span>
                 {{ wishlistLabel(item) }}
               </button>
             } @else {

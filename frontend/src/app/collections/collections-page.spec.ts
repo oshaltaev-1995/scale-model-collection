@@ -1347,6 +1347,20 @@ describe('CollectionsPage collection management', () => {
     expect(api.listItems).toHaveBeenCalledTimes(calls);
   });
 
+  it('keeps search, scope and sort primary while advanced filters stay disclosed', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const filters = root.querySelector('details.filters') as HTMLDetailsElement;
+
+    expect(
+      root.querySelector('.scope-summary [aria-controls="collection-scope-chooser"]'),
+    ).not.toBeNull();
+    expect(root.querySelector('.toolbar-primary #search')).not.toBeNull();
+    expect(root.querySelector('.toolbar-secondary #sort')).not.toBeNull();
+    expect(filters).not.toBeNull();
+    expect(filters.open).toBe(false);
+    expect(filters.querySelector('summary')?.textContent).toContain('Filters');
+  });
+
   it('keeps compatible missing acquisition facets and null-safe seller/date sorts', () => {
     api.listItems.mockClear();
     page.filterAcquisitionState = 'missing';

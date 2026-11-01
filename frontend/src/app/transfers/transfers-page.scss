@@ -3,7 +3,7 @@
 app-transfers-page {
   & {
     display: block;
-    width: min(100%, 78rem);
+    width: min(100%, var(--smc-workspace-width));
   }
 
   .transfer-workspace,
@@ -67,7 +67,7 @@ app-transfers-page {
   .two-column {
     display: grid;
     gap: 1rem;
-    grid-template-columns: minmax(19rem, 0.9fr) minmax(24rem, 1.1fr);
+    grid-template-columns: minmax(22rem, 1.15fr) minmax(21rem, 0.85fr);
   }
 
   .panel,
@@ -81,9 +81,9 @@ app-transfers-page {
 
   .step-number {
     align-items: center;
-    background: var(--smc-primary);
+    background: var(--smc-control-primary-background);
     border-radius: 50%;
-    color: var(--smc-ivory);
+    color: var(--smc-control-primary-text);
     display: inline-flex;
     flex: 0 0 2.25rem;
     font-weight: 800;
@@ -120,12 +120,16 @@ app-transfers-page {
   }
 
   .primary {
-    background: var(--smc-primary);
-    color: var(--smc-ivory);
+    background: var(--smc-control-primary-background);
+    border-color: var(--smc-control-primary-background);
+    color: var(--smc-control-primary-text);
   }
 
   .primary:disabled {
-    opacity: 0.55;
+    background: var(--smc-surface-subtle);
+    border-color: var(--smc-border-strong);
+    color: var(--smc-muted);
+    opacity: 1;
   }
 
   .alert {
@@ -790,6 +794,12 @@ app-transfers-page {
   .start-panel,
   .wizard {
     box-shadow: var(--smc-shadow);
+  }
+
+  .jobs-panel {
+    align-self: start;
+    background: color-mix(in srgb, var(--smc-surface-subtle) 52%, var(--smc-surface));
+    box-shadow: none;
   }
 
   .job-card,

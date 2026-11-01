@@ -222,6 +222,20 @@ describe('CataloguePage', () => {
     expect(root.textContent).toContain('Sign in to use Wishlist');
   });
 
+  it('exposes Wishlist state without relying on heart colour alone', () => {
+    const button = (fixture.nativeElement as HTMLElement).querySelector(
+      '.wishlist-action:not(.guest-wishlist-action)',
+    ) as HTMLButtonElement;
+    expect(button).not.toBeNull();
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+    expect(button.querySelector('.wishlist-heart')?.textContent).toBe('♡');
+
+    button.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(button.querySelector('.wishlist-heart')?.textContent).toBe('♥');
+  });
+
   it('suppresses a superseded response after a query change', () => {
     const first = new Subject<CatalogueItemPage>();
     const second = new Subject<CatalogueItemPage>();

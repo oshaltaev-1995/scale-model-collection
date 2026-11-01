@@ -1,10 +1,11 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **ACCEPTED FOR R7B IMPLEMENTATION**
+Status: **CORRECTED BY R7B.1; PENDING INDEPENDENT ACCEPTANCE**
 Date: 2026-11-01
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B
+Implementation package: R7B plus bounded R7B.1 corrective closeout
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
+Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 
 ## Context
 
@@ -16,6 +17,12 @@ CatalogueMedia review and publication system is already authoritative and must n
 
 R7B is limited to the additive state/authority foundation. It performs no provider request, render,
 raster read/import, object-storage write, candidate registration, processing enqueue or publication.
+
+Independent review marked the original R7B checkpoint `NEEDS FIX`: direct terminal inserts were
+possible, permitted edges could not atomically persist their result fields, correction consumption
+was unreachable for its service actor, source URL canonicalization erased path/query case, and
+PostgreSQL did not reject every cross-lineage combination. R7B.1 corrects those foundation defects
+without starting R7C. The original R7B package/report remain historical evidence.
 
 ## Decision
 
@@ -67,28 +74,40 @@ the existing read-only preview (`apply=False`). R7F will add recommendation-only
 
 ## State machines
 
-All mutable rows use a positive `lock_version`. A transition requires exact current state,
-`lock_version`, request fingerprint and authorization/manifest reference. Same idempotency key plus
-the same canonical request is a replay; the same key with different facts is a conflict. Terminal
-states never reopen.
+All mutable rows use a positive `lock_version`. PostgreSQL accepts an insert only in the aggregate's
+defined initial state: job `draft`; handoff, attempt and candidate registration `prepared`; external
+result `received`; correction `open`; cleanup and rollback `planned`. A transition requires exact
+current state, `lock_version`, request fingerprint and authorization/manifest reference. Same
+idempotency key plus the same canonical request and typed outcome is a replay; the same key with
+different facts is a conflict. Terminal states never reopen.
 
-| Aggregate | Allowed transitions | Terminal states | Capability family |
-| --- | --- | --- | --- |
-| Job | `draft→ready`; `ready→running/cancel_requested/failed`; `running→paused/cancel_requested/completed/failed`; `paused→running/cancel_requested/failed`; `cancel_requested→cancelled/failed` | `cancelled`, `completed`, `failed` | Owner creates/authorizes/cancels; bounded service advances only authorized execution states; recovery may fail/cancel exact jobs |
-| Handoff | `prepared→dispatched/cancelled/failed`; `dispatched→acknowledged/result_received/cancelled/timed_out/failed`; `acknowledged→result_received/cancelled/timed_out/failed` | `result_received`, `cancelled`, `timed_out`, `failed` | bounded service dispatch metadata; worker records exact receipt/failure; no provider actor |
-| Attempt | `prepared→handoff_pending/cancelled/failed`; `handoff_pending→rendering/cancelled/failed`; `rendering→result_received/cancelled/failed`; `result_received→qa_pending/rejected/failed`; `qa_pending→correction_required/completed/rejected/failed`; `correction_required→completed/rejected/cancelled/failed` | `completed`, `rejected`, `cancelled`, `failed` | bounded service/worker only within job grant; Owner authorizes another attempt, not reopening one |
-| External result | `received→quarantined/rejected/failed`; `quarantined→accepted_for_qa/rejected/failed` | `accepted_for_qa`, `rejected`, `failed` | worker validates exact receipt only; no moderation/publication |
-| Correction | `open→accepted/rejected/cancelled`; `accepted→consumed/cancelled` | `rejected`, `consumed`, `cancelled` | Reviewer may later recommend; Owner accepts/rejects product direction; service only consumes an accepted exact request |
-| Candidate registration | `prepared→registering/cancelled/failed`; `registering→registered/failed/cleanup_required`; `cleanup_required→failed` | `registered`, `cancelled`, `failed` | R7C bounded service only; R7B defines but does not execute it |
-| Cleanup | `planned→executing/cancelled`; `executing→completed/partial/failed` | `cancelled`, `completed`, `partial`, `failed` | recovery/worker exact allowlist and exact target manifest only |
-| Rollback | `planned→executing/cancelled`; `executing→completed/partial/failed` | `cancelled`, `completed`, `partial`, `failed` | system-recovery/Owner-authorized exact compensation only |
+| Aggregate              | Allowed transitions                                                                                                                                                                                                                               | Terminal states                                                       | Capability family                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Job                    | `draft→ready`; `ready→running/cancel_requested/failed`; `running→paused/cancel_requested/completed/failed`; `paused→running/cancel_requested/failed`; `cancel_requested→cancelled/failed`                                                         | `cancelled`, `completed`, `failed`                                    | Owner creates/authorizes/cancels; bounded service advances only authorized execution states; recovery may fail/cancel exact jobs      |
+| Handoff                | `prepared→dispatched/cancelled/failed`; `dispatched→acknowledged/result_received/cancelled/timed_out/failed`; `acknowledged→result_received/cancelled/timed_out/failed`                                                                           | `result_received`, `cancelled`, `timed_out`, `failed`                 | bounded service dispatch metadata; worker records exact receipt/failure; no provider actor                                            |
+| Attempt                | `prepared→handoff_pending/cancelled/failed`; `handoff_pending→rendering/cancelled/failed`; `rendering→result_received/cancelled/failed`; `result_received→qa_pending/rejected/failed`; `qa_pending→correction_required/completed/rejected/failed` | `correction_required`, `completed`, `rejected`, `cancelled`, `failed` | bounded service/worker only within job grant; an accepted correction is consumed atomically with creation of exactly one next attempt |
+| External result        | `received→quarantined/rejected/failed`; `quarantined→accepted_for_qa/rejected/failed`                                                                                                                                                             | `accepted_for_qa`, `rejected`, `failed`                               | worker validates exact receipt only; no moderation/publication                                                                        |
+| Correction             | `open→accepted/rejected/cancelled`; `accepted→consumed/cancelled`                                                                                                                                                                                 | `rejected`, `consumed`, `cancelled`                                   | Reviewer may later recommend; Owner accepts/rejects product direction; service only consumes an accepted exact request                |
+| Candidate registration | `prepared→registering/cancelled/failed`; `registering→registered/failed/cleanup_required`; `cleanup_required→failed`                                                                                                                              | `registered`, `cancelled`, `failed`                                   | R7C bounded service only; R7B defines but does not execute it                                                                         |
+| Cleanup                | `planned→executing/cancelled`; `executing→completed/partial/failed`                                                                                                                                                                               | `cancelled`, `completed`, `partial`, `failed`                         | recovery/worker exact allowlist and exact target manifest only                                                                        |
+| Rollback               | `planned→executing/cancelled`; `executing→completed/partial/failed`                                                                                                                                                                               | `cancelled`, `completed`, `partial`, `failed`                         | system-recovery/Owner-authorized exact compensation only                                                                              |
 
 Cancellation is explicit. A cancelled job/operation is not resumable; a new authorization and new
 ID/idempotency key are required. Retries create or advance the exact attempt allowed by the ceiling
 and never repeat an Owner moderation/selection/suitability/publication decision.
 
 Each successful transition records the last actor, audit correlation and sanitized outcome/failure
-code. Invalid or stale transitions leave the transaction unchanged and return a bounded conflict.
+code. Edge-specific typed outcomes atomically bind the handoff receipt, quarantine locator,
+correction request, registered CatalogueMedia ID, or cleanup/rollback result and residual count.
+Those fields are empty before their edge and immutable afterwards. Invalid or stale transitions
+leave the transaction unchanged and return a bounded conflict.
+
+Correction consumption is a dedicated atomic repository operation. Owner accepts, rejects or
+cancels a correction; only `r7-orchestrator` with exact `CORRECTION_TRANSITION` authority may consume
+an accepted correction. Consumption links the old terminal `correction_required` attempt and creates
+exactly one new `prepared` attempt with the same job/packet/subject lineage, ordinal `+1`, the same
+attempt ceiling and a restrictive correction link. PostgreSQL deferred constraints reject zero or
+multiple successors.
 
 ## Checksums and versioning
 
@@ -104,12 +123,27 @@ code. Invalid or stale transitions leave the transaction unchanged and return a 
 Canonical checksums use UTF-8 JSON with sorted keys, stable separators, Unicode preserved, explicit
 nulls where the contract requires them, and SHA-256 over those bytes.
 
+HTTP(S) source identifiers use versioned structural canonicalization: scheme and DNS hostname are
+lowercased, the hostname uses Python's built-in IDNA codec, and default ports 80/443 are removed.
+Path and query remain case-sensitive; percent escapes are validated and their hexadecimal digits are
+uppercased without decoding. Fragments, userinfo, controls, spaces, backslashes, malformed escapes
+and invalid hosts are rejected. Local/non-URL identifiers are trimmed only and are never subjected
+to URL normalization. No stored historical checksum is rewritten by R7B.1.
+
 ## Migration and downgrade
 
 One migration, `20261101_0072`, succeeds `20261031_0071`. It creates only the R7 foundation tables,
-constraints and indexes. No historical row is backfilled. Downgrade drops only those new tables in
-reverse dependency order and cannot alter R6/R7A data. PostgreSQL upgrade, downgrade and re-upgrade,
-one-head/current and autogenerate-drift checks are release gates.
+constraints, indexes and scoped validation functions/triggers. The migration was unreleased,
+unaccepted and not deployed; the isolated bases that had received its old form were destroyed.
+R7B.1 therefore corrects `0072` in place rather than manufacturing a compensating `0073`. No
+shared/non-ephemeral dependency on the old form was found. No historical row is backfilled.
+Downgrade drops only that additive scope and cannot alter R6/R7A data. PostgreSQL fresh upgrade,
+`0071→0072`, downgrade/re-upgrade, one-head/current and autogenerate-drift checks are gates.
+
+PostgreSQL is an independent fail-closed boundary: trigger functions mirror every allowed FSM edge,
+validate initial states and edge outcomes, enforce actor/operation families, and reject mismatched
+job/item/subject/packet/reference/rights/attempt/handoff/result/QA/correction/registration/media
+lineage. Repository validation remains defense in depth, not the only protection.
 
 ## Publication terminology
 

@@ -4,13 +4,14 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7B Contract, Schema and Authority Foundation — local `PASS` on
-`codex/renovation-r7b`, based exactly on independently accepted R7A documentation SHA
-`4ce9b725dfaf8be7cfd553c61ee88466189d3344`. Tested application/test SHA is
-`ac7b32aa4ee40b6da60a7dd56d38a9a88a467227`; sole/current Alembic head is
-`20261101_0072`. R7B implements only the additive provider-neutral state, evidence and
-deny-by-default authority foundation. It performs no provider call, render, raster/storage ingress,
-candidate registration, publication or pilot. Independent R7B acceptance is pending. Owner has
+**Current package:** R7B.1 FSM lifecycle, provenance and lineage corrective closeout — local `PASS`
+on `codex/renovation-r7b1`, based exactly on final R7B documentation SHA
+`b02ba5dc6d87997771d1a1563dab14123179a7f0`. Independent review marked original R7B `NEEDS FIX`.
+R7B.1 tested application/tests SHA is `82d462900e6ca07334cfacd769bfd4e6f95309dc`;
+sole/current Alembic head remains corrected unreleased `20261101_0072`. R7B.1 makes initial states,
+edge outcomes, correction continuation, URL identity and cross-lineage enforcement fail closed in
+PostgreSQL and Python. It performs no provider call, render, raster/storage ingress, candidate
+registration execution, publication or pilot. Independent R7B.1 acceptance is pending. Owner has
 decided that R7 is included in the next accumulated release. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
@@ -90,11 +91,12 @@ application `0b4d2ed...` but was independently marked `NEEDS FIX`; R6E.2 correct
 Messages reflow at tested frontend application `38f0cf3...` and received application `PASS` /
 package `PARTIAL`; R6E.3 retains that exact application and closes authority/ledger/focus evidence;
 cumulative R6 is independently accepted at documentation SHA `64e208ac...`; R7A is independently
-accepted at `4ce9b72...`; R7B adds the bounded state/schema/authority foundation at tested
-application/test SHA `ac7b32a...` and is pending independent acceptance; not merged or deployed
+accepted at `4ce9b72...`; original R7B at tested application/test SHA `ac7b32a...` was independently
+marked `NEEDS FIX`; R7B.1 corrects the bounded foundation at tested application/tests SHA
+`82d4629...` and is pending independent acceptance; not merged or deployed
 
-**Next gate:** independent acceptance of the exact R7B checkpoint. R7C candidate registration may
-start only from the independently accepted R7B SHA and under separate authorization. R8,
+**Next gate:** independent acceptance of the exact R7B.1 checkpoint. R7C candidate registration may
+start only from the independently accepted corrective SHA and under separate authorization. R8,
 accumulated-candidate assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -1860,6 +1862,37 @@ or storage ingress, processing enqueue, Reviewer recommendation UI/API, executab
 pilot, R7C–R7I, accumulated candidate, R8, release or deployment. Independent R7B acceptance and a
 separate exact-SHA authorization are required before R7C.
 
+## R7B.1 FSM lifecycle, provenance and lineage corrective outcome
+
+Independent review retained the original R7B evidence but marked the package `NEEDS FIX`. R7B.1
+starts exactly from final R7B documentation SHA
+`b02ba5dc6d87997771d1a1563dab14123179a7f0`. Required RED tests were committed first at
+`ef6348ee0ad87eb6a23bd6ecf0564512a020d31b`; the tested corrective application/tests SHA is
+`82d462900e6ca07334cfacd769bfd4e6f95309dc`.
+
+R7B.1 enforces exact initial INSERT states for all eight mutable R7 aggregates, uses typed
+edge-specific result payloads, binds outcome facts into replay identity, makes
+`correction_required` terminal for the old attempt, and consumes an accepted correction atomically
+with exactly one new linked `prepared` attempt. Structural URL canonicalization normalizes only
+scheme/host/default ports and preserves case-sensitive path/query meaning. PostgreSQL lineage
+triggers now reject mixed job/item/subject/packet/reference/rights/attempt/handoff/result/QA/
+registration/media graphs independently of repository validation.
+
+Migration `20261101_0072` is corrected in place because it remains unreleased, unaccepted and not
+deployed. No shared/non-ephemeral consumer of its old form was found; every package-owned old-`0072`
+database/volume was destroyed. There is no `0073`. Fresh, `0071→0072`, downgrade/re-upgrade,
+sole-head/current and no-drift gates pass.
+
+Executed evidence includes the required pre-fix `6 failed, 1 passed` reproduction, `50 passed`
+focused R7/Reviewer/factory gate, and full backend suite `1935 passed, 2 skipped, 2 inherited
+warnings`; Ruff, mypy, documentation links, Prettier and diff checks pass. The isolated database,
+bucket, Docker resources and ports are cleaned after evidence assembly.
+
+R7B.1 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. It adds no provider/generation,
+raster/storage ingress, CatalogueMedia registration executor, endpoint/UI or pilot. Production is
+unchanged, `NOT TESTED` and `NOT DEPLOYED`. R7C has not started and requires independent R7B.1
+acceptance plus separate exact-SHA authorization.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -1910,9 +1943,9 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7B and normal branch push. Independent R7B acceptance is the next gate. R7C requires a
-separate authorization pinned to the accepted R7B SHA. R8, accumulated-candidate assembly, merge,
-release and deployment are not authorized automatically.
+Stop after R7B.1 and normal branch push. Independent R7B.1 acceptance is the next gate. R7C requires
+a separate authorization pinned to the accepted corrective SHA. R8, accumulated-candidate
+assembly, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

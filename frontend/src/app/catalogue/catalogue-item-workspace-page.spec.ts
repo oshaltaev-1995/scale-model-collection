@@ -628,6 +628,34 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.textContent).toContain('Prepared replacement');
   });
 
+  it('keeps the workspace readable when public and candidate image delivery fails', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      publication: { set(value: CatalogueIllustrationItemPublication): void };
+      publicItem: { set(value: ReturnType<typeof publicItemWithImage>): void };
+    };
+    component.publication.set(
+      publication({
+        latest_event_number: 1,
+        publication_state: 'replacement_staged',
+        public_projection_available: true,
+        published_media_id: 'media-old',
+      }),
+    );
+    component.publicItem.set(publicItemWithImage('media-old'));
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLImageElement>('.public-stage img')?.dispatchEvent(new Event('error'));
+    root.querySelector<HTMLImageElement>('.candidate-stage img')?.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(root.querySelector('.public-stage img')).toBeNull();
+    expect(root.querySelector('.candidate-stage .image-open > img')).toBeNull();
+    expect(root.querySelector('.candidate-stage app-catalogue-media-placeholder')).not.toBeNull();
+    expect(root.textContent).toContain('Public image load failed; do not treat it as verified.');
+  });
+
   it('keeps the Reviewer workspace read-only while preserving the same evidence context', async () => {
     await render({ owner: false });
     const root = fixture.nativeElement as HTMLElement;

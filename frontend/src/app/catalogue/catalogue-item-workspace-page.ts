@@ -124,6 +124,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected readonly activeCandidateId = signal('');
   protected readonly publicImageLoaded = signal(false);
   protected readonly publicImageFailed = signal(false);
+  protected readonly failedMediaImages = signal<ReadonlySet<string>>(new Set());
   protected readonly verificationPending = signal(false);
   protected readonly showUpload = signal(false);
   protected readonly uploadStage = signal<'idle' | 'uploading' | 'processing'>('idle');
@@ -454,6 +455,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected candidateImageUrl(): string {
+    if (this.mediaImageFailed(this.activeCandidateId())) return '';
     const derivative = this.candidate()?.derivatives.find((value) => value.kind === 'detail')?.url;
     return derivative ?? this.candidateEntry()?.url ?? '';
   }
@@ -463,7 +465,17 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected publicImageUrl(): string {
+    if (this.publicImageFailed()) return '';
     return this.publicItem()?.primary_image?.url ?? '';
+  }
+
+  protected mediaImageFailed(mediaId: string): boolean {
+    return Boolean(mediaId) && this.failedMediaImages().has(mediaId);
+  }
+
+  protected mediaImageDidFail(mediaId: string): void {
+    if (!mediaId || this.failedMediaImages().has(mediaId)) return;
+    this.failedMediaImages.update((current) => new Set([...current, mediaId]));
   }
 
   protected hasCandidate(): boolean {
@@ -1261,6 +1273,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.activeCandidateId.set('');
     this.publicImageLoaded.set(false);
     this.publicImageFailed.set(false);
+    this.failedMediaImages.set(new Set());
     this.verificationPending.set(false);
     this.showUpload.set(false);
     this.uploadStage.set('idle');
@@ -1373,6 +1386,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           this.publicItem.set(publicItem);
           this.quickIntent.set(quickIntent);
           this.publicImageFailed.set(false);
+          this.failedMediaImages.set(new Set());
           if (record) {
             this.record.set(record);
             this.populateRecordForm(record);

@@ -383,7 +383,11 @@
                     i18n-aria-label="@@catalogueWorkspaceEnlargeCandidate"
                   >
                     @if (candidateImageUrl(); as imageUrl) {
-                      <img [src]="imageUrl" [alt]="title()" />
+                      <img
+                        [src]="imageUrl"
+                        [alt]="title()"
+                        (error)="mediaImageDidFail(activeCandidateId())"
+                      />
                     } @else {
                       <app-catalogue-media-placeholder variant="detail" />
                     }
@@ -1067,8 +1071,8 @@
                   (click)="chooseCandidate(entry)"
                 >
                   <span class="candidate-thumb">
-                    @if (entry.url) {
-                      <img [src]="entry.url" alt="" />
+                    @if (entry.url && !mediaImageFailed(entry.id)) {
+                      <img [src]="entry.url" alt="" (error)="mediaImageDidFail(entry.id)" />
                     } @else {
                       <span class="candidate-thumb-empty" aria-hidden="true">—</span>
                     }

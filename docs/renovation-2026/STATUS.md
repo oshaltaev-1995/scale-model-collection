@@ -4,11 +4,11 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R6B Global Shell, Navigation & Product Information — local `PASS` on
-`codex/renovation-r6b`; tested frontend application
-`9689b6f36de731b05b4070825418660344d3f640`; independent acceptance pending. R6A is independently
-accepted at `ed88158de27e2652cbe79e950b55670205dd9964`. R6B changes only the authorized shell,
-product-information and related presentation/accessibility boundary. Stop boundary active.
+**Current package:** R6C Collector Core & Analytics — local `PASS` on
+`codex/renovation-r6c`; tested frontend application
+`0bb4dc37d4865770168a0721f9e68a72d2ef0587`; independent acceptance pending. R6B is independently
+accepted at `9da45167d026e9a1900563f650178a4855521ef5`. R6C changes only the authorized collector-core,
+Analytics and related presentation/accessibility boundary. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -78,11 +78,12 @@ application/browser harness `f6651ceace4361cffcfee3b30388a22024e9f0eb`; correcte
 is independently accepted at `ff3ed4e9994f2a6a650f159a93c3704c502a716c`; R5E consolidates bounded
 Community/Profile/Notifications/Saved/Messages return and focus at tested frontend application
 `54863d799ebe6836637ae4485dd5001161ffca36` and final browser/evidence harness
-`5a2f1bb1682942cd891f57ea0259d74b61045c8f`; R6A is independently accepted at `ed88158...`, and
-R6B implements the bounded shell/product-information slice at tested application `9689b6f...`;
+`5a2f1bb1682942cd891f57ea0259d74b61045c8f`; R6A is independently accepted at `ed88158...`, R6B
+at `9da4516...`, and R6C implements the bounded collector-core/Analytics slice at tested frontend
+application `0bb4dc3...`;
 not merged or deployed
 
-**Next package:** none authorized; independent R6B acceptance is the next gate. R6C/R6D/R6E,
+**Next package:** none authorized; independent R6C acceptance is the next gate. R6D/R6E,
 local recovery, R7 and R8 remain separate approvals
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -1543,8 +1544,8 @@ remains unchanged, `NOT TESTED`, `NOT DEPLOYED`.
 
 ## R6B Global Shell, Navigation & Product Information outcome
 
-R6B is local `PASS` at tested frontend application
-`9689b6f36de731b05b4070825418660344d3f640`; independent acceptance remains pending. It implements
+R6B is independently accepted at `9da45167d026e9a1900563f650178a4855521ef5`; its tested frontend
+application is `9689b6f36de731b05b4070825418660344d3f640`. It implements
 the Owner-approved PRD-12 split: authenticated work navigation contains tasks, public/workspace
 footers contain the exact six product-information destinations, and local/native contains the
 deliberate four-link subset. Apps is Web-first; no About page was added.
@@ -1562,8 +1563,38 @@ contrast cases. There is no sampled horizontal overflow or broken image. Sole/cu
 remains `20261031_0071`, exact fixture residuals are zero and the `oma-r6b` stack/volumes/network
 are removed.
 
-R2-UI-002 Item Edit and all other R6C/R6D/R6E findings retain their assigned boundaries. Production
-remains unchanged, `NOT TESTED`, `NOT DEPLOYED`; R6C/R6D/R6E, R7 and R8 have not started.
+At that accepted checkpoint R2-UI-002 Item Edit and all other R6C/R6D/R6E findings retained their
+assigned boundaries. Production remained unchanged, `NOT TESTED`, `NOT DEPLOYED`; the subsequent
+R6C outcome is recorded below.
+
+## R6C Collector Core & Analytics outcome
+
+R6B is independently accepted at `9da45167d026e9a1900563f650178a4855521ef5`. R6C is local `PASS`
+at tested frontend application `0bb4dc37d4865770168a0721f9e68a72d2ef0587`; independent R6C
+acceptance remains pending. The package uses shared task/wide lanes and semantic controls across
+Home, Collections, physical Item/editor/photos, Wishlist, public Catalogue, Analytics, Transfers
+and Account/Profile/Privacy while preserving the accepted R6B shell/IA.
+
+The dark Item primary action now measures above `4.5:1` in normal/hover/disabled states and has a
+visible focus outline; the Item heading skip is removed. Media/name/facts/context/actions precede
+specialist disclosures without changing separate saves. Photograph/prototype, required/no credit,
+processing fallback, delete-last Catalogue fallback and true placeholder states are directly
+tested. Wishlist uses redundant outline/filled, text and `aria-pressed` states. Canonical
+maker/series plus NAP/Saratov existing group contracts are regression-proved without a taxonomy
+change. Analytics uses the wide workspace, reflows on collapse and de-emphasizes lost/disposed
+without dropping data or history.
+
+Fresh gates are `211/211` focused and `762/762` full Angular, lint/format, RU/EN `3777/3777`,
+optimized web/native at `692.38 kB`, `5/5` bounded PostgreSQL backend regressions, Ruff/mypy,
+`23/23` browser assertions plus `4/4` real interaction journeys, 18 inspected originals and 12 Axe
+scans with zero violations. Sole/current Alembic remains `20261031_0071`; there is no backend/schema
+or migration change. Exact synthetic cleanup and stack removal are recorded in the package evidence.
+
+R2-UI-002, the Item heading finding, AUD7-001, AUD9-014, AUD9-022, PRD-09, PRD-10 and PRD-14 are
+closed locally at the proven R6C boundary. OWNER-UX-018/019 are closed locally; OWNER-UX-020 remains
+partial for deliberately long independent specialist workflows and final R6E assistive/reflow
+review. R6D and R6E remain separate packages. Production remains unchanged, `NOT TESTED`,
+`NOT DEPLOYED`.
 
 ## Production Freeze
 
@@ -1606,12 +1637,13 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Owner decisions requested before later packages
 
 - Decide local/offline recovery only in a separately authorized package; R4B does not infer parity.
-- R6B records the now-approved exact PRD-12 information architecture. No new product decision is
-  inferred for R6C/R6D/R6E; each still needs separate authorization and acceptance.
+- R6B records the approved PRD-12 information architecture and is independently accepted. R6C
+  implements only its separately authorized collector presentation. No new product decision is
+  inferred for R6D/R6E; each still needs separate authorization and acceptance.
 
 ## Next gate
 
-Stop after R6B and normal branch push. Independent R6B acceptance is the next gate. R6C/R6D/R6E,
+Stop after R6C and normal branch push. Independent R6C acceptance is the next gate. R6D/R6E,
 local recovery, R7, R8, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

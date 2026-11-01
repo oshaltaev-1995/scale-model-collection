@@ -139,6 +139,7 @@
 .detail-actions button.active {
   background: var(--smc-accent-soft);
   border-color: var(--smc-accent-strong);
+  color: var(--smc-text);
 }
 
 .detail-actions button.active > span[aria-hidden='true'] {

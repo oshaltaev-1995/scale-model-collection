@@ -824,5 +824,6 @@ describe('AnalyticsPage', () => {
     expect(root.querySelector('[data-state="disposed"]')?.classList).toContain(
       'deemphasized-state',
     );
+    expect(root.querySelector<HTMLElement>('.table-scroll')?.tabIndex).toBe(0);
   });
 });

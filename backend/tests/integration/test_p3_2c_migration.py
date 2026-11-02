@@ -96,4 +96,4 @@ async def test_fresh_base_upgrades_to_single_current_head() -> None:
         assert upgraded.returncode == 0, upgraded.stderr
         heads = await _alembic(database_url, "heads")
         assert heads.returncode == 0
-        assert "20261101_0072 (head)" in heads.stdout
+        assert "20261102_0073 (head)" in heads.stdout

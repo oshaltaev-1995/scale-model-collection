@@ -59,6 +59,7 @@ from scale_model_collection.r7_models import (
     R7FactualVisualQaResult,
     R7GenerationPacket,
     R7GenerationPacketReference,
+    R7MediaRecoveryJob,
     R7OperationActor,
     R7RenderAttempt,
     R7RenderHandoff,
@@ -612,6 +613,121 @@ async def _r7c_graph(
         temp_key=temp_key,
         body=body,
     )
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "terminal_state",
+    [
+        R7JobState.CANCEL_REQUESTED,
+        R7JobState.CANCELLED,
+        R7JobState.COMPLETED,
+        R7JobState.FAILED,
+    ],
+)
+async def test_registered_replay_survives_later_terminal_parent_state(
+    r7_database,
+    r7c_api: ModuleType,
+    r7c_settings: Settings,
+    terminal_state: R7JobState,
+) -> None:
+    """Historical registration replay must not depend on the parent's later state."""
+
+    storage = MemoryStorage()
+    graph = await _r7c_graph(r7_database, r7c_api, storage)
+    service = r7c_api.R7CandidateRegistrationService(
+        r7_database.sessions,
+        storage,
+        r7c_settings,
+    )
+    first = await service.register(graph.command)
+
+    repository = R7FoundationRepository()
+    async with r7_database.sessions.begin() as session:
+        owner_actor = await session.scalar(
+            select(R7OperationActor).where(
+                R7OperationActor.operation_kind == R7OperationKind.JOB_TRANSITION,
+                R7OperationActor.user_id == graph.owner_id,
+            )
+        )
+        service_actor = await session.scalar(
+            select(R7OperationActor).where(
+                R7OperationActor.operation_kind == R7OperationKind.JOB_TRANSITION,
+                R7OperationActor.non_user_identity == "r7-orchestrator",
+            )
+        )
+        job = await session.get(R7MediaRecoveryJob, graph.job_id)
+        assert owner_actor is not None and service_actor is not None and job is not None
+        if terminal_state in {R7JobState.CANCEL_REQUESTED, R7JobState.CANCELLED}:
+            await repository.transition(
+                session,
+                actor=owner_actor,
+                request=_transition(
+                    operation=R7OperationKind.JOB_TRANSITION,
+                    resource=R7ResourceKind.JOB,
+                    job_id=job.id,
+                    resource_id=job.id,
+                    current=R7JobState.RUNNING,
+                    target=R7JobState.CANCEL_REQUESTED,
+                    version=3,
+                    authorization_reference=job.authorization_reference,
+                ),
+            )
+            if terminal_state == R7JobState.CANCELLED:
+                await repository.transition(
+                    session,
+                    actor=service_actor,
+                    request=_transition(
+                        operation=R7OperationKind.JOB_TRANSITION,
+                        resource=R7ResourceKind.JOB,
+                        job_id=job.id,
+                        resource_id=job.id,
+                        current=R7JobState.CANCEL_REQUESTED,
+                        target=R7JobState.CANCELLED,
+                        version=4,
+                        authorization_reference=job.authorization_reference,
+                    ),
+                )
+        else:
+            await repository.transition(
+                session,
+                actor=service_actor,
+                request=_transition(
+                    operation=R7OperationKind.JOB_TRANSITION,
+                    resource=R7ResourceKind.JOB,
+                    job_id=job.id,
+                    resource_id=job.id,
+                    current=R7JobState.RUNNING,
+                    target=terminal_state,
+                    version=3,
+                    authorization_reference=job.authorization_reference,
+                    failure_code=(
+                        "synthetic_terminal_failure"
+                        if terminal_state == R7JobState.FAILED
+                        else None
+                    ),
+                ),
+            )
+
+    replay = await service.register(graph.command)
+    assert replay == first
+    async with r7_database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueMedia)
+                .where(CatalogueMedia.id == first.catalogue_media_id)
+            )
+            == 1
+        )
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(BackgroundJob)
+                .where(BackgroundJob.id == first.processing_job_id)
+            )
+            == 1
+        )
 
 
 @pytest.mark.integration

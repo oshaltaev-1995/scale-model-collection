@@ -1011,6 +1011,22 @@ async def test_r7b2_direct_sql_rejects_other_missing_edge_outcomes(r7_database) 
                     )
                 )
 
+        owner_job_actor = await session.get(R7OperationActor, graph["owner_job_actor_id"])
+        assert owner_job_actor is not None
+        await repository.transition(
+            session,
+            actor=owner_job_actor,
+            request=_transition(
+                operation=R7OperationKind.JOB_TRANSITION,
+                resource=R7ResourceKind.JOB,
+                job_id=graph["job_id"],
+                resource_id=graph["job_id"],
+                current="running",
+                target="cancel_requested",
+                version=3,
+                authorization_reference=graph["grant"],
+            ),
+        )
         cleanup = R7CleanupEvent(
             job_id=graph["job_id"],
             candidate_registration_id=registration.id,
@@ -1151,7 +1167,7 @@ async def test_r7b2_child_grant_and_parent_job_state_are_db_enforced(r7_database
             ),
         )
 
-        with pytest.raises(DBAPIError, match="forward child work is closed"):
+        with pytest.raises(DBAPIError, match="parent job phase denies"):
             async with session.begin_nested():
                 session.add(
                     R7RenderAttempt(
@@ -1170,7 +1186,7 @@ async def test_r7b2_child_grant_and_parent_job_state_are_db_enforced(r7_database
                 )
                 await session.flush()
 
-        with pytest.raises(DBAPIError, match="forward child work is closed"):
+        with pytest.raises(DBAPIError, match="parent job phase denies"):
             async with session.begin_nested():
                 await session.execute(
                     update(R7RenderHandoff)

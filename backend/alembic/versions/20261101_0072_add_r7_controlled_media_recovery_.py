@@ -1446,6 +1446,326 @@ def upgrade() -> None:
         )
     op.execute(
         """
+        CREATE FUNCTION r7_actor_is_current(
+            actor_id_value uuid,
+            expected_operation text
+        ) RETURNS boolean AS $$
+            SELECT EXISTS (
+                SELECT 1
+                  FROM r7_operation_actors a
+                  LEFT JOIN users u ON u.id = a.user_id
+                 WHERE a.id = actor_id_value
+                   AND a.operation_kind = expected_operation
+                   AND (
+                        (a.actor_kind = 'user' AND a.authority_kind = 'owner'
+                         AND u.status = 'active' AND u.is_owner_admin
+                         AND expected_operation IN (
+                            'job_create', 'job_transition', 'subject_record',
+                            'source_reference_record', 'rights_disposition_record',
+                            'packet_record', 'correction_transition',
+                            'cleanup_transition', 'rollback_transition'
+                         ))
+                        OR
+                        (a.actor_kind = 'user' AND a.authority_kind = 'reviewer'
+                         AND u.status = 'active' AND u.is_catalogue_reviewer
+                         AND expected_operation = 'reviewer_recommendation_record')
+                        OR
+                        (a.actor_kind = 'service'
+                         AND a.authority_kind = 'bounded_service'
+                         AND a.non_user_identity = 'r7-orchestrator'
+                         AND expected_operation IN (
+                            'job_transition', 'handoff_transition',
+                            'attempt_transition', 'correction_transition',
+                            'candidate_registration_transition'
+                         ))
+                        OR
+                        (a.actor_kind = 'worker'
+                         AND a.authority_kind = 'bounded_worker'
+                         AND a.non_user_identity = 'r7-ingress-worker'
+                         AND expected_operation IN (
+                            'result_transition', 'technical_qa_record',
+                            'factual_qa_record', 'cleanup_transition'
+                         ))
+                        OR
+                        (a.actor_kind = 'system_recovery'
+                         AND a.authority_kind = 'system_recovery'
+                         AND a.non_user_identity = 'r7-recovery'
+                         AND expected_operation IN (
+                            'cleanup_transition', 'rollback_transition'
+                         ))
+                   )
+            )
+        $$ LANGUAGE sql STABLE;
+        """
+    )
+    op.execute(
+        """
+        CREATE FUNCTION r7_validate_operation_actor_insert() RETURNS trigger AS $$
+        DECLARE
+            user_row record;
+        BEGIN
+            IF NEW.actor_kind = 'user' THEN
+                SELECT status, is_owner_admin, is_catalogue_reviewer
+                  INTO user_row FROM users WHERE id = NEW.user_id;
+                IF NOT FOUND OR user_row.status IS DISTINCT FROM 'active'
+                   OR (NEW.authority_kind = 'owner' AND NOT user_row.is_owner_admin)
+                   OR (NEW.authority_kind = 'reviewer'
+                       AND NOT user_row.is_catalogue_reviewer) THEN
+                    RAISE EXCEPTION 'R7 actor current user authority is invalid'
+                        USING ERRCODE = '23514';
+                END IF;
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+        """
+    )
+    op.execute(
+        "CREATE TRIGGER trg_r7_operation_actors_current_role "
+        "BEFORE INSERT ON r7_operation_actors "
+        "FOR EACH ROW EXECUTE FUNCTION r7_validate_operation_actor_insert()"
+    )
+    op.execute(
+        """
+        CREATE FUNCTION r7_parent_phase_allows(
+            parent_state text,
+            resource_table text,
+            mutation_kind text,
+            actor_kind_value text,
+            authority_kind_value text,
+            target_state text
+        ) RETURNS boolean AS $$
+            SELECT CASE
+                WHEN resource_table IN (
+                    'r7_subject_identity_versions',
+                    'r7_source_reference_versions',
+                    'r7_rights_dispositions',
+                    'r7_generation_packets',
+                    'r7_generation_packet_references'
+                ) THEN
+                    mutation_kind = 'insert'
+                    AND parent_state IN ('draft', 'ready', 'running')
+                    AND actor_kind_value = 'user'
+                    AND authority_kind_value = 'owner'
+                WHEN resource_table IN (
+                    'r7_render_attempts', 'r7_render_handoffs',
+                    'r7_candidate_registration_operations'
+                ) THEN
+                    parent_state = 'running'
+                    AND actor_kind_value = 'service'
+                    AND authority_kind_value = 'bounded_service'
+                WHEN resource_table = 'r7_external_result_receipts' THEN
+                    parent_state = 'running'
+                    AND actor_kind_value = 'worker'
+                    AND authority_kind_value = 'bounded_worker'
+                WHEN resource_table IN (
+                    'r7_technical_qa_results', 'r7_factual_visual_qa_results'
+                ) THEN
+                    mutation_kind = 'insert'
+                    AND parent_state = 'running'
+                    AND actor_kind_value = 'worker'
+                    AND authority_kind_value = 'bounded_worker'
+                WHEN resource_table = 'r7_correction_requests' THEN
+                    CASE
+                        WHEN mutation_kind = 'insert' THEN
+                            parent_state = 'running'
+                            AND actor_kind_value = 'user'
+                            AND authority_kind_value = 'owner'
+                        WHEN actor_kind_value = 'user'
+                             AND authority_kind_value = 'owner'
+                             AND target_state IN ('accepted', 'rejected', 'cancelled') THEN
+                            parent_state IN ('running', 'paused')
+                        WHEN actor_kind_value = 'service'
+                             AND authority_kind_value = 'bounded_service'
+                             AND target_state = 'consumed' THEN
+                            parent_state = 'running'
+                        ELSE false
+                    END
+                WHEN resource_table = 'r7_reviewer_recommendations' THEN
+                    mutation_kind = 'insert'
+                    AND parent_state IN ('running', 'paused', 'completed')
+                    AND actor_kind_value = 'user'
+                    AND authority_kind_value = 'reviewer'
+                WHEN resource_table = 'r7_cleanup_events' THEN
+                    parent_state IN (
+                        'cancel_requested', 'cancelled', 'completed', 'failed'
+                    ) AND (
+                        (actor_kind_value = 'user' AND authority_kind_value = 'owner')
+                        OR (actor_kind_value = 'worker'
+                            AND authority_kind_value = 'bounded_worker')
+                        OR (actor_kind_value = 'system_recovery'
+                            AND authority_kind_value = 'system_recovery')
+                    )
+                WHEN resource_table = 'r7_rollback_events' THEN
+                    parent_state IN (
+                        'cancel_requested', 'cancelled', 'completed', 'failed'
+                    ) AND (
+                        (actor_kind_value = 'user' AND authority_kind_value = 'owner')
+                        OR (actor_kind_value = 'system_recovery'
+                            AND authority_kind_value = 'system_recovery')
+                    )
+                ELSE false
+            END
+        $$ LANGUAGE sql IMMUTABLE;
+        """
+    )
+    op.execute(
+        """
+        CREATE FUNCTION r7_validate_parent_authority_phase() RETURNS trigger AS $$
+        DECLARE
+            actor_id_value uuid;
+            actor record;
+            expected_operation text;
+            job_id_value uuid;
+            parent_job record;
+            mutation_kind text := lower(TG_OP);
+            target_state text;
+        BEGIN
+            IF TG_TABLE_NAME = 'r7_media_recovery_jobs' THEN
+                job_id_value := NEW.id;
+                actor_id_value := CASE WHEN TG_OP = 'INSERT'
+                    THEN NEW.created_by_actor_id ELSE NEW.last_transition_actor_id END;
+                expected_operation := CASE WHEN TG_OP = 'INSERT'
+                    THEN 'job_create' ELSE 'job_transition' END;
+                IF NOT r7_actor_is_current(actor_id_value, expected_operation) THEN
+                    RAISE EXCEPTION 'R7 current actor authority is invalid'
+                        USING ERRCODE = '23514';
+                END IF;
+                SELECT actor_kind, authority_kind, user_id INTO actor
+                  FROM r7_operation_actors WHERE id = actor_id_value;
+                IF actor.authority_kind = 'owner'
+                   AND actor.user_id IS DISTINCT FROM NEW.authorized_owner_user_id THEN
+                    RAISE EXCEPTION 'R7 action requires the job authorized owner'
+                        USING ERRCODE = '42501';
+                END IF;
+                RETURN NEW;
+            END IF;
+
+            IF TG_TABLE_NAME = 'r7_rights_dispositions' THEN
+                SELECT s.job_id INTO job_id_value
+                  FROM r7_source_reference_versions s
+                 WHERE s.id = NEW.source_reference_version_id;
+            ELSIF TG_TABLE_NAME = 'r7_generation_packet_references' THEN
+                SELECT p.job_id, p.created_by_actor_id
+                  INTO job_id_value, actor_id_value
+                  FROM r7_generation_packets p WHERE p.id = NEW.packet_id;
+            ELSE
+                job_id_value := NEW.job_id;
+            END IF;
+            IF job_id_value IS NULL THEN
+                RAISE EXCEPTION 'R7 parent job lineage is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+            SELECT id, state, authorized_owner_user_id
+              INTO parent_job
+              FROM r7_media_recovery_jobs
+             WHERE id = job_id_value
+             FOR UPDATE;
+            IF NOT FOUND THEN
+                RAISE EXCEPTION 'R7 parent job lineage is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+
+            IF TG_TABLE_NAME = 'r7_generation_packet_references' THEN
+                expected_operation := 'packet_record';
+            ELSE
+                actor_id_value := CASE WHEN TG_OP = 'INSERT'
+                    THEN ((to_jsonb(NEW) ->> 'created_by_actor_id')::uuid)
+                    ELSE ((to_jsonb(NEW) ->> 'last_transition_actor_id')::uuid) END;
+                CASE TG_TABLE_NAME
+                    WHEN 'r7_subject_identity_versions' THEN
+                        expected_operation := 'subject_record';
+                    WHEN 'r7_source_reference_versions' THEN
+                        expected_operation := 'source_reference_record';
+                    WHEN 'r7_rights_dispositions' THEN
+                        expected_operation := 'rights_disposition_record';
+                    WHEN 'r7_generation_packets' THEN
+                        expected_operation := 'packet_record';
+                    WHEN 'r7_render_attempts' THEN
+                        expected_operation := 'attempt_transition';
+                    WHEN 'r7_render_handoffs' THEN
+                        expected_operation := 'handoff_transition';
+                    WHEN 'r7_external_result_receipts' THEN
+                        expected_operation := 'result_transition';
+                    WHEN 'r7_technical_qa_results' THEN
+                        expected_operation := 'technical_qa_record';
+                    WHEN 'r7_factual_visual_qa_results' THEN
+                        expected_operation := 'factual_qa_record';
+                    WHEN 'r7_correction_requests' THEN
+                        expected_operation := 'correction_transition';
+                    WHEN 'r7_candidate_registration_operations' THEN
+                        expected_operation := 'candidate_registration_transition';
+                    WHEN 'r7_reviewer_recommendations' THEN
+                        expected_operation := 'reviewer_recommendation_record';
+                    WHEN 'r7_cleanup_events' THEN
+                        expected_operation := 'cleanup_transition';
+                    WHEN 'r7_rollback_events' THEN
+                        expected_operation := 'rollback_transition';
+                    ELSE
+                        RAISE EXCEPTION 'R7 parent boundary table is unsupported'
+                            USING ERRCODE = '23514';
+                END CASE;
+            END IF;
+            IF NOT r7_actor_is_current(actor_id_value, expected_operation) THEN
+                RAISE EXCEPTION 'R7 current user authority or operation is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+            SELECT actor_kind, authority_kind, user_id INTO actor
+              FROM r7_operation_actors WHERE id = actor_id_value;
+            IF actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
+               AND actor.user_id IS DISTINCT FROM parent_job.authorized_owner_user_id THEN
+                RAISE EXCEPTION 'R7 action requires the job authorized owner'
+                    USING ERRCODE = '42501';
+            END IF;
+
+            target_state := CASE WHEN TG_OP = 'UPDATE'
+                THEN to_jsonb(NEW) ->> 'state' ELSE NULL END;
+            IF NOT r7_parent_phase_allows(
+                parent_job.state, TG_TABLE_NAME, mutation_kind,
+                actor.actor_kind, actor.authority_kind, target_state
+            ) THEN
+                RAISE EXCEPTION 'R7 parent job phase denies this child mutation'
+                    USING ERRCODE = '55000';
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+        """
+    )
+    stateful_boundary_tables = (
+        "r7_media_recovery_jobs",
+        "r7_render_attempts",
+        "r7_render_handoffs",
+        "r7_external_result_receipts",
+        "r7_correction_requests",
+        "r7_candidate_registration_operations",
+        "r7_cleanup_events",
+        "r7_rollback_events",
+    )
+    for table_name in stateful_boundary_tables:
+        op.execute(
+            f"CREATE TRIGGER trg_{table_name}_00_parent_boundary "
+            f"BEFORE INSERT OR UPDATE ON {table_name} "
+            "FOR EACH ROW EXECUTE FUNCTION r7_validate_parent_authority_phase()"
+        )
+    immutable_boundary_tables = (
+        "r7_subject_identity_versions",
+        "r7_source_reference_versions",
+        "r7_rights_dispositions",
+        "r7_generation_packets",
+        "r7_generation_packet_references",
+        "r7_technical_qa_results",
+        "r7_factual_visual_qa_results",
+        "r7_reviewer_recommendations",
+    )
+    for table_name in immutable_boundary_tables:
+        op.execute(
+            f"CREATE TRIGGER trg_{table_name}_00_parent_boundary "
+            f"BEFORE INSERT ON {table_name} "
+            "FOR EACH ROW EXECUTE FUNCTION r7_validate_parent_authority_phase()"
+        )
+    op.execute(
+        """
         CREATE FUNCTION r7_validate_initial_state() RETURNS trigger AS $$
         DECLARE
             expected_state text;
@@ -2537,6 +2857,10 @@ def downgrade() -> None:
     op.execute("DROP FUNCTION IF EXISTS r7_validate_initial_state()")
     op.execute("DROP FUNCTION IF EXISTS r7_validate_state_transition()")
     op.execute("DROP FUNCTION IF EXISTS r7_state_transition_allowed(text, text, text)")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_parent_authority_phase()")
+    op.execute("DROP FUNCTION IF EXISTS r7_parent_phase_allows(text, text, text, text, text, text)")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_operation_actor_insert()")
+    op.execute("DROP FUNCTION IF EXISTS r7_actor_is_current(uuid, text)")
     op.execute("DROP FUNCTION IF EXISTS r7_reject_durable_delete()")
     op.execute("DROP FUNCTION IF EXISTS r7_reject_immutable_mutation()")
     # ### end Alembic commands ###

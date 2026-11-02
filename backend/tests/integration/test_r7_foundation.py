@@ -497,6 +497,13 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         operation_kind=R7OperationKind.CORRECTION_TRANSITION,
         identity="r7-orchestrator",
     )
+    job_service_actor = await _actor(
+        r7_database,
+        actor_kind=R7ActorKind.SERVICE,
+        authority_kind=R7AuthorityKind.BOUNDED_SERVICE,
+        operation_kind=R7OperationKind.JOB_TRANSITION,
+        identity="r7-orchestrator",
+    )
 
     repository = R7FoundationRepository()
     command = _job_command(owner_id, item_id)
@@ -584,6 +591,39 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
                 rights_disposition_id=rights.id,
                 ordinal=1,
             )
+        )
+        owner_job_actor = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.JOB_TRANSITION].id
+        )
+        service_job_actor = await session.get(R7OperationActor, job_service_actor.id)
+        assert owner_job_actor is not None and service_job_actor is not None
+        await repository.transition(
+            session,
+            actor=owner_job_actor,
+            request=_transition(
+                operation=R7OperationKind.JOB_TRANSITION,
+                resource=R7ResourceKind.JOB,
+                job_id=job.id,
+                resource_id=job.id,
+                current="draft",
+                target="ready",
+                version=1,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
+        await repository.transition(
+            session,
+            actor=service_job_actor,
+            request=_transition(
+                operation=R7OperationKind.JOB_TRANSITION,
+                resource=R7ResourceKind.JOB,
+                job_id=job.id,
+                resource_id=job.id,
+                current="ready",
+                target="running",
+                version=2,
+                authorization_reference=job.authorization_reference,
+            ),
         )
         attempt = R7RenderAttempt(
             job_id=job.id,
@@ -980,95 +1020,8 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             created_by_actor_id=operation_actors[R7OperationKind.CLEANUP_TRANSITION].id,
             audit_correlation_id=uuid4(),
         )
-        session.add_all([recommendation, cleanup])
-        await session.flush([recommendation, cleanup])
-        rollback = R7RollbackEvent(
-            job_id=job.id,
-            candidate_registration_id=registration.id,
-            cleanup_event_id=cleanup.id,
-            idempotency_key=uuid4(),
-            committed_boundary="none",
-            compensation_manifest_fingerprint=b"b" * 32,
-            reason_code="synthetic_test_rollback",
-            state="planned",
-            request_fingerprint=b"7" * 32,
-            authorization_reference=job.authorization_reference,
-            created_by_actor_id=operation_actors[R7OperationKind.ROLLBACK_TRANSITION].id,
-            audit_correlation_id=uuid4(),
-        )
-        session.add(rollback)
-        await session.flush([rollback])
-        cleanup_actor = await session.get(
-            R7OperationActor, operation_actors[R7OperationKind.CLEANUP_TRANSITION].id
-        )
-        rollback_actor = await session.get(
-            R7OperationActor, operation_actors[R7OperationKind.ROLLBACK_TRANSITION].id
-        )
-        assert cleanup_actor is not None and rollback_actor is not None
-        await repository.transition(
-            session,
-            actor=cleanup_actor,
-            request=_transition(
-                operation=R7OperationKind.CLEANUP_TRANSITION,
-                resource=R7ResourceKind.CLEANUP,
-                job_id=job.id,
-                resource_id=cleanup.id,
-                current="planned",
-                target="executing",
-                version=1,
-                authorization_reference=job.authorization_reference,
-            ),
-        )
-        await repository.transition(
-            session,
-            actor=cleanup_actor,
-            request=_transition(
-                operation=R7OperationKind.CLEANUP_TRANSITION,
-                resource=R7ResourceKind.CLEANUP,
-                job_id=job.id,
-                resource_id=cleanup.id,
-                current="executing",
-                target="completed",
-                version=2,
-                authorization_reference=job.authorization_reference,
-                outcome=R7CompensationOutcome(
-                    result_fingerprint=b"j" * 32,
-                    residual_count=0,
-                ),
-            ),
-        )
-        await repository.transition(
-            session,
-            actor=rollback_actor,
-            request=_transition(
-                operation=R7OperationKind.ROLLBACK_TRANSITION,
-                resource=R7ResourceKind.ROLLBACK,
-                job_id=job.id,
-                resource_id=rollback.id,
-                current="planned",
-                target="executing",
-                version=1,
-                authorization_reference=job.authorization_reference,
-            ),
-        )
-        await repository.transition(
-            session,
-            actor=rollback_actor,
-            request=_transition(
-                operation=R7OperationKind.ROLLBACK_TRANSITION,
-                resource=R7ResourceKind.ROLLBACK,
-                job_id=job.id,
-                resource_id=rollback.id,
-                current="executing",
-                target="completed",
-                version=2,
-                authorization_reference=job.authorization_reference,
-                outcome=R7CompensationOutcome(
-                    result_fingerprint=b"y" * 32,
-                    residual_count=0,
-                ),
-            ),
-        )
+        session.add(recommendation)
+        await session.flush([recommendation])
 
     async with r7_database.sessions.begin() as session:
         assert await session.scalar(select(func.count()).select_from(R7MediaRecoveryJob)) == 1
@@ -1088,7 +1041,17 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             R7CleanupEvent,
             R7RollbackEvent,
         ):
-            expected = 2 if model is R7RenderAttempt else 1
+            expected = (
+                2
+                if model is R7RenderAttempt
+                else 0
+                if model
+                in {
+                    R7CleanupEvent,
+                    R7RollbackEvent,
+                }
+                else 1
+            )
             assert await session.scalar(select(func.count()).select_from(model)) == expected
 
         for table_name, source_id, invalid_state in (
@@ -1098,8 +1061,6 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             ("r7_external_result_receipts", external_result.id, "accepted_for_qa"),
             ("r7_correction_requests", correction.id, "consumed"),
             ("r7_candidate_registration_operations", registration.id, "registered"),
-            ("r7_cleanup_events", cleanup.id, "completed"),
-            ("r7_rollback_events", rollback.id, "completed"),
         ):
             with pytest.raises(IntegrityError, match="initial state"):
                 async with session.begin_nested():
@@ -1366,20 +1327,20 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
                     update(R7MediaRecoveryJob)
                     .where(R7MediaRecoveryJob.id == job.id)
                     .values(
-                        state="completed",
-                        lock_version=2,
+                        state="ready",
+                        lock_version=4,
                         last_transition_actor_id=operation_actors[
                             R7OperationKind.JOB_TRANSITION
                         ].id,
                         last_audit_correlation_id=uuid4(),
                         last_transition_idempotency_key=uuid4(),
                         last_transition_fingerprint=b"x" * 32,
-                        last_transition_from_state="draft",
+                        last_transition_from_state="running",
                         last_transition_at=datetime.now(UTC),
                     )
                 )
         persisted_job = await session.get(R7MediaRecoveryJob, job.id)
-        assert persisted_job is not None and persisted_job.state == "draft"
+        assert persisted_job is not None and persisted_job.state == "running"
 
         with pytest.raises(DBAPIError, match="immutable evidence"):
             async with session.begin_nested():
@@ -1421,6 +1382,102 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
                     )
                 )
                 await session.flush()
+
+        await repository.transition(
+            session,
+            actor=owner_job_actor,
+            request=_transition(
+                operation=R7OperationKind.JOB_TRANSITION,
+                resource=R7ResourceKind.JOB,
+                job_id=job.id,
+                resource_id=job.id,
+                current="running",
+                target="cancel_requested",
+                version=3,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
+        session.add(cleanup)
+        await session.flush([cleanup])
+        rollback = R7RollbackEvent(
+            job_id=job.id,
+            candidate_registration_id=registration.id,
+            cleanup_event_id=cleanup.id,
+            idempotency_key=uuid4(),
+            committed_boundary="none",
+            compensation_manifest_fingerprint=b"b" * 32,
+            reason_code="synthetic_test_rollback",
+            state="planned",
+            request_fingerprint=b"7" * 32,
+            authorization_reference=job.authorization_reference,
+            created_by_actor_id=operation_actors[R7OperationKind.ROLLBACK_TRANSITION].id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add(rollback)
+        await session.flush([rollback])
+        cleanup_actor = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.CLEANUP_TRANSITION].id
+        )
+        rollback_actor = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.ROLLBACK_TRANSITION].id
+        )
+        assert cleanup_actor is not None and rollback_actor is not None
+        for actor_for_transition, resource_kind, resource_id in (
+            (cleanup_actor, R7ResourceKind.CLEANUP, cleanup.id),
+            (rollback_actor, R7ResourceKind.ROLLBACK, rollback.id),
+        ):
+            await repository.transition(
+                session,
+                actor=actor_for_transition,
+                request=_transition(
+                    operation=actor_for_transition.operation_kind,
+                    resource=resource_kind,
+                    job_id=job.id,
+                    resource_id=resource_id,
+                    current="planned",
+                    target="executing",
+                    version=1,
+                    authorization_reference=job.authorization_reference,
+                ),
+            )
+            await repository.transition(
+                session,
+                actor=actor_for_transition,
+                request=_transition(
+                    operation=actor_for_transition.operation_kind,
+                    resource=resource_kind,
+                    job_id=job.id,
+                    resource_id=resource_id,
+                    current="executing",
+                    target="completed",
+                    version=2,
+                    authorization_reference=job.authorization_reference,
+                    outcome=R7CompensationOutcome(
+                        result_fingerprint=b"j" * 32,
+                        residual_count=0,
+                    ),
+                ),
+            )
+        assert await session.scalar(select(func.count()).select_from(R7CleanupEvent)) == 1
+        assert await session.scalar(select(func.count()).select_from(R7RollbackEvent)) == 1
+        for table_name, source_id in (
+            ("r7_cleanup_events", cleanup.id),
+            ("r7_rollback_events", rollback.id),
+        ):
+            with pytest.raises(IntegrityError, match="initial state"):
+                async with session.begin_nested():
+                    await session.execute(
+                        text(
+                            f"INSERT INTO {table_name} SELECT "  # noqa: S608 - fixed test table
+                            f"(jsonb_populate_record(NULL::{table_name}, to_jsonb(source) || "
+                            "jsonb_build_object('id', CAST(:new_id AS text), "
+                            "'idempotency_key', CAST(:key AS text), "
+                            "'state', 'completed'))).* "
+                            f"FROM {table_name} source "
+                            "WHERE source.id = CAST(:source_id AS uuid)"
+                        ),
+                        {"new_id": uuid4(), "key": uuid4(), "source_id": source_id},
+                    )
         with pytest.raises(DBAPIError, match="durable evidence cannot be deleted"):
             async with session.begin_nested():
                 await session.execute(

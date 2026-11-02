@@ -913,6 +913,7 @@ class R7ConsumeCorrectionCommand:
 class R7CorrectionConsumptionResult:
     correction: R7CorrectionRequest
     next_attempt: R7RenderAttempt
+    receipt: R7StateTransitionAudit
     replayed: bool
 
 
@@ -945,6 +946,40 @@ class R7TransitionResult:
 
         yield self.resource
         yield self.replayed
+
+
+def parent_phase_allows_transition(
+    *,
+    parent_state: str,
+    resource_kind: R7ResourceKind,
+    target_state: str,
+    principal: R7ActorPrincipal,
+) -> bool:
+    """Mirror the PostgreSQL fail-closed parent-phase allowlist for mutable children."""
+
+    if resource_kind == R7ResourceKind.JOB:
+        return True
+    if resource_kind in {R7ResourceKind.CLEANUP, R7ResourceKind.ROLLBACK}:
+        return parent_state in {
+            R7JobState.CANCEL_REQUESTED,
+            R7JobState.CANCELLED,
+            R7JobState.COMPLETED,
+            R7JobState.FAILED,
+        }
+    if resource_kind == R7ResourceKind.CORRECTION:
+        if (
+            principal.actor_kind == R7ActorKind.USER
+            and principal.authority_kind == R7AuthorityKind.OWNER
+            and target_state
+            in {
+                R7CorrectionState.ACCEPTED,
+                R7CorrectionState.REJECTED,
+                R7CorrectionState.CANCELLED,
+            }
+        ):
+            return parent_state in {R7JobState.RUNNING, R7JobState.PAUSED}
+        return parent_state == R7JobState.RUNNING
+    return parent_state == R7JobState.RUNNING
 
 
 def _outcome_fingerprint_value(outcome: R7TransitionOutcome | None) -> object:
@@ -1106,6 +1141,7 @@ class R7FoundationRepository:
         exact = (
             row.catalogue_item_id == command.catalogue_item_id
             and row.authorized_owner_user_id == command.authorized_owner_user_id
+            and row.created_by_actor_id == actor.id
             and row.manifest_version == command.manifest_version
             and row.manifest_fingerprint == command.manifest_fingerprint
             and row.authorization_reference == command.authorization_reference
@@ -1113,6 +1149,7 @@ class R7FoundationRepository:
             and row.expected_item_facts_fingerprint == command.expected_item_facts_fingerprint
             and row.attempt_ceiling == command.attempt_ceiling
             and row.request_fingerprint == command.request_fingerprint
+            and row.audit_correlation_id == command.audit_correlation_id
         )
         if not exact:
             raise R7Conflict("idempotency_conflict")
@@ -1126,12 +1163,34 @@ class R7FoundationRepository:
         request: R7OperationRequest,
     ) -> R7TransitionResult:
         model = RESOURCE_MODEL[request.resource_kind]
-        row = cast(
-            R7MutableMixinProtocol | None,
-            await session.scalar(
-                select(model).where(model.id == request.resource_id).with_for_update()
-            ),
-        )
+        # All repository mutations use the same lock order as compound commands:
+        # parent job, child aggregate, then related immutable rows.
+        if request.resource_kind == R7ResourceKind.JOB:
+            parent_job = await session.scalar(
+                select(R7MediaRecoveryJob)
+                .where(R7MediaRecoveryJob.id == request.job_id)
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
+            row = cast(R7MutableMixinProtocol | None, parent_job)
+        else:
+            parent_job = await session.scalar(
+                select(R7MediaRecoveryJob)
+                .where(R7MediaRecoveryJob.id == request.job_id)
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
+            row = cast(
+                R7MutableMixinProtocol | None,
+                await session.scalar(
+                    select(model)
+                    .where(model.id == request.resource_id)
+                    .with_for_update()
+                    .execution_options(populate_existing=True)
+                ),
+            )
+        if parent_job is None:
+            raise R7Conflict("job_not_found")
         if row is None:
             raise R7Conflict("resource_not_found")
         row_job_id = row.id if request.resource_kind == R7ResourceKind.JOB else row.job_id
@@ -1142,13 +1201,6 @@ class R7FoundationRepository:
         # idempotency key must never turn a denied actor into a successful caller.
         principal = await self.principal(session, actor)
         self.policy.authorize(principal, request)
-        parent_job = (
-            cast(R7MediaRecoveryJob, row)
-            if request.resource_kind == R7ResourceKind.JOB
-            else await session.get(R7MediaRecoveryJob, request.job_id)
-        )
-        if parent_job is None:  # pragma: no cover - protected by the child foreign key
-            raise R7Conflict("job_not_found")
         if (
             principal.authority_kind == R7AuthorityKind.OWNER
             and principal.user_id != parent_job.authorized_owner_user_id
@@ -1179,6 +1231,13 @@ class R7FoundationRepository:
             if exact:
                 return R7TransitionResult(row, receipt, True)
             raise R7Conflict("idempotency_conflict")
+        if not parent_phase_allows_transition(
+            parent_state=parent_job.state,
+            resource_kind=request.resource_kind,
+            target_state=request.target_state,
+            principal=principal,
+        ):
+            raise R7Conflict("parent_job_phase_denied")
         if (
             row.authorization_reference != request.authorization_reference
             or parent_job.authorization_reference != request.authorization_reference
@@ -1218,39 +1277,83 @@ class R7FoundationRepository:
     ) -> R7CorrectionConsumptionResult:
         """Consume one accepted correction and create its sole successor attempt atomically."""
 
-        correction_snapshot = await session.scalar(
-            select(R7CorrectionRequest).where(
-                R7CorrectionRequest.id == command.correction_request_id
+        transition = R7OperationRequest(
+            operation_kind=R7OperationKind.CORRECTION_TRANSITION,
+            job_id=command.job_id,
+            resource_kind=R7ResourceKind.CORRECTION,
+            resource_id=command.correction_request_id,
+            expected_state=R7CorrectionState.ACCEPTED,
+            target_state=R7CorrectionState.CONSUMED,
+            expected_version=command.expected_version,
+            idempotency_key=command.idempotency_key,
+            request_fingerprint=command.request_fingerprint,
+            authorization_reference=command.authorization_reference,
+            audit_correlation_id=command.audit_correlation_id,
+        )
+        # Authority is current and operation-specific before a historical receipt,
+        # resource existence, or current parent phase can be disclosed.
+        correction_principal = await self.principal(session, correction_actor)
+        self.policy.authorize(correction_principal, transition)
+        attempt_principal = await self.principal(session, attempt_actor)
+        self.policy._authorize_actor_operation(
+            attempt_principal, R7OperationKind.ATTEMPT_TRANSITION
+        )
+        if (
+            attempt_principal.actor_kind != R7ActorKind.SERVICE
+            or attempt_principal.non_user_identity != "r7-orchestrator"
+        ):
+            raise R7AuthorityDenied("attempt_creation_service_required")
+
+        # An immutable receipt is read only to recover the authoritative scope for
+        # an historical retry.  Authorization above deliberately precedes this
+        # lookup, and no receipt data is returned until every command fact matches.
+        receipt = await session.scalar(
+            select(R7StateTransitionAudit).where(
+                R7StateTransitionAudit.idempotency_key == command.idempotency_key
             )
         )
-        if correction_snapshot is None:
-            raise R7Conflict("resource_not_found")
+        locked_job_id = receipt.job_id if receipt is not None else command.job_id
+
+        # Compound lock order: parent, correction aggregate, failed attempt,
+        # packet, and the sole successor (if one already exists).
         job = await session.scalar(
             select(R7MediaRecoveryJob)
-            .where(R7MediaRecoveryJob.id == command.job_id)
+            .where(R7MediaRecoveryJob.id == locked_job_id)
             .with_for_update()
             .execution_options(populate_existing=True)
         )
         if job is None:
             raise R7Conflict("correction_lineage_missing")
+        # Re-read after the parent lock.  A concurrent exact command on this job
+        # may have committed while this transaction was waiting.
+        receipt = await session.scalar(
+            select(R7StateTransitionAudit)
+            .where(R7StateTransitionAudit.idempotency_key == command.idempotency_key)
+            .execution_options(populate_existing=True)
+        )
+        if receipt is not None and (
+            receipt.job_id != job.id or receipt.resource_kind != R7ResourceKind.CORRECTION
+        ):
+            raise R7Conflict("idempotency_conflict")
+        locked_correction_id = (
+            receipt.resource_id if receipt is not None else command.correction_request_id
+        )
+        correction = await session.scalar(
+            select(R7CorrectionRequest)
+            .where(R7CorrectionRequest.id == locked_correction_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if correction is None:
+            raise R7Conflict("correction_lineage_missing")
         failed_attempt = await session.scalar(
             select(R7RenderAttempt)
-            .where(R7RenderAttempt.id == correction_snapshot.failed_attempt_id)
+            .where(R7RenderAttempt.id == correction.failed_attempt_id)
             .with_for_update()
             .execution_options(populate_existing=True)
         )
         if failed_attempt is None:  # pragma: no cover - protected by the foreign key
             raise R7Conflict("correction_lineage_missing")
-        correction = await session.scalar(
-            select(R7CorrectionRequest)
-            .where(R7CorrectionRequest.id == command.correction_request_id)
-            .with_for_update()
-            .execution_options(populate_existing=True)
-        )
-        if correction is None:  # pragma: no cover - protected by the first read and delete fence
-            raise R7Conflict("correction_lineage_missing")
-        if correction.failed_attempt_id != failed_attempt.id:
-            raise R7Conflict("correction_lineage_changed")
         packet = await session.scalar(
             select(R7GenerationPacket)
             .where(R7GenerationPacket.id == failed_attempt.generation_packet_id)
@@ -1269,46 +1372,19 @@ class R7FoundationRepository:
             .execution_options(populate_existing=True)
         )
         if (
+            correction.job_id != job.id
+            or failed_attempt.job_id != job.id
+            or packet.job_id != job.id
+        ):
+            raise R7Conflict("correction_lineage_missing")
+        if receipt is None and (
             correction.job_id != command.job_id
-            or failed_attempt.job_id != command.job_id
-            or packet.job_id != command.job_id
+            or correction.id != command.correction_request_id
             or correction.authorization_reference != command.authorization_reference
             or failed_attempt.authorization_reference != command.authorization_reference
             or job.authorization_reference != command.authorization_reference
         ):
             raise R7AuthorityDenied("resource_authorization_mismatch")
-        if job.state in {
-            R7JobState.CANCEL_REQUESTED,
-            R7JobState.CANCELLED,
-            R7JobState.COMPLETED,
-            R7JobState.FAILED,
-        }:
-            raise R7Conflict("job_not_active")
-
-        transition = R7OperationRequest(
-            operation_kind=R7OperationKind.CORRECTION_TRANSITION,
-            job_id=command.job_id,
-            resource_kind=R7ResourceKind.CORRECTION,
-            resource_id=correction.id,
-            expected_state=R7CorrectionState.ACCEPTED,
-            target_state=R7CorrectionState.CONSUMED,
-            expected_version=command.expected_version,
-            idempotency_key=command.idempotency_key,
-            request_fingerprint=command.request_fingerprint,
-            authorization_reference=command.authorization_reference,
-            audit_correlation_id=command.audit_correlation_id,
-        )
-        correction_principal = await self.principal(session, correction_actor)
-        self.policy.authorize(correction_principal, transition)
-        attempt_principal = await self.principal(session, attempt_actor)
-        self.policy._authorize_actor_operation(
-            attempt_principal, R7OperationKind.ATTEMPT_TRANSITION
-        )
-        if (
-            attempt_principal.actor_kind != R7ActorKind.SERVICE
-            or attempt_principal.non_user_identity != "r7-orchestrator"
-        ):
-            raise R7AuthorityDenied("attempt_creation_service_required")
 
         next_ordinal = failed_attempt.ordinal + 1
         if (
@@ -1324,28 +1400,80 @@ class R7FoundationRepository:
         attempt_fingerprint = canonical_sha256(
             {
                 "authorization_reference": command.authorization_reference,
+                "attempt_actor_id": str(attempt_actor.id),
+                "attempt_ceiling": correction.next_attempt_ceiling,
+                "audit_correlation_id": str(command.audit_correlation_id),
                 "base_request_fingerprint": command.request_fingerprint.hex(),
+                "correction_actor_id": str(correction_actor.id),
                 "correction_request_id": str(correction.id),
+                "correction_version": command.expected_version,
+                "failed_attempt_id": str(failed_attempt.id),
                 "generation_packet_id": str(packet.id),
                 "idempotency_key": str(command.idempotency_key),
                 "job_id": str(command.job_id),
+                "job_attempt_ceiling": job.attempt_ceiling,
                 "ordinal": next_ordinal,
                 "packet_checksum": packet.packet_checksum.hex(),
                 "version": 1,
             }
         )
-        if correction.state == R7CorrectionState.CONSUMED:
-            if (
-                existing_attempt is None
-                or correction.last_transition_idempotency_key != command.idempotency_key
-                or correction.last_transition_fingerprint
-                != transition_request_fingerprint(transition)
-                or existing_attempt.idempotency_key != command.idempotency_key
-                or existing_attempt.request_fingerprint != attempt_fingerprint
-                or existing_attempt.authorization_reference != command.authorization_reference
-            ):
+        effective_transition_fingerprint = transition_request_fingerprint(transition)
+        if (
+            receipt is not None
+            or correction.state == R7CorrectionState.CONSUMED
+            or existing_attempt is not None
+        ):
+            exact = (
+                receipt is not None
+                and existing_attempt is not None
+                and correction.state == R7CorrectionState.CONSUMED
+                and job.id == command.job_id
+                and correction.id == command.correction_request_id
+                and correction.authorization_reference == command.authorization_reference
+                and failed_attempt.authorization_reference == command.authorization_reference
+                and job.authorization_reference == command.authorization_reference
+                and correction.last_transition_actor_id == correction_actor.id
+                and correction.last_audit_correlation_id == command.audit_correlation_id
+                and correction.last_transition_idempotency_key == command.idempotency_key
+                and correction.last_transition_fingerprint == effective_transition_fingerprint
+                and correction.last_transition_from_state == R7CorrectionState.ACCEPTED
+                and receipt.job_id == command.job_id
+                and receipt.resource_kind == R7ResourceKind.CORRECTION
+                and receipt.resource_id == correction.id
+                and receipt.operation_kind == R7OperationKind.CORRECTION_TRANSITION
+                and receipt.actor_id == correction_actor.id
+                and receipt.from_state == R7CorrectionState.ACCEPTED
+                and receipt.to_state == R7CorrectionState.CONSUMED
+                and receipt.from_version == command.expected_version
+                and receipt.to_version == command.expected_version + 1
+                and receipt.request_fingerprint == effective_transition_fingerprint
+                and receipt.authorization_reference == command.authorization_reference
+                and receipt.audit_correlation_id == command.audit_correlation_id
+                and receipt.outcome_code == "transition_applied"
+                and existing_attempt.job_id == command.job_id
+                and existing_attempt.generation_packet_id == packet.id
+                and existing_attempt.correction_request_id == correction.id
+                and existing_attempt.idempotency_key == command.idempotency_key
+                and existing_attempt.ordinal == next_ordinal
+                and existing_attempt.attempt_ceiling == correction.next_attempt_ceiling
+                and existing_attempt.packet_checksum == packet.packet_checksum
+                and existing_attempt.request_fingerprint == attempt_fingerprint
+                and existing_attempt.authorization_reference == command.authorization_reference
+                and existing_attempt.created_by_actor_id == attempt_actor.id
+                and existing_attempt.audit_correlation_id == command.audit_correlation_id
+            )
+            if not exact:
                 raise R7Conflict("idempotency_conflict")
-            return R7CorrectionConsumptionResult(correction, existing_attempt, True)
+            if existing_attempt is None or receipt is None:  # pragma: no cover - exact narrows both
+                raise R7Conflict("idempotency_conflict")
+            return R7CorrectionConsumptionResult(
+                correction,
+                existing_attempt,
+                receipt,
+                True,
+            )
+        if job.state != R7JobState.RUNNING:
+            raise R7Conflict("job_not_active")
         if correction.state != R7CorrectionState.ACCEPTED or existing_attempt is not None:
             raise R7Conflict("stale_state_version")
 
@@ -1373,4 +1501,9 @@ class R7FoundationRepository:
         )
         session.add(next_attempt)
         await session.flush([next_attempt])
-        return R7CorrectionConsumptionResult(correction, next_attempt, False)
+        return R7CorrectionConsumptionResult(
+            correction,
+            next_attempt,
+            transition_result.receipt,
+            False,
+        )

@@ -2,7 +2,7 @@
 
 import asyncio
 from dataclasses import replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
@@ -19,9 +19,11 @@ from tests.integration.test_r7b2_red_contract import (
     _wait_until_backend_is_lock_blocked,
 )
 
+from scale_model_collection.models import CatalogueMedia, CatalogueMediaStatus
 from scale_model_collection.r7_media_recovery import (
     R7ActorKind,
     R7AuthorityKind,
+    R7CandidateRegistrationOutcome,
     R7Conflict,
     R7ConsumeCorrectionCommand,
     R7CreateJobCommand,
@@ -42,6 +44,7 @@ from scale_model_collection.r7_models import (
     R7MediaRecoveryJob,
     R7OperationActor,
     R7RenderAttempt,
+    R7ReviewerRecommendation,
     R7RightsDisposition,
     R7RollbackEvent,
     R7SourceReferenceVersion,
@@ -49,6 +52,7 @@ from scale_model_collection.r7_models import (
     R7SubjectIdentityVersion,
     R7TechnicalQaResult,
 )
+from scale_model_collection.security import utcnow
 
 pytest_plugins = ("tests.integration.test_r7_foundation",)
 
@@ -105,6 +109,8 @@ async def _set_user_authority(
         ("disabled", True, True, "owner", "job_transition"),
         ("active", False, True, "owner", "job_transition"),
         ("active", False, False, "reviewer", "reviewer_recommendation_record"),
+        ("active", True, True, "owner", "attempt_transition"),
+        ("active", True, True, "reviewer", "job_transition"),
     ],
 )
 async def test_r7b3_red_user_actor_creation_requires_current_role(
@@ -124,7 +130,7 @@ async def test_r7b3_red_user_actor_creation_requires_current_role(
         reviewer=reviewer,
     )
     async with r7_database.sessions.begin() as session:
-        with pytest.raises(DBAPIError, match="current user authority"):
+        with pytest.raises(DBAPIError, match="current user authority|actor_user_allowlist"):
             async with session.begin_nested():
                 session.add(
                     R7OperationActor(
@@ -169,6 +175,93 @@ async def test_r7b3_red_revoked_owner_actor_cannot_write_new_evidence(r7_databas
                         identity_fingerprint=b"i" * 32,
                         identity_json={"name": "revoked owner"},
                         created_by_actor_id=subject_actor.id,
+                        audit_correlation_id=uuid4(),
+                    )
+                )
+                await session.flush()
+
+
+@pytest.mark.integration
+async def test_r7b3_revoked_reviewer_actor_cannot_write_new_recommendation(r7_database) -> None:  # type: ignore[no-untyped-def]
+    graph = await _correction_graph(r7_database)
+    prepared = await _prepare_serialized_action(r7_database, graph, "registration")
+    reviewer_actor = await _actor(
+        r7_database,
+        actor_kind=R7ActorKind.USER,
+        authority_kind=R7AuthorityKind.REVIEWER,
+        operation_kind=R7OperationKind.REVIEWER_RECOMMENDATION_RECORD,
+        user_id=graph["owner_id"],
+    )
+    media_id = uuid4()
+    async with r7_database.sessions.begin() as session:
+        media = CatalogueMedia(
+            id=media_id,
+            catalogue_item_id=graph["item_id"],
+            original_target_catalogue_item_id=graph["item_id"],
+            submitter_user_id=graph["owner_id"],
+            quarantine_storage_key=f"r7b3-test-only/{media_id}/no-object",
+            original_filename="not-created.png",
+            declared_media_type="image/png",
+            processing_status=CatalogueMediaStatus.AWAITING_UPLOAD,
+            content_kind="prototype_illustration",
+            prototype_granularity="exact_modification",
+            sort_order=0,
+            is_primary=False,
+            upload_expires_at=utcnow() + timedelta(hours=1),
+        )
+        session.add(media)
+        await session.flush([media])
+        registration_actor = await session.get(R7OperationActor, prepared["actor_id"])
+        assert registration_actor is not None
+        repository = R7FoundationRepository()
+        await repository.transition(
+            session,
+            actor=registration_actor,
+            request=_transition(
+                operation=R7OperationKind.CANDIDATE_REGISTRATION_TRANSITION,
+                resource=R7ResourceKind.CANDIDATE_REGISTRATION,
+                job_id=graph["job_id"],
+                resource_id=prepared["resource_id"],
+                current="prepared",
+                target="registering",
+                version=1,
+                authorization_reference=graph["grant"],
+            ),
+        )
+        await repository.transition(
+            session,
+            actor=registration_actor,
+            request=_transition(
+                operation=R7OperationKind.CANDIDATE_REGISTRATION_TRANSITION,
+                resource=R7ResourceKind.CANDIDATE_REGISTRATION,
+                job_id=graph["job_id"],
+                resource_id=prepared["resource_id"],
+                current="registering",
+                target="registered",
+                version=2,
+                authorization_reference=graph["grant"],
+                outcome=R7CandidateRegistrationOutcome(catalogue_media_id=media_id),
+            ),
+        )
+
+    await _set_user_authority(
+        r7_database,
+        graph["owner_id"],
+        owner=True,
+        reviewer=False,
+    )
+    async with r7_database.sessions.begin() as session:
+        with pytest.raises(DBAPIError, match="current user authority"):
+            async with session.begin_nested():
+                session.add(
+                    R7ReviewerRecommendation(
+                        job_id=graph["job_id"],
+                        candidate_registration_id=prepared["resource_id"],
+                        catalogue_media_id=media_id,
+                        review_fingerprint=b"r" * 32,
+                        outcome="needs_owner_review",
+                        reason="Revoked Reviewer must not create new evidence.",
+                        created_by_actor_id=reviewer_actor.id,
                         audit_correlation_id=uuid4(),
                     )
                 )
@@ -564,6 +657,15 @@ async def test_r7b3_red_parent_phase_matrix_is_explicit_and_fail_closed(r7_datab
             "consumed",
             False,
         ),
+        (
+            "paused",
+            "r7_subject_identity_versions",
+            "insert",
+            "user",
+            "owner",
+            None,
+            False,
+        ),
         ("cancel_requested", "r7_cleanup_events", "insert", "user", "owner", None, True),
         (
             "completed",
@@ -716,7 +818,22 @@ async def test_r7b3_red_compound_replay_binds_both_actor_identities(r7_database)
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("changed", ["actor", "audit_correlation"])
+@pytest.mark.parametrize(
+    "changed",
+    [
+        "actor",
+        "audit_correlation",
+        "authorization_reference",
+        "authorization_fingerprint",
+        "manifest_version",
+        "manifest_fingerprint",
+        "owner",
+        "item",
+        "expected_item_facts",
+        "attempt_ceiling",
+        "request_fingerprint",
+    ],
+)
 async def test_r7b3_red_create_job_replay_identity_is_exact(
     r7_database,
     changed: str,
@@ -736,6 +853,14 @@ async def test_r7b3_red_create_job_replay_identity_is_exact(
         operation_kind=R7OperationKind.JOB_CREATE,
         user_id=owner_id,
     )
+    other_owner_id, other_item_id = await _owner_and_item(r7_database)
+    other_owner_actor = await _actor(
+        r7_database,
+        actor_kind=R7ActorKind.USER,
+        authority_kind=R7AuthorityKind.OWNER,
+        operation_kind=R7OperationKind.JOB_CREATE,
+        user_id=other_owner_id,
+    )
     command = _job_command(owner_id, item_id)
     repository = R7FoundationRepository()
     async with r7_database.sessions.begin() as session:
@@ -746,8 +871,27 @@ async def test_r7b3_red_create_job_replay_identity_is_exact(
     replay_actor_id = actor.id
     if changed == "actor":
         replay_actor_id = other_actor.id
-    else:
+    elif changed == "audit_correlation":
         replay_command = replace(command, audit_correlation_id=uuid4())
+    elif changed == "authorization_reference":
+        replay_command = replace(command, authorization_reference="owner-intent:changed")
+    elif changed == "authorization_fingerprint":
+        replay_command = replace(command, authorization_fingerprint=b"z" * 32)
+    elif changed == "manifest_version":
+        replay_command = replace(command, manifest_version="r7b3-changed")
+    elif changed == "manifest_fingerprint":
+        replay_command = replace(command, manifest_fingerprint=b"z" * 32)
+    elif changed == "owner":
+        replay_actor_id = other_owner_actor.id
+        replay_command = replace(command, authorized_owner_user_id=other_owner_id)
+    elif changed == "item":
+        replay_command = replace(command, catalogue_item_id=other_item_id)
+    elif changed == "expected_item_facts":
+        replay_command = replace(command, expected_item_facts_fingerprint=b"z" * 32)
+    elif changed == "attempt_ceiling":
+        replay_command = replace(command, attempt_ceiling=command.attempt_ceiling + 1)
+    else:
+        replay_command = replace(command, request_fingerprint=b"z" * 32)
     async with r7_database.sessions.begin() as session:
         replay_actor = await session.get(R7OperationActor, replay_actor_id)
         assert replay_actor is not None
@@ -755,6 +899,73 @@ async def test_r7b3_red_create_job_replay_identity_is_exact(
             await repository.create_job(
                 session,
                 actor=replay_actor,
+                command=replay_command,
+            )
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "changed",
+    [
+        "audit_correlation",
+        "request_fingerprint",
+        "authorization_reference",
+        "expected_version",
+        "job",
+        "correction",
+    ],
+)
+async def test_r7b3_compound_replay_rejects_changed_command_identity(
+    r7_database,
+    changed: str,
+) -> None:  # type: ignore[no-untyped-def]
+    graph = await _correction_graph(r7_database)
+    command = R7ConsumeCorrectionCommand(
+        job_id=graph["job_id"],
+        correction_request_id=graph["correction_id"],
+        expected_version=2,
+        idempotency_key=uuid4(),
+        request_fingerprint=b"c" * 32,
+        authorization_reference=graph["grant"],
+        audit_correlation_id=uuid4(),
+    )
+    repository = R7FoundationRepository()
+    async with r7_database.sessions.begin() as session:
+        correction_actor = await session.get(R7OperationActor, graph["service_correction_actor_id"])
+        attempt_actor = await session.get(R7OperationActor, graph["attempt_actor_id"])
+        assert correction_actor is not None and attempt_actor is not None
+        await repository.consume_correction_and_create_attempt(
+            session,
+            correction_actor=correction_actor,
+            attempt_actor=attempt_actor,
+            command=command,
+        )
+
+    other_graph = await _correction_graph(r7_database) if changed in {"job", "correction"} else None
+    if changed == "audit_correlation":
+        replay_command = replace(command, audit_correlation_id=uuid4())
+    elif changed == "request_fingerprint":
+        replay_command = replace(command, request_fingerprint=b"z" * 32)
+    elif changed == "authorization_reference":
+        replay_command = replace(command, authorization_reference="owner-intent:changed")
+    elif changed == "expected_version":
+        replay_command = replace(command, expected_version=command.expected_version + 1)
+    elif changed == "job":
+        assert other_graph is not None
+        replay_command = replace(command, job_id=other_graph["job_id"])
+    else:
+        assert other_graph is not None
+        replay_command = replace(command, correction_request_id=other_graph["correction_id"])
+
+    async with r7_database.sessions.begin() as session:
+        correction_actor = await session.get(R7OperationActor, graph["service_correction_actor_id"])
+        attempt_actor = await session.get(R7OperationActor, graph["attempt_actor_id"])
+        assert correction_actor is not None and attempt_actor is not None
+        with pytest.raises(R7Conflict, match="idempotency_conflict"):
+            await repository.consume_correction_and_create_attempt(
+                session,
+                correction_actor=correction_actor,
+                attempt_actor=attempt_actor,
                 command=replay_command,
             )
 
@@ -1089,3 +1300,80 @@ async def test_r7b3_red_compound_replay_keeps_one_receipt_and_successor(r7_datab
             )
         )
         assert len(receipts) == 1
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("parent_target", ["paused", "completed"])
+async def test_r7b3_new_correction_consume_requires_running_parent(
+    r7_database,
+    parent_target: str,
+) -> None:  # type: ignore[no-untyped-def]
+    graph = await _correction_graph(r7_database)
+    await _execute_parent_transition_for_test(r7_database, graph, parent_target)
+    command = R7ConsumeCorrectionCommand(
+        job_id=graph["job_id"],
+        correction_request_id=graph["correction_id"],
+        expected_version=2,
+        idempotency_key=uuid4(),
+        request_fingerprint=b"p" * 32,
+        authorization_reference=graph["grant"],
+        audit_correlation_id=uuid4(),
+    )
+    async with r7_database.sessions.begin() as session:
+        correction_actor = await session.get(R7OperationActor, graph["service_correction_actor_id"])
+        attempt_actor = await session.get(R7OperationActor, graph["attempt_actor_id"])
+        assert correction_actor is not None and attempt_actor is not None
+        with pytest.raises(R7Conflict, match="job_not_active"):
+            await R7FoundationRepository().consume_correction_and_create_attempt(
+                session,
+                correction_actor=correction_actor,
+                attempt_actor=attempt_actor,
+                command=command,
+            )
+
+
+async def _execute_parent_transition_for_test(database, graph, target: str) -> None:  # type: ignore[no-untyped-def]
+    async with database.sessions.begin() as session:
+        await _execute_parent_transition(session, graph, target)
+
+
+@pytest.mark.integration
+async def test_r7b3_compound_successor_identity_facts_are_immutable(r7_database) -> None:  # type: ignore[no-untyped-def]
+    graph = await _correction_graph(r7_database)
+    command = R7ConsumeCorrectionCommand(
+        job_id=graph["job_id"],
+        correction_request_id=graph["correction_id"],
+        expected_version=2,
+        idempotency_key=uuid4(),
+        request_fingerprint=b"i" * 32,
+        authorization_reference=graph["grant"],
+        audit_correlation_id=uuid4(),
+    )
+    repository = R7FoundationRepository()
+    async with r7_database.sessions.begin() as session:
+        correction_actor = await session.get(R7OperationActor, graph["service_correction_actor_id"])
+        attempt_actor = await session.get(R7OperationActor, graph["attempt_actor_id"])
+        assert correction_actor is not None and attempt_actor is not None
+        consumed = await repository.consume_correction_and_create_attempt(
+            session,
+            correction_actor=correction_actor,
+            attempt_actor=attempt_actor,
+            command=command,
+        )
+        with pytest.raises(DBAPIError, match="lineage is invalid|immutable orchestration facts"):
+            async with session.begin_nested():
+                await session.execute(
+                    update(R7RenderAttempt)
+                    .where(R7RenderAttempt.id == consumed.next_attempt.id)
+                    .values(
+                        ordinal=consumed.next_attempt.ordinal + 1,
+                        state="handoff_pending",
+                        lock_version=2,
+                        last_transition_actor_id=attempt_actor.id,
+                        last_audit_correlation_id=uuid4(),
+                        last_transition_idempotency_key=uuid4(),
+                        last_transition_fingerprint=b"x" * 32,
+                        last_transition_from_state="prepared",
+                        last_transition_at=datetime.now(UTC),
+                    )
+                )

@@ -195,10 +195,35 @@ async def test_r7b1_red_terminal_outcome_fields_are_written_atomically(
         operation_kind=R7OperationKind.CLEANUP_TRANSITION,
         identity="r7-recovery",
     )
+    owner_transition_actor = await _actor(
+        r7b1_database,
+        actor_kind=R7ActorKind.USER,
+        authority_kind=R7AuthorityKind.OWNER,
+        operation_kind=R7OperationKind.JOB_TRANSITION,
+        user_id=owner_id,
+    )
     async with r7b1_database.sessions.begin() as session:
         job = _job(owner_id=owner_id, item_id=item_id, actor_id=create_actor.id)
         session.add(job)
         await session.flush([job])
+        for version, current, target in (
+            (1, "draft", "ready"),
+            (2, "ready", "cancel_requested"),
+        ):
+            await session.execute(
+                update(R7MediaRecoveryJob)
+                .where(R7MediaRecoveryJob.id == job.id)
+                .values(
+                    state=target,
+                    lock_version=version + 1,
+                    last_transition_actor_id=owner_transition_actor.id,
+                    last_audit_correlation_id=uuid4(),
+                    last_transition_idempotency_key=uuid4(),
+                    last_transition_fingerprint=bytes([version]) * 32,
+                    last_transition_from_state=current,
+                    last_transition_at=datetime.now(UTC),
+                )
+            )
         cleanup = R7CleanupEvent(
             job_id=job.id,
             candidate_registration_id=None,
@@ -279,6 +304,13 @@ async def test_r7b1_red_cross_job_subject_reference_is_rejected(
         operation_kind=R7OperationKind.SUBJECT_RECORD,
         user_id=owner_id,
     )
+    source_actor = await _actor(
+        r7b1_database,
+        actor_kind=R7ActorKind.USER,
+        authority_kind=R7AuthorityKind.OWNER,
+        operation_kind=R7OperationKind.SOURCE_REFERENCE_RECORD,
+        user_id=owner_id,
+    )
     async with r7b1_database.sessions.begin() as session:
         first_job = _job(owner_id=owner_id, item_id=first_item_id, actor_id=create_actor.id)
         second_job = _job(owner_id=owner_id, item_id=second_item.id, actor_id=create_actor.id)
@@ -325,7 +357,7 @@ async def test_r7b1_red_cross_job_subject_reference_is_rejected(
                     ),
                     retained_asset_checksum=None,
                     retained_asset_allowed=False,
-                    created_by_actor_id=actor.id,
+                    created_by_actor_id=source_actor.id,
                     audit_correlation_id=uuid4(),
                 )
             )

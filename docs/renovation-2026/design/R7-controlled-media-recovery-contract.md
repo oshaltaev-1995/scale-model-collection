@@ -2,9 +2,9 @@
 
 **Date:** 2026-11-02
 
-**Status:** R7A contract independently accepted; R7B, R7B.1 and R7B.2 independently marked
-`NEEDS FIX`; independent review retained R7B.3 corrections and required R7B.4; R7B.4 foundation
-correction locally passes and awaits independent acceptance; R7C–R7I not started
+**Status:** R7A and corrected cumulative R7B–R7B.4 independently accepted; R7C candidate
+registration/convergence implemented locally and pending independent acceptance; R7D–R7I not
+started
 
 **Decision:** R7 is included in the next accumulated release by Owner decision
 
@@ -133,8 +133,8 @@ candidate executor, UI, pilot or production action is added. **[directly verifie
 R7B.4 starts exactly from final R7B.3 documentation SHA
 `888522b8808464a940ea678cd018dba4c45ebae5`; tested implementation SHA is
 `261368b07e629c71e581c7c37105239dc36f2af9`, with formatting-only application successor
-`d54454d9c5b86c57cb502ce4895e0bfaf7b98d98` used for final gates. Independent acceptance remains
-pending.
+`d54454d9c5b86c57cb502ce4895e0bfaf7b98d98` used for final gates. Corrected cumulative R7B–R7B.4
+was independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`.
 **[source-confirmed] [migration/schema-confirmed] [test-confirmed]**
 
 Every user-authorized command refreshes the current user role before scope or replay lookup. The
@@ -156,6 +156,31 @@ whole-transaction rollback and retry, with no surviving partial mutation or rece
 provider, raster/storage, candidate executor, UI, pilot or production action is added.
 **[source-confirmed] [test-confirmed]**
 
+### 2.6 R7C provider-neutral registration checkpoint
+
+R7C starts exactly from independently accepted R7B.4 SHA
+`c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. Its behavior-level RED contract is committed at
+`a83cc4bd66dcc6102b4165b2f8dec3e780eb1c08`; implementation is
+`96b31e7ccc9d65ff30cb626fff2afde28b9738e6`. Additive migration `20261102_0073` succeeds the
+accepted `20261101_0072` without rewriting it. **[directly verified]
+[migration/schema-confirmed] [test-confirmed]**
+
+One internal CLI and application service validate the exact current Owner-authorized job, subject,
+sealed packet, attempt, handoff, result, lawful rights, completed QA and receipt-bound bytes. The
+fixed `r7-orchestrator` service identity derives exact media/job/storage identities server-side and
+cannot impersonate Owner or perform moderation, selection, suitability, publication or revocation.
+No HTTP route or UI is added. **[source-confirmed] [test-confirmed]**
+
+The exact raster enters ordinary CatalogueMedia quarantine and the normal processing worker. It
+does not become approved or public. Exact replay is stable; changed facts and duplicate exact
+item/output registration conflict; restart checkpoints and exact-key compensation cover every
+cross-database/storage boundary without broad orphan scanning. Manual upload remains independent
+and downstream-equivalent. **[source-confirmed] [test-confirmed]**
+
+R7C is bounded to `prototype_illustration`; it neither exports a packet nor accepts a general
+provider result. Provider/generator calls, handoff execution, Reviewer recommendation, pilot and
+production remain outside the package. **[directly verified]**
+
 ## 3. Reconciliation result
 
 ### 3.1 Foundations that already exist
@@ -173,20 +198,20 @@ provider, raster/storage, candidate executor, UI, pilot or production action is 
   identity, reference, provider/model and QA evidence. **[migration/schema-confirmed]**
 - The current factory source contains no backend image-generator call. Provider/model are metadata;
   current network code performs reference discovery only. **[source-confirmed]**
-- A `record-candidate` CLI exists. It validates a raster, records an attempt, writes candidate bytes
-  and, for a QA-pass result, creates a quarantined `CatalogueMedia` plus the normal processing job.
-  It does not approve, select, mark suitable or publish. **[source-confirmed] [test-confirmed]**
+- A historical `record-candidate` CLI exists, but R7C fences its apply path so it cannot bypass the
+  durable registration service. Its read-only dry-run remains available for historical inspection.
+  **[source-confirmed] [test-confirmed]**
 - The shared background-job system has durable idempotency keys, bounded attempts, leases, fencing,
   retry scheduling, redacted failures and operator visibility. **[source-confirmed]
   [migration/schema-confirmed] [test-confirmed]**
 
 ### 3.2 Gaps and conflicts that R7 must close
 
-- Existing `record-candidate` combines attempt recording, candidate-object persistence, QA outcome,
-  CatalogueMedia registration and worker enqueueing. It lacks a standalone durable R7 operation,
-  cancellation/resume contract, explicit service identity and cross-database/storage rollback
-  protocol. It is a partial foundation, not the approved R7 boundary. **[source-confirmed]
-  [requires implementation]**
+- Existing `record-candidate` combined attempt recording, candidate-object persistence, QA outcome,
+  CatalogueMedia registration and worker enqueueing. R7C closes the registration part with a
+  standalone durable operation, fixed service identity and explicit exact-key compensation; broad
+  handoff cancellation/resume and orphan discovery remain R7D/R7G work. **[source-confirmed]
+  [test-confirmed] [requires implementation]**
 - Historical factory job states include `published`, but current publication authority is the
   layered CatalogueMedia selection/suitability/publication graph. R7 must not use the factory job
   word `published` as evidence of public availability. **[source-confirmed] [CONFLICT]**
@@ -542,13 +567,10 @@ later stage starts from the exact independently accepted final SHA of its predec
 | R7H Controlled non-production pilot      | execute ≤10 isolated subjects through interactive handoff and all required lifecycle cases      | no production/real-data mutation, no automatic publication, no CI live calls  | exact accepted R7G SHA; explicit pilot authorization; legal cases resolved | original manifests/logs/checksums, role/audit/cleanup proof, manual fallback/provider-outage case, zero residuals; stop on any release blocker |
 | R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA             | no new behavior, release assembly, R8 or deployment                           | exact accepted R7H SHA                                                     | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                          |
 
-R7B, R7B.1 and R7B.2 were independently marked `NEEDS FIX`. Independent review retained R7B.3's
-useful corrections but required R7B.4. The current local checkpoint adds fresh authorization,
-non-disclosing replay, packet sealing, exact rights/UUID boundaries and honest raw-SQL retry
-semantics at functional implementation SHA `261368b07e629c71e581c7c37105239dc36f2af9` and final
-formatted/tested application SHA `d54454d9c5b86c57cb502ce4895e0bfaf7b98d98`.
-Independent R7B.4 acceptance is pending. R7C has not started and must be separately authorized from
-the exact independently accepted R7B.4 checkpoint.
+R7B, R7B.1 and R7B.2 were independently marked `NEEDS FIX`; R7B.3 required R7B.4. Corrected
+cumulative R7B–R7B.4 is independently accepted at `c62feb8...`. R7C starts from that exact SHA,
+implements only the bounded registration/convergence slice and awaits independent acceptance.
+R7D remains unstarted and requires a separate authorization pinned to an accepted R7C SHA.
 
 Each stage uses focused commits and a separate branch, documents application/harness/documentation
 SHAs, cleans exact isolated fixtures and stops for independent review. Deployment relevance is

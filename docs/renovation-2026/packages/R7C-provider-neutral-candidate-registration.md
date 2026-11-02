@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-02
 
-**Status:** implementation authorized; exact-base RED captured
+**Status:** local `PASS`; candidate for independent acceptance
 
 **Branch:** `codex/renovation-r7c`
 
@@ -10,24 +10,26 @@
 
 **Inherited tested application:** `d54454d9c5b86c57cb502ce4895e0bfaf7b98d98`
 
-**Accepted Alembic head:** `20261101_0072`
+**Inherited Alembic head:** `20261101_0072`
+
+**R7C Alembic head:** `20261102_0073`
 
 **Production:** unchanged; `NOT TESTED`, `NOT DEPLOYED`
 
 ## 1. Pre-implementation reconciliation
 
-| R7C requirement | Base classification | Reconciliation |
-| --- | --- | --- |
-| typed job/subject/reference/rights/packet/attempt/result/QA graph | `COMPLETE` | accepted R7B.4 schema and fail-closed lineage triggers are authoritative |
-| sealed packet and fresh exact Owner authorization | `COMPLETE` | accepted R7B.4 repository/database contract; must be rechecked at registration |
-| candidate-registration FSM and durable transition audit | `PARTIAL` | `prepared → registering → registered/failed/cleanup_required` exists, but no executor or storage outcome |
-| provider-neutral registration application service | `MISSING` | no command/service currently validates an eligible R7 result or creates normal media |
-| exact temporary receipt and intended storage/media/job identities | `MISSING` | `0072` has only a locator fingerprint and resulting media FK; exact R7C recovery facts are absent |
-| normal CatalogueMedia quarantine and worker convergence | `PARTIAL` | the manual pipeline is complete, while historical `record-candidate` bypasses a durable R7 operation |
-| replay/concurrency/restart across PostgreSQL and object storage | `MISSING` | foundation replay exists only for one state transition, not the cross-system registration sequence |
-| duplicate-output contract | `CONFLICT` | normal processing retains deliberate duplicate rows, while R7C retries must not create additional media/jobs/objects |
-| Owner-only product effects and Reviewer read-only boundary | `COMPLETE` | existing media/publication services and R7B.4 policy already deny service/worker/Reviewer product effects |
-| provider/generator/result-ingress execution | `OUT OF SCOPE` | explicitly deferred to R7D and later packages |
+| R7C requirement                                                   | Base classification | Reconciliation                                                                                                       |
+| ----------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| typed job/subject/reference/rights/packet/attempt/result/QA graph | `COMPLETE`          | accepted R7B.4 schema and fail-closed lineage triggers are authoritative                                             |
+| sealed packet and fresh exact Owner authorization                 | `COMPLETE`          | accepted R7B.4 repository/database contract; must be rechecked at registration                                       |
+| candidate-registration FSM and durable transition audit           | `PARTIAL`           | `prepared → registering → registered/failed/cleanup_required` exists, but no executor or storage outcome             |
+| provider-neutral registration application service                 | `MISSING`           | no command/service currently validates an eligible R7 result or creates normal media                                 |
+| exact temporary receipt and intended storage/media/job identities | `MISSING`           | `0072` has only a locator fingerprint and resulting media FK; exact R7C recovery facts are absent                    |
+| normal CatalogueMedia quarantine and worker convergence           | `PARTIAL`           | the manual pipeline is complete, while historical `record-candidate` bypasses a durable R7 operation                 |
+| replay/concurrency/restart across PostgreSQL and object storage   | `MISSING`           | foundation replay exists only for one state transition, not the cross-system registration sequence                   |
+| duplicate-output contract                                         | `CONFLICT`          | normal processing retains deliberate duplicate rows, while R7C retries must not create additional media/jobs/objects |
+| Owner-only product effects and Reviewer read-only boundary        | `COMPLETE`          | existing media/publication services and R7B.4 policy already deny service/worker/Reviewer product effects            |
+| provider/generator/result-ingress execution                       | `OUT OF SCOPE`      | explicitly deferred to R7D and later packages                                                                        |
 
 No inclusion blocker was found. The duplicate conflict is resolved narrowly: an exact replay returns
 the original registration; a changed request conflicts; a second R7 registration for the same
@@ -85,3 +87,77 @@ candidate-registration executor. The RED suite covers success/replay, changed-co
 cross-lineage substitution, every non-allowed rights state, failed/incomplete QA, exact byte/size/
 type/receipt checks, stale item/Owner authority, each storage/database restart boundary, duplicate
 output handling and the absence of caller-supplied authority/storage fields.
+
+The RED contract was committed separately at
+`a83cc4bd66dcc6102b4165b2f8dec3e780eb1c08` before implementation.
+
+## 7. Implemented boundary
+
+Implementation commit `96b31e7ccc9d65ff30cb626fff2afde28b9738e6` adds one internal
+application service and the `smc-r7-register-candidate` operator CLI. The command accepts only
+typed R7 resource identities, expected immutable fingerprints, content metadata and an ephemeral
+receipt token read from the environment. It requires both `--apply` and the literal confirmation
+`REGISTER EXACT R7 CANDIDATE`. It exposes no HTTP route, frontend surface, caller-supplied actor,
+grant, bucket or object key.
+
+The implementation performs, in order:
+
+1. fresh resolution of the exact current Owner and fixed `r7-orchestrator` service actor;
+2. exact job/subject/sealed-packet/attempt/handoff/result/QA graph validation;
+3. fail-closed current rights and QA validation with superseder checks;
+4. receipt-bound checksum, length, media type and decoded-image verification;
+5. deterministic registration/media/job identity and server-derived temporary/quarantine keys;
+6. exact copy into ordinary CatalogueMedia quarantine;
+7. one database transaction that creates the normal CatalogueMedia row, queues the normal
+   `process_catalogue_media` job and records the registered R7 transition;
+8. exact temporary-object cleanup with append-only stage evidence.
+
+The registered media deliberately has no participant submitter. It records the fixed service
+storage namespace and then enters the same normal decoder/derivative worker used by manual upload.
+It remains a candidate in the ordinary pending-review state. R7C creates no approval, rejection,
+selection, suitability, publication, revocation, recommendation or Owner product decision.
+
+The bounded executable content kind is `prototype_illustration`. The additive schema can represent
+the retained CatalogueMedia content vocabulary, but broad photograph registration is not an R7C
+capability and requires a separately reviewed later contract.
+
+## 8. Replay, concurrency and compensation
+
+- Registration/media/job identities and storage keys are deterministic from the exact accepted
+  lineage. Exact replay returns the existing result; a changed command conflicts.
+- A partial unique constraint prevents a second R7C registration for the same CatalogueItem and
+  output checksum. Pre-existing manual media with that exact item/checksum also blocks R7C without
+  rewriting the manual duplicate policy.
+- Parent-first repository locks serialize ordinary paths. A direct database deadlock (`40P01`)
+  retries the complete transaction at most three times; no partial transaction is reused.
+- Fresh mutable item, Owner, rights, packet, result and QA facts are rechecked before each external
+  mutation and again inside the decisive transaction. Stale authorization never expands itself to
+  new facts.
+- Failures before the decisive commit compensate only the exact recorded quarantine object and
+  retain durable failure/cleanup evidence. A crash before `registered` rolls back media and job
+  creation together. A temporary-delete failure after success leaves the valid candidate intact,
+  records `cleanup_required` stage evidence and is repeat-safe on exact replay.
+- General orphan discovery, broad cancellation/resume and provider-result ingress remain later R7
+  work. R7C never scans or deletes a bucket prefix.
+
+## 9. Migration and compatibility
+
+Additive migration `20261102_0073` extends the existing registration operation with exact R7C
+execution facts, adds the append-only stage-event table and database constraints/triggers for
+lineage, fixed service identity, immutability and deletion fencing. It does not rewrite historical
+R7 or CatalogueMedia rows. The normal manual upload contract remains compatible and continues to
+use the participant storage namespace; the R7 service namespace is accepted only by the shared
+processing payload validator.
+
+The historical illustration-factory `record-candidate --apply` boundary is now explicitly fenced.
+Its dry-run inspection remains available, but it can no longer bypass the durable R7 registration
+service to create a CatalogueMedia candidate.
+
+## 10. Deferred work and stop boundary
+
+R7D must begin, if separately authorized, from an independently accepted R7C checkpoint. It may
+address bounded packet export, external/interactive handoff and receipt ingestion without changing
+the R7C registration authority. R7E–R7I, provider calls, generation, batch execution, pilot,
+accumulated-candidate assembly, R8, release and deployment remain unstarted and unauthorized.
+
+Production remains unchanged and was neither tested nor deployed.

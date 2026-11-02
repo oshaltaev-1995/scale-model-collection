@@ -4,18 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7B.4 packet sealing, fresh authorization and non-disclosing replay closeout —
-local `PASS` on `codex/renovation-r7b4`, based exactly on independently reviewed R7B.3 final SHA
-`888522b8808464a940ea678cd018dba4c45ebae5`. R7B.4 RED SHA is
-`24638a1eec58a9cad106cfa6609e6804efb4c087`; tested implementation SHA is
-`261368b07e629c71e581c7c37105239dc36f2af9`; sole/current Alembic remains corrected unreleased
-`20261101_0072`. Fresh Owner/Reviewer role reads, authorization-before-disclosure, fresh create-job
-replay, canonical packet sealing, exact rights authority and zero-UUID parity now agree in Python
-and PostgreSQL. Raw direct child UPDATE is explicitly transaction-retryable on `40P01`; only the
-repository path claims parent-first lock order. No provider call, render, raster/storage ingress,
-candidate registration execution, publication or pilot occurred. Independent R7B.4 acceptance is
-pending. Owner has decided that R7 is included in the next accumulated release. Stop boundary
-active.
+**Current package:** R7C provider-neutral candidate registration and normal CatalogueMedia
+convergence — implemented locally on `codex/renovation-r7c` from independently accepted corrected
+R7B.4 SHA `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. Exact-base RED SHA is
+`a83cc4bd66dcc6102b4165b2f8dec3e780eb1c08`; implementation SHA is
+`96b31e7ccc9d65ff30cb626fff2afde28b9738e6`; sole/current Alembic is additive
+`20261102_0073`. One exact Owner-authorized, rights-qualified, QA-complete provider-neutral raster
+can enter normal CatalogueMedia quarantine and its ordinary processing worker through the fixed
+`r7-orchestrator` service identity. Exact replay/restart/compensation are bounded, and no Owner
+impersonation, approval, selection, suitability, publication, provider call, UI/API, pilot or
+production action is added. Independent R7C acceptance is pending. Owner has decided that R7 is
+included in the next accumulated release. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -99,12 +98,13 @@ marked `NEEDS FIX`; R7B.1 at tested application/tests SHA `82d4629...` was also 
 marked `NEEDS FIX`; R7B.2 at tested application/tests SHA `55946db...` was independently marked
 `NEEDS FIX`; R7B.3 preserved their useful corrections but independent review required R7B.4;
 R7B.4 closes fresh-role/replay-disclosure/packet-seal/rights/UUID gaps at implementation
-`261368b...` and final formatted/tested application `d54454d...`; independent R7B.4 acceptance is
-pending; not merged or deployed
+`261368b...` and final formatted/tested application `d54454d...`; corrected cumulative R7B–R7B.4
+is independently accepted at `c62feb8...`; R7C exact-result registration is implemented at
+`96b31e7...` and pending independent acceptance; not merged or deployed
 
-**Next gate:** independent acceptance of the exact R7B.4 checkpoint. R7C candidate registration may
-start only from the independently accepted R7B.4 SHA and under separate authorization. R8,
-accumulated-candidate assembly, release and deployment are not authorized
+**Next gate:** independent acceptance of the exact R7C checkpoint. R7D may start only from an
+independently accepted R7C SHA and under separate authorization. R8, accumulated-candidate
+assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -2007,6 +2007,42 @@ raster/media/storage ingress, candidate-registration executor, endpoint/UI or pi
 unchanged, `NOT TESTED` and `NOT DEPLOYED`. R7C has not started and requires independent R7B.4
 acceptance plus separate exact-SHA authorization.
 
+Independent review subsequently accepted corrected cumulative R7B–R7B.4 at exact documentation
+SHA `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. That disposition preserves the historical local
+results above and authorizes the exact R7C base used below.
+
+## R7C Provider-neutral candidate registration outcome
+
+R7C starts exactly from accepted R7B.4 SHA
+`c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. RED commit
+`a83cc4bd66dcc6102b4165b2f8dec3e780eb1c08` records the missing registration executor before
+implementation. Commit `96b31e7ccc9d65ff30cb626fff2afde28b9738e6` implements one internal
+operator CLI/application service and the additive `20261102_0073` execution evidence. Later
+test/operational-head commits change no R7C application behavior.
+
+The service revalidates current exact Owner authority, sealed packet membership, exact subject,
+attempt/handoff/result lineage, current lawful rights, completed technical and factual/visual QA,
+unchanged item facts and receipt-bound bytes. It derives deterministic media/job/storage identity
+and executes as fixed non-user `r7-orchestrator`. The caller cannot supply actor, grant, authority,
+bucket or object key. The created media uses no fake participant submitter and proceeds through the
+same normal decoder/derivative worker as manual upload.
+
+PostgreSQL atomically records CatalogueMedia, the normal processing job and the successful R7
+registration. Object-storage progress is explicitly staged and verified; pre-commit failure
+compensates only exact recorded keys, and post-success temporary cleanup failure remains
+append-only cleanup-required stage evidence for exact replay. Same-command replay is stable,
+changed facts conflict and exact duplicate item/output registration cannot create a second media,
+job or object.
+
+R7C is bounded to `prototype_illustration`. It adds no provider/generator call, general result
+ingestion, packet export, Reviewer recommendation, HTTP/frontend surface, approval, selection,
+suitability, publication, pilot or production action. Manual CatalogueMedia remains a fully usable
+independent fallback with the same downstream Owner gates.
+
+R7C is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged, `NOT TESTED`
+and `NOT DEPLOYED`. R7D has not started and requires independent R7C acceptance plus separate
+exact-SHA authorization.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2057,9 +2093,9 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7B.4 and normal branch push. Independent R7B.4 acceptance is the next gate. R7C requires
-a separate authorization pinned to the accepted R7B.4 SHA. R8, accumulated-candidate
-assembly, merge, release and deployment are not authorized automatically.
+Stop after R7C and normal branch push. Independent R7C acceptance is the next gate. R7D requires a
+separate authorization pinned to an accepted R7C SHA. R8, accumulated-candidate assembly, merge,
+release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

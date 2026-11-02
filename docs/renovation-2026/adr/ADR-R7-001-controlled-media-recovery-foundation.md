@@ -1,9 +1,9 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **CORRECTED BY R7B.4; PENDING INDEPENDENT ACCEPTANCE**
+Status: **R7B.4 ACCEPTED; EXTENDED LOCALLY BY R7C; R7C PENDING INDEPENDENT ACCEPTANCE**
 Date: 2026-11-02
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts and R7C
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
@@ -12,6 +12,10 @@ R7B.4 base: `888522b8808464a940ea678cd018dba4c45ebae5`
 R7B.4 RED: `24638a1eec58a9cad106cfa6609e6804efb4c087`
 R7B.4 functional implementation: `261368b07e629c71e581c7c37105239dc36f2af9`
 R7B.4 final formatted/tested application: `d54454d9c5b86c57cb502ce4895e0bfaf7b98d98`
+R7B.4 independently accepted checkpoint: `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`
+R7C base: `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`
+R7C RED: `a83cc4bd66dcc6102b4165b2f8dec3e780eb1c08`
+R7C implementation: `96b31e7ccc9d65ff30cb626fff2afde28b9738e6`
 
 ## Context
 
@@ -46,7 +50,12 @@ Independent review retained those corrections but found that current-role and cr
 could remain cached, generic replay inspected resources before exact scope authorization,
 generation-packet membership was not sealed, rights-decision identities were ambiguous, all-zero
 UUID rejection was incomplete and direct-SQL locking was overclaimed. R7B.4 closes these remaining
-foundation gaps without starting R7C.
+foundation gaps and corrected R7B–R7B.4 was independently accepted at `c62feb8...`.
+
+R7C consumes that accepted foundation without introducing a generator or provider dependency. It
+adds one provider-neutral exact-result registration service/CLI, the additive execution evidence
+needed for restart-safe storage convergence and a bridge to the existing CatalogueMedia processing
+worker. It does not grant the service Owner authority or add any product-effect transition.
 
 ## Decision
 
@@ -72,6 +81,27 @@ The four downstream concepts — Owner moderation decision, selection, suitabili
 are not recreated. Candidate-registration operations can retain restrictive references to the
 existing media/audit/selection/decision/publication rows when later stages legitimately produce
 them. R7B never populates those result references.
+
+### R7C exact-result registration
+
+R7C adds no HTTP endpoint. An internal operator CLI invokes one application service with typed R7
+identities and expected fingerprints; the receipt token comes only from the process environment.
+The service resolves the fixed `r7-orchestrator` actor, grant and server-derived object keys. Caller
+input cannot choose an actor, authority, grant, bucket or storage key.
+
+Only one exact `prototype_illustration` result is executable. Registration requires a current exact
+Owner, current lawful rights with no superseder/restriction, the exact sealed packet membership,
+completed technical and factual/visual QA, exact receipt-bound bytes and unchanged item facts. It
+creates a CatalogueMedia row with no participant submitter, enqueues the ordinary media processor
+and records the registration atomically. The candidate remains non-public and needs the normal
+Owner approval/selection/suitability/publication workflow.
+
+Migration `20261102_0073` adds exact registration execution facts and append-only storage-stage
+evidence. Exact replay is stable, changed facts conflict, duplicate item/output registration fails
+closed and injected partial failures compensate only exact recorded keys. Because PostgreSQL and
+object storage are not one transaction, storage progress is explicit; successful registration is
+terminal while a later temporary cleanup failure is represented by append-only cleanup-required
+stage evidence and can be retried exactly.
 
 Critical identity, state, checksum, idempotency and authority fields are typed columns with foreign
 keys and checks. JSON is limited to versioned bounded findings/instructions/diagnostics.
@@ -216,8 +246,6 @@ item/cohort publication projector.
 
 ## Deferred to separately authorized packages
 
-- R7C: candidate-registration command/transport and CatalogueMedia convergence, only after
-  independent R7B.4 acceptance and separate authorization.
 - R7D: bounded worker and external/interactive handoff execution.
 - R7E: rights/provenance validation and QA execution.
 - R7F: Reviewer recommendation API/UI and Owner workflow integration.
@@ -225,7 +253,7 @@ item/cohort publication projector.
 - R7H: controlled non-production pilot.
 - R7I: cumulative acceptance.
 
-No provider adapter, public/internal HTTP endpoint, raster operation or pilot is part of R7B.
+No provider adapter, public/internal HTTP endpoint, render operation or pilot is part of R7C.
 
 ## Consequences
 

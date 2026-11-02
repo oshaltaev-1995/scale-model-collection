@@ -360,13 +360,13 @@ route/domain defect must be scoped separately rather than hidden as visual work.
 
 Owner decision requires R7 in the next accumulated release. R7A reconciliation/contract is
 independently accepted at `4ce9b725dfaf8be7cfd553c61ee88466189d3344`. Independent review marked
-R7B, R7B.1 and R7B.2 `NEEDS FIX`. Independent review retained R7B.3's useful corrections but
-required R7B.4 for fresh authorization, non-disclosing replay, packet sealing, exact rights
-authority, UUID parity and honest raw-SQL concurrency semantics. R7B.4 locally closes that bounded
-foundation at implementation SHA `261368b07e629c71e581c7c37105239dc36f2af9` and final
-formatted/tested application SHA `d54454d9c5b86c57cb502ce4895e0bfaf7b98d98`; independent
-acceptance is pending. It does not run
-the factory, register a candidate, call a provider or execute a pilot. The authoritative contract is
+R7B, R7B.1 and R7B.2 `NEEDS FIX`. Independent review retained R7B.3's useful corrections and
+required R7B.4; corrected R7B–R7B.4 was then independently accepted at
+`c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. R7C now implements the bounded registration of one
+exact eligible provider-neutral result into normal CatalogueMedia quarantine and its ordinary
+processing worker. It does not run the factory, call a provider, approve/select/publish, expose a
+new HTTP/UI surface or execute a pilot. R7C is locally complete and pending independent acceptance.
+The authoritative contract is
 [R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
 
 The bounded sequence is:
@@ -375,12 +375,11 @@ The bounded sequence is:
    inventory and provider/authority/rights/retry/cleanup/release contracts are fixed.
 2. **R7B–R7B.4 — Contract/schema/authority implementation and corrective closeout.** R7B, R7B.1
    and R7B.2 were independently `NEEDS FIX`; R7B.3 was locally useful but required R7B.4. The
-   current local checkpoint adds use-time role refresh, authorization-before-resource replay,
-   immutable packet sealing and membership fingerprinting, exact Owner-only rights authority,
-   all-zero UUID parity and a bounded whole-transaction retry contract for raw direct SQL. No
-   provider calls, candidate import or pilot occurred; independent R7B.4 acceptance is pending.
-3. **R7C — Provider-neutral candidate registration/state machine.** Bind exact render results and
-   complete provenance to normal CatalogueMedia quarantine without approval/publication effects.
+   corrected cumulative foundation is independently accepted at `c62feb8...`.
+3. **R7C — Provider-neutral candidate registration/state machine.** Locally implemented from the
+   exact accepted foundation. It binds one exact render result and complete current provenance to
+   normal CatalogueMedia quarantine/processing without approval/publication effects. Additive head
+   `20261102_0073`; independent R7C acceptance is the next gate.
 4. **R7D — Bounded worker and external/interactive handoff.** Export sanitized packets, accept exact
    results, handle timeout/cancellation/resume and preserve backend provider independence.
 5. **R7E — Rights/provenance validation.** Version references/dispositions/packet and instruction
@@ -395,7 +394,8 @@ The bounded sequence is:
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
-separate authorization. Future SHAs are recorded by those authorizations rather than invented in
+separate authorization. R7D therefore remains blocked until R7C is independently accepted and
+separately authorized. Future SHAs are recorded by those authorizations rather than invented in
 R7A. A provider/legal blocker blocks the affected operation or stage and is reported explicitly; it
 does not silently turn the Owner's inclusion decision into `DEFER R7`.
 

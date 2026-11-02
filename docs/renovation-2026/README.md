@@ -3,11 +3,11 @@
 **Programme status:** cumulative R1–R6 repository/application work is independently accepted at
 documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`; R7A is independently accepted at
 `4ce9b725dfaf8be7cfd553c61ee88466189d3344`. R7B, R7B.1 and R7B.2 were independently
-`NEEDS FIX`; independent review also required R7B.4 after the useful R7B.3 correction. R7B.4 is
-the current bounded corrective package, locally `PASS` at functional implementation SHA
-`261368b07e629c71e581c7c37105239dc36f2af9` and final formatted/tested application SHA
-`d54454d9c5b86c57cb502ce4895e0bfaf7b98d98`, pending independent acceptance. The wider programme
-remains `PARTIAL`.
+`NEEDS FIX`; independent review also required R7B.4 after the useful R7B.3 correction. R7B.4 was
+then independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. R7C is the current
+bounded package: provider-neutral registration of one exact eligible R7 result into the normal
+CatalogueMedia quarantine/worker pipeline is implemented locally on `codex/renovation-r7c` and
+awaits independent acceptance. The wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -21,12 +21,13 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7B.4 branch: `codex/renovation-r7b4`, created exactly from final R7B.3 documentation SHA
-  `888522b8808464a940ea678cd018dba4c45ebae5`.
-- Owner decision: **R7 is included in the next accumulated release**. R7B.4 closes only the
-  provider-neutral state/evidence/authority foundation; execution stages remain separately gated.
-- Current repository migration head is `20261101_0072`, the sole additive successor to
-  `20261031_0071`; no programme migration has been applied to production.
+- Current R7C branch: `codex/renovation-r7c`, created exactly from independently accepted R7B.4
+  SHA `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`.
+- Owner decision: **R7 is included in the next accumulated release**. R7C implements only exact
+  provider-neutral candidate registration and normal CatalogueMedia convergence; provider
+  handoff, later execution stages and the pilot remain separately gated.
+- Current repository migration head is `20261102_0073`, the sole additive successor to
+  `20261101_0072`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
 - R1A package commit: `685582b7e990b99c372544a2880cc940e3d1014b`.
 - R1B package commit: `2808de25cbc36c935b5b97de1d28c7324bce69ef`.
@@ -59,7 +60,7 @@ domain and security documents by itself.
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
 - The earlier R2D.2B checkpoint had migration head `20261028_0065`; the current cumulative
-  pre-R7B repository head was `20261031_0071`; current head is `20261101_0072`. No programme
+  pre-R7B repository head was `20261031_0071`; current head is `20261102_0073`. No programme
   migration has been applied to production.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.
@@ -94,9 +95,9 @@ domain and security documents by itself.
   continue, while the next accumulated release gate and any deployment require separate approval.
 - ADR-R2-001's layered basis is retained, ADR-R2-002's per-item foundation is implemented, and the
   polished one-item Owner workspace consumes it. ADR-R2-003's bounded durable Quick Publish and
-  ADR-R2-004's bounded selective publication are implemented. R7A is accepted and R7B is locally
-  corrected through R7B.4 pending independent acceptance; R7C–R7I, R8, accumulated-candidate assembly and
-  deployment still require separate exact-SHA authorization.
+  ADR-R2-004's bounded selective publication are implemented. R7A and corrected R7B–R7B.4 are
+  independently accepted; R7C is locally implemented and pending independent acceptance. R7D–R7I,
+  R8, accumulated-candidate assembly and deployment still require separate exact-SHA authorization.
 
 ## Documents
 
@@ -180,6 +181,11 @@ domain and security documents by itself.
   authority implementation and explicit R7C deferrals.
 - [R7B report](reports/2026-11-01-R7B-contract-schema-authority-foundation.md) — migration,
   security, regression, full-backend and cleanup evidence.
+- [R7C package](packages/R7C-provider-neutral-candidate-registration.md) — exact-result authority,
+  storage/replay/compensation and normal CatalogueMedia convergence contract.
+- [R7C report](reports/2026-11-02-R7C-provider-neutral-candidate-registration.md) — RED,
+  PostgreSQL/Garage/worker, migration, compatibility and cleanup result.
+- [R7C evidence index](evidence/R7C-evidence-index.md) — raw gate, Git, residual and archive index.
 - [Evidence policy](evidence/README.md) — privacy-safe evidence handling and naming.
 
 ## Authority and change control

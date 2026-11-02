@@ -1,10 +1,10 @@
 # R7 Controlled Media Recovery Contract
 
-**Date:** 2026-11-01
+**Date:** 2026-11-02
 
-**Status:** R7A contract independently accepted; original R7B and R7B.1 independently marked
-`NEEDS FIX`; R7B.2 durable-foundation correction locally passes and awaits independent acceptance;
-R7C–R7I not started
+**Status:** R7A contract independently accepted; R7B, R7B.1 and R7B.2 independently marked
+`NEEDS FIX`; R7B.3 foundation correction locally passes and awaits independent acceptance; R7C–R7I
+not started
 
 **Decision:** R7 is included in the next accumulated release by Owner decision
 
@@ -105,6 +105,28 @@ The delete trigger is a runtime invariant, not a claim against a PostgreSQL sche
 unreleased, independently unaccepted and without a shared/non-ephemeral consumer. R7B.2 makes no
 provider, raster/media/storage, candidate-registration executor, endpoint/UI, pilot or production
 change and does not authorize R7C. **[directly verified]**
+
+### 2.4 R7B.3 exact Owner/phase/replay checkpoint
+
+Independent review marked R7B.2 `NEEDS FIX` while retaining its database-owned audit, ordinary
+replay, outcome, lineage, correction-ceiling and deletion guarantees. R7B.3 starts exactly from
+`3dca538dd105d4f31959a59c035ef7cb298f1f66`; tested implementation/tests SHA is
+`10cf67691131713db1b5d1ac3c1d79c16d8a1cd8`. Independent acceptance remains pending.
+**[source-confirmed] [migration/schema-confirmed] [test-confirmed]**
+
+R7B.3 binds every Owner operation to the current active role and the job's exact
+`authorized_owner_user_id`, revalidates Owner/Reviewer role at actor creation and use, and applies a
+fail-closed parent-phase allowlist. Forward service/worker work and correction consumption require
+`running`; compensation is limited to cancellation/terminal phases. Repository and PostgreSQL
+child writes serialize on the parent row. **[source-confirmed] [migration/schema-confirmed]
+[test-confirmed]**
+
+Compound correction replay resolves the immutable receipt/successor before current execution
+gates, while a new mutation remains phase-locked. Exact identity binds both actors, lineage, grant,
+correlation, fingerprints, version, ordinal, packet checksum, ceilings and successor facts.
+Job-create replay also binds actor and correlation. No endpoint, provider, raster/storage,
+candidate executor, UI, pilot or production action is added. **[directly verified]
+[test-confirmed]**
 
 ## 3. Reconciliation result
 
@@ -480,7 +502,7 @@ later stage starts from the exact independently accepted final SHA of its predec
 | Stage                                    | Goal and allowed changes                                                                        | Forbidden / impact                                                            | Entry criteria                                                             | Exit/evidence/stop                                                                                                                             |
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | R7B Contract/schema/authority            | additive schema, enums, repository/service interfaces, service-operation auth; update ADRs      | no provider call, raster import, pilot or publication; schema/security impact | exact accepted R7A SHA; contract accepted; one planned Alembic successor   | upgrade/downgrade, one head/no drift, role denial matrix, model/repository tests, docs/evidence; stop if service isolation cannot be proven    |
-| R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence  | no render/provider adapter; no approve/select/suitable/publish                | exact independently accepted R7B.2 SHA                                     | real PostgreSQL+storage+worker registration, idempotency/conflict/restart/atomic cleanup, manual parity; independent review                    |
+| R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence  | no render/provider adapter; no approve/select/suitable/publish                | exact independently accepted R7B.3 SHA                                     | real PostgreSQL+storage+worker registration, idempotency/conflict/restart/atomic cleanup, manual parity; independent review                    |
 | R7D Bounded worker/handoff               | sanitized packet export, interactive/external receipt, operation allowlist, cancellation/resume | backend generator calls, broad provider credentials, unattended bulk run      | exact accepted R7C SHA                                                     | stubbed provider contract tests, lease/restart/cancel/timeout, zero private data, operator status; stop on credential/runtime coupling         |
 | R7E Rights/provenance validation         | versioned references/dispositions/packet and instruction checksums, legal-review blockers       | no permissive default or historical backfill without evidence                 | exact accepted R7D SHA                                                     | unknown/forbidden negative tests, correction versioning, qualified-review queue, DTO privacy; independent review                               |
 | R7F Reviewer/Owner workflow              | Reviewer recommendation UI/API and Owner review integration; fence legacy reviewer mutation     | no reviewer product-effect write, UI auto-publication or new publication path | exact accepted R7E SHA                                                     | direct Reviewer/Owner security tests, stale fingerprints, audit lineage, existing Owner/manual regressions; independent review                 |
@@ -488,11 +510,11 @@ later stage starts from the exact independently accepted final SHA of its predec
 | R7H Controlled non-production pilot      | execute ≤10 isolated subjects through interactive handoff and all required lifecycle cases      | no production/real-data mutation, no automatic publication, no CI live calls  | exact accepted R7G SHA; explicit pilot authorization; legal cases resolved | original manifests/logs/checksums, role/audit/cleanup proof, manual fallback/provider-outage case, zero residuals; stop on any release blocker |
 | R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA             | no new behavior, release assembly, R8 or deployment                           | exact accepted R7H SHA                                                     | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                          |
 
-Original R7B and R7B.1 were independently marked `NEEDS FIX`. R7B.2 preserves the R7B.1 corrections
-and locally closes the remaining durable audit/replay/grant/authority/concurrency/deletion findings
-at tested application/tests SHA `55946db978be6eca815edcfdb64c3ac7d0af485d`. Independent R7B.2
-acceptance is pending. R7C has not started and must be separately authorized from the exact
-independently accepted R7B.2 checkpoint.
+R7B, R7B.1 and R7B.2 were independently marked `NEEDS FIX`. R7B.3 preserves their useful
+corrections and locally closes exact Owner/current-role, parent-phase, generic parent/child
+serialization, compound replay and create-job identity findings at tested application/tests SHA
+`10cf67691131713db1b5d1ac3c1d79c16d8a1cd8`. Independent R7B.3 acceptance is pending. R7C has not
+started and must be separately authorized from the exact independently accepted R7B.3 checkpoint.
 
 Each stage uses focused commits and a separate branch, documents application/harness/documentation
 SHAs, cleans exact isolated fixtures and stops for independent review. Deployment relevance is

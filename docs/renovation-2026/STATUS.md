@@ -1,20 +1,20 @@
 # Renovation Programme Status
 
-**As of:** 2026-11-01
+**As of:** 2026-11-02
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7B.2 durable audit, replay, grant and transition-parity closeout — local
-`PASS` on `codex/renovation-r7b2`, based exactly on final R7B.1 SHA
-`88900daf5a98659bb92046bb6e2a6d8a68f01c54`. Independent review marked both original R7B and
-R7B.1 `NEEDS FIX`. R7B.2 tested application/tests SHA is
-`55946db978be6eca815edcfdb64c3ac7d0af485d`; sole/current Alembic head remains corrected
-unreleased `20261101_0072`. PostgreSQL now owns exact immutable transition receipts; authorized
-historical replay, actor/authority parity, job grant/state, correction/cancellation serialization
-and durable deletion fences fail closed. It performs no provider call, render, raster/storage
-ingress, candidate registration execution, publication or pilot. Independent R7B.2 acceptance is
-pending. Owner has decided that R7 is included in the next accumulated release. Stop boundary
-active.
+**Current package:** R7B.3 exact Owner binding, parent-phase serialization and compound replay
+closeout — local `PASS` on `codex/renovation-r7b3`, based exactly on final R7B.2 SHA
+`3dca538dd105d4f31959a59c035ef7cb298f1f66`. Independent review marked R7B, R7B.1 and R7B.2
+`NEEDS FIX`. R7B.3 RED SHA is `69996c886d5c0644ad0f3bbefef9a45595d6210f`; tested
+application/tests SHA is `10cf67691131713db1b5d1ac3c1d79c16d8a1cd8`; sole/current Alembic
+head remains corrected unreleased `20261101_0072`. Exact authorized-Owner/current-role checks,
+fail-closed parent phases, parent/child serialization, compound historical replay and exact
+job-create replay now agree in Python and PostgreSQL. It performs no provider call, render,
+raster/storage ingress, candidate registration execution, publication or pilot. Independent R7B.3
+acceptance is pending. Owner has decided that R7 is included in the next accumulated release. Stop
+boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -95,12 +95,13 @@ package `PARTIAL`; R6E.3 retains that exact application and closes authority/led
 cumulative R6 is independently accepted at documentation SHA `64e208ac...`; R7A is independently
 accepted at `4ce9b72...`; original R7B at tested application/test SHA `ac7b32a...` was independently
 marked `NEEDS FIX`; R7B.1 at tested application/tests SHA `82d4629...` was also independently
-marked `NEEDS FIX`; R7B.2 preserves its corrections and closes the remaining foundation defects at
-tested application/tests SHA `55946db...`; independent R7B.2 acceptance is pending; not merged or
-deployed
+marked `NEEDS FIX`; R7B.2 at tested application/tests SHA `55946db...` was independently marked
+`NEEDS FIX`; R7B.3 preserves their useful corrections and closes the remaining foundation defects
+at tested application/tests SHA `10cf676...`; independent R7B.3 acceptance is pending; not merged
+or deployed
 
-**Next gate:** independent acceptance of the exact R7B.2 checkpoint. R7C candidate registration may
-start only from the independently accepted R7B.2 SHA and under separate authorization. R8,
+**Next gate:** independent acceptance of the exact R7B.3 checkpoint. R7C candidate registration may
+start only from the independently accepted R7B.3 SHA and under separate authorization. R8,
 accumulated-candidate assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -1933,6 +1934,35 @@ raster/media/storage ingress, candidate-registration executor, endpoint/UI or pi
 unchanged, `NOT TESTED` and `NOT DEPLOYED`. R7C has not started and requires independent R7B.2
 acceptance plus separate exact-SHA authorization.
 
+## R7B.3 Exact Owner, parent-phase serialization and compound replay outcome
+
+Independent review retained R7B.2's database-owned audit, ordinary replay, mandatory outcomes,
+lineage and deletion fences but marked it `NEEDS FIX`. R7B.3 starts exactly from
+`3dca538dd105d4f31959a59c035ef7cb298f1f66`. RED tests were committed at
+`69996c886d5c0644ad0f3bbefef9a45595d6210f`; tested implementation/tests SHA is
+`10cf67691131713db1b5d1ac3c1d79c16d8a1cd8`.
+
+PostgreSQL and Python now require a current active role and exact job-authorized Owner for every
+Owner operation. Reviewer remains current-role recommendation-only. Forward child work and
+correction consumption require a `running` parent; compensation is limited to cancellation or
+terminal phases. Repository and direct SQL paths lock the parent job before child mutation, and
+two-session tests prove both parent-first and child-first orderings without partial commits.
+
+Compound correction replay authorizes and resolves its immutable receipt/successor before current
+execution gates. Exact retry after later parent state returns one replay with no extra attempt or
+audit; every changed actor, lineage, grant, correlation, fingerprint, version, ordinal, checksum,
+ceiling or successor fact conflicts. Job-create replay also binds actor and audit correlation.
+
+Migration `20261101_0072` remains sole/current and is corrected in place because it is still
+unreleased, unaccepted, undeployed and without a shared/non-ephemeral consumer. Final R7B.3 tests
+are `54 passed`; focused R7/Reviewer/factory/migration tests are `118 passed`; complete backend is
+`1995 passed, 16 skipped, 2 inherited warnings`; Ruff, mypy and migration gates pass.
+
+R7B.3 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. It adds no provider/generation,
+raster/media/storage ingress, candidate-registration executor, endpoint/UI or pilot. Production is
+unchanged, `NOT TESTED` and `NOT DEPLOYED`. R7C has not started and requires independent R7B.3
+acceptance plus separate exact-SHA authorization.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -1983,8 +2013,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7B.2 and normal branch push. Independent R7B.2 acceptance is the next gate. R7C requires
-a separate authorization pinned to the accepted R7B.2 SHA. R8, accumulated-candidate
+Stop after R7B.3 and normal branch push. Independent R7B.3 acceptance is the next gate. R7C requires
+a separate authorization pinned to the accepted R7B.3 SHA. R8, accumulated-candidate
 assembly, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

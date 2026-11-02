@@ -2,9 +2,10 @@
 
 **Programme status:** cumulative R1–R6 repository/application work is independently accepted at
 documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`; R7A is independently accepted at
-`4ce9b725dfaf8be7cfd553c61ee88466189d3344`. R7B is the current bounded implementation package,
-locally `PASS` at tested application/test SHA `ac7b32aa4ee40b6da60a7dd56d38a9a88a467227`
-and pending independent acceptance. The wider programme remains `PARTIAL`.
+`4ce9b725dfaf8be7cfd553c61ee88466189d3344`. R7B, R7B.1 and R7B.2 were independently
+`NEEDS FIX`; R7B.3 is the current bounded corrective package, locally `PASS` at tested
+application/test SHA `10cf67691131713db1b5d1ac3c1d79c16d8a1cd8` and pending independent
+acceptance. The wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -18,9 +19,9 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7B branch: `codex/renovation-r7b`, created exactly from accepted R7A SHA
-  `4ce9b725dfaf8be7cfd553c61ee88466189d3344`.
-- Owner decision: **R7 is included in the next accumulated release**. R7B implements only the
+- Current R7B.3 branch: `codex/renovation-r7b3`, created exactly from final R7B.2 SHA
+  `3dca538dd105d4f31959a59c035ef7cb298f1f66`.
+- Owner decision: **R7 is included in the next accumulated release**. R7B.3 completes only the
   provider-neutral state/evidence/authority foundation; execution stages remain separately gated.
 - Current repository migration head is `20261101_0072`, the sole additive successor to
   `20261031_0071`; no programme migration has been applied to production.

@@ -1,12 +1,13 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **CORRECTED BY R7B.2; PENDING INDEPENDENT ACCEPTANCE**
-Date: 2026-11-01
+Status: **CORRECTED BY R7B.3; PENDING INDEPENDENT ACCEPTANCE**
+Date: 2026-11-02
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2 corrective closeouts
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3 corrective closeouts
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
+R7B.3 base: `3dca538dd105d4f31959a59c035ef7cb298f1f66`
 
 ## Context
 
@@ -30,6 +31,12 @@ durable transition history, audit creation remained repository-optional, SQL out
 NULL, actor/authority meanings diverged, child grants/parent lifecycle were incomplete, correction
 consumption raced cancellation and durable mutable rows remained deletable. R7B.2 closes those
 remaining foundation defects while preserving the R7B.1 corrections. R7C remains unstarted.
+
+Independent review then marked R7B.2 `NEEDS FIX`: its structural actor pair did not bind Owner
+operations to the job's exact authorized Owner or revalidate current user role; permissive parent
+phases admitted forward work; most child mutations were not serialized with parent transitions;
+compound correction replay applied current phase before historical receipt resolution; and
+job-create replay omitted actor/correlation facts. R7B.3 closes these gaps without starting R7C.
 
 ## Decision
 
@@ -70,6 +77,12 @@ keys and checks. JSON is limited to versioned bounded findings/instructions/diag
 - Actor kind and authority kind are exact pairs: user with Owner/Reviewer, service with bounded
   service, worker with bounded worker, and system recovery with system recovery. Mixed pairs fail
   before operation/edge checks.
+- An Owner actor can be created only for a current active Owner Admin, and a Reviewer actor only for
+  a current active Catalogue Reviewer. Every later user-authored operation rechecks current status
+  and role; an immutable actor snapshot does not retain authority after revocation.
+- Every Owner-authored operation for an existing job additionally requires
+  `actor.user_id = job.authorized_owner_user_id`, the exact Owner operation family and exact job
+  lineage. Rights evidence resolves that job through source reference and subject identity.
 - The internal policy is deny-by-default. It binds actor kind/identity, operation kind, exact job,
   exact resource, expected state/version, request fingerprint, authorization/manifest reference and
   audit correlation. It does not issue Owner credentials or expose participant/private-media APIs.
@@ -125,6 +138,19 @@ ordinal `+1`, a ceiling no wider than the job and a restrictive correction link.
 deferred constraints reject zero or multiple successors. Two-session tests prove both
 cancellation-first and consume-first orderings without partial mutation.
 
+Parent phase is an explicit fail-closed operation allowlist. Narrow Owner evidence preparation is
+allowed before execution; service/worker forward work and correction consumption require
+`running`; `paused` permits only listed Owner human decisions plus resume/cancel; cancellation and
+terminal phases permit compensation only. Cleanup/rollback cannot revive a job. Repository and
+PostgreSQL direct-write paths lock the parent job before evaluating phase and mutating a child.
+
+Compound correction replay authorizes exact actors/scope, resolves the immutable consumed receipt
+and exact successor, and only then applies current-phase gates to a genuinely new mutation. Its
+identity binds both actors, all lineage IDs, grant, correlation, request/transition fingerprints,
+version, ordinal, packet checksum, ceilings and successor command facts. Exact replay after later
+pause/cancellation/terminal state creates no new attempt or audit. Job-create replay likewise binds
+the created-by actor and audit correlation; neither is trace-only.
+
 ## Checksums and versioning
 
 - `reference_record_checksum` is mandatory and binds canonical URL/local identifier, source
@@ -151,7 +177,7 @@ to URL normalization. No stored historical checksum is rewritten by R7B.1.
 One migration, `20261101_0072`, succeeds `20261031_0071`. It creates only the R7 foundation tables,
 constraints, indexes and scoped validation functions/triggers. The migration was unreleased,
 independently unaccepted and not deployed; the isolated bases that had received its old forms were
-destroyed. R7B.1 and R7B.2 therefore correct `0072` in place rather than manufacturing a
+destroyed. R7B.1, R7B.2 and R7B.3 therefore correct `0072` in place rather than manufacturing a
 compensating `0073`. No
 shared/non-ephemeral dependency on the old form was found. No historical row is backfilled.
 Downgrade drops only that additive scope and cannot alter R6/R7A data. PostgreSQL fresh upgrade,
@@ -163,9 +189,10 @@ job/item/subject/packet/reference/rights/attempt/handoff/result/QA/correction/re
 lineage. Repository validation remains defense in depth, not the only protection.
 
 Every mutable child authorization reference must equal the parent job grant. Forward handoff,
-attempt, result, correction, QA and registration work is denied after `cancel_requested`,
-`cancelled`, `completed` or `failed`. Cleanup/rollback remain separate explicit compensation FSMs
-and cannot revive the parent job. PostgreSQL also owns exact transition-audit insertion and rejects
+attempt, result, correction consumption, QA and registration work requires a `running` parent;
+`draft`, `ready`, `paused`, `cancel_requested`, `cancelled`, `completed` and `failed` fail closed.
+Cleanup/rollback remain separate explicit compensation FSMs in cancel/terminal phases and cannot
+revive the parent job. PostgreSQL also owns exact transition-audit insertion and rejects
 forged receipts. All 18 R7 tables reject ordinary hard DELETE. This does not claim protection from
 a schema owner disabling triggers or using `TRUNCATE`; a distinct least-privilege runtime database
 role is not yet proven.
@@ -180,7 +207,7 @@ item/cohort publication projector.
 ## Deferred to separately authorized packages
 
 - R7C: candidate-registration command/transport and CatalogueMedia convergence, only after
-  independent R7B.2 acceptance and separate authorization.
+  independent R7B.3 acceptance and separate authorization.
 - R7D: bounded worker and external/interactive handoff execution.
 - R7E: rights/provenance validation and QA execution.
 - R7F: Reviewer recommendation API/UI and Owner workflow integration.

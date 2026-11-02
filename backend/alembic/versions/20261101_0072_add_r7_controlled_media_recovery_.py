@@ -328,8 +328,7 @@ def upgrade() -> None:
         ),
         sa.CheckConstraint("octet_length(packet_checksum) = 32", name="ck_packet_checksum_sha256"),
         sa.CheckConstraint(
-            "reference_set_fingerprint IS NULL OR "
-            "octet_length(reference_set_fingerprint) = 32",
+            "reference_set_fingerprint IS NULL OR octet_length(reference_set_fingerprint) = 32",
             name="ck_reference_set_fingerprint_sha256",
         ),
         sa.CheckConstraint(

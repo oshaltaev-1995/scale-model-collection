@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import importlib
+import os
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
 from io import BytesIO
@@ -14,21 +15,25 @@ from uuid import uuid4
 import pytest
 from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
-from sqlalchemy import func, select
-from tests.integration.test_private_media import MemoryStorage
+from sqlalchemy import func, select, text
+from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
+from tests.integration.test_private_media import MemoryStorage, NullEmail
 from tests.integration.test_r7_foundation import _actor, _owner_and_item, _transition
 
+from scale_model_collection.catalogue_media import catalogue_media_keys
 from scale_model_collection.catalogue_media_review import (
     item_facts_fingerprint,
     public_rows_from_cohort_publications,
 )
 from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.jobs import Worker
 from scale_model_collection.models import (
     BackgroundJob,
     CatalogueItem,
     CatalogueItemMediaDecision,
     CatalogueItemMediaSelection,
     CatalogueMedia,
+    CatalogueMediaDerivative,
     CatalogueMediaItemPublication,
     User,
 )
@@ -48,6 +53,8 @@ from scale_model_collection.r7_media_recovery import (
     canonical_reference_record_checksum,
 )
 from scale_model_collection.r7_models import (
+    R7CandidateRegistrationOperation,
+    R7CandidateRegistrationStageEvent,
     R7ExternalResultReceipt,
     R7FactualVisualQaResult,
     R7GenerationPacket,
@@ -60,8 +67,26 @@ from scale_model_collection.r7_models import (
     R7SubjectIdentityVersion,
     R7TechnicalQaResult,
 )
+from scale_model_collection.storage import (
+    ObjectStorage,
+    S3ObjectStorage,
+    StorageError,
+    StorageNotFound,
+)
 
 pytest_plugins = ("tests.integration.test_r7_foundation",)
+
+
+class FailTemporaryDeleteOnceStorage(MemoryStorage):
+    def __init__(self) -> None:
+        super().__init__()
+        self.failed = False
+
+    async def delete(self, *, key: str) -> None:
+        if key.startswith("r7-results/") and not self.failed:
+            self.failed = True
+            raise StorageError("synthetic exact-key cleanup interruption")
+        await super().delete(key=key)
 
 
 @pytest.fixture
@@ -89,7 +114,7 @@ def r7c_settings() -> Settings:
     )
 
 
-def _jpeg(colour: str = "terracotta") -> bytes:
+def _jpeg(colour: str = "#a65a44") -> bytes:
     image = Image.new("RGB", (120, 80), colour)
     output = BytesIO()
     image.save(output, format="JPEG")
@@ -99,7 +124,7 @@ def _jpeg(colour: str = "terracotta") -> bytes:
 async def _r7c_graph(
     database,  # type: ignore[no-untyped-def]
     api: ModuleType,
-    storage: MemoryStorage,
+    storage: ObjectStorage,
     *,
     body: bytes | None = None,
     rights_disposition: str = "allowed",
@@ -516,7 +541,7 @@ async def _r7c_graph(
             subject_identity_version_id=subject.id,
             generation_packet_id=packet.id,
             external_result_id=result.id,
-            subject_fingerprint=facts,
+            subject_fingerprint=subject.identity_fingerprint,
             packet_checksum=packet.packet_checksum,
             result_checksum=checksum,
             ruleset_version="r7c-factual-v1",
@@ -571,7 +596,7 @@ async def _r7c_graph(
             temporary_object_receipt_token=receipt_token,
         )
         temp_key = api.r7_temporary_result_key(job.id, result.id)
-    storage.objects[temp_key] = body
+    await storage.put(key=temp_key, body=body, content_type="image/jpeg")
     return SimpleNamespace(
         owner_id=owner_id,
         item_id=item_id,
@@ -609,8 +634,20 @@ async def test_r7c_success_replay_converges_without_product_effects(
     async with r7_database.sessions() as session:
         media = await session.get(CatalogueMedia, result.catalogue_media_id)
         job = await session.get(BackgroundJob, result.processing_job_id)
+        operation = await session.get(R7CandidateRegistrationOperation, result.registration_id)
+        actor = (
+            await session.get(R7OperationActor, operation.created_by_actor_id)
+            if operation is not None
+            else None
+        )
         assert media is not None and media.processing_status == "quarantined"
+        assert media.submitter_user_id is None
         assert job is not None and job.kind == "process_catalogue_media"
+        assert operation is not None and operation.catalogue_media_id == media.id
+        assert actor is not None
+        assert actor.actor_kind == "service"
+        assert actor.authority_kind == "bounded_service"
+        assert actor.non_user_identity == "r7-orchestrator"
         assert await session.scalar(select(func.count()).select_from(CatalogueMedia)) == 1
         assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == 1
         assert (
@@ -623,7 +660,12 @@ async def test_r7c_success_replay_converges_without_product_effects(
             await session.scalar(select(func.count()).select_from(CatalogueMediaItemPublication))
             == 0
         )
-        assert await public_rows_from_cohort_publications(session, [graph.item_id]) == {}
+        assert (
+            await public_rows_from_cohort_publications(
+                session, [graph.item_id], derivative_kind="thumbnail"
+            )
+            == {}
+        )
 
 
 @pytest.mark.integration
@@ -772,6 +814,51 @@ async def test_r7c_stale_item_and_revoked_owner_do_not_create_intent(
 
 
 @pytest.mark.integration
+async def test_r7c_fresh_authorization_is_rechecked_at_atomic_media_commit(
+    r7_database,
+    r7c_api: ModuleType,
+    r7c_settings: Settings,  # type: ignore[no-untyped-def]
+) -> None:
+    storage = MemoryStorage()
+    graph = await _r7c_graph(r7_database, r7c_api, storage)
+    changed = False
+
+    async def invalidate(name: str) -> None:
+        nonlocal changed
+        if name != "before_media_commit" or changed:
+            return
+        changed = True
+        async with r7_database.sessions.begin() as session:
+            item = await session.get(CatalogueItem, graph.item_id)
+            assert item is not None
+            item.name = "Changed between copy and atomic commit"
+
+    service = r7c_api.R7CandidateRegistrationService(
+        r7_database.sessions,
+        storage,
+        r7c_settings,
+        checkpoint=invalidate,
+    )
+    with pytest.raises(r7c_api.R7CandidateRegistrationError, match="item_facts_stale"):
+        await service.register(graph.command)
+
+    async with r7_database.sessions() as session:
+        operation = await session.scalar(
+            select(R7CandidateRegistrationOperation).where(
+                R7CandidateRegistrationOperation.idempotency_key == graph.command.idempotency_key
+            )
+        )
+        assert operation is not None and operation.state == "failed"
+        assert operation.catalogue_media_id is None
+        assert await session.scalar(select(func.count()).select_from(CatalogueMedia)) == 0
+        assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == 0
+        quarantine_key = operation.intended_quarantine_storage_key
+        assert quarantine_key is not None
+    assert graph.temp_key not in storage.objects
+    assert quarantine_key not in storage.objects
+
+
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "checkpoint",
     [
@@ -835,6 +922,59 @@ async def test_r7c_duplicate_output_is_explicit_and_does_not_multiply_media(
 
 
 @pytest.mark.integration
+async def test_r7c_existing_manual_checksum_is_not_registered_again(
+    r7_database,
+    r7c_api: ModuleType,
+    r7c_settings: Settings,  # type: ignore[no-untyped-def]
+) -> None:
+    storage = MemoryStorage()
+    graph = await _r7c_graph(r7_database, r7c_api, storage)
+    manual_id = uuid4()
+    now = datetime.now(UTC)
+    async with r7_database.sessions.begin() as session:
+        session.add(
+            CatalogueMedia(
+                id=manual_id,
+                catalogue_item_id=graph.item_id,
+                original_target_catalogue_item_id=graph.item_id,
+                submitter_user_id=graph.owner_id,
+                quarantine_storage_key=f"catalogue-media/quarantine/{graph.owner_id}/{manual_id}",
+                original_storage_key=f"catalogue-media/originals/{manual_id}/original",
+                original_filename="manual-existing.jpg",
+                declared_media_type="image/jpeg",
+                detected_media_type="image/jpeg",
+                byte_size=len(graph.body),
+                width=64,
+                height=48,
+                content_sha256=graph.command.output_checksum,
+                processing_status="pending_review",
+                content_kind="prototype_illustration",
+                prototype_granularity="exact_modification",
+                rights_basis="generated",
+                rights_declaration_version="catalogue-media-rights-v1",
+                rights_declared_at=now,
+                rights_confirmed=True,
+                evidence_note="Synthetic existing manual candidate",
+                attribution_required=False,
+                sort_order=0,
+                is_primary=False,
+                upload_expires_at=now + timedelta(hours=1),
+                review_fingerprint=hashlib.sha256(b"manual-existing").digest(),
+            )
+        )
+    service = r7c_api.R7CandidateRegistrationService(r7_database.sessions, storage, r7c_settings)
+    with pytest.raises(r7c_api.R7CandidateRegistrationError, match="output_already_registered"):
+        await service.register(graph.command)
+    async with r7_database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(CatalogueMedia)) == 1
+        assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == 0
+        assert (
+            await session.scalar(select(func.count()).select_from(R7CandidateRegistrationOperation))
+            == 0
+        )
+
+
+@pytest.mark.integration
 async def test_r7c_request_has_no_caller_supplied_authority_or_storage_key(
     r7c_api: ModuleType,
 ) -> None:
@@ -851,3 +991,158 @@ async def test_r7c_request_has_no_caller_supplied_authority_or_storage_key(
             "temporary_storage_key",
         }
     )
+
+
+@pytest.mark.integration
+async def test_r7c_exact_cleanup_failure_is_durable_and_replay_recovers(
+    r7_database,
+    r7c_api: ModuleType,
+    r7c_settings: Settings,  # type: ignore[no-untyped-def]
+) -> None:
+    storage = FailTemporaryDeleteOnceStorage()
+    graph = await _r7c_graph(r7_database, r7c_api, storage)
+    service = r7c_api.R7CandidateRegistrationService(r7_database.sessions, storage, r7c_settings)
+    with pytest.raises(r7c_api.R7CandidateRegistrationError, match="temporary_cleanup_required"):
+        await service.register(graph.command)
+    assert graph.temp_key in storage.objects
+    recovered = await service.register(graph.command)
+    assert recovered.registration_state == "registered"
+    assert graph.temp_key not in storage.objects
+    async with r7_database.sessions() as session:
+        events = list(
+            await session.scalars(
+                select(R7CandidateRegistrationStageEvent).order_by(
+                    R7CandidateRegistrationStageEvent.created_at,
+                    R7CandidateRegistrationStageEvent.id,
+                )
+            )
+        )
+        assert {event.event_type for event in events} >= {
+            "cleanup_required",
+            "source_deleted",
+        }
+        assert await session.scalar(select(func.count()).select_from(CatalogueMedia)) == 1
+        assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == 1
+
+
+@pytest.mark.integration
+async def test_r7c_private_packet_marker_fails_before_intent(
+    r7_database,
+    r7c_api: ModuleType,
+    r7c_settings: Settings,  # type: ignore[no-untyped-def]
+) -> None:
+    storage = MemoryStorage()
+    graph = await _r7c_graph(r7_database, r7c_api, storage)
+    async with r7_database.engine.begin() as connection:
+        await connection.execute(text("ALTER TABLE r7_generation_packets DISABLE TRIGGER USER"))
+        try:
+            await connection.execute(
+                text(
+                    "UPDATE r7_generation_packets "
+                    "SET packet_json = jsonb_build_object('private_media', 'forbidden') "
+                    "WHERE id = :packet_id"
+                ),
+                {"packet_id": graph.packet_id},
+            )
+        finally:
+            await connection.execute(text("ALTER TABLE r7_generation_packets ENABLE TRIGGER USER"))
+    service = r7c_api.R7CandidateRegistrationService(r7_database.sessions, storage, r7c_settings)
+    with pytest.raises(r7c_api.R7CandidateRegistrationError, match="packet_not_eligible"):
+        await service.register(graph.command)
+    async with r7_database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count()).select_from(R7CandidateRegistrationStageEvent)
+            )
+            == 0
+        )
+
+
+@pytest.mark.integration
+async def test_r7c_real_garage_and_normal_worker_convergence(
+    r7_database,
+    r7c_api: ModuleType,  # type: ignore[no-untyped-def]
+) -> None:
+    bucket = isolated_s3_bucket()
+    endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
+    access_key = os.getenv("SMC_S3_ACCESS_KEY")
+    secret_key = os.getenv("SMC_S3_SECRET_KEY")
+    if not endpoint or not access_key or not secret_key:
+        pytest.skip("configure the isolated Garage service for R7C storage proof")
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(isolated_database_url()),
+        public_app_url=AnyHttpUrl("http://testserver"),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+        worker_id="r7c-real-worker",
+        worker_lease_seconds=10,
+        s3_endpoint_url=AnyHttpUrl(endpoint),
+        s3_public_endpoint_url=AnyHttpUrl(os.getenv("SMC_S3_PUBLIC_ENDPOINT_URL", endpoint)),
+        s3_region=os.getenv("SMC_S3_REGION", "garage"),
+        s3_bucket=bucket,
+        s3_access_key=SecretStr(access_key),
+        s3_secret_key=SecretStr(secret_key),
+        s3_manage_bucket=True,
+    )
+    storage = S3ObjectStorage(settings)
+    await storage.ensure_bucket(allowed_origin="http://testserver")
+    graph = await _r7c_graph(r7_database, r7c_api, storage)
+    service = r7c_api.R7CandidateRegistrationService(r7_database.sessions, storage, settings)
+    result = await service.register(graph.command)
+    async with r7_database.sessions() as session:
+        operation = await session.get(R7CandidateRegistrationOperation, result.registration_id)
+        assert operation is not None
+        quarantine = operation.intended_quarantine_storage_key
+        assert quarantine is not None
+    _unused_quarantine, original, derivatives = catalogue_media_keys(
+        result.catalogue_media_id, operation.created_by_actor_id
+    )
+    exact_keys = [graph.temp_key, quarantine, original, *derivatives.values()]
+    try:
+        worker = Worker(
+            r7_database.sessions,
+            settings,
+            NullEmail(),  # type: ignore[arg-type]
+            storage,
+            worker_id="r7c-real-worker:one",
+        )
+        assert await worker.run_once() is True
+        async with r7_database.sessions() as session:
+            media = await session.get(CatalogueMedia, result.catalogue_media_id)
+            job = await session.get(BackgroundJob, result.processing_job_id)
+            derivative_rows = list(
+                await session.scalars(
+                    select(CatalogueMediaDerivative).where(
+                        CatalogueMediaDerivative.catalogue_media_id == result.catalogue_media_id
+                    )
+                )
+            )
+            assert media is not None and media.processing_status == "pending_review"
+            assert job is not None and job.status == "succeeded"
+            assert {row.kind for row in derivative_rows} == {
+                "thumbnail",
+                "gallery",
+                "detail",
+            }
+            assert (
+                await public_rows_from_cohort_publications(
+                    session, [graph.item_id], derivative_kind="thumbnail"
+                )
+                == {}
+            )
+        with pytest.raises(StorageNotFound):
+            await storage.head(key=graph.temp_key)
+        with pytest.raises(StorageNotFound):
+            await storage.head(key=quarantine)
+        assert (await storage.head(key=original)).byte_size == len(graph.body)
+        for key in derivatives.values():
+            assert (await storage.head(key=key)).byte_size > 0
+    finally:
+        for key in exact_keys:
+            await storage.delete(key=key)
+        for key in exact_keys:
+            with pytest.raises(StorageNotFound):
+                await storage.head(key=key)

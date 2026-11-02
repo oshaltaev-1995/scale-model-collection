@@ -29,6 +29,7 @@ from scale_model_collection.catalogue_media import (
     approved_primary_rows,
     catalogue_media_keys,
     declarations_match,
+    enqueue_catalogue_media_processing,
     promote_primary_fallback,
     review_row,
     rights_declaration_fingerprint,
@@ -982,14 +983,11 @@ async def finalize_catalogue_media(
                         quick_intent.current_step = "processing"
                         quick_intent.error_code = None
                         quick_intent.finalized_at = database_time
-                    _enqueue_job(
+                    enqueue_catalogue_media_processing(
                         session,
-                        kind="process_catalogue_media",
-                        idempotency_key=f"catalogue-media-process:{row.id}",
-                        payload={
-                            "catalogue_media_id": str(row.id),
-                            "submitter_user_id": str(auth.user.id),
-                        },
+                        media_id=row.id,
+                        submitter_user_id=auth.user.id,
+                        storage_namespace_id=auth.user.id,
                         run_after=utcnow(),
                         settings=settings,
                     )

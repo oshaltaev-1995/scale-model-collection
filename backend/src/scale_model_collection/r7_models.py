@@ -733,6 +733,12 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
     __table_args__ = (
         UniqueConstraint("idempotency_key", name="uq_r7_registration_idempotency"),
         UniqueConstraint("catalogue_media_id", name="uq_r7_registration_media"),
+        UniqueConstraint("intended_catalogue_media_id", name="uq_r7_registration_intended_media"),
+        UniqueConstraint("intended_processing_job_id", name="uq_r7_registration_intended_job"),
+        UniqueConstraint("temporary_storage_key", name="uq_r7_registration_temporary_key"),
+        UniqueConstraint(
+            "intended_quarantine_storage_key", name="uq_r7_registration_quarantine_key"
+        ),
         CheckConstraint("schema_version > 0", name="ck_r7_registration_schema_version"),
         CheckConstraint("lock_version > 0", name="ck_r7_registration_lock_version"),
         CheckConstraint(
@@ -751,6 +757,28 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
             name="ck_r7_registration_r7b_no_product_effect",
         ),
         CheckConstraint(
+            "(operation_version = 'r7b-foundation-v1' AND "
+            "subject_identity_version_id IS NULL AND generation_packet_id IS NULL AND "
+            "render_attempt_id IS NULL AND expected_byte_size IS NULL AND "
+            "expected_media_type IS NULL AND content_kind IS NULL AND "
+            "prototype_granularity IS NULL AND temporary_receipt_fingerprint IS NULL AND "
+            "temporary_storage_key IS NULL AND intended_quarantine_storage_key IS NULL AND "
+            "intended_catalogue_media_id IS NULL AND intended_processing_job_id IS NULL) OR "
+            "(operation_version = 'r7c-registration-v1' AND "
+            "subject_identity_version_id IS NOT NULL AND generation_packet_id IS NOT NULL AND "
+            "render_attempt_id IS NOT NULL AND expected_byte_size > 0 AND "
+            "expected_media_type IN ('image/jpeg', 'image/png', 'image/webp', "
+            "'image/heic', 'image/heif') AND "
+            "content_kind IN ('photograph', 'prototype_illustration') AND "
+            "((content_kind = 'photograph' AND prototype_granularity IS NULL) OR "
+            "(content_kind = 'prototype_illustration' AND prototype_granularity IN "
+            "('exact_modification', 'base_vehicle', 'vehicle_family'))) AND "
+            "temporary_receipt_fingerprint IS NOT NULL AND temporary_storage_key IS NOT NULL AND "
+            "intended_quarantine_storage_key IS NOT NULL AND "
+            "intended_catalogue_media_id IS NOT NULL AND intended_processing_job_id IS NOT NULL)",
+            name="ck_r7_registration_operation_shape",
+        ),
+        CheckConstraint(
             "failure_code IS NULL OR failure_code ~ '^[a-z0-9_]{1,80}$'",
             name="ck_r7_registration_failure_code",
         ),
@@ -759,8 +787,16 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
         _sha256("expected_output_checksum"),
         _sha256("rights_set_fingerprint"),
         _sha256("qa_set_fingerprint"),
+        _optional_sha256("temporary_receipt_fingerprint"),
         _optional_sha256("last_transition_fingerprint"),
         Index("ix_r7_registration_job_state", "job_id", "state", "updated_at"),
+        Index(
+            "uq_r7_registration_item_output",
+            "catalogue_item_id",
+            "expected_output_checksum",
+            unique=True,
+            postgresql_where=text("operation_version = 'r7c-registration-v1'"),
+        ),
     )
 
     job_id: Mapped[UUID] = mapped_column(
@@ -786,11 +822,38 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
         ForeignKey("r7_factual_visual_qa_results.id", ondelete="RESTRICT"),
         nullable=False,
     )
+    operation_version: Mapped[str] = mapped_column(
+        String(40),
+        nullable=False,
+        default="r7b-foundation-v1",
+        server_default=text("'r7b-foundation-v1'"),
+    )
+    subject_identity_version_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_subject_identity_versions.id", ondelete="RESTRICT"),
+    )
+    generation_packet_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_generation_packets.id", ondelete="RESTRICT"),
+    )
+    render_attempt_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_render_attempts.id", ondelete="RESTRICT"),
+    )
     idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     expected_item_facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     expected_output_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     rights_set_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     qa_set_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    expected_byte_size: Mapped[int | None] = mapped_column(BigInteger)
+    expected_media_type: Mapped[str | None] = mapped_column(String(100))
+    content_kind: Mapped[str | None] = mapped_column(String(32))
+    prototype_granularity: Mapped[str | None] = mapped_column(String(24))
+    temporary_receipt_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    temporary_storage_key: Mapped[str | None] = mapped_column(String(500))
+    intended_quarantine_storage_key: Mapped[str | None] = mapped_column(String(500))
+    intended_catalogue_media_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    intended_processing_job_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     state: Mapped[str] = mapped_column(String(24), nullable=False)
     catalogue_media_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("catalogue_media.id", ondelete="RESTRICT")
@@ -807,6 +870,72 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
     publication_event_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
         ForeignKey("catalogue_media_item_publications.id", ondelete="RESTRICT"),
+    )
+
+
+class R7CandidateRegistrationStageEvent(R7EvidenceMixin, Base):
+    """Append-only cross-system checkpoint for one exact R7C registration."""
+
+    __tablename__ = "r7_candidate_registration_stage_events"
+    __table_args__ = (
+        UniqueConstraint(
+            "candidate_registration_id",
+            "event_type",
+            name="uq_r7_registration_stage_event",
+        ),
+        CheckConstraint("schema_version > 0", name="ck_r7_registration_stage_schema_version"),
+        CheckConstraint(
+            "event_type IN ('prepared', 'copy_verified', 'media_committed', 'registered', "
+            "'source_deleted', 'cleanup_required')",
+            name="ck_r7_registration_stage_type",
+        ),
+        CheckConstraint(
+            "outcome_code ~ '^[a-z0-9_]{1,80}$'",
+            name="ck_r7_registration_stage_outcome",
+        ),
+        CheckConstraint(
+            "(event_type IN ('media_committed', 'registered', 'source_deleted') AND "
+            "catalogue_media_id IS NOT NULL AND processing_job_id IS NOT NULL) OR "
+            "(event_type IN ('prepared', 'copy_verified') AND "
+            "catalogue_media_id IS NULL AND processing_job_id IS NULL) OR "
+            "event_type = 'cleanup_required'",
+            name="ck_r7_registration_stage_resource_shape",
+        ),
+        CheckConstraint(
+            "id <> '00000000-0000-0000-0000-000000000000'::uuid AND "
+            "candidate_registration_id <> "
+            "'00000000-0000-0000-0000-000000000000'::uuid AND "
+            "job_id <> '00000000-0000-0000-0000-000000000000'::uuid AND "
+            "created_by_actor_id <> '00000000-0000-0000-0000-000000000000'::uuid AND "
+            "audit_correlation_id <> '00000000-0000-0000-0000-000000000000'::uuid",
+            name="ck_r7_registration_stage_nonzero_identity",
+        ),
+        _sha256("event_fingerprint"),
+        Index(
+            "ix_r7_registration_stage_registration_created",
+            "candidate_registration_id",
+            "created_at",
+        ),
+    )
+
+    candidate_registration_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_candidate_registration_operations.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    job_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_media_recovery_jobs.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    event_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    event_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    outcome_code: Mapped[str] = mapped_column(String(80), nullable=False)
+    catalogue_media_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("catalogue_media.id", ondelete="RESTRICT")
+    )
+    processing_job_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("background_jobs.id", ondelete="RESTRICT")
     )
 
 

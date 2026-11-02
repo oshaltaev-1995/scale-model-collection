@@ -190,6 +190,16 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def enforce_r7c_candidate_boundary(args: argparse.Namespace) -> None:
+    """Keep historical record-candidate useful for read-only evaluation, never registration."""
+
+    if args.command == "record-candidate" and args.apply:
+        raise SystemExit(
+            "record-candidate --apply is retired; register an eligible sealed R7 result "
+            "through smc-r7-register-candidate"
+        )
+
+
 async def _review_bundle(session: object) -> dict[str, object]:
     from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -351,6 +361,7 @@ async def _review_bundle(session: object) -> dict[str, object]:
 
 
 async def run(args: argparse.Namespace) -> int:
+    enforce_r7c_candidate_boundary(args)
     repository = args.repository.resolve()
     manifest, paths = load_factory(repository, args.manifest.resolve())
     settings = get_settings()

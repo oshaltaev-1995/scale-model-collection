@@ -183,6 +183,47 @@ def catalogue_media_keys(
     return quarantine, original, derivatives
 
 
+def enqueue_catalogue_media_processing(
+    session: AsyncSession,
+    *,
+    media_id: UUID,
+    settings: Settings,
+    submitter_user_id: UUID | None,
+    storage_namespace_id: UUID,
+    job_id: UUID | None = None,
+    run_after: datetime | None = None,
+) -> BackgroundJob:
+    """Create the one normal processing job for manual and bounded-service candidates.
+
+    Manual uploads retain their participant submitter.  Internal R7 registration has no
+    participant submitter and supplies its fixed bounded-service storage namespace instead.
+    The normal worker path and media processor are otherwise identical.
+    """
+
+    resolved_job_id = job_id or uuid4()
+    payload: dict[str, str | None] = {
+        "catalogue_media_id": str(media_id),
+        "submitter_user_id": (str(submitter_user_id) if submitter_user_id is not None else None),
+        "storage_namespace_id": str(storage_namespace_id),
+    }
+    job = BackgroundJob(
+        id=resolved_job_id,
+        kind="process_catalogue_media",
+        payload_encrypted=encrypt_job_payload(
+            payload,
+            job_id=str(resolved_job_id),
+            settings=settings,
+        ),
+        idempotency_key=f"catalogue-media-process:{media_id}",
+        status=JobStatus.QUEUED,
+        attempts=0,
+        max_attempts=settings.worker_max_attempts,
+        run_after=run_after or utcnow(),
+    )
+    session.add(job)
+    return job
+
+
 def public_catalogue_media_is_eligible(
     *, catalogue_item_id: UUID | None = None, series_id: UUID | None = None
 ) -> bool:
@@ -297,20 +338,29 @@ async def process_catalogue_media(
     settings: Settings,
     *,
     media_id: UUID,
-    submitter_user_id: UUID,
+    submitter_user_id: UUID | None,
+    storage_namespace_id: UUID | None = None,
 ) -> str:
+    namespace_id = storage_namespace_id or submitter_user_id
+    if namespace_id is None:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_STORAGE_NAMESPACE_REQUIRED")
+    submitter_predicate = (
+        CatalogueMedia.submitter_user_id == submitter_user_id
+        if submitter_user_id is not None
+        else CatalogueMedia.submitter_user_id.is_(None)
+    )
     cleanup_only = False
     async with sessions.begin() as session:
         row = await session.scalar(
             select(CatalogueMedia)
             .where(
                 CatalogueMedia.id == media_id,
-                CatalogueMedia.submitter_user_id == submitter_user_id,
+                submitter_predicate,
             )
             .with_for_update()
         )
         if row is None:
-            quarantine, original, derivatives = catalogue_media_keys(media_id, submitter_user_id)
+            quarantine, original, derivatives = catalogue_media_keys(media_id, namespace_id)
             await _delete_keys(storage, [quarantine, original, *derivatives.values()])
             return "catalogue-media-missing"
         if row.processing_status in {
@@ -335,7 +385,7 @@ async def process_catalogue_media(
             quarantine_key = row.quarantine_storage_key
             declared_media_type = row.declared_media_type
             target_id = row.catalogue_item_id
-    quarantine, original_key, derivative_keys = catalogue_media_keys(media_id, submitter_user_id)
+    quarantine, original_key, derivative_keys = catalogue_media_keys(media_id, namespace_id)
     if cleanup_only:
         await _delete_keys(storage, [quarantine, original_key, *derivative_keys.values()])
         return "catalogue-media-withdrawn"
@@ -350,7 +400,7 @@ async def process_catalogue_media(
                 select(CatalogueMedia)
                 .where(
                     CatalogueMedia.id == media_id,
-                    CatalogueMedia.submitter_user_id == submitter_user_id,
+                    submitter_predicate,
                 )
                 .with_for_update()
             )
@@ -396,7 +446,7 @@ async def process_catalogue_media(
             select(CatalogueMedia)
             .where(
                 CatalogueMedia.id == media_id,
-                CatalogueMedia.submitter_user_id == submitter_user_id,
+                submitter_predicate,
             )
             .with_for_update()
         )

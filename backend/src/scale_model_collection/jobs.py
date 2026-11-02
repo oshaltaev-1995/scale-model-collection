@@ -466,7 +466,11 @@ class Worker:
                         raise TransientEmailError(exc.code) from exc
                     raise PermanentEmailError(exc.code) from exc
             elif job.kind == "process_catalogue_media":
-                media_id, submitter_user_id = self._catalogue_media_payload(payload)
+                (
+                    media_id,
+                    submitter_user_id,
+                    storage_namespace_id,
+                ) = self._catalogue_media_processing_payload(payload)
                 provider_id = await self._with_lease_renewal(
                     job,
                     process_catalogue_media(
@@ -475,6 +479,7 @@ class Worker:
                         self.settings,
                         media_id=media_id,
                         submitter_user_id=submitter_user_id,
+                        storage_namespace_id=storage_namespace_id,
                     ),
                 )
             elif job.kind == "catalogue_media_quick_publish":
@@ -855,6 +860,26 @@ class Worker:
             )
         except (KeyError, TypeError, ValueError) as exc:
             raise PermanentEmailError("invalid Catalogue media job payload") from exc
+
+    @staticmethod
+    def _catalogue_media_processing_payload(
+        payload: dict[str, Any],
+    ) -> tuple[UUID, UUID | None, UUID]:
+        try:
+            media_id = UUID(str(payload["catalogue_media_id"]))
+            raw_submitter = payload.get("submitter_user_id")
+            submitter_user_id = UUID(str(raw_submitter)) if raw_submitter is not None else None
+            raw_namespace = payload.get("storage_namespace_id")
+            storage_namespace_id = (
+                UUID(str(raw_namespace)) if raw_namespace is not None else submitter_user_id
+            )
+            if storage_namespace_id is None:
+                raise ValueError("missing storage namespace")
+            if submitter_user_id is not None and storage_namespace_id != submitter_user_id:
+                raise ValueError("manual storage namespace mismatch")
+            return media_id, submitter_user_id, storage_namespace_id
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid Catalogue media processing payload") from exc
 
     @staticmethod
     def _quick_publish_payload(payload: dict[str, Any]) -> tuple[UUID, bool]:

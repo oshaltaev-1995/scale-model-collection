@@ -67,6 +67,7 @@ R7_TABLES = (
     "r7_reviewer_recommendations",
     "r7_cleanup_events",
     "r7_correction_requests",
+    "r7_candidate_registration_stage_events",
     "r7_candidate_registration_operations",
     "r7_technical_qa_results",
     "r7_factual_visual_qa_results",

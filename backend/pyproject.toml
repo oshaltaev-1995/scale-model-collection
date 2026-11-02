@@ -34,6 +34,7 @@ smc-catalogue-display-names = "scale_model_collection.catalogue_display_name_rec
 smc-catalogue-review-reconcile = "scale_model_collection.catalogue_review_reconciliation_cli:main"
 smc-community-recommendation = "scale_model_collection.community_recommendation_cli:main"
 smc-deagostini-six-series = "scale_model_collection.catalogue_deagostini_six_series_cli:main"
+smc-r7-register-candidate = "scale_model_collection.r7_candidate_registration_cli:main"
 
 [dependency-groups]
 dev = [

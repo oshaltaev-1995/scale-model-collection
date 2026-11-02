@@ -1552,6 +1552,7 @@ async def test_r7b2_every_durable_table_has_delete_fence_and_rows_reject_delete(
         "r7_factual_visual_qa_results",
         "r7_correction_requests",
         "r7_candidate_registration_operations",
+        "r7_candidate_registration_stage_events",
         "r7_reviewer_recommendations",
         "r7_cleanup_events",
         "r7_rollback_events",

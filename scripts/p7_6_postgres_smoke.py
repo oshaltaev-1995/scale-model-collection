@@ -13,7 +13,7 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE = ROOT / "compose.postgres.contract.yaml"
-CURRENT_REVISION = "20261101_0072"
+CURRENT_REVISION = "20261102_0073"
 
 
 def run(*command: str, env: dict[str, str], capture: bool = False) -> str:

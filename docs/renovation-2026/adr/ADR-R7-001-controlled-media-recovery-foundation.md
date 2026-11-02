@@ -1,13 +1,17 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **CORRECTED BY R7B.3; PENDING INDEPENDENT ACCEPTANCE**
+Status: **CORRECTED BY R7B.4; PENDING INDEPENDENT ACCEPTANCE**
 Date: 2026-11-02
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3 corrective closeouts
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
 R7B.3 base: `3dca538dd105d4f31959a59c035ef7cb298f1f66`
+R7B.4 base: `888522b8808464a940ea678cd018dba4c45ebae5`
+R7B.4 RED: `24638a1eec58a9cad106cfa6609e6804efb4c087`
+R7B.4 functional implementation: `261368b07e629c71e581c7c37105239dc36f2af9`
+R7B.4 final formatted/tested application: `d54454d9c5b86c57cb502ce4895e0bfaf7b98d98`
 
 ## Context
 
@@ -37,6 +41,12 @@ operations to the job's exact authorized Owner or revalidate current user role; 
 phases admitted forward work; most child mutations were not serialized with parent transitions;
 compound correction replay applied current phase before historical receipt resolution; and
 job-create replay omitted actor/correlation facts. R7B.3 closes these gaps without starting R7C.
+
+Independent review retained those corrections but found that current-role and create-replay reads
+could remain cached, generic replay inspected resources before exact scope authorization,
+generation-packet membership was not sealed, rights-decision identities were ambiguous, all-zero
+UUID rejection was incomplete and direct-SQL locking was overclaimed. R7B.4 closes these remaining
+foundation gaps without starting R7C.
 
 ## Decision
 
@@ -177,7 +187,7 @@ to URL normalization. No stored historical checksum is rewritten by R7B.1.
 One migration, `20261101_0072`, succeeds `20261031_0071`. It creates only the R7 foundation tables,
 constraints, indexes and scoped validation functions/triggers. The migration was unreleased,
 independently unaccepted and not deployed; the isolated bases that had received its old forms were
-destroyed. R7B.1, R7B.2 and R7B.3 therefore correct `0072` in place rather than manufacturing a
+destroyed. R7B.1, R7B.2, R7B.3 and R7B.4 therefore correct `0072` in place rather than manufacturing a
 compensating `0073`. No
 shared/non-ephemeral dependency on the old form was found. No historical row is backfilled.
 Downgrade drops only that additive scope and cannot alter R6/R7A data. PostgreSQL fresh upgrade,
@@ -207,7 +217,7 @@ item/cohort publication projector.
 ## Deferred to separately authorized packages
 
 - R7C: candidate-registration command/transport and CatalogueMedia convergence, only after
-  independent R7B.3 acceptance and separate authorization.
+  independent R7B.4 acceptance and separate authorization.
 - R7D: bounded worker and external/interactive handoff execution.
 - R7E: rights/provenance validation and QA execution.
 - R7F: Reviewer recommendation API/UI and Owner workflow integration.

@@ -3,9 +3,11 @@
 **Programme status:** cumulative R1–R6 repository/application work is independently accepted at
 documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`; R7A is independently accepted at
 `4ce9b725dfaf8be7cfd553c61ee88466189d3344`. R7B, R7B.1 and R7B.2 were independently
-`NEEDS FIX`; R7B.3 is the current bounded corrective package, locally `PASS` at tested
-application/test SHA `10cf67691131713db1b5d1ac3c1d79c16d8a1cd8` and pending independent
-acceptance. The wider programme remains `PARTIAL`.
+`NEEDS FIX`; independent review also required R7B.4 after the useful R7B.3 correction. R7B.4 is
+the current bounded corrective package, locally `PASS` at functional implementation SHA
+`261368b07e629c71e581c7c37105239dc36f2af9` and final formatted/tested application SHA
+`d54454d9c5b86c57cb502ce4895e0bfaf7b98d98`, pending independent acceptance. The wider programme
+remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -19,9 +21,9 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7B.3 branch: `codex/renovation-r7b3`, created exactly from final R7B.2 SHA
-  `3dca538dd105d4f31959a59c035ef7cb298f1f66`.
-- Owner decision: **R7 is included in the next accumulated release**. R7B.3 completes only the
+- Current R7B.4 branch: `codex/renovation-r7b4`, created exactly from final R7B.3 documentation SHA
+  `888522b8808464a940ea678cd018dba4c45ebae5`.
+- Owner decision: **R7 is included in the next accumulated release**. R7B.4 closes only the
   provider-neutral state/evidence/authority foundation; execution stages remain separately gated.
 - Current repository migration head is `20261101_0072`, the sole additive successor to
   `20261031_0071`; no programme migration has been applied to production.
@@ -93,7 +95,7 @@ domain and security documents by itself.
 - ADR-R2-001's layered basis is retained, ADR-R2-002's per-item foundation is implemented, and the
   polished one-item Owner workspace consumes it. ADR-R2-003's bounded durable Quick Publish and
   ADR-R2-004's bounded selective publication are implemented. R7A is accepted and R7B is locally
-  complete pending independent acceptance; R7C–R7I, R8, accumulated-candidate assembly and
+  corrected through R7B.4 pending independent acceptance; R7C–R7I, R8, accumulated-candidate assembly and
   deployment still require separate exact-SHA authorization.
 
 ## Documents

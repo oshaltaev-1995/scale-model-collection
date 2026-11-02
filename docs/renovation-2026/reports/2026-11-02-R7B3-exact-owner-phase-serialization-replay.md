@@ -1,5 +1,10 @@
 # R7B.3 exact Owner binding, parent-phase serialization and compound replay — run report
 
+> **R7B.4 correction notice (2026-11-02):** the successful local results below remain historical,
+> but independent review found remaining cached-role/create-replay, resource-disclosure,
+> packet-membership, rights-authority and raw-SQL lock-order gaps. The bounded R7B.4 package/report
+> supersedes those affected conclusions without rewriting this run record.
+
 **Run date:** 2026-11-02 (Europe/Helsinki)
 
 **Local verdict:** `R7B.3 LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`

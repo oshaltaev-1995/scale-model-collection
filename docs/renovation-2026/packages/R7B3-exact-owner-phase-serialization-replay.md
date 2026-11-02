@@ -1,5 +1,11 @@
 # R7B.3 — Exact Owner binding, parent-phase serialization and compound replay closeout
 
+> **R7B.4 correction notice (2026-11-02):** independent review retained this package's useful
+> corrections but found that current-role/create-replay reads could remain cached, generic replay
+> could disclose scope, packet membership remained mutable, rights authority was ambiguous and raw
+> direct SQL could deadlock despite the broad lock-order claim. R7B.4 supersedes only those claims;
+> this R7B.3 document remains historical evidence.
+
 **Date:** 2026-11-02
 
 **Status:** `R7B.3 LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`

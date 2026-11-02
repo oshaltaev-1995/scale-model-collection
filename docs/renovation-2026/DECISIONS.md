@@ -23,8 +23,9 @@ R6E.3 closes only the authority/ledger/focus-evidence boundary at unchanged test
 at documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`. R7A was independently accepted
 at `4ce9b725dfaf8be7cfd553c61ee88466189d3344`. Independent review marked R7B, R7B.1 and
 R7B.2 `NEEDS FIX`; it retained R7B.3's useful corrections and required R7B.4. Corrected cumulative
-R7B–R7B.4 is independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. R7C locally
-implements exact provider-neutral result registration into the normal CatalogueMedia pipeline and
+R7B–R7B.4 is independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. R7C is
+independently accepted at `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`. R7D locally implements
+the bounded sanitized handoff and exact-result worker path at tested application `fe22f28...` and
 awaits independent acceptance.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
@@ -50,7 +51,7 @@ package.
 | PRD-12 | Footer information architecture is improved consistently.                                                                                         | `OWNER-APPROVED` in the R6B authorization; the detailed public/workspace/local contract is implemented and independently accepted at `9da4516...`.                                                                              | Preserve the exact information architecture through R6C–R8.                                                                                                                                                                        |
 | PRD-13 | Do not introduce avatar upload automatically.                                                                                                     | `BRIEF-RECORDED CONSTRAINT`.                                                                                                                                                                                                    | Any avatar work needs a separate owner decision and privacy/storage design.                                                                                                                                                        |
 | PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history.                                                     | R6C applies secondary visual emphasis while preserving rows, counts, history and backend semantics; R6E 200% Analytics reflow passes without changing that contract.                                                            | `CLOSED` for R6; preserve through R8 and release acceptance.                                                                                                                                                                       |
-| PRD-15 | R7 must provide bounded provider-neutral candidate preparation/QA/recommendation; manual upload stays equal and Owner explicitly publishes.       | `OWNER-APPROVED`; R7 is included in the next accumulated release. R7A and corrected R7B–R7B.4 are accepted; R7C registration is local and pending independent acceptance.                                                       | One CatalogueMedia system, external/interactive render handoff, narrow service authority, full rights/provenance, no auto-publication, dry-run, recovery and controlled non-production pilot.                                      |
+| PRD-15 | R7 must provide bounded provider-neutral candidate preparation/QA/recommendation; manual upload stays equal and Owner explicitly publishes.       | `OWNER-APPROVED`; R7 is included in the next accumulated release. R7A, corrected R7B–R7B.4 and R7C are accepted; R7D handoff is local and pending independent acceptance.                                                       | One CatalogueMedia system, external/interactive render handoff, narrow service authority, full rights/provenance, no auto-publication, dry-run, recovery and controlled non-production pilot.                                      |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`; R5E bounded functional route/return/focus consolidation is independently accepted with cumulative functional R5, while R6 presentation remains separate.                                            | Preserve current routes/data, exact capabilities and source-specific meaning; R6D may simplify presentation only.                                                                                                                  |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `OWNER-APPROVED`; ADR-R5-002 accepted; original R5B received independent `NEEDS FIX`; corrected cumulative R5B/R5B.1 independently accepted at `2e8949f...`.                                                                    | Preserve typed source identity, neutral unavailable rows, Wishlist separation and no Catalogue bookmark/save-row migration; production remains frozen.                                                                             |
 | PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 accepted at `4596932b...`, R3E/R3E.1 at `6b860f6...`, and corrected R3F/R3F.1 with cumulative functional R3 at `a413214f...`; original R3F `NEEDS FIX` remains historical; not deployed. | Preserve exact/date/price/seller/URL contracts, 50-unique/100-raw all-or-nothing scope, independent Analytics scope/settings drafts and exact applied membership; R6/native-device/release/production acceptance remains separate. |
@@ -151,8 +152,8 @@ to `DEFER R7`.
 
 ### ADR-R7-001 — Controlled-media-recovery foundation
 
-**Decision:** corrected foundation through R7B.4 is independently accepted; R7C extends it with a
-bounded exact-result registration bridge and awaits independent acceptance.
+**Decision:** corrected foundation through R7B.4 and R7C are independently accepted; R7D extends
+them with a bounded external/interactive handoff and awaits independent acceptance.
 
 R7B complements the retained illustration tables with versioned `r7_*` operation/evidence tables
 instead of rewriting history. Exact FSM transitions, immutable checksummed evidence, restrictive
@@ -218,9 +219,20 @@ terminal successful registration state; a later temporary-object delete failure 
 append-only `cleanup_required` stage evidence and is safely retried without invalidating or
 duplicating the candidate. Broad orphan discovery remains R7G.
 
-R7C deliberately supports `prototype_illustration` only. Provider calls, general result ingestion,
-handoff export, recommendations, UI, pilot, publication, R7D–R7I, R8, release and deployment are
-not authorized by this decision.
+R7C deliberately supports `prototype_illustration` only. It was independently accepted at
+`32497288ea79dc34fa902bb3c53a2fa2a9d27edd`.
+
+R7D adds one canonical recursive-positive-schema export, a credential-free adapter protocol with
+only `interactive_file_v1` and a deterministic local stub, immutable dispatch/acknowledgement,
+decoded exact-result ingress and an existing-worker `r7_result_ingress` handler. The server derives
+result/key identity, persists encrypted durable intent before the exact object write and fences the
+domain commit with the live lease. Cancellation/timeout/replay are exact; a stale worker cannot
+commit or clean another worker's object.
+
+R7D stops at `accepted_for_qa`. It makes no live provider call, performs no automatic QA or R7C
+registration, creates no CatalogueMedia/product/publication effect and adds no participant API/UI.
+Provider/legal qualification, recommendations, Owner workflow, broad dry-run/orphan recovery,
+pilot, R7E–R7I, R8, release and deployment remain separately gated.
 
 ### PRD-12 — R6B product-information architecture
 

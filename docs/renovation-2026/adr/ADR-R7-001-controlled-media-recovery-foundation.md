@@ -1,9 +1,9 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **R7B.4 ACCEPTED; EXTENDED LOCALLY BY R7C; R7C PENDING INDEPENDENT ACCEPTANCE**
+Status: **R7C ACCEPTED; EXTENDED LOCALLY BY R7D; R7D PENDING INDEPENDENT ACCEPTANCE**
 Date: 2026-11-02
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts and R7C
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C and R7D
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
@@ -16,6 +16,11 @@ R7B.4 independently accepted checkpoint: `c62feb897c4e7a9fd15d5b23738bdfa6939d7a
 R7C base: `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`
 R7C RED: `a83cc4bd66dcc6102b4165b2f8dec3e780eb1c08`
 R7C implementation: `96b31e7ccc9d65ff30cb626fff2afde28b9738e6`
+R7C independently accepted checkpoint: `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`
+R7D RED: `911bdf77263db394962ccd30516402cba2afd042`,
+`eb0baf038153d38e4b71038619b9ede9efb01eb7`
+R7D implementation: `82583b89f361054321a9b9ce6d882cf7f0513d7f`
+R7D tested application: `fe22f2834c0ca565e63b2c1aceaf95386bf58267`
 
 ## Context
 
@@ -56,6 +61,11 @@ R7C consumes that accepted foundation without introducing a generator or provide
 adds one provider-neutral exact-result registration service/CLI, the additive execution evidence
 needed for restart-safe storage convergence and a bridge to the existing CatalogueMedia processing
 worker. It does not grant the service Owner authority or add any product-effect transition.
+
+R7C was then independently accepted at `3249728...`. R7D consumes that exact checkpoint and adds
+only the bounded provider-visible export, interactive-file/local-stub adapter boundary, durable
+dispatch/acknowledgement/result ingress and existing-worker execution. It makes no provider call,
+stores no provider credential and stops at `accepted_for_qa`.
 
 ## Decision
 
@@ -105,6 +115,30 @@ stage evidence and can be retried exactly.
 
 Critical identity, state, checksum, idempotency and authority fields are typed columns with foreign
 keys and checks. JSON is limited to versioned bounded findings/instructions/diagnostics.
+
+### R7D bounded external/interactive handoff
+
+R7D adds no migration and no participant HTTP/UI. A recursive positive-schema builder exports
+canonical byte-identical provider bundles from exact sealed packet facts. The adapter interface is
+credential-free and has only `interactive_file_v1` plus a deterministic local test stub. A
+provider/operator receives no application actor, database session, object-storage client,
+credential, receipt token, authorization reference, bucket or storage key.
+
+Dispatch and acknowledgement are immutable exact-fingerprint operations. Result ingress distrusts
+provider claims, decodes/sniffs the raster, calculates checksum and dimensions server-side and
+derives the sole result identity and R7C-compatible temporary key. It persists an encrypted
+`BackgroundJob` intent before the cross-system write. The ordinary worker proves the live
+lease/fence before storage access and again in the parent-first domain transaction.
+
+Cancellation and timeout are rechecked at every effect boundary. Cancellation reconciles only the
+exact deterministic temporary key; no prefix/bucket cleanup occurs. Identical replay converges,
+changed facts conflict, terminal handoffs never resume implicitly and a stale worker cannot commit
+or delete a newer worker's object. An already committed result remains honest immutable history.
+
+The bounded service/worker can export, record handoff evidence and accept the exact raster at
+`accepted_for_qa`. It cannot create successful QA evidence, invoke R7C automatically, create or
+moderate CatalogueMedia, select, decide suitability, publish/unpublish or recommend. Manual upload
+remains independent and downstream-equivalent.
 
 ### Actor identity and authority
 
@@ -246,14 +280,14 @@ item/cohort publication projector.
 
 ## Deferred to separately authorized packages
 
-- R7D: bounded worker and external/interactive handoff execution.
 - R7E: rights/provenance validation and QA execution.
 - R7F: Reviewer recommendation API/UI and Owner workflow integration.
 - R7G: dry-run, cleanup and rollback execution.
 - R7H: controlled non-production pilot.
 - R7I: cumulative acceptance.
 
-No provider adapter, public/internal HTTP endpoint, render operation or pilot is part of R7C.
+No live provider/generator adapter, public/internal HTTP endpoint, automatic QA/registration,
+render operation or pilot is part of R7D.
 
 ## Consequences
 

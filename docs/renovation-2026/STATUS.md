@@ -4,16 +4,19 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7C provider-neutral candidate registration and normal CatalogueMedia
-convergence — implemented locally on `codex/renovation-r7c` from independently accepted corrected
-R7B.4 SHA `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. Exact-base RED SHA is
-`a83cc4bd66dcc6102b4165b2f8dec3e780eb1c08`; implementation SHA is
-`96b31e7ccc9d65ff30cb626fff2afde28b9738e6`; sole/current Alembic is additive
-`20261102_0073`. One exact Owner-authorized, rights-qualified, QA-complete provider-neutral raster
-can enter normal CatalogueMedia quarantine and its ordinary processing worker through the fixed
-`r7-orchestrator` service identity. Exact replay/restart/compensation are bounded, and no Owner
-impersonation, approval, selection, suitability, publication, provider call, UI/API, pilot or
-production action is added. Independent R7C acceptance is pending. Owner has decided that R7 is
+**Current package:** R7D bounded worker and external/interactive handoff — implemented locally on
+`codex/renovation-r7d` from independently accepted R7C SHA
+`32497288ea79dc34fa902bb3c53a2fa2a9d27edd`. Behavior-level RED commits are
+`911bdf77263db394962ccd30516402cba2afd042` and
+`eb0baf038153d38e4b71038619b9ede9efb01eb7`; implementation is
+`82583b89f361054321a9b9ce6d882cf7f0513d7f`, and the full-suite test-module correction plus exact
+tested application is `fe22f2834c0ca565e63b2c1aceaf95386bf58267`. R7D exports one canonical
+positive-allowlist packet, records deterministic dispatch/acknowledgement, accepts exact decoded
+raster bytes through a server-derived temporary key, and uses the existing leased/fenced worker to
+stop at `accepted_for_qa`. It implements only `interactive_file_v1` and a deterministic local stub;
+there is no generator SDK, live provider/network call, participant API, automatic QA, R7C
+registration or product/publication effect. R7C is independently accepted; R7D local `PASS` awaits
+independent acceptance. Sole/current Alembic remains `20261102_0073`. Owner has decided that R7 is
 included in the next accumulated release. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
@@ -99,11 +102,12 @@ marked `NEEDS FIX`; R7B.2 at tested application/tests SHA `55946db...` was indep
 `NEEDS FIX`; R7B.3 preserved their useful corrections but independent review required R7B.4;
 R7B.4 closes fresh-role/replay-disclosure/packet-seal/rights/UUID gaps at implementation
 `261368b...` and final formatted/tested application `d54454d...`; corrected cumulative R7B–R7B.4
-is independently accepted at `c62feb8...`; R7C exact-result registration is implemented at
-`96b31e7...` and pending independent acceptance; not merged or deployed
+is independently accepted at `c62feb8...`; R7C exact-result registration is independently accepted
+at `3249728...`; R7D bounded handoff is implemented/tested at `fe22f28...` and pending independent
+acceptance; not merged or deployed
 
-**Next gate:** independent acceptance of the exact R7C checkpoint. R7D may start only from an
-independently accepted R7C SHA and under separate authorization. R8, accumulated-candidate
+**Next gate:** independent acceptance of the exact R7D checkpoint. R7E may start only from an
+independently accepted R7D SHA and under separate authorization. R8, accumulated-candidate
 assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -2043,6 +2047,41 @@ R7C is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unch
 and `NOT DEPLOYED`. R7D has not started and requires independent R7C acceptance plus separate
 exact-SHA authorization.
 
+Independent review subsequently accepted R7C at exact documentation SHA
+`32497288ea79dc34fa902bb3c53a2fa2a9d27edd`, preserving tested application
+`d204ef3506f41a41bbdcfa8098fb6b779bb48d84`. That disposition authorizes the exact R7D base.
+
+## R7D Bounded worker and external/interactive handoff outcome
+
+R7D starts exactly from accepted R7C SHA
+`32497288ea79dc34fa902bb3c53a2fa2a9d27edd`. RED commits
+`911bdf77263db394962ccd30516402cba2afd042` and
+`eb0baf038153d38e4b71038619b9ede9efb01eb7` record the missing handoff/worker behavior and
+terminal-parent replay defect. Commit `82583b89f361054321a9b9ce6d882cf7f0513d7f` implements the
+bounded service, adapters, CLI and existing-worker handler. Exact tested application is
+`fe22f2834c0ca565e63b2c1aceaf95386bf58267`.
+
+One recursive positive schema produces byte-identical canonical provider-visible packets. The
+credential-free adapter protocol contains only `interactive_file_v1` and a deterministic local
+stub; no live provider or external network call is used. Exact server-derived result/key identity,
+decoded raster facts and an encrypted durable queue intent bind the external result.
+
+The existing worker revalidates exact current authorization/lineage and proves its live lease before
+storage access and atomic domain commit. Dispatch, acknowledgement, timeout, cancellation and
+replay are durable and idempotent; changed facts conflict, stale workers cannot commit, and
+cancellation reconciles only the exact key. R7D stops at `accepted_for_qa` and creates no
+successful QA, automatic R7C registration, CatalogueMedia or product/publication effect.
+
+Final gates are: focused R7D `14 unit + 7 PostgreSQL/Garage/worker + 4 R7C replay + 1 manual
+fallback`; cumulative focused R7B–R7D `57 unit + 137 integration`; complete backend
+`2089 passed / 2 skipped`; Ruff/mypy clean; Alembic fresh/current/head/downgrade/re-upgrade/no
+drift at unchanged `20261102_0073`. The two skips are existing opt-in SMTP tests outside this
+PostgreSQL/Garage-only stack.
+
+R7D is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged, `NOT TESTED`
+and `NOT DEPLOYED`. R7E has not started and requires independent R7D acceptance plus separate
+exact-SHA authorization.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2093,8 +2132,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7C and normal branch push. Independent R7C acceptance is the next gate. R7D requires a
-separate authorization pinned to an accepted R7C SHA. R8, accumulated-candidate assembly, merge,
+Stop after R7D and normal branch push. Independent R7D acceptance is the next gate. R7E requires a
+separate authorization pinned to an accepted R7D SHA. R8, accumulated-candidate assembly, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

@@ -2,9 +2,8 @@
 
 **Date:** 2026-11-02
 
-**Status:** R7A and corrected cumulative R7B–R7B.4 independently accepted; R7C candidate
-registration/convergence implemented locally and pending independent acceptance; R7D–R7I not
-started
+**Status:** R7A, corrected cumulative R7B–R7B.4 and R7C independently accepted; R7D bounded
+handoff implemented locally and pending independent acceptance; R7E–R7I not started
 
 **Decision:** R7 is included in the next accumulated release by Owner decision
 
@@ -181,6 +180,36 @@ R7C is bounded to `prototype_illustration`; it neither exports a packet nor acce
 provider result. Provider/generator calls, handoff execution, Reviewer recommendation, pilot and
 production remain outside the package. **[directly verified]**
 
+### 2.7 R7D bounded handoff checkpoint
+
+R7D starts exactly from independently accepted R7C SHA
+`32497288ea79dc34fa902bb3c53a2fa2a9d27edd`. Its behavior-level RED contract is committed at
+`911bdf77263db394962ccd30516402cba2afd042` and
+`eb0baf038153d38e4b71038619b9ede9efb01eb7`; implementation is
+`82583b89f361054321a9b9ce6d882cf7f0513d7f`; exact tested application is
+`fe22f2834c0ca565e63b2c1aceaf95386bf58267`. No migration is added and sole/current head remains
+`20261102_0073`. **[directly verified] [test-confirmed]**
+
+One recursive positive-schema builder creates canonical provider-visible bytes from exact sealed
+packet facts. A narrow adapter protocol accepts no database/storage/settings/authority object. Its
+only implementations are the operator-assisted `interactive_file_v1` contract and a deterministic
+local stub; the exercised stub has a direct no-socket regression. Backend generator calls,
+credentials and live-provider tests are absent. **[source-confirmed] [test-confirmed]**
+
+Result ingress validates actual decoded raster bytes and server-computes type, dimensions and
+checksum. Result UUID and temporary key are server-derived. An encrypted durable
+`r7_result_ingress` intent is queued before the exact object write, and the ordinary shared worker
+uses its existing lease/heartbeat/retry/redacted-error boundary plus a second lease proof in the
+atomic R7 commit. Dispatch, acknowledgement, timeout, cancellation and result replay are exact and
+idempotent; changed facts conflict. **[source-confirmed] [test-confirmed]**
+
+Cancellation reconciles only the exact derived key. Timeout rejects a late result. Stale workers
+cannot commit or delete another lease owner's object. Historical result/registration replay remains
+truthful after later terminal parent states. The end-to-end regression proves checksum equality
+from R7D ingress through explicitly supplied QA, explicit R7C registration and the ordinary media
+worker. R7D itself stops at `accepted_for_qa` and creates no QA, candidate, moderation, selection,
+suitability or publication effect. **[source-confirmed] [test-confirmed]**
+
 ## 3. Reconciliation result
 
 ### 3.1 Foundations that already exist
@@ -208,10 +237,9 @@ production remain outside the package. **[directly verified]**
 ### 3.2 Gaps and conflicts that R7 must close
 
 - Existing `record-candidate` combined attempt recording, candidate-object persistence, QA outcome,
-  CatalogueMedia registration and worker enqueueing. R7C closes the registration part with a
-  standalone durable operation, fixed service identity and explicit exact-key compensation; broad
-  handoff cancellation/resume and orphan discovery remain R7D/R7G work. **[source-confirmed]
-  [test-confirmed] [requires implementation]**
+  CatalogueMedia registration and worker enqueueing. R7C closes the registration part; R7D closes
+  bounded exact handoff cancellation/timeout/result ingress. Broad orphan discovery and zero-effect
+  dry-run remain R7G work. **[source-confirmed] [test-confirmed] [requires implementation]**
 - Historical factory job states include `published`, but current publication authority is the
   layered CatalogueMedia selection/suitability/publication graph. R7 must not use the factory job
   word `published` as evidence of public availability. **[source-confirmed] [CONFLICT]**
@@ -559,8 +587,8 @@ later stage starts from the exact independently accepted final SHA of its predec
 | Stage                                    | Goal and allowed changes                                                                        | Forbidden / impact                                                            | Entry criteria                                                             | Exit/evidence/stop                                                                                                                             |
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | R7B Contract/schema/authority            | additive schema, enums, repository/service interfaces, service-operation auth; update ADRs      | no provider call, raster import, pilot or publication; schema/security impact | exact accepted R7A SHA; contract accepted; one planned Alembic successor   | upgrade/downgrade, one head/no drift, role denial matrix, model/repository tests, docs/evidence; stop if service isolation cannot be proven    |
-| R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence  | no render/provider adapter; no approve/select/suitable/publish                | exact independently accepted R7B.4 SHA                                     | real PostgreSQL+storage+worker registration, idempotency/conflict/restart/atomic cleanup, manual parity; independent review                    |
-| R7D Bounded worker/handoff               | sanitized packet export, interactive/external receipt, operation allowlist, cancellation/resume | backend generator calls, broad provider credentials, unattended bulk run      | exact accepted R7C SHA                                                     | stubbed provider contract tests, lease/restart/cancel/timeout, zero private data, operator status; stop on credential/runtime coupling         |
+| R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence  | no render/provider adapter; no approve/select/suitable/publish                | exact independently accepted R7B.4 SHA                                     | independently accepted at `3249728...`; real PostgreSQL/storage/worker registration, compensation and manual parity                            |
+| R7D Bounded worker/handoff               | sanitized packet export, interactive/external receipt, operation allowlist, cancellation/resume | backend generator calls, broad provider credentials, unattended bulk run      | exact accepted R7C SHA `3249728...`                                        | locally passed at tested `fe22f28...`; stub/no-network, lease/restart/cancel/timeout, zero private data; independent review pending            |
 | R7E Rights/provenance validation         | versioned references/dispositions/packet and instruction checksums, legal-review blockers       | no permissive default or historical backfill without evidence                 | exact accepted R7D SHA                                                     | unknown/forbidden negative tests, correction versioning, qualified-review queue, DTO privacy; independent review                               |
 | R7F Reviewer/Owner workflow              | Reviewer recommendation UI/API and Owner review integration; fence legacy reviewer mutation     | no reviewer product-effect write, UI auto-publication or new publication path | exact accepted R7E SHA                                                     | direct Reviewer/Owner security tests, stale fingerprints, audit lineage, existing Owner/manual regressions; independent review                 |
 | R7G Dry-run/cleanup/recovery             | deterministic dry-run, bounded manifests, orphan detector, compensation and operator recovery   | no broad bucket/prefix delete or production cleanup                           | exact accepted R7F SHA                                                     | proof of zero dry-run writes/calls, injected partial failures, exact residual inventory, retry/cancel/resume; independent review               |
@@ -568,9 +596,10 @@ later stage starts from the exact independently accepted final SHA of its predec
 | R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA             | no new behavior, release assembly, R8 or deployment                           | exact accepted R7H SHA                                                     | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                          |
 
 R7B, R7B.1 and R7B.2 were independently marked `NEEDS FIX`; R7B.3 required R7B.4. Corrected
-cumulative R7B–R7B.4 is independently accepted at `c62feb8...`. R7C starts from that exact SHA,
-implements only the bounded registration/convergence slice and awaits independent acceptance.
-R7D remains unstarted and requires a separate authorization pinned to an accepted R7C SHA.
+cumulative R7B–R7B.4 is independently accepted at `c62feb8...`. R7C is independently accepted at
+`3249728...`. R7D starts from that exact SHA, implements only the bounded handoff/result-ingress
+slice and awaits independent acceptance. R7E remains unstarted and requires a separate
+authorization pinned to an independently accepted R7D SHA.
 
 Each stage uses focused commits and a separate branch, documents application/harness/documentation
 SHAs, cleans exact isolated fixtures and stops for independent review. Deployment relevance is

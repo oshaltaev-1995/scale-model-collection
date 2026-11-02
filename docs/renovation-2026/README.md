@@ -4,10 +4,11 @@
 documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`; R7A is independently accepted at
 `4ce9b725dfaf8be7cfd553c61ee88466189d3344`. R7B, R7B.1 and R7B.2 were independently
 `NEEDS FIX`; independent review also required R7B.4 after the useful R7B.3 correction. R7B.4 was
-then independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. R7C is the current
-bounded package: provider-neutral registration of one exact eligible R7 result into the normal
-CatalogueMedia quarantine/worker pipeline is implemented locally on `codex/renovation-r7c` and
-awaits independent acceptance. The wider programme remains `PARTIAL`.
+then independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`, and R7C at
+`32497288ea79dc34fa902bb3c53a2fa2a9d27edd`. R7D is the current bounded package: sanitized
+external/interactive handoff and exact-result worker ingress are implemented locally on
+`codex/renovation-r7d` at tested application `fe22f28...` and await independent acceptance. The
+wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -21,11 +22,11 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7C branch: `codex/renovation-r7c`, created exactly from independently accepted R7B.4
-  SHA `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`.
-- Owner decision: **R7 is included in the next accumulated release**. R7C implements only exact
-  provider-neutral candidate registration and normal CatalogueMedia convergence; provider
-  handoff, later execution stages and the pilot remain separately gated.
+- Current R7D branch: `codex/renovation-r7d`, created exactly from independently accepted R7C SHA
+  `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`.
+- Owner decision: **R7 is included in the next accumulated release**. R7D implements only the
+  sanitized provider-neutral handoff and exact-result ingress to `accepted_for_qa`; R7E and later
+  execution stages and the pilot remain separately gated.
 - Current repository migration head is `20261102_0073`, the sole additive successor to
   `20261101_0072`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
@@ -96,8 +97,9 @@ domain and security documents by itself.
 - ADR-R2-001's layered basis is retained, ADR-R2-002's per-item foundation is implemented, and the
   polished one-item Owner workspace consumes it. ADR-R2-003's bounded durable Quick Publish and
   ADR-R2-004's bounded selective publication are implemented. R7A and corrected R7B–R7B.4 are
-  independently accepted; R7C is locally implemented and pending independent acceptance. R7D–R7I,
-  R8, accumulated-candidate assembly and deployment still require separate exact-SHA authorization.
+  independently accepted; R7C is independently accepted; R7D is locally implemented and pending
+  independent acceptance. R7E–R7I, R8, accumulated-candidate assembly and deployment still require
+  separate exact-SHA authorization.
 
 ## Documents
 
@@ -186,6 +188,12 @@ domain and security documents by itself.
 - [R7C report](reports/2026-11-02-R7C-provider-neutral-candidate-registration.md) — RED,
   PostgreSQL/Garage/worker, migration, compatibility and cleanup result.
 - [R7C evidence index](evidence/R7C-evidence-index.md) — raw gate, Git, residual and archive index.
+- [R7D package](packages/R7D-bounded-worker-external-interactive-handoff.md) — canonical export,
+  adapter, ingress, worker/cancellation and exact stop-boundary contract.
+- [R7D report](reports/2026-11-02-R7D-bounded-worker-external-interactive-handoff.md) — RED,
+  PostgreSQL/Garage/worker, full-backend, migration and cleanup result.
+- [R7D evidence index](evidence/R7D-evidence-index.md) — raw logs, Git lineage, cleanup and archive
+  index.
 - [Evidence policy](evidence/README.md) — privacy-safe evidence handling and naming.
 
 ## Authority and change control

@@ -2,77 +2,184 @@
 
 **Date:** 2026-11-02
 
-**Status:** implementation in progress; independent acceptance pending
+**Status:** local `PASS`; candidate for independent acceptance
 
 **Branch:** `codex/renovation-r7d`
 
-**Exact accepted base:** `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`
+**Exact independently accepted base:** `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`
 
-**Inherited tested application:** `d204ef3506f41a41bbdcfa8098fb6b779bb48d84`
+**Inherited R7C tested application:** `d204ef3506f41a41bbdcfa8098fb6b779bb48d84`
 
-**Inherited Alembic head:** `20261102_0073`
+**R7D RED commits:** `911bdf77263db394962ccd30516402cba2afd042`,
+`eb0baf038153d38e4b71038619b9ede9efb01eb7`
+
+**R7D implementation:** `82583b89f361054321a9b9ce6d882cf7f0513d7f`
+
+**Exact tested application:** `fe22f2834c0ca565e63b2c1aceaf95386bf58267`
+
+**Alembic head/current:** `20261102_0073`; unchanged, no R7D migration
 
 **Production:** unchanged; `NOT TESTED`, `NOT DEPLOYED`
 
-## 1. Pre-implementation reconciliation
+## 1. Outcome and boundary
 
-| R7D requirement | Base classification | Source-confirmed reconciliation |
-| --- | --- | --- |
-| sealed generation packet and immutable membership | `COMPLETE` | `R7GenerationPacket`, packet-reference membership and the R7B.4 sealing trigger provide the authoritative boundary |
-| attempt/handoff/result FSM | `COMPLETE` | the accepted R7B state machines already represent prepared, dispatch, acknowledgement, result, timeout, cancellation and QA-input states |
-| exact operation authority | `COMPLETE` | current-role resolution, fixed `r7-orchestrator`/`r7-ingress-worker` identities and database triggers are deny-by-default |
-| deterministic positive-allowlist provider export | `MISSING` | no provider-visible DTO or canonical export builder exists |
-| interactive file and deterministic local adapter | `MISSING` | historical factory utilities are not an accepted provider boundary |
-| durable dispatch/ack orchestration | `PARTIAL` | exact transitions and receipts exist; no bounded application service coordinates them |
-| exact result ingress | `PARTIAL` | result receipt and R7C temporary-key contract exist; no decoder/transport creates them from untrusted bytes |
-| background-job lease/restart/fencing | `PARTIAL` | the shared worker has renewable leases and fenced terminal writes; an R7 handler must additionally fence its domain commit |
-| timeout/cancel/resume | `PARTIAL` | terminal transitions exist; no R7D execution/reconciliation service currently applies them |
-| R7C replay after terminal parent | `CONFLICT` | accepted R7C replay permits only paused/completed parents, while immutable registered history must replay under every later terminal parent state |
-| QA, registration and product effects | `OUT OF SCOPE` | R7D must stop at `accepted_for_qa`; R7C remains explicit and later QA/product decisions remain separate |
-| public participant API or live provider | `OUT OF SCOPE` | R7D is internal operator/worker transport only and uses no provider credentials or network calls |
+R7D implements one provider-neutral, operator-assisted handoff from an already sealed R7 generation
+packet to one exact external raster result. It provides deterministic sanitized export, immutable
+dispatch and acknowledgement evidence, bounded result ingress, durable worker execution,
+lease/fencing enforcement, timeout, cancellation and sanitized status. The only adapters are
+`interactive_file_v1` and a deterministic local test stub.
 
-No implementation blocker was found. The existing FSM, immutable transition audit and shared
-`BackgroundJob` queue are sufficient. R7D therefore does not introduce a parallel worker or state
-machine. A schema successor is not currently justified: the handoff request fingerprint, immutable
-dispatch outcome, acknowledgement transition receipt, exact result receipt and encrypted durable
-job intent already retain every required fingerprint and restart boundary.
+The backend does not call an image generator, does not contain provider credentials and gives an
+external operator/provider no database, actor or object-storage authority. R7D ends at the existing
+`accepted_for_qa` boundary. It does not create successful QA evidence, call R7C automatically,
+create `CatalogueMedia`, moderate/select/mark suitable/publish anything, add participant HTTP/UI,
+run a pilot or begin R7E.
 
-## 2. Bounded implementation contract
+## 2. Base reconciliation
 
-R7D will add one internal service and CLI boundary. Provider adapters receive only canonical bundle
-bytes and return bounded receipt/result values. They never receive a database session, application
-settings, object-storage client, credential, actor or authority reference. The only adapters are
-`interactive_file_v1` and a deterministic local stub used by tests/CI.
+| R7D requirement                                   | Base classification | Implemented result                                                                                |
+| ------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------- |
+| sealed generation packet and immutable membership | `COMPLETE`          | reused and revalidated before every new effect                                                    |
+| attempt/handoff/result FSM                        | `COMPLETE`          | reused without a parallel state machine                                                           |
+| exact operation authority                         | `COMPLETE`          | fixed bounded service/worker actors and existing deny-by-default grants reused                    |
+| deterministic positive-allowlist provider export  | `MISSING`           | added canonical recursive-positive-schema bundle and explicit byte/field/collection limits        |
+| interactive file and deterministic local adapter  | `MISSING`           | added a credential-free protocol plus only the two authorized adapters                            |
+| durable dispatch/acknowledgement                  | `PARTIAL`           | added exact immutable request/receipt fingerprints and replay/conflict behavior                   |
+| exact result ingress                              | `PARTIAL`           | added decoded-raster validation, server-derived identity/key and encrypted durable queue intent   |
+| shared worker lease/restart/fencing               | `PARTIAL`           | added R7 handler with lease proof at preflight and atomic domain commit                           |
+| timeout/cancel/resume                             | `PARTIAL`           | added bounded terminal processing and exact-key cancellation reconciliation; no implicit resume   |
+| R7C replay after later terminal parent state      | `CONFLICT`          | corrected exact already-registered historical replay without permitting a new registration effect |
+| QA, registration and product effects              | `OUT OF SCOPE`      | remain outside R7D and are explicitly absent                                                      |
+| public participant API or live provider           | `OUT OF SCOPE`      | absent; all gates use the deterministic local stub and interactive-file contract                  |
 
-The provider bundle is built from a recursive positive schema. It contains only opaque handoff and
-attempt correlation, approved subject facts, bounded rendering instructions, checksums, provider
-metadata, constraints, deadline and request token. ORM rows and `packet_json` are never serialized
-wholesale.
+No schema successor was justified. Existing typed R7 rows, immutable transition audit and the
+leased `BackgroundJob` queue retain the required command, result, restart and audit boundaries.
 
-Result ingress derives its result identity and sole R7C temporary key server-side. The ingress
-request is persisted as an encrypted existing `BackgroundJob` intent before the exact object write.
-The worker revalidates the job, item, sealed packet, attempt, handoff, deadline, cancellation and its
-own live lease immediately before the database effects. It decodes and hashes the stored bytes,
-then atomically records the immutable result and transitions the existing FSM to the QA-input
-boundary. It writes no QA, registration, moderation, selection, suitability or publication facts.
+## 3. Canonical provider-visible export
 
-## 3. Replay and cross-system boundary
+`build_provider_bundle()` accepts only a typed `R7ProviderExportInput` and creates canonical UTF-8
+JSON bytes from an explicit recursive positive schema. The exported document is limited to:
 
-The shared queue intent is idempotent for one exact handoff/result command. Replay with identical
-facts converges; reuse with changed bytes or facts conflicts. A crash after the exact object write
-leaves a durable encrypted intent from which only that key can be inspected or removed. A stale
-worker must prove its lease owner/token in the same transaction as the domain commit. Cancellation
-before commit removes only that exact temporary object; a committed result remains truthful
-immutable evidence and is never silently relabelled.
+- protocol/schema version and opaque handoff/attempt correlations;
+- bounded rendering subject facts and approved instructions;
+- packet, reference and instruction checksums;
+- approved provider/model/model-version metadata;
+- output constraints, deadline and an idempotency token.
 
-R7D does not claim PostgreSQL/object-storage atomicity. It uses deterministic identities, an
-encrypted durable intent, exact-key verification and bounded compensation. Prefix or bucket scans
-are forbidden.
+Unknown or nested private/personal/credential fields fail closed. ORM rows and the stored packet
+JSON are never serialized wholesale. Equivalent inputs produce byte-identical bytes/checksum;
+changed input produces a distinct request fingerprint. Tests cover private identifiers, email,
+session, credentials, DSNs, buckets/keys, authorization references, receipt tokens and unrelated
+evidence.
 
-## 4. Stop boundary
+## 4. Provider-neutral adapter and authority
 
-R7D ends when one exact external result is `accepted_for_qa`. It does not create successful QA
-evidence, invoke R7C, create CatalogueMedia, run a provider, expose a participant API, implement
-R7E–R7I, assemble a candidate, run R8, release or deploy.
+`R7ProviderAdapter` exposes only prepare/export, dispatch receipt, acknowledgement, result-envelope
+parsing and sanitized status. Adapters receive canonical bytes and bounded metadata, never a
+database session, application settings, storage client, credential, actor or grant.
 
-Production remains unchanged and is neither tested nor deployed.
+- `InteractiveFileAdapter` models an explicit offline/operator file exchange.
+- `DeterministicStubAdapter` is pure in-process test/CI behavior; a socket-opening regression proves
+  the exercised stub path performs no network operation.
+- Provider-supplied IDs, keys, checksums, dimensions and states are treated as claims. Server code
+  derives result identity and the sole temporary key.
+
+Fixed `r7-orchestrator` and `r7-ingress-worker` identities retain their existing narrow operation
+families. Neither can approve/reject media, select, decide suitability, publish/unpublish, create a
+Reviewer recommendation or access private `CollectionItem` media.
+
+## 5. Durable execution and replay
+
+Before export, dispatch, acknowledgement, ingress and worker commit, R7D checks the exact current
+job grant/phase, active authorized Owner, unchanged item facts, subject/packet/attempt/handoff
+lineage, packet seal and recomputed membership, attempt ceiling, mode/provider, deadline and
+cancellation state.
+
+Immutable fingerprints bind the export bytes, dispatch request, external receipt,
+acknowledgement, provider/model version and exact decoded result. An identical idempotency replay
+returns the recorded outcome. Changed facts under the same command conflict. Scope denial remains
+non-disclosing.
+
+Ingress validates size, sniffed/decoded raster type and dimensions and calculates checksum from the
+bytes. It persists an encrypted `BackgroundJob` intent before the temporary-object write. The
+server alone derives the result UUID and exact R7C-compatible temporary key. Only one pending result
+is allowed for an exact handoff under its lock.
+
+The existing worker processes `r7_result_ingress` with the standard lease, heartbeat, bounded
+attempt, retry and redacted-error machinery. It proves the live lease before storage read and again
+inside the parent-first locked transaction that creates the immutable result and transitions the
+handoff/attempt/result graph. A stale worker cannot commit or remove a newer owner's object.
+
+## 6. Cancellation, timeout and cross-system integrity
+
+Cancellation/terminal state wins before a pending worker and removes only the exact derived
+temporary object. If the exact put already committed, the durable intent makes that effect
+reconcilable before the worker reads it. Prefix and bucket scans/deletes are not used. A result
+committed before a later terminal parent transition remains truthful immutable history.
+
+Timeout is idempotent and rejects a late result. Cancelled, timed-out and failed handoffs do not
+resume implicitly. A later operation requires a separately authorized attempt/handoff; old
+evidence is not rewritten.
+
+The integration proof follows identical raster bytes through R7D ingress, explicit QA fixtures,
+explicit R7C registration and the ordinary media worker. The final
+`CatalogueMedia.content_sha256` equals the R7D result/registration checksum. The explicit QA/R7C
+steps in this regression are test setup; the R7D service itself never performs them.
+
+R7C was narrowly corrected so replay of an already registered result remains exact after later
+`cancel_requested`, `cancelled`, `completed` or `failed` parent state. This does not authorize a
+new media/job or bypass current authorization for a new registration.
+
+## 7. Operator surface
+
+`smc-r7-handoff` provides `export`, `acknowledge`, `ingress`, `timeout` and `status`. Mutations
+require both `--apply` and the exact confirmation `EXECUTE EXACT R7 HANDOFF`. Output is allowlisted
+to opaque IDs, state/reason codes, deadlines/attempt counts, checksums and cleanup-required state.
+It excludes prompts/evidence payloads, personal data, credentials, tokens, buckets, keys and
+authorization references.
+
+## 8. Verification result
+
+| Gate                                                 | Result                                                     |
+| ---------------------------------------------------- | ---------------------------------------------------------- |
+| RED unit contract                                    | expected collection errors before implementation           |
+| RED PostgreSQL/worker contract                       | expected collection errors before implementation           |
+| RED R7C terminal-parent replay                       | `3 failed, 1 passed` before correction                     |
+| focused R7D unit                                     | `14 passed`                                                |
+| R7D PostgreSQL + Garage + worker                     | `7 passed`                                                 |
+| R7C terminal-parent replay                           | `4 passed`                                                 |
+| manual CatalogueMedia fallback                       | `1 passed`                                                 |
+| cumulative R7B–R7D focused suite                     | `57 unit passed`; `137 integration passed, 2 deselected`   |
+| complete unit inventory                              | `1404 passed`                                              |
+| complete integration inventory, fresh-process chunks | `685 passed, 2 skipped`                                    |
+| complete backend total                               | `2089 passed, 2 skipped`                                   |
+| Ruff format/lint                                     | `509 files already formatted`; all checks passed           |
+| mypy                                                 | no issues in `186` source files                            |
+| migration                                            | fresh head, `0073→0072→0073`, current/head/no-drift passed |
+
+The two skips are existing opt-in SMTP tests; this stack did not include Mailpit. The first
+monolithic integration process reached `410 passed` before inherited connection-pool/resource
+accumulation stalled an unrelated notification-preference test. That test passed alone. The full
+126-file integration inventory was therefore executed in bounded ten-file fresh pytest processes,
+and every file completed; the two opt-in mail tests were the only skips. The interrupted attempt is
+retained as non-passing evidence rather than hidden.
+
+No frontend file, API route or visual surface changed, so Angular/browser/screenshot gates are not
+applicable to this backend/internal-operator package.
+
+## 9. Cleanup and residual limits
+
+The isolated `smc-r7d` database ended with zero rows in all 19 `r7_*` tables, `background_jobs` and
+`catalogue_media`. The exact Garage test bucket ended at `0 B / 0 objects`; package containers,
+volumes and network are removed during closeout and package ports are verified free. Production and
+unrelated Docker resources are untouched.
+
+R7D is not a live-provider test or pilot. Provider/legal qualification, automatic QA execution,
+Reviewer recommendations, Owner workflow, broad orphan discovery/dry-run, pilot, cumulative R7,
+R8, release and deployment remain separately gated.
+
+## 10. Stop
+
+**R7D LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE**
+
+R7E is not started. Production remains unchanged — `NOT TESTED / NOT DEPLOYED`.

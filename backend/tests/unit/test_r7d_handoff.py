@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import json
+import socket
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from io import BytesIO
@@ -142,18 +143,38 @@ def test_export_limits_are_bounded(r7d_api: ModuleType) -> None:
         r7d_api.build_provider_bundle(value)
 
 
-def test_interactive_and_stub_adapters_receive_only_bundle_bytes(r7d_api: ModuleType) -> None:
+def test_interactive_and_stub_adapters_receive_only_bundle_bytes_without_network(
+    r7d_api: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def reject_network(*args: object, **kwargs: object) -> object:
+        del args, kwargs
+        raise AssertionError("R7D adapters must not open network sockets")
+
+    monkeypatch.setattr(socket, "socket", reject_network)
     bundle = r7d_api.build_provider_bundle(_input(r7d_api))
     interactive = r7d_api.InteractiveFileAdapter()
     stub = r7d_api.DeterministicStubAdapter()
 
     interactive_receipt = interactive.dispatch(bundle)
     stub_receipt = stub.dispatch(bundle)
+    interactive_ack = interactive.acknowledge(bundle, interactive_receipt)
+    parsed = interactive.parse_result(
+        r7d_api.R7ProviderResultEnvelope(
+            body=_png(),
+            claimed_media_type="image/png",
+            provider_result_reference="operator-file:synthetic.png",
+        )
+    )
+    status = interactive.status(state="acknowledged", reason_code=None)
     first = stub.render(bundle)
     second = stub.render(bundle)
 
     assert interactive_receipt.code == "operator_export_ready"
     assert stub_receipt.code == "stub_dispatch_recorded"
+    assert len(interactive_ack.fingerprint) == 32
+    assert parsed.raster.media_type == "image/png"
+    assert len(parsed.provider_reference_fingerprint) == 32
+    assert status.state == "acknowledged" and status.reason_code is None
     assert first == second
     assert first.startswith(b"\x89PNG\r\n\x1a\n")
     assert not hasattr(interactive, "storage")
@@ -195,7 +216,7 @@ def test_provider_cannot_choose_result_or_storage_identity(r7d_api: ModuleType) 
 
     assert first == second
     assert first != changed
-    assert first.storage_key.endswith(str(first.external_result_id))
+    assert f"/{first.external_result_id}/output" in first.storage_key
     assert "bucket" not in first.storage_key
 
 

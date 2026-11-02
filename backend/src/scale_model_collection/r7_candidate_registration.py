@@ -484,7 +484,15 @@ class R7CandidateRegistrationService:
                 raise R7CandidateRegistrationError("output_already_registered")
             historical_replay = existing is not None and existing.state == "registered"
             if job.state != R7JobState.RUNNING and not (
-                historical_replay and job.state in {R7JobState.PAUSED, R7JobState.COMPLETED}
+                historical_replay
+                and job.state
+                in {
+                    R7JobState.PAUSED,
+                    R7JobState.CANCEL_REQUESTED,
+                    R7JobState.CANCELLED,
+                    R7JobState.COMPLETED,
+                    R7JobState.FAILED,
+                }
             ):
                 raise R7CandidateRegistrationError("registration_parent_state_invalid")
 

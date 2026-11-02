@@ -95,6 +95,13 @@ from scale_model_collection.portable_restore import (
     inspect_restore,
     mark_restore_terminal_failure,
 )
+from scale_model_collection.r7_handoff import (
+    R7D_RESULT_JOB_KIND,
+    R7HandoffError,
+    R7LeaseLostError,
+    R7TransientHandoffError,
+    execute_result_ingress,
+)
 from scale_model_collection.security import decrypt_job_payload
 from scale_model_collection.storage import ObjectStorage, StorageError, UnavailableStorage
 
@@ -482,6 +489,18 @@ class Worker:
                         storage_namespace_id=storage_namespace_id,
                     ),
                 )
+            elif job.kind == R7D_RESULT_JOB_KIND:
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    execute_result_ingress(
+                        self.sessions,
+                        self.storage,
+                        self.settings,
+                        background_job_id=job.id,
+                        worker_id=self.worker_id,
+                        lease_token=job.lease_token,
+                    ),
+                )
             elif job.kind == "catalogue_media_quick_publish":
                 intent_id, verify_only = self._quick_publish_payload(payload)
                 provider_id = await self._with_lease_renewal(
@@ -746,6 +765,25 @@ class Worker:
                 permanent=False,
                 retry_after_seconds=exc.retry_after_seconds,
                 error_category="email_transient",
+            )
+        except R7TransientHandoffError as exc:
+            await self._fail(
+                job,
+                exc.code,
+                permanent=False,
+                error_category="r7_ingress_transient",
+            )
+        except R7LeaseLostError:
+            LOGGER.warning(
+                "worker lost job lease; stale R7 handler result discarded",
+                extra={"event": "job.ownership_lost", **context},
+            )
+        except R7HandoffError as exc:
+            await self._fail(
+                job,
+                exc.code,
+                permanent=True,
+                error_category="r7_ingress_invalid",
             )
         except OSError as exc:
             await self._fail(job, str(exc), permanent=False, error_category="network_or_io")

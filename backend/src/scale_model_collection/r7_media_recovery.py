@@ -29,11 +29,14 @@ from scale_model_collection.r7_models import (
     R7CorrectionRequest,
     R7ExternalResultReceipt,
     R7GenerationPacket,
+    R7GenerationPacketReference,
     R7MediaRecoveryJob,
     R7OperationActor,
     R7RenderAttempt,
     R7RenderHandoff,
+    R7RightsDisposition,
     R7RollbackEvent,
+    R7SourceReferenceVersion,
     R7StateTransitionAudit,
 )
 
@@ -525,6 +528,7 @@ class R7AuthorityPolicy:
             principal.actor_id.int == 0
             or request.job_id.int == 0
             or request.resource_id.int == 0
+            or request.idempotency_key.int == 0
             or request.audit_correlation_id.int == 0
         ):
             raise R7AuthorityDenied("audit_identity_required")
@@ -769,6 +773,35 @@ def canonical_json_bytes(value: object) -> bytes:
 
 def canonical_sha256(value: object) -> bytes:
     return hashlib.sha256(canonical_json_bytes(value)).digest()
+
+
+def canonical_packet_reference_set_fingerprint(
+    rows: list[tuple[int, UUID, bytes, UUID, bytes]],
+) -> bytes:
+    """Hash the exact ordered reference/rights membership of one packet.
+
+    PostgreSQL mirrors this byte layout with int4send/uuid_send.  A packet is
+    sealable only with a contiguous 1-based ordinal sequence.
+    """
+
+    ordered = sorted(rows, key=lambda row: row[0])
+    if not ordered or [row[0] for row in ordered] != list(range(1, len(ordered) + 1)):
+        raise R7Conflict("packet_reference_ordinals_invalid")
+    digest = hashlib.sha256()
+    for ordinal, source_id, source_checksum, rights_id, rights_fingerprint in ordered:
+        if (
+            source_id.int == 0
+            or rights_id.int == 0
+            or len(source_checksum) != 32
+            or len(rights_fingerprint) != 32
+        ):
+            raise R7Conflict("packet_reference_identity_invalid")
+        digest.update(ordinal.to_bytes(4, "big", signed=True))
+        digest.update(source_id.bytes)
+        digest.update(source_checksum)
+        digest.update(rights_id.bytes)
+        digest.update(rights_fingerprint)
+    return digest.digest()
 
 
 _URL_CONTROL_OR_SPACE = re.compile(r"[\x00-\x20\x7f]")
@@ -1062,7 +1095,21 @@ class R7FoundationRepository:
         self.policy = policy or R7AuthorityPolicy()
 
     async def principal(self, session: AsyncSession, actor: R7OperationActor) -> R7ActorPrincipal:
-        user = await session.get(User, actor.user_id) if actor.user_id is not None else None
+        if (
+            actor.id.int == 0
+            or actor.audit_correlation_id.int == 0
+            or (actor.user_id is not None and actor.user_id.int == 0)
+        ):
+            raise R7AuthorityDenied("audit_identity_required")
+        user = (
+            await session.scalar(
+                select(User)
+                .where(User.id == actor.user_id)
+                .execution_options(populate_existing=True)
+            )
+            if actor.user_id is not None
+            else None
+        )
         return R7ActorPrincipal(
             actor_id=actor.id,
             actor_kind=R7ActorKind(actor.actor_kind),
@@ -1088,6 +1135,14 @@ class R7FoundationRepository:
             or principal.operation_kind != R7OperationKind.JOB_CREATE
         ):
             raise R7AuthorityDenied("job_create_owner_required")
+        if (
+            actor.id.int == 0
+            or command.catalogue_item_id.int == 0
+            or command.authorized_owner_user_id.int == 0
+            or command.idempotency_key.int == 0
+            or command.audit_correlation_id.int == 0
+        ):
+            raise R7Conflict("job_identity_invalid")
         if any(
             len(value) != 32
             for value in (
@@ -1132,9 +1187,9 @@ class R7FoundationRepository:
             return R7ReplayResult(resource=row, replayed=False)
 
         row = await session.scalar(
-            select(R7MediaRecoveryJob).where(
-                R7MediaRecoveryJob.idempotency_key == command.idempotency_key
-            )
+            select(R7MediaRecoveryJob)
+            .where(R7MediaRecoveryJob.idempotency_key == command.idempotency_key)
+            .execution_options(populate_existing=True)
         )
         if row is None:  # pragma: no cover - unique conflict must identify a row
             raise R7Conflict("job_replay_missing")
@@ -1155,6 +1210,90 @@ class R7FoundationRepository:
             raise R7Conflict("idempotency_conflict")
         return R7ReplayResult(resource=row, replayed=True)
 
+    async def seal_generation_packet(
+        self,
+        session: AsyncSession,
+        *,
+        actor: R7OperationActor,
+        job_id: UUID,
+        packet_id: UUID,
+        audit_correlation_id: UUID,
+    ) -> R7GenerationPacket:
+        """Seal one fully assembled packet against its canonical membership."""
+
+        if job_id.int == 0 or packet_id.int == 0 or audit_correlation_id.int == 0:
+            raise R7Conflict("packet_seal_identity_invalid")
+        principal = await self.principal(session, actor)
+        self.policy._authorize_actor_operation(principal, R7OperationKind.PACKET_RECORD)
+        if principal.authority_kind != R7AuthorityKind.OWNER or principal.user_id is None:
+            raise R7AuthorityDenied("packet_seal_owner_required")
+
+        job = await session.scalar(
+            select(R7MediaRecoveryJob)
+            .where(
+                R7MediaRecoveryJob.id == job_id,
+                R7MediaRecoveryJob.authorized_owner_user_id == principal.user_id,
+            )
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if job is None:
+            raise R7AuthorityDenied("resource_scope_denied")
+        packet = await session.scalar(
+            select(R7GenerationPacket)
+            .where(
+                R7GenerationPacket.id == packet_id,
+                R7GenerationPacket.job_id == job.id,
+            )
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if packet is None:
+            raise R7AuthorityDenied("resource_scope_denied")
+        membership_rows = list(
+            (
+                await session.execute(
+                    select(
+                        R7GenerationPacketReference.ordinal,
+                        R7GenerationPacketReference.source_reference_version_id,
+                        R7SourceReferenceVersion.reference_record_checksum,
+                        R7GenerationPacketReference.rights_disposition_id,
+                        R7RightsDisposition.disposition_fingerprint,
+                    )
+                    .join(
+                        R7SourceReferenceVersion,
+                        R7SourceReferenceVersion.id
+                        == R7GenerationPacketReference.source_reference_version_id,
+                    )
+                    .join(
+                        R7RightsDisposition,
+                        R7RightsDisposition.id == R7GenerationPacketReference.rights_disposition_id,
+                    )
+                    .where(R7GenerationPacketReference.packet_id == packet.id)
+                    .order_by(R7GenerationPacketReference.ordinal)
+                )
+            ).tuples()
+        )
+        fingerprint = canonical_packet_reference_set_fingerprint(membership_rows)
+        if packet.assembly_state == "sealed":
+            if (
+                packet.reference_set_fingerprint != fingerprint
+                or packet.sealed_by_actor_id != actor.id
+                or packet.seal_audit_correlation_id != audit_correlation_id
+            ):
+                raise R7Conflict("packet_seal_conflict")
+            return packet
+        if packet.assembly_state != "assembling":
+            raise R7Conflict("packet_assembly_state_invalid")
+        packet.reference_set_fingerprint = fingerprint
+        packet.assembly_state = "sealed"
+        packet.sealed_at = datetime.now().astimezone()
+        packet.sealed_by_actor_id = actor.id
+        packet.seal_audit_correlation_id = audit_correlation_id
+        await session.flush([packet])
+        await session.refresh(packet)
+        return packet
+
     async def transition(
         self,
         session: AsyncSession,
@@ -1162,50 +1301,47 @@ class R7FoundationRepository:
         actor: R7OperationActor,
         request: R7OperationRequest,
     ) -> R7TransitionResult:
+        # Actor/operation validity and a fresh role read precede every resource,
+        # child, or replay lookup so denial is not an existence oracle.
+        principal = await self.principal(session, actor)
+        self.policy.authorize(principal, request)
         model = RESOURCE_MODEL[request.resource_kind]
-        # All repository mutations use the same lock order as compound commands:
-        # parent job, child aggregate, then related immutable rows.
-        if request.resource_kind == R7ResourceKind.JOB:
-            parent_job = await session.scalar(
-                select(R7MediaRecoveryJob)
-                .where(R7MediaRecoveryJob.id == request.job_id)
-                .with_for_update()
-                .execution_options(populate_existing=True)
-            )
-            row = cast(R7MutableMixinProtocol | None, parent_job)
+        parent_scope = [R7MediaRecoveryJob.id == request.job_id]
+        if principal.authority_kind == R7AuthorityKind.OWNER:
+            parent_scope.append(R7MediaRecoveryJob.authorized_owner_user_id == principal.user_id)
         else:
-            parent_job = await session.scalar(
-                select(R7MediaRecoveryJob)
-                .where(R7MediaRecoveryJob.id == request.job_id)
-                .with_for_update()
-                .execution_options(populate_existing=True)
+            parent_scope.append(
+                R7MediaRecoveryJob.authorization_reference == request.authorization_reference
             )
+        parent_job = await session.scalar(
+            select(R7MediaRecoveryJob)
+            .where(*parent_scope)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if parent_job is None:
+            raise R7AuthorityDenied("resource_scope_denied")
+        row: R7MutableMixinProtocol | None
+        if request.resource_kind == R7ResourceKind.JOB:
+            if request.resource_id != parent_job.id:
+                raise R7AuthorityDenied("resource_scope_denied")
+            row = cast(R7MutableMixinProtocol, parent_job)
+        else:
             row = cast(
                 R7MutableMixinProtocol | None,
                 await session.scalar(
                     select(model)
-                    .where(model.id == request.resource_id)
+                    .where(
+                        model.id == request.resource_id,
+                        model.job_id == parent_job.id,
+                    )
                     .with_for_update()
                     .execution_options(populate_existing=True)
                 ),
             )
-        if parent_job is None:
-            raise R7Conflict("job_not_found")
-        if row is None:
-            raise R7Conflict("resource_not_found")
-        row_job_id = row.id if request.resource_kind == R7ResourceKind.JOB else row.job_id
-        if row_job_id != request.job_id:
-            raise R7AuthorityDenied("resource_authorization_mismatch")
+            if row is None:
+                raise R7AuthorityDenied("resource_scope_denied")
 
-        # Authorization always precedes replay recognition.  Knowledge of a prior
-        # idempotency key must never turn a denied actor into a successful caller.
-        principal = await self.principal(session, actor)
-        self.policy.authorize(principal, request)
-        if (
-            principal.authority_kind == R7AuthorityKind.OWNER
-            and principal.user_id != parent_job.authorized_owner_user_id
-        ):
-            raise R7AuthorityDenied("resource_actor_mismatch")
         effective_fingerprint = transition_request_fingerprint(request)
         receipt = await session.scalar(
             select(R7StateTransitionAudit).where(

@@ -575,7 +575,7 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             packet_version=1,
             packet_checksum=b"p" * 32,
             instruction_checksum=b"u" * 32,
-            reference_set_fingerprint=b"e" * 32,
+            reference_set_fingerprint=None,
             transformation_description="Synthetic test transformation; no provider call.",
             sanitized_for_provider=True,
             packet_json={"subject": "synthetic", "references": ["reference-1"]},
@@ -584,13 +584,28 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         )
         session.add_all([rights, packet])
         await session.flush([rights, packet])
+        packet_audit = uuid4()
         session.add(
             R7GenerationPacketReference(
                 packet_id=packet.id,
                 source_reference_version_id=reference.id,
                 rights_disposition_id=rights.id,
                 ordinal=1,
+                created_by_actor_id=operation_actors[R7OperationKind.PACKET_RECORD].id,
+                audit_correlation_id=packet_audit,
             )
+        )
+        await session.flush()
+        packet_owner = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.PACKET_RECORD].id
+        )
+        assert packet_owner is not None
+        await repository.seal_generation_packet(
+            session,
+            actor=packet_owner,
+            job_id=job.id,
+            packet_id=packet.id,
+            audit_correlation_id=packet_audit,
         )
         owner_job_actor = await session.get(
             R7OperationActor, operation_actors[R7OperationKind.JOB_TRANSITION].id
@@ -1144,7 +1159,7 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             packet_version=2,
             packet_checksum=b"D" * 32,
             instruction_checksum=b"E" * 32,
-            reference_set_fingerprint=b"F" * 32,
+            reference_set_fingerprint=None,
             transformation_description="Second synthetic packet for lineage rejection.",
             sanitized_for_provider=True,
             packet_json={"subject": "alternate"},
@@ -1154,7 +1169,7 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         session.add_all([rights_two, packet_two])
         await session.flush([rights_two, packet_two])
 
-        with pytest.raises(IntegrityError, match="lineage"):
+        with pytest.raises(DBAPIError, match="sealed packet membership"):
             async with session.begin_nested():
                 session.add(
                     R7GenerationPacketReference(
@@ -1162,9 +1177,35 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
                         source_reference_version_id=reference_two.id,
                         rights_disposition_id=rights_two.id,
                         ordinal=2,
+                        created_by_actor_id=operation_actors[R7OperationKind.PACKET_RECORD].id,
+                        audit_correlation_id=uuid4(),
                     )
                 )
                 await session.flush()
+
+        packet_two_audit = uuid4()
+        session.add(
+            R7GenerationPacketReference(
+                packet_id=packet_two.id,
+                source_reference_version_id=reference_two.id,
+                rights_disposition_id=rights_two.id,
+                ordinal=1,
+                created_by_actor_id=operation_actors[R7OperationKind.PACKET_RECORD].id,
+                audit_correlation_id=packet_two_audit,
+            )
+        )
+        await session.flush()
+        packet_owner = await session.get(
+            R7OperationActor, operation_actors[R7OperationKind.PACKET_RECORD].id
+        )
+        assert packet_owner is not None
+        await repository.seal_generation_packet(
+            session,
+            actor=packet_owner,
+            job_id=job.id,
+            packet_id=packet_two.id,
+            audit_correlation_id=packet_two_audit,
+        )
 
         attempt_three = R7RenderAttempt(
             job_id=job.id,

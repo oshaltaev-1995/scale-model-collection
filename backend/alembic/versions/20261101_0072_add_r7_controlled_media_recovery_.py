@@ -302,7 +302,11 @@ def upgrade() -> None:
         sa.Column("supersedes_id", sa.UUID(), nullable=True),
         sa.Column("packet_checksum", sa.LargeBinary(length=32), nullable=False),
         sa.Column("instruction_checksum", sa.LargeBinary(length=32), nullable=False),
-        sa.Column("reference_set_fingerprint", sa.LargeBinary(length=32), nullable=False),
+        sa.Column("reference_set_fingerprint", sa.LargeBinary(length=32), nullable=True),
+        sa.Column("assembly_state", sa.String(length=16), nullable=False),
+        sa.Column("sealed_at", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("sealed_by_actor_id", sa.UUID(), nullable=True),
+        sa.Column("seal_audit_correlation_id", sa.UUID(), nullable=True),
         sa.Column("transformation_description", sa.Text(), nullable=False),
         sa.Column("sanitized_for_provider", sa.Boolean(), nullable=False),
         sa.Column("packet_json", postgresql.JSONB(astext_type=sa.Text()), nullable=False),
@@ -324,14 +328,31 @@ def upgrade() -> None:
         ),
         sa.CheckConstraint("octet_length(packet_checksum) = 32", name="ck_packet_checksum_sha256"),
         sa.CheckConstraint(
+            "reference_set_fingerprint IS NULL OR "
             "octet_length(reference_set_fingerprint) = 32",
             name="ck_reference_set_fingerprint_sha256",
+        ),
+        sa.CheckConstraint(
+            "assembly_state IN ('assembling', 'sealed')",
+            name="ck_r7_packet_assembly_state",
+        ),
+        sa.CheckConstraint(
+            "(assembly_state = 'assembling' AND reference_set_fingerprint IS NULL "
+            "AND sealed_at IS NULL AND sealed_by_actor_id IS NULL "
+            "AND seal_audit_correlation_id IS NULL) OR "
+            "(assembly_state = 'sealed' AND reference_set_fingerprint IS NOT NULL "
+            "AND sealed_at IS NOT NULL AND sealed_by_actor_id IS NOT NULL "
+            "AND seal_audit_correlation_id IS NOT NULL)",
+            name="ck_r7_packet_seal_shape",
         ),
         sa.CheckConstraint("packet_version > 0", name="ck_r7_packet_version_number"),
         sa.CheckConstraint("sanitized_for_provider", name="ck_r7_packet_sanitized"),
         sa.CheckConstraint("schema_version > 0", name="ck_r7_packet_schema_version"),
         sa.ForeignKeyConstraint(
             ["created_by_actor_id"], ["r7_operation_actors.id"], ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(
+            ["sealed_by_actor_id"], ["r7_operation_actors.id"], ondelete="RESTRICT"
         ),
         sa.ForeignKeyConstraint(["job_id"], ["r7_media_recovery_jobs.id"], ondelete="RESTRICT"),
         sa.ForeignKeyConstraint(
@@ -528,6 +549,10 @@ def upgrade() -> None:
             name="ck_r7_rights_authority",
         ),
         sa.CheckConstraint(
+            "decision_authority = 'owner' AND decision_authority_user_id IS NOT NULL",
+            name="ck_r7_rights_authority_shape",
+        ),
+        sa.CheckConstraint(
             "disposition IN ('unknown', 'unverified', 'allowed', 'restricted', 'forbidden', 'legal_review_required')",
             name="ck_r7_rights_disposition",
         ),
@@ -569,8 +594,19 @@ def upgrade() -> None:
         sa.Column("source_reference_version_id", sa.UUID(), nullable=False),
         sa.Column("rights_disposition_id", sa.UUID(), nullable=False),
         sa.Column("ordinal", sa.Integer(), nullable=False),
+        sa.Column("created_by_actor_id", sa.UUID(), nullable=False),
+        sa.Column("audit_correlation_id", sa.UUID(), nullable=False),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("CURRENT_TIMESTAMP"),
+            nullable=False,
+        ),
         sa.CheckConstraint("ordinal BETWEEN 1 AND 500", name="ck_r7_packet_ref_ordinal"),
         sa.ForeignKeyConstraint(["packet_id"], ["r7_generation_packets.id"], ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["created_by_actor_id"], ["r7_operation_actors.id"], ondelete="RESTRICT"
+        ),
         sa.ForeignKeyConstraint(
             ["rights_disposition_id"], ["r7_rights_dispositions.id"], ondelete="RESTRICT"
         ),
@@ -1395,7 +1431,6 @@ def upgrade() -> None:
         "r7_subject_identity_versions",
         "r7_source_reference_versions",
         "r7_rights_dispositions",
-        "r7_generation_packets",
         "r7_generation_packet_references",
         "r7_technical_qa_results",
         "r7_factual_visual_qa_results",
@@ -1443,6 +1478,47 @@ def upgrade() -> None:
             f"CREATE TRIGGER trg_{table_name}_durable_delete "
             f"BEFORE DELETE ON {table_name} "
             "FOR EACH ROW EXECUTE FUNCTION r7_reject_durable_delete()"
+        )
+    op.execute(
+        """
+        CREATE FUNCTION r7_reject_zero_uuid_identity() RETURNS trigger AS $$
+        DECLARE
+            row_data jsonb := to_jsonb(NEW);
+            field_name text;
+            identity_fields constant text[] := ARRAY[
+                'id', 'user_id', 'job_id', 'resource_id', 'catalogue_item_id',
+                'authorized_owner_user_id', 'created_by_actor_id',
+                'audit_correlation_id', 'last_transition_actor_id',
+                'last_audit_correlation_id', 'last_transition_idempotency_key',
+                'idempotency_key', 'subject_identity_version_id',
+                'source_reference_version_id', 'rights_disposition_id',
+                'packet_id', 'generation_packet_id', 'sealed_by_actor_id',
+                'seal_audit_correlation_id', 'attempt_id', 'handoff_id',
+                'external_result_id', 'failed_attempt_id',
+                'technical_qa_result_id', 'factual_visual_qa_result_id',
+                'correction_request_id', 'catalogue_media_id', 'actor_id',
+                'decision_authority_user_id', 'supersedes_id'
+            ];
+        BEGIN
+            FOREACH field_name IN ARRAY identity_fields LOOP
+                IF row_data ? field_name
+                   AND row_data ->> field_name IS NOT NULL
+                   AND (row_data ->> field_name)::uuid =
+                       '00000000-0000-0000-0000-000000000000'::uuid THEN
+                    RAISE EXCEPTION 'R7 zero UUID identity is forbidden: %', field_name
+                        USING ERRCODE = '23514';
+                END IF;
+            END LOOP;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+        """
+    )
+    for table_name in durable_tables:
+        op.execute(
+            f"CREATE TRIGGER trg_{table_name}_00_uuid_identity "
+            f"BEFORE INSERT OR UPDATE ON {table_name} "
+            "FOR EACH ROW EXECUTE FUNCTION r7_reject_zero_uuid_identity()"
         )
     op.execute(
         """
@@ -1524,6 +1600,101 @@ def upgrade() -> None:
         "CREATE TRIGGER trg_r7_operation_actors_current_role "
         "BEFORE INSERT ON r7_operation_actors "
         "FOR EACH ROW EXECUTE FUNCTION r7_validate_operation_actor_insert()"
+    )
+    op.execute(
+        """
+        CREATE FUNCTION r7_packet_reference_fingerprint(packet_id_value uuid)
+        RETURNS bytea AS $$
+            SELECT sha256(
+                COALESCE(
+                    string_agg(
+                        int4send(pr.ordinal)
+                        || uuid_send(pr.source_reference_version_id)
+                        || s.reference_record_checksum
+                        || uuid_send(pr.rights_disposition_id)
+                        || r.disposition_fingerprint,
+                        ''::bytea ORDER BY pr.ordinal
+                    ),
+                    ''::bytea
+                )
+            )
+              FROM r7_generation_packet_references pr
+              JOIN r7_source_reference_versions s
+                ON s.id = pr.source_reference_version_id
+              JOIN r7_rights_dispositions r
+                ON r.id = pr.rights_disposition_id
+             WHERE pr.packet_id = packet_id_value
+        $$ LANGUAGE sql STABLE;
+        """
+    )
+    op.execute(
+        """
+        CREATE FUNCTION r7_validate_packet_seal_update() RETURNS trigger AS $$
+        DECLARE
+            actor record;
+            parent_job record;
+            expected_fingerprint bytea;
+            membership_count integer;
+            minimum_ordinal integer;
+            maximum_ordinal integer;
+        BEGIN
+            IF OLD.assembly_state IS DISTINCT FROM 'assembling'
+               OR NEW.assembly_state IS DISTINCT FROM 'sealed'
+               OR OLD.reference_set_fingerprint IS NOT NULL
+               OR NEW.reference_set_fingerprint IS NULL
+               OR NEW.sealed_at IS NULL
+               OR NEW.sealed_by_actor_id IS NULL
+               OR NEW.seal_audit_correlation_id IS NULL
+               OR (to_jsonb(NEW) - ARRAY[
+                    'assembly_state', 'reference_set_fingerprint', 'sealed_at',
+                    'sealed_by_actor_id', 'seal_audit_correlation_id'
+                  ]) IS DISTINCT FROM
+                  (to_jsonb(OLD) - ARRAY[
+                    'assembly_state', 'reference_set_fingerprint', 'sealed_at',
+                    'sealed_by_actor_id', 'seal_audit_correlation_id'
+                  ]) THEN
+                RAISE EXCEPTION 'R7 immutable packet permits only exact one-time sealing'
+                    USING ERRCODE = '55000';
+            END IF;
+            IF NOT r7_actor_is_current(NEW.sealed_by_actor_id, 'packet_record') THEN
+                RAISE EXCEPTION 'R7 packet seal current Owner authority is invalid'
+                    USING ERRCODE = '42501';
+            END IF;
+            SELECT actor_kind, authority_kind, user_id INTO actor
+              FROM r7_operation_actors WHERE id = NEW.sealed_by_actor_id;
+            SELECT state, authorized_owner_user_id INTO parent_job
+              FROM r7_media_recovery_jobs WHERE id = NEW.job_id FOR UPDATE;
+            IF NOT FOUND
+               OR parent_job.state NOT IN ('draft', 'ready', 'running')
+               OR actor.actor_kind IS DISTINCT FROM 'user'
+               OR actor.authority_kind IS DISTINCT FROM 'owner'
+               OR actor.user_id IS DISTINCT FROM parent_job.authorized_owner_user_id THEN
+                RAISE EXCEPTION 'R7 packet seal requires the current authorized Owner'
+                    USING ERRCODE = '42501';
+            END IF;
+            SELECT count(*), min(ordinal), max(ordinal)
+              INTO membership_count, minimum_ordinal, maximum_ordinal
+              FROM r7_generation_packet_references
+             WHERE packet_id = NEW.id;
+            IF membership_count < 1 OR minimum_ordinal <> 1
+               OR maximum_ordinal <> membership_count THEN
+                RAISE EXCEPTION 'R7 packet sealing requires reference membership'
+                    USING ERRCODE = '23514';
+            END IF;
+            expected_fingerprint := r7_packet_reference_fingerprint(NEW.id);
+            IF NEW.reference_set_fingerprint IS DISTINCT FROM expected_fingerprint THEN
+                RAISE EXCEPTION 'R7 packet reference-set fingerprint is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+        """
+    )
+    op.execute(
+        "CREATE TRIGGER trg_r7_generation_packets_seal_only "
+        "BEFORE UPDATE ON r7_generation_packets "
+        "FOR EACH ROW EXECUTE FUNCTION r7_validate_packet_seal_update()"
     )
     op.execute(
         """
@@ -1646,9 +1817,9 @@ def upgrade() -> None:
                   FROM r7_source_reference_versions s
                  WHERE s.id = NEW.source_reference_version_id;
             ELSIF TG_TABLE_NAME = 'r7_generation_packet_references' THEN
-                SELECT p.job_id, p.created_by_actor_id
-                  INTO job_id_value, actor_id_value
+                SELECT p.job_id INTO job_id_value
                   FROM r7_generation_packets p WHERE p.id = NEW.packet_id;
+                actor_id_value := NEW.created_by_actor_id;
             ELSE
                 job_id_value := NEW.job_id;
             END IF;
@@ -1663,6 +1834,21 @@ def upgrade() -> None:
              FOR UPDATE;
             IF NOT FOUND THEN
                 RAISE EXCEPTION 'R7 parent job lineage is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+            IF TG_TABLE_NAME = 'r7_generation_packet_references' THEN
+                PERFORM 1 FROM r7_generation_packets p
+                 WHERE p.id = NEW.packet_id AND p.assembly_state = 'assembling'
+                 FOR UPDATE;
+                IF NOT FOUND THEN
+                    RAISE EXCEPTION 'R7 sealed packet membership cannot be changed'
+                        USING ERRCODE = '55000';
+                END IF;
+            END IF;
+            IF TG_TABLE_NAME = 'r7_generation_packets'
+               AND (to_jsonb(NEW) ->> 'assembly_state') IS DISTINCT FROM 'assembling'
+            THEN
+                RAISE EXCEPTION 'R7 packets must begin in assembling state'
                     USING ERRCODE = '23514';
             END IF;
 
@@ -1715,6 +1901,19 @@ def upgrade() -> None:
             IF actor.actor_kind = 'user' AND actor.authority_kind = 'owner'
                AND actor.user_id IS DISTINCT FROM parent_job.authorized_owner_user_id THEN
                 RAISE EXCEPTION 'R7 action requires the job authorized owner'
+                    USING ERRCODE = '42501';
+            END IF;
+            IF TG_TABLE_NAME = 'r7_rights_dispositions'
+               AND (
+                    (to_jsonb(NEW) ->> 'decision_authority') IS DISTINCT FROM 'owner'
+                    OR (to_jsonb(NEW) ->> 'decision_authority_user_id') IS NULL
+                    OR (to_jsonb(NEW) ->> 'decision_authority_user_id')::uuid
+                       IS DISTINCT FROM actor.user_id
+                    OR (to_jsonb(NEW) ->> 'decision_authority_user_id')::uuid
+                       IS DISTINCT FROM
+                       parent_job.authorized_owner_user_id
+               ) THEN
+                RAISE EXCEPTION 'R7 rights authority must be the current authorized Owner'
                     USING ERRCODE = '42501';
             END IF;
 
@@ -2500,6 +2699,9 @@ def upgrade() -> None:
                         JOIN r7_media_recovery_jobs j ON j.id = NEW.job_id
                         WHERE p.id = NEW.generation_packet_id AND p.job_id = NEW.job_id
                           AND p.packet_checksum = NEW.packet_checksum
+                          AND p.assembly_state = 'sealed'
+                          AND p.reference_set_fingerprint =
+                              r7_packet_reference_fingerprint(p.id)
                           AND NEW.attempt_ceiling <= j.attempt_ceiling
                     );
                     IF valid AND NEW.correction_request_id IS NOT NULL THEN
@@ -2536,6 +2738,9 @@ def upgrade() -> None:
                          AND p.job_id = NEW.job_id
                         WHERE a.id = NEW.attempt_id AND a.job_id = NEW.job_id
                           AND p.packet_checksum = NEW.expected_packet_checksum
+                          AND p.assembly_state = 'sealed'
+                          AND p.reference_set_fingerprint =
+                              r7_packet_reference_fingerprint(p.id)
                     );
                 WHEN 'r7_external_result_receipts' THEN
                     expected_operation := 'result_transition';
@@ -2577,6 +2782,9 @@ def upgrade() -> None:
                         WHERE r.id = NEW.external_result_id AND r.job_id = NEW.job_id
                           AND r.output_checksum = NEW.result_checksum
                           AND p.packet_checksum = NEW.packet_checksum
+                          AND p.assembly_state = 'sealed'
+                          AND p.reference_set_fingerprint =
+                              r7_packet_reference_fingerprint(p.id)
                           AND s.identity_fingerprint = NEW.subject_fingerprint
                     ) AND (
                         NEW.supersedes_id IS NULL OR EXISTS (
@@ -2617,6 +2825,13 @@ def upgrade() -> None:
                         FROM r7_media_recovery_jobs j
                         JOIN r7_external_result_receipts r
                           ON r.id = NEW.external_result_id AND r.job_id = NEW.job_id
+                        JOIN r7_render_attempts a
+                          ON a.id = r.attempt_id AND a.job_id = NEW.job_id
+                        JOIN r7_generation_packets p
+                          ON p.id = a.generation_packet_id AND p.job_id = NEW.job_id
+                         AND p.assembly_state = 'sealed'
+                         AND p.reference_set_fingerprint =
+                             r7_packet_reference_fingerprint(p.id)
                         JOIN r7_technical_qa_results tq
                           ON tq.id = NEW.technical_qa_result_id
                          AND tq.job_id = NEW.job_id AND tq.external_result_id = r.id
@@ -2859,8 +3074,11 @@ def downgrade() -> None:
     op.execute("DROP FUNCTION IF EXISTS r7_state_transition_allowed(text, text, text)")
     op.execute("DROP FUNCTION IF EXISTS r7_validate_parent_authority_phase()")
     op.execute("DROP FUNCTION IF EXISTS r7_parent_phase_allows(text, text, text, text, text, text)")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_packet_seal_update()")
+    op.execute("DROP FUNCTION IF EXISTS r7_packet_reference_fingerprint(uuid)")
     op.execute("DROP FUNCTION IF EXISTS r7_validate_operation_actor_insert()")
     op.execute("DROP FUNCTION IF EXISTS r7_actor_is_current(uuid, text)")
+    op.execute("DROP FUNCTION IF EXISTS r7_reject_zero_uuid_identity()")
     op.execute("DROP FUNCTION IF EXISTS r7_reject_durable_delete()")
     op.execute("DROP FUNCTION IF EXISTS r7_reject_immutable_mutation()")
     # ### end Alembic commands ###

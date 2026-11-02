@@ -310,6 +310,10 @@ class R7RightsDisposition(R7EvidenceMixin, Base):
             name="ck_r7_rights_authority",
         ),
         CheckConstraint(
+            "decision_authority = 'owner' AND decision_authority_user_id IS NOT NULL",
+            name="ck_r7_rights_authority_shape",
+        ),
+        CheckConstraint(
             "char_length(btrim(decision_reference)) > 0", name="ck_r7_rights_decision_ref"
         ),
         _sha256("disposition_fingerprint"),
@@ -345,12 +349,25 @@ class R7GenerationPacket(R7EvidenceMixin, Base):
         CheckConstraint("packet_version > 0", name="ck_r7_packet_version_number"),
         CheckConstraint("sanitized_for_provider", name="ck_r7_packet_sanitized"),
         CheckConstraint(
+            "assembly_state IN ('assembling', 'sealed')",
+            name="ck_r7_packet_assembly_state",
+        ),
+        CheckConstraint(
+            "(assembly_state = 'assembling' AND reference_set_fingerprint IS NULL "
+            "AND sealed_at IS NULL AND sealed_by_actor_id IS NULL "
+            "AND seal_audit_correlation_id IS NULL) OR "
+            "(assembly_state = 'sealed' AND reference_set_fingerprint IS NOT NULL "
+            "AND sealed_at IS NOT NULL AND sealed_by_actor_id IS NOT NULL "
+            "AND seal_audit_correlation_id IS NOT NULL)",
+            name="ck_r7_packet_seal_shape",
+        ),
+        CheckConstraint(
             "char_length(btrim(transformation_description)) > 0",
             name="ck_r7_packet_transformation",
         ),
         _sha256("packet_checksum"),
         _sha256("instruction_checksum"),
-        _sha256("reference_set_fingerprint"),
+        _optional_sha256("reference_set_fingerprint"),
         Index("ix_r7_packet_job_created", "job_id", "created_at"),
     )
 
@@ -370,7 +387,13 @@ class R7GenerationPacket(R7EvidenceMixin, Base):
     )
     packet_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     instruction_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
-    reference_set_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    reference_set_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    assembly_state: Mapped[str] = mapped_column(String(16), nullable=False, default="assembling")
+    sealed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    sealed_by_actor_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("r7_operation_actors.id", ondelete="RESTRICT")
+    )
+    seal_audit_correlation_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     transformation_description: Mapped[str] = mapped_column(Text, nullable=False)
     sanitized_for_provider: Mapped[bool] = mapped_column(Boolean, nullable=False)
     packet_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
@@ -399,6 +422,15 @@ class R7GenerationPacketReference(Base):
         nullable=False,
     )
     ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_by_actor_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_operation_actors.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    audit_correlation_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
 
 
 class R7RenderAttempt(R7MutableMixin, Base):

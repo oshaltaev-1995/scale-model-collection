@@ -2,7 +2,7 @@
 
 import asyncio
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from uuid import uuid4
 
 import pytest
@@ -27,6 +27,7 @@ from scale_model_collection.r7_media_recovery import (
     R7HandoffDispatchOutcome,
     R7OperationKind,
     R7ResourceKind,
+    canonical_reference_record_checksum,
 )
 from scale_model_collection.r7_models import (
     R7CandidateRegistrationOperation,
@@ -35,11 +36,14 @@ from scale_model_collection.r7_models import (
     R7ExternalResultReceipt,
     R7FactualVisualQaResult,
     R7GenerationPacket,
+    R7GenerationPacketReference,
     R7MediaRecoveryJob,
     R7OperationActor,
     R7RenderAttempt,
     R7RenderHandoff,
+    R7RightsDisposition,
     R7RollbackEvent,
+    R7SourceReferenceVersion,
     R7StateTransitionAudit,
     R7SubjectIdentityVersion,
     R7TechnicalQaResult,
@@ -83,6 +87,20 @@ async def _correction_graph(database):  # type: ignore[no-untyped-def]
         actor_kind=R7ActorKind.USER,
         authority_kind=R7AuthorityKind.OWNER,
         operation_kind=R7OperationKind.PACKET_RECORD,
+        user_id=owner_id,
+    )
+    source_actor = await _actor(
+        database,
+        actor_kind=R7ActorKind.USER,
+        authority_kind=R7AuthorityKind.OWNER,
+        operation_kind=R7OperationKind.SOURCE_REFERENCE_RECORD,
+        user_id=owner_id,
+    )
+    rights_actor = await _actor(
+        database,
+        actor_kind=R7ActorKind.USER,
+        authority_kind=R7AuthorityKind.OWNER,
+        operation_kind=R7OperationKind.RIGHTS_DISPOSITION_RECORD,
         user_id=owner_id,
     )
     attempt_actor = await _actor(
@@ -187,7 +205,7 @@ async def _correction_graph(database):  # type: ignore[no-untyped-def]
             packet_version=1,
             packet_checksum=b"p" * 32,
             instruction_checksum=b"n" * 32,
-            reference_set_fingerprint=b"e" * 32,
+            reference_set_fingerprint=None,
             transformation_description="Synthetic R7B.2 test packet.",
             sanitized_for_provider=True,
             packet_json={"subject": "synthetic"},
@@ -196,6 +214,71 @@ async def _correction_graph(database):  # type: ignore[no-untyped-def]
         )
         session.add(packet)
         await session.flush([packet])
+        source = R7SourceReferenceVersion(
+            job_id=job.id,
+            subject_identity_version_id=subject.id,
+            reference_key="r7b2-synthetic-reference",
+            version_number=1,
+            source_identifier="https://example.test/r7b2-reference",
+            source_type="url",
+            source_role="visual_verification_only",
+            author_publisher="Synthetic fixture",
+            accessed_on=date(2026, 11, 2),
+            rights_metadata_json={"status": "allowed"},
+            restrictions_json=[],
+            reference_record_checksum=canonical_reference_record_checksum(
+                source_identifier="https://example.test/r7b2-reference",
+                source_type="url",
+                source_role="visual_verification_only",
+                author_publisher="Synthetic fixture",
+                accessed_on="2026-11-02",
+                rights_metadata={"status": "allowed"},
+                restrictions=[],
+                version=1,
+            ),
+            retained_asset_checksum=None,
+            retained_asset_allowed=False,
+            created_by_actor_id=source_actor.id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add(source)
+        await session.flush([source])
+        rights = R7RightsDisposition(
+            source_reference_version_id=source.id,
+            version_number=1,
+            disposition="allowed",
+            restrictions_json=[],
+            decision_authority="owner",
+            decision_authority_user_id=owner_id,
+            decision_reference="synthetic-owner-decision",
+            decided_at=datetime.now(UTC),
+            disposition_fingerprint=b"d" * 32,
+            created_by_actor_id=rights_actor.id,
+            audit_correlation_id=uuid4(),
+        )
+        session.add(rights)
+        await session.flush([rights])
+        membership_audit = uuid4()
+        session.add(
+            R7GenerationPacketReference(
+                packet_id=packet.id,
+                source_reference_version_id=source.id,
+                rights_disposition_id=rights.id,
+                ordinal=1,
+                created_by_actor_id=packet_actor.id,
+                audit_correlation_id=membership_audit,
+            )
+        )
+        await session.flush()
+        packet_owner = await session.get(R7OperationActor, packet_actor.id)
+        assert packet_owner is not None
+        await repository.seal_generation_packet(
+            session,
+            actor=packet_owner,
+            job_id=job.id,
+            packet_id=packet.id,
+            audit_correlation_id=membership_audit,
+        )
         attempt = R7RenderAttempt(
             job_id=job.id,
             generation_packet_id=packet.id,
@@ -567,7 +650,7 @@ async def test_r7b2_historical_replay_conflicts_and_denies_before_lookup(r7_data
     async with r7_database.sessions.begin() as session:
         wrong_owner = await session.get(R7OperationActor, wrong_owner_actor.id)
         assert wrong_owner is not None
-        with pytest.raises(R7AuthorityDenied, match="resource_actor_mismatch"):
+        with pytest.raises(R7AuthorityDenied, match="resource_scope_denied"):
             await repository.transition(session, actor=wrong_owner, request=request)
 
     async with r7_database.sessions.begin() as session:

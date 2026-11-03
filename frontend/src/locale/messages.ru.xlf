@@ -33088,7 +33088,10 @@
       <trans-unit id="r7MediaRejected" datatype="html"><source>Rejected</source><target state="final">Отклонено</target></trans-unit>
       <trans-unit id="r7MediaUnavailable" datatype="html"><source>Needs a fresh review</source><target state="final">Нужна повторная проверка</target></trans-unit>
       <trans-unit id="r7OwnerApprove" datatype="html"><source>Approve candidate</source><target state="final">Одобрить вариант</target></trans-unit>
+      <trans-unit id="r7OwnerDecisionApproved" datatype="html"><source>Approved by Owner</source><target state="final">Одобрено владельцем</target></trans-unit>
       <trans-unit id="r7OwnerDecisionHeading" datatype="html"><source>Owner decision</source><target state="final">Решение владельца</target></trans-unit>
+      <trans-unit id="r7OwnerDecisionHistory" datatype="html"><source>Owner decision</source><target state="final">Решение владельца</target></trans-unit>
+      <trans-unit id="r7OwnerDecisionRejected" datatype="html"><source>Rejected by Owner</source><target state="final">Отклонено владельцем</target></trans-unit>
       <trans-unit id="r7OwnerNoPublication" datatype="html"><source>Approval does not select this image or publish it in the Catalogue.</source><target state="final">Одобрение не выбирает изображение и не публикует его в каталоге.</target></trans-unit>
       <trans-unit id="r7OwnerNoRecommendation" datatype="html"><source>No Reviewer recommendation has been recorded. You may still make an explicit decision after your own review.</source><target state="final">Рекомендации проверяющего пока нет. После собственной проверки вы всё равно можете принять явное решение.</target></trans-unit>
       <trans-unit id="r7OwnerReject" datatype="html"><source>Reject candidate</source><target state="final">Отклонить вариант</target></trans-unit>
@@ -33117,7 +33120,7 @@
       <trans-unit id="r7ReviewErrorStale" datatype="html"><source>The candidate or its evidence changed. Reload and review the current version.</source><target state="final">Вариант или подтверждающие данные изменились. Обновите и проверьте текущую версию.</target></trans-unit>
       <trans-unit id="r7ReviewEyebrow" datatype="html"><source>Controlled media recovery</source><target state="final">Контролируемая подготовка изображений</target></trans-unit>
       <trans-unit id="r7ReviewFileSize" datatype="html"><source>File size</source><target state="final">Размер файла</target></trans-unit>
-      <trans-unit id="r7ReviewHistory" datatype="html"><source>Recommendation history</source><target state="final">История рекомендаций</target></trans-unit>
+      <trans-unit id="r7ReviewHistory" datatype="html"><source>Review history</source><target state="final">История проверки</target></trans-unit>
       <trans-unit id="r7ReviewIntro" datatype="html"><source>Review prepared candidates. A recommendation is advisory; only the Owner can approve or reject an image.</source><target state="final">Проверьте подготовленные варианты. Рекомендация носит справочный характер; одобрить или отклонить изображение может только владелец.</target></trans-unit>
       <trans-unit id="r7ReviewLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
       <trans-unit id="r7ReviewMediaId" datatype="html"><source>Media ID</source><target state="final">ID изображения</target></trans-unit>

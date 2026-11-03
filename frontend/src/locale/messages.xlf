@@ -29403,7 +29403,10 @@
       <trans-unit id="r7MediaRejected" datatype="html"><source>Rejected</source></trans-unit>
       <trans-unit id="r7MediaUnavailable" datatype="html"><source>Needs a fresh review</source></trans-unit>
       <trans-unit id="r7OwnerApprove" datatype="html"><source>Approve candidate</source></trans-unit>
+      <trans-unit id="r7OwnerDecisionApproved" datatype="html"><source>Approved by Owner</source></trans-unit>
       <trans-unit id="r7OwnerDecisionHeading" datatype="html"><source>Owner decision</source></trans-unit>
+      <trans-unit id="r7OwnerDecisionHistory" datatype="html"><source>Owner decision</source></trans-unit>
+      <trans-unit id="r7OwnerDecisionRejected" datatype="html"><source>Rejected by Owner</source></trans-unit>
       <trans-unit id="r7OwnerNoPublication" datatype="html"><source>Approval does not select this image or publish it in the Catalogue.</source></trans-unit>
       <trans-unit id="r7OwnerNoRecommendation" datatype="html"><source>No Reviewer recommendation has been recorded. You may still make an explicit decision after your own review.</source></trans-unit>
       <trans-unit id="r7OwnerReject" datatype="html"><source>Reject candidate</source></trans-unit>
@@ -29432,7 +29435,7 @@
       <trans-unit id="r7ReviewErrorStale" datatype="html"><source>The candidate or its evidence changed. Reload and review the current version.</source></trans-unit>
       <trans-unit id="r7ReviewEyebrow" datatype="html"><source>Controlled media recovery</source></trans-unit>
       <trans-unit id="r7ReviewFileSize" datatype="html"><source>File size</source></trans-unit>
-      <trans-unit id="r7ReviewHistory" datatype="html"><source>Recommendation history</source></trans-unit>
+      <trans-unit id="r7ReviewHistory" datatype="html"><source>Review history</source></trans-unit>
       <trans-unit id="r7ReviewIntro" datatype="html"><source>Review prepared candidates. A recommendation is advisory; only the Owner can approve or reject an image.</source></trans-unit>
       <trans-unit id="r7ReviewLoadMore" datatype="html"><source>Load more</source></trans-unit>
       <trans-unit id="r7ReviewMediaId" datatype="html"><source>Media ID</source></trans-unit>

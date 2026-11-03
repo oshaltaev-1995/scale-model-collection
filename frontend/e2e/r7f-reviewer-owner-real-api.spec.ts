@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { Browser, BrowserContext, expect, Locator, Page, test } from '@playwright/test';
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { englishOrigin, russianOrigin } from './environment';
@@ -24,6 +24,7 @@ interface R7FFixture {
 const gatewayOrigin = new URL(englishOrigin).origin;
 const fixturePath = process.env['SMC_R7F_FIXTURE_MANIFEST'];
 const evidenceDirectory = process.env['SMC_R7F_SCREENSHOTS'];
+const axeDirectory = process.env['SMC_R7F_AXE_REPORTS'];
 
 test.describe.configure({ mode: 'serial' });
 test.skip(
@@ -75,9 +76,10 @@ test('protected queue is cross-browser, keyboard accessible and has zero axe vio
 
     const accessibility = await new AxeBuilder({ page }).analyze();
     expect(accessibility.violations).toEqual([]);
+    await retainAxeResult(browserName, accessibility);
     test.info().annotations.push({
       type: 'axe-incomplete',
-      description: `${browserName}:${accessibility.incomplete.length}`,
+      description: `${browserName}:${accessibility.incomplete.map((rule) => rule.id).join(',') || 'none'}`,
     });
 
     await page.keyboard.press('Escape');
@@ -196,47 +198,124 @@ test('Reviewer recommendations remain advisory and Owner explicitly approves or 
   );
 });
 
-test('tampered attribution fails closed without an Owner action', async ({ browser }) => {
+test('tampered actual object fails closed with a visible changed-evidence blocker', async ({
+  browser,
+}) => {
   test.skip(test.info().project.name !== 'chromium-stateful', 'stateful acceptance executes once');
   const candidate = fixture.candidates.tampered;
   const context = await browser.newContext({ viewport: { width: 320, height: 760 } });
   try {
     await setTheme(context, 'dark');
     await login(context, fixture.reviewer.email);
-    const queue = await context.request.get(
-      `${gatewayOrigin}/api/v1/catalogue/review/r7-candidates?state=pending`,
+    const detail = await context.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/review/r7-candidates/${candidate.registration_id}`,
     );
-    expect(queue.status()).toBe(200);
-    const queueBody = (await queue.json()) as {
-      items: { registration_id: string; actionable: boolean; blocker: string | null }[];
-    };
-    expect(
-      queueBody.items.find((row) => row.registration_id === candidate.registration_id),
-    ).toMatchObject({
+    expect(detail.status()).toBe(200);
+    expect((await detail.json()) as object).toMatchObject({
       actionable: false,
       blocker: 'evidence_changed',
+      review_fingerprint: null,
+      recommendation_allowed: false,
+      owner_decision_allowed: false,
     });
-    expect(
-      (
-        await context.request.get(
-          `${gatewayOrigin}/api/v1/catalogue/review/r7-candidates/${candidate.registration_id}`,
-        )
-      ).status(),
-    ).toBe(409);
 
     const page = await context.newPage();
-    await page.goto(`${russianOrigin}/catalogue/media-review?view=r7`);
-    const card = page.locator('.candidate-card').filter({
-      has: page.locator(`#r7-review-row-${candidate.registration_id}`),
-    });
-    await expect(card.locator('.message.warning')).toBeVisible();
-    await expect(card.locator('button.secondary')).toBeVisible();
+    await page.goto(
+      `${russianOrigin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+    );
+    const blocker = page.locator('.review-detail .message.warning');
+    await expect(blocker).toBeVisible();
+    await expect(blocker).toContainText('Вариант или подтверждающие данные изменились');
+    await expect(page.locator('.owner-panel, .recommendation-panel')).toHaveCount(0);
     await expectNoOverflow(page);
-    await capture(page, '06-tampered-fail-closed-ru-dark-320.png');
+    await captureAt(page, blocker, '06-tampered-fail-closed-ru-dark-320.png');
   } finally {
     await context.close();
   }
 });
+
+test('rejected candidate remains readable after terminal parent and ordinary worker drain', async ({
+  browser,
+}) => {
+  test.skip(
+    process.env['SMC_R7F_TERMINAL_HISTORY'] !== '1' ||
+      test.info().project.name !== 'chromium-stateful',
+    'runs after the guarded terminalize-and-drain fixture step',
+  );
+  const candidate = fixture.candidates.reject;
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  try {
+    await setTheme(context, 'dark');
+    await login(context, candidate.owner_email);
+    const detail = await context.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/review/r7-candidates/${candidate.registration_id}`,
+    );
+    expect(detail.status()).toBe(200);
+    expect((await detail.json()) as object).toMatchObject({
+      media_status: 'rejected',
+      actionable: false,
+      review_fingerprint: null,
+      recommendation_allowed: false,
+      owner_decision_allowed: false,
+      owner_decision: {
+        outcome: 'rejected',
+        reason: 'Owner explicitly rejects this exact candidate.',
+      },
+    });
+
+    const page = await context.newPage();
+    await page.goto(
+      `${englishOrigin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+    );
+    await expect(page.getByRole('heading', { level: 4, name: 'Owner decision' })).toBeVisible();
+    await expect(page.getByText('Rejected by Owner')).toBeVisible();
+    await expect(page.getByText('Owner explicitly rejects this exact candidate.')).toBeVisible();
+    await expect(page.getByText('Recommend rejection')).toBeVisible();
+    await expect(page.locator('.owner-panel, .recommendation-panel')).toHaveCount(0);
+    await expectNoOverflow(page);
+    await captureAt(
+      page,
+      page.locator('.owner-decision-history'),
+      '07-rejected-terminal-history-en-dark-390.png',
+    );
+  } finally {
+    await context.close();
+  }
+});
+
+async function retainAxeResult(
+  browserName: string,
+  accessibility: Awaited<ReturnType<AxeBuilder['analyze']>>,
+): Promise<void> {
+  if (!axeDirectory) return;
+  await mkdir(axeDirectory, { recursive: true });
+  const report = {
+    browser: browserName,
+    engine: accessibility.testEngine,
+    environment: accessibility.testEnvironment,
+    violations: accessibility.violations.map((rule) => ({
+      id: rule.id,
+      impact: rule.impact,
+      targets: rule.nodes.map((node) => node.target),
+    })),
+    incomplete: accessibility.incomplete.map((rule) => ({
+      id: rule.id,
+      impact: rule.impact,
+      help: rule.help,
+      helpUrl: rule.helpUrl,
+      nodes: rule.nodes.map((node) => ({
+        target: node.target,
+        html: node.html,
+        failureSummary: node.failureSummary,
+      })),
+    })),
+  };
+  await writeFile(
+    join(axeDirectory, `${browserName}.json`),
+    `${JSON.stringify(report, null, 2)}\n`,
+    'utf8',
+  );
+}
 
 async function recommend(
   page: Page,

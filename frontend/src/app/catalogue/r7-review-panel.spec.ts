@@ -123,6 +123,36 @@ describe('R7ReviewPanel', () => {
     expect(api.recommendR7Candidate).not.toHaveBeenCalled();
   });
 
+  it('renders terminal Owner history without actionable fingerprint controls', async () => {
+    api.getR7ReviewCandidate.mockReturnValue(
+      of(
+        detail({
+          actionable: false,
+          media_status: 'rejected',
+          review_fingerprint: null,
+          recommendation_allowed: false,
+          owner_decision_allowed: false,
+          owner_decision: {
+            outcome: 'rejected',
+            reason: 'Owner retained the immutable decision.',
+            created_at: '2026-11-03T10:05:00Z',
+          },
+          history: [recommendation()],
+        }),
+      ),
+    );
+    const harness = await RouterTestingHarness.create(`/r7?r7_candidate=${REGISTRATION_ID}`);
+    await vi.waitFor(() => expect(api.getR7ReviewCandidate).toHaveBeenCalledOnce());
+    harness.detectChanges();
+
+    const root = harness.routeNativeElement as HTMLElement;
+    expect(root.textContent).toContain('Rejected by Owner');
+    expect(root.textContent).toContain('Owner retained the immutable decision.');
+    expect(root.textContent).toContain('The candidate matches.');
+    expect(root.querySelector('.owner-actions')).toBeNull();
+    expect(root.querySelector('.recommendation-panel')).toBeNull();
+  });
+
   it('fences an obsolete queue response after the applied state changes', async () => {
     const oldRequest = new Subject<R7ReviewQueuePage>();
     api.listR7ReviewCandidates
@@ -211,6 +241,7 @@ function detail(overrides: Partial<R7ReviewDetail> = {}): R7ReviewDetail {
     recommendation_allowed: true,
     owner_decision_allowed: false,
     history: [],
+    owner_decision: null,
     ...overrides,
   };
 }

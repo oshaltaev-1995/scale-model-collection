@@ -206,6 +206,12 @@ export class R7ReviewPanel implements OnInit, OnDestroy {
       : $localize`:@@r7ContentIllustration:Illustration`;
   }
 
+  protected ownerDecisionLabel(value: 'approved' | 'rejected'): string {
+    return value === 'approved'
+      ? $localize`:@@r7OwnerDecisionApproved:Approved by Owner`
+      : $localize`:@@r7OwnerDecisionRejected:Rejected by Owner`;
+  }
+
   protected historyIdentity(index: number, value: R7ReviewerRecommendation): string {
     return `${value.id}:${index}`;
   }

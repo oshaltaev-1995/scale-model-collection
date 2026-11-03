@@ -720,6 +720,16 @@ async def delete_catalogue_media_objects(
     """Delete only one non-published row's deterministic Catalogue objects, idempotently."""
 
     async with sessions() as session:
+        # R7 cleanup/rollback evidence is a separate durable contract.  Even an old or manually
+        # constructed generic cleanup job must not bypass it.
+        from scale_model_collection.r7_models import R7CandidateRegistrationOperation
+
+        if await session.scalar(
+            select(R7CandidateRegistrationOperation.id)
+            .where(R7CandidateRegistrationOperation.catalogue_media_id == media_id)
+            .limit(1)
+        ):
+            return "r7-candidate-objects-retained"
         row = await session.scalar(
             select(CatalogueMedia).where(
                 CatalogueMedia.id == media_id,

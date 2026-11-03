@@ -266,6 +266,12 @@ export interface R7ReviewQueuePage {
   total: number;
 }
 
+export interface R7OwnerDecision {
+  outcome: 'approved' | 'rejected';
+  reason: string | null;
+  created_at: string;
+}
+
 export interface R7ReviewDetail extends R7ReviewQueueItem {
   review_fingerprint: string | null;
   byte_size: number;
@@ -279,6 +285,7 @@ export interface R7ReviewDetail extends R7ReviewQueueItem {
   recommendation_allowed: boolean;
   owner_decision_allowed: boolean;
   history: R7ReviewerRecommendation[];
+  owner_decision: R7OwnerDecision | null;
 }
 
 export interface R7RecommendationWriteResult {
@@ -1017,6 +1024,7 @@ export class CatalogueMediaService {
       CATALOGUE_MEDIA_ATTRIBUTION_REQUIRED: $localize`:@@catalogueMediaErrorAttribution:Provide the public attribution required by the licence.`,
       CATALOGUE_MEDIA_EXACT_DUPLICATE: $localize`:@@catalogueMediaErrorDuplicate:These exact image bytes are already associated with this Catalogue entry.`,
       CATALOGUE_MEDIA_REVIEW_STALE: $localize`:@@catalogueMediaErrorStale:The image or evidence changed. Reload before reviewing.`,
+      CATALOGUE_MEDIA_REVIEW_FORBIDDEN: $localize`:@@r7ReviewErrorForbidden:Your current role does not allow this review action.`,
       R7_REVIEW_STALE: $localize`:@@r7ReviewErrorStale:The candidate or its evidence changed. Reload and review the current version.`,
       R7_REVIEW_CONFLICT: $localize`:@@r7ReviewErrorConflict:Another review was recorded first. Reload the current recommendation.`,
       R7_REVIEW_FORBIDDEN: $localize`:@@r7ReviewErrorForbidden:Your current role does not allow this review action.`,

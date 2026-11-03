@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import importlib
 import io
 import json
@@ -21,12 +22,16 @@ from uuid import UUID, uuid4
 from PIL import Image
 from sqlalchemy import func, select, text
 from sqlalchemy.engine import make_url
+from tests.integration.test_private_media import NullEmail
+from tests.integration.test_r7_foundation import _transition
 
 from scale_model_collection.catalogue_media import catalogue_media_keys
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
+from scale_model_collection.jobs import Worker
 from scale_model_collection.legal import PRIVACY_POLICY_VERSION, TERMS_VERSION
 from scale_model_collection.models import (
+    BackgroundJob,
     CatalogueItemMediaDecision,
     CatalogueItemMediaSelection,
     CatalogueMedia,
@@ -38,8 +43,16 @@ from scale_model_collection.models import (
     UserStatus,
 )
 from scale_model_collection.r7_candidate_registration import R7CandidateRegistrationService
+from scale_model_collection.r7_media_recovery import (
+    R7FoundationRepository,
+    R7JobState,
+    R7OperationKind,
+    R7ResourceKind,
+)
 from scale_model_collection.r7_models import (
     R7CandidateRegistrationOperation,
+    R7MediaRecoveryJob,
+    R7OperationActor,
     R7ReviewerRecommendation,
 )
 from scale_model_collection.security import hash_password, utcnow
@@ -266,17 +279,25 @@ async def _seed(manifest_path: Path) -> None:
         media_ids = [result.catalogue_media_id for _label, _graph, result in registrations]
         await _wait_for_processing(database, media_ids)
 
-        # The third candidate intentionally changes after processing.  The persisted R7
-        # registration remains immutable; both queue/detail and Owner mutation must fail closed.
+        # The third candidate's recorded rows remain untouched while its exact original object is
+        # overwritten with different same-size bytes.  Detail and all mutations must fail closed
+        # on actual Garage contents rather than on a convenient database sentinel.
         tampered_result = registrations[2][2]
-        async with database.sessions.begin() as session:
-            tampered = await session.get(
-                CatalogueMedia, tampered_result.catalogue_media_id, with_for_update=True
-            )
-            if tampered is None:
+        async with database.sessions() as session:
+            tampered = await session.get(CatalogueMedia, tampered_result.catalogue_media_id)
+            if tampered is None or tampered.original_storage_key is None:
                 raise RuntimeError("R7F tamper candidate disappeared")
-            tampered.attribution_required = True
-            tampered.public_attribution = "R7F tamper sentinel — must never be accepted"
+            tampered_key = tampered.original_storage_key
+            tampered_media_type = tampered.detected_media_type or "image/jpeg"
+        original_bytes = await storage.get(key=tampered_key)
+        changed_bytes = bytes([original_bytes[0] ^ 1]) + original_bytes[1:]
+        if len(changed_bytes) != len(original_bytes):
+            raise RuntimeError("R7F same-size tamper fixture is not deterministic")
+        await storage.put(
+            key=tampered_key,
+            body=changed_bytes,
+            content_type=tampered_media_type,
+        )
 
         for label, graph, result in registrations:
             async with database.sessions() as session:
@@ -317,6 +338,13 @@ async def _seed(manifest_path: Path) -> None:
                     database, graph.item_id
                 ),
             }
+            if label == "tampered":
+                candidates[label]["tamper"] = {
+                    "kind": "original_same_size_overwrite",
+                    "recorded_sha256": hashlib.sha256(original_bytes).hexdigest(),
+                    "actual_sha256": hashlib.sha256(changed_bytes).hexdigest(),
+                    "byte_size": len(changed_bytes),
+                }
 
         manifest = {
             "schema": "r7f-real-review-fixture-v1",
@@ -399,15 +427,114 @@ async def _verify(manifest_path: Path) -> None:
         await database.dispose()
 
 
+async def _terminalize_rejected(manifest_path: Path) -> None:
+    """Close the rejected parent and drain the ordinary queue without deleting R7 objects."""
+
+    settings = Settings()
+    database = Database(_guarded_database_url())
+    storage = S3ObjectStorage(settings)
+    try:
+        manifest = await asyncio.to_thread(_read_manifest, manifest_path)
+        raw_candidates = manifest.get("candidates")
+        rejected = raw_candidates.get("reject") if isinstance(raw_candidates, dict) else None
+        if not isinstance(rejected, dict):
+            raise RuntimeError("R7F manifest has no reject candidate")
+        job_id = UUID(str(rejected["job_id"]))
+        media_id = UUID(str(rejected["media_id"]))
+        object_keys = rejected.get("object_keys")
+        if not isinstance(object_keys, list):
+            raise RuntimeError("R7F rejected candidate object inventory is invalid")
+
+        async with database.sessions.begin() as session:
+            media = await session.get(CatalogueMedia, media_id, with_for_update=True)
+            job = await session.get(R7MediaRecoveryJob, job_id, with_for_update=True)
+            actor = await session.scalar(
+                select(R7OperationActor).where(
+                    R7OperationActor.operation_kind == R7OperationKind.JOB_TRANSITION,
+                    R7OperationActor.non_user_identity == "r7-orchestrator",
+                )
+            )
+            if media is None or media.processing_status != "rejected":
+                raise RuntimeError("R7F rejected candidate is not ready for terminal history proof")
+            if job is None or actor is None:
+                raise RuntimeError("R7F rejected parent/transition actor is unavailable")
+            if job.state == R7JobState.RUNNING:
+                await R7FoundationRepository().transition(
+                    session,
+                    actor=actor,
+                    request=_transition(
+                        operation=R7OperationKind.JOB_TRANSITION,
+                        resource=R7ResourceKind.JOB,
+                        job_id=job.id,
+                        resource_id=job.id,
+                        current=R7JobState.RUNNING,
+                        target=R7JobState.COMPLETED,
+                        version=job.lock_version,
+                        authorization_reference=job.authorization_reference,
+                    ),
+                )
+            elif job.state != R7JobState.COMPLETED:
+                raise RuntimeError(f"R7F rejected parent has unexpected state {job.state!r}")
+
+        worker_settings = settings.model_copy(
+            update={"worker_id": f"{settings.worker_id}:r7f1-terminal-drain"}
+        )
+        worker = Worker(
+            database.sessions,
+            worker_settings,
+            NullEmail(),
+            storage,
+            worker_id=worker_settings.worker_id,
+        )
+        drained = 0
+        while await worker.run_once():
+            drained += 1
+            if drained > 100:
+                raise RuntimeError("R7F terminal drain exceeded its bounded attempt ceiling")
+
+        async with database.sessions() as session:
+            generic_cleanup_jobs = int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(BackgroundJob)
+                    .where(BackgroundJob.kind == "delete_catalogue_media_objects")
+                )
+                or 0
+            )
+            job = await session.get(R7MediaRecoveryJob, job_id)
+        if generic_cleanup_jobs != 0:
+            raise RuntimeError("R7F rejection enqueued forbidden generic media cleanup")
+        if job is None or job.state != R7JobState.COMPLETED:
+            raise RuntimeError("R7F rejected parent did not remain terminal")
+        for key in object_keys:
+            await storage.head(key=str(key))
+        print(
+            json.dumps(
+                {
+                    "status": "terminal-history-ready",
+                    "job_state": job.state,
+                    "ordinary_jobs_drained": drained,
+                    "generic_cleanup_jobs": generic_cleanup_jobs,
+                    "retained_object_count": len(object_keys),
+                }
+            ),
+            flush=True,
+        )
+    finally:
+        await database.dispose()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("seed", "verify"))
+    parser.add_argument("command", choices=("seed", "verify", "terminalize-rejected"))
     parser.add_argument("--manifest", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "seed":
         asyncio.run(_seed(args.manifest))
-    else:
+    elif args.command == "verify":
         asyncio.run(_verify(args.manifest))
+    else:
+        asyncio.run(_terminalize_rejected(args.manifest))
 
 
 if __name__ == "__main__":

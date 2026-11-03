@@ -59,6 +59,7 @@ from scale_model_collection.models import (
     User,
 )
 from scale_model_collection.r7_review import (
+    R7ReviewContext,
     R7ReviewError,
     assert_r7_owner_action_current,
 )
@@ -310,6 +311,7 @@ def _media_error(error: CatalogueMediaError) -> Exception:
         "CATALOGUE_MEDIA_RIGHTS_BASIS_INVALID": status.HTTP_422_UNPROCESSABLE_CONTENT,
         "CATALOGUE_MEDIA_CONTENT_RIGHTS_MISMATCH": status.HTTP_422_UNPROCESSABLE_CONTENT,
         "CATALOGUE_MEDIA_ATTRIBUTION_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
+        "CATALOGUE_MEDIA_REVIEW_FORBIDDEN": status.HTTP_403_FORBIDDEN,
         "CATALOGUE_MEDIA_REVIEW_STALE": status.HTTP_409_CONFLICT,
         "CATALOGUE_MEDIA_EXACT_DUPLICATE": status.HTTP_409_CONFLICT,
         "CATALOGUE_MEDIA_NOT_APPROVED": status.HTTP_409_CONFLICT,
@@ -737,14 +739,18 @@ def _assert_review_current(row: CatalogueMedia, fingerprint: str) -> None:
 async def _assert_owner_review_current(
     session: AsyncSession,
     *,
+    storage: ObjectStorage,
+    settings: Settings,
     media_id: UUID,
     owner_user_id: UUID,
     fingerprint: str,
-) -> bool:
+) -> R7ReviewContext | None:
     expected = _expected_fingerprint(fingerprint)
     try:
         context = await assert_r7_owner_action_current(
             session,
+            storage=storage,
+            settings=settings,
             media_id=media_id,
             owner_user_id=owner_user_id,
             expected_review_fingerprint=expected,
@@ -752,8 +758,10 @@ async def _assert_owner_review_current(
     except R7ReviewError as exc:
         if exc.code == "owner_scope_denied":
             raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_FOUND") from exc
+        if exc.code == "owner_authority_denied":
+            raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_FORBIDDEN") from exc
         raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_STALE") from exc
-    return context is not None
+    return context
 
 
 @collector_router.post(
@@ -1337,6 +1345,8 @@ async def approve_catalogue_media(
         async with session.begin():
             r7_candidate = await _assert_owner_review_current(
                 session,
+                storage=storage,
+                settings=_settings(request),
                 media_id=media_id,
                 owner_user_id=auth.user.id,
                 fingerprint=payload.review_fingerprint,
@@ -1386,7 +1396,17 @@ async def approve_catalogue_media(
                     resource_id=row.id,
                     request_id=_request_id(request),
                     actor_user_id=auth.user.id,
-                    metadata={"catalogue_item_id": str(row.catalogue_item_id)},
+                    metadata={
+                        "catalogue_item_id": str(row.catalogue_item_id),
+                        **(
+                            {
+                                "r7_candidate_registration_id": str(r7_candidate.registration.id),
+                                "r7_decision_reason": payload.reason,
+                            }
+                            if r7_candidate is not None
+                            else {}
+                        ),
+                    },
                 )
         return await _submission_response(
             row,
@@ -1413,6 +1433,8 @@ async def reject_catalogue_media(
         async with session.begin():
             r7_candidate = await _assert_owner_review_current(
                 session,
+                storage=storage,
+                settings=_settings(request),
                 media_id=media_id,
                 owner_user_id=auth.user.id,
                 fingerprint=payload.review_fingerprint,
@@ -1438,17 +1460,18 @@ async def reject_catalogue_media(
                 decision="rejected",
                 reason=payload.reason,
             )
-            _enqueue_job(
-                session,
-                kind="delete_catalogue_media_objects",
-                idempotency_key=f"catalogue-media-delete:{row.id}",
-                payload={
-                    "catalogue_media_id": str(row.id),
-                    "submitter_user_id": str(row.submitter_user_id),
-                },
-                run_after=utcnow(),
-                settings=_settings(request),
-            )
+            if r7_candidate is None:
+                _enqueue_job(
+                    session,
+                    kind="delete_catalogue_media_objects",
+                    idempotency_key=f"catalogue-media-delete:{row.id}",
+                    payload={
+                        "catalogue_media_id": str(row.id),
+                        "submitter_user_id": str(row.submitter_user_id),
+                    },
+                    run_after=utcnow(),
+                    settings=_settings(request),
+                )
             audit(
                 session,
                 action="catalogue_media.rejected",
@@ -1457,7 +1480,17 @@ async def reject_catalogue_media(
                 resource_id=row.id,
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
-                metadata={"catalogue_item_id": str(row.catalogue_item_id)},
+                metadata={
+                    "catalogue_item_id": str(row.catalogue_item_id),
+                    **(
+                        {
+                            "r7_candidate_registration_id": str(r7_candidate.registration.id),
+                            "r7_decision_reason": payload.reason,
+                        }
+                        if r7_candidate is not None
+                        else {}
+                    ),
+                },
             )
         return await _submission_response(
             row,

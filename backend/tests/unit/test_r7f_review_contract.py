@@ -75,6 +75,12 @@ def test_r7f_recommendation_reason_keeps_normal_ru_en_unicode_and_safe_spacing(
     assert module.normalize_recommendation_reason(value) == expected
 
 
+def test_r7f_recommendation_reason_applies_length_limit_after_normalization() -> None:
+    module = _review_module()
+
+    assert module.normalize_recommendation_reason(f"  {'x' * 1000}  ") == "x" * 1000
+
+
 def test_r7f_outcomes_are_an_exact_advisory_allowlist() -> None:
     module = _review_module()
 

@@ -174,7 +174,7 @@
 
           @if (candidate.history.length) {
             <details class="history">
-              <summary i18n="@@r7ReviewHistory">Recommendation history</summary>
+              <summary i18n="@@r7ReviewHistory">Review history</summary>
               <ol>
                 @for (entry of candidate.history; track historyIdentity($index, entry)) {
                   <li>
@@ -185,6 +185,17 @@
                 }
               </ol>
             </details>
+          }
+
+          @if (candidate.owner_decision; as decision) {
+            <section class="owner-decision-history" aria-labelledby="r7-owner-history-heading">
+              <h4 id="r7-owner-history-heading" i18n="@@r7OwnerDecisionHistory">Owner decision</h4>
+              <strong>{{ ownerDecisionLabel(decision.outcome) }}</strong>
+              @if (decision.reason) {
+                <p>{{ decision.reason }}</p>
+              }
+              <time [attr.datetime]="decision.created_at">{{ decision.created_at }}</time>
+            </section>
           }
 
           <details class="technical-details">

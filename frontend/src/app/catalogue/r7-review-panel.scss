@@ -122,11 +122,26 @@
 
 .review-summary div,
 .recommendation-panel,
-.owner-panel {
+.owner-panel,
+.owner-decision-history {
   padding: 0.8rem;
   border: 1px solid var(--smc-border);
   border-radius: var(--ov-radius-md);
   background: var(--smc-surface-subtle);
+}
+
+.owner-decision-history {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.owner-decision-history :is(h4, p) {
+  margin: 0;
+}
+
+.owner-decision-history time {
+  color: var(--smc-text-muted);
+  font-size: 0.82rem;
 }
 
 .review-summary dt {

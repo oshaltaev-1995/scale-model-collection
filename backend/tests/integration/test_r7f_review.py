@@ -10,6 +10,7 @@ from types import ModuleType, SimpleNamespace
 from uuid import UUID, uuid4
 
 import pytest
+from fastapi import HTTPException, Request
 from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text
@@ -18,7 +19,13 @@ from tests.integration.test_private_media import MemoryStorage, NullEmail
 from tests.integration.test_r7_foundation import _transition
 from tests.integration.test_r7c_candidate_registration import _r7c_graph
 
+from scale_model_collection.api.catalogue_media import (
+    ReviewReasonRequest,
+    approve_catalogue_media,
+    reject_catalogue_media,
+)
 from scale_model_collection.auth import create_session
+from scale_model_collection.catalogue_media import delete_catalogue_media_objects
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker
@@ -539,6 +546,50 @@ async def test_r7f_same_request_session_reloads_revoked_reviewer_before_lookup_o
 
 
 @pytest.mark.parametrize(
+    ("column", "value"),
+    [
+        ("is_catalogue_reviewer", False),
+        ("status", "disabled"),
+        ("deleted_at", "clock_timestamp()"),
+    ],
+)
+async def test_r7f_same_request_session_rejects_inactive_or_deleted_reviewer(
+    r7_database,
+    column: str,
+    value: object,
+) -> None:  # type: ignore[no-untyped-def]
+    fixture = await _processed_candidate(r7_database)
+    reviewer_id = await _role_user(r7_database, reviewer=True)
+    async with r7_database.sessions() as request_session:
+        cached = await request_session.get(User, reviewer_id)
+        assert cached is not None and cached.is_catalogue_reviewer is True
+        await request_session.commit()
+
+        assignment = f"{column} = {value}" if value == "clock_timestamp()" else f"{column} = :value"
+        parameters = {"reviewer_id": reviewer_id}
+        if value != "clock_timestamp()":
+            parameters["value"] = value
+        async with r7_database.engine.begin() as connection:
+            await connection.execute(
+                text(f"UPDATE users SET {assignment} WHERE id = :reviewer_id"),  # noqa: S608
+                parameters,
+            )
+
+        async with request_session.begin():
+            with pytest.raises(R7ReviewError, match="reviewer_authority_denied"):
+                await record_reviewer_recommendation(
+                    request_session,
+                    storage=fixture.storage,
+                    settings=fixture.settings,
+                    registration_id=fixture.registration_id,
+                    reviewer_user_id=reviewer_id,
+                    expected_review_fingerprint=b"r" * 32,
+                    outcome="recommend_approve",
+                    reason="Inactive or deleted Reviewer must fail before replay.",
+                )
+
+
+@pytest.mark.parametrize(
     ("change", "expected_code"),
     [
         ({"is_owner_admin": False}, "owner_authority_denied"),
@@ -578,6 +629,57 @@ async def test_r7f_same_request_session_reloads_owner_role_status_and_deletion(
                     owner_user_id=fixture.owner_id,
                     expected_review_fingerprint=b"o" * 32,
                 )
+
+
+@pytest.mark.parametrize("decision", ["approve", "reject"])
+async def test_r7f_owner_handlers_refresh_cached_request_authority_before_exact_resource(
+    r7_database,
+    decision: str,
+) -> None:  # type: ignore[no-untyped-def]
+    fixture = await _processed_candidate(r7_database)
+    async with r7_database.sessions() as request_session:
+        cached = await request_session.get(User, fixture.owner_id)
+        assert cached is not None and cached.is_owner_admin is True
+        await request_session.commit()
+        async with r7_database.sessions.begin() as revocation_session:
+            current = await revocation_session.get(User, fixture.owner_id, with_for_update=True)
+            assert current is not None
+            current.is_owner_admin = False
+
+        app = create_app(settings=fixture.settings, database=r7_database, storage=fixture.storage)
+        request = Request(
+            {
+                "type": "http",
+                "method": "POST",
+                "path": f"/api/v1/catalogue/review/media/{fixture.media_id}/{decision}",
+                "headers": [],
+                "app": app,
+            }
+        )
+        handler = approve_catalogue_media if decision == "approve" else reject_catalogue_media
+        payload = ReviewReasonRequest(
+            review_fingerprint="00" * 32,
+            reason="Cached Owner role must not authorize this mutation.",
+        )
+        with pytest.raises(HTTPException) as denied:
+            await handler(
+                media_id=fixture.media_id,
+                payload=payload,
+                request=request,
+                auth=SimpleNamespace(user=cached),  # type: ignore[arg-type]
+                session=request_session,
+                storage=fixture.storage,
+            )
+        assert denied.value.status_code == 403
+
+    async with r7_database.sessions() as session:
+        media = await session.get(CatalogueMedia, fixture.media_id)
+        assert media is not None and media.processing_status == "pending_review"
+        assert await product_effect_counts(session, fixture.item_id) == {
+            "selections": 0,
+            "suitability": 0,
+            "publications": 0,
+        }
 
 
 async def test_r7f_actual_object_overwrite_delete_matrix_fails_closed_for_all_mutations(
@@ -851,6 +953,17 @@ async def test_r7f_reject_does_not_enqueue_generic_cleanup_and_terminal_history_
                 )
                 == 0
             )
+        retained_objects = dict(fixture.storage.objects)
+        assert (
+            await delete_catalogue_media_objects(
+                r7_database.sessions,
+                fixture.storage,
+                media_id=fixture.media_id,
+                submitter_user_id=uuid4(),
+            )
+            == "r7-candidate-objects-retained"
+        )
+        assert fixture.storage.objects == retained_objects
 
         async with r7_database.sessions.begin() as session:
             actor = await session.scalar(
@@ -907,6 +1020,79 @@ async def test_r7f_reject_does_not_enqueue_generic_cleanup_and_terminal_history_
             )
             == 0
         )
+        assert await product_effect_counts(session, fixture.item_id) == {
+            "selections": 0,
+            "suitability": 0,
+            "publications": 0,
+        }
+
+
+async def test_r7f_approved_history_survives_terminal_parent_without_actionability(
+    r7_database,
+) -> None:  # type: ignore[no-untyped-def]
+    fixture = await _processed_candidate(r7_database)
+    app = create_app(settings=fixture.settings, database=r7_database, storage=fixture.storage)
+    async with AsyncExitStack() as stack:
+        owner, owner_headers = await _authenticated_client(
+            stack,
+            app=app,
+            database=r7_database,
+            settings=fixture.settings,
+            user_id=fixture.owner_id,
+        )
+        detail = await owner.get(
+            f"/api/v1/catalogue/review/r7-candidates/{fixture.registration_id}"
+        )
+        approved = await owner.post(
+            f"/api/v1/catalogue/review/media/{fixture.media_id}/approve",
+            headers=owner_headers,
+            json={
+                "review_fingerprint": detail.json()["review_fingerprint"],
+                "reason": "Owner approves while retaining immutable R7 history.",
+            },
+        )
+        assert approved.status_code == 200
+
+        async with r7_database.sessions.begin() as session:
+            actor = await session.scalar(
+                select(R7OperationActor).where(
+                    R7OperationActor.operation_kind == R7OperationKind.JOB_TRANSITION,
+                    R7OperationActor.non_user_identity == "r7-orchestrator",
+                )
+            )
+            job = await session.get(R7MediaRecoveryJob, fixture.job_id)
+            assert actor is not None and job is not None
+            await R7FoundationRepository().transition(
+                session,
+                actor=actor,
+                request=_transition(
+                    operation=R7OperationKind.JOB_TRANSITION,
+                    resource=R7ResourceKind.JOB,
+                    job_id=job.id,
+                    resource_id=job.id,
+                    current=R7JobState.RUNNING,
+                    target=R7JobState.COMPLETED,
+                    version=job.lock_version,
+                    authorization_reference=job.authorization_reference,
+                ),
+            )
+
+        history = await owner.get(
+            f"/api/v1/catalogue/review/r7-candidates/{fixture.registration_id}"
+        )
+        assert history.status_code == 200, history.text
+        payload = history.json()
+        assert payload["media_status"] == "approved"
+        assert payload["review_fingerprint"] is None
+        assert payload["recommendation_allowed"] is False
+        assert payload["owner_decision_allowed"] is False
+        assert payload["owner_decision"] == {
+            "outcome": "approved",
+            "reason": "Owner approves while retaining immutable R7 history.",
+            "created_at": payload["owner_decision"]["created_at"],
+        }
+
+    async with r7_database.sessions() as session:
         assert await product_effect_counts(session, fixture.item_id) == {
             "selections": 0,
             "suitability": 0,

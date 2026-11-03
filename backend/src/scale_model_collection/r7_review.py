@@ -7,18 +7,22 @@ or mutates storage.
 
 from __future__ import annotations
 
+import asyncio
+import hashlib
 import re
 import unicodedata
 from dataclasses import dataclass
-from typing import Any, cast
+from typing import Any, Literal, cast
 from uuid import UUID, uuid4
 
-from sqlalchemy import exists, select
+from sqlalchemy import exists, func, select
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from scale_model_collection.catalogue_media import review_fingerprint
+from scale_model_collection.catalogue_media import catalogue_media_keys, review_fingerprint
 from scale_model_collection.catalogue_media_review import item_facts_fingerprint
+from scale_model_collection.config import Settings
+from scale_model_collection.media_processing import ImageRejected, process_image
 from scale_model_collection.models import (
     CatalogueItem,
     CatalogueMedia,
@@ -38,6 +42,7 @@ from scale_model_collection.r7_models import (
     R7ExternalResultReceipt,
     R7FactualVisualQaResult,
     R7GenerationPacket,
+    R7GenerationPacketReference,
     R7MediaRecoveryJob,
     R7OperationActor,
     R7RenderAttempt,
@@ -50,6 +55,7 @@ from scale_model_collection.r7_rights_qa import (
     R7PacketEligibility,
     validate_r7_packet_eligibility,
 )
+from scale_model_collection.storage import ObjectStorage, StorageError
 
 R7_REVIEW_CONTEXT_VERSION = "r7-review-context-v1"
 R7_ACTIONABLE_REGISTRATION_VERSION = R7C_REGISTRATION_VERSION
@@ -94,6 +100,25 @@ class R7ReviewContext:
 
 
 @dataclass(frozen=True, slots=True)
+class R7HistoricalReviewContext:
+    """Sanitized recorded context for a terminal human decision.
+
+    This projection intentionally does not prove current actionability.  It reads only the exact
+    registration links and retained moderation facts, so later parent-job state or preview cleanup
+    cannot rewrite or hide an already recorded decision.
+    """
+
+    registration: R7CandidateRegistrationOperation
+    job: R7MediaRecoveryJob
+    item: CatalogueItem
+    technical_qa: R7TechnicalQaResult
+    factual_qa: R7FactualVisualQaResult
+    media: CatalogueMedia
+    derivatives: tuple[CatalogueMediaDerivative, ...]
+    reference_count: int
+
+
+@dataclass(frozen=True, slots=True)
 class R7RecommendationResult:
     recommendation: R7ReviewerRecommendation
     replayed: bool
@@ -105,7 +130,8 @@ def normalize_recommendation_reason(value: str) -> str:
     if not isinstance(value, str):
         raise R7ReviewError("recommendation_reason_invalid")
     for character in value:
-        if unicodedata.category(character) == "Cc" and character not in {"\r", "\n", "\t"}:
+        category = unicodedata.category(character)
+        if category in {"Cf", "Cs"} or (category == "Cc" and character not in {"\r", "\n", "\t"}):
             raise R7ReviewError("recommendation_reason_invalid")
     normalized = re.sub(r"\s+", " ", value).strip()
     if not normalized or len(normalized) > 1000:
@@ -141,6 +167,34 @@ async def _row(
     return await session.scalar(statement.execution_options(populate_existing=True))
 
 
+async def assert_fresh_r7_user_authority(
+    session: AsyncSession,
+    *,
+    user_id: UUID,
+    authority: Literal["reviewer", "owner"],
+) -> User:
+    """Refresh and lock the mutation actor before any target or replay lookup."""
+
+    user = await session.scalar(
+        select(User)
+        .where(User.id == user_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    allowed = (
+        user is not None
+        and user.status == UserStatus.ACTIVE
+        and user.deleted_at is None
+        and (
+            (authority == "reviewer" and user.is_catalogue_reviewer)
+            or (authority == "owner" and user.is_owner_admin)
+        )
+    )
+    if not allowed:
+        raise R7ReviewError(f"{authority}_authority_denied")
+    return cast(User, user)
+
+
 async def build_r7_review_context(
     session: AsyncSession,
     *,
@@ -148,7 +202,7 @@ async def build_r7_review_context(
     lock: bool = False,
     require_actionable: bool = False,
 ) -> R7ReviewContext:
-    """Re-prove the exact R7E/R7C graph and processed CatalogueMedia bytes.
+    """Re-prove the exact R7E/R7C graph and recorded CatalogueMedia metadata.
 
     The parent registration is the serialization boundary.  Mutation callers request a row lock;
     shared R7E eligibility then locks the parent job, Owner, Item, packet and evidence graph.
@@ -407,6 +461,173 @@ async def build_r7_review_context(
     )
 
 
+async def verify_r7_candidate_objects(
+    context: R7ReviewContext,
+    *,
+    storage: ObjectStorage,
+    settings: Settings,
+) -> None:
+    """Verify exact recorded objects against the ordinary deterministic media processor.
+
+    The caller already holds the registration/graph locks.  Only the four exact recorded keys are
+    read; no bucket or prefix enumeration is permitted.  Any unavailable, malformed or changed
+    object is collapsed to one non-disclosing stale code.
+    """
+
+    media = context.media
+    if media.original_storage_key is None:
+        raise R7ReviewError("review_object_integrity_stale")
+    _quarantine, expected_original, expected_derivatives = catalogue_media_keys(
+        media.id, context.registration.created_by_actor_id
+    )
+    derivative_by_kind = {row.kind: row for row in context.derivatives}
+    if (
+        media.original_storage_key != expected_original
+        or set(derivative_by_kind) != set(expected_derivatives)
+        or any(
+            derivative_by_kind[kind].storage_key != key
+            for kind, key in expected_derivatives.items()
+        )
+    ):
+        raise R7ReviewError("review_object_integrity_stale")
+
+    try:
+        original_head, original = await asyncio.gather(
+            storage.head(key=media.original_storage_key),
+            storage.get(key=media.original_storage_key),
+        )
+        processed = await asyncio.to_thread(
+            process_image,
+            original,
+            media.declared_media_type,
+            settings,
+        )
+        if (
+            hashlib.sha256(original).digest() != media.content_sha256
+            or hashlib.sha256(original).digest() != context.registration.expected_output_checksum
+            or hashlib.sha256(original).digest() != context.result.output_checksum
+            or len(original) != media.byte_size
+            or len(original) != context.registration.expected_byte_size
+            or len(original) != context.result.byte_size
+            or original_head.byte_size != len(original)
+            or (
+                original_head.content_type is not None
+                and original_head.content_type.lower() != processed.detected_media_type
+            )
+            or processed.detected_media_type != media.detected_media_type
+            or processed.detected_media_type != context.registration.expected_media_type
+            or processed.detected_media_type != context.result.media_type.lower()
+            or processed.width != media.width
+            or processed.height != media.height
+        ):
+            raise R7ReviewError("review_object_integrity_stale")
+
+        generated_by_kind = {row.kind: row for row in processed.derivatives}
+        for kind in ("thumbnail", "gallery", "detail"):
+            stored = derivative_by_kind[kind]
+            generated = generated_by_kind[kind]
+            head, actual = await asyncio.gather(
+                storage.head(key=stored.storage_key),
+                storage.get(key=stored.storage_key),
+            )
+            if (
+                actual != generated.body
+                or len(actual) != stored.byte_size
+                or head.byte_size != len(actual)
+                or stored.media_type != generated.media_type
+                or (
+                    head.content_type is not None
+                    and head.content_type.lower() != generated.media_type
+                )
+                or stored.width != generated.width
+                or stored.height != generated.height
+            ):
+                raise R7ReviewError("review_object_integrity_stale")
+    except (ImageRejected, StorageError) as exc:
+        raise R7ReviewError("review_object_integrity_stale") from exc
+
+
+async def build_r7_historical_review_context(
+    session: AsyncSession,
+    *,
+    registration_id: UUID,
+) -> R7HistoricalReviewContext:
+    """Return immutable recorded facts for an approved/rejected candidate only."""
+
+    registration = await _row(
+        session, R7CandidateRegistrationOperation, registration_id, lock=False
+    )
+    if not isinstance(registration, R7CandidateRegistrationOperation):
+        raise R7ReviewError("review_not_found")
+    if (
+        registration.operation_version != R7_ACTIONABLE_REGISTRATION_VERSION
+        or registration.state != "registered"
+        or registration.catalogue_media_id is None
+    ):
+        raise R7ReviewError("review_registration_incomplete")
+
+    job = await _row(session, R7MediaRecoveryJob, registration.job_id, lock=False)
+    item = await _row(session, CatalogueItem, registration.catalogue_item_id, lock=False)
+    media = await _row(session, CatalogueMedia, registration.catalogue_media_id, lock=False)
+    technical = await _row(
+        session, R7TechnicalQaResult, registration.technical_qa_result_id, lock=False
+    )
+    factual = await _row(
+        session, R7FactualVisualQaResult, registration.factual_visual_qa_result_id, lock=False
+    )
+    if not all(
+        (
+            isinstance(job, R7MediaRecoveryJob),
+            isinstance(item, CatalogueItem),
+            isinstance(media, CatalogueMedia),
+            isinstance(technical, R7TechnicalQaResult),
+            isinstance(factual, R7FactualVisualQaResult),
+        )
+    ):
+        raise R7ReviewError("review_scope_invalid")
+    job = cast(R7MediaRecoveryJob, job)
+    item = cast(CatalogueItem, item)
+    media = cast(CatalogueMedia, media)
+    technical = cast(R7TechnicalQaResult, technical)
+    factual = cast(R7FactualVisualQaResult, factual)
+    if (
+        registration.job_id != job.id
+        or registration.catalogue_item_id != item.id
+        or registration.catalogue_media_id != media.id
+        or technical.job_id != job.id
+        or factual.job_id != job.id
+        or media.processing_status
+        not in {CatalogueMediaStatus.APPROVED, CatalogueMediaStatus.REJECTED}
+    ):
+        raise R7ReviewError("review_scope_invalid")
+
+    derivatives = tuple(
+        await session.scalars(
+            select(CatalogueMediaDerivative)
+            .where(CatalogueMediaDerivative.catalogue_media_id == media.id)
+            .order_by(CatalogueMediaDerivative.kind, CatalogueMediaDerivative.id)
+        )
+    )
+    reference_count = int(
+        await session.scalar(
+            select(func.count(R7GenerationPacketReference.packet_id)).where(
+                R7GenerationPacketReference.packet_id == registration.generation_packet_id
+            )
+        )
+        or 0
+    )
+    return R7HistoricalReviewContext(
+        registration=registration,
+        job=job,
+        item=item,
+        technical_qa=technical,
+        factual_qa=factual,
+        media=media,
+        derivatives=derivatives,
+        reference_count=reference_count,
+    )
+
+
 async def recommendation_history(
     session: AsyncSession, registration_id: UUID
 ) -> tuple[R7ReviewerRecommendation, ...]:
@@ -449,6 +670,8 @@ async def current_recommendation(
 async def record_reviewer_recommendation(
     session: AsyncSession,
     *,
+    storage: ObjectStorage,
+    settings: Settings,
     registration_id: UUID,
     reviewer_user_id: UUID,
     expected_review_fingerprint: bytes,
@@ -461,13 +684,11 @@ async def record_reviewer_recommendation(
         raise R7ReviewError("review_fingerprint_invalid")
     normalized_outcome = validate_recommendation_outcome(outcome)
     normalized_reason = normalize_recommendation_reason(reason)
-    reviewer = await session.get(User, reviewer_user_id, with_for_update=True)
-    if (
-        reviewer is None
-        or reviewer.status != UserStatus.ACTIVE
-        or not reviewer.is_catalogue_reviewer
-    ):
-        raise R7ReviewError("reviewer_authority_denied")
+    await assert_fresh_r7_user_authority(
+        session,
+        user_id=reviewer_user_id,
+        authority="reviewer",
+    )
 
     context = await build_r7_review_context(
         session,
@@ -477,6 +698,7 @@ async def record_reviewer_recommendation(
     )
     if context.fingerprint != expected_review_fingerprint:
         raise R7ReviewError("review_context_stale")
+    await verify_r7_candidate_objects(context, storage=storage, settings=settings)
 
     history = await recommendation_history(session, registration_id)
     for existing in history:
@@ -521,6 +743,8 @@ async def record_reviewer_recommendation(
 async def assert_r7_owner_action_current(
     session: AsyncSession,
     *,
+    storage: ObjectStorage,
+    settings: Settings,
     media_id: UUID,
     owner_user_id: UUID,
     expected_review_fingerprint: bytes,
@@ -531,6 +755,11 @@ async def assert_r7_owner_action_current(
     Any R7 registration, including historical v1, must pass the exact R7F boundary.
     """
 
+    await assert_fresh_r7_user_authority(
+        session,
+        user_id=owner_user_id,
+        authority="owner",
+    )
     registration = await session.scalar(
         select(R7CandidateRegistrationOperation)
         .where(R7CandidateRegistrationOperation.catalogue_media_id == media_id)
@@ -551,6 +780,7 @@ async def assert_r7_owner_action_current(
         raise R7ReviewError("owner_scope_denied")
     if context.fingerprint != expected_review_fingerprint:
         raise R7ReviewError("review_context_stale")
+    await verify_r7_candidate_objects(context, storage=storage, settings=settings)
     return context
 
 

@@ -1621,6 +1621,8 @@ async def test_r7b2_every_durable_table_has_delete_fence_and_rows_reject_delete(
         "r7_reviewer_recommendations",
         "r7_cleanup_events",
         "r7_rollback_events",
+        "r7_compensation_authorizations",
+        "r7_compensation_targets",
     }
     async with r7_database.sessions() as session:
         installed = set(

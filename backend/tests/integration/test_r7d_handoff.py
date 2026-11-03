@@ -285,7 +285,11 @@ async def _graph(
             b"s" * 32
             if legacy_rights
             else canonical_r7e_reference_checksum(
+                job_id=job.id,
+                subject_identity_version_id=subject.id,
+                reference_key="r7d-reference",
                 source_identifier="https://example.test/r7d-reference",
+                canonical_source_identifier="https://example.test/r7d-reference",
                 source_type="url",
                 source_role="generation_input",
                 author_publisher="Synthetic fixture",
@@ -299,6 +303,7 @@ async def _graph(
             )
         )
         source = R7SourceReferenceVersion(
+            schema_version=1 if legacy_rights else 2,
             job_id=job.id,
             subject_identity_version_id=subject.id,
             reference_key="r7d-reference",
@@ -903,6 +908,9 @@ async def test_exact_bytes_continue_through_r7c_and_normal_media_worker(
                         "outcome": "pass",
                         "detail": "synthetic exact-byte chain",
                     },
+                    {"code": "geometry_consistent", "outcome": "pass"},
+                    {"code": "colour_consistent", "outcome": "pass"},
+                    {"code": "markings_consistent", "outcome": "pass"},
                 ),
                 model_version=R7_TEST_STUB_MODEL_VERSION,
                 operator_evidence_reference=None,

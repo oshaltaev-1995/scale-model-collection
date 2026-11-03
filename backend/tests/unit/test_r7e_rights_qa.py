@@ -3,22 +3,37 @@
 from __future__ import annotations
 
 from datetime import date
+from types import SimpleNamespace
+from uuid import UUID
 
 import pytest
 from pydantic import SecretStr
 
+from scale_model_collection.catalogue_media_review import _publication_rights_complete
 from scale_model_collection.config import Settings
 from scale_model_collection.r7_handoff import derive_r7_receipt_signing_key
 from scale_model_collection.r7_media_recovery import R7Conflict
 from scale_model_collection.r7_rights_qa import (
     R7_RIGHTS_POLICY_VERSION,
+    R7EligibilityError,
     R7LegalReviewProjection,
     R7RightsPolicyInput,
     canonical_r7e_reference_checksum,
     evaluate_rights_policy,
+    project_r7_public_attribution,
     validate_factual_findings,
     validate_packet_output_facts,
 )
+
+
+def _attribution_row(
+    ordinal: int, licence: str, text: str | None
+) -> tuple[int, SimpleNamespace, SimpleNamespace]:
+    return (
+        ordinal,
+        SimpleNamespace(id=UUID(int=ordinal)),
+        SimpleNamespace(licence_policy_identifier=licence, attribution_text=text),
+    )
 
 
 @pytest.mark.parametrize(
@@ -104,7 +119,11 @@ def test_allowed_label_is_insufficient_without_complete_supported_metadata(
 
 def test_reference_checksum_binds_policy_canonical_url_role_and_retention() -> None:
     common = {
+        "job_id": UUID("10000000-0000-0000-0000-000000000001"),
+        "subject_identity_version_id": UUID("20000000-0000-0000-0000-000000000002"),
+        "reference_key": "fixture-reference",
         "source_identifier": "HTTPS://Example.TEST:443/Ref/Car?Image=A%2fb",
+        "canonical_source_identifier": "https://example.test/Ref/Car?Image=A%2Fb",
         "source_type": "url",
         "source_role": "generation_input",
         "author_publisher": "Fixture Publisher",
@@ -124,14 +143,18 @@ def test_reference_checksum_binds_policy_canonical_url_role_and_retention() -> N
         **{**common, "source_role": "visual_verification_only"}
     )
 
-    assert first == equivalent
+    assert first != equivalent
     assert first != verification_only
 
 
 def test_reference_checksum_rejects_retained_bytes_without_permission() -> None:
     with pytest.raises(R7Conflict, match="retention_permission_required"):
         canonical_r7e_reference_checksum(
+            job_id=UUID("10000000-0000-0000-0000-000000000001"),
+            subject_identity_version_id=UUID("20000000-0000-0000-0000-000000000002"),
+            reference_key="fixture-reference",
             source_identifier="https://example.test/reference",
+            canonical_source_identifier="https://example.test/reference",
             source_type="url",
             source_role="generation_input",
             author_publisher="Fixture Publisher",
@@ -148,7 +171,11 @@ def test_reference_checksum_rejects_retained_bytes_without_permission() -> None:
 def test_reference_checksum_rejects_credential_bearing_url() -> None:
     with pytest.raises(R7Conflict, match="source_url_userinfo_forbidden"):
         canonical_r7e_reference_checksum(
+            job_id=UUID("10000000-0000-0000-0000-000000000001"),
+            subject_identity_version_id=UUID("20000000-0000-0000-0000-000000000002"),
+            reference_key="fixture-reference",
             source_identifier="https://user:secret@example.test/reference",
+            canonical_source_identifier="https://user:secret@example.test/reference",
             source_type="url",
             source_role="generation_input",
             author_publisher="Fixture Publisher",
@@ -197,12 +224,105 @@ def test_packet_output_facts_use_the_exact_packet_limits() -> None:
 
 def test_factual_findings_use_a_bounded_positive_schema() -> None:
     assert validate_factual_findings(
-        [{"code": "identity_consistent", "outcome": "pass", "detail": "fixture"}]
-    ) == ({"code": "identity_consistent", "detail": "fixture", "outcome": "pass"},)
+        [
+            {"code": "identity_consistent", "outcome": "pass", "detail": "fixture"},
+            {"code": "geometry_consistent", "outcome": "pass"},
+            {"code": "colour_consistent", "outcome": "pass"},
+            {"code": "markings_consistent", "outcome": "pass"},
+        ]
+    ) == (
+        {"code": "identity_consistent", "detail": "fixture", "outcome": "pass"},
+        {"code": "geometry_consistent", "outcome": "pass"},
+        {"code": "colour_consistent", "outcome": "pass"},
+        {"code": "markings_consistent", "outcome": "pass"},
+    )
     with pytest.raises(R7Conflict, match="factual_findings_invalid"):
         validate_factual_findings(
             [{"code": "identity_consistent", "outcome": "pass", "raw_prompt": "secret"}]
         )
+
+
+@pytest.mark.parametrize(
+    ("extra", "error"),
+    [
+        ({"code": "identity_consistent", "outcome": "pass"}, "duplicate"),
+        ({"code": "visual_ambiguity", "outcome": "pass"}, "blocker_invalid"),
+    ],
+)
+def test_factual_findings_reject_duplicate_or_false_positive_blocker(
+    extra: dict[str, object], error: str
+) -> None:
+    findings = [
+        {"code": "identity_consistent", "outcome": "pass"},
+        {"code": "geometry_consistent", "outcome": "pass"},
+        {"code": "colour_consistent", "outcome": "pass"},
+        {"code": "markings_consistent", "outcome": "pass"},
+        extra,
+    ]
+    with pytest.raises(R7Conflict, match=error):
+        validate_factual_findings(findings)
+
+
+def test_public_attribution_projection_is_stable_deduplicated_and_provider_neutral() -> None:
+    fingerprint = b"r" * 32
+    projection = project_r7_public_attribution(
+        reference_rows=(
+            _attribution_row(1, "public-domain", None),
+            _attribution_row(2, "cc-by-4.0", "Fixture  Author — CC BY 4.0"),
+            _attribution_row(3, "cc-by-4.0", "Fixture Author — CC BY 4.0"),
+            _attribution_row(4, "cc-by-4.0", "Second Author — CC BY 4.0"),
+        ),
+        rights_set_fingerprint=fingerprint,
+    )
+
+    assert projection.attribution_required is True
+    assert projection.public_attribution == (
+        "Fixture Author — CC BY 4.0 · Second Author — CC BY 4.0"
+    )
+    assert projection.credits == (
+        "Fixture Author — CC BY 4.0",
+        "Second Author — CC BY 4.0",
+    )
+    assert projection.rights_set_fingerprint == fingerprint
+    assert len(projection.projection_fingerprint) == 32
+
+
+def test_public_attribution_projection_is_empty_for_pd_and_cc0() -> None:
+    projection = project_r7_public_attribution(
+        reference_rows=(
+            _attribution_row(1, "public-domain", None),
+            _attribution_row(2, "cc0-1.0", None),
+        ),
+        rights_set_fingerprint=b"r" * 32,
+    )
+
+    assert projection.attribution_required is False
+    assert projection.public_attribution is None
+    assert projection.credits == ()
+
+
+@pytest.mark.parametrize("credit", ["bad\ncredit", "x" * 1001])
+def test_public_attribution_projection_rejects_unsafe_credit(credit: str) -> None:
+    with pytest.raises(R7EligibilityError, match="attribution_projection"):
+        project_r7_public_attribution(
+            reference_rows=(_attribution_row(1, "cc-by-4.0", credit),),
+            rights_set_fingerprint=b"r" * 32,
+        )
+
+
+def test_publication_rights_require_exact_credit_when_attribution_is_required() -> None:
+    media = SimpleNamespace(
+        rights_confirmed=True,
+        rights_basis="generated",
+        rights_declaration_version="fixture-v1",
+        rights_declared_at=date(2026, 11, 3),
+        attribution_required=True,
+        public_attribution=None,
+        evidence_note="Protected R7 evidence graph",
+    )
+    assert _publication_rights_complete(media) is False
+    media.public_attribution = "Fixture Author — CC BY 4.0"
+    assert _publication_rights_complete(media) is True
 
 
 def test_legal_review_projection_is_an_explicit_privacy_allowlist() -> None:

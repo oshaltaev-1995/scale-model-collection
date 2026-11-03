@@ -338,8 +338,13 @@ async def _r7c_graph(
         reference_rows: list[tuple[int, R7SourceReferenceVersion, R7RightsDisposition]] = []
         for ordinal, (licence, attribution_text) in enumerate(reference_rights, start=1):
             source_identifier = f"https://example.test/r7c-reference-{ordinal}"
+            reference_key = f"r7c-reference-{uuid4()}"
             source_checksum = canonical_r7e_reference_checksum(
+                job_id=job.id,
+                subject_identity_version_id=subject.id,
+                reference_key=reference_key,
                 source_identifier=source_identifier,
+                canonical_source_identifier=source_identifier,
                 source_type="url",
                 source_role="generation_input",
                 author_publisher="Synthetic fixture",
@@ -352,9 +357,10 @@ async def _r7c_graph(
                 retention_permission_reference=None,
             )
             source = R7SourceReferenceVersion(
+                schema_version=2,
                 job_id=job.id,
                 subject_identity_version_id=subject.id,
-                reference_key=f"r7c-reference-{uuid4()}",
+                reference_key=reference_key,
                 version_number=1,
                 source_identifier=source_identifier,
                 canonical_source_identifier=source_identifier,
@@ -641,7 +647,10 @@ async def _r7c_graph(
                 "code": "identity_consistent",
                 "detail": "synthetic R7C fixture",
                 "outcome": "pass",
-            }
+            },
+            {"code": "geometry_consistent", "outcome": "pass"},
+            {"code": "colour_consistent", "outcome": "pass"},
+            {"code": "markings_consistent", "outcome": "pass"},
         ]
         factual_evidence = {
             "evidence_mode": "deterministic_test_stub",
@@ -776,7 +785,13 @@ async def _r7c_graph(
             )
 
         if factual_outcome != "pass":
-            successor_findings = [{"code": "identity_consistent", "outcome": factual_outcome}]
+            successor_findings = [
+                {"code": "identity_consistent", "outcome": "pass"},
+                {"code": "geometry_consistent", "outcome": "pass"},
+                {"code": "colour_consistent", "outcome": "pass"},
+                {"code": "markings_consistent", "outcome": "pass"},
+                {"code": "visual_ambiguity", "outcome": factual_outcome},
+            ]
             successor_factual_evidence = {
                 **factual_evidence,
                 "findings": successor_findings,
@@ -883,6 +898,14 @@ async def _r7c_graph(
             ),
             "Mixed Fixture Author — CC BY 4.0",
         ),
+        (
+            (
+                ("cc-by-4.0", "First Fixture Author — CC BY 4.0"),
+                ("cc-by-4.0", "First Fixture Author — CC BY 4.0"),
+                ("cc-by-4.0", "Second Fixture Author — CC BY 4.0"),
+            ),
+            "First Fixture Author — CC BY 4.0 · Second Fixture Author — CC BY 4.0",
+        ),
     ],
 )
 async def test_r7e1_registration_preserves_required_public_attribution(
@@ -906,11 +929,50 @@ async def test_r7e1_registration_preserves_required_public_attribution(
         r7c_settings,
     ).register(graph.command)
 
+    worker = Worker(
+        r7_database.sessions,
+        r7c_settings,
+        NullEmail(),
+        storage,
+        worker_id=f"r7e1-attribution-{uuid4()}",
+    )
+    assert await worker.run_once() is True
+
     async with r7_database.sessions() as session:
         media = await session.get(CatalogueMedia, registered.catalogue_media_id)
         assert media is not None
+        assert media.processing_status == "pending_review"
         assert media.attribution_required is True
         assert media.public_attribution == expected_credit
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("licence", ["public-domain", "cc0-1.0"])
+async def test_r7e1_registration_keeps_non_attributed_rights_false_and_null(
+    r7_database,
+    r7c_api: ModuleType,
+    r7c_settings: Settings,
+    licence: str,
+) -> None:
+    storage = MemoryStorage()
+    graph = await _r7c_graph(
+        r7_database,
+        r7c_api,
+        storage,
+        reference_rights=((licence, None),),
+    )
+
+    registered = await r7c_api.R7CandidateRegistrationService(
+        r7_database.sessions,
+        storage,
+        r7c_settings,
+    ).register(graph.command)
+
+    async with r7_database.sessions() as session:
+        media = await session.get(CatalogueMedia, registered.catalogue_media_id)
+        assert media is not None
+        assert media.attribution_required is False
+        assert media.public_attribution is None
 
 
 @pytest.mark.integration
@@ -1270,6 +1332,93 @@ async def test_r7c_fresh_authorization_is_rechecked_at_atomic_media_commit(
         assert quarantine_key is not None
     assert graph.temp_key not in storage.objects
     assert quarantine_key not in storage.objects
+
+
+@pytest.mark.integration
+async def test_r7e1_superseded_attribution_is_rejected_at_locked_commit(
+    r7_database,
+    r7c_api: ModuleType,
+    r7c_settings: Settings,
+) -> None:
+    storage = MemoryStorage()
+    graph = await _r7c_graph(
+        r7_database,
+        r7c_api,
+        storage,
+        reference_rights=(("cc-by-4.0", "Original Fixture Author — CC BY 4.0"),),
+    )
+    changed = False
+
+    async def supersede_rights(name: str) -> None:
+        nonlocal changed
+        if name != "before_media_commit" or changed:
+            return
+        changed = True
+        async with r7_database.sessions.begin() as session:
+            membership = await session.scalar(
+                select(R7GenerationPacketReference).where(
+                    R7GenerationPacketReference.packet_id == graph.packet_id
+                )
+            )
+            assert membership is not None
+            source = await session.get(
+                R7SourceReferenceVersion, membership.source_reference_version_id
+            )
+            rights = await session.get(R7RightsDisposition, membership.rights_disposition_id)
+            assert source is not None and rights is not None
+            decided_at = datetime.now(UTC)
+            replacement_credit = "Replacement Fixture Author — CC BY 4.0"
+            session.add(
+                R7RightsDisposition(
+                    source_reference_version_id=source.id,
+                    version_number=2,
+                    supersedes_id=rights.id,
+                    disposition="allowed",
+                    restrictions_json=[],
+                    source_reference_checksum=source.reference_record_checksum,
+                    policy_version=R7_RIGHTS_POLICY_VERSION,
+                    licence_policy_identifier="cc-by-4.0",
+                    attribution_required=True,
+                    attribution_text=replacement_credit,
+                    transformation_use="generation_and_transformation",
+                    decision_capability=R7_OWNER_POLICY_CAPABILITY,
+                    decision_authority="owner",
+                    decision_authority_user_id=graph.owner_id,
+                    decision_reference="synthetic-owner-replacement",
+                    decided_at=decided_at,
+                    disposition_fingerprint=canonical_r7e_disposition_fingerprint(
+                        source_reference_id=source.id,
+                        source_reference_checksum=source.reference_record_checksum,
+                        version=2,
+                        disposition="allowed",
+                        restrictions=(),
+                        licence_policy_identifier="cc-by-4.0",
+                        attribution_required=True,
+                        attribution_text=replacement_credit,
+                        transformation_use="generation_and_transformation",
+                        decision_authority="owner",
+                        decision_capability=R7_OWNER_POLICY_CAPABILITY,
+                        decision_reference="synthetic-owner-replacement",
+                        decided_at=decided_at,
+                        policy_version=R7_RIGHTS_POLICY_VERSION,
+                    ),
+                    created_by_actor_id=rights.created_by_actor_id,
+                    audit_correlation_id=uuid4(),
+                )
+            )
+
+    service = r7c_api.R7CandidateRegistrationService(
+        r7_database.sessions,
+        storage,
+        r7c_settings,
+        checkpoint=supersede_rights,
+    )
+    with pytest.raises(r7c_api.R7CandidateRegistrationError, match="rights_not_eligible"):
+        await service.register(graph.command)
+
+    async with r7_database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(CatalogueMedia)) == 0
+        assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == 0
 
 
 @pytest.mark.integration

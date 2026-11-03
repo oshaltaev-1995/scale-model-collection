@@ -117,8 +117,8 @@ async def test_catalogue_image_projection_requests_and_returns_the_selected_deri
         media_type="front",
         content_kind="prototype_illustration",
         prototype_granularity="exact_modification",
-        attribution_required=False,
-        public_attribution=None,
+        attribution_required=True,
+        public_attribution="Fixture Author — CC BY 4.0",
     )
     derivative = SimpleNamespace(
         storage_key="catalogue-media/derivatives/example/v1/gallery.webp",
@@ -159,3 +159,6 @@ async def test_catalogue_image_projection_requests_and_returns_the_selected_deri
     assert projected[item_id].media_id == media_id
     assert (projected[item_id].width, projected[item_id].height) == (960, 640)
     assert projected[item_id].url == "https://media.example.test/gallery.webp"
+    assert projected[item_id].attribution_required is True
+    assert projected[item_id].public_attribution == "Fixture Author — CC BY 4.0"
+    assert "storage_key" not in projected[item_id].model_dump()

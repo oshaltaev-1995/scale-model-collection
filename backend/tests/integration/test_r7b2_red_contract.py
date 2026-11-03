@@ -245,7 +245,11 @@ async def _correction_graph(database):  # type: ignore[no-untyped-def]
         session.add(packet)
         await session.flush([packet])
         source_checksum = canonical_r7e_reference_checksum(
+            job_id=job.id,
+            subject_identity_version_id=subject.id,
+            reference_key="r7b2-synthetic-reference",
             source_identifier="https://example.test/r7b2-reference",
+            canonical_source_identifier="https://example.test/r7b2-reference",
             source_type="url",
             source_role="generation_input",
             author_publisher="Synthetic fixture",
@@ -258,6 +262,7 @@ async def _correction_graph(database):  # type: ignore[no-untyped-def]
             retention_permission_reference=None,
         )
         source = R7SourceReferenceVersion(
+            schema_version=2,
             job_id=job.id,
             subject_identity_version_id=subject.id,
             reference_key="r7b2-synthetic-reference",

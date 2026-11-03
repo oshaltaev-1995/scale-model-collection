@@ -535,7 +535,11 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         session.add(subject)
         await session.flush([subject])
         reference_checksum = canonical_r7e_reference_checksum(
+            job_id=job.id,
+            subject_identity_version_id=subject.id,
+            reference_key="reference-1",
             source_identifier="https://example.test/reference",
+            canonical_source_identifier="https://example.test/reference",
             source_type="url",
             source_role="generation_input",
             author_publisher="Synthetic archive",
@@ -548,6 +552,7 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             retention_permission_reference=None,
         )
         reference = R7SourceReferenceVersion(
+            schema_version=2,
             job_id=job.id,
             subject_identity_version_id=subject.id,
             reference_key="reference-1",

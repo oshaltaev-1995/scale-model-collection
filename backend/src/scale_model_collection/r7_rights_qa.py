@@ -58,7 +58,10 @@ from scale_model_collection.storage import ObjectStorage, StorageError, StorageN
 
 R7_RIGHTS_POLICY_VERSION: Final = "r7-rights-policy-v1"
 R7_TECHNICAL_QA_RULESET_VERSION: Final = "r7-technical-qa-v1"
-R7_FACTUAL_QA_RULESET_VERSION: Final = "r7-factual-visual-qa-v1"
+R7_FACTUAL_QA_RULESET_VERSION: Final = "r7-factual-visual-qa-v2"
+R7_SOURCE_REFERENCE_CHECKSUM_VERSION: Final = "r7-source-reference-checksum-v2"
+R7_PUBLIC_ATTRIBUTION_PROJECTION_VERSION: Final = "r7-public-attribution-v1"
+R7_PUBLIC_ATTRIBUTION_DELIMITER: Final = " · "
 R7_QA_TOOL_VERSION: Final = "oma-r7e-local-v1"
 R7_TEST_STUB_MODEL_VERSION: Final = "r7e-deterministic-test-stub-v1"
 R7_OWNER_POLICY_CAPABILITY: Final = "owner_engineering_policy_v1"
@@ -89,6 +92,13 @@ _FINDING_CODES = frozenset(
     }
 )
 _FINDING_OUTCOMES = frozenset({"pass", "fail", "needs_review"})
+_MANDATORY_FINDING_CODES: Final = (
+    "identity_consistent",
+    "geometry_consistent",
+    "colour_consistent",
+    "markings_consistent",
+)
+_BLOCKING_FINDING_CODES = frozenset({"reference_coverage_incomplete", "visual_ambiguity"})
 _PRIVATE_PACKET_KEYS = frozenset(
     {
         "access_token",
@@ -142,6 +152,18 @@ class R7LegalReviewProjection:
             "policy_version": self.policy_version,
             "state": self.state,
         }
+
+
+@dataclass(frozen=True)
+class R7PublicAttributionProjection:
+    """Server-derived public credit for one exact eligible packet reference set."""
+
+    attribution_required: bool
+    public_attribution: str | None
+    projection_version: str
+    rights_set_fingerprint: bytes
+    projection_fingerprint: bytes
+    credits: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -203,6 +225,7 @@ class R7PacketEligibility:
     subject: R7SubjectIdentityVersion
     packet: R7GenerationPacket
     reference_rows: tuple[tuple[int, R7SourceReferenceVersion, R7RightsDisposition], ...]
+    public_attribution: R7PublicAttributionProjection
     technical_qa: R7TechnicalQaResult | None = None
     factual_qa: R7FactualVisualQaResult | None = None
 
@@ -352,7 +375,11 @@ def evaluate_rights_policy(value: R7RightsPolicyInput) -> R7RightsPolicyDecision
 
 def canonical_r7e_reference_checksum(
     *,
+    job_id: UUID,
+    subject_identity_version_id: UUID,
+    reference_key: str,
     source_identifier: str,
+    canonical_source_identifier: str,
     source_type: str,
     source_role: str,
     author_publisher: str | None,
@@ -364,11 +391,23 @@ def canonical_r7e_reference_checksum(
     retained_asset_checksum: bytes | None,
     retention_permission_reference: str | None,
 ) -> bytes:
-    if version < 1 or policy_version != R7_RIGHTS_POLICY_VERSION:
+    if (
+        job_id.int == 0
+        or subject_identity_version_id.int == 0
+        or not _REFERENCE_KEY.fullmatch(reference_key)
+        or version < 1
+        or policy_version != R7_RIGHTS_POLICY_VERSION
+    ):
         raise R7Conflict("reference_version_invalid")
     if source_role not in _SOURCE_ROLES:
         raise R7Conflict("source_role_invalid")
-    canonical_identifier = _canonical_source_identifier(source_identifier, source_type)
+    original_identifier = cast(
+        str,
+        _bounded_text(source_identifier, maximum=2048, code="source_identifier_invalid"),
+    )
+    canonical_identifier = _canonical_source_identifier(original_identifier, source_type)
+    if canonical_source_identifier != canonical_identifier:
+        raise R7Conflict("canonical_source_identifier_mismatch")
     publisher = _bounded_text(
         author_publisher,
         maximum=500,
@@ -395,7 +434,10 @@ def canonical_r7e_reference_checksum(
             "accessed_on": accessed_on.isoformat(),
             "author_publisher": publisher,
             "canonical_source_identifier": canonical_identifier,
+            "checksum_version": R7_SOURCE_REFERENCE_CHECKSUM_VERSION,
+            "job_id": str(job_id),
             "policy_version": policy_version,
+            "reference_key": reference_key,
             "reference_version": version,
             "restrictions": list(normalized_restrictions),
             "retained_asset_checksum": (
@@ -403,8 +445,10 @@ def canonical_r7e_reference_checksum(
             ),
             "retention_permission_reference": permission,
             "rights_metadata": metadata,
+            "source_identifier": original_identifier,
             "source_role": source_role,
             "source_type": source_type,
+            "subject_identity_version_id": str(subject_identity_version_id),
         }
     )
 
@@ -533,15 +577,21 @@ def inspect_raster_bytes(body: bytes, *, claimed_media_type: str) -> R7RasterFac
 def validate_factual_findings(
     findings: list[dict[str, object]] | tuple[dict[str, object], ...],
 ) -> tuple[dict[str, object], ...]:
-    if not 1 <= len(findings) <= 20:
+    if len(findings) > 6:
         raise R7Conflict("factual_findings_invalid")
-    normalized: list[dict[str, object]] = []
+    normalized_by_code: dict[str, dict[str, object]] = {}
     for item in findings:
         if set(item) not in ({"code", "outcome"}, {"code", "detail", "outcome"}):
             raise R7Conflict("factual_findings_invalid")
         code, outcome, detail = item.get("code"), item.get("outcome"), item.get("detail")
         if code not in _FINDING_CODES or outcome not in _FINDING_OUTCOMES:
             raise R7Conflict("factual_findings_invalid")
+        if code in normalized_by_code:
+            raise R7Conflict("factual_findings_duplicate")
+        if code in _MANDATORY_FINDING_CODES and outcome != "pass":
+            raise R7Conflict("factual_findings_mandatory_failed")
+        if code in _BLOCKING_FINDING_CODES and outcome == "pass":
+            raise R7Conflict("factual_findings_blocker_invalid")
         normalized_item: dict[str, object] = {"code": code}
         if detail is not None:
             if (
@@ -553,10 +603,80 @@ def validate_factual_findings(
                 raise R7Conflict("factual_findings_invalid")
             normalized_item["detail"] = detail.strip()
         normalized_item["outcome"] = outcome
-        normalized.append(normalized_item)
+        normalized_by_code[code] = normalized_item
+    if set(_MANDATORY_FINDING_CODES) - normalized_by_code.keys():
+        raise R7Conflict("factual_findings_incomplete")
+    normalized = [normalized_by_code[code] for code in _MANDATORY_FINDING_CODES]
+    normalized.extend(
+        normalized_by_code[code]
+        for code in sorted(_BLOCKING_FINDING_CODES)
+        if code in normalized_by_code
+    )
     if len(canonical_json_bytes(normalized)) > 8192:
         raise R7Conflict("factual_findings_invalid")
     return tuple(normalized)
+
+
+def factual_findings_outcome(findings: tuple[dict[str, object], ...]) -> str:
+    """Derive the only permitted aggregate outcome for a complete v2 rubric."""
+
+    blocker_outcomes = {
+        cast(str, finding["outcome"])
+        for finding in findings
+        if finding["code"] in _BLOCKING_FINDING_CODES
+    }
+    if "fail" in blocker_outcomes:
+        return "fail"
+    if "needs_review" in blocker_outcomes:
+        return "needs_review"
+    return "pass"
+
+
+def project_r7_public_attribution(
+    *,
+    reference_rows: tuple[tuple[int, R7SourceReferenceVersion, R7RightsDisposition], ...],
+    rights_set_fingerprint: bytes,
+) -> R7PublicAttributionProjection:
+    """Project only Owner-recorded public credit from one exact eligible rights set."""
+
+    if len(rights_set_fingerprint) != 32:
+        raise R7EligibilityError("attribution_projection_invalid")
+    credits: list[str] = []
+    seen: set[str] = set()
+    for _ordinal, _source, rights in reference_rows:
+        if rights.licence_policy_identifier != "cc-by-4.0":
+            continue
+        raw = rights.attribution_text
+        if raw is None or any(ord(character) < 32 or ord(character) == 127 for character in raw):
+            raise R7EligibilityError("attribution_projection_invalid")
+        credit = " ".join(raw.split())
+        if not credit or len(credit) > 1000:
+            raise R7EligibilityError("attribution_projection_invalid")
+        if credit not in seen:
+            seen.add(credit)
+            credits.append(credit)
+    public_attribution = R7_PUBLIC_ATTRIBUTION_DELIMITER.join(credits) or None
+    if public_attribution is not None and len(public_attribution) > 1000:
+        raise R7EligibilityError("attribution_projection_too_long")
+    required = public_attribution is not None
+    projection_fingerprint = canonical_sha256(
+        {
+            "attribution_required": required,
+            "credits": credits,
+            "policy_version": R7_RIGHTS_POLICY_VERSION,
+            "projection_version": R7_PUBLIC_ATTRIBUTION_PROJECTION_VERSION,
+            "public_attribution": public_attribution,
+            "rights_set_fingerprint": rights_set_fingerprint.hex(),
+        }
+    )
+    return R7PublicAttributionProjection(
+        attribution_required=required,
+        public_attribution=public_attribution,
+        projection_version=R7_PUBLIC_ATTRIBUTION_PROJECTION_VERSION,
+        rights_set_fingerprint=rights_set_fingerprint,
+        projection_fingerprint=projection_fingerprint,
+        credits=tuple(credits),
+    )
 
 
 def _contains_private_key(value: object) -> bool:
@@ -665,7 +785,11 @@ class R7RightsEvidenceService:
             optional=True,
         )
         checksum = canonical_r7e_reference_checksum(
+            job_id=command.job_id,
+            subject_identity_version_id=subject.id,
+            reference_key=command.reference_key,
             source_identifier=source_identifier,
+            canonical_source_identifier=canonical_identifier,
             source_type=command.source_type,
             source_role=command.source_role,
             author_publisher=publisher,
@@ -709,6 +833,7 @@ class R7RightsEvidenceService:
             return R7EvidenceReplay(existing, True)
         await self._validate_source_predecessor(session, command)
         row = R7SourceReferenceVersion(
+            schema_version=2,
             job_id=command.job_id,
             subject_identity_version_id=subject.id,
             reference_key=command.reference_key,
@@ -1045,10 +1170,14 @@ class R7RightsEvidenceService:
 
 
 def _canonical_reference_checksum_from_row(source: R7SourceReferenceVersion) -> bytes:
-    if source.policy_version != R7_RIGHTS_POLICY_VERSION:
+    if source.schema_version < 2 or source.policy_version != R7_RIGHTS_POLICY_VERSION:
         raise R7EligibilityError("rights_not_eligible")
     return canonical_r7e_reference_checksum(
+        job_id=source.job_id,
+        subject_identity_version_id=source.subject_identity_version_id,
+        reference_key=source.reference_key,
         source_identifier=source.source_identifier,
+        canonical_source_identifier=source.canonical_source_identifier or "",
         source_type=source.source_type,
         source_role=source.source_role,
         author_publisher=source.author_publisher,
@@ -1263,11 +1392,14 @@ async def validate_r7_packet_eligibility(
                 rights.disposition_fingerprint,
             )
         )
-    if (
-        canonical_packet_reference_set_fingerprint(fingerprint_rows)
-        != packet.reference_set_fingerprint
-    ):
+    current_rights_fingerprint = canonical_packet_reference_set_fingerprint(fingerprint_rows)
+    if current_rights_fingerprint != packet.reference_set_fingerprint:
         raise R7EligibilityError("packet_reference_fingerprint_mismatch")
+    reference_rows = tuple((ordinal, source, rights) for ordinal, source, rights in refs)
+    public_attribution = project_r7_public_attribution(
+        reference_rows=reference_rows,
+        rights_set_fingerprint=current_rights_fingerprint,
+    )
     technical: R7TechnicalQaResult | None = None
     factual: R7FactualVisualQaResult | None = None
     qa_ids = (technical_qa_result_id, factual_visual_qa_result_id, external_result_id)
@@ -1291,7 +1423,8 @@ async def validate_r7_packet_eligibility(
         item,
         subject,
         packet,
-        tuple((ordinal, source, rights) for ordinal, source, rights in refs),
+        reference_rows,
+        public_attribution,
         technical,
         factual,
     )
@@ -1337,6 +1470,7 @@ async def _validate_current_qa(
         or factual.reference_set_fingerprint != packet.reference_set_fingerprint
         or factual.result_checksum != result.output_checksum
         or factual.policy_version != R7_RIGHTS_POLICY_VERSION
+        or factual.ruleset_version != R7_FACTUAL_QA_RULESET_VERSION
         or factual.outcome != "pass"
     ):
         raise R7EligibilityError("qa_not_eligible")
@@ -1380,6 +1514,8 @@ async def _validate_current_qa(
     if technical.evidence_checksum != expected_technical_evidence:
         raise R7EligibilityError("qa_evidence_checksum_mismatch")
     normalized_findings = validate_factual_findings(factual.findings_json)
+    if factual_findings_outcome(normalized_findings) != factual.outcome:
+        raise R7EligibilityError("qa_not_eligible")
     expected_factual_evidence = canonical_sha256(
         {
             "evidence_mode": factual.evidence_mode,
@@ -1648,12 +1784,7 @@ class R7QaService:
             supersedes_id=command.supersedes_id,
         )
         findings = validate_factual_findings(command.findings)
-        outcomes = {cast(str, finding["outcome"]) for finding in findings}
-        outcome = (
-            "fail"
-            if "fail" in outcomes
-            else ("needs_review" if "needs_review" in outcomes else "pass")
-        )
+        outcome = factual_findings_outcome(findings)
         evidence = {
             "evidence_mode": command.evidence_mode,
             "findings": list(findings),
@@ -1751,6 +1882,17 @@ class R7QaService:
             or attempt.ordinal > attempt.attempt_ceiling
         ):
             raise R7Conflict("attempt_completion_stale")
+        external_result = await session.get(
+            R7ExternalResultReceipt,
+            command.external_result_id,
+            with_for_update=True,
+        )
+        if (
+            external_result is None
+            or external_result.job_id != attempt.job_id
+            or external_result.attempt_id != attempt.id
+        ):
+            raise R7EligibilityError("attempt_result_scope_invalid")
         context = await validate_r7_packet_eligibility(
             session,
             job_id=command.job_id,
@@ -1775,6 +1917,7 @@ class R7QaService:
                 request_fingerprint=canonical_sha256(
                     {
                         "attempt_id": str(attempt.id),
+                        "external_result_id": str(command.external_result_id),
                         "factual_qa_result_id": str(command.factual_visual_qa_result_id),
                         "technical_qa_result_id": str(command.technical_qa_result_id),
                     }

@@ -933,7 +933,10 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
             "expected_media_type IS NULL AND content_kind IS NULL AND "
             "prototype_granularity IS NULL AND temporary_receipt_fingerprint IS NULL AND "
             "temporary_storage_key IS NULL AND intended_quarantine_storage_key IS NULL AND "
-            "intended_catalogue_media_id IS NULL AND intended_processing_job_id IS NULL) OR "
+            "intended_catalogue_media_id IS NULL AND intended_processing_job_id IS NULL AND "
+            "attribution_projection_version IS NULL AND "
+            "attribution_projection_fingerprint IS NULL AND attribution_required IS NULL AND "
+            "public_attribution IS NULL) OR "
             "(operation_version = 'r7c-registration-v1' AND "
             "subject_identity_version_id IS NOT NULL AND generation_packet_id IS NOT NULL AND "
             "render_attempt_id IS NOT NULL AND expected_byte_size > 0 AND "
@@ -945,7 +948,24 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
             "('exact_modification', 'base_vehicle', 'vehicle_family'))) AND "
             "temporary_receipt_fingerprint IS NOT NULL AND temporary_storage_key IS NOT NULL AND "
             "intended_quarantine_storage_key IS NOT NULL AND "
-            "intended_catalogue_media_id IS NOT NULL AND intended_processing_job_id IS NOT NULL)",
+            "intended_catalogue_media_id IS NOT NULL AND intended_processing_job_id IS NOT NULL AND "
+            "attribution_projection_version IS NULL AND "
+            "attribution_projection_fingerprint IS NULL AND attribution_required IS NULL AND "
+            "public_attribution IS NULL) OR "
+            "(operation_version = 'r7c-registration-v2' AND "
+            "subject_identity_version_id IS NOT NULL AND generation_packet_id IS NOT NULL AND "
+            "render_attempt_id IS NOT NULL AND expected_byte_size > 0 AND "
+            "expected_media_type IN ('image/jpeg', 'image/png', 'image/webp', "
+            "'image/heic', 'image/heif') AND content_kind = 'prototype_illustration' AND "
+            "prototype_granularity IN ('exact_modification', 'base_vehicle', 'vehicle_family') "
+            "AND temporary_receipt_fingerprint IS NOT NULL AND "
+            "temporary_storage_key IS NOT NULL AND intended_quarantine_storage_key IS NOT NULL "
+            "AND intended_catalogue_media_id IS NOT NULL AND intended_processing_job_id IS NOT NULL "
+            "AND attribution_projection_version = 'r7-public-attribution-v1' AND "
+            "attribution_projection_fingerprint IS NOT NULL AND attribution_required IS NOT NULL "
+            "AND ((attribution_required AND public_attribution IS NOT NULL AND "
+            "char_length(btrim(public_attribution)) > 0) OR "
+            "(NOT attribution_required AND public_attribution IS NULL)))",
             name="ck_r7_registration_operation_shape",
         ),
         CheckConstraint(
@@ -958,6 +978,7 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
         _sha256("rights_set_fingerprint"),
         _sha256("qa_set_fingerprint"),
         _optional_sha256("temporary_receipt_fingerprint"),
+        _optional_sha256("attribution_projection_fingerprint"),
         _optional_sha256("last_transition_fingerprint"),
         Index("ix_r7_registration_job_state", "job_id", "state", "updated_at"),
         Index(
@@ -965,7 +986,9 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
             "catalogue_item_id",
             "expected_output_checksum",
             unique=True,
-            postgresql_where=text("operation_version = 'r7c-registration-v1'"),
+            postgresql_where=text(
+                "operation_version IN ('r7c-registration-v1', 'r7c-registration-v2')"
+            ),
         ),
     )
 
@@ -1015,6 +1038,10 @@ class R7CandidateRegistrationOperation(R7MutableMixin, Base):
     expected_output_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     rights_set_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     qa_set_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    attribution_projection_version: Mapped[str | None] = mapped_column(String(80))
+    attribution_projection_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    attribution_required: Mapped[bool | None] = mapped_column(Boolean)
+    public_attribution: Mapped[str | None] = mapped_column(String(1000))
     expected_byte_size: Mapped[int | None] = mapped_column(BigInteger)
     expected_media_type: Mapped[str | None] = mapped_column(String(100))
     content_kind: Mapped[str | None] = mapped_column(String(32))

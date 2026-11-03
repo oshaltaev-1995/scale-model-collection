@@ -46,6 +46,7 @@ from scale_model_collection.r7_media_recovery import (
 )
 from scale_model_collection.r7_models import (
     R7ExternalResultReceipt,
+    R7FactualVisualQaResult,
     R7GenerationPacket,
     R7LegalReviewCase,
     R7OperationActor,
@@ -56,7 +57,9 @@ from scale_model_collection.r7_models import (
     R7TechnicalQaResult,
 )
 from scale_model_collection.r7_rights_qa import (
+    R7_FACTUAL_QA_RULESET_VERSION,
     R7_OWNER_POLICY_CAPABILITY,
+    R7_QA_TOOL_VERSION,
     R7_RIGHTS_POLICY_VERSION,
     R7_TEST_STUB_MODEL_VERSION,
     R7CompleteAttemptCommand,
@@ -237,6 +240,9 @@ async def _record_qa(
                         "detail": "deterministic state-machine fixture",
                         "outcome": "pass",
                     },
+                    {"code": "geometry_consistent", "outcome": "pass"},
+                    {"code": "colour_consistent", "outcome": "pass"},
+                    {"code": "markings_consistent", "outcome": "pass"},
                 ),
                 model_version=R7_TEST_STUB_MODEL_VERSION,
                 operator_evidence_reference=None,
@@ -628,7 +634,12 @@ async def test_changed_storage_bytes_and_non_test_stub_fail_closed(
             run_number=1,
             supersedes_id=None,
             evidence_mode="deterministic_test_stub",
-            findings=({"code": "identity_consistent", "outcome": "pass"},),
+            findings=(
+                {"code": "identity_consistent", "outcome": "pass"},
+                {"code": "geometry_consistent", "outcome": "pass"},
+                {"code": "colour_consistent", "outcome": "pass"},
+                {"code": "markings_consistent", "outcome": "pass"},
+            ),
             model_version=R7_TEST_STUB_MODEL_VERSION,
             operator_evidence_reference=None,
             audit_correlation_id=uuid4(),
@@ -716,3 +727,44 @@ async def test_database_rejects_qa_evidence_from_wrong_actor_family(
     async with r7_database.sessions() as session:
         assert await session.scalar(select(func.count()).select_from(R7TechnicalQaResult)) == 0
         assert await session.scalar(select(func.count()).select_from(R7RightsDisposition)) == 1
+
+
+@pytest.mark.integration
+async def test_database_rejects_incomplete_v2_factual_rubric(
+    r7_database,
+    r7e_settings: Settings,
+) -> None:  # type: ignore[no-untyped-def]
+    ready = await _ready_result(r7_database, r7e_settings)
+    with pytest.raises(DBAPIError):
+        async with r7_database.sessions.begin() as session:
+            packet = await session.get(R7GenerationPacket, ready.graph.packet_id)
+            result = await session.get(R7ExternalResultReceipt, ready.ingress.external_result_id)
+            assert packet is not None and result is not None
+            session.add(
+                R7FactualVisualQaResult(
+                    job_id=ready.graph.job_id,
+                    subject_identity_version_id=ready.graph.subject_id,
+                    generation_packet_id=packet.id,
+                    external_result_id=result.id,
+                    subject_fingerprint=b"i" * 32,
+                    packet_checksum=packet.packet_checksum,
+                    instruction_checksum=packet.instruction_checksum,
+                    reference_set_fingerprint=packet.reference_set_fingerprint,
+                    result_checksum=result.output_checksum,
+                    ruleset_version=R7_FACTUAL_QA_RULESET_VERSION,
+                    model_version=R7_TEST_STUB_MODEL_VERSION,
+                    tool_version=R7_QA_TOOL_VERSION,
+                    policy_version=R7_RIGHTS_POLICY_VERSION,
+                    evidence_mode="deterministic_test_stub",
+                    run_number=1,
+                    outcome="pass",
+                    evidence_checksum=b"e" * 32,
+                    findings_json=[{"code": "identity_consistent", "outcome": "pass"}],
+                    created_by_actor_id=ready.factual_actor_id,
+                    audit_correlation_id=uuid4(),
+                )
+            )
+            await session.flush()
+
+    async with r7_database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(R7FactualVisualQaResult)) == 0

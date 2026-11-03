@@ -66,12 +66,13 @@ from scale_model_collection.r7_models import (
 )
 from scale_model_collection.r7_rights_qa import (
     R7EligibilityError,
+    R7PublicAttributionProjection,
     validate_r7_packet_eligibility,
 )
 from scale_model_collection.security import decrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage, StorageError, StorageNotFound
 
-R7C_REGISTRATION_VERSION = "r7c-registration-v1"
+R7C_REGISTRATION_VERSION = "r7c-registration-v2"
 R7C_SERVICE_IDENTITY = "r7-orchestrator"
 R7C_STAGE_TYPES = frozenset(
     {
@@ -105,6 +106,9 @@ _R7C_PRECOMMIT_INVALIDATION_CODES = frozenset(
         "output_already_registered",
         "output_checksum_mismatch",
         "packet_not_eligible",
+        "attribution_projection_invalid",
+        "attribution_projection_mismatch",
+        "attribution_projection_too_long",
         "qa_not_eligible",
         "qa_set_fingerprint_mismatch",
         "registration_child_state_invalid",
@@ -181,6 +185,7 @@ class _ValidatedRegistration:
     plan: _RegistrationPlan
     result_width: int
     result_height: int
+    public_attribution: R7PublicAttributionProjection
     historical_replay: bool
 
 
@@ -254,7 +259,10 @@ def r7_qa_set_fingerprint(
 
 
 def _command_fingerprint(
-    command: R7CandidateRegistrationCommand, *, receipt_fingerprint: bytes
+    command: R7CandidateRegistrationCommand,
+    *,
+    receipt_fingerprint: bytes,
+    public_attribution: R7PublicAttributionProjection,
 ) -> bytes:
     return canonical_sha256(
         {
@@ -271,6 +279,10 @@ def _command_fingerprint(
             "output_checksum": command.output_checksum.hex(),
             "output_media_type": command.output_media_type.lower(),
             "prototype_granularity": command.prototype_granularity,
+            "attribution_projection_fingerprint": public_attribution.projection_fingerprint.hex(),
+            "attribution_projection_version": public_attribution.projection_version,
+            "attribution_required": public_attribution.attribution_required,
+            "public_attribution": public_attribution.public_attribution,
             "qa_set_fingerprint": command.qa_set_fingerprint.hex(),
             "receipt_fingerprint": receipt_fingerprint.hex(),
             "render_attempt_id": str(command.render_attempt_id),
@@ -423,8 +435,6 @@ class R7CandidateRegistrationService:
             media_type=command.output_media_type,
             receipt_token=command.temporary_object_receipt_token,
         )
-        request_fingerprint = _command_fingerprint(command, receipt_fingerprint=receipt_fingerprint)
-
         async with self._sessions() as session:
             job = await session.get(R7MediaRecoveryJob, command.job_id)
             if job is None or job.catalogue_item_id != command.catalogue_item_id:
@@ -434,6 +444,108 @@ class R7CandidateRegistrationService:
                 raise R7CandidateRegistrationError("registration_scope_denied")
 
             registration_id = _stable_uuid(f"registration:{command.idempotency_key}")
+            existing = await session.scalar(
+                select(R7CandidateRegistrationOperation).where(
+                    R7CandidateRegistrationOperation.idempotency_key == command.idempotency_key
+                )
+            )
+            if existing is not None and (
+                existing.id != registration_id
+                or existing.operation_version != R7C_REGISTRATION_VERSION
+            ):
+                # V1 operations remain historical evidence and are deliberately non-actionable.
+                raise R7CandidateRegistrationError("idempotency_conflict")
+            historical_replay = existing is not None and existing.state == "registered"
+            if job.state != R7JobState.RUNNING and not (
+                historical_replay
+                and job.state
+                in {
+                    R7JobState.PAUSED,
+                    R7JobState.CANCEL_REQUESTED,
+                    R7JobState.CANCELLED,
+                    R7JobState.COMPLETED,
+                    R7JobState.FAILED,
+                }
+            ):
+                raise R7CandidateRegistrationError("registration_parent_state_invalid")
+            item = await session.get(CatalogueItem, command.catalogue_item_id)
+            if item is None or item.merged_into_id is not None:
+                raise R7CandidateRegistrationError("registration_scope_denied")
+            if (
+                item_facts_fingerprint(item) != command.expected_item_facts_fingerprint
+                or job.expected_item_facts_fingerprint != command.expected_item_facts_fingerprint
+            ):
+                raise R7CandidateRegistrationError("item_facts_stale")
+            subject = await session.get(
+                R7SubjectIdentityVersion, command.subject_identity_version_id
+            )
+            packet = await session.get(R7GenerationPacket, command.generation_packet_id)
+            attempt = await session.get(R7RenderAttempt, command.render_attempt_id)
+            result = await session.get(R7ExternalResultReceipt, command.external_result_id)
+            technical = await session.get(R7TechnicalQaResult, command.technical_qa_result_id)
+            factual = await session.get(
+                R7FactualVisualQaResult, command.factual_visual_qa_result_id
+            )
+            if (
+                subject is None
+                or packet is None
+                or attempt is None
+                or result is None
+                or technical is None
+                or factual is None
+                or subject.job_id != job.id
+                or subject.catalogue_item_id != item.id
+                or packet.job_id != job.id
+                or packet.subject_identity_version_id != subject.id
+                or attempt.job_id != job.id
+                or attempt.generation_packet_id != packet.id
+                or result.job_id != job.id
+                or result.attempt_id != attempt.id
+                or technical.job_id != job.id
+                or technical.external_result_id != result.id
+                or factual.job_id != job.id
+                or factual.subject_identity_version_id != subject.id
+                or factual.generation_packet_id != packet.id
+                or factual.external_result_id != result.id
+            ):
+                raise R7CandidateRegistrationError("registration_scope_denied")
+            try:
+                eligibility = await validate_r7_packet_eligibility(
+                    session,
+                    job_id=job.id,
+                    packet_id=command.generation_packet_id,
+                    require_current_job=not historical_replay,
+                    technical_qa_result_id=command.technical_qa_result_id,
+                    factual_visual_qa_result_id=command.factual_visual_qa_result_id,
+                    external_result_id=command.external_result_id,
+                )
+            except R7EligibilityError as exc:
+                code = "qa_not_eligible" if exc.code == "qa_not_current" else exc.code
+                raise R7CandidateRegistrationError(code) from exc
+            public_attribution = eligibility.public_attribution
+            computed_rights = r7_rights_set_fingerprint(
+                [
+                    (
+                        ordinal,
+                        source.id,
+                        source.reference_record_checksum,
+                        rights.id,
+                        rights.disposition_fingerprint,
+                    )
+                    for ordinal, source, rights in eligibility.reference_rows
+                ]
+            )
+            if (
+                computed_rights != eligibility.packet.reference_set_fingerprint
+                or computed_rights != command.rights_set_fingerprint
+                or public_attribution.rights_set_fingerprint != computed_rights
+            ):
+                raise R7CandidateRegistrationError("rights_set_fingerprint_mismatch")
+            request_fingerprint = _command_fingerprint(
+                command,
+                receipt_fingerprint=receipt_fingerprint,
+                public_attribution=public_attribution,
+            )
             media_id = _stable_uuid(f"media:{registration_id}")
             processing_job_id = _stable_uuid(f"processing-job:{registration_id}")
             actor_id = _stable_uuid("actor:r7-orchestrator:candidate-registration")
@@ -452,15 +564,13 @@ class R7CandidateRegistrationService:
                 request_fingerprint=request_fingerprint,
                 authorization_reference=job.authorization_reference,
             )
-            existing = await session.scalar(
-                select(R7CandidateRegistrationOperation).where(
-                    R7CandidateRegistrationOperation.idempotency_key == command.idempotency_key
-                )
-            )
             if existing is not None and (
-                existing.id != registration_id
-                or existing.request_fingerprint != request_fingerprint
-                or existing.operation_version != R7C_REGISTRATION_VERSION
+                existing.request_fingerprint != request_fingerprint
+                or existing.attribution_projection_version != public_attribution.projection_version
+                or existing.attribution_projection_fingerprint
+                != public_attribution.projection_fingerprint
+                or existing.attribution_required != public_attribution.attribution_required
+                or existing.public_attribution != public_attribution.public_attribution
             ):
                 raise R7CandidateRegistrationError("idempotency_conflict")
             if existing is None and await session.scalar(
@@ -468,7 +578,9 @@ class R7CandidateRegistrationService:
                     R7CandidateRegistrationOperation.catalogue_item_id == command.catalogue_item_id,
                     R7CandidateRegistrationOperation.expected_output_checksum
                     == command.output_checksum,
-                    R7CandidateRegistrationOperation.operation_version == R7C_REGISTRATION_VERSION,
+                    R7CandidateRegistrationOperation.operation_version.in_(
+                        ("r7c-registration-v1", R7C_REGISTRATION_VERSION)
+                    ),
                 )
             ):
                 raise R7CandidateRegistrationError("output_already_registered")
@@ -481,20 +593,6 @@ class R7CandidateRegistrationService:
                 .limit(1)
             ):
                 raise R7CandidateRegistrationError("output_already_registered")
-            historical_replay = existing is not None and existing.state == "registered"
-            if job.state != R7JobState.RUNNING and not (
-                historical_replay
-                and job.state
-                in {
-                    R7JobState.PAUSED,
-                    R7JobState.CANCEL_REQUESTED,
-                    R7JobState.CANCELLED,
-                    R7JobState.COMPLETED,
-                    R7JobState.FAILED,
-                }
-            ):
-                raise R7CandidateRegistrationError("registration_parent_state_invalid")
-
             item = await session.get(CatalogueItem, command.catalogue_item_id)
             if item is None or item.merged_into_id is not None:
                 raise R7CandidateRegistrationError("registration_scope_denied")
@@ -595,41 +693,12 @@ class R7CandidateRegistrationService:
             if computed_qa != command.qa_set_fingerprint:
                 raise R7CandidateRegistrationError("qa_set_fingerprint_mismatch")
 
-            if not historical_replay:
-                try:
-                    eligibility = await validate_r7_packet_eligibility(
-                        session,
-                        job_id=job.id,
-                        packet_id=packet.id,
-                        technical_qa_result_id=technical.id,
-                        factual_visual_qa_result_id=factual.id,
-                        external_result_id=result.id,
-                    )
-                except R7EligibilityError as exc:
-                    code = "qa_not_eligible" if exc.code == "qa_not_current" else exc.code
-                    raise R7CandidateRegistrationError(code) from exc
-                computed_rights = r7_rights_set_fingerprint(
-                    [
-                        (
-                            ordinal,
-                            source.id,
-                            source.reference_record_checksum,
-                            rights.id,
-                            rights.disposition_fingerprint,
-                        )
-                        for ordinal, source, rights in eligibility.reference_rows
-                    ]
-                )
-                if (
-                    computed_rights != packet.reference_set_fingerprint
-                    or computed_rights != command.rights_set_fingerprint
-                ):
-                    raise R7CandidateRegistrationError("rights_set_fingerprint_mismatch")
             return _ValidatedRegistration(
                 command=command,
                 plan=plan,
                 result_width=result.width,
                 result_height=result.height,
+                public_attribution=public_attribution,
                 historical_replay=historical_replay,
             )
 
@@ -804,6 +873,17 @@ class R7CandidateRegistrationService:
             or current_rights != command.rights_set_fingerprint
         ):
             raise R7CandidateRegistrationError("rights_set_fingerprint_mismatch")
+        if (
+            eligibility.public_attribution.projection_version
+            != validated.public_attribution.projection_version
+            or eligibility.public_attribution.projection_fingerprint
+            != validated.public_attribution.projection_fingerprint
+            or eligibility.public_attribution.attribution_required
+            != validated.public_attribution.attribution_required
+            or eligibility.public_attribution.public_attribution
+            != validated.public_attribution.public_attribution
+        ):
+            raise R7CandidateRegistrationError("attribution_projection_mismatch")
 
     async def _validate_object(self, *, key: str, validated: _ValidatedRegistration) -> None:
         command = validated.command
@@ -901,6 +981,12 @@ class R7CandidateRegistrationService:
                 "expected_output_checksum": command.output_checksum,
                 "rights_set_fingerprint": command.rights_set_fingerprint,
                 "qa_set_fingerprint": command.qa_set_fingerprint,
+                "attribution_projection_version": validated.public_attribution.projection_version,
+                "attribution_projection_fingerprint": (
+                    validated.public_attribution.projection_fingerprint
+                ),
+                "attribution_required": validated.public_attribution.attribution_required,
+                "public_attribution": validated.public_attribution.public_attribution,
                 "expected_byte_size": command.output_byte_size,
                 "expected_media_type": command.output_media_type.lower(),
                 "content_kind": command.content_kind,
@@ -940,8 +1026,9 @@ class R7CandidateRegistrationService:
                         == command.catalogue_item_id,
                         R7CandidateRegistrationOperation.expected_output_checksum
                         == command.output_checksum,
-                        R7CandidateRegistrationOperation.operation_version
-                        == R7C_REGISTRATION_VERSION,
+                        R7CandidateRegistrationOperation.operation_version.in_(
+                            ("r7c-registration-v1", R7C_REGISTRATION_VERSION)
+                        ),
                     )
                 )
                 if duplicate is not None:
@@ -978,6 +1065,12 @@ class R7CandidateRegistrationService:
             and row.expected_output_checksum == command.output_checksum
             and row.rights_set_fingerprint == command.rights_set_fingerprint
             and row.qa_set_fingerprint == command.qa_set_fingerprint
+            and row.attribution_projection_version
+            == validated.public_attribution.projection_version
+            and row.attribution_projection_fingerprint
+            == validated.public_attribution.projection_fingerprint
+            and row.attribution_required == validated.public_attribution.attribution_required
+            and row.public_attribution == validated.public_attribution.public_attribution
             and row.expected_byte_size == command.output_byte_size
             and row.expected_media_type == command.output_media_type.lower()
             and row.content_kind == command.content_kind
@@ -1112,7 +1205,8 @@ class R7CandidateRegistrationService:
                         f"R7 registration {plan.registration_id}; protected provenance retained "
                         "in the R7 evidence graph."
                     ),
-                    attribution_required=False,
+                    attribution_required=validated.public_attribution.attribution_required,
+                    public_attribution=validated.public_attribution.public_attribution,
                     sort_order=int(max_sort if max_sort is not None else -1) + 1,
                     is_primary=False,
                     upload_expires_at=now
@@ -1131,7 +1225,13 @@ class R7CandidateRegistrationService:
                 await session.flush([media, job])
             if media is None or job is None:  # pragma: no cover - guarded by paired shape above
                 raise R7CandidateRegistrationError("registration_commit_incomplete")
-            self._verify_committed_resources(media, job, plan, command)
+            self._verify_committed_resources(
+                media,
+                job,
+                plan,
+                command,
+                validated.public_attribution,
+            )
             await self._record_stage_in_session(
                 session,
                 plan,
@@ -1197,6 +1297,7 @@ class R7CandidateRegistrationService:
         job: BackgroundJob,
         plan: _RegistrationPlan,
         command: R7CandidateRegistrationCommand,
+        public_attribution: R7PublicAttributionProjection,
     ) -> None:
         if (
             media.id != plan.catalogue_media_id
@@ -1209,6 +1310,8 @@ class R7CandidateRegistrationService:
             or media.prototype_granularity != command.prototype_granularity
             or media.rights_basis != "generated"
             or not media.rights_confirmed
+            or media.attribution_required != public_attribution.attribution_required
+            or media.public_attribution != public_attribution.public_attribution
             or media.is_primary
             or job.id != plan.processing_job_id
             or job.kind != "process_catalogue_media"
@@ -1438,6 +1541,11 @@ class R7CandidateRegistrationService:
                 or operation.catalogue_media_id != plan.catalogue_media_id
                 or media is None
                 or job is None
+                or operation.attribution_projection_version is None
+                or operation.attribution_projection_fingerprint is None
+                or operation.attribution_required is None
+                or media.attribution_required != operation.attribution_required
+                or media.public_attribution != operation.public_attribution
             ):
                 raise R7CandidateRegistrationError("registration_result_incomplete")
             return R7CandidateRegistrationResult(

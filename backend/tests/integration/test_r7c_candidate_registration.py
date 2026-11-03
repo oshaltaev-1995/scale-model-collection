@@ -10,7 +10,7 @@ from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
 from io import BytesIO
 from types import ModuleType, SimpleNamespace
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from PIL import Image
@@ -20,6 +20,7 @@ from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
 from tests.integration.test_private_media import MemoryStorage, NullEmail
 from tests.integration.test_r7_foundation import _actor, _owner_and_item, _transition
 
+from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_media import catalogue_media_keys
 from scale_model_collection.catalogue_media_review import (
     item_facts_fingerprint,
@@ -142,12 +143,23 @@ async def _r7c_graph(
     technical_outcome: str = "pass",
     factual_outcome: str = "pass",
     reference_rights: tuple[tuple[str, str | None], ...] = (("public-domain", None),),
+    owner_id: UUID | None = None,
 ) -> SimpleNamespace:
     assert reference_rights
     body = body or _jpeg()
     checksum = hashlib.sha256(body).digest()
     receipt_token = f"synthetic-receipt-{uuid4()}"
-    owner_id, item_id = await _owner_and_item(database)
+    if owner_id is None:
+        owner_id, item_id = await _owner_and_item(database)
+    else:
+        async with database.sessions.begin() as session:
+            mutations = CatalogueMutationService(session)
+            manufacturer = await mutations.create_manufacturer(f"R7 maker {uuid4()}")
+            item = await mutations.create_item(
+                manufacturer_id=manufacturer.id,
+                name=f"R7 synthetic item {uuid4()}",
+            )
+            item_id = item.id
     async with database.sessions() as session:
         item = await session.get(CatalogueItem, item_id)
         assert item is not None

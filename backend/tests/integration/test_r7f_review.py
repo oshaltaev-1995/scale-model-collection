@@ -86,11 +86,12 @@ async def _processed_candidate(
     *,
     storage: ObjectStorage | None = None,
     settings: Settings | None = None,
+    owner_id: UUID | None = None,
 ) -> SimpleNamespace:
     api: ModuleType = importlib.import_module("scale_model_collection.r7_candidate_registration")
     settings = settings or _settings()
     storage = storage or MemoryStorage()
-    graph = await _r7c_graph(database, api, storage)
+    graph = await _r7c_graph(database, api, storage, owner_id=owner_id)
     registration = await api.R7CandidateRegistrationService(
         database.sessions, storage, settings
     ).register(graph.command)

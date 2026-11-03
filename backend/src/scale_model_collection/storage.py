@@ -21,10 +21,21 @@ class StorageNotFound(StorageError):
     """The exact object key does not exist."""
 
 
+class StorageVersionMismatch(StorageError):
+    """The exact object changed after it was inspected."""
+
+
 @dataclass(frozen=True)
 class ObjectMetadata:
     byte_size: int
     content_type: str | None
+
+
+@dataclass(frozen=True)
+class VersionedObject:
+    body: bytes
+    etag: str
+    version_id: str | None
 
 
 @dataclass(frozen=True)
@@ -55,6 +66,8 @@ class ObjectStorage(Protocol):
 
     async def get(self, *, key: str) -> bytes: ...
 
+    async def get_versioned(self, *, key: str) -> VersionedObject: ...
+
     async def download_to_path(self, *, key: str, path: Path) -> None: ...
 
     async def put(self, *, key: str, body: bytes, content_type: str) -> None: ...
@@ -64,6 +77,8 @@ class ObjectStorage(Protocol):
     async def copy(self, *, source_key: str, destination_key: str) -> None: ...
 
     async def delete(self, *, key: str) -> None: ...
+
+    async def delete_if_version(self, *, key: str, etag: str, version_id: str | None) -> None: ...
 
 
 class UnavailableStorage:
@@ -94,6 +109,9 @@ class UnavailableStorage:
     async def get(self, *, key: str) -> bytes:
         raise self._unavailable()
 
+    async def get_versioned(self, *, key: str) -> VersionedObject:
+        raise self._unavailable()
+
     async def download_to_path(self, *, key: str, path: Path) -> None:
         raise self._unavailable()
 
@@ -107,6 +125,9 @@ class UnavailableStorage:
         raise self._unavailable()
 
     async def delete(self, *, key: str) -> None:
+        raise self._unavailable()
+
+    async def delete_if_version(self, *, key: str, etag: str, version_id: str | None) -> None:
         raise self._unavailable()
 
 
@@ -156,6 +177,8 @@ class S3ObjectStorage:
             status = error.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
             if code in {"NoSuchBucket", "NoSuchKey", "NotFound", "404"} or status == 404:
                 return StorageNotFound("object does not exist")
+            if code in {"PreconditionFailed", "412"} or status == 412:
+                return StorageVersionMismatch("object changed before conditional delete")
         return StorageError("private object storage operation failed")
 
     async def _call(self, method: str, **kwargs: object) -> Any:
@@ -256,6 +279,20 @@ class S3ObjectStorage:
         except (BotoCoreError, ClientError, OSError) as exc:
             raise self._translate(exc) from exc
 
+    async def get_versioned(self, *, key: str) -> VersionedObject:
+        response = cast(
+            dict[str, Any], await self._call("get_object", Bucket=self._bucket, Key=key)
+        )
+        try:
+            body = cast(bytes, await asyncio.to_thread(response["Body"].read))
+        except (BotoCoreError, ClientError, OSError) as exc:
+            raise self._translate(exc) from exc
+        etag = str(response.get("ETag", "")).strip()
+        if not etag:
+            raise StorageError("private object storage omitted the object version token")
+        version_id = str(response["VersionId"]) if response.get("VersionId") else None
+        return VersionedObject(body=body, etag=etag, version_id=version_id)
+
     async def download_to_path(self, *, key: str, path: Path) -> None:
         def download() -> None:
             try:
@@ -295,6 +332,39 @@ class S3ObjectStorage:
         )
 
     async def delete(self, *, key: str) -> None:
+        await self._call("delete_object", Bucket=self._bucket, Key=key)
+
+    async def delete_if_version(self, *, key: str, etag: str, version_id: str | None) -> None:
+        """Compare-and-seal the current object before an exclusively owned delete.
+
+        Garage 2.3 does not expose object versioning and ignores ``If-Match`` on
+        DeleteObject.  It does, however, enforce ``CopySourceIfMatch``.  A
+        conditional self-copy therefore provides the storage-side linearization
+        point without creating an untracked temporary object.  The caller must
+        hold the database ownership locks that exclude every legitimate writer
+        from the successful seal until DeleteObject completes.
+
+        A version identifier is deliberately not used as a copy source: copying
+        an older version over a newer current object would destroy the exact
+        replacement that this fence exists to retain.
+        """
+
+        del version_id
+        response = cast(
+            dict[str, object],
+            await self._call(
+                "copy_object",
+                Bucket=self._bucket,
+                Key=key,
+                CopySource={"Bucket": self._bucket, "Key": key},
+                CopySourceIfMatch=etag,
+                MetadataDirective="COPY",
+            ),
+        )
+        result = cast(dict[str, object], response.get("CopyObjectResult", {}))
+        sealed_etag = str(result.get("ETag", "")).strip()
+        if not sealed_etag or sealed_etag != etag:
+            raise StorageVersionMismatch("object changed before conditional delete")
         await self._call("delete_object", Bucket=self._bucket, Key=key)
 
 

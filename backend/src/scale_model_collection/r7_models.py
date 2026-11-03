@@ -1188,6 +1188,11 @@ class R7CleanupEvent(R7MutableMixin, Base):
             name="ck_r7_cleanup_state",
         ),
         CheckConstraint("target_count BETWEEN 1 AND 500", name="ck_r7_cleanup_target_count"),
+        CheckConstraint("chain_attempt_offset >= 0", name="ck_r7_cleanup_chain_offset"),
+        CheckConstraint(
+            "chain_attempt_limit IN (3, 4) AND chain_attempt_offset < chain_attempt_limit",
+            name="ck_r7_cleanup_chain_limit",
+        ),
         CheckConstraint(
             "resumes_cleanup_event_id IS NULL OR resumes_cleanup_event_id <> id",
             name="ck_r7_cleanup_not_self_resume",
@@ -1213,6 +1218,8 @@ class R7CleanupEvent(R7MutableMixin, Base):
         ),
         _sha256("request_fingerprint"),
         _sha256("target_manifest_fingerprint"),
+        _sha256("subject_facts_fingerprint"),
+        _sha256("processor_compatibility_fingerprint"),
         _optional_sha256("result_fingerprint"),
         _optional_sha256("last_transition_fingerprint"),
         Index("ix_r7_cleanup_job_state", "job_id", "state", "updated_at"),
@@ -1234,6 +1241,13 @@ class R7CleanupEvent(R7MutableMixin, Base):
     )
     idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     target_manifest_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    subject_facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    processor_compatibility_fingerprint: Mapped[bytes] = mapped_column(
+        LargeBinary(32), nullable=False
+    )
+    chain_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    chain_attempt_offset: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    chain_attempt_limit: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     target_count: Mapped[int] = mapped_column(Integer, nullable=False)
     reason_code: Mapped[str] = mapped_column(String(80), nullable=False)
     result_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
@@ -1263,6 +1277,11 @@ class R7RollbackEvent(R7MutableMixin, Base):
             "target_count IS NULL OR target_count BETWEEN 1 AND 500",
             name="ck_r7_rollback_target_count",
         ),
+        CheckConstraint("chain_attempt_offset >= 0", name="ck_r7_rollback_chain_offset"),
+        CheckConstraint(
+            "chain_attempt_limit IN (3, 4) AND chain_attempt_offset < chain_attempt_limit",
+            name="ck_r7_rollback_chain_limit",
+        ),
         CheckConstraint(
             "failure_code IS NULL OR failure_code ~ '^[a-z0-9_]{1,80}$'",
             name="ck_r7_rollback_failure_code",
@@ -1284,6 +1303,8 @@ class R7RollbackEvent(R7MutableMixin, Base):
         ),
         _sha256("request_fingerprint"),
         _sha256("compensation_manifest_fingerprint"),
+        _sha256("subject_facts_fingerprint"),
+        _sha256("processor_compatibility_fingerprint"),
         _optional_sha256("result_fingerprint"),
         _optional_sha256("last_transition_fingerprint"),
         Index("ix_r7_rollback_job_state", "job_id", "state", "updated_at"),
@@ -1311,11 +1332,97 @@ class R7RollbackEvent(R7MutableMixin, Base):
     compensation_manifest_fingerprint: Mapped[bytes] = mapped_column(
         LargeBinary(32), nullable=False
     )
+    subject_facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    processor_compatibility_fingerprint: Mapped[bytes] = mapped_column(
+        LargeBinary(32), nullable=False
+    )
+    chain_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    chain_attempt_offset: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    chain_attempt_limit: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     reason_code: Mapped[str] = mapped_column(String(80), nullable=False)
     target_count: Mapped[int | None] = mapped_column(Integer)
     result_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
     residual_count: Mapped[int | None] = mapped_column(Integer)
     state: Mapped[str] = mapped_column(String(24), nullable=False)
+
+
+class R7OwnerRecoveryGrant(Base):
+    """Short-lived authenticated Owner consent for one exact recovery request.
+
+    The raw nonce is never persisted.  A grant can be consumed idempotently with the
+    same nonce, but it cannot be broadened to a different manifest, action or prior
+    event mapping.
+    """
+
+    __tablename__ = "r7_owner_recovery_grants"
+    __table_args__ = (
+        UniqueConstraint("idempotency_key", name="uq_r7_owner_recovery_grant_idempotency"),
+        CheckConstraint("schema_version > 0", name="ck_r7_owner_grant_schema_version"),
+        CheckConstraint(
+            "action IN ('execute', 'cancel', 'resume', 'extended_attempt')",
+            name="ck_r7_owner_grant_action",
+        ),
+        CheckConstraint("state IN ('issued', 'consumed')", name="ck_r7_owner_grant_state"),
+        CheckConstraint("subject_count BETWEEN 1 AND 25", name="ck_r7_owner_grant_subjects"),
+        CheckConstraint(
+            "(subject_count <= 10) OR extended_batch_authorized",
+            name="ck_r7_owner_grant_extended_batch",
+        ),
+        CheckConstraint(
+            "char_length(btrim(manifest_version)) > 0",
+            name="ck_r7_owner_grant_manifest_version",
+        ),
+        CheckConstraint(
+            "char_length(btrim(authorization_reference)) > 0",
+            name="ck_r7_owner_grant_reference",
+        ),
+        CheckConstraint(
+            "(state = 'issued' AND consumed_at IS NULL AND result_fingerprint IS NULL) OR "
+            "(state = 'consumed' AND consumed_at IS NOT NULL AND result_fingerprint IS NOT NULL)",
+            name="ck_r7_owner_grant_consumption",
+        ),
+        _sha256("manifest_fingerprint"),
+        _sha256("graph_fingerprint"),
+        _sha256("nonce_fingerprint"),
+        _sha256("grant_fingerprint"),
+        _optional_sha256("result_fingerprint"),
+        Index("ix_r7_owner_grant_owner_created", "owner_user_id", "created_at"),
+        Index("ix_r7_owner_grant_expiry", "state", "expires_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    schema_version: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=1)
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
+    )
+    issued_session_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    owner_actor_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_operation_actors.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    action: Mapped[str] = mapped_column(String(24), nullable=False)
+    idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    manifest_version: Mapped[str] = mapped_column(String(80), nullable=False)
+    manifest_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    graph_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    nonce_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    grant_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    authorization_reference: Mapped[str] = mapped_column(String(200), nullable=False)
+    manifest_payload: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    prior_event_map: Mapped[dict[str, str]] = mapped_column(JSONB, nullable=False)
+    expected_event_map: Mapped[dict[str, str]] = mapped_column(JSONB, nullable=False)
+    target_manifest_map: Mapped[dict[str, str]] = mapped_column(JSONB, nullable=False)
+    subject_count: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    extended_batch_authorized: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    audit_correlation_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False, default="issued")
+    consumed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    result_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
 
 
 class R7CompensationAuthorization(R7EvidenceMixin, Base):
@@ -1343,6 +1450,14 @@ class R7CompensationAuthorization(R7EvidenceMixin, Base):
         ),
         _sha256("manifest_fingerprint"),
         _sha256("facts_fingerprint"),
+        _sha256("target_manifest_fingerprint"),
+        _sha256("processor_compatibility_fingerprint"),
+        _sha256("subject_facts_fingerprint"),
+        CheckConstraint("chain_attempt_offset >= 0", name="ck_r7_comp_auth_chain_offset"),
+        CheckConstraint(
+            "chain_attempt_limit IN (3, 4) AND chain_attempt_offset < chain_attempt_limit",
+            name="ck_r7_comp_auth_chain_limit",
+        ),
         Index("ix_r7_comp_auth_cleanup_created", "cleanup_event_id", "created_at"),
         Index("ix_r7_comp_auth_rollback_created", "rollback_event_id", "created_at"),
     )
@@ -1357,10 +1472,24 @@ class R7CompensationAuthorization(R7EvidenceMixin, Base):
         PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
     )
     authorization_kind: Mapped[str] = mapped_column(String(24), nullable=False)
+    owner_grant_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_owner_recovery_grants.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    prior_event_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     manifest_version: Mapped[str] = mapped_column(String(80), nullable=False)
     manifest_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    target_manifest_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    processor_compatibility_fingerprint: Mapped[bytes] = mapped_column(
+        LargeBinary(32), nullable=False
+    )
+    subject_facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    chain_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    chain_attempt_offset: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    chain_attempt_limit: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     authorization_reference: Mapped[str] = mapped_column(String(200), nullable=False)
 
 

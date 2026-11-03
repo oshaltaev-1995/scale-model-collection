@@ -9,6 +9,7 @@ from collections.abc import Sequence
 
 import sqlalchemy as sa
 from alembic import op
+from sqlalchemy.dialects import postgresql
 
 revision: str = "20261103_0076"
 down_revision: str | None = "20261103_0075"
@@ -73,7 +74,21 @@ def _replace_state_transition_function(*, executing_can_cancel: bool) -> None:
 
 
 def upgrade() -> None:
+    # 0076 is unreleased and independently unaccepted.  The closeout relies on
+    # database-computed SHA-256 seals so direct SQL cannot forge Python facts.
+    op.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto")
     op.add_column("r7_cleanup_events", sa.Column("resumes_cleanup_event_id", sa.UUID()))
+    op.add_column(
+        "r7_cleanup_events",
+        sa.Column("subject_facts_fingerprint", sa.LargeBinary(length=32)),
+    )
+    op.add_column(
+        "r7_cleanup_events",
+        sa.Column("processor_compatibility_fingerprint", sa.LargeBinary(length=32)),
+    )
+    op.add_column("r7_cleanup_events", sa.Column("chain_id", sa.UUID()))
+    op.add_column("r7_cleanup_events", sa.Column("chain_attempt_offset", sa.SmallInteger()))
+    op.add_column("r7_cleanup_events", sa.Column("chain_attempt_limit", sa.SmallInteger()))
     op.create_foreign_key(
         "fk_r7_cleanup_resume",
         "r7_cleanup_events",
@@ -90,9 +105,30 @@ def upgrade() -> None:
         "r7_cleanup_events",
         "resumes_cleanup_event_id IS NULL OR resumes_cleanup_event_id <> id",
     )
+    op.create_check_constraint(
+        "ck_r7_cleanup_closeout_shape",
+        "r7_cleanup_events",
+        "target_count IS NULL OR (subject_facts_fingerprint IS NOT NULL AND "
+        "octet_length(subject_facts_fingerprint) = 32 AND "
+        "processor_compatibility_fingerprint IS NOT NULL AND "
+        "octet_length(processor_compatibility_fingerprint) = 32 AND chain_id IS NOT NULL AND "
+        "chain_attempt_offset >= 0 AND chain_attempt_limit IN (3, 4) AND "
+        "chain_attempt_offset < chain_attempt_limit)",
+    )
 
     op.add_column("r7_rollback_events", sa.Column("resumes_rollback_event_id", sa.UUID()))
     op.add_column("r7_rollback_events", sa.Column("target_count", sa.Integer()))
+    op.add_column(
+        "r7_rollback_events",
+        sa.Column("subject_facts_fingerprint", sa.LargeBinary(length=32)),
+    )
+    op.add_column(
+        "r7_rollback_events",
+        sa.Column("processor_compatibility_fingerprint", sa.LargeBinary(length=32)),
+    )
+    op.add_column("r7_rollback_events", sa.Column("chain_id", sa.UUID()))
+    op.add_column("r7_rollback_events", sa.Column("chain_attempt_offset", sa.SmallInteger()))
+    op.add_column("r7_rollback_events", sa.Column("chain_attempt_limit", sa.SmallInteger()))
     op.create_foreign_key(
         "fk_r7_rollback_resume",
         "r7_rollback_events",
@@ -114,6 +150,110 @@ def upgrade() -> None:
         "r7_rollback_events",
         "target_count IS NULL OR target_count BETWEEN 1 AND 500",
     )
+    op.create_check_constraint(
+        "ck_r7_rollback_closeout_shape",
+        "r7_rollback_events",
+        "target_count IS NULL OR (subject_facts_fingerprint IS NOT NULL AND "
+        "octet_length(subject_facts_fingerprint) = 32 AND "
+        "processor_compatibility_fingerprint IS NOT NULL AND "
+        "octet_length(processor_compatibility_fingerprint) = 32 AND chain_id IS NOT NULL AND "
+        "chain_attempt_offset >= 0 AND chain_attempt_limit IN (3, 4) AND "
+        "chain_attempt_offset < chain_attempt_limit)",
+    )
+
+    op.create_table(
+        "r7_owner_recovery_grants",
+        sa.Column("id", sa.UUID(), nullable=False),
+        sa.Column("schema_version", sa.SmallInteger(), nullable=False),
+        sa.Column("owner_user_id", sa.UUID(), nullable=False),
+        sa.Column("issued_session_id", sa.UUID(), nullable=False),
+        sa.Column("owner_actor_id", sa.UUID(), nullable=False),
+        sa.Column("action", sa.String(length=24), nullable=False),
+        sa.Column("idempotency_key", sa.UUID(), nullable=False),
+        sa.Column("manifest_version", sa.String(length=80), nullable=False),
+        sa.Column("manifest_fingerprint", sa.LargeBinary(length=32), nullable=False),
+        sa.Column("graph_fingerprint", sa.LargeBinary(length=32), nullable=False),
+        sa.Column("nonce_fingerprint", sa.LargeBinary(length=32), nullable=False),
+        sa.Column("grant_fingerprint", sa.LargeBinary(length=32), nullable=False),
+        sa.Column("authorization_reference", sa.String(length=200), nullable=False),
+        sa.Column("manifest_payload", postgresql.JSONB(), nullable=False),
+        sa.Column("prior_event_map", postgresql.JSONB(), nullable=False),
+        sa.Column("expected_event_map", postgresql.JSONB(), nullable=False),
+        sa.Column("target_manifest_map", postgresql.JSONB(), nullable=False),
+        sa.Column("subject_count", sa.SmallInteger(), nullable=False),
+        sa.Column("extended_batch_authorized", sa.Boolean(), nullable=False),
+        sa.Column("audit_correlation_id", sa.UUID(), nullable=False),
+        sa.Column("expires_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("state", sa.String(length=16), nullable=False),
+        sa.Column("consumed_at", sa.DateTime(timezone=True)),
+        sa.Column("result_fingerprint", sa.LargeBinary(length=32)),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("CURRENT_TIMESTAMP"),
+            nullable=False,
+        ),
+        sa.CheckConstraint("schema_version > 0", name="ck_r7_owner_grant_schema_version"),
+        sa.CheckConstraint(
+            "action IN ('execute', 'cancel', 'resume', 'extended_attempt')",
+            name="ck_r7_owner_grant_action",
+        ),
+        sa.CheckConstraint("state IN ('issued', 'consumed')", name="ck_r7_owner_grant_state"),
+        sa.CheckConstraint("subject_count BETWEEN 1 AND 25", name="ck_r7_owner_grant_subjects"),
+        sa.CheckConstraint(
+            "subject_count <= 10 OR extended_batch_authorized",
+            name="ck_r7_owner_grant_extended_batch",
+        ),
+        sa.CheckConstraint(
+            "char_length(btrim(manifest_version)) > 0",
+            name="ck_r7_owner_grant_manifest_version",
+        ),
+        sa.CheckConstraint(
+            "char_length(btrim(authorization_reference)) > 0",
+            name="ck_r7_owner_grant_reference",
+        ),
+        sa.CheckConstraint(
+            "(state = 'issued' AND consumed_at IS NULL AND result_fingerprint IS NULL) OR "
+            "(state = 'consumed' AND consumed_at IS NOT NULL AND result_fingerprint IS NOT NULL)",
+            name="ck_r7_owner_grant_consumption",
+        ),
+        sa.CheckConstraint(
+            "octet_length(manifest_fingerprint) = 32",
+            name="ck_r7_owner_grant_manifest_fingerprint_sha256",
+        ),
+        sa.CheckConstraint(
+            "octet_length(graph_fingerprint) = 32",
+            name="ck_r7_owner_grant_graph_fingerprint_sha256",
+        ),
+        sa.CheckConstraint(
+            "octet_length(nonce_fingerprint) = 32",
+            name="ck_r7_owner_grant_nonce_fingerprint_sha256",
+        ),
+        sa.CheckConstraint(
+            "octet_length(grant_fingerprint) = 32",
+            name="ck_r7_owner_grant_grant_fingerprint_sha256",
+        ),
+        sa.CheckConstraint(
+            "result_fingerprint IS NULL OR octet_length(result_fingerprint) = 32",
+            name="ck_r7_owner_grant_result_fingerprint_sha256",
+        ),
+        sa.ForeignKeyConstraint(["owner_user_id"], ["users.id"], ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["owner_actor_id"], ["r7_operation_actors.id"], ondelete="RESTRICT"
+        ),
+        sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("idempotency_key", name="uq_r7_owner_recovery_grant_idempotency"),
+    )
+    op.create_index(
+        "ix_r7_owner_grant_owner_created",
+        "r7_owner_recovery_grants",
+        ["owner_user_id", "created_at"],
+    )
+    op.create_index(
+        "ix_r7_owner_grant_expiry",
+        "r7_owner_recovery_grants",
+        ["state", "expires_at"],
+    )
 
     op.create_table(
         "r7_compensation_authorizations",
@@ -121,10 +261,18 @@ def upgrade() -> None:
         sa.Column("rollback_event_id", sa.UUID()),
         sa.Column("owner_user_id", sa.UUID(), nullable=False),
         sa.Column("authorization_kind", sa.String(length=24), nullable=False),
+        sa.Column("owner_grant_id", sa.UUID(), nullable=False),
+        sa.Column("prior_event_id", sa.UUID()),
         sa.Column("idempotency_key", sa.UUID(), nullable=False),
         sa.Column("manifest_version", sa.String(length=80), nullable=False),
         sa.Column("manifest_fingerprint", sa.LargeBinary(length=32), nullable=False),
         sa.Column("facts_fingerprint", sa.LargeBinary(length=32), nullable=False),
+        sa.Column("target_manifest_fingerprint", sa.LargeBinary(length=32), nullable=False),
+        sa.Column("processor_compatibility_fingerprint", sa.LargeBinary(length=32), nullable=False),
+        sa.Column("subject_facts_fingerprint", sa.LargeBinary(length=32), nullable=False),
+        sa.Column("chain_id", sa.UUID(), nullable=False),
+        sa.Column("chain_attempt_offset", sa.SmallInteger(), nullable=False),
+        sa.Column("chain_attempt_limit", sa.SmallInteger(), nullable=False),
         sa.Column("authorization_reference", sa.String(length=200), nullable=False),
         sa.Column("id", sa.UUID(), nullable=False),
         sa.Column("schema_version", sa.SmallInteger(), nullable=False),
@@ -161,6 +309,23 @@ def upgrade() -> None:
             "octet_length(facts_fingerprint) = 32",
             name="ck_facts_fingerprint_sha256",
         ),
+        sa.CheckConstraint(
+            "octet_length(target_manifest_fingerprint) = 32",
+            name="ck_target_manifest_fingerprint_sha256",
+        ),
+        sa.CheckConstraint(
+            "octet_length(processor_compatibility_fingerprint) = 32",
+            name="ck_processor_compatibility_fingerprint_sha256",
+        ),
+        sa.CheckConstraint(
+            "octet_length(subject_facts_fingerprint) = 32",
+            name="ck_subject_facts_fingerprint_sha256",
+        ),
+        sa.CheckConstraint("chain_attempt_offset >= 0", name="ck_r7_comp_auth_chain_offset"),
+        sa.CheckConstraint(
+            "chain_attempt_limit IN (3, 4) AND chain_attempt_offset < chain_attempt_limit",
+            name="ck_r7_comp_auth_chain_limit",
+        ),
         sa.ForeignKeyConstraint(
             ["cleanup_event_id"], ["r7_cleanup_events.id"], ondelete="RESTRICT"
         ),
@@ -168,6 +333,9 @@ def upgrade() -> None:
             ["rollback_event_id"], ["r7_rollback_events.id"], ondelete="RESTRICT"
         ),
         sa.ForeignKeyConstraint(["owner_user_id"], ["users.id"], ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["owner_grant_id"], ["r7_owner_recovery_grants.id"], ondelete="RESTRICT"
+        ),
         sa.ForeignKeyConstraint(
             ["created_by_actor_id"], ["r7_operation_actors.id"], ondelete="RESTRICT"
         ),
@@ -322,29 +490,227 @@ def upgrade() -> None:
     )
 
     op.execute(
+        r"""
+        CREATE FUNCTION r7_delimited_sha256(VARIADIC parts text[]) RETURNS bytea AS $$
+            SELECT digest(convert_to(array_to_string(parts, E'\x1f', ''), 'UTF8'), 'sha256')
+        $$ LANGUAGE sql IMMUTABLE;
+
+        CREATE FUNCTION r7_comp_target_fingerprint(
+            operation_id uuid,
+            registration_id uuid,
+            catalogue_media_id uuid,
+            ordinal integer,
+            target_kind text,
+            protected_object_reference text,
+            expected_checksum bytea,
+            expected_byte_size bigint,
+            expected_media_type text
+        ) RETURNS bytea AS $$
+            SELECT r7_delimited_sha256(
+                'r7g1-target-v1', operation_id::text, registration_id::text,
+                COALESCE(catalogue_media_id::text, ''), ordinal::text, target_kind,
+                protected_object_reference, encode(expected_checksum, 'hex'),
+                expected_byte_size::text, expected_media_type
+            )
+        $$ LANGUAGE sql IMMUTABLE;
+
+        CREATE FUNCTION r7_comp_ownership_fingerprint(
+            registration_id uuid,
+            catalogue_media_id uuid,
+            target_kind text,
+            protected_object_reference text
+        ) RETURNS bytea AS $$
+            SELECT r7_delimited_sha256(
+                'r7g1-ownership-v1', registration_id::text,
+                COALESCE(catalogue_media_id::text, ''), target_kind,
+                encode(digest(convert_to(protected_object_reference, 'UTF8'), 'sha256'), 'hex')
+            )
+        $$ LANGUAGE sql IMMUTABLE;
+
+        CREATE FUNCTION r7_comp_target_manifest(event_id uuid, event_kind text) RETURNS bytea AS $$
+            SELECT digest(
+                convert_to(string_agg(
+                    t.ordinal::text || ':' || encode(t.ownership_fingerprint, 'hex') || ':' ||
+                    encode(t.target_fingerprint, 'hex'), '|' ORDER BY t.ordinal
+                ), 'UTF8'),
+                'sha256'
+            )
+              FROM r7_compensation_targets t
+             WHERE (event_kind = 'cleanup' AND t.cleanup_event_id = event_id)
+                OR (event_kind = 'rollback' AND t.rollback_event_id = event_id)
+        $$ LANGUAGE sql STABLE;
+
+        CREATE FUNCTION r7_comp_authorization_fingerprint(
+            event_id uuid,
+            authorization_kind text,
+            manifest_fingerprint bytea,
+            target_manifest_fingerprint bytea,
+            processor_fingerprint bytea,
+            subject_facts_fingerprint bytea,
+            owner_grant_id uuid,
+            prior_event_id uuid,
+            chain_id uuid,
+            chain_attempt_offset integer,
+            chain_attempt_limit integer
+        ) RETURNS bytea AS $$
+            SELECT r7_delimited_sha256(
+                'r7g1-authorization-v1', event_id::text, authorization_kind,
+                encode(manifest_fingerprint, 'hex'), encode(target_manifest_fingerprint, 'hex'),
+                encode(processor_fingerprint, 'hex'), encode(subject_facts_fingerprint, 'hex'),
+                owner_grant_id::text, COALESCE(prior_event_id::text, ''), chain_id::text,
+                chain_attempt_offset::text, chain_attempt_limit::text
+            )
+        $$ LANGUAGE sql IMMUTABLE;
+
+        CREATE FUNCTION r7_owner_grant_fingerprint(
+            owner_user_id uuid,
+            action text,
+            manifest_fingerprint bytea,
+            graph_fingerprint bytea,
+            nonce_fingerprint bytea,
+            authorization_reference text,
+            prior_event_map jsonb,
+            expected_event_map jsonb,
+            target_manifest_map jsonb,
+            subject_count integer,
+            extended_batch_authorized boolean
+        ) RETURNS bytea AS $$
+            SELECT r7_delimited_sha256(
+                'r7g1-grant-v1', owner_user_id::text, action,
+                encode(manifest_fingerprint, 'hex'), encode(graph_fingerprint, 'hex'),
+                encode(nonce_fingerprint, 'hex'), authorization_reference,
+                prior_event_map::text, expected_event_map::text, target_manifest_map::text,
+                subject_count::text, extended_batch_authorized::text
+            )
+        $$ LANGUAGE sql IMMUTABLE;
+        """
+    )
+    op.execute(
+        """
+        CREATE FUNCTION r7_validate_owner_recovery_grant_insert() RETURNS trigger AS $$
+        DECLARE
+            actor record;
+            session_record record;
+        BEGIN
+            SELECT actor_kind, authority_kind, user_id, audit_correlation_id
+              INTO actor FROM r7_operation_actors WHERE id = NEW.owner_actor_id;
+            SELECT user_id, revoked_at, idle_expires_at, absolute_expires_at
+              INTO session_record FROM sessions WHERE id = NEW.issued_session_id;
+            IF actor.actor_kind IS DISTINCT FROM 'user'
+               OR actor.authority_kind IS DISTINCT FROM 'owner'
+               OR actor.user_id IS DISTINCT FROM NEW.owner_user_id
+               OR actor.audit_correlation_id IS DISTINCT FROM NEW.audit_correlation_id
+               OR session_record.user_id IS DISTINCT FROM NEW.owner_user_id
+               OR session_record.revoked_at IS NOT NULL
+               OR session_record.idle_expires_at <= CURRENT_TIMESTAMP
+               OR session_record.absolute_expires_at <= CURRENT_TIMESTAMP
+               OR NEW.expires_at <= CURRENT_TIMESTAMP
+               OR NOT EXISTS (
+                    SELECT 1 FROM users u WHERE u.id = NEW.owner_user_id
+                    AND u.status = 'active' AND u.deleted_at IS NULL AND u.is_owner_admin
+               )
+               OR NEW.manifest_payload->>'owner_user_id' IS DISTINCT FROM NEW.owner_user_id::text
+               OR NEW.manifest_payload->>'owner_authorization_reference'
+                    IS DISTINCT FROM NEW.authorization_reference
+               OR NEW.grant_fingerprint IS DISTINCT FROM r7_owner_grant_fingerprint(
+                    NEW.owner_user_id, NEW.action, NEW.manifest_fingerprint,
+                    NEW.graph_fingerprint, NEW.nonce_fingerprint,
+                    NEW.authorization_reference, NEW.prior_event_map,
+                    NEW.expected_event_map, NEW.target_manifest_map,
+                    NEW.subject_count, NEW.extended_batch_authorized
+               ) THEN
+                RAISE EXCEPTION 'R7 Owner recovery grant is invalid' USING ERRCODE = '42501';
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+
+        CREATE FUNCTION r7_validate_owner_recovery_grant_update() RETURNS trigger AS $$
+        BEGIN
+            IF (to_jsonb(NEW) - ARRAY['state', 'consumed_at', 'result_fingerprint'])
+               IS DISTINCT FROM
+               (to_jsonb(OLD) - ARRAY['state', 'consumed_at', 'result_fingerprint'])
+               OR OLD.state <> 'issued' OR NEW.state <> 'consumed'
+               OR NEW.consumed_at IS NULL OR NEW.result_fingerprint IS NULL THEN
+                RAISE EXCEPTION 'R7 Owner recovery grant transition is invalid'
+                    USING ERRCODE = '55000';
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+        """
+    )
+    op.execute(
+        "CREATE TRIGGER trg_r7_owner_grant_lineage BEFORE INSERT ON "
+        "r7_owner_recovery_grants FOR EACH ROW EXECUTE FUNCTION "
+        "r7_validate_owner_recovery_grant_insert()"
+    )
+    op.execute(
+        "CREATE TRIGGER trg_r7_owner_grant_transition BEFORE UPDATE ON "
+        "r7_owner_recovery_grants FOR EACH ROW EXECUTE FUNCTION "
+        "r7_validate_owner_recovery_grant_update()"
+    )
+    op.execute(
+        "CREATE TRIGGER trg_r7_owner_grant_durable_delete BEFORE DELETE ON "
+        "r7_owner_recovery_grants FOR EACH ROW EXECUTE FUNCTION r7_reject_durable_delete()"
+    )
+
+    op.execute(
         """
         CREATE FUNCTION r7_validate_compensation_authorization_insert() RETURNS trigger AS $$
         DECLARE
-            event_job_id uuid;
-            event_reference text;
+            event_record record;
             actor record;
             owner_id uuid;
+            grant_record record;
+            target_count integer;
+            min_ordinal integer;
+            max_ordinal integer;
+            computed_manifest bytea;
+            computed_facts bytea;
+            prior_record record;
+            prior_background record;
         BEGIN
             IF NEW.cleanup_event_id IS NOT NULL THEN
-                SELECT e.job_id, e.authorization_reference
-                  INTO event_job_id, event_reference
+                SELECT e.id, e.job_id, e.candidate_registration_id, e.authorization_reference,
+                       e.resumes_cleanup_event_id AS prior_event_id,
+                       e.target_manifest_fingerprint AS target_manifest_fingerprint,
+                       e.subject_facts_fingerprint, e.processor_compatibility_fingerprint,
+                       e.chain_id, e.chain_attempt_offset, e.chain_attempt_limit
+                  INTO event_record
                   FROM r7_cleanup_events e WHERE e.id = NEW.cleanup_event_id;
             ELSE
-                SELECT e.job_id, e.authorization_reference
-                  INTO event_job_id, event_reference
+                SELECT e.id, e.job_id, e.candidate_registration_id, e.authorization_reference,
+                       e.resumes_rollback_event_id AS prior_event_id,
+                       e.compensation_manifest_fingerprint AS target_manifest_fingerprint,
+                       e.subject_facts_fingerprint, e.processor_compatibility_fingerprint,
+                       e.chain_id, e.chain_attempt_offset, e.chain_attempt_limit
+                  INTO event_record
                   FROM r7_rollback_events e WHERE e.id = NEW.rollback_event_id;
             END IF;
             SELECT j.authorized_owner_user_id INTO owner_id
-              FROM r7_media_recovery_jobs j WHERE j.id = event_job_id;
+              FROM r7_media_recovery_jobs j WHERE j.id = event_record.job_id;
             SELECT actor_kind, authority_kind, user_id, operation_kind INTO actor
               FROM r7_operation_actors WHERE id = NEW.created_by_actor_id;
-            IF event_job_id IS NULL OR owner_id IS DISTINCT FROM NEW.owner_user_id
-               OR event_reference IS DISTINCT FROM NEW.authorization_reference
+            SELECT * INTO grant_record FROM r7_owner_recovery_grants
+             WHERE id = NEW.owner_grant_id FOR UPDATE;
+            SELECT count(*), min(ordinal), max(ordinal)
+              INTO target_count, min_ordinal, max_ordinal
+              FROM r7_compensation_targets t
+             WHERE (NEW.cleanup_event_id IS NOT NULL AND t.cleanup_event_id = NEW.cleanup_event_id)
+                OR (NEW.rollback_event_id IS NOT NULL AND t.rollback_event_id = NEW.rollback_event_id);
+            computed_manifest := r7_comp_target_manifest(
+                event_record.id,
+                CASE WHEN NEW.cleanup_event_id IS NOT NULL THEN 'cleanup' ELSE 'rollback' END
+            );
+            computed_facts := r7_comp_authorization_fingerprint(
+                event_record.id, NEW.authorization_kind, NEW.manifest_fingerprint,
+                NEW.target_manifest_fingerprint, NEW.processor_compatibility_fingerprint,
+                NEW.subject_facts_fingerprint, NEW.owner_grant_id, NEW.prior_event_id,
+                NEW.chain_id, NEW.chain_attempt_offset, NEW.chain_attempt_limit
+            );
+            IF event_record.id IS NULL OR owner_id IS DISTINCT FROM NEW.owner_user_id
+               OR event_record.authorization_reference IS DISTINCT FROM NEW.authorization_reference
                OR actor.actor_kind IS DISTINCT FROM 'user'
                OR actor.authority_kind IS DISTINCT FROM 'owner'
                OR actor.user_id IS DISTINCT FROM owner_id
@@ -354,9 +720,121 @@ def upgrade() -> None:
                OR NOT EXISTS (
                     SELECT 1 FROM users u WHERE u.id = owner_id
                     AND u.status = 'active' AND u.deleted_at IS NULL AND u.is_owner_admin
-               ) THEN
+               )
+               OR grant_record.id IS NULL OR grant_record.state <> 'issued'
+               OR grant_record.expires_at <= CURRENT_TIMESTAMP
+               OR grant_record.owner_user_id IS DISTINCT FROM owner_id
+               OR grant_record.owner_actor_id IS DISTINCT FROM NEW.created_by_actor_id
+               OR grant_record.action IS DISTINCT FROM NEW.authorization_kind
+               OR grant_record.manifest_version IS DISTINCT FROM NEW.manifest_version
+               OR grant_record.manifest_fingerprint IS DISTINCT FROM NEW.manifest_fingerprint
+               OR grant_record.authorization_reference IS DISTINCT FROM NEW.authorization_reference
+               OR grant_record.audit_correlation_id IS DISTINCT FROM NEW.audit_correlation_id
+               OR grant_record.expected_event_map->>event_record.candidate_registration_id::text
+                    IS DISTINCT FROM event_record.id::text
+               OR grant_record.target_manifest_map->>event_record.candidate_registration_id::text
+                    IS DISTINCT FROM encode(computed_manifest, 'hex')
+               OR target_count <= 0 OR min_ordinal <> 1 OR max_ordinal <> target_count
+               OR target_count IS DISTINCT FROM (
+                    CASE WHEN NEW.cleanup_event_id IS NOT NULL
+                         THEN (
+                             SELECT cleanup_event.target_count
+                             FROM r7_cleanup_events AS cleanup_event
+                             WHERE cleanup_event.id = event_record.id
+                         )
+                         ELSE (
+                             SELECT rollback_event.target_count
+                             FROM r7_rollback_events AS rollback_event
+                             WHERE rollback_event.id = event_record.id
+                         )
+                    END
+               )
+               OR computed_manifest IS DISTINCT FROM event_record.target_manifest_fingerprint
+               OR NEW.target_manifest_fingerprint IS DISTINCT FROM computed_manifest
+               OR NEW.processor_compatibility_fingerprint
+                    IS DISTINCT FROM event_record.processor_compatibility_fingerprint
+               OR NEW.processor_compatibility_fingerprint IS DISTINCT FROM
+                    decode('d6b5d17b8a2ee691b55a0753656a0636fc17e3710200a22973ce625c3dae70d9', 'hex')
+               OR NEW.subject_facts_fingerprint IS DISTINCT FROM event_record.subject_facts_fingerprint
+               OR NEW.chain_id IS DISTINCT FROM event_record.chain_id
+               OR NEW.chain_attempt_offset IS DISTINCT FROM event_record.chain_attempt_offset
+               OR NEW.chain_attempt_limit IS DISTINCT FROM event_record.chain_attempt_limit
+               OR (
+                    NEW.authorization_kind <> 'cancel'
+                    AND NEW.prior_event_id IS DISTINCT FROM event_record.prior_event_id
+               )
+               OR NEW.facts_fingerprint IS DISTINCT FROM computed_facts THEN
                 RAISE EXCEPTION 'R7 compensation authorization is invalid'
                     USING ERRCODE = '42501';
+            END IF;
+
+            IF NEW.authorization_kind = 'cancel' THEN
+                IF NEW.prior_event_id IS DISTINCT FROM event_record.id
+                   OR NEW.chain_attempt_offset IS DISTINCT FROM event_record.chain_attempt_offset
+                   OR NEW.chain_attempt_limit IS DISTINCT FROM event_record.chain_attempt_limit THEN
+                    RAISE EXCEPTION 'R7 cancellation authorization parity is invalid'
+                        USING ERRCODE = '23514';
+                END IF;
+            ELSIF NEW.authorization_kind = 'execute' THEN
+                IF NEW.prior_event_id IS NOT NULL OR NEW.chain_attempt_offset <> 0
+                   OR NEW.chain_attempt_limit <> 3 THEN
+                    RAISE EXCEPTION 'R7 execute authorization parity is invalid'
+                        USING ERRCODE = '23514';
+                END IF;
+            ELSE
+                IF NEW.prior_event_id IS NULL THEN
+                    RAISE EXCEPTION 'R7 successor authorization requires a prior event'
+                        USING ERRCODE = '23514';
+                END IF;
+                IF NEW.cleanup_event_id IS NOT NULL THEN
+                    SELECT e.job_id, e.candidate_registration_id, e.state, e.failure_code,
+                           e.subject_facts_fingerprint, e.chain_id,
+                           e.chain_attempt_offset, e.chain_attempt_limit
+                      INTO prior_record FROM r7_cleanup_events e WHERE e.id = NEW.prior_event_id;
+                ELSE
+                    SELECT e.job_id, e.candidate_registration_id, e.state, e.failure_code,
+                           e.subject_facts_fingerprint, e.chain_id,
+                           e.chain_attempt_offset, e.chain_attempt_limit
+                      INTO prior_record FROM r7_rollback_events e WHERE e.id = NEW.prior_event_id;
+                END IF;
+                SELECT b.attempts, b.max_attempts, b.status INTO prior_background
+                  FROM background_jobs b
+                 WHERE b.idempotency_key = (
+                    CASE WHEN NEW.cleanup_event_id IS NOT NULL THEN 'r7g-cleanup:'
+                         ELSE 'r7g-rollback:' END
+                 ) || NEW.prior_event_id::text;
+                IF prior_record.job_id IS DISTINCT FROM event_record.job_id
+                   OR prior_record.candidate_registration_id
+                        IS DISTINCT FROM event_record.candidate_registration_id
+                   OR prior_record.subject_facts_fingerprint
+                        IS DISTINCT FROM event_record.subject_facts_fingerprint
+                   OR prior_record.chain_id IS DISTINCT FROM NEW.chain_id
+                   OR NEW.chain_attempt_offset IS DISTINCT FROM
+                        (prior_record.chain_attempt_offset + COALESCE(prior_background.attempts, 0))
+                   OR prior_record.state NOT IN ('cancelled', 'partial', 'failed') THEN
+                    RAISE EXCEPTION 'R7 successor lineage is invalid' USING ERRCODE = '23514';
+                END IF;
+                IF NEW.authorization_kind = 'resume' AND (
+                    NEW.chain_attempt_limit <> 3 OR NEW.chain_attempt_offset >= 3
+                    OR (prior_record.state = 'failed'
+                        AND prior_record.failure_code = 'recovery_attempts_exhausted')
+                ) THEN
+                    RAISE EXCEPTION 'R7 resume attempt budget is exhausted'
+                        USING ERRCODE = '23514';
+                ELSIF NEW.authorization_kind = 'extended_attempt' AND (
+                    prior_record.state <> 'failed'
+                    OR prior_record.failure_code <> 'recovery_attempts_exhausted'
+                    OR prior_record.chain_attempt_limit <> 3
+                    OR NEW.chain_attempt_offset <> 3 OR NEW.chain_attempt_limit <> 4
+                    OR EXISTS (
+                        SELECT 1 FROM r7_compensation_authorizations a
+                         WHERE a.chain_id = NEW.chain_id
+                           AND a.authorization_kind = 'extended_attempt'
+                    )
+                ) THEN
+                    RAISE EXCEPTION 'R7 extended attempt authorization is invalid'
+                        USING ERRCODE = '23514';
+                END IF;
             END IF;
             RETURN NEW;
         END;
@@ -386,19 +864,50 @@ def upgrade() -> None:
             event_record record;
             registration record;
             actor record;
+            job_owner_id uuid;
+            expected_key text;
+            expected_target_fingerprint bytea;
+            expected_ownership_fingerprint bytea;
         BEGIN
             IF NEW.cleanup_event_id IS NOT NULL THEN
-                SELECT job_id, candidate_registration_id INTO event_record
+                SELECT job_id, candidate_registration_id, target_count,
+                       processor_compatibility_fingerprint INTO event_record
                   FROM r7_cleanup_events WHERE id = NEW.cleanup_event_id;
             ELSE
-                SELECT job_id, candidate_registration_id INTO event_record
+                SELECT job_id, candidate_registration_id, target_count,
+                       processor_compatibility_fingerprint INTO event_record
                   FROM r7_rollback_events WHERE id = NEW.rollback_event_id;
             END IF;
-            SELECT job_id, catalogue_media_id INTO registration
+            SELECT job_id, catalogue_media_id, temporary_storage_key,
+                   intended_quarantine_storage_key INTO registration
               FROM r7_candidate_registration_operations
              WHERE id = NEW.candidate_registration_id;
             SELECT actor_kind, authority_kind, user_id, operation_kind INTO actor
               FROM r7_operation_actors WHERE id = NEW.created_by_actor_id;
+            SELECT authorized_owner_user_id INTO job_owner_id
+              FROM r7_media_recovery_jobs WHERE id = NEW.job_id;
+            IF NEW.target_kind = 'temporary_result' THEN
+                expected_key := registration.temporary_storage_key;
+            ELSIF NEW.target_kind = 'catalogue_quarantine' THEN
+                expected_key := registration.intended_quarantine_storage_key;
+            ELSIF NEW.target_kind = 'catalogue_original' THEN
+                SELECT original_storage_key INTO expected_key FROM catalogue_media
+                 WHERE id = NEW.catalogue_media_id;
+            ELSIF NEW.target_kind = 'catalogue_derivative' THEN
+                SELECT storage_key INTO expected_key FROM catalogue_media_derivatives
+                 WHERE catalogue_media_id = NEW.catalogue_media_id
+                   AND storage_key = NEW.protected_object_reference;
+            END IF;
+            expected_target_fingerprint := r7_comp_target_fingerprint(
+                COALESCE(NEW.cleanup_event_id, NEW.rollback_event_id),
+                NEW.candidate_registration_id, NEW.catalogue_media_id, NEW.ordinal,
+                NEW.target_kind, NEW.protected_object_reference, NEW.expected_checksum,
+                NEW.expected_byte_size, NEW.expected_media_type
+            );
+            expected_ownership_fingerprint := r7_comp_ownership_fingerprint(
+                NEW.candidate_registration_id, NEW.catalogue_media_id, NEW.target_kind,
+                NEW.protected_object_reference
+            );
             IF event_record.job_id IS NULL OR registration.job_id IS NULL
                OR event_record.job_id IS DISTINCT FROM NEW.job_id
                OR event_record.candidate_registration_id IS DISTINCT FROM NEW.candidate_registration_id
@@ -409,12 +918,29 @@ def upgrade() -> None:
                    AND NEW.catalogue_media_id IS NULL)
                OR actor.actor_kind IS DISTINCT FROM 'user'
                OR actor.authority_kind IS DISTINCT FROM 'owner'
+               OR actor.user_id IS DISTINCT FROM job_owner_id
                OR actor.operation_kind IS DISTINCT FROM (CASE
                     WHEN NEW.cleanup_event_id IS NOT NULL THEN 'cleanup_transition'
                     ELSE 'rollback_transition' END)
                OR NEW.protected_object_reference LIKE '%*%'
                OR NEW.protected_object_reference LIKE '/%'
-               OR NEW.protected_object_reference LIKE '%/' THEN
+               OR NEW.protected_object_reference LIKE '%/'
+               OR expected_key IS NULL
+               OR expected_key IS DISTINCT FROM NEW.protected_object_reference
+               OR NEW.ordinal > event_record.target_count
+               OR NEW.processor_compatibility_fingerprint
+                    IS DISTINCT FROM event_record.processor_compatibility_fingerprint
+               OR NEW.processor_compatibility_fingerprint IS DISTINCT FROM
+                    decode('d6b5d17b8a2ee691b55a0753656a0636fc17e3710200a22973ce625c3dae70d9', 'hex')
+               OR NEW.target_fingerprint IS DISTINCT FROM expected_target_fingerprint
+               OR NEW.ownership_fingerprint IS DISTINCT FROM expected_ownership_fingerprint
+               OR EXISTS (
+                    SELECT 1 FROM r7_compensation_authorizations a
+                     WHERE (NEW.cleanup_event_id IS NOT NULL
+                            AND a.cleanup_event_id = NEW.cleanup_event_id)
+                        OR (NEW.rollback_event_id IS NOT NULL
+                            AND a.rollback_event_id = NEW.rollback_event_id)
+               ) THEN
                 RAISE EXCEPTION 'R7 compensation target lineage is invalid'
                     USING ERRCODE = '23514';
             END IF;
@@ -510,6 +1036,7 @@ def downgrade() -> None:
     authorization_count = connection.scalar(
         sa.text("SELECT count(*) FROM r7_compensation_authorizations")
     )
+    grant_count = connection.scalar(sa.text("SELECT count(*) FROM r7_owner_recovery_grants"))
     resumed_count = connection.scalar(
         sa.text(
             "SELECT (SELECT count(*) FROM r7_cleanup_events "
@@ -518,7 +1045,9 @@ def downgrade() -> None:
             "WHERE resumes_rollback_event_id IS NOT NULL OR target_count IS NOT NULL)"
         )
     )
-    if any(int(value or 0) for value in (target_count, authorization_count, resumed_count)):
+    if any(
+        int(value or 0) for value in (target_count, authorization_count, grant_count, resumed_count)
+    ):
         raise RuntimeError("R7G data-bearing downgrade requires a compatible forward fix")
 
     _replace_state_transition_function(executing_can_cancel=False)
@@ -548,13 +1077,47 @@ def downgrade() -> None:
     op.drop_index("ix_r7_comp_auth_rollback_created", table_name="r7_compensation_authorizations")
     op.drop_index("ix_r7_comp_auth_cleanup_created", table_name="r7_compensation_authorizations")
     op.drop_table("r7_compensation_authorizations")
+    op.execute(
+        "DROP TRIGGER IF EXISTS trg_r7_owner_grant_durable_delete ON r7_owner_recovery_grants"
+    )
+    op.execute("DROP TRIGGER IF EXISTS trg_r7_owner_grant_transition ON r7_owner_recovery_grants")
+    op.execute("DROP TRIGGER IF EXISTS trg_r7_owner_grant_lineage ON r7_owner_recovery_grants")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_owner_recovery_grant_update()")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_owner_recovery_grant_insert()")
+    op.drop_index("ix_r7_owner_grant_expiry", table_name="r7_owner_recovery_grants")
+    op.drop_index("ix_r7_owner_grant_owner_created", table_name="r7_owner_recovery_grants")
+    op.drop_table("r7_owner_recovery_grants")
+    op.execute(
+        "DROP FUNCTION IF EXISTS r7_owner_grant_fingerprint(uuid, text, bytea, bytea, bytea, text, jsonb, jsonb, jsonb, integer, boolean)"
+    )
+    op.execute(
+        "DROP FUNCTION IF EXISTS r7_comp_authorization_fingerprint(uuid, text, bytea, bytea, bytea, bytea, uuid, uuid, uuid, integer, integer)"
+    )
+    op.execute("DROP FUNCTION IF EXISTS r7_comp_target_manifest(uuid, text)")
+    op.execute("DROP FUNCTION IF EXISTS r7_comp_ownership_fingerprint(uuid, uuid, text, text)")
+    op.execute(
+        "DROP FUNCTION IF EXISTS r7_comp_target_fingerprint(uuid, uuid, uuid, integer, text, text, bytea, bigint, text)"
+    )
+    op.execute("DROP FUNCTION IF EXISTS r7_delimited_sha256(text[])")
+    op.drop_constraint("ck_r7_rollback_closeout_shape", "r7_rollback_events", type_="check")
     op.drop_constraint("ck_r7_rollback_target_count", "r7_rollback_events", type_="check")
     op.drop_constraint("ck_r7_rollback_not_self_resume", "r7_rollback_events", type_="check")
     op.drop_constraint("uq_r7_rollback_resume", "r7_rollback_events", type_="unique")
     op.drop_constraint("fk_r7_rollback_resume", "r7_rollback_events", type_="foreignkey")
     op.drop_column("r7_rollback_events", "target_count")
+    op.drop_column("r7_rollback_events", "chain_attempt_limit")
+    op.drop_column("r7_rollback_events", "chain_attempt_offset")
+    op.drop_column("r7_rollback_events", "chain_id")
+    op.drop_column("r7_rollback_events", "processor_compatibility_fingerprint")
+    op.drop_column("r7_rollback_events", "subject_facts_fingerprint")
     op.drop_column("r7_rollback_events", "resumes_rollback_event_id")
+    op.drop_constraint("ck_r7_cleanup_closeout_shape", "r7_cleanup_events", type_="check")
     op.drop_constraint("ck_r7_cleanup_not_self_resume", "r7_cleanup_events", type_="check")
     op.drop_constraint("uq_r7_cleanup_resume", "r7_cleanup_events", type_="unique")
     op.drop_constraint("fk_r7_cleanup_resume", "r7_cleanup_events", type_="foreignkey")
     op.drop_column("r7_cleanup_events", "resumes_cleanup_event_id")
+    op.drop_column("r7_cleanup_events", "chain_attempt_limit")
+    op.drop_column("r7_cleanup_events", "chain_attempt_offset")
+    op.drop_column("r7_cleanup_events", "chain_id")
+    op.drop_column("r7_cleanup_events", "processor_compatibility_fingerprint")
+    op.drop_column("r7_cleanup_events", "subject_facts_fingerprint")

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib
 import os
 from contextlib import AsyncExitStack
+from datetime import timedelta
 from types import SimpleNamespace
 from uuid import UUID, uuid4
 
@@ -60,7 +62,13 @@ from scale_model_collection.r7_recovery import (
     r7_schema_rollback_preflight,
 )
 from scale_model_collection.security import utcnow
-from scale_model_collection.storage import S3ObjectStorage, StorageError, StorageNotFound
+from scale_model_collection.storage import (
+    S3ObjectStorage,
+    StorageError,
+    StorageNotFound,
+    StorageVersionMismatch,
+    VersionedObject,
+)
 
 pytest_plugins = ("tests.integration.test_r7_foundation",)
 pytestmark = pytest.mark.integration
@@ -80,6 +88,14 @@ class ObservedMemoryStorage(MemoryStorage):
         self.reads.append(key)
         return await super().get(key=key)
 
+    async def get_versioned(self, *, key: str) -> VersionedObject:
+        body = await self.get(key=key)
+        return VersionedObject(
+            body=body,
+            etag=hashlib.sha256(body).hexdigest(),
+            version_id=None,
+        )
+
     async def put(self, *, key: str, body: bytes, content_type: str) -> None:
         self.mutations.append(("put", key))
         await super().put(key=key, body=body, content_type=content_type)
@@ -96,6 +112,15 @@ class ObservedMemoryStorage(MemoryStorage):
         if self.fail_after_delete_count > 0:
             self.fail_after_delete_count -= 1
             raise StorageError("synthetic crash after exact delete")
+
+    async def delete_if_version(self, *, key: str, etag: str, version_id: str | None) -> None:
+        del version_id
+        current = self.objects.get(key)
+        if current is None:
+            raise StorageNotFound("object does not exist")
+        if hashlib.sha256(current).hexdigest() != etag:
+            raise StorageVersionMismatch("object changed before conditional delete")
+        await self.delete(key=key)
 
     def clear_observations(self) -> None:
         self.reads.clear()
@@ -230,7 +255,7 @@ async def _make_due(database, background_job_id: UUID) -> None:  # type: ignore[
         await session.execute(
             update(BackgroundJob)
             .where(BackgroundJob.id == background_job_id)
-            .values(run_after=utcnow())
+            .values(run_after=utcnow() - timedelta(seconds=1))
         )
 
 
@@ -923,6 +948,27 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
     )
     storage = S3ObjectStorage(settings)
     await storage.ensure_bucket(allowed_origin=ORIGIN)
+    conditional_key = f"r7g-version-fence/{uuid4()}"
+    original_conditional_bytes = b"r7g-version-fence-original"
+    replacement_conditional_bytes = b"r7g-version-fence-replacement"
+    await storage.put(
+        key=conditional_key,
+        body=original_conditional_bytes,
+        content_type="image/jpeg",
+    )
+    inspected = await storage.get_versioned(key=conditional_key)
+    await storage.put(
+        key=conditional_key,
+        body=replacement_conditional_bytes,
+        content_type="image/jpeg",
+    )
+    with pytest.raises(StorageVersionMismatch):
+        await storage.delete_if_version(
+            key=conditional_key,
+            etag=inspected.etag,
+            version_id=inspected.version_id,
+        )
+    assert await storage.get(key=conditional_key) == replacement_conditional_bytes
     fixture = await _processed_candidate(r7_database, storage=storage, settings=settings)
     await _reject_and_finish_parent(r7_database, fixture)
     manifest = await _manifest(r7_database, fixture)
@@ -953,6 +999,7 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
                 await storage.get(key=key)
         assert await storage.get(key=unknown_key) == graphical_bytes
     finally:
+        await storage.delete(key=conditional_key)
         await storage.delete(key=unknown_key)
         for key in exact_keys:
             await storage.delete(key=key)

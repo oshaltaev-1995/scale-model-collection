@@ -71,6 +71,7 @@ from scale_model_collection.security import utcnow
 R7_TABLES = (
     "r7_compensation_targets",
     "r7_compensation_authorizations",
+    "r7_owner_recovery_grants",
     "r7_rollback_events",
     "r7_reviewer_recommendations",
     "r7_cleanup_events",

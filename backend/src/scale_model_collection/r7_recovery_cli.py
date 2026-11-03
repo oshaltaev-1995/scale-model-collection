@@ -13,6 +13,7 @@ from sqlalchemy import text
 
 from scale_model_collection.config import get_settings
 from scale_model_collection.database import Database
+from scale_model_collection.r7_models import R7OwnerRecoveryGrant
 from scale_model_collection.r7_recovery import (
     R7RecoveryError,
     R7RecoveryService,
@@ -21,8 +22,7 @@ from scale_model_collection.r7_recovery import (
 )
 from scale_model_collection.storage import build_object_storage
 
-CONFIRMATION = "AUTHORIZE EXACT R7 RECOVERY"
-CANCEL_CONFIRMATION = "CANCEL EXACT R7 RECOVERY"
+DISPATCH_CONFIRMATION = "DISPATCH EXACT OWNER GRANT"
 
 
 def _uuid(value: str, field: str) -> UUID:
@@ -52,22 +52,11 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     dry_run = commands.add_parser("dry-run")
     dry_run.add_argument("--manifest", type=Path, required=True)
-    authorize = commands.add_parser("authorize")
-    authorize.add_argument("--manifest", type=Path, required=True)
-    authorize.add_argument("--owner-user-id", required=True)
-    authorize.add_argument("--resumes-event-id")
-    authorize.add_argument(
-        "--authorization-kind",
-        choices=("execute", "resume", "extended_attempt"),
-        default="execute",
-    )
-    _mutation(authorize)
-    cancel = commands.add_parser("cancel")
-    cancel.add_argument("--event-id", required=True)
-    cancel.add_argument("--event-kind", choices=("cleanup", "rollback"), required=True)
-    cancel.add_argument("--owner-user-id", required=True)
-    cancel.add_argument("--idempotency-key", required=True)
-    _mutation(cancel)
+    dispatch = commands.add_parser("dispatch")
+    dispatch.add_argument("--manifest", type=Path, required=True)
+    dispatch.add_argument("--grant-id", required=True)
+    dispatch.add_argument("--nonce", required=True)
+    _mutation(dispatch)
     commands.add_parser("schema-rollback-preflight")
     return parser
 
@@ -105,16 +94,21 @@ async def _run(args: argparse.Namespace) -> int:
                 )
             )
             return 0 if result.safe_below_0075 else 3
-        if args.command == "authorize":
-            _require_confirmation(args, CONFIRMATION)
-            resume_id = (
-                _uuid(args.resumes_event_id, "resumes-event-id") if args.resumes_event_id else None
-            )
+        if args.command == "dispatch":
+            _require_confirmation(args, DISPATCH_CONFIRMATION)
+            manifest = _manifest(args.manifest)
+            grant_id = _uuid(args.grant_id, "grant-id")
+            nonce = _uuid(args.nonce, "nonce")
+            async with database.sessions() as session:
+                grant = await session.get(R7OwnerRecoveryGrant, grant_id)
+                if grant is None:
+                    raise R7RecoveryError("owner_grant_invalid")
             results = await service.authorize(
-                _manifest(args.manifest),
-                owner_user_id=_uuid(args.owner_user_id, "owner-user-id"),
-                resumes_event_id=resume_id,
-                authorization_kind=args.authorization_kind,
+                manifest,
+                owner_user_id=grant.owner_user_id,
+                authorization_kind=grant.action,
+                owner_grant_id=grant.id,
+                nonce=nonce,
             )
             print(
                 json.dumps(
@@ -132,22 +126,6 @@ async def _run(args: argparse.Namespace) -> int:
                         ],
                         "ok": True,
                     },
-                    separators=(",", ":"),
-                    sort_keys=True,
-                )
-            )
-            return 0
-        if args.command == "cancel":
-            _require_confirmation(args, CANCEL_CONFIRMATION)
-            authorization_id = await service.request_cancellation(
-                event_id=_uuid(args.event_id, "event-id"),
-                event_kind=args.event_kind,
-                owner_user_id=_uuid(args.owner_user_id, "owner-user-id"),
-                idempotency_key=_uuid(args.idempotency_key, "idempotency-key"),
-            )
-            print(
-                json.dumps(
-                    {"authorization_id": str(authorization_id), "ok": True},
                     separators=(",", ":"),
                     sort_keys=True,
                 )

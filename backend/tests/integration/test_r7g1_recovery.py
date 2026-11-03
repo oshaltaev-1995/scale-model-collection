@@ -1270,3 +1270,56 @@ async def test_0076_downgrade_scope_differs_from_mandatory_operator_preflight(
     current = await _alembic(isolated_database_url(), "current")
     assert current.returncode == 0
     assert current.stdout.strip() == "20261103_0076 (head)"
+
+
+@pytest.mark.parametrize("compensation_shape", ["active", "terminal", "resumed"])
+async def test_0076_direct_downgrade_blocks_every_r7g_compensation_shape(
+    r7_database,
+    compensation_shape: str,
+) -> None:  # type: ignore[no-untyped-def]
+    fixture, storage, manifest = await _fixture(r7_database)
+    service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
+    initial = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
+
+    if compensation_shape == "terminal":
+        worker = Worker(
+            r7_database.sessions,
+            fixture.settings,
+            NullEmail(),
+            storage,
+            worker_id="r7g1-downgrade-terminal-worker",
+        )
+        assert await worker.run_once() is True
+    elif compensation_shape == "resumed":
+        await service.cancel_authenticated(
+            event_id=initial.event_id,
+            event_kind=initial.event_kind,
+            authenticated_owner=await _owner_context(r7_database, fixture.owner_id),
+            idempotency_key=uuid4(),
+            nonce=uuid4(),
+        )
+        cancellation_worker = Worker(
+            r7_database.sessions,
+            fixture.settings,
+            NullEmail(),
+            storage,
+            worker_id="r7g1-downgrade-cancellation-worker",
+        )
+        assert await cancellation_worker.run_once() is True
+        resumed_manifest = {**manifest, "idempotency_key": str(uuid4())}
+        resumed = await _authorize(
+            r7_database,
+            service,
+            resumed_manifest,
+            fixture.owner_id,
+            action="resume",
+            prior_event_map={fixture.registration_id: initial.event_id},
+        )
+        assert len(resumed) == 1
+
+    downgrade = await _alembic(isolated_database_url(), "downgrade", "20261103_0075")
+    assert downgrade.returncode != 0
+    assert "data-bearing downgrade requires a compatible forward fix" in downgrade.stderr
+    current = await _alembic(isolated_database_url(), "current")
+    assert current.returncode == 0
+    assert current.stdout.strip() == "20261103_0076 (head)"

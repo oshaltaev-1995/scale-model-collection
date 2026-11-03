@@ -188,7 +188,10 @@
           }
 
           @if (candidate.owner_decision; as decision) {
-            <section class="owner-decision-history" aria-labelledby="r7-owner-history-heading">
+            <section
+              class="history owner-decision-history"
+              aria-labelledby="r7-owner-history-heading"
+            >
               <h4 id="r7-owner-history-heading" i18n="@@r7OwnerDecisionHistory">Owner decision</h4>
               <strong>{{ ownerDecisionLabel(decision.outcome) }}</strong>
               @if (decision.reason) {

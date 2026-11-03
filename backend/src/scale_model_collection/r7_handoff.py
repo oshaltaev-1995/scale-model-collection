@@ -7,16 +7,18 @@ inside the application service/worker boundary.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import hmac
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from io import BytesIO
+from pathlib import Path
 from typing import Final, Protocol, cast
 from uuid import UUID, uuid5
 
-from PIL import Image, UnidentifiedImageError
+from PIL import Image
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -48,20 +50,23 @@ from scale_model_collection.r7_media_recovery import (
     R7OperationRequest,
     R7ResourceKind,
     canonical_json_bytes,
-    canonical_packet_reference_set_fingerprint,
     canonical_sha256,
 )
 from scale_model_collection.r7_models import (
     R7ExternalResultReceipt,
     R7GenerationPacket,
-    R7GenerationPacketReference,
     R7MediaRecoveryJob,
     R7OperationActor,
     R7RenderAttempt,
     R7RenderHandoff,
-    R7RightsDisposition,
-    R7SourceReferenceVersion,
     R7SubjectIdentityVersion,
+)
+from scale_model_collection.r7_rights_qa import (
+    R7EligibilityError,
+    inspect_raster_bytes,
+    packet_output_constraints,
+    validate_packet_output_facts,
+    validate_r7_packet_eligibility,
 )
 from scale_model_collection.security import decrypt_job_payload, encrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage, StorageError, StorageNotFound
@@ -78,6 +83,7 @@ R7D_MIN_DIMENSION: Final = 16
 R7D_MAX_BUNDLE_BYTES: Final = 65_536
 R7D_MAX_INSTRUCTION_CHARS: Final = 20_000
 R7D_MAX_NEGATIVE_CONSTRAINTS: Final = 50
+R7_RECEIPT_KEY_VERSION: Final = "r7-receipt-hmac-v1"
 
 _R7D_NAMESPACE: Final = UUID("34550f7d-cd90-526f-8654-475f04ec44e1")
 _SUBJECT_FIELDS: Final = frozenset(
@@ -225,6 +231,17 @@ class R7ResultIngressCommand:
     handoff_id: UUID
     idempotency_key: UUID
     body: bytes
+    claimed_media_type: str
+    provider_result_reference: str
+
+
+@dataclass(frozen=True)
+class R7ResultFileIngressCommand:
+    job_id: UUID
+    attempt_id: UUID
+    handoff_id: UUID
+    idempotency_key: UUID
+    input_path: Path
     claimed_media_type: str
     provider_result_reference: str
 
@@ -516,37 +533,18 @@ def build_provider_bundle(value: R7ProviderExportInput) -> R7ProviderBundle:
 def validate_result_bytes(body: bytes, *, claimed_media_type: str) -> R7ValidatedRaster:
     """Decode untrusted bytes and compute every authoritative result fact server-side."""
 
-    if not body or len(body) > R7D_MAX_RESULT_BYTES:
-        raise R7HandoffError("result_size_invalid")
-    if claimed_media_type not in R7D_ALLOWED_MEDIA_TYPES:
-        raise R7HandoffError("result_media_type_invalid")
     try:
-        with Image.open(BytesIO(body)) as image:
-            image.load()
-            detected_format = (image.format or "").upper()
-            width, height = image.size
-    except (Image.DecompressionBombError, OSError, UnidentifiedImageError, ValueError) as exc:
-        raise R7HandoffError("result_decode_invalid") from exc
-    media_type = {"JPEG": "image/jpeg", "PNG": "image/png", "WEBP": "image/webp"}.get(
-        detected_format
-    )
-    if media_type is None:
-        raise R7HandoffError("result_media_type_invalid")
-    if media_type != claimed_media_type:
-        raise R7HandoffError("result_media_type_mismatch")
-    if (
-        width < R7D_MIN_DIMENSION
-        or height < R7D_MIN_DIMENSION
-        or width > R7D_MAX_DIMENSION
-        or height > R7D_MAX_DIMENSION
-    ):
+        facts = inspect_raster_bytes(body, claimed_media_type=claimed_media_type)
+    except R7EligibilityError as exc:
+        raise R7HandoffError(exc.code) from exc
+    if facts.width < R7D_MIN_DIMENSION or facts.height < R7D_MIN_DIMENSION:
         raise R7HandoffError("result_dimensions_invalid")
     return R7ValidatedRaster(
-        checksum=hashlib.sha256(body).digest(),
-        byte_size=len(body),
-        media_type=media_type,
-        width=width,
-        height=height,
+        checksum=facts.checksum,
+        byte_size=facts.byte_size,
+        media_type=facts.media_type,
+        width=facts.width,
+        height=facts.height,
     )
 
 
@@ -701,35 +699,18 @@ async def _context(
         instructions
     ):
         raise R7HandoffError("packet_not_eligible")
-    rows = list(
-        (
-            await session.execute(
-                select(
-                    R7GenerationPacketReference.ordinal,
-                    R7GenerationPacketReference.source_reference_version_id,
-                    R7SourceReferenceVersion.reference_record_checksum,
-                    R7GenerationPacketReference.rights_disposition_id,
-                    R7RightsDisposition.disposition_fingerprint,
-                )
-                .join(
-                    R7SourceReferenceVersion,
-                    R7SourceReferenceVersion.id
-                    == R7GenerationPacketReference.source_reference_version_id,
-                )
-                .join(
-                    R7RightsDisposition,
-                    R7RightsDisposition.id == R7GenerationPacketReference.rights_disposition_id,
-                )
-                .where(R7GenerationPacketReference.packet_id == packet.id)
-                .order_by(R7GenerationPacketReference.ordinal)
+    # Historical status/replay remains readable after a terminal parent. Every live export,
+    # dispatch and ingress path uses the one shared R7E rights/provenance validator.
+    if job.state == R7JobState.RUNNING:
+        try:
+            await validate_r7_packet_eligibility(
+                session,
+                job_id=job.id,
+                packet_id=packet.id,
+                lock=lock,
             )
-        ).tuples()
-    )
-    if (
-        not rows
-        or canonical_packet_reference_set_fingerprint(rows) != packet.reference_set_fingerprint
-    ):
-        raise R7HandoffError("packet_not_eligible")
+        except R7EligibilityError as exc:
+            raise R7HandoffError(exc.code) from exc
     if handoff.provider not in R7D_ALLOWED_PROVIDERS:
         raise R7HandoffError("provider_not_allowed")
     if (handoff.provider == R7D_INTERACTIVE_PROVIDER and handoff.handoff_mode != "interactive") or (
@@ -1148,6 +1129,15 @@ class R7HandoffService:
                 )
             )
             raster = parsed.raster
+            packet_failures = validate_packet_output_facts(
+                context.packet.packet_json.get("output_constraints"),
+                byte_size=raster.byte_size,
+                media_type=raster.media_type,
+                width=raster.width,
+                height=raster.height,
+            )
+            if packet_failures:
+                raise R7HandoffError(packet_failures[0])
             payload = {
                 "attempt_id": str(command.attempt_id),
                 "byte_size": raster.byte_size,
@@ -1258,6 +1248,49 @@ class R7HandoffService:
             raise
         return _queued(identity, raster)
 
+    async def enqueue_result_file(self, command: R7ResultFileIngressCommand) -> R7IngressQueued:
+        """Stat and bounded-read an interactive file before entering the byte API."""
+
+        async with self._sessions() as session:
+            context = await _context(
+                session,
+                R7HandoffCommand(command.job_id, command.attempt_id, command.handoff_id),
+                lock=False,
+                require_live_deadline=True,
+            )
+            constraints = packet_output_constraints(
+                context.packet.packet_json.get("output_constraints")
+            )
+        try:
+            size = await asyncio.to_thread(lambda: command.input_path.stat().st_size)
+        except OSError as exc:
+            raise R7HandoffError("operator_io_failed") from exc
+        maximum = cast(int, constraints["max_bytes"])
+        if size < 1 or size > maximum:
+            raise R7HandoffError("packet_max_bytes_exceeded")
+
+        def bounded_read() -> bytes:
+            with command.input_path.open("rb") as handle:
+                return handle.read(maximum + 1)
+
+        try:
+            body = await asyncio.to_thread(bounded_read)
+        except OSError as exc:
+            raise R7HandoffError("operator_io_failed") from exc
+        if len(body) != size or len(body) > maximum:
+            raise R7HandoffError("packet_max_bytes_exceeded")
+        return await self.enqueue_result(
+            R7ResultIngressCommand(
+                job_id=command.job_id,
+                attempt_id=command.attempt_id,
+                handoff_id=command.handoff_id,
+                idempotency_key=command.idempotency_key,
+                body=body,
+                claimed_media_type=command.claimed_media_type,
+                provider_result_reference=command.provider_result_reference,
+            )
+        )
+
 
 def _queued(identity: R7IngressIdentity, raster: R7ValidatedRaster) -> R7IngressQueued:
     return R7IngressQueued(
@@ -1340,7 +1373,7 @@ def r7d_temporary_receipt_token(
 
     if any(value.int == 0 for value in (job_id, handoff_id, external_result_id)):
         raise R7HandoffError("receipt_identity_invalid")
-    key = settings.email_payload_key.get_secret_value().encode("utf-8")
+    key = derive_r7_receipt_signing_key(settings)
     message = canonical_json_bytes(
         {
             "external_result_id": str(external_result_id),
@@ -1351,6 +1384,16 @@ def r7d_temporary_receipt_token(
         }
     )
     return hmac.new(key, message, hashlib.sha256).hexdigest()
+
+
+def derive_r7_receipt_signing_key(settings: Settings) -> bytes:
+    """Derive the versioned R7-only HMAC subkey without exposing either secret."""
+
+    root = settings.email_payload_key.get_secret_value().encode("utf-8")
+    if not root:
+        raise R7HandoffError("receipt_signing_key_invalid")
+    context = f"OMA VERSTAS:R7:receipt-signing:{R7_RECEIPT_KEY_VERSION}".encode()
+    return hmac.new(root, context, hashlib.sha256).digest()
 
 
 async def _lease_fenced_context(
@@ -1482,16 +1525,39 @@ async def execute_result_ingress(
             return "r7-ingress-cancelled"
         raise
 
+    constraints = packet_output_constraints(context.packet.packet_json.get("output_constraints"))
+    try:
+        metadata = await storage.head(key=identity.storage_key)
+    except StorageNotFound as exc:
+        raise R7TransientHandoffError("result_object_pending") from exc
+    except StorageError as exc:
+        raise R7TransientHandoffError("result_storage_unavailable") from exc
+    expected_size = _parse_positive_int(payload, "byte_size")
+    if metadata.byte_size != expected_size:
+        raise R7HandoffError("result_object_mismatch")
+    if metadata.byte_size > cast(int, constraints["max_bytes"]):
+        raise R7HandoffError("packet_max_bytes_exceeded")
+    media_type = payload.get("media_type")
+    if not isinstance(media_type, str):
+        raise R7HandoffError("ingress_intent_invalid")
+    if media_type not in cast(list[str], constraints["allowed_media_types"]):
+        raise R7HandoffError("packet_media_type_denied")
     try:
         body = await storage.get(key=identity.storage_key)
     except StorageNotFound as exc:
         raise R7TransientHandoffError("result_object_pending") from exc
     except StorageError as exc:
         raise R7TransientHandoffError("result_storage_unavailable") from exc
-    media_type = payload.get("media_type")
-    if not isinstance(media_type, str):
-        raise R7HandoffError("ingress_intent_invalid")
     raster = validate_result_bytes(body, claimed_media_type=media_type)
+    packet_failures = validate_packet_output_facts(
+        constraints,
+        byte_size=raster.byte_size,
+        media_type=raster.media_type,
+        width=raster.width,
+        height=raster.height,
+    )
+    if packet_failures:
+        raise R7HandoffError(packet_failures[0])
     if (
         raster.checksum != _parse_digest(payload, "output_checksum")
         or raster.byte_size != _parse_positive_int(payload, "byte_size")

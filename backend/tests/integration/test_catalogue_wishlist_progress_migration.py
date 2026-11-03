@@ -65,6 +65,6 @@ async def test_catalogue_wishlist_progress_upgrade_downgrade_and_reupgrade() -> 
 
         assert (await _alembic(database_url, "upgrade", "head")).returncode == 0
         heads = await _alembic(database_url, "heads")
-        assert heads.stdout.strip() == "20261102_0073 (head)"
+        assert heads.stdout.strip() == "20261103_0074 (head)"
         check = await _alembic(database_url, "check")
         assert check.returncode == 0, check.stderr

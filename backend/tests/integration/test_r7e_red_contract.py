@@ -43,7 +43,7 @@ async def test_r7d_cannot_dispatch_legacy_allowed_label_without_policy_evidence(
 ) -> None:
     """A sealed packet and an ``allowed`` string are not sufficient after R7E."""
 
-    graph = await _graph(r7_database, r7e_api)
+    graph = await _graph(r7_database, r7e_api, legacy_rights=True)
     service = r7e_api.R7HandoffService(r7_database.sessions, MemoryStorage(), r7e_settings)
 
     with pytest.raises(r7e_api.R7HandoffError, match="rights_not_eligible"):

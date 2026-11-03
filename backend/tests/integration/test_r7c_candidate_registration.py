@@ -50,7 +50,7 @@ from scale_model_collection.r7_media_recovery import (
     R7JobState,
     R7OperationKind,
     R7ResourceKind,
-    canonical_reference_record_checksum,
+    canonical_sha256,
 )
 from scale_model_collection.r7_models import (
     R7CandidateRegistrationOperation,
@@ -67,6 +67,16 @@ from scale_model_collection.r7_models import (
     R7SourceReferenceVersion,
     R7SubjectIdentityVersion,
     R7TechnicalQaResult,
+)
+from scale_model_collection.r7_rights_qa import (
+    R7_FACTUAL_QA_RULESET_VERSION,
+    R7_OWNER_POLICY_CAPABILITY,
+    R7_QA_TOOL_VERSION,
+    R7_RIGHTS_POLICY_VERSION,
+    R7_TECHNICAL_QA_RULESET_VERSION,
+    R7_TEST_STUB_MODEL_VERSION,
+    canonical_r7e_disposition_fingerprint,
+    canonical_r7e_reference_checksum,
 )
 from scale_model_collection.storage import (
     ObjectStorage,
@@ -293,58 +303,103 @@ async def _r7c_graph(
         )
         session.add(subject)
         await session.flush([subject])
+        packet_json = {
+            "content_kind": "prototype_illustration",
+            "prototype_granularity": "exact_modification",
+            "rendering_instructions": {
+                "instruction": "Render a synthetic exact modification.",
+                "negative_constraints": ["no text", "no people"],
+                "view": "front_three_quarter",
+                "background": "transparent",
+            },
+            "output_constraints": {
+                "allowed_media_types": ["image/jpeg", "image/png", "image/webp"],
+                "max_bytes": 20_000_000,
+                "max_width": 8192,
+                "max_height": 8192,
+            },
+        }
         packet = R7GenerationPacket(
             job_id=job.id,
             subject_identity_version_id=subject.id,
             packet_version=1,
-            packet_checksum=b"p" * 32,
-            instruction_checksum=b"n" * 32,
+            packet_checksum=canonical_sha256(packet_json),
+            instruction_checksum=canonical_sha256(packet_json["rendering_instructions"]),
             transformation_description="Synthetic R7C packet.",
             sanitized_for_provider=True,
-            packet_json={"subject": "synthetic"},
+            packet_json=packet_json,
             created_by_actor_id=actors[R7OperationKind.PACKET_RECORD].id,
             audit_correlation_id=uuid4(),
         )
         session.add(packet)
         await session.flush([packet])
+        source_checksum = canonical_r7e_reference_checksum(
+            source_identifier="https://example.test/r7c-reference",
+            source_type="url",
+            source_role="generation_input",
+            author_publisher="Synthetic fixture",
+            accessed_on=date(2026, 11, 2),
+            rights_metadata={"licence": "public-domain"},
+            restrictions=[],
+            version=1,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+            retained_asset_checksum=None,
+            retention_permission_reference=None,
+        )
         source = R7SourceReferenceVersion(
             job_id=job.id,
             subject_identity_version_id=subject.id,
             reference_key=f"r7c-reference-{uuid4()}",
             version_number=1,
             source_identifier="https://example.test/r7c-reference",
+            canonical_source_identifier="https://example.test/r7c-reference",
             source_type="url",
-            source_role="visual_verification_only",
+            source_role="generation_input",
             author_publisher="Synthetic fixture",
             accessed_on=date(2026, 11, 2),
-            rights_metadata_json={"fixture": True},
+            rights_metadata_json={"licence": "public-domain"},
             restrictions_json=[],
-            reference_record_checksum=canonical_reference_record_checksum(
-                source_identifier="https://example.test/r7c-reference",
-                source_type="url",
-                source_role="visual_verification_only",
-                author_publisher="Synthetic fixture",
-                accessed_on="2026-11-02",
-                rights_metadata={"fixture": True},
-                restrictions=[],
-                version=1,
-            ),
+            reference_record_checksum=source_checksum,
             retained_asset_allowed=False,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
             created_by_actor_id=actors[R7OperationKind.SOURCE_REFERENCE_RECORD].id,
             audit_correlation_id=uuid4(),
         )
         session.add(source)
         await session.flush([source])
+        rights_decided_at = datetime.now(UTC)
+        rights_fingerprint = canonical_r7e_disposition_fingerprint(
+            source_reference_id=source.id,
+            source_reference_checksum=source.reference_record_checksum,
+            version=1,
+            disposition="allowed",
+            restrictions=(),
+            licence_policy_identifier="public-domain",
+            attribution_required=False,
+            attribution_text=None,
+            transformation_use="generation_and_transformation",
+            decision_authority="owner",
+            decision_capability=R7_OWNER_POLICY_CAPABILITY,
+            decision_reference="synthetic-owner-decision",
+            decided_at=rights_decided_at,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+        )
         rights = R7RightsDisposition(
             source_reference_version_id=source.id,
             version_number=1,
-            disposition=rights_disposition,
+            disposition="allowed",
             restrictions_json=[],
+            source_reference_checksum=source.reference_record_checksum,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+            licence_policy_identifier="public-domain",
+            attribution_required=False,
+            transformation_use="generation_and_transformation",
+            decision_capability=R7_OWNER_POLICY_CAPABILITY,
             decision_authority="owner",
             decision_authority_user_id=owner_id,
             decision_reference="synthetic-owner-decision",
-            decided_at=datetime.now(UTC),
-            disposition_fingerprint=b"d" * 32,
+            decided_at=rights_decided_at,
+            disposition_fingerprint=rights_fingerprint,
             created_by_actor_id=actors[R7OperationKind.RIGHTS_DISPOSITION_RECORD].id,
             audit_correlation_id=uuid4(),
         )
@@ -508,7 +563,6 @@ async def _r7c_graph(
             (2, R7AttemptState.HANDOFF_PENDING, R7AttemptState.RENDERING),
             (3, R7AttemptState.RENDERING, R7AttemptState.RESULT_RECEIVED),
             (4, R7AttemptState.RESULT_RECEIVED, R7AttemptState.QA_PENDING),
-            (5, R7AttemptState.QA_PENDING, R7AttemptState.COMPLETED),
         ):
             await repository.transition(
                 session,
@@ -525,18 +579,75 @@ async def _r7c_graph(
                 ),
             )
 
+        constraints_fingerprint = canonical_sha256(packet_json["output_constraints"])
+        technical_checks = [
+            {"code": "checksum_matches", "outcome": "pass"},
+            {"code": "packet_constraints_match", "outcome": "pass"},
+            {"code": "single_frame_supported_raster", "outcome": "pass"},
+        ]
+        technical_evidence = {
+            "byte_size": len(body),
+            "checks": technical_checks,
+            "height": 80,
+            "instruction_checksum": packet.instruction_checksum.hex(),
+            "media_type": "image/jpeg",
+            "outcome": "pass",
+            "output_constraints_fingerprint": constraints_fingerprint.hex(),
+            "packet_checksum": packet.packet_checksum.hex(),
+            "policy_version": R7_RIGHTS_POLICY_VERSION,
+            "reference_set_fingerprint": packet.reference_set_fingerprint.hex(),
+            "result_checksum": checksum.hex(),
+            "ruleset_version": R7_TECHNICAL_QA_RULESET_VERSION,
+            "run_number": 1,
+            "tool_version": R7_QA_TOOL_VERSION,
+            "width": 120,
+        }
         technical = R7TechnicalQaResult(
             job_id=job.id,
             external_result_id=result.id,
+            generation_packet_id=packet.id,
             result_checksum=checksum,
-            ruleset_version="r7c-technical-v1",
-            tool_version="synthetic-v1",
-            outcome=technical_outcome,
-            evidence_checksum=b"t" * 32,
-            checks_json=[{"check": "synthetic", "outcome": technical_outcome}],
+            packet_checksum=packet.packet_checksum,
+            instruction_checksum=packet.instruction_checksum,
+            reference_set_fingerprint=packet.reference_set_fingerprint,
+            output_constraints_fingerprint=constraints_fingerprint,
+            byte_size=len(body),
+            media_type="image/jpeg",
+            width=120,
+            height=80,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+            run_number=1,
+            ruleset_version=R7_TECHNICAL_QA_RULESET_VERSION,
+            tool_version=R7_QA_TOOL_VERSION,
+            outcome="pass",
+            evidence_checksum=canonical_sha256(technical_evidence),
+            checks_json=technical_checks,
             created_by_actor_id=actors[R7OperationKind.TECHNICAL_QA_RECORD].id,
             audit_correlation_id=uuid4(),
         )
+        factual_findings = [
+            {
+                "code": "identity_consistent",
+                "detail": "synthetic R7C fixture",
+                "outcome": "pass",
+            }
+        ]
+        factual_evidence = {
+            "evidence_mode": "deterministic_test_stub",
+            "findings": factual_findings,
+            "instruction_checksum": packet.instruction_checksum.hex(),
+            "model_version": R7_TEST_STUB_MODEL_VERSION,
+            "operator_evidence_reference": None,
+            "outcome": "pass",
+            "packet_checksum": packet.packet_checksum.hex(),
+            "policy_version": R7_RIGHTS_POLICY_VERSION,
+            "reference_set_fingerprint": packet.reference_set_fingerprint.hex(),
+            "result_checksum": checksum.hex(),
+            "ruleset_version": R7_FACTUAL_QA_RULESET_VERSION,
+            "run_number": 1,
+            "subject_fingerprint": subject.identity_fingerprint.hex(),
+            "tool_version": R7_QA_TOOL_VERSION,
+        }
         factual = R7FactualVisualQaResult(
             job_id=job.id,
             subject_identity_version_id=subject.id,
@@ -544,17 +655,149 @@ async def _r7c_graph(
             external_result_id=result.id,
             subject_fingerprint=subject.identity_fingerprint,
             packet_checksum=packet.packet_checksum,
+            instruction_checksum=packet.instruction_checksum,
+            reference_set_fingerprint=packet.reference_set_fingerprint,
             result_checksum=checksum,
-            ruleset_version="r7c-factual-v1",
-            model_version="synthetic-v1",
-            outcome=factual_outcome,
-            evidence_checksum=b"f" * 32,
-            findings_json=[{"finding": "synthetic", "outcome": factual_outcome}],
+            ruleset_version=R7_FACTUAL_QA_RULESET_VERSION,
+            model_version=R7_TEST_STUB_MODEL_VERSION,
+            tool_version=R7_QA_TOOL_VERSION,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+            evidence_mode="deterministic_test_stub",
+            run_number=1,
+            outcome="pass",
+            evidence_checksum=canonical_sha256(factual_evidence),
+            findings_json=factual_findings,
             created_by_actor_id=actors[R7OperationKind.FACTUAL_QA_RECORD].id,
             audit_correlation_id=uuid4(),
         )
         session.add_all([technical, factual])
         await session.flush([technical, factual])
+
+        await repository.transition(
+            session,
+            actor=attempt_actor,
+            request=_transition(
+                operation=R7OperationKind.ATTEMPT_TRANSITION,
+                resource=R7ResourceKind.ATTEMPT,
+                job_id=job.id,
+                resource_id=attempt.id,
+                current=R7AttemptState.QA_PENDING,
+                target=R7AttemptState.COMPLETED,
+                version=5,
+                authorization_reference=job.authorization_reference,
+            ),
+        )
+
+        if rights_disposition != "allowed":
+            successor_decided_at = datetime.now(UTC)
+            successor_fingerprint = canonical_r7e_disposition_fingerprint(
+                source_reference_id=source.id,
+                source_reference_checksum=source.reference_record_checksum,
+                version=2,
+                disposition=rights_disposition,
+                restrictions=(),
+                licence_policy_identifier="public-domain",
+                attribution_required=False,
+                attribution_text=None,
+                transformation_use="generation_and_transformation",
+                decision_authority="owner",
+                decision_capability=R7_OWNER_POLICY_CAPABILITY,
+                decision_reference="synthetic-owner-supersession",
+                decided_at=successor_decided_at,
+                policy_version=R7_RIGHTS_POLICY_VERSION,
+            )
+            session.add(
+                R7RightsDisposition(
+                    source_reference_version_id=source.id,
+                    version_number=2,
+                    supersedes_id=rights.id,
+                    disposition=rights_disposition,
+                    restrictions_json=[],
+                    source_reference_checksum=source.reference_record_checksum,
+                    policy_version=R7_RIGHTS_POLICY_VERSION,
+                    licence_policy_identifier="public-domain",
+                    attribution_required=False,
+                    transformation_use="generation_and_transformation",
+                    decision_capability=R7_OWNER_POLICY_CAPABILITY,
+                    decision_authority="owner",
+                    decision_authority_user_id=owner_id,
+                    decision_reference="synthetic-owner-supersession",
+                    decided_at=successor_decided_at,
+                    disposition_fingerprint=successor_fingerprint,
+                    created_by_actor_id=actors[R7OperationKind.RIGHTS_DISPOSITION_RECORD].id,
+                    audit_correlation_id=uuid4(),
+                )
+            )
+
+        if technical_outcome != "pass":
+            successor_checks = [{"code": "packet_constraints_match", "outcome": technical_outcome}]
+            successor_technical_evidence = {
+                **technical_evidence,
+                "checks": successor_checks,
+                "outcome": technical_outcome,
+                "run_number": 2,
+            }
+            session.add(
+                R7TechnicalQaResult(
+                    job_id=job.id,
+                    external_result_id=result.id,
+                    generation_packet_id=packet.id,
+                    supersedes_id=technical.id,
+                    result_checksum=checksum,
+                    packet_checksum=packet.packet_checksum,
+                    instruction_checksum=packet.instruction_checksum,
+                    reference_set_fingerprint=packet.reference_set_fingerprint,
+                    output_constraints_fingerprint=constraints_fingerprint,
+                    byte_size=len(body),
+                    media_type="image/jpeg",
+                    width=120,
+                    height=80,
+                    policy_version=R7_RIGHTS_POLICY_VERSION,
+                    run_number=2,
+                    ruleset_version=R7_TECHNICAL_QA_RULESET_VERSION,
+                    tool_version=R7_QA_TOOL_VERSION,
+                    outcome=technical_outcome,
+                    evidence_checksum=canonical_sha256(successor_technical_evidence),
+                    checks_json=successor_checks,
+                    created_by_actor_id=actors[R7OperationKind.TECHNICAL_QA_RECORD].id,
+                    audit_correlation_id=uuid4(),
+                )
+            )
+
+        if factual_outcome != "pass":
+            successor_findings = [{"code": "identity_consistent", "outcome": factual_outcome}]
+            successor_factual_evidence = {
+                **factual_evidence,
+                "findings": successor_findings,
+                "outcome": factual_outcome,
+                "run_number": 2,
+            }
+            session.add(
+                R7FactualVisualQaResult(
+                    job_id=job.id,
+                    subject_identity_version_id=subject.id,
+                    generation_packet_id=packet.id,
+                    external_result_id=result.id,
+                    supersedes_id=factual.id,
+                    subject_fingerprint=subject.identity_fingerprint,
+                    packet_checksum=packet.packet_checksum,
+                    instruction_checksum=packet.instruction_checksum,
+                    reference_set_fingerprint=packet.reference_set_fingerprint,
+                    result_checksum=checksum,
+                    ruleset_version=R7_FACTUAL_QA_RULESET_VERSION,
+                    model_version=R7_TEST_STUB_MODEL_VERSION,
+                    tool_version=R7_QA_TOOL_VERSION,
+                    policy_version=R7_RIGHTS_POLICY_VERSION,
+                    evidence_mode="deterministic_test_stub",
+                    run_number=2,
+                    outcome=factual_outcome,
+                    evidence_checksum=canonical_sha256(successor_factual_evidence),
+                    findings_json=successor_findings,
+                    created_by_actor_id=actors[R7OperationKind.FACTUAL_QA_RECORD].id,
+                    audit_correlation_id=uuid4(),
+                )
+            )
+        await session.flush()
 
         rights_fingerprint = api.r7_rights_set_fingerprint(
             [

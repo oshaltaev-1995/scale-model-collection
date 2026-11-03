@@ -16,7 +16,7 @@ from scale_model_collection.r7_handoff import (
     R7HandoffCommand,
     R7HandoffError,
     R7HandoffService,
-    R7ResultIngressCommand,
+    R7ResultFileIngressCommand,
     operator_status_payload,
 )
 from scale_model_collection.storage import build_object_storage
@@ -132,13 +132,13 @@ async def _run(args: argparse.Namespace) -> int:
             print(json.dumps(_action_payload(await service.timeout(command)), sort_keys=True))
             return 0
         if args.command == "ingress":
-            ingress_result = await service.enqueue_result(
-                R7ResultIngressCommand(
+            ingress_result = await service.enqueue_result_file(
+                R7ResultFileIngressCommand(
                     job_id=command.job_id,
                     attempt_id=command.attempt_id,
                     handoff_id=command.handoff_id,
                     idempotency_key=_uuid(args.idempotency_key, "idempotency-key"),
-                    body=args.input.read_bytes(),
+                    input_path=args.input,
                     claimed_media_type=args.media_type,
                     provider_result_reference=args.provider_result_reference,
                 )

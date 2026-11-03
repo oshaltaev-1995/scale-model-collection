@@ -16,6 +16,8 @@ from tests.integration.test_r7_foundation import (
 )
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
+from scale_model_collection.catalogue_media_review import item_facts_fingerprint
+from scale_model_collection.models import CatalogueItem
 from scale_model_collection.r7_media_recovery import (
     R7ActorKind,
     R7AttemptCorrectionOutcome,
@@ -27,7 +29,7 @@ from scale_model_collection.r7_media_recovery import (
     R7HandoffDispatchOutcome,
     R7OperationKind,
     R7ResourceKind,
-    canonical_reference_record_checksum,
+    canonical_sha256,
 )
 from scale_model_collection.r7_models import (
     R7CandidateRegistrationOperation,
@@ -47,6 +49,12 @@ from scale_model_collection.r7_models import (
     R7StateTransitionAudit,
     R7SubjectIdentityVersion,
     R7TechnicalQaResult,
+)
+from scale_model_collection.r7_rights_qa import (
+    R7_OWNER_POLICY_CAPABILITY,
+    R7_RIGHTS_POLICY_VERSION,
+    canonical_r7e_disposition_fingerprint,
+    canonical_r7e_reference_checksum,
 )
 
 pytest_plugins = ("tests.integration.test_r7_foundation",)
@@ -147,6 +155,9 @@ async def _correction_graph(database):  # type: ignore[no-untyped-def]
     )
     repository = R7FoundationRepository()
     async with database.sessions.begin() as session:
+        item = await session.get(CatalogueItem, item_id)
+        assert item is not None
+        facts = item_facts_fingerprint(item)
         create = await session.get(R7OperationActor, create_actor.id)
         owner_job = await session.get(R7OperationActor, owner_job_actor.id)
         service_job = await session.get(R7OperationActor, service_job_actor.id)
@@ -154,7 +165,10 @@ async def _correction_graph(database):  # type: ignore[no-untyped-def]
         created = await repository.create_job(
             session,
             actor=create,
-            command=_job_command(owner_id, item_id),
+            command=replace(
+                _job_command(owner_id, item_id),
+                expected_item_facts_fingerprint=facts,
+            ),
         )
         job = created.resource
         await repository.transition(
@@ -191,7 +205,7 @@ async def _correction_graph(database):  # type: ignore[no-untyped-def]
             version_number=1,
             normalized_identity="R7B.2 correction subject",
             granularity="exact_modification",
-            facts_fingerprint=b"f" * 32,
+            facts_fingerprint=facts,
             identity_fingerprint=b"i" * 32,
             identity_json={"name": "R7B.2 correction subject"},
             created_by_actor_id=subject_actor.id,
@@ -199,60 +213,105 @@ async def _correction_graph(database):  # type: ignore[no-untyped-def]
         )
         session.add(subject)
         await session.flush([subject])
+        packet_json = {
+            "content_kind": "prototype_illustration",
+            "prototype_granularity": "exact_modification",
+            "rendering_instructions": {
+                "instruction": "Render the synthetic R7B.2 fixture.",
+                "negative_constraints": ["no text", "no people"],
+                "view": "front_three_quarter",
+                "background": "transparent",
+            },
+            "output_constraints": {
+                "allowed_media_types": ["image/jpeg", "image/png", "image/webp"],
+                "max_bytes": 20_000_000,
+                "max_width": 8192,
+                "max_height": 8192,
+            },
+        }
         packet = R7GenerationPacket(
             job_id=job.id,
             subject_identity_version_id=subject.id,
             packet_version=1,
-            packet_checksum=b"p" * 32,
-            instruction_checksum=b"n" * 32,
+            packet_checksum=canonical_sha256(packet_json),
+            instruction_checksum=canonical_sha256(packet_json["rendering_instructions"]),
             reference_set_fingerprint=None,
             transformation_description="Synthetic R7B.2 test packet.",
             sanitized_for_provider=True,
-            packet_json={"subject": "synthetic"},
+            packet_json=packet_json,
             created_by_actor_id=packet_actor.id,
             audit_correlation_id=uuid4(),
         )
         session.add(packet)
         await session.flush([packet])
+        source_checksum = canonical_r7e_reference_checksum(
+            source_identifier="https://example.test/r7b2-reference",
+            source_type="url",
+            source_role="generation_input",
+            author_publisher="Synthetic fixture",
+            accessed_on=date(2026, 11, 2),
+            rights_metadata={"licence": "public-domain"},
+            restrictions=[],
+            version=1,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+            retained_asset_checksum=None,
+            retention_permission_reference=None,
+        )
         source = R7SourceReferenceVersion(
             job_id=job.id,
             subject_identity_version_id=subject.id,
             reference_key="r7b2-synthetic-reference",
             version_number=1,
             source_identifier="https://example.test/r7b2-reference",
+            canonical_source_identifier="https://example.test/r7b2-reference",
             source_type="url",
-            source_role="visual_verification_only",
+            source_role="generation_input",
             author_publisher="Synthetic fixture",
             accessed_on=date(2026, 11, 2),
-            rights_metadata_json={"status": "allowed"},
+            rights_metadata_json={"licence": "public-domain"},
             restrictions_json=[],
-            reference_record_checksum=canonical_reference_record_checksum(
-                source_identifier="https://example.test/r7b2-reference",
-                source_type="url",
-                source_role="visual_verification_only",
-                author_publisher="Synthetic fixture",
-                accessed_on="2026-11-02",
-                rights_metadata={"status": "allowed"},
-                restrictions=[],
-                version=1,
-            ),
+            reference_record_checksum=source_checksum,
             retained_asset_checksum=None,
             retained_asset_allowed=False,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
             created_by_actor_id=source_actor.id,
             audit_correlation_id=uuid4(),
         )
         session.add(source)
         await session.flush([source])
+        rights_decided_at = datetime.now(UTC)
+        rights_fingerprint = canonical_r7e_disposition_fingerprint(
+            source_reference_id=source.id,
+            source_reference_checksum=source.reference_record_checksum,
+            version=1,
+            disposition="allowed",
+            restrictions=(),
+            licence_policy_identifier="public-domain",
+            attribution_required=False,
+            attribution_text=None,
+            transformation_use="generation_and_transformation",
+            decision_authority="owner",
+            decision_capability=R7_OWNER_POLICY_CAPABILITY,
+            decision_reference="synthetic-owner-decision",
+            decided_at=rights_decided_at,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+        )
         rights = R7RightsDisposition(
             source_reference_version_id=source.id,
             version_number=1,
             disposition="allowed",
             restrictions_json=[],
+            source_reference_checksum=source.reference_record_checksum,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+            licence_policy_identifier="public-domain",
+            attribution_required=False,
+            transformation_use="generation_and_transformation",
+            decision_capability=R7_OWNER_POLICY_CAPABILITY,
             decision_authority="owner",
             decision_authority_user_id=owner_id,
             decision_reference="synthetic-owner-decision",
-            decided_at=datetime.now(UTC),
-            disposition_fingerprint=b"d" * 32,
+            decided_at=rights_decided_at,
+            disposition_fingerprint=rights_fingerprint,
             created_by_actor_id=rights_actor.id,
             audit_correlation_id=uuid4(),
         )
@@ -1543,6 +1602,7 @@ async def test_r7b2_every_durable_table_has_delete_fence_and_rows_reject_delete(
         "r7_subject_identity_versions",
         "r7_source_reference_versions",
         "r7_rights_dispositions",
+        "r7_legal_review_cases",
         "r7_generation_packets",
         "r7_generation_packet_references",
         "r7_render_attempts",

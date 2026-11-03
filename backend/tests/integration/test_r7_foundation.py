@@ -60,6 +60,12 @@ from scale_model_collection.r7_models import (
     R7SubjectIdentityVersion,
     R7TechnicalQaResult,
 )
+from scale_model_collection.r7_rights_qa import (
+    R7_OWNER_POLICY_CAPABILITY,
+    R7_RIGHTS_POLICY_VERSION,
+    canonical_r7e_disposition_fingerprint,
+    canonical_r7e_reference_checksum,
+)
 from scale_model_collection.security import utcnow
 
 R7_TABLES = (
@@ -74,6 +80,7 @@ R7_TABLES = (
     "r7_external_result_receipts",
     "r7_render_handoffs",
     "r7_generation_packet_references",
+    "r7_legal_review_cases",
     "r7_rights_dispositions",
     "r7_render_attempts",
     "r7_source_reference_versions",
@@ -527,15 +534,18 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
         )
         session.add(subject)
         await session.flush([subject])
-        reference_checksum = canonical_reference_record_checksum(
+        reference_checksum = canonical_r7e_reference_checksum(
             source_identifier="https://example.test/reference",
             source_type="url",
-            source_role="visual_verification_only",
+            source_role="generation_input",
             author_publisher="Synthetic archive",
-            accessed_on="2026-11-01",
-            rights_metadata={"status": "allowed"},
+            accessed_on=date(2026, 11, 1),
+            rights_metadata={"licence": "public-domain"},
             restrictions=[],
             version=1,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+            retained_asset_checksum=None,
+            retention_permission_reference=None,
         )
         reference = R7SourceReferenceVersion(
             job_id=job.id,
@@ -543,30 +553,55 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             reference_key="reference-1",
             version_number=1,
             source_identifier="https://example.test/reference",
+            canonical_source_identifier="https://example.test/reference",
             source_type="url",
-            source_role="visual_verification_only",
+            source_role="generation_input",
             author_publisher="Synthetic archive",
             accessed_on=date(2026, 11, 1),
-            rights_metadata_json={"status": "allowed"},
+            rights_metadata_json={"licence": "public-domain"},
             restrictions_json=[],
             reference_record_checksum=reference_checksum,
             retained_asset_checksum=None,
             retained_asset_allowed=False,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
             created_by_actor_id=operation_actors[R7OperationKind.SOURCE_REFERENCE_RECORD].id,
             audit_correlation_id=uuid4(),
         )
         session.add(reference)
         await session.flush([reference])
+        rights_decided_at = datetime.now(UTC)
+        rights_fingerprint = canonical_r7e_disposition_fingerprint(
+            source_reference_id=reference.id,
+            source_reference_checksum=reference.reference_record_checksum,
+            version=1,
+            disposition="allowed",
+            restrictions=(),
+            licence_policy_identifier="public-domain",
+            attribution_required=False,
+            attribution_text=None,
+            transformation_use="generation_and_transformation",
+            decision_authority="owner",
+            decision_capability=R7_OWNER_POLICY_CAPABILITY,
+            decision_reference="synthetic-owner-decision",
+            decided_at=rights_decided_at,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+        )
         rights = R7RightsDisposition(
             source_reference_version_id=reference.id,
             version_number=1,
             disposition="allowed",
             restrictions_json=[],
+            source_reference_checksum=reference.reference_record_checksum,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+            licence_policy_identifier="public-domain",
+            attribution_required=False,
+            transformation_use="generation_and_transformation",
+            decision_capability=R7_OWNER_POLICY_CAPABILITY,
             decision_authority="owner",
             decision_authority_user_id=owner_id,
             decision_reference="synthetic-owner-decision",
-            decided_at=datetime.now(UTC),
-            disposition_fingerprint=b"d" * 32,
+            decided_at=rights_decided_at,
+            disposition_fingerprint=rights_fingerprint,
             created_by_actor_id=operation_actors[R7OperationKind.RIGHTS_DISPOSITION_RECORD].id,
             audit_correlation_id=uuid4(),
         )

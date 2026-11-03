@@ -5,6 +5,11 @@ from __future__ import annotations
 from datetime import date
 
 import pytest
+from pydantic import SecretStr
+
+from scale_model_collection.config import Settings
+from scale_model_collection.r7_handoff import derive_r7_receipt_signing_key
+from scale_model_collection.r7_media_recovery import R7Conflict
 from scale_model_collection.r7_rights_qa import (
     R7_RIGHTS_POLICY_VERSION,
     R7LegalReviewProjection,
@@ -14,10 +19,6 @@ from scale_model_collection.r7_rights_qa import (
     validate_factual_findings,
     validate_packet_output_facts,
 )
-
-from scale_model_collection.config import Settings
-from scale_model_collection.r7_handoff import derive_r7_receipt_signing_key
-from scale_model_collection.r7_media_recovery import R7Conflict
 
 
 @pytest.mark.parametrize(
@@ -144,6 +145,23 @@ def test_reference_checksum_rejects_retained_bytes_without_permission() -> None:
         )
 
 
+def test_reference_checksum_rejects_credential_bearing_url() -> None:
+    with pytest.raises(R7Conflict, match="source_url_userinfo_forbidden"):
+        canonical_r7e_reference_checksum(
+            source_identifier="https://user:secret@example.test/reference",
+            source_type="url",
+            source_role="generation_input",
+            author_publisher="Fixture Publisher",
+            accessed_on=date(2026, 11, 3),
+            rights_metadata={"licence": "cc0-1.0"},
+            restrictions=[],
+            version=1,
+            policy_version=R7_RIGHTS_POLICY_VERSION,
+            retained_asset_checksum=None,
+            retention_permission_reference=None,
+        )
+
+
 def test_packet_output_facts_use_the_exact_packet_limits() -> None:
     constraints = {
         "allowed_media_types": ["image/png"],
@@ -222,3 +240,8 @@ def test_r7_receipt_signing_key_is_versioned_and_domain_separated() -> None:
     assert first == second
     assert first != root
     assert len(first) == 32
+
+    changed = derive_r7_receipt_signing_key(
+        settings.model_copy(update={"email_payload_key": SecretStr("different-test-root")})
+    )
+    assert changed != first

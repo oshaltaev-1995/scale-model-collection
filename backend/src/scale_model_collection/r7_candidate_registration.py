@@ -20,7 +20,6 @@ from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
-from sqlalchemy.orm import aliased
 
 from scale_model_collection.catalogue_media import (
     RIGHTS_DECLARATION_VERSION,
@@ -58,22 +57,22 @@ from scale_model_collection.r7_models import (
     R7ExternalResultReceipt,
     R7FactualVisualQaResult,
     R7GenerationPacket,
-    R7GenerationPacketReference,
     R7MediaRecoveryJob,
     R7OperationActor,
     R7RenderAttempt,
     R7RenderHandoff,
-    R7RightsDisposition,
-    R7SourceReferenceVersion,
     R7SubjectIdentityVersion,
     R7TechnicalQaResult,
+)
+from scale_model_collection.r7_rights_qa import (
+    R7EligibilityError,
+    validate_r7_packet_eligibility,
 )
 from scale_model_collection.security import decrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage, StorageError, StorageNotFound
 
 R7C_REGISTRATION_VERSION = "r7c-registration-v1"
 R7C_SERVICE_IDENTITY = "r7-orchestrator"
-R7C_RIGHTS_DISPOSITIONS = frozenset({"allowed"})
 R7C_STAGE_TYPES = frozenset(
     {
         "prepared",
@@ -596,93 +595,36 @@ class R7CandidateRegistrationService:
             if computed_qa != command.qa_set_fingerprint:
                 raise R7CandidateRegistrationError("qa_set_fingerprint_mismatch")
 
-            refs = list(
-                (
-                    await session.execute(
-                        select(
-                            R7GenerationPacketReference.ordinal,
-                            R7SourceReferenceVersion,
-                            R7RightsDisposition,
-                            R7OperationActor,
-                        )
-                        .join(
-                            R7SourceReferenceVersion,
-                            R7SourceReferenceVersion.id
-                            == R7GenerationPacketReference.source_reference_version_id,
-                        )
-                        .join(
-                            R7RightsDisposition,
-                            R7RightsDisposition.id
-                            == R7GenerationPacketReference.rights_disposition_id,
-                        )
-                        .join(
-                            R7OperationActor,
-                            R7OperationActor.id == R7RightsDisposition.created_by_actor_id,
-                        )
-                        .where(R7GenerationPacketReference.packet_id == packet.id)
-                        .order_by(R7GenerationPacketReference.ordinal)
+            if not historical_replay:
+                try:
+                    eligibility = await validate_r7_packet_eligibility(
+                        session,
+                        job_id=job.id,
+                        packet_id=packet.id,
+                        technical_qa_result_id=technical.id,
+                        factual_visual_qa_result_id=factual.id,
+                        external_result_id=result.id,
                     )
-                ).all()
-            )
-            if not refs:
-                raise R7CandidateRegistrationError("rights_not_eligible")
-            source_ids: list[UUID] = []
-            rights_ids: list[UUID] = []
-            rights_rows: list[tuple[int, UUID, bytes, UUID, bytes]] = []
-            for ordinal, source, rights, rights_actor in refs:
-                source_ids.append(source.id)
-                rights_ids.append(rights.id)
-                rights_rows.append(
-                    (
-                        ordinal,
-                        source.id,
-                        source.reference_record_checksum,
-                        rights.id,
-                        rights.disposition_fingerprint,
-                    )
+                except R7EligibilityError as exc:
+                    code = "qa_not_eligible" if exc.code == "qa_not_current" else exc.code
+                    raise R7CandidateRegistrationError(code) from exc
+                computed_rights = r7_rights_set_fingerprint(
+                    [
+                        (
+                            ordinal,
+                            source.id,
+                            source.reference_record_checksum,
+                            rights.id,
+                            rights.disposition_fingerprint,
+                        )
+                        for ordinal, source, rights in eligibility.reference_rows
+                    ]
                 )
                 if (
-                    source.job_id != job.id
-                    or source.subject_identity_version_id != subject.id
-                    or rights.source_reference_version_id != source.id
-                    or rights.disposition not in R7C_RIGHTS_DISPOSITIONS
-                    or rights.restrictions_json
-                    or rights.decision_authority != "owner"
-                    or rights.decision_authority_user_id != owner.id
-                    or rights_actor.actor_kind != R7ActorKind.USER
-                    or rights_actor.authority_kind != R7AuthorityKind.OWNER
-                    or rights_actor.user_id != owner.id
-                    or rights_actor.operation_kind != R7OperationKind.RIGHTS_DISPOSITION_RECORD
+                    computed_rights != packet.reference_set_fingerprint
+                    or computed_rights != command.rights_set_fingerprint
                 ):
-                    raise R7CandidateRegistrationError("rights_not_eligible")
-            newer_source = aliased(R7SourceReferenceVersion)
-            newer_rights = aliased(R7RightsDisposition)
-            if await session.scalar(
-                select(func.count())
-                .select_from(newer_source)
-                .where(newer_source.supersedes_id.in_(source_ids))
-            ) or await session.scalar(
-                select(func.count())
-                .select_from(newer_rights)
-                .where(newer_rights.supersedes_id.in_(rights_ids))
-            ):
-                raise R7CandidateRegistrationError("rights_not_eligible")
-            computed_rights = r7_rights_set_fingerprint(rights_rows)
-            if (
-                computed_rights != packet.reference_set_fingerprint
-                or computed_rights != command.rights_set_fingerprint
-            ):
-                raise R7CandidateRegistrationError("rights_set_fingerprint_mismatch")
-            if await session.scalar(
-                select(func.count())
-                .select_from(R7TechnicalQaResult)
-                .where(R7TechnicalQaResult.supersedes_id == technical.id)
-            ) or await session.scalar(
-                select(func.count())
-                .select_from(R7FactualVisualQaResult)
-                .where(R7FactualVisualQaResult.supersedes_id == factual.id)
-            ):
-                raise R7CandidateRegistrationError("qa_not_eligible")
+                    raise R7CandidateRegistrationError("rights_set_fingerprint_mismatch")
             return _ValidatedRegistration(
                 command=command,
                 plan=plan,
@@ -832,54 +774,21 @@ class R7CandidateRegistrationService:
             != command.qa_set_fingerprint
         ):
             raise R7CandidateRegistrationError("qa_set_fingerprint_mismatch")
-        if await session.scalar(
-            select(func.count())
-            .select_from(R7TechnicalQaResult)
-            .where(R7TechnicalQaResult.supersedes_id == technical.id)
-        ) or await session.scalar(
-            select(func.count())
-            .select_from(R7FactualVisualQaResult)
-            .where(R7FactualVisualQaResult.supersedes_id == factual.id)
-        ):
-            raise R7CandidateRegistrationError("qa_not_eligible")
-
-        refs = list(
-            (
-                await session.execute(
-                    select(
-                        R7GenerationPacketReference.ordinal,
-                        R7SourceReferenceVersion,
-                        R7RightsDisposition,
-                        R7OperationActor,
-                    )
-                    .join(
-                        R7SourceReferenceVersion,
-                        R7SourceReferenceVersion.id
-                        == R7GenerationPacketReference.source_reference_version_id,
-                    )
-                    .join(
-                        R7RightsDisposition,
-                        R7RightsDisposition.id == R7GenerationPacketReference.rights_disposition_id,
-                    )
-                    .join(
-                        R7OperationActor,
-                        R7OperationActor.id == R7RightsDisposition.created_by_actor_id,
-                    )
-                    .where(R7GenerationPacketReference.packet_id == packet.id)
-                    .order_by(R7GenerationPacketReference.ordinal)
-                    .with_for_update(of=(R7SourceReferenceVersion, R7RightsDisposition))
-                )
-            ).all()
-        )
-        if not refs:
-            raise R7CandidateRegistrationError("rights_not_eligible")
-        source_ids: list[UUID] = []
-        rights_ids: list[UUID] = []
-        rights_rows: list[tuple[int, UUID, bytes, UUID, bytes]] = []
-        for ordinal, source, rights, rights_actor in refs:
-            source_ids.append(source.id)
-            rights_ids.append(rights.id)
-            rights_rows.append(
+        try:
+            eligibility = await validate_r7_packet_eligibility(
+                session,
+                job_id=job.id,
+                packet_id=packet.id,
+                technical_qa_result_id=technical.id,
+                factual_visual_qa_result_id=factual.id,
+                external_result_id=result.id,
+                lock=True,
+            )
+        except R7EligibilityError as exc:
+            code = "qa_not_eligible" if exc.code == "qa_not_current" else exc.code
+            raise R7CandidateRegistrationError(code) from exc
+        current_rights = r7_rights_set_fingerprint(
+            [
                 (
                     ordinal,
                     source.id,
@@ -887,32 +796,9 @@ class R7CandidateRegistrationService:
                     rights.id,
                     rights.disposition_fingerprint,
                 )
-            )
-            if (
-                source.job_id != job.id
-                or source.subject_identity_version_id != subject.id
-                or rights.source_reference_version_id != source.id
-                or rights.disposition not in R7C_RIGHTS_DISPOSITIONS
-                or rights.restrictions_json
-                or rights.decision_authority != "owner"
-                or rights.decision_authority_user_id != owner.id
-                or rights_actor.actor_kind != R7ActorKind.USER
-                or rights_actor.authority_kind != R7AuthorityKind.OWNER
-                or rights_actor.user_id != owner.id
-                or rights_actor.operation_kind != R7OperationKind.RIGHTS_DISPOSITION_RECORD
-            ):
-                raise R7CandidateRegistrationError("rights_not_eligible")
-        if await session.scalar(
-            select(func.count())
-            .select_from(R7SourceReferenceVersion)
-            .where(R7SourceReferenceVersion.supersedes_id.in_(source_ids))
-        ) or await session.scalar(
-            select(func.count())
-            .select_from(R7RightsDisposition)
-            .where(R7RightsDisposition.supersedes_id.in_(rights_ids))
-        ):
-            raise R7CandidateRegistrationError("rights_not_eligible")
-        current_rights = r7_rights_set_fingerprint(rights_rows)
+                for ordinal, source, rights in eligibility.reference_rows
+            ]
+        )
         if (
             current_rights != packet.reference_set_fingerprint
             or current_rights != command.rights_set_fingerprint

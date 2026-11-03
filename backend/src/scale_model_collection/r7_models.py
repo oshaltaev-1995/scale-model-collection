@@ -255,9 +255,21 @@ class R7SourceReferenceVersion(R7EvidenceMixin, Base):
         CheckConstraint("char_length(btrim(reference_key)) > 0", name="ck_r7_ref_key"),
         CheckConstraint("char_length(btrim(source_identifier)) > 0", name="ck_r7_ref_identifier"),
         CheckConstraint(
-            "(retained_asset_checksum IS NULL AND NOT retained_asset_allowed) OR "
-            "(retained_asset_checksum IS NOT NULL AND retained_asset_allowed)",
+            "(retained_asset_checksum IS NULL AND NOT retained_asset_allowed "
+            "AND retention_permission_reference IS NULL) OR "
+            "(retained_asset_checksum IS NOT NULL AND retained_asset_allowed "
+            "AND retention_permission_reference IS NOT NULL "
+            "AND char_length(btrim(retention_permission_reference)) > 0)",
             name="ck_r7_ref_retained_asset_shape",
+        ),
+        CheckConstraint(
+            "canonical_source_identifier IS NULL OR "
+            "char_length(btrim(canonical_source_identifier)) > 0",
+            name="ck_r7_ref_canonical_identifier",
+        ),
+        CheckConstraint(
+            "policy_version IS NULL OR char_length(btrim(policy_version)) > 0",
+            name="ck_r7_ref_policy_version",
         ),
         _sha256("reference_record_checksum"),
         _optional_sha256("retained_asset_checksum"),
@@ -280,6 +292,7 @@ class R7SourceReferenceVersion(R7EvidenceMixin, Base):
         PGUUID(as_uuid=True), ForeignKey("r7_source_reference_versions.id", ondelete="RESTRICT")
     )
     source_identifier: Mapped[str] = mapped_column(String(2048), nullable=False)
+    canonical_source_identifier: Mapped[str | None] = mapped_column(String(2048))
     source_type: Mapped[str] = mapped_column(String(32), nullable=False)
     source_role: Mapped[str] = mapped_column(String(32), nullable=False)
     author_publisher: Mapped[str | None] = mapped_column(String(500))
@@ -289,6 +302,8 @@ class R7SourceReferenceVersion(R7EvidenceMixin, Base):
     reference_record_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     retained_asset_checksum: Mapped[bytes | None] = mapped_column(LargeBinary(32))
     retained_asset_allowed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    retention_permission_reference: Mapped[str | None] = mapped_column(String(300))
+    policy_version: Mapped[str | None] = mapped_column(String(80))
 
 
 class R7RightsDisposition(R7EvidenceMixin, Base):
@@ -316,6 +331,30 @@ class R7RightsDisposition(R7EvidenceMixin, Base):
         CheckConstraint(
             "char_length(btrim(decision_reference)) > 0", name="ck_r7_rights_decision_ref"
         ),
+        CheckConstraint(
+            "policy_version IS NULL OR char_length(btrim(policy_version)) > 0",
+            name="ck_r7_rights_policy_version",
+        ),
+        CheckConstraint(
+            "licence_policy_identifier IS NULL OR "
+            "char_length(btrim(licence_policy_identifier)) > 0",
+            name="ck_r7_rights_licence_policy",
+        ),
+        CheckConstraint(
+            "transformation_use IS NULL OR transformation_use IN "
+            "('generation_and_transformation', 'verification_only', "
+            "'not_permitted', 'unknown')",
+            name="ck_r7_rights_transformation_use",
+        ),
+        CheckConstraint(
+            "decision_capability IS NULL OR char_length(btrim(decision_capability)) > 0",
+            name="ck_r7_rights_decision_capability",
+        ),
+        CheckConstraint(
+            "attribution_text IS NULL OR char_length(btrim(attribution_text)) > 0",
+            name="ck_r7_rights_attribution_text",
+        ),
+        _optional_sha256("source_reference_checksum"),
         _sha256("disposition_fingerprint"),
         Index("ix_r7_rights_reference_created", "source_reference_version_id", "created_at"),
     )
@@ -331,6 +370,13 @@ class R7RightsDisposition(R7EvidenceMixin, Base):
     )
     disposition: Mapped[str] = mapped_column(String(32), nullable=False)
     restrictions_json: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    source_reference_checksum: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    policy_version: Mapped[str | None] = mapped_column(String(80))
+    licence_policy_identifier: Mapped[str | None] = mapped_column(String(120))
+    attribution_required: Mapped[bool | None] = mapped_column(Boolean)
+    attribution_text: Mapped[str | None] = mapped_column(String(1000))
+    transformation_use: Mapped[str | None] = mapped_column(String(32))
+    decision_capability: Mapped[str | None] = mapped_column(String(80))
     decision_authority: Mapped[str] = mapped_column(String(32), nullable=False)
     decision_authority_user_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT")
@@ -338,6 +384,82 @@ class R7RightsDisposition(R7EvidenceMixin, Base):
     decision_reference: Mapped[str] = mapped_column(String(300), nullable=False)
     decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     disposition_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+
+
+class R7LegalReviewCase(R7EvidenceMixin, Base):
+    """Durable unresolved legal-review blocker; R7E intentionally has no resolver."""
+
+    __tablename__ = "r7_legal_review_cases"
+    __table_args__ = (
+        UniqueConstraint("idempotency_key", name="uq_r7_legal_review_idempotency"),
+        UniqueConstraint(
+            "rights_disposition_id",
+            "request_fingerprint",
+            name="uq_r7_legal_review_rights_request",
+        ),
+        CheckConstraint("schema_version > 0", name="ck_r7_legal_review_schema_version"),
+        CheckConstraint("state = 'open'", name="ck_r7_legal_review_open_only"),
+        CheckConstraint(
+            "char_length(btrim(policy_version)) > 0",
+            name="ck_r7_legal_review_policy_version",
+        ),
+        CheckConstraint(
+            "jsonb_typeof(issue_codes_json) = 'array' "
+            "AND jsonb_array_length(issue_codes_json) BETWEEN 1 AND 20",
+            name="ck_r7_legal_review_issue_codes",
+        ),
+        CheckConstraint(
+            "qualified_assignee_capability IS NULL AND resolved_by_actor_id IS NULL "
+            "AND resolution_reference IS NULL AND superseding_rights_disposition_id IS NULL",
+            name="ck_r7_legal_review_resolution_disabled",
+        ),
+        _sha256("reference_fingerprint"),
+        _sha256("rights_fingerprint"),
+        _sha256("request_fingerprint"),
+        Index("ix_r7_legal_review_job_state", "job_id", "state", "created_at"),
+        Index(
+            "ix_r7_legal_review_rights_state",
+            "rights_disposition_id",
+            "state",
+            "created_at",
+        ),
+    )
+
+    job_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_media_recovery_jobs.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    subject_identity_version_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_subject_identity_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    source_reference_version_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_source_reference_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    rights_disposition_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_rights_dispositions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    reference_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    rights_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    policy_version: Mapped[str] = mapped_column(String(80), nullable=False)
+    issue_codes_json: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    request_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    state: Mapped[str] = mapped_column(String(24), nullable=False, default="open")
+    qualified_assignee_capability: Mapped[str | None] = mapped_column(String(120))
+    resolved_by_actor_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("r7_operation_actors.id", ondelete="RESTRICT")
+    )
+    resolution_reference: Mapped[str | None] = mapped_column(String(300))
+    superseding_rights_disposition_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("r7_rights_dispositions.id", ondelete="RESTRICT")
+    )
 
 
 class R7GenerationPacket(R7EvidenceMixin, Base):
@@ -597,7 +719,12 @@ class R7ExternalResultReceipt(R7MutableMixin, Base):
 class R7TechnicalQaResult(R7EvidenceMixin, Base):
     __tablename__ = "r7_technical_qa_results"
     __table_args__ = (
-        UniqueConstraint("external_result_id", "ruleset_version", name="uq_r7_technical_qa_run"),
+        UniqueConstraint(
+            "external_result_id",
+            "ruleset_version",
+            "run_number",
+            name="uq_r7_technical_qa_run",
+        ),
         UniqueConstraint("supersedes_id", name="uq_r7_technical_qa_supersedes"),
         CheckConstraint("schema_version > 0", name="ck_r7_technical_qa_schema_version"),
         CheckConstraint(
@@ -605,6 +732,14 @@ class R7TechnicalQaResult(R7EvidenceMixin, Base):
         ),
         _sha256("result_checksum"),
         _sha256("evidence_checksum"),
+        _optional_sha256("packet_checksum"),
+        _optional_sha256("instruction_checksum"),
+        _optional_sha256("reference_set_fingerprint"),
+        _optional_sha256("output_constraints_fingerprint"),
+        CheckConstraint(
+            "run_number IS NULL OR run_number > 0",
+            name="ck_r7_technical_qa_run_number",
+        ),
         Index("ix_r7_technical_qa_result_created", "external_result_id", "created_at"),
     )
 
@@ -618,10 +753,23 @@ class R7TechnicalQaResult(R7EvidenceMixin, Base):
         ForeignKey("r7_external_result_receipts.id", ondelete="RESTRICT"),
         nullable=False,
     )
+    generation_packet_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("r7_generation_packets.id", ondelete="RESTRICT")
+    )
     supersedes_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("r7_technical_qa_results.id", ondelete="RESTRICT")
     )
     result_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    packet_checksum: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    instruction_checksum: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    reference_set_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    output_constraints_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    byte_size: Mapped[int | None] = mapped_column(BigInteger)
+    media_type: Mapped[str | None] = mapped_column(String(100))
+    width: Mapped[int | None] = mapped_column(Integer)
+    height: Mapped[int | None] = mapped_column(Integer)
+    policy_version: Mapped[str | None] = mapped_column(String(80))
+    run_number: Mapped[int | None] = mapped_column(Integer)
     ruleset_version: Mapped[str] = mapped_column(String(100), nullable=False)
     tool_version: Mapped[str] = mapped_column(String(100), nullable=False)
     outcome: Mapped[str] = mapped_column(String(24), nullable=False)
@@ -633,7 +781,11 @@ class R7FactualVisualQaResult(R7EvidenceMixin, Base):
     __tablename__ = "r7_factual_visual_qa_results"
     __table_args__ = (
         UniqueConstraint(
-            "external_result_id", "ruleset_version", "model_version", name="uq_r7_factual_qa_run"
+            "external_result_id",
+            "ruleset_version",
+            "model_version",
+            "run_number",
+            name="uq_r7_factual_qa_run",
         ),
         UniqueConstraint("supersedes_id", name="uq_r7_factual_qa_supersedes"),
         CheckConstraint("schema_version > 0", name="ck_r7_factual_qa_schema_version"),
@@ -644,6 +796,17 @@ class R7FactualVisualQaResult(R7EvidenceMixin, Base):
         _sha256("packet_checksum"),
         _sha256("result_checksum"),
         _sha256("evidence_checksum"),
+        _optional_sha256("instruction_checksum"),
+        _optional_sha256("reference_set_fingerprint"),
+        CheckConstraint(
+            "run_number IS NULL OR run_number > 0",
+            name="ck_r7_factual_qa_run_number",
+        ),
+        CheckConstraint(
+            "evidence_mode IS NULL OR evidence_mode IN "
+            "('deterministic_test_stub', 'protected_operator_evidence')",
+            name="ck_r7_factual_qa_evidence_mode",
+        ),
         Index("ix_r7_factual_qa_result_created", "external_result_id", "created_at"),
     )
 
@@ -672,9 +835,16 @@ class R7FactualVisualQaResult(R7EvidenceMixin, Base):
     )
     subject_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     packet_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    instruction_checksum: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    reference_set_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
     result_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     ruleset_version: Mapped[str] = mapped_column(String(100), nullable=False)
     model_version: Mapped[str] = mapped_column(String(100), nullable=False)
+    tool_version: Mapped[str | None] = mapped_column(String(100))
+    policy_version: Mapped[str | None] = mapped_column(String(80))
+    evidence_mode: Mapped[str | None] = mapped_column(String(40))
+    operator_evidence_reference: Mapped[str | None] = mapped_column(String(300))
+    run_number: Mapped[int | None] = mapped_column(Integer)
     outcome: Mapped[str] = mapped_column(String(24), nullable=False)
     evidence_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     findings_json: Mapped[list[dict[str, object]]] = mapped_column(JSONB, nullable=False)

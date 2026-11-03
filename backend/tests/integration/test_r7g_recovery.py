@@ -420,6 +420,63 @@ async def test_r7g_crash_after_delete_restarts_at_committed_target_boundary(
         assert outcomes == ("already_absent", "deleted", "deleted", "deleted")
 
 
+async def test_r7g_database_failure_after_storage_delete_resumes_from_durable_target(
+    r7_database,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:  # type: ignore[no-untyped-def]
+    fixture, storage, manifest = await _fixture(r7_database)
+    service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
+    authorized = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    original_set_target_outcome = R7RecoveryService._set_target_outcome
+    failed_once = False
+
+    def fail_first_deleted_outcome(self, target, actor, **kwargs):  # type: ignore[no-untyped-def]
+        nonlocal failed_once
+        if kwargs.get("state") == "deleted" and not failed_once:
+            failed_once = True
+            raise RuntimeError("synthetic database outcome failure after exact storage delete")
+        return original_set_target_outcome(self, target, actor, **kwargs)
+
+    monkeypatch.setattr(R7RecoveryService, "_set_target_outcome", fail_first_deleted_outcome)
+    worker = Worker(
+        r7_database.sessions,
+        fixture.settings,
+        NullEmail(),
+        storage,
+        worker_id="r7g-db-boundary-worker",
+    )
+
+    assert await worker.run_once() is True
+    async with r7_database.sessions() as session:
+        background = await session.get(BackgroundJob, authorized.background_job_id)
+        event = await session.get(R7CleanupEvent, authorized.event_id)
+        first_target = await session.scalar(
+            select(R7CompensationTarget)
+            .where(R7CompensationTarget.cleanup_event_id == event.id)
+            .order_by(R7CompensationTarget.ordinal)
+            .limit(1)
+        )
+        assert background is not None and background.status == JobStatus.RETRY_WAIT
+        assert event is not None and event.state == R7CompensationState.EXECUTING
+        assert first_target is not None and first_target.state == "deleting"
+        assert first_target.protected_object_reference not in storage.objects
+
+    monkeypatch.setattr(R7RecoveryService, "_set_target_outcome", original_set_target_outcome)
+    await _make_due(r7_database, authorized.background_job_id)
+    assert await worker.run_once() is True
+    async with r7_database.sessions() as session:
+        event = await session.get(R7CleanupEvent, authorized.event_id)
+        outcomes = tuple(
+            await session.scalars(
+                select(R7CompensationTarget.state)
+                .where(R7CompensationTarget.cleanup_event_id == event.id)
+                .order_by(R7CompensationTarget.ordinal)
+            )
+        )
+        assert event is not None and event.state == R7CompensationState.COMPLETED
+        assert outcomes == ("already_absent", "deleted", "deleted", "deleted")
+
+
 async def test_r7g_cancellation_and_fresh_resume_authorization(
     r7_database,
 ) -> None:  # type: ignore[no-untyped-def]

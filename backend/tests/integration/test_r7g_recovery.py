@@ -21,6 +21,7 @@ from tests.integration.test_r7f_review import (
     _processed_candidate,
 )
 
+from scale_model_collection.auth import AuthenticatedContext
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker, claim_job
@@ -30,6 +31,7 @@ from scale_model_collection.models import (
     CatalogueItemMediaSelection,
     CatalogueMedia,
     JobStatus,
+    Session,
     User,
 )
 from scale_model_collection.r7_media_recovery import (
@@ -232,6 +234,46 @@ async def _make_due(database, background_job_id: UUID) -> None:  # type: ignore[
         )
 
 
+async def _owner_context(database, owner_id: UUID) -> AuthenticatedContext:  # type: ignore[no-untyped-def]
+    async with database.sessions() as session:
+        owner = await session.get(User, owner_id)
+        stored_session = await session.scalar(
+            select(Session)
+            .where(Session.user_id == owner_id, Session.revoked_at.is_(None))
+            .order_by(Session.created_at.desc())
+        )
+        assert owner is not None and stored_session is not None
+        return AuthenticatedContext(owner, stored_session, "r7g-test-session-token")
+
+
+async def _authorize(
+    database,
+    service: R7RecoveryService,
+    manifest: dict[str, object],
+    owner_id: UUID,
+    *,
+    action: str = "execute",
+    prior_event_map: dict[UUID, UUID] | None = None,
+    extended_batch_authorized: bool = False,
+):  # type: ignore[no-untyped-def]
+    nonce = UUID(str(manifest["idempotency_key"]))
+    grant = await service.issue_owner_grant(
+        manifest,
+        authenticated_owner=await _owner_context(database, owner_id),
+        action=action,
+        nonce=nonce,
+        prior_event_map=prior_event_map,
+        extended_batch_authorized=extended_batch_authorized,
+    )
+    return await service.authorize(
+        manifest,
+        owner_user_id=owner_id,
+        authorization_kind=action,
+        owner_grant_id=grant.grant_id,
+        nonce=nonce,
+    )
+
+
 async def test_r7g_dry_run_is_deterministic_read_only_and_authorization_replays(
     r7_database,
 ) -> None:  # type: ignore[no-untyped-def]
@@ -249,8 +291,8 @@ async def test_r7g_dry_run_is_deterministic_read_only_and_authorization_replays(
     assert storage.mutations == []
     assert storage.reads and len(set(storage.reads)) == 4
 
-    authorized = await service.authorize(manifest, owner_user_id=fixture.owner_id)
-    replay = await service.authorize(manifest, owner_user_id=fixture.owner_id)
+    authorized = await _authorize(r7_database, service, manifest, fixture.owner_id)
+    replay = await _authorize(r7_database, service, manifest, fixture.owner_id)
     assert len(authorized) == 1
     assert replay[0].event_id == authorized[0].event_id
     assert replay[0].background_job_id == authorized[0].background_job_id
@@ -260,7 +302,7 @@ async def test_r7g_dry_run_is_deterministic_read_only_and_authorization_replays(
     changed_subject["expected_qa_fingerprint"] = "ab" * 32
     changed = {**manifest, "subjects": [changed_subject]}
     with pytest.raises(R7RecoveryError, match="manifest_idempotency_conflict"):
-        await service.authorize(changed, owner_user_id=fixture.owner_id)
+        await _authorize(r7_database, service, changed, fixture.owner_id)
     async with r7_database.sessions() as session:
         exact_keys = tuple(
             await session.scalars(
@@ -300,7 +342,7 @@ async def test_r7g_dry_run_is_deterministic_read_only_and_authorization_replays(
         assert registration.state == "registered"
 
     # Replay remains reconstructible from durable rows after every object is gone.
-    after_cleanup = await service.authorize(manifest, owner_user_id=fixture.owner_id)
+    after_cleanup = await _authorize(r7_database, service, manifest, fixture.owner_id)
     assert after_cleanup[0].event_id == authorized[0].event_id
     assert after_cleanup[0].state == "completed"
     assert after_cleanup[0].replayed is True
@@ -327,7 +369,7 @@ async def test_r7g_partial_exact_reconciliation_keeps_changed_and_unknown_object
 ) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
-    authorized = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    authorized = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     async with r7_database.sessions() as session:
         targets = tuple(
             await session.scalars(
@@ -380,7 +422,7 @@ async def test_r7g_crash_after_delete_restarts_at_committed_target_boundary(
 ) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
-    authorized = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    authorized = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     storage.fail_after_delete_count = 1
     worker = Worker(
         r7_database.sessions,
@@ -426,7 +468,7 @@ async def test_r7g_database_failure_after_storage_delete_resumes_from_durable_ta
 ) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
-    authorized = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    authorized = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     original_set_target_outcome = R7RecoveryService._set_target_outcome
     failed_once = False
 
@@ -482,13 +524,15 @@ async def test_r7g_cancellation_and_fresh_resume_authorization(
 ) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
-    first = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    first = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     original_objects = dict(storage.objects)
-    await service.request_cancellation(
+    cancellation_key = uuid4()
+    await service.cancel_authenticated(
         event_id=first.event_id,
         event_kind="cleanup",
-        owner_user_id=fixture.owner_id,
-        idempotency_key=uuid4(),
+        authenticated_owner=await _owner_context(r7_database, fixture.owner_id),
+        idempotency_key=cancellation_key,
+        nonce=cancellation_key,
     )
     worker = Worker(
         r7_database.sessions,
@@ -500,12 +544,15 @@ async def test_r7g_cancellation_and_fresh_resume_authorization(
     assert await worker.run_once() is True
     assert storage.objects == original_objects
 
+    resumed_manifest = {**manifest, "idempotency_key": str(uuid4())}
     resumed = (
-        await service.authorize(
-            manifest,
-            owner_user_id=fixture.owner_id,
-            resumes_event_id=first.event_id,
-            authorization_kind="resume",
+        await _authorize(
+            r7_database,
+            service,
+            resumed_manifest,
+            fixture.owner_id,
+            action="resume",
+            prior_event_map={fixture.registration_id: first.event_id},
         )
     )[0]
     assert resumed.event_id != first.event_id
@@ -524,7 +571,7 @@ async def test_r7g_attempt_ceiling_requires_separate_extended_authorization(
 ) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
-    first = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    first = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     storage.fail_before_delete = True
     worker = Worker(
         r7_database.sessions,
@@ -547,12 +594,15 @@ async def test_r7g_attempt_ceiling_requires_separate_extended_authorization(
     assert await worker.run_once() is False
 
     storage.fail_before_delete = False
+    extended_manifest = {**manifest, "idempotency_key": str(uuid4())}
     extended = (
-        await service.authorize(
-            manifest,
-            owner_user_id=fixture.owner_id,
-            resumes_event_id=first.event_id,
-            authorization_kind="extended_attempt",
+        await _authorize(
+            r7_database,
+            service,
+            extended_manifest,
+            fixture.owner_id,
+            action="extended_attempt",
+            prior_event_map={fixture.registration_id: first.event_id},
         )
     )[0]
     assert extended.event_id != first.event_id
@@ -567,7 +617,7 @@ async def test_r7g_current_product_effect_and_revoked_owner_fail_closed(
 ) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
-    authorized = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    authorized = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     async with r7_database.sessions.begin() as session:
         media = await session.get(CatalogueMedia, fixture.media_id)
         assert media is not None and media.content_sha256 is not None
@@ -611,8 +661,8 @@ async def test_r7g_current_product_effect_and_revoked_owner_fail_closed(
         owner = await session.get(User, fixture2.owner_id, with_for_update=True)
         assert owner is not None
         owner.is_owner_admin = False
-    with pytest.raises(R7RecoveryError, match="owner_authority_denied"):
-        await service2.authorize(manifest2, owner_user_id=fixture2.owner_id)
+    with pytest.raises(R7RecoveryError, match="owner_authenticated_grant_required"):
+        await _authorize(r7_database, service2, manifest2, fixture2.owner_id)
 
 
 async def test_r7g_processor_mismatch_preserves_every_exact_object(
@@ -621,7 +671,7 @@ async def test_r7g_processor_mismatch_preserves_every_exact_object(
 ) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
-    authorized = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    authorized = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     before = dict(storage.objects)
     monkeypatch.setattr(
         "scale_model_collection.r7_recovery.processor_compatibility_fingerprint",
@@ -656,7 +706,7 @@ async def test_r7g_two_workers_cannot_claim_or_execute_one_target_twice(
 ) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
-    authorized = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    authorized = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     async with r7_database.sessions.begin() as session:
         first = await claim_job(session, worker_id="r7g-worker-a", lease_seconds=30)
     async with r7_database.sessions.begin() as session:
@@ -709,7 +759,7 @@ async def test_r7g_schema_rollback_preflight_distinguishes_empty_and_data_bearin
 async def test_r7g_data_bearing_0076_downgrade_fails_closed(r7_database) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
-    await service.authorize(manifest, owner_user_id=fixture.owner_id)
+    await _authorize(r7_database, service, manifest, fixture.owner_id)
 
     downgrade = await _alembic(isolated_database_url(), "downgrade", "20261103_0075")
 
@@ -812,7 +862,16 @@ async def test_r7g_rollback_compensates_only_exact_uncommitted_registration_obje
     plan = await service.dry_run(manifest)
     assert plan.aggregate_status == "ready"
     assert plan.subjects[0].target_count == 2
-    authorized = (await service.authorize(manifest, owner_user_id=graph.owner_id))[0]
+    app = create_app(settings=settings, database=r7_database, storage=storage)
+    async with AsyncExitStack() as stack:
+        await _authenticated_client(
+            stack,
+            app=app,
+            database=r7_database,
+            settings=settings,
+            user_id=graph.owner_id,
+        )
+        authorized = (await _authorize(r7_database, service, manifest, graph.owner_id))[0]
     assert authorized.event_kind == "rollback"
     storage.objects["unrecorded/rollback"] = b"must remain"
 
@@ -868,7 +927,7 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
     await _reject_and_finish_parent(r7_database, fixture)
     manifest = await _manifest(r7_database, fixture)
     service = R7RecoveryService(r7_database.sessions, storage, settings)
-    authorized = (await service.authorize(manifest, owner_user_id=fixture.owner_id))[0]
+    authorized = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     async with r7_database.sessions() as session:
         exact_keys = tuple(
             await session.scalars(

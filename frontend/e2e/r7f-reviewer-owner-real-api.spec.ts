@@ -270,7 +270,10 @@ test('rejected candidate remains readable after terminal parent and ordinary wor
     await expect(page.getByRole('heading', { level: 4, name: 'Owner decision' })).toBeVisible();
     await expect(page.getByText('Rejected by Owner')).toBeVisible();
     await expect(page.getByText('Owner explicitly rejects this exact candidate.')).toBeVisible();
-    await expect(page.getByText('Recommend rejection')).toBeVisible();
+    await page.locator('details.history summary').click();
+    await expect(
+      page.locator('li').getByText('Recommend rejection', { exact: true }),
+    ).toBeVisible();
     await expect(page.locator('.owner-panel, .recommendation-panel')).toHaveCount(0);
     await expectNoOverflow(page);
     await captureAt(

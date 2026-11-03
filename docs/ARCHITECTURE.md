@@ -342,6 +342,14 @@ rewrites retained illustration and CatalogueMedia history. R7B exposes no execut
 does not read/write raster storage, enqueue media processing or call a provider; those boundaries
 remain R7C and later.
 
+R7G uses an internal operator CLI and the existing ordinary worker, not a participant endpoint or
+second queue. One strict canonical manifest feeds a PostgreSQL read-only dry-run and, after a fresh
+explicit Owner authorization, additive durable exact-target rows. Worker execution requires the
+current background-job lease and exact event/authorization/manifest fingerprint; it performs only
+recorded-key object reads/deletes and checks cancellation, processor compatibility, ownership and
+product effects before each target. Retry resumes from the durable target boundary. No prefix/list
+discovery, provider runtime, moderation, selection, suitability or publication operation exists.
+
 ADR-R2-002 adds `CatalogueMediaItemPublication`, an append-only per-item publish/revoke event stream.
 The Owner publishes the exact preview token in a transaction locked with the CatalogueItem. A
 different replacement selection may be staged while the frozen prior checkpoint remains valid; a

@@ -4,19 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7F.1 authority, byte-integrity and history closeout — locally implemented on
-`codex/renovation-r7f1` from R7F documentation SHA
-`b5e2cff381e7555927416deedd8a610b47fc9f16` after independent review marked R7F `NEEDS FIX`.
-Committed RED is `ab91f3d1442ab1a38e915f451c28fe238c98f035`; the separate real-Garage RED is
-`9f706e2c4edccf70ac459026520845cf32372505`; tested application is
-`90e1f9816f8f456f1922f2ba2ee0d66fe48ef12d` and final browser harness is
-`a9ca7027f144361215ee756bed8b4ca7a56794a4`. R7F.1 refreshes locked Reviewer/Owner authority before
-lookup/replay, verifies actual exact Garage bytes and deterministic derivatives before every
-recommend/approve/reject mutation, prevents generic deletion of rejected R7 objects and exposes
-sanitized immutable terminal history without actionability. Recommendations and Owner moderation
-still create no selection, suitability or publication; manual upload remains independent.
-Sole/current Alembic remains `20261103_0075`. Owner has decided that R7 is included in the next
-accumulated release. R7F.1 independent acceptance is pending; stop boundary active.
+**Current package:** R7G deterministic dry-run, retry, exact cleanup and rollback — locally
+implemented on `codex/renovation-r7g` from independently accepted R7F.1 documentation SHA
+`d0f1a6ddc99753b1821c27969070bc7735a5372b`. Committed RED is
+`d057f092d1c98fd00a866cfcf9b5e7c87d759274`, implementation is
+`5ddae7f028b9cb33390b64aa8243caf4ad30a835`, and final tested source is
+`0f34f39376152ddb05af53086ed29c793d78a36a`. R7G adds one strict bounded manifest and read-only
+dry-run, durable exact per-target cleanup/rollback, current-Owner authorization, ordinary-worker
+lease fencing, bounded retry/cancel/resume and fail-closed processor/data-rollback boundaries. It
+adds no HTTP/UI/provider/product-effect path. Sole/current Alembic is `20261103_0076`. Owner has
+decided that R7 is included in the next accumulated release. R7G independent acceptance is
+pending; stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -105,11 +103,12 @@ is independently accepted at `c62feb8...`; R7C exact-result registration is inde
 at `3249728...`; R7D bounded handoff is independently accepted at `1bd739a...`; R7E local `PASS`
 at `967f80e...` was independently marked `NEEDS FIX`; corrected R7E + R7E.1 are independently
 accepted at documentation SHA `47846be...`; R7F at `b5e2cff...` was independently marked
-`NEEDS FIX`; R7F.1 tested application `90e1f98...` and browser harness `a9ca702...` close the
-bounded authority/byte/history findings and await independent acceptance; not merged or deployed
+`NEEDS FIX`; corrected R7F/R7F.1 are independently accepted at `d0f1a6d...`; R7G adds durable
+bounded recovery at final tested source `0f34f39...` and awaits independent acceptance; not merged
+or deployed
 
-**Next gate:** independent acceptance of the exact R7F.1 checkpoint. R7G may start only from an
-independently accepted R7F.1 SHA and under separate authorization. R8, accumulated-candidate
+**Next gate:** independent acceptance of the exact R7G checkpoint. R7H requires that acceptance and
+a separate explicit pilot authorization. R8, cumulative R7 acceptance, accumulated-candidate
 assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -2211,9 +2210,45 @@ Rejected R7 objects intentionally remain in private quarantine pending separatel
 durable cleanup evidence. The exact isolated stack/volumes/network were removed and all six ports
 were free.
 
-R7F.1 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged, `NOT TESTED`
-and `NOT DEPLOYED`. R7G has not started; independent R7F.1 acceptance and a separate exact-SHA
-authorization remain mandatory.
+R7F.1 was subsequently independently accepted at documentation SHA `d0f1a6d...`, authorizing R7G
+from that exact checkpoint.
+
+## R7G Deterministic dry-run, retry, cleanup and rollback outcome
+
+R7G starts at exact accepted R7F.1 documentation SHA
+`d0f1a6ddc99753b1821c27969070bc7735a5372b`. RED `d057f09...` fails `7/7` before the recovery
+module exists. Implementation `5ddae7f...` and final tested source `0f34f39...` add:
+
+- strict `r7g-manifest-v1`, canonical `r7g-dry-run-plan-v1`, 10 default/25 hard subject bounds and
+  a server-enforced read-only dry-run with no mutation authority;
+- exact append-only current-Owner authorization and durable per-target cleanup/rollback facts;
+- ordinary-worker lease fencing, 15-minute operation deadline, three-attempt ceiling, explicit
+  cancel and fresh unchanged-facts resume/extended-attempt authorization;
+- exact-key-only cleanup/rollback with checksum/size/type/ownership/product-effect checks,
+  idempotent missing-object recovery and bounded residual outcomes;
+- processor/config/Pillow compatibility fencing and a separate read-only data-bearing schema
+  rollback preflight;
+- additive sole/current Alembic `20261103_0076` because `0075` could not reconstruct exact target
+  state after crash/partial execution.
+
+Final gates are focused R7G `20/20`, cumulative R7B–R7G `295/295`, affected manual/public/Quick
+Publish/campaign `67/67`, complete unit/integration `2186 passed / 2 explicit Mailpit skips / 2
+inherited FastAPI warnings`, Ruff clean and mypy clean over `191` files. Frontend diff is empty;
+full Angular passes `786/786`, lint and `3849/3849` i18n pass, and optimized localized web/native
+builds pass with the existing `693.18 kB` initial bundle and inherited warnings. Full Prettier
+continues to report three inherited unchanged files; R7G does not perform an unrelated formatting
+sweep.
+
+Real isolated PostgreSQL/Garage regressions prove deterministic zero-effect dry-run, exact replay,
+conflicting facts, changed/missing/unknown objects, storage and DB boundary recovery, cancellation,
+fresh resume, three-attempt ceiling, two-worker fencing, processor mismatch, current-product-effect
+blocking, exact rejected cleanup, exact failed-registration rollback and readable terminal history.
+Empty downgrade/re-upgrade passes; a data-bearing downgrade fails closed and requires preserved
+evidence plus compatible forward fix/application rollback.
+
+R7G is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged, `NOT TESTED`
+and `NOT DEPLOYED`. R7H has not started and requires independent R7G acceptance plus a separate
+explicit pilot authorization.
 
 ## Production Freeze
 

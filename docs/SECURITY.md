@@ -214,6 +214,15 @@ non-user identities/operations. No R7B operation grants private `Media`/`Collect
 an Owner product-effect transition, and no execution endpoint, raster/storage path, provider call
 or candidate-processing enqueue exists at this boundary.
 
+R7G recovery is internal/operator-only. Dry-run executes in a server-enforced read-only PostgreSQL
+transaction and returns no reusable authority. Execution requires an append-only exact current-
+Owner authorization, encrypted exact worker payload and current lease token. Every object target is
+recorded durably with expected checksum/size/type, ownership and processor fingerprints; production
+code performs no wildcard, prefix or bucket-list discovery. Changed/current objects are retained,
+missing objects are idempotent, and a processor-version mismatch is not classified as corruption.
+The worker/recovery identities cannot moderate, select, decide suitability, publish or unpublish.
+Data-bearing downgrade is fail-closed and preserves evidence/objects for a forward fix.
+
 Expiry, processing retries, hiding, withdrawal, and merge consolidation use deterministic per-row
 keys and never content-address across private/Catalogue boundaries. A recoverable processing job is
 not destroyed by expiry cleanup. Restrictive submitter/reviewer FKs conservatively retain rights

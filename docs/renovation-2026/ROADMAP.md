@@ -370,11 +370,12 @@ blockers and exact technical/factual QA, but independent review marked it `NEEDS
 the required-credit registration boundary, complete factual rubric, exact attempt/result lineage
 and source-checksum scope; corrected R7E + R7E.1 are independently accepted at `47846be...`.
 R7F implemented the protected advisory Reviewer/explicit Owner boundary at `2619c10...`, but
-independent review marked it `NEEDS FIX`. R7F.1 at tested application `90e1f98...` and browser
-harness `a9ca702...` closes cached-session authority, actual object-byte integrity, R7 rejection
-quarantine/terminal history, Unicode and evidence-quality findings; independent acceptance is
-pending. The operator-assisted `interactive_file_v1`/local-stub boundary still makes no provider
-call, adds no credentials and creates no product/publication effect. The authoritative contract is
+independent review marked it `NEEDS FIX`. Corrected R7F/R7F.1 are independently accepted at
+`d0f1a6d...`. R7G at final tested source `0f34f39...` implements deterministic read-only dry-run,
+durable exact target cleanup/rollback, bounded retry/cancel/resume and fail-closed schema/processor
+compatibility; independent acceptance is pending. The operator-assisted
+`interactive_file_v1`/local-stub boundary still makes no provider call, adds no credentials and
+creates no product/publication effect. The authoritative contract is
 [R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
 
 The bounded sequence is:
@@ -400,19 +401,22 @@ The bounded sequence is:
    independently marked `NEEDS FIX`. R7F.1 at tested application `90e1f98...` refreshes locked
    authority before lookup, verifies exact actual original/derivative bytes, retains rejected R7
    objects pending durable cleanup, exposes terminal immutable history without actionability and
-   keeps zero selection/suitability/publication effects. Independent acceptance is the next gate.
-7. **R7G — Dry-run, retry, idempotency, cleanup and rollback.** Prove zero-effect dry-run and exact
-   recovery under injected partial failure.
+   keeps zero selection/suitability/publication effects. Corrected R7F/R7F.1 are independently
+   accepted at `d0f1a6d...`.
+7. **R7G — Dry-run, retry, idempotency, cleanup and rollback.** Locally complete at final tested
+   source `0f34f39...`: strict `r7g-manifest-v1`, no-write dry-run, exact durable targets, injected
+   DB/storage failure recovery, cancellation/fresh resume, three-attempt ceiling and additive
+   sole/current head `20261103_0076`. Independent acceptance is pending.
 8. **R7H — Controlled non-production pilot.** At most 10 isolated subjects; no production or real
    Catalogue mutation; cover successful modes, correction, cancellation and manual fallback.
 9. **R7I — Cumulative R7 acceptance.** Reconcile the exact cumulative SHA and stop for independent
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
-separate authorization. R7G therefore remains blocked until R7F.1 is independently accepted and
-separately authorized. Future SHAs are recorded by those authorizations rather than invented in
-R7A. A provider/legal blocker blocks the affected operation or stage and is reported explicitly; it
-does not silently turn the Owner's inclusion decision into `DEFER R7`.
+separate authorization. R7H remains blocked until R7G is independently accepted and the Owner gives
+a separate explicit pilot authorization. Future SHAs are recorded by those authorizations rather
+than invented in R7A. A provider/legal blocker blocks the affected operation or stage and is
+reported explicitly; it does not silently turn the Owner's inclusion decision into `DEFER R7`.
 
 ## Cross-package invariants
 

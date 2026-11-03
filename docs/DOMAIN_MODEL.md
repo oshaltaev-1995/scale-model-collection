@@ -561,6 +561,13 @@ existing downstream Owner decision, selection, suitability and item-publication 
 not replace or synthesize them. No R7B state makes a candidate public, and no candidate-registration
 executor or storage mutation exists until a separately accepted later package.
 
+R7G adds exact compensation authorization and per-target evidence to that same graph. A cleanup or
+rollback target is tied to one job/registration/event, ordinal, object reference, expected checksum,
+size/type, processor/ownership fingerprint and bounded outcome. It never represents a publication
+or deletes immutable job/evidence/recommendation/Owner-decision history. Missing objects are
+idempotent absence; changed or current product-effect media are retained as residual/blocked state.
+The normal CatalogueMedia aggregate and manual workflow remain authoritative.
+
 A generated candidate is actionable in the normal moderation queue only while it is the selected
 QA-pass attempt of a `needs_human_review` job with at least one current targeted Item plan. A
 candidate whose plans move to a replacement target remains historical generation evidence and is

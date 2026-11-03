@@ -142,9 +142,11 @@ checksummed result as a normal CatalogueMedia candidate, but cannot approve, sel
 or publish it. Reviewer remains read/recommend only; Owner retains every product-effect media and
 publication decision. Manual upload remains a complete equal fallback and continues to work during
 provider or R7 failure. R7 implementation and its controlled non-production pilot require separate
-bounded packages. R7A fixed the accepted contract; R7B implements only the typed state/evidence and
-deny-by-default authority foundation. Candidate registration, handoff, provider execution,
-recommendation workflow, recovery proof and pilot remain later separately authorized packages.
+bounded packages. Through corrected R7F/R7F.1, the typed foundation, registration, handoff,
+rights/QA and protected recommendation/Owner review boundaries are independently accepted. R7G
+locally adds deterministic no-write planning and exact durable cleanup/rollback without any
+publication effect; independent acceptance is pending. The controlled R7H pilot and cumulative R7
+acceptance remain separately authorized packages.
 
 ADR-R2-005 makes Catalogue duplicate merge compatible with those publication workflows. Owner
 chooses the survivor and executes an exact reviewed plan; Reviewer may compare and preview only.

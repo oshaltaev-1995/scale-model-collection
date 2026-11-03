@@ -1,9 +1,9 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **R7D ACCEPTED; EXTENDED LOCALLY BY R7E; R7E PENDING INDEPENDENT ACCEPTANCE**
+Status: **THROUGH CORRECTED R7F/R7F.1 ACCEPTED; EXTENDED LOCALLY BY R7G; R7G PENDING INDEPENDENT ACCEPTANCE**
 Date: 2026-11-03
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7E
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
@@ -24,6 +24,11 @@ R7D tested application: `fe22f2834c0ca565e63b2c1aceaf95386bf58267`
 R7D independently accepted checkpoint: `1bd739a89d6f394cb4c27fb413f983ebd9174e03`
 R7E RED: `8664269dce354fe3e3c21df5378bef521fb346ed`
 R7E implementation/tested application: `967f80e2818e3ddcc7c870ce5acfe49ec3e2cccb`
+R7E/R7E.1 independently accepted checkpoint: `47846be91f2d858f397210939e61da591002234e`
+R7F/R7F.1 independently accepted checkpoint: `d0f1a6ddc99753b1821c27969070bc7735a5372b`
+R7G RED: `d057f092d1c98fd00a866cfcf9b5e7c87d759274`
+R7G implementation: `5ddae7f028b9cb33390b64aa8243caf4ad30a835`
+R7G final tested source: `0f34f39376152ddb05af53086ed29c793d78a36a`
 
 ## Context
 
@@ -293,9 +298,28 @@ attempt, result, correction consumption, QA and registration work requires a `ru
 `draft`, `ready`, `paused`, `cancel_requested`, `cancelled`, `completed` and `failed` fail closed.
 Cleanup/rollback remain separate explicit compensation FSMs in cancel/terminal phases and cannot
 revive the parent job. PostgreSQL also owns exact transition-audit insertion and rejects
-forged receipts. All 18 R7 tables reject ordinary hard DELETE. This does not claim protection from
-a schema owner disabling triggers or using `TRUNCATE`; a distinct least-privilege runtime database
-role is not yet proven.
+forged receipts. At the R7B.2 checkpoint 18 R7 tables rejected ordinary hard DELETE; later accepted
+and R7G additions bring the current count to 22. This does not claim protection from a schema owner
+disabling triggers or using `TRUNCATE`; a distinct least-privilege runtime database role is not yet
+proven.
+
+### R7G additive exact-target schema and rollback policy
+
+Migration `20261103_0076` succeeds accepted `20261103_0075`. It adds only append-only exact
+compensation authorizations/targets plus cleanup/rollback resume linkage and target count. Strict
+FK/check/uniqueness, actor/lineage, transition and ordinary-delete triggers keep exact per-target
+state reconstructible after process or DB/storage failure. It does not rewrite R7B–R7F evidence or
+any CatalogueMedia/publication history.
+
+Empty `0076 → 0075 → 0076` is supported. A data-bearing downgrade refuses when compensation target/
+authorization/resume rows exist. A separate read-only application preflight also rejects automatic
+downgrade below `0075` when registration-v2, attribution-v2, active compensation or retained R7
+objects exist. The required response is to stop R7 execution, preserve evidence and use a
+compatible forward fix/application rollback. No automatic destructive export/delete is authorized.
+
+Operational compensation and schema downgrade remain different operations: cleanup/rollback can
+delete only exact authorized operation-owned objects while preserving immutable records; it cannot
+undo Owner moderation, selection, suitability or publication.
 
 ## Publication terminology
 
@@ -306,17 +330,16 @@ item/cohort publication projector.
 
 ## Human review and remaining separately authorized packages
 
-R7F locally adds the protected recommendation API/UI and integrates exact currentness into existing
-Owner approve/reject transactions without changing this schema. Reviewer remains append-only
-advisory; service/worker retains no moderation authority; manual media remains independent. R7F
-awaits independent acceptance.
+Corrected R7F/R7F.1 are independently accepted. Reviewer remains append-only advisory;
+service/worker retains no moderation authority; manual media remains independent. R7G adds no
+participant UI/API and no product effect. Its strict read-only plan and separately confirmed
+current-Owner authorization feed only exact leased cleanup/rollback worker operations.
 
-- R7G: dry-run, cleanup and rollback execution.
+- R7G: locally complete; independent acceptance pending.
 - R7H: controlled non-production pilot.
 - R7I: cumulative acceptance.
 
-No live provider/generator adapter, automatic R7C registration, render pilot or automatic
-product/publication effect is part of R7F.
+No live provider/generator adapter, pilot or automatic product/publication effect is part of R7G.
 
 ## Consequences
 

@@ -27,9 +27,9 @@ R7B–R7B.4 is independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7a
 independently accepted at `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`, and R7D at
 `1bd739a89d6f394cb4c27fb413f983ebd9174e03`. R7E local `PASS` at `967f80e...` was
 independently marked `NEEDS FIX`; corrected R7E + R7E.1 are independently accepted at
-`47846be...`. R7F was independently marked `NEEDS FIX`; R7F.1 locally closes its bounded
-authority/byte-integrity/history/Unicode/evidence findings at tested application `90e1f98...` and
-awaits independent acceptance.
+`47846be...`. R7F was independently marked `NEEDS FIX`; corrected R7F/R7F.1 are independently
+accepted at `d0f1a6d...`. R7G locally implements the bounded deterministic dry-run and exact
+cleanup/rollback contract at final tested source `0f34f39...`; independent acceptance is pending.
 `BRIEF-RECORDED DIRECTION` means the owner-supplied roadmap
 describes a prior product agreement. It is planning context, not fresh authorization to implement
 and not proof that the authoritative contract has already changed. `OWNER-APPROVED` records a
@@ -54,7 +54,7 @@ package.
 | PRD-12 | Footer information architecture is improved consistently.                                                                                         | `OWNER-APPROVED` in the R6B authorization; the detailed public/workspace/local contract is implemented and independently accepted at `9da4516...`.                                                                              | Preserve the exact information architecture through R6C–R8.                                                                                                                                                                        |
 | PRD-13 | Do not introduce avatar upload automatically.                                                                                                     | `BRIEF-RECORDED CONSTRAINT`.                                                                                                                                                                                                    | Any avatar work needs a separate owner decision and privacy/storage design.                                                                                                                                                        |
 | PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history.                                                     | R6C applies secondary visual emphasis while preserving rows, counts, history and backend semantics; R6E 200% Analytics reflow passes without changing that contract.                                                            | `CLOSED` for R6; preserve through R8 and release acceptance.                                                                                                                                                                       |
-| PRD-15 | R7 must provide bounded provider-neutral candidate preparation/QA/recommendation; manual upload stays equal and Owner explicitly publishes.       | `OWNER-APPROVED`; R7 is included in the next accumulated release. R7A, corrected R7B–R7B.4, R7C/R7D and corrected R7E/R7E.1 are accepted; R7F was `NEEDS FIX`; R7F.1 is local and pending independent acceptance.                | One CatalogueMedia system, external/interactive render handoff, narrow service authority, full rights/provenance, no auto-publication, dry-run, recovery and controlled non-production pilot.                                      |
+| PRD-15 | R7 must provide bounded provider-neutral candidate preparation/QA/recommendation; manual upload stays equal and Owner explicitly publishes.       | `OWNER-APPROVED`; R7 is included in the next accumulated release. R7A, corrected R7B–R7B.4, R7C/R7D, corrected R7E/R7E.1 and corrected R7F/R7F.1 are accepted; R7G is local and pending independent acceptance.                 | One CatalogueMedia system, external/interactive render handoff, narrow service authority, full rights/provenance, no auto-publication, dry-run, recovery and controlled non-production pilot.                                      |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`; R5E bounded functional route/return/focus consolidation is independently accepted with cumulative functional R5, while R6 presentation remains separate.                                            | Preserve current routes/data, exact capabilities and source-specific meaning; R6D may simplify presentation only.                                                                                                                  |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `OWNER-APPROVED`; ADR-R5-002 accepted; original R5B received independent `NEEDS FIX`; corrected cumulative R5B/R5B.1 independently accepted at `2e8949f...`.                                                                    | Preserve typed source identity, neutral unavailable rows, Wishlist separation and no Catalogue bookmark/save-row migration; production remains frozen.                                                                             |
 | PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 accepted at `4596932b...`, R3E/R3E.1 at `6b860f6...`, and corrected R3F/R3F.1 with cumulative functional R3 at `a413214f...`; original R3F `NEEDS FIX` remains historical; not deployed. | Preserve exact/date/price/seller/URL contracts, 50-unique/100-raw all-or-nothing scope, independent Analytics scope/settings drafts and exact applied membership; R6/native-device/release/production acceptance remains separate. |
@@ -155,9 +155,9 @@ to `DEFER R7`.
 
 ### ADR-R7-001 — Controlled-media-recovery foundation
 
-**Decision:** corrected foundation through R7B.4, R7C, R7D and corrected R7E/R7E.1 are
-independently accepted. R7F added protected advisory human review but was independently
-`NEEDS FIX`; R7F.1 locally closes that bounded review and awaits independent acceptance.
+**Decision:** corrected foundation through R7B.4, R7C, R7D, corrected R7E/R7E.1 and corrected
+R7F/R7F.1 are independently accepted. R7G locally implements bounded deterministic recovery and
+awaits independent acceptance.
 
 R7B complements the retained illustration tables with versioned `r7_*` operation/evidence tables
 instead of rewriting history. Exact FSM transitions, immutable checksummed evidence, restrictive
@@ -328,8 +328,41 @@ bytes; immutable decided history is separately readable without restoring action
   bidi isolates/overrides and zero-width spoofing, while retaining ordinary RU/EN.
 
 This addendum changes no schema, authority role, manual-upload/publication contract or Owner-only
-product effect. R7F.1 independent acceptance is pending. R7G remains blocked until that acceptance
-and a separate exact-SHA authorization.
+product effect. Corrected R7F/R7F.1 were subsequently independently accepted at `d0f1a6d...`,
+authorizing R7G from that exact checkpoint.
+
+### ADR-R7-001 addendum — R7G deterministic exact recovery
+
+**Decision:** one strict manifest and durable exact targets are the only R7 cleanup/rollback
+authority. Dry-run is read-only information, never reusable mutation authorization.
+
+- `r7g-manifest-v1` binds an exact current Owner/job grant, ordered subject identities and item,
+  packet, rights, QA and result fingerprints. Default size is 10, an explicit extended reference
+  permits at most 25, and changed facts/unknown fields/conflicting replay fail closed.
+- `r7g-dry-run-plan-v1` is produced by the same parser/assessment/target planner under PostgreSQL
+  `SET TRANSACTION READ ONLY`. It creates no rows/jobs, mutates no storage, calls no provider and
+  returns no mutation token.
+- additive `20261103_0076` records append-only exact Owner authorization and per-target lineage,
+  expected facts, processor boundary, attempts and outcomes. Current schema has 22 R7 durable
+  tables fenced against ordinary DELETE; this still does not claim schema-owner/`TRUNCATE`
+  protection or a separate least-privilege runtime DB role.
+- the ordinary worker executes only an encrypted exact authorized event while holding the current
+  lease. It performs exact object `get/delete` only; wildcard, prefix and bucket listing are absent.
+- missing is idempotent `already_absent`; changed ownership/bytes/type is retained as `residual`;
+  selection/suitability/publication makes every target `blocked_current`; aggregate success is
+  impossible while a residual/blocked target remains.
+- cancellation is checked before the next effect. Cancelled work cannot reopen automatically;
+  unchanged-facts resume or a fourth attempt requires a fresh current-Owner authorization linked
+  to the prior event. Owner product decisions are never replayed by recovery.
+- processor/config/Pillow mismatch is its own fail-closed compatibility outcome and never evidence
+  that current bytes are corrupt.
+- empty schema downgrade/re-upgrade is supported. Data-bearing preflight blocks automatic downgrade
+  below `0075`, preserves evidence/objects, disables R7 execution and requires a compatible forward
+  fix/application rollback. It performs no automatic destructive export/delete.
+
+R7G adds no participant HTTP/UI, provider call, legal conclusion, automatic moderation/selection/
+suitability/publication, pilot, release or production action. Independent acceptance is pending.
+R7H requires that acceptance and a separate explicit pilot authorization.
 
 ### PRD-12 — R6B product-information architecture
 

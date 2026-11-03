@@ -4,17 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7E.1 public-attribution projection and QA-completeness closeout — implemented
-locally on `codex/renovation-r7e1` from exact R7E documentation SHA
-`11c2efc3d01ce8821eed4c6687d6d82eec2cf6c6`. Historical R7E local `PASS` at application
-`967f80e2818e3ddcc7c870ce5acfe49ec3e2cccb` remains recorded; independent review found the CC BY
-registration-attribution, complete-rubric, exact attempt/result and source-checksum-scope gaps and
-assigned `NEEDS FIX`. R7E.1 RED is `05b9ce511e413cfb7e8c45da0f1809ea770610ad`; exact tested
-application is `ccfd22aff52ae807f1b9388087706b600ce947f9`. It adds one exact fail-closed public-credit
-projection, durable R7C v2 evidence, factual ruleset v2, explicit application lineage and source
-checksum v2 without a legal conclusion, live provider/research/model call, participant API,
-automatic product effect or publication. Sole/current Alembic is `20261103_0075`. Owner has
-decided that R7 is included in the next accumulated release. Stop boundary active.
+**Current package:** R7F protected Reviewer recommendation and explicit Owner review — implemented
+locally on `codex/renovation-r7f` from independently accepted R7E.1 documentation SHA
+`47846be91f2d858f397210939e61da591002234e`. R7E + R7E.1 independent `PASS` is an entry condition
+of the Owner authorization and does not rewrite their historical reports. R7F RED is
+`03587527748bc842dee2e9d0a01fb71cbe6dcf3d`; exact tested application/browser harness is
+`2619c10c445aac5ba8a78a4b33c21b9954fc1629`. It adds one exact v2-only R7 review context, bounded
+protected queue/detail, append-only Reviewer advice and locked revalidation inside the existing
+Owner approve/reject transactions. Recommendations create no selection, suitability, publication
+or other product effect; manual upload remains independent. Sole/current Alembic remains
+`20261103_0075`. Owner has decided that R7 is included in the next accumulated release. R7F
+independent acceptance is pending; stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -101,11 +101,12 @@ R7B.4 closes fresh-role/replay-disclosure/packet-seal/rights/UUID gaps at implem
 `261368b...` and final formatted/tested application `d54454d...`; corrected cumulative R7B–R7B.4
 is independently accepted at `c62feb8...`; R7C exact-result registration is independently accepted
 at `3249728...`; R7D bounded handoff is independently accepted at `1bd739a...`; R7E local `PASS`
-at `967f80e...` was independently marked `NEEDS FIX`; R7E.1 correction is implemented/tested at
-`ccfd22a...` and pending independent acceptance; not merged or deployed
+at `967f80e...` was independently marked `NEEDS FIX`; corrected R7E + R7E.1 are independently
+accepted at documentation SHA `47846be...`; R7F protected human review is implemented/tested at
+`2619c10...` and pending independent acceptance; not merged or deployed
 
-**Next gate:** independent acceptance of the exact R7E.1 checkpoint. R7F may start only from an
-independently accepted R7E.1 SHA and under separate authorization. R8, accumulated-candidate
+**Next gate:** independent acceptance of the exact R7F checkpoint. R7G may start only from an
+independently accepted R7F SHA and under separate authorization. R8, accumulated-candidate
 assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -2110,9 +2111,9 @@ backend `2116 passed / 2 skipped`; Ruff/mypy clean; Alembic fresh/current/head/
 downgrade-re-upgrade/no drift at sole `20261103_0074`. The two skips are existing opt-in mail
 tests; R7 Garage tests were enabled.
 
-R7E is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged, `NOT TESTED`
-and `NOT DEPLOYED`. R7F has not started and requires independent R7E acceptance plus separate
-exact-SHA authorization.
+At the historical R7E closeout, R7E was `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`,
+production was unchanged/`NOT TESTED`/`NOT DEPLOYED`, and R7F had not started. The later
+independent correction and R7F disposition are recorded below without rewriting that checkpoint.
 
 ## R7E.1 Public attribution projection and QA completeness outcome
 
@@ -2136,8 +2137,38 @@ cumulative attempt with three worker-claim failures is retained honestly; the af
 passed `8/8` and the complete integration inventory passed in one isolated final run. No frontend,
 provider call, automatic product effect or production action occurred.
 
-R7E.1 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. R7F remains unstarted and requires
-independent R7E.1 acceptance plus separate exact-SHA authorization.
+R7E.1 recorded `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Independent review subsequently
+accepted R7E + R7E.1 at exact documentation SHA
+`47846be91f2d858f397210939e61da591002234e`; that disposition authorized the R7F base without
+rewriting the historical local package record.
+
+## R7F Protected human-review workflow outcome
+
+R7F starts exactly from accepted R7E.1 SHA
+`47846be91f2d858f397210939e61da591002234e`. RED commit
+`03587527748bc842dee2e9d0a01fb71cbe6dcf3d` records the missing review service. Tested
+application/browser harness `2619c10c445aac5ba8a78a4b33c21b9954fc1629` implements one canonical
+v2-only R7 review context/fingerprint, bounded protected queue/detail API, append-only Reviewer
+recommendations and role-correct UI in the existing Catalogue media-review workspace.
+
+Reviewer advice is advisory only. Current role is rechecked, exact retry is idempotent, concurrent
+recommendations remain one supersession chain, and stale/tampered/v1 evidence fails closed. The
+exact authorized Owner uses only existing explicit approve/reject routes; those transactions now
+lock and revalidate the complete R7 graph. Approve/reject does not select, mark suitable or publish,
+and rejection preserves immutable evidence. Manual media retains its pre-existing path.
+
+Final gates are: cumulative focused R7B–R7F backend `253 passed / 2 explicit S3 opt-in skips`;
+manual/public/Quick Publish/campaign regressions `53 passed`; complete backend inventory `2148`
+tests collected; full Angular `785/785`; lint, `3846/3846` i18n, formatting, optimized web/native,
+Ruff/mypy and Alembic no-drift passed. Real Chromium/Firefox/WebKit plus stateful Chromium produced
+`6 passed / 10 intentional matrix skips`; Axe found zero violations and one retained incomplete
+item per engine. Three real synthetic candidates proved Owner approve, Owner reject and tampered
+fail-closed with zero selection/suitability/publication effects. The exact isolated stack was
+removed and all six package ports were closed.
+
+R7F is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged, `NOT TESTED`
+and `NOT DEPLOYED`. R7G has not started and requires independent R7F acceptance plus separate
+exact-SHA authorization.
 
 ## Production Freeze
 
@@ -2189,8 +2220,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7E.1 and normal branch push. Independent R7E.1 acceptance is the next gate. R7F
-requires a separate authorization pinned to an accepted R7E.1 SHA. R8, accumulated-candidate assembly, merge,
+Stop after R7F and normal branch push. Independent R7F acceptance is the next gate. R7G requires a
+separate authorization pinned to an accepted R7F SHA. R8, accumulated-candidate assembly, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

@@ -130,6 +130,21 @@ directly as the receipt key, and neither key nor receipt token is exposed in pro
 status, CLI output or evidence. Root rotation intentionally changes the derived key; deterministic
 restart with the same root/version preserves it.
 
+### R7F exact human-review binding
+
+`r7-review-context-v1` reuses the shared eligibility validator and recomputes the exact current
+v2 registration, job/Owner/item facts, subject, sealed packet, ordered source/rights set,
+attempt/result, complete QA, public-attribution projection, CatalogueMedia content/review
+fingerprint and all three derivatives. The context fingerprint is the concurrency identity for
+Reviewer advice and exact Owner moderation. Registration v1 and any stale, superseded, tampered,
+legal-blocked or incomplete graph are non-actionable.
+
+Reviewer recommendations are append-only advisory evidence with a linear supersession chain. They
+never alter moderation, selection, suitability, publication or storage. The existing Owner
+approve/reject transaction locks and rechecks the same exact context; a recommendation is visible
+but not required and never executes the Owner action. Manual CatalogueMedia without an R7
+registration continues through its existing review rules.
+
 ## Database enforcement
 
 R7E additive migration `20261103_0074`:
@@ -155,5 +170,7 @@ open legal review and stale/failed QA. Manual CatalogueMedia upload remains inde
 the same later Owner moderation/selection/suitability/publication boundaries.
 
 R7E/R7E.1 add no participant/public API, frontend, research/provider call, Reviewer recommendation,
-Owner moderation, automatic registration, publication, pilot, release or deployment. Provider
-terms, broader licences, legal resolution and retention policy still require qualified review.
+Owner moderation, automatic registration, publication, pilot, release or deployment. R7F adds only
+the protected Reviewer/Owner human-review surface above; it adds no provider call, legal
+resolution, automatic product effect, schema change, pilot, release or deployment. Provider terms,
+broader licences, legal resolution and retention policy still require qualified review.

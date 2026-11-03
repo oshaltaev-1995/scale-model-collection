@@ -153,8 +153,9 @@ to `DEFER R7`.
 
 ### ADR-R7-001 — Controlled-media-recovery foundation
 
-**Decision:** corrected foundation through R7B.4 and R7C are independently accepted; R7D extends
-them with a bounded external/interactive handoff and awaits independent acceptance.
+**Decision:** corrected foundation through R7B.4, R7C, R7D and corrected R7E/R7E.1 are
+independently accepted; R7F locally extends them with protected advisory human review and awaits
+independent acceptance.
 
 R7B complements the retained illustration tables with versioned `r7_*` operation/evidence tables
 instead of rewriting history. Exact FSM transitions, immutable checksummed evidence, restrictive
@@ -273,8 +274,32 @@ evidence remains preserved and fail closed. Additive `20261103_0075` provides st
 parity; it is not claimed to reproduce every application SHA-256 calculation in PostgreSQL.
 
 R7E.1 adds no UI, legal resolution, Reviewer product authority, provider call, automatic approval,
-selection, suitability or publication. R7F remains gated by independent R7E.1 acceptance and a
-separate authorization.
+selection, suitability or publication. Corrected R7E + R7E.1 were subsequently independently
+accepted at `47846be91f2d858f397210939e61da591002234e`, authorizing the exact R7F base.
+
+### ADR-R7-002 addendum — R7F protected human review
+
+**Decision:** Reviewer advice is append-only, exact-context evidence and never product authority.
+
+Only an actionable `r7c-registration-v2` row with a current complete R7E/R7C graph, exact processed
+CatalogueMedia, all three derivatives, public attribution and current item/media fingerprints may
+receive a recommendation. The versioned review fingerprint binds those facts. Registration v1,
+stale/superseded/tampered/legal-blocked evidence fails closed.
+
+Reviewer may record only `recommend_approve`, `recommend_reject` or `needs_owner_review` with a
+bounded reason. Exact retry is idempotent, changed replay conflicts and concurrent advice forms one
+linear supersession chain. Current Reviewer role is checked at use time. Advice never approves,
+rejects, selects, marks suitable, publishes, changes storage or grants service/worker authority.
+
+The exact authorized Owner sees current advice/history but makes an explicit decision only through
+the existing CatalogueMedia approve/reject operation. That transaction locks and revalidates the
+complete R7 graph. Recommendation is optional advice: its absence neither creates an automatic
+decision nor prevents an authorized Owner decision. Approve/reject does not imply selection,
+suitability or publication; rejection preserves immutable R7 evidence. Manual upload remains on
+the pre-existing path with the same downstream Owner gates.
+
+R7F adds no schema, provider call, legal resolution, automatic product effect, pilot or production
+action. R7G remains separately gated by independent R7F acceptance and exact-SHA authorization.
 
 ### PRD-12 — R6B product-information architecture
 

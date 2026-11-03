@@ -366,9 +366,11 @@ required R7B.4; corrected R7B–R7B.4 was then independently accepted at
 `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`. R7D is independently accepted at
 `1bd739a89d6f394cb4c27fb413f983ebd9174e03`. R7E implemented deterministic sanitized export
 eligibility through `r7-rights-policy-v1`, immutable source/rights corrections, legal-review
-blockers and exact technical/factual QA, but independent review marked it `NEEDS FIX`. R7E.1 closes
+blockers and exact technical/factual QA, but independent review marked it `NEEDS FIX`. R7E.1 closed
 the required-credit registration boundary, complete factual rubric, exact attempt/result lineage
-and source-checksum scope at tested application `ccfd22a...`; independent acceptance is pending.
+and source-checksum scope; corrected R7E + R7E.1 are independently accepted at `47846be...`.
+R7F implements the protected advisory Reviewer/explicit Owner boundary at tested application
+`2619c10...`; independent acceptance is pending.
 R7D implements
 the operator-assisted `interactive_file_v1`/local-stub boundary, exact result ingress and
 leased/fenced worker execution to `accepted_for_qa`. It does not call a provider, add credentials,
@@ -393,10 +395,12 @@ The bounded sequence is:
    Exact tested application is `fe22f28...`.
 5. **R7E / R7E.1 — Rights/provenance validation and corrective closeout.** R7E local `PASS` at
    `967f80e...` was independently marked `NEEDS FIX`. R7E.1 at `ccfd22a...` adds exact public-credit
-   projection/registration evidence, complete QA rubric, result lineage and checksum v2;
-   independent acceptance is the next gate.
-6. **R7F — Reviewer recommendation and Owner workflow.** Reviewer remains read/recommend only;
-   legacy executable Reviewer moderation is fenced; Owner retains every product-effect decision.
+   projection/registration evidence, complete QA rubric, result lineage and checksum v2; corrected
+   R7E + R7E.1 are independently accepted at `47846be...`.
+6. **R7F — Reviewer recommendation and Owner workflow.** Locally implemented/tested at
+   `2619c10...`: Reviewer remains protected read/recommend only; legacy executable Reviewer
+   moderation is fenced; exact Owner approve/reject revalidates the current graph and retains zero
+   selection/suitability/publication effects. Independent acceptance is the next gate.
 7. **R7G — Dry-run, retry, idempotency, cleanup and rollback.** Prove zero-effect dry-run and exact
    recovery under injected partial failure.
 8. **R7H — Controlled non-production pilot.** At most 10 isolated subjects; no production or real
@@ -405,7 +409,7 @@ The bounded sequence is:
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
-separate authorization. R7F therefore remains blocked until R7E.1 is independently accepted and
+separate authorization. R7G therefore remains blocked until R7F is independently accepted and
 separately authorized. Future SHAs are recorded by those authorizations rather than invented in
 R7A. A provider/legal blocker blocks the affected operation or stage and is reported explicitly; it
 does not silently turn the Owner's inclusion decision into `DEFER R7`.

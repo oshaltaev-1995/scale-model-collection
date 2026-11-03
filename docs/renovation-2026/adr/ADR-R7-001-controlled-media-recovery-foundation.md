@@ -304,15 +304,19 @@ New R7 states use `completed`, `registered` and `processed`; none means public. 
 availability continues to require the existing exact media selection, current suitability and valid
 item/cohort publication projector.
 
-## Deferred to separately authorized packages
+## Human review and remaining separately authorized packages
 
-- R7F: Reviewer recommendation API/UI and Owner workflow integration.
+R7F locally adds the protected recommendation API/UI and integrates exact currentness into existing
+Owner approve/reject transactions without changing this schema. Reviewer remains append-only
+advisory; service/worker retains no moderation authority; manual media remains independent. R7F
+awaits independent acceptance.
+
 - R7G: dry-run, cleanup and rollback execution.
 - R7H: controlled non-production pilot.
 - R7I: cumulative acceptance.
 
-No live provider/generator adapter, public/internal HTTP endpoint, automatic R7C registration,
-render pilot or product/publication effect is part of R7E.
+No live provider/generator adapter, automatic R7C registration, render pilot or automatic
+product/publication effect is part of R7F.
 
 ## Consequences
 

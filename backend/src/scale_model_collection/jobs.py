@@ -102,6 +102,12 @@ from scale_model_collection.r7_handoff import (
     R7TransientHandoffError,
     execute_result_ingress,
 )
+from scale_model_collection.r7_recovery import (
+    R7G_CLEANUP_JOB_KIND,
+    R7G_ROLLBACK_JOB_KIND,
+    R7RecoveryError,
+    R7RecoveryService,
+)
 from scale_model_collection.security import decrypt_job_payload
 from scale_model_collection.storage import ObjectStorage, StorageError, UnavailableStorage
 
@@ -501,6 +507,31 @@ class Worker:
                         lease_token=job.lease_token,
                     ),
                 )
+            elif job.kind in {R7G_CLEANUP_JOB_KIND, R7G_ROLLBACK_JOB_KIND}:
+                try:
+                    event_id = UUID(str(payload["event_id"]))
+                    authorization_id = UUID(str(payload["authorization_id"]))
+                    event_kind = str(payload["event_kind"])
+                    manifest_fingerprint = bytes.fromhex(str(payload["manifest_fingerprint"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise R7RecoveryError("recovery_payload_invalid") from exc
+                if len(manifest_fingerprint) != 32 or event_kind != (
+                    "cleanup" if job.kind == R7G_CLEANUP_JOB_KIND else "rollback"
+                ):
+                    raise R7RecoveryError("recovery_payload_invalid")
+                await self._with_lease_renewal(
+                    job,
+                    R7RecoveryService(self.sessions, self.storage, self.settings).execute(
+                        background_job_id=job.id,
+                        event_id=event_id,
+                        event_kind=event_kind,
+                        authorization_id=authorization_id,
+                        expected_manifest_fingerprint=manifest_fingerprint,
+                        worker_id=self.worker_id,
+                        lease_token=job.lease_token,
+                    ),
+                )
+                provider_id = f"r7-{event_kind}:{event_id}"
             elif job.kind == "catalogue_media_quick_publish":
                 intent_id, verify_only = self._quick_publish_payload(payload)
                 provider_id = await self._with_lease_renewal(
@@ -785,6 +816,19 @@ class Worker:
                 permanent=True,
                 error_category="r7_ingress_invalid",
             )
+        except R7RecoveryError as exc:
+            if exc.code == "recovery_lease_lost":
+                LOGGER.warning(
+                    "worker lost job lease; stale R7 recovery handler discarded",
+                    extra={"event": "job.ownership_lost", **context},
+                )
+            else:
+                await self._fail(
+                    job,
+                    exc.code,
+                    permanent=True,
+                    error_category="r7_recovery_invalid",
+                )
         except OSError as exc:
             await self._fail(job, str(exc), permanent=False, error_category="network_or_io")
         except StorageError:
@@ -1389,6 +1433,7 @@ class Worker:
         quick_publish_identity: UUID | None = None
         quick_publish_media_identity: UUID | None = None
         batch_publication_identity: UUID | None = None
+        r7_recovery_identity: tuple[UUID, str] | None = None
         if terminal and job.kind in {"parse_import", "preview_import", "apply_import"}:
             try:
                 payload = decrypt_job_payload(
@@ -1462,6 +1507,18 @@ class Worker:
                 batch_publication_identity = UUID(str(payload["batch_id"]))
             except InvalidTag, KeyError, TypeError, ValueError:
                 batch_publication_identity = None
+        if terminal and job.kind in {R7G_CLEANUP_JOB_KIND, R7G_ROLLBACK_JOB_KIND}:
+            try:
+                payload = decrypt_job_payload(
+                    job.payload_encrypted, job_id=str(job.id), settings=self.settings
+                )
+                event_kind = str(payload["event_kind"])
+                expected_kind = "cleanup" if job.kind == R7G_CLEANUP_JOB_KIND else "rollback"
+                if event_kind != expected_kind:
+                    raise ValueError("R7 recovery event kind mismatch")
+                r7_recovery_identity = (UUID(str(payload["event_id"])), event_kind)
+            except InvalidTag, KeyError, TypeError, ValueError:
+                r7_recovery_identity = None
         artifact_to_delete: str | None = None
         async with self.sessions.begin() as session:
             updated = await fail_job(
@@ -1526,6 +1583,13 @@ class Worker:
                 self.sessions,
                 batch_id=batch_publication_identity,
                 error_code="CATALOGUE_BATCH_WORKER_RETRIES_EXHAUSTED",
+            )
+        if updated and terminal and r7_recovery_identity is not None:
+            await R7RecoveryService(
+                self.sessions, self.storage, self.settings
+            ).mark_terminal_failure(
+                event_id=r7_recovery_identity[0],
+                event_kind=r7_recovery_identity[1],
             )
         if artifact_to_delete is not None:
             try:

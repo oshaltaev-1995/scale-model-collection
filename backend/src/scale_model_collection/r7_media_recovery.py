@@ -321,13 +321,18 @@ REGISTRATION_STATE_MACHINE = R7StateMachine(
 COMPENSATION_STATE_MACHINE = R7StateMachine(
     transitions={
         R7CompensationState.PLANNED: frozenset(
-            {R7CompensationState.EXECUTING, R7CompensationState.CANCELLED}
+            {
+                R7CompensationState.EXECUTING,
+                R7CompensationState.FAILED,
+                R7CompensationState.CANCELLED,
+            }
         ),
         R7CompensationState.EXECUTING: frozenset(
             {
                 R7CompensationState.COMPLETED,
                 R7CompensationState.PARTIAL,
                 R7CompensationState.FAILED,
+                R7CompensationState.CANCELLED,
             }
         ),
     },

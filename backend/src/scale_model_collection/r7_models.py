@@ -1189,6 +1189,10 @@ class R7CleanupEvent(R7MutableMixin, Base):
         ),
         CheckConstraint("target_count BETWEEN 1 AND 500", name="ck_r7_cleanup_target_count"),
         CheckConstraint(
+            "resumes_cleanup_event_id IS NULL OR resumes_cleanup_event_id <> id",
+            name="ck_r7_cleanup_not_self_resume",
+        ),
+        CheckConstraint(
             "failure_code IS NULL OR failure_code ~ '^[a-z0-9_]{1,80}$'",
             name="ck_r7_cleanup_failure_code",
         ),
@@ -1223,6 +1227,11 @@ class R7CleanupEvent(R7MutableMixin, Base):
         PGUUID(as_uuid=True),
         ForeignKey("r7_candidate_registration_operations.id", ondelete="RESTRICT"),
     )
+    resumes_cleanup_event_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_cleanup_events.id", ondelete="RESTRICT"),
+        unique=True,
+    )
     idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     target_manifest_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     target_count: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -1245,6 +1254,14 @@ class R7RollbackEvent(R7MutableMixin, Base):
         CheckConstraint(
             "committed_boundary IN ('none', 'database', 'storage', 'database_and_storage')",
             name="ck_r7_rollback_boundary",
+        ),
+        CheckConstraint(
+            "resumes_rollback_event_id IS NULL OR resumes_rollback_event_id <> id",
+            name="ck_r7_rollback_not_self_resume",
+        ),
+        CheckConstraint(
+            "target_count IS NULL OR target_count BETWEEN 1 AND 500",
+            name="ck_r7_rollback_target_count",
         ),
         CheckConstraint(
             "failure_code IS NULL OR failure_code ~ '^[a-z0-9_]{1,80}$'",
@@ -1284,15 +1301,163 @@ class R7RollbackEvent(R7MutableMixin, Base):
     cleanup_event_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("r7_cleanup_events.id", ondelete="RESTRICT")
     )
+    resumes_rollback_event_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_rollback_events.id", ondelete="RESTRICT"),
+        unique=True,
+    )
     idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     committed_boundary: Mapped[str] = mapped_column(String(32), nullable=False)
     compensation_manifest_fingerprint: Mapped[bytes] = mapped_column(
         LargeBinary(32), nullable=False
     )
     reason_code: Mapped[str] = mapped_column(String(80), nullable=False)
+    target_count: Mapped[int | None] = mapped_column(Integer)
     result_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
     residual_count: Mapped[int | None] = mapped_column(Integer)
     state: Mapped[str] = mapped_column(String(24), nullable=False)
+
+
+class R7CompensationAuthorization(R7EvidenceMixin, Base):
+    """Append-only current-Owner authorization for one exact compensation event."""
+
+    __tablename__ = "r7_compensation_authorizations"
+    __table_args__ = (
+        UniqueConstraint("idempotency_key", name="uq_r7_compensation_authorization_idempotency"),
+        CheckConstraint("schema_version > 0", name="ck_r7_comp_auth_schema_version"),
+        CheckConstraint(
+            "(cleanup_event_id IS NOT NULL)::int + (rollback_event_id IS NOT NULL)::int = 1",
+            name="ck_r7_comp_auth_exact_event",
+        ),
+        CheckConstraint(
+            "authorization_kind IN ('execute', 'cancel', 'resume', 'extended_attempt')",
+            name="ck_r7_comp_auth_kind",
+        ),
+        CheckConstraint(
+            "char_length(btrim(manifest_version)) > 0",
+            name="ck_r7_comp_auth_manifest_version",
+        ),
+        CheckConstraint(
+            "char_length(btrim(authorization_reference)) > 0",
+            name="ck_r7_comp_auth_reference",
+        ),
+        _sha256("manifest_fingerprint"),
+        _sha256("facts_fingerprint"),
+        Index("ix_r7_comp_auth_cleanup_created", "cleanup_event_id", "created_at"),
+        Index("ix_r7_comp_auth_rollback_created", "rollback_event_id", "created_at"),
+    )
+
+    cleanup_event_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("r7_cleanup_events.id", ondelete="RESTRICT")
+    )
+    rollback_event_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("r7_rollback_events.id", ondelete="RESTRICT")
+    )
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
+    )
+    authorization_kind: Mapped[str] = mapped_column(String(24), nullable=False)
+    idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    manifest_version: Mapped[str] = mapped_column(String(80), nullable=False)
+    manifest_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    authorization_reference: Mapped[str] = mapped_column(String(200), nullable=False)
+
+
+class R7CompensationTarget(R7EvidenceMixin, Base):
+    """Durable exact object target and restart-safe outcome for cleanup or rollback."""
+
+    __tablename__ = "r7_compensation_targets"
+    __table_args__ = (
+        UniqueConstraint("cleanup_event_id", "ordinal", name="uq_r7_comp_target_cleanup_ordinal"),
+        UniqueConstraint("rollback_event_id", "ordinal", name="uq_r7_comp_target_rollback_ordinal"),
+        UniqueConstraint("target_fingerprint", name="uq_r7_comp_target_fingerprint"),
+        CheckConstraint("schema_version > 0", name="ck_r7_comp_target_schema_version"),
+        CheckConstraint(
+            "(cleanup_event_id IS NOT NULL)::int + (rollback_event_id IS NOT NULL)::int = 1",
+            name="ck_r7_comp_target_exact_event",
+        ),
+        CheckConstraint("ordinal BETWEEN 1 AND 500", name="ck_r7_comp_target_ordinal"),
+        CheckConstraint(
+            "target_kind IN ('temporary_result', 'catalogue_quarantine', "
+            "'catalogue_original', 'catalogue_derivative')",
+            name="ck_r7_comp_target_kind",
+        ),
+        CheckConstraint("intended_action = 'delete'", name="ck_r7_comp_target_action"),
+        CheckConstraint(
+            "state IN ('planned', 'deleting', 'deleted', 'already_absent', 'residual', "
+            "'blocked_current', 'cancelled')",
+            name="ck_r7_comp_target_state",
+        ),
+        CheckConstraint(
+            "outcome_code IS NULL OR outcome_code ~ '^[a-z0-9_]{1,80}$'",
+            name="ck_r7_comp_target_outcome",
+        ),
+        CheckConstraint("expected_byte_size > 0", name="ck_r7_comp_target_byte_size"),
+        CheckConstraint(
+            "expected_media_type IN ('image/jpeg', 'image/png', 'image/webp')",
+            name="ck_r7_comp_target_media_type",
+        ),
+        CheckConstraint("attempt_count >= 0", name="ck_r7_comp_target_attempts"),
+        CheckConstraint(
+            "(state IN ('planned', 'deleting') AND outcome_code IS NULL AND deleted_at IS NULL) "
+            "OR (state = 'deleted' AND outcome_code = 'deleted' AND deleted_at IS NOT NULL) "
+            "OR (state IN ('already_absent', 'residual', 'blocked_current', 'cancelled') "
+            "AND outcome_code IS NOT NULL AND deleted_at IS NULL)",
+            name="ck_r7_comp_target_outcome_shape",
+        ),
+        _sha256("expected_checksum"),
+        _sha256("processor_compatibility_fingerprint"),
+        _sha256("ownership_fingerprint"),
+        _sha256("target_fingerprint"),
+        _optional_sha256("observed_fingerprint"),
+        Index("ix_r7_comp_target_cleanup_state", "cleanup_event_id", "state", "ordinal"),
+        Index("ix_r7_comp_target_rollback_state", "rollback_event_id", "state", "ordinal"),
+        Index("ix_r7_comp_target_registration", "candidate_registration_id", "ordinal"),
+    )
+
+    cleanup_event_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("r7_cleanup_events.id", ondelete="RESTRICT")
+    )
+    rollback_event_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("r7_rollback_events.id", ondelete="RESTRICT")
+    )
+    job_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_media_recovery_jobs.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    candidate_registration_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("r7_candidate_registration_operations.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    catalogue_media_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("catalogue_media.id", ondelete="RESTRICT")
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+    target_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    protected_object_reference: Mapped[str] = mapped_column(String(500), nullable=False)
+    expected_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    expected_byte_size: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    expected_media_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    processor_compatibility_fingerprint: Mapped[bytes] = mapped_column(
+        LargeBinary(32), nullable=False
+    )
+    ownership_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    intended_action: Mapped[str] = mapped_column(String(16), nullable=False, default="delete")
+    target_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    state: Mapped[str] = mapped_column(String(24), nullable=False, default="planned")
+    outcome_code: Mapped[str | None] = mapped_column(String(80))
+    observed_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    attempt_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    last_attempt_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_transition_actor_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("r7_operation_actors.id", ondelete="RESTRICT")
+    )
+    last_audit_correlation_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    last_transition_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class R7StateTransitionAudit(Base):

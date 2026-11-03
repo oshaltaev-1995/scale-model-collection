@@ -108,7 +108,10 @@ def upgrade() -> None:
     op.create_check_constraint(
         "ck_r7_cleanup_closeout_shape",
         "r7_cleanup_events",
-        "target_count IS NULL OR (subject_facts_fingerprint IS NOT NULL AND "
+        "(resumes_cleanup_event_id IS NULL AND subject_facts_fingerprint IS NULL AND "
+        "processor_compatibility_fingerprint IS NULL AND chain_id IS NULL AND "
+        "chain_attempt_offset IS NULL AND chain_attempt_limit IS NULL) OR "
+        "(subject_facts_fingerprint IS NOT NULL AND "
         "octet_length(subject_facts_fingerprint) = 32 AND "
         "processor_compatibility_fingerprint IS NOT NULL AND "
         "octet_length(processor_compatibility_fingerprint) = 32 AND chain_id IS NOT NULL AND "
@@ -153,7 +156,10 @@ def upgrade() -> None:
     op.create_check_constraint(
         "ck_r7_rollback_closeout_shape",
         "r7_rollback_events",
-        "target_count IS NULL OR (subject_facts_fingerprint IS NOT NULL AND "
+        "(resumes_rollback_event_id IS NULL AND subject_facts_fingerprint IS NULL AND "
+        "processor_compatibility_fingerprint IS NULL AND chain_id IS NULL AND "
+        "chain_attempt_offset IS NULL AND chain_attempt_limit IS NULL) OR "
+        "(subject_facts_fingerprint IS NOT NULL AND "
         "octet_length(subject_facts_fingerprint) = 32 AND "
         "processor_compatibility_fingerprint IS NOT NULL AND "
         "octet_length(processor_compatibility_fingerprint) = 32 AND chain_id IS NOT NULL AND "

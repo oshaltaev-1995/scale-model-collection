@@ -31,17 +31,17 @@ from sqlalchemy.orm import Mapped, mapped_column
 from scale_model_collection.database import Base
 
 
-def _sha256(column: str) -> CheckConstraint:
+def _sha256(column: str, *, name: str | None = None) -> CheckConstraint:
     return CheckConstraint(
         f"octet_length({column}) = 32",
-        name=f"ck_{column}_sha256",
+        name=name or f"ck_{column}_sha256",
     )
 
 
-def _optional_sha256(column: str) -> CheckConstraint:
+def _optional_sha256(column: str, *, name: str | None = None) -> CheckConstraint:
     return CheckConstraint(
         f"{column} IS NULL OR octet_length({column}) = 32",
-        name=f"ck_{column}_sha256",
+        name=name or f"ck_{column}_sha256",
     )
 
 
@@ -1188,10 +1188,17 @@ class R7CleanupEvent(R7MutableMixin, Base):
             name="ck_r7_cleanup_state",
         ),
         CheckConstraint("target_count BETWEEN 1 AND 500", name="ck_r7_cleanup_target_count"),
-        CheckConstraint("chain_attempt_offset >= 0", name="ck_r7_cleanup_chain_offset"),
         CheckConstraint(
-            "chain_attempt_limit IN (3, 4) AND chain_attempt_offset < chain_attempt_limit",
-            name="ck_r7_cleanup_chain_limit",
+            "(resumes_cleanup_event_id IS NULL AND subject_facts_fingerprint IS NULL AND "
+            "processor_compatibility_fingerprint IS NULL AND chain_id IS NULL AND "
+            "chain_attempt_offset IS NULL AND chain_attempt_limit IS NULL) OR "
+            "(subject_facts_fingerprint IS NOT NULL AND "
+            "octet_length(subject_facts_fingerprint) = 32 AND "
+            "processor_compatibility_fingerprint IS NOT NULL AND "
+            "octet_length(processor_compatibility_fingerprint) = 32 AND chain_id IS NOT NULL "
+            "AND chain_attempt_offset >= 0 AND chain_attempt_limit IN (3, 4) AND "
+            "chain_attempt_offset < chain_attempt_limit)",
+            name="ck_r7_cleanup_closeout_shape",
         ),
         CheckConstraint(
             "resumes_cleanup_event_id IS NULL OR resumes_cleanup_event_id <> id",
@@ -1218,8 +1225,6 @@ class R7CleanupEvent(R7MutableMixin, Base):
         ),
         _sha256("request_fingerprint"),
         _sha256("target_manifest_fingerprint"),
-        _sha256("subject_facts_fingerprint"),
-        _sha256("processor_compatibility_fingerprint"),
         _optional_sha256("result_fingerprint"),
         _optional_sha256("last_transition_fingerprint"),
         Index("ix_r7_cleanup_job_state", "job_id", "state", "updated_at"),
@@ -1241,13 +1246,15 @@ class R7CleanupEvent(R7MutableMixin, Base):
     )
     idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     target_manifest_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
-    subject_facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    # Nullable only for immutable pre-R7G history.  Every R7G event is sealed by
+    # ck_r7_cleanup_closeout_shape plus authorization/target triggers.
+    subject_facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=True)
     processor_compatibility_fingerprint: Mapped[bytes] = mapped_column(
-        LargeBinary(32), nullable=False
+        LargeBinary(32), nullable=True
     )
-    chain_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
-    chain_attempt_offset: Mapped[int] = mapped_column(SmallInteger, nullable=False)
-    chain_attempt_limit: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    chain_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=True)
+    chain_attempt_offset: Mapped[int] = mapped_column(SmallInteger, nullable=True)
+    chain_attempt_limit: Mapped[int] = mapped_column(SmallInteger, nullable=True)
     target_count: Mapped[int] = mapped_column(Integer, nullable=False)
     reason_code: Mapped[str] = mapped_column(String(80), nullable=False)
     result_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
@@ -1277,10 +1284,17 @@ class R7RollbackEvent(R7MutableMixin, Base):
             "target_count IS NULL OR target_count BETWEEN 1 AND 500",
             name="ck_r7_rollback_target_count",
         ),
-        CheckConstraint("chain_attempt_offset >= 0", name="ck_r7_rollback_chain_offset"),
         CheckConstraint(
-            "chain_attempt_limit IN (3, 4) AND chain_attempt_offset < chain_attempt_limit",
-            name="ck_r7_rollback_chain_limit",
+            "(resumes_rollback_event_id IS NULL AND subject_facts_fingerprint IS NULL AND "
+            "processor_compatibility_fingerprint IS NULL AND chain_id IS NULL AND "
+            "chain_attempt_offset IS NULL AND chain_attempt_limit IS NULL) OR "
+            "(subject_facts_fingerprint IS NOT NULL AND "
+            "octet_length(subject_facts_fingerprint) = 32 AND "
+            "processor_compatibility_fingerprint IS NOT NULL AND "
+            "octet_length(processor_compatibility_fingerprint) = 32 AND chain_id IS NOT NULL "
+            "AND chain_attempt_offset >= 0 AND chain_attempt_limit IN (3, 4) AND "
+            "chain_attempt_offset < chain_attempt_limit)",
+            name="ck_r7_rollback_closeout_shape",
         ),
         CheckConstraint(
             "failure_code IS NULL OR failure_code ~ '^[a-z0-9_]{1,80}$'",
@@ -1303,8 +1317,6 @@ class R7RollbackEvent(R7MutableMixin, Base):
         ),
         _sha256("request_fingerprint"),
         _sha256("compensation_manifest_fingerprint"),
-        _sha256("subject_facts_fingerprint"),
-        _sha256("processor_compatibility_fingerprint"),
         _optional_sha256("result_fingerprint"),
         _optional_sha256("last_transition_fingerprint"),
         Index("ix_r7_rollback_job_state", "job_id", "state", "updated_at"),
@@ -1332,13 +1344,14 @@ class R7RollbackEvent(R7MutableMixin, Base):
     compensation_manifest_fingerprint: Mapped[bytes] = mapped_column(
         LargeBinary(32), nullable=False
     )
-    subject_facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    # Nullable only for immutable pre-R7G history; see the closeout-shape constraint.
+    subject_facts_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=True)
     processor_compatibility_fingerprint: Mapped[bytes] = mapped_column(
-        LargeBinary(32), nullable=False
+        LargeBinary(32), nullable=True
     )
-    chain_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
-    chain_attempt_offset: Mapped[int] = mapped_column(SmallInteger, nullable=False)
-    chain_attempt_limit: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    chain_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=True)
+    chain_attempt_offset: Mapped[int] = mapped_column(SmallInteger, nullable=True)
+    chain_attempt_limit: Mapped[int] = mapped_column(SmallInteger, nullable=True)
     reason_code: Mapped[str] = mapped_column(String(80), nullable=False)
     target_count: Mapped[int | None] = mapped_column(Integer)
     result_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
@@ -1381,11 +1394,11 @@ class R7OwnerRecoveryGrant(Base):
             "(state = 'consumed' AND consumed_at IS NOT NULL AND result_fingerprint IS NOT NULL)",
             name="ck_r7_owner_grant_consumption",
         ),
-        _sha256("manifest_fingerprint"),
-        _sha256("graph_fingerprint"),
-        _sha256("nonce_fingerprint"),
-        _sha256("grant_fingerprint"),
-        _optional_sha256("result_fingerprint"),
+        _sha256("manifest_fingerprint", name="ck_r7_owner_grant_manifest_fingerprint_sha256"),
+        _sha256("graph_fingerprint", name="ck_r7_owner_grant_graph_fingerprint_sha256"),
+        _sha256("nonce_fingerprint", name="ck_r7_owner_grant_nonce_fingerprint_sha256"),
+        _sha256("grant_fingerprint", name="ck_r7_owner_grant_grant_fingerprint_sha256"),
+        _optional_sha256("result_fingerprint", name="ck_r7_owner_grant_result_fingerprint_sha256"),
         Index("ix_r7_owner_grant_owner_created", "owner_user_id", "created_at"),
         Index("ix_r7_owner_grant_expiry", "state", "expires_at"),
     )

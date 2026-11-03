@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import importlib
+import os
 from contextlib import AsyncExitStack
 from types import ModuleType, SimpleNamespace
 from uuid import UUID, uuid4
@@ -12,6 +13,7 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text
+from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
 from tests.integration.test_private_media import MemoryStorage, NullEmail
 from tests.integration.test_r7_foundation import _transition
 from tests.integration.test_r7c_candidate_registration import _r7c_graph
@@ -50,6 +52,7 @@ from scale_model_collection.r7_review import (
     product_effect_counts,
     record_reviewer_recommendation,
 )
+from scale_model_collection.storage import ObjectStorage, S3ObjectStorage, StorageNotFound
 
 pytest_plugins = ("tests.integration.test_r7_foundation",)
 pytestmark = pytest.mark.integration
@@ -71,10 +74,15 @@ def _settings() -> Settings:
     )
 
 
-async def _processed_candidate(database) -> SimpleNamespace:  # type: ignore[no-untyped-def]
+async def _processed_candidate(
+    database,  # type: ignore[no-untyped-def]
+    *,
+    storage: ObjectStorage | None = None,
+    settings: Settings | None = None,
+) -> SimpleNamespace:
     api: ModuleType = importlib.import_module("scale_model_collection.r7_candidate_registration")
-    settings = _settings()
-    storage = MemoryStorage()
+    settings = settings or _settings()
+    storage = storage or MemoryStorage()
     graph = await _r7c_graph(database, api, storage)
     registration = await api.R7CandidateRegistrationService(
         database.sessions, storage, settings
@@ -340,6 +348,8 @@ async def test_r7f_concurrent_recommendations_form_one_linear_chain_and_role_rev
         async with r7_database.sessions.begin() as session:
             return await record_reviewer_recommendation(
                 session,
+                storage=fixture.storage,
+                settings=fixture.settings,
                 registration_id=fixture.registration_id,
                 reviewer_user_id=user_id,
                 expected_review_fingerprint=context.fingerprint,
@@ -377,6 +387,8 @@ async def test_r7f_concurrent_recommendations_form_one_linear_chain_and_role_rev
         with pytest.raises(R7ReviewError, match="reviewer_authority_denied"):
             await record_reviewer_recommendation(
                 session,
+                storage=fixture.storage,
+                settings=fixture.settings,
                 registration_id=fixture.registration_id,
                 reviewer_user_id=first_reviewer,
                 expected_review_fingerprint=context.fingerprint,
@@ -400,6 +412,8 @@ async def test_r7f_v1_and_tampered_media_fail_closed_without_mutation(
         with pytest.raises(R7ReviewError, match="review_media_stale"):
             await record_reviewer_recommendation(
                 session,
+                storage=fixture.storage,
+                settings=fixture.settings,
                 registration_id=fixture.registration_id,
                 reviewer_user_id=reviewer_id,
                 expected_review_fingerprint=context.fingerprint,
@@ -506,6 +520,8 @@ async def test_r7f_same_request_session_reloads_revoked_reviewer_before_lookup_o
             with pytest.raises(R7ReviewError, match="reviewer_authority_denied"):
                 await record_reviewer_recommendation(
                     request_session,
+                    storage=fixture.storage,
+                    settings=fixture.settings,
                     registration_id=uuid4(),
                     reviewer_user_id=reviewer_id,
                     expected_review_fingerprint=b"r" * 32,
@@ -556,6 +572,8 @@ async def test_r7f_same_request_session_reloads_owner_role_status_and_deletion(
             with pytest.raises(R7ReviewError, match=expected_code):
                 await assert_r7_owner_action_current(
                     request_session,
+                    storage=fixture.storage,
+                    settings=fixture.settings,
                     media_id=uuid4(),
                     owner_user_id=fixture.owner_id,
                     expected_review_fingerprint=b"o" * 32,
@@ -654,6 +672,131 @@ async def test_r7f_actual_object_overwrite_delete_matrix_fails_closed_for_all_mu
         }
 
 
+async def test_r7f_real_garage_overwrite_delete_matrix_fails_closed_for_all_mutations(
+    r7_database,
+) -> None:  # type: ignore[no-untyped-def]
+    bucket = isolated_s3_bucket()
+    endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
+    access_key = os.getenv("SMC_S3_ACCESS_KEY")
+    secret_key = os.getenv("SMC_S3_SECRET_KEY")
+    if not endpoint or not access_key or not secret_key:
+        pytest.skip("configure the isolated Garage service for R7F.1 byte-integrity proof")
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(isolated_database_url()),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+        worker_id=f"r7f1-garage-worker-{uuid4()}",
+        worker_lease_seconds=10,
+        s3_endpoint_url=AnyHttpUrl(endpoint),
+        s3_public_endpoint_url=AnyHttpUrl(os.getenv("SMC_S3_PUBLIC_ENDPOINT_URL", endpoint)),
+        s3_region=os.getenv("SMC_S3_REGION", "garage"),
+        s3_bucket=bucket,
+        s3_access_key=SecretStr(access_key),
+        s3_secret_key=SecretStr(secret_key),
+        s3_manage_bucket=True,
+    )
+    storage = S3ObjectStorage(settings)
+    await storage.ensure_bucket(allowed_origin=ORIGIN)
+    fixture = await _processed_candidate(r7_database, storage=storage, settings=settings)
+    reviewer_id = await _role_user(r7_database, reviewer=True)
+    app = create_app(settings=settings, database=r7_database, storage=storage)
+
+    async with r7_database.sessions() as session:
+        context = await build_r7_review_context(session, registration_id=fixture.registration_id)
+        media = await session.get(CatalogueMedia, fixture.media_id)
+        derivatives = list(
+            await session.scalars(
+                select(CatalogueMediaDerivative)
+                .where(CatalogueMediaDerivative.catalogue_media_id == fixture.media_id)
+                .order_by(CatalogueMediaDerivative.kind)
+            )
+        )
+        assert media is not None and media.original_storage_key is not None
+        exact_objects = [
+            (media.original_storage_key, media.detected_media_type or "image/jpeg"),
+            *((row.storage_key, row.media_type) for row in derivatives),
+        ]
+        cleanup_keys = [fixture.temp_key, media.quarantine_storage_key]
+        cleanup_keys.extend(key for key, _content_type in exact_objects)
+        baseline_audits = int(
+            await session.scalar(select(func.count()).select_from(AuditEvent)) or 0
+        )
+
+    try:
+        async with AsyncExitStack() as stack:
+            reviewer, reviewer_headers = await _authenticated_client(
+                stack,
+                app=app,
+                database=r7_database,
+                settings=settings,
+                user_id=reviewer_id,
+            )
+            owner, owner_headers = await _authenticated_client(
+                stack,
+                app=app,
+                database=r7_database,
+                settings=settings,
+                user_id=fixture.owner_id,
+            )
+            for key, content_type in exact_objects:
+                original = await storage.get(key=key)
+                same_size_tamper = bytes([original[0] ^ 1]) + original[1:]
+                assert len(same_size_tamper) == len(original)
+                for replacement in (same_size_tamper, None):
+                    if replacement is None:
+                        await storage.delete(key=key)
+                    else:
+                        await storage.put(key=key, body=replacement, content_type=content_type)
+                    try:
+                        recommendation = await reviewer.post(
+                            f"/api/v1/catalogue/review/r7-candidates/{fixture.registration_id}/recommendations",
+                            headers=reviewer_headers,
+                            json={
+                                "review_fingerprint": context.fingerprint.hex(),
+                                "outcome": "needs_owner_review",
+                                "reason": "Garage bytes must match the sealed candidate.",
+                            },
+                        )
+                        assert recommendation.status_code == 409, recommendation.text
+                        for action in ("approve", "reject"):
+                            response = await owner.post(
+                                f"/api/v1/catalogue/review/media/{fixture.media_id}/{action}",
+                                headers=owner_headers,
+                                json={
+                                    "review_fingerprint": context.fingerprint.hex(),
+                                    "reason": "Garage bytes must match the sealed candidate.",
+                                },
+                            )
+                            assert response.status_code == 409, response.text
+                    finally:
+                        await storage.put(key=key, body=original, content_type=content_type)
+
+        async with r7_database.sessions() as session:
+            assert (
+                await session.scalar(select(func.count()).select_from(R7ReviewerRecommendation))
+                == 0
+            )
+            assert (
+                int(await session.scalar(select(func.count()).select_from(AuditEvent)) or 0)
+                == baseline_audits
+            )
+            assert await product_effect_counts(session, fixture.item_id) == {
+                "selections": 0,
+                "suitability": 0,
+                "publications": 0,
+            }
+    finally:
+        for key in cleanup_keys:
+            await storage.delete(key=key)
+        for key in cleanup_keys:
+            with pytest.raises(StorageNotFound):
+                await storage.head(key=key)
+
+
 async def test_r7f_reject_does_not_enqueue_generic_cleanup_and_terminal_history_remains_readable(
     r7_database,
 ) -> None:  # type: ignore[no-untyped-def]
@@ -710,7 +853,12 @@ async def test_r7f_reject_does_not_enqueue_generic_cleanup_and_terminal_history_
             )
 
         async with r7_database.sessions.begin() as session:
-            actor = await session.get(R7OperationActor, fixture.service_job_actor_id)
+            actor = await session.scalar(
+                select(R7OperationActor).where(
+                    R7OperationActor.operation_kind == R7OperationKind.JOB_TRANSITION,
+                    R7OperationActor.non_user_identity == "r7-orchestrator",
+                )
+            )
             job = await session.get(R7MediaRecoveryJob, fixture.job_id)
             assert actor is not None and job is not None
             await R7FoundationRepository().transition(

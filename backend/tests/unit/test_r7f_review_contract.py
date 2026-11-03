@@ -30,9 +30,7 @@ def test_r7f_review_context_contract_is_versioned_and_v2_only() -> None:
         ("Line one\nLine two", "Line one Line two"),
     ],
 )
-def test_r7f_recommendation_reason_is_bounded_and_normalized(
-    value: str, expected: str
-) -> None:
+def test_r7f_recommendation_reason_is_bounded_and_normalized(value: str, expected: str) -> None:
     module = _review_module()
 
     assert module.normalize_recommendation_reason(value) == expected
@@ -65,4 +63,3 @@ def test_r7f_outcomes_are_an_exact_advisory_allowlist() -> None:
     )
     with pytest.raises(module.R7ReviewError, match="recommendation_outcome_invalid"):
         module.validate_recommendation_outcome("approve")
-

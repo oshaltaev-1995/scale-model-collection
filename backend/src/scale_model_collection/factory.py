@@ -87,6 +87,7 @@ from scale_model_collection.api.public_exchange import (
 )
 from scale_model_collection.api.public_profiles import owner_router as public_profile_owner_router
 from scale_model_collection.api.public_profiles import public_router as public_profile_public_router
+from scale_model_collection.api.r7_review import router as r7_review_router
 from scale_model_collection.api.reactions import router as reactions_router
 from scale_model_collection.api.runtime_capabilities import router as runtime_capabilities_router
 from scale_model_collection.api.saved_content import router as saved_content_router
@@ -195,6 +196,7 @@ def create_app(
     app.include_router(catalogue_media_collector_router)
     # Keep the fixed audit paths ahead of the legacy /review/media/{media_id} route.
     app.include_router(catalogue_media_audit_router)
+    app.include_router(r7_review_router)
     app.include_router(catalogue_media_reviewer_router)
     app.include_router(catalogue_quick_publish_router)
     app.include_router(catalogue_timeline_router)

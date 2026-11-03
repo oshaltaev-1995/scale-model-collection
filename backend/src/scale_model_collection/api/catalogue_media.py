@@ -58,6 +58,10 @@ from scale_model_collection.models import (
     JobStatus,
     User,
 )
+from scale_model_collection.r7_review import (
+    R7ReviewError,
+    assert_r7_owner_action_current,
+)
 from scale_model_collection.security import encrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage, StorageError, StorageNotFound
 
@@ -730,6 +734,28 @@ def _assert_review_current(row: CatalogueMedia, fingerprint: str) -> None:
         raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_STALE")
 
 
+async def _assert_owner_review_current(
+    session: AsyncSession,
+    *,
+    media_id: UUID,
+    owner_user_id: UUID,
+    fingerprint: str,
+) -> bool:
+    expected = _expected_fingerprint(fingerprint)
+    try:
+        context = await assert_r7_owner_action_current(
+            session,
+            media_id=media_id,
+            owner_user_id=owner_user_id,
+            expected_review_fingerprint=expected,
+        )
+    except R7ReviewError as exc:
+        if exc.code == "owner_scope_denied":
+            raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_FOUND") from exc
+        raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_STALE") from exc
+    return context is not None
+
+
 @collector_router.post(
     "/items/{catalogue_item_id}/upload-intent",
     response_model=CatalogueMediaUploadIntentResponse,
@@ -1309,18 +1335,26 @@ async def approve_catalogue_media(
 ) -> CatalogueMediaSubmissionResponse:
     try:
         async with session.begin():
+            r7_candidate = await _assert_owner_review_current(
+                session,
+                media_id=media_id,
+                owner_user_id=auth.user.id,
+                fingerprint=payload.review_fingerprint,
+            )
             row = await _review_submission(session, media_id=media_id, lock=True)
             if row.submitter_user_id == auth.user.id and not auth.user.is_owner_admin:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_SELF_REVIEW_FORBIDDEN")
-            if row.processing_status == CatalogueMediaStatus.APPROVED:
+            if not r7_candidate:
                 _assert_review_current(row, payload.review_fingerprint)
+            if row.processing_status == CatalogueMediaStatus.APPROVED:
+                pass
             elif row.processing_status == CatalogueMediaStatus.DUPLICATE:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_EXACT_DUPLICATE")
             elif row.processing_status != CatalogueMediaStatus.PENDING_REVIEW:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_NOT_PENDING")
             else:
-                await _assert_illustration_candidate_actionable(session, row)
-                _assert_review_current(row, payload.review_fingerprint)
+                if not r7_candidate:
+                    await _assert_illustration_candidate_actionable(session, row)
                 derivative_kinds = set(
                     await session.scalars(
                         select(CatalogueMediaDerivative.kind).where(
@@ -1377,6 +1411,12 @@ async def reject_catalogue_media(
 ) -> CatalogueMediaSubmissionResponse:
     try:
         async with session.begin():
+            r7_candidate = await _assert_owner_review_current(
+                session,
+                media_id=media_id,
+                owner_user_id=auth.user.id,
+                fingerprint=payload.review_fingerprint,
+            )
             row = await _review_submission(session, media_id=media_id, lock=True)
             if row.submitter_user_id == auth.user.id and not auth.user.is_owner_admin:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_SELF_REVIEW_FORBIDDEN")
@@ -1385,8 +1425,9 @@ async def reject_catalogue_media(
                 CatalogueMediaStatus.DUPLICATE,
             }:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_NOT_PENDING")
-            await _assert_illustration_candidate_actionable(session, row)
-            _assert_review_current(row, payload.review_fingerprint)
+            if not r7_candidate:
+                _assert_review_current(row, payload.review_fingerprint)
+                await _assert_illustration_candidate_actionable(session, row)
             row.processing_status = CatalogueMediaStatus.REJECTED
             row.is_primary = False
             review_row(row, reviewer_user_id=auth.user.id, reason=payload.reason)

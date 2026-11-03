@@ -108,9 +108,7 @@ async def _run(args: argparse.Namespace) -> int:
         if args.command == "authorize":
             _require_confirmation(args, CONFIRMATION)
             resume_id = (
-                _uuid(args.resumes_event_id, "resumes-event-id")
-                if args.resumes_event_id
-                else None
+                _uuid(args.resumes_event_id, "resumes-event-id") if args.resumes_event_id else None
             )
             results = await service.authorize(
                 _manifest(args.manifest),

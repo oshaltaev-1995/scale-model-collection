@@ -43,6 +43,10 @@ def test_r7f_recommendation_reason_is_bounded_and_normalized(value: str, expecte
         "   ",
         "contains\x00control",
         "contains\x1fcontrol",
+        "contains\u202eoverride",
+        "contains\u2066isolate",
+        "contains\u200bzero-width",
+        "contains\ud800surrogate",
         "x" * 1001,
     ],
 )
@@ -53,6 +57,22 @@ def test_r7f_recommendation_reason_rejects_empty_controlled_or_oversized_text(
 
     with pytest.raises(module.R7ReviewError, match="recommendation_reason_invalid"):
         module.normalize_recommendation_reason(value)
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("Проверена точная модель и изображение.", "Проверена точная модель и изображение."),
+        ("Checked\twith   safe spaces.", "Checked with safe spaces."),
+    ],
+)
+def test_r7f_recommendation_reason_keeps_normal_ru_en_unicode_and_safe_spacing(
+    value: str,
+    expected: str,
+) -> None:
+    module = _review_module()
+
+    assert module.normalize_recommendation_reason(value) == expected
 
 
 def test_r7f_outcomes_are_an_exact_advisory_allowlist() -> None:

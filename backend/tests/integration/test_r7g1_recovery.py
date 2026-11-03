@@ -1064,17 +1064,62 @@ async def test_grant_and_authorization_lock_and_revalidate_exact_graph(
         entered = asyncio.Event()
         release = asyncio.Event()
         update_started = asyncio.Event()
+        locking_backend_pid: int | None = None
         original_assess = service._assess_manifest
 
         async def paused_assessment(session, parsed):  # type: ignore[no-untyped-def]
+            nonlocal locking_backend_pid
             result = await original_assess(session, parsed)
+            backend_pid = await session.scalar(text("SELECT pg_backend_pid()"))
+            assert isinstance(backend_pid, int)
+            locking_backend_pid = backend_pid
             entered.set()
             await release.wait()
             return result
 
         monkeypatch.setattr(service, "_assess_manifest", paused_assessment)
         operation_task = asyncio.create_task(operation())
-        await entered.wait()
+        entered_task = asyncio.create_task(entered.wait())
+        done, _pending = await asyncio.wait(
+            {operation_task, entered_task},
+            timeout=5,
+            return_when=asyncio.FIRST_COMPLETED,
+        )
+        if operation_task in done:
+            entered_task.cancel()
+            await operation_task
+        if entered_task not in done:
+            operation_task.cancel()
+            await asyncio.gather(operation_task, return_exceptions=True)
+            pytest.fail("authorization did not reach the locked assessment boundary")
+        await entered_task
+        assert locking_backend_pid is not None
+        async with r7_database.sessions() as observer:
+            locked_relations = set(
+                await observer.scalars(
+                    text(
+                        "SELECT c.relname FROM pg_locks l "
+                        "JOIN pg_class c ON c.oid = l.relation "
+                        "WHERE l.pid = :pid AND l.granted AND l.mode = 'RowShareLock'"
+                    ),
+                    {"pid": locking_backend_pid},
+                )
+            )
+        assert {
+            "users",
+            "sessions",
+            "catalogue_items",
+            "r7_media_recovery_jobs",
+            "r7_subject_identity_versions",
+            "r7_candidate_registration_operations",
+            "r7_generation_packets",
+            "r7_generation_packet_references",
+            "r7_source_reference_versions",
+            "r7_rights_dispositions",
+            "r7_external_result_receipts",
+            "r7_technical_qa_results",
+            "r7_factual_visual_qa_results",
+        } <= locked_relations
 
         async def change_item() -> None:
             async with r7_database.sessions.begin() as concurrent:

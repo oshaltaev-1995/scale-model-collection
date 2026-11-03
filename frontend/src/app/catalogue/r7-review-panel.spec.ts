@@ -74,6 +74,22 @@ describe('R7ReviewPanel', () => {
     expect(api.rejectR7Candidate).not.toHaveBeenCalled();
   });
 
+  it('moves focus only after the rendered detail is settled', async () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      frames.push(callback);
+      return frames.length;
+    });
+    const harness = await RouterTestingHarness.create('/r7');
+    harness.detectChanges();
+    harness.routeNativeElement?.querySelector<HTMLButtonElement>('.candidate-card button')?.click();
+    await vi.waitFor(() => expect(api.getR7ReviewCandidate).toHaveBeenCalledOnce());
+    harness.detectChanges();
+
+    for (let index = 0; frames.length && index < 20; index += 1) frames.shift()?.(0);
+    expect(document.activeElement?.id).toBe('r7-review-detail-heading');
+  });
+
   it('lets the bound Owner make an explicit decision without manufacturing a recommendation', async () => {
     api.getR7ReviewCandidate.mockReturnValue(
       of(

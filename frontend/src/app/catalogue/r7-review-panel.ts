@@ -285,9 +285,7 @@ export class R7ReviewPanel implements OnInit, OnDestroy {
         next: (detail) => {
           if (generation !== this.detailGeneration) return;
           this.detail.set(detail);
-          this.focusFrame = window.requestAnimationFrame(() => {
-            document.querySelector<HTMLElement>('#r7-review-detail-heading')?.focus();
-          });
+          this.scheduleFocus('#r7-review-detail-heading');
         },
         error: (error) => {
           if (generation === this.detailGeneration) this.error.set(this.api.errorMessage(error));
@@ -298,8 +296,16 @@ export class R7ReviewPanel implements OnInit, OnDestroy {
   private restoreQueueFocus(): void {
     const registrationId = this.focusRegistrationId;
     if (!registrationId) return;
+    this.scheduleFocus(`#r7-review-row-${registrationId}`);
+  }
+
+  private scheduleFocus(selector: string): void {
+    if (this.focusFrame !== null) window.cancelAnimationFrame(this.focusFrame);
     this.focusFrame = window.requestAnimationFrame(() => {
-      document.querySelector<HTMLElement>(`#r7-review-row-${registrationId}`)?.focus();
+      this.focusFrame = window.requestAnimationFrame(() => {
+        this.focusFrame = null;
+        document.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+      });
     });
   }
 

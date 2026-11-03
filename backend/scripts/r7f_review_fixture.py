@@ -1,0 +1,414 @@
+"""Create a bounded R7F browser fixture in an isolated test stack.
+
+The fixture deliberately reuses the real R7C graph builder, registration service,
+S3-compatible storage and the ordinary media worker.  It never calls a provider.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import importlib
+import io
+import json
+import os
+from collections.abc import Mapping
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import cast
+from uuid import UUID, uuid4
+
+from PIL import Image
+from sqlalchemy import func, select, text
+from sqlalchemy.engine import make_url
+
+from scale_model_collection.catalogue_media import catalogue_media_keys
+from scale_model_collection.config import Settings
+from scale_model_collection.database import Database
+from scale_model_collection.legal import PRIVACY_POLICY_VERSION, TERMS_VERSION
+from scale_model_collection.models import (
+    CatalogueItemMediaDecision,
+    CatalogueItemMediaSelection,
+    CatalogueMedia,
+    CatalogueMediaDerivative,
+    CatalogueMediaItemPublication,
+    Collection,
+    LegalAcceptance,
+    User,
+    UserStatus,
+)
+from scale_model_collection.r7_candidate_registration import R7CandidateRegistrationService
+from scale_model_collection.r7_models import (
+    R7CandidateRegistrationOperation,
+    R7ReviewerRecommendation,
+)
+from scale_model_collection.security import hash_password, utcnow
+from scale_model_collection.storage import S3ObjectStorage
+
+PASSWORD = "bounded R7F browser passphrase"  # noqa: S105 - isolated synthetic account
+REVIEWER_EMAIL = "r7f-reviewer@example.test"
+ORDINARY_EMAIL = "r7f-ordinary@example.test"
+OWNER_EMAILS = {
+    "approve": "r7f-owner-approve@example.test",
+    "reject": "r7f-owner-reject@example.test",
+    "tampered": "r7f-owner-tampered@example.test",
+}
+
+
+def _write_manifest(path: Path, manifest: Mapping[str, object]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def _jpeg(colour: str) -> bytes:
+    # The authoritative R7 graph fixture records these exact dimensions.
+    image = Image.new("RGB", (120, 80), colour)
+    output = io.BytesIO()
+    image.save(output, format="JPEG", quality=92)
+    return output.getvalue()
+
+
+def _guarded_database_url() -> str:
+    value = os.environ.get("SMC_DATABASE_URL", "")
+    parsed = make_url(value)
+    if os.environ.get("SMC_R7F_REAL_REVIEW") != "1":
+        raise RuntimeError("R7F fixture requires SMC_R7F_REAL_REVIEW=1")
+    if os.environ.get("SMC_RUN_DATABASE_TESTS") != "1":
+        raise RuntimeError("R7F fixture requires SMC_RUN_DATABASE_TESTS=1")
+    if os.environ.get("SMC_ENVIRONMENT") != "test":
+        raise RuntimeError("R7F fixture requires SMC_ENVIRONMENT=test")
+    if parsed.drivername != "postgresql+psycopg" or not (parsed.database or "").endswith("_test"):
+        raise RuntimeError("R7F fixture requires an isolated PostgreSQL *_test database")
+    bucket = os.environ.get("SMC_S3_BUCKET", "")
+    if not bucket.endswith(("-test", "_test")) or "r7f" not in bucket.casefold():
+        raise RuntimeError("R7F fixture requires an R7F-owned test bucket")
+    return value
+
+
+async def _create_role_user(
+    database: Database,
+    settings: Settings,
+    *,
+    email: str,
+    reviewer: bool,
+) -> UUID:
+    user_id, collection_id = uuid4(), uuid4()
+    now = utcnow()
+    async with database.sessions.begin() as session:
+        await session.execute(text("SET CONSTRAINTS ALL DEFERRED"))
+        session.add(
+            User(
+                id=user_id,
+                default_collection_id=collection_id,
+                email=email,
+                password_hash=hash_password(PASSWORD, settings),
+                email_verified_at=now,
+                preferred_locale="en",
+                preferred_currency="EUR",
+                status=UserStatus.ACTIVE,
+                is_catalogue_reviewer=reviewer,
+                is_owner_admin=False,
+                closed_alpha_participant=True,
+                onboarding_version=1,
+                onboarding_outcome="skipped",
+                onboarding_completed_at=now,
+            )
+        )
+        await session.flush()
+        session.add_all(
+            [
+                Collection(
+                    id=collection_id,
+                    owner_user_id=user_id,
+                    name=f"R7F {email.split('@', 1)[0]}",
+                    slug=f"r7f-{user_id}",
+                    is_default=True,
+                ),
+                LegalAcceptance(
+                    user_id=user_id,
+                    document_type="terms",
+                    document_version=TERMS_VERSION,
+                ),
+                LegalAcceptance(
+                    user_id=user_id,
+                    document_type="privacy_notice",
+                    document_version=PRIVACY_POLICY_VERSION,
+                ),
+            ]
+        )
+    return user_id
+
+
+async def _prepare_owner(
+    database: Database,
+    settings: Settings,
+    *,
+    owner_id: UUID,
+    label: str,
+) -> None:
+    now = utcnow()
+    async with database.sessions.begin() as session:
+        owner = await session.get(User, owner_id, with_for_update=True)
+        if owner is None:
+            raise RuntimeError("R7F graph owner disappeared before fixture preparation")
+        owner.email = OWNER_EMAILS[label]
+        owner.password_hash = hash_password(PASSWORD, settings)
+        owner.email_verified_at = now
+        owner.preferred_locale = "en"
+        owner.status = UserStatus.ACTIVE
+        owner.is_owner_admin = True
+        owner.is_catalogue_reviewer = False
+        owner.closed_alpha_participant = True
+        owner.onboarding_version = 1
+        owner.onboarding_outcome = "skipped"
+        owner.onboarding_completed_at = now
+        session.add_all(
+            [
+                LegalAcceptance(
+                    user_id=owner_id,
+                    document_type="terms",
+                    document_version=TERMS_VERSION,
+                ),
+                LegalAcceptance(
+                    user_id=owner_id,
+                    document_type="privacy_notice",
+                    document_version=PRIVACY_POLICY_VERSION,
+                ),
+            ]
+        )
+
+
+async def _wait_for_processing(database: Database, media_ids: list[UUID]) -> None:
+    deadline = asyncio.get_running_loop().time() + 120
+    while True:
+        async with database.sessions() as session:
+            rows = list(
+                await session.scalars(
+                    select(CatalogueMedia).where(CatalogueMedia.id.in_(media_ids))
+                )
+            )
+        states = {row.id: row.processing_status for row in rows}
+        if all(states.get(media_id) == "pending_review" for media_id in media_ids):
+            return
+        if any(state in {"failed", "rejected", "duplicate"} for state in states.values()):
+            raise RuntimeError(f"R7F media processing failed: {states}")
+        if asyncio.get_running_loop().time() >= deadline:
+            raise TimeoutError(f"R7F media processing did not settle: {states}")
+        await asyncio.sleep(0.5)
+
+
+async def _zero_product_effects(database: Database, item_id: UUID) -> dict[str, int]:
+    async with database.sessions() as session:
+        return {
+            "selections": int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueItemMediaSelection)
+                    .where(CatalogueItemMediaSelection.catalogue_item_id == item_id)
+                )
+                or 0
+            ),
+            "suitability": int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueItemMediaDecision)
+                    .where(CatalogueItemMediaDecision.catalogue_item_id == item_id)
+                )
+                or 0
+            ),
+            "publications": int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueMediaItemPublication)
+                    .where(CatalogueMediaItemPublication.catalogue_item_id == item_id)
+                )
+                or 0
+            ),
+        }
+
+
+async def _seed(manifest_path: Path) -> None:
+    settings = Settings()
+    database = Database(_guarded_database_url())
+    storage = S3ObjectStorage(settings)
+    try:
+        await storage.ensure_bucket(allowed_origin=str(settings.public_app_url).rstrip("/"))
+        reviewer_id = await _create_role_user(
+            database, settings, email=REVIEWER_EMAIL, reviewer=True
+        )
+        ordinary_id = await _create_role_user(
+            database, settings, email=ORDINARY_EMAIL, reviewer=False
+        )
+        candidates: dict[str, dict[str, object]] = {}
+        registrations = []
+        colours = {"approve": "#a65a44", "reject": "#61737d", "tampered": "#b98a4b"}
+        graph_builder = importlib.import_module(
+            "tests.integration.test_r7c_candidate_registration"
+        )._r7c_graph
+        for label in ("approve", "reject", "tampered"):
+            graph = await graph_builder(
+                database,
+                __import__("scale_model_collection.r7_candidate_registration", fromlist=["unused"]),
+                storage,
+                body=_jpeg(colours[label]),
+            )
+            await _prepare_owner(
+                database,
+                settings,
+                owner_id=graph.owner_id,
+                label=label,
+            )
+            result = await R7CandidateRegistrationService(
+                database.sessions, storage, settings
+            ).register(graph.command)
+            registrations.append((label, graph, result))
+
+        media_ids = [result.catalogue_media_id for _label, _graph, result in registrations]
+        await _wait_for_processing(database, media_ids)
+
+        # The third candidate intentionally changes after processing.  The persisted R7
+        # registration remains immutable; both queue/detail and Owner mutation must fail closed.
+        tampered_result = registrations[2][2]
+        async with database.sessions.begin() as session:
+            tampered = await session.get(
+                CatalogueMedia, tampered_result.catalogue_media_id, with_for_update=True
+            )
+            if tampered is None:
+                raise RuntimeError("R7F tamper candidate disappeared")
+            tampered.attribution_required = True
+            tampered.public_attribution = "R7F tamper sentinel — must never be accepted"
+
+        for label, graph, result in registrations:
+            async with database.sessions() as session:
+                derivatives = list(
+                    await session.scalars(
+                        select(CatalogueMediaDerivative).where(
+                            CatalogueMediaDerivative.catalogue_media_id == result.catalogue_media_id
+                        )
+                    )
+                )
+                operation = await session.get(
+                    R7CandidateRegistrationOperation, result.registration_id
+                )
+                media = await session.get(CatalogueMedia, result.catalogue_media_id)
+                if operation is None or media is None:
+                    raise RuntimeError("R7F registration did not retain its exact media")
+            _quarantine, original, expected_derivatives = catalogue_media_keys(
+                result.catalogue_media_id, graph.owner_id
+            )
+            candidates[label] = {
+                "owner_email": OWNER_EMAILS[label],
+                "owner_id": str(graph.owner_id),
+                "item_id": str(graph.item_id),
+                "job_id": str(graph.job_id),
+                "registration_id": str(result.registration_id),
+                "media_id": str(result.catalogue_media_id),
+                "processing_job_id": str(result.processing_job_id),
+                "media_status": media.processing_status,
+                "object_keys": sorted(
+                    {
+                        original,
+                        *expected_derivatives.values(),
+                        *(row.storage_key for row in derivatives),
+                    }
+                ),
+                "temporary_object_key": graph.temp_key,
+                "product_effects_before_review": await _zero_product_effects(
+                    database, graph.item_id
+                ),
+            }
+
+        manifest = {
+            "schema": "r7f-real-review-fixture-v1",
+            "created_at": datetime.now(UTC).isoformat(),
+            "password": PASSWORD,
+            "reviewer": {"id": str(reviewer_id), "email": REVIEWER_EMAIL},
+            "ordinary": {"id": str(ordinary_id), "email": ORDINARY_EMAIL},
+            "candidates": candidates,
+        }
+        await asyncio.to_thread(_write_manifest, manifest_path, manifest)
+        print(json.dumps({"status": "seeded", "manifest": str(manifest_path)}), flush=True)
+    finally:
+        await database.dispose()
+
+
+def _read_manifest(path: Path) -> dict[str, object]:
+    return cast(dict[str, object], json.loads(path.read_text(encoding="utf-8")))
+
+
+async def _verify(manifest_path: Path) -> None:
+    settings = Settings()
+    database = Database(_guarded_database_url())
+    storage = S3ObjectStorage(settings)
+    try:
+        manifest = await asyncio.to_thread(_read_manifest, manifest_path)
+        raw_candidates = manifest.get("candidates")
+        if not isinstance(raw_candidates, dict):
+            raise RuntimeError("R7F manifest has no candidate map")
+        verified: dict[str, object] = {}
+        for label, expected_status in (
+            ("approve", "approved"),
+            ("reject", "rejected"),
+            ("tampered", "pending_review"),
+        ):
+            row = raw_candidates.get(label)
+            if not isinstance(row, dict):
+                raise RuntimeError(f"R7F manifest is missing {label}")
+            registration_id = UUID(str(row["registration_id"]))
+            media_id = UUID(str(row["media_id"]))
+            item_id = UUID(str(row["item_id"]))
+            async with database.sessions() as session:
+                registration = await session.get(R7CandidateRegistrationOperation, registration_id)
+                media = await session.get(CatalogueMedia, media_id)
+                recommendation_count = int(
+                    await session.scalar(
+                        select(func.count())
+                        .select_from(R7ReviewerRecommendation)
+                        .where(
+                            R7ReviewerRecommendation.candidate_registration_id == registration_id
+                        )
+                    )
+                    or 0
+                )
+            if registration is None or registration.catalogue_media_id != media_id:
+                raise RuntimeError(f"R7F {label} registration identity changed")
+            if media is None or media.processing_status != expected_status:
+                raise RuntimeError(
+                    f"R7F {label} media state is {getattr(media, 'processing_status', None)!r}"
+                )
+            if label != "tampered" and recommendation_count != 1:
+                raise RuntimeError(
+                    f"R7F {label} recommendation count is {recommendation_count}, expected 1"
+                )
+            effects = await _zero_product_effects(database, item_id)
+            if any(effects.values()):
+                raise RuntimeError(f"R7F {label} created product effects: {effects}")
+            object_keys = row.get("object_keys")
+            if not isinstance(object_keys, list):
+                raise RuntimeError(f"R7F {label} object-key manifest is invalid")
+            for key in object_keys:
+                await storage.head(key=str(key))
+            verified[label] = {
+                "media_status": media.processing_status,
+                "recommendation_count": recommendation_count,
+                "product_effects": effects,
+                "retained_object_count": len(object_keys),
+            }
+        print(json.dumps({"status": "verified", "candidates": verified}), flush=True)
+    finally:
+        await database.dispose()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=("seed", "verify"))
+    parser.add_argument("--manifest", type=Path, required=True)
+    args = parser.parse_args()
+    if args.command == "seed":
+        asyncio.run(_seed(args.manifest))
+    else:
+        asyncio.run(_verify(args.manifest))
+
+
+if __name__ == "__main__":
+    main()

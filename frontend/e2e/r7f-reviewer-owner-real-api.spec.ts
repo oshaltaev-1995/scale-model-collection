@@ -1,0 +1,350 @@
+import AxeBuilder from '@axe-core/playwright';
+import { Browser, BrowserContext, expect, Locator, Page, test } from '@playwright/test';
+import { mkdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+import { englishOrigin, russianOrigin } from './environment';
+
+interface CandidateFixture {
+  owner_email: string;
+  owner_id: string;
+  item_id: string;
+  job_id: string;
+  registration_id: string;
+  media_id: string;
+}
+
+interface R7FFixture {
+  password: string;
+  reviewer: { id: string; email: string };
+  ordinary: { id: string; email: string };
+  candidates: Record<'approve' | 'reject' | 'tampered', CandidateFixture>;
+}
+
+const gatewayOrigin = new URL(englishOrigin).origin;
+const fixturePath = process.env['SMC_R7F_FIXTURE_MANIFEST'];
+const evidenceDirectory = process.env['SMC_R7F_SCREENSHOTS'];
+
+test.describe.configure({ mode: 'serial' });
+test.skip(
+  process.env['SMC_R7F_REAL_REVIEW'] !== '1' || !fixturePath,
+  'requires the guarded R7F PostgreSQL/Garage/worker fixture',
+);
+
+let fixture: R7FFixture;
+
+test.beforeAll(async () => {
+  fixture = JSON.parse(await readFile(fixturePath ?? '', 'utf8')) as R7FFixture;
+});
+
+test('protected queue is cross-browser, keyboard accessible and has zero axe violations', async ({
+  browser,
+  browserName,
+}) => {
+  test.skip(
+    test.info().project.name === 'chromium-stateful',
+    'covered by the read-only browser projects',
+  );
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  try {
+    await setTheme(context, 'light');
+    await login(context, fixture.reviewer.email);
+    const page = await context.newPage();
+    await page.goto(`${englishOrigin}/catalogue/media-review?view=r7&r7_state=all`);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Prepared candidate review' }),
+    ).toBeVisible();
+    await expect(page.locator('.candidate-card')).toHaveCount(3);
+    await expect(page.getByRole('button', { name: 'Approve candidate' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Reject candidate' })).toHaveCount(0);
+    await expectNoOverflow(page);
+
+    const open = page.locator(`#r7-review-row-${fixture.candidates.approve.registration_id}`);
+    await open.focus();
+    await expect(open).toBeFocused();
+    await open.press('Enter');
+    await expect(page.locator('#r7-review-detail-heading')).toBeFocused();
+    await expect(
+      page.getByRole('heading', { level: 4, name: 'Reviewer recommendation' }),
+    ).toBeVisible();
+    await expect(
+      page.getByText('This does not approve, select or publish the image.'),
+    ).toBeVisible();
+    await expectLoadedImage(page);
+    await expectNoOverflow(page);
+
+    const accessibility = await new AxeBuilder({ page }).analyze();
+    expect(accessibility.violations).toEqual([]);
+    test.info().annotations.push({
+      type: 'axe-incomplete',
+      description: `${browserName}:${accessibility.incomplete.length}`,
+    });
+
+    await page.keyboard.press('Escape');
+    await expect(open).toBeFocused();
+    if (browserName === 'chromium') {
+      await capture(page, '01-reviewer-queue-en-light-1440.png');
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test('role matrix denies Guest, ordinary collector and Reviewer Owner-mutations', async ({
+  browser,
+}) => {
+  test.skip(
+    test.info().project.name !== 'chromium-stateful',
+    'one real role-matrix run is sufficient',
+  );
+  const candidate = fixture.candidates.approve;
+  const guest = await browser.newContext();
+  const ordinary = await browser.newContext();
+  const reviewer = await browser.newContext();
+  try {
+    expect(
+      (await guest.request.get(`${gatewayOrigin}/api/v1/catalogue/review/r7-candidates`)).status(),
+    ).toBe(401);
+    await login(ordinary, fixture.ordinary.email);
+    expect(
+      (
+        await ordinary.request.get(`${gatewayOrigin}/api/v1/catalogue/review/r7-candidates`)
+      ).status(),
+    ).toBe(403);
+    await login(reviewer, fixture.reviewer.email);
+    const detail = await reviewer.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/review/r7-candidates/${candidate.registration_id}`,
+    );
+    expect(detail.status()).toBe(200);
+    const fingerprint = ((await detail.json()) as { review_fingerprint: string })
+      .review_fingerprint;
+    const denied = await reviewer.request.post(
+      `${gatewayOrigin}/api/v1/catalogue/review/media/${candidate.media_id}/approve`,
+      {
+        headers: await unsafeHeaders(reviewer),
+        data: {
+          review_fingerprint: fingerprint,
+          reason: 'Reviewer authority must remain advisory.',
+        },
+      },
+    );
+    expect(denied.status()).toBe(403);
+  } finally {
+    await Promise.all([guest.close(), ordinary.close(), reviewer.close()]);
+  }
+});
+
+test('Reviewer recommendations remain advisory and Owner explicitly approves or rejects', async ({
+  browser,
+}) => {
+  test.skip(test.info().project.name !== 'chromium-stateful', 'stateful acceptance executes once');
+  const reviewer = await browser.newContext({ viewport: { width: 768, height: 900 } });
+  try {
+    await setTheme(reviewer, 'dark');
+    await login(reviewer, fixture.reviewer.email);
+    const page = await reviewer.newPage();
+    await recommend(
+      page,
+      fixture.candidates.approve,
+      'recommend_approve',
+      'Exact candidate and model details checked.',
+    );
+    await expect(
+      page.getByText('Recommendation saved. The Owner still makes the decision.'),
+    ).toBeVisible();
+    await page.locator('details.history summary').click();
+    await expect(page.getByText('Exact candidate and model details checked.')).toBeVisible();
+    await captureAt(
+      page,
+      page.locator('.recommendation-panel'),
+      '02-reviewer-recommendation-en-dark-768.png',
+    );
+
+    await page.goto(
+      `${russianOrigin}/catalogue/media-review?view=r7&r7_candidate=${fixture.candidates.reject.registration_id}`,
+    );
+    await page
+      .locator('textarea[name="r7ReviewReason"]')
+      .fill('Кандидат требует отклонения владельцем.');
+    await page.locator('select[name="r7RecommendationOutcome"]').selectOption('recommend_reject');
+    await page.getByRole('button', { name: 'Сохранить рекомендацию' }).click();
+    await expect(page.getByText(/Рекомендация сохранена/u)).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expectNoOverflow(page);
+    await captureAt(page, page.locator('.message.success'), '03-reviewer-result-ru-dark-390.png');
+  } finally {
+    await reviewer.close();
+  }
+
+  await ownerDecision(
+    browser,
+    fixture.candidates.approve,
+    'approve',
+    russianOrigin,
+    'light',
+    { width: 320, height: 760 },
+    '04-owner-approved-ru-light-320.png',
+  );
+  await ownerDecision(
+    browser,
+    fixture.candidates.reject,
+    'reject',
+    englishOrigin,
+    'light',
+    { width: 390, height: 844 },
+    '05-owner-rejected-en-light-390.png',
+  );
+});
+
+test('tampered attribution fails closed without an Owner action', async ({ browser }) => {
+  test.skip(test.info().project.name !== 'chromium-stateful', 'stateful acceptance executes once');
+  const candidate = fixture.candidates.tampered;
+  const context = await browser.newContext({ viewport: { width: 320, height: 760 } });
+  try {
+    await setTheme(context, 'dark');
+    await login(context, fixture.reviewer.email);
+    const queue = await context.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/review/r7-candidates?state=pending`,
+    );
+    expect(queue.status()).toBe(200);
+    const queueBody = (await queue.json()) as {
+      items: { registration_id: string; actionable: boolean; blocker: string | null }[];
+    };
+    expect(
+      queueBody.items.find((row) => row.registration_id === candidate.registration_id),
+    ).toMatchObject({
+      actionable: false,
+      blocker: 'evidence_changed',
+    });
+    expect(
+      (
+        await context.request.get(
+          `${gatewayOrigin}/api/v1/catalogue/review/r7-candidates/${candidate.registration_id}`,
+        )
+      ).status(),
+    ).toBe(409);
+
+    const page = await context.newPage();
+    await page.goto(`${russianOrigin}/catalogue/media-review?view=r7`);
+    const card = page.locator('.candidate-card').filter({
+      has: page.locator(`#r7-review-row-${candidate.registration_id}`),
+    });
+    await expect(card.locator('.message.warning')).toBeVisible();
+    await expect(card.locator('button.secondary')).toBeVisible();
+    await expectNoOverflow(page);
+    await capture(page, '06-tampered-fail-closed-ru-dark-320.png');
+  } finally {
+    await context.close();
+  }
+});
+
+async function recommend(
+  page: Page,
+  candidate: CandidateFixture,
+  outcome: 'recommend_approve' | 'recommend_reject' | 'needs_owner_review',
+  reason: string,
+): Promise<void> {
+  await page.goto(
+    `${englishOrigin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+  );
+  await expect(page.locator('#r7-review-detail-heading')).toBeVisible();
+  await page.locator('textarea[name="r7ReviewReason"]').fill(reason);
+  await page.locator('select[name="r7RecommendationOutcome"]').selectOption(outcome);
+  await page.getByRole('button', { name: 'Save recommendation' }).click();
+}
+
+async function ownerDecision(
+  browser: Browser,
+  candidate: CandidateFixture,
+  decision: 'approve' | 'reject',
+  origin: string,
+  theme: 'light' | 'dark',
+  viewport: { width: number; height: number },
+  screenshot: string,
+): Promise<void> {
+  const context = await browser.newContext({ viewport });
+  try {
+    await setTheme(context, theme);
+    await login(context, candidate.owner_email);
+    const page = await context.newPage();
+    await page.goto(
+      `${origin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+    );
+    await expect(page.locator('.owner-panel')).toBeVisible();
+    await expect(page.locator('.recommendation-panel')).toHaveCount(0);
+    await page
+      .locator('textarea[name="r7ReviewReason"]')
+      .fill(
+        decision === 'approve'
+          ? 'Owner explicitly approves this exact candidate.'
+          : 'Owner explicitly rejects this exact candidate.',
+      );
+    await page
+      .locator(
+        decision === 'approve' ? '.owner-panel button.primary' : '.owner-panel button.danger',
+      )
+      .click();
+    await expect(page.locator('.message.success')).toBeVisible();
+    await expectNoOverflow(page);
+    await captureAt(page, page.locator('.message.success'), screenshot);
+  } finally {
+    await context.close();
+  }
+}
+
+async function login(context: BrowserContext, email: string): Promise<void> {
+  const csrf = await context.request.get(`${gatewayOrigin}/api/v1/auth/csrf`);
+  expect(csrf.status()).toBe(200);
+  const response = await context.request.post(`${gatewayOrigin}/api/v1/auth/login`, {
+    headers: await unsafeHeaders(context),
+    data: { email, password: fixture.password },
+  });
+  expect(response.status()).toBe(200);
+}
+
+async function unsafeHeaders(context: BrowserContext): Promise<Record<string, string>> {
+  const token = (await context.cookies(gatewayOrigin)).find(
+    (cookie) => cookie.name === 'XSRF-TOKEN',
+  )?.value;
+  expect(token).toBeTruthy();
+  return { Origin: gatewayOrigin, 'X-XSRF-TOKEN': token ?? '' };
+}
+
+async function setTheme(context: BrowserContext, theme: 'light' | 'dark'): Promise<void> {
+  await context.addInitScript((value) => localStorage.setItem('oma-verstas.theme', value), theme);
+}
+
+async function expectLoadedImage(page: Page): Promise<void> {
+  const image = page.locator('.candidate-visual img');
+  await expect(image).toBeVisible();
+  await expect
+    .poll(() =>
+      image.evaluate(
+        (node) => node instanceof HTMLImageElement && node.complete && node.naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
+}
+
+async function expectNoOverflow(page: Page): Promise<void> {
+  const dimensions = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+}
+
+async function capture(page: Page, filename: string): Promise<void> {
+  if (!evidenceDirectory) return;
+  await mkdir(evidenceDirectory, { recursive: true });
+  await page.screenshot({ path: join(evidenceDirectory, filename), fullPage: false });
+}
+
+async function captureAt(page: Page, target: Locator, filename: string): Promise<void> {
+  await target.evaluate((element) => {
+    const top = element.getBoundingClientRect().top + window.scrollY - 96;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  });
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+  await capture(page, filename);
+}

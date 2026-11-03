@@ -369,13 +369,12 @@ eligibility through `r7-rights-policy-v1`, immutable source/rights corrections, 
 blockers and exact technical/factual QA, but independent review marked it `NEEDS FIX`. R7E.1 closed
 the required-credit registration boundary, complete factual rubric, exact attempt/result lineage
 and source-checksum scope; corrected R7E + R7E.1 are independently accepted at `47846be...`.
-R7F implements the protected advisory Reviewer/explicit Owner boundary at tested application
-`2619c10...`; independent acceptance is pending.
-R7D implements
-the operator-assisted `interactive_file_v1`/local-stub boundary, exact result ingress and
-leased/fenced worker execution to `accepted_for_qa`. It does not call a provider, add credentials,
-invoke R7C automatically, create CatalogueMedia or produce a product/publication effect. The
-authoritative contract is
+R7F implemented the protected advisory Reviewer/explicit Owner boundary at `2619c10...`, but
+independent review marked it `NEEDS FIX`. R7F.1 at tested application `90e1f98...` and browser
+harness `a9ca702...` closes cached-session authority, actual object-byte integrity, R7 rejection
+quarantine/terminal history, Unicode and evidence-quality findings; independent acceptance is
+pending. The operator-assisted `interactive_file_v1`/local-stub boundary still makes no provider
+call, adds no credentials and creates no product/publication effect. The authoritative contract is
 [R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
 
 The bounded sequence is:
@@ -397,10 +396,11 @@ The bounded sequence is:
    `967f80e...` was independently marked `NEEDS FIX`. R7E.1 at `ccfd22a...` adds exact public-credit
    projection/registration evidence, complete QA rubric, result lineage and checksum v2; corrected
    R7E + R7E.1 are independently accepted at `47846be...`.
-6. **R7F — Reviewer recommendation and Owner workflow.** Locally implemented/tested at
-   `2619c10...`: Reviewer remains protected read/recommend only; legacy executable Reviewer
-   moderation is fenced; exact Owner approve/reject revalidates the current graph and retains zero
-   selection/suitability/publication effects. Independent acceptance is the next gate.
+6. **R7F / R7F.1 — Reviewer/Owner workflow and corrective closeout.** R7F at `b5e2cff...` was
+   independently marked `NEEDS FIX`. R7F.1 at tested application `90e1f98...` refreshes locked
+   authority before lookup, verifies exact actual original/derivative bytes, retains rejected R7
+   objects pending durable cleanup, exposes terminal immutable history without actionability and
+   keeps zero selection/suitability/publication effects. Independent acceptance is the next gate.
 7. **R7G — Dry-run, retry, idempotency, cleanup and rollback.** Prove zero-effect dry-run and exact
    recovery under injected partial failure.
 8. **R7H — Controlled non-production pilot.** At most 10 isolated subjects; no production or real
@@ -409,7 +409,7 @@ The bounded sequence is:
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
-separate authorization. R7G therefore remains blocked until R7F is independently accepted and
+separate authorization. R7G therefore remains blocked until R7F.1 is independently accepted and
 separately authorized. Future SHAs are recorded by those authorizations rather than invented in
 R7A. A provider/legal blocker blocks the affected operation or stage and is reported explicitly; it
 does not silently turn the Owner's inclusion decision into `DEFER R7`.

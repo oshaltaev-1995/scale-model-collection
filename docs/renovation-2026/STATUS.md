@@ -4,17 +4,19 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7F protected Reviewer recommendation and explicit Owner review — implemented
-locally on `codex/renovation-r7f` from independently accepted R7E.1 documentation SHA
-`47846be91f2d858f397210939e61da591002234e`. R7E + R7E.1 independent `PASS` is an entry condition
-of the Owner authorization and does not rewrite their historical reports. R7F RED is
-`03587527748bc842dee2e9d0a01fb71cbe6dcf3d`; exact tested application/browser harness is
-`2619c10c445aac5ba8a78a4b33c21b9954fc1629`. It adds one exact v2-only R7 review context, bounded
-protected queue/detail, append-only Reviewer advice and locked revalidation inside the existing
-Owner approve/reject transactions. Recommendations create no selection, suitability, publication
-or other product effect; manual upload remains independent. Sole/current Alembic remains
-`20261103_0075`. Owner has decided that R7 is included in the next accumulated release. R7F
-independent acceptance is pending; stop boundary active.
+**Current package:** R7F.1 authority, byte-integrity and history closeout — locally implemented on
+`codex/renovation-r7f1` from R7F documentation SHA
+`b5e2cff381e7555927416deedd8a610b47fc9f16` after independent review marked R7F `NEEDS FIX`.
+Committed RED is `ab91f3d1442ab1a38e915f451c28fe238c98f035`; the separate real-Garage RED is
+`9f706e2c4edccf70ac459026520845cf32372505`; tested application is
+`90e1f9816f8f456f1922f2ba2ee0d66fe48ef12d` and final browser harness is
+`a9ca7027f144361215ee756bed8b4ca7a56794a4`. R7F.1 refreshes locked Reviewer/Owner authority before
+lookup/replay, verifies actual exact Garage bytes and deterministic derivatives before every
+recommend/approve/reject mutation, prevents generic deletion of rejected R7 objects and exposes
+sanitized immutable terminal history without actionability. Recommendations and Owner moderation
+still create no selection, suitability or publication; manual upload remains independent.
+Sole/current Alembic remains `20261103_0075`. Owner has decided that R7 is included in the next
+accumulated release. R7F.1 independent acceptance is pending; stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -102,11 +104,12 @@ R7B.4 closes fresh-role/replay-disclosure/packet-seal/rights/UUID gaps at implem
 is independently accepted at `c62feb8...`; R7C exact-result registration is independently accepted
 at `3249728...`; R7D bounded handoff is independently accepted at `1bd739a...`; R7E local `PASS`
 at `967f80e...` was independently marked `NEEDS FIX`; corrected R7E + R7E.1 are independently
-accepted at documentation SHA `47846be...`; R7F protected human review is implemented/tested at
-`2619c10...` and pending independent acceptance; not merged or deployed
+accepted at documentation SHA `47846be...`; R7F at `b5e2cff...` was independently marked
+`NEEDS FIX`; R7F.1 tested application `90e1f98...` and browser harness `a9ca702...` close the
+bounded authority/byte/history findings and await independent acceptance; not merged or deployed
 
-**Next gate:** independent acceptance of the exact R7F checkpoint. R7G may start only from an
-independently accepted R7F SHA and under separate authorization. R8, accumulated-candidate
+**Next gate:** independent acceptance of the exact R7F.1 checkpoint. R7G may start only from an
+independently accepted R7F.1 SHA and under separate authorization. R8, accumulated-candidate
 assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -2170,6 +2173,48 @@ R7F is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unch
 and `NOT DEPLOYED`. R7G has not started and requires independent R7F acceptance plus separate
 exact-SHA authorization.
 
+Independent review subsequently marked R7F `NEEDS FIX`. It confirmed the useful advisory/product-
+authority split and zero selection/suitability/publication effects but found that the cached-session
+role test was insufficient, actual Garage bytes were not verified, R7 rejection could enqueue
+generic deletion, terminal history was not proved after worker drain, and hidden Unicode input was
+not fully rejected. The historical result above is retained as its local run record.
+
+## R7F.1 Authority, byte-integrity and history closeout outcome
+
+R7F.1 starts at exact R7F documentation SHA
+`b5e2cff381e7555927416deedd8a610b47fc9f16`. RED commits `ab91f3d...` and `9f706e2...` reproduce
+cached-session authority (`10 failed / 15 passed`) and actual real-Garage overwrite (`1 failed`).
+Implementation `399507c...`, final tested application `90e1f98...` and browser harness
+`a9ca702...` add:
+
+- a locked `populate_existing=True` active/non-deleted/current-role check before replay/resource
+  lookup for Reviewer and Owner mutations;
+- exact-key actual original/thumbnail/gallery/detail validation against recorded facts and the
+  existing deterministic media processor before recommend/approve/reject;
+- R7-specific rejection quarantine without generic deletion and a sanitized terminal historical
+  projection with no fingerprint or controls;
+- Unicode `Cc`/`Cf`/`Cs` rejection after normalization while preserving ordinary RU/EN;
+- complete Axe incomplete details/manual classification and truthful actual-object/post-drain
+  screenshots.
+
+Final gates are focused backend `33/33`, cumulative R7B–R7F.1 `275/275`, affected regressions
+`53/53`, complete unit/integration execution `2166 passed / 2 explicit Mailpit skips`, full Angular
+`786/786`, `3849/3849` i18n, optimized web/native, Ruff/mypy and sole/current/no-drift Alembic
+`20261103_0075`. The real browser phases pass `6` plus `1` scenarios across Chromium, Firefox and
+WebKit. Axe has zero violations; its one fully retained `color-contrast` incomplete per engine was
+manually resolved against the tested gradient/tokens (minimum 4.59:1), with the remaining arrow
+node decorative and `aria-hidden`.
+
+The post-drain fixture proves zero generic cleanup jobs, four retained rejected-candidate objects,
+readable recommendation/Owner history, no actionability and zero selection/suitability/publication.
+Rejected R7 objects intentionally remain in private quarantine pending separately authorized R7G
+durable cleanup evidence. The exact isolated stack/volumes/network were removed and all six ports
+were free.
+
+R7F.1 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged, `NOT TESTED`
+and `NOT DEPLOYED`. R7G has not started; independent R7F.1 acceptance and a separate exact-SHA
+authorization remain mandatory.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2220,8 +2265,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7F and normal branch push. Independent R7F acceptance is the next gate. R7G requires a
-separate authorization pinned to an accepted R7F SHA. R8, accumulated-candidate assembly, merge,
+Stop after R7F.1 and normal branch push. Independent R7F.1 acceptance is the next gate. R7G requires
+a separate authorization pinned to an accepted R7F.1 SHA. R8, accumulated-candidate assembly, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

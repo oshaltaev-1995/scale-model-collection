@@ -2,8 +2,9 @@
 
 **Date:** 2026-11-03
 
-**Status:** R7A, corrected cumulative R7B–R7B.4, R7C and R7D independently accepted; R7E
-rights/provenance/QA implemented locally and pending independent acceptance; R7F–R7I not started
+**Status:** R7A, corrected cumulative R7B–R7B.4, R7C and R7D independently accepted; R7E received
+independent `NEEDS FIX`; bounded R7E.1 correction is locally complete and pending independent
+acceptance; R7F–R7I not started
 
 **Decision:** R7 is included in the next accumulated release by Owner decision
 
@@ -232,6 +233,40 @@ for R7D and R7C. Technical QA binds actual stored bytes and exact packet constra
 evidence is a test-only deterministic stub or protected operator reference. Only current exact pass
 evidence may complete the attempt or satisfy a new R7C registration. No live provider/model call,
 automatic registration or product/publication effect exists. **[source-confirmed] [test-confirmed]**
+
+Independent review retained those foundations but marked R7E `NEEDS FIX`: R7C did not preserve
+required CC BY public credit, the factual rubric admitted a partial pass, application completion
+did not explicitly bind the external result to the exact attempt, and the documented source
+checksum scope exceeded its implementation. **[historical-evidence-confirmed]**
+
+### 2.9 R7E.1 public attribution and QA closeout
+
+R7E.1 starts exactly from R7E documentation SHA
+`11c2efc3d01ce8821eed4c6687d6d82eec2cf6c6`. RED contract is
+`05b9ce511e413cfb7e8c45da0f1809ea770610ad`; tested application is
+`ccfd22aff52ae807f1b9388087706b600ce947f9`. Additive migration `20261103_0075` is sole/current.
+**[directly verified] [migration/schema-confirmed] [test-confirmed]**
+
+`r7-public-attribution-v1` derives only exact Owner-recorded CC BY credit from the current eligible
+packet rows. PD/CC0 produces `false/null`; multiple CC BY values preserve packet order, normalize
+whitespace, deduplicate exact text and use the U+0020/U+00B7/U+0020 delimiter. The projection
+fingerprint binds the exact
+rights set. Unsafe output blocks R7D before dispatch, and R7C v2 stores/revalidates exact projection
+evidence before prepare, under the locked commit and on replay. The resulting media remains an
+inactive ordinary CatalogueMedia candidate. **[source-confirmed] [test-confirmed]**
+
+`r7-factual-visual-qa-v2` requires all four identity/geometry/colour/markings findings to pass and
+derives fail/needs-review from the two explicit blocker codes. Python and PostgreSQL prevent an
+incomplete rubric from completing an attempt. Application completion locks the result and proves
+its exact attempt/job identity before transition. **[source-confirmed] [migration/schema-confirmed]
+[test-confirmed]**
+
+`r7-source-reference-checksum-v2` now binds job, subject, reference key/version and both original
+and canonical source identifiers in addition to the previously recorded source, rights, policy and
+retention fields. Historical source schema v1 and registration v1 remain preserved but fail closed
+for new actions; there is no permissive backfill. PostgreSQL enforces structural and transition
+parity, while canonical cryptographic recomputation remains an application responsibility.
+**[source-confirmed] [migration/schema-confirmed] [test-confirmed]**
 
 ## 3. Reconciliation result
 
@@ -616,18 +651,19 @@ later stage starts from the exact independently accepted final SHA of its predec
 | R7B Contract/schema/authority            | additive schema, enums, repository/service interfaces, service-operation auth; update ADRs      | no provider call, raster import, pilot or publication; schema/security impact       | exact accepted R7A SHA; contract accepted; one planned Alembic successor   | upgrade/downgrade, one head/no drift, role denial matrix, model/repository tests, docs/evidence; stop if service isolation cannot be proven    |
 | R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence  | no render/provider adapter; no approve/select/suitable/publish                      | exact independently accepted R7B.4 SHA                                     | independently accepted at `3249728...`; real PostgreSQL/storage/worker registration, compensation and manual parity                            |
 | R7D Bounded worker/handoff               | sanitized packet export, interactive/external receipt, operation allowlist, cancellation/resume | backend generator calls, broad provider credentials, unattended bulk run            | exact accepted R7C SHA `3249728...`                                        | independently accepted at `1bd739a...`; stub/no-network, lease/restart/cancel/timeout and zero private data                                    |
-| R7E Rights/provenance validation         | versioned references/dispositions/packet/instruction/result checksums, legal blockers, exact QA | no permissive default, legal conclusion, live model/provider or historical backfill | exact accepted R7D SHA `1bd739a...`                                        | locally passed at tested `967f80e...`; policy matrix, correction lineage, blocked queue, exact QA/DTO privacy; independent review pending      |
-| R7F Reviewer/Owner workflow              | Reviewer recommendation UI/API and Owner review integration; fence legacy reviewer mutation     | no reviewer product-effect write, UI auto-publication or new publication path       | exact accepted R7E SHA                                                     | direct Reviewer/Owner security tests, stale fingerprints, audit lineage, existing Owner/manual regressions; independent review                 |
+| R7E / R7E.1 Rights/provenance validation | versioned evidence, exact attribution projection, complete QA and lineage closeout              | no permissive default, legal conclusion, live model/provider or historical backfill | exact accepted R7D SHA, then exact R7E correction base `11c2efc...`        | R7E independently `NEEDS FIX`; R7E.1 local pass at `ccfd22a...`, with independent acceptance pending                                           |
+| R7F Reviewer/Owner workflow              | Reviewer recommendation UI/API and Owner review integration; fence legacy reviewer mutation     | no reviewer product-effect write, UI auto-publication or new publication path       | exact independently accepted R7E.1 SHA                                     | direct Reviewer/Owner security tests, stale fingerprints, audit lineage, existing Owner/manual regressions; independent review                 |
 | R7G Dry-run/cleanup/recovery             | deterministic dry-run, bounded manifests, orphan detector, compensation and operator recovery   | no broad bucket/prefix delete or production cleanup                                 | exact accepted R7F SHA                                                     | proof of zero dry-run writes/calls, injected partial failures, exact residual inventory, retry/cancel/resume; independent review               |
 | R7H Controlled non-production pilot      | execute ≤10 isolated subjects through interactive handoff and all required lifecycle cases      | no production/real-data mutation, no automatic publication, no CI live calls        | exact accepted R7G SHA; explicit pilot authorization; legal cases resolved | original manifests/logs/checksums, role/audit/cleanup proof, manual fallback/provider-outage case, zero residuals; stop on any release blocker |
 | R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA             | no new behavior, release assembly, R8 or deployment                                 | exact accepted R7H SHA                                                     | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                          |
 
 R7B, R7B.1 and R7B.2 were independently marked `NEEDS FIX`; R7B.3 required R7B.4. Corrected
 cumulative R7B–R7B.4 is independently accepted at `c62feb8...`. R7C is independently accepted at
-`3249728...`. R7D is independently accepted at `1bd739a...`. R7E starts from that exact SHA,
-implements only rights/provenance/legal blockers and bounded exact QA, and awaits independent
-acceptance. R7F remains unstarted and requires separate authorization pinned to an independently
-accepted R7E SHA.
+`3249728...`. R7D is independently accepted at `1bd739a...`. R7E started from that exact SHA and
+implemented rights/provenance/legal blockers and bounded QA, but was independently marked
+`NEEDS FIX`. R7E.1 closes only the four review findings and awaits independent acceptance. R7F
+remains unstarted and requires separate authorization pinned to an independently accepted R7E.1
+SHA.
 
 Each stage uses focused commits and a separate branch, documents application/harness/documentation
 SHAs, cleans exact isolated fixtures and stops for independent review. Deployment relevance is

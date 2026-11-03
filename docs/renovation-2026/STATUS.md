@@ -4,18 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7E rights, provenance and QA validation — implemented locally on
-`codex/renovation-r7e` from independently accepted R7D SHA
-`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. RED contract is
-`8664269dce354fe3e3c21df5378bef521fb346ed`; exact tested implementation is
-`967f80e2818e3ddcc7c870ce5acfe49ec3e2cccb`. R7E adds
-`r7-rights-policy-v1`, immutable source/rights correction lineage, a blocked protected
-legal-review queue, one shared R7D/R7C eligibility gate, exact technical/factual QA and
-domain-separated receipt signing. It makes no legal conclusion, live provider/research/model call,
-participant API, automatic registration or product/publication effect. R7D is independently
-accepted; R7E local `PASS` awaits independent acceptance. Sole/current Alembic is
-`20261103_0074`. Owner has decided that R7 is included in the next accumulated release. Stop
-boundary active.
+**Current package:** R7E.1 public-attribution projection and QA-completeness closeout — implemented
+locally on `codex/renovation-r7e1` from exact R7E documentation SHA
+`11c2efc3d01ce8821eed4c6687d6d82eec2cf6c6`. Historical R7E local `PASS` at application
+`967f80e2818e3ddcc7c870ce5acfe49ec3e2cccb` remains recorded; independent review found the CC BY
+registration-attribution, complete-rubric, exact attempt/result and source-checksum-scope gaps and
+assigned `NEEDS FIX`. R7E.1 RED is `05b9ce511e413cfb7e8c45da0f1809ea770610ad`; exact tested
+application is `ccfd22aff52ae807f1b9388087706b600ce947f9`. It adds one exact fail-closed public-credit
+projection, durable R7C v2 evidence, factual ruleset v2, explicit application lineage and source
+checksum v2 without a legal conclusion, live provider/research/model call, participant API,
+automatic product effect or publication. Sole/current Alembic is `20261103_0075`. Owner has
+decided that R7 is included in the next accumulated release. Stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -101,12 +100,12 @@ marked `NEEDS FIX`; R7B.2 at tested application/tests SHA `55946db...` was indep
 R7B.4 closes fresh-role/replay-disclosure/packet-seal/rights/UUID gaps at implementation
 `261368b...` and final formatted/tested application `d54454d...`; corrected cumulative R7B–R7B.4
 is independently accepted at `c62feb8...`; R7C exact-result registration is independently accepted
-at `3249728...`; R7D bounded handoff is independently accepted at `1bd739a...`; R7E
-rights/provenance/QA is implemented/tested at `967f80e...` and pending independent acceptance; not
-merged or deployed
+at `3249728...`; R7D bounded handoff is independently accepted at `1bd739a...`; R7E local `PASS`
+at `967f80e...` was independently marked `NEEDS FIX`; R7E.1 correction is implemented/tested at
+`ccfd22a...` and pending independent acceptance; not merged or deployed
 
-**Next gate:** independent acceptance of the exact R7E checkpoint. R7F may start only from an
-independently accepted R7E SHA and under separate authorization. R8, accumulated-candidate
+**Next gate:** independent acceptance of the exact R7E.1 checkpoint. R7F may start only from an
+independently accepted R7E.1 SHA and under separate authorization. R8, accumulated-candidate
 assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -2115,6 +2114,31 @@ R7E is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unch
 and `NOT DEPLOYED`. R7F has not started and requires independent R7E acceptance plus separate
 exact-SHA authorization.
 
+## R7E.1 Public attribution projection and QA completeness outcome
+
+Independent review retained R7E's useful rights/legal/technical-QA foundation but marked the
+package `NEEDS FIX`: R7C discarded mandatory CC BY public credit, one positive factual finding
+could yield pass, application completion lacked an explicit exact attempt/result check, and the
+source-checksum description exceeded its actual inputs. Historical R7E local results and evidence
+remain unchanged.
+
+R7E.1 starts from exact R7E documentation SHA
+`11c2efc3d01ce8821eed4c6687d6d82eec2cf6c6`. RED commit
+`05b9ce511e413cfb7e8c45da0f1809ea770610ad` records the five expected contract failures. Tested
+application `ccfd22aff52ae807f1b9388087706b600ce947f9` implements exact
+`r7-public-attribution-v1`, registration v2 evidence and locked revalidation, complete
+`r7-factual-visual-qa-v2`, exact attempt/result application lineage and
+`r7-source-reference-checksum-v2`. Historical incomplete rows remain preserved and fail closed.
+
+Final evidence is `1433` unit plus `700` integration passes (`2` existing mail opt-in skips), Ruff
+and mypy clean, and fresh/round-trip/no-drift Alembic at sole/current `20261103_0075`. An earlier
+cumulative attempt with three worker-claim failures is retained honestly; the affected file then
+passed `8/8` and the complete integration inventory passed in one isolated final run. No frontend,
+provider call, automatic product effect or production action occurred.
+
+R7E.1 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. R7F remains unstarted and requires
+independent R7E.1 acceptance plus separate exact-SHA authorization.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2165,8 +2189,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7E and normal branch push. Independent R7E acceptance is the next gate. R7F requires a
-separate authorization pinned to an accepted R7E SHA. R8, accumulated-candidate assembly, merge,
+Stop after R7E.1 and normal branch push. Independent R7E.1 acceptance is the next gate. R7F
+requires a separate authorization pinned to an accepted R7E.1 SHA. R8, accumulated-candidate assembly, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

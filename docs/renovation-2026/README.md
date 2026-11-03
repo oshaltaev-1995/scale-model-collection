@@ -6,10 +6,11 @@ documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`; R7A is independent
 `NEEDS FIX`; independent review also required R7B.4 after the useful R7B.3 correction. R7B.4 was
 then independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`, and R7C at
 `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`, and R7D at
-`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. R7E is the current bounded package: exact
-rights/provenance/legal blockers and bounded QA are implemented locally on
-`codex/renovation-r7e` at tested application `967f80e...` and await independent acceptance. The
-wider programme remains `PARTIAL`.
+`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. R7E local `PASS` at `967f80e...` was independently
+marked `NEEDS FIX`. R7E.1 is the current bounded correction on `codex/renovation-r7e1`; exact
+public-attribution projection, complete QA rubric, attempt/result lineage and source checksum v2
+are implemented at tested application `ccfd22a...` and await independent acceptance. The wider
+programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -23,13 +24,13 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7E branch: `codex/renovation-r7e`, created exactly from independently accepted R7D SHA
-  `1bd739a89d6f394cb4c27fb413f983ebd9174e03`.
-- Owner decision: **R7 is included in the next accumulated release**. R7E implements only exact
-  rights/provenance/legal blockers and bounded QA; R7F and later execution stages and the pilot
-  remain separately gated.
-- Current repository migration head is `20261103_0074`, the sole additive successor to
-  `20261102_0073`; no programme migration has been applied to production.
+- Current R7E.1 branch: `codex/renovation-r7e1`, created exactly from R7E documentation SHA
+  `11c2efc3d01ce8821eed4c6687d6d82eec2cf6c6`.
+- Owner decision: **R7 is included in the next accumulated release**. R7E.1 corrects only the
+  attribution/QA/lineage/checksum boundaries; R7F and later execution stages and the pilot remain
+  separately gated.
+- Current repository migration head is `20261103_0075`, the sole additive successor to
+  `20261103_0074`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
 - R1A package commit: `685582b7e990b99c372544a2880cc940e3d1014b`.
 - R1B package commit: `2808de25cbc36c935b5b97de1d28c7324bce69ef`.
@@ -62,7 +63,7 @@ domain and security documents by itself.
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
 - The earlier R2D.2B checkpoint had migration head `20261028_0065`; the current cumulative
-  pre-R7B repository head was `20261031_0071`; current head is `20261103_0074`. No programme
+  pre-R7B repository head was `20261031_0071`; current head is `20261103_0075`. No programme
   migration has been applied to production.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.
@@ -98,9 +99,9 @@ domain and security documents by itself.
 - ADR-R2-001's layered basis is retained, ADR-R2-002's per-item foundation is implemented, and the
   polished one-item Owner workspace consumes it. ADR-R2-003's bounded durable Quick Publish and
   ADR-R2-004's bounded selective publication are implemented. R7A and corrected R7B–R7B.4 are
-  independently accepted; R7C is independently accepted; R7D is locally implemented and pending
-  independent acceptance. R7E–R7I, R8, accumulated-candidate assembly and deployment still require
-  separate exact-SHA authorization.
+  independently accepted; R7C and R7D are independently accepted; R7E was independently
+  `NEEDS FIX`; R7E.1 is locally complete and pending independent acceptance. R7F–R7I, R8,
+  accumulated-candidate assembly and deployment still require separate exact-SHA authorization.
 
 ## Documents
 

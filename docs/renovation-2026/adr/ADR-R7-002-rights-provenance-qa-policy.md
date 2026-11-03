@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-03
 
-**Status:** implemented locally; candidate for independent acceptance
+**Status:** R7E.1 implemented locally; candidate for independent acceptance
 
 **Policy identifier:** `r7-rights-policy-v1`
 
@@ -20,6 +20,12 @@ factual evidence.
 Software must validate engineering-policy shape without presenting that validation as legal advice.
 No approved qualified-legal resolver exists in the application. Ambiguous evidence must therefore
 remain durable and blocked.
+
+R7E originally recorded a local `PASS`. Independent review subsequently found that R7C discarded
+required CC BY public credit, one positive factual finding could yield an aggregate pass, exact
+attempt/result identity was not checked at the application completion boundary, and the source
+checksum description exceeded its actual scope. R7E.1 closes those findings without rewriting the
+historical R7E result.
 
 ## Decision
 
@@ -67,6 +73,22 @@ and additionally requires current exact passing technical and factual/visual QA.
 Historical exact R7C replay remains readable after a later terminal parent state; it grants no new
 effect.
 
+### Public attribution and registration evidence
+
+`r7-public-attribution-v1` is derived only from the exact current eligible ordered reference rows.
+Public-domain/CC0-only sets project `attribution_required=false` and null credit. CC BY 4.0 uses
+only the explicit Owner-recorded `attribution_text`; multiple credits preserve packet order,
+normalize whitespace, deduplicate exact values and use U+0020/U+00B7/U+0020 as the stable
+delimiter. Empty,
+control-bearing, ambiguous or over-1000-character output fails closed. Source URLs, identifiers,
+rights/legal evidence, UUIDs, storage keys and tokens are never inferred into public credit.
+
+The projection fingerprint binds policy/projection versions, exact normalized credits, final
+fields and the exact rights-set fingerprint. R7D eligibility checks it before dispatch. R7C
+registration shape `r7c-registration-v2` stores and revalidates it before durable preparation,
+inside the locked media commit and on replay. Historical v1 operations remain preserved but cannot
+authorize a new effect. R7 candidates remain inactive for existing product-effect routes.
+
 ### QA
 
 Technical QA is a bounded worker operation over one `accepted_for_qa` result. It checks the exact
@@ -75,13 +97,30 @@ media-type/byte/width/height constraints. Evidence records ruleset/tool/policy v
 checks and a canonical checksum. A rerun is a successor.
 
 Factual/visual evidence is positive-schema and binds exact subject, packet, instructions,
-references and result. R7E permits only:
+references and result. Ruleset `r7-factual-visual-qa-v2` requires exactly one passing finding for
+each of `identity_consistent`, `geometry_consistent`, `colour_consistent` and
+`markings_consistent`. Missing, duplicate or non-pass mandatory findings are rejected;
+`reference_coverage_incomplete` and `visual_ambiguity` can only make the aggregate result `fail` or
+`needs_review`. R7E permits only:
 
 - a deterministic stub guarded to the `test` runtime and test model version; or
 - a bounded protected operator-evidence reference.
 
 No live model/provider call exists. Missing, failed, ambiguous, stale or superseded evidence cannot
 complete an attempt or satisfy R7C.
+
+Attempt completion explicitly loads and locks the external result, requires its exact job and
+attempt identity, and binds that result UUID plus both QA UUIDs into the transition request
+fingerprint. PostgreSQL retains a second structural/transition guard; it is not represented as a
+universal cryptographic recomputation boundary.
+
+### Source checksum scope
+
+`r7-source-reference-checksum-v2` binds job ID, subject identity version ID, reference key/version,
+original and canonical source identifiers, source type/role, author/publisher, access date,
+normalized metadata/restrictions, retained-asset checksum/permission and policy/checksum version.
+New source rows use schema version 2. Historical v1 evidence is preserved without backfill and
+fails current eligibility.
 
 ### Receipt key separation
 
@@ -93,7 +132,7 @@ restart with the same root/version preserves it.
 
 ## Database enforcement
 
-Additive migration `20261103_0074`:
+R7E additive migration `20261103_0074`:
 
 - adds nullable R7E fields so historical incomplete rows remain preserved but ineligible;
 - adds immutable `r7_legal_review_cases`;
@@ -104,12 +143,17 @@ Additive migration `20261103_0074`:
 
 There is no permissive backfill and no historical row rewrite.
 
+R7E.1 additive successor `20261103_0075` leaves `0072`–`0074` unchanged. It adds nullable exact
+attribution-projection evidence and v2 registration constraints, a PostgreSQL v2 factual-rubric
+predicate/insert guard and tightened attempt-completion eligibility. It rewrites no historical
+source, rights, QA, registration or media row. The sole/current head is `20261103_0075`.
+
 ## Consequences and non-goals
 
 R7D export and R7C registration now fail closed on legacy/incomplete rights, stale source/rights,
 open legal review and stale/failed QA. Manual CatalogueMedia upload remains independent and uses
 the same later Owner moderation/selection/suitability/publication boundaries.
 
-R7E adds no participant/public API, frontend, research/provider call, Reviewer recommendation,
+R7E/R7E.1 add no participant/public API, frontend, research/provider call, Reviewer recommendation,
 Owner moderation, automatic registration, publication, pilot, release or deployment. Provider
 terms, broader licences, legal resolution and retention policy still require qualified review.

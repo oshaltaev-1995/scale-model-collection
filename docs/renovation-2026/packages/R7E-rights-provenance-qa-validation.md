@@ -16,6 +16,13 @@
 
 **Production:** unchanged; `NOT TESTED`, `NOT DEPLOYED`
 
+> **Historical acceptance note (2026-11-03):** this document preserves the original R7E local
+> `PASS`. Independent review later assigned `NEEDS FIX`: required CC BY credit was not propagated by
+> R7C, the factual rubric admitted a partial pass, exact attempt/result identity was not checked at
+> the application completion boundary, and the checksum scope described below exceeded the v1
+> implementation. R7E.1 corrects those findings separately; this historical record is not a claim
+> of independent R7E acceptance.
+
 ## 1. Bounded outcome
 
 R7E implements the first fail-closed executable rights/provenance/QA policy over the accepted

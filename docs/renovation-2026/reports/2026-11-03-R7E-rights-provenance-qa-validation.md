@@ -16,6 +16,11 @@
 
 **Production:** unchanged — `NOT TESTED / NOT DEPLOYED`
 
+> **Historical acceptance note (2026-11-03):** this run report preserves R7E's original local
+> `PASS`. Independent review later assigned `NEEDS FIX` for public-attribution propagation,
+> factual-rubric completeness, application attempt/result lineage and source-checksum scope. The
+> bounded R7E.1 package records the correction and does not erase these local results.
+
 ## 1. Implemented
 
 - Canonical versioned source references with credential-safe URL normalization, retained-asset
@@ -60,7 +65,7 @@ These attempts remain non-passing evidence and are not counted as gates.
 | R7 migration regression                   | `2 passed in 12.36s`                                                       |
 | R7C/R7D/R7E with PostgreSQL + real Garage | `56 passed in 61.52s`                                                      |
 | manual upload parity                      | `1 passed in 1.69s`                                                        |
-| full unit inventory                       | `1423 passed in 7.16s`                                                     |
+| full unit inventory                       | `1423 passed in 7.21s`                                                     |
 | full integration inventory                | `693 passed, 2 skipped` across all 128 files                               |
 | complete backend                          | `2116 passed, 2 skipped`                                                   |
 | Ruff format/check                         | `514 files already formatted`; all checks passed                           |

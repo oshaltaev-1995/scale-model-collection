@@ -281,9 +281,10 @@ R7B.3 preserved their useful corrections, and R7B.4 closed the remaining authori
 packet and concurrency gaps. Corrected cumulative R7B–R7B.4 is independently accepted at
 `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`. R7C registration is independently accepted at
 `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`. R7D is independently accepted at
-`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. R7E locally implements exact rights/provenance,
-legal blockers and bounded QA at tested application `967f80e...`; independent acceptance is
-pending. Later R7F–R7I stages remain open.
+`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. R7E locally implemented exact
+rights/provenance, legal blockers and bounded QA at `967f80e...`, but independent review assigned
+`NEEDS FIX`. R7E.1 closes the four bounded findings at tested application `ccfd22a...`; independent
+acceptance is pending. Later R7F–R7I stages remain open.
 
 | ID     | Finding / source                                                                                                                       | Status                                                      | Required result before cumulative R7 acceptance                                                                                                                | Planned slice |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
@@ -315,9 +316,13 @@ pending. Later R7F–R7I stages remain open.
 | R7-026 | R7B.3 overclaimed universal parent-first behavior for raw direct child SQL.                                                            | `DOCUMENTED/CLOSED`; independently accepted with R7B.4      | Repository paths stay parent-first; raw direct SQL treats SQLSTATE `40P01` as a fail-closed whole-transaction retry with no partial receipt or mutation.       | R7B.4         |
 | R7-027 | Exact eligible R7 result had no bounded bridge into the ordinary CatalogueMedia quarantine/worker pipeline.                            | `CLOSED`; R7C independently accepted                        | Preserve fixed service identity, exact receipt/bytes/current-facts checks, no Owner impersonation and zero automatic product effects.                          | R7C           |
 | R7-028 | No implemented canonical provider export, bounded external-result ingress or leased handoff worker existed.                            | `CLOSED`; R7D independently accepted                        | Preserve recursive positive-schema export, credential-free adapter, server-derived exact key, lease fencing, timeout/cancel replay and `accepted_for_qa` stop. | R7D           |
+| R7-029 | R7C v1 discarded required CC BY credit when converging exact R7 output into CatalogueMedia.                                            | `CLOSED` locally by R7E.1; independent acceptance pending   | Preserve exact Owner-recorded ordered/deduplicated public credit, rights-set fingerprint and locked/replay validation without exposing source evidence.        | R7E.1         |
+| R7-030 | R7E factual QA could derive aggregate pass from one positive finding.                                                                  | `CLOSED` locally by R7E.1; independent acceptance pending   | Require the complete identity/geometry/colour/markings rubric in Python and PostgreSQL; explicit blockers cannot pass.                                         | R7E.1         |
+| R7-031 | Application attempt completion did not explicitly prove external-result attempt identity.                                              | `CLOSED` locally by R7E.1; independent acceptance pending   | Lock exact result, require matching job/attempt and bind result plus QA IDs into the transition fingerprint before any state change.                           | R7E.1         |
+| R7-032 | R7E documentation overclaimed source-checksum lineage fields.                                                                          | `CLOSED` locally by R7E.1; independent acceptance pending   | Checksum v2 binds job/subject/key/version and original/canonical identity; historical v1 rows stay preserved and fail closed, without SQL crypto overclaim.    | R7E.1         |
 
 R7I must reconcile every row at one exact cumulative SHA and receive independent acceptance before
-accumulated-candidate assembly. R8 cannot compensate for an unresolved R7-001 through R7-010 gate.
+accumulated-candidate assembly. R8 cannot compensate for an unresolved R7 release gate.
 
 ## Redacted QA-object inventory
 

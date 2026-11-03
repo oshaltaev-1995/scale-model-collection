@@ -29396,6 +29396,68 @@
       <trans-unit id="notificationMentionAction" datatype="html"><source>mentioned you</source></trans-unit>
       <trans-unit id="notificationCommunityCommentAction" datatype="html"><source>commented on your Community post</source></trans-unit>
       <trans-unit id="notificationCommunityReplyAction" datatype="html"><source>replied to your Community comment</source></trans-unit>
+      <trans-unit id="r7ContentIllustration" datatype="html"><source>Illustration</source></trans-unit>
+      <trans-unit id="r7ContentPhotograph" datatype="html"><source>Photograph</source></trans-unit>
+      <trans-unit id="r7MediaApproved" datatype="html"><source>Approved</source></trans-unit>
+      <trans-unit id="r7MediaPending" datatype="html"><source>Ready for human review</source></trans-unit>
+      <trans-unit id="r7MediaRejected" datatype="html"><source>Rejected</source></trans-unit>
+      <trans-unit id="r7MediaUnavailable" datatype="html"><source>Needs a fresh review</source></trans-unit>
+      <trans-unit id="r7OwnerApprove" datatype="html"><source>Approve candidate</source></trans-unit>
+      <trans-unit id="r7OwnerDecisionHeading" datatype="html"><source>Owner decision</source></trans-unit>
+      <trans-unit id="r7OwnerNoPublication" datatype="html"><source>Approval does not select this image or publish it in the Catalogue.</source></trans-unit>
+      <trans-unit id="r7OwnerNoRecommendation" datatype="html"><source>No Reviewer recommendation has been recorded. You may still make an explicit decision after your own review.</source></trans-unit>
+      <trans-unit id="r7OwnerReject" datatype="html"><source>Reject candidate</source></trans-unit>
+      <trans-unit id="r7RecommendationApprove" datatype="html"><source>Recommend approval</source></trans-unit>
+      <trans-unit id="r7RecommendationHeading" datatype="html"><source>Reviewer recommendation</source></trans-unit>
+      <trans-unit id="r7RecommendationNoProductEffect" datatype="html"><source>This does not approve, select or publish the image.</source></trans-unit>
+      <trans-unit id="r7RecommendationNone" datatype="html"><source>No recommendation yet</source></trans-unit>
+      <trans-unit id="r7RecommendationOutcome" datatype="html"><source>Recommendation</source></trans-unit>
+      <trans-unit id="r7RecommendationOwnerReview" datatype="html"><source>Needs Owner review</source></trans-unit>
+      <trans-unit id="r7RecommendationReject" datatype="html"><source>Recommend rejection</source></trans-unit>
+      <trans-unit id="r7RecommendationSave" datatype="html"><source>Save recommendation</source></trans-unit>
+      <trans-unit id="r7ReviewAll" datatype="html"><source>All</source></trans-unit>
+      <trans-unit id="r7ReviewApproved" datatype="html"><source>The candidate was approved. It was not selected or published.</source></trans-unit>
+      <trans-unit id="r7ReviewBack" datatype="html"><source>Back to candidates</source></trans-unit>
+      <trans-unit id="r7ReviewCandidateCount" datatype="html"><source>candidates</source></trans-unit>
+      <trans-unit id="r7ReviewChanged" datatype="html"><source>The candidate or its evidence changed. Reload before making a decision.</source></trans-unit>
+      <trans-unit id="r7ReviewCurrentRecommendation" datatype="html"><source>Current recommendation</source></trans-unit>
+      <trans-unit id="r7ReviewDecided" datatype="html"><source>Decided</source></trans-unit>
+      <trans-unit id="r7ReviewDetailLoading" datatype="html"><source>Loading candidate…</source></trans-unit>
+      <trans-unit id="r7ReviewDimensions" datatype="html"><source>Dimensions</source></trans-unit>
+      <trans-unit id="r7ReviewEmptyBody" datatype="html"><source>Prepared candidates will appear here after processing.</source></trans-unit>
+      <trans-unit id="r7ReviewEmptyTitle" datatype="html"><source>No candidates in this view</source></trans-unit>
+      <trans-unit id="r7ReviewErrorConflict" datatype="html"><source>Another review was recorded first. Reload the current recommendation.</source></trans-unit>
+      <trans-unit id="r7ReviewErrorForbidden" datatype="html"><source>Your current role does not allow this review action.</source></trans-unit>
+      <trans-unit id="r7ReviewErrorInvalid" datatype="html"><source>Check the recommendation and reason, then try again.</source></trans-unit>
+      <trans-unit id="r7ReviewErrorStale" datatype="html"><source>The candidate or its evidence changed. Reload and review the current version.</source></trans-unit>
+      <trans-unit id="r7ReviewEyebrow" datatype="html"><source>Controlled media recovery</source></trans-unit>
+      <trans-unit id="r7ReviewFileSize" datatype="html"><source>File size</source></trans-unit>
+      <trans-unit id="r7ReviewHistory" datatype="html"><source>Recommendation history</source></trans-unit>
+      <trans-unit id="r7ReviewIntro" datatype="html"><source>Review prepared candidates. A recommendation is advisory; only the Owner can approve or reject an image.</source></trans-unit>
+      <trans-unit id="r7ReviewLoadMore" datatype="html"><source>Load more</source></trans-unit>
+      <trans-unit id="r7ReviewMediaId" datatype="html"><source>Media ID</source></trans-unit>
+      <trans-unit id="r7ReviewOpenCandidate" datatype="html"><source>Review candidate</source></trans-unit>
+      <trans-unit id="r7ReviewPassed" datatype="html"><source>Passed</source></trans-unit>
+      <trans-unit id="r7ReviewPending" datatype="html"><source>To review</source></trans-unit>
+      <trans-unit id="r7ReviewPreviewUnavailable" datatype="html"><source>Preview is unavailable. Review details remain readable.</source></trans-unit>
+      <trans-unit id="r7ReviewPublicCredit" datatype="html"><source>Public credit:</source></trans-unit>
+      <trans-unit id="r7ReviewQueueChanged" datatype="html"><source>Evidence changed; reload before reviewing.</source></trans-unit>
+      <trans-unit id="r7ReviewQueueLoading" datatype="html"><source>Loading candidates…</source></trans-unit>
+      <trans-unit id="r7ReviewReason" datatype="html"><source>Review note</source></trans-unit>
+      <trans-unit id="r7ReviewReasonHelp" datatype="html"><source>Required. Describe what you checked or why the Owner should inspect it again.</source></trans-unit>
+      <trans-unit id="r7ReviewRecommendationSaved" datatype="html"><source>Recommendation saved. The Owner still makes the decision.</source></trans-unit>
+      <trans-unit id="r7ReviewReferences" datatype="html"><source>Qualified references</source></trans-unit>
+      <trans-unit id="r7ReviewRefresh" datatype="html"><source>Refresh</source></trans-unit>
+      <trans-unit id="r7ReviewRejected" datatype="html"><source>The candidate was rejected. Its review history was preserved.</source></trans-unit>
+      <trans-unit id="r7ReviewRetry" datatype="html"><source>Try again</source></trans-unit>
+      <trans-unit id="r7ReviewStateFilter" datatype="html"><source>Candidate state</source></trans-unit>
+      <trans-unit id="r7ReviewTechnicalCheck" datatype="html"><source>Technical check</source></trans-unit>
+      <trans-unit id="r7ReviewTechnicalDetails" datatype="html"><source>Technical details</source></trans-unit>
+      <trans-unit id="r7ReviewTitle" datatype="html"><source>Human review</source></trans-unit>
+      <trans-unit id="r7ReviewVisualCheck" datatype="html"><source>Model match check</source></trans-unit>
+      <trans-unit id="r7ReviewWorkspaceIntro" datatype="html"><source>Review controlled-recovery candidates and keep the Owner decision explicit.</source></trans-unit>
+      <trans-unit id="r7ReviewWorkspaceTitle" datatype="html"><source>Prepared candidate review</source></trans-unit>
+      <trans-unit id="r7ReviewWorkspaceView" datatype="html"><source>Prepared candidates</source></trans-unit>
     </body>
   </file>
 </xliff>

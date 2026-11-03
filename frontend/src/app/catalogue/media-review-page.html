@@ -20,6 +20,12 @@
           Read recorded moderation, suitability, publication and automation outcomes.
         </p>
       }
+      @case ('r7') {
+        <h1 i18n="@@r7ReviewWorkspaceTitle">Prepared candidate review</h1>
+        <p i18n="@@r7ReviewWorkspaceIntro">
+          Review controlled-recovery candidates and keep the Owner decision explicit.
+        </p>
+      }
       @default {
         <h1 i18n="@@catalogueIllustrationReviewTitle">Image review queue</h1>
         <p i18n="@@catalogueIllustrationReviewIntro">
@@ -67,9 +73,19 @@
     >
       History
     </button>
+    <button
+      type="button"
+      [attr.aria-current]="workspaceView() === 'r7' ? 'page' : null"
+      (click)="setWorkspaceView('r7')"
+      i18n="@@r7ReviewWorkspaceView"
+    >
+      Prepared candidates
+    </button>
   </nav>
 
-  @if (workspaceView() !== 'models') {
+  @if (workspaceView() === 'r7') {
+    <app-r7-review-panel />
+  } @else if (workspaceView() !== 'models') {
     <app-catalogue-media-audit-panel />
   } @else {
     @if (error()) {

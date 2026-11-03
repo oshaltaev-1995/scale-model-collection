@@ -33081,6 +33081,68 @@
       <trans-unit id="notificationMentionAction" datatype="html"><source>mentioned you</source><target state="final">упоминает вас</target></trans-unit>
       <trans-unit id="notificationCommunityCommentAction" datatype="html"><source>commented on your Community post</source><target state="final">— новый комментарий к вашей публикации в Сообществе</target></trans-unit>
       <trans-unit id="notificationCommunityReplyAction" datatype="html"><source>replied to your Community comment</source><target state="final">— новый ответ на ваш комментарий в Сообществе</target></trans-unit>
+      <trans-unit id="r7ContentIllustration" datatype="html"><source>Illustration</source><target state="final">Иллюстрация</target></trans-unit>
+      <trans-unit id="r7ContentPhotograph" datatype="html"><source>Photograph</source><target state="final">Фотография</target></trans-unit>
+      <trans-unit id="r7MediaApproved" datatype="html"><source>Approved</source><target state="final">Одобрено</target></trans-unit>
+      <trans-unit id="r7MediaPending" datatype="html"><source>Ready for human review</source><target state="final">Готово к проверке</target></trans-unit>
+      <trans-unit id="r7MediaRejected" datatype="html"><source>Rejected</source><target state="final">Отклонено</target></trans-unit>
+      <trans-unit id="r7MediaUnavailable" datatype="html"><source>Needs a fresh review</source><target state="final">Нужна повторная проверка</target></trans-unit>
+      <trans-unit id="r7OwnerApprove" datatype="html"><source>Approve candidate</source><target state="final">Одобрить вариант</target></trans-unit>
+      <trans-unit id="r7OwnerDecisionHeading" datatype="html"><source>Owner decision</source><target state="final">Решение владельца</target></trans-unit>
+      <trans-unit id="r7OwnerNoPublication" datatype="html"><source>Approval does not select this image or publish it in the Catalogue.</source><target state="final">Одобрение не выбирает изображение и не публикует его в каталоге.</target></trans-unit>
+      <trans-unit id="r7OwnerNoRecommendation" datatype="html"><source>No Reviewer recommendation has been recorded. You may still make an explicit decision after your own review.</source><target state="final">Рекомендации проверяющего пока нет. После собственной проверки вы всё равно можете принять явное решение.</target></trans-unit>
+      <trans-unit id="r7OwnerReject" datatype="html"><source>Reject candidate</source><target state="final">Отклонить вариант</target></trans-unit>
+      <trans-unit id="r7RecommendationApprove" datatype="html"><source>Recommend approval</source><target state="final">Рекомендовать одобрение</target></trans-unit>
+      <trans-unit id="r7RecommendationHeading" datatype="html"><source>Reviewer recommendation</source><target state="final">Рекомендация проверяющего</target></trans-unit>
+      <trans-unit id="r7RecommendationNoProductEffect" datatype="html"><source>This does not approve, select or publish the image.</source><target state="final">Это действие не одобряет, не выбирает и не публикует изображение.</target></trans-unit>
+      <trans-unit id="r7RecommendationNone" datatype="html"><source>No recommendation yet</source><target state="final">Рекомендации пока нет</target></trans-unit>
+      <trans-unit id="r7RecommendationOutcome" datatype="html"><source>Recommendation</source><target state="final">Рекомендация</target></trans-unit>
+      <trans-unit id="r7RecommendationOwnerReview" datatype="html"><source>Needs Owner review</source><target state="final">Нужна проверка владельца</target></trans-unit>
+      <trans-unit id="r7RecommendationReject" datatype="html"><source>Recommend rejection</source><target state="final">Рекомендовать отклонение</target></trans-unit>
+      <trans-unit id="r7RecommendationSave" datatype="html"><source>Save recommendation</source><target state="final">Сохранить рекомендацию</target></trans-unit>
+      <trans-unit id="r7ReviewAll" datatype="html"><source>All</source><target state="final">Все</target></trans-unit>
+      <trans-unit id="r7ReviewApproved" datatype="html"><source>The candidate was approved. It was not selected or published.</source><target state="final">Вариант одобрен. Он не был выбран или опубликован.</target></trans-unit>
+      <trans-unit id="r7ReviewBack" datatype="html"><source>Back to candidates</source><target state="final">Назад к вариантам</target></trans-unit>
+      <trans-unit id="r7ReviewCandidateCount" datatype="html"><source>candidates</source><target state="final">вариантов</target></trans-unit>
+      <trans-unit id="r7ReviewChanged" datatype="html"><source>The candidate or its evidence changed. Reload before making a decision.</source><target state="final">Вариант или подтверждающие данные изменились. Обновите страницу перед решением.</target></trans-unit>
+      <trans-unit id="r7ReviewCurrentRecommendation" datatype="html"><source>Current recommendation</source><target state="final">Текущая рекомендация</target></trans-unit>
+      <trans-unit id="r7ReviewDecided" datatype="html"><source>Decided</source><target state="final">Решённые</target></trans-unit>
+      <trans-unit id="r7ReviewDetailLoading" datatype="html"><source>Loading candidate…</source><target state="final">Загружаем вариант…</target></trans-unit>
+      <trans-unit id="r7ReviewDimensions" datatype="html"><source>Dimensions</source><target state="final">Размеры</target></trans-unit>
+      <trans-unit id="r7ReviewEmptyBody" datatype="html"><source>Prepared candidates will appear here after processing.</source><target state="final">Подготовленные варианты появятся здесь после обработки.</target></trans-unit>
+      <trans-unit id="r7ReviewEmptyTitle" datatype="html"><source>No candidates in this view</source><target state="final">В этом разделе нет вариантов</target></trans-unit>
+      <trans-unit id="r7ReviewErrorConflict" datatype="html"><source>Another review was recorded first. Reload the current recommendation.</source><target state="final">Другая проверка была сохранена раньше. Обновите текущую рекомендацию.</target></trans-unit>
+      <trans-unit id="r7ReviewErrorForbidden" datatype="html"><source>Your current role does not allow this review action.</source><target state="final">Ваша текущая роль не разрешает это действие.</target></trans-unit>
+      <trans-unit id="r7ReviewErrorInvalid" datatype="html"><source>Check the recommendation and reason, then try again.</source><target state="final">Проверьте рекомендацию и пояснение, затем повторите попытку.</target></trans-unit>
+      <trans-unit id="r7ReviewErrorStale" datatype="html"><source>The candidate or its evidence changed. Reload and review the current version.</source><target state="final">Вариант или подтверждающие данные изменились. Обновите и проверьте текущую версию.</target></trans-unit>
+      <trans-unit id="r7ReviewEyebrow" datatype="html"><source>Controlled media recovery</source><target state="final">Контролируемая подготовка изображений</target></trans-unit>
+      <trans-unit id="r7ReviewFileSize" datatype="html"><source>File size</source><target state="final">Размер файла</target></trans-unit>
+      <trans-unit id="r7ReviewHistory" datatype="html"><source>Recommendation history</source><target state="final">История рекомендаций</target></trans-unit>
+      <trans-unit id="r7ReviewIntro" datatype="html"><source>Review prepared candidates. A recommendation is advisory; only the Owner can approve or reject an image.</source><target state="final">Проверьте подготовленные варианты. Рекомендация носит справочный характер; одобрить или отклонить изображение может только владелец.</target></trans-unit>
+      <trans-unit id="r7ReviewLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
+      <trans-unit id="r7ReviewMediaId" datatype="html"><source>Media ID</source><target state="final">ID изображения</target></trans-unit>
+      <trans-unit id="r7ReviewOpenCandidate" datatype="html"><source>Review candidate</source><target state="final">Проверить вариант</target></trans-unit>
+      <trans-unit id="r7ReviewPassed" datatype="html"><source>Passed</source><target state="final">Пройдено</target></trans-unit>
+      <trans-unit id="r7ReviewPending" datatype="html"><source>To review</source><target state="final">На проверку</target></trans-unit>
+      <trans-unit id="r7ReviewPreviewUnavailable" datatype="html"><source>Preview is unavailable. Review details remain readable.</source><target state="final">Предпросмотр недоступен. Данные проверки по-прежнему доступны.</target></trans-unit>
+      <trans-unit id="r7ReviewPublicCredit" datatype="html"><source>Public credit:</source><target state="final">Публичная атрибуция:</target></trans-unit>
+      <trans-unit id="r7ReviewQueueChanged" datatype="html"><source>Evidence changed; reload before reviewing.</source><target state="final">Подтверждающие данные изменились; обновите перед проверкой.</target></trans-unit>
+      <trans-unit id="r7ReviewQueueLoading" datatype="html"><source>Loading candidates…</source><target state="final">Загружаем варианты…</target></trans-unit>
+      <trans-unit id="r7ReviewReason" datatype="html"><source>Review note</source><target state="final">Комментарий к проверке</target></trans-unit>
+      <trans-unit id="r7ReviewReasonHelp" datatype="html"><source>Required. Describe what you checked or why the Owner should inspect it again.</source><target state="final">Обязательное поле. Укажите, что вы проверили или почему владельцу нужно проверить ещё раз.</target></trans-unit>
+      <trans-unit id="r7ReviewRecommendationSaved" datatype="html"><source>Recommendation saved. The Owner still makes the decision.</source><target state="final">Рекомендация сохранена. Окончательное решение остаётся за владельцем.</target></trans-unit>
+      <trans-unit id="r7ReviewReferences" datatype="html"><source>Qualified references</source><target state="final">Допустимые источники</target></trans-unit>
+      <trans-unit id="r7ReviewRefresh" datatype="html"><source>Refresh</source><target state="final">Обновить</target></trans-unit>
+      <trans-unit id="r7ReviewRejected" datatype="html"><source>The candidate was rejected. Its review history was preserved.</source><target state="final">Вариант отклонён. История проверки сохранена.</target></trans-unit>
+      <trans-unit id="r7ReviewRetry" datatype="html"><source>Try again</source><target state="final">Повторить</target></trans-unit>
+      <trans-unit id="r7ReviewStateFilter" datatype="html"><source>Candidate state</source><target state="final">Состояние вариантов</target></trans-unit>
+      <trans-unit id="r7ReviewTechnicalCheck" datatype="html"><source>Technical check</source><target state="final">Техническая проверка</target></trans-unit>
+      <trans-unit id="r7ReviewTechnicalDetails" datatype="html"><source>Technical details</source><target state="final">Технические сведения</target></trans-unit>
+      <trans-unit id="r7ReviewTitle" datatype="html"><source>Human review</source><target state="final">Проверка человеком</target></trans-unit>
+      <trans-unit id="r7ReviewVisualCheck" datatype="html"><source>Model match check</source><target state="final">Проверка соответствия модели</target></trans-unit>
+      <trans-unit id="r7ReviewWorkspaceIntro" datatype="html"><source>Review controlled-recovery candidates and keep the Owner decision explicit.</source><target state="final">Проверяйте подготовленные варианты, сохраняя решение владельца отдельным и явным.</target></trans-unit>
+      <trans-unit id="r7ReviewWorkspaceTitle" datatype="html"><source>Prepared candidate review</source><target state="final">Проверка подготовленных вариантов</target></trans-unit>
+      <trans-unit id="r7ReviewWorkspaceView" datatype="html"><source>Prepared candidates</source><target state="final">Подготовленные варианты</target></trans-unit>
     </body>
   </file>
 </xliff>

@@ -74,6 +74,44 @@ describe('CatalogueMediaService', () => {
     queue.flush({ items: [], page: 1, page_size: 20, total: 0 });
   });
 
+  it('keeps R7 recommendation separate from explicit Owner moderation', () => {
+    service.listR7ReviewCandidates('decided', 'cursor-a', 12).subscribe();
+    const queue = http.expectOne(
+      (request) => request.url === '/api/v1/catalogue/review/r7-candidates',
+    );
+    expect(queue.request.method).toBe('GET');
+    expect(queue.request.params.get('state')).toBe('decided');
+    expect(queue.request.params.get('cursor')).toBe('cursor-a');
+    expect(queue.request.params.get('page_size')).toBe('12');
+    queue.flush({ items: [], next_cursor: null, page_size: 12, total: 0 });
+
+    service
+      .recommendR7Candidate(
+        'registration/a',
+        'b'.repeat(64),
+        'needs_owner_review',
+        'Owner should inspect the exact candidate.',
+      )
+      .subscribe();
+    const recommendation = http.expectOne(
+      '/api/v1/catalogue/review/r7-candidates/registration%2Fa/recommendations',
+    );
+    expect(recommendation.request.body).toEqual({
+      review_fingerprint: 'b'.repeat(64),
+      outcome: 'needs_owner_review',
+      reason: 'Owner should inspect the exact candidate.',
+    });
+    recommendation.flush({});
+
+    service.approveR7Candidate('media/a', 'b'.repeat(64), 'Explicit Owner decision.').subscribe();
+    const approval = http.expectOne('/api/v1/catalogue/review/media/media%2Fa/approve');
+    expect(approval.request.body).toEqual({
+      review_fingerprint: 'b'.repeat(64),
+      reason: 'Explicit Owner decision.',
+    });
+    approval.flush({});
+  });
+
   it('sends a generated illustration with explicit scope and an idempotency key', () => {
     service
       .createUploadIntent('item-a', 'candidate.webp', 'image/webp', null, {

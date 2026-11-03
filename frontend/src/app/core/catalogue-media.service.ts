@@ -232,6 +232,60 @@ export type CatalogueMediaStatus =
   | 'duplicate'
   | 'failed';
 
+export type R7ReviewQueueState = 'pending' | 'decided' | 'all';
+export type R7RecommendationOutcome =
+  'recommend_approve' | 'recommend_reject' | 'needs_owner_review';
+
+export interface R7ReviewerRecommendation {
+  id: string;
+  outcome: R7RecommendationOutcome;
+  reason: string;
+  created_at: string;
+  current_for_context: boolean;
+}
+
+export interface R7ReviewQueueItem {
+  registration_id: string;
+  catalogue_media_id: string;
+  catalogue_item_id: string;
+  manufacturer: string;
+  name: string;
+  media_status: string;
+  content_kind: string;
+  created_at: string;
+  actionable: boolean;
+  blocker: string | null;
+  preview_url: string | null;
+  recommendation: R7ReviewerRecommendation | null;
+}
+
+export interface R7ReviewQueuePage {
+  items: R7ReviewQueueItem[];
+  next_cursor: string | null;
+  page_size: number;
+  total: number;
+}
+
+export interface R7ReviewDetail extends R7ReviewQueueItem {
+  review_fingerprint: string | null;
+  byte_size: number;
+  width: number;
+  height: number;
+  attribution_required: boolean;
+  public_attribution: string | null;
+  technical_qa: string;
+  factual_visual_qa: string;
+  reference_count: number;
+  recommendation_allowed: boolean;
+  owner_decision_allowed: boolean;
+  history: R7ReviewerRecommendation[];
+}
+
+export interface R7RecommendationWriteResult {
+  recommendation: R7ReviewerRecommendation;
+  replayed: boolean;
+}
+
 export interface CatalogueMediaDerivative {
   kind: 'thumbnail' | 'gallery' | 'detail';
   media_type: string;
@@ -784,6 +838,64 @@ export class CatalogueMediaService {
     });
   }
 
+  listR7ReviewCandidates(
+    state: R7ReviewQueueState = 'pending',
+    cursor?: string,
+    pageSize = 24,
+  ): Observable<R7ReviewQueuePage> {
+    return this.http.get<R7ReviewQueuePage>(`${this.apiBase}/catalogue/review/r7-candidates`, {
+      params: {
+        state,
+        page_size: pageSize,
+        ...(cursor ? { cursor } : {}),
+      },
+    });
+  }
+
+  getR7ReviewCandidate(registrationId: string): Observable<R7ReviewDetail> {
+    return this.http.get<R7ReviewDetail>(
+      `${this.apiBase}/catalogue/review/r7-candidates/${encodeURIComponent(registrationId)}`,
+    );
+  }
+
+  recommendR7Candidate(
+    registrationId: string,
+    reviewFingerprint: string,
+    outcome: R7RecommendationOutcome,
+    reason: string,
+  ): Observable<R7RecommendationWriteResult> {
+    return this.http.post<R7RecommendationWriteResult>(
+      `${this.apiBase}/catalogue/review/r7-candidates/${encodeURIComponent(registrationId)}/recommendations`,
+      {
+        review_fingerprint: reviewFingerprint,
+        outcome,
+        reason,
+      },
+    );
+  }
+
+  approveR7Candidate(
+    mediaId: string,
+    reviewFingerprint: string,
+    reason: string,
+  ): Observable<CatalogueMediaSubmission> {
+    return this.http.post<CatalogueMediaSubmission>(
+      `${this.apiBase}/catalogue/review/media/${encodeURIComponent(mediaId)}/approve`,
+      { review_fingerprint: reviewFingerprint, reason },
+    );
+  }
+
+  rejectR7Candidate(
+    mediaId: string,
+    reviewFingerprint: string,
+    reason: string,
+  ): Observable<CatalogueMediaSubmission> {
+    return this.http.post<CatalogueMediaSubmission>(
+      `${this.apiBase}/catalogue/review/media/${encodeURIComponent(mediaId)}/reject`,
+      { review_fingerprint: reviewFingerprint, reason },
+    );
+  }
+
   listMediaAudit(filters: CatalogueMediaAuditFilters = {}): Observable<CatalogueMediaAuditPage> {
     return this.http.get<CatalogueMediaAuditPage>(`${this.apiBase}/catalogue/review/media/audit`, {
       params: this.mediaAuditParams(filters, true),
@@ -905,6 +1017,10 @@ export class CatalogueMediaService {
       CATALOGUE_MEDIA_ATTRIBUTION_REQUIRED: $localize`:@@catalogueMediaErrorAttribution:Provide the public attribution required by the licence.`,
       CATALOGUE_MEDIA_EXACT_DUPLICATE: $localize`:@@catalogueMediaErrorDuplicate:These exact image bytes are already associated with this Catalogue entry.`,
       CATALOGUE_MEDIA_REVIEW_STALE: $localize`:@@catalogueMediaErrorStale:The image or evidence changed. Reload before reviewing.`,
+      R7_REVIEW_STALE: $localize`:@@r7ReviewErrorStale:The candidate or its evidence changed. Reload and review the current version.`,
+      R7_REVIEW_CONFLICT: $localize`:@@r7ReviewErrorConflict:Another review was recorded first. Reload the current recommendation.`,
+      R7_REVIEW_FORBIDDEN: $localize`:@@r7ReviewErrorForbidden:Your current role does not allow this review action.`,
+      R7_REVIEW_INPUT_INVALID: $localize`:@@r7ReviewErrorInvalid:Check the recommendation and reason, then try again.`,
       CATALOGUE_ILLUSTRATION_REVIEW_STALE: $localize`:@@catalogueIllustrationDecisionStale:The selected illustration changed. Reload this item before deciding.`,
       CATALOGUE_ILLUSTRATION_ITEM_CHANGED: $localize`:@@catalogueIllustrationDecisionFactsStale:The Catalogue facts changed. Reload and inspect the item again before deciding.`,
       CATALOGUE_ILLUSTRATION_COHORT_INCOMPLETE: $localize`:@@catalogueIllustrationCohortIncomplete:The complete series is not ready for publication yet.`,

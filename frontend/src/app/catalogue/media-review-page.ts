@@ -40,6 +40,7 @@ import { CatalogueMediaAuditPanel } from './catalogue-media-audit-panel';
 import { CatalogueMediaAlternatives } from './catalogue-media-alternatives';
 import { CatalogueMediaQueueSummary } from './catalogue-media-queue-summary';
 import { CatalogueMediaReviewGrid } from './catalogue-media-review-grid';
+import { R7ReviewPanel } from './r7-review-panel';
 
 const SARATOV_MAKER_VALUE = 'group:saratov-lineage';
 
@@ -52,6 +53,7 @@ const SARATOV_MAKER_VALUE = 'group:saratov-lineage';
     CatalogueMediaQueueSummary,
     CatalogueMediaReviewGrid,
     FormsModule,
+    R7ReviewPanel,
     RouterLink,
   ],
   selector: 'app-catalogue-media-review-page',
@@ -79,7 +81,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   private currentQueryParams: ParamMap | null = null;
 
   protected readonly rows = signal<CatalogueIllustrationReviewItem[]>([]);
-  protected readonly workspaceView = signal<'models' | 'images' | 'attention' | 'history'>(
+  protected readonly workspaceView = signal<'models' | 'images' | 'attention' | 'history' | 'r7'>(
     'models',
   );
   protected readonly manufacturers = signal<CatalogueManufacturer[]>([]);
@@ -263,7 +265,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     });
   }
 
-  protected setWorkspaceView(view: 'models' | 'images' | 'attention' | 'history'): void {
+  protected setWorkspaceView(view: 'models' | 'images' | 'attention' | 'history' | 'r7'): void {
     if (view === this.workspaceView()) return;
     const params = this.currentQueryParams;
     const queryParams: Record<string, string | null> = {
@@ -275,10 +277,36 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       audit_page: null,
       audit_path: null,
       audit_focus: null,
+      r7_candidate: null,
     };
+    if (view !== 'r7') queryParams['r7_state'] = null;
 
     const maker = params?.get('maker') ?? '';
-    if (view === 'models') {
+    if (view === 'r7') {
+      for (const key of [
+        'q',
+        'maker',
+        'series',
+        'source',
+        'selected',
+        'batch',
+        'status',
+        'technical',
+        'rights',
+        'selected_state',
+        'suitability',
+        'publication',
+        'reason',
+        'orchestration',
+        'event',
+        'audit_item',
+        'audit_media',
+        'from',
+        'to',
+      ]) {
+        queryParams[key] = null;
+      }
+    } else if (view === 'models') {
       if (this.isUuid(maker)) queryParams['maker'] = `manufacturer:${maker}`;
       else if (maker && !maker.startsWith('manufacturer:') && !maker.startsWith('group:')) {
         queryParams['maker'] = null;
@@ -937,8 +965,12 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
   }
 
-  private validWorkspaceView(value: string | null): 'models' | 'images' | 'attention' | 'history' {
-    return value === 'images' || value === 'attention' || value === 'history' ? value : 'models';
+  private validWorkspaceView(
+    value: string | null,
+  ): 'models' | 'images' | 'attention' | 'history' | 'r7' {
+    return value === 'images' || value === 'attention' || value === 'history' || value === 'r7'
+      ? value
+      : 'models';
   }
 
   private validQueueState(value: string | null): '' | CatalogueIllustrationQueueState {

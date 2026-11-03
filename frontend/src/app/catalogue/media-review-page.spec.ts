@@ -746,6 +746,9 @@ describe('CatalogueMediaReviewPage routing contract', () => {
         of({ view: 'images', items: [], next_cursor: null, returned_count: 0 }),
       ),
       listMediaAuditHistory: vi.fn(() => of({ items: [], next_cursor: null, returned_count: 0 })),
+      listR7ReviewCandidates: vi.fn(() =>
+        of({ items: [], next_cursor: null, page_size: 24, total: 0 }),
+      ),
       errorMessage: vi.fn(() => 'Review failed'),
     };
     await TestBed.configureTestingModule({
@@ -831,6 +834,12 @@ describe('CatalogueMediaReviewPage routing contract', () => {
     expect(params['q']).toBe('Москвич 408');
     expect(params['series']).toBe(seriesId);
     expect(params['source']).toBe('factory');
+
+    await clickView('Prepared candidates', 'r7');
+    params = router.parseUrl(router.url).queryParams;
+    expect(params['technical']).toBeUndefined();
+    expect(params['publication']).toBeUndefined();
+    expect(params['maker']).toBeUndefined();
   });
 
   it('clears an unsupported manufacturer group when entering the audit', async () => {

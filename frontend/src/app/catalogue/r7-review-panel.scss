@@ -1,0 +1,242 @@
+@use '../data-workspace' as data;
+
+:host {
+  display: block;
+}
+
+.r7-review-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel-heading,
+.queue-tools,
+.owner-actions,
+.status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  @include data.eyebrow;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  background: var(--smc-surface-subtle);
+}
+
+.segmented button {
+  min-height: 2.75rem;
+  background: transparent;
+  color: var(--smc-text);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--smc-control-background);
+  border-color: var(--smc-brass);
+}
+
+.candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.candidate-card,
+.review-detail,
+.empty-state {
+  @include data.surface;
+}
+
+.candidate-card {
+  display: grid;
+  grid-template-columns: minmax(8rem, 10rem) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.candidate-card :is(img, app-catalogue-media-placeholder) {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--ov-radius-md);
+  background: var(--smc-surface-subtle);
+  object-fit: contain;
+}
+
+.review-detail {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1.05fr) minmax(20rem, 1fr);
+  gap: 1.5rem;
+}
+
+.candidate-visual {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.candidate-visual :is(img, app-catalogue-media-placeholder) {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-lg);
+  background: var(--smc-surface-subtle);
+  object-fit: contain;
+}
+
+.candidate-copy,
+.recommendation-panel,
+.owner-panel,
+.history ol,
+.technical-details dl {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.status-line {
+  justify-content: flex-start;
+  color: var(--smc-text-muted);
+}
+
+.status-line strong {
+  @include data.status-chip;
+  color: var(--smc-text);
+}
+
+.review-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.review-summary div,
+.recommendation-panel,
+.owner-panel {
+  padding: 0.8rem;
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-md);
+  background: var(--smc-surface-subtle);
+}
+
+.review-summary dt {
+  color: var(--smc-text-muted);
+  font-size: 0.82rem;
+}
+
+.review-summary dd {
+  margin: 0.2rem 0 0;
+  font-weight: 700;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+:is(textarea, select) {
+  @include data.control;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.field-help,
+.candidate-visual p {
+  margin: 0;
+  color: var(--smc-text-muted);
+  font-size: 0.9rem;
+}
+
+.public-attribution {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 0.2rem solid var(--smc-brass);
+}
+
+.history summary,
+.technical-details summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.history time {
+  color: var(--smc-text-muted);
+  font-size: 0.82rem;
+}
+
+.technical-details dl div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.35fr) minmax(0, 1fr);
+  gap: 0.8rem;
+}
+
+.technical-details dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+button.primary:not(:disabled) {
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
+  color: var(--smc-text-inverse);
+}
+
+button.danger {
+  border-color: var(--smc-danger-border);
+  color: var(--smc-danger);
+}
+
+button.secondary,
+.back-link {
+  background: transparent;
+  color: var(--smc-text);
+}
+
+@media (max-width: 56rem) {
+  .review-detail,
+  .candidate-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 30rem) {
+  .candidate-card {
+    grid-template-columns: minmax(6.5rem, 8rem) minmax(0, 1fr);
+    padding: 0.8rem;
+  }
+
+  .review-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .segmented {
+    width: 100%;
+  }
+
+  .segmented button {
+    flex: 1 1 5.5rem;
+  }
+
+  .owner-actions > button {
+    flex: 1 1 100%;
+  }
+
+  .technical-details dl div {
+    grid-template-columns: 1fr;
+  }
+}

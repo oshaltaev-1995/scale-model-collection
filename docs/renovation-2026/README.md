@@ -6,11 +6,11 @@ documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`; R7A is independent
 `NEEDS FIX`; independent review also required R7B.4 after the useful R7B.3 correction. R7B.4 was
 then independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`, and R7C at
 `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`, and R7D at
-`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. R7E local `PASS` at `967f80e...` was independently
-marked `NEEDS FIX`. R7E.1 is the current bounded correction on `codex/renovation-r7e1`; exact
-public-attribution projection, complete QA rubric, attempt/result lineage and source checksum v2
-are implemented at tested application `ccfd22a...` and await independent acceptance. The wider
-programme remains `PARTIAL`.
+`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. Corrected R7E/R7E.1 and R7F/R7F.1 are independently
+accepted at `47846be...` and `d0f1a6d...`. R7G at final tested source `0f34f39...` was independently
+marked `NEEDS FIX`; R7G.1 is the current bounded correction on `codex/renovation-r7g1`, with final
+tested source `c2520df...` and independent acceptance pending. The wider programme remains
+`PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
 was observed in the repository, the supplied owner evidence, the decisions that must be made, and
@@ -24,13 +24,13 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7E.1 branch: `codex/renovation-r7e1`, created exactly from R7E documentation SHA
-  `11c2efc3d01ce8821eed4c6687d6d82eec2cf6c6`.
-- Owner decision: **R7 is included in the next accumulated release**. R7E.1 corrects only the
-  attribution/QA/lineage/checksum boundaries; R7F and later execution stages and the pilot remain
-  separately gated.
-- Current repository migration head is `20261103_0075`, the sole additive successor to
-  `20261103_0074`; no programme migration has been applied to production.
+- Current R7G.1 branch: `codex/renovation-r7g1`, created exactly from R7G documentation SHA
+  `de0ed8835afecfd93effc9f69ee229dc131b5a1c`.
+- Owner decision: **R7 is included in the next accumulated release**. R7G.1 corrects only the
+  authority/resume/effect/retry/SQL-parity/snapshot/downgrade findings; R7H and the pilot remain
+  separately gated after independent acceptance and explicit authorization.
+- Current repository migration head is amended unreleased `20261103_0076`, the sole additive
+  successor to `20261103_0075`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
 - R1A package commit: `685582b7e990b99c372544a2880cc940e3d1014b`.
 - R1B package commit: `2808de25cbc36c935b5b97de1d28c7324bce69ef`.

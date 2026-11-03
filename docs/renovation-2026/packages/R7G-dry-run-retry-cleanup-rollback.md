@@ -18,6 +18,13 @@ formatter-only CLI change followed by focused/static/frontend gates)
 
 **Status:** `R7G LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`
 
+> **Independent disposition:** `NEEDS FIX`. This historical package retains its local results,
+> but its claims about fresh Owner consent, subject-scoped batch resume, cancellation/current-lease
+> storage linearization, chain-wide attempt ceiling, direct-SQL target parity, repeatable dry-run
+> snapshot and data-bearing downgrade enforcement were not accepted. R7G.1 corrects those bounded
+> findings; see
+> [`R7G1-owner-authority-batch-resume-effect-fencing-closeout.md`](R7G1-owner-authority-batch-resume-effect-fencing-closeout.md).
+
 ## 1. Authorized boundary
 
 R7F and R7F.1 are independently accepted. R7G implements only deterministic recovery planning,

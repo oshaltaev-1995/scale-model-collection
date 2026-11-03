@@ -4,6 +4,12 @@
 
 **Verdict:** **R7G LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE**
 
+> **Later independent verdict:** `NEEDS FIX`. The local results below remain historical evidence,
+> but independent review rejected the fresh-Owner, multi-subject resume, effect-fence/current-lease,
+> retry-ceiling, direct-SQL parity, repeatable-snapshot and downgrade-enforcement claims. Their
+> bounded correction is reported in
+> [`2026-11-03-R7G1-owner-authority-batch-resume-effect-fencing-closeout.md`](2026-11-03-R7G1-owner-authority-batch-resume-effect-fencing-closeout.md).
+
 **Branch:** `codex/renovation-r7g`
 
 **Exact base:** `d0f1a6ddc99753b1821c27969070bc7735a5372b`

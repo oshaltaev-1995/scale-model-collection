@@ -14,6 +14,9 @@
 
 **Status:** `R7G LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`
 
+> **Later independent verdict:** `NEEDS FIX`. This index remains the immutable local-evidence map;
+> accepted correction evidence is separate in [`R7G1-evidence-index.md`](R7G1-evidence-index.md).
+
 ## Local artifacts
 
 - evidence root: `artifacts/renovation-2026/R7G-20261103-01/`;

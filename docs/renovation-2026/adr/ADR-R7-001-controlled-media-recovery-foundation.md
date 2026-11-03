@@ -1,9 +1,9 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH CORRECTED R7F/R7F.1 ACCEPTED; EXTENDED LOCALLY BY R7G; R7G PENDING INDEPENDENT ACCEPTANCE**
+Status: **THROUGH CORRECTED R7F/R7F.1 ACCEPTED; R7G NEEDS FIX; CORRECTED LOCALLY BY R7G.1; R7G.1 PENDING INDEPENDENT ACCEPTANCE**
 Date: 2026-11-03
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.1
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
@@ -29,6 +29,11 @@ R7F/R7F.1 independently accepted checkpoint: `d0f1a6ddc99753b1821c27969070bc7735
 R7G RED: `d057f092d1c98fd00a866cfcf9b5e7c87d759274`
 R7G implementation: `5ddae7f028b9cb33390b64aa8243caf4ad30a835`
 R7G final tested source: `0f34f39376152ddb05af53086ed29c793d78a36a`
+R7G independent verdict: `NEEDS FIX`
+R7G.1 base: `de0ed8835afecfd93effc9f69ee229dc131b5a1c`
+R7G.1 committed RED: `e033ace3915337f27ec1008edd13418664bfcfd1`
+R7G.1 final application/schema revision: `bae5a99`
+R7G.1 final tested source: `c2520df1d95274cc4b3f330c32312183caf6d7a8`
 
 ## Context
 
@@ -299,23 +304,27 @@ attempt, result, correction consumption, QA and registration work requires a `ru
 Cleanup/rollback remain separate explicit compensation FSMs in cancel/terminal phases and cannot
 revive the parent job. PostgreSQL also owns exact transition-audit insertion and rejects
 forged receipts. At the R7B.2 checkpoint 18 R7 tables rejected ordinary hard DELETE; later accepted
-and R7G additions bring the current count to 22. This does not claim protection from a schema owner
+and R7G.1 additions bring the current count to 23. This does not claim protection from a schema owner
 disabling triggers or using `TRUNCATE`; a distinct least-privilege runtime database role is not yet
 proven.
 
-### R7G additive exact-target schema and rollback policy
+### R7G/R7G.1 exact-target schema and rollback policy
 
-Migration `20261103_0076` succeeds accepted `20261103_0075`. It adds only append-only exact
-compensation authorizations/targets plus cleanup/rollback resume linkage and target count. Strict
-FK/check/uniqueness, actor/lineage, transition and ordinary-delete triggers keep exact per-target
-state reconstructible after process or DB/storage failure. It does not rewrite R7B–R7F evidence or
-any CatalogueMedia/publication history.
+Migration `20261103_0076` succeeds accepted `20261103_0075`. R7G.1 proved that `0076` had no shared
+or non-ephemeral consumer and amended that unreleased/unaccepted revision in normal new commits.
+It adds append-only exact Owner recovery grants and compensation authorizations/targets plus
+cleanup/rollback resume linkage and sealing facts. Strict FK/check/uniqueness, grant/actor/lineage,
+transition, target-manifest and ordinary-delete triggers keep exact per-target state reconstructible
+after process or DB/storage failure. It does not rewrite R7B–R7F evidence or CatalogueMedia/
+publication history; pre-R7G.1 compensation rows remain immutable history-only records.
 
-Empty `0076 → 0075 → 0076` is supported. A data-bearing downgrade refuses when compensation target/
-authorization/resume rows exist. A separate read-only application preflight also rejects automatic
-downgrade below `0075` when registration-v2, attribution-v2, active compensation or retained R7
-objects exist. The required response is to stop R7 execution, preserve evidence and use a
-compatible forward fix/application rollback. No automatic destructive export/delete is authorized.
+Empty `0076 → 0075 → 0076` is supported. The migration intrinsically refuses when any R7G grant,
+authorization, target, cleanup or rollback row exists, including active, terminal and resumed
+shapes. A separate read-only application preflight also rejects automatic downgrade below `0075`
+when registration-v2, attribution-v2 or retained R7 media exists. That wider preflight is not an
+intrinsic Alembic guarantee. The required response is to stop R7 execution, preserve evidence and
+use a compatible forward fix/application rollback. No automatic destructive export/delete is
+authorized.
 
 Operational compensation and schema downgrade remain different operations: cleanup/rollback can
 delete only exact authorized operation-owned objects while preserving immutable records; it cannot
@@ -331,15 +340,19 @@ item/cohort publication projector.
 ## Human review and remaining separately authorized packages
 
 Corrected R7F/R7F.1 are independently accepted. Reviewer remains append-only advisory;
-service/worker retains no moderation authority; manual media remains independent. R7G adds no
-participant UI/API and no product effect. Its strict read-only plan and separately confirmed
-current-Owner authorization feed only exact leased cleanup/rollback worker operations.
+service/worker retains no moderation authority; manual media remains independent. Independent
+review marked R7G `NEEDS FIX`. R7G.1 adds only a protected Owner-authenticated grant/cancel API,
+not a participant/public UI. Its repeatable read-only plan and server-issued exact grant feed only
+sealed leased cleanup/rollback worker operations and create no Owner product effect.
 
-- R7G: locally complete; independent acceptance pending.
+- R7G: independent `NEEDS FIX`; historical local evidence retained.
+- R7G.1: locally complete; independent acceptance pending.
 - R7H: controlled non-production pilot.
 - R7I: cumulative acceptance.
 
-No live provider/generator adapter, pilot or automatic product/publication effect is part of R7G.
+No live provider/generator adapter, pilot or automatic product/publication effect is part of
+R7G.1. R7H additionally requires an exact synthetic/non-production allowlist, accepted rights with
+no open legal-review cases and approved interactive-provider retention/privacy terms.
 
 ## Consequences
 

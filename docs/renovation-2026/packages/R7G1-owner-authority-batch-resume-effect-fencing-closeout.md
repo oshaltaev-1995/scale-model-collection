@@ -11,9 +11,10 @@
 
 **Committed R7G.1 RED:** `e033ace3915337f27ec1008edd13418664bfcfd1`
 
-**Implementation:** `9e07b4a`
+**Implementation:** `9e07b4a4a35277fa1ccd278eb07ee7e1e1415b58`
 
-**Compatibility correction:** `bae5a99`
+**Compatibility correction / final application and schema:**
+`bae5a99588f164b7a96770a74b8db44e96decd69`
 
 **Final tested source:** `c2520df1d95274cc4b3f330c32312183caf6d7a8`
 

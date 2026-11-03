@@ -5,9 +5,10 @@ documentation SHA `64e208acbaf1091ae143f901251096dc058ca6cd`; R7A is independent
 `4ce9b725dfaf8be7cfd553c61ee88466189d3344`. R7B, R7B.1 and R7B.2 were independently
 `NEEDS FIX`; independent review also required R7B.4 after the useful R7B.3 correction. R7B.4 was
 then independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`, and R7C at
-`32497288ea79dc34fa902bb3c53a2fa2a9d27edd`. R7D is the current bounded package: sanitized
-external/interactive handoff and exact-result worker ingress are implemented locally on
-`codex/renovation-r7d` at tested application `fe22f28...` and await independent acceptance. The
+`32497288ea79dc34fa902bb3c53a2fa2a9d27edd`, and R7D at
+`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. R7E is the current bounded package: exact
+rights/provenance/legal blockers and bounded QA are implemented locally on
+`codex/renovation-r7e` at tested application `967f80e...` and await independent acceptance. The
 wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
@@ -22,13 +23,13 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7D branch: `codex/renovation-r7d`, created exactly from independently accepted R7C SHA
-  `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`.
-- Owner decision: **R7 is included in the next accumulated release**. R7D implements only the
-  sanitized provider-neutral handoff and exact-result ingress to `accepted_for_qa`; R7E and later
-  execution stages and the pilot remain separately gated.
-- Current repository migration head is `20261102_0073`, the sole additive successor to
-  `20261101_0072`; no programme migration has been applied to production.
+- Current R7E branch: `codex/renovation-r7e`, created exactly from independently accepted R7D SHA
+  `1bd739a89d6f394cb4c27fb413f983ebd9174e03`.
+- Owner decision: **R7 is included in the next accumulated release**. R7E implements only exact
+  rights/provenance/legal blockers and bounded QA; R7F and later execution stages and the pilot
+  remain separately gated.
+- Current repository migration head is `20261103_0074`, the sole additive successor to
+  `20261102_0073`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
 - R1A package commit: `685582b7e990b99c372544a2880cc940e3d1014b`.
 - R1B package commit: `2808de25cbc36c935b5b97de1d28c7324bce69ef`.
@@ -61,7 +62,7 @@ domain and security documents by itself.
   `63784d18f9a69f52761a1b84fcfa17b93ebec6c6`; the current production SHA was not
   verified by R1D.
 - The earlier R2D.2B checkpoint had migration head `20261028_0065`; the current cumulative
-  pre-R7B repository head was `20261031_0071`; current head is `20261102_0073`. No programme
+  pre-R7B repository head was `20261031_0071`; current head is `20261103_0074`. No programme
   migration has been applied to production.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.

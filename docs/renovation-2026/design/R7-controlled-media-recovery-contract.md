@@ -1,9 +1,9 @@
 # R7 Controlled Media Recovery Contract
 
-**Date:** 2026-11-02
+**Date:** 2026-11-03
 
-**Status:** R7A, corrected cumulative R7B–R7B.4 and R7C independently accepted; R7D bounded
-handoff implemented locally and pending independent acceptance; R7E–R7I not started
+**Status:** R7A, corrected cumulative R7B–R7B.4, R7C and R7D independently accepted; R7E
+rights/provenance/QA implemented locally and pending independent acceptance; R7F–R7I not started
 
 **Decision:** R7 is included in the next accumulated release by Owner decision
 
@@ -210,6 +210,29 @@ from R7D ingress through explicitly supplied QA, explicit R7C registration and t
 worker. R7D itself stops at `accepted_for_qa` and creates no QA, candidate, moderation, selection,
 suitability or publication effect. **[source-confirmed] [test-confirmed]**
 
+Independent review accepted R7D at
+`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. **[historical-evidence-confirmed]**
+
+### 2.8 R7E rights, provenance and QA checkpoint
+
+R7E starts exactly from accepted R7D SHA
+`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. RED contract is
+`8664269dce354fe3e3c21df5378bef521fb346ed`; exact tested implementation is
+`967f80e2818e3ddcc7c870ce5acfe49ec3e2cccb`. Additive migration `20261103_0074` is sole/current.
+**[directly verified] [migration/schema-confirmed] [test-confirmed]**
+
+`r7-rights-policy-v1` validates only complete PD, CC0 or attribution-complete CC BY 4.0
+engineering-policy evidence. Ambiguous/custom/incomplete evidence becomes an immutable open
+legal-review blocker; qualified resolution is disabled and no application role is treated as legal
+authority. Source and rights corrections are immutable linear successors. **[source-confirmed]
+[test-confirmed]**
+
+One shared gate recomputes current exact Owner/item/subject/packet/instruction/reference evidence
+for R7D and R7C. Technical QA binds actual stored bytes and exact packet constraints; factual
+evidence is a test-only deterministic stub or protected operator reference. Only current exact pass
+evidence may complete the attempt or satisfy a new R7C registration. No live provider/model call,
+automatic registration or product/publication effect exists. **[source-confirmed] [test-confirmed]**
+
 ## 3. Reconciliation result
 
 ### 3.1 Foundations that already exist
@@ -382,10 +405,13 @@ Every candidate-registration operation must trace to:
   service default. A qualified human decision and new disposition version are required.
 - Engineering validates completeness and policy shape; it does not decide whether ambiguous rights
   are legally sufficient. Such cases are **[requires qualified legal review]**.
-- At the R7B.4 foundation boundary only the current exact authorized Owner can persist a rights
-  disposition. `qualified_legal_review` and `operator_record` remain vocabulary but fail closed
-  until R7E introduces explicit auditable identities; this does not silently treat Owner review as
-  qualified legal advice.
+- R7E implements `r7-rights-policy-v1`: the current exact authorized Owner may record only complete
+  PD, CC0 or attribution-complete CC BY 4.0 engineering-policy evidence with explicit
+  transformation use and no restrictions. Ambiguous/custom/incomplete evidence becomes a durable
+  blocker.
+- No qualified-legal resolver is approved. `qualified_legal_review` and `operator_record` remain
+  non-authorizing vocabulary; legal-review resolution fields are disabled. Owner review is not
+  legal advice.
 
 ## 8. Candidate-registration contract
 
@@ -446,10 +472,11 @@ bucket-wide delete is permitted.
 | Protected R7 job/evidence read     | —         | —        | R (sanitized)    | R                         | exact job only                    | exact job only    | sanitized packet/receipt only |
 | Create/cancel bounded R7 job       | —         | —        | —                | W                         | execute exact authorized job only | —                 | —                             |
 | Record subject/research metadata   | —         | —        | recommend/read   | W                         | W allowlist                       | W allowlist       | return bounded result only    |
-| Decide rights/legal disposition    | —         | —        | recommend only   | W                         | validate only                     | validate only     | —                             |
+| Record bounded rights disposition  | —         | —        | read only        | W engineering policy      | validate only                     | validate only     | —                             |
+| Resolve qualified legal case       | —         | —        | —                | —                         | —                                 | —                 | —                             |
 | Create packet/handoff              | —         | —        | read             | authorize W               | W exact job                       | W exact job       | receive sanitized packet      |
 | Upload/return rendered bytes       | —         | —        | —                | interactive W             | W exact receipt                   | W exact receipt   | bytes to bounded handoff only |
-| Record technical/factual QA        | —         | —        | recommend/read   | W                         | W versioned QA                    | W exact operation | —                             |
+| Record technical/factual QA        | —         | —        | read only        | protected read            | —                                 | W exact operation | —                             |
 | Register candidate                 | —         | —        | —                | W                         | W exact operation                 | W exact operation | —                             |
 | Recommend approve/reject           | —         | —        | W recommendation | W recommendation/decision | —                                 | —                 | —                             |
 | Approve/reject with product effect | —         | —        | —                | W                         | —                                 | —                 | —                             |
@@ -584,22 +611,23 @@ authorization must pin the exact accepted predecessor SHA; a stage may not start
 branch name. Stage 1 starts from the final R7A documentation SHA reported in the R7A handoff. Every
 later stage starts from the exact independently accepted final SHA of its predecessor.
 
-| Stage                                    | Goal and allowed changes                                                                        | Forbidden / impact                                                            | Entry criteria                                                             | Exit/evidence/stop                                                                                                                             |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| R7B Contract/schema/authority            | additive schema, enums, repository/service interfaces, service-operation auth; update ADRs      | no provider call, raster import, pilot or publication; schema/security impact | exact accepted R7A SHA; contract accepted; one planned Alembic successor   | upgrade/downgrade, one head/no drift, role denial matrix, model/repository tests, docs/evidence; stop if service isolation cannot be proven    |
-| R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence  | no render/provider adapter; no approve/select/suitable/publish                | exact independently accepted R7B.4 SHA                                     | independently accepted at `3249728...`; real PostgreSQL/storage/worker registration, compensation and manual parity                            |
-| R7D Bounded worker/handoff               | sanitized packet export, interactive/external receipt, operation allowlist, cancellation/resume | backend generator calls, broad provider credentials, unattended bulk run      | exact accepted R7C SHA `3249728...`                                        | locally passed at tested `fe22f28...`; stub/no-network, lease/restart/cancel/timeout, zero private data; independent review pending            |
-| R7E Rights/provenance validation         | versioned references/dispositions/packet and instruction checksums, legal-review blockers       | no permissive default or historical backfill without evidence                 | exact accepted R7D SHA                                                     | unknown/forbidden negative tests, correction versioning, qualified-review queue, DTO privacy; independent review                               |
-| R7F Reviewer/Owner workflow              | Reviewer recommendation UI/API and Owner review integration; fence legacy reviewer mutation     | no reviewer product-effect write, UI auto-publication or new publication path | exact accepted R7E SHA                                                     | direct Reviewer/Owner security tests, stale fingerprints, audit lineage, existing Owner/manual regressions; independent review                 |
-| R7G Dry-run/cleanup/recovery             | deterministic dry-run, bounded manifests, orphan detector, compensation and operator recovery   | no broad bucket/prefix delete or production cleanup                           | exact accepted R7F SHA                                                     | proof of zero dry-run writes/calls, injected partial failures, exact residual inventory, retry/cancel/resume; independent review               |
-| R7H Controlled non-production pilot      | execute ≤10 isolated subjects through interactive handoff and all required lifecycle cases      | no production/real-data mutation, no automatic publication, no CI live calls  | exact accepted R7G SHA; explicit pilot authorization; legal cases resolved | original manifests/logs/checksums, role/audit/cleanup proof, manual fallback/provider-outage case, zero residuals; stop on any release blocker |
-| R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA             | no new behavior, release assembly, R8 or deployment                           | exact accepted R7H SHA                                                     | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                          |
+| Stage                                    | Goal and allowed changes                                                                        | Forbidden / impact                                                                  | Entry criteria                                                             | Exit/evidence/stop                                                                                                                             |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| R7B Contract/schema/authority            | additive schema, enums, repository/service interfaces, service-operation auth; update ADRs      | no provider call, raster import, pilot or publication; schema/security impact       | exact accepted R7A SHA; contract accepted; one planned Alembic successor   | upgrade/downgrade, one head/no drift, role denial matrix, model/repository tests, docs/evidence; stop if service isolation cannot be proven    |
+| R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence  | no render/provider adapter; no approve/select/suitable/publish                      | exact independently accepted R7B.4 SHA                                     | independently accepted at `3249728...`; real PostgreSQL/storage/worker registration, compensation and manual parity                            |
+| R7D Bounded worker/handoff               | sanitized packet export, interactive/external receipt, operation allowlist, cancellation/resume | backend generator calls, broad provider credentials, unattended bulk run            | exact accepted R7C SHA `3249728...`                                        | independently accepted at `1bd739a...`; stub/no-network, lease/restart/cancel/timeout and zero private data                                    |
+| R7E Rights/provenance validation         | versioned references/dispositions/packet/instruction/result checksums, legal blockers, exact QA | no permissive default, legal conclusion, live model/provider or historical backfill | exact accepted R7D SHA `1bd739a...`                                        | locally passed at tested `967f80e...`; policy matrix, correction lineage, blocked queue, exact QA/DTO privacy; independent review pending      |
+| R7F Reviewer/Owner workflow              | Reviewer recommendation UI/API and Owner review integration; fence legacy reviewer mutation     | no reviewer product-effect write, UI auto-publication or new publication path       | exact accepted R7E SHA                                                     | direct Reviewer/Owner security tests, stale fingerprints, audit lineage, existing Owner/manual regressions; independent review                 |
+| R7G Dry-run/cleanup/recovery             | deterministic dry-run, bounded manifests, orphan detector, compensation and operator recovery   | no broad bucket/prefix delete or production cleanup                                 | exact accepted R7F SHA                                                     | proof of zero dry-run writes/calls, injected partial failures, exact residual inventory, retry/cancel/resume; independent review               |
+| R7H Controlled non-production pilot      | execute ≤10 isolated subjects through interactive handoff and all required lifecycle cases      | no production/real-data mutation, no automatic publication, no CI live calls        | exact accepted R7G SHA; explicit pilot authorization; legal cases resolved | original manifests/logs/checksums, role/audit/cleanup proof, manual fallback/provider-outage case, zero residuals; stop on any release blocker |
+| R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA             | no new behavior, release assembly, R8 or deployment                                 | exact accepted R7H SHA                                                     | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                          |
 
 R7B, R7B.1 and R7B.2 were independently marked `NEEDS FIX`; R7B.3 required R7B.4. Corrected
 cumulative R7B–R7B.4 is independently accepted at `c62feb8...`. R7C is independently accepted at
-`3249728...`. R7D starts from that exact SHA, implements only the bounded handoff/result-ingress
-slice and awaits independent acceptance. R7E remains unstarted and requires a separate
-authorization pinned to an independently accepted R7D SHA.
+`3249728...`. R7D is independently accepted at `1bd739a...`. R7E starts from that exact SHA,
+implements only rights/provenance/legal blockers and bounded exact QA, and awaits independent
+acceptance. R7F remains unstarted and requires separate authorization pinned to an independently
+accepted R7E SHA.
 
 Each stage uses focused commits and a separate branch, documents application/harness/documentation
 SHAs, cleans exact isolated fixtures and stops for independent review. Deployment relevance is
@@ -653,8 +681,8 @@ These questions do not reopen the inclusion decision:
    additive versioned `r7_*` operation/evidence tables; downstream moderation, selection,
    suitability and publication remain authoritative. **[source-confirmed]
    [migration/schema-confirmed]**
-5. Is an internal authenticated API required, or is an operator CLI over the same service sufficient
-   for the first bounded release? **[requires implementation decision]**
+5. Resolved for R7C–R7E: the internal operator CLI over shared services is sufficient for the
+   bounded registration/handoff/QA packages; no participant HTTP API was added.
 6. What exact retention periods apply to failed render bytes, temporary handoff objects and provider
    receipts? **[requires qualified legal/privacy review]**
 7. Which non-production subjects are licensed and suitable for the controlled pilot? **[not

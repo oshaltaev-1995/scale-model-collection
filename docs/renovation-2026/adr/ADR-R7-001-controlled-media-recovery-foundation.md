@@ -1,9 +1,9 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **R7C ACCEPTED; EXTENDED LOCALLY BY R7D; R7D PENDING INDEPENDENT ACCEPTANCE**
-Date: 2026-11-02
+Status: **R7D ACCEPTED; EXTENDED LOCALLY BY R7E; R7E PENDING INDEPENDENT ACCEPTANCE**
+Date: 2026-11-03
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C and R7D
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7E
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
@@ -21,6 +21,9 @@ R7D RED: `911bdf77263db394962ccd30516402cba2afd042`,
 `eb0baf038153d38e4b71038619b9ede9efb01eb7`
 R7D implementation: `82583b89f361054321a9b9ce6d882cf7f0513d7f`
 R7D tested application: `fe22f2834c0ca565e63b2c1aceaf95386bf58267`
+R7D independently accepted checkpoint: `1bd739a89d6f394cb4c27fb413f983ebd9174e03`
+R7E RED: `8664269dce354fe3e3c21df5378bef521fb346ed`
+R7E implementation/tested application: `967f80e2818e3ddcc7c870ce5acfe49ec3e2cccb`
 
 ## Context
 
@@ -66,6 +69,12 @@ R7C was then independently accepted at `3249728...`. R7D consumes that exact che
 only the bounded provider-visible export, interactive-file/local-stub adapter boundary, durable
 dispatch/acknowledgement/result ingress and existing-worker execution. It makes no provider call,
 stores no provider credential and stops at `accepted_for_qa`.
+
+R7D was then independently accepted at `1bd739a...`. R7E consumes that exact checkpoint and adds
+the executable versioned engineering rights policy, immutable legal blockers, exact technical and
+factual QA, shared R7D/R7C eligibility and domain-separated receipt signing. It makes no legal
+conclusion, live provider/model call or product/publication effect. Detailed policy is in
+[ADR-R7-002](ADR-R7-002-rights-provenance-qa-policy.md).
 
 ## Decision
 
@@ -135,10 +144,27 @@ exact deterministic temporary key; no prefix/bucket cleanup occurs. Identical re
 changed facts conflict, terminal handoffs never resume implicitly and a stale worker cannot commit
 or delete a newer worker's object. An already committed result remains honest immutable history.
 
-The bounded service/worker can export, record handoff evidence and accept the exact raster at
-`accepted_for_qa`. It cannot create successful QA evidence, invoke R7C automatically, create or
-moderate CatalogueMedia, select, decide suitability, publish/unpublish or recommend. Manual upload
+At the R7D boundary the bounded service/worker could export, record handoff evidence and accept the
+exact raster at `accepted_for_qa` but could not create successful QA evidence. R7E adds only the
+fixed worker's exact QA operation family. Neither boundary invokes R7C automatically, moderates
+CatalogueMedia, selects, decides suitability, publishes/unpublishes or recommends. Manual upload
 remains independent and downstream-equivalent.
+
+### R7E rights, provenance and QA boundary
+
+R7E's `r7-rights-policy-v1` accepts only current complete PD, CC0 or attribution-complete CC BY 4.0
+generation inputs with explicit transformation use and no restrictions. Ambiguous/custom/
+incomplete evidence creates an immutable open legal-review blocker. Qualified resolution is
+disabled; no Owner, Reviewer, service, worker or operator is treated as legal authority.
+
+Source and rights corrections use immutable linear successors. One shared validator recomputes the
+current exact Owner/item/subject/packet/instruction/reference graph for R7D export and R7C
+registration. Registration additionally requires current passing exact technical and factual QA.
+The fixed worker may record only exact bounded QA; it gains no Owner product authority.
+
+Technical QA enforces stored bytes plus the exact sealed packet's limits. Factual evidence is a
+test-only deterministic stub or a bounded protected operator reference; no live model is called.
+Attempt completion remains explicit and does not automatically invoke R7C.
 
 ### Actor identity and authority
 
@@ -280,14 +306,13 @@ item/cohort publication projector.
 
 ## Deferred to separately authorized packages
 
-- R7E: rights/provenance validation and QA execution.
 - R7F: Reviewer recommendation API/UI and Owner workflow integration.
 - R7G: dry-run, cleanup and rollback execution.
 - R7H: controlled non-production pilot.
 - R7I: cumulative acceptance.
 
-No live provider/generator adapter, public/internal HTTP endpoint, automatic QA/registration,
-render operation or pilot is part of R7D.
+No live provider/generator adapter, public/internal HTTP endpoint, automatic R7C registration,
+render pilot or product/publication effect is part of R7E.
 
 ## Consequences
 

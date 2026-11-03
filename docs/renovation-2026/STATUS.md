@@ -1,23 +1,21 @@
 # Renovation Programme Status
 
-**As of:** 2026-11-02
+**As of:** 2026-11-03
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7D bounded worker and external/interactive handoff — implemented locally on
-`codex/renovation-r7d` from independently accepted R7C SHA
-`32497288ea79dc34fa902bb3c53a2fa2a9d27edd`. Behavior-level RED commits are
-`911bdf77263db394962ccd30516402cba2afd042` and
-`eb0baf038153d38e4b71038619b9ede9efb01eb7`; implementation is
-`82583b89f361054321a9b9ce6d882cf7f0513d7f`, and the full-suite test-module correction plus exact
-tested application is `fe22f2834c0ca565e63b2c1aceaf95386bf58267`. R7D exports one canonical
-positive-allowlist packet, records deterministic dispatch/acknowledgement, accepts exact decoded
-raster bytes through a server-derived temporary key, and uses the existing leased/fenced worker to
-stop at `accepted_for_qa`. It implements only `interactive_file_v1` and a deterministic local stub;
-there is no generator SDK, live provider/network call, participant API, automatic QA, R7C
-registration or product/publication effect. R7C is independently accepted; R7D local `PASS` awaits
-independent acceptance. Sole/current Alembic remains `20261102_0073`. Owner has decided that R7 is
-included in the next accumulated release. Stop boundary active.
+**Current package:** R7E rights, provenance and QA validation — implemented locally on
+`codex/renovation-r7e` from independently accepted R7D SHA
+`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. RED contract is
+`8664269dce354fe3e3c21df5378bef521fb346ed`; exact tested implementation is
+`967f80e2818e3ddcc7c870ce5acfe49ec3e2cccb`. R7E adds
+`r7-rights-policy-v1`, immutable source/rights correction lineage, a blocked protected
+legal-review queue, one shared R7D/R7C eligibility gate, exact technical/factual QA and
+domain-separated receipt signing. It makes no legal conclusion, live provider/research/model call,
+participant API, automatic registration or product/publication effect. R7D is independently
+accepted; R7E local `PASS` awaits independent acceptance. Sole/current Alembic is
+`20261103_0074`. Owner has decided that R7 is included in the next accumulated release. Stop
+boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -103,11 +101,12 @@ marked `NEEDS FIX`; R7B.2 at tested application/tests SHA `55946db...` was indep
 R7B.4 closes fresh-role/replay-disclosure/packet-seal/rights/UUID gaps at implementation
 `261368b...` and final formatted/tested application `d54454d...`; corrected cumulative R7B–R7B.4
 is independently accepted at `c62feb8...`; R7C exact-result registration is independently accepted
-at `3249728...`; R7D bounded handoff is implemented/tested at `fe22f28...` and pending independent
-acceptance; not merged or deployed
+at `3249728...`; R7D bounded handoff is independently accepted at `1bd739a...`; R7E
+rights/provenance/QA is implemented/tested at `967f80e...` and pending independent acceptance; not
+merged or deployed
 
-**Next gate:** independent acceptance of the exact R7D checkpoint. R7E may start only from an
-independently accepted R7D SHA and under separate authorization. R8, accumulated-candidate
+**Next gate:** independent acceptance of the exact R7E checkpoint. R7F may start only from an
+independently accepted R7E SHA and under separate authorization. R8, accumulated-candidate
 assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
@@ -2078,8 +2077,42 @@ fallback`; cumulative focused R7B–R7D `57 unit + 137 integration`; complete ba
 drift at unchanged `20261102_0073`. The two skips are existing opt-in SMTP tests outside this
 PostgreSQL/Garage-only stack.
 
-R7D is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged, `NOT TESTED`
-and `NOT DEPLOYED`. R7E has not started and requires independent R7D acceptance plus separate
+At its local closeout R7D was `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production was
+unchanged, `NOT TESTED` and `NOT DEPLOYED`. The later independent acceptance and authorized R7E
+start are recorded below without rewriting that historical result.
+
+Independent review subsequently accepted R7D at exact documentation SHA
+`1bd739a89d6f394cb4c27fb413f983ebd9174e03`, preserving tested application
+`fe22f2834c0ca565e63b2c1aceaf95386bf58267`. That disposition authorized the exact R7E base.
+
+## R7E Rights, provenance and QA validation outcome
+
+R7E starts exactly from accepted R7D SHA
+`1bd739a89d6f394cb4c27fb413f983ebd9174e03`. RED commit
+`8664269dce354fe3e3c21df5378bef521fb346ed` records missing policy execution and the legacy
+`allowed` dispatch bypass. Exact tested implementation is
+`967f80e2818e3ddcc7c870ce5acfe49ec3e2cccb`.
+
+`r7-rights-policy-v1` permits only complete PD, CC0 or attribution-complete CC BY 4.0 evidence
+with explicit transformation use and no restrictions. Ambiguous/custom/incomplete evidence creates
+an immutable open legal-review blocker; no qualified resolver exists, and Owner/Reviewer/service/
+worker are not treated as legal authority. Source/rights corrections use immutable linear
+successors.
+
+One shared validator recomputes exact Owner/item/subject/packet/instruction/reference membership,
+current rights and legal blockers for R7D and R7C. Exact passing technical and factual QA is also
+required for attempt completion/new R7C registration. QA is local and bounded; the deterministic
+factual stub is test-only, and no provider/model call occurs. Receipt HMAC uses a versioned
+domain-separated R7 key.
+
+Final gates are: focused R7 unit `76 passed`; R7B integration `91 passed`; R7 migration
+`2 passed`; R7C–R7E PostgreSQL/Garage `56 passed`; manual fallback `1 passed`; complete
+backend `2116 passed / 2 skipped`; Ruff/mypy clean; Alembic fresh/current/head/
+downgrade-re-upgrade/no drift at sole `20261103_0074`. The two skips are existing opt-in mail
+tests; R7 Garage tests were enabled.
+
+R7E is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged, `NOT TESTED`
+and `NOT DEPLOYED`. R7F has not started and requires independent R7E acceptance plus separate
 exact-SHA authorization.
 
 ## Production Freeze
@@ -2132,8 +2165,8 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7D and normal branch push. Independent R7D acceptance is the next gate. R7E requires a
-separate authorization pinned to an accepted R7D SHA. R8, accumulated-candidate assembly, merge,
+Stop after R7E and normal branch push. Independent R7E acceptance is the next gate. R7F requires a
+separate authorization pinned to an accepted R7E SHA. R8, accumulated-candidate assembly, merge,
 release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

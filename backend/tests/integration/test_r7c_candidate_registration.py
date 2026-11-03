@@ -141,7 +141,9 @@ async def _r7c_graph(
     rights_disposition: str = "allowed",
     technical_outcome: str = "pass",
     factual_outcome: str = "pass",
+    reference_rights: tuple[tuple[str, str | None], ...] = (("public-domain", None),),
 ) -> SimpleNamespace:
+    assert reference_rights
     body = body or _jpeg()
     checksum = hashlib.sha256(body).digest()
     receipt_token = f"synthetic-receipt-{uuid4()}"
@@ -333,88 +335,97 @@ async def _r7c_graph(
         )
         session.add(packet)
         await session.flush([packet])
-        source_checksum = canonical_r7e_reference_checksum(
-            source_identifier="https://example.test/r7c-reference",
-            source_type="url",
-            source_role="generation_input",
-            author_publisher="Synthetic fixture",
-            accessed_on=date(2026, 11, 2),
-            rights_metadata={"licence": "public-domain"},
-            restrictions=[],
-            version=1,
-            policy_version=R7_RIGHTS_POLICY_VERSION,
-            retained_asset_checksum=None,
-            retention_permission_reference=None,
-        )
-        source = R7SourceReferenceVersion(
-            job_id=job.id,
-            subject_identity_version_id=subject.id,
-            reference_key=f"r7c-reference-{uuid4()}",
-            version_number=1,
-            source_identifier="https://example.test/r7c-reference",
-            canonical_source_identifier="https://example.test/r7c-reference",
-            source_type="url",
-            source_role="generation_input",
-            author_publisher="Synthetic fixture",
-            accessed_on=date(2026, 11, 2),
-            rights_metadata_json={"licence": "public-domain"},
-            restrictions_json=[],
-            reference_record_checksum=source_checksum,
-            retained_asset_allowed=False,
-            policy_version=R7_RIGHTS_POLICY_VERSION,
-            created_by_actor_id=actors[R7OperationKind.SOURCE_REFERENCE_RECORD].id,
-            audit_correlation_id=uuid4(),
-        )
-        session.add(source)
-        await session.flush([source])
-        rights_decided_at = datetime.now(UTC)
-        rights_fingerprint = canonical_r7e_disposition_fingerprint(
-            source_reference_id=source.id,
-            source_reference_checksum=source.reference_record_checksum,
-            version=1,
-            disposition="allowed",
-            restrictions=(),
-            licence_policy_identifier="public-domain",
-            attribution_required=False,
-            attribution_text=None,
-            transformation_use="generation_and_transformation",
-            decision_authority="owner",
-            decision_capability=R7_OWNER_POLICY_CAPABILITY,
-            decision_reference="synthetic-owner-decision",
-            decided_at=rights_decided_at,
-            policy_version=R7_RIGHTS_POLICY_VERSION,
-        )
-        rights = R7RightsDisposition(
-            source_reference_version_id=source.id,
-            version_number=1,
-            disposition="allowed",
-            restrictions_json=[],
-            source_reference_checksum=source.reference_record_checksum,
-            policy_version=R7_RIGHTS_POLICY_VERSION,
-            licence_policy_identifier="public-domain",
-            attribution_required=False,
-            transformation_use="generation_and_transformation",
-            decision_capability=R7_OWNER_POLICY_CAPABILITY,
-            decision_authority="owner",
-            decision_authority_user_id=owner_id,
-            decision_reference="synthetic-owner-decision",
-            decided_at=rights_decided_at,
-            disposition_fingerprint=rights_fingerprint,
-            created_by_actor_id=actors[R7OperationKind.RIGHTS_DISPOSITION_RECORD].id,
-            audit_correlation_id=uuid4(),
-        )
-        session.add(rights)
-        await session.flush([rights])
-        membership_correlation = uuid4()
-        session.add(
-            R7GenerationPacketReference(
-                packet_id=packet.id,
-                source_reference_version_id=source.id,
-                rights_disposition_id=rights.id,
-                ordinal=1,
-                created_by_actor_id=actors[R7OperationKind.PACKET_RECORD].id,
-                audit_correlation_id=membership_correlation,
+        reference_rows: list[tuple[int, R7SourceReferenceVersion, R7RightsDisposition]] = []
+        for ordinal, (licence, attribution_text) in enumerate(reference_rights, start=1):
+            source_identifier = f"https://example.test/r7c-reference-{ordinal}"
+            source_checksum = canonical_r7e_reference_checksum(
+                source_identifier=source_identifier,
+                source_type="url",
+                source_role="generation_input",
+                author_publisher="Synthetic fixture",
+                accessed_on=date(2026, 11, 2),
+                rights_metadata={"licence": licence},
+                restrictions=[],
+                version=1,
+                policy_version=R7_RIGHTS_POLICY_VERSION,
+                retained_asset_checksum=None,
+                retention_permission_reference=None,
             )
+            source = R7SourceReferenceVersion(
+                job_id=job.id,
+                subject_identity_version_id=subject.id,
+                reference_key=f"r7c-reference-{uuid4()}",
+                version_number=1,
+                source_identifier=source_identifier,
+                canonical_source_identifier=source_identifier,
+                source_type="url",
+                source_role="generation_input",
+                author_publisher="Synthetic fixture",
+                accessed_on=date(2026, 11, 2),
+                rights_metadata_json={"licence": licence},
+                restrictions_json=[],
+                reference_record_checksum=source_checksum,
+                retained_asset_allowed=False,
+                policy_version=R7_RIGHTS_POLICY_VERSION,
+                created_by_actor_id=actors[R7OperationKind.SOURCE_REFERENCE_RECORD].id,
+                audit_correlation_id=uuid4(),
+            )
+            session.add(source)
+            await session.flush([source])
+            rights_decided_at = datetime.now(UTC)
+            attribution_required = licence == "cc-by-4.0"
+            rights_fingerprint = canonical_r7e_disposition_fingerprint(
+                source_reference_id=source.id,
+                source_reference_checksum=source.reference_record_checksum,
+                version=1,
+                disposition="allowed",
+                restrictions=(),
+                licence_policy_identifier=licence,
+                attribution_required=attribution_required,
+                attribution_text=attribution_text,
+                transformation_use="generation_and_transformation",
+                decision_authority="owner",
+                decision_capability=R7_OWNER_POLICY_CAPABILITY,
+                decision_reference="synthetic-owner-decision",
+                decided_at=rights_decided_at,
+                policy_version=R7_RIGHTS_POLICY_VERSION,
+            )
+            rights = R7RightsDisposition(
+                source_reference_version_id=source.id,
+                version_number=1,
+                disposition="allowed",
+                restrictions_json=[],
+                source_reference_checksum=source.reference_record_checksum,
+                policy_version=R7_RIGHTS_POLICY_VERSION,
+                licence_policy_identifier=licence,
+                attribution_required=attribution_required,
+                attribution_text=attribution_text,
+                transformation_use="generation_and_transformation",
+                decision_capability=R7_OWNER_POLICY_CAPABILITY,
+                decision_authority="owner",
+                decision_authority_user_id=owner_id,
+                decision_reference="synthetic-owner-decision",
+                decided_at=rights_decided_at,
+                disposition_fingerprint=rights_fingerprint,
+                created_by_actor_id=actors[R7OperationKind.RIGHTS_DISPOSITION_RECORD].id,
+                audit_correlation_id=uuid4(),
+            )
+            session.add(rights)
+            await session.flush([rights])
+            reference_rows.append((ordinal, source, rights))
+        membership_correlation = uuid4()
+        session.add_all(
+            [
+                R7GenerationPacketReference(
+                    packet_id=packet.id,
+                    source_reference_version_id=source.id,
+                    rights_disposition_id=rights.id,
+                    ordinal=ordinal,
+                    created_by_actor_id=actors[R7OperationKind.PACKET_RECORD].id,
+                    audit_correlation_id=membership_correlation,
+                )
+                for ordinal, source, rights in reference_rows
+            ]
         )
         await session.flush()
         packet_actor = await session.get(R7OperationActor, actors[R7OperationKind.PACKET_RECORD].id)
@@ -802,12 +813,13 @@ async def _r7c_graph(
         rights_fingerprint = api.r7_rights_set_fingerprint(
             [
                 (
-                    1,
+                    ordinal,
                     source.id,
                     source.reference_record_checksum,
                     rights.id,
                     rights.disposition_fingerprint,
                 )
+                for ordinal, source, rights in reference_rows
             ]
         )
         qa_fingerprint = api.r7_qa_set_fingerprint(
@@ -856,6 +868,49 @@ async def _r7c_graph(
         temp_key=temp_key,
         body=body,
     )
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    ("reference_rights", "expected_credit"),
+    [
+        ((("cc-by-4.0", "Fixture Author — CC BY 4.0"),), "Fixture Author — CC BY 4.0"),
+        (
+            (
+                ("public-domain", None),
+                ("cc0-1.0", None),
+                ("cc-by-4.0", "Mixed Fixture Author — CC BY 4.0"),
+            ),
+            "Mixed Fixture Author — CC BY 4.0",
+        ),
+    ],
+)
+async def test_r7e1_registration_preserves_required_public_attribution(
+    r7_database,
+    r7c_api: ModuleType,
+    r7c_settings: Settings,
+    reference_rights: tuple[tuple[str, str | None], ...],
+    expected_credit: str,
+) -> None:
+    storage = MemoryStorage()
+    graph = await _r7c_graph(
+        r7_database,
+        r7c_api,
+        storage,
+        reference_rights=reference_rights,
+    )
+
+    registered = await r7c_api.R7CandidateRegistrationService(
+        r7_database.sessions,
+        storage,
+        r7c_settings,
+    ).register(graph.command)
+
+    async with r7_database.sessions() as session:
+        media = await session.get(CatalogueMedia, registered.catalogue_media_id)
+        assert media is not None
+        assert media.attribution_required is True
+        assert media.public_attribution == expected_credit
 
 
 @pytest.mark.integration

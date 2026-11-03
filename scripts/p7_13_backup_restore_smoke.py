@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
-CURRENT_REVISION = "20261103_0075"
+CURRENT_REVISION = "20261103_0076"
 
 
 def _alembic_head() -> str:

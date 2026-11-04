@@ -926,6 +926,23 @@ async def test_r7g_rollback_compensates_only_exact_uncommitted_registration_obje
 async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
     r7_database,
 ) -> None:  # type: ignore[no-untyped-def]
+    class PostCopyReplacementStorage(S3ObjectStorage):
+        copy_calls = 0
+
+        async def _call(self, method: str, **kwargs):  # type: ignore[no-untyped-def]
+            response = await super()._call(method, **kwargs)
+            if method == "copy_object":
+                self.copy_calls += 1
+                await super()._call(
+                    "put_object",
+                    Bucket=kwargs["Bucket"],
+                    Key=kwargs["Key"],
+                    Body=b"replacement-after-successful-copy",
+                    ContentType="image/jpeg",
+                    CacheControl="private, no-store, max-age=0",
+                )
+            return response
+
     bucket = isolated_s3_bucket()
     endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
     access_key = os.getenv("SMC_S3_ACCESS_KEY")
@@ -950,8 +967,20 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
         s3_secret_key=SecretStr(secret_key),
         s3_manage_bucket=True,
     )
-    storage = S3ObjectStorage(settings)
+    storage = PostCopyReplacementStorage(settings)
     await storage.ensure_bucket(allowed_origin=ORIGIN)
+    post_copy_key = f"r7g-post-copy-fence/{uuid4()}"
+    post_copy_bytes = b"r7g-post-copy-original"
+    await storage.put(key=post_copy_key, body=post_copy_bytes, content_type="image/jpeg")
+    post_copy_inspected = await storage.get_versioned(key=post_copy_key)
+    with pytest.raises(StorageError):
+        await storage.delete_if_version(
+            key=post_copy_key,
+            etag=post_copy_inspected.etag,
+            version_id=post_copy_inspected.version_id,
+        )
+    assert storage.copy_calls == 0
+    assert await storage.get(key=post_copy_key) == post_copy_bytes
     conditional_key = f"r7g-version-fence/{uuid4()}"
     original_conditional_bytes = b"r7g-version-fence-original"
     replacement_conditional_bytes = b"r7g-version-fence-replacement"
@@ -972,6 +1001,7 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
             etag=inspected.etag,
             version_id=inspected.version_id,
         )
+    assert storage.copy_calls == 0
     assert await storage.get(key=conditional_key) == replacement_conditional_bytes
     fixture = await _processed_candidate(r7_database, storage=storage, settings=settings)
     await _reject_and_finish_parent(r7_database, fixture)
@@ -1013,6 +1043,7 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
             assert await storage.get(key=key)
         assert await storage.get(key=unknown_key) == graphical_bytes
     finally:
+        await storage.delete(key=post_copy_key)
         await storage.delete(key=conditional_key)
         await storage.delete(key=unknown_key)
         for key in exact_keys:

@@ -64,7 +64,9 @@ test('one Owner confirmation survives reload and reports independent mixed resul
   await publish.click();
   const confirm = page.getByRole('dialog', { name: 'Publish selected images?' });
   await expect(confirm).toBeVisible();
-  await expect(confirm.getByText(/Blocked:\s*1\s*These models will remain unchanged/u)).toBeVisible();
+  await expect(
+    confirm.getByText(/Blocked:\s*1\s*These models will remain unchanged/u),
+  ).toBeVisible();
   await expect(confirm.getByRole('button', { name: 'Confirm publication' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(publish).toBeFocused();

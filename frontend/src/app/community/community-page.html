@@ -19,156 +19,156 @@
     <details class="composer ui-surface">
       <summary i18n="@@communityComposerSummary">Share with the community</summary>
       <div class="composer-content">
-      <div class="composer-heading">
-        <div>
-          <p class="ui-eyebrow" i18n="@@communityComposerEyebrow">New post</p>
-          <h2 id="community-composer-heading" i18n="@@communityComposerHeading">
-            Share with the community…
-          </h2>
-        </div>
-        <label>
-          <span i18n="@@communityAudienceLabel">Audience</span>
-          <select [(ngModel)]="audience" name="audience">
-            <option value="public" i18n="@@communityAudiencePublic">Public</option>
-            <option value="followers" i18n="@@communityAudienceFollowers">Followers</option>
-          </select>
-        </label>
-      </div>
-
-      <label class="body-field">
-        <span class="sr-only" i18n="@@communityPostBodyLabel">Post text</span>
-        <textarea
-          [(ngModel)]="body"
-          name="body"
-          maxlength="5000"
-          rows="3"
-          placeholder="Share an observation, a story, or a collecting detail…"
-          i18n-placeholder="@@communityComposerPlaceholder"
-        ></textarea>
-      </label>
-
-      <details class="attachment-panel">
-        <summary i18n="@@communityAddCollectible">Link a collectible</summary>
-        <div class="attachment-grid">
+        <div class="composer-heading">
           <div>
-            <label for="community-catalogue-search" i18n="@@communitySearchCatalogue"
-              >Search Catalogue</label
-            >
-            <div class="inline-control">
-              <input
-                id="community-catalogue-search"
-                [(ngModel)]="catalogueQuery"
-                name="catalogueQuery"
-              />
-              <button
-                type="button"
-                class="secondary-action"
-                (click)="searchCatalogue()"
-                i18n="@@searchAction"
-              >
-                Search
-              </button>
-            </div>
-            @if (catalogueResults().length) {
-              <ul class="search-results">
-                @for (item of catalogueResults(); track item.id) {
-                  <li>
-                    <button type="button" (click)="linkCatalogue(item)">
-                      <strong>{{ item.name }}</strong
-                      ><span>{{ item.manufacturer.name }}</span>
-                    </button>
-                  </li>
-                }
-              </ul>
-            }
+            <p class="ui-eyebrow" i18n="@@communityComposerEyebrow">New post</p>
+            <h2 id="community-composer-heading" i18n="@@communityComposerHeading">
+              Share with the community…
+            </h2>
           </div>
-          @if (publicCollections().length) {
+          <label>
+            <span i18n="@@communityAudienceLabel">Audience</span>
+            <select [(ngModel)]="audience" name="audience">
+              <option value="public" i18n="@@communityAudiencePublic">Public</option>
+              <option value="followers" i18n="@@communityAudienceFollowers">Followers</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="body-field">
+          <span class="sr-only" i18n="@@communityPostBodyLabel">Post text</span>
+          <textarea
+            [(ngModel)]="body"
+            name="body"
+            maxlength="5000"
+            rows="3"
+            placeholder="Share an observation, a story, or a collecting detail…"
+            i18n-placeholder="@@communityComposerPlaceholder"
+          ></textarea>
+        </label>
+
+        <details class="attachment-panel">
+          <summary i18n="@@communityAddCollectible">Link a collectible</summary>
+          <div class="attachment-grid">
             <div>
-              <label for="community-collection" i18n="@@communityChooseCollection"
-                >Public collection</label
+              <label for="community-catalogue-search" i18n="@@communitySearchCatalogue"
+                >Search Catalogue</label
               >
               <div class="inline-control">
-                <select
-                  id="community-collection"
-                  [(ngModel)]="selectedCollectionId"
-                  name="selectedCollectionId"
-                >
-                  <option value="" i18n="@@communityChooseCollectionPrompt">
-                    Choose a collection
-                  </option>
-                  @for (collection of publicCollections(); track collection.id) {
-                    <option [value]="collection.id">{{ collection.name }}</option>
-                  }
-                </select>
+                <input
+                  id="community-catalogue-search"
+                  [(ngModel)]="catalogueQuery"
+                  name="catalogueQuery"
+                />
                 <button
                   type="button"
                   class="secondary-action"
-                  [disabled]="!selectedCollectionId"
-                  (click)="linkCollection()"
-                  i18n="@@communityLinkAction"
+                  (click)="searchCatalogue()"
+                  i18n="@@searchAction"
                 >
-                  Link
+                  Search
                 </button>
               </div>
+              @if (catalogueResults().length) {
+                <ul class="search-results">
+                  @for (item of catalogueResults(); track item.id) {
+                    <li>
+                      <button type="button" (click)="linkCatalogue(item)">
+                        <strong>{{ item.name }}</strong
+                        ><span>{{ item.manufacturer.name }}</span>
+                      </button>
+                    </li>
+                  }
+                </ul>
+              }
             </div>
-          }
-        </div>
-      </details>
+            @if (publicCollections().length) {
+              <div>
+                <label for="community-collection" i18n="@@communityChooseCollection"
+                  >Public collection</label
+                >
+                <div class="inline-control">
+                  <select
+                    id="community-collection"
+                    [(ngModel)]="selectedCollectionId"
+                    name="selectedCollectionId"
+                  >
+                    <option value="" i18n="@@communityChooseCollectionPrompt">
+                      Choose a collection
+                    </option>
+                    @for (collection of publicCollections(); track collection.id) {
+                      <option [value]="collection.id">{{ collection.name }}</option>
+                    }
+                  </select>
+                  <button
+                    type="button"
+                    class="secondary-action"
+                    [disabled]="!selectedCollectionId"
+                    (click)="linkCollection()"
+                    i18n="@@communityLinkAction"
+                  >
+                    Link
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        </details>
 
-      @if (linkedObjects().length) {
-        <ul
-          class="selected-links"
-          aria-label="Selected linked objects"
-          i18n-aria-label="@@communitySelectedLinks"
-        >
-          @for (link of linkedObjects(); track link.kind + link.target_id) {
-            <li>
-              <span>{{ labelFor(link) }}</span>
-              <button
-                type="button"
-                (click)="removeLink(link)"
-                i18n-aria-label="@@communityRemoveLink"
-                aria-label="Remove linked object"
-              >
-                ×
-              </button>
-            </li>
-          }
-        </ul>
-      }
-
-      <div class="composer-actions">
-        <label class="file-action">
-          <span i18n="@@communityAddImages">Add images</span>
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
-            multiple
-            (change)="selectFiles($event)"
-          />
-        </label>
-        @if (selectedFiles.length) {
-          <span class="file-count">{{ selectedFiles.length }} / 4</span>
+        @if (linkedObjects().length) {
+          <ul
+            class="selected-links"
+            aria-label="Selected linked objects"
+            i18n-aria-label="@@communitySelectedLinks"
+          >
+            @for (link of linkedObjects(); track link.kind + link.target_id) {
+              <li>
+                <span>{{ labelFor(link) }}</span>
+                <button
+                  type="button"
+                  (click)="removeLink(link)"
+                  i18n-aria-label="@@communityRemoveLink"
+                  aria-label="Remove linked object"
+                >
+                  ×
+                </button>
+              </li>
+            }
+          </ul>
         }
-        <button
-          type="button"
-          class="primary primary-action"
-          [disabled]="publishing() || !body.trim()"
-          (click)="publish()"
-        >
-          @if (publishing()) {
-            <span i18n="@@communityPublishing">Publishing…</span>
-          } @else {
-            <span i18n="@@communityPublish">Publish</span>
+
+        <div class="composer-actions">
+          <label class="file-action">
+            <span i18n="@@communityAddImages">Add images</span>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+              multiple
+              (change)="selectFiles($event)"
+            />
+          </label>
+          @if (selectedFiles.length) {
+            <span class="file-count">{{ selectedFiles.length }} / 4</span>
           }
-        </button>
-      </div>
-      @if (composeError()) {
-        <p class="workspace-message error" role="alert">{{ composeError() }}</p>
-      }
-      @if (notice()) {
-        <p class="workspace-message success" role="status">{{ notice() }}</p>
-      }
+          <button
+            type="button"
+            class="primary primary-action"
+            [disabled]="publishing() || !body.trim()"
+            (click)="publish()"
+          >
+            @if (publishing()) {
+              <span i18n="@@communityPublishing">Publishing…</span>
+            } @else {
+              <span i18n="@@communityPublish">Publish</span>
+            }
+          </button>
+        </div>
+        @if (composeError()) {
+          <p class="workspace-message error" role="alert">{{ composeError() }}</p>
+        }
+        @if (notice()) {
+          <p class="workspace-message success" role="status">{{ notice() }}</p>
+        }
       </div>
     </details>
 

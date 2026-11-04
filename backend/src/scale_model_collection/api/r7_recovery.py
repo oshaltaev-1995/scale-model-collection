@@ -74,7 +74,9 @@ def _error(exc: R7RecoveryError):  # type: ignore[no-untyped-def]
         return auth_error("R7_RECOVERY_FORBIDDEN", status.HTTP_403_FORBIDDEN)
     if exc.code in {
         "owner_grant_replay_conflict",
+        "owner_grant_operation_consumed",
         "cancellation_replay_conflict",
+        "cancellation_state_conflict",
         "manifest_idempotency_conflict",
         "resume_authorization_invalid",
         "resume_authorization_conflict",

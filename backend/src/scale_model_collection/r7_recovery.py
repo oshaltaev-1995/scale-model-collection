@@ -75,10 +75,15 @@ from scale_model_collection.r7_models import (
     R7SubjectIdentityVersion,
     R7TechnicalQaResult,
 )
-from scale_model_collection.r7_rights_qa import R7EligibilityError, inspect_raster_bytes
-from scale_model_collection.security import encrypt_job_payload, utcnow
+from scale_model_collection.r7_rights_qa import (
+    R7EligibilityError,
+    inspect_raster_bytes,
+    validate_r7_packet_eligibility,
+)
+from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import (
     ObjectStorage,
+    StorageAtomicDeleteUnsupported,
     StorageNotFound,
     StorageVersionMismatch,
 )
@@ -745,11 +750,31 @@ def _grant_identity(
     *,
     action: str,
     prior_event_map: dict[UUID, UUID],
+    issuance_nonce: UUID,
 ) -> UUID:
     prior = ",".join(f"{key}:{prior_event_map[key]}" for key in sorted(prior_event_map))
     return _stable_uuid(
-        f"owner-grant:{manifest.owner_user_id}:{manifest.idempotency_key}:{action}:{prior}"
+        f"owner-grant:{manifest.owner_user_id}:{manifest.idempotency_key}:{action}:"
+        f"{prior}:{issuance_nonce}"
     )
+
+
+def _successor_event_identity(
+    manifest: R7RecoveryManifest,
+    *,
+    action: str,
+    registration_id: UUID,
+    prior_event_id: UUID,
+) -> UUID:
+    """Keep operation identity stable across replacement consent grants."""
+
+    return _stable_uuid(
+        f"successor:{manifest.idempotency_key}:{registration_id}:{prior_event_id}:{action}"
+    )
+
+
+def _grant_result_fingerprint(*, grant_id: UUID, results: list[dict[str, str]]) -> bytes:
+    return canonical_sha256({"events": results, "grant_id": str(grant_id), "version": 1})
 
 
 def _grant_fingerprint(
@@ -1077,6 +1102,13 @@ class R7RecoveryService:
         self._settings = settings
         self._repository = R7FoundationRepository()
 
+    @staticmethod
+    async def _database_now(session: AsyncSession) -> datetime:
+        value = await session.scalar(select(func.clock_timestamp()))
+        if not isinstance(value, datetime):
+            raise R7RecoveryError("recovery_database_time_invalid")
+        return value
+
     async def _assess_subject(
         self,
         session: AsyncSession,
@@ -1170,8 +1202,43 @@ class R7RecoveryService:
             if technical is not None and factual is not None
             else None
         )
+        current_owner = await session.get(User, job.authorized_owner_user_id)
+        operation_state_current = (
+            job.state in {"cancelled", "completed", "failed"}
+            if subject.operation_kind == "cleanup_rejected_candidate"
+            else job.state in {"cancelled", "failed"}
+        )
+        eligibility_current = False
+        if (
+            packet is not None
+            and result is not None
+            and technical is not None
+            and factual is not None
+        ):
+            try:
+                await validate_r7_packet_eligibility(
+                    session,
+                    job_id=job.id,
+                    packet_id=packet.id,
+                    require_current_job=False,
+                    technical_qa_result_id=technical.id,
+                    factual_visual_qa_result_id=factual.id,
+                    external_result_id=result.id,
+                    # Mutating authority paths lock the complete graph before this
+                    # assessment; dry-run deliberately remains read-only.
+                    lock=False,
+                )
+                eligibility_current = True
+            except R7EligibilityError:
+                eligibility_current = False
         lineage_valid = (
-            job.authorized_owner_user_id == manifest.owner_user_id
+            eligibility_current
+            and operation_state_current
+            and current_owner is not None
+            and current_owner.status == UserStatus.ACTIVE
+            and current_owner.deleted_at is None
+            and current_owner.is_owner_admin
+            and job.authorized_owner_user_id == manifest.owner_user_id
             and job.authorization_reference == manifest.owner_authorization_reference
             and job.catalogue_item_id == subject.catalogue_item_id
             and job.expected_item_facts_fingerprint == subject.expected_item_facts_fingerprint
@@ -1212,7 +1279,7 @@ class R7RecoveryService:
             and current_qa == subject.expected_qa_fingerprint
         )
         item = await session.get(CatalogueItem, subject.catalogue_item_id)
-        if not lineage_valid or item is None:
+        if not lineage_valid or item is None or item.merged_into_id is not None:
             return _SubjectAssessment(
                 R7DryRunSubjectEvaluation(subject, "would_block", "manifest_facts_stale", 0, 0),
                 (),
@@ -1385,7 +1452,7 @@ class R7RecoveryService:
             .with_for_update()
             .execution_options(populate_existing=True)
         )
-        now = utcnow()
+        now = await self._database_now(session)
         if (
             stored_session is None
             or owner is None
@@ -1417,7 +1484,7 @@ class R7RecoveryService:
             .with_for_update()
             .execution_options(populate_existing=True)
         )
-        now = utcnow()
+        now = await self._database_now(session)
         if (
             stored_session is None
             or owner is None
@@ -1464,6 +1531,33 @@ class R7RecoveryService:
         )
         if job is None or item is None or identity is None or registration is None:
             raise R7RecoveryError("subject_graph_missing")
+        owner = await session.scalar(
+            select(User)
+            .where(User.id == job.authorized_owner_user_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if owner is None:
+            raise R7RecoveryError("subject_graph_missing")
+        if registration.catalogue_media_id is not None:
+            media = await session.scalar(
+                select(CatalogueMedia)
+                .where(CatalogueMedia.id == registration.catalogue_media_id)
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
+            if media is None:
+                raise R7RecoveryError("subject_graph_missing")
+            # The parent media lock also serializes new FK-backed selection,
+            # suitability and publication effects.  Existing derivative rows are
+            # locked in stable key order because their exact ownership participates
+            # in the physical cleanup boundary.
+            await session.scalars(
+                select(CatalogueMediaDerivative)
+                .where(CatalogueMediaDerivative.catalogue_media_id == media.id)
+                .order_by(CatalogueMediaDerivative.storage_key)
+                .with_for_update()
+            )
         if registration.generation_packet_id is None:
             raise R7RecoveryError("subject_graph_missing")
         packet = await session.scalar(
@@ -1530,6 +1624,7 @@ class R7RecoveryService:
         self,
         session: AsyncSession,
         *,
+        manifest: R7RecoveryManifest,
         subject: R7RecoverySubject,
         prior_event_id: UUID,
         authorization_kind: str,
@@ -1545,6 +1640,7 @@ class R7RecoveryService:
             prior is None
             or prior.job_id != subject.job_id
             or prior.candidate_registration_id != subject.candidate_registration_id
+            or prior.request_fingerprint != manifest_fingerprint(manifest)
             or prior.subject_facts_fingerprint != subject_facts_fingerprint(subject)
             or prior.state not in {"cancelled", "partial", "failed"}
         ):
@@ -1562,6 +1658,19 @@ class R7RecoveryService:
                 .with_for_update()
             )
         )
+        current = await self._assess_subject(session, manifest, subject)
+        if current.evaluation.planned_stage == "would_block":
+            raise R7RecoveryError(current.evaluation.reason_code)
+        for row in rows:
+            if row.state not in {
+                "deleted",
+                "already_absent",
+            } and not await self._target_ownership_current(session, row, event_kind):
+                raise R7RecoveryError("current_recovery_facts_stale")
+        media_ids = {row.catalogue_media_id for row in rows if row.catalogue_media_id is not None}
+        for media_id in media_ids:
+            if await _media_has_product_effects(session, media_id):
+                raise R7RecoveryError("blocked_current")
         targets = tuple(_planned_target_from_row(row, event_id=prior.id) for row in rows)
         prior_manifest = (
             prior.target_manifest_fingerprint
@@ -1638,17 +1747,18 @@ class R7RecoveryService:
         if action not in {"execute", "resume", "extended_attempt"}:
             raise R7RecoveryError("authorization_kind_invalid")
         priors = dict(prior_event_map or {})
-        subject_ids = {subject.candidate_registration_id for subject in manifest.subjects}
-        if action == "execute":
-            if priors:
-                raise R7RecoveryError("resume_authorization_invalid")
-        elif set(priors) != subject_ids:
-            raise R7RecoveryError("resume_authorization_invalid")
-        if len(manifest.subjects) > R7G_DEFAULT_SUBJECT_LIMIT and not extended_batch_authorized:
+        selected_subjects = self._selected_subjects(manifest, action=action, prior_event_map=priors)
+        selected_count = len(selected_subjects)
+        if selected_count > R7G_DEFAULT_SUBJECT_LIMIT and not extended_batch_authorized:
             raise R7RecoveryError("extended_batch_authorization_required")
-        if len(manifest.subjects) <= R7G_DEFAULT_SUBJECT_LIMIT:
+        if selected_count <= R7G_DEFAULT_SUBJECT_LIMIT:
             extended_batch_authorized = False
-        grant_id = _grant_identity(manifest, action=action, prior_event_map=priors)
+        grant_id = _grant_identity(
+            manifest,
+            action=action,
+            prior_event_map=priors,
+            issuance_nonce=nonce,
+        )
         nonce_digest = hashlib.sha256(str(nonce).encode()).digest()
         manifest_digest = manifest_fingerprint(manifest)
         processor_digest = processor_compatibility_fingerprint()
@@ -1661,7 +1771,7 @@ class R7RecoveryService:
                 .where(R7OwnerRecoveryGrant.id == grant_id)
                 .with_for_update()
             )
-            await self._lock_exact_subject_graphs(session, manifest)
+            await self._lock_exact_subject_graphs(session, selected_subjects)
             assessments: list[_SubjectAssessment] = []
             prior_rows: dict[UUID, R7CleanupEvent | R7RollbackEvent] = {}
             offsets: dict[UUID, int] = {}
@@ -1669,9 +1779,10 @@ class R7RecoveryService:
             if action == "execute":
                 assessments.extend(await self._assess_manifest(session, manifest))
             else:
-                for subject in manifest.subjects:
+                for subject in selected_subjects:
                     assessment, prior, offset, limit = await self._prior_event_assessment(
                         session,
+                        manifest=manifest,
                         subject=subject,
                         prior_event_id=priors[subject.candidate_registration_id],
                         authorization_kind=action,
@@ -1699,8 +1810,11 @@ class R7RecoveryService:
                 event_id = (
                     _event_identity(manifest, subject)
                     if action == "execute"
-                    else _stable_uuid(
-                        f"successor:{grant_id}:{registration_id}:{priors[registration_id]}:{action}"
+                    else _successor_event_identity(
+                        manifest,
+                        action=action,
+                        registration_id=registration_id,
+                        prior_event_id=priors[registration_id],
                     )
                 )
                 targets = _rebind_targets(assessment.targets, event_id=event_id)
@@ -1735,7 +1849,7 @@ class R7RecoveryService:
                 prior_event_map=prior_payload,
                 expected_event_map=expected_events,
                 target_manifest_map=target_manifests,
-                subject_count=len(manifest.subjects),
+                subject_count=selected_count,
                 extended_batch_authorized=extended_batch_authorized,
             )
             if existing is not None:
@@ -1757,7 +1871,20 @@ class R7RecoveryService:
                     existing.subject_count,
                     True,
                 )
-            event_kinds = {_event_kind(subject) for subject in manifest.subjects}
+            consumed_operation = await session.scalar(
+                select(R7OwnerRecoveryGrant.id)
+                .where(
+                    R7OwnerRecoveryGrant.owner_user_id == owner.id,
+                    R7OwnerRecoveryGrant.action == action,
+                    R7OwnerRecoveryGrant.manifest_fingerprint == manifest_digest,
+                    R7OwnerRecoveryGrant.prior_event_map == prior_payload,
+                    R7OwnerRecoveryGrant.state == "consumed",
+                )
+                .limit(1)
+            )
+            if consumed_operation is not None:
+                raise R7RecoveryError("owner_grant_operation_consumed")
+            event_kinds = {_event_kind(subject) for subject in selected_subjects}
             if len(event_kinds) != 1:
                 raise R7RecoveryError("manifest_operation_mixed")
             operation_kind = (
@@ -1776,10 +1903,14 @@ class R7RecoveryService:
             )
             session.add(actor)
             await session.flush([actor])
+            issued_session = await session.get(Session, authenticated_owner.session.id)
+            if issued_session is None:
+                raise R7RecoveryError("owner_authenticated_grant_required")
+            database_now = await self._database_now(session)
             expires_at = min(
-                utcnow() + R7G_OWNER_GRANT_TTL,
-                authenticated_owner.session.idle_expires_at,
-                authenticated_owner.session.absolute_expires_at,
+                database_now + R7G_OWNER_GRANT_TTL,
+                issued_session.idle_expires_at,
+                issued_session.absolute_expires_at,
             )
             grant = R7OwnerRecoveryGrant(
                 id=grant_id,
@@ -1798,7 +1929,7 @@ class R7RecoveryService:
                 prior_event_map=prior_payload,
                 expected_event_map=expected_events,
                 target_manifest_map=target_manifests,
-                subject_count=len(manifest.subjects),
+                subject_count=selected_count,
                 extended_batch_authorized=extended_batch_authorized,
                 audit_correlation_id=audit_correlation_id,
                 expires_at=expires_at,
@@ -1815,10 +1946,36 @@ class R7RecoveryService:
             )
 
     async def _lock_exact_subject_graphs(
-        self, session: AsyncSession, manifest: R7RecoveryManifest
+        self,
+        session: AsyncSession,
+        subjects: tuple[R7RecoverySubject, ...],
     ) -> None:
-        for subject in manifest.subjects:
+        for subject in subjects:
             await self._lock_exact_subject_graph(session, subject)
+
+    @staticmethod
+    def _selected_subjects(
+        manifest: R7RecoveryManifest,
+        *,
+        action: str,
+        prior_event_map: dict[UUID, UUID],
+    ) -> tuple[R7RecoverySubject, ...]:
+        if action == "execute":
+            if prior_event_map:
+                raise R7RecoveryError("resume_authorization_invalid")
+            return manifest.subjects
+        if not prior_event_map:
+            raise R7RecoveryError("resume_authorization_invalid")
+        subjects_by_registration = {
+            subject.candidate_registration_id: subject for subject in manifest.subjects
+        }
+        if not set(prior_event_map).issubset(subjects_by_registration):
+            raise R7RecoveryError("resume_authorization_invalid")
+        return tuple(
+            subject
+            for subject in manifest.subjects
+            if subject.candidate_registration_id in prior_event_map
+        )
 
     async def authorize(
         self,
@@ -1852,19 +2009,32 @@ class R7RecoveryService:
             if grant is None:
                 raise R7RecoveryError("owner_grant_invalid")
             owner = await self._current_grant_owner(session, grant)
+            database_now = await self._database_now(session)
             if (
                 owner.id != owner_user_id
                 or owner.id != manifest.owner_user_id
                 or grant.action != authorization_kind
                 or grant.nonce_fingerprint != hashlib.sha256(str(nonce).encode()).digest()
                 or grant.manifest_fingerprint != manifest_digest
-                or grant.expires_at <= utcnow()
+                or grant.expires_at <= database_now
             ):
                 raise R7RecoveryError("owner_grant_stale")
             if grant.state == "consumed":
                 return await self._replay_consumed_grant(session, grant, manifest)
             prior_map = {UUID(key): UUID(value) for key, value in grant.prior_event_map.items()}
-            await self._lock_exact_subject_graphs(session, manifest)
+            selected_subjects = self._selected_subjects(
+                manifest,
+                action=authorization_kind,
+                prior_event_map=prior_map,
+            )
+            selected_ids = {str(subject.candidate_registration_id) for subject in selected_subjects}
+            if (
+                selected_ids != set(grant.expected_event_map)
+                or selected_ids != set(grant.target_manifest_map)
+                or len(selected_subjects) != grant.subject_count
+            ):
+                raise R7RecoveryError("owner_grant_invalid")
+            await self._lock_exact_subject_graphs(session, selected_subjects)
             if authorization_kind == "execute":
                 assessments = await self._assess_manifest(session, manifest)
                 prior_rows: dict[UUID, R7CleanupEvent | R7RollbackEvent] = {}
@@ -1875,12 +2045,13 @@ class R7RecoveryService:
                 prior_rows = {}
                 offsets = {}
                 limits = {}
-                for subject in manifest.subjects:
+                for subject in selected_subjects:
                     registration_id = subject.candidate_registration_id
                     if registration_id not in prior_map:
                         raise R7RecoveryError("resume_authorization_invalid")
                     assessment, prior, offset, limit = await self._prior_event_assessment(
                         session,
+                        manifest=manifest,
                         subject=subject,
                         prior_event_id=prior_map[registration_id],
                         authorization_kind=authorization_kind,
@@ -1945,6 +2116,32 @@ class R7RecoveryService:
             queue_time = await session.scalar(select(func.clock_timestamp()))
             if not isinstance(queue_time, datetime):
                 raise R7RecoveryError("recovery_queue_time_invalid")
+            expected_result_rows = [
+                {
+                    "authorization_id": str(
+                        _authorization_identity(
+                            UUID(grant.expected_event_map[str(subject.candidate_registration_id)]),
+                            authorization_kind,
+                            manifest.idempotency_key,
+                        )
+                    ),
+                    "background_job_id": str(
+                        _background_identity(
+                            UUID(grant.expected_event_map[str(subject.candidate_registration_id)])
+                        )
+                    ),
+                    "event_id": grant.expected_event_map[str(subject.candidate_registration_id)],
+                    "event_kind": _event_kind(subject),
+                }
+                for subject in selected_subjects
+            ]
+            grant.state = "consumed"
+            grant.consumed_at = queue_time
+            grant.result_fingerprint = _grant_result_fingerprint(
+                grant_id=grant.id,
+                results=expected_result_rows,
+            )
+            await session.flush([grant])
             results: list[R7AuthorizedEvent] = []
             for assessment in assessments:
                 subject = assessment.evaluation.subject
@@ -2192,23 +2389,16 @@ class R7RecoveryService:
                         False,
                     )
                 )
-            grant.state = "consumed"
-            grant.consumed_at = utcnow()
-            grant.result_fingerprint = canonical_sha256(
+            if [
                 {
-                    "events": [
-                        {
-                            "authorization_id": str(result.authorization_id),
-                            "background_job_id": str(result.background_job_id),
-                            "event_id": str(result.event_id),
-                            "event_kind": result.event_kind,
-                        }
-                        for result in results
-                    ],
-                    "grant_id": str(grant.id),
-                    "version": 1,
+                    "authorization_id": str(result.authorization_id),
+                    "background_job_id": str(result.background_job_id),
+                    "event_id": str(result.event_id),
+                    "event_kind": result.event_kind,
                 }
-            )
+                for result in results
+            ] != expected_result_rows:
+                raise R7RecoveryError("owner_grant_result_mismatch")
             return tuple(results)
 
     async def _replay_consumed_grant(
@@ -2218,7 +2408,15 @@ class R7RecoveryService:
         manifest: R7RecoveryManifest,
     ) -> tuple[R7AuthorizedEvent, ...]:
         results: list[R7AuthorizedEvent] = []
-        for subject in manifest.subjects:
+        prior_map = {UUID(key): UUID(value) for key, value in grant.prior_event_map.items()}
+        selected_subjects = self._selected_subjects(
+            manifest,
+            action=grant.action,
+            prior_event_map=prior_map,
+        )
+        if len(selected_subjects) != grant.subject_count:
+            raise R7RecoveryError("recovery_replay_incomplete")
+        for subject in selected_subjects:
             event_kind = _event_kind(subject)
             raw_event_id = grant.expected_event_map.get(str(subject.candidate_registration_id))
             if raw_event_id is None:
@@ -2258,6 +2456,20 @@ class R7RecoveryService:
                     True,
                 )
             )
+        result_rows = [
+            {
+                "authorization_id": str(result.authorization_id),
+                "background_job_id": str(result.background_job_id),
+                "event_id": str(result.event_id),
+                "event_kind": result.event_kind,
+            }
+            for result in results
+        ]
+        if grant.result_fingerprint != _grant_result_fingerprint(
+            grant_id=grant.id,
+            results=result_rows,
+        ):
+            raise R7RecoveryError("recovery_replay_incomplete")
         return tuple(results)
 
     async def request_cancellation(
@@ -2295,14 +2507,7 @@ class R7RecoveryService:
                 event_kind=event_kind,
                 lock=True,
             )
-            if event is None or event.state not in {
-                "planned",
-                "executing",
-                "completed",
-                "partial",
-                "failed",
-                "cancelled",
-            }:
+            if event is None:
                 raise R7RecoveryError("owner_authority_denied")
             job = await session.get(R7MediaRecoveryJob, event.job_id)
             if job is None or job.authorized_owner_user_id != owner.id:
@@ -2339,6 +2544,8 @@ class R7RecoveryService:
             )
             if conflicting is not None:
                 raise R7RecoveryError("cancellation_replay_conflict")
+            if event.state not in {"planned", "executing"}:
+                raise R7RecoveryError("cancellation_state_conflict")
             audit_correlation_id = uuid4()
             actor = R7OperationActor(
                 actor_kind="user",
@@ -2386,6 +2593,10 @@ class R7RecoveryService:
                 subject_count=1,
                 extended_batch_authorized=False,
             )
+            database_now = await self._database_now(session)
+            stored_session = await session.get(Session, authenticated_owner.session.id)
+            if stored_session is None:
+                raise R7RecoveryError("owner_authenticated_grant_required")
             grant = R7OwnerRecoveryGrant(
                 id=grant_id,
                 owner_user_id=owner.id,
@@ -2411,9 +2622,9 @@ class R7RecoveryService:
                 extended_batch_authorized=False,
                 audit_correlation_id=audit_correlation_id,
                 expires_at=min(
-                    utcnow() + R7G_OWNER_GRANT_TTL,
-                    authenticated_owner.session.idle_expires_at,
-                    authenticated_owner.session.absolute_expires_at,
+                    database_now + R7G_OWNER_GRANT_TTL,
+                    stored_session.idle_expires_at,
+                    stored_session.absolute_expires_at,
                 ),
                 state="issued",
             )
@@ -2432,6 +2643,10 @@ class R7RecoveryService:
                 chain_attempt_offset=event.chain_attempt_offset,
                 chain_attempt_limit=event.chain_attempt_limit,
             )
+            grant.state = "consumed"
+            grant.consumed_at = database_now
+            grant.result_fingerprint = facts_digest
+            await session.flush([grant])
             session.add(
                 R7CompensationAuthorization(
                     id=authorization_id,
@@ -2456,9 +2671,6 @@ class R7RecoveryService:
                     audit_correlation_id=actor.audit_correlation_id,
                 )
             )
-            grant.state = "consumed"
-            grant.consumed_at = utcnow()
-            grant.result_fingerprint = facts_digest
             return authorization_id
 
     async def mark_terminal_failure(
@@ -2484,27 +2696,25 @@ class R7RecoveryService:
             if event.state in {"completed", "partial", "failed", "cancelled"}:
                 return
             actor = await self._execution_actor(session, event=event, event_kind=event_kind)
-            outcome: R7CompensationOutcome | None = None
-            if event.state == R7CompensationState.EXECUTING:
-                targets = await self._targets(session, event.id, event_kind, lock=True)
-                residual_count = sum(
-                    target.state not in {"deleted", "already_absent"} for target in targets
-                )
-                target_manifest = (
-                    event.target_manifest_fingerprint
-                    if isinstance(event, R7CleanupEvent)
-                    else event.compensation_manifest_fingerprint
-                )
-                outcome = R7CompensationOutcome(
-                    _result_fingerprint(
-                        event_id=event.id,
-                        event_kind=event_kind,
-                        target_manifest_fingerprint=target_manifest,
-                        targets=targets,
-                        actor_id=actor.id,
-                    ),
-                    residual_count,
-                )
+            targets = await self._targets(session, event.id, event_kind, lock=True)
+            residual_count = sum(
+                target.state not in {"deleted", "already_absent"} for target in targets
+            )
+            target_manifest = (
+                event.target_manifest_fingerprint
+                if isinstance(event, R7CleanupEvent)
+                else event.compensation_manifest_fingerprint
+            )
+            outcome = R7CompensationOutcome(
+                _result_fingerprint(
+                    event_id=event.id,
+                    event_kind=event_kind,
+                    target_manifest_fingerprint=target_manifest,
+                    targets=targets,
+                    actor_id=actor.id,
+                ),
+                residual_count,
+            )
             await self._transition_event(
                 session,
                 event=event,
@@ -2514,6 +2724,137 @@ class R7RecoveryService:
                 outcome=outcome,
                 failure_code=failure_code,
             )
+
+    async def _lock_execution_authority(
+        self,
+        session: AsyncSession,
+        *,
+        event_id: UUID,
+        event_kind: str,
+        authorization_id: UUID | None = None,
+    ) -> R7CompensationAuthorization:
+        predicate = (
+            R7CompensationAuthorization.cleanup_event_id == event_id
+            if event_kind == "cleanup"
+            else R7CompensationAuthorization.rollback_event_id == event_id
+        )
+        statement = select(R7CompensationAuthorization).where(
+            predicate,
+            R7CompensationAuthorization.authorization_kind.in_(
+                ("execute", "resume", "extended_attempt")
+            ),
+        )
+        if authorization_id is not None:
+            statement = statement.where(R7CompensationAuthorization.id == authorization_id)
+        authorization = await session.scalar(statement.with_for_update())
+        if authorization is None:
+            raise R7RecoveryError("recovery_scope_denied")
+        grant = await session.scalar(
+            select(R7OwnerRecoveryGrant)
+            .where(R7OwnerRecoveryGrant.id == authorization.owner_grant_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if grant is None or grant.state != "consumed" or grant.result_fingerprint is None:
+            raise R7RecoveryError("recovery_grant_not_consumed")
+        try:
+            manifest = parse_recovery_manifest(grant.manifest_payload)
+            prior_map = {UUID(key): UUID(value) for key, value in grant.prior_event_map.items()}
+        except (KeyError, TypeError, ValueError, R7RecoveryError) as exc:
+            raise R7RecoveryError("recovery_grant_invalid") from exc
+        selected_subjects = self._selected_subjects(
+            manifest,
+            action=grant.action,
+            prior_event_map=prior_map,
+        )
+        selected_ids = {str(subject.candidate_registration_id) for subject in selected_subjects}
+        if (
+            selected_ids != set(grant.expected_event_map)
+            or len(selected_subjects) != grant.subject_count
+        ):
+            raise R7RecoveryError("recovery_grant_invalid")
+        subject = next(
+            (
+                candidate
+                for candidate in selected_subjects
+                if grant.expected_event_map.get(str(candidate.candidate_registration_id))
+                == str(event_id)
+            ),
+            None,
+        )
+        if subject is None:
+            raise R7RecoveryError("recovery_scope_denied")
+
+        authorizations = tuple(
+            await session.scalars(
+                select(R7CompensationAuthorization).where(
+                    R7CompensationAuthorization.owner_grant_id == grant.id,
+                    R7CompensationAuthorization.authorization_kind == grant.action,
+                )
+            )
+        )
+        authorizations_by_event = {
+            row.cleanup_event_id or row.rollback_event_id: row for row in authorizations
+        }
+        expected_background_ids = {
+            _background_identity(UUID(raw_event_id))
+            for raw_event_id in grant.expected_event_map.values()
+        }
+        actual_background_ids = set(
+            await session.scalars(
+                select(BackgroundJob.id).where(BackgroundJob.id.in_(expected_background_ids))
+            )
+        )
+        result_rows: list[dict[str, str]] = []
+        for selected in selected_subjects:
+            selected_event_id = UUID(
+                grant.expected_event_map[str(selected.candidate_registration_id)]
+            )
+            row = authorizations_by_event.get(selected_event_id)
+            background_id = _background_identity(selected_event_id)
+            expected_authorization_id = _authorization_identity(
+                selected_event_id,
+                grant.action,
+                manifest.idempotency_key,
+            )
+            if (
+                row is None
+                or row.id != expected_authorization_id
+                or row.owner_grant_id != grant.id
+                or background_id not in actual_background_ids
+            ):
+                raise R7RecoveryError("recovery_grant_result_mismatch")
+            result_rows.append(
+                {
+                    "authorization_id": str(row.id),
+                    "background_job_id": str(background_id),
+                    "event_id": str(selected_event_id),
+                    "event_kind": _event_kind(selected),
+                }
+            )
+        if len(authorizations) != grant.subject_count or grant.result_fingerprint != (
+            _grant_result_fingerprint(grant_id=grant.id, results=result_rows)
+        ):
+            raise R7RecoveryError("recovery_grant_result_mismatch")
+
+        await self._lock_exact_subject_graph(session, subject)
+        current = await self._assess_subject(session, manifest, subject)
+        # A prior target in this exact operation may already have been deleted, or an
+        # object may have disappeared independently before the worker reaches it.  That
+        # absence is an idempotent target outcome, not a change to the sealed subject
+        # facts.  All lineage/item/rights/QA checks above still run, while replacement
+        # bytes, product effects and any other current-fact mismatch remain blocking.
+        storage_absence_outcomes = {
+            "derivative_already_absent",
+            "media_original_already_absent",
+            "rollback_target_already_absent",
+        }
+        if (
+            current.evaluation.planned_stage == "would_block"
+            and current.evaluation.reason_code not in storage_absence_outcomes
+        ):
+            raise R7RecoveryError(current.evaluation.reason_code)
+        return authorization
 
     async def execute(
         self,
@@ -2531,13 +2872,18 @@ class R7RecoveryService:
         if event_kind not in {"cleanup", "rollback"}:
             raise R7RecoveryError("event_kind_invalid")
         async with self._sessions.begin() as session:
+            authorization = await self._lock_execution_authority(
+                session,
+                event_id=event_id,
+                event_kind=event_kind,
+                authorization_id=authorization_id,
+            )
             background = await self._locked_background_job(
                 session,
                 background_job_id=background_job_id,
                 worker_id=worker_id,
                 lease_token=lease_token,
             )
-            authorization = await session.get(R7CompensationAuthorization, authorization_id)
             event = await _compensation_event(
                 session,
                 event_id=event_id,
@@ -2598,6 +2944,11 @@ class R7RecoveryService:
             )
 
         async with self._sessions.begin() as session:
+            await self._lock_execution_authority(
+                session,
+                event_id=event_id,
+                event_kind=event_kind,
+            )
             await self._locked_background_job(
                 session,
                 background_job_id=background_job_id,
@@ -2621,6 +2972,7 @@ class R7RecoveryService:
                 target.state in {"residual", "blocked_current"} for target in target_rows
             )
             if event_kind == "cleanup" and residual_count == 0:
+                database_now = await self._database_now(session)
                 media_ids = {target.catalogue_media_id for target in target_rows}
                 for media_id in media_ids - {None}:
                     media = await session.scalar(
@@ -2629,7 +2981,7 @@ class R7RecoveryService:
                         .with_for_update()
                     )
                     if media is not None and media.processing_status == "rejected":
-                        media.objects_deleted_at = utcnow()
+                        media.objects_deleted_at = database_now
             target_manifest = (
                 event.target_manifest_fingerprint
                 if isinstance(event, R7CleanupEvent)
@@ -2678,7 +3030,7 @@ class R7RecoveryService:
                 BackgroundJob.status == JobStatus.RUNNING,
                 BackgroundJob.lease_owner == worker_id,
                 BackgroundJob.lease_token == lease_token,
-                BackgroundJob.lease_expires_at > utcnow(),
+                BackgroundJob.lease_expires_at > func.clock_timestamp(),
             )
             .with_for_update()
             .execution_options(populate_existing=True)
@@ -2815,7 +3167,9 @@ class R7RecoveryService:
         targets = await self._targets(session, event.id, event_kind, lock=True)
         for target in targets:
             if target.state in {"planned", "deleting"}:
-                self._set_target_outcome(target, actor, state="cancelled", code="cancelled")
+                await self._set_target_outcome(
+                    session, target, actor, state="cancelled", code="cancelled"
+                )
         if event.state in {"planned", "executing"}:
             await self._transition_event(
                 session,
@@ -2825,27 +3179,29 @@ class R7RecoveryService:
                 target_state=R7CompensationState.CANCELLED,
             )
 
-    def _set_target_outcome(
+    async def _set_target_outcome(
         self,
+        session: AsyncSession,
         target: R7CompensationTarget,
         actor: R7OperationActor,
         *,
         state: str,
         code: str | None,
         observed_fingerprint: bytes | None = None,
-        deleted_at: datetime | None = None,
+        mark_deleted: bool = False,
         increment_attempt: bool = False,
     ) -> None:
+        database_now = await self._database_now(session)
         target.state = state
         target.outcome_code = code
         target.observed_fingerprint = observed_fingerprint
         if increment_attempt:
             target.attempt_count += 1
-            target.last_attempt_at = utcnow()
-        target.deleted_at = deleted_at
+            target.last_attempt_at = database_now
+        target.deleted_at = database_now if mark_deleted else None
         target.last_transition_actor_id = actor.id
         target.last_audit_correlation_id = actor.audit_correlation_id
-        target.last_transition_at = utcnow()
+        target.last_transition_at = database_now
 
     async def _validate_execution_seal(
         self,
@@ -2925,6 +3281,11 @@ class R7RecoveryService:
         lease_token: UUID,
     ) -> None:
         async with self._sessions.begin() as session:
+            await self._lock_execution_authority(
+                session,
+                event_id=event_id,
+                event_kind=event_kind,
+            )
             background = await self._locked_background_job(
                 session,
                 background_job_id=background_job_id,
@@ -2965,10 +3326,14 @@ class R7RecoveryService:
             }:
                 return
             if await self._cancellation_requested(session, event.id, event_kind):
-                self._set_target_outcome(target, actor, state="cancelled", code="cancelled")
+                await self._set_target_outcome(
+                    session, target, actor, state="cancelled", code="cancelled"
+                )
                 return
-            if event.created_at + R7G_OPERATION_TIMEOUT <= utcnow():
-                self._set_target_outcome(
+            database_now = await self._database_now(session)
+            if event.created_at + R7G_OPERATION_TIMEOUT <= database_now:
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="residual",
@@ -2977,7 +3342,8 @@ class R7RecoveryService:
                 )
                 return
             if target.processor_compatibility_fingerprint != processor_compatibility_fingerprint():
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="residual",
@@ -2986,7 +3352,8 @@ class R7RecoveryService:
                 )
                 return
             if not await self._target_ownership_current(session, target, event_kind):
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="residual",
@@ -2997,7 +3364,8 @@ class R7RecoveryService:
             if target.catalogue_media_id is not None and await _media_has_product_effects(
                 session, target.catalogue_media_id
             ):
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="blocked_current",
@@ -3006,7 +3374,8 @@ class R7RecoveryService:
                 )
                 return
             if target.state == "planned":
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="deleting",
@@ -3018,6 +3387,11 @@ class R7RecoveryService:
         # read and conditional delete.  Cancellation and lease reclamation therefore
         # serialize on this explicit effect boundary rather than racing a committed DB check.
         async with self._sessions.begin() as session:
+            await self._lock_execution_authority(
+                session,
+                event_id=event_id,
+                event_kind=event_kind,
+            )
             background = await self._locked_background_job(
                 session,
                 background_job_id=background_job_id,
@@ -3045,10 +3419,14 @@ class R7RecoveryService:
             )
             actor = await self._execution_actor(session, event=event, event_kind=event_kind)
             if await self._cancellation_requested(session, event.id, event_kind):
-                self._set_target_outcome(target, actor, state="cancelled", code="cancelled")
+                await self._set_target_outcome(
+                    session, target, actor, state="cancelled", code="cancelled"
+                )
                 return
-            if event.created_at + R7G_OPERATION_TIMEOUT <= utcnow():
-                self._set_target_outcome(
+            database_now = await self._database_now(session)
+            if event.created_at + R7G_OPERATION_TIMEOUT <= database_now:
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="residual",
@@ -3056,7 +3434,8 @@ class R7RecoveryService:
                 )
                 return
             if not await self._target_ownership_current(session, target, event_kind):
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="residual",
@@ -3066,7 +3445,8 @@ class R7RecoveryService:
             if target.catalogue_media_id is not None and await _media_has_product_effects(
                 session, target.catalogue_media_id
             ):
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="blocked_current",
@@ -3076,7 +3456,8 @@ class R7RecoveryService:
             try:
                 versioned = await self._storage.get_versioned(key=target.protected_object_reference)
             except StorageNotFound:
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="already_absent",
@@ -3096,7 +3477,8 @@ class R7RecoveryService:
                 or observed.byte_size != target.expected_byte_size
                 or observed.media_type != target.expected_media_type
             ):
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="residual",
@@ -3111,11 +3493,12 @@ class R7RecoveryService:
             # The row locks above are the delete linearization fence.  A slow object
             # read must not let an already-expired lease or operation cross the final
             # storage-effect boundary.
-            now = utcnow()
+            now = await self._database_now(session)
             if background.lease_expires_at is None or background.lease_expires_at <= now:
                 raise R7RecoveryError("recovery_lease_lost")
             if event.created_at + R7G_OPERATION_TIMEOUT <= now:
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="residual",
@@ -3130,7 +3513,8 @@ class R7RecoveryService:
                     version_id=versioned.version_id,
                 )
             except StorageVersionMismatch:
-                self._set_target_outcome(
+                await self._set_target_outcome(
+                    session,
                     target,
                     actor,
                     state="residual",
@@ -3138,13 +3522,24 @@ class R7RecoveryService:
                     observed_fingerprint=observed.checksum,
                 )
                 return
-            self._set_target_outcome(
+            except StorageAtomicDeleteUnsupported:
+                await self._set_target_outcome(
+                    session,
+                    target,
+                    actor,
+                    state="residual",
+                    code="atomic_delete_unavailable",
+                    observed_fingerprint=observed.checksum,
+                )
+                return
+            await self._set_target_outcome(
+                session,
                 target,
                 actor,
                 state="deleted",
                 code="deleted",
                 observed_fingerprint=observed.checksum,
-                deleted_at=utcnow(),
+                mark_deleted=True,
             )
 
     async def _target_ownership_current(
@@ -3159,18 +3554,23 @@ class R7RecoveryService:
             return False
         # Product-effect commands serialize on the CatalogueItem before the media.
         # Use the same ordering so a selection/publication cannot race the delete.
-        item_id = await session.scalar(
-            select(CatalogueItem.id)
+        item = await session.scalar(
+            select(CatalogueItem)
             .where(CatalogueItem.id == registration.catalogue_item_id)
             .with_for_update()
+            .execution_options(populate_existing=True)
         )
-        if item_id is None:
+        if item is None or item.merged_into_id is not None:
             return False
         if target.target_kind == "temporary_result":
-            return registration.temporary_storage_key == target.protected_object_reference
+            return (
+                registration.state in {"cancelled", "failed", "cleanup_required"}
+                and registration.temporary_storage_key == target.protected_object_reference
+            )
         if target.target_kind == "catalogue_quarantine":
             return (
-                registration.catalogue_media_id is None
+                registration.state in {"cancelled", "failed", "cleanup_required"}
+                and registration.catalogue_media_id is None
                 and registration.intended_quarantine_storage_key
                 == target.protected_object_reference
             )
@@ -3183,6 +3583,7 @@ class R7RecoveryService:
         )
         if (
             media is None
+            or registration.state != "registered"
             or registration.catalogue_media_id != media.id
             or media.processing_status != "rejected"
             or media.objects_deleted_at is not None

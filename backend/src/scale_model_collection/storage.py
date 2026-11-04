@@ -25,6 +25,10 @@ class StorageVersionMismatch(StorageError):
     """The exact object changed after it was inspected."""
 
 
+class StorageAtomicDeleteUnsupported(StorageError):
+    """The provider cannot atomically remove the exact inspected object version."""
+
+
 @dataclass(frozen=True)
 class ObjectMetadata:
     byte_size: int
@@ -335,37 +339,28 @@ class S3ObjectStorage:
         await self._call("delete_object", Bucket=self._bucket, Key=key)
 
     async def delete_if_version(self, *, key: str, etag: str, version_id: str | None) -> None:
-        """Compare-and-seal the current object before an exclusively owned delete.
+        """Delete only a provider-addressable immutable object version.
 
-        Garage 2.3 does not expose object versioning and ignores ``If-Match`` on
-        DeleteObject.  It does, however, enforce ``CopySourceIfMatch``.  A
-        conditional self-copy therefore provides the storage-side linearization
-        point without creating an untracked temporary object.  The caller must
-        hold the database ownership locks that exclude every legitimate writer
-        from the successful seal until DeleteObject completes.
-
-        A version identifier is deliberately not used as a copy source: copying
-        an older version over a newer current object would destroy the exact
-        replacement that this fence exists to retain.
+        A conditional copy followed by an unconditional delete is not an atomic
+        compare-and-delete: another writer can replace the key between those two
+        calls and the final delete would remove the replacement.  Garage 2.3 does
+        not expose version identifiers, so that provider deliberately fails closed
+        and leaves the object as an operator-visible residual.  Versioned S3
+        providers can remove the exact version without deleting a newer current
+        object at the same key.
         """
 
-        del version_id
-        response = cast(
-            dict[str, object],
-            await self._call(
-                "copy_object",
-                Bucket=self._bucket,
-                Key=key,
-                CopySource={"Bucket": self._bucket, "Key": key},
-                CopySourceIfMatch=etag,
-                MetadataDirective="COPY",
-            ),
+        del etag
+        if version_id is None:
+            raise StorageAtomicDeleteUnsupported(
+                "private object storage has no atomic exact-version delete"
+            )
+        await self._call(
+            "delete_object",
+            Bucket=self._bucket,
+            Key=key,
+            VersionId=version_id,
         )
-        result = cast(dict[str, object], response.get("CopyObjectResult", {}))
-        sealed_etag = str(result.get("ETag", "")).strip()
-        if not sealed_etag or sealed_etag != etag:
-            raise StorageVersionMismatch("object changed before conditional delete")
-        await self._call("delete_object", Bucket=self._bucket, Key=key)
 
 
 def build_object_storage(settings: Settings) -> ObjectStorage:

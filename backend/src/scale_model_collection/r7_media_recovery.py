@@ -454,7 +454,7 @@ class R7CandidateRegistrationOutcome:
 
 @dataclass(frozen=True)
 class R7CompensationOutcome:
-    """Bounded cleanup/rollback result written on an executing terminal edge."""
+    """Bounded cleanup/rollback result written on a terminal edge."""
 
     result_fingerprint: bytes
     residual_count: int
@@ -710,14 +710,21 @@ class R7AuthorityPolicy:
             and request.target_state == R7RegistrationState.REGISTERED
         ):
             expected_type = R7CandidateRegistrationOutcome
-        elif request.resource_kind in {R7ResourceKind.CLEANUP, R7ResourceKind.ROLLBACK} and (
-            request.expected_state == R7CompensationState.EXECUTING
+        elif (
+            request.resource_kind in {R7ResourceKind.CLEANUP, R7ResourceKind.ROLLBACK}
             and request.target_state
             in {
                 R7CompensationState.COMPLETED,
                 R7CompensationState.PARTIAL,
                 R7CompensationState.FAILED,
             }
+            and (
+                request.expected_state == R7CompensationState.EXECUTING
+                or (
+                    request.expected_state == R7CompensationState.PLANNED
+                    and request.target_state == R7CompensationState.FAILED
+                )
+            )
         ):
             expected_type = R7CompensationOutcome
 

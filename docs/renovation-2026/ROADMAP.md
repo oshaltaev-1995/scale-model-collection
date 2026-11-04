@@ -373,8 +373,11 @@ R7F implemented the protected advisory Reviewer/explicit Owner boundary at `2619
 independent review marked it `NEEDS FIX`. Corrected R7F/R7F.1 are independently accepted at
 `d0f1a6d...`. R7G at final tested source `0f34f39...` was independently marked `NEEDS FIX` for
 Owner consent, subject-scoped resume, effect linearization, retry ceiling, direct-SQL parity,
-snapshot and downgrade overclaims. R7G.1 corrects those boundaries at final tested source
-`c2520df...`; independent R7G.1 acceptance is pending. The operator-assisted
+snapshot and downgrade overclaims. R7G.1 at final tested source `c2520df...` was independently
+marked `NEEDS FIX` for stale current facts, grant/session consumption, application-clock,
+grant-reissuance, Garage post-copy deletion, terminal cancellation, resume-manifest and evidence
+gaps. R7G.2 corrects those bounded findings at final tested source `dec5f84...`; independent
+R7G.2 acceptance is pending. The operator-assisted
 `interactive_file_v1`/local-stub boundary still makes no provider call, adds no credentials and
 creates no product/publication effect. The authoritative contract is
 [R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
@@ -404,25 +407,26 @@ The bounded sequence is:
    objects pending durable cleanup, exposes terminal immutable history without actionability and
    keeps zero selection/suitability/publication effects. Corrected R7F/R7F.1 are independently
    accepted at `d0f1a6d...`.
-7. **R7G / R7G.1 — Dry-run, retry, idempotency, cleanup and corrective closeout.** R7G at
-   `0f34f39...` was independently `NEEDS FIX`. R7G.1 at `c2520df...` retains the strict no-write
-   plan and exact targets while adding fresh authenticated Owner grants, per-subject resume,
-   chain-wide `3 + 1` attempts, full PostgreSQL seals and a Garage-verified conditional effect
-   fence. Sole/current amended unreleased head remains `20261103_0076`; independent R7G.1
-   acceptance is pending.
+7. **R7G / R7G.1 / R7G.2 — Dry-run, retry, idempotency, cleanup and corrective closeout.** R7G
+   and R7G.1 were independently `NEEDS FIX`. R7G.2 at `dec5f84...` retains strict no-write planning,
+   exact targets, authenticated Owner grants, per-subject lineage and the `3 + 1` ceiling while
+   adding full current-facts revalidation, atomic grant consumption, PostgreSQL time, original-
+   manifest resume and exact-version-only deletion. Garage now fails closed with a visible residual
+   instead of unsafe copy-then-delete. Sole/current amended unreleased head remains
+   `20261103_0076`; independent R7G.2 acceptance is pending.
 8. **R7H — Controlled non-production pilot.** At most 10 isolated subjects; no production or real
    Catalogue mutation; cover successful modes, correction, cancellation and manual fallback.
 9. **R7I — Cumulative R7 acceptance.** Reconcile the exact cumulative SHA and stop for independent
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
-separate authorization. R7H remains blocked until R7G.1 is independently accepted and the Owner
-gives a separate explicit pilot authorization. Its preflight must also prove an exact synthetic/
-non-production subject allowlist, accepted rights dispositions with no open legal-review cases,
-and approved interactive-provider retention/privacy terms. Future SHAs are recorded by those
-authorizations rather than invented in R7A. A provider/legal blocker blocks the affected operation
-or stage and is reported explicitly; it does not silently turn the Owner's inclusion decision into
-`DEFER R7`.
+separate authorization. R7H remains blocked until R7G.2 is independently accepted and the Owner
+gives a separate explicit at-most-10-subject pilot authorization. Its preflight must also prove an
+exact synthetic/non-production subject allowlist, accepted rights dispositions with no open legal-
+review cases, approved provider/DPA/retention/privacy terms, isolated credentials/storage and an
+exact zero-residual cleanup plan. Future SHAs are recorded by those authorizations rather than
+invented in R7A. A provider/legal blocker blocks the affected operation or stage and is reported
+explicitly; it does not silently turn the Owner's inclusion decision into `DEFER R7`.
 
 ## Cross-package invariants
 

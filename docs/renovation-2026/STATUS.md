@@ -1,20 +1,20 @@
 # Renovation Programme Status
 
-**As of:** 2026-11-03
+**As of:** 2026-11-04
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7G.1 Owner authority, batch resume and effect-fencing closeout — locally
-implemented on `codex/renovation-r7g1` from exact R7G documentation SHA
-`de0ed8835afecfd93effc9f69ee229dc131b5a1c` after independent review marked R7G `NEEDS FIX`.
-Committed R7G.1 RED is `e033ace3915337f27ec1008edd13418664bfcfd1`, final application/schema
-revision is `bae5a99...`, and final tested source is
-`c2520df1d95274cc4b3f330c32312183caf6d7a8`. R7G.1 adds an authenticated, expiring exact Owner
-grant, per-subject resume, durable `3 + 1` chain budget, full graph/target sealing, current
-lease/cancellation serialization and a Garage-verified conditional storage fence. Repeatable-read
-dry-run remains zero-effect. Sole/current Alembic remains amended unreleased `20261103_0076`.
-Owner has decided that R7 is included in the next accumulated release. R7G.1 independent
-acceptance is pending; stop boundary active.
+**Current package:** R7G.2 Current-facts, grant-consumption and effect-fence closeout — locally
+implemented on `codex/renovation-r7g2` from exact R7G.1 documentation SHA
+`2a7e73b5bb44f085cad9c50c8779e8b4e61f084c` after independent review marked R7G.1 `NEEDS FIX`.
+Committed R7G.2 RED is `9ad5bbc81bac9b4e729399b3879cdbb7a744dd2f`, implementation is
+`942d1698273a5d32b3d6b5643d47b79a4fdba453`, and final tested application/schema source is
+`dec5f842427d5f50a53c3591a269d9690006ee4e`. R7G.2 revalidates the full current graph at grant
+issue/consumption/every effect, atomically consumes the complete grant result set, uses PostgreSQL
+time, retains the original resume manifest, permits fresh issuance for an unchanged operation and
+fails closed with a visible residual when storage lacks exact-version delete. Sole/current Alembic
+remains amended unreleased `20261103_0076`. Owner has decided that R7 is included in the next
+accumulated release. R7G.2 independent acceptance is pending; stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -104,11 +104,13 @@ at `3249728...`; R7D bounded handoff is independently accepted at `1bd739a...`; 
 at `967f80e...` was independently marked `NEEDS FIX`; corrected R7E + R7E.1 are independently
 accepted at documentation SHA `47846be...`; R7F at `b5e2cff...` was independently marked
 `NEEDS FIX`; corrected R7F/R7F.1 are independently accepted at `d0f1a6d...`; R7G at final tested
-source `0f34f39...` was independently marked `NEEDS FIX`; R7G.1 corrects the bounded authority,
-resume, effect, retry, target-parity, snapshot and downgrade claims at final tested source
-`c2520df...` and awaits independent acceptance; not merged or deployed
+source `0f34f39...` was independently marked `NEEDS FIX`; R7G.1 at final tested source
+`c2520df...` was also independently marked `NEEDS FIX`; R7G.2 corrects its bounded current-facts,
+grant-consumption, database-clock, original-manifest, Garage-effect, terminal-cancellation and
+evidence findings at final tested source `dec5f84...` and awaits independent acceptance; not
+merged or deployed
 
-**Next gate:** independent acceptance of the exact R7G.1 checkpoint. R7H requires that acceptance,
+**Next gate:** independent acceptance of the exact R7G.2 checkpoint. R7H requires that acceptance,
 a separate explicit pilot authorization, an exact synthetic/non-production subject allowlist,
 accepted rights dispositions with no open legal-review cases, and approved interactive-provider
 retention/privacy terms. R8, cumulative R7 acceptance, accumulated-candidate assembly, release and
@@ -2290,6 +2292,53 @@ R7G.1 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is un
 `NOT TESTED` and `NOT DEPLOYED`. R7H has not started and requires independent R7G.1 acceptance plus
 the separately authorized and qualified pilot preflight recorded above.
 
+Independent review subsequently marked R7G.1 `NEEDS FIX`. It retained the protected Owner API,
+subject lineage, attempt ceiling, target inventory, zero-effect dry-run and product-effect fences,
+but demonstrated stale-current-facts resume, session/direct-SQL consumption gaps, issued-grant
+execution, application-clock authority, non-reissuable invalid grants, the Garage post-copy/delete
+race, terminal cancellation, a changed resume-manifest contract and false Prettier evidence.
+
+## R7G.2 Current facts, grant consumption and effect-fence closeout
+
+R7G.2 starts from exact R7G.1 documentation SHA
+`2a7e73b5bb44f085cad9c50c8779e8b4e61f084c`. Last test-only RED
+`9ad5bbc81bac9b4e729399b3879cdbb7a744dd2f` produces `34 failed`; a separate real Garage test
+demonstrates that R7G.1 silently deletes a replacement written after successful conditional copy.
+Implementation `942d1698273a5d32b3d6b5643d47b79a4fdba453` and final tested source
+`dec5f842427d5f50a53c3591a269d9690006ee4e` add:
+
+- deterministic full current-graph locking/revalidation at grant issuance, grant consumption and
+  every worker effect, with whole-request rejection for any stale subject;
+- the exact original operation manifest plus a separate strict per-registration prior map;
+- separate grant-issuance nonce identity so a fresh authenticated Owner can replace an expired or
+  session-invalid unconsumed grant without changing or reopening the operation;
+- consumed-and-result-sealed grant before authorization/event/background insertion, plus a
+  deferred PostgreSQL invariant for the complete exact result set;
+- independent PostgreSQL checks of current Owner, issuing session, grant, action, manifest, event,
+  authorization and background parity, repeated by the worker before every effect;
+- PostgreSQL-authoritative session/grant/lease/deadline and security-transition time;
+- replay-first cancellation authentication and a new-cancellation gate limited to genuinely
+  `planned`/`executing` work;
+- exact-version-only storage deletion. Garage 2.3 has no safe primitive, so it now retains the
+  object as `residual/atomic_delete_unavailable` instead of using copy then unconditional delete;
+- truthful bounded `planned -> failed` compensation evidence for a terminal pre-effect failure;
+- a separate mechanical commit formatting exactly the three inherited frontend files for which
+  R7G.1 had falsely reported Prettier success.
+
+Final gates are R7G/R7G.1/R7G.2 `72 passed / 1 explicit S3 opt-in skip`, separate real Garage
+`2/2`, cumulative R7B–R7G.2 `355/355`, affected media/publication `86/86`, complete backend
+`2246 passed / 2 explicit Mailpit skips / 2 inherited warnings`, Ruff clean and mypy clean over
+`192` files. Full Angular is `786/786`; lint, actual Prettier, `3849/3849` i18n and optimized
+localized web/native builds pass. The initial bundle remains `693.18 kB`; budgets and optimization
+are unchanged. Alembic full/predecessor/round-trip/no-drift and six data-bearing refusal cases pass
+at sole/current amended unreleased `20261103_0076`.
+
+R7G.2 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged,
+`NOT TESTED` and `NOT DEPLOYED`. R7H has not started and requires independent R7G.2 acceptance,
+separate explicit at-most-10-subject pilot authorization, exact synthetic allowlist, eligible
+rights with no open legal-review cases, approved provider/DPA/retention/privacy terms, isolated
+credentials/storage and an exact zero-residual cleanup plan.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2340,9 +2389,10 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7F.1 and normal branch push. Independent R7F.1 acceptance is the next gate. R7G requires
-a separate authorization pinned to an accepted R7F.1 SHA. R8, accumulated-candidate assembly, merge,
-release and deployment are not authorized automatically.
+Stop after R7G.2 and normal branch push. Independent R7G.2 acceptance is the next gate. R7H requires
+that acceptance, a separate explicit at-most-10-subject pilot authorization and the qualified
+rights/provider/privacy/storage/cleanup preflight recorded above. R7I, R8, accumulated-candidate
+assembly, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

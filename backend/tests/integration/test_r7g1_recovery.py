@@ -312,7 +312,6 @@ async def test_owner_grant_revalidates_current_owner_and_session(
 
 async def test_issued_grant_expires_and_revocation_blocks_consumption(
     r7_database,
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:  # type: ignore[no-untyped-def]
     fixture, storage, manifest = await _fixture(r7_database)
     service = R7RecoveryService(r7_database.sessions, storage, fixture.settings)
@@ -324,10 +323,17 @@ async def test_issued_grant_expires_and_revocation_blocks_consumption(
         action="execute",
         nonce=nonce,
     )
-    from scale_model_collection import r7_recovery as recovery_module
-
-    real_now = utcnow()
-    monkeypatch.setattr(recovery_module, "utcnow", lambda: real_now + timedelta(minutes=11))
+    async with r7_database.engine.begin() as connection:
+        await connection.execute(text("ALTER TABLE r7_owner_recovery_grants DISABLE TRIGGER USER"))
+        await connection.execute(
+            text(
+                "UPDATE r7_owner_recovery_grants "
+                "SET expires_at = clock_timestamp() - interval '1 second' "
+                "WHERE id = :grant_id"
+            ),
+            {"grant_id": grant.grant_id},
+        )
+        await connection.execute(text("ALTER TABLE r7_owner_recovery_grants ENABLE TRIGGER USER"))
     with pytest.raises(R7RecoveryError, match="owner_grant_stale"):
         await service.authorize(
             manifest,
@@ -338,7 +344,13 @@ async def test_issued_grant_expires_and_revocation_blocks_consumption(
         )
     assert await _authority_counts(r7_database) == (1, 0, 0, 0, 0)
 
-    monkeypatch.setattr(recovery_module, "utcnow", utcnow)
+    revocation_nonce = uuid4()
+    revocation_grant = await service.issue_owner_grant(
+        manifest,
+        authenticated_owner=context,
+        action="execute",
+        nonce=revocation_nonce,
+    )
     async with r7_database.sessions.begin() as session:
         stored_session = await session.get(Session, context.session.id, with_for_update=True)
         assert stored_session is not None
@@ -348,10 +360,10 @@ async def test_issued_grant_expires_and_revocation_blocks_consumption(
             manifest,
             owner_user_id=fixture.owner_id,
             authorization_kind="execute",
-            owner_grant_id=grant.grant_id,
-            nonce=nonce,
+            owner_grant_id=revocation_grant.grant_id,
+            nonce=revocation_nonce,
         )
-    assert await _authority_counts(r7_database) == (1, 0, 0, 0, 0)
+    assert await _authority_counts(r7_database) == (2, 0, 0, 0, 0)
 
 
 async def test_eleven_subjects_require_exact_extended_batch_grant(r7_database) -> None:  # type: ignore[no-untyped-def]
@@ -472,36 +484,17 @@ async def test_multi_subject_resume_is_scoped_to_each_exact_prior(r7_database) -
         await _authorize(
             r7_database,
             service,
-            {
-                **manifest,
-                "idempotency_key": str(uuid4()),
-                "subjects": [
-                    next(
-                        subject
-                        for subject in manifest["subjects"]  # type: ignore[union-attr]
-                        if UUID(str(subject["candidate_registration_id"])) == first.registration_id
-                    )
-                ],
-            },
+            manifest,
             first.owner_id,
             action="extended_attempt",
             prior_event_map={first.registration_id: cancelled_event_id},
         )
 
-    subjects_by_registration = {
-        UUID(str(subject["candidate_registration_id"])): subject
-        for subject in manifest["subjects"]  # type: ignore[union-attr]
-    }
-    resumed_manifest = {
-        **manifest,
-        "idempotency_key": str(uuid4()),
-        "subjects": [subjects_by_registration[first.registration_id]],
-    }
     resume_nonce = uuid4()
     resumed = await _authorize(
         r7_database,
         service,
-        resumed_manifest,
+        manifest,
         first.owner_id,
         action="resume",
         prior_event_map={first.registration_id: cancelled_event_id},
@@ -512,7 +505,7 @@ async def test_multi_subject_resume_is_scoped_to_each_exact_prior(r7_database) -
     replayed = await _authorize(
         r7_database,
         service,
-        resumed_manifest,
+        manifest,
         first.owner_id,
         action="resume",
         prior_event_map={first.registration_id: cancelled_event_id},
@@ -525,27 +518,19 @@ async def test_multi_subject_resume_is_scoped_to_each_exact_prior(r7_database) -
         await _authorize(
             r7_database,
             service,
-            {**resumed_manifest, "idempotency_key": str(uuid4())},
+            manifest,
             first.owner_id,
             action="resume",
             prior_event_map={first.registration_id: completed_event_id},
         )
-    conflicting_manifest = {**resumed_manifest, "idempotency_key": str(uuid4())}
-    conflict_nonce = uuid4()
-    grant = await service.issue_owner_grant(
-        conflicting_manifest,
-        authenticated_owner=await _owner_context(r7_database, first.owner_id),
-        action="resume",
-        nonce=conflict_nonce,
-        prior_event_map={first.registration_id: cancelled_event_id},
-    )
-    with pytest.raises(R7RecoveryError, match="resume_authorization_conflict"):
-        await service.authorize(
+    conflicting_manifest = {**manifest, "idempotency_key": str(uuid4())}
+    with pytest.raises(R7RecoveryError, match="resume_authorization_invalid"):
+        await service.issue_owner_grant(
             conflicting_manifest,
-            owner_user_id=first.owner_id,
-            authorization_kind="resume",
-            owner_grant_id=grant.grant_id,
-            nonce=conflict_nonce,
+            authenticated_owner=await _owner_context(r7_database, first.owner_id),
+            action="resume",
+            nonce=uuid4(),
+            prior_event_map={first.registration_id: cancelled_event_id},
         )
 
 
@@ -691,14 +676,16 @@ async def test_reclaimed_lease_rejects_old_owner_and_token(r7_database) -> None:
 
 async def test_lease_expiring_during_versioned_read_prevents_delete(
     r7_database,
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:  # type: ignore[no-untyped-def]
-    clock = {"now": utcnow()}
+    read_started = asyncio.Event()
+    allow_versioned_read_to_finish = asyncio.Event()
 
     class LeaseExpiringStorage(ObservedMemoryStorage):
         async def get_versioned(self, *, key: str) -> VersionedObject:
             body = await self.get(key=key)
-            clock["now"] = clock["now"] + timedelta(minutes=2)
+            if not read_started.is_set():
+                read_started.set()
+                await allow_versioned_read_to_finish.wait()
             return VersionedObject(
                 body=body,
                 etag=hashlib.sha256(body).hexdigest(),
@@ -717,6 +704,8 @@ async def test_lease_expiring_during_versioned_read_prevents_delete(
     event = (await _authorize(r7_database, service, manifest, fixture.owner_id))[0]
     lease_token = uuid4()
     async with r7_database.sessions.begin() as session:
+        database_now = await session.scalar(select(func.clock_timestamp()))
+        assert database_now is not None
         await session.execute(
             update(BackgroundJob)
             .where(BackgroundJob.id == event.background_job_id)
@@ -724,16 +713,14 @@ async def test_lease_expiring_during_versioned_read_prevents_delete(
                 status=JobStatus.RUNNING,
                 lease_owner="renewal-loss-r7g1-worker",
                 lease_token=lease_token,
-                lease_expires_at=clock["now"] + timedelta(minutes=1),
+                lease_expires_at=database_now + timedelta(seconds=2),
             )
         )
-    from scale_model_collection import r7_recovery as recovery_module
-
-    monkeypatch.setattr(recovery_module, "utcnow", lambda: clock["now"])
+        lease_expires_at = database_now + timedelta(seconds=2)
     before = dict(storage.objects)
     storage.clear_observations()
-    with pytest.raises(R7RecoveryError, match="recovery_lease_lost"):
-        await service.execute(
+    execution = asyncio.create_task(
+        service.execute(
             background_job_id=event.background_job_id,
             event_id=event.event_id,
             event_kind=event.event_kind,
@@ -744,6 +731,18 @@ async def test_lease_expiring_during_versioned_read_prevents_delete(
             worker_id="renewal-loss-r7g1-worker",
             lease_token=lease_token,
         )
+    )
+    await asyncio.wait_for(read_started.wait(), timeout=5)
+    async with r7_database.sessions() as observer:
+        while True:
+            observed_database_now = await observer.scalar(select(func.clock_timestamp()))
+            assert observed_database_now is not None
+            if observed_database_now >= lease_expires_at:
+                break
+            await asyncio.sleep(0.01)
+    allow_versioned_read_to_finish.set()
+    with pytest.raises(R7RecoveryError, match="recovery_lease_lost"):
+        await execution
     assert storage.objects == before
     assert not any(operation == "delete" for operation, _key in storage.mutations)
 
@@ -1151,7 +1150,10 @@ async def test_grant_and_authorization_lock_and_revalidate_exact_graph(
         )
 
     stale_grant = await run_with_locked_assessment(issue_first, "R7G1 changed after grant")
-    with pytest.raises(R7RecoveryError, match="item_facts_stale|owner_grant_stale"):
+    with pytest.raises(
+        R7RecoveryError,
+        match="item_facts_stale|manifest_facts_stale|owner_grant_stale",
+    ):
         await service.authorize(
             manifest,
             owner_user_id=fixture.owner_id,
@@ -1218,17 +1220,16 @@ async def test_chain_wide_retry_budget_allows_only_one_bounded_extension(
         await _authorize(
             r7_database,
             service,
-            {**manifest, "idempotency_key": str(uuid4())},
+            manifest,
             fixture.owner_id,
             action="resume",
             prior_event_map={fixture.registration_id: first.event_id},
         )
-    extended_manifest = {**manifest, "idempotency_key": str(uuid4())}
     extended = (
         await _authorize(
             r7_database,
             service,
-            extended_manifest,
+            manifest,
             fixture.owner_id,
             action="extended_attempt",
             prior_event_map={fixture.registration_id: first.event_id},
@@ -1240,7 +1241,7 @@ async def test_chain_wide_retry_budget_allows_only_one_bounded_extension(
         await _authorize(
             r7_database,
             service,
-            {**manifest, "idempotency_key": str(uuid4())},
+            manifest,
             fixture.owner_id,
             action="extended_attempt",
             prior_event_map={fixture.registration_id: extended.event_id},
@@ -1306,11 +1307,10 @@ async def test_0076_direct_downgrade_blocks_every_r7g_compensation_shape(
             worker_id="r7g1-downgrade-cancellation-worker",
         )
         assert await cancellation_worker.run_once() is True
-        resumed_manifest = {**manifest, "idempotency_key": str(uuid4())}
         resumed = await _authorize(
             r7_database,
             service,
-            resumed_manifest,
+            manifest,
             fixture.owner_id,
             action="resume",
             prior_event_map={fixture.registration_id: initial.event_id},

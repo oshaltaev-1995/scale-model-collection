@@ -64,6 +64,7 @@ from scale_model_collection.r7_recovery import (
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import (
     S3ObjectStorage,
+    StorageAtomicDeleteUnsupported,
     StorageError,
     StorageNotFound,
     StorageVersionMismatch,
@@ -497,12 +498,12 @@ async def test_r7g_database_failure_after_storage_delete_resumes_from_durable_ta
     original_set_target_outcome = R7RecoveryService._set_target_outcome
     failed_once = False
 
-    def fail_first_deleted_outcome(self, target, actor, **kwargs):  # type: ignore[no-untyped-def]
+    async def fail_first_deleted_outcome(self, session, target, actor, **kwargs):  # type: ignore[no-untyped-def]
         nonlocal failed_once
         if kwargs.get("state") == "deleted" and not failed_once:
             failed_once = True
             raise RuntimeError("synthetic database outcome failure after exact storage delete")
-        return original_set_target_outcome(self, target, actor, **kwargs)
+        return await original_set_target_outcome(self, session, target, actor, **kwargs)
 
     monkeypatch.setattr(R7RecoveryService, "_set_target_outcome", fail_first_deleted_outcome)
     worker = Worker(
@@ -569,12 +570,11 @@ async def test_r7g_cancellation_and_fresh_resume_authorization(
     assert await worker.run_once() is True
     assert storage.objects == original_objects
 
-    resumed_manifest = {**manifest, "idempotency_key": str(uuid4())}
     resumed = (
         await _authorize(
             r7_database,
             service,
-            resumed_manifest,
+            manifest,
             fixture.owner_id,
             action="resume",
             prior_event_map={fixture.registration_id: first.event_id},
@@ -586,8 +586,11 @@ async def test_r7g_cancellation_and_fresh_resume_authorization(
     async with r7_database.sessions() as session:
         first_event = await session.get(R7CleanupEvent, first.event_id)
         resumed_event = await session.get(R7CleanupEvent, resumed.event_id)
+        resumed_job = await session.get(BackgroundJob, resumed.background_job_id)
         assert first_event is not None and first_event.state == R7CompensationState.CANCELLED
-        assert resumed_event is not None and resumed_event.state == R7CompensationState.COMPLETED
+        assert resumed_event is not None and resumed_event.state == R7CompensationState.COMPLETED, (
+            resumed_job.last_error_summary if resumed_job is not None else "missing background job"
+        )
         assert resumed_event.resumes_cleanup_event_id == first.event_id
 
 
@@ -619,12 +622,11 @@ async def test_r7g_attempt_ceiling_requires_separate_extended_authorization(
     assert await worker.run_once() is False
 
     storage.fail_before_delete = False
-    extended_manifest = {**manifest, "idempotency_key": str(uuid4())}
     extended = (
         await _authorize(
             r7_database,
             service,
-            extended_manifest,
+            manifest,
             fixture.owner_id,
             action="extended_attempt",
             prior_event_map={fixture.registration_id: first.event_id},
@@ -634,7 +636,10 @@ async def test_r7g_attempt_ceiling_requires_separate_extended_authorization(
     assert await worker.run_once() is True
     async with r7_database.sessions() as session:
         event = await session.get(R7CleanupEvent, extended.event_id)
-        assert event is not None and event.state == R7CompensationState.COMPLETED
+        background = await session.get(BackgroundJob, extended.background_job_id)
+        assert event is not None and event.state == R7CompensationState.COMPLETED, (
+            background.last_error_summary if background is not None else "missing background job"
+        )
 
 
 async def test_r7g_current_product_effect_and_revoked_owner_fail_closed(
@@ -962,7 +967,7 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
         body=replacement_conditional_bytes,
         content_type="image/jpeg",
     )
-    with pytest.raises(StorageVersionMismatch):
+    with pytest.raises(StorageAtomicDeleteUnsupported):
         await storage.delete_if_version(
             key=conditional_key,
             etag=inspected.etag,
@@ -994,9 +999,19 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
             worker_id="r7g-real-garage-worker",
         )
         assert await worker.run_once() is True
+        async with r7_database.sessions() as session:
+            event = await session.get(R7CleanupEvent, authorized.event_id)
+            outcomes = tuple(
+                await session.scalars(
+                    select(R7CompensationTarget.outcome_code)
+                    .where(R7CompensationTarget.cleanup_event_id == authorized.event_id)
+                    .order_by(R7CompensationTarget.ordinal)
+                )
+            )
+            assert event is not None and event.state == R7CompensationState.PARTIAL
+            assert outcomes == ("atomic_delete_unavailable",) * len(exact_keys)
         for key in exact_keys:
-            with pytest.raises(StorageNotFound):
-                await storage.get(key=key)
+            assert await storage.get(key=key)
         assert await storage.get(key=unknown_key) == graphical_bytes
     finally:
         await storage.delete(key=conditional_key)

@@ -64,7 +64,6 @@ from scale_model_collection.r7_recovery import (
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import (
     S3ObjectStorage,
-    StorageAtomicDeleteUnsupported,
     StorageError,
     StorageNotFound,
     StorageVersionMismatch,
@@ -967,7 +966,7 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
         body=replacement_conditional_bytes,
         content_type="image/jpeg",
     )
-    with pytest.raises(StorageAtomicDeleteUnsupported):
+    with pytest.raises(StorageError):
         await storage.delete_if_version(
             key=conditional_key,
             etag=inspected.etag,

@@ -928,10 +928,11 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
 ) -> None:  # type: ignore[no-untyped-def]
     class PostCopyReplacementStorage(S3ObjectStorage):
         copy_calls = 0
+        barrier_key: str | None = None
 
         async def _call(self, method: str, **kwargs):  # type: ignore[no-untyped-def]
             response = await super()._call(method, **kwargs)
-            if method == "copy_object":
+            if method == "copy_object" and kwargs.get("Key") == self.barrier_key:
                 self.copy_calls += 1
                 await super()._call(
                     "put_object",
@@ -970,6 +971,7 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
     storage = PostCopyReplacementStorage(settings)
     await storage.ensure_bucket(allowed_origin=ORIGIN)
     post_copy_key = f"r7g-post-copy-fence/{uuid4()}"
+    storage.barrier_key = post_copy_key
     post_copy_bytes = b"r7g-post-copy-original"
     await storage.put(key=post_copy_key, body=post_copy_bytes, content_type="image/jpeg")
     post_copy_inspected = await storage.get_versioned(key=post_copy_key)
@@ -981,6 +983,7 @@ async def test_r7g_real_garage_exact_cleanup_and_no_broad_discovery(
         )
     assert storage.copy_calls == 0
     assert await storage.get(key=post_copy_key) == post_copy_bytes
+    storage.barrier_key = None
     conditional_key = f"r7g-version-fence/{uuid4()}"
     original_conditional_bytes = b"r7g-version-fence-original"
     replacement_conditional_bytes = b"r7g-version-fence-replacement"

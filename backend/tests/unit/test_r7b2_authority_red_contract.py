@@ -151,7 +151,10 @@ def _edge_request(
     elif resource == R7ResourceKind.CANDIDATE_REGISTRATION and target == "registered":
         outcome = R7CandidateRegistrationOutcome(catalogue_media_id=uuid4())
     elif resource in {R7ResourceKind.CLEANUP, R7ResourceKind.ROLLBACK} and (
-        current == R7CompensationState.EXECUTING
+        (
+            current == R7CompensationState.EXECUTING
+            or (current == R7CompensationState.PLANNED and target == R7CompensationState.FAILED)
+        )
         and target
         in {
             R7CompensationState.COMPLETED,

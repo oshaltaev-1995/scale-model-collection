@@ -1,9 +1,9 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH CORRECTED R7F/R7F.1 ACCEPTED; R7G/R7G.1 NEEDS FIX; CORRECTED LOCALLY BY R7G.2; R7G.2 PENDING INDEPENDENT ACCEPTANCE**
-Date: 2026-11-04
+Status: **THROUGH CORRECTED R7F/R7F.1 ACCEPTED; R7G/R7G.1 NEEDS FIX; R7G.2 UNACCEPTED; CORRECTED LOCALLY BY R7G.3; R7G.3 PENDING INDEPENDENT ACCEPTANCE**
+Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.2
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.3
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
@@ -39,6 +39,10 @@ R7G.2 base: `2a7e73b5bb44f085cad9c50c8779e8b4e61f084c`
 R7G.2 committed RED: `9ad5bbc81bac9b4e729399b3879cdbb7a744dd2f`
 R7G.2 implementation: `942d1698273a5d32b3d6b5643d47b79a4fdba453`
 R7G.2 final tested application/schema: `dec5f842427d5f50a53c3591a269d9690006ee4e`
+R7G.3 base: `56d1e7127103a7b335d399868e41dbb3a7e2e41f`
+R7G.3 committed RED: `2c8b57b4c8cd96fc2f58de355af169a21cbcd0f4`
+R7G.3 implementation: `403be669ab28fd23127a6153ae248608aec4ec38`
+R7G.3 final tested source: `5effca2b8c86987e78d443a4f442f8a3e8a15c65`
 
 ## Context
 
@@ -313,7 +317,7 @@ and R7G.1 additions bring the current count to 23. This does not claim protectio
 disabling triggers or using `TRUNCATE`; a distinct least-privilege runtime database role is not yet
 proven.
 
-### R7G–R7G.2 exact-target schema and rollback policy
+### R7G–R7G.3 exact-target schema and rollback policy
 
 Migration `20261103_0076` succeeds accepted `20261103_0075`. R7G.1 proved that `0076` had no shared
 or non-ephemeral consumer and amended that unreleased/unaccepted revision in normal new commits.
@@ -337,6 +341,12 @@ complete grant-result-set constraint, terminal-cancellation state checks and the
 `planned -> failed` compensation outcome. The downgrade restores the prior shared transition
 validator and continues to refuse data-bearing R7G shapes. No accepted migration through `0075`
 changes.
+
+R7G.3 retains the same unreleased head after repository/remote inspection confirms that `0076`
+remains confined to independently unaccepted R7G-series work branches. It adds a constrained
+durable R7 background authority payload, canonical result identity/reference/fingerprint,
+grant/session/Owner commit-time serialization and exact deferred background linkage. No accepted
+migration through `0075` changes and no `0077` is introduced.
 
 Operational compensation and schema downgrade remain different operations: cleanup/rollback can
 delete only exact authorized operation-owned objects while preserving immutable records; it cannot
@@ -375,6 +385,34 @@ cancellation is permitted only for `planned`/`executing`; terminal work conflict
 authority. A terminal pre-effect failure may record the bounded truthful `planned -> failed`
 outcome without weakening other compensation transitions.
 
+Independent review retained R7G.2 evidence but did not accept the implementation. It reproduced
+commit-after-authority-invalidation, selected-only resume validation, incomplete deferred
+result/background identity and mutable literal-null S3 version handling.
+
+### R7G.3 commit-time authority and versioned-storage contract
+
+Grant consumption and the deferred complete-set check use the same lock order: grant, issuing
+session, Owner user. Both re-evaluate session revocation/idle/absolute expiry, current active
+non-deleted Owner role and grant state/expiry with PostgreSQL `clock_timestamp()`. The lock winner
+defines the linearization point: authority-first makes revocation wait; revocation-first makes
+authority fail. Expiry at commit also fails the complete transaction.
+
+The full original manifest is the immutable authority/safety set. Issue, consume and resume lock
+and revalidate every retained subject even when it is completed and not selected for another
+effect. The selected-prior map only controls successor creation; it never narrows validation.
+
+PostgreSQL canonically derives the result identity map, result reference and result fingerprint.
+Every selected entry binds the exact action, registration, event, authorization, background-job
+ID/kind and target map. The R7 background job carries an immutable allowlisted authority payload
+whose fingerprint is checked against the grant. Extra, missing, substituted or forged durable
+sets cannot commit.
+
+Storage deletion requires a non-empty non-null immutable version and bucket status exactly
+`Enabled`. After version-specific deletion, exact-key `HEAD` must prove absence. An older, newer or
+concurrent object at the same key remains a visible retained residual; `objects_deleted_at` and
+cleanup completion stay unset. Garage and suspended/disabled/unverifiable providers never receive
+the destructive delete.
+
 ## Publication terminology
 
 Historical `CatalogueIllustrationJob.status='published'` means only a retained factory-era state.
@@ -386,19 +424,20 @@ item/cohort publication projector.
 
 Corrected R7F/R7F.1 are independently accepted. Reviewer remains append-only advisory;
 service/worker retains no moderation authority; manual media remains independent. Independent
-review marked R7G and R7G.1 `NEEDS FIX`. R7G.2 retains the protected Owner-authenticated
-grant/cancel API and adds no participant/public UI. Its repeatable read-only plan and atomically
-consumed exact grant feed only sealed leased cleanup/rollback worker operations and create no Owner
-product effect.
+review marked R7G and R7G.1 `NEEDS FIX` and did not accept R7G.2. R7G.3 retains the protected
+Owner-authenticated grant/cancel API and adds no participant/public UI. Its repeatable read-only
+plan and commit-linearized exact grant feed only sealed leased cleanup/rollback worker operations
+and create no Owner product effect.
 
 - R7G: independent `NEEDS FIX`; historical local evidence retained.
 - R7G.1: independent `NEEDS FIX`; historical local evidence retained.
-- R7G.2: locally complete; independent acceptance pending.
+- R7G.2: evidence retained; implementation not independently accepted.
+- R7G.3: locally complete; independent acceptance pending.
 - R7H: controlled non-production pilot.
 - R7I: cumulative acceptance.
 
 No live provider/generator adapter, pilot or automatic product/publication effect is part of
-R7G.2. R7H additionally requires independent R7G.2 acceptance, separate explicit at-most-10-
+R7G.3. R7H additionally requires independent R7G.3 acceptance, separate explicit at-most-10-
 subject authorization, an exact synthetic/non-production allowlist, eligible rights with no open
 legal-review cases, approved provider/DPA/retention/privacy terms, isolated credentials/storage and
 an exact zero-residual cleanup plan.

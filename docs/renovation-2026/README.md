@@ -8,8 +8,9 @@ then independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`, and R
 `32497288ea79dc34fa902bb3c53a2fa2a9d27edd`, and R7D at
 `1bd739a89d6f394cb4c27fb413f983ebd9174e03`. Corrected R7E/R7E.1 and R7F/R7F.1 are independently
 accepted at `47846be...` and `d0f1a6d...`. R7G at final tested source `0f34f39...` and R7G.1 at
-`c2520df...` were independently marked `NEEDS FIX`; R7G.2 is the current bounded correction on
-`codex/renovation-r7g2`, with final tested source `dec5f84...` and independent acceptance pending.
+`c2520df...` were independently marked `NEEDS FIX`; R7G.2 evidence was retained but its
+implementation was not independently accepted. R7G.3 is the current bounded correction on
+`codex/renovation-r7g3`, with final tested source `5effca2...` and independent acceptance pending.
 The wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
@@ -24,12 +25,12 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7G.2 branch: `codex/renovation-r7g2`, created exactly from R7G.1 documentation SHA
-  `2a7e73b5bb44f085cad9c50c8779e8b4e61f084c`.
-- Owner decision: **R7 is included in the next accumulated release**. R7G.2 corrects only the
-  current-facts/grant-consumption/database-clock/original-manifest/Garage-effect/cancellation/
-  evidence findings; R7H and the pilot remain separately gated after independent acceptance and
-  explicit authorization.
+- Current R7G.3 branch: `codex/renovation-r7g3`, created exactly from R7G.2 documentation SHA
+  `56d1e7127103a7b335d399868e41dbb3a7e2e41f`.
+- Owner decision: **R7 is included in the next accumulated release**. R7G.3 corrects only the
+  commit-time authority/full-original-manifest/exact-result-background/versioned-storage findings;
+  R7H and the pilot remain separately gated after independent acceptance and explicit
+  authorization.
 - Current repository migration head is amended unreleased `20261103_0076`, the sole additive
   successor to `20261103_0075`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
@@ -101,8 +102,9 @@ domain and security documents by itself.
   polished one-item Owner workspace consumes it. ADR-R2-003's bounded durable Quick Publish and
   ADR-R2-004's bounded selective publication are implemented. R7A and corrected R7B–R7B.4 are
   independently accepted; R7C and R7D are independently accepted; corrected R7E/R7E.1 and
-  R7F/R7F.1 are independently accepted; R7G/R7G.1 were independently `NEEDS FIX`; R7G.2 is local
-  and pending independent acceptance. R7H–R7I, R8, accumulated-candidate assembly and deployment
+  R7F/R7F.1 are independently accepted; R7G/R7G.1 were independently `NEEDS FIX`; R7G.2 remained
+  unaccepted; R7G.3 is local and pending independent acceptance. R7H–R7I, R8,
+  accumulated-candidate assembly and deployment
   still require separate exact-SHA authorization.
 
 ## Documents

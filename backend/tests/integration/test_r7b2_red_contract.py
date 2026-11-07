@@ -1601,6 +1601,7 @@ async def test_r7b2_every_durable_table_has_delete_fence_and_rows_reject_delete(
     r7_database,
 ) -> None:  # type: ignore[no-untyped-def]
     expected_tables = {
+        "background_jobs",
         "r7_operation_actors",
         "r7_media_recovery_jobs",
         "r7_state_transition_audits",

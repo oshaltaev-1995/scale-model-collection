@@ -207,6 +207,18 @@ def upgrade() -> None:
     # 0076 is unreleased and independently unaccepted.  The closeout relies on
     # database-computed SHA-256 seals so direct SQL cannot forge Python facts.
     op.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto")
+    op.add_column(
+        "background_jobs",
+        sa.Column("r7_authority_payload", postgresql.JSONB(), nullable=True),
+    )
+    op.create_check_constraint(
+        "ck_background_jobs_r7_authority_payload",
+        "background_jobs",
+        "(kind IN ('r7_exact_cleanup', 'r7_exact_rollback') "
+        "AND payload_encrypted IS NULL AND r7_authority_payload IS NOT NULL) OR "
+        "(kind NOT IN ('r7_exact_cleanup', 'r7_exact_rollback') "
+        "AND r7_authority_payload IS NULL)",
+    )
     op.add_column("r7_cleanup_events", sa.Column("resumes_cleanup_event_id", sa.UUID()))
     op.add_column(
         "r7_cleanup_events",
@@ -316,6 +328,8 @@ def upgrade() -> None:
         sa.Column("prior_event_map", postgresql.JSONB(), nullable=False),
         sa.Column("expected_event_map", postgresql.JSONB(), nullable=False),
         sa.Column("target_manifest_map", postgresql.JSONB(), nullable=False),
+        sa.Column("result_identity_map", postgresql.JSONB(), nullable=False),
+        sa.Column("result_reference", sa.LargeBinary(length=32), nullable=False),
         sa.Column("subject_count", sa.SmallInteger(), nullable=False),
         sa.Column("extended_batch_authorized", sa.Boolean(), nullable=False),
         sa.Column("audit_correlation_id", sa.UUID(), nullable=False),
@@ -373,6 +387,10 @@ def upgrade() -> None:
             "result_fingerprint IS NULL OR octet_length(result_fingerprint) = 32",
             name="ck_r7_owner_grant_result_fingerprint_sha256",
         ),
+        sa.CheckConstraint(
+            "octet_length(result_reference) = 32",
+            name="ck_r7_owner_grant_result_reference_sha256",
+        ),
         sa.ForeignKeyConstraint(["owner_user_id"], ["users.id"], ondelete="RESTRICT"),
         sa.ForeignKeyConstraint(
             ["owner_actor_id"], ["r7_operation_actors.id"], ondelete="RESTRICT"
@@ -398,6 +416,9 @@ def upgrade() -> None:
         sa.Column("owner_user_id", sa.UUID(), nullable=False),
         sa.Column("authorization_kind", sa.String(length=24), nullable=False),
         sa.Column("owner_grant_id", sa.UUID(), nullable=False),
+        sa.Column("background_job_id", sa.UUID()),
+        sa.Column("background_job_kind", sa.String(length=80)),
+        sa.Column("background_payload_fingerprint", sa.LargeBinary(length=32)),
         sa.Column("prior_event_id", sa.UUID()),
         sa.Column("idempotency_key", sa.UUID(), nullable=False),
         sa.Column("manifest_version", sa.String(length=80), nullable=False),
@@ -457,6 +478,18 @@ def upgrade() -> None:
             "octet_length(subject_facts_fingerprint) = 32",
             name="ck_subject_facts_fingerprint_sha256",
         ),
+        sa.CheckConstraint(
+            "(authorization_kind = 'cancel' AND background_job_id IS NULL "
+            "AND background_job_kind IS NULL AND background_payload_fingerprint IS NULL) OR "
+            "(authorization_kind <> 'cancel' AND background_job_id IS NOT NULL "
+            "AND background_job_kind IS NOT NULL AND background_payload_fingerprint IS NOT NULL)",
+            name="ck_r7_comp_auth_background_shape",
+        ),
+        sa.CheckConstraint(
+            "background_payload_fingerprint IS NULL OR "
+            "octet_length(background_payload_fingerprint) = 32",
+            name="ck_background_payload_fingerprint_sha256",
+        ),
         sa.CheckConstraint("chain_attempt_offset >= 0", name="ck_r7_comp_auth_chain_offset"),
         sa.CheckConstraint(
             "chain_attempt_limit IN (3, 4) AND chain_attempt_offset < chain_attempt_limit",
@@ -473,10 +506,19 @@ def upgrade() -> None:
             ["owner_grant_id"], ["r7_owner_recovery_grants.id"], ondelete="RESTRICT"
         ),
         sa.ForeignKeyConstraint(
+            ["background_job_id"],
+            ["background_jobs.id"],
+            name="fk_r7_comp_authorization_background_job",
+            ondelete="RESTRICT",
+            deferrable=True,
+            initially="DEFERRED",
+        ),
+        sa.ForeignKeyConstraint(
             ["created_by_actor_id"], ["r7_operation_actors.id"], ondelete="RESTRICT"
         ),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("idempotency_key", name="uq_r7_compensation_authorization_idempotency"),
+        sa.UniqueConstraint("background_job_id", name="uq_r7_comp_authorization_background_job"),
     )
     op.create_index(
         "ix_r7_comp_auth_cleanup_created",
@@ -698,6 +740,40 @@ def upgrade() -> None:
             )
         $$ LANGUAGE sql IMMUTABLE;
 
+        CREATE FUNCTION r7_background_authority_payload_fingerprint(
+            authority_payload jsonb
+        ) RETURNS bytea AS $$
+            SELECT r7_delimited_sha256(
+                'r7g3-background-payload-v1', authority_payload::text
+            )
+        $$ LANGUAGE sql IMMUTABLE STRICT;
+
+        CREATE FUNCTION r7_owner_grant_result_reference(
+            grant_id uuid,
+            result_identity_map jsonb
+        ) RETURNS bytea AS $$
+            SELECT r7_delimited_sha256(
+                'r7g3-result-reference-v1', grant_id::text,
+                COALESCE(
+                    (
+                        SELECT jsonb_object_agg(entry.key,
+                            entry.value - 'background_payload_fingerprint' ORDER BY entry.key)
+                          FROM jsonb_each(result_identity_map) entry
+                    ),
+                    '{}'::jsonb
+                )::text
+            )
+        $$ LANGUAGE sql IMMUTABLE STRICT;
+
+        CREATE FUNCTION r7_owner_grant_result_fingerprint(
+            grant_id uuid,
+            result_identity_map jsonb
+        ) RETURNS bytea AS $$
+            SELECT r7_delimited_sha256(
+                'r7g3-result-set-v1', grant_id::text, result_identity_map::text
+            )
+        $$ LANGUAGE sql IMMUTABLE STRICT;
+
         CREATE FUNCTION r7_owner_grant_fingerprint(
             owner_user_id uuid,
             action text,
@@ -708,6 +784,8 @@ def upgrade() -> None:
             prior_event_map jsonb,
             expected_event_map jsonb,
             target_manifest_map jsonb,
+            result_identity_map jsonb,
+            result_reference bytea,
             subject_count integer,
             extended_batch_authorized boolean
         ) RETURNS bytea AS $$
@@ -716,6 +794,7 @@ def upgrade() -> None:
                 encode(manifest_fingerprint, 'hex'), encode(graph_fingerprint, 'hex'),
                 encode(nonce_fingerprint, 'hex'), authorization_reference,
                 prior_event_map::text, expected_event_map::text, target_manifest_map::text,
+                result_identity_map::text, encode(result_reference, 'hex'),
                 subject_count::text, extended_batch_authorized::text
             )
         $$ LANGUAGE sql IMMUTABLE;
@@ -727,11 +806,14 @@ def upgrade() -> None:
         DECLARE
             actor record;
             session_record record;
+            owner_record record;
         BEGIN
             SELECT actor_kind, authority_kind, user_id, audit_correlation_id
               INTO actor FROM r7_operation_actors WHERE id = NEW.owner_actor_id;
             SELECT user_id, revoked_at, idle_expires_at, absolute_expires_at
-              INTO session_record FROM sessions WHERE id = NEW.issued_session_id;
+              INTO session_record FROM sessions WHERE id = NEW.issued_session_id FOR SHARE;
+            SELECT status, deleted_at, is_owner_admin
+              INTO owner_record FROM users WHERE id = NEW.owner_user_id FOR SHARE;
             IF actor.actor_kind IS DISTINCT FROM 'user'
                OR actor.authority_kind IS DISTINCT FROM 'owner'
                OR actor.user_id IS DISTINCT FROM NEW.owner_user_id
@@ -741,18 +823,20 @@ def upgrade() -> None:
                OR session_record.idle_expires_at <= clock_timestamp()
                OR session_record.absolute_expires_at <= clock_timestamp()
                OR NEW.expires_at <= clock_timestamp()
-               OR NOT EXISTS (
-                    SELECT 1 FROM users u WHERE u.id = NEW.owner_user_id
-                    AND u.status = 'active' AND u.deleted_at IS NULL AND u.is_owner_admin
-               )
+               OR owner_record.status IS DISTINCT FROM 'active'
+               OR owner_record.deleted_at IS NOT NULL
+               OR owner_record.is_owner_admin IS DISTINCT FROM true
                OR NEW.manifest_payload->>'owner_user_id' IS DISTINCT FROM NEW.owner_user_id::text
                OR NEW.manifest_payload->>'owner_authorization_reference'
                     IS DISTINCT FROM NEW.authorization_reference
+               OR NEW.result_reference IS DISTINCT FROM
+                    r7_owner_grant_result_reference(NEW.id, NEW.result_identity_map)
                OR NEW.grant_fingerprint IS DISTINCT FROM r7_owner_grant_fingerprint(
                     NEW.owner_user_id, NEW.action, NEW.manifest_fingerprint,
                     NEW.graph_fingerprint, NEW.nonce_fingerprint,
                     NEW.authorization_reference, NEW.prior_event_map,
                     NEW.expected_event_map, NEW.target_manifest_map,
+                    NEW.result_identity_map, NEW.result_reference,
                     NEW.subject_count, NEW.extended_batch_authorized
                ) THEN
                 RAISE EXCEPTION 'R7 Owner recovery grant is invalid' USING ERRCODE = '42501';
@@ -764,23 +848,27 @@ def upgrade() -> None:
         CREATE FUNCTION r7_validate_owner_recovery_grant_update() RETURNS trigger AS $$
         DECLARE
             session_record record;
+            owner_record record;
         BEGIN
             SELECT user_id, revoked_at, idle_expires_at, absolute_expires_at
-              INTO session_record FROM sessions WHERE id = NEW.issued_session_id;
+              INTO session_record FROM sessions WHERE id = NEW.issued_session_id FOR SHARE;
+            SELECT status, deleted_at, is_owner_admin
+              INTO owner_record FROM users WHERE id = NEW.owner_user_id FOR SHARE;
             IF (to_jsonb(NEW) - ARRAY['state', 'consumed_at', 'result_fingerprint'])
                IS DISTINCT FROM
                (to_jsonb(OLD) - ARRAY['state', 'consumed_at', 'result_fingerprint'])
                OR OLD.state <> 'issued' OR NEW.state <> 'consumed'
                OR NEW.consumed_at IS NULL OR NEW.result_fingerprint IS NULL
+               OR NEW.result_fingerprint IS DISTINCT FROM
+                    r7_owner_grant_result_fingerprint(NEW.id, NEW.result_identity_map)
                OR NEW.expires_at <= clock_timestamp()
                OR session_record.user_id IS DISTINCT FROM NEW.owner_user_id
                OR session_record.revoked_at IS NOT NULL
                OR session_record.idle_expires_at <= clock_timestamp()
                OR session_record.absolute_expires_at <= clock_timestamp()
-               OR NOT EXISTS (
-                    SELECT 1 FROM users u WHERE u.id = NEW.owner_user_id
-                    AND u.status = 'active' AND u.deleted_at IS NULL AND u.is_owner_admin
-               ) THEN
+               OR owner_record.status IS DISTINCT FROM 'active'
+               OR owner_record.deleted_at IS NOT NULL
+               OR owner_record.is_owner_admin IS DISTINCT FROM true THEN
                 RAISE EXCEPTION 'R7 Owner recovery grant transition is invalid'
                     USING ERRCODE = '55000';
             END IF;
@@ -813,6 +901,7 @@ def upgrade() -> None:
             owner_id uuid;
             grant_record record;
             grant_session record;
+            grant_owner record;
             target_count integer;
             min_ordinal integer;
             max_ordinal integer;
@@ -844,10 +933,15 @@ def upgrade() -> None:
               FROM r7_media_recovery_jobs j WHERE j.id = event_record.job_id;
             SELECT actor_kind, authority_kind, user_id, operation_kind INTO actor
               FROM r7_operation_actors WHERE id = NEW.created_by_actor_id;
+            -- Commit-time authority uses one global order: exact grant, issuing
+            -- session, then Owner user.  Direct SQL and application consumption
+            -- therefore share the same linearization point without a lock cycle.
             SELECT * INTO grant_record FROM r7_owner_recovery_grants
              WHERE id = NEW.owner_grant_id FOR UPDATE;
             SELECT user_id, revoked_at, idle_expires_at, absolute_expires_at
-              INTO grant_session FROM sessions WHERE id = grant_record.issued_session_id;
+              INTO grant_session FROM sessions WHERE id = grant_record.issued_session_id FOR SHARE;
+            SELECT status, deleted_at, is_owner_admin
+              INTO grant_owner FROM users WHERE id = grant_record.owner_user_id FOR SHARE;
             SELECT count(*), min(ordinal), max(ordinal)
               INTO target_count, min_ordinal, max_ordinal
               FROM r7_compensation_targets t
@@ -863,6 +957,11 @@ def upgrade() -> None:
                 NEW.subject_facts_fingerprint, NEW.owner_grant_id, NEW.prior_event_id,
                 NEW.chain_id, NEW.chain_attempt_offset, NEW.chain_attempt_limit
             );
+            IF NEW.authorization_kind = 'cancel'
+               AND event_record.state NOT IN ('planned', 'executing') THEN
+                RAISE EXCEPTION 'R7 cancellation authorization parity is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
             IF event_record.id IS NULL OR owner_id IS DISTINCT FROM NEW.owner_user_id
                OR event_record.authorization_reference IS DISTINCT FROM NEW.authorization_reference
                OR actor.actor_kind IS DISTINCT FROM 'user'
@@ -871,10 +970,9 @@ def upgrade() -> None:
                OR actor.operation_kind IS DISTINCT FROM (CASE
                     WHEN NEW.cleanup_event_id IS NOT NULL THEN 'cleanup_transition'
                     ELSE 'rollback_transition' END)
-               OR NOT EXISTS (
-                    SELECT 1 FROM users u WHERE u.id = owner_id
-                    AND u.status = 'active' AND u.deleted_at IS NULL AND u.is_owner_admin
-               )
+               OR grant_owner.status IS DISTINCT FROM 'active'
+               OR grant_owner.deleted_at IS NOT NULL
+               OR grant_owner.is_owner_admin IS DISTINCT FROM true
                OR grant_record.id IS NULL OR grant_record.state <> 'consumed'
                OR grant_record.consumed_at IS NULL
                OR grant_record.result_fingerprint IS NULL
@@ -893,6 +991,31 @@ def upgrade() -> None:
                OR grant_record.audit_correlation_id IS DISTINCT FROM NEW.audit_correlation_id
                OR grant_record.expected_event_map->>event_record.candidate_registration_id::text
                     IS DISTINCT FROM event_record.id::text
+               OR grant_record.result_identity_map
+                    ->event_record.candidate_registration_id::text->>'authorization_id'
+                    IS DISTINCT FROM NEW.id::text
+               OR grant_record.result_identity_map
+                    ->event_record.candidate_registration_id::text->>'event_id'
+                    IS DISTINCT FROM event_record.id::text
+               OR grant_record.result_identity_map
+                    ->event_record.candidate_registration_id::text->>'event_kind'
+                    IS DISTINCT FROM (CASE WHEN NEW.cleanup_event_id IS NOT NULL
+                                           THEN 'cleanup' ELSE 'rollback' END)
+               OR grant_record.result_identity_map
+                    ->event_record.candidate_registration_id::text->>'background_job_id'
+                    IS DISTINCT FROM NEW.background_job_id::text
+               OR grant_record.result_identity_map
+                    ->event_record.candidate_registration_id::text->>'background_job_kind'
+                    IS DISTINCT FROM NEW.background_job_kind
+               OR NEW.background_job_kind IS DISTINCT FROM (
+                    CASE WHEN NEW.authorization_kind = 'cancel' THEN NULL
+                         WHEN NEW.cleanup_event_id IS NOT NULL THEN 'r7_exact_cleanup'
+                         ELSE 'r7_exact_rollback' END
+               )
+               OR grant_record.result_identity_map
+                    ->event_record.candidate_registration_id::text
+                    ->>'background_payload_fingerprint'
+                    IS DISTINCT FROM encode(NEW.background_payload_fingerprint, 'hex')
                OR grant_record.target_manifest_map->>event_record.candidate_registration_id::text
                     IS DISTINCT FROM encode(computed_manifest, 'hex')
                OR target_count <= 0 OR min_ordinal <> 1 OR max_ordinal <> target_count
@@ -1013,21 +1136,142 @@ def upgrade() -> None:
     )
     op.execute(
         """
+        CREATE FUNCTION r7_validate_background_authority_insert() RETURNS trigger AS $$
+        DECLARE
+            grant_record record;
+            expected jsonb;
+            registration_id text;
+            expected_payload jsonb;
+        BEGIN
+            IF NEW.r7_authority_payload IS NULL THEN
+                RETURN NEW;
+            END IF;
+            BEGIN
+                SELECT * INTO grant_record FROM r7_owner_recovery_grants
+                 WHERE id = (NEW.r7_authority_payload->>'grant_id')::uuid FOR UPDATE;
+            EXCEPTION WHEN invalid_text_representation THEN
+                RAISE EXCEPTION 'R7 background authority payload is invalid'
+                    USING ERRCODE = '23514';
+            END;
+            registration_id := NEW.r7_authority_payload->>'registration_id';
+            expected := grant_record.result_identity_map->registration_id;
+            expected_payload := jsonb_build_object(
+                'action', grant_record.action,
+                'authorization_id', expected->>'authorization_id',
+                'background_job_id', expected->>'background_job_id',
+                'event_id', expected->>'event_id',
+                'event_kind', expected->>'event_kind',
+                'grant_id', grant_record.id::text,
+                'manifest_fingerprint', encode(grant_record.manifest_fingerprint, 'hex'),
+                'registration_id', registration_id,
+                'result_reference', encode(grant_record.result_reference, 'hex'),
+                'version', 1
+            );
+            IF grant_record.id IS NULL OR grant_record.state <> 'consumed'
+               OR expected IS NULL
+               OR NEW.id::text IS DISTINCT FROM expected->>'background_job_id'
+               OR NEW.kind IS DISTINCT FROM expected->>'background_job_kind'
+               OR NEW.idempotency_key IS DISTINCT FROM
+                    ('r7g-' || (expected->>'event_kind') || ':' || (expected->>'event_id'))
+               OR NEW.r7_authority_payload IS DISTINCT FROM expected_payload
+               OR r7_background_authority_payload_fingerprint(NEW.r7_authority_payload)
+                    IS DISTINCT FROM decode(
+                        expected->>'background_payload_fingerprint', 'hex'
+                    ) THEN
+                RAISE EXCEPTION 'R7 background authority payload is invalid'
+                    USING ERRCODE = '23514';
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+
+        CREATE FUNCTION r7_validate_background_authority_update() RETURNS trigger AS $$
+        BEGIN
+            IF OLD.r7_authority_payload IS NOT NULL AND (
+                NEW.id IS DISTINCT FROM OLD.id
+                OR NEW.kind IS DISTINCT FROM OLD.kind
+                OR NEW.payload_encrypted IS DISTINCT FROM OLD.payload_encrypted
+                OR NEW.r7_authority_payload IS DISTINCT FROM OLD.r7_authority_payload
+                OR NEW.idempotency_key IS DISTINCT FROM OLD.idempotency_key
+                OR NEW.max_attempts IS DISTINCT FROM OLD.max_attempts
+            ) THEN
+                RAISE EXCEPTION 'R7 background authority identity is immutable'
+                    USING ERRCODE = '55000';
+            END IF;
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+
+        CREATE FUNCTION r7_validate_background_authority_delete() RETURNS trigger AS $$
+        BEGIN
+            IF OLD.r7_authority_payload IS NOT NULL THEN
+                RAISE EXCEPTION 'R7 background authority history cannot be deleted'
+                    USING ERRCODE = '55000';
+            END IF;
+            RETURN OLD;
+        END;
+        $$ LANGUAGE plpgsql;
+        """
+    )
+    op.execute(
+        "CREATE TRIGGER trg_r7_background_authority_insert "
+        "BEFORE INSERT ON background_jobs FOR EACH ROW EXECUTE FUNCTION "
+        "r7_validate_background_authority_insert()"
+    )
+    op.execute(
+        "CREATE TRIGGER trg_r7_background_authority_immutable "
+        "BEFORE UPDATE ON background_jobs FOR EACH ROW EXECUTE FUNCTION "
+        "r7_validate_background_authority_update()"
+    )
+    op.execute(
+        "CREATE TRIGGER trg_r7_background_authority_durable_delete "
+        "BEFORE DELETE ON background_jobs FOR EACH ROW EXECUTE FUNCTION "
+        "r7_validate_background_authority_delete()"
+    )
+    op.execute(
+        """
         CREATE FUNCTION r7_validate_consumed_grant_result_set() RETURNS trigger AS $$
         DECLARE
             grant_id uuid;
             grant_record record;
+            grant_session record;
+            grant_owner record;
             authorization_count integer;
             background_count integer;
             expected_count integer;
         BEGIN
             grant_id := COALESCE(
                 (to_jsonb(NEW)->>'owner_grant_id')::uuid,
-                (to_jsonb(NEW)->>'id')::uuid
+                (to_jsonb(NEW)->'r7_authority_payload'->>'grant_id')::uuid,
+                CASE WHEN TG_TABLE_NAME = 'r7_owner_recovery_grants'
+                     THEN (to_jsonb(NEW)->>'id')::uuid ELSE NULL END
             );
-            SELECT * INTO grant_record FROM r7_owner_recovery_grants WHERE id = grant_id;
+            IF grant_id IS NULL THEN
+                RETURN NULL;
+            END IF;
+            -- Preserve the grant -> issuing session -> Owner lock order used by
+            -- the immediate authorization trigger and the application path.
+            SELECT * INTO grant_record FROM r7_owner_recovery_grants
+             WHERE id = grant_id FOR UPDATE;
             IF grant_record.id IS NULL OR grant_record.state <> 'consumed' THEN
                 RETURN NULL;
+            END IF;
+            SELECT user_id, revoked_at, idle_expires_at, absolute_expires_at
+              INTO grant_session FROM sessions
+             WHERE id = grant_record.issued_session_id FOR SHARE;
+            SELECT status, deleted_at, is_owner_admin
+              INTO grant_owner FROM users
+             WHERE id = grant_record.owner_user_id FOR SHARE;
+            IF grant_record.expires_at <= clock_timestamp()
+               OR grant_session.user_id IS DISTINCT FROM grant_record.owner_user_id
+               OR grant_session.revoked_at IS NOT NULL
+               OR grant_session.idle_expires_at <= clock_timestamp()
+               OR grant_session.absolute_expires_at <= clock_timestamp()
+               OR grant_owner.status IS DISTINCT FROM 'active'
+               OR grant_owner.deleted_at IS NOT NULL
+               OR grant_owner.is_owner_admin IS DISTINCT FROM true THEN
+                RAISE EXCEPTION 'R7 consumed grant authority is stale at commit'
+                    USING ERRCODE = '42501';
             END IF;
             SELECT count(*) INTO authorization_count
               FROM r7_compensation_authorizations a
@@ -1036,19 +1280,58 @@ def upgrade() -> None:
               FROM jsonb_object_keys(grant_record.expected_event_map);
             IF expected_count IS DISTINCT FROM grant_record.subject_count
                OR (SELECT count(*) FROM jsonb_object_keys(grant_record.target_manifest_map))
-                    IS DISTINCT FROM grant_record.subject_count THEN
+                    IS DISTINCT FROM grant_record.subject_count
+               OR (SELECT count(*) FROM jsonb_object_keys(grant_record.result_identity_map))
+                    IS DISTINCT FROM grant_record.subject_count
+               OR EXISTS (
+                    SELECT 1 FROM jsonb_object_keys(grant_record.result_identity_map) result_key
+                     WHERE NOT grant_record.expected_event_map ? result_key
+               )
+               OR grant_record.result_reference IS DISTINCT FROM
+                    r7_owner_grant_result_reference(
+                        grant_record.id, grant_record.result_identity_map
+                    )
+               OR grant_record.result_fingerprint IS DISTINCT FROM
+                    r7_owner_grant_result_fingerprint(
+                        grant_record.id, grant_record.result_identity_map
+                    )
+               OR grant_record.grant_fingerprint IS DISTINCT FROM
+                    r7_owner_grant_fingerprint(
+                        grant_record.owner_user_id, grant_record.action,
+                        grant_record.manifest_fingerprint, grant_record.graph_fingerprint,
+                        grant_record.nonce_fingerprint, grant_record.authorization_reference,
+                        grant_record.prior_event_map, grant_record.expected_event_map,
+                        grant_record.target_manifest_map, grant_record.result_identity_map,
+                        grant_record.result_reference, grant_record.subject_count,
+                        grant_record.extended_batch_authorized
+                    ) THEN
                 RAISE EXCEPTION 'R7 consumed grant map cardinality is invalid'
                     USING ERRCODE = '23514';
             END IF;
             IF grant_record.action = 'cancel' THEN
                 IF authorization_count <> 1 OR NOT EXISTS (
-                    SELECT 1 FROM r7_compensation_authorizations a
+                    SELECT 1
+                      FROM jsonb_each(grant_record.result_identity_map) expected
+                      JOIN r7_compensation_authorizations a
+                        ON a.owner_grant_id = grant_record.id
+                       AND a.id::text = expected.value->>'authorization_id'
                      WHERE a.owner_grant_id = grant_record.id
                        AND a.authorization_kind = 'cancel'
                        AND a.owner_user_id = grant_record.owner_user_id
-                       AND a.facts_fingerprint = grant_record.result_fingerprint
+                       AND COALESCE(a.cleanup_event_id, a.rollback_event_id)::text =
+                            expected.value->>'event_id'
+                       AND a.background_job_id IS NULL
+                       AND a.background_job_kind IS NULL
+                       AND a.background_payload_fingerprint IS NULL
                 ) THEN
                     RAISE EXCEPTION 'R7 consumed cancellation grant is incomplete'
+                        USING ERRCODE = '23514';
+                END IF;
+                IF EXISTS (
+                    SELECT 1 FROM background_jobs b
+                     WHERE b.r7_authority_payload->>'grant_id' = grant_record.id::text
+                ) THEN
+                    RAISE EXCEPTION 'R7 cancellation grant has an unexpected background job'
                         USING ERRCODE = '23514';
                 END IF;
                 RETURN NULL;
@@ -1071,6 +1354,22 @@ def upgrade() -> None:
                        )::text = expected.registration_id
                        AND encode(a.target_manifest_fingerprint, 'hex') =
                             grant_record.target_manifest_map->>expected.registration_id
+                       AND a.id::text = grant_record.result_identity_map
+                            ->expected.registration_id->>'authorization_id'
+                       AND grant_record.result_identity_map
+                            ->expected.registration_id->>'event_kind' =
+                            CASE WHEN a.cleanup_event_id IS NOT NULL
+                                 THEN 'cleanup' ELSE 'rollback' END
+                       AND a.background_job_id::text = grant_record.result_identity_map
+                            ->expected.registration_id->>'background_job_id'
+                       AND a.background_job_kind = grant_record.result_identity_map
+                            ->expected.registration_id->>'background_job_kind'
+                       AND a.background_job_kind = CASE
+                            WHEN a.cleanup_event_id IS NOT NULL THEN 'r7_exact_cleanup'
+                            ELSE 'r7_exact_rollback' END
+                       AND encode(a.background_payload_fingerprint, 'hex') =
+                            grant_record.result_identity_map->expected.registration_id
+                            ->>'background_payload_fingerprint'
                  )
             ) THEN
                 RAISE EXCEPTION 'R7 consumed grant authorization set is incomplete'
@@ -1078,14 +1377,38 @@ def upgrade() -> None:
             END IF;
             SELECT count(*) INTO background_count
               FROM background_jobs b
-             WHERE EXISTS (
-                SELECT 1 FROM jsonb_each_text(grant_record.expected_event_map) expected
-                 WHERE b.idempotency_key IN (
-                    'r7g-cleanup:' || expected.value,
-                    'r7g-rollback:' || expected.value
+             WHERE b.r7_authority_payload->>'grant_id' = grant_record.id::text;
+            IF background_count <> grant_record.subject_count OR EXISTS (
+                SELECT 1
+                  FROM jsonb_each(grant_record.result_identity_map) expected
+                 WHERE NOT EXISTS (
+                    SELECT 1 FROM background_jobs b
+                     WHERE b.id::text = expected.value->>'background_job_id'
+                       AND b.kind = expected.value->>'background_job_kind'
+                       AND b.idempotency_key =
+                            'r7g-' || (expected.value->>'event_kind') || ':' ||
+                            (expected.value->>'event_id')
+                       AND b.r7_authority_payload = jsonb_build_object(
+                            'action', grant_record.action,
+                            'authorization_id', expected.value->>'authorization_id',
+                            'background_job_id', expected.value->>'background_job_id',
+                            'event_id', expected.value->>'event_id',
+                            'event_kind', expected.value->>'event_kind',
+                            'grant_id', grant_record.id::text,
+                            'manifest_fingerprint', encode(
+                                grant_record.manifest_fingerprint, 'hex'
+                            ),
+                            'registration_id', expected.key,
+                            'result_reference', encode(grant_record.result_reference, 'hex'),
+                            'version', 1
+                       )
+                       AND r7_background_authority_payload_fingerprint(
+                            b.r7_authority_payload
+                       ) = decode(
+                            expected.value->>'background_payload_fingerprint', 'hex'
+                       )
                  )
-             );
-            IF background_count <> grant_record.subject_count THEN
+            ) THEN
                 RAISE EXCEPTION 'R7 consumed grant background set is incomplete'
                     USING ERRCODE = '23514';
             END IF;
@@ -1103,6 +1426,12 @@ def upgrade() -> None:
     op.execute(
         "CREATE CONSTRAINT TRIGGER trg_r7_comp_authorization_consumed_set "
         "AFTER INSERT ON r7_compensation_authorizations "
+        "DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION "
+        "r7_validate_consumed_grant_result_set()"
+    )
+    op.execute(
+        "CREATE CONSTRAINT TRIGGER trg_r7_background_authority_consumed_set "
+        "AFTER INSERT ON background_jobs "
         "DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION "
         "r7_validate_consumed_grant_result_set()"
     )
@@ -1298,6 +1627,9 @@ def downgrade() -> None:
         sa.text("SELECT count(*) FROM r7_compensation_authorizations")
     )
     grant_count = connection.scalar(sa.text("SELECT count(*) FROM r7_owner_recovery_grants"))
+    background_count = connection.scalar(
+        sa.text("SELECT count(*) FROM background_jobs WHERE r7_authority_payload IS NOT NULL")
+    )
     resumed_count = connection.scalar(
         sa.text(
             "SELECT (SELECT count(*) FROM r7_cleanup_events "
@@ -1307,7 +1639,14 @@ def downgrade() -> None:
         )
     )
     if any(
-        int(value or 0) for value in (target_count, authorization_count, grant_count, resumed_count)
+        int(value or 0)
+        for value in (
+            target_count,
+            authorization_count,
+            grant_count,
+            background_count,
+            resumed_count,
+        )
     ):
         raise RuntimeError("R7G data-bearing downgrade requires a compatible forward fix")
 
@@ -1324,12 +1663,21 @@ def downgrade() -> None:
         "DROP TRIGGER IF EXISTS trg_r7_comp_authorization_durable_delete "
         "ON r7_compensation_authorizations"
     )
+    op.execute("DROP TRIGGER IF EXISTS trg_r7_background_authority_consumed_set ON background_jobs")
     op.execute(
         "DROP TRIGGER IF EXISTS trg_r7_comp_authorization_consumed_set "
         "ON r7_compensation_authorizations"
     )
     op.execute("DROP TRIGGER IF EXISTS trg_r7_owner_grant_consumed_set ON r7_owner_recovery_grants")
     op.execute("DROP FUNCTION IF EXISTS r7_validate_consumed_grant_result_set()")
+    op.execute(
+        "DROP TRIGGER IF EXISTS trg_r7_background_authority_durable_delete ON background_jobs"
+    )
+    op.execute("DROP TRIGGER IF EXISTS trg_r7_background_authority_immutable ON background_jobs")
+    op.execute("DROP TRIGGER IF EXISTS trg_r7_background_authority_insert ON background_jobs")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_background_authority_delete()")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_background_authority_update()")
+    op.execute("DROP FUNCTION IF EXISTS r7_validate_background_authority_insert()")
     op.execute(
         "DROP TRIGGER IF EXISTS trg_r7_comp_authorization_immutable "
         "ON r7_compensation_authorizations"
@@ -1356,8 +1704,11 @@ def downgrade() -> None:
     op.drop_index("ix_r7_owner_grant_owner_created", table_name="r7_owner_recovery_grants")
     op.drop_table("r7_owner_recovery_grants")
     op.execute(
-        "DROP FUNCTION IF EXISTS r7_owner_grant_fingerprint(uuid, text, bytea, bytea, bytea, text, jsonb, jsonb, jsonb, integer, boolean)"
+        "DROP FUNCTION IF EXISTS r7_owner_grant_fingerprint(uuid, text, bytea, bytea, bytea, text, jsonb, jsonb, jsonb, jsonb, bytea, integer, boolean)"
     )
+    op.execute("DROP FUNCTION IF EXISTS r7_owner_grant_result_fingerprint(uuid, jsonb)")
+    op.execute("DROP FUNCTION IF EXISTS r7_owner_grant_result_reference(uuid, jsonb)")
+    op.execute("DROP FUNCTION IF EXISTS r7_background_authority_payload_fingerprint(jsonb)")
     op.execute(
         "DROP FUNCTION IF EXISTS r7_comp_authorization_fingerprint(uuid, text, bytea, bytea, bytea, bytea, uuid, uuid, uuid, integer, integer)"
     )
@@ -1367,6 +1718,8 @@ def downgrade() -> None:
         "DROP FUNCTION IF EXISTS r7_comp_target_fingerprint(uuid, uuid, uuid, integer, text, text, bytea, bigint, text)"
     )
     op.execute("DROP FUNCTION IF EXISTS r7_delimited_sha256(text[])")
+    op.drop_constraint("ck_background_jobs_r7_authority_payload", "background_jobs", type_="check")
+    op.drop_column("background_jobs", "r7_authority_payload")
     op.drop_constraint("ck_r7_rollback_closeout_shape", "r7_rollback_events", type_="check")
     op.drop_constraint("ck_r7_rollback_target_count", "r7_rollback_events", type_="check")
     op.drop_constraint("ck_r7_rollback_not_self_resume", "r7_rollback_events", type_="check")

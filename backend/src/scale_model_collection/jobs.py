@@ -121,6 +121,7 @@ class ClaimedJob:
     id: UUID
     kind: str
     payload_encrypted: bytes
+    r7_authority_payload: dict[str, object] | None
     lease_token: UUID
     attempts: int
     max_attempts: int
@@ -267,6 +268,7 @@ async def claim_job(
         # A corrupt runnable row must become a safe terminal failure instead of
         # rolling back its claim and wedging the polling loop forever.
         payload_encrypted=job.payload_encrypted or b"",
+        r7_authority_payload=job.r7_authority_payload,
         lease_token=token,
         attempts=job.attempts,
         max_attempts=job.max_attempts,
@@ -407,7 +409,12 @@ class Worker:
         LOGGER.info("job claimed", extra={"event": "job.claimed", **context})
         LOGGER.info("job handler started", extra={"event": "job.started", **context})
         try:
-            payload = self._decrypt_payload(job)
+            if job.kind in {R7G_CLEANUP_JOB_KIND, R7G_ROLLBACK_JOB_KIND}:
+                if job.r7_authority_payload is None:
+                    raise PermanentEmailError("invalid R7 authority payload")
+                payload = job.r7_authority_payload
+            else:
+                payload = self._decrypt_payload(job)
             if job.kind == "purge_collection_item":
                 provider_id = await self._purge_collection_item(payload)
             elif job.kind == "process_media":
@@ -601,7 +608,10 @@ class Worker:
             elif job.kind == "preview_import":
                 import_id, owner_user_id = self._transfer_payload(payload, "import_id")
                 try:
-                    mapping_revision = int(payload["mapping_revision"])
+                    mapping_revision_value = payload["mapping_revision"]
+                    if not isinstance(mapping_revision_value, (str, bytes, bytearray, int)):
+                        raise TypeError
+                    mapping_revision = int(mapping_revision_value)
                 except (KeyError, TypeError, ValueError) as exc:
                     raise PermanentEmailError("invalid import preview payload") from exc
                 provider_id = await self._with_lease_renewal(
@@ -1509,9 +1519,9 @@ class Worker:
                 batch_publication_identity = None
         if terminal and job.kind in {R7G_CLEANUP_JOB_KIND, R7G_ROLLBACK_JOB_KIND}:
             try:
-                payload = decrypt_job_payload(
-                    job.payload_encrypted, job_id=str(job.id), settings=self.settings
-                )
+                if job.r7_authority_payload is None:
+                    raise ValueError("missing R7 authority payload")
+                payload = job.r7_authority_payload
                 event_kind = str(payload["event_kind"])
                 expected_kind = "cleanup" if job.kind == R7G_CLEANUP_JOB_KIND else "rollback"
                 if event_kind != expected_kind:

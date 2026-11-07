@@ -6329,6 +6329,13 @@ class BackgroundJob(TimestampMixin, Base):
             "status IN ('queued', 'running', 'retry_wait', 'succeeded', 'dead')",
             name="ck_background_jobs_status",
         ),
+        CheckConstraint(
+            "(kind IN ('r7_exact_cleanup', 'r7_exact_rollback') "
+            "AND payload_encrypted IS NULL AND r7_authority_payload IS NOT NULL) OR "
+            "(kind NOT IN ('r7_exact_cleanup', 'r7_exact_rollback') "
+            "AND r7_authority_payload IS NULL)",
+            name="ck_background_jobs_r7_authority_payload",
+        ),
         Index("ix_background_jobs_due", "status", "run_after", "created_at", "id"),
         Index("ix_background_jobs_lease", "lease_expires_at"),
         Index("ix_background_jobs_status_completed", "status", "completed_at"),
@@ -6337,6 +6344,7 @@ class BackgroundJob(TimestampMixin, Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     kind: Mapped[str] = mapped_column(String(80), nullable=False)
     payload_encrypted: Mapped[bytes | None] = mapped_column(LargeBinary)
+    r7_authority_payload: Mapped[dict[str, object] | None] = mapped_column(JSONB)
     idempotency_key: Mapped[str] = mapped_column(String(200), nullable=False)
     status: Mapped[str] = mapped_column(String(20), default=JobStatus.QUEUED, nullable=False)
     attempts: Mapped[int] = mapped_column(Integer, default=0, nullable=False)

@@ -351,15 +351,36 @@ class S3ObjectStorage:
         """
 
         del etag
-        if version_id is None:
+        normalized_version = version_id.strip() if version_id is not None else ""
+        if not normalized_version or normalized_version.casefold() == "null":
             raise StorageAtomicDeleteUnsupported(
                 "private object storage has no atomic exact-version delete"
+            )
+        try:
+            capability = cast(
+                dict[str, object],
+                await self._call("get_bucket_versioning", Bucket=self._bucket),
+            )
+        except StorageError as exc:
+            raise StorageAtomicDeleteUnsupported(
+                "private object storage cannot prove immutable versioning"
+            ) from exc
+        if str(capability.get("Status", "")).casefold() != "enabled":
+            raise StorageAtomicDeleteUnsupported(
+                "private object storage does not have enabled immutable versioning"
             )
         await self._call(
             "delete_object",
             Bucket=self._bucket,
             Key=key,
-            VersionId=version_id,
+            VersionId=normalized_version,
+        )
+        try:
+            await self._call("head_object", Bucket=self._bucket, Key=key)
+        except StorageNotFound:
+            return
+        raise StorageVersionMismatch(
+            "an object version still resolves at the exact key after deletion"
         )
 
 

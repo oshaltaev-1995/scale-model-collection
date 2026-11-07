@@ -586,7 +586,9 @@ async def test_direct_sql_rejects_partial_multi_subject_grant_consumption(
                 text(
                     "UPDATE r7_owner_recovery_grants SET state = 'consumed', "
                     "consumed_at = clock_timestamp(), "
-                    "result_fingerprint = digest('partial-set', 'sha256') WHERE id = :grant_id"
+                    "result_fingerprint = "
+                    "r7_owner_grant_result_fingerprint(id, result_identity_map) "
+                    "WHERE id = :grant_id"
                 ),
                 {"grant_id": grant.grant_id},
             )

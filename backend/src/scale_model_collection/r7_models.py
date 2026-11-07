@@ -1398,6 +1398,7 @@ class R7OwnerRecoveryGrant(Base):
         _sha256("graph_fingerprint", name="ck_r7_owner_grant_graph_fingerprint_sha256"),
         _sha256("nonce_fingerprint", name="ck_r7_owner_grant_nonce_fingerprint_sha256"),
         _sha256("grant_fingerprint", name="ck_r7_owner_grant_grant_fingerprint_sha256"),
+        _sha256("result_reference", name="ck_r7_owner_grant_result_reference_sha256"),
         _optional_sha256("result_fingerprint", name="ck_r7_owner_grant_result_fingerprint_sha256"),
         Index("ix_r7_owner_grant_owner_created", "owner_user_id", "created_at"),
         Index("ix_r7_owner_grant_expiry", "state", "expires_at"),
@@ -1426,6 +1427,8 @@ class R7OwnerRecoveryGrant(Base):
     prior_event_map: Mapped[dict[str, str]] = mapped_column(JSONB, nullable=False)
     expected_event_map: Mapped[dict[str, str]] = mapped_column(JSONB, nullable=False)
     target_manifest_map: Mapped[dict[str, str]] = mapped_column(JSONB, nullable=False)
+    result_identity_map: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    result_reference: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     subject_count: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     extended_batch_authorized: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     audit_correlation_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
@@ -1444,6 +1447,7 @@ class R7CompensationAuthorization(R7EvidenceMixin, Base):
     __tablename__ = "r7_compensation_authorizations"
     __table_args__ = (
         UniqueConstraint("idempotency_key", name="uq_r7_compensation_authorization_idempotency"),
+        UniqueConstraint("background_job_id", name="uq_r7_comp_authorization_background_job"),
         CheckConstraint("schema_version > 0", name="ck_r7_comp_auth_schema_version"),
         CheckConstraint(
             "(cleanup_event_id IS NOT NULL)::int + (rollback_event_id IS NOT NULL)::int = 1",
@@ -1466,6 +1470,14 @@ class R7CompensationAuthorization(R7EvidenceMixin, Base):
         _sha256("target_manifest_fingerprint"),
         _sha256("processor_compatibility_fingerprint"),
         _sha256("subject_facts_fingerprint"),
+        CheckConstraint(
+            "(authorization_kind = 'cancel' AND background_job_id IS NULL "
+            "AND background_job_kind IS NULL AND background_payload_fingerprint IS NULL) OR "
+            "(authorization_kind <> 'cancel' AND background_job_id IS NOT NULL "
+            "AND background_job_kind IS NOT NULL AND background_payload_fingerprint IS NOT NULL)",
+            name="ck_r7_comp_auth_background_shape",
+        ),
+        _optional_sha256("background_payload_fingerprint"),
         CheckConstraint("chain_attempt_offset >= 0", name="ck_r7_comp_auth_chain_offset"),
         CheckConstraint(
             "chain_attempt_limit IN (3, 4) AND chain_attempt_offset < chain_attempt_limit",
@@ -1490,6 +1502,17 @@ class R7CompensationAuthorization(R7EvidenceMixin, Base):
         ForeignKey("r7_owner_recovery_grants.id", ondelete="RESTRICT"),
         nullable=False,
     )
+    background_job_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "background_jobs.id",
+            ondelete="RESTRICT",
+            deferrable=True,
+            initially="DEFERRED",
+        ),
+    )
+    background_job_kind: Mapped[str | None] = mapped_column(String(80))
+    background_payload_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
     prior_event_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     idempotency_key: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     manifest_version: Mapped[str] = mapped_column(String(80), nullable=False)

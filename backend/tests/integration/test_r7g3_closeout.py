@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from contextlib import AbstractAsyncContextManager
 from types import TracebackType
 from typing import Any
@@ -14,18 +15,23 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from tests.integration.test_private_media import NullEmail
 from tests.integration.test_r7g1_recovery import _authority_counts, _owner_context
-from tests.integration.test_r7g2_recovery import _two_subject_operation
+from tests.integration.test_r7g2_recovery import _two_subject_operation, _update_evidence_row
 from tests.integration.test_r7g_recovery import _authorize, _fixture
 
 from scale_model_collection.jobs import Worker
-from scale_model_collection.models import CatalogueItem, Session, User
+from scale_model_collection.models import (
+    CatalogueItem,
+    CatalogueItemMediaSelection,
+    CatalogueMedia,
+    Session,
+    User,
+)
 from scale_model_collection.r7_models import (
     R7CleanupEvent,
     R7CompensationAuthorization,
     R7OwnerRecoveryGrant,
 )
 from scale_model_collection.r7_recovery import R7RecoveryError, R7RecoveryService
-from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import (
     S3ObjectStorage,
     StorageAtomicDeleteUnsupported,
@@ -176,6 +182,7 @@ async def test_authority_lock_linearizes_revocation_after_consumption(
         )
     )
     await asyncio.wait_for(ready.wait(), timeout=10)
+    print(f"R7G3_TRACE A_FIRST body-ready invalidity={invalidity}")
     pid_ready: asyncio.Future[int] = asyncio.get_running_loop().create_future()
     row_id = (
         context.session.id
@@ -201,10 +208,13 @@ async def test_authority_lock_linearizes_revocation_after_consumption(
             backend_pid=backend_pid,
             competing_task=revocation_task,
         )
+        print(f"R7G3_TRACE A_FIRST revocation-blocked invalidity={invalidity}")
     finally:
         release.set()
     result = await asyncio.wait_for(consume_task, timeout=10)
+    print(f"R7G3_TRACE A_FIRST authority-committed invalidity={invalidity}")
     await asyncio.wait_for(revocation_task, timeout=10)
+    print(f"R7G3_TRACE A_FIRST revocation-committed invalidity={invalidity}")
     assert len(result) == 1
 
 
@@ -230,6 +240,7 @@ async def test_authority_change_committed_first_rejects_complete_consumption(
     )
     async with r7_database.engine.begin() as connection:
         await connection.execute(text(_AUTHORITY_MUTATIONS[invalidity]), {"row_id": row_id})
+    print(f"R7G3_TRACE B_FIRST authority-change-committed invalidity={invalidity}")
     baseline = await _authority_counts(r7_database)
     with pytest.raises((R7RecoveryError, DBAPIError)):
         await service.authorize(
@@ -238,6 +249,7 @@ async def test_authority_change_committed_first_rejects_complete_consumption(
             owner_grant_id=grant.grant_id,
             nonce=nonce,
         )
+    print(f"R7G3_TRACE B_FIRST consumption-rejected invalidity={invalidity}")
     assert await _authority_counts(r7_database) == baseline
 
 
@@ -305,16 +317,31 @@ async def test_database_time_expiry_between_validation_and_commit_rolls_back_eve
         )
     )
     await asyncio.wait_for(ready.wait(), timeout=10)
+    print(f"R7G3_TRACE EXPIRY body-ready expiry={expiry}")
     async with r7_database.engine.connect() as connection:
         await connection.execute(text("SELECT pg_sleep(1.1)"))
     release.set()
     with pytest.raises((R7RecoveryError, DBAPIError)):
         await asyncio.wait_for(task, timeout=10)
+    print(f"R7G3_TRACE EXPIRY commit-rejected expiry={expiry}")
     assert await _authority_counts(r7_database) == baseline
 
 
+@pytest.mark.parametrize(
+    "changed_fact",
+    (
+        "item_facts",
+        "lineage",
+        "media_ownership",
+        "product_effect",
+        "rights",
+        "qa",
+        "cleanup_state",
+    ),
+)
 async def test_resume_revalidates_completed_unselected_subject_from_original_manifest(
     r7_database: Any,
+    changed_fact: str,
 ) -> None:
     (
         first,
@@ -359,14 +386,74 @@ async def test_resume_revalidates_completed_unselected_subject_from_original_man
     )
     assert await worker.run_once() is True
 
-    async with r7_database.sessions.begin() as session:
-        item = await session.get(
-            CatalogueItem,
-            unselected_fixture.item_id,
-            with_for_update=True,
+    if changed_fact == "item_facts":
+        async with r7_database.sessions.begin() as session:
+            item = await session.get(
+                CatalogueItem,
+                unselected_fixture.item_id,
+                with_for_update=True,
+            )
+            assert item is not None
+            item.name = "Stale unselected original-manifest subject"
+    elif changed_fact == "lineage":
+        await _update_evidence_row(
+            r7_database,
+            table="r7_subject_identity_versions",
+            statement=(
+                "UPDATE r7_subject_identity_versions SET normalized_identity = "
+                "normalized_identity || ' stale' WHERE id = :row_id"
+            ),
+            parameters={"row_id": unselected_fixture.subject_id},
         )
-        assert item is not None
-        item.name = "Stale unselected original-manifest subject"
+    elif changed_fact == "media_ownership":
+        await _update_evidence_row(
+            r7_database,
+            table="catalogue_media",
+            statement=(
+                "UPDATE catalogue_media SET original_storage_key = original_storage_key || "
+                "'-stale' WHERE id = :row_id"
+            ),
+            parameters={"row_id": unselected_fixture.media_id},
+        )
+    elif changed_fact == "product_effect":
+        async with r7_database.sessions.begin() as session:
+            media = await session.get(CatalogueMedia, unselected_fixture.media_id)
+            assert media is not None and media.content_sha256 is not None
+            session.add(
+                CatalogueItemMediaSelection(
+                    catalogue_item_id=unselected_fixture.item_id,
+                    catalogue_media_id=unselected_fixture.media_id,
+                    content_sha256=media.content_sha256,
+                    selection_fingerprint=b"g" * 32,
+                    source="factory",
+                    selected_by_user_id=first.owner_id,
+                )
+            )
+    elif changed_fact == "rights":
+        await _update_evidence_row(
+            r7_database,
+            table="r7_rights_dispositions",
+            statement=(
+                "UPDATE r7_rights_dispositions SET disposition = 'forbidden' WHERE id = ("
+                "SELECT rights_disposition_id FROM r7_generation_packet_references "
+                "WHERE packet_id = :packet_id ORDER BY ordinal LIMIT 1)"
+            ),
+            parameters={"packet_id": unselected_fixture.packet_id},
+        )
+    elif changed_fact == "qa":
+        await _update_evidence_row(
+            r7_database,
+            table="r7_technical_qa_results",
+            statement="UPDATE r7_technical_qa_results SET outcome = 'fail' WHERE id = :row_id",
+            parameters={"row_id": unselected_fixture.technical_id},
+        )
+    else:
+        await _update_evidence_row(
+            r7_database,
+            table="catalogue_media",
+            statement="UPDATE catalogue_media SET objects_deleted_at = NULL WHERE id = :row_id",
+            parameters={"row_id": unselected_fixture.media_id},
+        )
 
     baseline = await _authority_counts(r7_database)
     with pytest.raises(R7RecoveryError):
@@ -421,14 +508,46 @@ async def _set_trigger_committed(
         )
 
 
+async def _reseal_result_contract(connection: Any, *, grant_id: Any) -> None:
+    """Recompute every public seal so deferred linkage, not a stale hash, rejects forgery."""
+
+    await connection.execute(
+        text(
+            "UPDATE r7_owner_recovery_grants SET result_reference = "
+            "r7_owner_grant_result_reference(id, result_identity_map) WHERE id = :row_id"
+        ),
+        {"row_id": grant_id},
+    )
+    await connection.execute(
+        text(
+            "UPDATE r7_owner_recovery_grants SET result_fingerprint = "
+            "r7_owner_grant_result_fingerprint(id, result_identity_map), "
+            "grant_fingerprint = r7_owner_grant_fingerprint("
+            "owner_user_id, action, manifest_fingerprint, graph_fingerprint, "
+            "nonce_fingerprint, authorization_reference, prior_event_map, "
+            "expected_event_map, target_manifest_map, result_identity_map, "
+            "result_reference, subject_count, extended_batch_authorized) "
+            "WHERE id = :row_id"
+        ),
+        {"row_id": grant_id},
+    )
+
+
 @pytest.mark.parametrize(
     "forgery",
     (
         "result_fingerprint",
         "authorization_id",
+        "event_identifier",
+        "action_map",
+        "registration_map",
         "background_job_id",
         "background_job_kind",
-        "background_payload",
+        "payload_authorization",
+        "payload_grant",
+        "payload_manifest",
+        "payload_registration",
+        "payload_result_reference",
         "extra_background",
     ),
 )
@@ -451,8 +570,22 @@ async def test_deferred_result_set_rejects_complete_looking_forgery(
         disabled_triggers.append(
             ("r7_compensation_authorizations", "trg_r7_comp_authorization_immutable")
         )
-    elif forgery in {"background_job_id", "background_job_kind", "background_payload"}:
+    elif forgery in {
+        "background_job_id",
+        "background_job_kind",
+        "payload_authorization",
+        "payload_grant",
+        "payload_manifest",
+        "payload_registration",
+        "payload_result_reference",
+    }:
         disabled_triggers.append(("background_jobs", "trg_r7_background_authority_immutable"))
+    if forgery.startswith("payload_") or forgery == "background_job_id":
+        disabled_triggers.append(
+            ("r7_compensation_authorizations", "trg_r7_comp_authorization_immutable")
+        )
+    if forgery == "extra_background":
+        disabled_triggers.append(("background_jobs", "trg_r7_background_authority_insert"))
     for table, trigger in disabled_triggers:
         await _set_trigger_committed(
             r7_database.engine,
@@ -482,10 +615,49 @@ async def test_deferred_result_set_rejects_complete_looking_forgery(
                             ),
                             {"forged": uuid4(), "row_id": result.authorization_id},
                         )
+                    elif forgery in {"event_identifier", "action_map", "registration_map"}:
+                        result_map = await connection.scalar(
+                            text(
+                                "SELECT result_identity_map FROM r7_owner_recovery_grants "
+                                "WHERE id = :row_id"
+                            ),
+                            {"row_id": grant_id},
+                        )
+                        assert isinstance(result_map, dict) and len(result_map) == 1
+                        registration_id, result_entry = next(iter(result_map.items()))
+                        assert isinstance(result_entry, dict)
+                        if forgery == "event_identifier":
+                            result_entry["event_id"] = str(uuid4())
+                        elif forgery == "action_map":
+                            await connection.execute(
+                                text(
+                                    "UPDATE r7_owner_recovery_grants SET action = 'resume' "
+                                    "WHERE id = :row_id"
+                                ),
+                                {"row_id": grant_id},
+                            )
+                        else:
+                            result_map = {str(uuid4()): result_entry}
+                        if forgery != "action_map":
+                            await connection.execute(
+                                text(
+                                    "UPDATE r7_owner_recovery_grants SET result_identity_map = "
+                                    "CAST(:result_map AS jsonb) WHERE id = :row_id"
+                                ),
+                                {
+                                    "result_map": json.dumps(result_map),
+                                    "row_id": grant_id,
+                                },
+                            )
+                        await _reseal_result_contract(connection, grant_id=grant_id)
                     elif forgery in {
                         "background_job_id",
                         "background_job_kind",
-                        "background_payload",
+                        "payload_authorization",
+                        "payload_grant",
+                        "payload_manifest",
+                        "payload_registration",
+                        "payload_result_reference",
                     }:
                         if forgery == "background_job_id":
                             await connection.execute(
@@ -495,81 +667,97 @@ async def test_deferred_result_set_rejects_complete_looking_forgery(
                         elif forgery == "background_job_kind":
                             await connection.execute(
                                 text(
-                                    "UPDATE background_jobs SET kind = 'send_email' "
+                                    "UPDATE background_jobs SET kind = 'r7_exact_rollback' "
                                     "WHERE id = :row_id"
                                 ),
                                 {"row_id": result.background_job_id},
                             )
                         else:
-                            forged = encrypt_job_payload(
-                                {
-                                    "authorization_id": str(uuid4()),
-                                    "event_id": str(uuid4()),
-                                    "event_kind": "cleanup",
-                                    "grant_id": str(uuid4()),
-                                    "manifest_fingerprint": (b"x" * 32).hex(),
-                                },
-                                job_id=str(result.background_job_id),
-                                settings=fixture.settings,
-                            )
-                            await connection.execute(
+                            authority_payload = await connection.scalar(
                                 text(
-                                    "UPDATE background_jobs SET payload_encrypted = :payload "
+                                    "SELECT r7_authority_payload FROM background_jobs "
                                     "WHERE id = :row_id"
                                 ),
-                                {"payload": forged, "row_id": result.background_job_id},
+                                {"row_id": result.background_job_id},
                             )
+                            assert isinstance(authority_payload, dict)
+                            field = forgery.removeprefix("payload_")
+                            if field == "manifest":
+                                field = "manifest_fingerprint"
+                                authority_payload[field] = (b"m" * 32).hex()
+                            elif field == "registration":
+                                field = "registration_id"
+                                authority_payload[field] = str(uuid4())
+                            elif field == "result_reference":
+                                authority_payload[field] = (b"r" * 32).hex()
+                            else:
+                                field = f"{field}_id"
+                                authority_payload[field] = str(uuid4())
+                            await connection.execute(
+                                text(
+                                    "UPDATE background_jobs SET r7_authority_payload = "
+                                    "CAST(:payload AS jsonb) "
+                                    "WHERE id = :row_id"
+                                ),
+                                {
+                                    "payload": json.dumps(authority_payload),
+                                    "row_id": result.background_job_id,
+                                },
+                            )
+                            payload_fingerprint = await connection.scalar(
+                                text(
+                                    "SELECT r7_background_authority_payload_fingerprint("
+                                    "CAST(:payload AS jsonb))"
+                                ),
+                                {"payload": json.dumps(authority_payload)},
+                            )
+                            await connection.execute(
+                                text(
+                                    "UPDATE r7_compensation_authorizations SET "
+                                    "background_payload_fingerprint = :fingerprint "
+                                    "WHERE id = :row_id"
+                                ),
+                                {
+                                    "fingerprint": payload_fingerprint,
+                                    "row_id": result.authorization_id,
+                                },
+                            )
+                            await connection.execute(
+                                text(
+                                    "UPDATE r7_owner_recovery_grants SET result_identity_map = "
+                                    "jsonb_set(result_identity_map, "
+                                    "ARRAY[(SELECT key FROM jsonb_each(result_identity_map) "
+                                    "LIMIT 1), 'background_payload_fingerprint'], "
+                                    "to_jsonb(encode(:fingerprint, 'hex'))) WHERE id = :row_id"
+                                ),
+                                {"fingerprint": payload_fingerprint, "row_id": grant_id},
+                            )
+                            await _reseal_result_contract(connection, grant_id=grant_id)
                     else:
-                        has_authority_payload = bool(
-                            await connection.scalar(
-                                text(
-                                    "SELECT EXISTS (SELECT 1 FROM information_schema.columns "
-                                    "WHERE table_name = 'background_jobs' "
-                                    "AND column_name = 'r7_authority_payload')"
-                                )
-                            )
+                        authority_payload = await connection.scalar(
+                            text(
+                                "SELECT r7_authority_payload FROM background_jobs "
+                                "WHERE id = :row_id"
+                            ),
+                            {"row_id": result.background_job_id},
                         )
+                        assert isinstance(authority_payload, dict)
                         extra_id = uuid4()
-                        if has_authority_payload:
-                            await connection.execute(
-                                text(
-                                    "INSERT INTO background_jobs (id, kind, payload_encrypted, "
-                                    "r7_authority_payload, idempotency_key, status, attempts, "
-                                    "max_attempts, run_after) VALUES (:id, 'r7_exact_cleanup', "
-                                    "NULL, CAST(:authority_payload AS jsonb), :key, 'queued', "
-                                    "0, 1, clock_timestamp())"
-                                ),
-                                {
-                                    "id": extra_id,
-                                    "key": f"r7g3-extra:{extra_id}",
-                                    "authority_payload": (
-                                        '{"version":1,"grant_id":"'
-                                        + str(grant_id)
-                                        + '","event_id":"'
-                                        + str(uuid4())
-                                        + '"}'
-                                    ),
-                                },
-                            )
-                        else:
-                            payload = encrypt_job_payload(
-                                {"grant_id": str(grant_id), "event_id": str(uuid4())},
-                                job_id=str(extra_id),
-                                settings=fixture.settings,
-                            )
-                            await connection.execute(
-                                text(
-                                    "INSERT INTO background_jobs (id, kind, payload_encrypted, "
-                                    "idempotency_key, status, attempts, max_attempts, run_after) "
-                                    "VALUES (:id, 'r7_exact_cleanup', :payload, :key, 'queued', "
-                                    "0, 1, clock_timestamp())"
-                                ),
-                                {
-                                    "id": extra_id,
-                                    "payload": payload,
-                                    "key": f"r7g3-extra:{extra_id}",
-                                },
-                            )
+                        authority_payload["background_job_id"] = str(extra_id)
+                        await connection.execute(
+                            text(
+                                "INSERT INTO background_jobs (id, kind, payload_encrypted, "
+                                "r7_authority_payload, idempotency_key, status, attempts, "
+                                "max_attempts, run_after) VALUES (:id, 'r7_exact_cleanup', "
+                                "NULL, CAST(:authority_payload AS jsonb), :key, 'queued', "
+                                "0, 1, clock_timestamp())"
+                            ),
+                            {
+                                "id": extra_id,
+                                "key": f"r7g3-extra:{extra_id}",
+                                "authority_payload": json.dumps(authority_payload),
+                            },
+                        )
 
                     await connection.execute(
                         text(
@@ -642,6 +830,27 @@ async def test_enabled_exact_version_delete_requires_empty_exact_key_postconditi
         "delete_object",
         "head_object",
     ]
+
+
+async def test_enabled_delete_rejects_newer_version_already_at_exact_key() -> None:
+    storage = _VersionContractStorage(status="Enabled", current_versions=["v1", "newer"])
+    with pytest.raises(StorageVersionMismatch):
+        await storage.delete_if_version(key="exact.webp", etag='"etag"', version_id="v1")
+    assert storage.current_versions == ["newer"]
+
+
+async def test_enabled_delete_rejects_concurrent_replacement_at_exact_key() -> None:
+    class ConcurrentReplacementStorage(_VersionContractStorage):
+        async def _call(self, method: str, **kwargs: object) -> object:
+            response = await super()._call(method, **kwargs)
+            if method == "delete_object":
+                self.current_versions.append("concurrent-replacement")
+            return response
+
+    storage = ConcurrentReplacementStorage(status="Enabled", current_versions=["v1"])
+    with pytest.raises(StorageVersionMismatch):
+        await storage.delete_if_version(key="exact.webp", etag='"etag"', version_id="v1")
+    assert storage.current_versions == ["concurrent-replacement"]
 
 
 async def test_enabled_single_immutable_version_deletes_and_verifies_absence() -> None:

@@ -85,11 +85,12 @@ unrelated `smc-r7g2-result-audit-postgres` container remained running and untouc
 - historical R8B1 ZIP retained unchanged:
   `artifacts/renovation-2026/R8B1-20261108-01-evidence.zip`, SHA-256
   `623f1082256d2dd549812f60724068aa74abc7f3ef0c43f4a789adf9528af91f`;
-- R8B1.1 Git-derived snapshot: `PENDING_SNAPSHOT_SHA`;
+- R8B1.1 Git-derived snapshot: `4ac4717e930b8bb09e296fcbc8669c8dcea567f8`;
 - R8B1.1 evidence ZIP:
   `artifacts/renovation-2026/R8B11-20261109-01-evidence.zip`;
-- external ZIP SHA-256: `PENDING_ZIP_SHA256`;
-- payload verification after separate extraction: `PENDING_PAYLOAD_COUNT`.
+- external ZIP SHA-256:
+  `bd09b3f8793a06f498d9092951d5199d41d0756d573a4b13ae2b74d3a5d1f772`;
+- payload verification after separate extraction: `39/39`.
 
 Independent acceptance remains pending. The next Phase-B block, RC2, production, PR, merge, live
 provider and deployment were not started. Production is **NOT TESTED / NOT DEPLOYED**.

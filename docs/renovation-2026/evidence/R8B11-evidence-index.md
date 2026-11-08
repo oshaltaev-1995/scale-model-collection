@@ -21,11 +21,11 @@ preliminary runner-debug artifacts, package volumes and unrelated environment ma
 
 ## Final snapshot and archive
 
-- Git-derived evidence snapshot: `PENDING_SNAPSHOT_SHA`
+- Git-derived evidence snapshot: `4ac4717e930b8bb09e296fcbc8669c8dcea567f8`
 - Evidence ZIP:
   `artifacts/renovation-2026/R8B11-20261109-01-evidence.zip`
-- SHA-256: `PENDING_ZIP_SHA256`
-- Verification after separate extraction: `PENDING_PAYLOAD_COUNT`
+- SHA-256: `bd09b3f8793a06f498d9092951d5199d41d0756d573a4b13ae2b74d3a5d1f772`
+- Verification after separate extraction: `39/39` payload hashes
 
 The final documentation commit records only the Git-derived binding above and any exact final Git
 state. Production remains **NOT TESTED / NOT DEPLOYED**.

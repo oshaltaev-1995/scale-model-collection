@@ -487,9 +487,44 @@ class R7GenerationPacket(R7EvidenceMixin, Base):
             "char_length(btrim(transformation_description)) > 0",
             name="ck_r7_packet_transformation",
         ),
+        CheckConstraint(
+            "evidence_mode IN ('licensed_visual_conditioning', "
+            "'owner_guided_visual_reconstruction', 'research_grounded_text_only')",
+            name="ck_r7_packet_evidence_mode",
+        ),
+        CheckConstraint("evidence_mode_version = 1", name="ck_r7_packet_evidence_mode_version"),
+        CheckConstraint(
+            "(evidence_mode = 'licensed_visual_conditioning' "
+            "AND platform_reference_pixels_supplied "
+            "AND NOT owner_external_reference_use_declared "
+            "AND factual_dossier_schema_version IS NULL "
+            "AND factual_dossier_fingerprint IS NULL AND factual_dossier_json IS NULL "
+            "AND owner_reference_attestation_version IS NULL "
+            "AND owner_reference_attestation_fingerprint IS NULL "
+            "AND owner_reference_attestation_json IS NULL) OR "
+            "(evidence_mode = 'research_grounded_text_only' "
+            "AND NOT platform_reference_pixels_supplied "
+            "AND NOT owner_external_reference_use_declared "
+            "AND factual_dossier_schema_version = 1 "
+            "AND factual_dossier_fingerprint IS NOT NULL AND factual_dossier_json IS NOT NULL "
+            "AND owner_reference_attestation_version IS NULL "
+            "AND owner_reference_attestation_fingerprint IS NULL "
+            "AND owner_reference_attestation_json IS NULL) OR "
+            "(evidence_mode = 'owner_guided_visual_reconstruction' "
+            "AND NOT platform_reference_pixels_supplied "
+            "AND owner_external_reference_use_declared "
+            "AND factual_dossier_schema_version = 1 "
+            "AND factual_dossier_fingerprint IS NOT NULL AND factual_dossier_json IS NOT NULL "
+            "AND owner_reference_attestation_version = 1 "
+            "AND owner_reference_attestation_fingerprint IS NOT NULL "
+            "AND owner_reference_attestation_json IS NOT NULL)",
+            name="ck_r7_packet_evidence_shape",
+        ),
         _sha256("packet_checksum"),
         _sha256("instruction_checksum"),
         _optional_sha256("reference_set_fingerprint"),
+        _optional_sha256("factual_dossier_fingerprint"),
+        _optional_sha256("owner_reference_attestation_fingerprint"),
         Index("ix_r7_packet_job_created", "job_id", "created_at"),
     )
 
@@ -510,6 +545,24 @@ class R7GenerationPacket(R7EvidenceMixin, Base):
     packet_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     instruction_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     reference_set_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    evidence_mode: Mapped[str] = mapped_column(
+        String(48), nullable=False, default="licensed_visual_conditioning"
+    )
+    evidence_mode_version: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=1)
+    platform_reference_pixels_supplied: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=True
+    )
+    owner_external_reference_use_declared: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False
+    )
+    factual_dossier_schema_version: Mapped[int | None] = mapped_column(SmallInteger)
+    factual_dossier_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    factual_dossier_json: Mapped[dict[str, object] | None] = mapped_column(JSONB(none_as_null=True))
+    owner_reference_attestation_version: Mapped[int | None] = mapped_column(SmallInteger)
+    owner_reference_attestation_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    owner_reference_attestation_json: Mapped[dict[str, object] | None] = mapped_column(
+        JSONB(none_as_null=True)
+    )
     assembly_state: Mapped[str] = mapped_column(String(16), nullable=False, default="assembling")
     sealed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     sealed_by_actor_id: Mapped[UUID | None] = mapped_column(

@@ -15,6 +15,7 @@ from scale_model_collection.catalogue_media_review import public_rows_from_cohor
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
     CatalogueIllustrationJob,
+    CatalogueItem,
     CatalogueMedia,
     CatalogueMediaStatus,
 )
@@ -39,6 +40,7 @@ from scale_model_collection.r7_media_recovery import (
     R7TransitionOutcome,
     canonical_reference_record_checksum,
     canonical_sha256,
+    item_facts_fingerprint,
 )
 from scale_model_collection.r7_models import (
     R7CandidateRegistrationOperation,
@@ -302,7 +304,16 @@ async def test_job_idempotency_exact_transitions_audit_and_terminal_behavior(
         identity="r7-orchestrator",
     )
     repository = R7FoundationRepository()
-    command = _job_command(owner_id, item_id)
+    async with r7_database.sessions() as session:
+        current_item = await session.get(CatalogueItem, item_id)
+        assert current_item is not None
+        current_item_fingerprint = item_facts_fingerprint(current_item)
+    command = R7CreateJobCommand(
+        **{
+            **_job_command(owner_id, item_id).__dict__,
+            "expected_item_facts_fingerprint": current_item_fingerprint,
+        }
+    )
 
     async def create_once() -> bool:
         async with r7_database.sessions.begin() as session:
@@ -517,7 +528,16 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
     )
 
     repository = R7FoundationRepository()
-    command = _job_command(owner_id, item_id)
+    async with r7_database.sessions() as session:
+        current_item = await session.get(CatalogueItem, item_id)
+        assert current_item is not None
+        current_item_fingerprint = item_facts_fingerprint(current_item)
+    command = R7CreateJobCommand(
+        **{
+            **_job_command(owner_id, item_id).__dict__,
+            "expected_item_facts_fingerprint": current_item_fingerprint,
+        }
+    )
     async with r7_database.sessions.begin() as session:
         actor = await session.get(R7OperationActor, operation_actors[R7OperationKind.JOB_CREATE].id)
         assert actor is not None
@@ -529,7 +549,7 @@ async def test_all_r7_concepts_persist_with_immutable_evidence_and_restrictive_l
             version_number=1,
             normalized_identity="synthetic exact model",
             granularity="exact_modification",
-            facts_fingerprint=b"i" * 32,
+            facts_fingerprint=current_item_fingerprint,
             identity_fingerprint=b"n" * 32,
             identity_json={"name": "Synthetic exact model"},
             created_by_actor_id=operation_actors[R7OperationKind.SUBJECT_RECORD].id,

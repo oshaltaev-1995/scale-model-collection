@@ -22,7 +22,8 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from scale_model_collection.models import User, UserStatus
+from scale_model_collection.catalogue_media_review import item_facts_fingerprint
+from scale_model_collection.models import CatalogueItem, User, UserStatus
 from scale_model_collection.r7_models import (
     R7CandidateRegistrationOperation,
     R7CleanupEvent,
@@ -38,6 +39,7 @@ from scale_model_collection.r7_models import (
     R7RollbackEvent,
     R7SourceReferenceVersion,
     R7StateTransitionAudit,
+    R7SubjectIdentityVersion,
 )
 
 
@@ -84,6 +86,12 @@ class R7ResourceKind(StrEnum):
     CANDIDATE_REGISTRATION = "candidate_registration"
     CLEANUP = "cleanup"
     ROLLBACK = "rollback"
+
+
+class R7PacketEvidenceMode(StrEnum):
+    LICENSED_VISUAL_CONDITIONING = "licensed_visual_conditioning"
+    OWNER_GUIDED_VISUAL_RECONSTRUCTION = "owner_guided_visual_reconstruction"
+    RESEARCH_GROUNDED_TEXT_ONLY = "research_grounded_text_only"
 
 
 class R7JobState(StrEnum):
@@ -816,6 +824,292 @@ def canonical_packet_reference_set_fingerprint(
     return digest.digest()
 
 
+R7_PACKET_EVIDENCE_MODE_VERSION: Final = 1
+R7_FACTUAL_DOSSIER_SCHEMA_VERSION: Final = 1
+R7_OWNER_REFERENCE_ATTESTATION_VERSION: Final = 1
+R7_OWNER_GUIDED_HANDOFF_CAPABILITY: Final = "interactive_file_v1"
+_DOSSIER_KEYS: Final = frozenset(
+    {
+        "catalogue_item_facts_fingerprint",
+        "declaration",
+        "packet_checksum",
+        "packet_id",
+        "required_facts",
+        "schema_version",
+        "subject_identity_fingerprint",
+        "subject_identity_version_id",
+        "target_granularity",
+        "target_view",
+    }
+)
+_DOSSIER_FACT_KEYS: Final = (
+    "canonical_name",
+    "colour",
+    "manufacturer",
+    "model_number",
+    "scale",
+)
+_ATTESTATION_KEYS: Final = frozenset(
+    {
+        "catalogue_item_facts_fingerprint",
+        "declarations",
+        "factual_dossier_fingerprint",
+        "owner_user_id",
+        "packet_id",
+        "reference_count",
+        "scarce_evidence_basis",
+        "schema_version",
+        "subject_identity_version_id",
+        "uncertainty_summary",
+    }
+)
+_ATTESTATION_DECLARATIONS: Final = frozenset(
+    {
+        "legal_clearance_not_claimed",
+        "oma_does_not_retain_redistribute_or_publish_reference_pixels",
+        "output_must_be_new_rendering_not_source_reproduction",
+        "owner_accepts_external_reference_responsibility",
+    }
+)
+_DOSSIER_VIEWS: Final = frozenset(
+    {"front", "front_three_quarter", "rear", "rear_three_quarter", "side"}
+)
+_DOSSIER_GRANULARITIES: Final = frozenset({"exact_modification", "base_vehicle", "vehicle_family"})
+_PLACEHOLDER_FACTS: Final = frozenset({"inferred", "null", "tbd", "unknown"})
+
+
+def _bounded_evidence_text(value: object, *, maximum: int = 300) -> str:
+    if not isinstance(value, str):
+        raise R7Conflict("packet_evidence_invalid")
+    normalized = " ".join(value.split())
+    if (
+        not normalized
+        or len(normalized) > maximum
+        or normalized.casefold() in _PLACEHOLDER_FACTS
+        or any(ord(character) < 32 or ord(character) == 127 for character in normalized)
+    ):
+        raise R7Conflict("packet_evidence_invalid")
+    return normalized
+
+
+def _evidence_text_bytes(value: str) -> bytes:
+    encoded = value.encode("utf-8")
+    return len(encoded).to_bytes(4, "big", signed=True) + encoded
+
+
+def _evidence_uuid(value: object) -> UUID:
+    try:
+        parsed = UUID(str(value))
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise R7Conflict("packet_evidence_invalid") from exc
+    if parsed.int == 0:
+        raise R7Conflict("packet_evidence_invalid")
+    return parsed
+
+
+def _evidence_digest(value: object) -> bytes:
+    if not isinstance(value, str) or len(value) != 64:
+        raise R7Conflict("packet_evidence_invalid")
+    try:
+        digest = bytes.fromhex(value)
+    except ValueError as exc:
+        raise R7Conflict("packet_evidence_invalid") from exc
+    if len(digest) != 32:
+        raise R7Conflict("packet_evidence_invalid")
+    return digest
+
+
+def canonical_factual_dossier_fingerprint(dossier: object) -> bytes:
+    """Validate and fingerprint the bounded v1 facts required by nonvisual packet modes."""
+
+    if not isinstance(dossier, dict) or set(dossier) != _DOSSIER_KEYS:
+        raise R7Conflict("packet_dossier_invalid")
+    if dossier.get("schema_version") != R7_FACTUAL_DOSSIER_SCHEMA_VERSION:
+        raise R7Conflict("packet_dossier_invalid")
+    packet_id = _evidence_uuid(dossier.get("packet_id"))
+    subject_id = _evidence_uuid(dossier.get("subject_identity_version_id"))
+    item_fingerprint = _evidence_digest(dossier.get("catalogue_item_facts_fingerprint"))
+    subject_fingerprint = _evidence_digest(dossier.get("subject_identity_fingerprint"))
+    packet_checksum = _evidence_digest(dossier.get("packet_checksum"))
+    granularity = _bounded_evidence_text(dossier.get("target_granularity"), maximum=32)
+    view = _bounded_evidence_text(dossier.get("target_view"), maximum=32)
+    if granularity not in _DOSSIER_GRANULARITIES or view not in _DOSSIER_VIEWS:
+        raise R7Conflict("packet_dossier_invalid")
+    if dossier.get("declaration") != "no_third_party_reference_pixels_supplied":
+        raise R7Conflict("packet_dossier_invalid")
+    facts = dossier.get("required_facts")
+    if not isinstance(facts, dict) or set(facts) != set(_DOSSIER_FACT_KEYS):
+        raise R7Conflict("packet_dossier_invalid")
+    normalized_facts = tuple(
+        _bounded_evidence_text(facts.get(key), maximum=300) for key in _DOSSIER_FACT_KEYS
+    )
+    digest = hashlib.sha256()
+    digest.update(b"r7-factual-dossier\x00")
+    digest.update(R7_FACTUAL_DOSSIER_SCHEMA_VERSION.to_bytes(4, "big", signed=True))
+    digest.update(packet_id.bytes)
+    digest.update(subject_id.bytes)
+    digest.update(item_fingerprint)
+    digest.update(subject_fingerprint)
+    digest.update(packet_checksum)
+    digest.update(_evidence_text_bytes(granularity))
+    digest.update(_evidence_text_bytes(view))
+    for value in normalized_facts:
+        digest.update(_evidence_text_bytes(value))
+    return digest.digest()
+
+
+def canonical_owner_reference_attestation_fingerprint(attestation: object) -> bytes:
+    """Validate the Owner-only manual external-reference attestation and bind it exactly."""
+
+    if not isinstance(attestation, dict) or set(attestation) != _ATTESTATION_KEYS:
+        raise R7Conflict("packet_attestation_invalid")
+    if attestation.get("schema_version") != R7_OWNER_REFERENCE_ATTESTATION_VERSION:
+        raise R7Conflict("packet_attestation_invalid")
+    packet_id = _evidence_uuid(attestation.get("packet_id"))
+    subject_id = _evidence_uuid(attestation.get("subject_identity_version_id"))
+    owner_id = _evidence_uuid(attestation.get("owner_user_id"))
+    item_fingerprint = _evidence_digest(attestation.get("catalogue_item_facts_fingerprint"))
+    dossier_fingerprint = _evidence_digest(attestation.get("factual_dossier_fingerprint"))
+    reference_count = attestation.get("reference_count")
+    if isinstance(reference_count, bool) or not isinstance(reference_count, int):
+        raise R7Conflict("packet_attestation_invalid")
+    if reference_count not in {1, 2}:
+        raise R7Conflict("packet_attestation_invalid")
+    evidence_basis = _bounded_evidence_text(attestation.get("scarce_evidence_basis"), maximum=48)
+    if evidence_basis not in {"prototype_photographs", "scale_model_photograph", "mixed"}:
+        raise R7Conflict("packet_attestation_invalid")
+    uncertainty = _bounded_evidence_text(attestation.get("uncertainty_summary"), maximum=500)
+    declarations = attestation.get("declarations")
+    if (
+        not isinstance(declarations, list)
+        or len(declarations) != len(_ATTESTATION_DECLARATIONS)
+        or set(declarations) != _ATTESTATION_DECLARATIONS
+        or any(not isinstance(value, str) for value in declarations)
+    ):
+        raise R7Conflict("packet_attestation_invalid")
+    digest = hashlib.sha256()
+    digest.update(b"r7-owner-reference-attestation\x00")
+    digest.update(R7_OWNER_REFERENCE_ATTESTATION_VERSION.to_bytes(4, "big", signed=True))
+    digest.update(packet_id.bytes)
+    digest.update(subject_id.bytes)
+    digest.update(owner_id.bytes)
+    digest.update(item_fingerprint)
+    digest.update(dossier_fingerprint)
+    digest.update(reference_count.to_bytes(4, "big", signed=True))
+    digest.update(_evidence_text_bytes(evidence_basis))
+    digest.update(_evidence_text_bytes(uncertainty))
+    for value in sorted(_ATTESTATION_DECLARATIONS):
+        digest.update(_evidence_text_bytes(value))
+    return digest.digest()
+
+
+def canonical_packet_evidence_fingerprint(
+    *,
+    evidence_mode: str,
+    evidence_mode_version: int,
+    platform_reference_pixels_supplied: bool,
+    owner_external_reference_use_declared: bool,
+    factual_dossier_fingerprint: bytes | None,
+    owner_reference_attestation_fingerprint: bytes | None,
+    membership_rows: list[tuple[int, UUID, bytes, UUID, bytes]],
+) -> bytes:
+    """Compute the mode-aware packet evidence fingerprint without weakening visual v1."""
+
+    if evidence_mode_version != R7_PACKET_EVIDENCE_MODE_VERSION:
+        raise R7Conflict("packet_evidence_mode_invalid")
+    if evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING:
+        if (
+            not platform_reference_pixels_supplied
+            or owner_external_reference_use_declared
+            or factual_dossier_fingerprint is not None
+            or owner_reference_attestation_fingerprint is not None
+        ):
+            raise R7Conflict("packet_evidence_shape_invalid")
+        return canonical_packet_reference_set_fingerprint(membership_rows)
+    if membership_rows or platform_reference_pixels_supplied or factual_dossier_fingerprint is None:
+        raise R7Conflict("packet_evidence_shape_invalid")
+    digest = hashlib.sha256()
+    digest.update(b"r7-packet-evidence\x00")
+    digest.update(evidence_mode.encode("ascii"))
+    digest.update(b"\x00")
+    digest.update(evidence_mode_version.to_bytes(4, "big", signed=True))
+    digest.update(factual_dossier_fingerprint)
+    if evidence_mode == R7PacketEvidenceMode.RESEARCH_GROUNDED_TEXT_ONLY:
+        if (
+            owner_external_reference_use_declared
+            or owner_reference_attestation_fingerprint is not None
+        ):
+            raise R7Conflict("packet_evidence_shape_invalid")
+        return digest.digest()
+    if evidence_mode == R7PacketEvidenceMode.OWNER_GUIDED_VISUAL_RECONSTRUCTION:
+        if (
+            not owner_external_reference_use_declared
+            or owner_reference_attestation_fingerprint is None
+        ):
+            raise R7Conflict("packet_evidence_shape_invalid")
+        digest.update(owner_reference_attestation_fingerprint)
+        digest.update(R7_OWNER_GUIDED_HANDOFF_CAPABILITY.encode("ascii"))
+        return digest.digest()
+    raise R7Conflict("packet_evidence_mode_invalid")
+
+
+def validate_packet_evidence_binding(
+    *,
+    packet: R7GenerationPacket,
+    subject_id: UUID,
+    subject_identity_fingerprint: bytes,
+    subject_facts: dict[str, object],
+    expected_item_facts_fingerprint: bytes,
+    authorized_owner_user_id: UUID,
+) -> None:
+    """Bind nonvisual dossier/attestation evidence to the exact immutable packet graph."""
+
+    if packet.evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING:
+        return
+    dossier = packet.factual_dossier_json
+    if (
+        packet.factual_dossier_schema_version != R7_FACTUAL_DOSSIER_SCHEMA_VERSION
+        or dossier is None
+        or packet.factual_dossier_fingerprint is None
+        or canonical_factual_dossier_fingerprint(dossier) != packet.factual_dossier_fingerprint
+    ):
+        raise R7Conflict("packet_dossier_invalid")
+    instructions = packet.packet_json.get("rendering_instructions")
+    required_facts = dossier.get("required_facts")
+    if (
+        dossier.get("packet_id") != str(packet.id)
+        or dossier.get("packet_checksum") != packet.packet_checksum.hex()
+        or dossier.get("subject_identity_version_id") != str(subject_id)
+        or dossier.get("subject_identity_fingerprint") != subject_identity_fingerprint.hex()
+        or dossier.get("catalogue_item_facts_fingerprint") != expected_item_facts_fingerprint.hex()
+        or dossier.get("target_granularity") != packet.packet_json.get("prototype_granularity")
+        or not isinstance(instructions, dict)
+        or dossier.get("target_view") != instructions.get("view")
+        or not isinstance(required_facts, dict)
+        or any(required_facts.get(key) != subject_facts.get(key) for key in _DOSSIER_FACT_KEYS)
+    ):
+        raise R7Conflict("packet_dossier_binding_invalid")
+    if packet.evidence_mode == R7PacketEvidenceMode.RESEARCH_GROUNDED_TEXT_ONLY:
+        return
+    attestation = packet.owner_reference_attestation_json
+    if (
+        packet.evidence_mode != R7PacketEvidenceMode.OWNER_GUIDED_VISUAL_RECONSTRUCTION
+        or packet.owner_reference_attestation_version != R7_OWNER_REFERENCE_ATTESTATION_VERSION
+        or attestation is None
+        or packet.owner_reference_attestation_fingerprint is None
+        or canonical_owner_reference_attestation_fingerprint(attestation)
+        != packet.owner_reference_attestation_fingerprint
+        or attestation.get("packet_id") != str(packet.id)
+        or attestation.get("subject_identity_version_id") != str(subject_id)
+        or attestation.get("owner_user_id") != str(authorized_owner_user_id)
+        or attestation.get("catalogue_item_facts_fingerprint")
+        != expected_item_facts_fingerprint.hex()
+        or attestation.get("factual_dossier_fingerprint")
+        != packet.factual_dossier_fingerprint.hex()
+    ):
+        raise R7Conflict("packet_attestation_binding_invalid")
+
+
 _URL_CONTROL_OR_SPACE = re.compile(r"[\x00-\x20\x7f]")
 _PERCENT_TRIPLET = re.compile(r"%[0-9A-Fa-f]{2}")
 
@@ -1251,6 +1545,13 @@ class R7FoundationRepository:
         )
         if job is None:
             raise R7AuthorityDenied("resource_scope_denied")
+        item = await session.get(CatalogueItem, job.catalogue_item_id, with_for_update=True)
+        if (
+            item is None
+            or item.merged_into_id is not None
+            or item_facts_fingerprint(item) != job.expected_item_facts_fingerprint
+        ):
+            raise R7Conflict("packet_item_facts_stale")
         packet = await session.scalar(
             select(R7GenerationPacket)
             .where(
@@ -1262,6 +1563,24 @@ class R7FoundationRepository:
         )
         if packet is None:
             raise R7AuthorityDenied("resource_scope_denied")
+        subject = await session.scalar(
+            select(R7SubjectIdentityVersion)
+            .where(
+                R7SubjectIdentityVersion.id == packet.subject_identity_version_id,
+                R7SubjectIdentityVersion.job_id == job.id,
+                R7SubjectIdentityVersion.catalogue_item_id == job.catalogue_item_id,
+            )
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if subject is None:
+            raise R7Conflict("packet_dossier_binding_invalid")
+        if await session.scalar(
+            select(R7SubjectIdentityVersion.id).where(
+                R7SubjectIdentityVersion.supersedes_id == subject.id
+            )
+        ):
+            raise R7Conflict("packet_subject_not_current")
         membership_rows = list(
             (
                 await session.execute(
@@ -1286,7 +1605,25 @@ class R7FoundationRepository:
                 )
             ).tuples()
         )
-        fingerprint = canonical_packet_reference_set_fingerprint(membership_rows)
+        validate_packet_evidence_binding(
+            packet=packet,
+            subject_id=subject.id,
+            subject_identity_fingerprint=subject.identity_fingerprint,
+            subject_facts=subject.identity_json,
+            expected_item_facts_fingerprint=job.expected_item_facts_fingerprint,
+            authorized_owner_user_id=job.authorized_owner_user_id,
+        )
+        fingerprint = canonical_packet_evidence_fingerprint(
+            evidence_mode=packet.evidence_mode,
+            evidence_mode_version=packet.evidence_mode_version,
+            platform_reference_pixels_supplied=packet.platform_reference_pixels_supplied,
+            owner_external_reference_use_declared=packet.owner_external_reference_use_declared,
+            factual_dossier_fingerprint=packet.factual_dossier_fingerprint,
+            owner_reference_attestation_fingerprint=(
+                packet.owner_reference_attestation_fingerprint
+            ),
+            membership_rows=membership_rows,
+        )
         if packet.assembly_state == "sealed":
             if (
                 packet.reference_set_fingerprint != fingerprint

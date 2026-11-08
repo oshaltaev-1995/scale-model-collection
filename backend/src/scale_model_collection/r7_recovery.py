@@ -45,7 +45,6 @@ from scale_model_collection.models import (
 )
 from scale_model_collection.r7_candidate_registration import (
     r7_qa_set_fingerprint,
-    r7_rights_set_fingerprint,
 )
 from scale_model_collection.r7_media_recovery import (
     R7CompensationOutcome,
@@ -1302,46 +1301,7 @@ class R7RecoveryService:
         factual = await session.get(
             R7FactualVisualQaResult, registration.factual_visual_qa_result_id
         )
-        reference_rows = tuple(
-            (
-                await session.execute(
-                    select(
-                        R7GenerationPacketReference.ordinal,
-                        R7SourceReferenceVersion,
-                        R7RightsDisposition,
-                    )
-                    .join(
-                        R7SourceReferenceVersion,
-                        R7SourceReferenceVersion.id
-                        == R7GenerationPacketReference.source_reference_version_id,
-                    )
-                    .join(
-                        R7RightsDisposition,
-                        R7RightsDisposition.id == R7GenerationPacketReference.rights_disposition_id,
-                    )
-                    .where(
-                        R7GenerationPacketReference.packet_id == registration.generation_packet_id
-                    )
-                    .order_by(R7GenerationPacketReference.ordinal)
-                )
-            ).all()
-        )
-        current_rights = (
-            r7_rights_set_fingerprint(
-                [
-                    (
-                        ordinal,
-                        source.id,
-                        source.reference_record_checksum,
-                        rights.id,
-                        rights.disposition_fingerprint,
-                    )
-                    for ordinal, source, rights in reference_rows
-                ]
-            )
-            if reference_rows
-            else None
-        )
+        current_rights: bytes | None = None
         current_qa = (
             r7_qa_set_fingerprint(
                 technical_qa_result_id=technical.id,
@@ -1368,7 +1328,7 @@ class R7RecoveryService:
             and factual is not None
         ):
             try:
-                await validate_r7_packet_eligibility(
+                eligibility = await validate_r7_packet_eligibility(
                     session,
                     job_id=job.id,
                     packet_id=packet.id,
@@ -1380,6 +1340,7 @@ class R7RecoveryService:
                     # assessment; dry-run deliberately remains read-only.
                     lock=False,
                 )
+                current_rights = eligibility.packet.reference_set_fingerprint
                 eligibility_current = True
             except R7EligibilityError:
                 eligibility_current = False

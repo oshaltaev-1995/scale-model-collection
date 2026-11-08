@@ -26,7 +26,10 @@ from scale_model_collection.r7_media_recovery import (
     R7FoundationRepository,
     R7JobState,
     R7OperationKind,
+    R7PacketEvidenceMode,
     R7ResourceKind,
+    canonical_factual_dossier_fingerprint,
+    canonical_owner_reference_attestation_fingerprint,
     canonical_sha256,
 )
 from scale_model_collection.r7_models import (
@@ -50,6 +53,10 @@ SUBJECT_KEY = "P2-research-grounded-text-only"
 
 @dataclass(frozen=True)
 class TextOnlyGraph:
+    attestation_fingerprint: bytes | None
+    attestation_json: dict[str, object] | None
+    dossier_fingerprint: bytes
+    dossier_json: dict[str, object]
     item_id: UUID
     job_id: UUID
     owner_id: UUID
@@ -63,7 +70,12 @@ async def _count(session: AsyncSession, model: type[Any]) -> int:
     return int(await session.scalar(select(func.count()).select_from(model)) or 0)
 
 
-async def _text_only_packet(database: Database) -> TextOnlyGraph:
+async def _text_only_packet(
+    database: Database,
+    *,
+    corrupt_dossier_fingerprint: bool = False,
+    evidence_mode: str = R7PacketEvidenceMode.RESEARCH_GROUNDED_TEXT_ONLY,
+) -> TextOnlyGraph:
     owner_id, item_id = await _owner_and_item(database)
     async with database.sessions() as session:
         item = await session.get(CatalogueItem, item_id)
@@ -109,8 +121,6 @@ async def _text_only_packet(database: Database) -> TextOnlyGraph:
     packet_json: dict[str, object] = {
         "content_kind": "prototype_illustration",
         "prototype_granularity": "exact_modification",
-        "evidence_mode": "research_grounded_text_only",
-        "reference_pixels_supplied": False,
         "rendering_instructions": {
             "instruction": "Render the explicitly recorded synthetic vehicle facts.",
             "negative_constraints": ["no text", "no people", "no supplied reference pixels"],
@@ -198,17 +208,69 @@ async def _text_only_packet(database: Database) -> TextOnlyGraph:
             ),
             identity_json={
                 "canonical_name": "R7H synthetic text-only subject",
+                "colour": "blue",
                 "manufacturer": "OMA synthetic fixture",
                 "model_number": "R7H-P2",
                 "scale": "1:43",
-                "research_dossier_complete": True,
             },
             created_by_actor_id=subject_actor.id,
             audit_correlation_id=uuid4(),
         )
         session.add(subject)
         await session.flush([subject])
+        packet_id = uuid4()
+        dossier_json: dict[str, object] = {
+            "catalogue_item_facts_fingerprint": item_fingerprint.hex(),
+            "declaration": "no_third_party_reference_pixels_supplied",
+            "packet_checksum": packet_checksum.hex(),
+            "packet_id": str(packet_id),
+            "required_facts": dict(subject.identity_json),
+            "schema_version": 1,
+            "subject_identity_fingerprint": subject.identity_fingerprint.hex(),
+            "subject_identity_version_id": str(subject.id),
+            "target_granularity": "exact_modification",
+            "target_view": "front_three_quarter",
+        }
+        dossier_fingerprint = canonical_factual_dossier_fingerprint(dossier_json)
+        attestation_json: dict[str, object] | None = None
+        attestation_fingerprint: bytes | None = None
+        if evidence_mode == R7PacketEvidenceMode.OWNER_GUIDED_VISUAL_RECONSTRUCTION:
+            attestation_json = {
+                "catalogue_item_facts_fingerprint": item_fingerprint.hex(),
+                "declarations": [
+                    "legal_clearance_not_claimed",
+                    "oma_does_not_retain_redistribute_or_publish_reference_pixels",
+                    "output_must_be_new_rendering_not_source_reproduction",
+                    "owner_accepts_external_reference_responsibility",
+                ],
+                "factual_dossier_fingerprint": dossier_fingerprint.hex(),
+                "owner_user_id": str(owner_id),
+                "packet_id": str(packet_id),
+                "reference_count": 2,
+                "scarce_evidence_basis": "mixed",
+                "schema_version": 1,
+                "subject_identity_version_id": str(subject.id),
+                "uncertainty_summary": (
+                    "Rare synthetic vehicle details require Owner-guided visual reconstruction."
+                ),
+            }
+            attestation_fingerprint = canonical_owner_reference_attestation_fingerprint(
+                attestation_json
+            )
+        persisted_dossier_fingerprint = (
+            hashlib.sha256(b"forged dossier").digest()
+            if corrupt_dossier_fingerprint
+            else dossier_fingerprint
+        )
+        attestation_fields: dict[str, object] = {}
+        if attestation_json is not None:
+            attestation_fields = {
+                "owner_reference_attestation_version": 1,
+                "owner_reference_attestation_fingerprint": attestation_fingerprint,
+                "owner_reference_attestation_json": attestation_json,
+            }
         packet = R7GenerationPacket(
+            id=packet_id,
             job_id=job.id,
             subject_identity_version_id=subject.id,
             packet_version=1,
@@ -218,14 +280,28 @@ async def _text_only_packet(database: Database) -> TextOnlyGraph:
                 "Research-grounded text-only pilot packet; no reference pixels supplied."
             ),
             sanitized_for_provider=True,
+            evidence_mode=evidence_mode,
+            evidence_mode_version=1,
+            platform_reference_pixels_supplied=False,
+            owner_external_reference_use_declared=(
+                evidence_mode == R7PacketEvidenceMode.OWNER_GUIDED_VISUAL_RECONSTRUCTION
+            ),
+            factual_dossier_schema_version=1,
+            factual_dossier_fingerprint=persisted_dossier_fingerprint,
+            factual_dossier_json=dossier_json,
             packet_json=packet_json,
             created_by_actor_id=packet_actor.id,
             audit_correlation_id=uuid4(),
+            **attestation_fields,
         )
         session.add(packet)
         await session.flush([packet])
 
     return TextOnlyGraph(
+        attestation_fingerprint=attestation_fingerprint,
+        attestation_json=attestation_json,
+        dossier_fingerprint=dossier_fingerprint,
+        dossier_json=dossier_json,
         item_id=item_id,
         job_id=job.id,
         owner_id=owner_id,
@@ -236,7 +312,9 @@ async def _text_only_packet(database: Database) -> TextOnlyGraph:
     )
 
 
-async def _seal_text_only(database: Database, graph: TextOnlyGraph) -> None:
+async def _seal_text_only(
+    database: Database, graph: TextOnlyGraph, *, audit_correlation_id: UUID | None = None
+) -> None:
     repository = R7FoundationRepository()
     async with database.sessions.begin() as session:
         actor = await session.get(R7OperationActor, graph.packet_actor_id)
@@ -246,21 +324,14 @@ async def _seal_text_only(database: Database, graph: TextOnlyGraph) -> None:
             actor=actor,
             job_id=graph.job_id,
             packet_id=graph.packet_id,
-            audit_correlation_id=uuid4(),
+            audit_correlation_id=audit_correlation_id or uuid4(),
         )
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "R7H blocker: authoritative text-only packets cannot seal because migration 0072 "
-        "requires at least one generation-input reference"
-    ),
-)  # type: ignore[untyped-decorator]
 async def test_p2_research_grounded_text_only_packet_can_reach_handoff(
     r7_database: Database,
 ) -> None:
-    """Required R7H P2 success currently fails at the normal packet-seal service boundary."""
+    """The corrected contract seals a complete text-only packet with no dummy reference."""
 
     graph = await _text_only_packet(r7_database)
     print(
@@ -280,20 +351,19 @@ async def test_p2_research_grounded_text_only_packet_can_reach_handoff(
     await _seal_text_only(r7_database, graph)
 
 
-async def test_p2_blocker_is_fail_closed_before_handoff_storage_or_product_effect(
+async def test_p2_incomplete_text_only_evidence_fails_before_downstream_effect(
     r7_database: Database,
 ) -> None:
-    """The blocker is safe, deterministic and leaves no downstream effect to misreport."""
+    """Incomplete evidence remains fail closed and leaves no downstream effect."""
 
-    graph = await _text_only_packet(r7_database)
-    with pytest.raises(R7Conflict, match="packet_reference_ordinals_invalid"):
+    graph = await _text_only_packet(r7_database, corrupt_dossier_fingerprint=True)
+
+    with pytest.raises(R7Conflict, match="packet_dossier_invalid"):
         await _seal_text_only(r7_database, graph)
 
-    # Direct SQL is used only as the explicitly allowed negative constraint probe. It proves that
-    # bypassing the application service cannot turn the same zero-reference packet into a sealed
-    # packet under the current 0072→0076 schema.
+    # Direct SQL proves that bypassing the service cannot seal an incomplete evidence graph.
     async with r7_database.sessions.begin() as session:
-        with pytest.raises(DBAPIError, match="packet sealing requires reference membership"):
+        with pytest.raises(DBAPIError, match="packet evidence shape is invalid"):
             async with session.begin_nested():
                 await session.execute(
                     text(
@@ -341,8 +411,8 @@ async def test_p2_blocker_is_fail_closed_before_handoff_storage_or_product_effec
         + json.dumps(
             {
                 "catalogue_item_id": str(graph.item_id),
-                "database_blocker": "R7 packet sealing requires reference membership",
-                "failure": "r7_packet_sealing_requires_reference_membership",
+                "database_blocker": "R7 packet evidence shape is invalid",
+                "failure": "r7_packet_evidence_invalid",
                 "final_disposition": "blocked_before_handoff",
                 "generation_packet_id": str(graph.packet_id),
                 "inventory": inventory,
@@ -350,7 +420,7 @@ async def test_p2_blocker_is_fail_closed_before_handoff_storage_or_product_effec
                 "packet_checksum": graph.packet_checksum.hex(),
                 "provider_calls": 0,
                 "publication_operations": 0,
-                "service_blocker": "packet_reference_ordinals_invalid",
+                "service_blocker": "packet_dossier_invalid",
                 "storage_mutations": 0,
                 "subject_identity_version_id": str(graph.subject_id),
                 "subject_key": SUBJECT_KEY,

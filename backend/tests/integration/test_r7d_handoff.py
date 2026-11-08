@@ -13,7 +13,7 @@ from uuid import uuid4
 import pytest
 from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select, text, update
 from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
 from tests.integration.test_private_media import MemoryStorage, NullEmail
 from tests.integration.test_r7_foundation import _actor, _owner_and_item, _transition
@@ -38,7 +38,10 @@ from scale_model_collection.r7_media_recovery import (
     R7HandoffState,
     R7JobState,
     R7OperationKind,
+    R7PacketEvidenceMode,
     R7ResourceKind,
+    canonical_factual_dossier_fingerprint,
+    canonical_owner_reference_attestation_fingerprint,
     canonical_sha256,
 )
 from scale_model_collection.r7_models import (
@@ -109,6 +112,7 @@ async def _graph(
     deadline_hours: int = 1,
     legacy_rights: bool = False,
     packet_max_bytes: int = 20_000_000,
+    evidence_mode: str = R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING,
 ):  # type: ignore[no-untyped-def]
     owner_id, item_id = await _owner_and_item(database)
     async with database.sessions() as session:
@@ -272,6 +276,7 @@ async def _graph(
             identity_fingerprint=b"i" * 32,
             identity_json={
                 "canonical_name": "Synthetic R7D model",
+                "colour": "terracotta",
                 "manufacturer": "OMA fixtures",
                 "model_number": "A20",
                 "scale": "1:43",
@@ -324,8 +329,9 @@ async def _graph(
             created_by_actor_id=actors[R7OperationKind.SOURCE_REFERENCE_RECORD].id,
             audit_correlation_id=uuid4(),
         )
-        session.add(source)
-        await session.flush([source])
+        if evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING:
+            session.add(source)
+            await session.flush([source])
         decided_at = datetime.now(UTC)
         rights_fingerprint = (
             b"r" * 32
@@ -366,7 +372,61 @@ async def _graph(
             created_by_actor_id=actors[R7OperationKind.RIGHTS_DISPOSITION_RECORD].id,
             audit_correlation_id=uuid4(),
         )
+        packet_id = uuid4()
+        packet_evidence: dict[str, object] = {}
+        if evidence_mode != R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING:
+            dossier_json: dict[str, object] = {
+                "catalogue_item_facts_fingerprint": facts.hex(),
+                "declaration": "no_third_party_reference_pixels_supplied",
+                "packet_checksum": packet_checksum.hex(),
+                "packet_id": str(packet_id),
+                "required_facts": dict(subject.identity_json),
+                "schema_version": 1,
+                "subject_identity_fingerprint": subject.identity_fingerprint.hex(),
+                "subject_identity_version_id": str(subject.id),
+                "target_granularity": "exact_modification",
+                "target_view": "front_three_quarter",
+            }
+            dossier_fingerprint = canonical_factual_dossier_fingerprint(dossier_json)
+            packet_evidence = {
+                "evidence_mode": evidence_mode,
+                "evidence_mode_version": 1,
+                "platform_reference_pixels_supplied": False,
+                "owner_external_reference_use_declared": evidence_mode
+                == R7PacketEvidenceMode.OWNER_GUIDED_VISUAL_RECONSTRUCTION,
+                "factual_dossier_schema_version": 1,
+                "factual_dossier_fingerprint": dossier_fingerprint,
+                "factual_dossier_json": dossier_json,
+            }
+            if evidence_mode == R7PacketEvidenceMode.OWNER_GUIDED_VISUAL_RECONSTRUCTION:
+                attestation_json: dict[str, object] = {
+                    "catalogue_item_facts_fingerprint": facts.hex(),
+                    "declarations": [
+                        "legal_clearance_not_claimed",
+                        "oma_does_not_retain_redistribute_or_publish_reference_pixels",
+                        "output_must_be_new_rendering_not_source_reproduction",
+                        "owner_accepts_external_reference_responsibility",
+                    ],
+                    "factual_dossier_fingerprint": dossier_fingerprint.hex(),
+                    "owner_user_id": str(owner_id),
+                    "packet_id": str(packet_id),
+                    "reference_count": 1,
+                    "scarce_evidence_basis": "prototype_photographs",
+                    "schema_version": 1,
+                    "subject_identity_version_id": str(subject.id),
+                    "uncertainty_summary": "Synthetic rare-vehicle reconstruction fixture.",
+                }
+                packet_evidence.update(
+                    {
+                        "owner_reference_attestation_version": 1,
+                        "owner_reference_attestation_fingerprint": (
+                            canonical_owner_reference_attestation_fingerprint(attestation_json)
+                        ),
+                        "owner_reference_attestation_json": attestation_json,
+                    }
+                )
         packet = R7GenerationPacket(
+            id=packet_id,
             job_id=job.id,
             subject_identity_version_id=subject.id,
             packet_version=1,
@@ -377,21 +437,27 @@ async def _graph(
             packet_json=packet_json,
             created_by_actor_id=actors[R7OperationKind.PACKET_RECORD].id,
             audit_correlation_id=uuid4(),
+            **packet_evidence,
         )
-        session.add_all([rights, packet])
-        await session.flush([rights, packet])
+        if evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING:
+            session.add_all([rights, packet])
+            await session.flush([rights, packet])
+        else:
+            session.add(packet)
+            await session.flush([packet])
         packet_audit = uuid4()
-        session.add(
-            R7GenerationPacketReference(
-                packet_id=packet.id,
-                source_reference_version_id=source.id,
-                rights_disposition_id=rights.id,
-                ordinal=1,
-                created_by_actor_id=actors[R7OperationKind.PACKET_RECORD].id,
-                audit_correlation_id=packet_audit,
+        if evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING:
+            session.add(
+                R7GenerationPacketReference(
+                    packet_id=packet.id,
+                    source_reference_version_id=source.id,
+                    rights_disposition_id=rights.id,
+                    ordinal=1,
+                    created_by_actor_id=actors[R7OperationKind.PACKET_RECORD].id,
+                    audit_correlation_id=packet_audit,
+                )
             )
-        )
-        await session.flush()
+            await session.flush()
         packet_actor = await session.get(R7OperationActor, actors[R7OperationKind.PACKET_RECORD].id)
         assert packet_actor is not None
         await repository.seal_generation_packet(
@@ -401,6 +467,20 @@ async def _graph(
             packet_id=packet.id,
             audit_correlation_id=packet_audit,
         )
+        if evidence_mode != R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING:
+            dossier_valid = await session.scalar(
+                text("SELECT r7h1_factual_dossier_is_valid(:packet_id)"),
+                {"packet_id": packet.id},
+            )
+            evidence_valid = await session.scalar(
+                text("SELECT r7h1_packet_evidence_is_valid(:packet_id)"),
+                {"packet_id": packet.id},
+            )
+            eligible = await session.scalar(
+                text("SELECT r7e_packet_is_eligible(:packet_id)"),
+                {"packet_id": packet.id},
+            )
+            assert (dossier_valid, evidence_valid, eligible) == (True, True, True)
         attempt = R7RenderAttempt(
             id=attempt_id,
             job_id=job.id,
@@ -433,6 +513,13 @@ async def _graph(
             model_version="v1",
             output_constraints=packet_json["output_constraints"],
             deadline_at=deadline,
+            evidence_mode=packet.evidence_mode,
+            evidence_mode_version=packet.evidence_mode_version,
+            factual_dossier_fingerprint=packet.factual_dossier_fingerprint,
+            owner_reference_attestation_fingerprint=(
+                packet.owner_reference_attestation_fingerprint
+            ),
+            owner_reference_attestation=packet.owner_reference_attestation_json,
         )
         bundle = api.build_provider_bundle(export_input)
         handoff = R7RenderHandoff(
@@ -463,10 +550,26 @@ async def _graph(
         handoff_id=handoff.id,
         subject_id=subject.id,
         packet_id=packet.id,
-        source_id=source.id,
-        source_checksum=source.reference_record_checksum,
-        rights_id=rights.id,
-        rights_fingerprint=rights.disposition_fingerprint,
+        source_id=(
+            source.id
+            if evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING
+            else None
+        ),
+        source_checksum=(
+            source.reference_record_checksum
+            if evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING
+            else None
+        ),
+        rights_id=(
+            rights.id
+            if evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING
+            else None
+        ),
+        rights_fingerprint=(
+            rights.disposition_fingerprint
+            if evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING
+            else packet.reference_set_fingerprint
+        ),
         facts=facts,
         bundle=bundle,
         owner_job_actor_id=actors[R7OperationKind.JOB_TRANSITION].id,
@@ -819,13 +922,22 @@ async def test_timeout_is_terminal_and_late_result_is_denied(
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize(
+    "evidence_mode",
+    [
+        R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING,
+        R7PacketEvidenceMode.RESEARCH_GROUNDED_TEXT_ONLY,
+        R7PacketEvidenceMode.OWNER_GUIDED_VISUAL_RECONSTRUCTION,
+    ],
+)
 async def test_exact_bytes_continue_through_r7c_and_normal_media_worker(
     r7_database,
     r7d_api: ModuleType,
     r7c_settings: Settings,
+    evidence_mode: str,
 ) -> None:
     storage = MemoryStorage()
-    graph = await _graph(r7_database, r7d_api)
+    graph = await _graph(r7_database, r7d_api, evidence_mode=evidence_mode)
     handoff_service = r7d_api.R7HandoffService(r7_database.sessions, storage, r7c_settings)
     handoff_command = r7d_api.R7HandoffCommand(graph.job_id, graph.attempt_id, graph.handoff_id)
     await handoff_service.dispatch(handoff_command)
@@ -932,16 +1044,20 @@ async def test_exact_bytes_continue_through_r7c_and_normal_media_worker(
             ),
         )
 
-    rights_fingerprint = r7_rights_set_fingerprint(
-        [
-            (
-                1,
-                graph.source_id,
-                graph.source_checksum,
-                graph.rights_id,
-                graph.rights_fingerprint,
-            )
-        ]
+    rights_fingerprint = (
+        r7_rights_set_fingerprint(
+            [
+                (
+                    1,
+                    graph.source_id,
+                    graph.source_checksum,
+                    graph.rights_id,
+                    graph.rights_fingerprint,
+                )
+            ]
+        )
+        if graph.source_id is not None
+        else graph.rights_fingerprint
     )
     qa_fingerprint = r7_qa_set_fingerprint(
         technical_qa_result_id=technical.id,
@@ -989,6 +1105,7 @@ async def test_exact_bytes_continue_through_r7c_and_normal_media_worker(
         assert media is not None
         assert media.content_sha256 == checksum
         assert media.content_sha256 == ingress.checksum
+        assert media.processing_status == "pending_review"
 
 
 @pytest.mark.integration

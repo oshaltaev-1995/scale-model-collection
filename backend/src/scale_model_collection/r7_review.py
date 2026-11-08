@@ -34,7 +34,6 @@ from scale_model_collection.models import (
 from scale_model_collection.r7_candidate_registration import (
     R7C_REGISTRATION_VERSION,
     r7_qa_set_fingerprint,
-    r7_rights_set_fingerprint,
 )
 from scale_model_collection.r7_media_recovery import canonical_sha256
 from scale_model_collection.r7_models import (
@@ -303,18 +302,9 @@ async def build_r7_review_context(
     except R7EligibilityError as exc:
         raise _review_error(exc) from exc
 
-    current_rights = r7_rights_set_fingerprint(
-        [
-            (
-                ordinal,
-                source.id,
-                source.reference_record_checksum,
-                rights.id,
-                rights.disposition_fingerprint,
-            )
-            for ordinal, source, rights in eligibility.reference_rows
-        ]
-    )
+    current_rights = eligibility.packet.reference_set_fingerprint
+    if current_rights is None:  # guarded by the shared eligibility boundary
+        raise R7ReviewError("rights_set_fingerprint_mismatch")
     current_qa = r7_qa_set_fingerprint(
         technical_qa_result_id=technical.id,
         technical_outcome=technical.outcome,

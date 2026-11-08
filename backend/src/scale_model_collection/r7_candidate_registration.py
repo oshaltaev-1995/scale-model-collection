@@ -523,18 +523,9 @@ class R7CandidateRegistrationService:
                 code = "qa_not_eligible" if exc.code == "qa_not_current" else exc.code
                 raise R7CandidateRegistrationError(code) from exc
             public_attribution = eligibility.public_attribution
-            computed_rights = r7_rights_set_fingerprint(
-                [
-                    (
-                        ordinal,
-                        source.id,
-                        source.reference_record_checksum,
-                        rights.id,
-                        rights.disposition_fingerprint,
-                    )
-                    for ordinal, source, rights in eligibility.reference_rows
-                ]
-            )
+            computed_rights = eligibility.packet.reference_set_fingerprint
+            if computed_rights is None:  # guarded by the shared eligibility boundary
+                raise R7CandidateRegistrationError("rights_set_fingerprint_mismatch")
             if (
                 computed_rights != eligibility.packet.reference_set_fingerprint
                 or computed_rights != command.rights_set_fingerprint
@@ -856,18 +847,9 @@ class R7CandidateRegistrationService:
         except R7EligibilityError as exc:
             code = "qa_not_eligible" if exc.code == "qa_not_current" else exc.code
             raise R7CandidateRegistrationError(code) from exc
-        current_rights = r7_rights_set_fingerprint(
-            [
-                (
-                    ordinal,
-                    source.id,
-                    source.reference_record_checksum,
-                    rights.id,
-                    rights.disposition_fingerprint,
-                )
-                for ordinal, source, rights in eligibility.reference_rows
-            ]
-        )
+        current_rights = eligibility.packet.reference_set_fingerprint
+        if current_rights is None:  # guarded by the shared eligibility boundary
+            raise R7CandidateRegistrationError("rights_set_fingerprint_mismatch")
         if (
             current_rights != packet.reference_set_fingerprint
             or current_rights != command.rights_set_fingerprint

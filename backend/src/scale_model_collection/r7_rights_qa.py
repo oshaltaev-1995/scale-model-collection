@@ -34,11 +34,13 @@ from scale_model_collection.r7_media_recovery import (
     R7FoundationRepository,
     R7OperationKind,
     R7OperationRequest,
+    R7PacketEvidenceMode,
     R7ResourceKind,
     canonical_json_bytes,
-    canonical_packet_reference_set_fingerprint,
+    canonical_packet_evidence_fingerprint,
     canonical_sha256,
     canonical_source_url,
+    validate_packet_evidence_binding,
 )
 from scale_model_collection.r7_models import (
     R7ExternalResultReceipt,
@@ -1303,6 +1305,17 @@ async def validate_r7_packet_eligibility(
         or packet.seal_audit_correlation_id is None
     ):
         raise R7EligibilityError("packet_seal_invalid")
+    try:
+        validate_packet_evidence_binding(
+            packet=packet,
+            subject_id=subject.id,
+            subject_identity_fingerprint=subject.identity_fingerprint,
+            subject_facts=subject.identity_json,
+            expected_item_facts_fingerprint=job.expected_item_facts_fingerprint,
+            authorized_owner_user_id=job.authorized_owner_user_id,
+        )
+    except R7Conflict as exc:
+        raise R7EligibilityError("packet_evidence_invalid") from exc
     refs = list(
         (
             await session.execute(
@@ -1325,8 +1338,10 @@ async def validate_r7_packet_eligibility(
             )
         ).all()
     )
-    if not refs:
+    if packet.evidence_mode == R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING and not refs:
         raise R7EligibilityError("rights_not_eligible")
+    if packet.evidence_mode != R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING and refs:
+        raise R7EligibilityError("packet_evidence_invalid")
     fingerprint_rows: list[tuple[int, UUID, bytes, UUID, bytes]] = []
     for ordinal, source, rights in refs:
         if (
@@ -1392,7 +1407,20 @@ async def validate_r7_packet_eligibility(
                 rights.disposition_fingerprint,
             )
         )
-    current_rights_fingerprint = canonical_packet_reference_set_fingerprint(fingerprint_rows)
+    try:
+        current_rights_fingerprint = canonical_packet_evidence_fingerprint(
+            evidence_mode=packet.evidence_mode,
+            evidence_mode_version=packet.evidence_mode_version,
+            platform_reference_pixels_supplied=packet.platform_reference_pixels_supplied,
+            owner_external_reference_use_declared=packet.owner_external_reference_use_declared,
+            factual_dossier_fingerprint=packet.factual_dossier_fingerprint,
+            owner_reference_attestation_fingerprint=(
+                packet.owner_reference_attestation_fingerprint
+            ),
+            membership_rows=fingerprint_rows,
+        )
+    except R7Conflict as exc:
+        raise R7EligibilityError("packet_evidence_invalid") from exc
     if current_rights_fingerprint != packet.reference_set_fingerprint:
         raise R7EligibilityError("packet_reference_fingerprint_mismatch")
     reference_rows = tuple((ordinal, source, rights) for ordinal, source, rights in refs)

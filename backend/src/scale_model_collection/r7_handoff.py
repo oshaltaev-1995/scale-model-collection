@@ -48,6 +48,7 @@ from scale_model_collection.r7_media_recovery import (
     R7JobState,
     R7OperationKind,
     R7OperationRequest,
+    R7PacketEvidenceMode,
     R7ResourceKind,
     canonical_json_bytes,
     canonical_sha256,
@@ -72,6 +73,7 @@ from scale_model_collection.security import decrypt_job_payload, encrypt_job_pay
 from scale_model_collection.storage import ObjectStorage, StorageError, StorageNotFound
 
 R7D_PROTOCOL_VERSION: Final = "r7d-handoff-v1"
+R7D_EVIDENCE_PROTOCOL_VERSION: Final = "r7d-handoff-evidence-v1"
 R7D_RESULT_JOB_KIND: Final = "r7_result_ingress"
 R7D_INTERACTIVE_PROVIDER: Final = "interactive_file_v1"
 R7D_STUB_PROVIDER: Final = "deterministic_stub_v1"
@@ -163,6 +165,11 @@ class R7ProviderExportInput:
     model_version: str
     output_constraints: Mapping[str, object]
     deadline_at: datetime
+    evidence_mode: str = R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING
+    evidence_mode_version: int = 1
+    factual_dossier_fingerprint: bytes | None = None
+    owner_reference_attestation_fingerprint: bytes | None = None
+    owner_reference_attestation: Mapping[str, object] | None = None
 
 
 @dataclass(frozen=True)
@@ -490,6 +497,70 @@ def _utc_deadline(value: datetime) -> str:
     return value.astimezone(UTC).isoformat(timespec="microseconds").replace("+00:00", "Z")
 
 
+def _owner_attestation_document(value: Mapping[str, object] | None) -> dict[str, object]:
+    if value is None:
+        raise R7HandoffError("provider_bundle_schema_invalid")
+    if set(value) != {
+        "catalogue_item_facts_fingerprint",
+        "declarations",
+        "factual_dossier_fingerprint",
+        "owner_user_id",
+        "packet_id",
+        "reference_count",
+        "scarce_evidence_basis",
+        "schema_version",
+        "subject_identity_version_id",
+        "uncertainty_summary",
+    }:
+        raise R7HandoffError("provider_bundle_schema_invalid")
+    declarations = value.get("declarations")
+    if not isinstance(declarations, list) or any(
+        not isinstance(item, str) for item in declarations
+    ):
+        raise R7HandoffError("provider_bundle_schema_invalid")
+    reference_count = value.get("reference_count")
+    schema_version = value.get("schema_version")
+    if (
+        isinstance(reference_count, bool)
+        or not isinstance(reference_count, int)
+        or reference_count not in {1, 2}
+        or isinstance(schema_version, bool)
+        or schema_version != 1
+    ):
+        raise R7HandoffError("provider_bundle_schema_invalid")
+    return {
+        "declarations": sorted(_bounded_string(item, maximum=100) for item in declarations),
+        "reference_count": reference_count,
+        "scarce_evidence_basis": _bounded_string(value.get("scarce_evidence_basis"), maximum=48),
+        "schema_version": schema_version,
+        "uncertainty_summary": _bounded_string(value.get("uncertainty_summary"), maximum=500),
+    }
+
+
+def _contains_external_reference_material(value: object) -> bool:
+    if isinstance(value, Mapping):
+        forbidden_keys = {
+            "private_media",
+            "reference_bytes",
+            "retained_asset",
+            "source_url",
+            "storage_key",
+        }
+        return any(
+            str(key).casefold() in forbidden_keys or _contains_external_reference_material(item)
+            for key, item in value.items()
+        )
+    if isinstance(value, (list, tuple)):
+        return any(_contains_external_reference_material(item) for item in value)
+    if isinstance(value, str):
+        normalized = value.casefold()
+        return any(
+            marker in normalized
+            for marker in ("data:image/", "file://", "http://", "https://", "s3://")
+        )
+    return False
+
+
 def build_provider_bundle(value: R7ProviderExportInput) -> R7ProviderBundle:
     """Build the only provider-visible representation from a recursive positive schema."""
 
@@ -506,7 +577,7 @@ def build_provider_bundle(value: R7ProviderExportInput) -> R7ProviderBundle:
     granularity = _bounded_string(value.prototype_granularity, maximum=32)
     if granularity not in {"exact_modification", "base_vehicle", "vehicle_family"}:
         raise R7HandoffError("provider_bundle_schema_invalid")
-    document = {
+    document: dict[str, object] = {
         "attempt_id": str(value.attempt_id),
         "content_kind": content_kind,
         "deadline": _utc_deadline(value.deadline_at),
@@ -524,6 +595,29 @@ def build_provider_bundle(value: R7ProviderExportInput) -> R7ProviderBundle:
         "request_idempotency_token": str(value.request_idempotency_key),
         "subject_facts": _subject_document(value.subject_facts),
     }
+    if value.evidence_mode != R7PacketEvidenceMode.LICENSED_VISUAL_CONDITIONING:
+        if value.evidence_mode_version != 1 or value.factual_dossier_fingerprint is None:
+            raise R7HandoffError("provider_bundle_schema_invalid")
+        document["evidence_mode"] = value.evidence_mode
+        document["evidence_mode_version"] = value.evidence_mode_version
+        document["factual_dossier_fingerprint"] = _require_digest(value.factual_dossier_fingerprint)
+        document["protocol_version"] = R7D_EVIDENCE_PROTOCOL_VERSION
+        if value.evidence_mode == R7PacketEvidenceMode.OWNER_GUIDED_VISUAL_RECONSTRUCTION:
+            if (
+                value.provider != R7D_INTERACTIVE_PROVIDER
+                or value.owner_reference_attestation_fingerprint is None
+            ):
+                raise R7HandoffError("owner_guided_interactive_required")
+            document["owner_reference_attestation"] = _owner_attestation_document(
+                value.owner_reference_attestation
+            )
+            document["owner_reference_attestation_fingerprint"] = _require_digest(
+                value.owner_reference_attestation_fingerprint
+            )
+        elif value.evidence_mode != R7PacketEvidenceMode.RESEARCH_GROUNDED_TEXT_ONLY:
+            raise R7HandoffError("provider_bundle_schema_invalid")
+        if _contains_external_reference_material(document):
+            raise R7HandoffError("provider_bundle_reference_material_denied")
     body = canonical_json_bytes(document)
     if len(body) > R7D_MAX_BUNDLE_BYTES:
         raise R7HandoffError("provider_bundle_limit_exceeded")
@@ -713,6 +807,11 @@ async def _context(
             raise R7HandoffError(exc.code) from exc
     if handoff.provider not in R7D_ALLOWED_PROVIDERS:
         raise R7HandoffError("provider_not_allowed")
+    if (
+        packet.evidence_mode == R7PacketEvidenceMode.OWNER_GUIDED_VISUAL_RECONSTRUCTION
+        and handoff.provider != R7D_INTERACTIVE_PROVIDER
+    ):
+        raise R7HandoffError("owner_guided_interactive_required")
     if (handoff.provider == R7D_INTERACTIVE_PROVIDER and handoff.handoff_mode != "interactive") or (
         handoff.provider == R7D_STUB_PROVIDER and handoff.handoff_mode != "external"
     ):
@@ -737,6 +836,13 @@ async def _context(
             model_version=handoff.model_version,
             output_constraints=cast(dict[str, object], packet.packet_json["output_constraints"]),
             deadline_at=handoff.deadline_at,
+            evidence_mode=packet.evidence_mode,
+            evidence_mode_version=packet.evidence_mode_version,
+            factual_dossier_fingerprint=packet.factual_dossier_fingerprint,
+            owner_reference_attestation_fingerprint=(
+                packet.owner_reference_attestation_fingerprint
+            ),
+            owner_reference_attestation=packet.owner_reference_attestation_json,
         )
     )
     if handoff.request_fingerprint != bundle.checksum:

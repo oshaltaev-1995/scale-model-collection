@@ -35,6 +35,8 @@ from scale_model_collection.r7_models import (
     R7SubjectIdentityVersion,
 )
 
+_LIBPQ_TARGET_OVERRIDES = ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE")
+
 
 @dataclass(frozen=True)
 class FixtureIdentity:
@@ -401,6 +403,13 @@ async def _verify(database: Database, packet_id: UUID) -> dict[str, object]:
 def _validated_database_url(command: str) -> str:
     if os.environ.get("SMC_ENVIRONMENT") != "test":
         raise RuntimeError("INFRA-2B fixture requires SMC_ENVIRONMENT=test")
+    conflicting = [
+        variable for variable in _LIBPQ_TARGET_OVERRIDES if os.environ.get(variable, "").strip()
+    ]
+    if conflicting:
+        raise RuntimeError(
+            "INFRA-2B fixture client target override is not allowed: " + ", ".join(conflicting)
+        )
     raw_url = os.environ.get("SMC_DATABASE_URL", "")
     try:
         parsed = make_url(raw_url)

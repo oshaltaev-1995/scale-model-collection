@@ -34,6 +34,7 @@ _COMPOSE_TARGET_VARIABLES = (
     "COMPOSE_PROFILES",
     "COMPOSE_PROJECT_NAME",
 )
+_BUILDX_TARGET_VARIABLES = ("BUILDX_BUILDER",)
 
 _EXPECTED_COMPOSE_ENVIRONMENT: dict[str, dict[str, str]] = {
     "backup-tool": {
@@ -173,6 +174,9 @@ def _require_local_unix_endpoint(endpoint: str) -> str:
 
 
 def _validated_docker_environment(source: dict[str, str]) -> dict[str, str]:
+    metadata_source = source.copy()
+    for variable in _BUILDX_TARGET_VARIABLES:
+        metadata_source.pop(variable, None)
     host = source.get("DOCKER_HOST", "").strip()
     context = source.get("DOCKER_CONTEXT", "").strip()
     if host and context:
@@ -188,10 +192,36 @@ def _validated_docker_environment(source: dict[str, str]) -> dict[str, str]:
         )
     if host:
         _require_local_unix_endpoint(host)
-        return {"DOCKER_HOST": host}
+        if host != "unix:///var/run/docker.sock":
+            raise RuntimeError(
+                "local INFRA-2B requires a validated Docker context for a nonstandard unix socket"
+            )
+        metadata_environment = metadata_source.copy()
+        for variable in _DOCKER_TARGET_VARIABLES:
+            metadata_environment.pop(variable, None)
+        raw_endpoint = _run(
+            "docker",
+            "context",
+            "inspect",
+            "default",
+            "--format",
+            "{{json .Endpoints.docker.Host}}",
+            environment=metadata_environment,
+        ).strip()
+        try:
+            default_endpoint = json.loads(raw_endpoint)
+        except json.JSONDecodeError as error:
+            raise RuntimeError(
+                "local INFRA-2B default Docker context metadata is invalid"
+            ) from error
+        if default_endpoint != host:
+            raise RuntimeError(
+                "local INFRA-2B Linux socket does not match the default Docker context"
+            )
+        return {"DOCKER_CONTEXT": "default"}
 
     if not context:
-        context = _run("docker", "context", "show", environment=source).strip()
+        context = _run("docker", "context", "show", environment=metadata_source).strip()
     if not re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", context):
         raise RuntimeError("local INFRA-2B Docker context name is invalid")
     raw_endpoint = _run(
@@ -201,7 +231,7 @@ def _validated_docker_environment(source: dict[str, str]) -> dict[str, str]:
         context,
         "--format",
         "{{json .Endpoints.docker.Host}}",
-        environment=source,
+        environment=metadata_source,
     ).strip()
     try:
         endpoint = json.loads(raw_endpoint)
@@ -242,7 +272,11 @@ def _environment(root: Path, *, expected_revision: str) -> dict[str, str]:
     source_environment = os.environ.copy()
     docker_environment = _validated_docker_environment(source_environment)
     environment = source_environment.copy()
-    for variable in (*_DOCKER_TARGET_VARIABLES, *_COMPOSE_TARGET_VARIABLES):
+    for variable in (
+        *_DOCKER_TARGET_VARIABLES,
+        *_COMPOSE_TARGET_VARIABLES,
+        *_BUILDX_TARGET_VARIABLES,
+    ):
         environment.pop(variable, None)
     environment.update(docker_environment)
     environment["P713_BACKUP_REPOSITORY"] = LOCAL_BACKUP_REPOSITORY
@@ -395,17 +429,25 @@ def _compose_fixture(
 def _start_isolated_services(
     compose: tuple[str, ...], environment: dict[str, str]
 ) -> None:
+    builder = environment.get("DOCKER_CONTEXT", "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", builder):
+        raise RuntimeError("local INFRA-2B build requires the validated local Docker context")
+    build_environment = environment.copy()
+    build_environment.pop("BUILDX_BUILDER", None)
     _run(
         *compose,
         "--profile",
         "verify",
         "build",
-        environment=environment,
+        "--builder",
+        builder,
+        environment=build_environment,
         capture=False,
     )
     _run(
         *compose,
         "up",
+        "--no-build",
         "-d",
         "--wait",
         "source-db",
@@ -413,7 +455,7 @@ def _start_isolated_services(
         "source-storage",
         "backup-storage",
         "restore-storage",
-        environment=environment,
+        environment=build_environment,
         capture=False,
     )
 

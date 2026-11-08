@@ -75,7 +75,16 @@ def test_local_linux_docker_socket_is_allowed_and_pinned(
 ) -> None:
     namespace = _local_drill()
     calls: list[tuple[str, ...]] = []
-    namespace["_environment"].__globals__["_run"] = _fake_local_process(calls)
+
+    def run(*arguments: str, **_kwargs: object) -> str:
+        calls.append(tuple(arguments))
+        if arguments[:3] == ("docker", "context", "inspect"):
+            return json.dumps("unix:///var/run/docker.sock") + "\n"
+        if arguments[:3] == ("git", "rev-parse", "HEAD"):
+            return "synthetic-commit\n"
+        raise AssertionError(f"unexpected process boundary: {arguments!r}")
+
+    namespace["_environment"].__globals__["_run"] = run
     monkeypatch.setenv("DOCKER_HOST", "unix:///var/run/docker.sock")
     monkeypatch.delenv("DOCKER_CONTEXT", raising=False)
 
@@ -84,9 +93,16 @@ def test_local_linux_docker_socket_is_allowed_and_pinned(
         expected_revision="20261108_0077",
     )
 
-    assert environment["DOCKER_HOST"] == "unix:///var/run/docker.sock"
-    assert "DOCKER_CONTEXT" not in environment
-    assert not any(arguments[:2] == ("docker", "context") for arguments in calls)
+    assert environment["DOCKER_CONTEXT"] == "default"
+    assert "DOCKER_HOST" not in environment
+    assert (
+        "docker",
+        "context",
+        "inspect",
+        "default",
+        "--format",
+        "{{json .Endpoints.docker.Host}}",
+    ) in calls
 
 
 @pytest.mark.parametrize(
@@ -369,6 +385,7 @@ def test_restore_fixture_rejects_unsafe_target_before_database_construction(
             raise AssertionError("Database constructor reached for rejected fixture target")
 
     namespace["_run"].__globals__["Database"] = DatabaseBomb
+    _clear_pg_target_overrides(monkeypatch)
     monkeypatch.setenv("SMC_ENVIRONMENT", environment_name)
     monkeypatch.setenv("SMC_DATABASE_URL", database_url)
     arguments = argparse.Namespace(command=command, packet_id=uuid4())
@@ -422,6 +439,7 @@ def test_restore_fixture_allows_only_exact_command_target(
     globals_["Database"] = FakeDatabase
     globals_["_seed"] = seed
     globals_["_verify"] = verify
+    _clear_pg_target_overrides(monkeypatch)
     monkeypatch.setenv("SMC_ENVIRONMENT", "test")
     monkeypatch.setenv("SMC_DATABASE_URL", database_url)
 

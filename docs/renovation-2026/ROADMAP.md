@@ -381,8 +381,8 @@ review retained its evidence but did not accept commit-time authority, original-
 deferred-result/background and null-version storage boundaries. R7G.3 corrected those bounded
 findings at final tested source `5effca2...`, but independent review found that generic
 background-job retention collided with its durable R7 authority rows. R7G.4 at final tested source
-`0285141...` excludes those rows from generic pruning without weakening their trigger/FK;
-independent R7G.4 acceptance is pending. The operator-assisted
+`0285141...` excludes those rows from generic pruning without weakening their trigger/FK and is
+independently accepted with cumulative R7G at `b394073...`. The operator-assisted
 `interactive_file_v1`/local-stub boundary still makes no provider call, adds no credentials and
 creates no product/publication effect. The authoritative contract is
 [R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
@@ -421,20 +421,22 @@ The bounded sequence is:
    with an exact-key absence postcondition. Garage and unversioned/suspended S3 fail closed with a
    visible residual. R7G.4 retains both ordinary retention and durable R7 evidence by excluding
    non-null authority payloads from generic pruning; direct deletion remains blocked. Sole/current
-   head remains unchanged `20261103_0076`; independent R7G.4 acceptance is pending.
-8. **R7H — Controlled non-production pilot.** At most 10 isolated subjects; no production or real
-   Catalogue mutation; cover successful modes, correction, cancellation and manual fallback.
+   head remains unchanged `20261103_0076`; R7G.4/cumulative R7G are independently accepted at
+   `b394073...`.
+8. **R7H — Controlled non-production pilot (`NEEDS FIX`).** Owner authorized at most eight
+   isolated subjects. Mandatory P2 stopped before handoff because the accepted text-only contract
+   permits no generation-input references while application/schema sealing requires at least one.
+   R7H.1 must align the versioned evidence mode before the complete pilot is rerun.
 9. **R7I — Cumulative R7 acceptance.** Reconcile the exact cumulative SHA and stop for independent
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
-separate authorization. R7H remains blocked until R7G.4 is independently accepted and the Owner
-gives a separate explicit at-most-10-subject pilot authorization. Its preflight must also prove an
-exact synthetic/non-production subject allowlist, accepted rights dispositions with no open legal-
-review cases, approved provider/DPA/retention/privacy terms, isolated credentials/storage and an
-exact zero-residual cleanup plan. Future SHAs are recorded by those authorizations rather than
-invented in R7A. A provider/legal blocker blocks the affected operation or stage and is reported
-explicitly; it does not silently turn the Owner's inclusion decision into `DEFER R7`.
+separate authorization. R7G.4 and cumulative R7G are accepted; the authorized R7H pilot found the
+P2 text-only evidence-mode mismatch and stopped with `NEEDS FIX`. R7H.1 requires separate
+authorization and acceptance, followed by a complete R7H rerun with the same synthetic allowlist,
+rights, isolation and zero-residual boundaries. Future SHAs are recorded by those authorizations
+rather than invented in R7A. A provider/legal/technical blocker blocks the affected operation or
+stage and is reported explicitly; it does not silently change the Owner's inclusion decision.
 
 ## Cross-package invariants
 

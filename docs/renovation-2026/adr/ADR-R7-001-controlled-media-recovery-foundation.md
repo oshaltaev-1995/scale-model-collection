@@ -1,6 +1,6 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH CORRECTED R7F/R7F.1 ACCEPTED; R7G/R7G.1/R7G.3 NEEDS FIX; R7G.2 UNACCEPTED; CORRECTED LOCALLY BY R7G.4; R7G.4 PENDING INDEPENDENT ACCEPTANCE**
+Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H NEEDS FIX ON TEXT-ONLY EVIDENCE-MODE PARITY**
 Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
 Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.4
@@ -46,6 +46,9 @@ R7G.3 final tested source: `5effca2b8c86987e78d443a4f442f8a3e8a15c65`
 R7G.4 base: `a61b785fd8eda1e7a32d0d32383706a31401686c`
 R7G.4 committed RED: `e4ff8f3b72516606654819ad89f447024df5542a`
 R7G.4 implementation/final tested source: `02851417cfbd2a34393a369293bdb16b5320b8f7`
+R7G.4 independently accepted checkpoint / R7H base:
+`b394073ba05f4eabc859e1169877312066467607`
+R7H pilot harness/reproduction: `b690720cc5e9c4bd0679b56809847778f0ce7ad9`
 
 ## Context
 
@@ -453,15 +456,16 @@ and create no Owner product effect.
 - R7G.1: independent `NEEDS FIX`; historical local evidence retained.
 - R7G.2: evidence retained; implementation not independently accepted.
 - R7G.3: historical local `PASS`; independent `NEEDS FIX` for the generic retention collision.
-- R7G.4: locally complete; independent acceptance pending.
-- R7H: controlled non-production pilot.
+- R7G.4: independently accepted with cumulative R7G at `b394073...`.
+- R7H: `NEEDS FIX`; mandatory text-only success cannot pass the minimum-reference seal.
+- R7H.1: separately gated application/schema parity correction; not authorized by R7H.
 - R7I: cumulative acceptance.
 
-No live provider/generator adapter, pilot or automatic product/publication effect is part of
-R7G.4. R7H additionally requires independent R7G.4 acceptance, separate explicit at-most-10-
-subject authorization, an exact synthetic/non-production allowlist, eligible rights with no open
-legal-review cases, approved provider/DPA/retention/privacy terms, isolated credentials/storage and
-an exact zero-residual cleanup plan.
+R7H authorization allowed at most eight isolated subjects and no live provider/research or
+publication effect. Its P2 reproduction proves zero downstream effect but also establishes that
+the accepted `research_grounded_text_only` mode is absent from the current seal/eligibility
+implementation. R7H.1 must preserve reference-backed rights gates while adding explicit versioned
+text-only evidence semantics before the complete pilot can be rerun.
 
 ## Consequences
 

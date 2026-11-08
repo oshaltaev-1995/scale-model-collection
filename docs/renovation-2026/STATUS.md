@@ -4,18 +4,18 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7G.4 Durable R7 authority-job retention and worker-maintenance closeout —
-locally implemented on `codex/renovation-r7g4` from exact R7G.3 documentation SHA
-`a61b785fd8eda1e7a32d0d32383706a31401686c`. R7G.3 retains its historical local `PASS`, while
-independent review records `NEEDS FIX` because generic 30/90-day background-job pruning selected
-durable exact R7 authority jobs and could abort worker startup before registration. Committed
-R7G.4 RED is `e4ff8f3b72516606654819ad89f447024df5542a`; implementation and final tested application/tests
-source is `02851417cfbd2a34393a369293bdb16b5320b8f7`. Both ordinary terminal-job pruning predicates
-now exclude non-null `r7_authority_payload`; normal retention still runs, while exact R7 authority
-history remains protected by the unchanged trigger/FK and is reserved for a future separately
-audited whole-graph archival policy. Sole/current Alembic remains unchanged `20261103_0076`.
-Owner has decided that R7 is included in the next accumulated release. R7G.4 independent
-acceptance is pending; stop boundary active.
+**Current package:** R7H Controlled Non-Production Pilot — `NEEDS FIX` on
+`codex/renovation-r7h` from exact independently accepted R7G.4 checkpoint
+`b394073ba05f4eabc859e1169877312066467607`; inherited accepted application/tests
+`02851417cfbd2a34393a369293bdb16b5320b8f7`. R7G.4 and cumulative R7G are independently accepted.
+The mandatory P2 `research_grounded_text_only` pilot case is blocked before handoff: authoritative
+domain/pilot contracts permit no generation-input pixels, while Python packet sealing, rights/QA
+eligibility and PostgreSQL migration constraints require at least one reference membership.
+Committed test-only reproduction `b690720cc5e9c4bd0679b56809847778f0ce7ad9` proves the normal
+service rejection and independent database denial with zero handoff, media, storage, provider or
+publication effect. Per the authorized pilot stop rule, no foundation fix was made and P1/P3–P8
+were not continued. Sole/current Alembic remains unchanged `20261103_0076`. R7H.1 requires
+separate authorization; R7I remains unstarted.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -113,11 +113,10 @@ findings at final tested source `5effca2...`, but independent review then found 
 retention collision. R7G.4 corrects only that delayed worker-maintenance boundary at final tested
 source `0285141...`; independent acceptance remains pending; not merged or deployed
 
-**Next gate:** independent acceptance of the exact R7G.4 checkpoint. R7H requires that acceptance,
-a separate explicit pilot authorization, an exact synthetic/non-production subject allowlist,
-accepted rights dispositions with no open legal-review cases, and approved interactive-provider
-retention/privacy terms. R8, cumulative R7 acceptance, accumulated-candidate assembly, release and
-deployment are not authorized
+**Next gate:** a separately authorized R7H.1 correction must align the explicit text-only evidence
+mode across Python and PostgreSQL without weakening reference-backed rights gates, then receive
+independent acceptance before the full P1–P8 R7H pilot is rerun. R7I, R8, cumulative R7 acceptance,
+accumulated-candidate assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -2412,6 +2411,33 @@ R7G.4 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is un
 separate explicit pilot authorization and the qualified preflight already recorded by the
 programme.
 
+Independent review subsequently accepted R7G.4 and cumulative R7G at exact checkpoint
+`b394073ba05f4eabc859e1169877312066467607`, including the authentic RED/green retention evidence,
+worker startup, cumulative backend gates, unchanged frontend provenance and exact cleanup.
+
+## R7H Controlled non-production pilot
+
+The Owner authorized R7H from exact accepted checkpoint `b394073...`, with a maximum of eight
+isolated synthetic subjects, no live provider/research, no publication and no application/schema
+correction inside the pilot. The first mandatory positive case, P2, exposed a contract gap:
+`research_grounded_text_only` is explicitly permitted without generation-input pixels by the
+domain/pilot contract, but current packet sealing and rights/QA code reject an empty reference set,
+and migration `0072` independently requires at least one packet-reference membership.
+
+Test-only reproduction `b690720...` uses the normal repository service and real isolated
+PostgreSQL. Required P2 success is RED (`1 failed`); a separate final postcondition test passes
+while the required-success test remains expected-failure (`1 passed / 1 xfailed`). PostgreSQL also
+rejects the direct negative constraint probe. Two synthetic instances of one logical P2 case were
+used, below the hard limit of eight. Handoffs, results, QA, registrations, CatalogueMedia,
+background jobs, source/rights rows, storage mutations, provider/research calls and publication
+operations all remain zero after fixture teardown.
+
+R7H is `NEEDS FIX`. P1/P3–P8 and the browser/full-suite campaign were deliberately not continued
+after the mandatory foundation blocker. A bounded R7H.1 must version and align a text-only evidence
+mode across application and database while retaining mandatory rights-qualified references for
+visual-conditioning modes. No R7H.1 implementation is authorized here. Production is unchanged,
+`NOT TESTED` and `NOT DEPLOYED`; R7I and R8 remain unstarted.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2462,10 +2488,10 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7G.4 and normal branch push. Independent R7G.4 acceptance is the next gate. R7H requires
-that acceptance, a separate explicit at-most-10-subject pilot authorization and the qualified
-rights/provider/privacy/storage/cleanup preflight recorded above. R7I, R8, accumulated-candidate
-assembly, merge, release and deployment are not authorized automatically.
+Stop after R7H and normal branch push. R7G.4 and cumulative R7G are independently accepted, but
+R7H is `NEEDS FIX`. The next gate is a separately authorized and independently accepted R7H.1
+application/schema correction followed by a complete rerun of the controlled P1–P8 pilot. R7I,
+R8, accumulated-candidate assembly, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

@@ -17,8 +17,9 @@
 | `SHA256SUMS` | Payload hashes, excluding itself and the archive. |
 
 The ZIP and external checksum file live beside the evidence directory. The external ZIP SHA-256 is
-not embedded in the ZIP, avoiding a circular hash. All payload hashes are verified after extracting
-the final archive into a new temporary directory.
+`a8a41d1e32368fe8bbbd63c82144a72f4b37f83764d4d01656ea7f98e859fdcf`. It is not embedded in
+the ZIP, avoiding a circular hash. All 14 payload hashes were verified after extracting the final
+archive into a new temporary directory; the temporary directory was then moved to Trash.
 
 ## Executed versus inherited
 

@@ -139,6 +139,14 @@ The `smc-r8a` containers, named volumes and network were removed after the check
 were verified free. No production, shared development database, real Catalogue/media or user data
 was read or mutated. No provider/model/research call was made.
 
+Evidence was snapshotted at documentation commit
+`6cd98d55edc8f378d21c4ea5bac0895df2b9e660` into
+`artifacts/renovation-2026/R8A-20261108-01-evidence.zip`. Its external SHA-256 is
+`a8a41d1e32368fe8bbbd63c82144a72f4b37f83764d4d01656ea7f98e859fdcf`; all 14 payload hashes
+were verified after separate extraction. This final report/checksum note is the only intentional
+documentation delta after the evidence snapshot; the final pushed documentation SHA is recorded
+in the Git handoff and final response.
+
 **R8A LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE**  
 **INDEPENDENT ACCEPTANCE PENDING**  
 **R8B NOT STARTED**  

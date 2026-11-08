@@ -21,6 +21,11 @@ def _restore_fixture() -> dict[str, object]:
     return runpy.run_path(str(ROOT / "backend/scripts/infra2b_r7_restore_fixture.py"))
 
 
+def _clear_pg_target_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
+    for variable in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE"):
+        monkeypatch.delenv(variable, raising=False)
+
+
 def _fake_local_process(calls: list[tuple[str, ...]]):
     def run(*arguments: str, **_kwargs: object) -> str:
         calls.append(tuple(arguments))
@@ -202,6 +207,116 @@ def test_effective_compose_contract_accepts_only_package_owned_targets() -> None
         "network": "backup-test",
         "storage_targets": "source-storage/backup-storage/restore-storage",
     }
+
+
+@pytest.mark.parametrize("inherited_builder", ["foreign-builder", None])
+def test_local_build_pins_validated_context_over_environment_and_saved_builder(
+    inherited_builder: str | None,
+) -> None:
+    namespace = _local_drill()
+    calls: list[tuple[tuple[str, ...], dict[str, str]]] = []
+
+    def run(*arguments: str, **kwargs: object) -> str:
+        calls.append((tuple(arguments), dict(kwargs["environment"])))
+        return ""
+
+    namespace["_start_isolated_services"].__globals__["_run"] = run
+    environment = {"DOCKER_CONTEXT": "desktop-linux"}
+    if inherited_builder is not None:
+        environment["BUILDX_BUILDER"] = inherited_builder
+
+    namespace["_start_isolated_services"](
+        ("docker", "compose", "-p", "synthetic", "-f", "compose.backup-test.yaml"),
+        environment,
+    )
+
+    build_arguments, build_environment = calls[0]
+    assert build_arguments[-3:] == (
+        "build",
+        "--builder",
+        "desktop-linux",
+    )
+    assert "BUILDX_BUILDER" not in build_environment
+    assert inherited_builder not in build_arguments
+    assert "--no-build" in calls[1][0]
+
+
+@pytest.mark.parametrize(
+    ("command", "database_url"),
+    [
+        (
+            "seed",
+            "postgresql+psycopg://smc_migration:synthetic@source-db:5432/smc_p713_source_test",
+        ),
+        (
+            "verify",
+            "postgresql+psycopg://smc_migration:synthetic@restore-db:5432/smc_p713_restore_test",
+        ),
+    ],
+)
+def test_restore_fixture_rejects_pghostaddr_before_database_construction(
+    monkeypatch: pytest.MonkeyPatch,
+    command: str,
+    database_url: str,
+) -> None:
+    namespace = _restore_fixture()
+    database_constructions: list[str] = []
+
+    class DatabaseBomb:
+        def __init__(self, url: str) -> None:
+            database_constructions.append(url)
+            raise AssertionError("Database constructor reached with PGHOSTADDR")
+
+    namespace["_run"].__globals__["Database"] = DatabaseBomb
+    _clear_pg_target_overrides(monkeypatch)
+    monkeypatch.setenv("SMC_ENVIRONMENT", "test")
+    monkeypatch.setenv("SMC_DATABASE_URL", database_url)
+    monkeypatch.setenv("PGHOSTADDR", "192.0.2.10")
+
+    with pytest.raises(RuntimeError, match="client target override"):
+        asyncio.run(namespace["_run"](argparse.Namespace(command=command, packet_id=uuid4())))
+
+    assert database_constructions == []
+
+
+@pytest.mark.parametrize("command", ["seed", "verify"])
+@pytest.mark.parametrize("profile_variable", ["PGSERVICE", "PGSERVICEFILE"])
+def test_restore_fixture_rejects_pgservice_before_database_construction(
+    monkeypatch: pytest.MonkeyPatch,
+    command: str,
+    profile_variable: str,
+) -> None:
+    namespace = _restore_fixture()
+    database_constructions: list[str] = []
+
+    class DatabaseBomb:
+        def __init__(self, url: str) -> None:
+            database_constructions.append(url)
+            raise AssertionError("Database constructor reached with libpq service profile")
+
+    namespace["_run"].__globals__["Database"] = DatabaseBomb
+    _clear_pg_target_overrides(monkeypatch)
+    monkeypatch.setenv("SMC_ENVIRONMENT", "test")
+    monkeypatch.setenv(
+        "SMC_DATABASE_URL",
+        "postgresql+psycopg://smc_migration:synthetic@"
+        + (
+            "source-db:5432/smc_p713_source_test"
+            if command == "seed"
+            else "restore-db:5432/smc_p713_restore_test"
+        ),
+    )
+    monkeypatch.setenv(
+        profile_variable,
+        "foreign-service"
+        if profile_variable == "PGSERVICE"
+        else str(ROOT / "foreign.invalid.pgservice"),
+    )
+
+    with pytest.raises(RuntimeError, match="client target override"):
+        asyncio.run(namespace["_run"](argparse.Namespace(command=command, packet_id=uuid4())))
+
+    assert database_constructions == []
 
 
 @pytest.mark.parametrize(

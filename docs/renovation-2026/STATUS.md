@@ -4,17 +4,16 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7H.4 on `codex/renovation-r7h4` —
-`LOCAL PASS — cumulative R7H pending independent acceptance`. Independent review accepted the
-R7H.3 validator, local restore, historical upgrade, chronology, public projection and role work,
-but found its two test-only entry points insufficiently isolated. R7H.4 tested source
-`13e10ea27d3d4db77469bab6282ce311f0afc91e` pins and validates the local Docker/Compose/restic
-destination and rejects direct fixture DSNs before database construction. Committed RED is `9`
-expected failures; final affected tests are `48/48`; one actual package-owned INFRA-2B drill passes
-current `0077`, contradictory-metadata rejection, R7 trigger checks, historical `0076 -> 0077` and
-exact cleanup. Alembic remains sole/current `20261108_0077`. Historical R7H and the conditional
-R7H.1 rerun remain `NEEDS FIX`; R7H.3's broader gates are inherited without rerun.
-R7G.4/cumulative R7G remain independently accepted. R7I and R8 remain unstarted.
+**Current package:** R7H.5 on `codex/renovation-r7h5` —
+`LOCAL PASS — cumulative R7H pending independent acceptance`. Independent review retains R7H.4's
+local `PASS` and real restore but found two remaining client override paths. R7H.5 tested source
+`eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0` rejects `PGHOSTADDR`/`PGSERVICE*`
+before database construction and pins buildx to the built-in builder under the already validated
+local Docker context. Committed RED is `8` expected failures; final isolation/affected tests are
+`23/23` and `56/56`; one final package-owned INFRA-2B drill passes current `0077`,
+contradictory-metadata rejection, R7 trigger checks, historical `0076 -> 0077` and exact cleanup.
+Alembic remains sole/current `20261108_0077`. Broader R7H.4/R7H.3 gates are inherited without
+rerun. R7G.4/cumulative R7G remain independently accepted. R7I and R8 remain unstarted.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -113,7 +112,7 @@ retention collision. R7G.4 corrects only that delayed worker-maintenance boundar
 source `0285141...`; R7G.4/cumulative R7G are independently accepted at `b394073...`; not merged
 or deployed
 
-**Next gate:** independent acceptance of R7H.4/cumulative R7H. Only after that acceptance and a
+**Next gate:** independent acceptance of R7H.5/cumulative R7H. Only after that acceptance and a
 separate authorization may R7I cumulative acceptance begin. R8, accumulated-candidate assembly,
 release and deployment are not authorized
 
@@ -2541,6 +2540,25 @@ frontend, factory, publication and dependency surfaces are unchanged. R7H.4 is
 `LOCAL PASS — cumulative R7H pending independent acceptance`. Production and Cloud.ru remain
 `NOT TESTED / NOT DEPLOYED`; R7I and R8 are not started.
 
+## R7H.5 PostgreSQL-client and buildx isolation
+
+Independent review retained R7H.4's local `PASS` and actual restore but found two remaining
+override paths: libpq's `PGHOSTADDR`/service profile could redirect the direct fixture after URL
+validation, and Compose build could use an environment or saved foreign buildx builder.
+
+R7H.5 starts at exact R7H.4 documentation SHA `d1e04ae...`. Committed RED `ed90eac...`
+reproduces eight cases through stubbed process/database boundaries. Final tested source
+`eaee99d...` rejects the three libpq variables before `Database`, explicitly scopes Docker to
+the validated local context, selects its built-in `default` builder and uses `up --no-build`.
+The foreign builder is neither inspected nor contacted.
+
+Directed tests are `8/8`, complete isolation `23/23`, and the final affected selection `56/56`.
+The final isolated PostgreSQL/Garage/restic drill passes current `0077`, metadata-conflict denial,
+R7 trigger/function/constraint checks and historical `0076 -> 0077`; cleanup leaves zero package
+containers, volumes and networks. Migration/product/frontend/factory/publication/dependency inputs
+remain unchanged. R7H.5 is `LOCAL PASS — cumulative R7H pending independent acceptance`.
+Production and Cloud.ru remain `NOT TESTED / NOT DEPLOYED`; R7I and R8 are not started.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2596,7 +2614,8 @@ Phase A produced useful locally green focused evidence, and the conditional P1-P
 pilot/focused gates. R7H.2 locally closed the `0076`/`0077` operational mismatch but independent
 review required the strict graph/current, actual isolated INFRA-2B and chronological A-before-B
 proof implemented in bounded R7H.3. Independent review accepted those correction groups and
-required the local destination isolation now implemented in R7H.4. Independent R7H.4/cumulative
+required the local destination isolation implemented in R7H.4, then the final libpq/buildx override
+closure implemented in R7H.5. Independent R7H.5/cumulative
 R7H acceptance is the next gate. R7I requires that acceptance plus separate authorization; R8,
 accumulated-candidate
 assembly, merge, release and deployment are not authorized.

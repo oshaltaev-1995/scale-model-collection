@@ -1,6 +1,6 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.4 LOCAL CORRECTION / INDEPENDENT ACCEPTANCE PENDING**
+Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.5 LOCAL CORRECTION / INDEPENDENT ACCEPTANCE PENDING**
 Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
 Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.4
@@ -556,6 +556,17 @@ printing credentials or a full DSN.
 
 This is a local operational test boundary only. It does not alter the protected Cloud entry point,
 global Docker configuration, migration, product behavior, publication or authority policy.
+
+### R7H.5 client and builder override closeout
+
+The direct test fixture also rejects nonempty `PGHOSTADDR`, `PGSERVICE` and `PGSERVICEFILE`
+before constructing its database engine, so an allowlisted URL cannot be redirected by inherited
+libpq client settings. The local adapter invokes Compose build through the explicit already
+validated Docker context and built-in `default` docker-driver builder; environment and saved
+buildx choices do not receive a command or build context. Startup uses `--no-build`.
+
+These are local test-tool boundaries only. No production/cloud entry point, migration, product,
+publication or provider authority changes.
 
 ## Consequences
 

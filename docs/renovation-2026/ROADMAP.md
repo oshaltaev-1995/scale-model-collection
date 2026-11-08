@@ -423,7 +423,7 @@ The bounded sequence is:
    non-null authority payloads from generic pruning; direct deletion remains blocked. Sole/current
    head remains unchanged `20261103_0076`; R7G.4/cumulative R7G are independently accepted at
    `b394073...`.
-8. **R7H / R7H.1 / R7H.2 / R7H.3 / R7H.4 — Controlled non-production pilot and bounded corrections.** Historical R7H
+8. **R7H / R7H.1 / R7H.2 / R7H.3 / R7H.4 / R7H.5 — Controlled non-production pilot and bounded corrections.** Historical R7H
    remains `NEEDS FIX`: mandatory P2 stopped before handoff because the accepted text-only contract
    permits no generation-input references while the old seal required at least one. R7H.1 Phase A
    is locally implemented at tested source `8848b10...` with additive head `20261108_0077`:
@@ -443,7 +443,10 @@ The bounded sequence is:
    direct fixture did not independently constrain effective destinations. R7H.4 at tested source
    `13e10ea...` rejects remote/ambiguous Docker and arbitrary DSNs before side effects, validates
    the rendered package Compose contract and repeats one real isolated drill. Independent
-   R7H.4/cumulative R7H acceptance remains pending; historical dispositions remain unchanged.
+   Independent review retained R7H.4's local `PASS` and real restore but found remaining libpq
+   client and buildx-selection overrides. R7H.5 at tested source `eaee99d...` rejects both before
+   foreign effects and repeats the complete local drill. Independent R7H.5/cumulative R7H
+   acceptance remains pending; historical dispositions remain unchanged.
 9. **R7I — Cumulative R7 acceptance.** Reconcile the exact cumulative SHA and stop for independent
    acceptance before any accumulated candidate or R8.
 
@@ -451,7 +454,8 @@ Each implementation stage starts only from an exact independently accepted prede
 separate authorization. R7G.4 and cumulative R7G are accepted; the historical R7H P2 mismatch was
 corrected at the R7H.1 focused boundary, R7H.2 closed the first operational mismatch locally, and
 R7H.3 supplies the strict restore/publication-continuity evidence required by independent review,
-and R7H.4 supplies the remaining local destination isolation. Independent R7H.4/cumulative R7H
+R7H.4 supplies the local destination isolation, and R7H.5 closes the remaining libpq/buildx
+overrides. Independent R7H.5/cumulative R7H
 acceptance is required before any separately authorized R7I. Future SHAs are
 recorded by those packages rather than invented in R7A. A
 provider/legal/technical blocker blocks the affected operation or stage and is reported explicitly;

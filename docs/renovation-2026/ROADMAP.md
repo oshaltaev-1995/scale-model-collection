@@ -450,18 +450,22 @@ The bounded sequence is:
    unchanged.
 9. **R7I — Cumulative R7 acceptance.** From frozen `f642764...`, the documentation-only package
    reconciles all eleven section 12 requirements and section 14 criteria, verifies evidence/source
-   applicability and prepares the section 15 R8 handoff. Local result is `PASS`; explicit
-   independent cumulative R7 acceptance remains the next gate before any accumulated candidate or
-   R8.
+   applicability and prepares the section 15 R8 handoff. Its historical local result is `PASS`;
+   independent review subsequently accepted cumulative R7 at frozen code `f642764...` and the R7I
+   closeout at documentation SHA `aaff1ec...`.
+10. **RC-PREP — first accumulated Renovation candidate.** `codex/renovation-rc1` is created directly
+    from accepted R7I without merge/rebase/cherry-pick. RC1 adds documentation only, freezes the
+    R0–R7/UX lineage, schema/lockfiles/run mode and two-phase R8 plan, and is ready only for a
+    separately authorized R8. No release artifact, merge, tag, migration or deployment is created.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
 separate authorization. R7G.4 and cumulative R7G are accepted; the historical R7H P2 mismatch was
 corrected at the R7H.1 focused boundary, R7H.2 closed the first operational mismatch locally, and
 R7H.3 supplies the strict restore/publication-continuity evidence required by independent review,
 R7H.4 supplies the local destination isolation, and R7H.5 closes the remaining libpq/buildx
-overrides. Corrected cumulative R7H is accepted at `f642764...`; R7I is locally complete and awaits
-independent cumulative R7 acceptance. Future SHAs are recorded by those packages rather than
-invented in R7A. A
+overrides. Corrected cumulative R7H is accepted at `f642764...`; cumulative R7 and the R7I closeout
+are independently accepted at `f642764...` / `aaff1ec...`. RC1 is documentation-frozen for a
+separately authorized R8. Future SHAs are recorded by those packages rather than invented in R7A. A
 provider/legal/technical blocker blocks the affected operation or stage and is reported explicitly;
 it does not silently change the inclusion decision.
 

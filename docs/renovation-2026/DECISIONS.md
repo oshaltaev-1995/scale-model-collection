@@ -61,7 +61,7 @@ package.
 | PRD-12 | Footer information architecture is improved consistently.                                                                                         | `OWNER-APPROVED` in the R6B authorization; the detailed public/workspace/local contract is implemented and independently accepted at `9da4516...`.                                                                              | Preserve the exact information architecture through R6C–R8.                                                                                                                                                                        |
 | PRD-13 | Do not introduce avatar upload automatically.                                                                                                     | `BRIEF-RECORDED CONSTRAINT`.                                                                                                                                                                                                    | Any avatar work needs a separate owner decision and privacy/storage design.                                                                                                                                                        |
 | PRD-14 | Lost/disposed are de-emphasized in main analytics UI without deleting backend states/history.                                                     | R6C applies secondary visual emphasis while preserving rows, counts, history and backend semantics; R6E 200% Analytics reflow passes without changing that contract.                                                            | `CLOSED` for R6; preserve through R8 and release acceptance.                                                                                                                                                                       |
-| PRD-15 | R7 must provide bounded provider-neutral candidate preparation/QA/recommendation; manual upload stays equal and Owner explicitly publishes.       | `OWNER-APPROVED`; R7 is included in the next accumulated release. Corrected cumulative R7H is independently accepted at `f642764...`; R7I locally reconciles the complete contract and awaits independent whole-R7 acceptance.  | One CatalogueMedia system, external/interactive render handoff, narrow service authority, full rights/provenance and no auto-publication; R8/release remain separate gates.                                                        |
+| PRD-15 | R7 must provide bounded provider-neutral candidate preparation/QA/recommendation; manual upload stays equal and Owner explicitly publishes.       | `OWNER-APPROVED`; R7 is included in RC1. Cumulative R7 is independently accepted at `f642764...`; R7I closeout is accepted at `aaff1ec...`; RC1 is docs-frozen for separate R8 authorization.                                   | One CatalogueMedia system, external/interactive render handoff, narrow service authority, full rights/provenance and no auto-publication; R8/release remain separate gates.                                                        |
 | PRD-16 | Social UI is simplified without discarding working social data.                                                                                   | `BRIEF-RECORDED DIRECTION`; R5E bounded functional route/return/focus consolidation is independently accepted with cumulative functional R5, while R6 presentation remains separate.                                            | Preserve current routes/data, exact capabilities and source-specific meaning; R6D may simplify presentation only.                                                                                                                  |
 | PRD-17 | Existing saved public models/items, collections, and Community posts become one user-facing destination with filters.                             | `OWNER-APPROVED`; ADR-R5-002 accepted; original R5B received independent `NEEDS FIX`; corrected cumulative R5B/R5B.1 independently accepted at `2e8949f...`.                                                                    | Preserve typed source identity, neutral unavailable rows, Wishlist separation and no Catalogue bookmark/save-row migration; production remains frozen.                                                                             |
 | PRD-19 | Personal Collection Navigator and owned multi-collection scope provide truthful, persistent browsing and Analytics without exposing finances.     | `OWNER-APPROVED`; cumulative R3D/R3D.1 accepted at `4596932b...`, R3E/R3E.1 at `6b860f6...`, and corrected R3F/R3F.1 with cumulative functional R3 at `a413214f...`; original R3F `NEEDS FIX` remains historical; not deployed. | Preserve exact/date/price/seller/URL contracts, 50-unique/100-raw all-or-nothing scope, independent Analytics scope/settings drafts and exact applied membership; R6/native-device/release/production acceptance remains separate. |
@@ -601,6 +601,27 @@ Its local matrix satisfies the locally verifiable section 12 and 14 gates and pr
 15 handoff. Explicit independent cumulative R7 acceptance remains a separate external decision.
 R7I authorizes no product change, accumulated candidate, R8, production migration, release or
 deployment.
+
+### ADR-R7-001 addendum — independent R7 acceptance and RC1 preparation
+
+**Record:** On 2026-11-08 independent review accepted cumulative R7 at frozen code
+`f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I closeout at documentation SHA
+`aaff1ec9009895071d2b46d8847833de68233568`. This later disposition does not rewrite R7I's
+historical local verdict, earlier `NEEDS FIX` findings, raw archives or evidence.
+
+The Owner authorizes one documentation-only RC-PREP branch directly from accepted R7I. RC1 fixes
+the exact R0–R7/UX lineage, sole migration head, dependency lockfiles, invitation-only run mode,
+residual limits and the two-phase R8 plan. It authorizes no application/schema/dependency change,
+merge, tag, image/registry operation, provider call, production check, migration, release or
+deployment.
+
+R7 evidence attribution is corrected prospectively in the current matrix: R7H.1 changed packet
+evidence modes, recovery fingerprints/eligibility and added `0077` after R7G.4; the compatibility
+`77 passed` belongs to the R7H rerun/R7H.2, while R7H.3 separately records focused `81 passed`,
+full backend `2337 passed / 2 expected skips` and A-before-B/role/browser evidence.
+
+The next authorized action, if separately approved, is R8 Phase A against the exact frozen RC SHA.
+R8 Phase B, release and deployment remain separate gates.
 
 ### PRD-12 — R6B product-information architecture
 

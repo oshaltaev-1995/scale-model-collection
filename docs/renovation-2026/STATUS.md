@@ -4,17 +4,15 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7I on `codex/renovation-r7i` —
-`LOCAL PASS — CUMULATIVE R7 READY FOR INDEPENDENT ACCEPTANCE`. Owner records R7H.5 and corrected
-cumulative R7H as independently accepted at exact checkpoint
-`f6427647fd2ba5d1819e0942fedbdba1319895c6`; historical `NEEDS FIX` records remain unchanged.
-R7I reconciles every mandatory section 12 capability and section 14 criterion at that frozen SHA,
-checks source/schema/dependency/harness applicability rather than relying on ancestry alone, and
-hands one self-contained matrix to independent review. Application-tested R7H.5 remains
-`eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0`; Alembic remains sole/current
-`20261108_0077`. R7I changes documentation/evidence only. Independent whole-R7 acceptance is the
-next gate; R8, accumulated-candidate assembly, release and deployment remain unstarted and
-unauthorized.
+**Current package:** RC-PREP on `codex/renovation-rc1` —
+`RC1 PREPARED AND FROZEN — READY FOR SEPARATELY AUTHORIZED R8`. Independent review accepted
+cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
+closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and
+`NEEDS FIX` records remain unchanged. RC1 is branched directly from accepted R7I and changes only
+documentation: the accumulated manifest, R7 evidence-attribution corrections and current status.
+Application-tested R7H.5 remains `eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0`; Alembic remains the
+sole head `20261108_0077`. R8, merge, tag, image/registry work, production migration, release and
+deployment remain unstarted and unauthorized.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -113,9 +111,9 @@ retention collision. R7G.4 corrects only that delayed worker-maintenance boundar
 source `0285141...`; R7G.4/cumulative R7G are independently accepted at `b394073...`; not merged
 or deployed
 
-**Next gate:** independent cumulative R7 acceptance of frozen checkpoint `f642764...` using the
-R7I matrix and evidence handoff. R7I does not self-award that decision. R8, accumulated-candidate
-assembly, release and deployment require separate authorization and are not started
+**Next gate:** separately authorized R8 Phase A traceability/authority review of the exact frozen
+RC1 SHA. Phase B integrated acceptance may start only after Phase A clears the immutable candidate.
+R8 is not started; release and deployment remain separately gated
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`

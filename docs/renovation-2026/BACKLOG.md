@@ -295,8 +295,8 @@ exact deferred result/background linkage and immutable-version storage postcondi
 review then found its durable authority jobs collided with generic terminal-job retention. R7G.4
 final tested source `0285141...` excludes non-null R7 authority payloads from generic pruning while
 retaining the unchanged direct-delete protections; R7G.4/cumulative R7G are accepted. Corrected
-cumulative R7H is independently accepted at `f642764...`. R7I locally reconciles the complete
-contract at that frozen checkpoint; independent cumulative R7 acceptance remains open.
+cumulative R7H and R7 are independently accepted at `f642764...`; the R7I closeout is accepted at
+`aaff1ec...`. RC1 freezes that exact lineage for separately authorized R8.
 
 | ID     | Finding / source                                                                                                                       | Status                                                       | Required result before cumulative R7 acceptance                                                                                                                          | Planned slice  |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
@@ -367,11 +367,12 @@ contract at that frozen checkpoint; independent cumulative R7 acceptance remains
 | R7-065 | R7H.2 lacked an actually executed isolated INFRA-2B restore and chronological proof that published A existed before candidate B.       | `CLOSED`; accepted with corrected cumulative R7H             | R7H.3 restores current and historical synthetic backups under a shared fail-closed revision contract and records exact A-before-B identities through real worker/review. | R7H.3          |
 | R7-066 | R7H.3's local restore adapter and direct fixture could inherit or accept destinations outside their exact package-owned topology.      | `CLOSED`; accepted with corrected cumulative R7H             | R7H.4 validates local Docker/context and rendered Compose before daemon operations, and exact source/restore DSNs before DB construction; rejection has zero effects.    | R7H.4          |
 | R7-067 | Direct libpq overrides and environment/saved buildx selection could still redirect R7H.4's otherwise validated local fixture/build.    | `CLOSED`; accepted with corrected cumulative R7H             | R7H.5 rejects PGHOSTADDR/PGSERVICE/PGSERVICEFILE pre-engine and explicitly selects the built-in builder under the validated local context; no foreign effect occurs.     | R7H.5          |
-| R7-068 | Whole-R7 cumulative acceptance must reconcile all mandatory rows at one frozen checkpoint.                                             | `LOCAL PASS`; independent acceptance pending                 | Review the R7I matrix/evidence at `f642764...`; do not substitute R8 or ancestry alone for the explicit independent cumulative decision.                                 | R7I            |
+| R7-068 | Whole-R7 cumulative acceptance must reconcile all mandatory rows at one frozen checkpoint.                                             | `CLOSED`; cumulative R7/R7I accepted                         | Preserve `f642764...` / `aaff1ec...` and historical verdicts; R8 requires the exact RC.                                                                                  | R7I/RC-PREP    |
 
-R7I reconciles every row at frozen SHA `f642764...` and is locally `PASS`. Independent cumulative
-R7 acceptance remains required before accumulated-candidate assembly. R8 cannot compensate for an
-unresolved R7 release gate.
+R7I reconciled every row at frozen SHA `f642764...` and historically reported local `PASS`.
+Independent review subsequently accepted cumulative R7 and the closing R7I documentation. RC-PREP
+freezes the first accumulated candidate without starting R8; R8 cannot compensate for a future
+candidate drift or silently absorb post-freeze changes.
 
 ## Redacted QA-object inventory
 

@@ -24,8 +24,9 @@ R7H.5 closes both locally at tested source `eaee99d...`. Owner records R7H.5 and
 cumulative R7H as independently accepted at exact checkpoint `f642764...`. R7I reconciled the whole
 R7 contract at that frozen SHA and reported historical local `PASS`; independent review has now
 accepted cumulative R7 at `f642764...` and the R7I closeout at `aaff1ec...`. RC-PREP freezes the
-first accumulated Renovation candidate for separately authorized R8 without changing application
-code, schema or dependencies.
+first accumulated Renovation candidate at `081f41e...`. R8 Phase A now reconciles that frozen
+candidate on a documentation/evidence-only branch without changing application code, schema or
+dependencies; Phase B remains separately gated.
 The wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
@@ -40,13 +41,14 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current working branch: `codex/renovation-rc1`; accepted R7I base `aaff1ec...`, frozen R7
-  checkpoint `f642764...` and tested R7H.5 application source `eaee99d...`.
+- Current materials branch: `codex/renovation-r8a`, created directly from frozen RC1
+  `081f41e...`; accepted R7I base `aaff1ec...`, frozen R7 checkpoint `f642764...` and tested R7H.5
+  application source `eaee99d...`.
 - Owner decision: **R7 is included in the next accumulated release**. R7H.5 uses no live provider,
   research or production access and changes no migration/product application. Corrected cumulative
   R7H and cumulative R7/R7I are independently accepted. RC1 records the exact accumulated
-  checkpoint, evidence attribution and two-phase R8 plan. R8 remains separately gated and
-  unstarted.
+  checkpoint and two-phase R8 plan. Phase A is locally complete and pending independent
+  acceptance; Phase B remains unstarted.
 - Current repository migration head is unreleased `20261108_0077`, the sole additive successor to
   `20261103_0076`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.

@@ -4,15 +4,18 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** RC-PREP on `codex/renovation-rc1` —
-`RC1 PREPARED AND FROZEN — READY FOR SEPARATELY AUTHORIZED R8`. Independent review accepted
+**Current package:** R8 Phase A traceability on `codex/renovation-r8a`, branched directly from the
+immutable RC1 SHA `081f41ea33e1694366652384b61279c0e219fff6`. Phase A is documentation/evidence
+only: 152 stable obligations are reconciled, critical seams were spot-checked on exact RC1 in an
+isolated PostgreSQL/Garage environment, and Phase B remains unstarted pending independent
+acceptance. RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and
 `NEEDS FIX` records remain unchanged. RC1 is branched directly from accepted R7I and changes only
 documentation: the accumulated manifest, R7 evidence-attribution corrections and current status.
 Application-tested R7H.5 remains `eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0`; Alembic remains the
-sole head `20261108_0077`. R8, merge, tag, image/registry work, production migration, release and
-deployment remain unstarted and unauthorized.
+sole head `20261108_0077`. R8 Phase B, merge, tag, image/registry work, production migration,
+release and deployment remain unstarted and unauthorized.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B

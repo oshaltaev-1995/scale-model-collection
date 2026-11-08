@@ -13,6 +13,10 @@ R7 inclusion is an explicit exception to the earlier planning uncertainty: on 20
 decided that R7 is included in the next accumulated release. R7A defines the bounded contract;
 implementation stages still require exact-SHA authorization and independent review.
 
+R8 Phase A reconciles the 19 PRD, 33 AUD, 17 OWNER, 15 R2 and 68 R7 stable identifiers against
+frozen RC1 `081f41e...`. Evidence-attribution, device and environment residuals are recorded in the
+R8A registry without rewriting historical rows. Phase B and production remain separately gated.
+
 ## Active safety and reliability issues
 
 | ID            | Source / severity                                                                                                      | Confidence / status                                                                                                                     | Expected → actual                                                                                                                                                                                                                                                                                                                             | Evidence                                                                                                                                                                                                                                                          | Owner decision                                                                                                                                                                                                                                             | Package / tests / deployment                                                                                                                                                                                    |

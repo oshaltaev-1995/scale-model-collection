@@ -1193,6 +1193,23 @@ object-storage rules. PRD-04 does not itself authorize this change.
 
 ## Operational documentation reconciliation
 
+### R8 Phase A — frozen RC1 traceability boundary
+
+**Record:** Phase A is authorized only against immutable RC1
+`081f41ea33e1694366652384b61279c0e219fff6`. It may read source/evidence, run narrow meaningful
+checks in isolated synthetic infrastructure and write documentation/evidence on
+`codex/renovation-r8a`. It cannot change the candidate, product, schema, dependencies, release
+tooling or production.
+
+The [R8A registry](design/R8A-obligation-registry.md) is the current traceability view. It corrects
+evidence attribution without rewriting frozen historical records: R7H.1, not G.4, introduced
+packet evidence modes and migration `0077`; P8 is replay/conflict/stale evidence only; restart and
+cleanup use their separate tests; H.5 proves local restore isolation only. R6's package-time
+“pending” statement is superseded by the later cumulative acceptance at `64e208a...`.
+
+R8 Phase B, any human R7 CLI trial, live provider/legal decision, physical device/AT campaign,
+production/Cloud gate, merge, tag, release and deployment require separate authorization.
+
 Early sections of authoritative `DEPLOYMENT.md` and open questions still describe a pre-deployment
 state, while later sections and the current release report document live production, object
 storage, backup, and email decisions. The release report is newer current-state evidence, but it

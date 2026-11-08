@@ -4,18 +4,18 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7G.3 Commit-time authority and versioned-storage closeout — locally
-implemented on `codex/renovation-r7g3` from exact R7G.2 documentation SHA
-`56d1e7127103a7b335d399868e41dbb3a7e2e41f` after independent review retained R7G.2 evidence but
-did not accept its implementation. Committed R7G.3 RED is
-`2c8b57b4c8cd96fc2f58de355af169a21cbcd0f4`, implementation is
-`403be669ab28fd23127a6153ae248608aec4ec38`, and final tested application/schema/tests source is
-`5effca2b8c86987e78d443a4f442f8a3e8a15c65`. R7G.3 commit-linearizes grant/session/Owner
-authority, validates every original-manifest subject, independently proves the exact durable
-result/background set and permits destructive cleanup only for a proven immutable version in an
-Enabled bucket with an exact-key absence postcondition. Sole/current Alembic remains amended
-unreleased `20261103_0076`. Owner has decided that R7 is included in the next accumulated release.
-R7G.3 independent acceptance is pending; stop boundary active.
+**Current package:** R7G.4 Durable R7 authority-job retention and worker-maintenance closeout —
+locally implemented on `codex/renovation-r7g4` from exact R7G.3 documentation SHA
+`a61b785fd8eda1e7a32d0d32383706a31401686c`. R7G.3 retains its historical local `PASS`, while
+independent review records `NEEDS FIX` because generic 30/90-day background-job pruning selected
+durable exact R7 authority jobs and could abort worker startup before registration. Committed
+R7G.4 RED is `e4ff8f3b72516606654819ad89f447024df5542a`; implementation and final tested application/tests
+source is `02851417cfbd2a34393a369293bdb16b5320b8f7`. Both ordinary terminal-job pruning predicates
+now exclude non-null `r7_authority_payload`; normal retention still runs, while exact R7 authority
+history remains protected by the unchanged trigger/FK and is reserved for a future separately
+audited whole-graph archival policy. Sole/current Alembic remains unchanged `20261103_0076`.
+Owner has decided that R7 is included in the next accumulated release. R7G.4 independent
+acceptance is pending; stop boundary active.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -108,11 +108,12 @@ accepted at documentation SHA `47846be...`; R7F at `b5e2cff...` was independentl
 source `0f34f39...` was independently marked `NEEDS FIX`; R7G.1 at final tested source
 `c2520df...` was also independently marked `NEEDS FIX`; R7G.2 at `dec5f84...` retained authentic
 evidence but was not independently accepted because commit-time authority, full-original-manifest,
-exact-result/background and null-version storage gaps remained. R7G.3 corrects those bounded
-findings at final tested source `5effca2...` and awaits independent acceptance; not merged or
-deployed
+exact-result/background and null-version storage gaps remained. R7G.3 corrected those bounded
+findings at final tested source `5effca2...`, but independent review then found the generic
+retention collision. R7G.4 corrects only that delayed worker-maintenance boundary at final tested
+source `0285141...`; independent acceptance remains pending; not merged or deployed
 
-**Next gate:** independent acceptance of the exact R7G.3 checkpoint. R7H requires that acceptance,
+**Next gate:** independent acceptance of the exact R7G.4 checkpoint. R7H requires that acceptance,
 a separate explicit pilot authorization, an exact synthetic/non-production subject allowlist,
 accepted rights dispositions with no open legal-review cases, and approved interactive-provider
 retention/privacy terms. R8, cumulative R7 acceptance, accumulated-candidate assembly, release and
@@ -2379,6 +2380,38 @@ R7G.3 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is un
 separate explicit at-most-10-subject pilot authorization and the qualified preflight already
 recorded by the programme.
 
+Subsequent independent review retained the R7G.3 correction evidence but assigned `NEEDS FIX` for
+one delayed maintenance defect: generic terminal-job retention selected immutable R7 authority
+jobs, the database correctly rejected their deletion, and startup pruning could stop a worker
+before registration/polling.
+
+## R7G.4 Durable authority-job retention and worker maintenance
+
+R7G.4 starts from exact R7G.3 documentation SHA
+`a61b785fd8eda1e7a32d0d32383706a31401686c`. Committed test-only RED
+`e4ff8f3b72516606654819ad89f447024df5542a` produces `2 failed / 1 passed` against the unchanged
+R7G.3 application: direct pruning is rejected and rolls back eligible ordinary rows, actual worker
+startup fails before polling, while direct R7 deletion remains correctly forbidden.
+
+Implementation and final tested source `02851417cfbd2a34393a369293bdb16b5320b8f7` adds only
+`r7_authority_payload IS NULL` to the generic old-`SUCCEEDED` and old-`DEAD` pruning predicates.
+Ordinary 30/90-day retention remains active. Durable R7 jobs, their exact authority payload and
+complete graph remain intact; repeat pruning and actual bounded worker startup are healthy; direct
+deletion remains rejected. No whole-graph archival/deletion policy is invented.
+
+Final gates are direct PostgreSQL `3/3`, worker maintenance `16/16`, focused R7G–R7G.4
+`129 passed / 1 explicit S3 opt-in skip`, cumulative R7B–R7G.4
+`401 passed / 4 explicit S3 opt-in skips`, affected media/publication `86/86`, and full backend
+`2278 passed / 20 explicit opt-in skips / 2 inherited warnings`. Ruff and mypy pass over `192`
+source files. Alembic is unchanged sole/current `20261103_0076` with no drift. The frontend diff
+is empty, so Angular `786/786`, `3849/3849` i18n, lint/Prettier and optimized web/native evidence
+are inherited from exact R7G.3 tested source `5effca2...` rather than rerun.
+
+R7G.4 is `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. Production is unchanged,
+`NOT TESTED` and `NOT DEPLOYED`. R7H has not started and requires independent R7G.4 acceptance,
+separate explicit pilot authorization and the qualified preflight already recorded by the
+programme.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2429,7 +2462,7 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7G.3 and normal branch push. Independent R7G.3 acceptance is the next gate. R7H requires
+Stop after R7G.4 and normal branch push. Independent R7G.4 acceptance is the next gate. R7H requires
 that acceptance, a separate explicit at-most-10-subject pilot authorization and the qualified
 rights/provider/privacy/storage/cleanup preflight recorded above. R7I, R8, accumulated-candidate
 assembly, merge, release and deployment are not authorized automatically.

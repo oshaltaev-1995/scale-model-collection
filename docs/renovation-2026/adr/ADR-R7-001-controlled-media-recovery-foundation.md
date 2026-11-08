@@ -1,9 +1,9 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH CORRECTED R7F/R7F.1 ACCEPTED; R7G/R7G.1 NEEDS FIX; R7G.2 UNACCEPTED; CORRECTED LOCALLY BY R7G.3; R7G.3 PENDING INDEPENDENT ACCEPTANCE**
+Status: **THROUGH CORRECTED R7F/R7F.1 ACCEPTED; R7G/R7G.1/R7G.3 NEEDS FIX; R7G.2 UNACCEPTED; CORRECTED LOCALLY BY R7G.4; R7G.4 PENDING INDEPENDENT ACCEPTANCE**
 Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.3
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.4
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
@@ -43,6 +43,9 @@ R7G.3 base: `56d1e7127103a7b335d399868e41dbb3a7e2e41f`
 R7G.3 committed RED: `2c8b57b4c8cd96fc2f58de355af169a21cbcd0f4`
 R7G.3 implementation: `403be669ab28fd23127a6153ae248608aec4ec38`
 R7G.3 final tested source: `5effca2b8c86987e78d443a4f442f8a3e8a15c65`
+R7G.4 base: `a61b785fd8eda1e7a32d0d32383706a31401686c`
+R7G.4 committed RED: `e4ff8f3b72516606654819ad89f447024df5542a`
+R7G.4 implementation/final tested source: `02851417cfbd2a34393a369293bdb16b5320b8f7`
 
 ## Context
 
@@ -317,7 +320,7 @@ and R7G.1 additions bring the current count to 23. This does not claim protectio
 disabling triggers or using `TRUNCATE`; a distinct least-privilege runtime database role is not yet
 proven.
 
-### R7G–R7G.3 exact-target schema and rollback policy
+### R7G–R7G.4 exact-target schema, rollback and durable-retention policy
 
 Migration `20261103_0076` succeeds accepted `20261103_0075`. R7G.1 proved that `0076` had no shared
 or non-ephemeral consumer and amended that unreleased/unaccepted revision in normal new commits.
@@ -413,6 +416,23 @@ concurrent object at the same key remains a visible retained residual; `objects_
 cleanup completion stay unset. Garage and suspended/disabled/unverifiable providers never receive
 the destructive delete.
 
+Independent review retained those R7G.3 correction groups but assigned the package `NEEDS FIX`:
+generic terminal-job pruning still selected its immutable exact-authority background rows and the
+database correctly rejected their deletion, which could abort worker startup before polling.
+
+### R7G.4 durable authority-job retention contract
+
+R7 exact cleanup/rollback jobs with non-null `r7_authority_payload` are durable members of the
+grant/authorization/event/target/result graph. Generic `SUCCEEDED`/`DEAD` pruning may delete only
+rows with a null authority payload. Ordinary retention periods and worker maintenance remain
+active; the correction does not catch/ignore a database error or suppress startup pruning.
+
+Migration `0076`, its durable-delete trigger and restrictive compensation-authorization foreign
+key are unchanged. A direct deletion remains forbidden, while real startup and repeated pruning
+must retain the complete exact graph and still remove eligible ordinary history. Any future R7
+archival/deletion lifecycle requires a separate audited whole-graph policy and is not inferred
+from operational retention.
+
 ## Publication terminology
 
 Historical `CatalogueIllustrationJob.status='published'` means only a retained factory-era state.
@@ -432,12 +452,13 @@ and create no Owner product effect.
 - R7G: independent `NEEDS FIX`; historical local evidence retained.
 - R7G.1: independent `NEEDS FIX`; historical local evidence retained.
 - R7G.2: evidence retained; implementation not independently accepted.
-- R7G.3: locally complete; independent acceptance pending.
+- R7G.3: historical local `PASS`; independent `NEEDS FIX` for the generic retention collision.
+- R7G.4: locally complete; independent acceptance pending.
 - R7H: controlled non-production pilot.
 - R7I: cumulative acceptance.
 
 No live provider/generator adapter, pilot or automatic product/publication effect is part of
-R7G.3. R7H additionally requires independent R7G.3 acceptance, separate explicit at-most-10-
+R7G.4. R7H additionally requires independent R7G.4 acceptance, separate explicit at-most-10-
 subject authorization, an exact synthetic/non-production allowlist, eligible rights with no open
 legal-review cases, approved provider/DPA/retention/privacy terms, isolated credentials/storage and
 an exact zero-residual cleanup plan.

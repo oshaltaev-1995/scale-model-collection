@@ -3,9 +3,9 @@
 **Date:** 2026-11-08
 
 **Status:** R7A, corrected cumulative R7B–R7B.4, R7C, R7D, corrected R7E/R7E.1 and corrected
-R7F/R7F.1 independently accepted; R7G and R7G.1 independently `NEEDS FIX`; R7G.2 remained
-unaccepted; bounded R7G.3 locally corrects that checkpoint and awaits independent acceptance;
-R7H–R7I not started
+R7F/R7F.1 independently accepted; R7G, R7G.1 and R7G.3 independently `NEEDS FIX`; R7G.2 remained
+unaccepted; bounded R7G.4 locally corrects the remaining retention/worker-maintenance finding and
+awaits independent acceptance; R7H–R7I not started
 
 **Decision:** R7 is included in the next accumulated release by Owner decision
 
@@ -269,7 +269,7 @@ for new actions; there is no permissive backfill. PostgreSQL enforces structural
 parity, while canonical cryptographic recomputation remains an application responsibility.
 **[source-confirmed] [migration/schema-confirmed] [test-confirmed]**
 
-### 2.10 R7G–R7G.3 deterministic recovery checkpoint
+### 2.10 R7G–R7G.4 deterministic recovery checkpoint
 
 Corrected R7F/R7F.1 were independently accepted at exact documentation SHA
 `d0f1a6ddc99753b1821c27969070bc7735a5372b`. R7G committed RED is `d057f09...`, implementation is
@@ -338,8 +338,14 @@ rollback rather than destructive migration. **[source-confirmed] [migration/sche
 [test-confirmed]**
 
 R7G.3 retains a protected Owner-only internal administration API but adds no ordinary/public UI,
-provider call, Owner product effect or pilot. Independent R7G.3 acceptance is pending. **[directly
-verified]**
+provider call, Owner product effect or pilot. **[directly verified]**
+
+Independent review retained the R7G.3 authority/storage corrections but assigned `NEEDS FIX` after
+confirming that generic 30/90-day terminal-job pruning selected durable R7 authority rows. R7G.4
+adds a null-`r7_authority_payload` condition to both generic pruning predicates. Ordinary history
+still expires; exact R7 jobs remain linked to the complete durable graph, direct deletion remains
+blocked, and worker startup/repeated maintenance remain healthy. Migration `0076` is unchanged.
+**[source-confirmed] [test-confirmed]**
 
 ## 3. Reconciliation result
 
@@ -720,16 +726,16 @@ authorization must pin the exact accepted predecessor SHA; a stage may not start
 branch name. Stage 1 starts from the final R7A documentation SHA reported in the R7A handoff. Every
 later stage starts from the exact independently accepted final SHA of its predecessor.
 
-| Stage                                    | Goal and allowed changes                                                                                                                                | Forbidden / impact                                                                           | Entry criteria                                                              | Exit/evidence/stop                                                                                                                                                                           |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R7B Contract/schema/authority            | additive schema, enums, repository/service interfaces, service-operation auth; update ADRs                                                              | no provider call, raster import, pilot or publication; schema/security impact                | exact accepted R7A SHA; contract accepted; one planned Alembic successor    | upgrade/downgrade, one head/no drift, role denial matrix, model/repository tests, docs/evidence; stop if service isolation cannot be proven                                                  |
-| R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence                                                          | no render/provider adapter; no approve/select/suitable/publish                               | exact independently accepted R7B.4 SHA                                      | independently accepted at `3249728...`; real PostgreSQL/storage/worker registration, compensation and manual parity                                                                          |
-| R7D Bounded worker/handoff               | sanitized packet export, interactive/external receipt, operation allowlist, cancellation/resume                                                         | backend generator calls, broad provider credentials, unattended bulk run                     | exact accepted R7C SHA `3249728...`                                         | independently accepted at `1bd739a...`; stub/no-network, lease/restart/cancel/timeout and zero private data                                                                                  |
-| R7E / R7E.1 Rights/provenance validation | versioned evidence, exact attribution projection, complete QA and lineage closeout                                                                      | no permissive default, legal conclusion, live model/provider or historical backfill          | exact accepted R7D SHA, then exact R7E correction base `11c2efc...`         | corrected R7E + R7E.1 independently accepted at `47846be...`                                                                                                                                 |
-| R7F / R7F.1 Reviewer/Owner closeout      | recommendation/Owner UI plus fresh authority, exact stored-byte verification and terminal history                                                       | no reviewer product effect, generic R7 deletion, UI auto-publication or new publication path | exact accepted R7E.1, then R7F correction base `b5e2cff...`                 | R7F `NEEDS FIX`; corrected R7F/R7F.1 independently accepted at `d0f1a6d...`                                                                                                                  |
-| R7G–R7G.3 Dry-run/cleanup/recovery       | deterministic dry-run, exact recorded-key reconciliation, fresh commit-linearized Owner grants, full-original-manifest resume and provider-safe effects | no broad bucket/prefix delete, product effect or production cleanup                          | exact accepted R7F.1, then exact R7G-series correction bases                | R7G/R7G.1 `NEEDS FIX`; R7G.2 unaccepted; R7G.3 local pass at `5effca2...`; exact commit authority/result/background and immutable-version/postcondition matrix; acceptance pending           |
-| R7H Controlled non-production pilot      | execute ≤10 isolated subjects through interactive handoff and all required lifecycle cases                                                              | no production/real-data mutation, no automatic publication, no CI live calls                 | exact accepted R7G.3 SHA; explicit pilot authorization; qualified preflight | original manifests/logs/checksums, exact synthetic allowlist, eligible rights, approved provider/DPA/retention/privacy, isolated storage, manual fallback/provider outage and zero residuals |
-| R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA                                                                     | no new behavior, release assembly, R8 or deployment                                          | exact accepted R7H SHA                                                      | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                                                                        |
+| Stage                                    | Goal and allowed changes                                                                                                                                                     | Forbidden / impact                                                                                | Entry criteria                                                              | Exit/evidence/stop                                                                                                                                                                           |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R7B Contract/schema/authority            | additive schema, enums, repository/service interfaces, service-operation auth; update ADRs                                                                                   | no provider call, raster import, pilot or publication; schema/security impact                     | exact accepted R7A SHA; contract accepted; one planned Alembic successor    | upgrade/downgrade, one head/no drift, role denial matrix, model/repository tests, docs/evidence; stop if service isolation cannot be proven                                                  |
+| R7C Candidate registration/state machine | provider-neutral job/attempt/result/registration API/CLI and normal CatalogueMedia convergence                                                                               | no render/provider adapter; no approve/select/suitable/publish                                    | exact independently accepted R7B.4 SHA                                      | independently accepted at `3249728...`; real PostgreSQL/storage/worker registration, compensation and manual parity                                                                          |
+| R7D Bounded worker/handoff               | sanitized packet export, interactive/external receipt, operation allowlist, cancellation/resume                                                                              | backend generator calls, broad provider credentials, unattended bulk run                          | exact accepted R7C SHA `3249728...`                                         | independently accepted at `1bd739a...`; stub/no-network, lease/restart/cancel/timeout and zero private data                                                                                  |
+| R7E / R7E.1 Rights/provenance validation | versioned evidence, exact attribution projection, complete QA and lineage closeout                                                                                           | no permissive default, legal conclusion, live model/provider or historical backfill               | exact accepted R7D SHA, then exact R7E correction base `11c2efc...`         | corrected R7E + R7E.1 independently accepted at `47846be...`                                                                                                                                 |
+| R7F / R7F.1 Reviewer/Owner closeout      | recommendation/Owner UI plus fresh authority, exact stored-byte verification and terminal history                                                                            | no reviewer product effect, generic R7 deletion, UI auto-publication or new publication path      | exact accepted R7E.1, then R7F correction base `b5e2cff...`                 | R7F `NEEDS FIX`; corrected R7F/R7F.1 independently accepted at `d0f1a6d...`                                                                                                                  |
+| R7G–R7G.4 Dry-run/cleanup/recovery       | deterministic dry-run, exact recorded-key reconciliation, fresh commit-linearized Owner grants, full-original-manifest resume, provider-safe effects and durable maintenance | no broad bucket/prefix delete, product effect, production cleanup or generic R7 evidence deletion | exact accepted R7F.1, then exact R7G-series correction bases                | R7G/R7G.1/R7G.3 `NEEDS FIX`; R7G.2 unaccepted; R7G.4 local pass at `0285141...`; exact authority/storage plus durable-pruning/startup matrix; acceptance pending                             |
+| R7H Controlled non-production pilot      | execute ≤10 isolated subjects through interactive handoff and all required lifecycle cases                                                                                   | no production/real-data mutation, no automatic publication, no CI live calls                      | exact accepted R7G.4 SHA; explicit pilot authorization; qualified preflight | original manifests/logs/checksums, exact synthetic allowlist, eligible rights, approved provider/DPA/retention/privacy, isolated storage, manual fallback/provider outage and zero residuals |
+| R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA                                                                                          | no new behavior, release assembly, R8 or deployment                                               | exact accepted R7H SHA                                                      | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                                                                        |
 
 R7B, R7B.1 and R7B.2 were independently marked `NEEDS FIX`; R7B.3 required R7B.4. Corrected
 cumulative R7B–R7B.4 is independently accepted at `c62feb8...`. R7C is independently accepted at
@@ -740,12 +746,14 @@ accepted at `47846be...`. R7F implemented one canonical v2-only review context a
 moderation but was independently marked `NEEDS FIX`; corrected R7F/R7F.1 are independently accepted
 at `d0f1a6d...`. R7G at final tested source `0f34f39...` and R7G.1 at `c2520df...` were
 independently marked `NEEDS FIX`; R7G.2 remained unaccepted. R7G.3 at final tested source
-`5effca2...` retains strict zero-effect planning and exact-target evidence while adding
+`5effca2...` retained strict zero-effect planning and exact-target evidence while adding
 commit-linearized authority, full-original-manifest validation, canonical exact result/background
 linkage and immutable-version deletion with an exact-key absence postcondition. Garage and any
 unverifiable version configuration retain a visible residual rather than claiming automatic
-cleanup. Independent R7G.3 acceptance is pending; R7H is unstarted and separately authorized only
-after its qualified preflight.
+cleanup. Independent review assigned R7G.3 `NEEDS FIX` for its generic retention collision. R7G.4
+at final tested source `0285141...` excludes exact R7 authority rows from generic pruning while
+retaining normal operational cleanup and direct-delete protection. Independent R7G.4 acceptance
+is pending; R7H is unstarted and separately authorized only after its qualified preflight.
 
 Each stage uses focused commits and a separate branch, documents application/harness/documentation
 SHAs, cleans exact isolated fixtures and stops for independent review. Deployment relevance is

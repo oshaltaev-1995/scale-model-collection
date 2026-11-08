@@ -378,8 +378,11 @@ marked `NEEDS FIX` for stale current facts, grant/session consumption, applicati
 grant-reissuance, Garage post-copy deletion, terminal cancellation, resume-manifest and evidence
 gaps. R7G.2 corrects those bounded findings at final tested source `dec5f84...`; independent
 review retained its evidence but did not accept commit-time authority, original-manifest,
-deferred-result/background and null-version storage boundaries. R7G.3 corrects those bounded
-findings at final tested source `5effca2...`; independent R7G.3 acceptance is pending. The operator-assisted
+deferred-result/background and null-version storage boundaries. R7G.3 corrected those bounded
+findings at final tested source `5effca2...`, but independent review found that generic
+background-job retention collided with its durable R7 authority rows. R7G.4 at final tested source
+`0285141...` excludes those rows from generic pruning without weakening their trigger/FK;
+independent R7G.4 acceptance is pending. The operator-assisted
 `interactive_file_v1`/local-stub boundary still makes no provider call, adds no credentials and
 creates no product/publication effect. The authoritative contract is
 [R7 Controlled Media Recovery](design/R7-controlled-media-recovery-contract.md).
@@ -409,22 +412,23 @@ The bounded sequence is:
    objects pending durable cleanup, exposes terminal immutable history without actionability and
    keeps zero selection/suitability/publication effects. Corrected R7F/R7F.1 are independently
    accepted at `d0f1a6d...`.
-7. **R7G / R7G.1 / R7G.2 / R7G.3 — Dry-run, retry, idempotency, cleanup and corrective closeout.**
+7. **R7G / R7G.1 / R7G.2 / R7G.3 / R7G.4 — Dry-run, retry, idempotency, cleanup and corrective closeout.**
    R7G and R7G.1 were independently `NEEDS FIX`; R7G.2 evidence was authentic but its
    implementation remained unaccepted. R7G.3 at `5effca2...` retains strict no-write planning,
    exact targets, authenticated Owner grants, per-subject lineage and the `3 + 1` ceiling while
    commit-linearizing session/Owner authority, validating the full original manifest, proving the
    exact deferred result/background set and restricting deletion to a proven immutable version
    with an exact-key absence postcondition. Garage and unversioned/suspended S3 fail closed with a
-   visible residual. Sole/current amended unreleased head remains `20261103_0076`; independent
-   R7G.3 acceptance is pending.
+   visible residual. R7G.4 retains both ordinary retention and durable R7 evidence by excluding
+   non-null authority payloads from generic pruning; direct deletion remains blocked. Sole/current
+   head remains unchanged `20261103_0076`; independent R7G.4 acceptance is pending.
 8. **R7H — Controlled non-production pilot.** At most 10 isolated subjects; no production or real
    Catalogue mutation; cover successful modes, correction, cancellation and manual fallback.
 9. **R7I — Cumulative R7 acceptance.** Reconcile the exact cumulative SHA and stop for independent
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
-separate authorization. R7H remains blocked until R7G.3 is independently accepted and the Owner
+separate authorization. R7H remains blocked until R7G.4 is independently accepted and the Owner
 gives a separate explicit at-most-10-subject pilot authorization. Its preflight must also prove an
 exact synthetic/non-production subject allowlist, accepted rights dispositions with no open legal-
 review cases, approved provider/DPA/retention/privacy terms, isolated credentials/storage and an

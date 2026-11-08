@@ -9,8 +9,10 @@ then independently accepted at `c62feb897c4e7a9fd15d5b23738bdfa6939d7aa0`, and R
 `1bd739a89d6f394cb4c27fb413f983ebd9174e03`. Corrected R7E/R7E.1 and R7F/R7F.1 are independently
 accepted at `47846be...` and `d0f1a6d...`. R7G at final tested source `0f34f39...` and R7G.1 at
 `c2520df...` were independently marked `NEEDS FIX`; R7G.2 evidence was retained but its
-implementation was not independently accepted. R7G.3 is the current bounded correction on
-`codex/renovation-r7g3`, with final tested source `5effca2...` and independent acceptance pending.
+implementation was not independently accepted. R7G.3 corrected its bounded authority/storage
+findings at `5effca2...` but was independently marked `NEEDS FIX` for a generic retention
+collision. R7G.4 is the current bounded correction on `codex/renovation-r7g4`, with final tested
+source `0285141...` and independent acceptance pending.
 The wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
@@ -25,10 +27,10 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current R7G.3 branch: `codex/renovation-r7g3`, created exactly from R7G.2 documentation SHA
-  `56d1e7127103a7b335d399868e41dbb3a7e2e41f`.
-- Owner decision: **R7 is included in the next accumulated release**. R7G.3 corrects only the
-  commit-time authority/full-original-manifest/exact-result-background/versioned-storage findings;
+- Current R7G.4 branch: `codex/renovation-r7g4`, created exactly from R7G.3 documentation SHA
+  `a61b785fd8eda1e7a32d0d32383706a31401686c`.
+- Owner decision: **R7 is included in the next accumulated release**. R7G.4 corrects only the
+  durable authority-job/generic worker-maintenance retention collision;
   R7H and the pilot remain separately gated after independent acceptance and explicit
   authorization.
 - Current repository migration head is amended unreleased `20261103_0076`, the sole additive
@@ -103,7 +105,8 @@ domain and security documents by itself.
   ADR-R2-004's bounded selective publication are implemented. R7A and corrected R7B–R7B.4 are
   independently accepted; R7C and R7D are independently accepted; corrected R7E/R7E.1 and
   R7F/R7F.1 are independently accepted; R7G/R7G.1 were independently `NEEDS FIX`; R7G.2 remained
-  unaccepted; R7G.3 is local and pending independent acceptance. R7H–R7I, R8,
+  unaccepted; R7G.3 received independent `NEEDS FIX`; R7G.4 is local and pending independent
+  acceptance. R7H–R7I, R8,
   accumulated-candidate assembly and deployment
   still require separate exact-SHA authorization.
 

@@ -243,7 +243,7 @@ async def test_worker_startup_and_repeat_maintenance_retain_aged_r7_authority_jo
         r7_database.sessions,
         fixture.settings,
         NullEmail(),
-        worker_id="r7g4-startup-maintenance-worker",
+        worker_id=f"r7g4-startup-{authorized.event_id}",
     )
     stop = asyncio.Event()
     polling_entered = asyncio.Event()
@@ -265,7 +265,7 @@ async def test_worker_startup_and_repeat_maintenance_retain_aged_r7_authority_jo
         retained = await session.get(BackgroundJob, authorized.background_job_id)
         worker_row = await session.get(WorkerInstance, worker.worker_id)
     assert retained is not None and retained.r7_authority_payload == payload
-    assert worker_row is not None and worker_row.state is WorkerState.STOPPED
+    assert worker_row is not None and worker_row.state == WorkerState.STOPPED.value
 
     async with r7_database.sessions.begin() as session:
         await prune_operational_history(session, settings=fixture.settings)

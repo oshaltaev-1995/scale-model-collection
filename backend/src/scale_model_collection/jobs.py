@@ -181,6 +181,7 @@ async def prune_operational_history(session: AsyncSession, *, settings: Settings
     await session.execute(
         delete(BackgroundJob).where(
             BackgroundJob.status == JobStatus.SUCCEEDED,
+            BackgroundJob.r7_authority_payload.is_(None),
             BackgroundJob.completed_at
             < now - timedelta(days=settings.worker_succeeded_retention_days),
         )
@@ -188,6 +189,7 @@ async def prune_operational_history(session: AsyncSession, *, settings: Settings
     await session.execute(
         delete(BackgroundJob).where(
             BackgroundJob.status == JobStatus.DEAD,
+            BackgroundJob.r7_authority_payload.is_(None),
             BackgroundJob.completed_at < now - timedelta(days=settings.worker_dead_retention_days),
         )
     )

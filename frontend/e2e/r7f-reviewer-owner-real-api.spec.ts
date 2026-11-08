@@ -105,15 +105,62 @@ test('role matrix denies Guest, ordinary collector and Reviewer Owner-mutations'
   const ordinary = await browser.newContext();
   const reviewer = await browser.newContext();
   try {
+    const guestCard = await guest.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/items/${candidate.item_id}`,
+    );
+    expect(guestCard.status()).toBe(200);
     expect(
       (await guest.request.get(`${gatewayOrigin}/api/v1/catalogue/review/r7-candidates`)).status(),
     ).toBe(401);
     await login(ordinary, fixture.ordinary.email);
+    const ordinaryCard = await ordinary.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/items/${candidate.item_id}`,
+    );
+    expect(ordinaryCard.status()).toBe(200);
     expect(
       (
         await ordinary.request.get(`${gatewayOrigin}/api/v1/catalogue/review/r7-candidates`)
       ).status(),
     ).toBe(403);
+    const guestProjection = (await guestCard.json()) as Record<string, unknown>;
+    const ordinaryProjection = (await ordinaryCard.json()) as Record<string, unknown>;
+    expect(Object.keys(guestProjection).sort()).toEqual(
+      [
+        'aliases',
+        'article_number',
+        'brand',
+        'catalogue_section',
+        'colour_name',
+        'created_at',
+        'id',
+        'issue_number',
+        'manufacturer',
+        'merged_at',
+        'merged_into_id',
+        'name',
+        'owned',
+        'primary_image',
+        'prototype_model',
+        'release_date',
+        'scale',
+        'series',
+        'updated_at',
+        'wishlist_item_id',
+        'wishlist_state',
+      ].sort(),
+    );
+    expect(guestProjection).toMatchObject({
+      primary_image: { media_id: candidate.public_media_id },
+    });
+    expect(normalizePublicCard(ordinaryProjection)).toEqual(normalizePublicCard(guestProjection));
+    const publicBytes = JSON.stringify(guestProjection);
+    for (const privateIdentifier of [
+      candidate.job_id,
+      candidate.registration_id,
+      candidate.media_id,
+    ]) {
+      expect(publicBytes).not.toContain(privateIdentifier);
+    }
     await login(reviewer, fixture.reviewer.email);
     const detail = await reviewer.request.get(
       `${gatewayOrigin}/api/v1/catalogue/review/r7-candidates/${candidate.registration_id}`,
@@ -136,6 +183,17 @@ test('role matrix denies Guest, ordinary collector and Reviewer Owner-mutations'
     await Promise.all([guest.close(), ordinary.close(), reviewer.close()]);
   }
 });
+
+function normalizePublicCard(projection: Record<string, unknown>): Record<string, unknown> {
+  const normalized = structuredClone(projection);
+  const image = normalized['primary_image'];
+  if (image && typeof image === 'object' && !Array.isArray(image)) {
+    const fields = image as Record<string, unknown>;
+    fields['url'] = '[authorized-public-derivative]';
+    fields['url_expires_at'] = '[bounded-expiry]';
+  }
+  return normalized;
+}
 
 test('Owner inspects a staged candidate while the existing public image stays unchanged', async ({
   browser,

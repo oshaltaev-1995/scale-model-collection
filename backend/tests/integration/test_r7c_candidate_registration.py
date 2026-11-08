@@ -144,14 +144,17 @@ async def _r7c_graph(
     factual_outcome: str = "pass",
     reference_rights: tuple[tuple[str, str | None], ...] = (("public-domain", None),),
     owner_id: UUID | None = None,
+    catalogue_item_id: UUID | None = None,
 ) -> SimpleNamespace:
     assert reference_rights
     body = body or _jpeg()
     checksum = hashlib.sha256(body).digest()
     receipt_token = f"synthetic-receipt-{uuid4()}"
+    if owner_id is None and catalogue_item_id is not None:
+        raise ValueError("catalogue_item_id requires the exact existing owner_id")
     if owner_id is None:
         owner_id, item_id = await _owner_and_item(database)
-    else:
+    elif catalogue_item_id is None:
         async with database.sessions.begin() as session:
             mutations = CatalogueMutationService(session)
             manufacturer = await mutations.create_manufacturer(f"R7 maker {uuid4()}")
@@ -160,6 +163,8 @@ async def _r7c_graph(
                 name=f"R7 synthetic item {uuid4()}",
             )
             item_id = item.id
+    else:
+        item_id = catalogue_item_id
     async with database.sessions() as session:
         item = await session.get(CatalogueItem, item_id)
         assert item is not None

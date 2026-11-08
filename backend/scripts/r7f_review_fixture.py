@@ -25,7 +25,11 @@ from sqlalchemy.engine import make_url
 from tests.integration.test_private_media import NullEmail
 from tests.integration.test_r7_foundation import _transition
 
-from scale_model_collection.catalogue_media import catalogue_media_keys, review_fingerprint
+from scale_model_collection.catalogue_media import (
+    approved_primary_rows,
+    catalogue_media_keys,
+    review_fingerprint,
+)
 from scale_model_collection.catalogue_media_review import (
     item_publication_readiness,
     publish_item,
@@ -63,7 +67,7 @@ from scale_model_collection.r7_models import (
     R7ReviewerRecommendation,
 )
 from scale_model_collection.security import hash_password, utcnow
-from scale_model_collection.storage import S3ObjectStorage
+from scale_model_collection.storage import S3ObjectStorage, StorageNotFound
 
 PASSWORD = "bounded R7F browser passphrase"  # noqa: S105 - isolated synthetic account
 REVIEWER_EMAIL = "r7f-reviewer@example.test"
@@ -198,8 +202,103 @@ async def _prepare_owner(
         )
 
 
-async def _wait_for_processing(database: Database, media_ids: list[UUID]) -> None:
-    deadline = asyncio.get_running_loop().time() + 120
+async def _product_effects(database: Database, item_id: UUID) -> dict[str, object]:
+    async with database.sessions() as session:
+        selections = list(
+            await session.scalars(
+                select(CatalogueItemMediaSelection)
+                .where(CatalogueItemMediaSelection.catalogue_item_id == item_id)
+                .order_by(
+                    CatalogueItemMediaSelection.created_at,
+                    CatalogueItemMediaSelection.id,
+                )
+            )
+        )
+        decisions = list(
+            await session.scalars(
+                select(CatalogueItemMediaDecision)
+                .where(CatalogueItemMediaDecision.catalogue_item_id == item_id)
+                .order_by(
+                    CatalogueItemMediaDecision.created_at,
+                    CatalogueItemMediaDecision.id,
+                )
+            )
+        )
+        publications = list(
+            await session.scalars(
+                select(CatalogueMediaItemPublication)
+                .where(CatalogueMediaItemPublication.catalogue_item_id == item_id)
+                .order_by(CatalogueMediaItemPublication.event_number)
+            )
+        )
+        public_rows = await approved_primary_rows(
+            session,
+            [item_id],
+            derivative_kind="thumbnail",
+        )
+        public = public_rows.get(item_id)
+        return {
+            "selections": [
+                {
+                    "id": str(row.id),
+                    "media_id": str(row.catalogue_media_id),
+                    "superseded_at": (
+                        row.superseded_at.isoformat() if row.superseded_at is not None else None
+                    ),
+                }
+                for row in selections
+            ],
+            "suitability": [
+                {
+                    "decision": row.decision,
+                    "id": str(row.id),
+                    "media_id": str(row.catalogue_media_id),
+                    "superseded_at": (
+                        row.superseded_at.isoformat() if row.superseded_at is not None else None
+                    ),
+                }
+                for row in decisions
+            ],
+            "publications": [
+                {
+                    "decision_id": str(row.decision_id) if row.decision_id else None,
+                    "event_number": row.event_number,
+                    "event_type": row.event_type,
+                    "id": str(row.id),
+                    "media_id": str(row.catalogue_media_id) if row.catalogue_media_id else None,
+                    "selection_id": str(row.selection_id) if row.selection_id else None,
+                }
+                for row in publications
+            ],
+            "public_projection": (
+                {
+                    "derivative_id": str(public[1].id),
+                    "media_id": str(public[0].id),
+                }
+                if public is not None
+                else None
+            ),
+            "revocation_ids": [str(row.id) for row in publications if row.event_type == "revoked"],
+        }
+
+
+async def _process_registered_candidates(
+    database: Database,
+    storage: S3ObjectStorage,
+    settings: Settings,
+    media_ids: list[UUID],
+) -> int:
+    worker_settings = settings.model_copy(
+        update={"worker_id": f"{settings.worker_id}:r7h3-seed-processor"}
+    )
+    worker = Worker(
+        database.sessions,
+        worker_settings,
+        NullEmail(),
+        storage,
+        worker_id=worker_settings.worker_id,
+    )
+    processed = 0
     while True:
         async with database.sessions() as session:
             rows = list(
@@ -209,53 +308,12 @@ async def _wait_for_processing(database: Database, media_ids: list[UUID]) -> Non
             )
         states = {row.id: row.processing_status for row in rows}
         if all(states.get(media_id) == "pending_review" for media_id in media_ids):
-            return
+            return processed
         if any(state in {"failed", "rejected", "duplicate"} for state in states.values()):
             raise RuntimeError(f"R7F media processing failed: {states}")
-        if asyncio.get_running_loop().time() >= deadline:
-            raise TimeoutError(f"R7F media processing did not settle: {states}")
-        await asyncio.sleep(0.5)
-
-
-async def _zero_product_effects(database: Database, item_id: UUID) -> dict[str, int]:
-    async with database.sessions() as session:
-        return {
-            "selections": int(
-                await session.scalar(
-                    select(func.count())
-                    .select_from(CatalogueItemMediaSelection)
-                    .where(CatalogueItemMediaSelection.catalogue_item_id == item_id)
-                )
-                or 0
-            ),
-            "suitability": int(
-                await session.scalar(
-                    select(func.count())
-                    .select_from(CatalogueItemMediaDecision)
-                    .where(CatalogueItemMediaDecision.catalogue_item_id == item_id)
-                )
-                or 0
-            ),
-            "publications": int(
-                await session.scalar(
-                    select(func.count())
-                    .select_from(CatalogueMediaItemPublication)
-                    .where(CatalogueMediaItemPublication.catalogue_item_id == item_id)
-                )
-                or 0
-            ),
-            "revocations": int(
-                await session.scalar(
-                    select(func.count())
-                    .select_from(CatalogueMediaItemPublication)
-                    .where(
-                        CatalogueMediaItemPublication.catalogue_item_id == item_id,
-                        CatalogueMediaItemPublication.event_type == "revoked",
-                    )
-                )
-                or 0
-            ),
-        }
+        if processed >= 100 or not await worker.run_once():
+            raise RuntimeError(f"R7F real worker could not settle registered candidates: {states}")
+        processed += 1
 
 
 async def _seed_existing_public_image(
@@ -375,29 +433,80 @@ async def _seed(manifest_path: Path) -> None:
         candidates: dict[str, dict[str, object]] = {}
         registrations = []
         colours = {"approve": "#a65a44", "reject": "#61737d", "tampered": "#b98a4b"}
-        graph_builder = importlib.import_module(
-            "tests.integration.test_r7c_candidate_registration"
-        )._r7c_graph
+        graph_module = importlib.import_module("tests.integration.test_r7c_candidate_registration")
+        graph_builder = graph_module._r7c_graph
+        owner_and_item = graph_module._owner_and_item
         for label in ("approve", "reject", "tampered"):
+            owner_id, item_id = await owner_and_item(database)
+            await _prepare_owner(
+                database,
+                settings,
+                owner_id=owner_id,
+                label=label,
+            )
+            public_media_id, public_object_keys = await _seed_existing_public_image(
+                database,
+                storage,
+                item_id=item_id,
+                owner_id=owner_id,
+                label=label,
+            )
+            baseline = await _product_effects(database, item_id)
+            baseline_projection = baseline.get("public_projection")
+            if (
+                not isinstance(baseline_projection, dict)
+                or baseline_projection.get("media_id") != str(public_media_id)
+                or baseline.get("revocation_ids") != []
+            ):
+                raise RuntimeError("R7H.3 image A was not the exact unrevoked public baseline")
+
+            # Only after A is publicly established do we create the current facts, packet,
+            # rights/QA evidence and external-result graph for candidate B on the same item.
             graph = await graph_builder(
                 database,
                 __import__("scale_model_collection.r7_candidate_registration", fromlist=["unused"]),
                 storage,
                 body=_jpeg(colours[label]),
+                owner_id=owner_id,
+                catalogue_item_id=item_id,
             )
-            await _prepare_owner(
-                database,
-                settings,
-                owner_id=graph.owner_id,
-                label=label,
-            )
+            before_registration = await _product_effects(database, item_id)
+            if before_registration != baseline:
+                raise RuntimeError("R7H.3 B inputs changed image A before registration")
             result = await R7CandidateRegistrationService(
                 database.sessions, storage, settings
             ).register(graph.command)
-            registrations.append((label, graph, result))
+            after_registration = await _product_effects(database, item_id)
+            if after_registration != baseline:
+                raise RuntimeError("R7H.3 B registration changed image A")
+            registrations.append(
+                (
+                    label,
+                    graph,
+                    result,
+                    public_media_id,
+                    public_object_keys,
+                    {
+                        "a_published_before_b_inputs": baseline,
+                        "b_inputs_before_registration": before_registration,
+                        "b_registered_before_worker": after_registration,
+                    },
+                )
+            )
 
-        media_ids = [result.catalogue_media_id for _label, _graph, result in registrations]
-        await _wait_for_processing(database, media_ids)
+        media_ids = [result.catalogue_media_id for _label, _graph, result, *_rest in registrations]
+        processed_jobs = await _process_registered_candidates(
+            database,
+            storage,
+            settings,
+            media_ids,
+        )
+        for _label, graph, _result, _public_media_id, _keys, chronology in registrations:
+            after_worker = await _product_effects(database, graph.item_id)
+            if after_worker != chronology["a_published_before_b_inputs"]:
+                raise RuntimeError("R7H.3 B worker processing changed image A")
+            chronology["b_processed_before_review"] = after_worker
+            chronology["worker_jobs_processed"] = processed_jobs
 
         # The third candidate's recorded rows remain untouched while its exact original object is
         # overwritten with different same-size bytes.  Detail and all mutations must fail closed
@@ -419,14 +528,14 @@ async def _seed(manifest_path: Path) -> None:
             content_type=tampered_media_type,
         )
 
-        for label, graph, result in registrations:
-            public_media_id, public_object_keys = await _seed_existing_public_image(
-                database,
-                storage,
-                item_id=graph.item_id,
-                owner_id=graph.owner_id,
-                label=label,
-            )
+        for (
+            label,
+            graph,
+            result,
+            public_media_id,
+            public_object_keys,
+            chronology,
+        ) in registrations:
             async with database.sessions() as session:
                 derivatives = list(
                     await session.scalars(
@@ -463,9 +572,8 @@ async def _seed(manifest_path: Path) -> None:
                     }
                 ),
                 "temporary_object_key": graph.temp_key,
-                "product_effects_before_review": await _zero_product_effects(
-                    database, graph.item_id
-                ),
+                "chronology": chronology,
+                "product_effects_before_review": await _product_effects(database, graph.item_id),
             }
             if label == "tampered":
                 candidates[label]["tamper"] = {
@@ -537,7 +645,7 @@ async def _verify(manifest_path: Path) -> None:
                 raise RuntimeError(
                     f"R7F {label} recommendation count is {recommendation_count}, expected 1"
                 )
-            effects = await _zero_product_effects(database, item_id)
+            effects = await _product_effects(database, item_id)
             baseline_effects = row.get("product_effects_before_review")
             if effects != baseline_effects:
                 raise RuntimeError(
@@ -568,6 +676,14 @@ async def _verify(manifest_path: Path) -> None:
             for key in public_object_keys:
                 await storage.head(key=str(key))
             verified[label] = {
+                "after_review": effects,
+                "chronology_stages": [
+                    "a_published_before_b_inputs",
+                    "b_inputs_before_registration",
+                    "b_registered_before_worker",
+                    "b_processed_before_review",
+                    "after_review",
+                ],
                 "media_status": media.processing_status,
                 "recommendation_count": recommendation_count,
                 "product_effects": effects,
@@ -676,17 +792,74 @@ async def _terminalize_rejected(manifest_path: Path) -> None:
         await database.dispose()
 
 
+async def _cleanup(manifest_path: Path) -> None:
+    """Delete only the exact synthetic object keys retained in this fixture manifest."""
+
+    settings = Settings()
+    database = Database(_guarded_database_url())
+    storage = S3ObjectStorage(settings)
+    try:
+        manifest = await asyncio.to_thread(_read_manifest, manifest_path)
+        raw_candidates = manifest.get("candidates")
+        if not isinstance(raw_candidates, dict):
+            raise RuntimeError("R7F manifest has no candidate map")
+        keys: set[str] = set()
+        for row in raw_candidates.values():
+            if not isinstance(row, dict):
+                raise RuntimeError("R7F cleanup candidate inventory is invalid")
+            for field in ("object_keys", "public_object_keys"):
+                values = row.get(field)
+                if not isinstance(values, list) or not all(
+                    isinstance(value, str) for value in values
+                ):
+                    raise RuntimeError(f"R7F cleanup {field} inventory is invalid")
+                keys.update(values)
+            temporary = row.get("temporary_object_key")
+            if not isinstance(temporary, str):
+                raise RuntimeError("R7F cleanup temporary object key is invalid")
+            keys.add(temporary)
+        for key in sorted(keys):
+            await storage.delete(key=key)
+        residuals: list[str] = []
+        for key in sorted(keys):
+            try:
+                await storage.head(key=key)
+            except StorageNotFound:
+                continue
+            residuals.append(key)
+        if residuals:
+            raise RuntimeError(f"R7F exact-key cleanup left {len(residuals)} object(s)")
+        print(
+            json.dumps(
+                {
+                    "deleted_exact_keys": len(keys),
+                    "residual_exact_keys": 0,
+                    "status": "cleaned",
+                },
+                sort_keys=True,
+            ),
+            flush=True,
+        )
+    finally:
+        await database.dispose()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("seed", "verify", "terminalize-rejected"))
+    parser.add_argument(
+        "command",
+        choices=("seed", "verify", "terminalize-rejected", "cleanup"),
+    )
     parser.add_argument("--manifest", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "seed":
         asyncio.run(_seed(args.manifest))
     elif args.command == "verify":
         asyncio.run(_verify(args.manifest))
-    else:
+    elif args.command == "terminalize-rejected":
         asyncio.run(_terminalize_rejected(args.manifest))
+    else:
+        asyncio.run(_cleanup(args.manifest))
 
 
 if __name__ == "__main__":

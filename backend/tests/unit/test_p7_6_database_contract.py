@@ -136,6 +136,27 @@ def test_operational_database_current_requires_exact_0077() -> None:
             require_expected_database_current(stale)
 
 
+def test_operational_database_current_rejects_an_additional_named_revision() -> None:
+    with pytest.raises(RuntimeError, match="exactly one database Alembic revision"):
+        require_expected_database_current(
+            "20261108_0077 (head)\nbranch_head (head)\n"
+        )
+
+
+def test_operational_repository_head_rejects_a_missing_parent(tmp_path: Path) -> None:
+    backend_root = tmp_path / "backend"
+    versions = backend_root / "alembic" / "versions"
+    versions.mkdir(parents=True)
+    _revision(
+        versions / "0077.py",
+        revision="20261108_0077",
+        down_revision="20261103_0076",
+    )
+
+    with pytest.raises(RuntimeError, match="missing parent revision 20261103_0076"):
+        require_expected_repository_head(backend_root)
+
+
 def test_backup_restore_compose_contract_matches_operational_head() -> None:
     script = run_path(
         str(Path(__file__).resolve().parents[3] / "scripts" / "p7_13_backup_restore_smoke.py")

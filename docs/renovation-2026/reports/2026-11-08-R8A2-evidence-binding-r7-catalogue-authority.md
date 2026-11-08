@@ -69,9 +69,13 @@ separate extraction, five snapshot-to-Git-blob comparisons, registry arithmetic,
 Markdown links, Prettier and `git diff --check`. No backend, Angular, browser, build, database,
 storage, provider, migration or production action ran.
 
-The exact R8A.2 snapshot and archive SHA are recorded in the final documentation commit after Git
-creates the snapshot commit. RC1, application, tests, dependencies, migrations, budgets and release
-tooling remain unchanged.
+Git created the exact R8A.2 snapshot
+`17675d99e61db26299f57477ee57a17715db7704`. The sanitized archive is
+`artifacts/renovation-2026/R8A2-20261108-01-evidence.zip`, SHA-256
+`450f6af7aa76f67d1d7ff5c23e7aea350b2f67732efdb9ff4247ccb6ad221a89`; all `15/15` payload
+hashes pass after separate extraction and all six document snapshots match their Git blobs. This
+checksum note is the only intended documentation delta after the snapshot. RC1, application,
+tests, dependencies, migrations, budgets and release tooling remain unchanged.
 
 **R8A.2 LOCAL PASS — INDEPENDENT ACCEPTANCE PENDING**
 **R8B NOT STARTED**

@@ -17,5 +17,19 @@ The new ZIP is assembled only after the snapshot commit, and the final documenta
 the Git-derived snapshot SHA and external ZIP SHA-256. The old R8A.1 archive is retained unchanged;
 the new archive is a correction/evidence package, not a reconstruction of it.
 
+## Final snapshot and archive
+
+- Git-derived R8A.2 snapshot:
+  `17675d99e61db26299f57477ee57a17715db7704`
+- Evidence ZIP:
+  `artifacts/renovation-2026/R8A2-20261108-01-evidence.zip`
+- SHA-256:
+  `450f6af7aa76f67d1d7ff5c23e7aea350b2f67732efdb9ff4247ccb6ad221a89`
+- Verification after separate extraction: `15/15` payload hashes.
+- Snapshot verification: all six committed document copies match their Git blobs byte-for-byte.
+
+This final index/checksum note is the only intended documentation delta after the snapshot commit;
+the final documentation SHA is reported from Git after this note is committed and pushed.
+
 No production data, credential, database/storage export, raster/media artifact or runtime test
 output is added.

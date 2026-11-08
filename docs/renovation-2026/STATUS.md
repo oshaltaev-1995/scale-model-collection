@@ -4,12 +4,13 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R8A.1 traceability correction on `codex/renovation-r8a1`, from exact R8A
-materials SHA `683d2670242d4442a9c183b24bd34424b1990163`; immutable tested RC1 remains
-`081f41ea33e1694366652384b61279c0e219fff6`. R8A keeps its historical local PASS, while independent
-review records `NEEDS FIX` for its registry/matrix, not an established application defect. R8A.1
-separates 152 parent IDs from 245 testable conditions, corrects evidence/environment attribution
-and the exact R7 role composition. Phase B remains unstarted pending independent acceptance.
+**Current package:** R8A.2 evidence-binding/authority correction on `codex/renovation-r8a2`, from
+exact R8A.1 material SHA `1b9c5e02b0aaaa061d9a19496944968a17377fb4`; immutable tested RC1 remains
+`081f41ea33e1694366652384b61279c0e219fff6`. R8A and R8A.1 retain their historical local PASS and
+later independent `NEEDS FIX` records; no application defect is established. R8A.2 corrects the
+full material SHA binding, exact R7-decision versus ordinary Catalogue-operation boundary, and two
+evidence rows without changing the accepted 152-parent/245-condition decomposition. Phase B
+remains unstarted pending independent acceptance.
 RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and

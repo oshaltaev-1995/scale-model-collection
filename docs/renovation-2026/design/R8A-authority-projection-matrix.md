@@ -29,20 +29,23 @@ allowlist; neither possesses an Owner session or a general administrative endpoi
 
 ## Exact R7 role composition (R8A.1 correction)
 
-The generic table above describes product roles. R7F.1 adds an exact-job Owner binding and must not
-be flattened into “every Owner can decide every R7 job.” `ReviewerAuth` permits protected reads to
-Reviewer or Owner; the recommendation POST additionally checks `is_catalogue_reviewer`; every R7
-Owner moderation/product-effect path calls `assert_r7_owner_action_current()`, which refreshes the
-actor, locks the registration graph and compares `authorized_owner_user_id` before mutation.
+The generic table above describes product roles. R7F.1 adds an exact-job Owner binding only to the
+R7 approve/reject decision and must not be flattened into “every Owner can decide every R7 job.”
+`ReviewerAuth` permits protected reads to Reviewer or Owner; the recommendation POST additionally
+checks `is_catalogue_reviewer`. Approve/reject calls `assert_r7_owner_action_current()`, which
+refreshes the actor, locks the registration graph and compares `authorized_owner_user_id`.
+Selection, suitability and publication/revocation are later ordinary Catalogue operations: they
+use separate Owner endpoints and their own current-state/fingerprint checks, not the R7 exact-job
+Owner comparison. This matches the controlled-recovery contract lines 448–451.
 
-| Actor for one exact R7 registration            | Protected read                | Recommend                        | Approve/reject                 | Select                                                                   | Suitable | Publish/revoke |
-| ---------------------------------------------- | ----------------------------- | -------------------------------- | ------------------------------ | ------------------------------------------------------------------------ | -------- | -------------- |
-| Reviewer only                                  | yes, sanitized                | yes, append-only                 | no (`403`)                     | no                                                                       | no       | no             |
-| Exact authorized Owner, not Reviewer           | yes                           | no                               | yes, exact current fingerprint | yes only through the separate Owner endpoint after exact R7 revalidation | same     | same           |
-| Same account with Reviewer + exact Owner flags | yes                           | yes as Reviewer                  | yes as exact Owner             | yes through exact Owner path                                             | same     | same           |
-| Different Owner not bound to this job          | yes, sanitized                | no unless independently Reviewer | no (`404`, non-disclosing)     | no for this R7 candidate                                                 | no       | no             |
-| Ordinary / Guest                               | `403` / `401`                 | no                               | no                             | no                                                                       | no       | no             |
-| Service / worker / provider                    | exact internal allowlist only | no                               | no                             | no                                                                       | no       | no             |
+| Actor for one exact R7 registration            | Protected read                | Recommend                        | Approve/reject                 | Select                                                    | Suitable                                                  | Publish/revoke                                            |
+| ---------------------------------------------- | ----------------------------- | -------------------------------- | ------------------------------ | --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| Reviewer only                                  | yes, sanitized                | yes, append-only                 | no (`403`)                     | no                                                        | no                                                        | no                                                        |
+| Exact authorized Owner, not Reviewer           | yes                           | no                               | yes, exact current fingerprint | yes via ordinary Owner route if its own checks pass       | yes via ordinary Owner route if its own checks pass       | yes via ordinary Owner route if its own checks pass       |
+| Same account with Reviewer + exact Owner flags | yes                           | yes as Reviewer                  | yes as exact Owner             | yes via ordinary Owner route if its own checks pass       | yes via ordinary Owner route if its own checks pass       | yes via ordinary Owner route if its own checks pass       |
+| Different Owner not bound to this job          | yes, sanitized                | no unless independently Reviewer | no (`404`, non-disclosing)     | not denied by that `404`; ordinary Owner checks govern it | not denied by that `404`; ordinary Owner checks govern it | not denied by that `404`; ordinary Owner checks govern it |
+| Ordinary / Guest                               | `403` / `401`                 | no                               | no                             | no                                                        | no                                                        | no                                                        |
+| Service / worker / provider                    | exact internal allowlist only | no                               | no                             | no                                                        | no                                                        | no                                                        |
 
 Source and test reconciliation:
 
@@ -51,14 +54,20 @@ Source and test reconciliation:
 - `create_r7_recommendation()` has the Reviewer POST guard, while
   `backend/src/scale_model_collection/r7_review.py::assert_fresh_r7_user_authority` refreshes the
   role at mutation time.
-- `assert_r7_owner_action_current()` binds Owner moderation to the exact job Owner and is called by
-  the Catalogue-media Owner mutations; it preserves the R7F.1 exact-owner rule even though the
-  broader R1/R2 table says that global product effects are Owner-only.
+- `approve_catalogue_media()` and `reject_catalogue_media()` use `OwnerAdminUnsafeAuth` and
+  `_assert_owner_review_current()`/`assert_r7_owner_action_current()`; this is the exact-job Owner
+  boundary.
+- `select_catalogue_media_candidate()` uses `OwnerAdminUnsafeAuth` plus `select_item_media()`;
+  `decide_item()` uses `OwnerAdminUnsafeAuth` plus `set_item_decision()`; item publication/revoke
+  use `OwnerAdminUnsafeAuth` plus `publish_item()`/`revoke_item_publication()`. None calls the R7
+  exact-job Owner guard. Their own approval, selection, fingerprint, readiness and concurrency
+  requirements remain mandatory.
 - Exact RC1
   `test_r7f_role_matrix_recommendation_owner_approval_and_zero_product_effects` proves Reviewer
-  approve `403`, unrelated Owner decision `404`, bound Owner decision success and zero automatic
-  selection/suitability/publication. The combined-flags row is source-confirmed composition; no
-  separate combined-flags runtime case was run in R8A.
+  approve `403`, unrelated Owner **approve** `404`, bound Owner decision success and zero automatic
+  selection/suitability/publication. It does not call or deny later selection/suitability/
+  publication endpoints for that unrelated Owner. The combined-flags row and late-Catalogue
+  boundary are source-confirmed static conclusions, not new two-user runtime tests.
 - The legacy campaign has a separate guard:
   `test_reviewer_apply_is_denied_before_replay_or_mutation`; it is not inferred from the R7F API
   test.

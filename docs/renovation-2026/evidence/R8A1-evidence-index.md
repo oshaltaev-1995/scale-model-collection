@@ -31,5 +31,20 @@ outside the archive to avoid a circular hash.
   `1ba7d8cfa5fe5df9805380c751e8e12a285d8190ba977c90c73b840a4c2d5193`
 - Verified after extraction: `13/13` payload hashes.
 
+## R8A.2 correction to the commit reference
+
+The full SHA above was entered incorrectly after the archive snapshot. It is not a Git object. The
+actual parent of final R8A.1 commit `1b9c5e02b0aaaa061d9a19496944968a17377fb4`, confirmed by local
+and remote Git, is `e296d8268dca4c8d53f4730b5e063987c28972d3`. The short prefix `e296d82`
+masked the transcription error.
+
+The original ZIP was not reconstructed or overwritten. Its SHA-256 remains
+`1ba7d8cfa5fe5df9805380c751e8e12a285d8190ba977c90c73b840a4c2d5193`; its internal manifest
+passes `13/13`, `raw/git-lineage.log` records the actual `e296d826...`, and all five document
+snapshots match the corresponding Git blobs at that commit byte-for-byte. Therefore the original
+archive is authentic evidence for `e296d826...`; only the later manual full-SHA annotation was
+wrong. The R8A.2 report/evidence index is the current correction notice; historical files and ZIP
+remain unchanged.
+
 The final report records the tested RC1 SHA separately from the later documentation SHA. Production,
 Cloud, live providers, device/AT and legal review remain untested.

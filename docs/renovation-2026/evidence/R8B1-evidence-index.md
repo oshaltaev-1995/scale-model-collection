@@ -24,11 +24,11 @@ material and package volumes are excluded.
 
 ## Final snapshot and archive
 
-- Git-derived evidence snapshot: `PENDING_SNAPSHOT_SHA`
+- Git-derived evidence snapshot: `9e4126790a000c52fff9b169fd8dd020aaaa616c`
 - Evidence ZIP:
   `artifacts/renovation-2026/R8B1-20261108-01-evidence.zip`
-- SHA-256: `PENDING_ZIP_SHA256`
-- Verification after separate extraction: `PENDING_PAYLOAD_COUNT` payload hashes.
+- SHA-256: `623f1082256d2dd549812f60724068aa74abc7f3ef0c43f4a789adf9528af91f`
+- Verification after separate extraction: `78/78` payload hashes.
 
 This checksum note is the only intended documentation delta after the snapshot commit. The final
 documentation SHA is reported after push.

@@ -104,3 +104,12 @@ Still open after this block:
 - physical devices and the technical release gate, including disposition of 23 npm advisories.
 
 Production was unchanged and is **NOT TESTED / NOT DEPLOYED**.
+
+## Evidence archive
+
+The Git-derived evidence snapshot is
+`9e4126790a000c52fff9b169fd8dd020aaaa616c`. The sanitized archive is
+`artifacts/renovation-2026/R8B1-20261108-01-evidence.zip`, SHA-256
+`623f1082256d2dd549812f60724068aa74abc7f3ef0c43f4a789adf9528af91f`; all `78/78`
+payload hashes passed after separate extraction. The final documentation commit adds only this
+snapshot/archive binding after the tested evidence snapshot.

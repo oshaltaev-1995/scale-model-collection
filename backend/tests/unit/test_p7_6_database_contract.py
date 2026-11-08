@@ -138,9 +138,7 @@ def test_operational_database_current_requires_exact_0077() -> None:
 
 def test_operational_database_current_rejects_an_additional_named_revision() -> None:
     with pytest.raises(RuntimeError, match="exactly one database Alembic revision"):
-        require_expected_database_current(
-            "20261108_0077 (head)\nbranch_head (head)\n"
-        )
+        require_expected_database_current("20261108_0077 (head)\nbranch_head (head)\n")
 
 
 def test_operational_repository_head_rejects_a_missing_parent(tmp_path: Path) -> None:

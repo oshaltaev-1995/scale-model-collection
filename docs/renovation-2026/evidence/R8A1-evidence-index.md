@@ -23,5 +23,13 @@ credentials, production data, database/storage export or raster/media artifact. 
 every payload file except itself; verification is repeated after extraction. The ZIP hash is stored
 outside the archive to avoid a circular hash.
 
+- Corrected material/evidence-source commit:
+  `e296d8278337bfd12a30ae8e808c057701111bf2`
+- Archive:
+  `artifacts/renovation-2026/R8A1-20261108-01-evidence.zip`
+- External SHA-256:
+  `1ba7d8cfa5fe5df9805380c751e8e12a285d8190ba977c90c73b840a4c2d5193`
+- Verified after extraction: `13/13` payload hashes.
+
 The final report records the tested RC1 SHA separately from the later documentation SHA. Production,
 Cloud, live providers, device/AT and legal review remain untested.

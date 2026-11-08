@@ -52,6 +52,13 @@ Documentation validation consists of `git diff --check`, Markdown-link validatio
 checks, docs-only path enforcement and evidence-manifest verification. The exact final documentation
 SHA and archive checksum are recorded after commit because a commit cannot contain itself.
 
+The corrected material/evidence-source commit is
+`e296d8278337bfd12a30ae8e808c057701111bf2`. The sanitized archive is
+`artifacts/renovation-2026/R8A1-20261108-01-evidence.zip`, SHA-256
+`1ba7d8cfa5fe5df9805380c751e8e12a285d8190ba977c90c73b840a4c2d5193`; all 13 payload hashes
+passed after separate extraction. The later final documentation commit only records this immutable
+checksum/provenance note.
+
 ## Boundaries and stop
 
 RC1, tests, migrations, dependencies/locks and release tooling are unchanged. The original 23 npm

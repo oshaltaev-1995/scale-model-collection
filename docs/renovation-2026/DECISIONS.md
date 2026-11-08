@@ -517,6 +517,30 @@ rights-qualified membership for visual-conditioning modes and align Python/Postg
 and eligibility. Only after independent acceptance may the complete R7H pilot be rerun. R7I and R8
 remain unstarted.
 
+### ADR-R7-001 addendum — R7H.1 versioned packet evidence modes
+
+**Record:** On 2026-11-08 the Owner authorized one bounded correction plus a conditional full R7H
+rerun. The authoritative packet evidence modes are versioned and mutually exclusive:
+
+- `licensed_visual_conditioning` supplies one or more OMA-managed, rights-qualified visual inputs
+  and retains the existing byte-for-byte reference fingerprint;
+- `research_grounded_text_only` supplies no visual pixels and instead binds a complete exact
+  factual dossier; and
+- `owner_guided_visual_reconstruction` supplies no OMA-managed pixels or URLs, binds a complete
+  dossier plus an exact current-Owner attestation, and is restricted to the interactive/manual
+  handoff. It is not an `allowed` licence disposition or qualified legal review.
+
+All modes still require exact result receipt, technical and factual/visual QA, candidate
+registration, ordinary CatalogueMedia processing and later human review. None approves, selects,
+marks suitable, publishes or revokes automatically. Migration `20261108_0077` backfills prior
+packets only as licensed visual without changing their packet JSON/checksum/fingerprint and blocks
+lossy downgrade when nonvisual evidence exists.
+
+Phase-A tested source is `8848b10b94c35e941add3fec18c45551a81d2607`; local correction gates
+pass, independent acceptance is pending. The conditionally authorized fresh R7H rerun may proceed
+only after the source/documentation checkpoint is frozen and may not patch another foundation
+defect. Historical R7H `NEEDS FIX` remains unchanged. R7I and R8 are not authorized.
+
 ### PRD-12 — R6B product-information architecture
 
 **Decision:** `OWNER-APPROVED` by the R6B implementation authorization on 2026-11-01; locally

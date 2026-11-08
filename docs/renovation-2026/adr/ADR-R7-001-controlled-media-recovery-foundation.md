@@ -1,6 +1,6 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H NEEDS FIX ON TEXT-ONLY EVIDENCE-MODE PARITY**
+Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; HISTORICAL R7H NEEDS FIX; R7H.1 LOCAL PASS**
 Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
 Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.4
@@ -49,6 +49,8 @@ R7G.4 implementation/final tested source: `02851417cfbd2a34393a369293bdb16b5320b
 R7G.4 independently accepted checkpoint / R7H base:
 `b394073ba05f4eabc859e1169877312066467607`
 R7H pilot harness/reproduction: `b690720cc5e9c4bd0679b56809847778f0ce7ad9`
+R7H.1 committed RED: `dcd4656a78f82c122c17b8b9d309b72a2d44426c`
+R7H.1 implementation/tested source: `8848b10b94c35e941add3fec18c45551a81d2607`
 
 ## Context
 
@@ -458,7 +460,8 @@ and create no Owner product effect.
 - R7G.3: historical local `PASS`; independent `NEEDS FIX` for the generic retention collision.
 - R7G.4: independently accepted with cumulative R7G at `b394073...`.
 - R7H: `NEEDS FIX`; mandatory text-only success cannot pass the minimum-reference seal.
-- R7H.1: separately gated application/schema parity correction; not authorized by R7H.
+- R7H.1: locally green versioned evidence-mode correction at additive head `20261108_0077`;
+  independent acceptance pending.
 - R7I: cumulative acceptance.
 
 R7H authorization allowed at most eight isolated subjects and no live provider/research or
@@ -466,6 +469,28 @@ publication effect. Its P2 reproduction proves zero downstream effect but also e
 the accepted `research_grounded_text_only` mode is absent from the current seal/eligibility
 implementation. R7H.1 must preserve reference-backed rights gates while adding explicit versioned
 text-only evidence semantics before the complete pilot can be rerun.
+
+### R7H.1 versioned packet-evidence contract
+
+One immutable version-1 mode defines every packet's evidence shape. Licensed visual conditioning
+retains the existing nonempty contiguous generation-input memberships, exact current source/rights
+versions and byte-for-byte fingerprint. Text-only has zero memberships and binds a complete exact
+factual dossier. Owner-guided reconstruction also has zero OMA-managed memberships and binds a
+current Owner attestation; it is accepted only by the interactive/manual handoff, stores/transmits
+no third-party URL or pixel and makes no licence or qualified-legal-review claim.
+
+The dossier binds the packet, subject identity, current CatalogueItem facts, target granularity,
+view and bounded required facts. The guided attestation additionally binds the current authorized
+Owner, dossier and explicit responsibility/no-retention/no-clearance/new-rendering declarations.
+Python and PostgreSQL independently validate and fingerprint these records. Unknown versions,
+incomplete evidence, nonvisual memberships, stale facts/identity or direct/automated guided
+handoff fail closed.
+
+Migration `20261108_0077` backfills old assembling/sealed packets as licensed visual without
+rewriting packet JSON/checksum/fingerprint and blocks lossy downgrade when nonvisual packets exist.
+The legacy-named `reference_set_fingerprint` stores the exact mode-specific packet-evidence
+fingerprint. Downstream QA/registration/media review remain mandatory and create no automatic
+approval, selection, suitability, publication or revocation.
 
 ## Consequences
 

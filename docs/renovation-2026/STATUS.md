@@ -2438,6 +2438,28 @@ mode across application and database while retaining mandatory rights-qualified 
 visual-conditioning modes. No R7H.1 implementation is authorized here. Production is unchanged,
 `NOT TESTED` and `NOT DEPLOYED`; R7I and R8 remain unstarted.
 
+## R7H.1 Versioned packet evidence modes
+
+The Owner subsequently authorized one two-phase branch: first the bounded R7H.1 correction, then a
+fresh full R7H rerun only after every correction gate passed and source was frozen. Committed RED
+`dcd4656...` reproduces the old `0076` service/SQL gap as three expected failures. Implementation
+and Phase-A tested source `8848b10b94c35e941add3fec18c45551a81d2607` adds sole/current additive
+head `20261108_0077` and three immutable version-1 evidence modes.
+
+Licensed visual conditioning retains the exact old nonempty reference/rights fingerprint.
+Text-only uses a complete packet/subject/current-facts-bound dossier and no visual memberships.
+Owner-guided reconstruction additionally binds a current Owner attestation, makes no licence or
+qualified-legal conclusion, supplies/retains no third-party pixels and is accepted only through the
+interactive/manual handoff. All modes still stop at ordinary QA/candidate/CatalogueMedia review
+boundaries and create no automatic product or publication effect.
+
+Phase-A gates are focused `29 passed / 1 explicit S3 opt-in skip`, R7G–R7G.4 `129/1`, cumulative
+R7B–R7H.1 `424/4`, affected media/publication `86/86`, Ruff/mypy pass and Alembic sole/current
+`0077` with no drift. The isolated post-test R7/media/background inventory is zero. Frontend source
+is unchanged and its accepted R7G.4 evidence remains inherited. R7H.1 is `LOCAL PASS` with
+independent acceptance pending. The separately authorized Phase-B rerun may proceed only from the
+frozen correction checkpoint and may not change application/domain/schema source.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2488,10 +2510,11 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-Stop after R7H and normal branch push. R7G.4 and cumulative R7G are independently accepted, but
-R7H is `NEEDS FIX`. The next gate is a separately authorized and independently accepted R7H.1
-application/schema correction followed by a complete rerun of the controlled P1–P8 pilot. R7I,
-R8, accumulated-candidate assembly, merge, release and deployment are not authorized automatically.
+R7G.4 and cumulative R7G are independently accepted. Historical R7H remains `NEEDS FIX`; R7H.1
+Phase A is locally green and frozen for independent review. The Owner has conditionally authorized
+the complete fresh P1–P8 rerun in the same branch after the Phase-A gate, without claiming interim
+independent acceptance. Stop after that rerun and normal branch push. R7I, R8,
+accumulated-candidate assembly, merge, release and deployment are not authorized automatically.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

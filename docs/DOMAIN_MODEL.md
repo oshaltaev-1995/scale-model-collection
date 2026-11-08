@@ -595,6 +595,17 @@ when every fact needed for the target view is explicit; the packet has no select
 and records that no third-party pixels were supplied. Missing facts or geometry and unresolved
 body/facelift/year identity remain review work; they are never inferred merely to permit generation.
 
+R7H.1 implements this as an immutable versioned packet-evidence binding. Licensed visual mode keeps
+one or more exact current rights-qualified memberships and the historical visual fingerprint.
+Text-only mode has zero memberships and binds the packet, current subject/item facts, target and
+required facts through a canonical dossier fingerprint. A separate
+`owner_guided_visual_reconstruction` mode permits the Owner to use one or two scarce references in
+an external interactive/manual session only: OMA VERSTAS transmits/retains no reference URL or
+pixel, records an exact responsibility/no-retention/no-clearance/new-rendering attestation and does
+not call that evidence licensed or qualified legal review. Every mode still requires the ordinary
+result, QA, candidate, CatalogueMedia and explicit human-review boundaries; none implies approval,
+selection, suitability or publication.
+
 ## 6.8 Catalogue fact provenance (Platform P3.7)
 
 `CatalogueFactAssertion` binds one ordinary CatalogueItem fact/value snapshot to exactly one durable

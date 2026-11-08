@@ -16,7 +16,9 @@ at `b394073...`. Historical R7H is `NEEDS FIX`; R7H.1 locally corrects its text-
 evidence modes at `8848b10...`/Alembic `0077`. R7H.2 fixed the four operational-head consumers
 locally but received independent `NEEDS FIX`; bounded R7H.3 now supplies strict complete schema
 checks, actual isolated INFRA-2B restore and chronological A-before-B publication-continuity
-evidence at tested source `659ccc7...`.
+evidence at tested source `659ccc7...`. Independent review accepted those correction groups but
+required one final isolation correction; R7H.4 locally binds both test-only entry points to exact
+package-owned Docker/Compose/restic/PostgreSQL destinations at tested source `13e10ea...`.
 The wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
@@ -31,8 +33,8 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current working branch: `codex/renovation-r7h3`; tested operational/harness source `659ccc7...`.
-- Owner decision: **R7 is included in the next accumulated release**. R7H.3 uses no live provider,
+- Current working branch: `codex/renovation-r7h4`; tested isolation source `13e10ea...`.
+- Owner decision: **R7 is included in the next accumulated release**. R7H.4 uses no live provider,
   research or production access and changes no migration/product application. Its local result
   still requires independent cumulative R7H acceptance before a separately authorized R7I.
 - Current repository migration head is unreleased `20261108_0077`, the sole additive successor to
@@ -109,7 +111,8 @@ domain and security documents by itself.
   R7F/R7F.1 are independently accepted; R7G/R7G.1 were independently `NEEDS FIX`; R7G.2 remained
   unaccepted; R7G.3 received independent `NEEDS FIX`; R7G.4/cumulative R7G are accepted at
   `b394073...`; historical and conditional R7H runs remain `NEEDS FIX`, and independent review
-  marked R7H.2 `NEEDS FIX`. R7H.3 is the current bounded correction; R7I, R8,
+  marked R7H.2 `NEEDS FIX`. R7H.3's correction groups were accepted and R7H.4 is the current
+  bounded local-isolation correction; R7I, R8,
   accumulated-candidate assembly and deployment still require separate exact-SHA authorization.
 
 ## Documents

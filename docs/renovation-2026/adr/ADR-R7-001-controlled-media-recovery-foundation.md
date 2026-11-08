@@ -1,6 +1,6 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.3 LOCAL CORRECTION / INDEPENDENT ACCEPTANCE PENDING**
+Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.4 LOCAL CORRECTION / INDEPENDENT ACCEPTANCE PENDING**
 Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
 Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.4
@@ -543,6 +543,19 @@ publication services before it creates B inputs. Registration, real worker proce
 Reviewer/Owner review of B must retain A's exact active identities and public projection with zero
 revocation; B receives no selection, suitability or publication effect. Guest and Ordinary read
 the complete allowlisted public DTO, while protected role denials remain unchanged.
+
+### R7H.4 local restore-isolation closeout
+
+The local INFRA-2B adapter is test-only but fail-closed independently: it discards target-affecting
+Docker/Compose/restic inheritance, accepts only one unambiguous local Unix Docker endpoint, and
+validates the effective rendered package Compose destinations before any daemon operation. The
+direct seed/verify fixture separately requires exact `test` environment and exact
+`source-db/smc_p713_source_test` or `restore-db/smc_p713_restore_test` identity before constructing
+its database engine. Query overrides, swapped roles and unknown destinations are rejected without
+printing credentials or a full DSN.
+
+This is a local operational test boundary only. It does not alter the protected Cloud entry point,
+global Docker configuration, migration, product behavior, publication or authority policy.
 
 ## Consequences
 

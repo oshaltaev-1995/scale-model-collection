@@ -4,17 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7H.3 on `codex/renovation-r7h3` —
-`LOCAL PASS — cumulative R7H pending independent acceptance`. Independent review retained
-R7H.2's useful local results but recorded `NEEDS FIX`. R7H.3 tested source
-`659ccc7b9ea7a52b72f629493999616f48c0578d` closes the strict complete revision check, actual
-isolated INFRA-2B restore and chronological public-A-before-candidate-B evidence gaps at unchanged
-sole/current Alembic `20261108_0077`. Final package gates include strict schema/restore `18/18`,
-affected operational/deploy `44/44`, focused R7 candidate/review/evidence `81/81`, real browser
-`7 passed / 17 expected project skips`, and full backend `2337 passed / 2 expected skips / 2
-warnings`. Historical R7H and the conditional R7H.1 rerun remain `NEEDS FIX`; P1–P8 `8/8` is
-retained without being rerun. R7G.4/cumulative R7G remain independently accepted. R7I and R8
-remain unstarted.
+**Current package:** R7H.4 on `codex/renovation-r7h4` —
+`LOCAL PASS — cumulative R7H pending independent acceptance`. Independent review accepted the
+R7H.3 validator, local restore, historical upgrade, chronology, public projection and role work,
+but found its two test-only entry points insufficiently isolated. R7H.4 tested source
+`13e10ea27d3d4db77469bab6282ce311f0afc91e` pins and validates the local Docker/Compose/restic
+destination and rejects direct fixture DSNs before database construction. Committed RED is `9`
+expected failures; final affected tests are `48/48`; one actual package-owned INFRA-2B drill passes
+current `0077`, contradictory-metadata rejection, R7 trigger checks, historical `0076 -> 0077` and
+exact cleanup. Alembic remains sole/current `20261108_0077`. Historical R7H and the conditional
+R7H.1 rerun remain `NEEDS FIX`; R7H.3's broader gates are inherited without rerun.
+R7G.4/cumulative R7G remain independently accepted. R7I and R8 remain unstarted.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -110,9 +110,10 @@ evidence but was not independently accepted because commit-time authority, full-
 exact-result/background and null-version storage gaps remained. R7G.3 corrected those bounded
 findings at final tested source `5effca2...`, but independent review then found the generic
 retention collision. R7G.4 corrects only that delayed worker-maintenance boundary at final tested
-source `0285141...`; independent acceptance remains pending; not merged or deployed
+source `0285141...`; R7G.4/cumulative R7G are independently accepted at `b394073...`; not merged
+or deployed
 
-**Next gate:** independent acceptance of R7H.2/cumulative R7H. Only after that acceptance and a
+**Next gate:** independent acceptance of R7H.4/cumulative R7H. Only after that acceptance and a
 separate authorization may R7I cumulative acceptance begin. R8, accumulated-candidate assembly,
 release and deployment are not authorized
 
@@ -2518,6 +2519,28 @@ post-commit documentation SHA and external archive checksum are recorded in the 
 archive sidecar. Independent cumulative R7H acceptance remains required; R7I, R8, release and
 deployment remain not authorized.
 
+## R7H.4 local INFRA-2B destination isolation
+
+Independent review accepted R7H.3's correction groups but retained cumulative R7H as `NEEDS FIX`:
+the new local restore adapter inherited target-affecting restic/Docker environment, and its direct
+fixture accepted arbitrary test-looking DSNs. R7H.4 starts at exact R7H.3 documentation SHA
+`3f40f55...`. Committed RED `f0d2f28...` records nine deterministic destination leaks without a
+real external address or operation.
+
+Implementation `5a21a02...` pins the package Garage repository/region, validates an unambiguous
+local Unix Docker endpoint and the effective rendered Compose contract before daemon operations,
+and structurally binds direct fixture seed/verify to the exact source/restore PostgreSQL targets
+before database construction. Tested source `13e10ea...` adds the explicit ambiguous
+host-plus-context denial regression. The final affected selection is `48 passed`; rejected paths
+prove zero process/database/SQL effects.
+
+One actual isolated PostgreSQL/Garage/restic drill passes current `0077`, conflicting-metadata
+denial, R7 trigger/function/constraint checks and historical `0076 -> 0077`, then removes all
+package containers, volumes and networks. Migration `0077` is byte-identical and the product,
+frontend, factory, publication and dependency surfaces are unchanged. R7H.4 is
+`LOCAL PASS — cumulative R7H pending independent acceptance`. Production and Cloud.ru remain
+`NOT TESTED / NOT DEPLOYED`; R7I and R8 are not started.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2572,8 +2595,10 @@ R7G.4 and cumulative R7G are independently accepted. Historical R7H remains `NEE
 Phase A produced useful locally green focused evidence, and the conditional P1-P8 rerun passed its
 pilot/focused gates. R7H.2 locally closed the `0076`/`0077` operational mismatch but independent
 review required the strict graph/current, actual isolated INFRA-2B and chronological A-before-B
-proof now implemented in bounded R7H.3. Independent R7H.3/cumulative R7H acceptance is the next
-gate. R7I requires that acceptance plus separate authorization; R8, accumulated-candidate
+proof implemented in bounded R7H.3. Independent review accepted those correction groups and
+required the local destination isolation now implemented in R7H.4. Independent R7H.4/cumulative
+R7H acceptance is the next gate. R7I requires that acceptance plus separate authorization; R8,
+accumulated-candidate
 assembly, merge, release and deployment are not authorized.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release

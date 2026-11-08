@@ -122,6 +122,25 @@ def test_local_environment_rejects_remote_docker_before_daemon_operations(
     assert not any(arguments[:2] == ("docker", "compose") for arguments in calls)
 
 
+def test_local_environment_rejects_ambiguous_docker_selection(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    namespace = _local_drill()
+    calls: list[tuple[str, ...]] = []
+    namespace["_environment"].__globals__["_run"] = _fake_local_process(calls)
+    monkeypatch.setenv("DOCKER_HOST", "unix:///var/run/docker.sock")
+    monkeypatch.setenv("DOCKER_CONTEXT", "desktop-linux")
+
+    with pytest.raises(RuntimeError, match="ambiguous DOCKER_HOST plus DOCKER_CONTEXT"):
+        namespace["_environment"](
+            tmp_path / "secrets",
+            expected_revision="20261108_0077",
+        )
+
+    assert calls == []
+
+
 def _rendered_compose(namespace: dict[str, object]) -> dict[str, object]:
     expected = namespace["_EXPECTED_COMPOSE_ENVIRONMENT"]
     service_names = {

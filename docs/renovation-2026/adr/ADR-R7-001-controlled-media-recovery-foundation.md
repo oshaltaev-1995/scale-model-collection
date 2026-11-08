@@ -1,6 +1,6 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.2 LOCAL PASS / INDEPENDENT ACCEPTANCE PENDING**
+Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.3 LOCAL CORRECTION / INDEPENDENT ACCEPTANCE PENDING**
 Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
 Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.4
@@ -466,7 +466,10 @@ and create no Owner product effect.
 - conditional R7H rerun: P1-P8 and focused R7 gates pass, but full backend ends
   `4 failed, 2323 passed, 2 skipped`; overall `NEEDS FIX`, browser gate not run.
 - R7H.2: operational `0077` alignment and deferred browser gate are locally complete at
-  implementation `3104e947...` / harness `ca19d1f...`; independent acceptance pending.
+  implementation `3104e947...` / harness `ca19d1f...`; independent review records `NEEDS FIX`.
+- R7H.3: strict complete revision checks, actual isolated INFRA-2B restore and chronological
+  A-before-B publication continuity are locally implemented at tested source `659ccc7...`;
+  independent acceptance pending.
 - R7I: cumulative acceptance.
 
 R7H authorization allowed at most eight isolated subjects and no live provider/research or
@@ -520,6 +523,26 @@ fixtures. Reviewer remains advisory and Owner decisions still stop before select
 and publication. A separately seeded published image remains public through recommendation,
 approval, rejection and tamper failure. R7H.2 does not authorize or implement R7I, R8, release or
 deployment. Historical R7H/rerun `NEEDS FIX` records remain historical truth.
+
+### R7H.3 strict schema, restore and publication-continuity closeout
+
+The expected release head remains an independent constant. Repository inspection requires one
+literal revision/down-revision declaration per migration and rejects missing parents, duplicates,
+cycles and unsupported declarations. Database inspection consumes the complete restored
+`alembic_version` row set and accepts exactly one row equal to `20261108_0077`; an arbitrary extra
+identifier cannot disappear during parsing.
+
+INFRA-2B restore must bind the declared source revision, immutable backup metadata and actual
+restored database revision before migration. A disposable local PostgreSQL/Garage/restic adapter
+executes current `0077`, contradictory-declaration rejection and historical `0076 -> 0077` paths,
+including R7 function/trigger/constraint checks and an expected immutable-packet rejection. It
+does not test or authorize the protected Cloud.ru entry point.
+
+The browser acceptance fixture publishes A through the normal exact selection/suitability/item
+publication services before it creates B inputs. Registration, real worker processing and later
+Reviewer/Owner review of B must retain A's exact active identities and public projection with zero
+revocation; B receives no selection, suitability or publication effect. Guest and Ordinary read
+the complete allowlisted public DTO, while protected role denials remain unchanged.
 
 ## Consequences
 

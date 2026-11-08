@@ -4,16 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7H.2 on `codex/renovation-r7h2` — `LOCAL PASS`, independent acceptance
-pending. Operational implementation `3104e947dc8a97dc493da1cf99791b2eacf6e8b9` aligns the three
-restore/deploy smoke consumers and deploy-safety contract with unchanged sole/current Alembic head
-`20261108_0077`; browser/evidence harness `ca19d1fa7d3308f67470bf9cc81d8b523015e6a2`
-completes the deferred real Owner/Reviewer gate and proves existing-publication continuity. The
-exact four stale-head failures are corrected; the final full backend result is `2330 passed, 2
-skipped`, and the real Chromium/Firefox/WebKit journey is `7 passed`. Historical R7H and the
-conditional R7H.1 rerun remain recorded as `NEEDS FIX`; their P1–P8 `8/8` evidence is retained
-without being relabelled as a new pilot. R7G.4/cumulative R7G remain independently accepted. R7I
-and R8 remain unstarted.
+**Current package:** R7H.3 on `codex/renovation-r7h3` —
+`LOCAL PASS — cumulative R7H pending independent acceptance`. Independent review retained
+R7H.2's useful local results but recorded `NEEDS FIX`. R7H.3 tested source
+`659ccc7b9ea7a52b72f629493999616f48c0578d` closes the strict complete revision check, actual
+isolated INFRA-2B restore and chronological public-A-before-candidate-B evidence gaps at unchanged
+sole/current Alembic `20261108_0077`. Final package gates include strict schema/restore `18/18`,
+affected operational/deploy `44/44`, focused R7 candidate/review/evidence `81/81`, real browser
+`7 passed / 17 expected project skips`, and full backend `2337 passed / 2 expected skips / 2
+warnings`. Historical R7H and the conditional R7H.1 rerun remain `NEEDS FIX`; P1–P8 `8/8` is
+retained without being rerun. R7G.4/cumulative R7G remain independently accepted. R7I and R8
+remain unstarted.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -2496,6 +2497,27 @@ were removed and package ports are free.
 R7H.2 is therefore `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. This does not rewrite the
 historical R7H/R7H.1-rerun `NEEDS FIX` records and does not authorize R7I, R8, release or deployment.
 
+## R7H.3 strict schema, restore and publication-continuity correction
+
+Independent review retains the useful R7H.2 local results but records `NEEDS FIX`: database-current
+parsing could ignore an additional arbitrary revision, the autonomous repository parser did not
+reject a missing parent, the production-shaped INFRA-2B entry had no actual isolated local restore
+proof, and the browser fixture did not prove that publication A existed before B preparation.
+
+R7H.3 starts at exact R7H.2 documentation SHA `8f3f849...`. Committed RED `b8b44b5...` reproduces
+both schema false passes. Implementation `bf83d6b...` makes revision parsing complete, validates
+the entire literal migration graph and adds a shared fail-closed restore-revision contract plus a
+real disposable PostgreSQL/Garage/restic INFRA-2B drill. Harness/tested source `659ccc7...`
+publishes A first through the ordinary services, then registers/processes B, and records exact
+selection/suitability/publication/public identities across every checkpoint. Guest and Ordinary
+read the complete public DTO; protected role denials remain enforced.
+
+Migration `20261108_0077` and product application/frontend source remain unchanged. Cloud and
+production are not accessed. The final executed counts are recorded in the R7H.3 run report; the
+post-commit documentation SHA and external archive checksum are recorded in the final handoff and
+archive sidecar. Independent cumulative R7H acceptance remains required; R7I, R8, release and
+deployment remain not authorized.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2548,11 +2570,11 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 R7G.4 and cumulative R7G are independently accepted. Historical R7H remains `NEEDS FIX`; R7H.1
 Phase A produced useful locally green focused evidence, and the conditional P1-P8 rerun passed its
-pilot/focused gates. R7H.2 locally closes the separately found `0076`/`0077` operational mismatch,
-real restore/full-backend gates and deferred browser evidence while preserving the historical
-dispositions. Independent R7H.2/cumulative R7H acceptance is now the next gate. R7I requires that
-acceptance plus separate authorization; R8, accumulated-candidate assembly, merge, release and
-deployment are not authorized.
+pilot/focused gates. R7H.2 locally closed the `0076`/`0077` operational mismatch but independent
+review required the strict graph/current, actual isolated INFRA-2B and chronological A-before-B
+proof now implemented in bounded R7H.3. Independent R7H.3/cumulative R7H acceptance is the next
+gate. R7I requires that acceptance plus separate authorization; R8, accumulated-candidate
+assembly, merge, release and deployment are not authorized.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

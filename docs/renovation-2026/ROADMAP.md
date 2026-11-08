@@ -423,7 +423,7 @@ The bounded sequence is:
    non-null authority payloads from generic pruning; direct deletion remains blocked. Sole/current
    head remains unchanged `20261103_0076`; R7G.4/cumulative R7G are independently accepted at
    `b394073...`.
-8. **R7H / R7H.1 / R7H.2 — Controlled non-production pilot and bounded corrections.** Historical R7H
+8. **R7H / R7H.1 / R7H.2 / R7H.3 — Controlled non-production pilot and bounded corrections.** Historical R7H
    remains `NEEDS FIX`: mandatory P2 stopped before handoff because the accepted text-only contract
    permits no generation-input references while the old seal required at least one. R7H.1 Phase A
    is locally implemented at tested source `8848b10...` with additive head `20261108_0077`:
@@ -435,16 +435,21 @@ The bounded sequence is:
    acceptance. R7H.2 at implementation `3104e947...` and browser harness `ca19d1f...` now aligns one
    explicit operational `0077` contract, passes real P7.6/P7.13 restore drills, final backend
    `2330/2` and the deferred three-engine Owner/Reviewer journey `7/7`, while retaining the old
-   publication. R7H.2 is a local candidate for independent acceptance; historical R7H/rerun
-   `NEEDS FIX` remains unchanged.
+   publication. Independent review retained that local evidence but required strict complete
+   schema checks, an actually executed isolated INFRA-2B restore and chronological proof that A
+   was public before B existed. R7H.3 implements those bounded corrections at tested source
+   `659ccc7...`, with unchanged migration/product application and no cloud/provider call.
+   Independent R7H.3/cumulative R7H acceptance remains pending; historical dispositions remain
+   unchanged.
 9. **R7I — Cumulative R7 acceptance.** Reconcile the exact cumulative SHA and stop for independent
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
 separate authorization. R7G.4 and cumulative R7G are accepted; the historical R7H P2 mismatch was
-corrected at the R7H.1 focused boundary, and R7H.2 locally closes the separate operational
-Alembic-head/browser gate. Independent R7H.2 acceptance is required before any separately
-authorized R7I. Future SHAs are recorded by those packages rather than invented in R7A. A
+corrected at the R7H.1 focused boundary, R7H.2 closed the first operational mismatch locally, and
+R7H.3 supplies the strict restore/publication-continuity evidence required by independent review.
+Independent R7H.3 acceptance is required before any separately authorized R7I. Future SHAs are
+recorded by those packages rather than invented in R7A. A
 provider/legal/technical blocker blocks the affected operation or stage and is reported explicitly;
 it does not silently change the inclusion decision.
 

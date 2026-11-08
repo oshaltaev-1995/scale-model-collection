@@ -13,9 +13,10 @@ implementation was not independently accepted. R7G.3 corrected its bounded autho
 findings at `5effca2...` but was independently marked `NEEDS FIX` for a generic retention
 collision. R7G.4 at final tested source `0285141...` and cumulative R7G are independently accepted
 at `b394073...`. Historical R7H is `NEEDS FIX`; R7H.1 locally corrects its text-only/Owner-guided
-evidence modes at `8848b10...`/Alembic `0077`. The conditional P1-P8 rerun passed its pilot and
-focused R7 gates but remains `NEEDS FIX` because mandatory full backend found four operational
-smoke/deploy-safety assertions still bound to head `0076`.
+evidence modes at `8848b10...`/Alembic `0077`. R7H.2 fixed the four operational-head consumers
+locally but received independent `NEEDS FIX`; bounded R7H.3 now supplies strict complete schema
+checks, actual isolated INFRA-2B restore and chronological A-before-B publication-continuity
+evidence at tested source `659ccc7...`.
 The wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
@@ -30,12 +31,10 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current working branch: `codex/renovation-r7h1-r7h-rerun`; frozen R7H.1 source `8848b10...`,
-  test-only rerun source `9588633...`.
-- Owner decision: **R7 is included in the next accumulated release**. The rerun used no live
-  provider, research or publication; P1-P8 passed `8/8`, but the mandatory full backend gate ended
-  `4 failed, 2323 passed, 2 skipped`. A separately authorized R7H.2 operational-head correction is
-  required before acceptance.
+- Current working branch: `codex/renovation-r7h3`; tested operational/harness source `659ccc7...`.
+- Owner decision: **R7 is included in the next accumulated release**. R7H.3 uses no live provider,
+  research or production access and changes no migration/product application. Its local result
+  still requires independent cumulative R7H acceptance before a separately authorized R7I.
 - Current repository migration head is unreleased `20261108_0077`, the sole additive successor to
   `20261103_0076`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
@@ -109,7 +108,8 @@ domain and security documents by itself.
   independently accepted; R7C and R7D are independently accepted; corrected R7E/R7E.1 and
   R7F/R7F.1 are independently accepted; R7G/R7G.1 were independently `NEEDS FIX`; R7G.2 remained
   unaccepted; R7G.3 received independent `NEEDS FIX`; R7G.4/cumulative R7G are accepted at
-  `b394073...`; historical and conditional R7H runs are `NEEDS FIX`. R7H.2, R7I, R8,
+  `b394073...`; historical and conditional R7H runs remain `NEEDS FIX`, and independent review
+  marked R7H.2 `NEEDS FIX`. R7H.3 is the current bounded correction; R7I, R8,
   accumulated-candidate assembly and deployment still require separate exact-SHA authorization.
 
 ## Documents

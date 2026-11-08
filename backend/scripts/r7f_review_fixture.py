@@ -14,7 +14,7 @@ import io
 import json
 import os
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import cast
 from uuid import UUID, uuid4
@@ -25,13 +25,20 @@ from sqlalchemy.engine import make_url
 from tests.integration.test_private_media import NullEmail
 from tests.integration.test_r7_foundation import _transition
 
-from scale_model_collection.catalogue_media import catalogue_media_keys
+from scale_model_collection.catalogue_media import catalogue_media_keys, review_fingerprint
+from scale_model_collection.catalogue_media_review import (
+    item_publication_readiness,
+    publish_item,
+    select_item_media,
+    set_item_decision,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.jobs import Worker
 from scale_model_collection.legal import PRIVACY_POLICY_VERSION, TERMS_VERSION
 from scale_model_collection.models import (
     BackgroundJob,
+    CatalogueItem,
     CatalogueItemMediaDecision,
     CatalogueItemMediaSelection,
     CatalogueMedia,
@@ -237,7 +244,120 @@ async def _zero_product_effects(database: Database, item_id: UUID) -> dict[str, 
                 )
                 or 0
             ),
+            "revocations": int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueMediaItemPublication)
+                    .where(
+                        CatalogueMediaItemPublication.catalogue_item_id == item_id,
+                        CatalogueMediaItemPublication.event_type == "revoked",
+                    )
+                )
+                or 0
+            ),
         }
+
+
+async def _seed_existing_public_image(
+    database: Database,
+    storage: S3ObjectStorage,
+    *,
+    item_id: UUID,
+    owner_id: UUID,
+    label: str,
+) -> tuple[UUID, list[str]]:
+    """Publish fixture image A before the unrelated R7 candidate B is reviewed."""
+
+    body = _jpeg({"approve": "#304f73", "reject": "#6e4636", "tampered": "#375a46"}[label])
+    checksum = hashlib.sha256(body).digest()
+    media_id = uuid4()
+    quarantine_key, original_key, derivative_keys = catalogue_media_keys(media_id, owner_id)
+    await storage.put(key=original_key, body=body, content_type="image/jpeg")
+    for key in derivative_keys.values():
+        await storage.put(key=key, body=body, content_type="image/jpeg")
+
+    now = utcnow()
+    async with database.sessions.begin() as session:
+        media = CatalogueMedia(
+            id=media_id,
+            catalogue_item_id=item_id,
+            original_target_catalogue_item_id=item_id,
+            submitter_user_id=owner_id,
+            reviewer_user_id=owner_id,
+            quarantine_storage_key=quarantine_key,
+            original_storage_key=original_key,
+            original_filename=f"r7h2-existing-public-{label}.jpg",
+            declared_media_type="image/jpeg",
+            detected_media_type="image/jpeg",
+            byte_size=len(body),
+            width=120,
+            height=80,
+            content_sha256=checksum,
+            processing_status="approved",
+            media_type="general",
+            content_kind="prototype_illustration",
+            prototype_granularity="exact_modification",
+            rights_basis="generated",
+            rights_declaration_version="r7h2-browser-v1",
+            rights_declared_at=now,
+            rights_confirmed=True,
+            evidence_note="Synthetic R7H.2 browser fixture created by OMA VERSTAS.",
+            attribution_required=False,
+            review_fingerprint=None,
+            review_reason="Synthetic Owner-approved baseline image.",
+            reviewed_at=now,
+            sort_order=0,
+            is_primary=False,
+            upload_expires_at=now + timedelta(days=1),
+        )
+        media.review_fingerprint = review_fingerprint(media)
+        session.add(media)
+        session.add_all(
+            CatalogueMediaDerivative(
+                id=uuid4(),
+                catalogue_media_id=media_id,
+                kind=kind,
+                storage_key=key,
+                media_type="image/jpeg",
+                byte_size=len(body),
+                width=120,
+                height=80,
+            )
+            for kind, key in derivative_keys.items()
+        )
+
+    async with database.sessions.begin() as session:
+        selection = await select_item_media(
+            session,
+            item_id=item_id,
+            media_id=media_id,
+            selected_by_user_id=owner_id,
+        )
+        item = await session.get(CatalogueItem, item_id)
+        if item is None:
+            raise RuntimeError("R7H.2 public-image fixture item disappeared")
+        await set_item_decision(
+            session,
+            item_id=item_id,
+            expected_fingerprint=selection.selection_fingerprint,
+            expected_item_lock_version=item.lock_version,
+            decision="suitable",
+            comment=None,
+            reviewer_user_id=owner_id,
+            decision_source="owner",
+            source_ref="r7h2-browser-fixture",
+        )
+        readiness = await item_publication_readiness(session, item_id)
+        if not readiness.ready:
+            raise RuntimeError(f"R7H.2 public-image fixture is not ready: {readiness.blockers}")
+        await publish_item(
+            session,
+            item_id=item_id,
+            expected_readiness_fingerprint=readiness.publication_fingerprint,
+            publisher_user_id=owner_id,
+        )
+
+    return media_id, [original_key, *derivative_keys.values()]
 
 
 async def _seed(manifest_path: Path) -> None:
@@ -300,6 +420,13 @@ async def _seed(manifest_path: Path) -> None:
         )
 
         for label, graph, result in registrations:
+            public_media_id, public_object_keys = await _seed_existing_public_image(
+                database,
+                storage,
+                item_id=graph.item_id,
+                owner_id=graph.owner_id,
+                label=label,
+            )
             async with database.sessions() as session:
                 derivatives = list(
                     await session.scalars(
@@ -326,6 +453,8 @@ async def _seed(manifest_path: Path) -> None:
                 "media_id": str(result.catalogue_media_id),
                 "processing_job_id": str(result.processing_job_id),
                 "media_status": media.processing_status,
+                "public_media_id": str(public_media_id),
+                "public_object_keys": sorted(public_object_keys),
                 "object_keys": sorted(
                     {
                         original,
@@ -409,17 +538,40 @@ async def _verify(manifest_path: Path) -> None:
                     f"R7F {label} recommendation count is {recommendation_count}, expected 1"
                 )
             effects = await _zero_product_effects(database, item_id)
-            if any(effects.values()):
-                raise RuntimeError(f"R7F {label} created product effects: {effects}")
+            baseline_effects = row.get("product_effects_before_review")
+            if effects != baseline_effects:
+                raise RuntimeError(
+                    f"R7F {label} changed product effects: {effects} != {baseline_effects}"
+                )
+            public_media_id = UUID(str(row["public_media_id"]))
+            async with database.sessions() as session:
+                latest_publication = await session.scalar(
+                    select(CatalogueMediaItemPublication)
+                    .where(CatalogueMediaItemPublication.catalogue_item_id == item_id)
+                    .order_by(CatalogueMediaItemPublication.event_number.desc())
+                    .limit(1)
+                )
+            if (
+                latest_publication is None
+                or latest_publication.event_type != "published"
+                or latest_publication.catalogue_media_id != public_media_id
+            ):
+                raise RuntimeError(f"R7F {label} changed its existing public image")
             object_keys = row.get("object_keys")
             if not isinstance(object_keys, list):
                 raise RuntimeError(f"R7F {label} object-key manifest is invalid")
             for key in object_keys:
                 await storage.head(key=str(key))
+            public_object_keys = row.get("public_object_keys")
+            if not isinstance(public_object_keys, list):
+                raise RuntimeError(f"R7F {label} public object-key manifest is invalid")
+            for key in public_object_keys:
+                await storage.head(key=str(key))
             verified[label] = {
                 "media_status": media.processing_status,
                 "recommendation_count": recommendation_count,
                 "product_effects": effects,
+                "public_media_id": str(public_media_id),
                 "retained_object_count": len(object_keys),
             }
         print(json.dumps({"status": "verified", "candidates": verified}), flush=True)

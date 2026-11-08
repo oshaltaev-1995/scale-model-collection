@@ -12,6 +12,7 @@ interface CandidateFixture {
   job_id: string;
   registration_id: string;
   media_id: string;
+  public_media_id: string;
 }
 
 interface R7FFixture {
@@ -136,6 +137,52 @@ test('role matrix denies Guest, ordinary collector and Reviewer Owner-mutations'
   }
 });
 
+test('Owner inspects a staged candidate while the existing public image stays unchanged', async ({
+  browser,
+}) => {
+  test.skip(test.info().project.name !== 'chromium-stateful', 'stateful acceptance executes once');
+  const candidate = fixture.candidates.approve;
+  const context = await browser.newContext({ viewport: { width: 768, height: 900 } });
+  try {
+    await setTheme(context, 'dark');
+    await login(context, candidate.owner_email);
+    const before = await context.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/items/${candidate.item_id}`,
+    );
+    expect(before.status()).toBe(200);
+    expect((await before.json()) as object).toMatchObject({
+      primary_image: { media_id: candidate.public_media_id },
+    });
+
+    const page = await context.newPage();
+    await page.goto(
+      `${englishOrigin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+    );
+    await expect(page.locator('.owner-panel')).toBeVisible();
+    await expect(page.locator('.recommendation-panel')).toHaveCount(0);
+    await expectLoadedImage(page);
+    await expectNoOverflow(page);
+    await capture(page, '02-owner-staged-candidate-en-dark-768.png');
+
+    await page.goto(`${russianOrigin}/catalogue/items/${candidate.item_id}`);
+    const publicImage = page.locator('.detail-image-frame img');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(publicImage).toBeVisible();
+    await expectNoOverflow(page);
+    await capture(page, '03-existing-public-image-ru-dark-768.png');
+
+    const after = await context.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/items/${candidate.item_id}`,
+    );
+    expect(after.status()).toBe(200);
+    expect((await after.json()) as object).toMatchObject({
+      primary_image: { media_id: candidate.public_media_id },
+    });
+  } finally {
+    await context.close();
+  }
+});
+
 test('Reviewer recommendations remain advisory and Owner explicitly approves or rejects', async ({
   browser,
 }) => {
@@ -156,12 +203,6 @@ test('Reviewer recommendations remain advisory and Owner explicitly approves or 
     ).toBeVisible();
     await page.locator('details.history summary').click();
     await expect(page.getByText('Exact candidate and model details checked.')).toBeVisible();
-    await captureAt(
-      page,
-      page.locator('.recommendation-panel'),
-      '02-reviewer-recommendation-en-dark-768.png',
-    );
-
     await page.goto(
       `${russianOrigin}/catalogue/media-review?view=r7&r7_candidate=${fixture.candidates.reject.registration_id}`,
     );
@@ -173,7 +214,7 @@ test('Reviewer recommendations remain advisory and Owner explicitly approves or 
     await expect(page.getByText(/Рекомендация сохранена/u)).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
     await expectNoOverflow(page);
-    await captureAt(page, page.locator('.message.success'), '03-reviewer-result-ru-dark-390.png');
+    await captureAt(page, page.locator('.message.success'), '04-reviewer-result-ru-dark-390.png');
   } finally {
     await reviewer.close();
   }
@@ -185,7 +226,7 @@ test('Reviewer recommendations remain advisory and Owner explicitly approves or 
     russianOrigin,
     'light',
     { width: 320, height: 760 },
-    '04-owner-approved-ru-light-320.png',
+    '05-owner-approved-ru-light-320.png',
   );
   await ownerDecision(
     browser,
@@ -194,7 +235,7 @@ test('Reviewer recommendations remain advisory and Owner explicitly approves or 
     englishOrigin,
     'light',
     { width: 390, height: 844 },
-    '05-owner-rejected-en-light-390.png',
+    undefined,
   );
 });
 
@@ -342,7 +383,7 @@ async function ownerDecision(
   origin: string,
   theme: 'light' | 'dark',
   viewport: { width: number; height: number },
-  screenshot: string,
+  screenshot: string | undefined,
 ): Promise<void> {
   const context = await browser.newContext({ viewport });
   try {
@@ -368,7 +409,9 @@ async function ownerDecision(
       .click();
     await expect(page.locator('.message.success')).toBeVisible();
     await expectNoOverflow(page);
-    await captureAt(page, page.locator('.message.success'), screenshot);
+    if (screenshot) {
+      await captureAt(page, page.locator('.message.success'), screenshot);
+    }
   } finally {
     await context.close();
   }

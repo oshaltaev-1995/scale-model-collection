@@ -1,16 +1,21 @@
 # Renovation Programme Status
 
-**As of:** 2026-11-08
+**As of:** 2026-11-09
 
 **Programme:** `PARTIAL`
 
-**Current package:** R8 Phase B block 1 real collector journey on `codex/renovation-r8b1`, from
-accepted R8A.2 material SHA `0dbc703424636dda8fd1289ea7e410d78f087755`; immutable tested RC1 remains
-`081f41ea33e1694366652384b61279c0e219fff6`. Six bounded real collector stories A–F have local
-`PASS` against isolated PostgreSQL/FastAPI/Garage/worker/Mailpit/browser infrastructure, with no
-RC1 product defect established and independent acceptance pending. This does not close Phase B:
-social/admin and R7 operator journeys, full route/action traversal, overall visual/accessibility,
-devices and the technical release gate remain open.
+**Current package:** R8B1.1 collector-journey gap closeout on
+`codex/renovation-r8b1-1`, from material SHA
+`63d656dc6811e05f98f273161fc2e8e7b44d037a`; immutable tested RC1 remains
+`081f41ea33e1694366652384b61279c0e219fff6`. Independent review retained historical R8B1 but
+recorded `PARTIAL` for its six stories and `NEEDS FIX` for report/assertion precision. R8B1.1 now
+has local `PASS`: A–D completed `113` explicit assertions on isolated
+PostgreSQL/FastAPI/Garage/worker/Angular infrastructure, F completed `71` byte/decode/offline
+assertions, E is deliberately inherited with narrowed claims, and all 11 originals were inspected.
+No blocking RC1 defect was established; `1 Results` / `3 Результаты` and two presentation
+observations remain UX backlog. Independent R8B1.1 acceptance is pending. This does not close Phase
+B: social/admin and R7 operator journeys, full route/action traversal, overall
+visual/accessibility, devices and the technical release gate remain open.
 RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and

@@ -19,10 +19,20 @@ testable conditions beneath those 152 parents, exact inherited test/SHA/environm
 R7 role composition without rewriting historical rows. Phase B and production remain separately
 gated; the unchanged 23 npm advisories require Phase-B/security disposition, not `audit fix` here.
 
-R8 Phase B block 1 now has local `PASS` for the bounded real collector journeys A–F on unchanged
-RC1; independent acceptance remains pending. Still open are social/admin and R7 operator journeys,
-complete route/action traversal, whole-product visual/accessibility acceptance, physical devices
-and the technical release gate, including explicit disposition of the 23 npm advisories.
+R8B1.1 retains the historical R8B1 local `PASS` and independent `PARTIAL` / `NEEDS FIX` records,
+then closes their specified evidence gaps on unchanged RC1. A–D pass `113` explicit assertions and
+F passes `71`; E is inherited with a deliberately narrower claim. Independent R8B1.1 acceptance
+remains pending. Still open are social/admin and R7 operator journeys, complete route/action
+traversal, whole-product visual/accessibility acceptance, physical devices and the technical
+release gate, including explicit disposition of the 23 npm advisories.
+
+## R8B1.1 UX evidence overlay
+
+| ID            | Observation                                                                                  | Evidence / disposition                                                                                                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `R8B1-UX-001` | Collection header counters use fixed labels and visibly render `1 Results` / `3 Результаты`. | Confirmed on immutable RC1 in original screenshots `08` / `07`; source is `frontend/src/app/collections/collections-page.html:30,38`. `OPEN`, small/P3; no acceptance-branch fix. |
+| `R8B1-UX-002` | After successful verification, **Verify email** should no longer read as the next action.    | Inherited successful R8B1 Mailpit journey plus independent presentation observation. `OPEN`; behavior/security contract is not reopened.                                          |
+| `R8B1-UX-003` | Mobile personal-photo management is functionally complete but vertically dense.              | R8B1.1 offline/source/restored 390/320 originals `10` / `11`; byte, order and primary checks pass. `OPEN`; presentation-only follow-up, not a privacy or persistence defect.      |
 
 ## Active safety and reliability issues
 

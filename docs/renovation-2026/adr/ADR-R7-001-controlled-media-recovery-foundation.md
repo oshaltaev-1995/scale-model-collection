@@ -1,9 +1,10 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.5 LOCAL CORRECTION / INDEPENDENT ACCEPTANCE PENDING**
+Status: **CORRECTED CUMULATIVE R7H ACCEPTED; R7I LOCAL PASS / INDEPENDENT CUMULATIVE R7 ACCEPTANCE PENDING**
 Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
-Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.4
+Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7H.5;
+R7I cumulative acceptance
 Base: `4ce9b725dfaf8be7cfd553c61ee88466189d3344`
 Corrective base: `b02ba5dc6d87997771d1a1563dab14123179a7f0`
 R7B.2 base: `88900daf5a98659bb92046bb6e2a6d8a68f01c54`
@@ -52,6 +53,9 @@ R7H pilot harness/reproduction: `b690720cc5e9c4bd0679b56809847778f0ce7ad9`
 R7H.1 committed RED: `dcd4656a78f82c122c17b8b9d309b72a2d44426c`
 R7H.1 implementation/tested source: `8848b10b94c35e941add3fec18c45551a81d2607`
 R7H rerun harness/tested source: `95886331ab1d408ef11c1193f1c3821b120cd0c7`
+R7H.5 tested source: `eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0`
+R7H.5/cumulative R7H independently accepted checkpoint / R7I base:
+`f6427647fd2ba5d1819e0942fedbdba1319895c6`
 
 ## Context
 
@@ -468,9 +472,10 @@ and create no Owner product effect.
 - R7H.2: operational `0077` alignment and deferred browser gate are locally complete at
   implementation `3104e947...` / harness `ca19d1f...`; independent review records `NEEDS FIX`.
 - R7H.3: strict complete revision checks, actual isolated INFRA-2B restore and chronological
-  A-before-B publication continuity are locally implemented at tested source `659ccc7...`;
-  independent acceptance pending.
-- R7I: cumulative acceptance.
+  A-before-B publication continuity are locally implemented at tested source `659ccc7...`.
+- R7H.4/R7H.5: exact local destination, libpq-client and buildx isolation close the remaining
+  restore-tooling findings; corrected cumulative R7H is independently accepted at `f642764...`.
+- R7I: cumulative matrix is locally `PASS`; independent whole-R7 acceptance remains pending.
 
 R7H authorization allowed at most eight isolated subjects and no live provider/research or
 publication effect. Its P2 reproduction proves zero downstream effect but also establishes that
@@ -567,6 +572,18 @@ buildx choices do not receive a command or build context. Startup uses `--no-bui
 
 These are local test-tool boundaries only. No production/cloud entry point, migration, product,
 publication or provider authority changes.
+
+### R7I cumulative acceptance disposition
+
+Owner records corrected cumulative R7H as independently accepted at exact checkpoint
+`f6427647fd2ba5d1819e0942fedbdba1319895c6`. R7I freezes that checkpoint and reconciles all eleven
+mandatory section 12 requirements and section 14 criteria against exact source/schema/API paths,
+tested SHAs and verified evidence applicability. It changes documentation/evidence only.
+
+The local disposition is `R7I LOCAL PASS — CUMULATIVE R7 READY FOR INDEPENDENT ACCEPTANCE`.
+Explicit independent cumulative R7 acceptance remains an external gate and is not self-awarded.
+No accumulated candidate, R8, production migration, release or deployment is authorized by this
+disposition.
 
 ## Consequences
 

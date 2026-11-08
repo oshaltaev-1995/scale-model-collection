@@ -2,10 +2,9 @@
 
 **Date:** 2026-11-08
 
-**Status:** R7A through corrected R7G.4/cumulative R7G independently accepted at `b394073...`;
-historical R7H and its conditional rerun remain `NEEDS FIX`; R7H.3's correction groups are accepted,
-R7H.4 retained local `PASS`, and R7H.5 locally closes the remaining libpq-client/buildx isolation
-gate at tested source `eaee99d...`; independent R7H.5/cumulative R7H acceptance remains pending
+**Status:** corrected cumulative R7H independently accepted at frozen checkpoint `f642764...`;
+historical R7H/correction dispositions remain unchanged; R7I cumulative matrix is locally `PASS`,
+pending explicit independent cumulative R7 acceptance
 
 **Decision:** R7 is included in the next accumulated release by Owner decision
 
@@ -734,8 +733,8 @@ later stage starts from the exact independently accepted final SHA of its predec
 | R7E / R7E.1 Rights/provenance validation | versioned evidence, exact attribution projection, complete QA and lineage closeout                                                                                           | no permissive default, legal conclusion, live model/provider or historical backfill                 | exact accepted R7D SHA, then exact R7E correction base `11c2efc...`        | corrected R7E + R7E.1 independently accepted at `47846be...`                                                                                |
 | R7F / R7F.1 Reviewer/Owner closeout      | recommendation/Owner UI plus fresh authority, exact stored-byte verification and terminal history                                                                            | no reviewer product effect, generic R7 deletion, UI auto-publication or new publication path        | exact accepted R7E.1, then R7F correction base `b5e2cff...`                | R7F `NEEDS FIX`; corrected R7F/R7F.1 independently accepted at `d0f1a6d...`                                                                 |
 | R7G–R7G.4 Dry-run/cleanup/recovery       | deterministic dry-run, exact recorded-key reconciliation, fresh commit-linearized Owner grants, full-original-manifest resume, provider-safe effects and durable maintenance | no broad bucket/prefix delete, product effect, production cleanup or generic R7 evidence deletion   | exact accepted R7F.1, then exact R7G-series correction bases               | R7G.4/cumulative R7G independently accepted at `b394073...`                                                                                 |
-| R7H–R7H.5 Controlled pilot/corrections   | version exact packet evidence, execute ≤8 isolated subjects, align strict restore gates, prove existing-publication continuity and isolate local tooling destinations        | no production/real-data mutation, automatic publication, live calls or unrelated foundation changes | exact accepted R7G.4; explicit bounded authorizations; qualified preflight | R7H.5 locally closes remaining libpq-client/buildx isolation after R7H.4; independent cumulative acceptance pending                         |
-| R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA                                                                                          | no new behavior, release assembly, R8 or deployment                                                 | exact accepted R7H SHA                                                     | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                       |
+| R7H–R7H.5 Controlled pilot/corrections   | version exact packet evidence, execute ≤8 isolated subjects, align strict restore gates, prove existing-publication continuity and isolate local tooling destinations        | no production/real-data mutation, automatic publication, live calls or unrelated foundation changes | exact accepted R7G.4; explicit bounded authorizations; qualified preflight | corrected cumulative R7H independently accepted at exact checkpoint `f642764...`                                                            |
+| R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA                                                                                          | no new behavior, release assembly, R8 or deployment                                                 | exact accepted R7H SHA `f642764...`                                        | local matrix/handoff `PASS`; explicit independent cumulative R7 acceptance remains the next gate                                            |
 
 R7B, R7B.1 and R7B.2 were independently marked `NEEDS FIX`; R7B.3 required R7B.4. Corrected
 cumulative R7B–R7B.4 is independently accepted at `c62feb8...`. R7C is independently accepted at
@@ -779,8 +778,13 @@ effective rendered Compose contract before daemon operations, and exact source/r
 database construction. Independent review retained its real restore but identified inherited
 libpq-client and buildx-selection override paths. R7H.5 at tested source `eaee99d...` rejects
 `PGHOSTADDR`, `PGSERVICE` and `PGSERVICEFILE` before database construction, and runs Compose through
-the validated local context with the explicit built-in builder and `up --no-build`. Independent
-cumulative R7H acceptance remains pending.
+the validated local context with the explicit built-in builder and `up --no-build`. Owner records
+R7H.5 and corrected cumulative R7H as independently accepted at exact checkpoint `f642764...`.
+
+R7I freezes that checkpoint and supplies the self-contained section 12/14 matrix plus section 15
+handoff. Its local disposition is `R7I LOCAL PASS — CUMULATIVE R7 READY FOR INDEPENDENT
+ACCEPTANCE`. The explicit independent cumulative R7 decision remains pending and is not
+self-awarded.
 
 Operational revision checks consume the complete literal repository graph and complete restored
 database revision set. One explicit expected head remains independent. Missing parents,
@@ -819,6 +823,10 @@ R7 is acceptable only when all of the following are evidenced at one exact cumul
 - no private data, storage keys, credentials or raw protected evidence enter public DTOs/logs;
 - migrations have one head, documented rollback and no production execution;
 - R7 receives explicit independent cumulative acceptance.
+
+R7I reconciles the first ten criteria and all eleven mandatory section 12 rows at frozen checkpoint
+`f642764...` in the [cumulative acceptance matrix](R7I-cumulative-acceptance-matrix.md). The final
+bullet remains the next external gate; a local package cannot self-award independent acceptance.
 
 ## 15. R7-to-R8 handoff
 

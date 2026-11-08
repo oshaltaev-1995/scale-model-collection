@@ -4,16 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7H.5 on `codex/renovation-r7h5` —
-`LOCAL PASS — cumulative R7H pending independent acceptance`. Independent review retains R7H.4's
-local `PASS` and real restore but found two remaining client override paths. R7H.5 tested source
-`eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0` rejects `PGHOSTADDR`/`PGSERVICE*`
-before database construction and pins buildx to the built-in builder under the already validated
-local Docker context. Committed RED is `8` expected failures; final isolation/affected tests are
-`23/23` and `56/56`; one final package-owned INFRA-2B drill passes current `0077`,
-contradictory-metadata rejection, R7 trigger checks, historical `0076 -> 0077` and exact cleanup.
-Alembic remains sole/current `20261108_0077`. Broader R7H.4/R7H.3 gates are inherited without
-rerun. R7G.4/cumulative R7G remain independently accepted. R7I and R8 remain unstarted.
+**Current package:** R7I on `codex/renovation-r7i` —
+`LOCAL PASS — CUMULATIVE R7 READY FOR INDEPENDENT ACCEPTANCE`. Owner records R7H.5 and corrected
+cumulative R7H as independently accepted at exact checkpoint
+`f6427647fd2ba5d1819e0942fedbdba1319895c6`; historical `NEEDS FIX` records remain unchanged.
+R7I reconciles every mandatory section 12 capability and section 14 criterion at that frozen SHA,
+checks source/schema/dependency/harness applicability rather than relying on ancestry alone, and
+hands one self-contained matrix to independent review. Application-tested R7H.5 remains
+`eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0`; Alembic remains sole/current
+`20261108_0077`. R7I changes documentation/evidence only. Independent whole-R7 acceptance is the
+next gate; R8, accumulated-candidate assembly, release and deployment remain unstarted and
+unauthorized.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -112,9 +113,9 @@ retention collision. R7G.4 corrects only that delayed worker-maintenance boundar
 source `0285141...`; R7G.4/cumulative R7G are independently accepted at `b394073...`; not merged
 or deployed
 
-**Next gate:** independent acceptance of R7H.5/cumulative R7H. Only after that acceptance and a
-separate authorization may R7I cumulative acceptance begin. R8, accumulated-candidate assembly,
-release and deployment are not authorized
+**Next gate:** independent cumulative R7 acceptance of frozen checkpoint `f642764...` using the
+R7I matrix and evidence handoff. R7I does not self-award that decision. R8, accumulated-candidate
+assembly, release and deployment require separate authorization and are not started
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -2559,6 +2560,27 @@ containers, volumes and networks. Migration/product/frontend/factory/publication
 remain unchanged. R7H.5 is `LOCAL PASS — cumulative R7H pending independent acceptance`.
 Production and Cloud.ru remain `NOT TESTED / NOT DEPLOYED`; R7I and R8 are not started.
 
+## R7I cumulative acceptance and R8 handoff
+
+Owner records R7H.5 and corrected cumulative R7H as independently accepted at exact checkpoint
+`f6427647fd2ba5d1819e0942fedbdba1319895c6`. R7I starts from that immutable SHA and performs no
+runtime implementation. Its main acceptance matrix reconciles all eleven mandatory section 12
+rows and all section 14 criteria against exact code/schema/API paths, tested SHAs, primary tests or
+artifacts and final-checkpoint applicability.
+
+Archive integrity and internal manifests for the cited R7B.4–R7H.5 evidence pass. P1–P8 remain
+`8/8` at `9588633...`; R7H.3 supplies the later full backend `2337 passed / 2 expected mail opt-in
+skips`, chronological A-before-B continuity and protected browser/role checks; R7H.5 supplies the
+latest isolated restore/tooling proof. Path diffs show no later change to the responsible R7
+domain/frontend/schema/dependency inputs. The R7H rerun archive has no historical external
+sidecar, so R7I identifies its newly computed external hash rather than presenting it as
+contemporaneous evidence.
+
+The local result is `R7I LOCAL PASS — CUMULATIVE R7 READY FOR INDEPENDENT ACCEPTANCE`. The last
+section 14 condition—explicit independent cumulative R7 acceptance—remains the next external gate
+and is not self-awarded. Production and Cloud.ru remain `NOT TESTED / NOT DEPLOYED`; R8,
+accumulated-candidate assembly, release and deployment have not started.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2609,16 +2631,10 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 ## Next gate
 
-R7G.4 and cumulative R7G are independently accepted. Historical R7H remains `NEEDS FIX`; R7H.1
-Phase A produced useful locally green focused evidence, and the conditional P1-P8 rerun passed its
-pilot/focused gates. R7H.2 locally closed the `0076`/`0077` operational mismatch but independent
-review required the strict graph/current, actual isolated INFRA-2B and chronological A-before-B
-proof implemented in bounded R7H.3. Independent review accepted those correction groups and
-required the local destination isolation implemented in R7H.4, then the final libpq/buildx override
-closure implemented in R7H.5. Independent R7H.5/cumulative
-R7H acceptance is the next gate. R7I requires that acceptance plus separate authorization; R8,
-accumulated-candidate
-assembly, merge, release and deployment are not authorized.
+R7G.4/cumulative R7G and corrected cumulative R7H are independently accepted. Historical R7H
+`NEEDS FIX` records remain unchanged. R7I locally reconciles the complete R7 contract at frozen
+checkpoint `f642764...`; explicit independent cumulative R7 acceptance is the next gate. R8,
+accumulated-candidate assembly, merge, release and deployment are not authorized.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

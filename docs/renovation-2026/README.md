@@ -20,7 +20,10 @@ evidence at tested source `659ccc7...`. Independent review accepted those correc
 required one final isolation correction; R7H.4 locally binds both test-only entry points to exact
 package-owned Docker/Compose/restic/PostgreSQL destinations at tested source `13e10ea...`.
 Independent review retained its real restore but found libpq-client and buildx selection overrides;
-R7H.5 closes both locally at tested source `eaee99d...`.
+R7H.5 closes both locally at tested source `eaee99d...`. Owner records R7H.5 and corrected
+cumulative R7H as independently accepted at exact checkpoint `f642764...`. R7I now reconciles the
+whole R7 contract at that frozen SHA and reports local `PASS`, pending independent whole-R7
+acceptance.
 The wider programme remains `PARTIAL`.
 
 This directory is the additive control plane for the 2026 renovation programme. It records what
@@ -35,10 +38,12 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current working branch: `codex/renovation-r7h5`; tested isolation source `eaee99d...`.
+- Current working branch: `codex/renovation-r7i`; frozen R7 checkpoint `f642764...` and tested
+  R7H.5 application source `eaee99d...`.
 - Owner decision: **R7 is included in the next accumulated release**. R7H.5 uses no live provider,
-  research or production access and changes no migration/product application. Its local result
-  still requires independent cumulative R7H acceptance before a separately authorized R7I.
+  research or production access and changes no migration/product application. Corrected cumulative
+  R7H is independently accepted; R7I locally reconciles all mandatory rows and hands the exact
+  checkpoint to independent cumulative R7 review. R8 remains separately gated and unstarted.
 - Current repository migration head is unreleased `20261108_0077`, the sole additive successor to
   `20261103_0076`; no programme migration has been applied to production.
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
@@ -74,7 +79,7 @@ domain and security documents by itself.
   verified by R1D.
 - The earlier R2D.2B checkpoint had migration head `20261028_0065`; the current cumulative
   pre-R7B repository head was `20261031_0071`; current sole head is amended unreleased
-  `20261103_0076`. No programme migration has been applied to production.
+  `20261108_0077`. No programme migration has been applied to production.
 - R1A publication-consent correction: work-branch package `PASS`; not merged or deployed.
 - R1B Guest Catalogue continuity: work-branch package `PASS`; not merged or deployed.
 - R1C Owner-Admin-Only Catalogue Governance: work-branch package `PASS`; not merged or deployed.

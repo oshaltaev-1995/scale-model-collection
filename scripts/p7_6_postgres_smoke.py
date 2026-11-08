@@ -6,6 +6,7 @@ import json
 import os
 import secrets
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -13,7 +14,15 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE = ROOT / "compose.postgres.contract.yaml"
-CURRENT_REVISION = "20261103_0076"
+sys.path.insert(0, str(ROOT))
+
+from scripts.operational_schema_head import (  # noqa: E402
+    EXPECTED_RELEASE_SCHEMA_HEAD,
+    require_expected_database_current,
+    require_expected_repository_head,
+)
+
+CURRENT_REVISION = EXPECTED_RELEASE_SCHEMA_HEAD
 
 
 def run(*command: str, env: dict[str, str], capture: bool = False) -> str:
@@ -55,6 +64,7 @@ def expect_failure(*command: str, env: dict[str, str], reason: str) -> None:
 
 
 def main() -> None:
+    require_expected_repository_head(ROOT / "backend")
     project = f"smc-p76-{uuid4().hex[:10]}"
     with tempfile.TemporaryDirectory(prefix="smc-p76-") as temporary:
         folder = Path(temporary)
@@ -247,10 +257,10 @@ def main() -> None:
                 )
 
             alembic("upgrade", "head")
-            assert CURRENT_REVISION in alembic("current")
+            require_expected_database_current(alembic("current"))
             assert "No new upgrade operations detected" in alembic("check")
             bootstrap("smc_p76_test")
-            assert CURRENT_REVISION in alembic("current")
+            require_expected_database_current(alembic("current"))
             assert "PASS prepare" in client("prepare", "python", "scripts/p7_6_db_probe.py")
             assert "PASS role" in client("role", "python", "scripts/p7_6_db_probe.py")
             assert "PASS pool" in client("pool", "python", "scripts/p7_6_db_probe.py")
@@ -321,7 +331,7 @@ def main() -> None:
                 "sh",
                 "/opt/postgres/restore-smoke.sh",
             )
-            assert CURRENT_REVISION in alembic("current")
+            require_expected_database_current(alembic("current"))
             assert "PASS verify" in client("verify", "python", "scripts/p7_6_db_probe.py")
             print("PASS backup, isolated restore, schema and data", flush=True)
 

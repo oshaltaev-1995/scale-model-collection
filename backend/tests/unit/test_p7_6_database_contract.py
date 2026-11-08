@@ -12,6 +12,14 @@ from tests.unit.test_config import deployed_settings
 from scale_model_collection.deploy_safety import alembic_graph
 from scale_model_collection.secret_files import deployed_database_url
 
+_OPERATIONAL_SCHEMA = run_path(
+    str(Path(__file__).resolve().parents[3] / "scripts" / "operational_schema_head.py")
+)
+EXPECTED_RELEASE_SCHEMA_HEAD = _OPERATIONAL_SCHEMA["EXPECTED_RELEASE_SCHEMA_HEAD"]
+repository_alembic_heads = _OPERATIONAL_SCHEMA["repository_alembic_heads"]
+require_expected_repository_head = _OPERATIONAL_SCHEMA["require_expected_repository_head"]
+require_expected_database_current = _OPERATIONAL_SCHEMA["require_expected_database_current"]
+
 
 def test_special_character_password_round_trips_without_hand_built_url() -> None:
     password = "synthetic:@/%+?password"
@@ -84,4 +92,52 @@ def test_restore_and_foundation_smokes_track_the_repository_alembic_head(
     backend_root = Path(__file__).resolve().parents[2]
     target, _scripts = alembic_graph(backend_root)
     smoke = run_path(str(backend_root.parent / "scripts" / operator_script))
-    assert smoke["CURRENT_REVISION"] == target
+    assert EXPECTED_RELEASE_SCHEMA_HEAD == "20261108_0077"
+    assert smoke["CURRENT_REVISION"] == target == EXPECTED_RELEASE_SCHEMA_HEAD
+
+
+def _revision(path: Path, *, revision: str, down_revision: str | None) -> None:
+    path.write_text(
+        f"revision = {revision!r}\ndown_revision = {down_revision!r}\n",
+        encoding="utf-8",
+    )
+
+
+def test_operational_schema_head_rejects_stale_missing_and_multiple_heads(tmp_path: Path) -> None:
+    backend_root = tmp_path / "backend"
+    versions = backend_root / "alembic" / "versions"
+    versions.mkdir(parents=True)
+    _revision(versions / "0076.py", revision="20261103_0076", down_revision=None)
+
+    assert repository_alembic_heads(backend_root) == ("20261103_0076",)
+    with pytest.raises(RuntimeError, match="expected=20261108_0077 actual=20261103_0076"):
+        require_expected_repository_head(backend_root)
+
+    _revision(
+        versions / "0077.py",
+        revision="20261108_0077",
+        down_revision="20261103_0076",
+    )
+    assert require_expected_repository_head(backend_root) == "20261108_0077"
+
+    _revision(versions / "branch.py", revision="branch_head", down_revision="20261103_0076")
+    with pytest.raises(RuntimeError, match="exactly one repository Alembic head"):
+        require_expected_repository_head(backend_root)
+
+
+def test_operational_database_current_requires_exact_0077() -> None:
+    assert require_expected_database_current("20261108_0077 (head)\n") == "20261108_0077"
+    for stale in (
+        "20261103_0076 (head)\n",
+        "20261103_0076\n20261108_0077 (head)\n",
+        "",
+    ):
+        with pytest.raises(RuntimeError, match="expected=20261108_0077"):
+            require_expected_database_current(stale)
+
+
+def test_backup_restore_compose_contract_matches_operational_head() -> None:
+    script = run_path(
+        str(Path(__file__).resolve().parents[3] / "scripts" / "p7_13_backup_restore_smoke.py")
+    )
+    assert script["_validated_current_revision"]() == EXPECTED_RELEASE_SCHEMA_HEAD

@@ -9,7 +9,6 @@ OFF-HOST SIMULATION destination, and empty restore target. Never touches manual 
 
 from __future__ import annotations
 
-import ast
 import hashlib
 import json
 import os
@@ -17,43 +16,25 @@ import re
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
-CURRENT_REVISION = "20261103_0076"
+sys.path.insert(0, str(ROOT))
 
+from scripts.operational_schema_head import (  # noqa: E402
+    EXPECTED_RELEASE_SCHEMA_HEAD,
+    require_expected_repository_head,
+)
 
-def _alembic_head() -> str:
-    revisions: dict[str, str | None] = {}
-    for path in sorted((ROOT / "backend" / "alembic" / "versions").glob("*.py")):
-        revision: str | None = None
-        down_revision: str | None = None
-        for node in ast.parse(path.read_text(encoding="utf-8"), filename=str(path)).body:
-            name: str | None = None
-            value: ast.expr | None = None
-            if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
-                name, value = node.target.id, node.value
-            elif isinstance(node, ast.Assign) and len(node.targets) == 1:
-                target = node.targets[0]
-                if isinstance(target, ast.Name):
-                    name, value = target.id, node.value
-            if name == "revision" and isinstance(value, ast.Constant):
-                revision = value.value if isinstance(value.value, str) else None
-            elif name == "down_revision" and isinstance(value, ast.Constant):
-                down_revision = value.value if isinstance(value.value, str) else None
-        if revision is not None:
-            revisions[revision] = down_revision
-    heads = set(revisions) - {parent for parent in revisions.values() if parent is not None}
-    if len(heads) != 1:
-        raise RuntimeError("P7.13 requires exactly one repository Alembic head")
-    return heads.pop()
+CURRENT_REVISION = EXPECTED_RELEASE_SCHEMA_HEAD
 
 
 def _validated_current_revision() -> str:
-    target = _alembic_head()
+    target = require_expected_repository_head(ROOT / "backend")
     compose = (ROOT / COMPOSE_FILE).read_text(encoding="utf-8")
     anchor = re.search(r'x-current-alembic-revision: &current-alembic-revision "([^"]+)"', compose)
     restore_default = re.search(r"P713_EXPECTED_ALEMBIC_REVISION:-([^}]+)", compose)

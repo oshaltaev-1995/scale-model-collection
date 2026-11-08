@@ -1,5 +1,6 @@
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from runpy import run_path
 
 import pytest
 
@@ -17,6 +18,10 @@ from scale_model_collection.deploy_safety import (
     read_backup_evidence,
     validate_backup,
 )
+
+EXPECTED_RELEASE_SCHEMA_HEAD = run_path(
+    str(Path(__file__).resolve().parents[3] / "scripts" / "operational_schema_head.py")
+)["EXPECTED_RELEASE_SCHEMA_HEAD"]
 
 
 def evidence(*, age: timedelta = timedelta(minutes=5), independent: bool = False) -> BackupEvidence:
@@ -148,7 +153,8 @@ def test_deployment_lock_rejects_concurrent_process(tmp_path: Path) -> None:
 def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
     backend_root = Path(__file__).resolve().parents[2]
     target, scripts = alembic_graph(backend_root)
-    assert target == "20261103_0076"
+    assert EXPECTED_RELEASE_SCHEMA_HEAD == "20261108_0077"
+    assert target == EXPECTED_RELEASE_SCHEMA_HEAD
     paths = migration_path(scripts, current_revision="20261004_0041", target_revision=target)
     assert [path.name for path in paths] == [
         "20261005_0042_direct_messaging_persistence.py",
@@ -186,6 +192,7 @@ def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
         "20261103_0074_r7_rights_provenance_qa.py",
         "20261103_0075_r7e1_attribution_qa_closeout.py",
         "20261103_0076_r7g_recovery_targets.py",
+        "20261108_0077_r7h1_packet_evidence_modes.py",
     ]
     with pytest.raises(DeploySafetyError, match="unknown"):
         migration_path(scripts, current_revision="unknown_revision", target_revision=target)

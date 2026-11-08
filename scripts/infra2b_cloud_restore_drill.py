@@ -22,7 +22,14 @@ from uuid import UUID
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
-CURRENT_REVISION = "20261103_0076"
+sys.path.insert(0, str(ROOT))
+
+from scripts.operational_schema_head import (  # noqa: E402
+    EXPECTED_RELEASE_SCHEMA_HEAD,
+    require_expected_repository_head,
+)
+
+CURRENT_REVISION = EXPECTED_RELEASE_SCHEMA_HEAD
 HISTORICAL_REVISION = "20261004_0041"
 DEFAULT_EVIDENCE = Path("/var/lib/omaverstas/backup-activation/evidence")
 CONFIG = Path("/etc/omaverstas/backup.env")
@@ -162,6 +169,11 @@ def _verify_checkpoint(checkpoint: Path) -> None:
 
 
 def main() -> int:
+    try:
+        require_expected_repository_head(ROOT / "backend")
+    except RuntimeError as error:
+        print(str(error), file=sys.stderr)
+        return 2
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--source-snapshot")

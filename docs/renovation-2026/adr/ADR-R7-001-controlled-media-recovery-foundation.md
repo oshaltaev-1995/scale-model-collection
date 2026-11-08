@@ -1,6 +1,6 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; HISTORICAL R7H NEEDS FIX; R7H.1 LOCAL PASS**
+Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.1/R7H RERUN NEEDS FIX**
 Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
 Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.4
@@ -51,6 +51,7 @@ R7G.4 independently accepted checkpoint / R7H base:
 R7H pilot harness/reproduction: `b690720cc5e9c4bd0679b56809847778f0ce7ad9`
 R7H.1 committed RED: `dcd4656a78f82c122c17b8b9d309b72a2d44426c`
 R7H.1 implementation/tested source: `8848b10b94c35e941add3fec18c45551a81d2607`
+R7H rerun harness/tested source: `95886331ab1d408ef11c1193f1c3821b120cd0c7`
 
 ## Context
 
@@ -460,8 +461,11 @@ and create no Owner product effect.
 - R7G.3: historical local `PASS`; independent `NEEDS FIX` for the generic retention collision.
 - R7G.4: independently accepted with cumulative R7G at `b394073...`.
 - R7H: `NEEDS FIX`; mandatory text-only success cannot pass the minimum-reference seal.
-- R7H.1: locally green versioned evidence-mode correction at additive head `20261108_0077`;
-  independent acceptance pending.
+- R7H.1: focused versioned evidence-mode correction is locally green at additive head
+  `20261108_0077`, but the shared final backend gate exposes unaligned operational head tooling.
+- conditional R7H rerun: P1-P8 and focused R7 gates pass, but full backend ends
+  `4 failed, 2323 passed, 2 skipped`; overall `NEEDS FIX`, browser gate not run.
+- R7H.2: separately authorized bounded operational head-alignment correction required.
 - R7I: cumulative acceptance.
 
 R7H authorization allowed at most eight isolated subjects and no live provider/research or
@@ -491,6 +495,17 @@ rewriting packet JSON/checksum/fingerprint and blocks lossy downgrade when nonvi
 The legacy-named `reference_set_fingerprint` stores the exact mode-specific packet-evidence
 fingerprint. Downstream QA/registration/media review remain mandatory and create no automatic
 approval, selection, suitability, publication or revocation.
+
+### R7H conditional-rerun disposition
+
+Eight fresh isolated P1-P8 subjects pass the production-shaped pilot harness with no live provider,
+selection, suitability, publication or revocation effect. The shared full backend suite nevertheless
+finds a separate operational compatibility defect: `p7_6_postgres_smoke.py`,
+`p7_13_backup_restore_smoke.py`, `infra2b_cloud_restore_drill.py` and deploy-safety still encode
+head `20261103_0076` while the repository/database head is `20261108_0077`. The frozen-source rule
+forbids repairing that newly found foundation defect in Phase B. The exact pilot evidence is
+retained, but it is not acceptance; R7H remains `NEEDS FIX` until a bounded R7H.2 proves the
+`0076 -> 0077` previous/current-head operational contract and completes the deferred gates.
 
 ## Consequences
 

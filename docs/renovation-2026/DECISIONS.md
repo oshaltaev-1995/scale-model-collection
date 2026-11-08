@@ -541,6 +541,21 @@ pass, independent acceptance is pending. The conditionally authorized fresh R7H 
 only after the source/documentation checkpoint is frozen and may not patch another foundation
 defect. Historical R7H `NEEDS FIX` remains unchanged. R7I and R8 are not authorized.
 
+### ADR-R7-001 addendum — conditional R7H rerun disposition
+
+**Record:** The frozen R7H.1 source was exercised through eight fresh isolated P1-P8 subjects.
+Those pilot cases and the focused R7 regression selections passed with zero live-provider,
+selection, suitability, publication or revocation effects. The mandatory shared full backend suite
+then found that three operational restore/deploy smoke scripts and the deploy-safety expected-head
+contract still target Alembic `20261103_0076`, while the additive repository/database head is
+`20261108_0077`.
+
+The Owner's Phase-B contract requires stopping rather than patching a second foundation defect
+after the R7H.1 checkpoint is frozen. The rerun is therefore `NEEDS FIX`; the browser journey was
+not started, R7I remains unauthorized, and useful pilot/focused evidence is retained without being
+promoted to acceptance. A future R7H.2 requires separate authorization and must preserve the real
+`0076 -> 0077` previous-head safety path while aligning current-head operational tooling.
+
 ### PRD-12 — R6B product-information architecture
 
 **Decision:** `OWNER-APPROVED` by the R6B implementation authorization on 2026-11-01; locally

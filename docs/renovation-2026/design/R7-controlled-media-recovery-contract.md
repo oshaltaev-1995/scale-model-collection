@@ -3,8 +3,9 @@
 **Date:** 2026-11-08
 
 **Status:** R7A through corrected R7G.4/cumulative R7G independently accepted at `b394073...`;
-historical R7H remains `NEEDS FIX`; R7H.1 versioned evidence modes are locally green at
-`8848b10...`/head `20261108_0077`, independent acceptance and the full rerun remain pending
+historical R7H remains `NEEDS FIX`; R7H.1 focused evidence modes are locally green at
+`8848b10...`/head `20261108_0077`, but the conditional rerun is `NEEDS FIX` on the mandatory
+operational migration-head gate; R7H.2 and independent acceptance remain pending
 
 **Decision:** R7 is included in the next accumulated release by Owner decision
 
@@ -733,7 +734,7 @@ later stage starts from the exact independently accepted final SHA of its predec
 | R7E / R7E.1 Rights/provenance validation | versioned evidence, exact attribution projection, complete QA and lineage closeout                                                                                           | no permissive default, legal conclusion, live model/provider or historical backfill               | exact accepted R7D SHA, then exact R7E correction base `11c2efc...`         | corrected R7E + R7E.1 independently accepted at `47846be...`                                                                                |
 | R7F / R7F.1 Reviewer/Owner closeout      | recommendation/Owner UI plus fresh authority, exact stored-byte verification and terminal history                                                                            | no reviewer product effect, generic R7 deletion, UI auto-publication or new publication path      | exact accepted R7E.1, then R7F correction base `b5e2cff...`                 | R7F `NEEDS FIX`; corrected R7F/R7F.1 independently accepted at `d0f1a6d...`                                                                 |
 | R7G–R7G.4 Dry-run/cleanup/recovery       | deterministic dry-run, exact recorded-key reconciliation, fresh commit-linearized Owner grants, full-original-manifest resume, provider-safe effects and durable maintenance | no broad bucket/prefix delete, product effect, production cleanup or generic R7 evidence deletion | exact accepted R7F.1, then exact R7G-series correction bases                | R7G.4/cumulative R7G independently accepted at `b394073...`                                                                                 |
-| R7H/R7H.1 Controlled pilot/correction    | version exact packet evidence, then execute ≤8 isolated subjects through all required lifecycle cases                                                                        | no production/real-data mutation, automatic publication, live calls or Phase-B foundation changes | exact accepted R7G.4; explicit two-phase authorization; qualified preflight | historical R7H `NEEDS FIX`; R7H.1 Phase A locally green at `8848b10...`/`0077`; complete fresh rerun pending                              |
+| R7H/R7H.1/R7H.2 Controlled pilot/corrections | version exact packet evidence, execute ≤8 isolated subjects, then align any separately authorized blocking operational gate | no production/real-data mutation, automatic publication, live calls or Phase-B foundation changes | exact accepted R7G.4; explicit bounded authorization; qualified preflight | P1-P8/focused gates green; full backend `4 failed` on `0076` smoke constants versus `0077`; R7H.2 required, R7H remains `NEEDS FIX` |
 | R7I Cumulative acceptance                | reconcile all R7 code/evidence against this contract and freeze exact candidate SHA                                                                                          | no new behavior, release assembly, R8 or deployment                                               | exact accepted R7H SHA                                                      | full R7 gate, source/schema/API docs, independent review, final limitations; stop after R7 acceptance                                       |
 
 R7B, R7B.1 and R7B.2 were independently marked `NEEDS FIX`; R7B.3 required R7B.4. Corrected
@@ -763,8 +764,12 @@ fingerprint and rights contract. Text-only binds a complete exact dossier with z
 Owner-guided reconstruction also binds a current Owner attestation, is interactive/manual-only,
 supplies/retains no third-party pixel or URL and is not presented as licensed or legally cleared.
 Additive migration `20261108_0077` aligns Python/PostgreSQL seal, eligibility and lineage. Phase-A
-tested source is `8848b10...`; independent acceptance and the conditionally authorized fresh full
-P1–P8 rerun remain pending.
+tested source is `8848b10...`. The conditional rerun harness at `9588633...` passed all eight
+subjects and its focused R7 selections, but the shared full backend suite found three operational
+restore/deploy smoke constants and one deploy-safety assertion still bound to `20261103_0076`.
+Because Phase B prohibited another foundation patch, the rerun stopped `NEEDS FIX` before browser
+acceptance. A separately authorized R7H.2 must prove the operational `0076 -> 0077` contract;
+independent acceptance remains pending.
 
 Each stage uses focused commits and a separate branch, documents application/harness/documentation
 SHAs, cleans exact isolated fixtures and stops for independent review. Deployment relevance is

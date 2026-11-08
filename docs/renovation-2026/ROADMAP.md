@@ -423,24 +423,27 @@ The bounded sequence is:
    non-null authority payloads from generic pruning; direct deletion remains blocked. Sole/current
    head remains unchanged `20261103_0076`; R7G.4/cumulative R7G are independently accepted at
    `b394073...`.
-8. **R7H / R7H.1 — Controlled non-production pilot and evidence-mode correction.** Historical R7H
+8. **R7H / R7H.1 / R7H.2 — Controlled non-production pilot and bounded corrections.** Historical R7H
    remains `NEEDS FIX`: mandatory P2 stopped before handoff because the accepted text-only contract
    permits no generation-input references while the old seal required at least one. R7H.1 Phase A
    is locally implemented at tested source `8848b10...` with additive head `20261108_0077`:
    licensed visual, Owner-guided reconstruction and text-only are explicit immutable modes, and the
-   visual fingerprint/rights path is unchanged. The Owner conditionally authorized a fresh full
-   P1–P8 rerun only after this source/documentation checkpoint was frozen; independent acceptance
-   of both results remains pending.
+   visual fingerprint/rights path is unchanged. The conditional fresh P1–P8 rerun passed `8/8`
+   pilot cases and its focused R7 gates, but the shared full backend suite found that three
+   restore/deploy smoke scripts plus deploy-safety still target `0076` instead of additive head
+   `0077` (`4 failed, 2323 passed, 2 skipped`). The frozen-source rule stopped the rerun before UI
+   acceptance. A separately authorized R7H.2 must align and prove that operational head contract;
+   the combined R7H result remains `NEEDS FIX` and independent acceptance is pending.
 9. **R7I — Cumulative R7 acceptance.** Reconcile the exact cumulative SHA and stop for independent
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
-separate authorization. R7G.4 and cumulative R7G are accepted; the authorized historical R7H pilot
-found the P2 mismatch and stopped with `NEEDS FIX`. R7H.1 Phase A is locally green and the Owner has
-conditionally authorized one complete fresh R7H rerun from its frozen checkpoint with the same
-synthetic allowlist, rights, isolation and zero-residual boundaries. Future SHAs are recorded by
-those packages rather than invented in R7A. A provider/legal/technical blocker blocks the affected
-operation or stage and is reported explicitly; it does not silently change the inclusion decision.
+separate authorization. R7G.4 and cumulative R7G are accepted; the historical R7H P2 mismatch is
+corrected at the R7H.1 focused boundary, but the conditional rerun exposed the separate operational
+Alembic-head mismatch and stopped `NEEDS FIX`. R7H.2 and then independent acceptance are required
+before R7I. Future SHAs are recorded by those packages rather than invented in R7A. A
+provider/legal/technical blocker blocks the affected operation or stage and is reported explicitly;
+it does not silently change the inclusion decision.
 
 ## Cross-package invariants
 

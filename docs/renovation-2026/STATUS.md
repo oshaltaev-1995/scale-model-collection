@@ -4,18 +4,17 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R7H Controlled Non-Production Pilot — `NEEDS FIX` on
-`codex/renovation-r7h` from exact independently accepted R7G.4 checkpoint
-`b394073ba05f4eabc859e1169877312066467607`; inherited accepted application/tests
-`02851417cfbd2a34393a369293bdb16b5320b8f7`. R7G.4 and cumulative R7G are independently accepted.
-The mandatory P2 `research_grounded_text_only` pilot case is blocked before handoff: authoritative
-domain/pilot contracts permit no generation-input pixels, while Python packet sealing, rights/QA
-eligibility and PostgreSQL migration constraints require at least one reference membership.
-Committed test-only reproduction `b690720cc5e9c4bd0679b56809847778f0ce7ad9` proves the normal
-service rejection and independent database denial with zero handoff, media, storage, provider or
-publication effect. Per the authorized pilot stop rule, no foundation fix was made and P1/P3–P8
-were not continued. Sole/current Alembic remains unchanged `20261103_0076`. R7H.1 requires
-separate authorization; R7I remains unstarted.
+**Current package:** combined R7H.1 correction + conditional R7H rerun on
+`codex/renovation-r7h1-r7h-rerun` — `NEEDS FIX`. Frozen R7H.1 source
+`8848b10b94c35e941add3fec18c45551a81d2607` implements the explicit versioned evidence modes at
+sole/current Alembic head `20261108_0077`; test-only rerun source is
+`95886331ab1d408ef11c1193f1c3821b120cd0c7`. P1-P8 passed `8/8` on isolated PostgreSQL/Garage and
+all focused/cumulative R7 selections were green. The mandatory shared full backend suite then
+ended `4 failed, 2323 passed, 2 skipped`: three operational restore/deploy smoke scripts and the
+deploy-safety expected-head test still declare `20261103_0076` while the repository/database head
+is `20261108_0077`. Per the Phase-B stop rule this newly found foundation/tooling defect was not
+patched; browser acceptance was not started. Historical R7H `NEEDS FIX` remains immutable, R7G.4
+and cumulative R7G remain independently accepted, and R7I remains unstarted.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -113,10 +112,10 @@ findings at final tested source `5effca2...`, but independent review then found 
 retention collision. R7G.4 corrects only that delayed worker-maintenance boundary at final tested
 source `0285141...`; independent acceptance remains pending; not merged or deployed
 
-**Next gate:** a separately authorized R7H.1 correction must align the explicit text-only evidence
-mode across Python and PostgreSQL without weakening reference-backed rights gates, then receive
-independent acceptance before the full P1–P8 R7H pilot is rerun. R7I, R8, cumulative R7 acceptance,
-accumulated-candidate assembly, release and deployment are not authorized
+**Next gate:** a separately authorized bounded R7H.2 correction must align the operational
+restore/deploy smoke and deploy-safety previous-head contract with additive head `0077`, then rerun
+the failed full-suite gate and the still-unexecuted bounded UI journey. R7I, R8, cumulative R7
+acceptance, accumulated-candidate assembly, release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -2460,6 +2459,27 @@ is unchanged and its accepted R7G.4 evidence remains inherited. R7H.1 is `LOCAL 
 independent acceptance pending. The separately authorized Phase-B rerun may proceed only from the
 frozen correction checkpoint and may not change application/domain/schema source.
 
+## R7H conditional rerun outcome
+
+Test-only harness `95886331ab1d408ef11c1193f1c3821b120cd0c7` executed eight fresh synthetic
+P1-P8 subjects. The pilot harness passed `8/8`; focused R7H/R7H.1/rerun tests passed `29`, cumulative
+R7B-R7H passed `436`, authority/recovery/retention passed `140`, compatibility passed `77`, and
+Ruff/mypy passed. No provider/research call, selection, suitability, publication or revocation was
+performed.
+
+The single shared full backend suite then found a migration-tooling compatibility defect and ended
+`4 failed, 2323 passed, 2 skipped`. Alembic itself is healthy at sole/current head `0077` with no
+drift, but `p7_6_postgres_smoke.py`, `p7_13_backup_restore_smoke.py`,
+`infra2b_cloud_restore_drill.py` and the deploy-safety expected-head assertion retain `0076`.
+The exact four-test reproduction also fails `4/4`. The frozen-source rule required an immediate
+stop without patching this second foundation defect; the Reviewer/Owner browser journey was not
+run. Package containers, volumes and network were removed and all package ports are free.
+
+Therefore the combined execution and R7H rerun are `NEEDS FIX`; R7H.1 focused evidence remains
+retained but the shared final gate prevents cumulative acceptance. A separately authorized
+bounded R7H.2 must update and prove the operational previous-head/current-head contract before any
+R7I work.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2511,10 +2531,11 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 ## Next gate
 
 R7G.4 and cumulative R7G are independently accepted. Historical R7H remains `NEEDS FIX`; R7H.1
-Phase A is locally green and frozen for independent review. The Owner has conditionally authorized
-the complete fresh P1–P8 rerun in the same branch after the Phase-A gate, without claiming interim
-independent acceptance. Stop after that rerun and normal branch push. R7I, R8,
-accumulated-candidate assembly, merge, release and deployment are not authorized automatically.
+Phase A produced useful locally green focused evidence, and the conditional P1-P8 rerun passed its
+pilot/focused gates. The mandatory shared full backend suite nevertheless found the unaligned
+`0076` operational smoke/deploy-safety contract and makes the combined result `NEEDS FIX`.
+A separately authorized R7H.2 correction and rerun of the failed/follow-on gates is required.
+R7I, R8, accumulated-candidate assembly, merge, release and deployment are not authorized.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

@@ -6,6 +6,11 @@ The roadmap is ordered by risk and dependency. It is not a promise that every li
 already approved. The decision register and the repository's authoritative documents govern any
 conflict.
 
+**Current position (2026-11-08):** cumulative R8 Phase A and R8A.2 materials are independently
+accepted. Phase B block 1 has local `PASS` on unchanged frozen RC1 `081f41e...` for six real
+collector journeys and awaits independent acceptance. Remaining Phase B blocks and every release,
+merge and deployment gate are still separate and unauthorized.
+
 ## Programme packages and recurring acceptance
 
 | Package                                | Objective                                                                                                                                                                                                   | Entry gate                                                                                                                                                                   | Exit evidence                                                                                                                                                                                                        |

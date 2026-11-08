@@ -4,13 +4,13 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R8A.2 evidence-binding/authority correction on `codex/renovation-r8a2`, from
-exact R8A.1 material SHA `1b9c5e02b0aaaa061d9a19496944968a17377fb4`; immutable tested RC1 remains
-`081f41ea33e1694366652384b61279c0e219fff6`. R8A and R8A.1 retain their historical local PASS and
-later independent `NEEDS FIX` records; no application defect is established. R8A.2 corrects the
-full material SHA binding, exact R7-decision versus ordinary Catalogue-operation boundary, and two
-evidence rows without changing the accepted 152-parent/245-condition decomposition. Phase B
-remains unstarted pending independent acceptance.
+**Current package:** R8 Phase B block 1 real collector journey on `codex/renovation-r8b1`, from
+accepted R8A.2 material SHA `0dbc703424636dda8fd1289ea7e410d78f087755`; immutable tested RC1 remains
+`081f41ea33e1694366652384b61279c0e219fff6`. Six bounded real collector stories A–F have local
+`PASS` against isolated PostgreSQL/FastAPI/Garage/worker/Mailpit/browser infrastructure, with no
+RC1 product defect established and independent acceptance pending. This does not close Phase B:
+social/admin and R7 operator journeys, full route/action traversal, overall visual/accessibility,
+devices and the technical release gate remain open.
 RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and

@@ -1,0 +1,7 @@
+services:
+  backend:
+    environment:
+      SMC_CLOSED_ALPHA_ENFORCED: "true"
+  worker:
+    environment:
+      SMC_CLOSED_ALPHA_ENFORCED: "true"

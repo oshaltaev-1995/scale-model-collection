@@ -19,6 +19,11 @@ testable conditions beneath those 152 parents, exact inherited test/SHA/environm
 R7 role composition without rewriting historical rows. Phase B and production remain separately
 gated; the unchanged 23 npm advisories require Phase-B/security disposition, not `audit fix` here.
 
+R8 Phase B block 1 now has local `PASS` for the bounded real collector journeys A–F on unchanged
+RC1; independent acceptance remains pending. Still open are social/admin and R7 operator journeys,
+complete route/action traversal, whole-product visual/accessibility acceptance, physical devices
+and the technical release gate, including explicit disposition of the 23 npm advisories.
+
 ## Active safety and reliability issues
 
 | ID            | Source / severity                                                                                                      | Confidence / status                                                                                                                     | Expected → actual                                                                                                                                                                                                                                                                                                                             | Evidence                                                                                                                                                                                                                                                          | Owner decision                                                                                                                                                                                                                                             | Package / tests / deployment                                                                                                                                                                                    |

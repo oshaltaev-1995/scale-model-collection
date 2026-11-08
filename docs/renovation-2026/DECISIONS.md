@@ -1210,6 +1210,11 @@ cleanup use their separate tests; H.5 proves local restore isolation only. R6's 
 R8 Phase B, any human R7 CLI trial, live provider/legal decision, physical device/AT campaign,
 production/Cloud gate, merge, tag, release and deployment require separate authorization.
 
+**R8A.1 correction:** independent review accepted the R8A JUnit/archive authenticity but marked the
+registry and authority matrix `NEEDS FIX`. Stable parent count remains 152; coverage is now tracked
+as 245 testable conditions, and mixed local/deferred conditions are not flattened. This is an
+evidence correction only and does not modify or re-certify RC1. R8B remains unstarted.
+
 Early sections of authoritative `DEPLOYMENT.md` and open questions still describe a pre-deployment
 state, while later sections and the current release report document live production, object
 storage, backup, and email decisions. The release report is newer current-state evidence, but it

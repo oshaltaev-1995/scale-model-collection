@@ -13,9 +13,11 @@ R7 inclusion is an explicit exception to the earlier planning uncertainty: on 20
 decided that R7 is included in the next accumulated release. R7A defines the bounded contract;
 implementation stages still require exact-SHA authorization and independent review.
 
-R8 Phase A reconciles the 19 PRD, 33 AUD, 17 OWNER, 15 R2 and 68 R7 stable identifiers against
-frozen RC1 `081f41e...`. Evidence-attribution, device and environment residuals are recorded in the
-R8A registry without rewriting historical rows. Phase B and production remain separately gated.
+R8 Phase A has 19 PRD, 33 AUD, 17 OWNER, 15 R2 and 68 R7 stable parent identifiers against frozen
+RC1 `081f41e...`. Independent R8A review required a traceability correction: R8A.1 records 245
+testable conditions beneath those 152 parents, exact inherited test/SHA/environment links and the
+R7 role composition without rewriting historical rows. Phase B and production remain separately
+gated; the unchanged 23 npm advisories require Phase-B/security disposition, not `audit fix` here.
 
 ## Active safety and reliability issues
 

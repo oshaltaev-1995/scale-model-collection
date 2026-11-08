@@ -429,23 +429,28 @@ def _compose_fixture(
 def _start_isolated_services(
     compose: tuple[str, ...], environment: dict[str, str]
 ) -> None:
-    builder = environment.get("DOCKER_CONTEXT", "").strip()
-    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", builder):
+    context = environment.get("DOCKER_CONTEXT", "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", context):
         raise RuntimeError("local INFRA-2B build requires the validated local Docker context")
+    if compose[:2] != ("docker", "compose"):
+        raise RuntimeError("local INFRA-2B Compose command shape is invalid")
+    local_compose = ("docker", "--context", context, "compose", *compose[2:])
     build_environment = environment.copy()
     build_environment.pop("BUILDX_BUILDER", None)
+    build_environment.pop("DOCKER_CONTEXT", None)
+    build_environment.pop("DOCKER_HOST", None)
     _run(
-        *compose,
+        *local_compose,
         "--profile",
         "verify",
         "build",
         "--builder",
-        builder,
+        "default",
         environment=build_environment,
         capture=False,
     )
     _run(
-        *compose,
+        *local_compose,
         "up",
         "--no-build",
         "-d",

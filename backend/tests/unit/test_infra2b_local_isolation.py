@@ -247,13 +247,21 @@ def test_local_build_pins_validated_context_over_environment_and_saved_builder(
     )
 
     build_arguments, build_environment = calls[0]
+    assert build_arguments[:4] == (
+        "docker",
+        "--context",
+        "desktop-linux",
+        "compose",
+    )
     assert build_arguments[-3:] == (
         "build",
         "--builder",
-        "desktop-linux",
+        "default",
     )
     assert "BUILDX_BUILDER" not in build_environment
+    assert "DOCKER_CONTEXT" not in build_environment
     assert inherited_builder not in build_arguments
+    assert not any("foreign-builder" in arguments for arguments, _environment in calls)
     assert "--no-build" in calls[1][0]
 
 

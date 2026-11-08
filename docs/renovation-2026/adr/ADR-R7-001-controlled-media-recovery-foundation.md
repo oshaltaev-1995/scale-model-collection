@@ -1,6 +1,6 @@
 # ADR-R7-001 — Controlled media recovery foundation
 
-Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.1/R7H RERUN NEEDS FIX**
+Status: **THROUGH R7G.4/CUMULATIVE R7G ACCEPTED; R7H.2 LOCAL PASS / INDEPENDENT ACCEPTANCE PENDING**
 Date: 2026-11-08
 Decision owner: OMA VERSTAS Owner
 Implementation package: R7B plus bounded R7B.1/R7B.2/R7B.3/R7B.4 corrective closeouts, R7C–R7G.4
@@ -465,7 +465,8 @@ and create no Owner product effect.
   `20261108_0077`, but the shared final backend gate exposes unaligned operational head tooling.
 - conditional R7H rerun: P1-P8 and focused R7 gates pass, but full backend ends
   `4 failed, 2323 passed, 2 skipped`; overall `NEEDS FIX`, browser gate not run.
-- R7H.2: separately authorized bounded operational head-alignment correction required.
+- R7H.2: operational `0077` alignment and deferred browser gate are locally complete at
+  implementation `3104e947...` / harness `ca19d1f...`; independent acceptance pending.
 - R7I: cumulative acceptance.
 
 R7H authorization allowed at most eight isolated subjects and no live provider/research or
@@ -506,6 +507,19 @@ head `20261103_0076` while the repository/database head is `20261108_0077`. The 
 forbids repairing that newly found foundation defect in Phase B. The exact pilot evidence is
 retained, but it is not acceptance; R7H remains `NEEDS FIX` until a bounded R7H.2 proves the
 `0076 -> 0077` previous/current-head operational contract and completes the deferred gates.
+
+### R7H.2 operational tooling and UI closeout
+
+One explicit release-tooling constant names `20261108_0077`; an independent migration-graph parser
+and strict database-current parser reject stale, missing, branched or multi-current states. P7.6
+and P7.13 use that contract and retain `20261103_0076` only as the predecessor exercised by the
+real local upgrade/restore path. The `0077` migration and product schema are unchanged.
+
+The deferred browser gate reuses the existing R7F workspace and strengthens only synthetic test
+fixtures. Reviewer remains advisory and Owner decisions still stop before selection, suitability
+and publication. A separately seeded published image remains public through recommendation,
+approval, rejection and tamper failure. R7H.2 does not authorize or implement R7I, R8, release or
+deployment. Historical R7H/rerun `NEEDS FIX` records remain historical truth.
 
 ## Consequences
 

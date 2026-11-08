@@ -431,17 +431,20 @@ The bounded sequence is:
    visual fingerprint/rights path is unchanged. The conditional fresh P1–P8 rerun passed `8/8`
    pilot cases and its focused R7 gates, but the shared full backend suite found that three
    restore/deploy smoke scripts plus deploy-safety still target `0076` instead of additive head
-   `0077` (`4 failed, 2323 passed, 2 skipped`). The frozen-source rule stopped the rerun before UI
-   acceptance. A separately authorized R7H.2 must align and prove that operational head contract;
-   the combined R7H result remains `NEEDS FIX` and independent acceptance is pending.
+   `0077` (`4 failed, 2323 passed, 2 skipped`). The frozen-source rule stopped that rerun before UI
+   acceptance. R7H.2 at implementation `3104e947...` and browser harness `ca19d1f...` now aligns one
+   explicit operational `0077` contract, passes real P7.6/P7.13 restore drills, final backend
+   `2330/2` and the deferred three-engine Owner/Reviewer journey `7/7`, while retaining the old
+   publication. R7H.2 is a local candidate for independent acceptance; historical R7H/rerun
+   `NEEDS FIX` remains unchanged.
 9. **R7I — Cumulative R7 acceptance.** Reconcile the exact cumulative SHA and stop for independent
    acceptance before any accumulated candidate or R8.
 
 Each implementation stage starts only from an exact independently accepted predecessor SHA and a
-separate authorization. R7G.4 and cumulative R7G are accepted; the historical R7H P2 mismatch is
-corrected at the R7H.1 focused boundary, but the conditional rerun exposed the separate operational
-Alembic-head mismatch and stopped `NEEDS FIX`. R7H.2 and then independent acceptance are required
-before R7I. Future SHAs are recorded by those packages rather than invented in R7A. A
+separate authorization. R7G.4 and cumulative R7G are accepted; the historical R7H P2 mismatch was
+corrected at the R7H.1 focused boundary, and R7H.2 locally closes the separate operational
+Alembic-head/browser gate. Independent R7H.2 acceptance is required before any separately
+authorized R7I. Future SHAs are recorded by those packages rather than invented in R7A. A
 provider/legal/technical blocker blocks the affected operation or stage and is reported explicitly;
 it does not silently change the inclusion decision.
 

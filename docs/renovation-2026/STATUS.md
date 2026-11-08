@@ -4,17 +4,16 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** combined R7H.1 correction + conditional R7H rerun on
-`codex/renovation-r7h1-r7h-rerun` — `NEEDS FIX`. Frozen R7H.1 source
-`8848b10b94c35e941add3fec18c45551a81d2607` implements the explicit versioned evidence modes at
-sole/current Alembic head `20261108_0077`; test-only rerun source is
-`95886331ab1d408ef11c1193f1c3821b120cd0c7`. P1-P8 passed `8/8` on isolated PostgreSQL/Garage and
-all focused/cumulative R7 selections were green. The mandatory shared full backend suite then
-ended `4 failed, 2323 passed, 2 skipped`: three operational restore/deploy smoke scripts and the
-deploy-safety expected-head test still declare `20261103_0076` while the repository/database head
-is `20261108_0077`. Per the Phase-B stop rule this newly found foundation/tooling defect was not
-patched; browser acceptance was not started. Historical R7H `NEEDS FIX` remains immutable, R7G.4
-and cumulative R7G remain independently accepted, and R7I remains unstarted.
+**Current package:** R7H.2 on `codex/renovation-r7h2` — `LOCAL PASS`, independent acceptance
+pending. Operational implementation `3104e947dc8a97dc493da1cf99791b2eacf6e8b9` aligns the three
+restore/deploy smoke consumers and deploy-safety contract with unchanged sole/current Alembic head
+`20261108_0077`; browser/evidence harness `ca19d1fa7d3308f67470bf9cc81d8b523015e6a2`
+completes the deferred real Owner/Reviewer gate and proves existing-publication continuity. The
+exact four stale-head failures are corrected; the final full backend result is `2330 passed, 2
+skipped`, and the real Chromium/Firefox/WebKit journey is `7 passed`. Historical R7H and the
+conditional R7H.1 rerun remain recorded as `NEEDS FIX`; their P1–P8 `8/8` evidence is retained
+without being relabelled as a new pilot. R7G.4/cumulative R7G remain independently accepted. R7I
+and R8 remain unstarted.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -112,10 +111,9 @@ findings at final tested source `5effca2...`, but independent review then found 
 retention collision. R7G.4 corrects only that delayed worker-maintenance boundary at final tested
 source `0285141...`; independent acceptance remains pending; not merged or deployed
 
-**Next gate:** a separately authorized bounded R7H.2 correction must align the operational
-restore/deploy smoke and deploy-safety previous-head contract with additive head `0077`, then rerun
-the failed full-suite gate and the still-unexecuted bounded UI journey. R7I, R8, cumulative R7
-acceptance, accumulated-candidate assembly, release and deployment are not authorized
+**Next gate:** independent acceptance of R7H.2/cumulative R7H. Only after that acceptance and a
+separate authorization may R7I cumulative acceptance begin. R8, accumulated-candidate assembly,
+release and deployment are not authorized
 
 **Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
 package `PASS`
@@ -2480,6 +2478,24 @@ retained but the shared final gate prevents cumulative acceptance. A separately 
 bounded R7H.2 must update and prove the operational previous-head/current-head contract before any
 R7I work.
 
+## R7H.2 operational alignment outcome
+
+R7H.2 begins at exact documentation base `ba4819925439a3891f6ec6d1fb7e3b9b647f8eff` and preserves
+migration `0077` byte-for-byte. Implementation `3104e947...` introduces one explicit operational
+head authority, aligns P7.6, P7.13, the Cloud.ru drill source and deploy-safety tests, and proves
+stale/zero/multiple repository heads plus wrong/multiple database-current outputs fail closed.
+Real local P7.6 and P7.13 restore drills pass; Cloud.ru/production remains deliberately untested.
+
+Harness `ca19d1f...` only strengthens synthetic browser evidence: an already-published image A
+remains selected, suitable and public while R7 candidate B is reviewed. The real three-engine
+journey passes `7` tests and post-verification records zero revocations. Focused R7H is `29`,
+cumulative R7B–R7H.2 is `436`, authority/recovery/retention is `130`, publication compatibility is
+`77`, and the single full backend suite is `2330 passed, 2 skipped`. The isolated stack and volumes
+were removed and package ports are free.
+
+R7H.2 is therefore `LOCAL PASS — CANDIDATE FOR INDEPENDENT ACCEPTANCE`. This does not rewrite the
+historical R7H/R7H.1-rerun `NEEDS FIX` records and does not authorize R7I, R8, release or deployment.
+
 ## Production Freeze
 
 OPS-01 is active from 2026-10-27. Renovation R1–R7 and agreed UX polish proceed predominantly as
@@ -2532,10 +2548,11 @@ design, branding, or components were copied. PRD-18 authorized no UI work in R1A
 
 R7G.4 and cumulative R7G are independently accepted. Historical R7H remains `NEEDS FIX`; R7H.1
 Phase A produced useful locally green focused evidence, and the conditional P1-P8 rerun passed its
-pilot/focused gates. The mandatory shared full backend suite nevertheless found the unaligned
-`0076` operational smoke/deploy-safety contract and makes the combined result `NEEDS FIX`.
-A separately authorized R7H.2 correction and rerun of the failed/follow-on gates is required.
-R7I, R8, accumulated-candidate assembly, merge, release and deployment are not authorized.
+pilot/focused gates. R7H.2 locally closes the separately found `0076`/`0077` operational mismatch,
+real restore/full-backend gates and deferred browser evidence while preserving the historical
+dispositions. Independent R7H.2/cumulative R7H acceptance is now the next gate. R7I requires that
+acceptance plus separate authorization; R8, accumulated-candidate assembly, merge, release and
+deployment are not authorized.
 
 Under the Production Freeze, the cumulative work branch is a local package candidate, not a release
 candidate and not ready to deploy. A later accumulated gate must bind an exact immutable candidate,

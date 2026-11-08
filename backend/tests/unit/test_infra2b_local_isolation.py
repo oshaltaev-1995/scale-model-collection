@@ -9,7 +9,6 @@ from uuid import uuid4
 
 import pytest
 
-
 ROOT = Path(__file__).resolve().parents[3]
 LOCAL_REPOSITORY = "s3:http://backup-storage:3900/p713-backup/restic"
 
@@ -55,7 +54,34 @@ def test_local_environment_overrides_inherited_backup_destination(
 
     assert environment["P713_BACKUP_REPOSITORY"] == LOCAL_REPOSITORY
     assert environment["P713_BACKUP_S3_REGION"] == "garage"
-    assert ("docker", "context", "inspect", "desktop-linux", "--format", "{{json .Endpoints.docker.Host}}") in calls
+    assert (
+        "docker",
+        "context",
+        "inspect",
+        "desktop-linux",
+        "--format",
+        "{{json .Endpoints.docker.Host}}",
+    ) in calls
+
+
+def test_local_linux_docker_socket_is_allowed_and_pinned(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    namespace = _local_drill()
+    calls: list[tuple[str, ...]] = []
+    namespace["_environment"].__globals__["_run"] = _fake_local_process(calls)
+    monkeypatch.setenv("DOCKER_HOST", "unix:///var/run/docker.sock")
+    monkeypatch.delenv("DOCKER_CONTEXT", raising=False)
+
+    environment = namespace["_environment"](
+        tmp_path / "secrets",
+        expected_revision="20261108_0077",
+    )
+
+    assert environment["DOCKER_HOST"] == "unix:///var/run/docker.sock"
+    assert "DOCKER_CONTEXT" not in environment
+    assert not any(arguments[:2] == ("docker", "context") for arguments in calls)
 
 
 @pytest.mark.parametrize(
@@ -94,6 +120,69 @@ def test_local_environment_rejects_remote_docker_before_daemon_operations(
         )
 
     assert not any(arguments[:2] == ("docker", "compose") for arguments in calls)
+
+
+def _rendered_compose(namespace: dict[str, object]) -> dict[str, object]:
+    expected = namespace["_EXPECTED_COMPOSE_ENVIRONMENT"]
+    service_names = {
+        "backup-storage",
+        "restore-db",
+        "restore-storage",
+        "source-db",
+        "source-storage",
+        *expected,
+    }
+    return {
+        "services": {
+            name: {
+                "environment": dict(expected.get(name, {})),
+                "networks": {"backup-test": None},
+            }
+            for name in service_names
+        }
+    }
+
+
+def test_effective_compose_target_conflict_stops_before_daemon_operation() -> None:
+    namespace = _local_drill()
+    document = _rendered_compose(namespace)
+    document["services"]["backup-tool"]["environment"]["SMC_BACKUP_REPOSITORY"] = (
+        "s3:https://backup.invalid/foreign/restic"
+    )
+    calls: list[tuple[str, ...]] = []
+
+    def run(*arguments: str, **_kwargs: object) -> str:
+        calls.append(tuple(arguments))
+        if arguments[-2:] == ("--format", "json"):
+            return json.dumps(document)
+        raise AssertionError(f"daemon operation reached after conflict: {arguments!r}")
+
+    validate = namespace["_validate_compose_before_daemon"]
+    validate.__globals__["_run"] = run
+
+    with pytest.raises(RuntimeError, match="Compose target rejected"):
+        validate(
+            ("docker", "compose", "-p", "synthetic", "-f", "compose.backup-test.yaml"),
+            {},
+        )
+
+    assert len(calls) == 1
+    assert "config" in calls[0]
+    assert not {"build", "up", "down"}.intersection(calls[0])
+
+
+def test_effective_compose_contract_accepts_only_package_owned_targets() -> None:
+    namespace = _local_drill()
+
+    result = namespace["_require_local_compose_contract"](json.dumps(_rendered_compose(namespace)))
+
+    assert result == {
+        "backup_repository": "package-owned-garage",
+        "backup_region": "garage",
+        "database_targets": "source-db/restore-db",
+        "network": "backup-test",
+        "storage_targets": "source-storage/backup-storage/restore-storage",
+    }
 
 
 @pytest.mark.parametrize(
@@ -154,3 +243,55 @@ def test_restore_fixture_rejects_unsafe_target_before_database_construction(
         asyncio.run(namespace["_run"](arguments))
 
     assert database_constructions == []
+
+
+@pytest.mark.parametrize(
+    ("command", "database_url"),
+    [
+        (
+            "seed",
+            "postgresql+psycopg://smc_migration:synthetic@source-db:5432/smc_p713_source_test",
+        ),
+        (
+            "verify",
+            "postgresql+psycopg://smc_migration:synthetic@restore-db:5432/smc_p713_restore_test",
+        ),
+    ],
+)
+def test_restore_fixture_allows_only_exact_command_target(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    command: str,
+    database_url: str,
+) -> None:
+    namespace = _restore_fixture()
+    constructed: list[str] = []
+
+    class FakeDatabase:
+        def __init__(self, url: str) -> None:
+            constructed.append(url)
+
+        async def dispose(self) -> None:
+            return None
+
+    async def seed(_database: FakeDatabase) -> object:
+        return namespace["FixtureIdentity"](
+            item_id=uuid4(),
+            job_id=uuid4(),
+            packet_id=uuid4(),
+        )
+
+    async def verify(_database: FakeDatabase, packet_id: object) -> dict[str, object]:
+        return {"packet_id": str(packet_id)}
+
+    globals_ = namespace["_run"].__globals__
+    globals_["Database"] = FakeDatabase
+    globals_["_seed"] = seed
+    globals_["_verify"] = verify
+    monkeypatch.setenv("SMC_ENVIRONMENT", "test")
+    monkeypatch.setenv("SMC_DATABASE_URL", database_url)
+
+    asyncio.run(namespace["_run"](argparse.Namespace(command=command, packet_id=uuid4())))
+
+    assert constructed == [database_url]
+    assert json.loads(capsys.readouterr().out)["status"] in {"seeded", "verified"}

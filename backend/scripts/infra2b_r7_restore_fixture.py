@@ -5,15 +5,16 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 from dataclasses import dataclass
 from uuid import UUID, uuid4
 
 from sqlalchemy import text
-from sqlalchemy.exc import DBAPIError
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError, DBAPIError
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_media_review import item_facts_fingerprint
-from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.r7_media_recovery import (
     R7ActorKind,
@@ -397,8 +398,36 @@ async def _verify(database: Database, packet_id: UUID) -> dict[str, object]:
     }
 
 
+def _validated_database_url(command: str) -> str:
+    if os.environ.get("SMC_ENVIRONMENT") != "test":
+        raise RuntimeError("INFRA-2B fixture requires SMC_ENVIRONMENT=test")
+    raw_url = os.environ.get("SMC_DATABASE_URL", "")
+    try:
+        parsed = make_url(raw_url)
+        port = parsed.port
+    except (ArgumentError, TypeError, ValueError) as error:
+        raise RuntimeError("INFRA-2B fixture database target is invalid") from error
+    expected = {
+        "seed": ("source-db", "smc_p713_source_test"),
+        "verify": ("restore-db", "smc_p713_restore_test"),
+    }.get(command)
+    if expected is None:
+        raise RuntimeError("INFRA-2B fixture command target is unknown")
+    expected_host, expected_database = expected
+    if (
+        parsed.drivername != "postgresql+psycopg"
+        or parsed.username != "smc_migration"
+        or parsed.host != expected_host
+        or port != 5432
+        or parsed.database != expected_database
+        or bool(parsed.query)
+    ):
+        raise RuntimeError(f"INFRA-2B fixture database target is not allowed for {command}")
+    return raw_url
+
+
 async def _run(arguments: argparse.Namespace) -> None:
-    database = Database(Settings().database_url.get_secret_value())
+    database = Database(_validated_database_url(arguments.command))
     try:
         if arguments.command == "seed":
             fixture = await _seed(database)

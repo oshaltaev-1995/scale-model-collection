@@ -4,10 +4,16 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R8B2 public/social/Catalogue/R7 integrated journey on
-`codex/renovation-r8b2`, from accepted material SHA
-`bf8dc555ac2230b69ca8fe7ea6270a62c18ea575`; immutable tested RC1 remains
-`081f41ea33e1694366652384b61279c0e219fff6`. R8B2 has local `PASS`: explicit publicity and
+**Current package:** R8B2.1 acceptance-evidence correction on
+`codex/renovation-r8b2-1`, from exact R8B2 materials SHA
+`85ba10b11ed4bfdcb23a3ffb7c24e4fa9c793bc0`; immutable tested RC1 remains
+`081f41ea33e1694366652384b61279c0e219fff6`. Historical R8B2 has local `PASS`, while independent
+review records `NEEDS FIX (acceptance evidence)`. R8B2.1 supplies the single-boundary 88-request
+publicity matrix, independent DTO allowlists/negative controls, settled Saved/Wishlist and exact
+Community-OFF checks, valid Reviewer batch POST denial with unchanged DB hashes, current Quick
+recovery presentation labels, exact Media Audit/Timeline linkage and corrected R7 evidence
+attribution. R8B2.1 is local `PASS`; independent acceptance is pending. The original R8B2 functional
+coverage remains: explicit publicity and
 revocation, nested DTO privacy self-controls, Unified Saved including Community OFF, separate
 Wishlist, Directory/Follow/Followers/Block/message policy, manual/Quick/replacement/selective batch
 Catalogue work, Timeline/Media Audit and one provider-free R7 operator path completed on isolated
@@ -16,7 +22,7 @@ selection/suitability/publication effects; Reviewer decision was `403`, a differ
 `404`, and only later ordinary task-Owner operations published the exact media. The official R7 CLI
 was executed by Codex after explicit Owner authorization; literal command entry by Oleg was not
 observed. No blocking RC1 defect was established; two stale historical Playwright wording/order
-assertions are retained as harness findings. Independent R8B2 acceptance is pending. This does not
+assertions are retained as harness findings. This does not
 close Phase B: complete route/action traversal, overall visual/accessibility, devices and the
 technical release gate remain open.
 RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted

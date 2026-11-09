@@ -24,7 +24,12 @@ then closes their specified collector evidence gaps on unchanged RC1. R8B2 local
 separate public/social/Catalogue/R7 journey on the same immutable RC1, including explicit
 Community-OFF Saved management and exact R7 Owner authority/product-effect separation. Its two
 stale historical Playwright wording/order assertions are evidence-harness maintenance, not an
-established product defect. Independent R8B2 acceptance remains pending. Still open are complete
+established product defect. Independent review records R8B2 `NEEDS FIX (acceptance evidence)`.
+R8B2.1 closes the specified evidence gaps on unchanged RC1 with a single-boundary publicity matrix,
+independent DTO schema controls, settled Saved/Wishlist evidence, valid Reviewer batch denial,
+current Quick recovery presentation assertions, exact Media Audit linkage and narrow R7
+attribution/authority wording. R8B2.1 is local `PASS`; independent acceptance remains pending. Still
+open are complete
 route/action traversal, whole-product visual/accessibility acceptance, physical devices and the
 technical release gate, including explicit disposition of the 23 npm advisories.
 

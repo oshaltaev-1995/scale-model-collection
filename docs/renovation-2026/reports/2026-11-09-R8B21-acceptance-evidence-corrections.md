@@ -93,8 +93,11 @@ The unchanged original ZIP was rehashed as
 `97/97` after another separate extraction. Original snapshot remains
 `dcfc5700074211cc1a1f18d38e57ef3ad44f0ebb`.
 
-R8B2.1 evidence snapshot is `SNAPSHOT_SHA_PENDING`. The new archive path, external checksum,
-payload count, exact cleanup and final Git SHA are finalized in the evidence index and handoff.
+R8B2.1 evidence snapshot is `223e85fad5c4abe67b813c089ab31931416c2b93`. The new archive is
+`artifacts/renovation-2026/R8B21-20261109-01-evidence.zip`, SHA-256
+`e615d9f8912cf8873188443b60617751a103b90a2beb3701c0c07266564db642`; `97/97` payload hashes
+passed after separate extraction. Final documentation SHA is reported in the handoff because a Git
+commit cannot embed its own object ID.
 
 ## Cleanup
 

@@ -8,11 +8,13 @@
 - historical R8B2 ZIP SHA-256:
   `d48395857c11dc0d1535c43b70c29e24fffe0161f9a8796dd191c85feded4d35`;
 - historical payload verification: `97/97` after a new separate extraction;
-- R8B2.1 evidence snapshot: `SNAPSHOT_SHA_PENDING`;
+- R8B2.1 evidence snapshot: `223e85fad5c4abe67b813c089ab31931416c2b93`;
 - R8B2.1 final documentation SHA: reported in the final handoff;
 - R8B2.1 ZIP: `artifacts/renovation-2026/R8B21-20261109-01-evidence.zip`;
-- R8B2.1 external ZIP SHA-256: `ZIP_SHA_PENDING`;
-- R8B2.1 payload verification: `PAYLOAD_COUNT_PENDING`.
+- R8B2.1 external ZIP SHA-256:
+  `e615d9f8912cf8873188443b60617751a103b90a2beb3701c0c07266564db642`;
+- R8B2.1 archive size: `2,369,913` bytes;
+- R8B2.1 payload verification: `97/97` after separate extraction.
 
 ## Included groups
 

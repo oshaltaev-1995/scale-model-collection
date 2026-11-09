@@ -73,7 +73,7 @@ No R7 operation was repeated. Original evidence is interpreted as follows:
 | new `logs/27-reviewer-batch-denial.log`                  | green              | valid Reviewer preview + exact POST `403`                                     |
 | new `logs/26`, `28`, `29`                                | equal / diff empty | no command/result/publication mutation from denied POST                       |
 
-Runner-development failures in logs `11`, `17`–`19`, `21`, `30`–`33` are retained outside the
+Runner-development failures in logs `11`, `17`–`19`, `21`, `30` and `33` are retained outside the
 primary claim set where useful; they are materials-runner iteration findings, not RC1 failures.
 
 ## Visual inspection
@@ -95,6 +95,15 @@ The unchanged original ZIP was rehashed as
 
 R8B2.1 evidence snapshot is `SNAPSHOT_SHA_PENDING`. The new archive path, external checksum,
 payload count, exact cleanup and final Git SHA are finalized in the evidence index and handoff.
+
+## Cleanup
+
+The R5B fixture reported zero users, Collections, items, Posts and both Saved relationship types.
+The R2B.2C cleanup removed the exact fixture owner/reviewer/ordinary users and all items, media,
+batch commands and Wishlist rows associated with its bounded manufacturer/accounts. Compose project
+`smc-r8b21` then removed its five containers, three volumes and one network. Ports `55511`, `13961`,
+`18161`, `11161`, `18061` and `14361` had zero listeners. The unrelated
+`smc-r7g2-result-audit-postgres` container was observed and not touched.
 
 Production remains **NOT TESTED / NOT DEPLOYED**. No next Phase-B block, RC, PR, merge, tag or
 deployment was started.

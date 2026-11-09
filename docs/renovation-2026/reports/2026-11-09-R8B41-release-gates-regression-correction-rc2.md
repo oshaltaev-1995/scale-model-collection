@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-09, Europe/Helsinki
 
-**Status:** local verification complete; independent acceptance pending
+**Status:** `RC2 LOCAL PASS`; independent acceptance pending
 
 **RC1 base:** `081f41ea33e1694366652384b61279c0e219fff6`
 
@@ -14,8 +14,13 @@
 ZIP SHA-256 `0714e002de56954803a04a0155790900879ad7bf652037dc3ceadd6882d2d0e0`;
 retained unchanged.
 
-**Evidence archive/final materials SHA:** recorded in the final handoff after the snapshot and
-documentation commits exist.
+**Evidence snapshot:** `f4676d8c28d25ba9d48d5eefe99cc23d1a114353`
+
+**Evidence archive:** `artifacts/renovation-2026/R8B41-20261109-01/R8B41-20261109-01-evidence.zip`
+
+**Evidence ZIP SHA-256:** `27df6d3e9d5efdfdac729c44a0502084cb6ee1782403b045df91d327ccd4aea4`;
+62/62 payload hashes passed after separate extraction. The final documentation SHA is reported in
+the handoff because a Git commit cannot contain its own identifier.
 
 ## Corrections
 
@@ -51,6 +56,12 @@ tests requiring a Docker CLI inside the hermetic backend container. Mailpit is r
 guarded project command; the two Docker-gated cases pass through the host-local Docker CLI selection
 (5/5 file total). The standard Playwright skip registry distinguishes project-runner R1B execution,
 60 other specialized real-stack guards and one capture-only test.
+
+Exact fixture cleanup reports zero remaining package users, follows, conversations, Catalogue
+items and storage objects. The restore project removed its own containers, volumes and network.
+Final cleanup removed only `smc-r8b41` and the default isolated automation stack and found no
+matching residual containers, volumes, networks or listeners. Application local/upstream/remote
+are equal at `71cabb9fb4e8e1f5c43ac2112637df31324474ce`, divergence `0/0`, with a clean worktree.
 
 ## Residual boundaries
 

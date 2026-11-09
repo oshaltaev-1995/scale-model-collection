@@ -4,35 +4,28 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R8B2.1 acceptance-evidence correction on
-`codex/renovation-r8b2-1`, from exact R8B2 materials SHA
-`85ba10b11ed4bfdcb23a3ffb7c24e4fa9c793bc0`; immutable tested RC1 remains
-`081f41ea33e1694366652384b61279c0e219fff6`. Historical R8B2 has local `PASS`, while independent
-review records `NEEDS FIX (acceptance evidence)`. R8B2.1 supplies the single-boundary 88-request
-publicity matrix, independent DTO allowlists/negative controls, settled Saved/Wishlist and exact
-Community-OFF checks, valid Reviewer batch POST denial with unchanged DB hashes, current Quick
-recovery presentation labels, exact Media Audit/Timeline linkage and corrected R7 evidence
-attribution. R8B2.1 is local `PASS`; independent acceptance is pending. The original R8B2 functional
-coverage remains: explicit publicity and
-revocation, nested DTO privacy self-controls, Unified Saved including Community OFF, separate
-Wishlist, Directory/Follow/Followers/Block/message policy, manual/Quick/replacement/selective batch
-Catalogue work, Timeline/Media Audit and one provider-free R7 operator path completed on isolated
-PostgreSQL/FastAPI/Garage/worker/Angular infrastructure. Registration and R7 review produced no
-selection/suitability/publication effects; Reviewer decision was `403`, a different Owner was
-`404`, and only later ordinary task-Owner operations published the exact media. The official R7 CLI
-was executed by Codex after explicit Owner authorization; literal command entry by Oleg was not
-observed. No blocking RC1 defect was established; two stale historical Playwright wording/order
-assertions are retained as harness findings. This does not
-close Phase B: complete route/action traversal, overall visual/accessibility, devices and the
-technical release gate remain open.
+**Current package:** R8B3 interface route/action/accessibility/browser acceptance on
+`codex/renovation-r8b3`, from independently accepted R8B2.1 materials SHA
+`213317ce0c6c0c39622c4e17f8f365d5f4d96292`; immutable tested RC1 remains
+`081f41ea33e1694366652384b61279c0e219fff6`. Historical R8B2 retains local `PASS` and independent
+`NEEDS FIX (acceptance evidence)`; independent review accepts R8B2.1 and closes that correction
+without rewriting the historical verdict. R8B3 reconciles all 51 explicit Angular route records
+plus wildcard: 30 receive new R8B3 execution and 22 use exact independently accepted same-RC1
+evidence. The isolated run passes 104 Chromium route/action checks, 44 common
+Chromium/Firefox/WebKit checks, nine zero-violation axe scans and actual headed-Chrome 200/400%
+zoom/reflow. No new P0/P1 or blocking RC1 defect was established. R8B3 is local `PARTIAL` because
+physical Safari/iPhone, Android/native-device, real screen-reader and separate text-only
+enlargement remain `NOT TESTED`; a bounded execution protocol is recorded. Phase B is in progress,
+not unstarted; later technical/security and production-authorized gates remain open.
 RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and
 `NEEDS FIX` records remain unchanged. RC1 is branched directly from accepted R7I and changes only
 documentation: the accumulated manifest, R7 evidence-attribution corrections and current status.
 Application-tested R7H.5 remains `eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0`; Alembic remains the
-sole head `20261108_0077`. R8 Phase B, merge, tag, image/registry work, production migration,
-release and deployment remain unstarted and unauthorized.
+sole head `20261108_0077`. Phase B blocks 1, 2/2.1 and this bounded block 3 have produced materials
+on frozen RC1; complete Phase-B acceptance, merge, tag, image/registry work, production migration,
+release and deployment remain unfinished and unauthorized.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B

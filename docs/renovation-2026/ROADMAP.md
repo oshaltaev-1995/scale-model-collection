@@ -6,10 +6,12 @@ The roadmap is ordered by risk and dependency. It is not a promise that every li
 already approved. The decision register and the repository's authoritative documents govern any
 conflict.
 
-**Current position (2026-11-08):** cumulative R8 Phase A and R8A.2 materials are independently
-accepted. Phase B block 1 has local `PASS` on unchanged frozen RC1 `081f41e...` for six real
-collector journeys and awaits independent acceptance. Remaining Phase B blocks and every release,
-merge and deployment gate are still separate and unauthorized.
+**Current position (2026-11-09):** cumulative R8 Phase A/R8A.2, R8B1.1 and R8B2.1 materials are
+independently accepted on unchanged frozen RC1 `081f41e...`; historical R8B2 `NEEDS FIX` remains
+recorded. R8B3 completes the 52-route and 18-action browser matrices and the available three-engine,
+keyboard, axe and real 200/400% zoom scope with local `PARTIAL`. Physical device/real assistive
+technology and later technical/security gates remain separate; every release, merge and deployment
+gate is unauthorized.
 
 ## Programme packages and recurring acceptance
 

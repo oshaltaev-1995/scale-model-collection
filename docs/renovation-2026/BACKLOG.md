@@ -28,10 +28,14 @@ established product defect. Independent review records R8B2 `NEEDS FIX (acceptan
 R8B2.1 closes the specified evidence gaps on unchanged RC1 with a single-boundary publicity matrix,
 independent DTO schema controls, settled Saved/Wishlist evidence, valid Reviewer batch denial,
 current Quick recovery presentation assertions, exact Media Audit linkage and narrow R7
-attribution/authority wording. R8B2.1 is local `PASS`; independent acceptance remains pending. Still
-open are complete
-route/action traversal, whole-product visual/accessibility acceptance, physical devices and the
-technical release gate, including explicit disposition of the 23 npm advisories.
+attribution/authority wording. Independent review accepts R8B2.1 at
+`213317ce0c6c0c39622c4e17f8f365d5f4d96292`; original R8B2 `NEEDS FIX (acceptance evidence)`
+remains historical. R8B3 closes the 52-route and 18-action working matrices on unchanged RC1 and
+passes the available Chromium/Firefox/WebKit, keyboard, axe and actual 200/400% zoom scope. R8B3 is
+local `PARTIAL`: physical Safari/iPhone, Android/native-device, real screen reader and separate
+text-only enlargement remain `NOT_TESTED` under the recorded protocol. Still open are those
+device/AT sessions and the technical release gate, including explicit disposition of the 23 npm
+advisories.
 
 ## R8B1.1 UX evidence overlay
 
@@ -40,6 +44,11 @@ technical release gate, including explicit disposition of the 23 npm advisories.
 | `R8B1-UX-001` | Collection header counters use fixed labels and visibly render `1 Results` / `3 Результаты`. | Confirmed on immutable RC1 in original screenshots `08` / `07`; source is `frontend/src/app/collections/collections-page.html:30,38`. `OPEN`, small/P3; no acceptance-branch fix. |
 | `R8B1-UX-002` | After successful verification, **Verify email** should no longer read as the next action.    | Inherited successful R8B1 Mailpit journey plus independent presentation observation. `OPEN`; behavior/security contract is not reopened.                                          |
 | `R8B1-UX-003` | Mobile personal-photo management is functionally complete but vertically dense.              | R8B1.1 offline/source/restored 390/320 originals `10` / `11`; byte, order and primary checks pass. `OPEN`; presentation-only follow-up, not a privacy or persistence defect.      |
+
+R8B3 adds no P0/P1. Its remaining acceptance work is evidence scope, not a newly established
+application defect: execute the physical Safari/iPhone, Android/native-device and real screen
+reader protocol, plus text-only enlargement where the chosen platform supports it. The 52-route
+matrix itself has no uncovered row.
 
 ## Active safety and reliability issues
 

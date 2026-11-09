@@ -20,11 +20,13 @@ R7 role composition without rewriting historical rows. Phase B and production re
 gated; the unchanged 23 npm advisories require Phase-B/security disposition, not `audit fix` here.
 
 R8B1.1 retains the historical R8B1 local `PASS` and independent `PARTIAL` / `NEEDS FIX` records,
-then closes their specified evidence gaps on unchanged RC1. A–D pass `113` explicit assertions and
-F passes `71`; E is inherited with a deliberately narrower claim. Independent R8B1.1 acceptance
-remains pending. Still open are social/admin and R7 operator journeys, complete route/action
-traversal, whole-product visual/accessibility acceptance, physical devices and the technical
-release gate, including explicit disposition of the 23 npm advisories.
+then closes their specified collector evidence gaps on unchanged RC1. R8B2 locally passes the
+separate public/social/Catalogue/R7 journey on the same immutable RC1, including explicit
+Community-OFF Saved management and exact R7 Owner authority/product-effect separation. Its two
+stale historical Playwright wording/order assertions are evidence-harness maintenance, not an
+established product defect. Independent R8B2 acceptance remains pending. Still open are complete
+route/action traversal, whole-product visual/accessibility acceptance, physical devices and the
+technical release gate, including explicit disposition of the 23 npm advisories.
 
 ## R8B1.1 UX evidence overlay
 

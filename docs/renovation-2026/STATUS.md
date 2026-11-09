@@ -4,18 +4,21 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R8B1.1 collector-journey gap closeout on
-`codex/renovation-r8b1-1`, from material SHA
-`63d656dc6811e05f98f273161fc2e8e7b44d037a`; immutable tested RC1 remains
-`081f41ea33e1694366652384b61279c0e219fff6`. Independent review retained historical R8B1 but
-recorded `PARTIAL` for its six stories and `NEEDS FIX` for report/assertion precision. R8B1.1 now
-has local `PASS`: A–D completed `113` explicit assertions on isolated
-PostgreSQL/FastAPI/Garage/worker/Angular infrastructure, F completed `71` byte/decode/offline
-assertions, E is deliberately inherited with narrowed claims, and all 11 originals were inspected.
-No blocking RC1 defect was established; `1 Results` / `3 Результаты` and two presentation
-observations remain UX backlog. Independent R8B1.1 acceptance is pending. This does not close Phase
-B: social/admin and R7 operator journeys, full route/action traversal, overall
-visual/accessibility, devices and the technical release gate remain open.
+**Current package:** R8B2 public/social/Catalogue/R7 integrated journey on
+`codex/renovation-r8b2`, from accepted material SHA
+`bf8dc555ac2230b69ca8fe7ea6270a62c18ea575`; immutable tested RC1 remains
+`081f41ea33e1694366652384b61279c0e219fff6`. R8B2 has local `PASS`: explicit publicity and
+revocation, nested DTO privacy self-controls, Unified Saved including Community OFF, separate
+Wishlist, Directory/Follow/Followers/Block/message policy, manual/Quick/replacement/selective batch
+Catalogue work, Timeline/Media Audit and one provider-free R7 operator path completed on isolated
+PostgreSQL/FastAPI/Garage/worker/Angular infrastructure. Registration and R7 review produced no
+selection/suitability/publication effects; Reviewer decision was `403`, a different Owner was
+`404`, and only later ordinary task-Owner operations published the exact media. The official R7 CLI
+was executed by Codex after explicit Owner authorization; literal command entry by Oleg was not
+observed. No blocking RC1 defect was established; two stale historical Playwright wording/order
+assertions are retained as harness findings. Independent R8B2 acceptance is pending. This does not
+close Phase B: complete route/action traversal, overall visual/accessibility, devices and the
+technical release gate remain open.
 RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and

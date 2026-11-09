@@ -1,0 +1,11 @@
+services:
+  backend:
+    environment:
+      SMC_CLOSED_ALPHA_ENFORCED: "true"
+      SMC_COMMUNITY_NETWORK_ENABLED: "true"
+      SMC_MESSAGING_EXCHANGE_ENABLED: "true"
+  worker:
+    environment:
+      SMC_CLOSED_ALPHA_ENFORCED: "true"
+      SMC_COMMUNITY_NETWORK_ENABLED: "true"
+      SMC_MESSAGING_EXCHANGE_ENABLED: "true"

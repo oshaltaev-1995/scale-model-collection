@@ -1,0 +1,9 @@
+services:
+  backend:
+    environment:
+      SMC_COMMUNITY_NETWORK_ENABLED: "false"
+      SMC_MESSAGING_EXCHANGE_ENABLED: "false"
+  worker:
+    environment:
+      SMC_COMMUNITY_NETWORK_ENABLED: "false"
+      SMC_MESSAGING_EXCHANGE_ENABLED: "false"

@@ -243,7 +243,10 @@ function authUser(persona: MockState['persona']) {
     status: 'active',
     default_collection_id: 'collection-1',
     default_collection_name: 'Private shelf',
+    closed_alpha_participant: true,
     is_catalogue_reviewer: false,
+    is_community_moderator: persona === 'moderator',
+    is_owner_admin: false,
   };
 }
 

@@ -53,7 +53,7 @@ async function mockAdmin(page: Page, owner: boolean): Promise<void> {
         is_catalogue_reviewer: owner,
         is_community_moderator: owner,
         is_owner_admin: owner,
-        closed_alpha_participant: owner,
+        closed_alpha_participant: true,
       }),
     ),
   );

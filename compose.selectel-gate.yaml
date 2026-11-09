@@ -34,6 +34,7 @@ services:
       - ./compose.secrets.contract.yaml:/compose.secrets.contract.yaml:ro
       - ./compose.production.yaml:/compose.production.yaml:ro
       - ./compose.backup.contract.yaml:/compose.backup.contract.yaml:ro
+      - ./compose.backup-test.yaml:/compose.backup-test.yaml:ro
 
   worker:
     cpus: 1.0

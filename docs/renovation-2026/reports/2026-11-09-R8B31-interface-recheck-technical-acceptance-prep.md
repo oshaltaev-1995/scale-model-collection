@@ -11,8 +11,12 @@
 **Historical R8B3 snapshot/ZIP:** `26e428c39c9085ee688e2ec179d3ea458f2b0802` /
 `14c41e6f8ae8150dabe6a115a6f67956dbdbc8c691a1820c63482c90cdfccc4a`
 
-**Evidence snapshot / final documentation / delta ZIP:** recorded by the closeout commit and
-external handoff after archive verification.
+**Evidence snapshot:** `d5838ddb3a17ed611be39362114a025436236ba0`
+
+**Delta ZIP:** `R8B31-20261109-01-evidence.zip`, SHA-256
+`49b2d3a6097e3fd52349c80615c90f520ae2190984034c8be65569ab6fb5dff2`; all `57/57`
+payload hashes passed after extraction to a separate directory. The final documentation SHA is
+reported in the external handoff because this report is part of that final commit.
 
 ## 1. What was executed
 

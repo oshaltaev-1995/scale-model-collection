@@ -4,12 +4,12 @@ Frozen application: `081f41ea33e1694366652384b61279c0e219fff6`.
 
 Materials base: `3ad0b6320e5de2e8485373833b3e72f1b9e2d314`.
 
-Evidence snapshot SHA: `PENDING_EVIDENCE_SNAPSHOT_SHA`.
+Evidence snapshot SHA: `d5838ddb3a17ed611be39362114a025436236ba0`.
 
 Final documentation SHA: reported externally after the closeout commit.
 
 Delta archive: `artifacts/renovation-2026/R8B31-20261109-01-evidence.zip`, external SHA-256
-`PENDING_ZIP_SHA256`.
+`49b2d3a6097e3fd52349c80615c90f520ae2190984034c8be65569ab6fb5dff2`.
 
 Historical input remains unchanged:
 
@@ -34,7 +34,8 @@ Historical input remains unchanged:
 `SHA256SUMS` hashes every archive payload except itself. `FILE-INVENTORY.txt` is a name/size
 inventory, not a content-hash manifest. The external archive checksum is stored beside the ZIP.
 Archive acceptance requires extraction to a separate directory and successful verification of all
-payload hashes.
+payload hashes. The final archive contains 57 hashed payloads; a separate extraction verified
+`57/57` successfully.
 
 ## Screenshot set
 

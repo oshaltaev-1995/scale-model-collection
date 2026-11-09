@@ -9,11 +9,15 @@
 
 **Frozen application:** `081f41ea33e1694366652384b61279c0e219fff6`
 
-**Evidence snapshot SHA:** `TO_BE_RECORDED`
+**Evidence snapshot SHA:** `26e428c39c9085ee688e2ec179d3ea458f2b0802`
 
-**Final documentation SHA:** `TO_BE_RECORDED`
+**Final documentation SHA:** the closeout commit containing this report, reported in the external
+handoff because a Git commit cannot contain its own identifier
 
-**Evidence ZIP:** `TO_BE_RECORDED`
+**Evidence ZIP:**
+`artifacts/renovation-2026/R8B3-20261109-01-evidence.zip`, SHA-256
+`14c41e6f8ae8150dabe6a115a6f67956dbdbc8c691a1820c63482c90cdfccc4a`; independent extraction
+verified **168/168** payload hashes
 
 **Production:** unchanged, `NOT TESTED`, `NOT DEPLOYED`
 

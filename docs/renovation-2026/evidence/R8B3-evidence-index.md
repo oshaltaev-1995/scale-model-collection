@@ -5,12 +5,15 @@
 - materials base: `213317ce0c6c0c39622c4e17f8f365d5f4d96292`;
 - frozen tested application: `081f41ea33e1694366652384b61279c0e219fff6`;
 - Alembic sole/current: `20261108_0077`;
-- evidence snapshot commit: `TO_BE_RECORDED`;
-- final documentation commit: `TO_BE_RECORDED`;
+- evidence snapshot commit: `26e428c39c9085ee688e2ec179d3ea458f2b0802`;
+- final documentation commit: the closeout commit containing this index, reported in the external
+  handoff because a Git commit cannot contain its own identifier;
 - evidence directory:
   `artifacts/renovation-2026/R8B3-20261109-01/`;
-- evidence ZIP: `TO_BE_RECORDED`;
-- external ZIP SHA-256: `TO_BE_RECORDED`.
+- evidence ZIP:
+  `artifacts/renovation-2026/R8B3-20261109-01-evidence.zip`;
+- external ZIP SHA-256:
+  `14c41e6f8ae8150dabe6a115a6f67956dbdbc8c691a1820c63482c90cdfccc4a`.
 
 ## Primary claims
 
@@ -39,7 +42,7 @@ runner logs remain.
 The archive contains this index, package/report/matrices, runner sources, raw logs/results,
 original screenshots, Git/schema/cleanup evidence and a payload `SHA256SUMS`. The ZIP hash is kept
 outside the archive to avoid a circular digest. Verification extracts to a new temporary directory
-and checks every listed payload there.
+and checks every listed payload there: **168/168** hashes passed.
 
 ## Limits
 

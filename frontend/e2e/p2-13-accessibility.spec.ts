@@ -24,6 +24,16 @@ async function expectNoDocumentOverflow(page: Page, context: string): Promise<vo
 }
 
 async function expectNoSeriousAxeViolations(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const finiteAnimations = document.getAnimations().filter((animation) => {
+      const timing = animation.effect?.getComputedTiming();
+      return timing !== undefined && Number.isFinite(Number(timing.endTime));
+    });
+    await Promise.all(finiteAnimations.map((animation) => animation.finished.catch(() => {})));
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    });
+  });
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();

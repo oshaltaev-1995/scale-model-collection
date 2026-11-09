@@ -224,7 +224,7 @@ test('Collection filters compose, sort direction is explicit, and filtered zero 
   expect(requests.at(-1)?.searchParams.get('view')).toBe('former');
   expect(requests.at(-1)?.searchParams.get('page')).toBe('1');
 
-  await page.getByLabel('Brand').fill('Missing');
+  await page.locator('#filter-brand').fill('Missing');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.getByRole('heading', { name: 'No matching items' })).toBeVisible();
   await expect(

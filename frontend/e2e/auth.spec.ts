@@ -149,7 +149,7 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
 
   await page.goto(gateway);
   await expect(page).toHaveURL(`${russianOrigin}/home`, { timeout: 15_000 });
-  await expect(page).toHaveTitle('OMA VERSTAS');
+  await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
   expect(rootCsp).toContain("script-src 'self'");
   expect(cspDirective(rootCsp, 'script-src')).not.toContain("'unsafe-inline'");
 
@@ -166,7 +166,7 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
 
   await page.goto(gateway);
   await expect(page).toHaveURL(`${russianOrigin}/login`);
-  await expect(page).toHaveTitle('OMA VERSTAS');
+  await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
   expect(scriptErrors).toEqual([]);
 });
 
@@ -188,8 +188,8 @@ test('English and Russian entrypoints load under the production CSP without brow
   await mockAnonymousSession(page, new URL(englishOrigin).origin);
 
   for (const [origin, title] of [
-    [englishOrigin, 'OMA VERSTAS'],
-    [russianOrigin, 'OMA VERSTAS'],
+    [englishOrigin, 'OMA VERSTAS — Scale Model Collections'],
+    [russianOrigin, 'OMA VERSTAS — Коллекции масштабных моделей'],
   ] as const) {
     const response = await page.goto(`${origin}/login`);
     const csp = response?.headers()['content-security-policy'] ?? '';

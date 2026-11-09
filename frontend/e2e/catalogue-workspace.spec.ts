@@ -628,7 +628,7 @@ test('owner Catalogue tools and empty Wishlist stay bounded at desktop and mobil
       ),
     });
     await page.locator('select[name="logoRights"]').selectOption('generated');
-    await expect(page.getByLabel('Original source URL')).not.toHaveAttribute('required', '');
+    await expect(page.getByLabel('Original source URL')).toHaveCount(0);
     await expectNoOverflow(page);
     await captureCompletion(page, `logos-${name}.png`);
 

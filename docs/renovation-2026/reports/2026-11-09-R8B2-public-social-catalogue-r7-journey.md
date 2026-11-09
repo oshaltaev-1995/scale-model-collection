@@ -143,8 +143,12 @@ RC2, next Phase-B block, PR, merge, tag, registry push, migration or deployment 
 
 ## Evidence binding
 
-The Git-derived evidence snapshot and final archive binding are recorded in
-`docs/renovation-2026/evidence/R8B2-evidence-index.md` after the evidence snapshot commit. The ZIP
-contains only selected final/diagnostic primary logs, sanitized results, inspected screenshots,
-materials runners, Git state and payload hashes; credentials, session/share tokens, signed URLs,
-private originals and the synthetic operator raster are excluded.
+The Git-derived evidence snapshot is
+`dcfc5700074211cc1a1f18d38e57ef3ad44f0ebb`. The verified archive is
+`artifacts/renovation-2026/R8B2-20261109-01-evidence.zip`, SHA-256
+`d48395857c11dc0d1535c43b70c29e24fffe0161f9a8796dd191c85feded4d35`, with `97/97` payload
+entries passing after separate extraction. The ZIP contains only selected final/diagnostic primary
+logs, sanitized results, inspected screenshots, sanitized materials runners, Git state and payload
+hashes; credentials, session/share tokens, signed URLs, private originals, the exported R7 packet
+body and the synthetic operator raster are excluded. The final documentation SHA is reported in the
+handoff because a Git commit cannot embed its own object ID.

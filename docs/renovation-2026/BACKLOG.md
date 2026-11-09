@@ -39,11 +39,22 @@ advisories.
 
 Independent review records R8B3 `PARTIAL`. R8B3.1 retains its accepted three-engine, nine axe-scan
 and Support zoom evidence, corrects the route/action claim levels, executes the specified weak
-rows and prepares the technical gate. It confirms `R8B3-UX-004`: on frozen RC1 the guest mobile
-drawer close icon in Dark is `rgb(31,41,38)` over `rgb(30,55,48)`, **1.17:1**, despite a valid
-44×55 CSS px target, accessible name, Escape and focus return. Status `OPEN`, P2 accessibility;
-fixing it requires a new candidate and separate authorization. The authenticated equivalent passes
-at 11.12:1. Physical iPhone/Android/native runtime and VoiceOver remain `NOT TESTED`.
+rows and prepares the technical gate. Its historical run recorded `R8B3-UX-004` at 1.17:1 for a
+Guest Dark mobile drawer close icon. R8B4 reran all three requested transition/reload/reopen
+sequences for Guest and an ordinary authenticated participant: every immediate and settled sample
+was `rgb(243,239,229)` over `rgb(30,55,48)`, **11.12:1**, with the same 44×55 CSS px target and
+accessible name. The low observation is retained historically but was not stable or reproducible;
+`R8B3-UX-004` is `CLOSED` as a candidate-change blocker without a CSS change. Physical
+iPhone/Android/native runtime and VoiceOver remain `NOT TESTED`.
+
+R8B4 opens three technical release blockers on unchanged RC1: `R8B4-TECH-001`, the project backend
+container gate omits the backup-test Compose mount and therefore finishes 2357/4/1 rather than
+green; `R8B4-TECH-002`, the standard Playwright suite retains 52 stale selector/mock expectations
+despite 134 passes and separately accepted current journeys; and `R8B4-SEC-001`, the production
+backend lock contains `dnspython` 2.8.0 / CVE-2026-114605 (fixed in 2.9.0). The full frontend audit
+still reports 23 development/build advisories, while `npm audit --omit=dev` reports zero. Resolve
+these in a new candidate and rerun the affected full gates before closed deployment; do not mutate
+frozen RC1.
 
 ## R8B1.1 UX evidence overlay
 
@@ -61,7 +72,8 @@ matrix itself has no uncovered row.
 R8B3.1 supersedes only that last evidence-scope wording: text-only 200% and desktop Safari smoke
 are now executed, while VoiceOver and physical/mobile/native devices remain open. The route matrix
 has no uncovered record, but four rows are deliberately labelled screen-opened rather than action
-and result. `R8B3-UX-004` is an established product accessibility defect, not an evidence-only gap.
+and result. R8B4 supersedes the earlier candidate-blocker conclusion for `R8B3-UX-004` after the
+systematic same-RC1 live recheck above; it does not erase the historical measurement.
 
 ## Active safety and reliability issues
 

@@ -101,5 +101,5 @@ not a failed route; it is a deliberately narrower evidence claim.
 | PWA/local reload/offline              | INHERITED | Same-RC1 accepted R8B1.1 story F.                                                                                    |
 
 The old `11 verified / 7 inherited` count mixed performed clicks and asserted outcomes. The
-reconciled levels are **12 ACTION**, **1 OPENED** and **5 INHERITED**, total **18**. This correction
+reconciled levels are **11 ACTION**, **1 OPENED** and **6 INHERITED**, total **18**. This correction
 does not change the product or invalidate the historical R8B3 ZIP.

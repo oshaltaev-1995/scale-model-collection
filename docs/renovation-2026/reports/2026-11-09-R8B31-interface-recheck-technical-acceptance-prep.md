@@ -26,8 +26,8 @@ stack. The main delta runner passed **44 assertions**. The three-engine runner p
 post, observed `aria-pressed=false→true`, clicked again and observed restoration to `false`.
 
 The route/action ledger now distinguishes outcome evidence from page identity and inherited
-journeys: **52 routes = 28 ACTION + 4 OPENED + 20 INHERITED**; **18 action families = 12 ACTION +
-1 OPENED + 5 INHERITED**. The denominator is unchanged; the evidentiary labels are more precise.
+journeys: **52 routes = 28 ACTION + 4 OPENED + 20 INHERITED**; **18 action families = 11 ACTION +
+1 OPENED + 6 INHERITED**. The denominator is unchanged; the evidentiary labels are more precise.
 
 Specified weak rows passed:
 
@@ -67,7 +67,9 @@ From a natural Account entry, real Tab/Shift+Tab, Enter and Escape traversed:
 - logout-all dialog → Escape → initiator focus → next Tab;
 - guest drawer → Escape → Menu focus → next Tab outside the removed drawer.
 
-At 390 px Dark after the transition settled:
+The historical screenshot filename `01-owner-menu-close-en-dark-390.png` is imprecise: the actual
+role was an **ordinary authenticated participant**, not Owner Admin. At 390 px Dark after the
+transition settled:
 
 | Surface                    | Foreground / background              | Contrast | Geometry/name                | Result        |
 | -------------------------- | ------------------------------------ | -------: | ---------------------------- | ------------- |

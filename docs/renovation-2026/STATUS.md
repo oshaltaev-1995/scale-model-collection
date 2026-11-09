@@ -4,22 +4,29 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R8B3.1 targeted interface recheck and technical-acceptance preparation on
-`codex/renovation-r8b3-1`, from R8B3 materials SHA
-`3ad0b6320e5de2e8485373833b3e72f1b9e2d314`; immutable tested RC1 remains
-`081f41ea33e1694366652384b61279c0e219fff6`. Historical R8B2 retains local `PASS` and independent
-`NEEDS FIX (acceptance evidence)`; independent review accepts R8B2.1 and closes that correction
-without rewriting the historical verdict. Independent review records R8B3 `PARTIAL`; its accepted
-three-engine, nine axe-scan and real Support zoom results remain historical. R8B3.1 reclassifies
-the 52 routes as 28 action/result + 4 screen-opened + 20 inherited and the 18 action families as
-12 action/result + 1 opened + 5 inherited. It adds exact no-token/legal/contact/Home→Feed/loaded
-Reviewer evidence, an exact UI-created two-account Post/comment/notification story, three-engine
-reaction results, real keyboard focus traversal, native Firefox text-only/normal 200% and a desktop
-Safari smoke. It confirms P2 `R8B3-UX-004`: the guest Dark mobile close icon is 1.17:1 while the
-authenticated equivalent is 11.12:1. No product fix or candidate change is authorized here.
-R8B3.1 remains local `PARTIAL`; physical iPhone/Android/native runtime and VoiceOver remain
-`NOT TESTED`, independent acceptance is pending, and technical/security/production gates remain
-open.
+**Current package:** R8B4 final web-candidate selection and local technical acceptance on
+`codex/renovation-r8b4`, from accepted materials SHA
+`5667c047ab393f48766ae560deff298f7f87c66f`; immutable tested RC1 remains
+`081f41ea33e1694366652384b61279c0e219fff6`. R8B4 corrects the R8B3.1 denominators to **52 routes =
+28 ACTION + 4 OPENED + 20 INHERITED** and **18 action families = 11 ACTION + 1 OPENED + 6
+INHERITED**; historical screenshot `01` used an ordinary authenticated participant, not Owner
+Admin. A systematic live 390 px recheck found the Guest and ordinary participant close glyph at
+`11.12:1` in all immediate and settled Dark sequences. The earlier `1.17:1` observation is retained
+as historical evidence but was not stable or reproducible; `R8B3-UX-004` is closed as an RC1
+candidate-change blocker and no CSS/application change was made.
+
+R8B4 local technical acceptance is `PARTIAL`: populated PostgreSQL/Garage restore from 0071 to
+sole head 0077, separate 0076→0077, application/worker/private-media/Catalogue/R7 checks, frontend
+786/786, i18n 3849/3849 and optimized web/native builds pass. The project backend gate is not
+green because its container mount set omits `compose.backup-test.yaml` (2357 passed, 4 skipped,
+1 failed; the exact test passes with the missing read-only mount). The standard Playwright gate is
+also not green (134 passed, 61 skipped, 52 failed) because broad historical selectors and mocked
+screen expectations no longer match current RC1. Fresh audits report frontend production 0,
+frontend full 23 development/build advisories, and backend production `dnspython` CVE-2026-114605
+plus development-only `msgpack` CVE-2026-114613. Closed deployment remains blocked pending a new
+candidate that repairs the gate harness and dependency locks, then repeats the affected full
+gates. Physical iPhone/Android/native runtime, VoiceOver, immutable registry digests and production
+remain `NOT TESTED`.
 RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and

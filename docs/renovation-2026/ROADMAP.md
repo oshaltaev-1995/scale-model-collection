@@ -8,12 +8,14 @@ conflict.
 
 **Current position (2026-11-09):** cumulative R8 Phase A/R8A.2, R8B1.1 and R8B2.1 materials are
 independently accepted on unchanged frozen RC1 `081f41e...`; historical R8B2 `NEEDS FIX` and R8B3
-independent `PARTIAL` remain recorded. R8B3.1 corrects the 52-route/18-action evidence levels,
-executes only the specified weak routes and real keyboard/two-account/browser deltas, adds native
-Firefox text-only 200% plus desktop Safari smoke, and prepares technical acceptance. It confirms a
-P2 guest Dark mobile close-icon contrast defect without changing the frozen candidate. Physical
-iPhone/Android/native runtime, VoiceOver and later technical/security gates remain separate; every
-release, merge and deployment gate is unauthorized.
+independent `PARTIAL` remain recorded. R8B3.1 supplies the targeted interface delta; R8B4 corrects
+its final denominators to 28/4/20 routes and 11/1/6 action families. A systematic same-RC1 recheck
+did not reproduce the historical low Guest contrast and retains RC1 without CSS changes. R8B4
+proves the isolated 0071→0077 and 0076→0077 restore paths and most local gates, but technical
+acceptance remains `PARTIAL` because the project backend and standard Playwright gates are not
+green and a production backend dependency CVE needs a new candidate/retest. Physical
+iPhone/Android/native runtime, VoiceOver, registry/immutable-image scanning and production remain
+separate; every merge, release and deployment gate is unauthorized.
 
 ## Programme packages and recurring acceptance
 

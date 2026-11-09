@@ -8,11 +8,13 @@
 
 **Materials base:** `5667c047ab393f48766ae560deff298f7f87c66f`
 
-**Evidence snapshot:** `TO_BE_RECORDED`
+**Evidence snapshot:** `f5133eb73a8222eea50fbf5e9a1cf0015086d3c9`
 
-**Final documentation:** `TO_BE_RECORDED`
+**Final documentation:** reported in the external handoff because this report is part of that commit
 
-**Evidence archive:** `R8B4-20261109-01-evidence.zip`, SHA-256 `TO_BE_RECORDED`
+**Evidence archive:** `R8B4-20261109-01-evidence.zip`, SHA-256
+`0714e002de56954803a04a0155790900879ad7bf652037dc3ceadd6882d2d0e0`; **62/62** payload hashes
+passed after extraction to a separate directory.
 
 ## 1. Candidate and contrast decision
 

@@ -4,15 +4,16 @@
 
 **Materials base:** `5667c047ab393f48766ae560deff298f7f87c66f`
 
-**Evidence snapshot:** `TO_BE_RECORDED`
+**Evidence snapshot:** `f5133eb73a8222eea50fbf5e9a1cf0015086d3c9`
 
-**Final documentation:** `TO_BE_RECORDED`
+**Final documentation:** reported in the external handoff because this index is part of that commit
 
-**Archive:** `R8B4-20261109-01-evidence.zip`, external SHA-256 `TO_BE_RECORDED`
+**Archive:** `R8B4-20261109-01-evidence.zip`, external SHA-256
+`0714e002de56954803a04a0155790900879ad7bf652037dc3ceadd6882d2d0e0`
 
 The archive is a sanitized copy of package evidence. `SHA256SUMS` covers each payload except the
-manifest itself; the manifest is verified after extraction to a separate directory. `FILE-LIST.txt`
-is an inventory, not a hash manifest.
+manifest itself; all **62/62** entries passed after extraction to a separate directory.
+`FILE-LIST.txt` is an inventory, not a hash manifest.
 
 | Evidence                            | Archive path                                                                              | Meaning                                                                             |
 | ----------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |

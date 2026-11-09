@@ -19,9 +19,15 @@ const { AxeBuilder } = await import(
   ).href
 );
 
+function requiredSecret(name) {
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} is required`);
+  return value;
+}
+
 const participant = {
   email: "r5b-target@example.com",
-  password: "bounded R5B browser passphrase",
+  password: requiredSecret("R8B3_R5B_PASSWORD"),
 };
 const manufacturerId = "72b2c000-0000-4000-8000-000000000003";
 const seriesId = "72b2c000-0000-4000-8000-000000000004";

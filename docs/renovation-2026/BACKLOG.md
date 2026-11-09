@@ -37,6 +37,14 @@ text-only enlargement remain `NOT_TESTED` under the recorded protocol. Still ope
 device/AT sessions and the technical release gate, including explicit disposition of the 23 npm
 advisories.
 
+Independent review records R8B3 `PARTIAL`. R8B3.1 retains its accepted three-engine, nine axe-scan
+and Support zoom evidence, corrects the route/action claim levels, executes the specified weak
+rows and prepares the technical gate. It confirms `R8B3-UX-004`: on frozen RC1 the guest mobile
+drawer close icon in Dark is `rgb(31,41,38)` over `rgb(30,55,48)`, **1.17:1**, despite a valid
+44×55 CSS px target, accessible name, Escape and focus return. Status `OPEN`, P2 accessibility;
+fixing it requires a new candidate and separate authorization. The authenticated equivalent passes
+at 11.12:1. Physical iPhone/Android/native runtime and VoiceOver remain `NOT TESTED`.
+
 ## R8B1.1 UX evidence overlay
 
 | ID            | Observation                                                                                  | Evidence / disposition                                                                                                                                                            |
@@ -49,6 +57,11 @@ R8B3 adds no P0/P1. Its remaining acceptance work is evidence scope, not a newly
 application defect: execute the physical Safari/iPhone, Android/native-device and real screen
 reader protocol, plus text-only enlargement where the chosen platform supports it. The 52-route
 matrix itself has no uncovered row.
+
+R8B3.1 supersedes only that last evidence-scope wording: text-only 200% and desktop Safari smoke
+are now executed, while VoiceOver and physical/mobile/native devices remain open. The route matrix
+has no uncovered record, but four rows are deliberately labelled screen-opened rather than action
+and result. `R8B3-UX-004` is an established product accessibility defect, not an evidence-only gap.
 
 ## Active safety and reliability issues
 

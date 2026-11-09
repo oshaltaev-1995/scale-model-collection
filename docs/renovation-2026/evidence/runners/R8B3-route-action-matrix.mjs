@@ -19,17 +19,23 @@ const resultsDirectory = join(evidenceRoot, "results");
 await mkdir(screenshots, { recursive: true });
 await mkdir(resultsDirectory, { recursive: true });
 
+function requiredSecret(name) {
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} is required`);
+  return value;
+}
+
 const owner = {
   email: "r2b2c-owner@example.com",
-  password: "bounded R2B2C browser passphrase",
+  password: requiredSecret("R8B3_R2B2C_PASSWORD"),
 };
 const reviewer = {
   email: "r2b2c-reviewer@example.com",
-  password: "bounded R2B2C browser passphrase",
+  password: requiredSecret("R8B3_R2B2C_PASSWORD"),
 };
 const participant = {
   email: "r5b-target@example.com",
-  password: "bounded R5B browser passphrase",
+  password: requiredSecret("R8B3_R5B_PASSWORD"),
 };
 const manufacturerId = "72b2c000-0000-4000-8000-000000000003";
 const seriesId = "72b2c000-0000-4000-8000-000000000004";

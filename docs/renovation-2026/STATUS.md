@@ -4,19 +4,22 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R8B3 interface route/action/accessibility/browser acceptance on
-`codex/renovation-r8b3`, from independently accepted R8B2.1 materials SHA
-`213317ce0c6c0c39622c4e17f8f365d5f4d96292`; immutable tested RC1 remains
+**Current package:** R8B3.1 targeted interface recheck and technical-acceptance preparation on
+`codex/renovation-r8b3-1`, from R8B3 materials SHA
+`3ad0b6320e5de2e8485373833b3e72f1b9e2d314`; immutable tested RC1 remains
 `081f41ea33e1694366652384b61279c0e219fff6`. Historical R8B2 retains local `PASS` and independent
 `NEEDS FIX (acceptance evidence)`; independent review accepts R8B2.1 and closes that correction
-without rewriting the historical verdict. R8B3 reconciles all 51 explicit Angular route records
-plus wildcard: 30 receive new R8B3 execution and 22 use exact independently accepted same-RC1
-evidence. The isolated run passes 104 Chromium route/action checks, 44 common
-Chromium/Firefox/WebKit checks, nine zero-violation axe scans and actual headed-Chrome 200/400%
-zoom/reflow. No new P0/P1 or blocking RC1 defect was established. R8B3 is local `PARTIAL` because
-physical Safari/iPhone, Android/native-device, real screen-reader and separate text-only
-enlargement remain `NOT TESTED`; a bounded execution protocol is recorded. Phase B is in progress,
-not unstarted; later technical/security and production-authorized gates remain open.
+without rewriting the historical verdict. Independent review records R8B3 `PARTIAL`; its accepted
+three-engine, nine axe-scan and real Support zoom results remain historical. R8B3.1 reclassifies
+the 52 routes as 28 action/result + 4 screen-opened + 20 inherited and the 18 action families as
+12 action/result + 1 opened + 5 inherited. It adds exact no-token/legal/contact/Home→Feed/loaded
+Reviewer evidence, an exact UI-created two-account Post/comment/notification story, three-engine
+reaction results, real keyboard focus traversal, native Firefox text-only/normal 200% and a desktop
+Safari smoke. It confirms P2 `R8B3-UX-004`: the guest Dark mobile close icon is 1.17:1 while the
+authenticated equivalent is 11.12:1. No product fix or candidate change is authorized here.
+R8B3.1 remains local `PARTIAL`; physical iPhone/Android/native runtime and VoiceOver remain
+`NOT TESTED`, independent acceptance is pending, and technical/security/production gates remain
+open.
 RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and

@@ -1,0 +1,13 @@
+services:
+  backend:
+    environment:
+      SMC_CLOSED_ALPHA_ENFORCED: "true"
+      SMC_COMMUNITY_NETWORK_ENABLED: "true"
+      SMC_MESSAGING_EXCHANGE_ENABLED: "true"
+      SMC_PRIVACY_CONTACT_EMAIL: privacy@automation.smc.test
+  worker:
+    environment:
+      SMC_CLOSED_ALPHA_ENFORCED: "true"
+      SMC_COMMUNITY_NETWORK_ENABLED: "true"
+      SMC_MESSAGING_EXCHANGE_ENABLED: "true"
+      SMC_PRIVACY_CONTACT_EMAIL: privacy@automation.smc.test

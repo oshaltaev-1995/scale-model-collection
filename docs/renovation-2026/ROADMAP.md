@@ -7,11 +7,13 @@ already approved. The decision register and the repository's authoritative docum
 conflict.
 
 **Current position (2026-11-09):** cumulative R8 Phase A/R8A.2, R8B1.1 and R8B2.1 materials are
-independently accepted on unchanged frozen RC1 `081f41e...`; historical R8B2 `NEEDS FIX` remains
-recorded. R8B3 completes the 52-route and 18-action browser matrices and the available three-engine,
-keyboard, axe and real 200/400% zoom scope with local `PARTIAL`. Physical device/real assistive
-technology and later technical/security gates remain separate; every release, merge and deployment
-gate is unauthorized.
+independently accepted on unchanged frozen RC1 `081f41e...`; historical R8B2 `NEEDS FIX` and R8B3
+independent `PARTIAL` remain recorded. R8B3.1 corrects the 52-route/18-action evidence levels,
+executes only the specified weak routes and real keyboard/two-account/browser deltas, adds native
+Firefox text-only 200% plus desktop Safari smoke, and prepares technical acceptance. It confirms a
+P2 guest Dark mobile close-icon contrast defect without changing the frozen candidate. Physical
+iPhone/Android/native runtime, VoiceOver and later technical/security gates remain separate; every
+release, merge and deployment gate is unauthorized.
 
 ## Programme packages and recurring acceptance
 

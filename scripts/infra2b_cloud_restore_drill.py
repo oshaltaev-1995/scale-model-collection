@@ -22,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
 sys.path.insert(0, str(ROOT))
 
-from scripts.infra2b_restore_contract import require_restored_revision
-from scripts.operational_schema_head import (
+from scripts.infra2b_restore_contract import require_restored_revision  # noqa: E402
+from scripts.operational_schema_head import (  # noqa: E402
     EXPECTED_RELEASE_SCHEMA_HEAD,
     require_expected_repository_head,
 )
@@ -63,7 +63,7 @@ def _run(
     surfaced_error_prefix: str | None = None,
     cwd: Path = ROOT,
 ) -> str:
-    result = subprocess.run(
+    result = subprocess.run(  # noqa: S603 - argv-only bounded operator commands; no shell
         arguments,
         cwd=cwd,
         env=environment,
@@ -79,9 +79,7 @@ def _run(
         return "expected-failure"
     if result.returncode:
         if surfaced_error_prefix:
-            detail = (
-                result.stderr.strip().splitlines()[-1] if result.stderr.strip() else ""
-            )
+            detail = result.stderr.strip().splitlines()[-1] if result.stderr.strip() else ""
             if detail.startswith(surfaced_error_prefix):
                 raise DrillError(detail[:512])
         raise DrillError(f"{Path(arguments[0]).name} failed at {arguments[-1]}")
@@ -198,13 +196,10 @@ def main() -> int:
     if Path(arguments.evidence_name).name != arguments.evidence_name:
         print("evidence name must be one filename", file=sys.stderr)
         return 2
-    checkpoint_source = (
-        arguments.checkpoint is not None or arguments.source_snapshot is not None
-    )
+    checkpoint_source = arguments.checkpoint is not None or arguments.source_snapshot is not None
     cloud_source = arguments.existing_cloud_snapshot is not None
     if checkpoint_source == cloud_source or (
-        checkpoint_source
-        and (arguments.checkpoint is None or arguments.source_snapshot is None)
+        checkpoint_source and (arguments.checkpoint is None or arguments.source_snapshot is None)
     ):
         print(
             "provide either --checkpoint with --source-snapshot, or --existing-cloud-snapshot",
@@ -212,10 +207,7 @@ def main() -> int:
         )
         return 2
     selected_snapshot = arguments.existing_cloud_snapshot or arguments.source_snapshot
-    if (
-        selected_snapshot is None
-        or re.fullmatch(r"[0-9a-f]{64}", selected_snapshot) is None
-    ):
+    if selected_snapshot is None or re.fullmatch(r"[0-9a-f]{64}", selected_snapshot) is None:
         print("snapshot must be one full lowercase restic snapshot ID", file=sys.stderr)
         return 2
     expected_item_id: str | None = None
@@ -246,9 +238,7 @@ def main() -> int:
             _verify_checkpoint(arguments.checkpoint)
             _progress("checkpoint-checksums", "verified")
         config = _load_config()
-        with tempfile.TemporaryDirectory(
-            prefix="credentials-", dir=work_root
-        ) as temporary:
+        with tempfile.TemporaryDirectory(prefix="credentials-", dir=work_root) as temporary:
             secret_root = Path(temporary)
             secret_root.chmod(0o700)
             environment.update(
@@ -256,18 +246,12 @@ def main() -> int:
                     _write_secret(secret_root, "db-password", "p713-test-password")
                 ),
                 P713_SOURCE_ACCESS_KEY_FILE=str(
-                    _write_secret(
-                        secret_root, "source-access", "isolated-unused-source"
-                    )
+                    _write_secret(secret_root, "source-access", "isolated-unused-source")
                 ),
                 P713_SOURCE_SECRET_KEY_FILE=str(
-                    _write_secret(
-                        secret_root, "source-secret", "isolated-unused-source-secret"
-                    )
+                    _write_secret(secret_root, "source-secret", "isolated-unused-source-secret")
                 ),
-                P713_BACKUP_PASSWORD_FILE=config[
-                    "SMC_HOST_BACKUP_REPOSITORY_PASSWORD_FILE"
-                ],
+                P713_BACKUP_PASSWORD_FILE=config["SMC_HOST_BACKUP_REPOSITORY_PASSWORD_FILE"],
                 P713_BACKUP_ACCESS_KEY_FILE=config[
                     "SMC_HOST_BACKUP_DESTINATION_S3_ACCESS_KEY_FILE"
                 ],
@@ -383,9 +367,7 @@ def main() -> int:
                 )
             )
             cloud_snapshot_ids = {
-                str(item["id"])
-                for item in cloud_snapshots
-                if isinstance(item.get("id"), str)
+                str(item["id"]) for item in cloud_snapshots if isinstance(item.get("id"), str)
             }
             required_snapshot_ids = {
                 str(imported["snapshot_id"]),
@@ -394,9 +376,7 @@ def main() -> int:
             if required_snapshot_ids - cloud_snapshot_ids:
                 raise DrillError("required Cloud snapshot preservation check failed")
             _progress("snapshot-preservation", "verified")
-            wrong = _write_secret(
-                secret_root, "wrong-password", "wrong-" + secrets.token_hex(24)
-            )
+            wrong = _write_secret(secret_root, "wrong-password", "wrong-" + secrets.token_hex(24))
             wrong_environment = environment | {"P713_BACKUP_PASSWORD_FILE": str(wrong)}
             _progress("wrong-key-rejection")
             _run(
@@ -432,23 +412,17 @@ def main() -> int:
                 arguments.required_object_scope is not None
                 and restored.get("object_scope") != arguments.required_object_scope
             ):
-                raise DrillError(
-                    "restored object scope does not match the required scope"
-                )
+                raise DrillError("restored object scope does not match the required scope")
             if (
                 arguments.expected_object_count is not None
                 and restored.get("object_count") != arguments.expected_object_count
             ):
-                raise DrillError(
-                    "restored object count does not match the required count"
-                )
+                raise DrillError("restored object count does not match the required count")
             if (
                 arguments.expected_object_bytes is not None
                 and restored.get("object_bytes") != arguments.expected_object_bytes
             ):
-                raise DrillError(
-                    "restored object bytes do not match the required total"
-                )
+                raise DrillError("restored object bytes do not match the required total")
             _progress("independent-restore", "verified")
             _progress("pre-migration-revision")
             restored_revision_rows = _run(
@@ -525,9 +499,7 @@ def main() -> int:
                 ).strip()
                 sentinel_present = sentinel_count == "1"
                 if not sentinel_present:
-                    raise DrillError(
-                        "expected restored collection item sentinel is absent"
-                    )
+                    raise DrillError("expected restored collection item sentinel is absent")
             _progress("schema-migration", "verified")
             _progress("application-smoke")
             _run(
@@ -589,9 +561,7 @@ def main() -> int:
             evidence = {
                 "status": "verified",
                 "snapshot_source": (
-                    "checkpoint_import"
-                    if arguments.checkpoint is not None
-                    else "cloud_repository"
+                    "checkpoint_import" if arguments.checkpoint is not None else "cloud_repository"
                 ),
                 "cloud_smoke": cloud_smoke,
                 "import": imported,

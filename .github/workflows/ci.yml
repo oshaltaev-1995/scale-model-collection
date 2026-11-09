@@ -81,7 +81,42 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: Run isolated Playwright journey with the real R1B Catalogue fixture
+        run: make e2e
+        working-directory: .
+      - name: Collect E2E diagnostics
+        if: failure()
+        working-directory: .
+        run: |
+          mkdir -p artifacts/ci-e2e
+          docker compose -f compose.automation.yaml ps --all > artifacts/ci-e2e/compose-ps.txt || true
+          docker compose -f compose.automation.yaml logs --no-color > artifacts/ci-e2e/compose.log || true
+      - name: Retain failed E2E diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: frontend-e2e-diagnostics-${{ github.sha }}
+          path: |
+            artifacts/ci-e2e
+            frontend/test-results
+            frontend/playwright-report
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Clean isolated E2E resources
+        if: always()
+        working-directory: .
+        shell: bash
+        run: |
+          set -uo pipefail
+          status=0
+          if docker compose -f compose.automation.yaml ps --status running --services | grep -qx postgres; then
+            docker compose -f compose.automation.yaml run --rm --no-deps \
+              -e SMC_RUN_DATABASE_TESTS=1 \
+              -e SMC_R1B_REAL_CATALOGUE=1 \
+              backend uv run python scripts/r1b_guest_catalogue_fixture.py cleanup || status=$?
+          fi
+          docker compose -f compose.automation.yaml down --volumes --remove-orphans || status=$?
+          exit "$status"
       - run: npm audit --omit=dev --audit-level=high
 
   foundation:

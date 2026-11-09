@@ -56,6 +56,16 @@ still reports 23 development/build advisories, while `npm audit --omit=dev` repo
 these in a new candidate and rerun the affected full gates before closed deployment; do not mutate
 frozen RC1.
 
+R8B4.1 addresses those three blockers in a separate RC2 candidate. `R8B4-TECH-001` is corrected by
+the exact read-only backup-test mount and repeated full backend gate. `R8B4-TECH-002` is corrected
+without new skips, timeout inflation or assertion removal; every one of the 52 historical failures
+has a source/scenario disposition and the supported project runner retains 60 explicit specialized
+real-stack skips plus one capture-only skip. `R8B4-SEC-001` is corrected with compatible locked
+`dnspython==2.9.0`; development-only `msgpack==1.2.3` is also current. Production Python/npm audits
+are zero. Sixteen moderate frontend development-tool findings remain `OPEN` for a coordinated
+lint/schema toolchain upgrade because the audit-proposed paths are incompatible cross-major or
+downgrade changes. RC2 remains pending independent acceptance and does not authorize deployment.
+
 ## R8B1.1 UX evidence overlay
 
 | ID            | Observation                                                                                  | Evidence / disposition                                                                                                                                                            |

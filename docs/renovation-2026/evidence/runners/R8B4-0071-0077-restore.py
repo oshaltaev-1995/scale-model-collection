@@ -25,6 +25,9 @@ EVIDENCE_ROOT = Path(
 ).resolve()
 SOURCE_REVISION = "20261031_0071"
 TARGET_REVISION = "20261108_0077"
+EXPECTED_APPLICATION_SHA = os.environ.get(
+    "R8B4_EXPECTED_APPLICATION_SHA", "081f41ea33e1694366652384b61279c0e219fff6"
+)
 
 if not (APP_ROOT / "scripts/infra2b_local_restore_drill.py").is_file():
     raise RuntimeError("R8B4 application root does not contain the restore drill")
@@ -160,8 +163,11 @@ print(json.dumps({
 def main() -> None:
     started = time.monotonic()
     application_sha = _run("git", "rev-parse", "HEAD", environment=os.environ.copy()).strip()
-    if application_sha != "081f41ea33e1694366652384b61279c0e219fff6":
-        raise RuntimeError("R8B4 restore runner requires the frozen RC1")
+    if application_sha != EXPECTED_APPLICATION_SHA:
+        raise RuntimeError(
+            "R8B4 restore runner application mismatch: "
+            f"expected {EXPECTED_APPLICATION_SHA}, found {application_sha}"
+        )
 
     EVIDENCE_ROOT.joinpath("results").mkdir(parents=True, exist_ok=True)
     project = "smc-r8b4-0071-" + secrets.token_hex(4)

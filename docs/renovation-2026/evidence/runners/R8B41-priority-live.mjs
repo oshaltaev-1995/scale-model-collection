@@ -212,6 +212,7 @@ try {
   const homeCta = page.getByRole("link", { name: "Add an item", exact: true });
   await measureCta(page, homeCta, "empty Home");
   await assertAxe(page, "empty Home");
+  await homeCta.scrollIntoViewIfNeeded();
   await capture(page, "01-empty-home-add-item-dark-390.png");
   await homeCta.click();
   await page.waitForURL(
@@ -229,6 +230,7 @@ try {
   });
   await measureCta(page, collectionsCta, "empty Collections");
   await assertAxe(page, "empty Collections");
+  await collectionsCta.scrollIntoViewIfNeeded();
   await capture(page, "02-empty-collections-add-item-dark-390.png");
 
   let createAttempt = 0;

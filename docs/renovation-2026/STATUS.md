@@ -4,29 +4,26 @@
 
 **Programme:** `PARTIAL`
 
-**Current package:** R8B4 final web-candidate selection and local technical acceptance on
-`codex/renovation-r8b4`, from accepted materials SHA
-`5667c047ab393f48766ae560deff298f7f87c66f`; immutable tested RC1 remains
-`081f41ea33e1694366652384b61279c0e219fff6`. R8B4 corrects the R8B3.1 denominators to **52 routes =
-28 ACTION + 4 OPENED + 20 INHERITED** and **18 action families = 11 ACTION + 1 OPENED + 6
-INHERITED**; historical screenshot `01` used an ordinary authenticated participant, not Owner
-Admin. A systematic live 390 px recheck found the Guest and ordinary participant close glyph at
-`11.12:1` in all immediate and settled Dark sequences. The earlier `1.17:1` observation is retained
-as historical evidence but was not stable or reproducible; `R8B3-UX-004` is closed as an RC1
-candidate-change blocker and no CSS/application change was made.
+**Current package:** R8B4.1 release-gate correction and RC2 preparation on
+`codex/renovation-rc2` at tested application `71cabb9fb4e8e1f5c43ac2112637df31324474ce`,
+from immutable RC1
+`081f41ea33e1694366652384b61279c0e219fff6`; materials are on
+`codex/renovation-r8b4-1` from `ea8b64ed04a5d4f2a76c77659fee3a109379bc3e`.
+R8B4's independent `PARTIAL` remains historical. RC2 repairs the missing hermetic backup-test
+mount, updates the bounded compatible dependency lines, reconciles all 52 obsolete browser
+expectations with current accepted contracts, and corrects one reproduced presentation defect:
+the Dark empty-Home primary CTA. Its live contrast changes from `1.8365:1` on RC1 to `4.8528:1`
+on RC2 with zero serious Axe findings; Quick Add retry and logout-all expiry were also exercised
+against the isolated real API.
 
-R8B4 local technical acceptance is `PARTIAL`: populated PostgreSQL/Garage restore from 0071 to
-sole head 0077, separate 0076→0077, application/worker/private-media/Catalogue/R7 checks, frontend
-786/786, i18n 3849/3849 and optimized web/native builds pass. The project backend gate is not
-green because its container mount set omits `compose.backup-test.yaml` (2357 passed, 4 skipped,
-1 failed; the exact test passes with the missing read-only mount). The standard Playwright gate is
-also not green (134 passed, 61 skipped, 52 failed) because broad historical selectors and mocked
-screen expectations no longer match current RC1. Fresh audits report frontend production 0,
-frontend full 23 development/build advisories, and backend production `dnspython` CVE-2026-114605
-plus development-only `msgpack` CVE-2026-114613. Closed deployment remains blocked pending a new
-candidate that repairs the gate harness and dependency locks, then repeats the affected full
-gates. Physical iPhone/Android/native runtime, VoiceOver, immutable registry digests and production
-remain `NOT TESTED`.
+R8B4.1 is locally verified pending independent acceptance. Backend/full browser, opt-in mail and
+Docker-CLI checks, populated 0071→0077 restore, Angular 786/786, RU/EN 3849/3849 and optimized
+web/native evidence are recorded in its run report. Production-only Python and npm audits report
+zero known vulnerabilities; the full frontend development/tooling tree retains 16 moderate
+findings whose proposed automatic fixes cross major/toolchain boundaries. Sole Alembic head remains
+`20261108_0077`. Physical iPhone/Android/native runtime, VoiceOver, immutable published registry
+digest/scan and production remain `NOT TESTED`; no PR, merge, tag, release or deployment is
+authorized.
 RC-PREP remains `RC1 PREPARED AND FROZEN`. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and

@@ -95,7 +95,7 @@ test('blocking bootstrap applies and persists an explicit theme before Angular s
   await expect
     .poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor))
     .toBe('rgb(12, 33, 29)');
-  await expect(page.getByLabel('Appearance', { exact: true })).toHaveValue('dark');
+  await expect(page.locator('app-theme-selector select').first()).toHaveValue('dark');
   await expect(page.locator('.site-brand-wordmark').first()).toHaveAttribute(
     'src',
     'brand/oma-verstas-wordmark-light.svg',
@@ -103,10 +103,7 @@ test('blocking bootstrap applies and persists an explicit theme before Angular s
   expect(await page.evaluate(() => getComputedStyle(document.body).colorScheme)).toBe('dark');
 
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  await page
-    .locator('.public-drawer')
-    .getByLabel('Appearance', { exact: true })
-    .selectOption('light');
+  await page.locator('.public-drawer').locator('app-theme-selector select').selectOption('light');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.evaluate(() => localStorage.getItem('oma-verstas.theme'))).toBe('light');
   await page.reload({ waitUntil: 'domcontentloaded' });
@@ -124,17 +121,14 @@ test('System follows live OS changes while an explicit preference remains stable
   await page.addInitScript(() => localStorage.removeItem('oma-verstas.theme'));
   await mockAnonymous(page);
   await page.goto(`${englishOrigin}/login`, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByLabel('Appearance', { exact: true })).toHaveValue('system');
+  await expect(page.locator('app-theme-selector select').first()).toHaveValue('system');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  await page
-    .locator('.public-drawer')
-    .getByLabel('Appearance', { exact: true })
-    .selectOption('dark');
+  await page.locator('.public-drawer').locator('app-theme-selector select').selectOption('dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
@@ -159,9 +153,9 @@ test('theme control is available in the authenticated shell and Account settings
   expect(await page.evaluate(() => localStorage.getItem('oma-verstas.theme'))).toBe('dark');
 });
 
-for (const [locale, origin, appearance] of [
-  ['en', englishOrigin, 'Appearance'],
-  ['ru', russianOrigin, 'Оформление'],
+for (const [locale, origin] of [
+  ['en', englishOrigin],
+  ['ru', russianOrigin],
 ] as const) {
   test(`${locale} public dark surfaces remain responsive at required widths`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('oma-verstas.theme', 'dark'));
@@ -174,7 +168,7 @@ for (const [locale, origin, appearance] of [
         await page
           .getByRole('button', { name: locale === 'ru' ? 'Меню' : 'Menu', exact: true })
           .click();
-        const drawerTheme = page.locator('.public-drawer').getByLabel(appearance, { exact: true });
+        const drawerTheme = page.locator('.public-drawer app-theme-selector select');
         await expect(drawerTheme).toHaveValue('dark');
         await expect(page.locator('.public-drawer .theme-current-icon')).toBeVisible();
         await page
@@ -185,8 +179,9 @@ for (const [locale, origin, appearance] of [
           })
           .click();
       } else {
-        await expect(page.getByLabel(appearance, { exact: true })).toBeVisible();
-        await expect(page.getByLabel(appearance, { exact: true })).toHaveValue('dark');
+        const desktopTheme = page.locator('header app-theme-selector select').first();
+        await expect(desktopTheme).toBeVisible();
+        await expect(desktopTheme).toHaveValue('dark');
       }
       await expect
         .poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor))

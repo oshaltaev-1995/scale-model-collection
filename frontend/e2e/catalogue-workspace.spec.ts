@@ -414,12 +414,37 @@ async function mockOwnerCatalogueTools(page: Page, locale: 'en' | 'ru' = 'en'): 
       }),
     ),
   );
-  await page.route('**/api/v1/catalogue/authoring/manufacturers', (route) =>
+  await page.route('**/api/v1/catalogue/authoring/manufacturers**', (route) =>
     route.fulfill(json(manufacturers)),
   );
-  await page.route('**/api/v1/catalogue/authoring/series', (route) => route.fulfill(json(series)));
+  await page.route('**/api/v1/catalogue/authoring/series**', (route) =>
+    route.fulfill(json(series)),
+  );
   await page.route('**/api/v1/catalogue/authoring/items/page**', (route) =>
     route.fulfill(json({ items: records, page: 1, page_size: 24, total: 1042 })),
+  );
+  const logoTarget = {
+    kind: 'manufacturer',
+    key: catalogueItem.manufacturer.id,
+    label: 'Radon',
+    parent_label: null,
+    editorial_state: 'published',
+  };
+  await page.route('**/api/v1/catalogue/logos/targets?**', (route) =>
+    route.fulfill(json({ items: [logoTarget], next_cursor: null, limit: 20 })),
+  );
+  await page.route(
+    `**/api/v1/catalogue/logos/targets/manufacturer/${catalogueItem.manufacturer.id}?**`,
+    (route) =>
+      route.fulfill(
+        json({
+          target: logoTarget,
+          active: null,
+          history: [],
+          history_next_cursor: null,
+          latest_operation: null,
+        }),
+      ),
   );
   await page.route('**/api/v1/catalogue/logos', (route) => route.fulfill(json([])));
   await page.route('**/api/v1/wishlist**', (route) =>
@@ -589,10 +614,20 @@ test('owner Catalogue tools and empty Wishlist stay bounded at desktop and mobil
     await captureCompletion(page, `owner-workspace-${name}.png`);
 
     await page.goto(`${englishOrigin}/catalogue/logos`);
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Series and manufacturer logos' }),
-    ).toBeVisible();
-    await page.getByLabel('Rights basis').selectOption('generated');
+    await expect(page.getByRole('heading', { level: 1, name: 'Logos' })).toBeVisible();
+    const manufacturerPicker = page.getByRole('combobox', { name: 'Manufacturer' });
+    await manufacturerPicker.fill('Radon');
+    await page.getByRole('option', { name: /Radon/ }).click();
+    await page.getByRole('button', { name: 'Add logo' }).click();
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'radon-logo.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+        'base64',
+      ),
+    });
+    await page.locator('select[name="logoRights"]').selectOption('generated');
     await expect(page.getByLabel('Original source URL')).not.toHaveAttribute('required', '');
     await expectNoOverflow(page);
     await captureCompletion(page, `logos-${name}.png`);
@@ -612,9 +647,7 @@ test('Russian logo form stays bounded at the intermediate width', async ({ page 
   await page.setViewportSize({ width: 900, height: 1000 });
   await mockOwnerCatalogueTools(page, 'ru');
   await page.goto(`${russianOrigin}/catalogue/logos`);
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Логотипы серий и изготовителей' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Логотипы' })).toBeVisible();
   await expectNoOverflow(page);
   await captureCompletion(page, 'logos-ru-900.png');
 });

@@ -26,6 +26,7 @@ test('Community composer publishes a plain-text Post and opens its safe structur
   await page.getByRole('button', { name: 'Explore Latest' }).click();
   await expect(page.getByText('An editorial collector observation.')).toBeVisible();
 
+  await page.getByText('Share with the community', { exact: true }).click();
   await page.getByLabel('Post text').fill('A newly shared plain-text note.');
   await page.getByLabel('Audience').selectOption('followers');
   await page.getByRole('button', { name: 'Publish' }).click();
@@ -34,7 +35,7 @@ test('Community composer publishes a plain-text Post and opens its safe structur
   expect(fixture.createdAudiences()).toEqual(['followers']);
 
   await page.getByRole('link', { name: 'Open post' }).first().click();
-  await expect(page).toHaveURL(`${englishOrigin}/community/posts/${postId}`);
+  await expect(page).toHaveURL((url) => url.pathname === `/en/community/posts/${postId}`);
   await expect(page.getByText('An editorial collector observation.')).toBeVisible();
   await expect(page.getByText('owner_user_id')).toHaveCount(0);
   await expectNoSeriousAxeViolations(page);
@@ -48,6 +49,7 @@ test('Community is localized, responsive, accessible, and fails closed while OFF
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
     await page.goto(`${russianOrigin}/community`);
     await expect(page.getByRole('heading', { level: 1, name: 'Сообщество' })).toBeVisible();
+    await page.getByText('Поделиться с сообществом', { exact: true }).click();
     await expect(page.getByRole('button', { name: 'Опубликовать' })).toBeVisible();
     await expect(page.getByLabel('Параметры рекомендаций')).toBeVisible();
     await expectNoOverflow(page, width);

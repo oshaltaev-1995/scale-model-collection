@@ -1,8 +1,24 @@
 import { Page } from '@playwright/test';
 
-export const p213Origin = 'http://127.0.0.1:14300/en';
+import { englishOrigin } from './environment';
+
+export const p213Origin = englishOrigin;
 export const p213CollectionId = '20000000-0000-4000-8000-000000000013';
 export const p213ItemId = '30000000-0000-4000-8000-000000000013';
+
+/** Apply one explicit Collection through the current multi-scope chooser. */
+export async function selectSingleCollectionScope(page: Page, collectionId: string): Promise<void> {
+  await page.getByRole('button', { name: 'Change', exact: true }).click();
+  const chooser = page.locator('#collection-scope-chooser');
+  await chooser.getByRole('radio', { name: 'Selected collections' }).check();
+  const choices = chooser.locator('input[type="checkbox"][data-collection-id]');
+  for (let index = 0; index < (await choices.count()); index += 1) {
+    const choice = choices.nth(index);
+    if (await choice.isChecked()) await choice.uncheck();
+  }
+  await chooser.locator(`input[data-collection-id="${collectionId}"]`).check();
+  await chooser.getByRole('button', { name: 'Apply scope' }).click();
+}
 
 const json = (body: unknown) => ({
   status: 200,
@@ -287,5 +303,7 @@ export async function mockP213Workspace(page: Page): Promise<void> {
   await page.route(`**/api/v1/items/${p213ItemId}/catalogue-suggestions`, (route) =>
     route.fulfill(json({ state: 'unlinked', suggestions: [] })),
   );
-  await page.route(`**/api/v1/items/${p213ItemId}`, (route) => route.fulfill(json(item)));
+  await page.route(new RegExp(`/api/v1/items/${p213ItemId}(?:\\?.*)?$`, 'u'), (route) =>
+    route.fulfill(json(item)),
+  );
 }

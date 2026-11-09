@@ -1,6 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
 
-import { mockSharedAuthenticatedApis } from './api-fixtures';
+import { mockSharedAuthenticatedApis, selectSingleCollectionScope } from './api-fixtures';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -757,7 +757,7 @@ test('collection gallery prioritises identity and settings progressively disclos
   await capture(page, 'collections-gallery-1920.png');
   await page.setViewportSize({ width: 1440, height: 1000 });
 
-  await page.locator('#collection').selectOption(extraCollectionId);
+  await selectSingleCollectionScope(page, extraCollectionId);
   await page.getByRole('button', { name: 'Settings' }).click();
   await expect(page.getByText('Advanced', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Delete collection' })).toBeVisible();
@@ -824,7 +824,7 @@ test('unified collector flows remain compact on Pixel 7', async ({ page }) => {
   await expectNoHorizontalOverflow(page);
   await capture(page, 'collections-gallery-mobile.png');
 
-  await page.locator('#collection').selectOption(extraCollectionId);
+  await selectSingleCollectionScope(page, extraCollectionId);
   await page.getByRole('button', { name: 'Settings' }).click();
   await expectNoHorizontalOverflow(page);
   await capture(page, 'collection-settings-mobile.png');

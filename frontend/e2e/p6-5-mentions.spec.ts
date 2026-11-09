@@ -50,7 +50,7 @@ test('mention preference and notification integrate with the existing private in
   await expect(page.getByText(/публичный профиль/u)).toBeVisible();
 
   await page.goto(`${russianOrigin}/notifications`);
-  await expect(page.getByText('Новое упоминание от')).toBeVisible();
+  await expect(page.getByText('упоминает вас', { exact: true })).toBeVisible();
   await expect(page.getByText('Public Author')).toBeVisible();
   await expect(page.getByText('PRIVATE COMMENT BODY')).toHaveCount(0);
   await expectNoOverflow(page);

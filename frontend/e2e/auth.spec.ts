@@ -149,7 +149,7 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
 
   await page.goto(gateway);
   await expect(page).toHaveURL(`${russianOrigin}/home`, { timeout: 15_000 });
-  await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
+  await expect(page).toHaveTitle('OMA VERSTAS');
   expect(rootCsp).toContain("script-src 'self'");
   expect(cspDirective(rootCsp, 'script-src')).not.toContain("'unsafe-inline'");
 
@@ -166,7 +166,7 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
 
   await page.goto(gateway);
   await expect(page).toHaveURL(`${russianOrigin}/login`);
-  await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
+  await expect(page).toHaveTitle('OMA VERSTAS');
   expect(scriptErrors).toEqual([]);
 });
 
@@ -188,8 +188,8 @@ test('English and Russian entrypoints load under the production CSP without brow
   await mockAnonymousSession(page, new URL(englishOrigin).origin);
 
   for (const [origin, title] of [
-    [englishOrigin, 'OMA VERSTAS — Scale Model Collections'],
-    [russianOrigin, 'OMA VERSTAS — Коллекции масштабных моделей'],
+    [englishOrigin, 'OMA VERSTAS'],
+    [russianOrigin, 'OMA VERSTAS'],
   ] as const) {
     const response = await page.goto(`${origin}/login`);
     const csp = response?.headers()['content-security-policy'] ?? '';
@@ -480,6 +480,17 @@ test('Quick Add is mobile-safe and switches between collection and duplicates', 
                 primary_thumbnail_url:
                   'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEAAUAmJaQAA3AA/v89WAAAAA==',
                 primary_thumbnail_expires_at: '2026-08-23T12:01:00Z',
+                display_image: {
+                  source: 'personal',
+                  media_id: 'media-card',
+                  content_kind: 'personal_photo',
+                  url: 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEAAUAmJaQAA3AA/v89WAAAAA==',
+                  alt_text: 'Reserve model',
+                  is_primary: true,
+                },
+                display_delivery_state: 'ready',
+                personal_media_state: 'ready',
+                personal_media_summary: { ready_count: 1, processing_count: 0, failed_count: 0 },
               },
               {
                 id: 'item-2',
@@ -493,6 +504,10 @@ test('Quick Add is mobile-safe and switches between collection and duplicates', 
                 primary_media_id: null,
                 primary_thumbnail_url: null,
                 primary_thumbnail_expires_at: null,
+                display_image: null,
+                display_delivery_state: 'none',
+                personal_media_state: 'none',
+                personal_media_summary: { ready_count: 0, processing_count: 0, failed_count: 0 },
               },
             ]
           : [],
@@ -650,7 +665,7 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
   await page.route(`**/api/v1/items/${itemId}/media`, async (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
-  await page.route(`**/api/v1/items/${itemId}`, async (route) =>
+  await page.route(new RegExp(`/api/v1/items/${itemId}(?:\\?.*)?$`, 'u'), async (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -685,12 +700,15 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
   await page.goto(`${origin}/items/${itemId}`);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await page.getByRole('button', { name: 'Дополнительные действия с моделью' }).click();
-  await expect(page.getByRole('button', { name: 'Продать' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Обменять' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Подарить' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Отметить потерянной' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Добавить событие' })).toBeVisible();
-  await page.getByRole('button', { name: 'Дополнительные действия с моделью' }).click();
+  await page.getByRole('button', { name: 'Убрать' }).click();
+  const removal = page.getByRole('dialog', { name: 'Убрать модель' });
+  await removal.getByRole('button', { name: 'Модель больше не у меня' }).click();
+  await expect(removal.getByRole('button', { name: 'Продать' })).toBeVisible();
+  await expect(removal.getByRole('button', { name: 'Обменять' })).toBeVisible();
+  await expect(removal.getByRole('button', { name: 'Подарить' })).toBeVisible();
+  await expect(removal.getByRole('button', { name: 'Отметить потерянной' })).toBeVisible();
+  await removal.getByRole('button', { name: 'Закрыть' }).click();
   await expect(page.getByRole('link', { name: 'Моя коллекция' })).toBeVisible();
   const additional = page.locator('details.item-additional');
   await additional.locator('summary').click();
@@ -762,7 +780,7 @@ test('locale switching preserves an item deep link, query state and user-entered
       body: '{"code":"AUTH_LOCALE_UPDATED"}',
     });
   });
-  await page.route(`**/api/v1/items/${itemId}`, async (route) =>
+  await page.route(new RegExp(`/api/v1/items/${itemId}(?:\\?.*)?$`, 'u'), async (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(item) }),
   );
   await page.route('**/api/v1/collections', async (route) =>
@@ -1090,7 +1108,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   });
   await page.route(`**/api/v1/items/${itemId}/soft-delete`, async (route) => {
     item.deleted_at = '2026-08-23T10:05:00Z';
-    item.purge_after = '2026-09-22T10:05:00Z';
+    item.purge_after = '2099-09-22T10:05:00Z';
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -1106,7 +1124,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
       body: JSON.stringify(item),
     });
   });
-  await page.route(`**/api/v1/items/${itemId}`, async (route) =>
+  await page.route(new RegExp(`/api/v1/items/${itemId}(?:\\?.*)?$`, 'u'), async (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(item) }),
   );
 
@@ -1138,6 +1156,8 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await expect(additional.getByText('Axle repaired')).toBeVisible();
 
   await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Remove' }).click();
+  await page.getByRole('button', { name: 'I no longer own this model' }).click();
   await page.getByRole('button', { name: 'Sell' }).click();
   const disposition = page.getByRole('dialog');
   await disposition.getByLabel('Start boundary').fill('2026-08-23');
@@ -1162,8 +1182,11 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await page.getByRole('button', { name: 'Void disposition and restore ownership' }).click();
   await expect(page.getByText('Sold', { exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'More item actions' }).click();
-  await expect(page.getByRole('button', { name: 'Sell' })).toBeVisible();
-  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Remove' }).click();
+  const restoredRemoval = page.getByRole('dialog', { name: 'Remove model' });
+  await restoredRemoval.getByRole('button', { name: 'I no longer own this model' }).click();
+  await expect(restoredRemoval.getByRole('button', { name: 'Sell' })).toBeVisible();
+  await restoredRemoval.getByRole('button', { name: 'Close' }).click();
   await page.getByRole('link', { name: '← Collections', exact: true }).click();
   await page.getByRole('tab', { name: /Duplicates/ }).click();
   await expect(page.getByRole('link', { name: item.name })).toBeVisible();
@@ -1266,7 +1289,7 @@ test('private photo upload processes into a responsive item gallery', async ({ p
       }),
     );
   }
-  await page.route(`**/api/v1/items/${itemId}`, (route) =>
+  await page.route(new RegExp(`/api/v1/items/${itemId}(?:\\?.*)?$`, 'u'), (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',

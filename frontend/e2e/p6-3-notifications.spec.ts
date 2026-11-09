@@ -30,7 +30,7 @@ test('private notification inbox is readable, durable, responsive, and accessibl
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${englishOrigin}/notifications`);
   await expect(page.getByRole('heading', { name: 'Notifications' })).toBeVisible();
-  await expect(page.getByText('New comment on your item from')).toBeVisible();
+  await expect(page.getByText('commented on your item', { exact: true })).toBeVisible();
   await expect(page.getByText('Public Author')).toBeVisible();
   await expect(page.getByText('Public model')).toBeVisible();
   await expect(page.getByText('Notification unavailable')).toBeVisible();
@@ -52,7 +52,9 @@ test('private notification inbox is readable, durable, responsive, and accessibl
   );
   await page.getByRole('link', { name: 'Public model' }).click();
   await markReadRequest;
-  await expect(page).toHaveURL(/\/u\/public-owner\/items\/63000000-0000-4000-8000-000000000003$/u);
+  await expect(page).toHaveURL(
+    (url) => url.pathname === '/en/u/public-owner/items/63000000-0000-4000-8000-000000000003',
+  );
   await expect(page.locator('.notification-badge')).toHaveCount(0);
 });
 
@@ -64,7 +66,7 @@ test('Russian inbox uses neutral localized event wording', async ({ page }) => {
   );
   await page.goto(`${russianOrigin}/notifications`);
   await expect(page.getByRole('heading', { name: 'Уведомления' })).toBeVisible();
-  await expect(page.getByText('Новый комментарий к вашей модели от')).toBeVisible();
+  await expect(page.getByText('— новый комментарий к вашей модели', { exact: true })).toBeVisible();
   await expect(page.getByText('Уведомление недоступно')).toBeVisible();
 });
 

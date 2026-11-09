@@ -62,6 +62,18 @@ function item(index: number) {
         : null,
     public_state: 'withheld',
     public_reason: hasImage ? 'no_matching_complete_cohort_publication' : 'no_current_selection',
+    editorial_state: 'published',
+    item_lock_version: 1,
+    image_state: hasImage ? (index === 2 ? 'replacement' : 'needs_review') : 'no_image',
+    owner_action_required: true,
+    candidate_media_id: hasImage ? `83000000-0000-4000-8000-0000000000${suffix}` : null,
+    candidate_status: hasImage ? (index === 3 ? 'hidden' : 'approved') : null,
+    candidate_thumbnail_url: hasImage ? pixel : null,
+    candidate_source: hasImage ? 'factory' : null,
+    candidate_count: hasImage ? 1 : 0,
+    publication_ready: false,
+    publication_blockers: hasImage ? ['suitability_missing'] : ['active_selection_missing'],
+    publication_state: hasImage && index === 2 ? 'replacement_staged' : 'unpublished',
   };
 }
 
@@ -275,19 +287,20 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   });
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto(`${englishOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
-  await expect(page.getByRole('heading', { name: 'Illustration review' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Image review queue' })).toBeVisible();
   await expect(page.locator('.review-card')).toHaveCount(24);
   await expect(page.locator('.review-card [data-state="no_image"]')).toBeVisible();
-  await expect(page.locator('.review-card [data-state="replacement_required"]')).toBeVisible();
+  await expect(page.locator('.review-card [data-state="replacement"]')).toBeVisible();
   await expectPhase4Accessible(page);
   await capturePhase4(page, 'catalogue-illustration-grid-en-light-desktop.png');
 
-  await page.locator('.review-card').first().click();
+  await page.locator(`#review-item-${items[0]?.id}`).click();
   await expect(page).toHaveURL(new RegExp(`item=${items[0]?.id}`));
   await expect(page.getByRole('heading', { name: items[0]?.name })).toBeVisible();
   await expect(page.getByText('Alternative media')).toBeVisible();
   await expect(page.getByText('hidden')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Publish complete cohort' })).toBeDisabled();
+  await expect(page.getByText('Complete-cohort publication (advanced)')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Publish complete cohort' })).toHaveCount(0);
   await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -297,14 +310,15 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   await page.getByRole('button', { name: 'Back to review grid' }).click();
   await expect(page.locator(`#review-item-${items[0]?.id}`)).toBeFocused();
   await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
   await expect(page.locator(`#review-item-${items[1]?.id}`)).toBeFocused();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${russianOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
-  await expect(page.getByRole('heading', { name: 'Проверка изображений' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Очередь изображений' })).toBeVisible();
   await expect(page.locator('.review-card')).toHaveCount(24);
   await expect(page.getByText('Выбранная серия')).toBeVisible();
-  await page.locator('.review-card').first().click();
+  await page.locator(`#review-item-${items[0]?.id}`).click();
   await expect(page.getByText('Другие медиа')).toBeVisible();
   await expect(page.getByText('История решений')).toHaveCount(0);
   await page.getByRole('button', { name: 'Вернуться к сетке проверки' }).click();
@@ -327,7 +341,7 @@ test('Catalogue Reviewer inspection remains read-only across narrow and tablet l
 
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto(`${englishOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
-  await page.locator('.review-card').first().click();
+  await page.locator(`#review-item-${items[0]?.id}`).click();
   await expect(page.getByRole('heading', { name: items[0]?.name })).toBeVisible();
   await expect(page.getByText('Alternative media')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Upload a candidate image' })).toHaveCount(0);

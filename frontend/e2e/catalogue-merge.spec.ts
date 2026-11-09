@@ -53,6 +53,19 @@ test('reviewer previews while Owner Admin alone consolidates a duplicate Catalog
       source_records: 2,
     },
     actions: { rewire_collection_items: 1 },
+    media: {
+      survivor: mediaSide('survivor-media', true),
+      duplicate: mediaSide('duplicate-media', false),
+      survivor_public_image_outcome: 'preserved',
+      duplicate_public_image_outcome: 'not_transferred',
+      moved_duplicate_media_count: 1,
+      moved_media_requires_new_selection: true,
+      moved_media_requires_new_suitability: true,
+      moved_media_requires_new_publication: true,
+      history_policy: 'retained_on_original_item_ids',
+      active_quick_publish_count: 0,
+      active_batch_publication_count: 0,
+    },
     preview_sha256: 'a'.repeat(64),
     executable: true,
   });
@@ -92,6 +105,9 @@ test('reviewer previews while Owner Admin alone consolidates a duplicate Catalog
       ),
     ),
   );
+  await page.route(`**/api/v1/catalogue-merge-reviews/items/${survivorId}`, (route) =>
+    route.fulfill(json({ item: item(survivorId), signals: [] })),
+  );
   await page.route('**/api/v1/catalogue-merge-reviews/preview', (route) =>
     route.fulfill(json(preview())),
   );
@@ -119,11 +135,11 @@ test('reviewer previews while Owner Admin alone consolidates a duplicate Catalog
   });
 
   await page.goto(`${englishOrigin}/catalogue/duplicates?catalogueItemId=${survivorId}`);
-  await page.getByRole('button', { name: 'Find deterministic candidates' }).click();
+  await page.getByRole('button', { name: 'Find likely duplicates' }).click();
   await page.getByLabel('Possible duplicate').selectOption(duplicateId);
   await page.getByLabel('Keep Item A').check();
   await page.getByRole('button', { name: 'Preview merge' }).click();
-  await expect(page.getByText('Personal Collection links')).toBeVisible();
+  await expect(page.getByText('Historical source and contribution references')).toBeVisible();
   await expect(page.getByText('Blocking identity conflicts')).toHaveCount(0);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expectPhase4Accessible(page);
@@ -131,13 +147,13 @@ test('reviewer previews while Owner Admin alone consolidates a duplicate Catalog
   await expect(
     page.getByText('An Owner Admin must make the final canonical merge decision.'),
   ).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Confirm merge' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Review and merge' })).toHaveCount(0);
   await captureR1CEvidence(page, 'reviewer-duplicate-preview-en.png');
   expect(merged).toBe(false);
 
   activeRole = 'owner';
   await page.reload();
-  await page.getByRole('button', { name: 'Find deterministic candidates' }).click();
+  await page.getByRole('button', { name: 'Find likely duplicates' }).click();
   await page.getByLabel('Possible duplicate').selectOption(duplicateId);
   await page.getByLabel('Keep Item A').check();
   await page.getByRole('button', { name: 'Preview merge' }).click();
@@ -145,7 +161,8 @@ test('reviewer previews while Owner Admin alone consolidates a duplicate Catalog
   await page
     .getByLabel('I reviewed both records and confirm that they represent one canonical model.')
     .check();
-  await page.getByRole('button', { name: 'Confirm merge' }).click();
+  await page.getByRole('button', { name: 'Review and merge' }).click();
+  await page.getByRole('button', { name: 'Merge records' }).click();
   await expect(page.getByText('The duplicate was consolidated')).toBeVisible();
   await captureR1CEvidence(page, 'owner-duplicate-executed-en.png');
 
@@ -156,6 +173,29 @@ test('reviewer previews while Owner Admin alone consolidates a duplicate Catalog
     private_notes: 'Private provenance',
     condition: 'excellent',
   });
-  await page.getByRole('button', { name: 'Find deterministic candidates' }).click();
+  await page.getByRole('button', { name: 'Find likely duplicates' }).click();
   await expect(page.getByText('No deterministic candidates found.')).toBeVisible();
 });
+
+function mediaSide(mediaId: string, published: boolean) {
+  return {
+    catalogue_media_count: 1,
+    selection_history_count: 1,
+    decision_history_count: 1,
+    item_publication_history_count: published ? 1 : 0,
+    cohort_publication_history_count: 0,
+    quick_publish_history_count: 0,
+    batch_publication_history_count: 0,
+    active_selection_id: `selection-${mediaId}`,
+    active_selection_media_id: mediaId,
+    active_decision_id: `decision-${mediaId}`,
+    latest_item_publication_id: published ? `publication-${mediaId}` : null,
+    latest_item_publication_event: published ? 'published' : null,
+    current_public_media_id: published ? mediaId : null,
+    preview_media_id: mediaId,
+    preview_thumbnail_url: null,
+    public_image_available: published,
+    active_quick_publish_count: 0,
+    active_batch_publication_count: 0,
+  };
+}

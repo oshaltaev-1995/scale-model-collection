@@ -65,7 +65,7 @@ async function mockPhase3Workspace(page: Page): Promise<{ setState: (state: Medi
       }),
     ),
   );
-  await page.route(`**/api/v1/items/${itemId}`, (route) =>
+  await page.route(new RegExp(`/api/v1/items/${itemId}(?:\\?.*)?$`, 'u'), (route) =>
     route.fulfill(
       json({
         id: itemId,
@@ -100,6 +100,26 @@ async function mockPhase3Workspace(page: Page): Promise<{ setState: (state: Medi
         primary_media_id: state === 'personal' ? 'personal-front' : null,
         primary_thumbnail_url: null,
         primary_thumbnail_expires_at: null,
+        display_image:
+          state === 'prototype'
+            ? {
+                source: 'catalogue',
+                media_id: 'prototype-image',
+                content_kind: 'prototype_illustration',
+                url: `${new URL(englishOrigin).origin}/phase3-assets/prototype.svg`,
+                alt_text: 'Catalogue prototype illustration of Moskvich 426',
+                is_primary: null,
+                attribution_required: false,
+                public_attribution: null,
+              }
+            : null,
+        display_delivery_state: state === 'prototype' ? 'ready' : 'none',
+        personal_media_state: state === 'personal' ? 'ready' : 'none',
+        personal_media_summary: {
+          ready_count: state === 'personal' ? 2 : 0,
+          processing_count: 0,
+          failed_count: 0,
+        },
       }),
     ),
   );
@@ -322,6 +342,11 @@ async function mockPhase3Workspace(page: Page): Promise<{ setState: (state: Medi
 }
 
 async function expectAccessible(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    await Promise.all(
+      document.getAnimations().map((animation) => animation.finished.catch(() => undefined)),
+    );
+  });
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
@@ -362,7 +387,7 @@ test('Phase 3 distinguishes personal, prototype, and empty media accessibly', as
 
   workspace.setState('prototype');
   await openState(page, 'prototype');
-  await expect(page.getByText('Catalogue artwork — not a photo of your model')).toBeVisible();
+  await expect(page.getByText('From Catalogue', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Add a photo of your model' })).toBeVisible();
   await expect(page.locator('.hero-thumbnails')).toHaveCount(0);
   await expectAccessible(page);

@@ -1,6 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
 
-import { mockSharedAuthenticatedApis } from './api-fixtures';
+import { mockSharedAuthenticatedApis, selectSingleCollectionScope } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const defaultId = '22222222-2222-4222-8222-222222222222';
@@ -194,7 +194,7 @@ test('desktop Collection management completes create, edit, default, archive, re
   await page.getByLabel('Collection name').last().fill('Tram models');
   await page.getByLabel('Description').last().fill('Urban transport');
   await page.getByRole('button', { name: 'Create collection' }).click();
-  await expect(selector).toHaveValue(createdId);
+  await expect(selector).toContainText('Tram models');
 
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByLabel('Collection name').fill('Electric tram models');
@@ -210,19 +210,17 @@ test('desktop Collection management completes create, edit, default, archive, re
 
   await page.getByRole('button', { name: 'Set as default' }).click();
   await expect(selector).toContainText('Electric tram models — Default collection');
-  await selector.selectOption(defaultId);
+  await selectSingleCollectionScope(page, defaultId);
   await page.getByRole('button', { name: 'Archive collection' }).click();
   await expect(page.getByRole('button', { name: 'Restore collection' })).toBeVisible();
   await page.getByRole('button', { name: 'Restore collection' }).click();
   await page.getByRole('button', { name: 'Set as default' }).click();
   await expect(selector).toContainText('My Collection — Default collection');
-  await expect(selector).toBeEnabled();
-
-  await selector.selectOption(createdId);
-  await expect(selector).toHaveValue(createdId);
+  await selectSingleCollectionScope(page, createdId);
+  await expect(selector).toContainText('Electric tram models');
   await page.getByRole('button', { name: 'Delete collection' }).click();
-  await expect(selector).toHaveValue(defaultId);
-  await expect(selector.locator(`option[value="${createdId}"]`)).toHaveCount(0);
+  await expect(selector).toContainText('My Collection');
+  await expect(selector).not.toContainText('Electric tram models');
   await expectNoHorizontalOverflow(page);
 });
 

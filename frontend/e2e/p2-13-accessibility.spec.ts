@@ -48,7 +48,7 @@ async function openWorkspacePage(
   const pageErrors: Error[] = [];
   page.on('pageerror', (error) => pageErrors.push(error));
   await page.goto(`${p213Origin}${path}`);
-  await expect(page).toHaveURL(`${p213Origin}${path}`);
+  await expect(page).toHaveURL((url) => url.pathname === `/en${path}`);
   await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
   expect(pageErrors).toEqual([]);
 }
@@ -189,7 +189,7 @@ test.describe('P2.13 responsive and keyboard boundaries', () => {
   test('session expiry from Item data also returns to the auth entry', async ({ page }) => {
     await mockP213Workspace(page);
     await page.goto(`${p213Origin}/home`);
-    await page.route(`**/api/v1/items/${p213ItemId}`, (route) =>
+    await page.route(new RegExp(`/api/v1/items/${p213ItemId}(?:\\?.*)?$`, 'u'), (route) =>
       route.fulfill({ status: 401, contentType: 'application/json', body: '{}' }),
     );
     await page.goto(`${p213Origin}/items/${p213ItemId}`);

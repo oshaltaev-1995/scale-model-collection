@@ -316,7 +316,7 @@ async function mockWorkspace(
       body: JSON.stringify(tags),
     });
   });
-  await page.route(`**/api/v1/items/${itemId}`, (route) => {
+  await page.route(new RegExp(`/api/v1/items/${itemId}(?:\\?.*)?$`, 'u'), (route) => {
     if (route.request().method() === 'PATCH') {
       currentItem = {
         ...currentItem,
@@ -359,7 +359,7 @@ test('P2.4 Quick Add shows a local error, retains its draft, and retries to the 
   await expect(name).toHaveValue('Quick captured model');
   await dialog.getByRole('button', { name: 'Save and add details' }).click();
 
-  await expect(page).toHaveURL(`${englishOrigin}/items/${itemId}`);
+  await expect(page).toHaveURL((url) => url.pathname === `/en/items/${itemId}`);
   await expect(page.getByRole('heading', { name: 'Quick captured model' })).toBeVisible();
   expect(attempts()).toBe(2);
   await expectNoHorizontalOverflow(page);

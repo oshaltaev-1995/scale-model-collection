@@ -25,7 +25,7 @@ test('collector A starts a conversation, collector B reads, replies, blocks, rep
   await page.getByRole('button', { name: 'Message', exact: true }).click();
   await page.getByLabel('First message').fill('Hello from collector A');
   await page.getByRole('button', { name: 'Send message' }).click();
-  await expect(page).toHaveURL(new RegExp(`/messages/${conversationId}$`, 'u'));
+  await expect(page).toHaveURL((url) => url.pathname === `/en/messages/${conversationId}`);
   await expect(
     page.getByLabel('Message history').getByText('Hello from collector A', { exact: true }),
   ).toBeVisible();
@@ -148,6 +148,11 @@ async function installMessagingApi(page: Page, state: MockState): Promise<void> 
     }
     if (path.endsWith('/follows/profiles/collector-b/state')) {
       return route.fulfill(json({ is_following: false, may_follow: true, reason: 'available' }));
+    }
+    if (path.endsWith('/direct-conversations/by-participant/collector-b')) {
+      return route.fulfill(
+        json({ conversation: null, new_conversation_available: true, reason: 'available' }),
+      );
     }
     if (path.endsWith('/direct-conversations') && method === 'POST') {
       return route.fulfill(json(sendResponse(state, true), 201));

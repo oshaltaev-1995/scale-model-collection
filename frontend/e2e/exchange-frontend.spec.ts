@@ -207,7 +207,7 @@ async function mockExchangeWorkspace(page: Page, locale: 'en' | 'ru' = 'en') {
       body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720"><rect width="960" height="720" fill="#f7f4ed"/><path d="M120 470h720l-70-155-165-70H350l-150 90z" fill="#315b52"/></svg>',
     }),
   );
-  await page.route(`**/api/v1/items/${p213ItemId}`, (route) =>
+  await page.route(new RegExp(`/api/v1/items/${p213ItemId}(?:\\?.*)?$`, 'u'), (route) =>
     route.fulfill(json({ ...ownerItem, visibility })),
   );
   await page.route(`**/api/v1/items/${p213ItemId}/exchange-offer`, async (route) => {

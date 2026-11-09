@@ -1,4 +1,5 @@
 import { expect, Page, Route, test } from '@playwright/test';
+import { selectSingleCollectionScope } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const ownerId = '11111111-1111-4111-8111-111111111111';
@@ -193,9 +194,9 @@ test('Collection filters compose, sort direction is explicit, and filtered zero 
   await page.getByLabel('Search items').fill('private note');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect.poll(() => requests.at(-1)?.searchParams.get('page')).toBe('1');
-  await page.getByLabel('Sort').selectOption('name');
+  await page.locator('#sort').selectOption('name');
   await expect.poll(() => requests.at(-1)?.searchParams.get('sort_direction')).toBe('asc');
-  await page.getByLabel('Sort').selectOption('model_number');
+  await page.locator('#sort').selectOption('model_number');
   await expect.poll(() => requests.at(-1)?.searchParams.get('sort_by')).toBe('model_number');
   await expect.poll(() => requests.at(-1)?.searchParams.get('sort_direction')).toBe('asc');
   await page.getByLabel('Direction').selectOption('desc');
@@ -213,7 +214,8 @@ test('Collection filters compose, sort direction is explicit, and filtered zero 
   expect(composed.searchParams.get('sort_by')).toBe('model_number');
   expect(composed.searchParams.get('sort_direction')).toBe('desc');
   expect(composed.searchParams.get('page')).toBe('1');
-  await expect(page.getByText('Active filters: 3')).toBeVisible();
+  await expect(page.getByText('Active filters', { exact: true })).toBeVisible();
+  await expect(page.locator('.active-filter-chips button')).toHaveCount(3);
 
   await page.getByRole('tab', { name: 'Former Items' }).click();
   await page.getByLabel('Lifecycle').selectOption('disposed');
@@ -259,9 +261,9 @@ test('a late response from a previous Collection cannot replace the selected Col
 
   await page.goto(`${englishOrigin}/collections`);
   await expect(page.getByText('Current main item')).toBeVisible();
-  await page.locator('#collection').selectOption(secondCollectionId);
+  await selectSingleCollectionScope(page, secondCollectionId);
   await secondStarted;
-  await page.locator('#collection').selectOption(defaultCollectionId);
+  await selectSingleCollectionScope(page, defaultCollectionId);
   await expect(page.getByText('Current main item')).toBeVisible();
   releaseSecond();
   await expect(page.getByText('Late second item')).toBeHidden();
@@ -300,7 +302,7 @@ test('model-number sorting renders global natural order in both directions with 
   });
 
   await page.goto(`${englishOrigin}/collections`);
-  await page.getByLabel('Sort').selectOption('model_number');
+  await page.locator('#sort').selectOption('model_number');
   await expect(page.locator('.item-card .card-title')).toHaveText([
     'Model A1',
     'Model A2',
@@ -463,7 +465,7 @@ test('P2.9 Collection and Home send repeated Tag IDs with AND state and remain p
     'tag-favourite',
     'tag-ussr',
   ]);
-  await page.locator('#collection').selectOption(secondCollectionId);
+  await selectSingleCollectionScope(page, secondCollectionId);
   expect(collectionRequests.at(-1)?.searchParams.getAll('tag_ids')).toEqual([
     'tag-favourite',
     'tag-ussr',

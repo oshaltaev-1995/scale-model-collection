@@ -161,13 +161,25 @@ async function mockPhase2Workspace(page: Page): Promise<void> {
 }
 
 async function expectAccessible(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    await Promise.all(
+      document.getAnimations().map((animation) => animation.finished.catch(() => undefined)),
+    );
+  });
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
   expect(
     result.violations
       .filter(({ impact }) => impact === 'serious' || impact === 'critical')
-      .map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
+      .map(({ id, nodes }) => ({
+        id,
+        nodes: nodes.map((node) => ({
+          target: node.target,
+          html: node.html,
+          summary: node.failureSummary,
+        })),
+      })),
   ).toEqual([]);
 }
 
@@ -228,11 +240,14 @@ test('Phase 2 mobile layouts avoid horizontal page overflow', async ({ page }) =
     window.scrollTo(0, 0);
   });
   await capture(page, 'collections-filters-mobile.png');
-  await expect(page.getByRole('img', { name: 'No photo' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'No photo' }).first()).toBeVisible();
   if (process.env['SMC_CAPTURE_PHASE2'] === '1') {
-    await page.getByRole('img', { name: 'No photo' }).screenshot({
-      path: resolve(reviewDirectory, 'collections-no-photo-state.png'),
-    });
+    await page
+      .getByRole('img', { name: 'No photo' })
+      .first()
+      .screenshot({
+        path: resolve(reviewDirectory, 'collections-no-photo-state.png'),
+      });
   }
 });
 

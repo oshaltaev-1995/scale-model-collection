@@ -145,7 +145,11 @@ test.describe('first-run experience', () => {
     await advanceToStart(page);
     await page.getByRole('button', { name: 'Start your collection' }).click();
     await page.getByRole('link', { name: /Create a collection from scratch/u }).click();
-    await expect(page).toHaveURL(/\/collections\?quickAdd=1&gettingStarted=1$/u);
+    await expect(page).toHaveURL((url) => {
+      return (
+        url.pathname.endsWith('/collections') && url.searchParams.get('collection') === collectionId
+      );
+    });
     await expect(page.getByRole('dialog', { name: 'Add an item' })).toBeVisible();
   });
 

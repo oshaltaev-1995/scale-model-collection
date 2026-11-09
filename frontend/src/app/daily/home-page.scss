@@ -69,18 +69,15 @@ p {
   text-decoration: none;
 }
 
-.quick-actions a.primary,
-.empty-actions a.primary {
+:is(.quick-actions, .empty-actions) a.primary {
   background: var(--smc-control-primary-background);
   border-color: var(--smc-control-primary-background);
   color: var(--smc-control-primary-text);
 }
 
-.quick-actions a.primary:hover,
-.empty-actions a.primary:hover {
+:is(.quick-actions, .empty-actions) a.primary:hover {
   background: var(--smc-control-primary-hover);
   border-color: var(--smc-control-primary-hover);
-  color: var(--smc-control-primary-text);
 }
 
 .quick-actions a:hover,

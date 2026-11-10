@@ -427,3 +427,17 @@ before/after mutation log.
 - The synthetic Owner account's Exchange card received the existing Closed-Alpha participant-policy
   `403` while the item was temporarily restored. Keep this as a separate UX/policy observation; do
   not weaken participant eligibility or conflate it with AUD8-001/AUD8-002.
+
+## PROD-UAT-CLOSEOUT-20261110 release residuals
+
+- The legal-acknowledgement recovery passed with a real `LEGAL_ACCEPTANCE_REQUIRED` response,
+  explicit Account acknowledgement and return to the exact item. The isolated temporary-error
+  scenario passed a real Retry. The earlier participant-policy observation retains its own record.
+- Full npm audit recorded eleven Moderate development-tool findings. Production dependency audits
+  returned zero findings. Review the development findings before the next release.
+- The configured independent restic repository held 38 live snapshots at the retention check,
+  from `2026-10-04T18:10:38Z` to `2026-11-10T22:18:35Z`. Retention uses time-bucket representatives
+  with no fixed TTL. The configured local backup root contained zero raw dumps and zero plaintext
+  staging files. Recoveries from a retained pre-purge snapshot require the protected replay.
+- Physical devices, packaged native runtime and VoiceOver remain `NOT TESTED`. See the
+  [closeout report](reports/2026-11-11-PROD-UAT-CLOSEOUT.md) for observation and operational residuals.

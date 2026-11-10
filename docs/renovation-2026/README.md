@@ -40,15 +40,13 @@ domain and security documents by itself.
   `64e208acbaf1091ae143f901251096dc058ca6cd`.
 - Unchanged cumulative R6 tested application:
   `38f0cf375333045a8d97cb54d44546ca22a42671`.
-- Current working branch: `codex/renovation-rc1`; accepted R7I base `aaff1ec...`, frozen R7
-  checkpoint `f642764...` and tested R7H.5 application source `eaee99d...`.
-- Owner decision: **R7 is included in the next accumulated release**. R7H.5 uses no live provider,
-  research or production access and changes no migration/product application. Corrected cumulative
-  R7H and cumulative R7/R7I are independently accepted. RC1 records the exact accumulated
-  checkpoint, evidence attribution and two-phase R8 plan. R8 remains separately gated and
-  unstarted.
-- Current repository migration head is unreleased `20261108_0077`, the sole additive successor to
-  `20261103_0076`; no programme migration has been applied to production.
+- Deployed closed release `4b6cf318d088e3774e1f50ddd16c90629c51763a` passed production smoke on
+  2026-11-11. The [closeout report](reports/2026-11-11-PROD-UAT-CLOSEOUT.md) binds the release,
+  observation, protected deployment record and documentation snapshots.
+- Sole repository and current production Alembic revision `20261108_0077`, the additive successor
+  to `20261103_0076`. The closeout preflight found zero pending migrations.
+- The accepted cumulative R7 checkpoint `f642764...`, R7I closeout `aaff1ec...`, R7H.5 tested
+  source `eaee99d...` and historical RC1 freeze retain their separate evidence in [STATUS](STATUS.md).
 - R0 package commit: `b2a152d57c55a2ee0af258193c7f6f762b748a28`.
 - R1A package commit: `685582b7e990b99c372544a2880cc940e3d1014b`.
 - R1B package commit: `2808de25cbc36c935b5b97de1d28c7324bce69ef`.

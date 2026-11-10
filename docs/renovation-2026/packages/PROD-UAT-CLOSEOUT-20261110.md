@@ -41,7 +41,9 @@ change is found necessary.
 
 Input archive: `/Users/olegshaltaev/Desktop/10.11.zip`, extracted privately into the ignored package
 artifact directory. All eight original PNGs and the five UAT Markdown documents were inspected.
-They remain historical `PARTIAL`; this package has not yet passed gates or deployed.
+They remain historical `PARTIAL`. The exact corrective release `4b6cf318d088e3774e1f50ddd16c90629c51763a`
+passed the applicable gates and completed its authorized closed cutover on 2026-11-11 Helsinki time.
 
-Source inventory, exact before/after records, inspected-surface ledger, test outputs, cleanup,
-release and deployment identities will be recorded in the run report and sanitized evidence index.
+See the [run report](../reports/2026-11-11-PROD-UAT-CLOSEOUT.md) and [sanitized evidence index](../evidence/PROD-UAT-CLOSEOUT-20261110-evidence-index.md)
+for the exact before/after records, inspected surfaces, test outputs, cleanup, release identities and deployment state.
+The scope ends at this release; later design and release work require separate authorization.

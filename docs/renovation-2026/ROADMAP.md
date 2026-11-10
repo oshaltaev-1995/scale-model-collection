@@ -501,6 +501,11 @@ any technical release control:
 - registration remains invitation-only and broad public launch remains deferred pending the
   required RKN procedure.
 
+The owner separately authorized the single closed deployment of `4b6cf318...`, which
+passed production smoke and observation on 2026-11-11. The [closeout report](reports/2026-11-11-PROD-UAT-CLOSEOUT.md)
+records the committed deployment. The owner scheduled a pause for design work after this
+closeout. OPS-01 continues to govern release authorization.
+
 ## R8 two-stage acceptance
 
 R8 is not one undifferentiated test run and does not redesign R6:

@@ -1,18 +1,21 @@
 # Renovation Programme Status
 
-**As of:** 2026-11-08
+**As of:** 2026-11-11
 
 **Programme:** `PARTIAL`
 
-**Current package:** RC-PREP on `codex/renovation-rc1` —
-`RC1 PREPARED AND FROZEN — READY FOR SEPARATELY AUTHORIZED R8`. Independent review accepted
+**Current package:** `PROD-UAT-CLOSEOUT-20261110`. Release
+`4b6cf318d088e3774e1f50ddd16c90629c51763a` is deployed; smoke and observation passed, and the
+protected record is `committed`. See the [closeout report](reports/2026-11-11-PROD-UAT-CLOSEOUT.md).
+
+**Historical RC-PREP checkpoint:** `codex/renovation-rc1` prepared and froze RC1 for separately
+authorized R8. Independent review accepted
 cumulative R7 at frozen code `f6427647fd2ba5d1819e0942fedbdba1319895c6` and accepted the R7I
 closeout at documentation SHA `aaff1ec9009895071d2b46d8847833de68233568`; historical local and
 `NEEDS FIX` records remain unchanged. RC1 is branched directly from accepted R7I and changes only
 documentation: the accumulated manifest, R7 evidence-attribution corrections and current status.
-Application-tested R7H.5 remains `eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0`; Alembic remains the
-sole head `20261108_0077`. R8, merge, tag, image/registry work, production migration, release and
-deployment remain unstarted and unauthorized.
+Application-tested R7H.5 was `eaee99d3f1d4ebe9c0b9dab9d0bffb7e0f808dc0`, with sole Alembic head
+`20261108_0077`. This was the checkpoint before separately authorized R8 and release work.
 
 **Implementation:** cumulative R1A + R1B + R1C + R1D + R2A + R2B.1 + R2B.2A + R2B.2B, its
 visual polish, R2B.2C, bounded R2B.2C UX Polish, R2C.1, R2C.2, R2D.1, R2D.2A, the R2D.2B
@@ -111,12 +114,11 @@ retention collision. R7G.4 corrects only that delayed worker-maintenance boundar
 source `0285141...`; R7G.4/cumulative R7G are independently accepted at `b394073...`; not merged
 or deployed
 
-**Next gate:** separately authorized R8 Phase A traceability/authority review of the exact frozen
-RC1 SHA. Phase B integrated acceptance may start only after Phase A clears the immutable candidate.
-R8 is not started; release and deployment remain separately gated
+**Closeout gate:** protected deployment is complete. Independent review remains pending; later
+design and release work require separate authorization.
 
-**Production:** frozen by owner decision OPS-01; no automatic release gate or deployment after a
-package `PASS`
+**Production:** closed release `4b6cf318d088e3774e1f50ddd16c90629c51763a` at `20261108_0077`.
+OPS-01 governs authorization for each release and deployment.
 
 ## R0 foundation
 
@@ -2657,3 +2659,25 @@ The exact SHA is deployed and the protected deployment record outcome is `commit
 real Opera GX regression and 16 observation samples over 1,227 seconds passed. The only host warning
 is approximately 122 MiB swap in use, with no readiness, worker, resource or application-error
 degradation. Post-deploy independent review remains pending; the historical UAT is not rewritten.
+
+## 2026-11-11 production UAT closeout
+
+Exact candidate CI 42898926751 and main CI 42904425872 passed at
+`4b6cf318d088e3774e1f50ddd16c90629c51763a`. The published backend and edge digests passed the
+Critical and High scan gates. A fresh independent backup and isolated restore passed at
+`20261108_0077`. Strict preflight found zero pending migrations.
+
+The authorized cutover deployed the exact release and passed production smoke. Seven stale
+Saratov reviews were refreshed. Anonymous delivery matched all 52 expected images for each of
+gallery, detail and thumbnail. The confirmed Owner's personal item count went from 163 to 0,
+including removal of four photos and twelve derivatives. The account and default Collection
+were retained. The exact repeat passed. Both HEAD and GET confirmed absence for all 30 keys.
+
+The existing Owner browser session updated through **Обновить сейчас** and reached the new main
+bundle. Escape closed Quick Add and returned focus to its trigger. The actual DeAgostini TRABANT
+P601 card opened the upload workspace and returned to the same model. The isolated Quick Publish
+journey exercised upload, processing, publication and guest delivery.
+
+The protected deployment record is `committed`. All 16 observation samples over 1,226 seconds
+passed with the existing host swap warning; monitor heartbeat was delivered. See the
+[closeout report](reports/2026-11-11-PROD-UAT-CLOSEOUT.md) for the evidence archive and limits.

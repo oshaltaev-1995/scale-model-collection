@@ -1230,3 +1230,20 @@ reconciled in a dedicated documentation package without silently rewriting histo
 - Cutover, bounded smoke, real Opera GX verification and the 1,227-second observation completed
   successfully. The protected deployment record is the authoritative production closeout record;
   post-deploy independent review remains a separate pending gate.
+
+## PROD-UAT-CLOSEOUT-20261110 decisions
+
+- The Saratov correction is scoped to the accepted 52-model registry. Exact bytes and ordinary
+  Owner review checks supported seven review refreshes. Existing selection, suitability and
+  publication govern public delivery, verified for all 52 gallery, detail and thumbnail images.
+- The confirmed active Owner's exact-manifest purge removed 163 physical items, four photos and
+  twelve derivatives. The account and default Collection were retained. The purge removed 16
+  present objects totalling 6,950,480 bytes. Both HEAD and GET confirmed absence for all 30 exact
+  keys. Repeating the same operation returned `already_applied`.
+- Recovery from a retained pre-purge set requires the protected item replay under privacy
+  quarantine. The off-host escrow matched the server receipt SHA-256
+  `82978a54c3d947e266cbfd630b0e536f4d7d0f424351b2fd30409f480aed0155`.
+- The single closed deployment used release `4b6cf318d088e3774e1f50ddd16c90629c51763a` and its
+  verified immutable backend and edge digests at `20261108_0077`. Production smoke passed. The
+  [closeout report](reports/2026-11-11-PROD-UAT-CLOSEOUT.md) records those digests, the completed
+  16-sample observation and the protected `committed` result. Subsequent releases follow OPS-01.

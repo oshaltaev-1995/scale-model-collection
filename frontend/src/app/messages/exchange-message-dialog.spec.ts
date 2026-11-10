@@ -16,6 +16,8 @@ describe('ExchangeMessageDialog', () => {
     expect(root.textContent).toContain('Propose exchange');
     expect(root.textContent).toContain('Physical model');
     expect(root.textContent).toContain('@collector-one');
+    expect(root.textContent).toContain('Excellent');
+    expect(root.textContent).not.toContain('excellent');
     expect((root.querySelector('button.primary') as HTMLButtonElement).disabled).toBe(true);
     (root.querySelectorAll('button')[1] as HTMLButtonElement).click();
     expect(startConversation).not.toHaveBeenCalled();

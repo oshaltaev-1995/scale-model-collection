@@ -501,6 +501,9 @@ app-collections-page {
     border: 0;
     text-align: left;
   }
+  .table-wrap .row-actions > div {
+    position: static;
+  }
   .card-actions {
     margin-left: auto;
     width: fit-content;

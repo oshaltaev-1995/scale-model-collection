@@ -220,6 +220,18 @@ describe('CatalogueLogoPage', () => {
     fixture.detectChanges();
   }
 
+  it('keeps malformed local preview readable without a broken image or hiding rights', async () => {
+    await selectTarget(ACTIVE_DETAIL);
+    completeOwnWork();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector('.proposed-preview img')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(root.querySelector('.proposed-preview img')).toBeNull();
+    expect(root.querySelector('.proposed-preview')?.textContent).toContain('Preview unavailable');
+    expect(root.querySelector('[name="logoRightsConfirmed"]')).not.toBeNull();
+    expect(root.textContent).toContain('Current logo');
+  });
+
   it('shows a compact current state before opening the replacement editor', async () => {
     await selectTarget(ACTIVE_DETAIL);
     const root = fixture.nativeElement as HTMLElement;

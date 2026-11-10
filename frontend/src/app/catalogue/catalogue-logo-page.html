@@ -255,9 +255,19 @@
           }
           <article class="image-card new-image-card">
             <h3 i18n="@@catalogueLogoNewImage">New logo</h3>
-            @if (previewUrl()) {
+            @if (previewUrl(); as proposedUrl) {
               <div class="image-stage proposed-preview">
-                <img [src]="previewUrl()" [alt]="selectedFile?.name || targetDetail.target.label" />
+                @if (unavailablePreviewUrl() === proposedUrl) {
+                  <div class="image-empty" i18n="@@catalogueLogoPreviewUnavailable">
+                    Preview unavailable
+                  </div>
+                } @else {
+                  <img
+                    [src]="proposedUrl"
+                    [alt]="selectedFile?.name || targetDetail.target.label"
+                    (error)="unavailablePreviewUrl.set(proposedUrl)"
+                  />
+                }
               </div>
               <p class="image-meta">{{ selectedFile?.name }}</p>
               <button type="button" class="secondary" (click)="chooseLogo()" [disabled]="busy()">

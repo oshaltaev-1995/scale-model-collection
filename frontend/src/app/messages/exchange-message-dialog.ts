@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { PublicExchangeOffer } from '../core/exchange.service';
+import { conditionLabel } from '../core/condition-label';
 import { MessagingService } from '../core/messaging.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
@@ -22,6 +23,7 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
   templateUrl: './exchange-message-dialog.html',
 })
 export class ExchangeMessageDialog {
+  protected readonly conditionLabel = conditionLabel;
   private readonly messaging = inject(MessagingService);
   private readonly router = inject(Router);
   private pendingClientMessageId: string | null = null;

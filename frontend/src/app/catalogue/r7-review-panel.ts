@@ -1,4 +1,13 @@
-import { Component, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, Subscription } from 'rxjs';
@@ -14,12 +23,13 @@ import {
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
+  imports: [CatalogueMediaPlaceholder, DatePipe, FormsModule, RouterLink],
   selector: 'app-r7-review-panel',
   styleUrl: './r7-review-panel.scss',
   templateUrl: './r7-review-panel.html',
 })
 export class R7ReviewPanel implements OnInit, OnDestroy {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly api = inject(CatalogueMediaService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -90,8 +100,15 @@ export class R7ReviewPanel implements OnInit, OnDestroy {
     if (this.focusFrame !== null) window.cancelAnimationFrame(this.focusFrame);
   }
 
-  @HostListener('document:keydown.escape')
-  protected closeOnEscape(): void {
+  @HostListener('document:keydown.escape', ['$event'])
+  protected closeOnEscape(event: Event): void {
+    const host = this.host.nativeElement;
+    if (
+      event.defaultPrevented ||
+      host.closest('[inert]') ||
+      host.ownerDocument.querySelector('[aria-modal="true"], app-info-disclosure .info-popover')
+    )
+      return;
     if (this.selectedRegistrationId && !this.pending()) this.closeDetail();
   }
 

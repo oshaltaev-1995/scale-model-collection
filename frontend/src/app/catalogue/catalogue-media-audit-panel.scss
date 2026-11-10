@@ -263,7 +263,7 @@
   text-transform: uppercase;
 }
 
-.technical-details code {
+.technical-details :is(code, dd) {
   overflow-wrap: anywhere;
 }
 

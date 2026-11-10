@@ -745,10 +745,18 @@ describe('PublicItemPage', () => {
 
     expect(state).toHaveBeenCalled();
     expect(fixture.nativeElement.querySelectorAll('.report-action')).toHaveLength(2);
+    (fixture.nativeElement.querySelector('.report-action') as HTMLButtonElement).focus();
     clickButton(fixture.nativeElement, 'Report');
     fixture.detectChanges();
-    const dialog = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
+    let dialog = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
     expect(dialog.getAttribute('aria-labelledby')).toBe('report-dialog-title');
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('.report-action'));
+    (fixture.nativeElement.querySelector('.report-action') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    dialog = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
     const reason = dialog.querySelector('select') as HTMLSelectElement;
     reason.value = 'other';
     reason.dispatchEvent(new Event('change'));

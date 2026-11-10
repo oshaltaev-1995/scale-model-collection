@@ -18,10 +18,15 @@
   padding: 0.65rem;
 }
 
-:is(img, app-catalogue-media-placeholder) {
+:is(img, app-catalogue-media-placeholder, .preview-unavailable) {
   aspect-ratio: 4 / 3;
   background: var(--smc-surface-subtle);
   overflow: hidden;
+}
+
+.preview-unavailable {
+  align-content: center;
+  text-align: center;
 }
 
 img {

@@ -180,7 +180,9 @@
                   <li>
                     <strong>{{ recommendationLabel(entry.outcome) }}</strong>
                     <p>{{ entry.reason }}</p>
-                    <time [attr.datetime]="entry.created_at">{{ entry.created_at }}</time>
+                    <time [attr.datetime]="entry.created_at">{{
+                      entry.created_at | date: 'medium'
+                    }}</time>
                   </li>
                 }
               </ol>
@@ -197,7 +199,9 @@
               @if (decision.reason) {
                 <p>{{ decision.reason }}</p>
               }
-              <time [attr.datetime]="decision.created_at">{{ decision.created_at }}</time>
+              <time [attr.datetime]="decision.created_at">{{
+                decision.created_at | date: 'medium'
+              }}</time>
             </section>
           }
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 
 import { CatalogueIllustrationMediaHistoryEntry } from '../core/catalogue-media.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
@@ -16,6 +16,11 @@ export class CatalogueMediaAlternatives {
   @Input() pending = false;
 
   @Output() readonly candidateSelected = new EventEmitter<CatalogueIllustrationMediaHistoryEntry>();
+  protected readonly unavailablePreviews = signal<ReadonlySet<string>>(new Set());
+
+  protected markPreviewUnavailable(url: string): void {
+    this.unavailablePreviews.update((current) => new Set([...current, url]));
+  }
 
   protected mediaUrl(entry: CatalogueIllustrationMediaHistoryEntry): string {
     return entry.url ?? '';

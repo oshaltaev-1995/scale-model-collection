@@ -320,7 +320,7 @@
                   <h3>{{ offer.item.name }}</h3>
                   <p class="offer-meta">
                     @if (offer.item.condition) {
-                      <span>{{ offer.item.condition }}</span>
+                      <span>{{ conditionLabel(offer.item.condition) }}</span>
                     }
                     @if (offerIdentity(offer)) {
                       <span>{{ offerIdentity(offer) }}</span>

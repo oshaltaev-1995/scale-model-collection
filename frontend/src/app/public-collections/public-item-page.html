@@ -582,6 +582,7 @@
       aria-modal="true"
       aria-labelledby="report-dialog-title"
       [attr.aria-busy]="reportPending()"
+      (keydown.escape)="closeReport()"
     >
       <h2 id="report-dialog-title" i18n="@@reportDialogTitle">Report comment</h2>
       <form (submit)="submitReport($event)">

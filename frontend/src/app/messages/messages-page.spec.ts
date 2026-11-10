@@ -113,6 +113,8 @@ describe('MessagesPage', () => {
     });
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Context model');
+    expect(root.querySelector('.message-context')?.textContent).toContain('Excellent');
+    expect(root.querySelector('.message-context')?.textContent).not.toContain('excellent');
     expect(root.textContent).toContain(
       'The exchange offer attached to this message is no longer available',
     );

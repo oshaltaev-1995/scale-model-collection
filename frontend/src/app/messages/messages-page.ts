@@ -15,6 +15,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
 
 import { DiscussionReportReason } from '../core/discussion-report.service';
+import { conditionLabel } from '../core/condition-label';
 import {
   DirectConversation,
   DirectMessage,
@@ -32,6 +33,7 @@ import { SocialReturnLink } from '../ui/social-return-link';
   templateUrl: './messages-page.html',
 })
 export class MessagesPage implements OnInit {
+  protected readonly conditionLabel = conditionLabel;
   private readonly messaging = inject(MessagingService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);

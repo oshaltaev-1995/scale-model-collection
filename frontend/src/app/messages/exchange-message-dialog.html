@@ -45,7 +45,7 @@
         <h3>{{ offer.item.name }}</h3>
         <p>{{ identity() }}</p>
         @if (offer.item.condition) {
-          <p>{{ offer.item.condition }}</p>
+          <p>{{ conditionLabel(offer.item.condition) }}</p>
         }
       </div>
     </article>

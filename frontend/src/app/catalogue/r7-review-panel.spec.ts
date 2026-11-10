@@ -162,6 +162,13 @@ describe('R7ReviewPanel', () => {
     expect(root.textContent).toContain('Rejected by Owner');
     expect(root.textContent).toContain('Owner retained the immutable decision.');
     expect(root.textContent).toContain('The candidate matches.');
+    const times = [...root.querySelectorAll('time')];
+    expect(times).toHaveLength(2);
+    for (const time of times) {
+      expect(time.getAttribute('datetime')).toMatch(/^2026-11-03T/);
+      expect(time.textContent).not.toBe(time.getAttribute('datetime'));
+      expect(time.textContent).toContain('2026');
+    }
     expect(root.querySelector('.owner-actions')).toBeNull();
     expect(root.querySelector('.recommendation-panel')).toBeNull();
   });
@@ -195,6 +202,43 @@ describe('R7ReviewPanel', () => {
     await vi.waitFor(() => expect(api.getR7ReviewCandidate).toHaveBeenCalledOnce());
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await vi.waitFor(() => expect(router.url).toBe('/r7'));
+  });
+
+  it('keeps candidate detail when Escape belongs to a foreground modal or inactive workspace', async () => {
+    const harness = await RouterTestingHarness.create(`/r7?r7_candidate=${REGISTRATION_ID}`);
+    const router = TestBed.inject(Router);
+    await vi.waitFor(() => expect(api.getR7ReviewCandidate).toHaveBeenCalledOnce());
+    const host = harness.routeNativeElement!;
+    const navigate = vi.spyOn(router, 'navigate');
+    host.setAttribute('inert', '');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(navigate).not.toHaveBeenCalled();
+    expect(router.url).toContain(`r7_candidate=${REGISTRATION_ID}`);
+    host.removeAttribute('inert');
+    const modal = document.createElement('aside');
+    modal.setAttribute('aria-modal', 'true');
+    document.body.append(modal);
+    try {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      expect(navigate).not.toHaveBeenCalled();
+      expect(router.url).toContain(`r7_candidate=${REGISTRATION_ID}`);
+    } finally {
+      modal.remove();
+    }
+    const information = document.createElement('app-info-disclosure');
+    information.innerHTML = '<div class="info-popover" role="note">Optional information</div>';
+    document.body.append(information);
+    try {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      expect(navigate).not.toHaveBeenCalled();
+    } finally {
+      information.remove();
+    }
+    const consumed = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
+    consumed.preventDefault();
+    document.dispatchEvent(consumed);
+    expect(navigate).not.toHaveBeenCalled();
+    expect(router.url).toContain(`r7_candidate=${REGISTRATION_ID}`);
   });
 });
 

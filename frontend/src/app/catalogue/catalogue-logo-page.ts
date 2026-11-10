@@ -92,6 +92,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   protected readonly notice = signal('');
   protected readonly operation = signal<CatalogueLogoOperation | null>(null);
   protected readonly previewUrl = signal<string | null>(null);
+  protected readonly unavailablePreviewUrl = signal<string | null>(null);
   protected readonly disableDialogOpen = signal(false);
   protected readonly editing = signal(false);
   protected readonly newAttemptRequired = signal(false);

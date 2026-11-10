@@ -1417,6 +1417,10 @@ app-item-page {
     min-width: 0;
     width: 100%;
   }
+  .tag-editor .inline-form {
+    display: grid;
+    gap: 0.55rem;
+  }
 
   @media (max-width: 64rem) {
     .item-hero {

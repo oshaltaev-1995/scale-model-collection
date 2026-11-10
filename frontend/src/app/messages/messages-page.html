@@ -242,7 +242,9 @@
                               >
                             </p>
                             @if (context.offer.item.condition) {
-                              <p class="message-context-meta">{{ context.offer.item.condition }}</p>
+                              <p class="message-context-meta">
+                                {{ conditionLabel(context.offer.item.condition) }}
+                              </p>
                             }
                           </div>
                         </aside>

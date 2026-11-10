@@ -2,7 +2,13 @@
   @for (media of entries; track media.id) {
     <article>
       @if (mediaUrl(media); as alternativeUrl) {
-        <img [src]="alternativeUrl" alt="" />
+        @if (unavailablePreviews().has(alternativeUrl)) {
+          <span class="preview-unavailable" i18n="@@catalogueMediaAuditPreviewUnavailable"
+            >Preview unavailable</span
+          >
+        } @else {
+          <img [src]="alternativeUrl" alt="" (error)="markPreviewUnavailable(alternativeUrl)" />
+        }
       } @else {
         <app-catalogue-media-placeholder />
       }

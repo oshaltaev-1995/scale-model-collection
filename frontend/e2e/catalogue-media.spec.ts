@@ -298,7 +298,7 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   await expect(page).toHaveURL(new RegExp(`item=${items[0]?.id}`));
   await expect(page.getByRole('heading', { name: items[0]?.name })).toBeVisible();
   await expect(page.getByText('Alternative media')).toBeVisible();
-  await expect(page.getByText('hidden')).toBeVisible();
+  await expect(page.getByText('Hidden / unpublished', { exact: true })).toBeVisible();
   await expect(page.getByText('Complete-cohort publication (advanced)')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Publish complete cohort' })).toHaveCount(0);
   await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));

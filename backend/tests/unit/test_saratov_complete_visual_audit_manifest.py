@@ -7,7 +7,6 @@ from pathlib import Path
 from scale_model_collection.catalogue_illustration_visual_standard import (
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
-    VISUAL_STANDARD_VERSION,
 )
 from scale_model_collection.catalogue_media import PUBLIC_MEDIA_POLICY_VERSION
 
@@ -31,7 +30,7 @@ def test_complete_selection_matches_the_52_record_curated_scope() -> None:
 
     assert manifest["schema_version"] == "saratov-complete-visual-audit-v1"
     assert manifest["source_manifest_sha256"] == sha256(SOURCE)
-    assert manifest["visual_standard_version"] == VISUAL_STANDARD_VERSION
+    assert manifest["visual_standard_version"] == "catalogue-illustration-visual-standard-v1"
     assert manifest["publication_policy_version"] == PUBLIC_MEDIA_POLICY_VERSION
     assert manifest["publication_status"] == "internal-review-only"
     assert len(selected) == 52

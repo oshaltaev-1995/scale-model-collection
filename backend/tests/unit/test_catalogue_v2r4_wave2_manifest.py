@@ -7,7 +7,6 @@ from scale_model_collection.catalogue_illustration_visual_standard import (
     BACKGROUND_HEX,
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
-    VISUAL_STANDARD_VERSION,
 )
 from scale_model_collection.catalogue_media import PUBLIC_MEDIA_POLICY_VERSION
 
@@ -23,7 +22,7 @@ def test_wave_two_is_bounded_internal_and_fail_closed() -> None:
     manifest = load_manifest()
 
     assert manifest["schema_version"] == "catalogue-v2r4-wave2-v1"
-    assert manifest["visual_standard_version"] == VISUAL_STANDARD_VERSION
+    assert manifest["visual_standard_version"] == "catalogue-illustration-visual-standard-v1"
     assert manifest["publication_policy_version"] == PUBLIC_MEDIA_POLICY_VERSION
     assert manifest["publication_status"] == "internal-review-only"
     assert manifest["generation_budget"] == {

@@ -9,8 +9,6 @@ from scale_model_collection.catalogue_illustration_visual_standard import (
     BACKGROUND_HEX,
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
-    PASSENGER_CAR_HEIGHT_TARGET,
-    PASSENGER_CAR_WIDTH_TARGET,
 )
 from scale_model_collection.catalogue_media import PUBLIC_MEDIA_POLICY_VERSION
 
@@ -30,14 +28,8 @@ def test_corrected_contract_and_generation_budget_are_bounded() -> None:
     assert manifest["corrected_contract"] == {
         "canvas": f"{CANVAS_WIDTH}x{CANVAS_HEIGHT}",
         "background": BACKGROUND_HEX,
-        "passenger_width": (
-            f"{PASSENGER_CAR_WIDTH_TARGET[0] * 100:.0f}-"
-            f"{PASSENGER_CAR_WIDTH_TARGET[1] * 100:.0f}% advisory"
-        ),
-        "passenger_height": (
-            f"{PASSENGER_CAR_HEIGHT_TARGET[0] * 100:.0f}-"
-            f"{PASSENGER_CAR_HEIGHT_TARGET[1] * 100:.0f}% natural and advisory"
-        ),
+        "passenger_width": "80-88% advisory",
+        "passenger_height": "55-75% natural and advisory",
         "small_background_rgb_variation_allowed": True,
     }
     assert manifest["generation_budget"] == {

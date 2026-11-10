@@ -7,7 +7,6 @@ from pathlib import Path
 from scale_model_collection.catalogue_illustration_visual_standard import (
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
-    VISUAL_STANDARD_VERSION,
 )
 from scale_model_collection.catalogue_media import PUBLIC_MEDIA_POLICY_VERSION
 
@@ -27,7 +26,7 @@ def test_polish_candidates_are_checksum_pinned_and_remain_internal() -> None:
     manifest = load()
 
     assert manifest["schema_version"] == "catalogue-v2r4-polish-v1"
-    assert manifest["visual_standard_version"] == VISUAL_STANDARD_VERSION
+    assert manifest["visual_standard_version"] == "catalogue-illustration-visual-standard-v1"
     assert manifest["publication_policy_version"] == PUBLIC_MEDIA_POLICY_VERSION
     assert manifest["publication_status"] == "internal-review-only"
     assert manifest["generation"] == {

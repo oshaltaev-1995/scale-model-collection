@@ -11,6 +11,7 @@ from scale_model_collection.catalogue_illustration_poc import (
 )
 from scale_model_collection.catalogue_illustration_visual_standard import (
     BACKGROUND_RGB,
+    VISUAL_STANDARD_CHECKSUM,
     VISUAL_STANDARD_VERSION,
     ManualVisualStandardAssessment,
     apply_generation_instruction_block,
@@ -67,16 +68,19 @@ def test_generation_block_is_versioned_exact_and_idempotent() -> None:
     assert "nose on canvas left" in block
     assert "never mirror a finished raster" in block
     assert "no gradient" in block
+    assert "approximately 69% canvas width and 56% canvas height" in block
+    assert VISUAL_STANDARD_CHECKSUM in block
     assert apply_generation_instruction_block("Subject: test").count(VISUAL_STANDARD_VERSION) == 1
     assert apply_generation_instruction_block(block) == block
     assert canonical_output_specification()["visual_standard"] == VISUAL_STANDARD_VERSION
+    assert canonical_output_specification()["visual_standard_checksum"] == VISUAL_STANDARD_CHECKSUM
     assert canonical_style_anchor()["background"].startswith("uniform warm museum ivory")
 
 
 def test_exact_canonical_raster_passes_reliable_checks(tmp_path: Path) -> None:
     candidate = tmp_path / "candidate.png"
     image = Image.new("RGB", (1536, 1024), BACKGROUND_RGB)
-    ImageDraw.Draw(image).rectangle((125, 150, 1410, 880), fill="navy")
+    ImageDraw.Draw(image).rectangle((223, 200, 1313, 774), fill="navy")
     image.save(candidate)
 
     result = inspect_visual_standard_raster(candidate)
@@ -90,14 +94,14 @@ def test_exact_canonical_raster_passes_reliable_checks(tmp_path: Path) -> None:
 def test_naturally_low_sedan_and_minor_ivory_variation_pass(tmp_path: Path) -> None:
     candidate = tmp_path / "low-sedan.png"
     image = Image.new("RGB", (1536, 1024), (242, 235, 215))
-    ImageDraw.Draw(image).rectangle((138, 205, 1390, 819), fill="navy")
+    ImageDraw.Draw(image).rectangle((223, 215, 1313, 789), fill="navy")
     image.save(candidate)
 
     result = inspect_visual_standard_raster(candidate)
 
     assert result.background_compliant is True
-    assert result.subject_width_ratio == 0.8177
-    assert result.subject_height_ratio == 0.6094
+    assert result.subject_width_ratio == 0.7188
+    assert result.subject_height_ratio == 0.5703
     assert result.passenger_car_target == "pass"
 
 
@@ -116,7 +120,7 @@ def test_wrong_canvas_and_transparency_fail_closed(tmp_path: Path) -> None:
 def test_factory_enforcement_requires_manual_visual_review(tmp_path: Path) -> None:
     candidate = tmp_path / "candidate.png"
     image = Image.new("RGB", (1536, 1024), BACKGROUND_RGB)
-    ImageDraw.Draw(image).rectangle((125, 150, 1410, 880), fill="navy")
+    ImageDraw.Draw(image).rectangle((223, 200, 1313, 774), fill="navy")
     image.save(candidate)
     semantic = _semantic().model_copy(update={"visual_standard": None})
 
@@ -134,7 +138,7 @@ def test_factory_enforcement_requires_manual_visual_review(tmp_path: Path) -> No
 def test_factory_enforcement_passes_complete_recorded_contract(tmp_path: Path) -> None:
     candidate = tmp_path / "candidate.png"
     image = Image.new("RGB", (1536, 1024), BACKGROUND_RGB)
-    ImageDraw.Draw(image).rectangle((125, 150, 1410, 880), fill="navy")
+    ImageDraw.Draw(image).rectangle((223, 200, 1313, 774), fill="navy")
     image.save(candidate)
 
     result = evaluate_candidate(
@@ -175,7 +179,7 @@ def test_recent_candidate_style_audit_is_bounded_and_checksum_bound() -> None:
     audit = json.loads(STYLE_AUDIT.read_text(encoding="utf-8"))
     candidates = audit["candidates"]
 
-    assert audit["visual_standard_version"] == VISUAL_STANDARD_VERSION
+    assert audit["visual_standard_version"] == "catalogue-illustration-visual-standard-v1"
     assert {candidate["article"] for candidate in candidates} == {
         "A2",
         "A3",

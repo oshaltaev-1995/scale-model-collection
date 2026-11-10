@@ -344,7 +344,7 @@ def test_packet_v2_requires_passed_reference_and_standardizes_style() -> None:
     assert "nose on canvas left" in packet.style_anchor["viewpoint"]
     assert "driver's longitudinal side visible" in packet.style_anchor["viewpoint"]
     assert packet.output_specification["canvas"] == "1536×1024 pixels exactly; 3:2 landscape"
-    assert "catalogue-illustration-visual-standard-v1" in packet.prompt
+    assert "catalogue-illustration-visual-standard-v2" in packet.prompt
     assert "baked transparency grids" in packet.prompt
 
 

@@ -2,20 +2,47 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from pathlib import Path
 from typing import Literal
 
 from PIL import Image, ImageChops, ImageFilter
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-VISUAL_STANDARD_VERSION = "catalogue-illustration-visual-standard-v1"
+VISUAL_STANDARD_VERSION = "catalogue-illustration-visual-standard-v2"
 CANVAS_WIDTH = 1536
 CANVAS_HEIGHT = 1024
 CANVAS_ASPECT_RATIO = 3 / 2
 BACKGROUND_HEX = "#F3EAD8"
 BACKGROUND_RGB = (243, 234, 216)
-PASSENGER_CAR_WIDTH_TARGET = (0.80, 0.88)
-PASSENGER_CAR_HEIGHT_TARGET = (0.55, 0.75)
+PASSENGER_CAR_WIDTH_TARGET = (0.65, 0.73)
+PASSENGER_CAR_HEIGHT_TARGET = (0.51, 0.61)
+CARD_WIDTH_CALIBRATION = 0.78
+CARD_HEIGHT_CALIBRATION = 0.56
+
+VISUAL_STANDARD_CONTRACT = {
+    "background": BACKGROUND_HEX,
+    "canvas": [CANVAS_WIDTH, CANVAS_HEIGHT],
+    "card_calibration": {
+        "height_ratio": CARD_HEIGHT_CALIBRATION,
+        "width_ratio": CARD_WIDTH_CALIBRATION,
+    },
+    "master_format": "png",
+    "orientation": "front_three_quarter_nose_left_driver_side_visible",
+    "passenger_car_canvas_height_ratio": list(PASSENGER_CAR_HEIGHT_TARGET),
+    "passenger_car_canvas_width_ratio": list(PASSENGER_CAR_WIDTH_TARGET),
+    "publication_derivative_format": "webp",
+    "version": VISUAL_STANDARD_VERSION,
+}
+VISUAL_STANDARD_CHECKSUM = hashlib.sha256(
+    json.dumps(
+        VISUAL_STANDARD_CONTRACT,
+        ensure_ascii=True,
+        separators=(",", ":"),
+        sort_keys=True,
+    ).encode("utf-8")
+).hexdigest()
 
 
 class ManualVisualStandardAssessment(BaseModel):
@@ -47,7 +74,7 @@ class RasterVisualStandardAssessment(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    standard_version: Literal["catalogue-illustration-visual-standard-v1"]
+    standard_version: Literal["catalogue-illustration-visual-standard-v2"]
     width: int = Field(gt=0)
     height: int = Field(gt=0)
     exact_canvas: bool
@@ -74,9 +101,9 @@ def canonical_style_anchor() -> dict[str, str]:
             "rear on canvas right, driver's longitudinal side visible; never mirror a finished raster"
         ),
         "framing": (
-            "one complete vehicle, visually centred; ordinary passenger-car starting target "
-            "80–88% canvas width and naturally determined 55–75% canvas height; never distort "
-            "proportions to meet a numeric target; preserve all mirrors and service equipment"
+            "one complete vehicle, visually centred; ordinary passenger-car target approximately "
+            "69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never "
+            "distort proportions to meet a numeric target; preserve all mirrors and service equipment"
         ),
         "background": (
             f"uniform warm museum ivory {BACKGROUND_HEX}; no gradient, vignette, horizon, floor "
@@ -101,6 +128,7 @@ def canonical_output_specification() -> dict[str, str]:
         "canvas": f"{CANVAS_WIDTH}×{CANVAS_HEIGHT} pixels exactly; 3:2 landscape",
         "background": f"opaque uniform museum ivory {BACKGROUND_HEX}",
         "visual_standard": VISUAL_STANDARD_VERSION,
+        "visual_standard_checksum": VISUAL_STANDARD_CHECKSUM,
     }
 
 
@@ -111,6 +139,7 @@ def generation_instruction_block() -> str:
     return "\n".join(
         [
             f"Canonical visual standard: {VISUAL_STANDARD_VERSION}",
+            f"Canonical visual standard checksum: {VISUAL_STANDARD_CHECKSUM}",
             f"Canvas: {CANVAS_WIDTH}×{CANVAS_HEIGHT} pixels exactly, 3:2 landscape; no crop",
             f"Viewpoint: {anchor['viewpoint']}",
             f"Framing: {anchor['framing']}",

@@ -2,9 +2,10 @@
 
 ## Status and authority
 
-`catalogue-illustration-visual-standard-v1` is the single active visual contract for future OMA
-VERSTAS Catalogue illustration work. It recovers the accepted late V2/R4 factory presentation; it
-does not introduce a new art direction or reopen the completed illustration factory.
+`catalogue-illustration-visual-standard-v2` is the single active visual contract for future OMA
+VERSTAS Catalogue illustration work. It keeps the accepted late V2/R4 museum presentation while
+adopting the Owner's 2026-11-10 Saratov-line framing calibration. Historical v1 packets and media
+remain immutable.
 
 R7 is included in the next accumulated release through a new bounded provider-neutral integration.
 This visual standard is one versioned QA input to that contract, not generation authority and not a
@@ -52,8 +53,10 @@ media.
 - One complete, visually centred vehicle with balanced breathing room.
 - All bumpers, wheels, mirrors, overhangs, roof signs, beacons, antennas and service equipment must
   remain visible.
-- For ordinary passenger cars, start at 80–88% canvas width. Height follows the vehicle's natural
-  geometry and is generally 55–75%; accepted sedans and pickups may naturally occupy only 55–65%.
+- For ordinary passenger cars, target approximately **69% of canvas width** and **56% of canvas
+  height**. The automated advisory band is 65–73% width and 51–61% height.
+- The separate 4:3 Catalogue-card calibration is approximately 78% of card width and 56% of card
+  height. It is measured in the rendered UI and is not achieved by distorting the source raster.
 - Those percentages are calibration guidance, not blind hard-rejection thresholds. Vehicle type,
   genuine proportions and tall equipment take priority, but extreme whitespace, clipping and
   oversized subjects require review.
@@ -76,10 +79,11 @@ text-only packet. The implementation is
 `backend/src/scale_model_collection/catalogue_illustration_visual_standard.py`.
 
 ```text
-Canonical visual standard: catalogue-illustration-visual-standard-v1
+Canonical visual standard: catalogue-illustration-visual-standard-v2
+Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda
 Canvas: 1536×1024 pixels exactly, 3:2 landscape; no crop
 Viewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster
-Framing: one complete vehicle, visually centred; ordinary passenger-car starting target 80–88% canvas width and naturally determined 55–75% canvas height; never distort proportions to meet a numeric target; preserve all mirrors and service equipment
+Framing: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment
 Background: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation
 Lighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR
 Rendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like
@@ -97,7 +101,7 @@ Before this recovery, active prompt builders repeated similar but non-identical 
 | Previous active behavior                                                                                                              | Recovered behavior                                                                                           |
 | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `1536×1024 landscape preferred`                                                                                                       | exact 1536×1024 opaque 3:2 contract                                                                          |
-| V2 used approximately 78% width; no common height band                                                                                | shared 80–88% width guidance and natural 55–75% height calibration; height is never a distortion target      |
+| v1 recovered 80–88% width and natural 55–75% height calibration                                                                       | v2 applies the Owner's 69% × 56% canvas target and records the separate 78% × 56% 4:3 card calibration       |
 | R4 added orientation metadata but did not guarantee that the prompt contained the full style block                                    | R4 now carries the common version, style anchor, output specification and idempotently appended prompt block |
 | Text-only research duplicated weaker scene/framing wording                                                                            | text-only packets consume the same canonical style/output helpers                                            |
 | Technical QA accepted any raster with a minimum dimension of 768 and treated transparent or broadly neutral backgrounds as acceptable | factory imports now require the exact canvas and canonical ivory border/background                           |
@@ -137,7 +141,7 @@ sheet is:
 
 `artifacts/catalogue-recovery-saratov-continuation/visual-standard-audit-v1/catalogue-style-drift-contact-sheet-v1.jpg`
 
-The original v1 classification was produced before the corrected natural-height rule. The bounded
+The historical v1 classification was produced before the new Owner framing calibration. The bounded
 recalculation and local staging are recorded in
 [`CATALOGUE_RECOVERY_V2R4_CORRECTION.md`](CATALOGUE_RECOVERY_V2R4_CORRECTION.md) and
 `reference/catalogue/catalogue-v2r4-correction-v1.json`.
@@ -167,6 +171,11 @@ Future bounded generation must:
 4. record raster QA plus the structured manual visual assessment;
 5. preserve every prior attempt, checksum and moderation decision;
 6. stop for evidence review when style and identity evidence conflict.
+
+The active packet records both the version and the deterministic SHA-256 of the canonical JSON
+contract. The source master remains an opaque 1536×1024 PNG; normal Catalogue processing emits the
+public WebP derivative. A later standard never changes the version/checksum of an existing sealed
+packet.
 
 This document does not authorize a new batch, unrestricted planner, normalization run, media
 publication, production change, push or deployment.

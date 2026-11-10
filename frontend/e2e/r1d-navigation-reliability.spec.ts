@@ -290,7 +290,7 @@ test('route scrolling resets, restores history, and preserves Catalogue query po
     await login(context, ownerEmail);
     const page = await context.newPage();
     await page.goto(`${englishOrigin}/account`);
-    await expect(page.getByRole('heading', { name: 'Account' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
     const accountPosition = await scrollIntoPage(page, 500);
     await page.evaluate(() => {
       const catalogue = document.querySelector<HTMLAnchorElement>('a[href="/en/catalogue"]');
@@ -303,7 +303,7 @@ test('route scrolling resets, restores history, and preserves Catalogue query po
 
     await page.goBack();
     await expect(page).toHaveURL(`${englishOrigin}/account`);
-    await expect(page.getByRole('heading', { name: 'Account' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
     await expect
       .poll(() => page.evaluate(() => scrollY))
       .toBeGreaterThanOrEqual(accountPosition - 2);

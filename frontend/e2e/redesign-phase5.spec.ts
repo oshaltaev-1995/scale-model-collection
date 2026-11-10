@@ -62,7 +62,7 @@ test('Phase 5 community, public identity, and account surfaces stay coherent', a
   await capture(page, 'notifications-desktop.png');
 
   await page.goto(`${englishOrigin}/account`);
-  await expect(page.getByRole('heading', { name: 'Account' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
   await capture(page, 'account-desktop.png');
 
   await page.goto(`${englishOrigin}/privacy`);

@@ -64,7 +64,7 @@ test('not-found keeps the authenticated shell without exposing an error route as
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${englishOrigin}/account`);
-  await expect(page.getByRole('heading', { name: 'Account' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
   await expect(page.getByText('Your account', { exact: true })).toBeVisible();
   await expectAccessible(page);
   await capture(page, 'account-desktop-final.png');

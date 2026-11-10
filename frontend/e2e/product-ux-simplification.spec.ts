@@ -899,7 +899,7 @@ test('Collector Cabinet major routes remain coherent across desktop and mobile',
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(`${englishOrigin}/account`);
-  await expect(page.getByRole('heading', { name: 'Account' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Account', exact: true })).toBeVisible();
   await capture(page, 'account-1440.png');
 
   await page.goto(`${englishOrigin}/transfers`);

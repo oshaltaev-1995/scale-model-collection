@@ -51,6 +51,7 @@ test('first-item status stays in flow beside save feedback and editable details'
   await expect(savedStatus).toBeVisible();
   await expect(firstItemStatus).toBeVisible();
   await expectNoOverlap(firstItemStatus, savedStatus);
+  await capture(page, '00-first-item-status-en-dark-390.png');
   await acquisition.locator('summary').scrollIntoViewIfNeeded();
   await expect(acquisition.locator('summary')).toBeVisible();
   await expectNoOverflow(page);
@@ -294,6 +295,7 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await expect(viewer).toContainText('2 / 2');
   await expect.poll(() => secondDetailGrantRequests).toBe(2);
   await expectLoadedImages(viewer);
+  await capture(page, '03a-second-photo-recovered-en-light-768.png');
   await page.keyboard.press('ArrowLeft');
   await expect(viewer).toContainText('1 / 2');
   await expectLoadedImages(viewer);

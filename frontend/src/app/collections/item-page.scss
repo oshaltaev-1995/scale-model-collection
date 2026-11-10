@@ -1158,6 +1158,11 @@ app-item-page {
     z-index: 10;
   }
 
+  .flash.first-success[data-layout='flow'] {
+    position: static;
+    z-index: auto;
+  }
+
   .dialog-error {
     position: static;
   }

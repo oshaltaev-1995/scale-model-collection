@@ -11,6 +11,7 @@
     @if (firstSuccess()) {
       <section
         class="flash success first-success"
+        data-layout="flow"
         role="status"
         aria-labelledby="first-success-title"
       >
@@ -2809,6 +2810,6 @@
     [images]="photoViewerImages()"
     [initialId]="photoViewerMediaId()"
     (imageRefreshRequested)="refreshViewerImage($event)"
-    (closed)="photoViewerMediaId.set('')"
+    (closed)="closePhotoViewer()"
   />
 }

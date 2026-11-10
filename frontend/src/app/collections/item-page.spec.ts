@@ -2181,22 +2181,15 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
   it('keeps the first-item success notice in document flow', async () => {
     const params = new BehaviorSubject(convertToParamMap({ itemId: 'item-a' }));
     const queries = new BehaviorSubject(convertToParamMap({ firstSuccess: '1' }));
-    const { fixture } = await render(
-      baseItem,
-      true,
-      true,
-      false,
-      null,
-      {},
-      {},
-      true,
-      { paramMap: params, queryParamMap: queries },
-    );
+    const { fixture } = await render(baseItem, true, true, false, null, {}, {}, true, {
+      paramMap: params,
+      queryParamMap: queries,
+    });
     fixture.detectChanges();
 
     const notice = fixture.nativeElement.querySelector('.first-success') as HTMLElement;
     expect(notice).not.toBeNull();
-    expect(getComputedStyle(notice).position).toBe('static');
+    expect(notice.dataset['layout']).toBe('flow');
   });
 
   it('renews protected detail grants for every ready photo before opening the viewer', async () => {
@@ -2217,9 +2210,71 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
 
     expect(api.getMediaReadGrant).toHaveBeenCalledWith('media-a', 'detail');
     expect(api.getMediaReadGrant).toHaveBeenCalledWith('media-b', 'detail');
-    expect(page.media().map((row) => row.derivatives.find((value) => value.kind === 'detail')?.url))
-      .toEqual(['/fresh-media-a.webp', '/fresh-media-b.webp']);
+    expect(
+      page.media().map((row) => row.derivatives.find((value) => value.kind === 'detail')?.url),
+    ).toEqual(['/fresh-media-a.webp', '/fresh-media-b.webp']);
     expect(page.photoViewerMediaId()).toBe('media-a');
+  });
+
+  it('does not let an older viewer grant request replace a newer photo choice', async () => {
+    type Grant = {
+      media_id: string;
+      kind: string;
+      url: string;
+      expires_at: string;
+    };
+    const firstA = new Subject<Grant>();
+    const firstB = new Subject<Grant>();
+    const secondA = new Subject<Grant>();
+    const secondB = new Subject<Grant>();
+    const pending = new Map<string, Subject<Grant>[]>([
+      ['media-a', [firstA, secondA]],
+      ['media-b', [firstB, secondB]],
+    ]);
+    const getMediaReadGrant = vi.fn((mediaId: string) => pending.get(mediaId)!.shift()!);
+    const { fixture } = await render(baseItem, true, true, false, null, {
+      getMediaReadGrant,
+    });
+    const page = fixture.componentInstance as unknown as MediaHarness;
+
+    const olderOpen = page.openPhotoViewer(media[0]);
+    const newerOpen = page.openPhotoViewer(media[1]);
+    secondA.next({
+      media_id: 'media-a',
+      kind: 'detail',
+      url: '/second-a.webp',
+      expires_at: '2026-11-10T15:00:00Z',
+    });
+    secondA.complete();
+    secondB.next({
+      media_id: 'media-b',
+      kind: 'detail',
+      url: '/second-b.webp',
+      expires_at: '2026-11-10T15:00:00Z',
+    });
+    secondB.complete();
+    await newerOpen;
+
+    firstA.next({
+      media_id: 'media-a',
+      kind: 'detail',
+      url: '/obsolete-a.webp',
+      expires_at: '2026-11-10T14:00:00Z',
+    });
+    firstA.complete();
+    firstB.next({
+      media_id: 'media-b',
+      kind: 'detail',
+      url: '/obsolete-b.webp',
+      expires_at: '2026-11-10T14:00:00Z',
+    });
+    firstB.complete();
+    await olderOpen;
+
+    expect(page.photoViewerMediaId()).toBe('media-b');
+    expect(
+      page.media().map((row) => row.derivatives.find((value) => value.kind === 'detail')?.url),
+    ).toEqual(['/second-a.webp', '/second-b.webp']);
   });
 
   it('marks the selected thumbnail and recovers an expired detail grant only once', async () => {

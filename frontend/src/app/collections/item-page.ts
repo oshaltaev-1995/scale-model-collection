@@ -290,6 +290,7 @@ export class ItemPage implements OnInit, OnDestroy {
   } | null = null;
   private mediaPollAttempt = 0;
   private readonly mediaImageRecoveryAttempts = new Set<string>();
+  private photoViewerOpenGeneration = 0;
   private ownerImageRecoveryKey = '';
   private ownerProjectionRequired = false;
   private ownerImageRefreshGeneration = 0;
@@ -526,6 +527,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.media.set([]);
     this.selectedMediaId.set('');
     this.photoViewerMediaId.set('');
+    this.photoViewerOpenGeneration += 1;
     this.mediaLoading.set(true);
     this.mediaLoadError.set(false);
     this.mediaStillProcessing.set(false);
@@ -1802,9 +1804,67 @@ export class ItemPage implements OnInit, OnDestroy {
     const key = this.mediaImageKey(row.id, 'detail');
     this.mediaImageRecoveryAttempts.delete(key);
     this.failedMediaImages.update((failures) => ({ ...failures, [key]: false }));
+    if (!(await this.renewMediaDetailGrant(row, generation))) {
+      if (this.isCurrentEpisode(row.collection_item_id, generation)) {
+        this.mediaActionError.set($localize`:@@mediaReadError:Could not open this private photo.`);
+      }
+    }
+  }
+
+  protected async openPhotoViewer(row: ItemMedia | null): Promise<void> {
+    if (!row || row.processing_status !== 'ready') return;
+    const generation = this.itemEpisodeGeneration;
+    const openGeneration = ++this.photoViewerOpenGeneration;
+    this.selectedMediaId.set(row.id);
+    this.mediaActionError.set('');
+    const readyRows = this.media().filter((candidate) => candidate.processing_status === 'ready');
+    for (const candidate of readyRows) {
+      const key = this.mediaImageKey(candidate.id, 'detail');
+      this.mediaImageRecoveryAttempts.delete(key);
+      this.failedMediaImages.update((failures) => ({ ...failures, [key]: false }));
+    }
+    const renewed = await Promise.all(
+      readyRows.map((candidate) =>
+        this.renewMediaDetailGrant(candidate, generation, openGeneration),
+      ),
+    );
+    const selectedIndex = readyRows.findIndex((candidate) => candidate.id === row.id);
+    if (selectedIndex < 0 || !renewed[selectedIndex]) {
+      if (
+        openGeneration === this.photoViewerOpenGeneration &&
+        this.isCurrentEpisode(row.collection_item_id, generation)
+      ) {
+        this.mediaActionError.set($localize`:@@mediaReadError:Could not open this private photo.`);
+      }
+      return;
+    }
+    if (
+      openGeneration === this.photoViewerOpenGeneration &&
+      this.isCurrentEpisode(row.collection_item_id, generation) &&
+      this.photoViewerImages().some((image) => image.id === row.id)
+    ) {
+      this.photoViewerMediaId.set(row.id);
+    }
+  }
+
+  protected closePhotoViewer(): void {
+    this.photoViewerOpenGeneration += 1;
+    this.photoViewerMediaId.set('');
+  }
+
+  private async renewMediaDetailGrant(
+    row: ItemMedia,
+    generation: number,
+    viewerGeneration?: number,
+  ): Promise<boolean> {
     try {
       const grant = await firstValueFrom(this.api.getMediaReadGrant(row.id, 'detail'));
-      if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
+      if (
+        !this.isCurrentEpisode(row.collection_item_id, generation) ||
+        (viewerGeneration !== undefined && viewerGeneration !== this.photoViewerOpenGeneration)
+      ) {
+        return false;
+      }
       this.media.update((rows) =>
         rows.map((candidate) =>
           candidate.id === row.id
@@ -1819,22 +1879,9 @@ export class ItemPage implements OnInit, OnDestroy {
             : candidate,
         ),
       );
+      return true;
     } catch {
-      if (this.isCurrentEpisode(row.collection_item_id, generation)) {
-        this.mediaActionError.set($localize`:@@mediaReadError:Could not open this private photo.`);
-      }
-    }
-  }
-
-  protected async openPhotoViewer(row: ItemMedia | null): Promise<void> {
-    if (!row || row.processing_status !== 'ready') return;
-    const generation = this.itemEpisodeGeneration;
-    await this.selectPhoto(row);
-    if (
-      this.isCurrentEpisode(row.collection_item_id, generation) &&
-      this.photoViewerImages().some((image) => image.id === row.id)
-    ) {
-      this.photoViewerMediaId.set(row.id);
+      return false;
     }
   }
 

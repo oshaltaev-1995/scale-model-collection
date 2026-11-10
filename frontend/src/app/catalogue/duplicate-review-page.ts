@@ -11,9 +11,10 @@ import {
   CatalogueMergeService,
 } from '../core/catalogue-merge.service';
 import { AuthService } from '../core/auth.service';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 @Component({
-  imports: [FormsModule, KeyValuePipe, RouterLink],
+  imports: [FormsModule, KeyValuePipe, RouterLink, DialogFocusDirective],
   selector: 'app-duplicate-review-page',
   styleUrl: './duplicate-review-page.scss',
   templateUrl: './duplicate-review-page.html',

@@ -142,13 +142,11 @@
           } @else {
             <app-catalogue-media-placeholder variant="detail" />
           }
-          <p class="media-technical">
-            @if (item.selection; as selection) {
-              <span>{{ selection.processing_status }}</span>
-            } @else {
-              <span i18n="@@catalogueIllustrationNoSelectedMedia">No selected illustration</span>
-            }
-          </p>
+          @if (!item.selection) {
+            <p class="media-technical" i18n="@@catalogueIllustrationNoSelectedMedia">
+              No selected illustration
+            </p>
+          }
         </section>
 
         <section class="detail-copy">
@@ -236,6 +234,10 @@
                 </dd>
               </div>
               @if (item.selection; as selection) {
+                <div>
+                  <dt i18n="@@catalogueMediaAuditTechnicalState">Technical state</dt>
+                  <dd>{{ selection.processing_status }}</dd>
+                </div>
                 <div>
                   <dt i18n="@@catalogueIllustrationMediaId">Media ID</dt>
                   <dd>

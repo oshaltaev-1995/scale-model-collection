@@ -212,6 +212,14 @@ describe('DuplicateReviewPage', () => {
     fixture.detectChanges();
     await new Promise((resolve) => setTimeout(resolve));
     expect(root.querySelector('#merge-confirm-action')).toBe(document.activeElement);
+    const dialogButtons = root.querySelectorAll<HTMLButtonElement>('[role="dialog"] button');
+    dialogButtons[1].focus();
+    dialogButtons[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(dialogButtons[0]);
+    dialogButtons[0].dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+    );
+    expect(document.activeElement).toBe(dialogButtons[1]);
     root
       .querySelector<HTMLElement>('[role="dialog"]')
       ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

@@ -12,10 +12,11 @@
       } @else {
         <app-catalogue-media-placeholder />
       }
-      <p>{{ media.source }} · {{ media.status ?? media.qa_recommendation }}</p>
+      <p>{{ statusLabel(media) }}</p>
       <details class="inline-technical">
         <summary i18n="@@catalogueIllustrationTechnicalDetails">Technical details</summary>
         <code>{{ media.id }}</code>
+        <p>{{ media.source }} · {{ media.status ?? media.qa_recommendation }}</p>
       </details>
       @if (canSelect(media)) {
         <button

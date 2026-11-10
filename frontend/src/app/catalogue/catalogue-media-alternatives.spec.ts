@@ -27,6 +27,7 @@ describe('CatalogueMediaAlternatives', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('img')).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Preview unavailable');
+    expect(fixture.nativeElement.querySelector('article > p').textContent).toBe('Approved');
     expect(fixture.nativeElement.textContent).toContain('Select this candidate');
     fixture.componentRef.setInput('entries', [{ ...entry, url: '/protected/thumbnail-b' }]);
     fixture.detectChanges();

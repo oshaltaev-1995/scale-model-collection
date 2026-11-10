@@ -388,6 +388,7 @@ app-transfers-page {
 
   .preview-detail-row > td {
     background: color-mix(in srgb, var(--smc-surface-subtle) 55%, var(--smc-surface));
+    max-width: none;
     padding: 1rem;
   }
 

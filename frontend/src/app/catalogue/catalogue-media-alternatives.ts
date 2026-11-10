@@ -26,6 +26,22 @@ export class CatalogueMediaAlternatives {
     return entry.url ?? '';
   }
 
+  protected statusLabel(entry: CatalogueIllustrationMediaHistoryEntry): string {
+    if (!entry.status) return $localize`:@@catalogueIllustrationSourceFactory:Factory candidate`;
+    return {
+      awaiting_upload: $localize`:@@catalogueMediaStatusAwaiting:Awaiting upload`,
+      quarantined: $localize`:@@catalogueMediaStatusQuarantined:Processing queued`,
+      processing: $localize`:@@catalogueMediaStatusProcessing:Processing`,
+      pending_review: $localize`:@@catalogueMediaStatusPending:Pending review`,
+      approved: $localize`:@@catalogueMediaStatusApproved:Approved`,
+      rejected: $localize`:@@catalogueMediaStatusRejected:Rejected`,
+      withdrawn: $localize`:@@catalogueMediaStatusWithdrawn:Withdrawn`,
+      hidden: $localize`:@@catalogueMediaStatusHidden:Hidden / unpublished`,
+      duplicate: $localize`:@@catalogueMediaStatusDuplicate:Exact duplicate`,
+      failed: $localize`:@@catalogueMediaStatusFailed:Processing failed`,
+    }[entry.status];
+  }
+
   protected canSelect(entry: CatalogueIllustrationMediaHistoryEntry): boolean {
     return (
       this.owner &&

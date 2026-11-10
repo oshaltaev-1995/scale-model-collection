@@ -80,6 +80,29 @@ describe('CommunityDetailPage', () => {
     expect(commentTime?.dateTime).toBe(comment.created_at);
     expect(commentTime?.textContent).not.toContain('2026-10-18T14:12:23.331039Z');
 
+    const root = fixture.nativeElement as HTMLElement;
+    const reportTrigger = [...root.querySelectorAll<HTMLButtonElement>('.comment button')].find(
+      (button) => button.textContent?.trim() === 'Report',
+    )!;
+    reportTrigger.focus();
+    reportTrigger.click();
+    fixture.detectChanges();
+    const reportDialog = root.querySelector<HTMLElement>('[role="dialog"]')!;
+    const firstControl = reportDialog.querySelector<HTMLSelectElement>('select')!;
+    const cancelReport = [...reportDialog.querySelectorAll<HTMLButtonElement>('button')].at(-1)!;
+    expect(document.activeElement).toBe(firstControl);
+    cancelReport.focus();
+    cancelReport.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(firstControl);
+    firstControl.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+    );
+    expect(document.activeElement).toBe(cancelReport);
+    cancelReport.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(root.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(reportTrigger);
+
     const deleteButton: HTMLButtonElement = fixture.nativeElement.querySelector('.danger-action');
     deleteButton.click();
     await fixture.whenStable();

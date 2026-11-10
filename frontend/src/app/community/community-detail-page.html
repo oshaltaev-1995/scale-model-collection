@@ -207,10 +207,12 @@
 
     @if (reportTarget()) {
       <section
+        appDialogFocus
         class="report-panel ui-surface"
         role="dialog"
         aria-modal="true"
         aria-labelledby="community-report-heading"
+        (keydown.escape)="reportTarget.set(null)"
       >
         <h2 id="community-report-heading" i18n="@@communityReportHeading">Report content</h2>
         <p i18n="@@communityReportIntro">Tell the moderation team what needs attention.</p>

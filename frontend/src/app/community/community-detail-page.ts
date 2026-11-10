@@ -14,6 +14,7 @@ import {
 import { CommunityPostCard } from './community-post-card';
 import { SavedReturnLink } from '../ui/saved-return-link';
 import { SocialReturnLink } from '../ui/social-return-link';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 type DetailLoad = { post: CommunityPost; error: null } | { post: null; error: string };
 
@@ -25,6 +26,7 @@ type DetailLoad = { post: CommunityPost; error: null } | { post: null; error: st
     RouterLink,
     SavedReturnLink,
     SocialReturnLink,
+    DialogFocusDirective,
   ],
   selector: 'app-community-detail-page',
   styleUrl: './community-detail-page.scss',

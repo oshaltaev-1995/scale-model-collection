@@ -5,8 +5,10 @@ import {
   CatalogueBatchPublicationItem,
   CatalogueIllustrationBatchPreview,
 } from '../core/catalogue-media.service';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 @Component({
+  imports: [DialogFocusDirective],
   selector: 'app-catalogue-batch-publication-panel',
   styleUrl: './catalogue-batch-publication-panel.scss',
   templateUrl: './catalogue-batch-publication-panel.html',

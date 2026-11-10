@@ -515,6 +515,17 @@ describe('CatalogueMediaReviewPage', () => {
     expect(root.querySelector('[role="dialog"]')?.textContent).toContain(
       'Every model receives an independent, verified result.',
     );
+    const confirmation = root.querySelector<HTMLElement>('[role="dialog"]')!;
+    const confirmationButtons = confirmation.querySelectorAll<HTMLButtonElement>('button');
+    confirmationButtons[1].focus();
+    confirmationButtons[1].dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }),
+    );
+    expect(document.activeElement).toBe(confirmationButtons[0]);
+    confirmationButtons[0].dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+    );
+    expect(document.activeElement).toBe(confirmationButtons[1]);
     root.querySelector<HTMLButtonElement>('#batch-confirm-publish')?.click();
     fixture.detectChanges();
 

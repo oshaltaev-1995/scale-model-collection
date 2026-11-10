@@ -2217,12 +2217,12 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
   });
 
   it('does not let an older viewer grant request replace a newer photo choice', async () => {
-    type Grant = {
+    interface Grant {
       media_id: string;
       kind: string;
       url: string;
       expires_at: string;
-    };
+    }
     const firstA = new Subject<Grant>();
     const firstB = new Subject<Grant>();
     const secondA = new Subject<Grant>();

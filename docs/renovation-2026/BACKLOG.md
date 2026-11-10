@@ -407,3 +407,18 @@ before/after mutation log.
 - Saved records in both stores remain preserved; Wishlist intent stays separate under PRD-17.
 - Owner-observed working profiles, follows, feed, reactions, comments, DMs, and Community saves are
   regression inputs, not blanket `PASS` claims.
+
+## PROD-UAT-CORRECTIVE-20261110 release residuals
+
+- AUD8-001 and AUD8-002 are closed locally at tested source `7e22d817...`; production closure
+  requires exact deployed-SHA regression, including Opera GX if that browser is actually available.
+- The R7 pilot's corrected master is complete and published only in the isolated fixture, but its
+  64.06% × 44.53% framing remains an explicit visual-review result below the v2 advisory band. It is
+  not a reason to regenerate or mutate any production Catalogue image.
+- The R7 durable job remained `running` after the separately completed normal Catalogue product
+  decisions. Future orchestration-state closeout is not inferred in this corrective release.
+- Qualified review is still required before enabling `For You` for a person known to be in the EU;
+  Community default-off remains the fail-closed operational boundary.
+- Eleven moderate development-tool npm findings remain accepted for this release and must be
+  reconsidered before the next release. Production dependency audits are clean.
+- Physical-device, packaged-native and assistive-technology acceptance remain `NOT TESTED` here.

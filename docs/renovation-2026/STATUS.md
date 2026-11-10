@@ -2639,3 +2639,21 @@ candidate and not ready to deploy. A later accumulated gate must bind an exact i
 verify current production SHA, confirm backup/rollback readiness, receive explicit gate/deployment
 authorization, and include post-deploy production smoke. A confirmed critical security incident
 may be proposed separately as a hotfix but cannot bypass those explicit approvals.
+
+## 2026-11-10 production UAT corrective candidate
+
+The deployed release `4657494ebbe8d03207773a08d5a0045e2716a175` completed its controlled
+deployment, while subsequent Owner production UAT remained historical `PARTIAL`. The bounded
+`PROD-UAT-CORRECTIVE-20261110` package closes local reproductions of AUD8-001 and AUD8-002, aligns
+the current privacy notice with verified processing, and completes one rights-qualified isolated
+operator-assisted R7 pilot without automatic publication.
+
+Tested local application/browser source `7e22d817...` passes full backend `2362/2362` plus four
+explicit skips, Angular `790/790`, RU/EN `3852/3852`, full E2E `186 passed / 62 explicit skipped`,
+and the separately executed real corrective browser `2/2`. Alembic remains sole/current
+`20261108_0077`; production dependencies have zero known findings and the current full npm audit
+has 11 moderate development-tool findings.
+
+Status is local `PASS` pending exact-SHA GitHub CI, immutable image release/scans, fresh verified
+backup/restore and the separately authorized controlled production cutover. The old UAT is not
+rewritten. Production still runs the baseline until those gates complete.

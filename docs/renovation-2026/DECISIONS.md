@@ -1198,3 +1198,25 @@ state, while later sections and the current release report document live product
 storage, backup, and email decisions. The release report is newer current-state evidence, but it
 does not outrank `DEPLOYMENT.md` under `AGENTS.md`. The contradiction should be stopped/reported and
 reconciled in a dedicated documentation package without silently rewriting history.
+
+## PROD-UAT-CORRECTIVE-20261110 decisions
+
+- The historical 2026-11-10 production UAT keeps its `PARTIAL` verdict. A new local PASS never
+  rewrites that evidence and production closure requires a new deployed regression.
+- The first-item success status is persistent but belongs in normal document flow; only transient
+  success feedback may use the shared sticky presentation.
+- Opening the private-photo viewer requires current protected detail grants for every Ready image
+  in that exact carousel. Grant refresh does not broaden Owner authorization or expose originals.
+- Privacy Policy version `2026-11-10` records the verified Russia-based operator facts and current
+  processing. Terms and dissemination-consent versions remain unchanged. `For You` is a concrete
+  Article 3(2)(b) risk boundary for a person known to be in the EU and requires qualified review
+  before enablement for that person.
+- `catalogue-illustration-visual-standard-v2` is the forward visual authority. The source master is
+  opaque 1536×1024 PNG; normal Catalogue processing emits public WebP derivatives. Numeric framing
+  is advisory and a below-band result must be recorded as review rather than promoted to PASS.
+- `smc-r7-order` is accepted as a narrow Owner-authenticated preparation entry point. It stops at
+  an exact interactive handoff and grants no provider, Reviewer, worker or service identity Owner
+  product authority. Manual upload remains an independent fallback.
+- The current 11 moderate npm findings are development-tooling residuals accepted only for this
+  corrective release, with mandatory review before the next release; zero Critical/High image
+  findings and clean production dependency audits remain release gates.

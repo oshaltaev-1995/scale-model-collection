@@ -40,8 +40,10 @@ test('first-item status stays in flow beside save feedback and editable details'
 
   await page.setViewportSize({ width: 390, height: 844 });
   await setTheme(page, 'dark');
+  const editButton = page.getByRole('button', { name: 'Edit', exact: true });
+  await expect(editButton).toBeVisible();
   await capture(page, '00-first-item-banner-en-dark-390.png');
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await editButton.click();
   const acquisition = page.locator('details.edit-disclosure').filter({
     has: page.getByText('Acquisition', { exact: true }),
   });

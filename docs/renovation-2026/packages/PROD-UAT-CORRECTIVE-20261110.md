@@ -136,3 +136,7 @@ protected deployment record outcome is `committed`.
 - Run report: [2026-11-10-PROD-UAT-CORRECTIVE.md](../reports/2026-11-10-PROD-UAT-CORRECTIVE.md)
 - Operator runbook: [R7 operator-assisted image order](../design/R7-operator-assisted-image-order.md)
 - Evidence index: [PROD-UAT-CORRECTIVE-20261110 evidence](../evidence/PROD-UAT-CORRECTIVE-20261110-evidence-index.md)
+- Final sanitized archive:
+  `artifacts/renovation-2026/PROD-UAT-CORRECTIVE-20261110-FINAL-evidence.zip`, SHA-256
+  `32848ec59b3c65ffc8e293c82911c48791bc774d7f31892a3091eff2055c6d20`, extraction verification
+  `148/148 PASS`.

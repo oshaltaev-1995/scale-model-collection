@@ -166,6 +166,13 @@ disk stayed within the existing host thresholds.
 The protected deployment record was written by the exact backend image and has SHA-256
 `832e3fdcd4de88daceaf624a38c2b0cae0f2d52bb2a746f754998c5e616651b4` with outcome `committed`.
 
+The sanitized final evidence archive is
+`artifacts/renovation-2026/PROD-UAT-CORRECTIVE-20261110-FINAL-evidence.zip`, SHA-256
+`32848ec59b3c65ffc8e293c82911c48791bc774d7f31892a3091eff2055c6d20`. Its documentation snapshot
+is `71bd7338ed9fccda9dc3d58d1286917069753bba`; all `148/148` payload hashes passed after a separate
+extraction. The final documentation commit only records this already-built archive identity and is
+intentionally outside the non-circular payload.
+
 ## Visual evidence and cleanup
 
 The original screenshots cover 320/390/768/1440 CSS px, RU/EN and Light/Dark. The two primary

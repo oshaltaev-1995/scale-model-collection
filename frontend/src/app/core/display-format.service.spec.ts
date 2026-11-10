@@ -49,4 +49,41 @@ describe('DisplayFormatService', () => {
     expect(en).not.toBe(iso);
     expect(ru).not.toBe(iso);
   });
+
+  it('localizes only a standard date rendering that agrees with its structured precision', () => {
+    const exact = {
+      start: '2026-08-25',
+      end: '2026-08-25',
+      precision: 'exact_day' as const,
+      display_text: '25 августа 2026 г.',
+    };
+    expect(service('en').historicalDate(exact)).toBe('25 August 2026');
+    expect(service('en').historicalDate({ ...exact, display_text: '25.08.2026' })).toBe(
+      '25 August 2026',
+    );
+    expect(
+      service('en').historicalDate({ ...exact, precision: 'year', display_text: '2026 г.' }),
+    ).toBe('2026');
+    expect(
+      service('en').historicalDate({
+        start: '1979-11-01',
+        end: '1979-11-30',
+        precision: 'month',
+        display_text: 'ноябрь 1979 г.',
+      }),
+    ).toBe('November 1979');
+    expect(
+      service('en').historicalDate({ ...exact, display_text: 'Дата со слов продавца: 25 августа' }),
+    ).toBe('Дата со слов продавца: 25 августа');
+    expect(service('en').historicalDate({ ...exact, display_text: '26 августа 2026 г.' })).toBe(
+      '26 августа 2026 г.',
+    );
+    expect(
+      service('en').historicalDate({
+        ...exact,
+        precision: 'approximate',
+        display_text: 'ок. августа 2026',
+      }),
+    ).toBe('ок. августа 2026');
+  });
 });

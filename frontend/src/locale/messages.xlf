@@ -29482,6 +29482,18 @@
       <trans-unit id="r7ReviewWorkspaceIntro" datatype="html"><source>Review controlled-recovery candidates and keep the Owner decision explicit.</source></trans-unit>
       <trans-unit id="r7ReviewWorkspaceTitle" datatype="html"><source>Prepared candidate review</source></trans-unit>
       <trans-unit id="r7ReviewWorkspaceView" datatype="html"><source>Prepared candidates</source></trans-unit>
+      <trans-unit id="catalogueChangeLink" datatype="html"><source>Change Catalogue link</source></trans-unit>
+      <trans-unit id="catalogueLinkItem" datatype="html"><source>Link to Catalogue</source></trans-unit>
+      <trans-unit id="exchangeLegalRequired" datatype="html"><source>Review and confirm the current Terms and Privacy Policy to use Exchange.</source></trans-unit>
+      <trans-unit id="exchangeReviewDocuments" datatype="html"><source>Review documents</source></trans-unit>
+      <trans-unit id="exchangeReturnToItem" datatype="html"><source>Return to item</source></trans-unit>
+      <trans-unit id="catalogueReplaceImage" datatype="html"><source>Replace image</source></trans-unit>
+      <trans-unit id="catalogueAddImage" datatype="html"><source>Add image</source></trans-unit>
+      <trans-unit id="catalogueSearchLoading" datatype="html"><source>Searching Catalogue…</source></trans-unit>
+      <trans-unit id="catalogueSearchEmpty" datatype="html"><source>No models found. Try another name or article.</source></trans-unit>
+      <trans-unit id="r7ReviewPreparedOnly" datatype="html"><source>This queue contains candidates prepared through the R7 workflow.</source></trans-unit>
+      <trans-unit id="r7ReviewManualImages" datatype="html"><source>View manual uploads in Images</source></trans-unit>
+      <trans-unit id="catalogueWorkspaceBackToModel" datatype="html"><source>Back to model</source></trans-unit>
     </body>
   </file>
 </xliff>

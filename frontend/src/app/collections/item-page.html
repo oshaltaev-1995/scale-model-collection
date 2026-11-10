@@ -338,6 +338,20 @@
           }
         </dl>
         <div class="item-actions">
+          @if (!current.deleted_at && !current.archived_at) {
+            <button
+              type="button"
+              data-catalogue-link-action
+              [disabled]="catalogueLoading()"
+              (click)="focusCatalogueSearch()"
+            >
+              @if (current.catalogue_item_id) {
+                <span i18n="@@catalogueChangeLink">Change Catalogue link</span>
+              } @else {
+                <span i18n="@@catalogueLinkItem">Link to Catalogue</span>
+              }
+            </button>
+          }
           @if (!current.deleted_at) {
             <button
               class="primary"
@@ -599,9 +613,22 @@
             } @else if (exchangeLoadError()) {
               <div class="inline-error exchange-feedback" role="alert">
                 <span>{{ exchangeLoadError() }}</span>
-                <button type="button" (click)="retryExchangeState()" i18n="@@retryAction">
-                  Retry
-                </button>
+                @if (exchangeLegalRequired()) {
+                  <a
+                    routerLink="/account"
+                    [queryParams]="{
+                      exchangeItem: current.id,
+                      returnContext: returnContextKey() || null,
+                    }"
+                    fragment="legal-title"
+                    i18n="@@exchangeReviewDocuments"
+                    >Review documents</a
+                  >
+                } @else {
+                  <button type="button" (click)="retryExchangeState()" i18n="@@retryAction">
+                    Retry
+                  </button>
+                }
               </div>
             } @else if (exchangeState(); as state) {
               <div
@@ -797,7 +824,7 @@
             Unlink
           </button>
         }
-      } @else if (!catalogueError()) {
+      } @else {
         <p class="hint" i18n="@@catalogueNotLinked">Not linked</p>
         @if (!current.archived_at && !current.deleted_at) {
           @if (catalogueSuggestions().length) {
@@ -864,56 +891,65 @@
           } @else {
             <p class="hint" i18n="@@catalogueNoSuggestions">No reliable suggestions found.</p>
           }
-          <form class="catalogue-search" (ngSubmit)="searchCatalogue()">
-            <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
-              >Search Catalogue manually</label
+        }
+      }
+      @if (!current.archived_at && !current.deleted_at && !catalogueLoading()) {
+        <form class="catalogue-search" (ngSubmit)="searchCatalogue()">
+          <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
+            >Search Catalogue manually</label
+          >
+          <span class="catalogue-search-row">
+            <input
+              id="catalogue-search"
+              name="catalogueSearch"
+              [(ngModel)]="catalogueSearchQuery"
+              type="search"
+              maxlength="200"
+              i18n-placeholder="@@catalogueManualSearchPlaceholder"
+              placeholder="Model, article or alias"
+            />
+            <button
+              type="submit"
+              [disabled]="catalogueSearchLoading() || !catalogueSearchQuery.trim()"
+              i18n="@@searchAction"
             >
-            <span class="catalogue-search-row">
-              <input
-                id="catalogue-search"
-                name="catalogueSearch"
-                [(ngModel)]="catalogueSearchQuery"
-                type="search"
-                maxlength="200"
-                i18n-placeholder="@@catalogueManualSearchPlaceholder"
-                placeholder="Model, article or alias"
-              />
-              <button
-                type="submit"
-                [disabled]="catalogueSearchLoading() || !catalogueSearchQuery.trim()"
-                i18n="@@searchAction"
-              >
-                Search
-              </button>
-            </span>
-          </form>
-          @if (catalogueSearchResults().length) {
-            <ul class="catalogue-candidates catalogue-search-results">
-              @for (result of catalogueSearchResults(); track result.id) {
-                <li>
-                  @if (result.primary_image; as primary) {
-                    <img class="catalogue-thumbnail" [src]="primary.url" [alt]="primary.alt_text" />
-                    @if (primary.content_kind === 'prototype_illustration') {
-                      <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
-                        >Catalogue illustration</span
-                      >
-                    }
-                  } @else {
-                    <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true">◇</span>
+              Search
+            </button>
+          </span>
+        </form>
+        @if (catalogueSearchLoading()) {
+          <p role="status" i18n="@@catalogueSearchLoading">Searching Catalogue…</p>
+        } @else if (catalogueSearchCompleted() && !catalogueSearchResults().length) {
+          <p role="status" i18n="@@catalogueSearchEmpty">
+            No models found. Try another name or article.
+          </p>
+        }
+        @if (catalogueSearchResults().length) {
+          <ul class="catalogue-candidates catalogue-search-results">
+            @for (result of catalogueSearchResults(); track result.id) {
+              <li>
+                @if (result.primary_image; as primary) {
+                  <img class="catalogue-thumbnail" [src]="primary.url" [alt]="primary.alt_text" />
+                  @if (primary.content_kind === 'prototype_illustration') {
+                    <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
+                      >Catalogue illustration</span
+                    >
                   }
-                  <strong>{{ catalogueReferenceLabel(result) }}</strong>
-                  <button
-                    type="button"
-                    (click)="confirmCatalogue(result.id)"
-                    [disabled]="cataloguePending()"
-                    i18n="@@catalogueConfirmAction"
-                  >
-                    Link reference
-                  </button>
-                </li>
-              }
-            </ul>
-          }
+                } @else {
+                  <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true">◇</span>
+                }
+                <strong>{{ catalogueReferenceLabel(result) }}</strong>
+                <button
+                  type="button"
+                  (click)="confirmCatalogue(result.id)"
+                  [disabled]="cataloguePending()"
+                  i18n="@@catalogueConfirmAction"
+                >
+                  Link reference
+                </button>
+              </li>
+            }
+          </ul>
         }
       }
       @if (catalogueError()) {

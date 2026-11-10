@@ -77,7 +77,7 @@ test('real Owner queue represents five honest states and previews a bounded subs
   await page.reload();
   await expect(page.getByText(/Selected:\s*2/u)).toBeVisible();
   await expect(page.locator('.review-card')).toHaveCount(5);
-  await page.getByLabel('Appearance').selectOption('dark');
+  await page.locator('app-theme-selector [data-theme-choice="dark"]:visible').first().click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.setViewportSize({ width: 768, height: 1024 });
   await expectNoOverflow(page);

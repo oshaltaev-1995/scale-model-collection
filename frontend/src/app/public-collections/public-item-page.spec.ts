@@ -171,6 +171,12 @@ describe('PublicItemPage', () => {
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('Москвич-408');
     expect(text).toContain('Collector 43');
+    expect(text).toContain('Excellent');
+    expect(
+      [...fixture.nativeElement.querySelectorAll('dd')].map((node: Element) =>
+        node.textContent?.trim(),
+      ),
+    ).not.toContain('excellent');
     const image = fixture.nativeElement.querySelector('.image-frame img') as HTMLImageElement;
     expect(image.getAttribute('src')).toBe('https://media.invalid/catalogue-detail.webp');
     expect(image.getAttribute('width')).toBe('1600');

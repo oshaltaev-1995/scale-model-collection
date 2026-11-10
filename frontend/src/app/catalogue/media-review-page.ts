@@ -35,6 +35,7 @@ import {
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { CatalogueBatchPublicationPanel } from './catalogue-batch-publication-panel';
 import { CatalogueMediaAuditPanel } from './catalogue-media-audit-panel';
 import { CatalogueMediaAlternatives } from './catalogue-media-alternatives';
@@ -53,6 +54,7 @@ const SARATOV_MAKER_VALUE = 'group:saratov-lineage';
     CatalogueMediaQueueSummary,
     CatalogueMediaReviewGrid,
     FormsModule,
+    InfoDisclosure,
     R7ReviewPanel,
     RouterLink,
   ],

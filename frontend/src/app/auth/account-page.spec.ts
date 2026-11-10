@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
@@ -94,6 +94,31 @@ describe('AccountPage', () => {
     fixture.detectChanges();
     expect(acceptCurrentLegalDocuments).toHaveBeenCalledTimes(1);
     expect(root.textContent).toContain('accepted the current Terms');
+  });
+
+  it('returns to the exact item only after explicit legal confirmation', async () => {
+    fixture.destroy();
+    const query = TestBed.inject(ActivatedRoute).snapshot.queryParamMap;
+    vi.spyOn(query, 'get').mockImplementation((key) =>
+      key === 'exchangeItem' ? 'item-return' : key === 'returnContext' ? 'context-return' : null,
+    );
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    fixture = TestBed.createComponent(AccountPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(navigate).not.toHaveBeenCalled();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLInputElement>('[name="acceptTerms"]')!.click();
+    root.querySelector<HTMLInputElement>('[name="acknowledgePrivacy"]')!.click();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('.legal-acceptance-card .primary-action')!.click();
+    fixture.detectChanges();
+    expect(navigate).toHaveBeenCalledWith(['/items', 'item-return'], {
+      queryParams: { returnContext: 'context-return' },
+      fragment: 'item-exchange-heading',
+    });
+    vi.restoreAllMocks();
   });
 
   it('exposes the verified privacy contact for export, correction, and account deletion', () => {

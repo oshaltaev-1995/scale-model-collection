@@ -95,6 +95,11 @@
             <span aria-hidden="true"> · </span>
             <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
           </p>
+          @if (exchangeReturnItem) {
+            <button type="button" (click)="returnToExchange()" i18n="@@exchangeReturnToItem">
+              Return to item
+            </button>
+          }
         } @else {
           <p i18n="@@accountLegalRequired">
             Review and accept the current documents before using Closed Alpha social features.

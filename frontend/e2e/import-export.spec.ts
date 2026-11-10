@@ -472,7 +472,7 @@ test('phone import maps a non-first header, previews normalized rows, and applie
   await page.setViewportSize({ width: 390, height: 844 });
   await capturePhase4(page, 'import-export-mobile.png');
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.getByLabel('Appearance').selectOption('dark');
+  await page.locator('app-theme-selector [data-theme-choice="dark"]:visible').first().click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await capturePhase4(page, 'import-export-desktop-dark.png');
   await page.setViewportSize({ width: 390, height: 844 });
@@ -1120,7 +1120,10 @@ test('phone export history distinguishes load failure and resumes an active job'
 }) => {
   await mockSession(page);
   let detailRequests = 0;
-  type ExportListResponse = { status: number; body: string };
+  interface ExportListResponse {
+    status: number;
+    body: string;
+  }
   const controlledResponse = () => {
     let markRequested!: () => void;
     let respond!: (value: ExportListResponse) => void;

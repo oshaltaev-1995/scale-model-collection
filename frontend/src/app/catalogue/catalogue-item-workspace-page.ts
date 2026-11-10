@@ -139,6 +139,15 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected readonly brands = signal<CatalogueBrand[]>([]);
   protected readonly scales = signal<CatalogueScale[]>([]);
   @ViewChild('candidateStrip') private candidateStrip?: ElementRef<HTMLElement>;
+  @ViewChild('uploadInput') set uploadInput(element: ElementRef<HTMLInputElement> | undefined) {
+    if (!element || !this.uploadEntryPending) return;
+    this.uploadEntryPending = false;
+    queueMicrotask(() => {
+      if (this.destroyed || !element.nativeElement.isConnected) return;
+      element.nativeElement.scrollIntoView?.({ block: 'center' });
+      element.nativeElement.focus({ preventScroll: true });
+    });
+  }
 
   protected itemId = '';
   protected returnUrl = '/catalogue/manage';
@@ -185,6 +194,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   private destroyed = false;
   private viewGeneration = 0;
   private routeIdentity: string | null = null;
+  private uploadEntryPending = false;
   private transitioningCreatedItemId: string | null = null;
   private readonly subscriptions = new Subscription();
 
@@ -200,6 +210,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
                 : (params.get('catalogueItemId') ?? ''),
             history: query.get('history') === '1',
             candidate: query.get('candidate') ?? '',
+            upload: query.get('image') === 'upload',
             returnUrl: this.safeReturnUrl(query.get('return')),
           })),
           distinctUntilChanged(
@@ -207,6 +218,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
               left.itemId === right.itemId &&
               left.history === right.history &&
               left.candidate === right.candidate &&
+              left.upload === right.upload &&
               left.returnUrl === right.returnUrl,
           ),
         )
@@ -1204,6 +1216,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     itemId: string;
     history: boolean;
     candidate: string;
+    upload: boolean;
     returnUrl: string;
   }): void {
     if (this.destroyed) return;
@@ -1216,6 +1229,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.openHistoryInitially = state.history;
 
     if (!identityChanged) {
+      if (state.upload && this.isOwner()) {
+        this.uploadEntryPending = true;
+        this.showUpload.set(true);
+      }
       if (historyChanged && state.history && !this.initialTimeline()) {
         this.loadHistoryEntry(state.candidate || undefined, false);
       } else if (candidateChanged) {
@@ -1238,6 +1255,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.routeIdentity = state.itemId;
     this.itemId = state.itemId;
     if (!createdTransition) this.resetItemView();
+    if (state.upload && this.isOwner()) {
+      this.uploadEntryPending = true;
+      this.showUpload.set(true);
+    }
 
     if (!this.itemId) {
       if (!this.isOwner()) {

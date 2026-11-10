@@ -125,7 +125,7 @@ test('real stale conflict, reviewed retry and lost-response recovery preserve ex
   await expectImageBytes(firstPublic.context, firstPublic.manufacturer.logo_url ?? '');
   await firstPublic.context.close();
 
-  await page.getByLabel('Appearance').selectOption('dark');
+  await page.locator('app-theme-selector [data-theme-choice="dark"]:visible').first().click();
   await page.setViewportSize({ width: 768, height: 1024 });
   const reviewedReplacement = await syntheticLogo(page, 'REVIEWED', '#233d48', '#a6c3bf');
   await openEditorWithGeneratedLogo(

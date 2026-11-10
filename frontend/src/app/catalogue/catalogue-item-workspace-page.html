@@ -1,7 +1,11 @@
 <section class="item-workspace">
   <button class="back-link" type="button" (click)="back()">
     <span aria-hidden="true">←</span>
-    <span i18n="@@catalogueWorkspaceBack">Back to Catalogue records</span>
+    @if (returnUrl.startsWith('/catalogue/items/')) {
+      <span i18n="@@catalogueWorkspaceBackToModel">Back to model</span>
+    } @else {
+      <span i18n="@@catalogueWorkspaceBack">Back to Catalogue records</span>
+    }
   </button>
 
   <header class="workspace-header">
@@ -667,7 +671,11 @@
         </div>
 
         @if (showUpload() && isOwner()) {
-          <section class="ui-surface upload-panel" aria-labelledby="workspace-upload-title">
+          <section
+            id="workspace-upload-panel"
+            class="ui-surface upload-panel"
+            aria-labelledby="workspace-upload-title"
+          >
             <div class="section-heading">
               <div>
                 <p class="eyebrow" i18n="@@catalogueWorkspaceUploadEyebrow">Image editor</p>
@@ -703,6 +711,7 @@
                 <label for="workspace-file">
                   <span i18n="@@catalogueWorkspaceFile">JPEG, PNG or WebP · up to 20 MiB</span>
                   <input
+                    #uploadInput
                     id="workspace-file"
                     name="workspaceFile"
                     type="file"

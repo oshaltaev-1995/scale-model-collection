@@ -154,7 +154,7 @@ test('Owner performs one real merge and the public survivor image remains valid'
   await expectNoOverflow(page);
   await capture(page, '08-item-workspace-after-css-en-light-1440.png');
 
-  await page.getByLabel('Appearance').selectOption('dark');
+  await page.locator('app-theme-selector [data-theme-choice="dark"]:visible').first().click();
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto(`${englishOrigin}/catalogue/media-review?q=R2D2A%20Merge%20Success`);
   await expect(page.locator('.review-card')).toHaveCount(2);
@@ -174,7 +174,7 @@ test('Owner performs one real merge and the public survivor image remains valid'
   await expectNoOverflow(page);
   await capture(page, '01-owner-selection-en-light-1440.png');
 
-  await page.getByLabel('Appearance').selectOption('dark');
+  await page.locator('app-theme-selector [data-theme-choice="dark"]:visible').first().click();
   await previewPair(page);
   const preview = page.locator('[aria-labelledby="preview-heading"]');
   await expect(preview.locator('.record-image img')).toHaveCount(2);

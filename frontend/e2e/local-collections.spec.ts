@@ -64,8 +64,8 @@ for (const [locale, origin] of [
     await page
       .getByRole('button', { name: locale === 'RU' ? 'Меню' : 'Menu', exact: true })
       .click();
-    const theme = page.locator('.public-drawer app-theme-selector select');
-    await theme.selectOption('dark');
+    const theme = page.locator('.public-drawer app-theme-selector [data-theme-choice="dark"]');
+    await theme.click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(page.locator('body')).not.toHaveCSS('overflow-x', 'scroll');
     expect(

@@ -33170,6 +33170,18 @@
       <trans-unit id="r7ReviewWorkspaceIntro" datatype="html"><source>Review controlled-recovery candidates and keep the Owner decision explicit.</source><target state="final">Проверяйте подготовленные варианты, сохраняя решение владельца отдельным и явным.</target></trans-unit>
       <trans-unit id="r7ReviewWorkspaceTitle" datatype="html"><source>Prepared candidate review</source><target state="final">Проверка подготовленных вариантов</target></trans-unit>
       <trans-unit id="r7ReviewWorkspaceView" datatype="html"><source>Prepared candidates</source><target state="final">Подготовленные варианты</target></trans-unit>
+      <trans-unit id="catalogueChangeLink" datatype="html"><source>Change Catalogue link</source><target state="final">Изменить связь с каталогом</target></trans-unit>
+      <trans-unit id="catalogueLinkItem" datatype="html"><source>Link to Catalogue</source><target state="final">Связать с каталогом</target></trans-unit>
+      <trans-unit id="exchangeLegalRequired" datatype="html"><source>Review and confirm the current Terms and Privacy Policy to use Exchange.</source><target state="final">Чтобы пользоваться обменом, прочитайте и подтвердите актуальные Условия и Политику обработки персональных данных.</target></trans-unit>
+      <trans-unit id="exchangeReviewDocuments" datatype="html"><source>Review documents</source><target state="final">Подтвердить документы</target></trans-unit>
+      <trans-unit id="exchangeReturnToItem" datatype="html"><source>Return to item</source><target state="final">Вернуться к предмету</target></trans-unit>
+      <trans-unit id="catalogueReplaceImage" datatype="html"><source>Replace image</source><target state="final">Заменить изображение</target></trans-unit>
+      <trans-unit id="catalogueAddImage" datatype="html"><source>Add image</source><target state="final">Добавить изображение</target></trans-unit>
+      <trans-unit id="catalogueSearchLoading" datatype="html"><source>Searching Catalogue…</source><target state="final">Поиск в каталоге…</target></trans-unit>
+      <trans-unit id="catalogueSearchEmpty" datatype="html"><source>No models found. Try another name or article.</source><target state="final">Модели не найдены. Попробуйте другое название или артикул.</target></trans-unit>
+      <trans-unit id="r7ReviewPreparedOnly" datatype="html"><source>This queue contains candidates prepared through the R7 workflow.</source><target state="final">Здесь показаны кандидаты, подготовленные через R7.</target></trans-unit>
+      <trans-unit id="r7ReviewManualImages" datatype="html"><source>View manual uploads in Images</source><target state="final">Ручные загрузки — в разделе «Изображения»</target></trans-unit>
+      <trans-unit id="catalogueWorkspaceBackToModel" datatype="html"><source>Back to model</source><target state="final">Вернуться к модели</target></trans-unit>
     </body>
   </file>
 </xliff>

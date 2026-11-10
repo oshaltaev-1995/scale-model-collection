@@ -20,20 +20,28 @@ describe('ThemeSelector', () => {
     }).createComponent(ThemeSelector);
     fixture.detectChanges();
 
-    const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
-    expect(fixture.nativeElement.querySelector('[data-theme-icon="system"]')).not.toBeNull();
-    expect(select.getAttribute('aria-label')).toBe('Appearance: System');
-    expect([...select.options].map((option) => option.value)).toEqual(['system', 'light', 'dark']);
+    const buttons = [...fixture.nativeElement.querySelectorAll('button')] as HTMLButtonElement[];
+    expect(buttons.map((button) => button.getAttribute('data-theme-choice'))).toEqual([
+      'light',
+      'dark',
+      'system',
+    ]);
+    expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual([
+      'Light',
+      'Dark',
+      'System',
+    ]);
+    expect(buttons[2].getAttribute('aria-pressed')).toBe('true');
 
-    select.value = 'dark';
-    select.dispatchEvent(new Event('change'));
+    buttons[1].click();
     fixture.detectChanges();
     expect(setPreference).toHaveBeenCalledWith('dark');
     expect(fixture.nativeElement.querySelector('[data-theme-icon="dark"]')).not.toBeNull();
-    expect(select.getAttribute('aria-label')).toBe('Appearance: Dark');
+    expect(buttons[1].getAttribute('aria-pressed')).toBe('true');
+    expect(buttons[2].getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('uses the select itself as an accessible circular touch target in icon-only mode', () => {
+  it('keeps all explicit choices labelled and keyboard reachable in icon-only mode', () => {
     const fixture = TestBed.configureTestingModule({
       imports: [ThemeSelector],
       providers: [
@@ -48,8 +56,12 @@ describe('ThemeSelector', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('.theme-selector.icon-only')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('select')?.getAttribute('aria-label')).toBe(
-      'Appearance: System',
-    );
+    const buttons = [...fixture.nativeElement.querySelectorAll('button')] as HTMLButtonElement[];
+    expect(buttons).toHaveLength(3);
+    for (const button of buttons) {
+      expect(button.tabIndex).toBe(0);
+      expect(button.getAttribute('aria-label')).toBeTruthy();
+      expect(button.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    }
   });
 });

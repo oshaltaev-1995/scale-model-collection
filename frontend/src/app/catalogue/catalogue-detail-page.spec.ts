@@ -202,6 +202,24 @@ describe('CatalogueDetailPage', () => {
     ).not.toBeNull();
   });
 
+  it('offers Owner image upload beside the exact model image with a safe return route', async () => {
+    await configure(record);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const auth = TestBed.inject(AuthService);
+    auth.user.update((user) => (user ? { ...user, is_owner_admin: true } : user));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const action = root.querySelector<HTMLAnchorElement>('.detail-image .image-edit-action')!;
+    expect(action.textContent).toContain('Add image');
+    expect(action.getAttribute('href')).toBe(
+      '/catalogue/manage/items/catalogue-a?image=upload&return=%2Fcatalogue%2Fitems%2Fcatalogue-a',
+    );
+    auth.user.update((user) => (user ? { ...user, is_owner_admin: false } : user));
+    fixture.detectChanges();
+    expect(root.querySelector('.image-edit-action')).toBeNull();
+  });
+
   it('keeps explicit image credit in the caption flow instead of covering the artwork', async () => {
     await configure({
       ...record,

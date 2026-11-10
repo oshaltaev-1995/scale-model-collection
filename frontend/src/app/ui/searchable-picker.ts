@@ -37,7 +37,7 @@ export class SearchablePicker {
   @Input() remote = false;
   @Input() loading = false;
   @Input() hasMore = false;
-  @Input() showSelectedSummary = true;
+  @Input() showSelectedSummary = false;
   @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly queryChange = new EventEmitter<string>();
   @Output() readonly loadMore = new EventEmitter<void>();

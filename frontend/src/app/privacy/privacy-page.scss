@@ -118,6 +118,12 @@
   overflow-wrap: anywhere;
 }
 
+.resource-fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
 .generated-link {
   grid-column: 1 / -1;
   justify-content: flex-start;

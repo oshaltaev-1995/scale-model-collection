@@ -11,66 +11,59 @@
   font-weight: 700;
 }
 
-.theme-current-icon {
-  display: none;
-  min-width: 1.5rem;
-  color: var(--smc-text);
-  font-size: 1.1rem;
-  line-height: 1;
-  text-align: center;
+.theme-options {
+  display: flex;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
-.theme-current-icon svg {
+svg {
   fill: none;
-  height: 1.45rem;
+  flex: 0 0 auto;
+  height: 1.2rem;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.8;
-  width: 1.45rem;
+  width: 1.2rem;
 }
 
-select {
+button {
+  align-items: center;
+  border-radius: var(--ov-radius-sm);
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  font: inherit;
+  gap: 0.3rem;
+  justify-content: center;
   min-width: 0;
-  width: 100%;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.3rem;
   background: var(--smc-control-background);
   border: 1px solid var(--smc-border-strong);
   color: var(--smc-text);
 }
 
+button[aria-pressed='true'] {
+  background: var(--smc-accent-soft);
+  border-color: var(--smc-accent);
+  color: var(--smc-accent-strong);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
 .compact {
-  grid-template-columns: auto auto minmax(6.5rem, 1fr);
   align-items: center;
-}
-
-.compact .theme-current-icon {
-  display: inline-grid;
-  place-items: center;
-}
-
-.compact select {
-  min-height: var(--ov-control-height);
-  padding-block: 0.4rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
 }
 
 .icon-only {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  display: inline-grid;
-  height: 2.75rem;
-  justify-items: center;
-  position: relative;
-  width: 2.75rem;
+  display: block;
 }
 
-.icon-only:has(select:focus-visible) {
-  outline: 3px solid var(--smc-focus-ring);
-  outline-offset: 2px;
-}
-
-.icon-only .theme-selector-label {
+.icon-only .theme-selector-label,
+.icon-only button span {
   height: 1px;
   margin: -1px;
   overflow: hidden;
@@ -81,28 +74,7 @@ select {
   white-space: nowrap;
 }
 
-.icon-only .theme-current-icon {
-  display: inline-grid;
-  font-size: 1.7rem;
-  height: 100%;
-  place-items: center;
-  pointer-events: none;
-  width: 100%;
-}
-
-.icon-only .theme-current-icon svg {
-  height: 1.65rem;
-  width: 1.65rem;
-}
-
-.icon-only select {
-  appearance: none;
-  cursor: pointer;
-  height: 100%;
-  inset: 0;
-  min-height: 0;
-  opacity: 0;
-  padding: 0;
-  position: absolute;
-  width: 100%;
+.icon-only button {
+  min-width: 2.5rem;
+  padding: 0.45rem;
 }

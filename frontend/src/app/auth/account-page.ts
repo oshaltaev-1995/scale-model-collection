@@ -1,6 +1,6 @@
 import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthService, LegalAcceptanceStatus } from '../core/auth.service';
@@ -15,6 +15,8 @@ import { ThemeSelector } from '../ui/theme-selector';
   templateUrl: './account-page.html',
 })
 export class AccountPage implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   protected readonly auth = inject(AuthService);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -25,6 +27,12 @@ export class AccountPage implements OnInit {
   protected readonly legalLoading = signal(true);
   protected acceptTerms = false;
   protected acknowledgePrivacy = false;
+  protected readonly exchangeReturnItem = this.safeItemId(
+    this.route.snapshot.queryParamMap.get('exchangeItem'),
+  );
+  protected readonly exchangeReturnContext = this.safeItemId(
+    this.route.snapshot.queryParamMap.get('returnContext'),
+  );
 
   ngOnInit(): void {
     if (!this.auth.user()) {
@@ -86,6 +94,7 @@ export class AccountPage implements OnInit {
           this.legalAcceptance.set(status);
           this.acceptTerms = false;
           this.acknowledgePrivacy = false;
+          if (status.terms_accepted && status.privacy_policy_acknowledged) this.returnToExchange();
         },
         error: (error) => this.error.set(this.auth.handleError(error)),
       });
@@ -93,5 +102,17 @@ export class AccountPage implements OnInit {
 
   protected changeLocale(event: Event, locale: AppLocale): void {
     this.locale.switch(event, locale, true);
+  }
+
+  protected returnToExchange(): void {
+    if (!this.exchangeReturnItem) return;
+    void this.router.navigate(['/items', this.exchangeReturnItem], {
+      queryParams: { returnContext: this.exchangeReturnContext || null },
+      fragment: 'item-exchange-heading',
+    });
+  }
+
+  private safeItemId(value: string | null): string {
+    return value && /^[a-zA-Z0-9-]{1,100}$/u.test(value) ? value : '';
   }
 }

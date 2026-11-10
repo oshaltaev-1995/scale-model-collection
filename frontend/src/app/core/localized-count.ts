@@ -1,7 +1,15 @@
 export type CountNoun =
-  'collection' | 'follower' | 'item' | 'profile' | 'record' | 'saved_entry' | 'variant';
+  | 'assertion'
+  | 'collection'
+  | 'follower'
+  | 'item'
+  | 'profile'
+  | 'record'
+  | 'saved_entry'
+  | 'variant';
 
 const RU_FORMS: Record<CountNoun, readonly [string, string, string]> = {
+  assertion: ['утверждение', 'утверждения', 'утверждений'],
   collection: ['коллекция', 'коллекции', 'коллекций'],
   follower: ['подписчик', 'подписчика', 'подписчиков'],
   item: ['модель', 'модели', 'моделей'],
@@ -12,6 +20,7 @@ const RU_FORMS: Record<CountNoun, readonly [string, string, string]> = {
 };
 
 const EN_FORMS: Record<CountNoun, readonly [string, string]> = {
+  assertion: ['assertion', 'assertions'],
   collection: ['collection', 'collections'],
   follower: ['follower', 'followers'],
   item: ['item', 'items'],

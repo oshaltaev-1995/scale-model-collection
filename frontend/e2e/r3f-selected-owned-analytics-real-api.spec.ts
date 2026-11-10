@@ -557,15 +557,17 @@ function requestTerminal(page: Page, expected: Request): Promise<'finished' | 'f
 }
 
 async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
-  const selector = page.locator('.app-sidebar app-theme-selector select');
+  const selector = page.locator(`.app-sidebar app-theme-selector [data-theme-choice="${theme}"]`);
   const mobileMenuButton = page.locator('#mobile-menu-button');
   if (!(await mobileMenuButton.isVisible())) {
     await selector.scrollIntoViewIfNeeded();
-    await selector.selectOption(theme);
+    await selector.click();
   } else {
     await mobileMenuButton.click();
-    const mobileSelector = page.locator('#mobile-navigation app-theme-selector select');
-    await mobileSelector.selectOption(theme);
+    const mobileSelector = page.locator(
+      `#mobile-navigation app-theme-selector [data-theme-choice="${theme}"]`,
+    );
+    await mobileSelector.click();
     await page.locator('#mobile-navigation .mobile-drawer-header .icon-button').click();
     await expect(page.locator('#mobile-navigation')).toHaveCount(0);
   }

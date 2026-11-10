@@ -144,7 +144,7 @@ test('standard candidate stays deferred and one Quick Publish action survives re
     catalogue_media_id: string;
     status: string;
     public_derivative_id: string | null;
-    steps: Array<{ step_name: string; status: string }>;
+    steps: { step_name: string; status: string }[];
   };
   expect(intent.status).toBe('published');
   expect(intent.public_derivative_id).toBeTruthy();
@@ -169,7 +169,7 @@ test('standard candidate stays deferred and one Quick Publish action survives re
 
   await captureTop(page, '11-quick-published-en-light-1440-first-viewport.png');
   await captureFull(page, '12-quick-published-en-light-1440-full.png');
-  await page.getByLabel('Appearance').selectOption('dark');
+  await page.locator('app-theme-selector [data-theme-choice="dark"]:visible').first().click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.setViewportSize({ width: 768, height: 1024 });
   await expectNoOverflow(page);
@@ -583,7 +583,7 @@ async function expectNoOverflow(page: Page): Promise<void> {
     client: document.documentElement.clientWidth,
     scroll: document.documentElement.scrollWidth,
     chain: (() => {
-      const rows: Array<Record<string, string | number>> = [];
+      const rows: Record<string, string | number>[] = [];
       let element: HTMLElement | null = document.querySelector('.image-comparison');
       while (element) {
         const rectangle = element.getBoundingClientRect();

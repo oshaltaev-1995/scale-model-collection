@@ -1,36 +1,59 @@
-<label class="theme-selector" [class.compact]="compact()" [class.icon-only]="iconOnly()">
+<div class="theme-selector" [class.compact]="compact()" [class.icon-only]="iconOnly()">
   <span class="theme-selector-label" i18n="@@themeAppearance">Appearance</span>
-  <span class="theme-current-icon" aria-hidden="true">
-    @switch (theme.preference()) {
-      @case ('light') {
-        <svg data-theme-icon="light" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="3.75"></circle>
-          <path
-            d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"
-          ></path>
-        </svg>
-      }
-      @case ('dark') {
-        <svg data-theme-icon="dark" viewBox="0 0 24 24">
-          <path d="M20 15.15A8.5 8.5 0 0 1 8.85 4 8.5 8.5 0 1 0 20 15.15Z"></path>
-        </svg>
-      }
-      @default {
-        <svg data-theme-icon="system" viewBox="0 0 24 24">
-          <rect x="3" y="4" width="18" height="13" rx="2"></rect>
-          <path d="M8 21h8M12 17v4"></path>
-        </svg>
-      }
-    }
-  </span>
-  <select
-    [value]="theme.preference()"
-    (change)="selectTheme($event)"
-    [attr.aria-label]="accessibleLabel()"
-    [attr.title]="accessibleLabel()"
+  <div
+    class="theme-options"
+    role="group"
+    aria-label="Appearance"
+    i18n-aria-label="@@themeAppearance"
   >
-    <option value="system" i18n="@@themeSystem">System</option>
-    <option value="light" i18n="@@themeLight">Light</option>
-    <option value="dark" i18n="@@themeDark">Dark</option>
-  </select>
-</label>
+    <button
+      type="button"
+      data-theme-choice="light"
+      [attr.aria-pressed]="theme.preference() === 'light'"
+      aria-label="Light"
+      i18n-aria-label="@@themeLight"
+      title="Light"
+      i18n-title="@@themeLight"
+      (click)="selectTheme('light')"
+    >
+      <svg data-theme-icon="light" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.75"></circle>
+        <path
+          d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"
+        ></path>
+      </svg>
+      <span i18n="@@themeLight">Light</span>
+    </button>
+    <button
+      type="button"
+      data-theme-choice="dark"
+      [attr.aria-pressed]="theme.preference() === 'dark'"
+      aria-label="Dark"
+      i18n-aria-label="@@themeDark"
+      title="Dark"
+      i18n-title="@@themeDark"
+      (click)="selectTheme('dark')"
+    >
+      <svg data-theme-icon="dark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 15.15A8.5 8.5 0 0 1 8.85 4 8.5 8.5 0 1 0 20 15.15Z"></path>
+      </svg>
+      <span i18n="@@themeDark">Dark</span>
+    </button>
+    <button
+      type="button"
+      data-theme-choice="system"
+      [attr.aria-pressed]="theme.preference() === 'system'"
+      aria-label="System"
+      i18n-aria-label="@@themeSystem"
+      title="System"
+      i18n-title="@@themeSystem"
+      (click)="selectTheme('system')"
+    >
+      <svg data-theme-icon="system" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span i18n="@@themeSystem">System</span>
+    </button>
+  </div>
+</div>

@@ -44,6 +44,19 @@ describe('R7ReviewPanel', () => {
 
   afterEach(() => TestBed.resetTestingModule());
 
+  it('explains an empty R7 queue and links to the manual image audit', async () => {
+    api.listR7ReviewCandidates.mockReturnValue(of({ ...queuePage(), items: [], total: 0 }));
+    const harness = await RouterTestingHarness.create('/r7');
+    harness.detectChanges();
+    const root = harness.routeNativeElement as HTMLElement;
+    expect(root.textContent).toContain('prepared through the R7 workflow');
+    expect(root.querySelector('a')?.getAttribute('href')).toBe(
+      '/catalogue/media-review?view=images',
+    );
+    expect(api.recommendR7Candidate).not.toHaveBeenCalled();
+    expect(api.approveR7Candidate).not.toHaveBeenCalled();
+  });
+
   it('keeps recommendation advisory and exposes no Owner mutation control to a Reviewer', async () => {
     const harness = await RouterTestingHarness.create('/r7');
     harness.detectChanges();

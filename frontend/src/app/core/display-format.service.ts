@@ -32,7 +32,7 @@ export class DisplayFormatService {
 
   historicalDate(value: DisplayHistoricalDate | null): string {
     if (!value) return $localize`:@@dateNotRecorded:Date not recorded`;
-    if (value.display_text) return value.display_text;
+    if (value.display_text && !this.isStructuredDateRendering(value)) return value.display_text;
     if (value.precision === 'unknown') return $localize`:@@dateUnknown:Unknown`;
     if (!value.start) return $localize`:@@dateNotRecorded:Date not recorded`;
     if (value.precision === 'year') return value.start.slice(0, 4);
@@ -71,5 +71,32 @@ export class DisplayFormatService {
     return Number.isNaN(date.getTime())
       ? value
       : new Intl.DateTimeFormat(this.locale, { ...options, timeZone: 'UTC' }).format(date);
+  }
+
+  private isStructuredDateRendering(value: DisplayHistoricalDate): boolean {
+    if (!value.start || !value.display_text) return false;
+    const normalize = (text: string) =>
+      text.toLocaleLowerCase().replace(/[.,]/gu, '').replace(/\s+/gu, ' ').trim();
+    const text = normalize(value.display_text);
+    const date = new Date(`${value.start.slice(0, 10)}T00:00:00Z`);
+    if (Number.isNaN(date.getTime())) return false;
+    if (value.precision === 'year') {
+      return new RegExp(`^${value.start.slice(0, 4)}(?: (?:г|год|year))?$`, 'u').test(text);
+    }
+    if (value.precision !== 'exact_day' && value.precision !== 'month') return false;
+    const options: Intl.DateTimeFormatOptions =
+      value.precision === 'month'
+        ? { month: 'long', year: 'numeric', timeZone: 'UTC' }
+        : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
+    const standard = ['en-GB', 'ru-RU'].map((locale) =>
+      normalize(new Intl.DateTimeFormat(locale, options).format(date)),
+    );
+    if (value.precision === 'exact_day') {
+      standard.push(
+        normalize(value.start.slice(0, 10)),
+        normalize(value.start.slice(0, 10).split('-').reverse().join('.')),
+      );
+    }
+    return standard.includes(text);
   }
 }

@@ -14,7 +14,17 @@
       </label>
       <span class="card-media">
         @if (cardMediaUrl(item); as imageUrl) {
-          <img [src]="imageUrl" [alt]="item.manufacturer_name + ' ' + item.name" />
+          @if (unavailablePreviews().has(imageUrl)) {
+            <span class="preview-unavailable" i18n="@@catalogueMediaAuditPreviewUnavailable"
+              >Preview unavailable</span
+            >
+          } @else {
+            <img
+              [src]="imageUrl"
+              [alt]="item.manufacturer_name + ' ' + item.name"
+              (error)="markPreviewUnavailable(imageUrl)"
+            />
+          }
         } @else {
           <app-catalogue-media-placeholder />
         }

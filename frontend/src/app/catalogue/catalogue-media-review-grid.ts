@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 
 import {
   CatalogueIllustrationCandidateSource,
@@ -15,6 +15,7 @@ import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
   templateUrl: './catalogue-media-review-grid.html',
 })
 export class CatalogueMediaReviewGrid {
+  protected readonly unavailablePreviews = signal<ReadonlySet<string>>(new Set());
   @Input() items: CatalogueIllustrationReviewItem[] = [];
   @Input() selectedIds: string[] = [];
 
@@ -23,6 +24,10 @@ export class CatalogueMediaReviewGrid {
 
   protected isSelected(itemId: string): boolean {
     return this.selectedIds.includes(itemId);
+  }
+
+  protected markPreviewUnavailable(url: string): void {
+    this.unavailablePreviews.update((urls) => new Set([...urls, url]));
   }
 
   protected cardMediaUrl(item: CatalogueIllustrationReviewItem): string {

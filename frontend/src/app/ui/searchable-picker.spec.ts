@@ -103,19 +103,19 @@ describe('SearchablePicker', () => {
     expect(more).toBe(1);
   });
 
-  it('retains the default selected summary and allows a narrow accessible compact mode', () => {
+  it('avoids a duplicate visible selection while retaining its accessible description', () => {
     fixture.componentRef.setInput('value', 'saratov');
     fixture.detectChanges();
 
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     const summary = fixture.nativeElement.querySelector('.picker-selection') as HTMLElement;
-    expect(summary.classList.contains('sr-only')).toBe(false);
+    expect(summary.classList.contains('sr-only')).toBe(true);
     expect(input.getAttribute('aria-describedby')).toBe(summary.id);
     expect(summary.textContent).toContain('Saratov historical line');
 
-    fixture.componentRef.setInput('showSelectedSummary', false);
+    fixture.componentRef.setInput('showSelectedSummary', true);
     fixture.detectChanges();
-    expect(summary.classList.contains('sr-only')).toBe(true);
+    expect(summary.classList.contains('sr-only')).toBe(false);
     expect(input.placeholder).toBe('Saratov historical line');
     expect(input.getAttribute('aria-describedby')).toBe(summary.id);
   });

@@ -464,7 +464,7 @@ async function chooseTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
     selector = await renderedThemeSelector(page);
   }
   if (!selector) throw new Error('No rendered theme preference control');
-  await selector.selectOption(theme, { force: true });
+  await selector.locator(`[data-theme-choice="${theme}"]`).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   if (openedMobileMenu) {
     await page.keyboard.press('Escape');
@@ -473,7 +473,7 @@ async function chooseTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
 }
 
 async function renderedThemeSelector(page: Page): Promise<Locator | null> {
-  const selectors = page.locator('app-theme-selector select');
+  const selectors = page.locator('app-theme-selector .theme-options');
   for (let index = 0; index < (await selectors.count()); index += 1) {
     const selector = selectors.nth(index);
     const bounds = await selector.boundingBox();

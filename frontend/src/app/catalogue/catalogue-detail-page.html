@@ -70,6 +70,19 @@
             <app-catalogue-media-placeholder variant="detail" />
           }
         </div>
+        @if (auth.user()?.is_owner_admin) {
+          <a
+            class="button-link image-edit-action"
+            [routerLink]="['/catalogue/manage/items', record.id]"
+            [queryParams]="{ image: 'upload', return: '/catalogue/items/' + record.id }"
+          >
+            @if (record.primary_image) {
+              <span i18n="@@catalogueReplaceImage">Replace image</span>
+            } @else {
+              <span i18n="@@catalogueAddImage">Add image</span>
+            }
+          </a>
+        }
         @if (record.primary_image; as image) {
           <div class="detail-image-caption">
             @if (image.content_kind === 'prototype_illustration') {
@@ -374,8 +387,9 @@
           </h2>
         </div>
         @if (provenance(); as evidence) {
-          <span class="source-count" i18n="@@catalogueAssertionCount"
-            >{{ evidence.summary.assertion_count }} assertions</span
+          <span class="source-count"
+            >{{ evidence.summary.assertion_count }}
+            {{ assertionNoun(evidence.summary.assertion_count) }}</span
           >
         }
       </div>

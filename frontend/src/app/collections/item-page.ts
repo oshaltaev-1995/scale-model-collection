@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
@@ -97,6 +98,7 @@ const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
 })
 export class ItemPage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
+  private readonly document = inject(DOCUMENT);
   private readonly catalogueApi = inject(CatalogueService);
   private readonly exchangeApi = inject(ExchangeService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
@@ -116,6 +118,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly catalogueSearchResults = signal<CatalogueItemReference[]>([]);
   protected readonly catalogueLoading = signal(false);
   protected readonly catalogueSearchLoading = signal(false);
+  protected readonly catalogueSearchCompleted = signal(false);
   protected readonly catalogueError = signal('');
   protected readonly cataloguePending = signal(false);
   protected catalogueSearchQuery = '';
@@ -151,6 +154,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly exchangeLoading = signal(true);
   protected readonly exchangePending = signal(false);
   protected readonly exchangeLoadError = signal('');
+  protected readonly exchangeLegalRequired = signal(false);
   protected readonly exchangeMutationError = signal('');
   protected readonly ownProfile = signal<OwnerPublicProfile | null>(null);
   protected readonly shareState = signal<ShareLinkState | null>(null);
@@ -478,6 +482,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.catalogueProvenanceUnavailable.set(false);
     this.catalogueSuggestions.set([]);
     this.catalogueSearchResults.set([]);
+    this.catalogueSearchCompleted.set(false);
     this.catalogueLoading.set(false);
     this.catalogueSearchLoading.set(false);
     this.catalogueError.set('');
@@ -1191,6 +1196,7 @@ export class ItemPage implements OnInit, OnDestroy {
     const generation = ++this.exchangeGeneration;
     this.exchangeLoading.set(true);
     this.exchangeLoadError.set('');
+    this.exchangeLegalRequired.set(false);
     this.exchangeMutationError.set('');
     this.exchangeApi
       .getOwnerState(itemId)
@@ -1205,10 +1211,17 @@ export class ItemPage implements OnInit, OnDestroy {
             this.exchangeState.set(state);
           }
         },
-        error: () => {
+        error: (error: unknown) => {
           if (generation === this.exchangeGeneration && this.item()?.id === itemId) {
+            const legalRequired =
+              error instanceof HttpErrorResponse &&
+              error.status === 403 &&
+              error.error?.detail?.code === 'LEGAL_ACCEPTANCE_REQUIRED';
+            this.exchangeLegalRequired.set(legalRequired);
             this.exchangeLoadError.set(
-              $localize`:@@exchangeOwnerLoadError:Exchange status could not be loaded. Try again.`,
+              legalRequired
+                ? $localize`:@@exchangeLegalRequired:Review and confirm the current Terms and Privacy Policy to use Exchange.`
+                : $localize`:@@exchangeOwnerLoadError:Exchange status could not be loaded. Try again.`,
             );
           }
         },
@@ -1427,6 +1440,8 @@ export class ItemPage implements OnInit, OnDestroy {
     const query = this.catalogueSearchQuery.trim();
     if (!query || this.catalogueSearchLoading()) return;
     this.catalogueSearchLoading.set(true);
+    this.catalogueSearchCompleted.set(false);
+    this.catalogueSearchResults.set([]);
     this.catalogueError.set('');
     const generation = this.itemEpisodeGeneration;
     const itemId = this.routeItemId;
@@ -1441,6 +1456,7 @@ export class ItemPage implements OnInit, OnDestroy {
         next: (response) => {
           if (this.isCurrentEpisode(itemId, generation)) {
             this.catalogueSearchResults.set(response.items);
+            this.catalogueSearchCompleted.set(true);
           }
         },
         error: () => {
@@ -1482,6 +1498,12 @@ export class ItemPage implements OnInit, OnDestroy {
           }
         },
       });
+  }
+
+  protected focusCatalogueSearch(): void {
+    const input = this.document.getElementById('catalogue-search');
+    input?.scrollIntoView?.({ block: 'center' });
+    input?.focus({ preventScroll: true });
   }
 
   ngOnDestroy(): void {

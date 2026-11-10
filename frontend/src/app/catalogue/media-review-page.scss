@@ -16,8 +16,13 @@
   max-width: 56rem;
 }
 
+.title-with-info {
+  @include data.title-with-info;
+}
+
 .workspace-views {
   display: grid;
+  gap: 0.35rem;
   grid-template-columns: repeat(5, minmax(0, auto));
 }
 
@@ -38,7 +43,7 @@
 .review-tools {
   @include data.toolbar;
   display: grid;
-  grid-template-columns: minmax(22rem, 1fr) minmax(34rem, 1.45fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   align-items: end;
 }
 
@@ -49,11 +54,11 @@
 }
 
 .quick-filter-fields {
-  grid-template-columns: minmax(13rem, 1.25fr) minmax(13rem, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 }
 
 .advanced-filter-fields {
-  grid-template-columns: minmax(15rem, 1.4fr) repeat(2, minmax(10rem, 1fr));
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
 }
 
 :is(.quick-filter-fields, .advanced-filter-fields) label > span {
@@ -105,6 +110,11 @@ button {
   background: var(--smc-primary);
   border-color: var(--smc-primary);
   color: var(--smc-text-inverse);
+}
+
+.filter-actions {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
 }
 
 .filter-actions button.secondary:not(:disabled),
@@ -330,11 +340,11 @@ button.danger {
   }
 
   .quick-filter-fields {
-    grid-template-columns: minmax(16rem, 1.2fr) minmax(14rem, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
 
   .advanced-filter-fields {
-    grid-template-columns: minmax(16rem, 1.35fr) repeat(2, minmax(11rem, 1fr));
+    grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
   }
 
   .filter-actions {

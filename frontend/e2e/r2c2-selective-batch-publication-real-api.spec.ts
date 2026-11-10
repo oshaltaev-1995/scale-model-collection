@@ -118,7 +118,7 @@ test('one Owner confirmation survives reload and reports independent mixed resul
   const publicBlocked = await publicItem(context, blockedId);
   expect(publicBlocked.primary_image).toBeNull();
 
-  await page.getByLabel('Appearance').selectOption('dark');
+  await page.locator('app-theme-selector [data-theme-choice="dark"]:visible').first().click();
   await page.setViewportSize({ width: 768, height: 1024 });
   await expectNoOverflow(page);
   await capture(page, '04-owner-results-en-dark-768.png');
@@ -193,7 +193,7 @@ test('Reviewer history is read-only and lower roles cannot execute or inspect a 
     expect(detail.status()).toBe(200);
     const document = (await detail.json()) as {
       status: string;
-      items: Array<{ item_id: string; result: string }>;
+      items: { item_id: string; result: string }[];
     };
     expect(document.status).toBe('completed');
     expect(document.items.map((item) => item.result)).toEqual(['success', 'skipped', 'blocked']);
@@ -203,8 +203,7 @@ test('Reviewer history is read-only and lower roles cannot execute or inspect a 
       { headers: await unsafeHeaders(reviewer), data: { item_ids: [readyId] } },
     );
     expect(preview.status()).toBe(200);
-    const previewItem = ((await preview.json()) as { items: Array<Record<string, string>> })
-      .items[0];
+    const previewItem = ((await preview.json()) as { items: Record<string, string>[] }).items[0];
     const forbidden = await reviewer.request.post(
       `${gatewayOrigin}/api/v1/catalogue/review/illustrations/items/batch-publications`,
       {

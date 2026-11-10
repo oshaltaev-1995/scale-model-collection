@@ -123,9 +123,25 @@
 }
 
 .workspace-footer {
+  align-items: center;
   border-top: 1px solid var(--smc-border);
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  grid-template-columns: auto minmax(0, 1fr);
   margin: 0 clamp(1rem, 3.5vw, 3rem);
   padding: 1rem 0 1.5rem;
+}
+
+.workspace-footer .site-footer-wordmark {
+  width: 6.5rem;
+}
+
+.footer-group {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  min-width: 0;
 }
 
 .workspace-footer nav {
@@ -170,6 +186,10 @@
   .workspace-footer nav {
     justify-content: flex-start;
   }
+
+  .workspace-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .site-footer a {
@@ -208,6 +228,7 @@
 }
 
 .native-header-brand-row {
+  flex-wrap: wrap;
   gap: 1rem;
   justify-content: space-between;
   min-width: 0;
@@ -261,9 +282,9 @@
 }
 
 .native-site-header app-theme-selector {
-  flex: 0 0 2.75rem;
-  min-width: 2.75rem;
-  width: 2.75rem;
+  flex: 0 0 8rem;
+  min-width: 8rem;
+  width: 8rem;
 }
 
 :host.native-runtime .site-footer {
@@ -290,8 +311,8 @@
   }
 
   .native-site-header app-theme-selector {
-    min-width: 2.75rem;
-    width: 2.75rem;
+    min-width: 8rem;
+    width: 8rem;
   }
 
   .native-mode-switch {

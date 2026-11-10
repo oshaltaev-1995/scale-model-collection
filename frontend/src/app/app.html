@@ -478,18 +478,36 @@
     <div class="workspace-stage" [attr.inert]="mobileMenuOpen() ? '' : null">
       <main id="main-content" tabindex="-1"><router-outlet /></main>
       <footer class="workspace-footer">
+        <img
+          class="brand-wordmark-image site-footer-wordmark"
+          [src]="
+            theme.effective() === 'dark'
+              ? 'brand/oma-verstas-wordmark-light.svg'
+              : 'brand/oma-verstas-wordmark-dark.svg'
+          "
+          width="2048"
+          height="682"
+          alt="OMA VERSTAS"
+          i18n-alt="@@brandLogoAlt"
+        />
         <nav aria-label="Product information" i18n-aria-label="@@productInformationNavigation">
-          <a routerLink="/apps" i18n="@@navApps">Apps</a>
-          <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
-          <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
-          <a routerLink="/community-guidelines" i18n="@@communityGuidelinesLink"
-            >Community Guidelines</a
-          >
-          <a routerLink="/contacts" i18n="@@contactsLink">Contacts &amp; privacy requests</a>
-          <a class="footer-support-link" routerLink="/support-project">
-            <span aria-hidden="true">♥</span>
-            <span i18n="@@supportProjectLink">Support OMA VERSTAS</span>
-          </a>
+          <span class="footer-group">
+            <a routerLink="/apps" i18n="@@navApps">Apps</a>
+          </span>
+          <span class="footer-group">
+            <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
+            <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
+            <a routerLink="/community-guidelines" i18n="@@communityGuidelinesLink"
+              >Community Guidelines</a
+            >
+          </span>
+          <span class="footer-group">
+            <a routerLink="/contacts" i18n="@@contactsLink">Contacts &amp; privacy requests</a>
+            <a class="footer-support-link" routerLink="/support-project">
+              <span aria-hidden="true">♥</span>
+              <span i18n="@@supportProjectLink">Support OMA VERSTAS</span>
+            </a>
+          </span>
         </nav>
       </footer>
     </div>
@@ -733,17 +751,23 @@
       </p>
     </div>
     <nav aria-label="Legal information" i18n-aria-label="@@legalNavigation">
-      <a routerLink="/apps" i18n="@@navApps">Apps</a>
-      <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
-      <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
-      <a routerLink="/community-guidelines" i18n="@@communityGuidelinesLink"
-        >Community Guidelines</a
-      >
-      <a routerLink="/contacts" i18n="@@contactsLink">Contacts & privacy requests</a>
-      <a class="footer-support-link" routerLink="/support-project">
-        <span aria-hidden="true">♥</span>
-        <span i18n="@@supportProjectLink">Support OMA VERSTAS</span>
-      </a>
+      <span class="footer-group">
+        <a routerLink="/apps" i18n="@@navApps">Apps</a>
+      </span>
+      <span class="footer-group">
+        <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
+        <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
+        <a routerLink="/community-guidelines" i18n="@@communityGuidelinesLink"
+          >Community Guidelines</a
+        >
+      </span>
+      <span class="footer-group">
+        <a routerLink="/contacts" i18n="@@contactsLink">Contacts & privacy requests</a>
+        <a class="footer-support-link" routerLink="/support-project">
+          <span aria-hidden="true">♥</span>
+          <span i18n="@@supportProjectLink">Support OMA VERSTAS</span>
+        </a>
+      </span>
     </nav>
   </footer>
 }

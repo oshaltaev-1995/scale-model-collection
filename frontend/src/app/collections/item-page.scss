@@ -1182,6 +1182,11 @@ app-item-page {
     z-index: auto;
   }
 
+  .first-success strong {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
   .dialog-error {
     position: static;
   }

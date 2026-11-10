@@ -95,7 +95,9 @@ test('blocking bootstrap applies and persists an explicit theme before Angular s
   await expect
     .poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor))
     .toBe('rgb(12, 33, 29)');
-  await expect(page.locator('app-theme-selector select').first()).toHaveValue('dark');
+  await expect(
+    page.locator('app-theme-selector [data-theme-choice="dark"]').first(),
+  ).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.site-brand-wordmark').first()).toHaveAttribute(
     'src',
     'brand/oma-verstas-wordmark-light.svg',
@@ -103,7 +105,7 @@ test('blocking bootstrap applies and persists an explicit theme before Angular s
   expect(await page.evaluate(() => getComputedStyle(document.body).colorScheme)).toBe('dark');
 
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  await page.locator('.public-drawer').locator('app-theme-selector select').selectOption('light');
+  await page.locator('.public-drawer app-theme-selector [data-theme-choice="light"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.evaluate(() => localStorage.getItem('oma-verstas.theme'))).toBe('light');
   await page.reload({ waitUntil: 'domcontentloaded' });
@@ -121,14 +123,16 @@ test('System follows live OS changes while an explicit preference remains stable
   await page.addInitScript(() => localStorage.removeItem('oma-verstas.theme'));
   await mockAnonymous(page);
   await page.goto(`${englishOrigin}/login`, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('app-theme-selector select').first()).toHaveValue('system');
+  await expect(
+    page.locator('app-theme-selector [data-theme-choice="system"]').first(),
+  ).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  await page.locator('.public-drawer').locator('app-theme-selector select').selectOption('dark');
+  await page.locator('.public-drawer app-theme-selector [data-theme-choice="dark"]').click();
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
@@ -139,12 +143,23 @@ test('theme control is available in the authenticated shell and Account settings
   await mockAuthenticated(page);
   await page.goto(`${englishOrigin}/account`);
 
-  const accountSelector = page.locator('.account-card app-theme-selector select');
+  const accountSelector = page.locator(
+    '.account-card app-theme-selector [data-theme-choice="dark"]',
+  );
   await expect(accountSelector).toBeVisible();
-  await accountSelector.selectOption('dark');
+  await accountSelector.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('.app-sidebar app-theme-selector select')).toHaveValue('dark');
+  await expect(
+    page.locator('.app-sidebar app-theme-selector [data-theme-choice="dark"]'),
+  ).toHaveAttribute('aria-pressed', 'true');
   await expectNoSeriousAxeViolations(page);
+
+  await page.goto(`${englishOrigin}/messages`);
+  const messagesHeading = page.getByRole('heading', { name: 'Messages', exact: true });
+  await expect(messagesHeading).toBeVisible();
+  const messagesHeadingBox = await messagesHeading.boundingBox();
+  expect(messagesHeadingBox?.y).toBeLessThan(200);
+  await page.goto(`${englishOrigin}/account`);
 
   await page.getByRole('button', { name: 'Menu' }).click();
   await page.locator('.mobile-drawer').getByRole('button', { name: 'Log out' }).click();
@@ -168,9 +183,11 @@ for (const [locale, origin] of [
         await page
           .getByRole('button', { name: locale === 'ru' ? 'Меню' : 'Menu', exact: true })
           .click();
-        const drawerTheme = page.locator('.public-drawer app-theme-selector select');
-        await expect(drawerTheme).toHaveValue('dark');
-        await expect(page.locator('.public-drawer .theme-current-icon')).toBeVisible();
+        const drawerTheme = page.locator(
+          '.public-drawer app-theme-selector [data-theme-choice="dark"]',
+        );
+        await expect(drawerTheme).toHaveAttribute('aria-pressed', 'true');
+        await expect(drawerTheme.locator('svg')).toBeVisible();
         await page
           .locator('.public-drawer')
           .getByRole('button', {
@@ -179,9 +196,11 @@ for (const [locale, origin] of [
           })
           .click();
       } else {
-        const desktopTheme = page.locator('header app-theme-selector select').first();
+        const desktopTheme = page
+          .locator('header app-theme-selector [data-theme-choice="dark"]')
+          .first();
         await expect(desktopTheme).toBeVisible();
-        await expect(desktopTheme).toHaveValue('dark');
+        await expect(desktopTheme).toHaveAttribute('aria-pressed', 'true');
       }
       await expect
         .poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor))
@@ -266,7 +285,7 @@ for (const mode of ['light', 'dark'] as const) {
     await page.goto(`${englishOrigin}/account`);
     await page.getByRole('button', { name: 'Menu' }).click();
     await expect(page.locator('.mobile-drawer')).toBeVisible();
-    await expect(page.locator('.mobile-drawer .theme-current-icon')).toBeVisible();
+    await expect(page.locator('.mobile-drawer [data-theme-choice="dark"] svg')).toBeVisible();
     await page.screenshot({ path: resolve(evidence, `${mode}-mobile-drawer.png`), fullPage: true });
 
     expect(

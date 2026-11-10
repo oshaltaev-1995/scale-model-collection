@@ -267,7 +267,15 @@
     } @else if (!rows().length) {
       <div class="empty-state">
         <h3 i18n="@@r7ReviewEmptyTitle">No candidates in this view</h3>
-        <p i18n="@@r7ReviewEmptyBody">Prepared candidates will appear here after processing.</p>
+        <p i18n="@@r7ReviewPreparedOnly">
+          This queue contains candidates prepared through the R7 workflow.
+        </p>
+        <a
+          routerLink="/catalogue/media-review"
+          [queryParams]="{ view: 'images' }"
+          i18n="@@r7ReviewManualImages"
+          >View manual uploads in Images</a
+        >
       </div>
     } @else {
       <div class="candidate-grid">

@@ -551,7 +551,7 @@ app-local-collections-page {
   resize: vertical;
 }
 
-.form-actions {
+app-local-collections-page .form-actions {
   background: color-mix(in srgb, var(--smc-surface) 96%, transparent);
   border-top: 1px solid var(--smc-border);
   bottom: -1rem;
@@ -563,7 +563,7 @@ app-local-collections-page {
   z-index: 4;
 }
 
-.form-actions .primary {
+app-local-collections-page .form-actions .primary {
   flex: 1 1 auto;
 }
 
@@ -828,7 +828,7 @@ app-local-collections-page button {
     padding: 0.85rem;
   }
 
-  .form-actions {
+  app-local-collections-page .form-actions {
     bottom: 0;
     margin-inline: -0.85rem;
     padding-inline: 0.85rem;
@@ -848,7 +848,7 @@ app-local-collections-page button {
 @media (max-width: 24rem) {
   .inline-control,
   .item-toolbar form,
-  .form-actions {
+  app-local-collections-page .form-actions {
     align-items: stretch;
     flex-direction: column;
   }

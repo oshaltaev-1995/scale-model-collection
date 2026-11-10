@@ -8,12 +8,12 @@
   position: relative;
 }
 label {
-  align-items: end;
+  align-items: center;
   color: var(--smc-text-secondary);
   display: flex;
   font-size: var(--ov-text-sm);
   font-weight: var(--ov-weight-semibold);
-  min-block-size: 2.4em;
+  min-block-size: 0;
 }
 .required-label {
   color: var(--smc-danger);

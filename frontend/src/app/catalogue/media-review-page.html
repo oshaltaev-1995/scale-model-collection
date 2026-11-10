@@ -3,35 +3,67 @@
     <p class="eyebrow" i18n="@@catalogueMediaReviewerEyebrow">Catalogue administration</p>
     @switch (workspaceView()) {
       @case ('images') {
-        <h1 i18n="@@catalogueMediaAuditImagesTitle">Catalogue images</h1>
-        <p i18n="@@catalogueMediaAuditImagesIntro">
-          Inspect every current and historical image candidate without changing it.
-        </p>
+        <div class="title-with-info">
+          <h1 i18n="@@catalogueMediaAuditImagesTitle">Catalogue images</h1>
+          <app-info-disclosure
+            label="Catalogue images"
+            i18n-label="@@catalogueMediaAuditImagesTitle"
+          >
+            <p i18n="@@catalogueMediaAuditImagesIntro">
+              Inspect every current and historical image candidate without changing it.
+            </p>
+          </app-info-disclosure>
+        </div>
       }
       @case ('attention') {
-        <h1 i18n="@@catalogueMediaAuditAttentionTitle">Images needing attention</h1>
-        <p i18n="@@catalogueMediaAuditAttentionIntro">
-          See the exact image and the server-derived reason that requires an Owner decision.
-        </p>
+        <div class="title-with-info">
+          <h1 i18n="@@catalogueMediaAuditAttentionTitle">Images needing attention</h1>
+          <app-info-disclosure
+            label="Images needing attention"
+            i18n-label="@@catalogueMediaAuditAttentionTitle"
+          >
+            <p i18n="@@catalogueMediaAuditAttentionIntro">
+              See the exact image and the server-derived reason that requires an Owner decision.
+            </p>
+          </app-info-disclosure>
+        </div>
       }
       @case ('history') {
-        <h1 i18n="@@catalogueMediaAuditHistoryTitle">Image history</h1>
-        <p i18n="@@catalogueMediaAuditHistoryIntro">
-          Read recorded moderation, suitability, publication and automation outcomes.
-        </p>
+        <div class="title-with-info">
+          <h1 i18n="@@catalogueMediaAuditHistoryTitle">Image history</h1>
+          <app-info-disclosure label="Image history" i18n-label="@@catalogueMediaAuditHistoryTitle">
+            <p i18n="@@catalogueMediaAuditHistoryIntro">
+              Read recorded moderation, suitability, publication and automation outcomes.
+            </p>
+          </app-info-disclosure>
+        </div>
       }
       @case ('r7') {
-        <h1 i18n="@@r7ReviewWorkspaceTitle">Prepared candidate review</h1>
-        <p i18n="@@r7ReviewWorkspaceIntro">
-          Review controlled-recovery candidates and keep the Owner decision explicit.
-        </p>
+        <div class="title-with-info">
+          <h1 i18n="@@r7ReviewWorkspaceTitle">Prepared candidate review</h1>
+          <app-info-disclosure
+            label="Prepared candidate review"
+            i18n-label="@@r7ReviewWorkspaceTitle"
+          >
+            <p i18n="@@r7ReviewWorkspaceIntro">
+              Review controlled-recovery candidates and keep the Owner decision explicit.
+            </p>
+          </app-info-disclosure>
+        </div>
       }
       @default {
-        <h1 i18n="@@catalogueIllustrationReviewTitle">Image review queue</h1>
-        <p i18n="@@catalogueIllustrationReviewIntro">
-          Find image candidates, check publication readiness, and open only the models that need
-          attention.
-        </p>
+        <div class="title-with-info">
+          <h1 i18n="@@catalogueIllustrationReviewTitle">Image review queue</h1>
+          <app-info-disclosure
+            label="Image review queue"
+            i18n-label="@@catalogueIllustrationReviewTitle"
+          >
+            <p i18n="@@catalogueIllustrationReviewIntro">
+              Find image candidates, check publication readiness, and open only the models that need
+              attention.
+            </p>
+          </app-info-disclosure>
+        </div>
       }
     }
   </header>

@@ -1,6 +1,6 @@
 import { Component, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, Subscription } from 'rxjs';
 
 import {
@@ -14,7 +14,7 @@ import {
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, FormsModule],
+  imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
   selector: 'app-r7-review-panel',
   styleUrl: './r7-review-panel.scss',
   templateUrl: './r7-review-panel.html',

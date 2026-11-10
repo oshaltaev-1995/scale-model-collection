@@ -65,6 +65,13 @@
   width: 100%;
 }
 
+.preview-unavailable {
+  align-self: center;
+  color: var(--smc-text-muted);
+  padding: 1rem;
+  text-align: center;
+}
+
 .image-state {
   backdrop-filter: blur(0.45rem);
   background: color-mix(in srgb, var(--smc-surface) 92%, transparent);

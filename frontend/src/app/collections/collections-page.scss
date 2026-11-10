@@ -16,6 +16,13 @@ app-collections-page {
       margin: 0.25rem 0 0;
     }
 
+    > div {
+      align-items: center;
+      display: flex;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+
     a {
       white-space: nowrap;
     }
@@ -911,6 +918,11 @@ app-collections-page {
     gap: var(--ov-space-2);
   }
 
+  .scope-chooser > label:not(.scope-mode-choice) {
+    display: grid;
+    gap: var(--ov-space-2);
+  }
+
   .scope-mode-choice input,
   .scope-choice-list input {
     min-height: auto;
@@ -1038,6 +1050,7 @@ app-collections-page {
   .search {
     display: grid;
     flex: 1 1 34rem;
+    gap: var(--ov-space-2);
     grid-template-columns: minmax(12rem, 1fr) auto auto;
     min-width: 0;
   }
@@ -1082,11 +1095,13 @@ app-collections-page {
     align-items: end;
     display: flex;
     gap: var(--ov-space-3);
+    flex-wrap: wrap;
   }
 
   .sort-controls label {
     display: grid;
     gap: var(--ov-space-1);
+    min-width: 0;
   }
 
   .sort-controls label > span {
@@ -1248,6 +1263,7 @@ app-collections-page {
     box-shadow: var(--smc-shadow-subtle);
     display: flex;
     flex-direction: column;
+    overflow: visible;
     padding: 0;
     transition:
       border-color 160ms ease,
@@ -1259,6 +1275,10 @@ app-collections-page {
     border-color: var(--ov-border-strong);
     box-shadow: var(--ov-shadow-raised);
     transform: translateY(-2px);
+  }
+
+  .item-card:has(.row-actions[open]) {
+    z-index: 6;
   }
 
   .card-photo,

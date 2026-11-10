@@ -109,6 +109,24 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.textContent).not.toContain('display derivatives');
   });
 
+  it('opens the exact model upload form from a Catalogue image action and keeps its return', async () => {
+    await render();
+    routeQuery.next(convertToParamMap({ image: 'upload', return: '/catalogue/items/item-a' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#workspace-file')).not.toBeNull();
+    expect(root.textContent).toContain('Guided model');
+    (fixture.componentInstance as unknown as { back(): void }).back();
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/catalogue/items/item-a');
+  });
+
+  it('does not open an upload form for a Reviewer deep link', async () => {
+    await render({ owner: false });
+    routeQuery.next(convertToParamMap({ image: 'upload', return: '/catalogue/items/item-a' }));
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('#workspace-file')).toBeNull();
+  });
+
   it('shows a merged record history without loading mutation controls', async () => {
     const mergedPage = timelinePage({
       item: {

@@ -1090,6 +1090,61 @@ describe('ItemPage collector view and edit modes', () => {
     expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
   });
 
+  it('keeps manual Catalogue search actionable after suggestions fail and can replace a link', async () => {
+    const setCatalogueLink = vi.fn(() =>
+      of({ ...baseItem, catalogue_item_id: catalogueReference.id }),
+    );
+    const { fixture, api } = await render(baseItem, false, false, false, null, {
+      getCatalogueSuggestions: vi.fn(() => throwError(() => new Error('suggestion failure'))),
+      setCatalogueLink,
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('[data-catalogue-link-action]')?.textContent).toContain(
+      'Link to Catalogue',
+    );
+    expect(root.textContent).toContain('Catalogue suggestions are unavailable');
+    const input = root.querySelector<HTMLInputElement>('#catalogue-search')!;
+    input.value = 'Moskvich';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    click(fixture, 'Search');
+    expect(api.searchCatalogueItems).toHaveBeenCalledWith('Moskvich');
+    click(fixture, 'Link reference');
+    expect(setCatalogueLink).toHaveBeenCalledWith(baseItem.id, catalogueReference.id);
+    expect(root.querySelector('[data-catalogue-link-action]')?.textContent).toContain(
+      'Change Catalogue link',
+    );
+    expect(root.querySelector('#catalogue-search')).not.toBeNull();
+  });
+
+  it('explains missing legal acknowledgement with an Account return path while retaining transient Retry', async () => {
+    const getOwnerState = vi
+      .fn()
+      .mockReturnValueOnce(
+        throwError(
+          () =>
+            new HttpErrorResponse({
+              status: 403,
+              error: { detail: { code: 'LEGAL_ACCEPTANCE_REQUIRED' } },
+            }),
+        ),
+      )
+      .mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 503 })));
+    const { fixture } = await render(baseItem, false, false, false, null, {}, { getOwnerState });
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.exchange-feedback a')?.getAttribute('href')).toBe(
+      '/account?exchangeItem=item-a#legal-title',
+    );
+    expect(root.querySelector('.exchange-feedback')?.textContent).toContain(
+      'current Terms and Privacy',
+    );
+    expect(root.querySelector('.exchange-feedback button')).toBeNull();
+    (fixture.componentInstance as unknown as { retryExchangeState(): void }).retryExchangeState();
+    fixture.detectChanges();
+    expect(root.querySelector('.exchange-feedback button')?.textContent).toContain('Retry');
+    expect(root.querySelector('.exchange-feedback a')).toBeNull();
+  });
+
   it('labels a possible ambiguous suggestion and keeps suggestion-load failure separate', async () => {
     const possible = {
       catalogue_item: {

@@ -116,7 +116,7 @@
                   <span i18n="@@privacyPublicItemCountInCollection"
                     >{{ collection.public_item_count }} public Items</span
                   >
-                  <span>
+                  <span class="resource-fact">
                     <span i18n="@@privacyLinkAccessLabel">Link access:</span>
                     @if (collection.active_share_link) {
                       <strong i18n="@@privacyActiveShareLink">Active share link</strong>
@@ -193,14 +193,14 @@
                 <div class="resource-summary">
                   <strong>{{ item.name }}</strong>
                   <span>{{ effectiveLabel(item.reason) }}</span>
-                  <span>
+                  <span class="resource-fact">
                     <span i18n="@@privacyCollectionContext">Collection:</span>
                     {{ item.collection_name }}
                     @if (item.collection_visibility === 'private') {
                       <strong i18n="@@privacyPrivateCollectionLabel">(private Collection)</strong>
                     }
                   </span>
-                  <span>
+                  <span class="resource-fact">
                     <span i18n="@@privacyLinkAccessLabel">Link access:</span>
                     @if (item.active_share_link) {
                       <strong i18n="@@privacyActiveShareLink">Active share link</strong>

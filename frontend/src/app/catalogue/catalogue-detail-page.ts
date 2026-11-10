@@ -11,6 +11,7 @@ import {
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
+import { localizedCountNoun } from '../core/localized-count';
 import {
   ExchangeService,
   PublicExchangeOffer,
@@ -29,6 +30,8 @@ import { InfoDisclosure } from '../ui/info-disclosure';
   templateUrl: './catalogue-detail-page.html',
 })
 export class CatalogueDetailPage implements OnInit, OnDestroy {
+  protected readonly assertionNoun = (count: number): string =>
+    localizedCountNoun(count, 'assertion');
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
   private readonly collectionsApi = inject(CollectionService);

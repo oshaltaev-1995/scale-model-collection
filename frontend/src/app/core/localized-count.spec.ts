@@ -20,6 +20,8 @@ describe('localizedCountNoun', () => {
   it('uses English singular and plural forms', () => {
     document.documentElement.lang = 'en';
     expect(localizedCountNoun(1, 'record')).toBe('record');
+    expect(localizedCountNoun(1, 'assertion')).toBe('assertion');
+    expect(localizedCountNoun(2, 'assertion')).toBe('assertions');
     expect(localizedCountNoun(3, 'variant')).toBe('variants');
   });
 
@@ -38,6 +40,19 @@ describe('localizedCountNoun', () => {
   });
 
   it.each([
+    [
+      'assertion',
+      [
+        'утверждений',
+        'утверждение',
+        'утверждения',
+        'утверждений',
+        'утверждений',
+        'утверждение',
+        'утверждения',
+        'утверждений',
+      ],
+    ],
     [
       'collection',
       [

@@ -213,8 +213,50 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await capture(page, '03-two-server-photos-en-light-768.png');
 
   const cards = page.locator('.manage-card');
+  const firstMediaId = await cards.nth(0).getAttribute('data-media-id');
   const secondMediaId = await cards.nth(1).getAttribute('data-media-id');
+  expect(firstMediaId).toBeTruthy();
   expect(secondMediaId).toBeTruthy();
+  let secondDetailGrantRequests = 0;
+  await page.route(`**/api/v1/media/${secondMediaId}/read-grant*`, async (route) => {
+    secondDetailGrantRequests += 1;
+    if (secondDetailGrantRequests === 1) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          media_id: secondMediaId,
+          kind: 'detail',
+          url: `http://127.0.0.1:1/expired-private-media/${secondMediaId}`,
+          expires_at: '2026-01-01T00:00:00Z',
+        }),
+      });
+      return;
+    }
+    await route.continue();
+  });
+  await page.getByRole('button', { name: 'Done managing' }).click();
+  const viewerOpener = page.getByRole('button', { name: 'Open photo full screen' });
+  await viewerOpener.click();
+  const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
+  await expect(viewer).toContainText('1 / 2');
+  await expectLoadedImages(viewer);
+  await page.keyboard.press('ArrowRight');
+  await expect(viewer).toContainText('2 / 2');
+  await expect.poll(() => secondDetailGrantRequests).toBe(2);
+  await expectLoadedImages(viewer);
+  await page.keyboard.press('ArrowLeft');
+  await expect(viewer).toContainText('1 / 2');
+  await expectLoadedImages(viewer);
+  await page.keyboard.press('Escape');
+  await expect(viewer).toBeHidden();
+  await expect(viewerOpener).toBeFocused();
+  await page
+    .getByRole('button', { name: /Add.*photo/u })
+    .first()
+    .click();
+  await expect(cards).toHaveCount(2);
+
   await cards
     .nth(1)
     .getByRole('button', { name: /Make photo 2 primary/u })

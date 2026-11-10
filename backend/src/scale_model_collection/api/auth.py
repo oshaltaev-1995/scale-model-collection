@@ -60,7 +60,7 @@ class RegisterRequest(BaseModel):
     preferred_currency: str = Field(default="EUR", min_length=3, max_length=3)
     terms_version: Literal["2026-10-17"]
     accept_terms: Literal[True]
-    privacy_policy_version: Literal["2026-10-17"]
+    privacy_policy_version: Literal["2026-11-10"]
     acknowledge_privacy_policy: Literal[True]
 
 

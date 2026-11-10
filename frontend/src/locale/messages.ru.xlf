@@ -2840,8 +2840,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="accountAcknowledgePrivacy" datatype="html">
-        <source> I have read the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Personal Data Processing Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-10-17). </source>
-        <target state="final"> Я ознакомился с <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Политикой обработки персональных данных<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия 2026-10-17). </target>
+        <source> I have read the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Personal Data Processing Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-11-10). </source>
+        <target state="final"> Я ознакомился с <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Политикой обработки персональных данных<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия 2026-11-10). </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
           <context context-type="linenumber">111,114</context>
@@ -2889,6 +2889,30 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
           <context context-type="linenumber">194,196</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDataHeading" datatype="html">
+        <source>Your data and account</source>
+        <target state="final">Ваши данные и учётная запись</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">147,148</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDataHelp" datatype="html">
+        <source> You can request an account-data export, correction or account deletion through the verified privacy contact. Account deletion has a 30-day recovery period before permanent erasure begins. </source>
+        <target state="final">Через проверенный контакт по вопросам персональных данных можно запросить экспорт данных учётной записи, исправление или удаление. До начала окончательного стирания действует 30-дневный период восстановления учётной записи.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">149,152</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDataContact" datatype="html">
+        <source> Open privacy-request contacts </source>
+        <target state="final">Открыть контакты для обращений по персональным данным</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">154,156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sessionChecking" datatype="html">
@@ -3272,8 +3296,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="registrationPrivacyAcknowledgement" datatype="html">
-        <source> I have read the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Privacy Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-10-17). This acknowledgement is not consent to publish my profile. </source>
-        <target state="final">Я ознакомился(-ась) с <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Политикой обработки персональных данных<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия от 17.10.2026). Это подтверждение не является согласием на публикацию моего профиля.</target>
+        <source> I have read the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Privacy Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-11-10). This acknowledgement is not consent to publish my profile. </source>
+        <target state="final">Я ознакомился(-ась) с <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Политикой обработки персональных данных<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия от 10.11.2026). Это подтверждение не является согласием на публикацию моего профиля.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">116,118</context>
@@ -18843,8 +18867,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPolicyEyebrow" datatype="html">
-        <source>Personal data · version 2026-10-17</source>
-        <target state="final">Персональные данные · версия от 17.10.2026</target>
+        <source>Personal data · version 2026-11-10</source>
+        <target state="final">Персональные данные · версия от 10.11.2026</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">60,61</context>
@@ -18875,8 +18899,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPolicyPurposesBody" datatype="html">
-        <source> Account and contact data, security/session records, preferences, private collections and photos are processed to create and perform the user agreement, provide requested features, secure the service and meet legal duties. Public profile fields, public collection content, Community posts and media are made available only after separate user actions. Public profile personal data requires separate, field-specific, revocable dissemination consent. Reports and moderation evidence are processed for safety and dispute handling. </source>
-        <target state="final">Данные учётной записи и контакта, сведения о безопасности и сессиях, настройки, приватные коллекции и фотографии обрабатываются для заключения и исполнения пользовательского соглашения, предоставления запрошенных функций, защиты сервиса и выполнения требований закона. Поля публичного профиля, публичные материалы коллекций, публикации Сообщества и медиа становятся доступными только после отдельных действий пользователя. Для персональных данных публичного профиля требуется отдельное, отзывное согласие на распространение с выбором конкретных полей. Жалобы и материалы модерации обрабатываются для безопасности и разрешения споров.</target>
+        <source> Account and contact data, security/session records, preferences, private collections and photos are processed to create and perform the user agreement, provide requested features, secure the service and meet legal duties. Public profile fields, public collection content, Community posts and media are made available only after separate user actions. Public profile personal data requires separate, field-specific, revocable dissemination consent. Reports and moderation evidence are processed for safety and dispute handling. When For You is available, private derived interests from collection and Community activity, meaningful post impressions and explicit recommendation preferences are used to personalize and improve that feed. They are not public profile fields. </source>
+        <target state="final">Данные учётной записи и контакта, сведения о безопасности и сессиях, настройки, приватные коллекции и фотографии обрабатываются для заключения и исполнения пользовательского соглашения, предоставления запрошенных функций, защиты сервиса и выполнения требований закона. Поля публичного профиля, публичные материалы коллекций, публикации Сообщества и медиа становятся доступными только после отдельных действий пользователя. Для персональных данных публичного профиля требуется отдельное, отзывное согласие на распространение с выбором конкретных полей. Жалобы и материалы модерации обрабатываются для безопасности и разрешения споров. Когда доступна лента «Для вас», закрытые производные интересы из коллекции и действий в Сообществе, подтверждённые показы публикаций и явные настройки рекомендаций используются для персонализации и улучшения этой ленты. Они не являются полями публичного профиля.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">69,74</context>
@@ -18907,8 +18931,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPolicyRetentionBody" datatype="html">
-        <source> Data is kept only while needed for the stated purpose, the agreement, security or a legal duty. Account deletion uses a 30-day recovery period followed by an asynchronous erasure process. Moderation evidence normally expires under the implemented 90-day lifecycle unless a documented safety or legal hold applies. Individual deletion does not rewrite existing backups immediately; backups expire under the configured backup lifecycle and erasure is reconciled after restoration. Verification links expire after 24 hours, password-reset links after 60 minutes and generated exports after 24 hours. </source>
-        <target state="final">Данные хранятся, пока они нужны для заявленной цели, исполнения соглашения, безопасности или выполнения требований закона. При удалении учётной записи действует 30-дневный период восстановления, после которого запускается асинхронное стирание. Материалы модерации обычно удаляются по реализованному 90-дневному циклу, если не действует документированное удержание по соображениям безопасности или закона. Удаление отдельных данных не переписывает существующие резервные копии немедленно: они истекают по настроенному жизненному циклу, а после восстановления выполняется повторное согласование удаления. Ссылки подтверждения действуют 24 часа, ссылки сброса пароля — 60 минут, сформированные экспорты — 24 часа.</target>
+        <source> Data is kept only while needed for the stated purpose, the agreement, security or a legal duty. Account deletion uses a 30-day recovery period followed by an asynchronous erasure process. Moderation evidence normally expires under the implemented 90-day lifecycle unless a documented safety or legal hold applies. Individual deletion does not rewrite existing backups immediately; backups expire under the configured backup lifecycle and erasure is reconciled after restoration. Verification links expire after 24 hours, password-reset links after 60 minutes and generated exports after 24 hours. Items in Recently Deleted keep their photographs and derivatives during their separate 30-day recovery period and are then purged asynchronously. For You impression rows expire after 90 days. Permanent account erasure removes the private collection graph and stored objects; a correspondent keeps the message history without a live identity link to the erased participant. </source>
+        <target state="final">Данные хранятся, пока они нужны для заявленной цели, исполнения соглашения, безопасности или выполнения требований закона. При удалении учётной записи действует 30-дневный период восстановления, после которого запускается асинхронное стирание. Материалы модерации обычно удаляются по реализованному 90-дневному циклу, если не действует документированное удержание по соображениям безопасности или закона. Удаление отдельных данных не переписывает существующие резервные копии немедленно: они истекают по настроенному жизненному циклу, а после восстановления выполняется повторное согласование удаления. Ссылки подтверждения действуют 24 часа, ссылки сброса пароля — 60 минут, сформированные экспорты — 24 часа. Предметы в разделе «Недавно удалённые» сохраняют фотографии и производные файлы в течение отдельного 30-дневного периода восстановления, после чего удаляются асинхронно. Записи показов «Для вас» удаляются через 90 дней. Окончательное стирание учётной записи удаляет закрытую коллекцию и хранимые объекты; у собеседника сохраняется история сообщений без действующей связи с личностью удалённого участника.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">86,92</context>
@@ -18939,16 +18963,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPolicySecurityBody" datatype="html">
-        <source> The service uses secure server-managed sessions, CSRF protection, access controls, private object storage, encrypted transport, audit records, backups and tested erasure recovery. Browser cookies and local storage are used for essential session, CSRF, language and theme functions. No non-essential advertising or analytics tracker is currently declared, so no cosmetic tracking-consent banner is used. </source>
-        <target state="final">Сервис использует защищённые сессии под управлением сервера, защиту от CSRF, контроль доступа, закрытое объектное хранилище, шифрование транспорта, аудит, резервные копии и проверенное восстановление с повторным стиранием. Cookie и локальное хранилище браузера используются для обязательных функций сессии, CSRF, языка и темы. Необязательные рекламные или аналитические трекеры сейчас не заявлены, поэтому декоративный баннер согласия на отслеживание не используется.</target>
+        <source> The service uses secure server-managed sessions, CSRF protection, access controls, private object storage, encrypted transport, audit records, backups and tested erasure recovery. Essential cookies hold the server-managed session and CSRF protection. This browser may use local storage for language, theme and onboarding choices; session storage for bounded return navigation; and IndexedDB with OPFS or an IndexedDB byte fallback for Local Collections and their photos that remain on this device. The service worker may cache application files for reliable loading, but not as a public store for personal collection data. No third-party advertising or analytics tracker is currently declared, so no cosmetic tracking-consent banner is used. </source>
+        <target state="final">Сервис использует защищённые сессии под управлением сервера, защиту от CSRF, контроль доступа, закрытое объектное хранилище, шифрование транспорта, аудит, резервные копии и проверенное восстановление с повторным стиранием. Обязательные cookie поддерживают серверную сессию и защиту CSRF. Этот браузер может использовать local storage для языка, темы и ознакомления; session storage для ограниченного возврата по навигации; а также IndexedDB с OPFS или резервным хранением байтов в IndexedDB для локальных коллекций и их фотографий, остающихся на этом устройстве. Service worker может кэшировать файлы приложения для надёжной загрузки, но не как публичное хранилище данных личной коллекции. Сторонние рекламные или аналитические трекеры сейчас не заявлены, поэтому декоративный баннер согласия на отслеживание не используется.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">104,109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPolicyContactBody" datatype="html">
-        <source> Use the Contacts &amp; privacy requests page for the current verified request channel. This public policy does not publish a residential address. </source>
-        <target state="final">Актуальный проверенный канал обращений указан на странице «Контакты и обращения по персональным данным». В настоящей публичной Политике адрес проживания не публикуется.</target>
+        <source> Use the Contacts &amp; privacy requests page to request account deletion, export, access or correction through the current verified channel. Account deletion is an operator-assisted procedure: after the 30-day recovery period, permanent erasure and backup-restore reconciliation run under the documented lifecycle. This public policy does not publish a residential address. </source>
+        <target state="final">На странице «Контакты и обращения по персональным данным» через актуальный проверенный канал можно запросить удаление учётной записи, экспорт, доступ или исправление. Удаление учётной записи выполняется с участием оператора: после 30-дневного периода восстановления запускаются окончательное стирание и повторное согласование удаления при восстановлении из резервной копии по документированному жизненному циклу. В настоящей публичной Политике адрес проживания не публикуется.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">111,115</context>

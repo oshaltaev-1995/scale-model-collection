@@ -77,7 +77,7 @@ async def test_registration_is_generic_invite_only_and_cannot_self_escalate(
             "preferred_currency": "EUR",
             "terms_version": "2026-10-17",
             "accept_terms": True,
-            "privacy_policy_version": "2026-10-17",
+            "privacy_policy_version": "2026-11-10",
             "acknowledge_privacy_policy": True,
         },
     )
@@ -100,7 +100,7 @@ async def test_registration_is_generic_invite_only_and_cannot_self_escalate(
             "preferred_currency": "EUR",
             "terms_version": "2026-10-17",
             "accept_terms": True,
-            "privacy_policy_version": "2026-10-17",
+            "privacy_policy_version": "2026-11-10",
             "acknowledge_privacy_policy": True,
             "is_owner_admin": True,
             "is_community_moderator": True,
@@ -191,7 +191,7 @@ async def test_existing_participant_must_accept_current_legal_documents(
         json={
             "terms_version": "2026-10-17",
             "accept_terms": True,
-            "privacy_policy_version": "2026-10-17",
+            "privacy_policy_version": "2026-11-10",
             "acknowledge_privacy_policy": True,
         },
     )
@@ -212,7 +212,7 @@ async def test_existing_participant_must_accept_current_legal_documents(
         )
     assert {(row.document_type, row.document_version) for row in rows} == {
         ("terms", "2026-10-17"),
-        ("privacy_notice", "2026-10-17"),
+        ("privacy_notice", "2026-11-10"),
     }
 
 

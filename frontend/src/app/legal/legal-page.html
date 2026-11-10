@@ -57,7 +57,7 @@
       </p>
     }
     @case ('privacy') {
-      <p class="eyebrow" i18n="@@privacyPolicyEyebrow">Personal data · version 2026-10-17</p>
+      <p class="eyebrow" i18n="@@privacyPolicyEyebrow">Personal data · version 2026-11-10</p>
       <h1 i18n="@@privacyPolicyTitle">Personal Data Processing Policy</h1>
       <p i18n="@@privacyPolicyAuthority">
         The Russian text is authoritative. The personal-data operator is the individual Shaltaev
@@ -71,7 +71,10 @@
         secure the service and meet legal duties. Public profile fields, public collection content,
         Community posts and media are made available only after separate user actions. Public
         profile personal data requires separate, field-specific, revocable dissemination consent.
-        Reports and moderation evidence are processed for safety and dispute handling.
+        Reports and moderation evidence are processed for safety and dispute handling. When For You
+        is available, private derived interests from collection and Community activity, meaningful
+        post impressions and explicit recommendation preferences are used to personalize and improve
+        that feed. They are not public profile fields.
       </p>
       <h2 i18n="@@privacyPolicyRecipientsHeading">Infrastructure and recipients</h2>
       <p i18n="@@privacyPolicyRecipientsBody">
@@ -89,7 +92,11 @@
         a documented safety or legal hold applies. Individual deletion does not rewrite existing
         backups immediately; backups expire under the configured backup lifecycle and erasure is
         reconciled after restoration. Verification links expire after 24 hours, password-reset links
-        after 60 minutes and generated exports after 24 hours.
+        after 60 minutes and generated exports after 24 hours. Items in Recently Deleted keep their
+        photographs and derivatives during their separate 30-day recovery period and are then purged
+        asynchronously. For You impression rows expire after 90 days. Permanent account erasure
+        removes the private collection graph and stored objects; a correspondent keeps the message
+        history without a live identity link to the erased participant.
       </p>
       <h2 i18n="@@privacyPolicyRightsHeading">Your choices and rights</h2>
       <p i18n="@@privacyPolicyRightsBody">
@@ -103,13 +110,20 @@
       <p i18n="@@privacyPolicySecurityBody">
         The service uses secure server-managed sessions, CSRF protection, access controls, private
         object storage, encrypted transport, audit records, backups and tested erasure recovery.
-        Browser cookies and local storage are used for essential session, CSRF, language and theme
-        functions. No non-essential advertising or analytics tracker is currently declared, so no
-        cosmetic tracking-consent banner is used.
+        Essential cookies hold the server-managed session and CSRF protection. This browser may use
+        local storage for language, theme and onboarding choices; session storage for bounded return
+        navigation; and IndexedDB with OPFS or an IndexedDB byte fallback for Local Collections and
+        their photos that remain on this device. The service worker may cache application files for
+        reliable loading, but not as a public store for personal collection data. No third-party
+        advertising or analytics tracker is currently declared, so no cosmetic tracking-consent
+        banner is used.
       </p>
       <p i18n="@@privacyPolicyContactBody">
-        Use the Contacts & privacy requests page for the current verified request channel. This
-        public policy does not publish a residential address.
+        Use the Contacts & privacy requests page to request account deletion, export, access or
+        correction through the current verified channel. Account deletion is an operator-assisted
+        procedure: after the 30-day recovery period, permanent erasure and backup-restore
+        reconciliation run under the documented lifecycle. This public policy does not publish a
+        residential address.
       </p>
     }
     @case ('community') {

@@ -86,7 +86,7 @@ export class AuthPage {
           preferred_locale: this.locale.current,
           terms_version: '2026-10-17',
           accept_terms: true,
-          privacy_policy_version: '2026-10-17',
+          privacy_policy_version: '2026-11-10',
           acknowledge_privacy_policy: true,
         });
         break;

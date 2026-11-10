@@ -1,6 +1,6 @@
 # Closed Alpha legal minimum
 
-**Package date:** 2026-10-17
+**Package date:** 2026-11-10
 **Status:** legal minimum deployed for controlled Closed Alpha; Community and Messaging/Exchange
 are active only for invited participants. Broader external-use jurisdiction and qualified-review
 questions remain unresolved. The separately owner-approved voluntary project-support channel is
@@ -31,9 +31,47 @@ route remains the separate product control surface.
 | DNS                        | Cloudflare                   | Authoritative DNS only; application proxying is not claimed   |
 | Source/release artifacts   | GitHub and GHCR              | Code and immutable images, not the ordinary user-record store |
 
-No non-essential advertising or analytics tracker is declared by the current browser
-implementation. Cookies and local storage are limited to essential session/CSRF, locale and theme
-functions, so this package does not add a cosmetic tracking banner.
+No third-party advertising or analytics tracker is declared by the current browser implementation.
+Essential cookies support the server session and CSRF boundary. The application also uses local
+storage for locale, theme and onboarding choices; bounded session storage for return navigation;
+IndexedDB plus OPFS (or an IndexedDB byte fallback) for device-local Collections and photos; and a
+service-worker cache for application files. These facts do not justify a cosmetic tracking banner,
+but they are now described expressly in the public policy.
+
+Community `For You` is a separate first-party profiling operation: the server derives private
+interest signals from collection and Community activity, ranks eligible Posts, records a meaningful
+render only after the client acknowledgement, and retains impression rows for 90 days. Interest
+signals and rank features are not public profile fields and are included in account export/erasure
+according to the implemented contracts.
+
+## Territorial-scope assessment recorded on 2026-11-10
+
+Owner-supplied facts, recorded on 2026-11-10: the operator is permanently based in Russia, manages
+the project from Russia, aims the service at a Russian audience, and expects use by people in the EU
+to be incidental. Repository/runtime inspection found no EU establishment or EU-targeted promotion.
+An EN interface, multiple currencies and worldwide technical availability are relevant indicators
+but do not, without more, establish an intentional offer to people in the EU.
+
+The assessment follows the EDPB's
+[Guidelines 3/2018 on GDPR Article 3](https://www.edpb.europa.eu/documents/guideline/guidelines-32018-on-the-territorial-scope-of-the-gdpr-article-3-version-adopted_en):
+
+1. **Article 3(1), establishment:** not established on the verified Owner facts. This conclusion
+   depends on the absence of a stable EU arrangement involved in the processing.
+2. **Article 3(2)(a), offering goods or services:** not established on the verified product and
+   promotion facts. Mere accessibility and language support are not treated as sufficient.
+3. **Article 3(2)(b), monitoring:** a concrete applicability risk exists. `For You` intentionally
+   reuses collection and Community behaviour to infer preferences and personalize ranking. The EDPB
+   states that monitoring does not require an intention to target the EU; it requires an EU-located
+   person's behaviour in the EU plus a specific collection/reuse purpose such as behavioural
+   analysis or profiling. Therefore this processing may fall within Article 3(2)(b) for an incidental
+   user while that user is in the EU.
+
+This repository assessment is not qualified legal advice. Before enabling `For You` for a person
+known to be in the EU, qualified review must determine the applicable GDPR obligations and an
+operational boundary (including any Article 27 representative analysis). The current default-false
+Community capability remains the available fail-closed product boundary; the assessment does not
+claim that ordinary account processing is brought into GDPR scope merely because the site can be
+opened from the EU.
 
 ## Acceptance and dissemination model
 
@@ -96,8 +134,9 @@ invented.
    monitored mailbox. Inbound SMTP, IMAPS, authenticated submission through the dedicated
    Mailganer relay and independent mailbox backup have been verified. Mailganer remains the
    outbound relay and transactional provider, not the inbound mailbox host.
-3. No residential address is published. The address field and the operator's Finland/Russia
-   jurisdiction facts still require qualified review before broader external use.
+3. No residential address is published. The Owner's current operator-location facts are recorded in
+   the territorial-scope assessment above. The concrete `For You` monitoring issue still requires
+   qualified review before that operation is enabled for a person known to be in the EU.
 4. No `.fi` alpha mailbox is in scope. The controlled alpha matrix is the permanent Owner/Admin,
    one Moderator + Catalogue Reviewer, two ordinary users and an anonymous guest. Exact invitee
    addresses remain an operator input and are never inferred from similar account names.

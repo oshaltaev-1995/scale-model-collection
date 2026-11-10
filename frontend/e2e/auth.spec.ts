@@ -38,7 +38,7 @@ test('an anonymous session probe does not redirect public legal routes to login'
       body: JSON.stringify({
         operator_name: 'Test Operator',
         terms_version: '2026-10-17',
-        privacy_policy_version: '2026-10-17',
+        privacy_policy_version: '2026-11-10',
         public_profile_consent_version: '2026-10-17',
         privacy_contact_email: 'privacy@omaverstas.com',
         rkn_notification_status: 'submitted_registry_pending',
@@ -575,7 +575,7 @@ test('Russian registration is localized and fits a representative phone viewport
     preferred_locale: 'ru',
     terms_version: '2026-10-17',
     accept_terms: true,
-    privacy_policy_version: '2026-10-17',
+    privacy_policy_version: '2026-11-10',
     acknowledge_privacy_policy: true,
   });
   await expectNoHorizontalOverflow(page);

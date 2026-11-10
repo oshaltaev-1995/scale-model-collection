@@ -15,7 +15,7 @@ describe('AccountPage', () => {
   const acceptCurrentLegalDocuments = vi.fn(() =>
     of({
       terms_version: '2026-10-17',
-      privacy_policy_version: '2026-10-17',
+      privacy_policy_version: '2026-11-10',
       terms_accepted: true,
       privacy_policy_acknowledged: true,
     }),
@@ -45,7 +45,7 @@ describe('AccountPage', () => {
             legalAcceptanceStatus: () =>
               of({
                 terms_version: '2026-10-17',
-                privacy_policy_version: '2026-10-17',
+                privacy_policy_version: '2026-11-10',
                 terms_accepted: false,
                 privacy_policy_acknowledged: false,
               }),
@@ -94,6 +94,16 @@ describe('AccountPage', () => {
     fixture.detectChanges();
     expect(acceptCurrentLegalDocuments).toHaveBeenCalledTimes(1);
     expect(root.textContent).toContain('accepted the current Terms');
+  });
+
+  it('exposes the verified privacy contact for export, correction, and account deletion', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const dataCard = root.querySelector<HTMLElement>('[aria-labelledby="account-data-title"]');
+    const contact = dataCard?.querySelector<HTMLAnchorElement>('a');
+
+    expect(dataCard?.textContent).toContain('account deletion');
+    expect(dataCard?.textContent).toContain('30-day recovery period');
+    expect(contact?.getAttribute('href')).toBe('/contacts');
   });
 
   it('requires explicit confirmation and restores focus after cancel and Escape', async () => {

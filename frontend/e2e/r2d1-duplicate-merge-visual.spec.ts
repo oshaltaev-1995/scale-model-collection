@@ -176,7 +176,7 @@ async function mockApplication(page: Page, scenario: Scenario): Promise<void> {
     route.fulfill(
       json({
         terms_version: '2026-10-17',
-        privacy_policy_version: '2026-10-17',
+        privacy_policy_version: '2026-11-10',
         terms_accepted: true,
         privacy_policy_acknowledged: true,
       }),

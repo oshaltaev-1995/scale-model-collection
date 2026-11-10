@@ -9,12 +9,12 @@ import { LegalPage } from './legal-page';
 const configuration = {
   operator_name: 'Test operator',
   terms_version: '2026-10-17',
-  privacy_policy_version: '2026-10-17',
+  privacy_policy_version: '2026-11-10',
   public_profile_consent_version: '2026-10-17',
   rkn_notification_status: 'submitted_registry_pending' as const,
 };
 
-describe('LegalPage contacts', () => {
+describe('LegalPage', () => {
   let fixture: ComponentFixture<LegalPage>;
   let http: HttpTestingController;
 

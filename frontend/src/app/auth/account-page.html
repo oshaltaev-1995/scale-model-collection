@@ -110,7 +110,7 @@
             <span i18n="@@accountAcknowledgePrivacy">
               I have read the
               <a routerLink="/privacy-policy">Personal Data Processing Policy</a> (version
-              2026-10-17).
+              2026-11-10).
             </span>
           </label>
           <p class="legal-basis-note" i18n="@@accountLegalBasisNote">
@@ -142,6 +142,17 @@
         >
           Log out all devices
         </button>
+      </section>
+      <section class="account-card ui-surface" aria-labelledby="account-data-title">
+        <h2 id="account-data-title" i18n="@@accountDataHeading">Your data and account</h2>
+        <p i18n="@@accountDataHelp">
+          You can request an account-data export, correction or account deletion through the
+          verified privacy contact. Account deletion has a 30-day recovery period before permanent
+          erasure begins.
+        </p>
+        <a class="secondary-link" routerLink="/contacts" i18n="@@accountDataContact">
+          Open privacy-request contacts
+        </a>
       </section>
     </div>
   } @else {

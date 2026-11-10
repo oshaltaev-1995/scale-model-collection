@@ -103,7 +103,7 @@ export class AuthService {
     preferred_locale: 'en' | 'ru';
     terms_version: '2026-10-17';
     accept_terms: true;
-    privacy_policy_version: '2026-10-17';
+    privacy_policy_version: '2026-11-10';
     acknowledge_privacy_policy: true;
   }): Observable<StatusResponse> {
     return this.http.post<StatusResponse>(`${this.apiBase}/auth/register`, input);
@@ -142,7 +142,7 @@ export class AuthService {
     return this.http.post<LegalAcceptanceStatus>(`${this.apiBase}/legal/acceptance`, {
       terms_version: '2026-10-17',
       accept_terms: true,
-      privacy_policy_version: '2026-10-17',
+      privacy_policy_version: '2026-11-10',
       acknowledge_privacy_policy: true,
     });
   }

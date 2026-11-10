@@ -1220,3 +1220,13 @@ reconciled in a dedicated documentation package without silently rewriting histo
 - The current 11 moderate npm findings are development-tooling residuals accepted only for this
   corrective release, with mandatory review before the next release; zero Critical/High image
   findings and clean production dependency audits remain release gates.
+- The authorized corrective deployment is committed at exact SHA
+  `c48df0187584c30232726346e06b7e593c0af189` with exact immutable backend/worker/migrator and edge
+  digests. The historical earlier production UAT remains `PARTIAL`; this is a later deployed
+  correction and regression, not a rewrite of that verdict.
+- Production was already at `20261108_0077`; strict preflight found zero pending migrations, so no
+  migrator or DDL ran. The fresh verified backup/isolated restore is the recovery boundary for this
+  cutover, while the prior 0061-to-0077 restore remains retained historical evidence.
+- Cutover, bounded smoke, real Opera GX verification and the 1,227-second observation completed
+  successfully. The protected deployment record is the authoritative production closeout record;
+  post-deploy independent review remains a separate pending gate.

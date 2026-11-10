@@ -8,7 +8,9 @@
 
 **Historical production UAT:** `PARTIAL`
 
-**Package result before GitHub/release/deployment:** local `PASS`
+**Final application/release SHA:** `c48df0187584c30232726346e06b7e593c0af189`
+
+**Package result:** production deployment `COMMITTED`; post-deploy independent review pending
 
 ## Scope
 
@@ -115,6 +117,19 @@ The production cutover may proceed only with the separately authorized exact rel
 digests, a fresh verified backup, an explicit compatible rollback/restore plan and the existing
 closed-registration production configuration. Production results belong in the protected
 deployment record; they must not be inferred from this local package.
+
+## Production closeout
+
+The authorized gates completed on 2026-11-10. Exact candidate/main GitHub CI passed, immutable
+backend/worker and edge images passed zero-Critical/zero-High scans, and a fresh independent
+production backup/isolated restore passed before cutover. Production was already on sole schema
+head `20261108_0077`, so strict preflight reported `migration_count=0` and no migrator/DDL ran.
+
+Worker drain, backend, worker and edge replacement, readiness, heartbeat and bounded/extended smoke
+all passed. A real Opera GX pass closed AUD8-001/AUD8-002 on the deployed SHA and returned the
+synthetic item to its original deleted state. Sixteen observation samples over 1,227 seconds passed
+with one non-blocking `swap_in_use` host warning and no application error lines. The allowlisted
+protected deployment record outcome is `committed`.
 
 ## Evidence
 

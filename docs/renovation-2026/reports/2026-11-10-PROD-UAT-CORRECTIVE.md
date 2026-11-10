@@ -1,24 +1,24 @@
 # PROD-UAT-CORRECTIVE-20261110 run report
 
-## Result at documentation checkpoint
+## Result at production closeout checkpoint
 
-**Local status:** `PASS`
+**Corrective status:** `PRODUCTION DEPLOYMENT COMMITTED`
 
-**Independent/GitHub acceptance:** pending
+**Exact candidate/main GitHub CI:** `PASS`
 
-**Production correction:** not yet deployed at this checkpoint
+**Post-deploy independent acceptance:** pending
 
-**Deployed baseline:** `4657494ebbe8d03207773a08d5a0045e2716a175`
+**Previous deployed release:** `4657494ebbe8d03207773a08d5a0045e2716a175`
 
-**Tested application/browser source before documentation:**
-`7e22d817135e33865da4195c53c5e28479d95745`
+**Application/release/deployed SHA:** `c48df0187584c30232726346e06b7e593c0af189`
 
 **Branch:** `codex/prod-uat-corrective-20261110`
 
 **Alembic:** sole/current `20261108_0077`, no drift
 
-The prior production UAT remains historical `PARTIAL`. This report does not retroactively turn the
-old observations into a PASS and does not claim production behavior from isolated tests.
+The prior production UAT remains historical `PARTIAL`. This closeout records a later exact-SHA
+correction, real production cutover and fresh Opera GX regression; it does not rewrite the old
+observations.
 
 ## Finding → correction → regression
 
@@ -97,6 +97,75 @@ job/candidate or publication is created.
 The extra explicit E2E skip relative to the prior 61-skip inventory is the opt-in real R3C browser
 spec added by this package; it was run separately and passed `2/2` against real isolated services.
 
+## GitHub release and production cutover
+
+The final application SHA is `c48df0187584c30232726346e06b7e593c0af189`. Candidate CI
+([run 42827889211](https://github.com/oshaltaev-1995/scale-model-collection/actions/runs/42827889211))
+and exact-main CI
+([run 42831490383](https://github.com/oshaltaev-1995/scale-model-collection/actions/runs/42831490383))
+both passed Foundation, Backend and Frontend. The final Playwright inventory was
+`186 passed / 62 explicit skipped / 0 failed`, including the live R1B Catalogue fixture.
+
+Release workflows
+([backend 42836914064](https://github.com/oshaltaev-1995/scale-model-collection/actions/runs/42836914064),
+[edge 42836920635](https://github.com/oshaltaev-1995/scale-model-collection/actions/runs/42836920635))
+published these exact revision-labelled images:
+
+- backend/worker/migrator:
+  `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:1773d98f4e19391467b83ec7531bae80188f66cc314773059b462b025da7391e`;
+- edge:
+  `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:15172c7271d4de651b6379ff30f51cab102fb8af36d4c2630bfc0ed62f71da9b`.
+
+Both OCI images retain SBOM and buildx provenance attestations and passed Trivy with zero Critical
+and zero High findings. GitHub's separate repository-attestation lookup returned no record; this
+does not erase the OCI attestation manifests and is not represented as GitHub Attestations proof.
+
+The previous deployment's retained snapshot
+`baf4116abae286f7549cceaa1cec0e19ce3983522139fad0b5c91ac832ffa489`
+was rechecked from the primary release evidence: 6,264 objects / 4,673,919,140 bytes, source
+`20261023_0061`, isolated restore/migration to `20261108_0077`, backend/worker checks, wrong-key
+rejection and corruption detection. The first restore command had one obsolete extra
+`--preserved-snapshot`; removing only that parameter while retaining the explicit fresh snapshot
+and `--source-revision 20261023_0061` produced the verified second result.
+
+Because production already ran schema `20261108_0077` when this corrective release began, a fresh
+independent backup/restore boundary was created before cutover:
+
+- backup `20261110T145104Z-3727fd99`;
+- snapshot `66c5a6664c68b96091f41383d9bf51d40a6971b618bd49b66cd290b59eda3e33`;
+- 6,272 objects / 4,677,333,077 bytes;
+- source/restored revision `20261108_0077`;
+- repository check, wrong-key rejection, corruption detection, backend readiness and worker
+  availability passed;
+- isolated cleanup was exactly 0 containers / 0 networks / 0 volumes.
+
+Strict production preflight passed with `migration_count=0`, risk `REVERSIBLE`, rollback class
+`previous_code_release` and no required approvals. No migrator or production DDL was run. Worker
+drain began at 15:34:24Z; backend, worker and edge were replaced in order; the configuration and
+`/opt/omaverstas/current` were committed to the exact release; closeout completed at 15:39:25Z.
+
+The pre/post database baseline is identical: users 6, Collections 9, physical Items 183,
+CatalogueItems 1,200, CatalogueMedia 1,306, Catalogue derivatives 3,498, personal media 18,
+personal derivatives 54, R7 tables 23 and public tables 131. Schema stayed `20261108_0077`.
+Bounded and extended smoke passed readiness, RU/EN, Privacy version `2026-11-10`, Contacts,
+Catalogue public DTO allowlist, Guest private-media denial, R7 structures/triggers and the enabled
+Community/Messaging capability values.
+
+Real Opera GX `139.0.6053.42` production UAT passed both corrections. The retained synthetic item
+was restored, used to verify the first-item message in normal flow, and both personal photos loaded
+through the viewer at `1/2` and `2/2`, including rapid navigation and a full reload. It was then
+returned to `Recently deleted` with its original reason; no personal photo was deleted.
+
+Observation recorded 16 samples over 1,227 seconds. Every sample had HTTP 200/ready, all three
+containers healthy on the exact digests and worker status available. Maximum active leases, dead,
+retry-wait, overdue retries and application ERROR/CRITICAL/Traceback lines were all zero. The three
+to four queued jobs all have future `run_after` times; they are not overdue. The result is
+`pass_with_host_warning` because approximately 122 MiB swap remained in use while CPU, memory and
+disk stayed within the existing host thresholds.
+
+The protected deployment record was written by the exact backend image and has SHA-256
+`832e3fdcd4de88daceaf624a38c2b0cae0f2d52bb2a746f754998c5e616651b4` with outcome `committed`.
+
 ## Visual evidence and cleanup
 
 The original screenshots cover 320/390/768/1440 CSS px, RU/EN and Light/Dark. The two primary
@@ -107,18 +176,30 @@ corrective captures are:
 - `03a-second-photo-recovered-en-light-768.png`, SHA-256
   `b4192aad919e38c0ac1b56db427d1f6437a36982800493f38e713b9ded4c8b2c`.
 
+Two additional sanitized real-production Opera captures were inspected at original resolution:
+
+- `01-first-item-banner-ru-dark-opera-sanitized.png`, SHA-256
+  `772ea1efd774f465cea977409b8145393d72bd411befd8abac4b06a4928d2100`;
+- `02-personal-photo-viewer-second-image-ru-dark-opera-sanitized.png`, SHA-256
+  `62025902ffed11fdd100876fe75598726a2a5e9a1ac92d4a479a52407ec67437`.
+
+The distributed crops exclude account data. Raw local screenshots remain outside the evidence ZIP.
+
 All package-owned containers, volumes and network were removed. Ports 14300, 18100, 13900, 55432,
 11025 and 18025 were free. The synthetic R7 database/storage existed only in the disposable
 automation environment. Unrelated resources were not touched.
 
 ## Remaining and next gates
 
-- GitHub candidate CI, exact-main CI, image release/scans, production backup/restore and controlled
-  cutover are pending at this documentation checkpoint.
-- Opera GX production reproduction is `NOT TESTED` locally; Playwright Chromium is not represented
-  as Opera GX.
-- Physical devices, packaged native runtime, VoiceOver and provider-outage behavior are not part of
-  this correction.
+- Post-deploy independent review is pending; deployment itself is committed and healthy at this
+  checkpoint.
+- Physical devices, packaged native runtime, VoiceOver and provider-outage behavior remain
+  `NOT TESTED` in this correction.
+- The host `swap_in_use` warning remains a monitor item; no readiness, worker or error degradation
+  was observed during the 1,227-second window.
+- While the synthetic item was temporarily restored, its Exchange card received the existing
+  Closed-Alpha participant-policy `403` under the Owner account and displayed a retry error. This
+  was not broadened or bypassed and is outside the two corrective findings.
 - The 11 moderate development-tool findings require review before the next release; production
   dependency audits are clean.
 - This report does not authorize broader R7 batches or automatic publication.

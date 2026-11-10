@@ -2640,20 +2640,20 @@ verify current production SHA, confirm backup/rollback readiness, receive explic
 authorization, and include post-deploy production smoke. A confirmed critical security incident
 may be proposed separately as a hotfix but cannot bypass those explicit approvals.
 
-## 2026-11-10 production UAT corrective candidate
+## 2026-11-10 production UAT corrective deployment
 
-The deployed release `4657494ebbe8d03207773a08d5a0045e2716a175` completed its controlled
-deployment, while subsequent Owner production UAT remained historical `PARTIAL`. The bounded
-`PROD-UAT-CORRECTIVE-20261110` package closes local reproductions of AUD8-001 and AUD8-002, aligns
-the current privacy notice with verified processing, and completes one rights-qualified isolated
-operator-assisted R7 pilot without automatic publication.
+The earlier release `4657494ebbe8d03207773a08d5a0045e2716a175` and its Owner production UAT
+remain historical `PARTIAL`. The bounded `PROD-UAT-CORRECTIVE-20261110` package corrected
+AUD8-001/AUD8-002, aligned the Privacy notice with verified processing and completed one
+rights-qualified isolated operator-assisted R7 pilot without automatic publication.
 
-Tested local application/browser source `7e22d817...` passes full backend `2362/2362` plus four
-explicit skips, Angular `790/790`, RU/EN `3852/3852`, full E2E `186 passed / 62 explicit skipped`,
-and the separately executed real corrective browser `2/2`. Alembic remains sole/current
-`20261108_0077`; production dependencies have zero known findings and the current full npm audit
-has 11 moderate development-tool findings.
+Exact candidate and main GitHub CI passed at application/release SHA
+`c48df0187584c30232726346e06b7e593c0af189`. Immutable backend/worker/migrator and edge images
+passed zero-Critical/zero-High scans. A fresh production backup and isolated restore passed before
+the controlled cutover. Production was already at sole/current `20261108_0077`, so strict
+preflight reported no pending migration and no production DDL ran.
 
-Status is local `PASS` pending exact-SHA GitHub CI, immutable image release/scans, fresh verified
-backup/restore and the separately authorized controlled production cutover. The old UAT is not
-rewritten. Production still runs the baseline until those gates complete.
+The exact SHA is deployed and the protected deployment record outcome is `committed`. Bounded smoke,
+real Opera GX regression and 16 observation samples over 1,227 seconds passed. The only host warning
+is approximately 122 MiB swap in use, with no readiness, worker, resource or application-error
+degradation. Post-deploy independent review remains pending; the historical UAT is not rewritten.

@@ -410,8 +410,8 @@ before/after mutation log.
 
 ## PROD-UAT-CORRECTIVE-20261110 release residuals
 
-- AUD8-001 and AUD8-002 are closed locally at tested source `7e22d817...`; production closure
-  requires exact deployed-SHA regression, including Opera GX if that browser is actually available.
+- AUD8-001 and AUD8-002 are closed on deployed SHA `c48df018...`; real Opera GX production
+  regression passed and the synthetic item was returned to its original Recently Deleted state.
 - The R7 pilot's corrected master is complete and published only in the isolated fixture, but its
   64.06% × 44.53% framing remains an explicit visual-review result below the v2 advisory band. It is
   not a reason to regenerate or mutate any production Catalogue image.
@@ -422,3 +422,8 @@ before/after mutation log.
 - Eleven moderate development-tool npm findings remain accepted for this release and must be
   reconsidered before the next release. Production dependency audits are clean.
 - Physical-device, packaged-native and assistive-technology acceptance remain `NOT TESTED` here.
+- Continue ordinary host monitoring for the non-blocking approximately 122 MiB `swap_in_use`
+  warning observed during the 1,227-second post-cutover window.
+- The synthetic Owner account's Exchange card received the existing Closed-Alpha participant-policy
+  `403` while the item was temporarily restored. Keep this as a separate UX/policy observation; do
+  not weaken participant eligibility or conflate it with AUD8-001/AUD8-002.

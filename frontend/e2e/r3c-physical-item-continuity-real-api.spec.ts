@@ -40,6 +40,7 @@ test('first-item status stays in flow beside save feedback and editable details'
 
   await page.setViewportSize({ width: 390, height: 844 });
   await setTheme(page, 'dark');
+  await capture(page, '00-first-item-banner-en-dark-390.png');
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   const acquisition = page.locator('details.edit-disclosure').filter({
     has: page.getByText('Acquisition', { exact: true }),
@@ -51,7 +52,7 @@ test('first-item status stays in flow beside save feedback and editable details'
   await expect(savedStatus).toBeVisible();
   await expect(firstItemStatus).toBeVisible();
   await expectNoOverlap(firstItemStatus, savedStatus);
-  await capture(page, '00-first-item-status-en-dark-390.png');
+  await capture(page, '00a-acquisition-save-en-dark-390.png');
   await acquisition.locator('summary').scrollIntoViewIfNeeded();
   await expect(acquisition.locator('summary')).toBeVisible();
   await expectNoOverflow(page);

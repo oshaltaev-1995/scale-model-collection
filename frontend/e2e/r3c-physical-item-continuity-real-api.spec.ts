@@ -44,6 +44,8 @@ test('first-item status stays in flow beside save feedback and editable details'
   await expect(editButton).toBeVisible();
   await expect(page.getByText('Loading item editor data…', { exact: true })).toBeHidden();
   await expect(page.getByText('Loading photos…', { exact: true })).toBeHidden();
+  await firstItemStatus.scrollIntoViewIfNeeded();
+  await expect(firstItemStatus).toBeInViewport();
   await capture(page, '00-first-item-banner-en-dark-390.png');
   await editButton.click();
   const acquisition = page.locator('details.edit-disclosure').filter({

@@ -44,6 +44,21 @@ describe('PhotoViewer', () => {
     expect(closed).toHaveBeenCalledOnce();
   });
 
+  it('does not wait for a second load event after a rapid round trip to the same rendered image', () => {
+    const image = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    Object.defineProperty(image, 'complete', { value: true });
+    Object.defineProperty(image, 'naturalWidth', { value: 800 });
+    image.dispatchEvent(new Event('load'));
+    fixture.detectChanges();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    fixture.detectChanges();
+    expect(image.getAttribute('src')).toBe('/b.jpg');
+    expect(fixture.nativeElement.querySelector('.photo-position')?.textContent).toContain('2 / 2');
+    expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
+    expect(image.classList.contains('loading')).toBe(false);
+  });
+
   it('requests a fresh protected derivative and renders the renewed URL', () => {
     const refreshRequested = vi.fn();
     fixture.componentInstance.imageRefreshRequested.subscribe(refreshRequested);

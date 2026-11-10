@@ -183,7 +183,6 @@ button.danger {
 }
 
 .detail-panel {
-  @include data.surface;
   display: grid;
   grid-template-columns: minmax(20rem, 1.2fr) minmax(20rem, 1fr);
   gap: 1.5rem;
@@ -248,7 +247,7 @@ button.danger {
   margin: 0;
 }
 
-:is(.cohort-panel, .supporting-panel, .empty-state) {
+:is(.detail-panel, .cohort-panel, .supporting-panel, .empty-state) {
   @include data.surface;
 }
 
@@ -277,10 +276,6 @@ button.danger {
 .cohort-body p:first-child {
   max-width: 48rem;
   color: var(--smc-text-muted);
-}
-
-.cohort-panel.warning {
-  @include data.feedback(warning);
 }
 
 .related-list {
@@ -326,12 +321,27 @@ button.danger {
   border-radius: var(--ov-radius-md);
 }
 
+:is(.message.error, .message.success, .cohort-panel.warning) {
+  border: 1px solid var(--smc-border);
+  border-inline-start-width: 0.24rem;
+  border-radius: var(--ov-radius-md);
+  color: var(--smc-graphite);
+  padding: 0.8rem 1rem;
+}
+
 .message.error {
-  @include data.feedback(error);
+  background: var(--ov-error-surface);
+  border-inline-start-color: var(--ov-error);
 }
 
 .message.success {
-  @include data.feedback(success);
+  background: var(--ov-success-surface);
+  border-inline-start-color: var(--ov-success);
+}
+
+.cohort-panel.warning {
+  background: var(--ov-warning-surface);
+  border-inline-start-color: var(--ov-warning);
 }
 
 @media (max-width: 72rem) {
@@ -345,10 +355,6 @@ button.danger {
 
   .advanced-filter-fields {
     grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
-  }
-
-  .filter-actions {
-    justify-content: flex-end;
   }
 }
 

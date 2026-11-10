@@ -32,6 +32,7 @@ export class PhotoViewer implements OnInit, OnChanges, OnDestroy {
   @Output() readonly closed = new EventEmitter<void>();
   @Output() readonly imageRefreshRequested = new EventEmitter<string>();
   @ViewChild('closeButton') private closeButton?: ElementRef<HTMLButtonElement>;
+  @ViewChild('photoImage') private photoImage?: ElementRef<HTMLImageElement>;
 
   protected index = 0;
   protected imageFailed = false;
@@ -77,17 +78,24 @@ export class PhotoViewer implements OnInit, OnChanges, OnDestroy {
   protected previous(): void {
     if (this.images.length < 2) return;
     this.index = (this.index - 1 + this.images.length) % this.images.length;
-    this.imageFailed = false;
-    this.imageLoading = true;
-    this.renderedSource = this.current()?.src ?? '';
+    this.prepareCurrentImage();
   }
 
   protected next(): void {
     if (this.images.length < 2) return;
     this.index = (this.index + 1) % this.images.length;
+    this.prepareCurrentImage();
+  }
+
+  private prepareCurrentImage(): void {
     this.imageFailed = false;
-    this.imageLoading = true;
     this.renderedSource = this.current()?.src ?? '';
+    const image = this.photoImage?.nativeElement;
+    this.imageLoading = !(
+      image?.getAttribute('src') === this.renderedSource &&
+      image.complete &&
+      image.naturalWidth > 0
+    );
   }
 
   protected imageError(): void {

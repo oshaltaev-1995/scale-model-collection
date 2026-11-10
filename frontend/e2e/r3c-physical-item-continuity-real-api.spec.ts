@@ -16,6 +16,55 @@ test.skip(
   'requires the guarded R3C isolated real-API fixture',
 );
 
+test('first-item status stays in flow beside save feedback and editable details', async ({
+  context,
+  page,
+}) => {
+  await login(context);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${englishOrigin}/collections?gettingStarted=1`);
+  await setTheme(page, 'light');
+  await page.getByRole('button', { name: 'Quick Add' }).click();
+  await page.getByLabel('Item name').fill('UAT first-item banner regression');
+  await page.getByRole('button', { name: 'Save and add details' }).click();
+
+  const firstItemStatus = page.getByRole('status').filter({
+    has: page.getByText('Your collection has started.', { exact: true }),
+  });
+  await expect(firstItemStatus).toBeVisible();
+  await expect
+    .poll(() => firstItemStatus.evaluate((element) => getComputedStyle(element).position))
+    .toBe('static');
+  const createdItemId = new URL(page.url()).pathname.split('/').at(-1) ?? '';
+  expect(createdItemId).toMatch(/^[0-9a-f-]{36}$/u);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setTheme(page, 'dark');
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  const acquisition = page.locator('details.edit-disclosure').filter({
+    has: page.getByText('Acquisition', { exact: true }),
+  });
+  await acquisition.locator('summary').click();
+  await acquisition.getByLabel('Seller').fill('Synthetic UAT seller');
+  await acquisition.getByRole('button', { name: 'Save acquisition' }).click();
+  const savedStatus = page.getByText('Acquisition saved.', { exact: true });
+  await expect(savedStatus).toBeVisible();
+  await expect(firstItemStatus).toBeVisible();
+  await expectNoOverlap(firstItemStatus, savedStatus);
+  await acquisition.locator('summary').scrollIntoViewIfNeeded();
+  await expect(acquisition.locator('summary')).toBeVisible();
+  await expectNoOverflow(page);
+
+  await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%'));
+  await expect(page.getByRole('button', { name: 'Save acquisition' })).toBeVisible();
+  await expectNoOverflow(page);
+  await page.evaluate(() => document.documentElement.style.removeProperty('font-size'));
+
+  await page.goto(`${russianOrigin}/items/${createdItemId}?firstSuccess=1`);
+  await expect(page.getByText('Ваша коллекция началась.', { exact: true })).toBeVisible();
+  await expectNoOverflow(page);
+});
+
 test('ordinary collector keeps item, draft, return context, and exact photo state coherent', async ({
   context,
   page,
@@ -392,6 +441,19 @@ async function expectNoOverflow(page: Page): Promise<void> {
     scroll: document.documentElement.scrollWidth,
   }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client + 1);
+}
+
+async function expectNoOverlap(first: Locator, second: Locator): Promise<void> {
+  const [firstBox, secondBox] = await Promise.all([first.boundingBox(), second.boundingBox()]);
+  expect(firstBox).not.toBeNull();
+  expect(secondBox).not.toBeNull();
+  const overlaps = !(
+    firstBox!.x + firstBox!.width <= secondBox!.x ||
+    secondBox!.x + secondBox!.width <= firstBox!.x ||
+    firstBox!.y + firstBox!.height <= secondBox!.y ||
+    secondBox!.y + secondBox!.height <= firstBox!.y
+  );
+  expect(overlaps).toBe(false);
 }
 
 async function capture(page: Page, filename: string): Promise<void> {

@@ -31,6 +31,21 @@ app-item-page {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .item-workspace label,
+  .item-workspace input:not([type='checkbox'], [type='radio'], [type='color']),
+  .item-workspace select,
+  .item-workspace textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .item-workspace input:not([type='checkbox'], [type='radio'], [type='color']),
+  .item-workspace select,
+  .item-workspace textarea {
+    width: 100%;
+  }
+
   .back {
     color: var(--smc-muted);
     font-weight: 750;
@@ -812,7 +827,11 @@ app-item-page {
   .edit-disclosure > summary {
     align-items: center;
     display: flex;
+    gap: 0.5rem;
     justify-content: space-between;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    flex-wrap: wrap;
   }
 
   .edit-disclosure > summary small {

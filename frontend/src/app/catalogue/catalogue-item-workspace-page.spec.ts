@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { signal } from '@angular/core';
+import { LOCALE_ID, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -41,10 +41,18 @@ describe('CatalogueItemWorkspacePage', () => {
       timelinePage?: CatalogueTimelinePage;
       query?: Record<string, string>;
       authoringRecord?: AuthoringRecord;
+      locale?: string;
+      taxonomy?: { manufacturer: AuthoringRecord; series: AuthoringRecord };
     } = {},
   ): Promise<void> {
     authUser = signal(user(options.owner ?? true));
     authoring = authoringApi();
+    if (options.taxonomy) {
+      const { manufacturer, series } = options.taxonomy;
+      authoring.list.mockImplementation((kind) =>
+        of(kind === 'manufacturers' ? [manufacturer] : [series]),
+      );
+    }
     if (options.authoringRecord) {
       authoring.get.mockReturnValue(of(options.authoringRecord));
     }
@@ -80,6 +88,7 @@ describe('CatalogueItemWorkspacePage', () => {
     await TestBed.configureTestingModule({
       imports: [CatalogueItemWorkspacePage],
       providers: [
+        { provide: LOCALE_ID, useValue: options.locale ?? 'en' },
         { provide: AuthService, useValue: { user: authUser } },
         { provide: CatalogueAuthoringService, useValue: authoring },
         { provide: CatalogueMediaService, useValue: media },
@@ -180,6 +189,65 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(component.seriesId).toBe('');
     expect(component.presentationGroupKey).toBe('saratov-historical-lineage-v1');
   });
+
+  it.each([
+    { locale: 'en-US', makerLabel: 'Technopark', seriesLabel: 'City models', translated: true },
+    { locale: 'ru-RU', makerLabel: 'Технопарк', seriesLabel: 'Городские модели', translated: true },
+    {
+      locale: 'en-US',
+      makerLabel: 'Canonical maker',
+      seriesLabel: 'Canonical series',
+      translated: false,
+    },
+  ])(
+    'matches the selected context in $locale with translated=$translated',
+    async ({ locale, makerLabel, seriesLabel, translated }) => {
+      const saved = { ...record(), article_number: 'MODEL-17' };
+      await render({
+        itemId: 'new',
+        locale,
+        query: { manufacturer: 'maker-a', series: 'series-a' },
+        authoringRecord: saved,
+        taxonomy: {
+          manufacturer: {
+            id: 'maker-a',
+            name: 'Canonical maker',
+            display_name_en: translated ? 'Technopark' : null,
+            display_name_ru: 'Технопарк',
+            editorial_state: 'published',
+            lock_version: 1,
+          },
+          series: {
+            id: 'series-a',
+            manufacturer_id: 'maker-a',
+            name: 'Canonical series',
+            display_name_en: translated ? 'City models' : null,
+            display_name_ru: 'Городские модели',
+            editorial_state: 'published',
+            lock_version: 1,
+          },
+        },
+      });
+      const root = fixture.nativeElement as HTMLElement;
+      const expectContext = (suffix = '') => {
+        expect(root.querySelector('.context-line')?.textContent?.trim()).toBe(
+          `${makerLabel} · ${seriesLabel}${suffix}`,
+        );
+        const pickers = root.querySelectorAll<HTMLInputElement>(
+          '#catalogue-workspace-record-form input[role="combobox"]',
+        );
+        expect(pickers[0].placeholder).toBe(makerLabel);
+        expect(pickers[1].placeholder).toBe(seriesLabel);
+      };
+      await fixture.whenStable();
+      expectContext();
+
+      routeParams.next(convertToParamMap({ catalogueItemId: saved.id }));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expectContext(' · MODEL-17');
+    },
+  );
 
   it('requires a separate deletion confirmation and makes the remaining workspace read-only', async () => {
     await render();
@@ -1384,7 +1452,7 @@ function timelinePage(overrides: Partial<CatalogueTimelinePage> = {}): Catalogue
 
 function authoringApi() {
   return {
-    list: vi.fn((kind: string) =>
+    list: vi.fn<CatalogueAuthoringService['list']>((kind) =>
       of(
         kind === 'manufacturers'
           ? [

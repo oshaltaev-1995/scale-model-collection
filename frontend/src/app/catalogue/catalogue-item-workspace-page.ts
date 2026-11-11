@@ -332,14 +332,20 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       return $localize`:@@catalogueTimelineMergedInto:Merged into ${tombstone.survivor_name}`;
     }
     const review = this.review();
-    if (review) {
+    if (review && !this.isOwner()) {
       return [review.manufacturer_name, review.series_name, review.article_number]
         .filter(Boolean)
         .join(' · ');
     }
-    const maker = this.manufacturers().find((value) => value.id === this.manufacturerId)?.name;
-    const series = this.series().find((value) => value.id === this.seriesId)?.name;
-    return [maker, series, this.articleNumber.trim()].filter(Boolean).join(' · ');
+    const maker = this.manufacturers().find((value) => value.id === this.manufacturerId);
+    const series = this.series().find((value) => value.id === this.seriesId);
+    return [
+      maker && this.displayRecordName(maker),
+      series && this.displayRecordName(series),
+      this.articleNumber.trim(),
+    ]
+      .filter(Boolean)
+      .join(' · ');
   }
 
   protected canSaveRecord(): boolean {

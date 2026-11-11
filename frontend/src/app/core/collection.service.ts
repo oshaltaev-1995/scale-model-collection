@@ -115,6 +115,7 @@ export interface CollectionItem extends OwnerImageProjection {
   id: string;
   collection_id: string;
   catalogue_item_id: string | null;
+  catalogue_link_state?: 'deleted' | null;
   name: string;
   lifecycle_status: LifecycleStatus;
   holding_role: HoldingRole;

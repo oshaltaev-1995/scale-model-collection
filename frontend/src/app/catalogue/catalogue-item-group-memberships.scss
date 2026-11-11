@@ -1,0 +1,43 @@
+section,
+ul {
+  display: grid;
+  gap: var(--ov-space-2);
+}
+
+section {
+  padding: var(--ov-space-3);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+p,
+h3 {
+  margin: 0;
+}
+
+li {
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-sm);
+  display: grid;
+  gap: var(--ov-space-2);
+  justify-items: start;
+  min-width: 0;
+  padding: var(--ov-space-3);
+}
+
+form,
+label {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ov-space-2);
+}
+
+input {
+  max-width: 100%;
+  width: 5.5rem;
+}

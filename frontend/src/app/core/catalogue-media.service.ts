@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import type { CatalogueRecordStatus } from './catalogue-authoring.service';
 
 export type CatalogueIllustrationReviewState =
   'requires_review' | 'suitable' | 'replacement_required' | 'no_image';
@@ -38,7 +39,7 @@ export interface CatalogueIllustrationReviewItem {
   id: string;
   name: string;
   display_name_ru: string | null;
-  editorial_state: 'draft' | 'published' | 'archived';
+  editorial_state: CatalogueRecordStatus;
   issue_number: string | null;
   article_number: string | null;
   manufacturer_id: string;

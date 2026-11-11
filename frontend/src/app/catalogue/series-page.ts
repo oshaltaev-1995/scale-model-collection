@@ -23,10 +23,17 @@ import {
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
+import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 @Component({
-  imports: [CatalogueGalleryImage, CatalogueSectionHeader, FormsModule, RouterLink],
+  imports: [
+    CatalogueGalleryImage,
+    CatalogueSectionActions,
+    CatalogueSectionHeader,
+    FormsModule,
+    RouterLink,
+  ],
   selector: 'app-catalogue-series-page',
   styleUrl: './taxonomy-page.scss',
   templateUrl: './series-page.html',

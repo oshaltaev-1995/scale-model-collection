@@ -40,6 +40,61 @@ describe('CatalogueAuthoringService', () => {
     const publish = http.expectOne('/api/v1/catalogue/authoring/items/a9/publish');
     expect(publish.request.body).toEqual({ expected_lock_version: 7 });
     publish.flush({ ...record, editorial_state: 'published', lock_version: 8 });
+
+    service.action('items', record, 'delete').subscribe();
+    const deletion = http.expectOne('/api/v1/catalogue/authoring/items/a9/delete');
+    expect(deletion.request.body).toEqual({ expected_lock_version: 7 });
+    deletion.flush({ ...record, editorial_state: 'deleted', lock_version: 8 });
+  });
+
+  it('persists placeholder settings and submits optional grouping with a new model', () => {
+    service
+      .create('manufacturers', { name: 'Technopark', is_catalogue_placeholder: true })
+      .subscribe();
+    const manufacturer = http.expectOne('/api/v1/catalogue/authoring/manufacturers');
+    expect(manufacturer.request.body.is_catalogue_placeholder).toBe(true);
+    manufacturer.flush({ ...record, name: 'Technopark', is_catalogue_placeholder: true });
+
+    service
+      .create('items', {
+        name: 'GAZ-3221',
+        manufacturer_id: 'maker-a',
+        presentation_group_key: 'saratov-lineage',
+      })
+      .subscribe();
+    const model = http.expectOne('/api/v1/catalogue/authoring/items');
+    expect(model.request.body).toMatchObject({
+      manufacturer_id: 'maker-a',
+      series_id: null,
+      presentation_group_key: 'saratov-lineage',
+    });
+    model.flush(record);
+  });
+
+  it('uses group revision for add, move and remove calls', () => {
+    const group = {
+      key: 'saratov-lineage',
+      display_name_en: 'Saratov Line',
+      display_name_ru: 'Саратовская линия',
+      lock_version: 7,
+      item_count: 52,
+      member_position: 52,
+    };
+    const url = '/api/v1/catalogue/authoring/presentation-groups/saratov-lineage/items/a9';
+    service.updatePresentationMembership(group, record.id).subscribe();
+    const add = http.expectOne(url);
+    expect(add.request.body).toEqual({ expected_lock_version: 7 });
+    add.flush(group);
+
+    service.updatePresentationMembership(group, record.id, 2).subscribe();
+    const move = http.expectOne(url);
+    expect(move.request.body).toEqual({ expected_lock_version: 7, position: 2 });
+    move.flush({ ...group, lock_version: 8, member_position: 2 });
+
+    service.removePresentationMembership(group, record.id).subscribe();
+    const remove = http.expectOne(`${url}?expected_lock_version=7`);
+    expect(remove.request.method).toBe('DELETE');
+    remove.flush({ ...group, lock_version: 8, member_position: null });
   });
 
   it('distinguishes a stale lock from other authoring conflicts', () => {

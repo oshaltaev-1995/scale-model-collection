@@ -133,6 +133,7 @@ export class CatalogueTimelinePanel implements OnChanges, OnDestroy {
       'record.authoring_updated': $localize`:@@catalogueTimelineEventRecordUpdated:Catalogue details updated`,
       'record.published': $localize`:@@catalogueTimelineEventRecordPublished:Catalogue record published`,
       'record.archived': $localize`:@@catalogueTimelineEventRecordArchived:Catalogue record archived`,
+      'record.deleted': $localize`:@@catalogueTimelineEventRecordDeleted:Catalogue record deleted`,
       'provenance.source_observed': $localize`:@@catalogueTimelineEventSourceObserved:Source record observed`,
       'provenance.source_reviewed': $localize`:@@catalogueTimelineEventSourceReviewed:Source record reviewed`,
       'provenance.source_applied': $localize`:@@catalogueTimelineEventSourceApplied:Source record applied`,

@@ -136,6 +136,15 @@
           physical item.
         </p>
         <div class="detail-actions">
+          @if (auth.user()?.is_owner_admin) {
+            <a
+              class="button-link"
+              [routerLink]="['/catalogue/manage/items', record.id]"
+              [queryParams]="{ edit: '1', return: '/catalogue/items/' + record.id }"
+              i18n="@@catalogueContextEditModel"
+              >Edit model</a
+            >
+          }
           @if (auth.user()) {
             <a
               class="primary button-link"

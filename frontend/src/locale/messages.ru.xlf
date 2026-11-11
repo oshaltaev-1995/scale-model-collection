@@ -6176,11 +6176,11 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextSuitabilityBody" datatype="html">
-        <source>Confirm the selected bytes against the current model facts.</source>
-        <target state="final">Подтвердите соответствие выбранных байтов текущим фактам о модели.</target>
+        <source>Check that the image matches the model’s name and characteristics.</source>
+        <target state="final">Проверьте, что изображение соответствует названию и характеристикам модели.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
-          <context context-type="linenumber">464</context>
+          <context context-type="linenumber">908</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextRecordPublishBody" datatype="html">
@@ -9244,19 +9244,19 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaChooseTargetTitle" datatype="html">
-        <source>Choose an exact Catalogue entry first</source>
-        <target state="final">Сначала выберите точную запись каталога</target>
+        <source>Images for another model</source>
+        <target state="final">Изображения другой модели</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">201,202</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaChooseTargetBody" datatype="html">
-        <source>Open a model from Catalogue records to manage its images.</source>
-        <target state="final">Откройте модель в редакторе каталога, чтобы управлять её изображениями.</target>
+        <source> Open another model from Catalogue records to manage its images. </source>
+        <target state="final">Чтобы начать работу с её изображениями, откройте другую модель в редакторе каталога.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
-          <context context-type="linenumber">203,206</context>
+          <context context-type="linenumber">203,205</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaOpenRecords" datatype="html">
@@ -33212,6 +33212,350 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">971,973</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueReferenceDeleted" datatype="html">
+        <source>Catalogue record deleted</source>
+        <target state="final">Запись каталога удалена</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.html</context>
+          <context context-type="linenumber">736,737</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueTimelineEventRecordDeleted" datatype="html">
+        <source>Catalogue record deleted</source>
+        <target state="final">Запись каталога удалена</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.ts</context>
+          <context context-type="linenumber">136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueContextEditModel" datatype="html">
+        <source>Edit model</source>
+        <target state="final">Редактировать модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
+          <context context-type="linenumber">145,148</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingsTitle" datatype="html">
+        <source>Catalogue groupings</source>
+        <target state="final">Подборки каталога</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingsPurpose" datatype="html">
+        <source> A model can appear in a grouping while keeping its manufacturer and series. </source>
+        <target state="final">Модель может входить в подборку и сохраняет своих производителя и серию.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.html</context>
+          <context context-type="linenumber">4,7</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">182,183</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingAdd" datatype="html">
+        <source> Add to grouping </source>
+        <target state="final">Добавить в подборку</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingPositionSummary" datatype="html">
+        <source> Position <x id="INTERPOLATION" equiv-text="{{ group.member_position }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ group.item_count }}"/> </source>
+        <target state="final">Позиция <x id="INTERPOLATION"/> из <x id="INTERPOLATION_1"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.html</context>
+          <context context-type="linenumber">33,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingPosition" datatype="html">
+        <source>New position</source>
+        <target state="final">Новая позиция</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingSavePosition" datatype="html">
+        <source> Save position </source>
+        <target state="final">Сохранить позицию</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.html</context>
+          <context context-type="linenumber">53,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingRemove" datatype="html">
+        <source> Remove from grouping </source>
+        <target state="final">Убрать из подборки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.html</context>
+          <context context-type="linenumber">62,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueNoGroupings" datatype="html">
+        <source>No groupings available.</source>
+        <target state="final">Доступных подборок нет.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.html</context>
+          <context context-type="linenumber">68,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupsLoadFailed" datatype="html">
+        <source>Could not load Catalogue groupings.</source>
+        <target state="final">Не удалось загрузить подборки каталога.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
+          <context context-type="linenumber">1531</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingSaved" datatype="html">
+        <source>Grouping updated.</source>
+        <target state="final">Подборка обновлена.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingStale" datatype="html">
+        <source>This grouping changed in another session. Reload it before trying again.</source>
+        <target state="final">Подборка изменилась в другом сеансе. Загрузите её заново перед повторной попыткой.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.ts</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingUpdateFailed" datatype="html">
+        <source>Could not update this grouping.</source>
+        <target state="final">Не удалось обновить подборку.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-group-memberships.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceBackToSection" datatype="html">
+        <source>Back to Catalogue section</source>
+        <target state="final">Назад к разделу каталога</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueOpenPublicRecord" datatype="html">
+        <source> View in Catalogue </source>
+        <target state="final">Открыть в каталоге</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">24,27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">518,520</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueDeletedReadOnly" datatype="html">
+        <source> This Catalogue record was deleted. Its history is available here. </source>
+        <target state="final">Запись каталога удалена. Здесь доступна её история.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">69,71</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">545,547</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-authoring.service.ts</context>
+          <context context-type="linenumber">233</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingLabel" datatype="html">
+        <source>Catalogue grouping</source>
+        <target state="final">Подборка каталога</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">170,172</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueNoGrouping" datatype="html">
+        <source>No grouping</source>
+        <target state="final">Без подборки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">176,177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueRecordManagement" datatype="html">
+        <source>Record actions</source>
+        <target state="final">Действия с записью</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">314,315</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueDeleteConfirmation" datatype="html">
+        <source> Delete this model from the Catalogue? </source>
+        <target state="final">Удалить эту модель из каталога?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">319,320</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueDeleteConsequences" datatype="html">
+        <source> The model will disappear from public pages and search. Existing personal items, their photos and purchase details will be kept, and their Catalogue link will show that the record was deleted. </source>
+        <target state="final">Модель исчезнет с публичных страниц и из поиска. Личные экземпляры, фотографии и сведения о покупке сохранятся. В связи с каталогом будет указано, что запись удалена.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">322,323</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveConfirmation" datatype="html">
+        <source> Archive this model? </source>
+        <target state="final">Архивировать эту модель?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">326,327</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveConsequences" datatype="html">
+        <source> The model will be hidden from public Catalogue pages. You can publish it again later. </source>
+        <target state="final">Модель исчезнет с публичных страниц каталога. Позже её можно опубликовать снова.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">329,330</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueDeleteConfirmAction" datatype="html">
+        <source>Delete model</source>
+        <target state="final">Удалить модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">338,340</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueDeleteFromCatalogue" datatype="html">
+        <source>Delete from Catalogue</source>
+        <target state="final">Удалить из каталога</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">356,358</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueStatusDeleted" datatype="html">
+        <source>Deleted</source>
+        <target state="final">Удалено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
+          <context context-type="linenumber">308</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.ts</context>
+          <context context-type="linenumber">454</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingNotReady" datatype="html">
+        <source>Choose an available Catalogue grouping before saving.</source>
+        <target state="final">Выберите доступную подборку перед сохранением.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
+          <context context-type="linenumber">370</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueDeleteSuccess" datatype="html">
+        <source>Model deleted from the Catalogue.</source>
+        <target state="final">Модель удалена из каталога.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
+          <context context-type="linenumber">511</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueGroupingUnavailable" datatype="html">
+        <source>The requested Catalogue grouping is unavailable. Choose an available grouping to continue.</source>
+        <target state="final">Запрошенная подборка недоступна. Выберите доступную подборку.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
+          <context context-type="linenumber">1524</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueContextCreateManufacturer" datatype="html">
+        <source> Create manufacturer </source>
+        <target state="final">Создать производителя</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">23,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueShowEmptyManufacturer" datatype="html">
+        <source>Show this manufacturer in the Catalogue before adding models</source>
+        <target state="final">Показывать производителя в каталоге до добавления моделей</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">272,274</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueContextAddModel" datatype="html">
+        <source>Add a model</source>
+        <target state="final">Добавить модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-section-actions.ts</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueContextCreateSeries" datatype="html">
+        <source>Create a series</source>
+        <target state="final">Создать серию</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-section-actions.ts</context>
+          <context context-type="linenumber">26,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueContextEditManufacturer" datatype="html">
+        <source>Edit manufacturer</source>
+        <target state="final">Редактировать производителя</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-section-actions.ts</context>
+          <context context-type="linenumber">32,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueContextEditSeries" datatype="html">
+        <source>Edit series</source>
+        <target state="final">Редактировать серию</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-section-actions.ts</context>
+          <context context-type="linenumber">41,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueArchivePublishedModels" datatype="html">
+        <source>Archive the published models in this series first.</source>
+        <target state="final">Сначала архивируйте опубликованные модели этой серии.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-authoring.service.ts</context>
+          <context context-type="linenumber">226</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveManufacturerDependencies" datatype="html">
+        <source>This manufacturer has <x id="SERIES_COUNT" equiv-text="series"/> published series and <x id="MODEL_COUNT" equiv-text="models"/> published models without a series. Open its Catalogue page to find those records and archive them first.</source>
+        <target state="final">У производителя есть опубликованные серии (<x id="SERIES_COUNT"/>) и опубликованные модели без серии (<x id="MODEL_COUNT"/>). Откройте страницу производителя в каталоге, чтобы найти и архивировать эти записи.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-authoring.service.ts</context>
+          <context context-type="linenumber">230</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cataloguePublishParentRequired" datatype="html">
+        <source>Publish the selected manufacturer and, if applicable, its series before publishing this model.</source>
+        <target state="final">Сначала опубликуйте выбранного производителя и его серию, если она указана.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-authoring.service.ts</context>
+          <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
     </body>

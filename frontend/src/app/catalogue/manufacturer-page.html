@@ -13,16 +13,25 @@
       [title]="detail.manufacturer.display_name || detail.manufacturer.name"
       [logo]="detail.manufacturer"
       [details]="
-        detail.manufacturer.is_catalogue_placeholder ? detail.manufacturer.description : null
+        detail.manufacturer.is_catalogue_placeholder && !detail.item_count
+          ? detail.manufacturer.description
+          : null
       "
     >
       <p eyebrow class="ui-eyebrow" i18n="@@catalogueManufacturerEyebrow">
         Scale-model maker / publisher
       </p>
-      @if (detail.manufacturer.is_catalogue_placeholder) {
+      @if (detail.manufacturer.is_catalogue_placeholder && !detail.item_count) {
         <p class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</p>
       } @else if (detail.manufacturer.description) {
         <p>{{ detail.manufacturer.description }}</p>
+      }
+      @if (auth.user()?.is_owner_admin) {
+        <app-catalogue-section-actions
+          [manufacturerId]="detail.manufacturer.id"
+          [manufacturerPage]="true"
+          [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+        />
       }
     </app-catalogue-section-header>
     @if (detail.series.length) {

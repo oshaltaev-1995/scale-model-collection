@@ -1,4 +1,14 @@
-import { Component, ElementRef, inject, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  inject,
+  LOCALE_ID,
+  OnDestroy,
+  OnInit,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin, Subscription } from 'rxjs';
@@ -23,14 +33,17 @@ import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picke
   styleUrl: './catalogue-manage-page.scss',
   templateUrl: './catalogue-manage-page.html',
 })
-export class CatalogueManagePage implements OnInit, OnDestroy {
+export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('editorHeading') private editorHeading?: ElementRef<HTMLElement>;
   @ViewChild('newRecordButton') private newRecordButton?: ElementRef<HTMLButtonElement>;
   private readonly api = inject(CatalogueAuthoringService);
   private readonly catalogue = inject(CatalogueService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly locale = inject(LOCALE_ID);
   private request?: Subscription;
+  private initialRecordRequest?: Subscription;
+  private creationManufacturer = '';
   private focusTimer?: ReturnType<typeof setTimeout>;
   protected readonly kindTabs: CatalogueAuthoringKind[] = ['manufacturers', 'series', 'items'];
   protected readonly kind = signal<CatalogueAuthoringKind>('items');
@@ -64,6 +77,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   protected issueNumber = '';
   protected officialWebsiteUrl = '';
   protected displayOrder = 0;
+  protected showEmptyManufacturer = false;
   protected brandId = '';
   protected scaleId = '';
   protected prototypeModel = '';
@@ -92,16 +106,34 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     this.query = params.get('q') ?? '';
     this.listManufacturer = params.get('maker') ?? '';
     this.listSeries = params.get('series') ?? '';
+    if (this.kind() === 'series' && params.get('create') === '1') {
+      this.creationManufacturer = params.get('manufacturer') ?? '';
+      this.manufacturerId = this.creationManufacturer;
+    }
     const requestedPage = Number(params.get('page'));
     if (Number.isInteger(requestedPage) && requestedPage > 0) this.page.set(requestedPage);
     this.loadOverview();
+    const editId = params.get('edit');
+    if (editId) {
+      this.initialRecordRequest = this.api.get(this.kind(), editId).subscribe({
+        next: (record) => this.edit(record),
+        error: (error) => this.error.set(this.api.errorMessage(error)),
+      });
+    }
+  }
+  ngAfterViewInit(): void {
+    const params = this.route.snapshot.queryParamMap;
+    if (params.get('create') === '1' || params.has('edit')) this.revealEditor();
   }
   ngOnDestroy(): void {
     this.request?.unsubscribe();
+    this.initialRecordRequest?.unsubscribe();
     if (this.focusTimer) clearTimeout(this.focusTimer);
   }
 
   protected switchKind(kind: CatalogueAuthoringKind): void {
+    this.initialRecordRequest?.unsubscribe();
+    this.creationManufacturer = '';
     this.kind.set(kind);
     this.page.set(1);
     this.query = '';
@@ -109,6 +141,11 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     this.listSeries = '';
     this.newRecord();
     this.loadList();
+  }
+
+  protected createManufacturer(): void {
+    this.switchKind('manufacturers');
+    this.revealEditor();
   }
 
   protected search(): void {
@@ -142,6 +179,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     return Boolean(
       this.name.trim() &&
       !this.saving() &&
+      this.selected()?.editorial_state !== 'deleted' &&
       (this.kind() === 'manufacturers' || this.manufacturerId),
     );
   }
@@ -202,6 +240,13 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   }
 
   protected edit(record: AuthoringRecord, reveal = true): void {
+    this.initialRecordRequest?.unsubscribe();
+    if (record.editorial_state === 'deleted') {
+      void this.router.navigate(['/catalogue/manage/items', record.id], {
+        queryParams: { history: '1', return: this.workspaceReturnUrl() },
+      });
+      return;
+    }
     this.selected.set(record);
     this.name = record.name;
     this.displayNameEn = record.display_name_en ?? '';
@@ -214,6 +259,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     this.issueNumber = record.issue_number ?? '';
     this.officialWebsiteUrl = record.official_website_url ?? '';
     this.displayOrder = record.display_order ?? 0;
+    this.showEmptyManufacturer = record.is_catalogue_placeholder ?? false;
     this.brandId = record.brand_id ?? '';
     this.scaleId = record.scale_id ?? '';
     this.prototypeModel = record.prototype_model ?? '';
@@ -236,17 +282,20 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   }
 
   protected newRecord(reveal = false): void {
+    this.initialRecordRequest?.unsubscribe();
     this.selected.set(null);
     this.name = '';
     this.displayNameEn = '';
     this.displayNameRu = '';
     this.descriptionEn = '';
     this.descriptionRu = '';
+    this.manufacturerId = this.creationManufacturer;
     this.seriesId = '';
     this.articleNumber = '';
     this.issueNumber = '';
     this.officialWebsiteUrl = '';
     this.displayOrder = 0;
+    this.showEmptyManufacturer = false;
     this.brandId = '';
     this.scaleId = '';
     this.prototypeModel = '';
@@ -285,7 +334,6 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
       : this.api.create(this.kind(), input);
     operation.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (record) => {
-        this.notice.set($localize`:@@catalogueAuthoringSaved:Catalogue record saved.`);
         if (addNext) {
           const manufacturerId = this.manufacturerId;
           const seriesId = this.seriesId;
@@ -295,6 +343,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
           this.seriesId = seriesId;
           this.scaleId = scaleId;
         } else this.edit(record, false);
+        this.notice.set($localize`:@@catalogueAuthoringSaved:Catalogue record saved.`);
         this.loadOverview(false);
       },
       error: (error) => {
@@ -315,7 +364,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
 
   protected lifecycle(action: 'publish' | 'archive'): void {
     const current = this.selected();
-    if (!current || this.saving()) return;
+    if (!current || current.editorial_state === 'deleted' || this.saving()) return;
     if (
       action === 'archive' &&
       !globalThis.confirm(
@@ -347,16 +396,14 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   protected manufacturerOptions(): SearchablePickerOption[] {
     return this.manufacturers()
       .filter((row) => row.editorial_state !== 'archived')
-      .map((row) => ({ value: row.id, label: row.name }));
+      .map((row) => ({ value: row.id, label: this.displayLabel(row) }));
   }
   protected seriesOptions(): SearchablePickerOption[] {
     return this.series()
       .filter(
-        (row) =>
-          row.editorial_state !== 'archived' &&
-          (!this.manufacturerId || row.manufacturer_id === this.manufacturerId),
+        (row) => row.editorial_state !== 'archived' && row.manufacturer_id === this.manufacturerId,
       )
-      .map((row) => ({ value: row.id, label: row.name }));
+      .map((row) => ({ value: row.id, label: this.displayLabel(row) }));
   }
   protected brandOptions(): SearchablePickerOption[] {
     return this.brands().map((row) => ({ value: row.id, label: row.name }));
@@ -369,6 +416,15 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     if (!this.seriesOptions().some((row) => row.value === this.seriesId)) this.seriesId = '';
   }
 
+  protected publicRecordPath(record: AuthoringRecord): string[] {
+    return ['/catalogue', this.kind(), record.id];
+  }
+
+  private displayLabel(record: AuthoringRecord): string {
+    const label = this.locale.startsWith('ru') ? record.display_name_ru : record.display_name_en;
+    return label || record.name;
+  }
+
   protected listManufacturerOptions(): SearchablePickerOption[] {
     const groups = this.manufacturerGroups().map((row) => ({
       value: `group:${row.key}`,
@@ -376,7 +432,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     }));
     const manufacturers = this.manufacturers()
       .filter((row) => row.editorial_state !== 'archived')
-      .map((row) => ({ value: `manufacturer:${row.id}`, label: row.name }));
+      .map((row) => ({ value: `manufacturer:${row.id}`, label: this.displayLabel(row) }));
     return [...groups, ...manufacturers];
   }
 
@@ -390,7 +446,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
           row.editorial_state !== 'archived' &&
           (!manufacturerId || row.manufacturer_id === manufacturerId),
       )
-      .map((row) => ({ value: row.id, label: row.name }));
+      .map((row) => ({ value: row.id, label: this.displayLabel(row) }));
   }
 
   protected recordMeta(record: AuthoringRecord): string {
@@ -404,6 +460,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   protected statusLabel(status: AuthoringRecord['editorial_state']): string {
     const labels = {
       archived: $localize`:@@catalogueStatusArchived:Archived`,
+      deleted: $localize`:@@catalogueStatusDeleted:Deleted`,
       draft: $localize`:@@catalogueStatusDraft:Draft`,
       published: $localize`:@@catalogueStatusPublished:Published`,
     };
@@ -459,6 +516,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
       issue_number: this.issueNumber.trim() || null,
       official_website_url: this.officialWebsiteUrl.trim() || null,
       display_order: this.displayOrder,
+      is_catalogue_placeholder: this.showEmptyManufacturer,
       brand_id: this.brandId || null,
       scale_id: this.scaleId || null,
       prototype_model: this.prototypeModel.trim() || null,

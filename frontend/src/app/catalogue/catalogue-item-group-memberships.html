@@ -1,0 +1,72 @@
+<section id="workspace-presentation-memberships" aria-labelledby="workspace-groupings-title">
+  <h3 id="workspace-groupings-title" i18n="@@catalogueGroupingsTitle">Catalogue groupings</h3>
+  <p i18n="@@catalogueGroupingsPurpose">
+    A model can appear in a grouping while keeping its manufacturer and series.
+  </p>
+  @if (loading()) {
+    <p role="status" i18n="@@loading">Loading…</p>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+    <button type="button" (click)="reload()" i18n="@@catalogueReloadLatest">
+      Reload latest version
+    </button>
+  }
+  @if (notice()) {
+    <p role="status">{{ notice() }}</p>
+  }
+  <ul>
+    @for (group of groups(); track group.key) {
+      <li>
+        <strong>{{ name(group) }}</strong>
+        @if (group.member_position === null) {
+          <button
+            type="button"
+            [disabled]="busy() || loading() || !!error()"
+            (click)="add(group)"
+            i18n="@@catalogueGroupingAdd"
+          >
+            Add to grouping
+          </button>
+        } @else {
+          <p i18n="@@catalogueGroupingPositionSummary">
+            Position {{ group.member_position }} of {{ group.item_count }}
+          </p>
+          <form (submit)="$event.preventDefault(); move(group, position.valueAsNumber)">
+            <label>
+              <span i18n="@@catalogueGroupingPosition">New position</span>
+              <input
+                #position
+                type="number"
+                min="1"
+                required
+                [max]="group.item_count"
+                [value]="group.member_position"
+                [disabled]="busy() || loading() || !!error()"
+              />
+            </label>
+            <button
+              type="submit"
+              [disabled]="busy() || loading() || !!error()"
+              i18n="@@catalogueGroupingSavePosition"
+            >
+              Save position
+            </button>
+          </form>
+          <button
+            type="button"
+            [disabled]="busy() || loading() || !!error()"
+            (click)="remove(group)"
+            i18n="@@catalogueGroupingRemove"
+          >
+            Remove from grouping
+          </button>
+        }
+      </li>
+    } @empty {
+      @if (!loading() && !error()) {
+        <li i18n="@@catalogueNoGroupings">No groupings available.</li>
+      }
+    }
+  </ul>
+</section>

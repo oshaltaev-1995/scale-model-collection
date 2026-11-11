@@ -4,7 +4,7 @@ import { map, Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 export type CatalogueAuthoringKind = 'manufacturers' | 'series' | 'items';
-export type CatalogueRecordStatus = 'draft' | 'published' | 'archived';
+export type CatalogueRecordStatus = 'draft' | 'published' | 'archived' | 'deleted';
 
 export interface AuthoringRecord {
   id: string;
@@ -15,6 +15,8 @@ export interface AuthoringRecord {
   description_ru?: string | null;
   official_website_url?: string | null;
   display_order?: number;
+  is_catalogue_placeholder?: boolean;
+  deleted_at?: string | null;
   manufacturer_id?: string | null;
   series_id?: string | null;
   brand_id?: string | null;
@@ -73,6 +75,8 @@ export interface AuthoringInput {
   description_ru?: string | null;
   official_website_url?: string | null;
   display_order?: number;
+  is_catalogue_placeholder?: boolean;
+  presentation_group_key?: string | null;
   manufacturer_id?: string | null;
   series_id?: string | null;
   brand_id?: string | null;
@@ -91,6 +95,15 @@ export interface AuthoringInput {
   release_end?: string | null;
   release_date_precision?: 'exact_day' | 'year' | 'unknown';
   aliases?: string[];
+}
+
+export interface CataloguePresentationGroup {
+  key: string;
+  display_name_en: string;
+  display_name_ru: string;
+  lock_version: number;
+  item_count: number;
+  member_position: number | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -157,12 +170,43 @@ export class CatalogueAuthoringService {
   action(
     kind: CatalogueAuthoringKind,
     record: AuthoringRecord,
-    action: 'publish' | 'archive',
+    action: 'publish' | 'archive' | 'delete',
   ): Observable<AuthoringRecord> {
     return this.http.post<AuthoringRecord>(
       `${this.root}/${kind}/${encodeURIComponent(record.id)}/${action}`,
       { expected_lock_version: record.lock_version },
     );
+  }
+
+  presentationGroups(itemId?: string): Observable<CataloguePresentationGroup[]> {
+    const params = itemId ? new HttpParams().set('item_id', itemId) : undefined;
+    return this.http.get<CataloguePresentationGroup[]>(`${this.root}/presentation-groups`, {
+      params,
+    });
+  }
+
+  updatePresentationMembership(
+    group: CataloguePresentationGroup,
+    itemId: string,
+    position?: number,
+  ): Observable<CataloguePresentationGroup> {
+    return this.http.put<CataloguePresentationGroup>(this.membershipUrl(group.key, itemId), {
+      expected_lock_version: group.lock_version,
+      ...(position === undefined ? {} : { position }),
+    });
+  }
+
+  removePresentationMembership(
+    group: CataloguePresentationGroup,
+    itemId: string,
+  ): Observable<CataloguePresentationGroup> {
+    return this.http.delete<CataloguePresentationGroup>(this.membershipUrl(group.key, itemId), {
+      params: { expected_lock_version: group.lock_version },
+    });
+  }
+
+  private membershipUrl(key: string, itemId: string): string {
+    return `${this.root}/presentation-groups/${encodeURIComponent(key)}/items/${encodeURIComponent(itemId)}`;
   }
 
   isConflict(error: unknown): boolean {
@@ -175,6 +219,21 @@ export class CatalogueAuthoringService {
   errorMessage(error: unknown): string {
     if (this.isConflict(error)) {
       return $localize`:@@catalogueAuthoringConflict:This record changed in another session. Reload it before saving again.`;
+    }
+    const detail = error instanceof HttpErrorResponse ? error.error?.detail : null;
+    if (detail?.code === 'CATALOGUE_PUBLISHED_CHILDREN_EXIST') {
+      if (typeof detail.published_direct_item_count !== 'number') {
+        return $localize`:@@catalogueArchivePublishedModels:Archive the published models in this series first.`;
+      }
+      const series = detail.published_series_count;
+      const models = detail.published_direct_item_count;
+      return $localize`:@@catalogueArchiveManufacturerDependencies:This manufacturer has ${series}:SERIES_COUNT: published series and ${models}:MODEL_COUNT: published models without a series. Open its Catalogue page to find those records and archive them first.`;
+    }
+    if (detail?.code === 'CATALOGUE_ITEM_DELETED') {
+      return $localize`:@@catalogueDeletedReadOnly:This Catalogue record was deleted. Its history is available here.`;
+    }
+    if (detail?.code === 'CATALOGUE_PARENT_NOT_PUBLISHED') {
+      return $localize`:@@cataloguePublishParentRequired:Publish the selected manufacturer and, if applicable, its series before publishing this model.`;
     }
     return $localize`:@@catalogueAuthoringUnavailable:Could not save the Catalogue record. Try again.`;
   }
@@ -219,6 +278,7 @@ export class CatalogueAuthoringService {
         ...localized,
         official_website_url: input.official_website_url ?? null,
         display_order: input.display_order ?? 0,
+        is_catalogue_placeholder: input.is_catalogue_placeholder ?? false,
       };
     }
     if (kind === 'series') {
@@ -251,6 +311,9 @@ export class CatalogueAuthoringService {
       release_date: input.release_date ?? null,
       display_order: input.display_order ?? 0,
       aliases: input.aliases ?? [],
+      ...(input.presentation_group_key
+        ? { presentation_group_key: input.presentation_group_key }
+        : {}),
     };
   }
 
@@ -264,6 +327,9 @@ export class CatalogueAuthoringService {
         ...localized,
         official_website_url: input.official_website_url ?? null,
         display_order: input.display_order ?? 0,
+        ...(input.is_catalogue_placeholder === undefined
+          ? {}
+          : { is_catalogue_placeholder: input.is_catalogue_placeholder }),
       };
     }
     if (kind === 'series') {

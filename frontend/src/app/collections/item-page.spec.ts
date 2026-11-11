@@ -1391,6 +1391,27 @@ describe('ItemPage collector view and edit modes', () => {
     expect(fixture.nativeElement.textContent).toContain('Provenance unavailable');
   });
 
+  it('shows the authoritative deleted Catalogue link without requesting its public record', async () => {
+    const linked = {
+      ...baseItem,
+      catalogue_item_id: catalogueReference.id,
+      catalogue_link_state: 'deleted' as const,
+    };
+    const setCatalogueLink = vi.fn(() =>
+      of({ ...linked, catalogue_item_id: null, catalogue_link_state: null }),
+    );
+    const { fixture, api } = await render(linked, false, false, false, null, { setCatalogueLink });
+
+    expect(fixture.nativeElement.textContent).toContain('Catalogue record deleted');
+    expect(fixture.nativeElement.textContent).not.toContain('Catalogue reference is unavailable.');
+    expect(api.getCatalogueItem).not.toHaveBeenCalled();
+    expect(editor(fixture).item()?.catalogue_item_id).toBe(catalogueReference.id);
+    expect(editor(fixture).item()?.colour).toBe(linked.colour);
+    click(fixture, 'Unlink');
+    expect(setCatalogueLink).toHaveBeenCalledWith(baseItem.id, null);
+    expect(fixture.nativeElement.textContent).toContain('Not linked');
+  });
+
   it('keeps the linked reference visible when unlink fails', async () => {
     const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
     const { fixture } = await render(linked, false, false, false, null, {

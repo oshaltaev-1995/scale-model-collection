@@ -138,6 +138,13 @@
   display: grid;
   gap: var(--ov-space-2);
 }
+.record-editor .placeholder-option {
+  align-items: baseline;
+  display: flex;
+}
+.placeholder-option input {
+  width: auto;
+}
 .record-editor label span {
   font-weight: var(--ov-weight-semibold);
 }

@@ -13,10 +13,17 @@ import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { localizedCountNoun } from '../core/localized-count';
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
+import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 @Component({
-  imports: [CatalogueGalleryImage, CatalogueSectionHeader, FormsModule, RouterLink],
+  imports: [
+    CatalogueGalleryImage,
+    CatalogueSectionActions,
+    CatalogueSectionHeader,
+    FormsModule,
+    RouterLink,
+  ],
   selector: 'app-catalogue-manufacturer-page',
   styleUrl: './taxonomy-page.scss',
   templateUrl: './manufacturer-page.html',

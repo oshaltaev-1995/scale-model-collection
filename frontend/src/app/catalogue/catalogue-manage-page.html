@@ -15,6 +15,13 @@
         i18n="@@catalogueWorkspaceCreateModel"
         >Create model</a
       >
+      <button
+        type="button"
+        (click)="createManufacturer()"
+        i18n="@@catalogueContextCreateManufacturer"
+      >
+        Create manufacturer
+      </button>
       <a routerLink="/catalogue/media-review" i18n="@@catalogueOpenMediaReview"
         >Open image review</a
       >
@@ -254,6 +261,17 @@
         ></textarea>
       </label>
       @if (kind() === 'manufacturers') {
+        <label class="placeholder-option">
+          <input
+            id="record-placeholder"
+            name="recordPlaceholder"
+            type="checkbox"
+            [(ngModel)]="showEmptyManufacturer"
+          />
+          <span i18n="@@catalogueShowEmptyManufacturer"
+            >Show this manufacturer in the Catalogue before adding models</span
+          >
+        </label>
         <div class="field-row">
           <label for="record-website"
             ><span i18n="@@catalogueOfficialWebsite">Official website</span
@@ -392,6 +410,7 @@
           i18n-placeholder="@@catalogueNoSeries"
           [options]="seriesOptions()"
           [value]="seriesId"
+          [disabled]="!manufacturerId"
           (valueChange)="seriesId = $event"
         />
         <div class="field-row">
@@ -495,6 +514,11 @@
           Save and add next
         </button>
         @if (selected(); as current) {
+          @if (current.editorial_state === 'published') {
+            <a [routerLink]="publicRecordPath(current)" i18n="@@catalogueOpenPublicRecord">
+              View in Catalogue
+            </a>
+          }
           @if (current.editorial_state !== 'published') {
             <button
               type="button"

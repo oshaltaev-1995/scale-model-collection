@@ -7,7 +7,18 @@
       [title]="groupLabel(current)"
       [logo]="current"
       [details]="current.description"
-    />
+    >
+      @if (
+        auth.user()?.is_owner_admin &&
+        (sectionKey === 'saratov-lineage' || current.landing_manufacturer_id)
+      ) {
+        <app-catalogue-section-actions
+          [manufacturerId]="current.landing_manufacturer_id || ''"
+          [groupKey]="sectionKey === 'saratov-lineage' ? saratovGroupKey : ''"
+          [returnUrl]="'/catalogue/sections/' + sectionKey"
+        />
+      }
+    </app-catalogue-section-header>
   } @else {
     <header class="catalogue-header ui-page-header">
       <div>

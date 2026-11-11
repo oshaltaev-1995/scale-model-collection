@@ -118,6 +118,34 @@ describe('CatalogueManagePage', () => {
     ).not.toBeNull();
   });
 
+  it('creates an empty manufacturer and reports saving before separate publication', async () => {
+    const root = fixture.nativeElement as HTMLElement;
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.trim() === 'Create manufacturer')!
+      .click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const name = root.querySelector<HTMLInputElement>('#record-name')!;
+    name.value = 'Technopark';
+    name.dispatchEvent(new Event('input'));
+    const placeholder = root.querySelector<HTMLInputElement>('#record-placeholder')!;
+    placeholder.checked = true;
+    placeholder.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('.editor-actions [type=submit]')!.click();
+    fixture.detectChanges();
+
+    expect(api.create).toHaveBeenCalledWith(
+      'manufacturers',
+      expect.objectContaining({
+        name: 'Technopark',
+        is_catalogue_placeholder: true,
+      }),
+    );
+    expect(api.action).not.toHaveBeenCalled();
+    expect(root.textContent).toContain('Catalogue record saved.');
+  });
+
   it('updates through the authoring service without changing publication state', () => {
     (fixture.nativeElement.querySelector('.record-list li button') as HTMLButtonElement).click();
     fixture.detectChanges();

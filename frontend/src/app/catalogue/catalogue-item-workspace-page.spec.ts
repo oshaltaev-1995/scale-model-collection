@@ -39,10 +39,29 @@ describe('CatalogueItemWorkspacePage', () => {
       mediaOverride?: ReturnType<typeof mediaApi>;
       history?: boolean;
       timelinePage?: CatalogueTimelinePage;
+      query?: Record<string, string>;
+      authoringRecord?: AuthoringRecord;
     } = {},
   ): Promise<void> {
     authUser = signal(user(options.owner ?? true));
     authoring = authoringApi();
+    if (options.authoringRecord) {
+      authoring.get.mockReturnValue(of(options.authoringRecord));
+    }
+    if (options.query?.['group']) {
+      authoring.presentationGroups.mockReturnValue(
+        of([
+          {
+            key: options.query['group'],
+            display_name_en: 'Saratov Line',
+            display_name_ru: 'Саратовская линия',
+            lock_version: 1,
+            item_count: 52,
+            member_position: null,
+          },
+        ]),
+      );
+    }
     media = options.mediaOverride ?? mediaApi();
     catalogue = catalogueApi();
     router = {
@@ -55,6 +74,7 @@ describe('CatalogueItemWorkspacePage', () => {
       convertToParamMap({
         return: '/catalogue/manage?page=2',
         ...(options.history ? { history: '1' } : {}),
+        ...options.query,
       }),
     );
     await TestBed.configureTestingModule({
@@ -107,6 +127,112 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.textContent).toContain('makes this image public after the required checks');
     expect(root.textContent).not.toContain('exact selection');
     expect(root.textContent).not.toContain('display derivatives');
+  });
+
+  it('prefills a compatible manufacturer, series and grouping and sends the exact group with the draft', async () => {
+    await render({
+      itemId: 'new',
+      query: {
+        manufacturer: 'maker-a',
+        series: 'series-a',
+        group: 'saratov-historical-lineage-v1',
+      },
+    });
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const field = root.querySelector<HTMLInputElement>('#workspace-name')!;
+    const group = root.querySelector<HTMLSelectElement>('#workspace-presentation-group')!;
+    expect(root.textContent).toContain('Test manufacturer · Test series');
+    expect(group.value).toBe('saratov-historical-lineage-v1');
+
+    field.value = 'Contextual model';
+    field.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    root
+      .querySelector<HTMLButtonElement>('#catalogue-workspace-record-form [type=submit]')!
+      .click();
+    expect(authoring.create).toHaveBeenCalledWith(
+      'items',
+      expect.objectContaining({
+        manufacturer_id: 'maker-a',
+        series_id: 'series-a',
+        presentation_group_key: 'saratov-historical-lineage-v1',
+        name: 'Contextual model',
+      }),
+    );
+  });
+
+  it('keeps an independent grouping when the creation context changes manufacturer', async () => {
+    await render({
+      itemId: 'new',
+      query: {
+        manufacturer: 'maker-a',
+        series: 'series-a',
+        group: 'saratov-historical-lineage-v1',
+      },
+    });
+    const component = fixture.componentInstance as unknown as {
+      manufacturerChanged(value: string): void;
+      seriesId: string;
+      presentationGroupKey: string;
+    };
+    component.manufacturerChanged('different-maker');
+    expect(component.seriesId).toBe('');
+    expect(component.presentationGroupKey).toBe('saratov-historical-lineage-v1');
+  });
+
+  it('requires a separate deletion confirmation and makes the remaining workspace read-only', async () => {
+    await render();
+    authoring.action.mockReturnValueOnce(
+      of({
+        ...record(),
+        editorial_state: 'deleted',
+        lock_version: 5,
+        deleted_at: '2026-11-11T10:30:00Z',
+      }),
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('[data-record-action="delete"]')!.click();
+    fixture.detectChanges();
+    expect(authoring.action).not.toHaveBeenCalled();
+    expect(root.textContent).toContain('their photos and purchase details will be kept');
+    const confirmation = root.querySelector('[aria-labelledby="catalogue-record-confirm-title"]')!;
+    confirmation.querySelector<HTMLButtonElement>('button')!.click();
+    fixture.detectChanges();
+
+    expect(authoring.action).toHaveBeenCalledWith(
+      'items',
+      expect.objectContaining({
+        id: 'item-a',
+        lock_version: 4,
+      }),
+      'delete',
+    );
+    expect(root.textContent).toContain('Model deleted from the Catalogue.');
+    expect(root.querySelector('#catalogue-workspace-record-form')).toBeNull();
+    expect(root.querySelector('app-catalogue-timeline-panel')).not.toBeNull();
+  });
+
+  it('refreshes a model grouping when publication advances the record revision', async () => {
+    const draft = { ...record(), editorial_state: 'draft' as const };
+    await render({ authoringRecord: draft });
+    expect(authoring.presentationGroups).toHaveBeenCalledExactlyOnceWith(draft.id);
+    const published = { ...record(), lock_version: draft.lock_version + 1 };
+    authoring.action.mockReturnValueOnce(of(published));
+    authoring.get.mockReturnValue(of(published));
+    const root = fixture.nativeElement as HTMLElement;
+    const click = (label: string) =>
+      [...root.querySelectorAll<HTMLButtonElement>('button')]
+        .find((button) => button.textContent?.trim() === label)!
+        .click();
+
+    click('Publish Catalogue record');
+    fixture.detectChanges();
+    click('Publish record');
+    fixture.detectChanges();
+
+    expect(authoring.action).toHaveBeenCalledWith('items', draft, 'publish');
+    expect(authoring.presentationGroups.mock.calls).toEqual([[draft.id], [draft.id]]);
   });
 
   it('opens the exact model upload form from a Catalogue image action and keeps its return', async () => {
@@ -1288,6 +1414,7 @@ function authoringApi() {
     create: vi.fn(() => of({ ...record(), editorial_state: 'draft' as const })),
     update: vi.fn(() => of(record())),
     action: vi.fn(() => of(record())),
+    presentationGroups: vi.fn<CatalogueAuthoringService['presentationGroups']>(() => of([])),
     isConflict: vi.fn(() => false),
     errorMessage: vi.fn(() => 'Catalogue authoring failed'),
   };

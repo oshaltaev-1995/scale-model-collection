@@ -1,10 +1,16 @@
 <section class="item-workspace">
   <button class="back-link" type="button" (click)="back()">
     <span aria-hidden="true">←</span>
-    @if (returnUrl.startsWith('/catalogue/items/')) {
+    @if (returnUrl.startsWith('/catalogue/items/') && recordState() !== 'deleted') {
       <span i18n="@@catalogueWorkspaceBackToModel">Back to model</span>
     } @else if (returnUrl === '/catalogue/media') {
       <span i18n="@@catalogueWorkspaceBackToImages">Back to Catalogue images</span>
+    } @else if (
+      !returnUrl.startsWith('/catalogue/items/') &&
+      returnUrl !== '/catalogue/manage' &&
+      !returnUrl.startsWith('/catalogue/manage?')
+    ) {
+      <span i18n="@@catalogueWorkspaceBackToSection">Back to Catalogue section</span>
     } @else {
       <span i18n="@@catalogueWorkspaceBack">Back to Catalogue records</span>
     }
@@ -16,6 +22,15 @@
       <h1>{{ title() }}</h1>
       @if (contextLine()) {
         <p class="context-line">{{ contextLine() }}</p>
+      }
+      @if (
+        publicItem() &&
+        recordState() === 'published' &&
+        (nextAction() !== 'replace' || !publicItem()?.primary_image)
+      ) {
+        <a [routerLink]="['/catalogue/items', itemId]" i18n="@@catalogueOpenPublicRecord">
+          View in Catalogue
+        </a>
       }
     </div>
     <span
@@ -30,7 +45,7 @@
     </span>
   </header>
 
-  @if (error()) {
+  @if (error() && !confirmRecordLifecycle()) {
     <div class="alert error feedback" role="alert">
       <p>{{ error() }}</p>
       @if (recordConflict()) {
@@ -57,9 +72,19 @@
         [openInitially]="true"
         [returnUrl]="returnUrl"
       />
+    } @else if (recordState() === 'deleted') {
+      <p role="status" i18n="@@catalogueDeletedReadOnly">
+        This Catalogue record was deleted. Its history is available here.
+      </p>
+      <app-catalogue-timeline-panel
+        [itemId]="itemId"
+        [initialPage]="initialTimeline()"
+        [openInitially]="true"
+        [returnUrl]="returnUrl"
+      />
     } @else {
       @if (isOwner()) {
-        <details class="ui-surface record-editor" [open]="isNew()">
+        <details class="ui-surface record-editor" [open]="isNew() || openRecordDetails()">
           <summary>
             @if (!isNew()) {
               <span>
@@ -127,6 +152,7 @@
               i18n-placeholder="@@catalogueNoSeries"
               [options]="seriesOptions()"
               [value]="seriesId"
+              [disabled]="!manufacturerId"
               (valueChange)="seriesId = $event"
             />
             <app-searchable-picker
@@ -147,6 +173,35 @@
               [value]="scaleId"
               (valueChange)="scaleId = $event"
             />
+            @if (
+              isNew() &&
+              (presentationGroups().length || presentationGroupKey || presentationGroupsError())
+            ) {
+              <label for="workspace-presentation-group" class="wide-field">
+                <span i18n="@@catalogueGroupingLabel">Catalogue grouping</span>
+                <select
+                  id="workspace-presentation-group"
+                  name="workspacePresentationGroup"
+                  [(ngModel)]="presentationGroupKey"
+                >
+                  <option value="" i18n="@@catalogueNoGrouping">No grouping</option>
+                  @for (group of presentationGroups(); track group.key) {
+                    <option [value]="group.key">{{ groupName(group) }}</option>
+                  }
+                </select>
+                <small i18n="@@catalogueGroupingsPurpose">
+                  A model can appear in a grouping while keeping its manufacturer and series.
+                </small>
+              </label>
+              @if (presentationGroupsError()) {
+                <div class="wide-field" role="alert">
+                  <p>{{ presentationGroupsError() }}</p>
+                  <button type="button" (click)="loadPresentationGroups()" i18n="@@retryAction">
+                    Retry
+                  </button>
+                </div>
+              }
+            }
 
             <label for="workspace-article">
               <span i18n="@@catalogueFactArticle">Article</span>
@@ -266,7 +321,115 @@
               </button>
             </div>
           </form>
+          @if (record(); as currentRecord) {
+            <app-catalogue-item-group-memberships
+              [itemId]="currentRecord.id"
+              [recordVersion]="currentRecord.lock_version"
+            />
+            <details class="readiness-details">
+              <summary i18n="@@catalogueRecordManagement">Record actions</summary>
+              @if (confirmRecordLifecycle(); as action) {
+                <div
+                  class="inline-confirm"
+                  role="group"
+                  aria-labelledby="catalogue-record-confirm-title"
+                  (keydown.escape)="cancelRecordLifecycle()"
+                >
+                  @if (action === 'delete') {
+                    <strong
+                      #lifecycleConfirmTitle
+                      id="catalogue-record-confirm-title"
+                      tabindex="-1"
+                      i18n="@@catalogueDeleteConfirmation"
+                    >
+                      Delete this model from the Catalogue?
+                    </strong>
+                    <p i18n="@@catalogueDeleteConsequences">
+                      The model will disappear from public pages and search. Existing personal
+                      items, their photos and purchase details will be kept, and their Catalogue
+                      link will show that the record was deleted.
+                    </p>
+                  } @else {
+                    <strong
+                      #lifecycleConfirmTitle
+                      id="catalogue-record-confirm-title"
+                      tabindex="-1"
+                      i18n="@@catalogueArchiveConfirmation"
+                    >
+                      Archive this model?
+                    </strong>
+                    <p i18n="@@catalogueArchiveConsequences">
+                      The model will be hidden from public Catalogue pages. You can publish it again
+                      later.
+                    </p>
+                  }
+                  @if (error()) {
+                    <p role="alert">{{ error() }}</p>
+                  }
+                  <div>
+                    <button
+                      type="button"
+                      [disabled]="busy()"
+                      (click)="changeRecordLifecycle(action)"
+                    >
+                      @if (action === 'delete') {
+                        <span i18n="@@catalogueDeleteConfirmAction">Delete model</span>
+                      } @else {
+                        <span i18n="@@archiveAction">Archive</span>
+                      }
+                    </button>
+                    @if (recordConflict()) {
+                      <button
+                        type="button"
+                        [disabled]="busy()"
+                        (click)="reloadRecord()"
+                        i18n="@@catalogueReloadLatest"
+                      >
+                        Reload latest version
+                      </button>
+                    }
+                    <button type="button" (click)="cancelRecordLifecycle()" i18n="@@cancelAction">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              } @else {
+                <div #lifecycleActions class="record-actions">
+                  @if (recordState() !== 'archived') {
+                    <button
+                      type="button"
+                      data-record-action="archive"
+                      [disabled]="busy()"
+                      (click)="confirmRecordLifecycle.set('archive')"
+                      i18n="@@archiveAction"
+                    >
+                      Archive
+                    </button>
+                  }
+                  <button
+                    type="button"
+                    data-record-action="delete"
+                    [disabled]="busy()"
+                    (click)="confirmRecordLifecycle.set('delete')"
+                    i18n="@@catalogueDeleteFromCatalogue"
+                  >
+                    Delete from Catalogue
+                  </button>
+                </div>
+              }
+            </details>
+          }
         </details>
+        @if (
+          record() &&
+          recordState() !== 'published' &&
+          nextAction() !== 'publish_record' &&
+          !quickPublishIsRunning()
+        ) {
+          <div class="record-actions">
+            <ng-container [ngTemplateOutlet]="publishRecordAction" />
+          </div>
+        }
       }
 
       @if (itemId) {
@@ -510,49 +673,7 @@
                   </button>
                 }
                 @case ('publish_record') {
-                  @if (!confirmRecordPublication()) {
-                    <button
-                      class="primary primary-action"
-                      type="button"
-                      (click)="confirmRecordPublication.set(true)"
-                      i18n="@@catalogueWorkspacePublishRecord"
-                    >
-                      Publish Catalogue record
-                    </button>
-                  } @else {
-                    <div
-                      class="inline-confirm"
-                      role="group"
-                      aria-label="Confirm record publication"
-                      i18n-aria-label="@@catalogueWorkspaceConfirmRecordAria"
-                    >
-                      <strong i18n="@@catalogueWorkspaceConfirmRecordTitle"
-                        >Make this Catalogue record public?</strong
-                      >
-                      <p i18n="@@catalogueWorkspaceConfirmRecordBody">
-                        This publishes the model facts only. The image remains a separate decision.
-                      </p>
-                      <div>
-                        <button
-                          class="primary primary-action"
-                          type="button"
-                          (click)="publishRecord()"
-                          [disabled]="busy()"
-                          i18n="@@catalogueWorkspaceConfirmPublishRecord"
-                        >
-                          Publish record
-                        </button>
-                        <button
-                          class="quiet"
-                          type="button"
-                          (click)="confirmRecordPublication.set(false)"
-                          i18n="@@cancelAction"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </div>
-                  }
+                  <ng-container [ngTemplateOutlet]="publishRecordAction" />
                 }
                 @case ('publish_image') {
                   @if (!confirmImagePublication()) {
@@ -1332,4 +1453,49 @@
       (closed)="closeViewer()"
     />
   }
+  <ng-template #publishRecordAction>
+    @if (!confirmRecordPublication()) {
+      <button
+        class="primary primary-action"
+        type="button"
+        (click)="confirmRecordPublication.set(true)"
+        i18n="@@catalogueWorkspacePublishRecord"
+      >
+        Publish Catalogue record
+      </button>
+    } @else {
+      <div
+        class="inline-confirm"
+        role="group"
+        aria-label="Confirm record publication"
+        i18n-aria-label="@@catalogueWorkspaceConfirmRecordAria"
+      >
+        <strong i18n="@@catalogueWorkspaceConfirmRecordTitle"
+          >Make this Catalogue record public?</strong
+        >
+        <p i18n="@@catalogueWorkspaceConfirmRecordBody">
+          This publishes the model facts only. The image remains a separate decision.
+        </p>
+        <div>
+          <button
+            class="primary primary-action"
+            type="button"
+            (click)="publishRecord()"
+            [disabled]="busy()"
+            i18n="@@catalogueWorkspaceConfirmPublishRecord"
+          >
+            Publish record
+          </button>
+          <button
+            class="quiet"
+            type="button"
+            (click)="confirmRecordPublication.set(false)"
+            i18n="@@cancelAction"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    }
+  </ng-template>
 </section>

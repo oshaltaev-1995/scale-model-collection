@@ -1243,6 +1243,10 @@ export class ItemPage implements OnInit, OnDestroy {
     this.catalogueProvenanceUnavailable.set(false);
     this.catalogueSuggestions.set([]);
     this.catalogueError.set('');
+    if (item.catalogue_link_state === 'deleted') {
+      this.catalogueLoading.set(false);
+      return;
+    }
     if (!item.catalogue_item_id) {
       if (item.archived_at || item.deleted_at) {
         this.catalogueLoading.set(false);

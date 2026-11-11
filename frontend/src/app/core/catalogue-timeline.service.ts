@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import type { CatalogueRecordStatus } from './catalogue-authoring.service';
 
 export type CatalogueTimelineFamily =
   'record' | 'provenance' | 'media' | 'publication' | 'automation' | 'merge';
@@ -89,7 +90,7 @@ export interface CatalogueTimelineEvent {
 export interface CatalogueTimelineItemContext {
   id: string;
   name: string;
-  editorial_state: 'draft' | 'published' | 'archived';
+  editorial_state: CatalogueRecordStatus;
   is_tombstone: boolean;
   survivor_item_id: string | null;
   survivor_name: string | null;

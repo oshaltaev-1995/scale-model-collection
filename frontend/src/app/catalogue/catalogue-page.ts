@@ -22,11 +22,13 @@ import { localizedCountNoun } from '../core/localized-count';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
+import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 @Component({
   imports: [
     CatalogueGalleryImage,
+    CatalogueSectionActions,
     CatalogueSectionHeader,
     FormsModule,
     InfoDisclosure,
@@ -68,6 +70,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly total = signal(0);
   protected readonly page = signal(1);
   protected readonly pageSize = 24;
+  protected readonly saratovGroupKey = SARATOV_HISTORICAL_LINEAGE_GROUP;
   protected readonly sectionKey = catalogueSectionKey(this.route.snapshot.data?.['sectionKey']);
   protected readonly section = computed(() => {
     const key = this.sectionKey;
@@ -217,7 +220,8 @@ export class CataloguePage implements OnInit, OnDestroy {
         logo_source_url: manufacturer.logo_source_url,
         logo_attribution: manufacturer.logo_attribution,
         public_slug: manufacturer.public_slug || manufacturer.id,
-        is_catalogue_placeholder: manufacturer.is_catalogue_placeholder,
+        is_catalogue_placeholder:
+          manufacturer.is_catalogue_placeholder && (manufacturer.item_count ?? 0) === 0,
       }));
     return [...groups, ...ownerManagedManufacturers];
   }

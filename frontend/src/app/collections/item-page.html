@@ -732,6 +732,19 @@
         <p class="operation-status" role="status" i18n="@@catalogueReferenceLoading">
           Loading Catalogue reference…
         </p>
+      } @else if (current.catalogue_link_state === 'deleted') {
+        <p class="hint" i18n="@@catalogueReferenceDeleted">Catalogue record deleted</p>
+        @if (!current.deleted_at) {
+          <button
+            type="button"
+            (click)="unlinkCatalogue()"
+            [disabled]="cataloguePending()"
+            [attr.aria-busy]="cataloguePending()"
+            i18n="@@catalogueUnlinkAction"
+          >
+            Unlink
+          </button>
+        }
       } @else if (catalogueReference(); as reference) {
         <div class="catalogue-identity">
           @if (reference.primary_image; as primary) {

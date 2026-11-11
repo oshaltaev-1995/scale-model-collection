@@ -49,6 +49,13 @@
           </li>
         }
       </ul>
+      @if (auth.user()?.is_owner_admin) {
+        <app-catalogue-section-actions
+          [manufacturerId]="row.manufacturer.id"
+          [seriesId]="row.series.id"
+          [returnUrl]="'/catalogue/series/' + row.series.id"
+        />
+      }
     </app-catalogue-section-header>
     @if (progress(); as seriesProgress) {
       <section class="series-progress ui-surface" aria-labelledby="series-progress-title">

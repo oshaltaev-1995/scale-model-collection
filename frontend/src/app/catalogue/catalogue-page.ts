@@ -5,6 +5,7 @@ import { catchError, finalize, forkJoin, of, Subscription } from 'rxjs';
 
 import {
   CatalogueBrand,
+  CatalogueItemQuery,
   CatalogueItemReference,
   CatalogueManufacturerGroup,
   CatalogueManufacturer,
@@ -16,12 +17,12 @@ import {
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { localizedCountNoun } from '../core/localized-count';
-import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
+import { CatalogueGalleryImage } from './catalogue-gallery-image';
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, FormsModule, InfoDisclosure, RouterLink, SearchablePicker],
+  imports: [CatalogueGalleryImage, FormsModule, InfoDisclosure, RouterLink, SearchablePicker],
   selector: 'app-catalogue-page',
   styleUrl: './catalogue-page.scss',
   templateUrl: './catalogue-page.html',
@@ -39,6 +40,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   private requestGeneration = 0;
 
   protected readonly items = signal<CatalogueItemReference[]>([]);
+  protected readonly itemsQuery = signal<CatalogueItemQuery>({});
   protected readonly brands = signal<CatalogueBrand[]>([]);
   protected readonly manufacturerGroups = signal<CatalogueManufacturerGroup[]>([]);
   protected readonly navigationManufacturers = signal<CatalogueManufacturer[]>([]);
@@ -390,20 +392,21 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.loading.set(true);
     this.error.set('');
     this.paginationFailure.set(false);
+    const query: CatalogueItemQuery = {
+      q: this.search,
+      manufacturerId: this.manufacturerId,
+      manufacturerGroup: this.manufacturerGroup,
+      brandId: this.brandId,
+      seriesId: this.seriesId,
+      scaleId: this.scaleId,
+      presentationGroup: this.presentationGroup,
+      sort: this.sort,
+      ownership: this.ownership,
+      page: this.page(),
+      pageSize: this.pageSize,
+    };
     this.itemsRequest = this.api
-      .listItems({
-        q: this.search,
-        manufacturerId: this.manufacturerId,
-        manufacturerGroup: this.manufacturerGroup,
-        brandId: this.brandId,
-        seriesId: this.seriesId,
-        scaleId: this.scaleId,
-        presentationGroup: this.presentationGroup,
-        sort: this.sort,
-        ownership: this.ownership,
-        page: this.page(),
-        pageSize: this.pageSize,
-      })
+      .listItems(query)
       .pipe(
         finalize(() => {
           if (generation === this.requestGeneration) this.loading.set(false);
@@ -412,6 +415,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       .subscribe({
         next: (result) => {
           if (generation !== this.requestGeneration) return;
+          this.itemsQuery.set(query);
           this.items.set(result.items);
           this.total.set(result.total);
           this.page.set(result.page);

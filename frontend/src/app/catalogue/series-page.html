@@ -122,16 +122,21 @@
           <li>
             <a [routerLink]="['/catalogue/items', item.id]"
               ><span class="image">
-                @if (item.primary_image; as image) {
-                  <img [src]="image.url" [alt]="image.alt_text" loading="lazy" />
-                } @else {
-                  <app-catalogue-media-placeholder />
-                }</span
+                <app-catalogue-gallery-image
+                  #photo
+                  [itemId]="item.id"
+                  [initialImage]="item.primary_image"
+                  [query]="itemsQuery()" /></span
               ><strong>{{ item.name }}</strong
               ><small>{{
                 item.issue_number ? '#' + item.issue_number : item.article_number
               }}</small></a
             >
+            @if (photo.unavailable()) {
+              <button type="button" (click)="photo.retry()" i18n="@@catalogueGalleryRetryImage">
+                Retry image
+              </button>
+            }
             @if (auth.user()) {
               <button
                 type="button"

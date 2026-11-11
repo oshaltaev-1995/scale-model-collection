@@ -209,6 +209,171 @@ describe('CataloguePage', () => {
     expect(image.getAttribute('decoding')).toBe('async');
   });
 
+  it('coalesces late card failures into one refresh of the displayed page without navigating', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const pending = new Subject<CatalogueItemPage>();
+    const second = {
+      ...item,
+      id: 'catalogue-b',
+      name: 'Second model',
+      primary_image: { ...galleryImage, media_id: 'media-b', url: '/gallery-b.webp' },
+    };
+    const displayedPage = {
+      items: [{ ...item, primary_image: galleryImage }, second],
+      page: 2,
+      page_size: 24,
+      total: 26,
+    };
+    listItems.mockReturnValueOnce(of(displayedPage)).mockReturnValueOnce(pending);
+    queryParams.next(convertToParamMap({ q: 'published', maker: 'saratov-lineage', page: '2' }));
+    fixture.detectChanges();
+    listItems.mockClear();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const oldImages = root.querySelectorAll<HTMLImageElement>('.card-image img[loading="lazy"]');
+    expect(oldImages).toHaveLength(2);
+    oldImages.forEach((img) => img.dispatchEvent(new Event('error')));
+    fixture.detectChanges();
+    expect(root.textContent).toContain('Updating image…');
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(listItems).toHaveBeenCalledWith(
+      expect.objectContaining({ q: 'published', manufacturerGroup: 'saratov-lineage', page: 2 }),
+    );
+
+    pending.next({
+      ...displayedPage,
+      items: [
+        { ...item, primary_image: { ...galleryImage, url: '/renewed-a.webp' } },
+        { ...second, primary_image: { ...second.primary_image, url: '/renewed-b.webp' } },
+      ],
+    });
+    pending.complete();
+    fixture.detectChanges();
+
+    const urls = [...root.querySelectorAll('.card-image img[loading="lazy"]')].map((img) =>
+      img.getAttribute('src'),
+    );
+    expect(urls).toEqual(['/renewed-a.webp', '/renewed-b.webp']);
+    expect(root.textContent).toContain('Page 2 of 2');
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('stops after one automatic refresh and exposes a separate manual retry', () => {
+    const displayedPage = {
+      items: [{ ...item, primary_image: galleryImage }],
+      page: 2,
+      page_size: 24,
+      total: 25,
+    };
+    listItems
+      .mockReturnValueOnce(of(displayedPage))
+      .mockReturnValueOnce(
+        of({
+          ...displayedPage,
+          items: [{ ...item, primary_image: { ...galleryImage, url: '/renewed.webp' } }],
+        }),
+      )
+      .mockReturnValueOnce(
+        of({
+          ...displayedPage,
+          items: [{ ...item, primary_image: { ...galleryImage, url: '/manual.webp' } }],
+        }),
+      );
+    queryParams.next(convertToParamMap({ page: '2' }));
+    fixture.detectChanges();
+    listItems.mockClear();
+    const root = fixture.nativeElement as HTMLElement;
+
+    root.querySelector('.card-image img')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    const renewed = root.querySelector('.card-image img')!;
+    expect(renewed.getAttribute('src')).toBe('/renewed.webp');
+    renewed.dispatchEvent(new Event('error'));
+    renewed.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(root.querySelector('.card-image img')).toBeNull();
+    expect(root.querySelector('.card-image [role="status"]')?.textContent).toBe(
+      'Image unavailable',
+    );
+    const retry = [...root.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Retry image',
+    );
+    expect(retry?.closest('a')).toBeNull();
+    retry!.click();
+    fixture.detectChanges();
+    expect(listItems).toHaveBeenCalledTimes(2);
+    expect(root.querySelector('.card-image img')?.getAttribute('src')).toBe('/manual.webp');
+  });
+
+  it('keeps a refresh failure local to the card and removes its URL when publication is revoked', () => {
+    const displayedPage = {
+      items: [{ ...item, primary_image: galleryImage }],
+      page: 2,
+      page_size: 24,
+      total: 25,
+    };
+    listItems
+      .mockReturnValueOnce(of(displayedPage))
+      .mockReturnValueOnce(throwError(() => new Error('request failed')))
+      .mockReturnValueOnce(of({ ...displayedPage, items: [item] }));
+    queryParams.next(convertToParamMap({ page: '2' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector('.card-image img')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(root.querySelector('.card-image [role="status"]')?.textContent).toBe(
+      'Image unavailable',
+    );
+    expect(root.textContent).toContain('Page 2 of 2');
+    const retry = [...root.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Retry image',
+    );
+    retry!.click();
+    fixture.detectChanges();
+
+    expect(root.querySelector('.card-image img[loading="lazy"]')).toBeNull();
+    expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
+    expect(root.textContent).not.toContain('Retry image');
+    expect(root.textContent).toContain('Москвич-426');
+  });
+
+  it('discards image recovery when a later route response replaces the displayed page', () => {
+    const pending = new Subject<CatalogueItemPage>();
+    const pageOne = {
+      items: [{ ...item, primary_image: galleryImage }],
+      page: 1,
+      page_size: 24,
+      total: 26,
+    };
+    listItems
+      .mockReturnValueOnce(of(pageOne))
+      .mockReturnValueOnce(pending)
+      .mockReturnValueOnce(
+        of({
+          ...pageOne,
+          items: [{ ...item, primary_image: { ...galleryImage, url: '/page-two.webp' } }],
+          page: 2,
+        }),
+      );
+    queryParams.next(convertToParamMap({ q: 'same-model' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector('.card-image img')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    queryParams.next(convertToParamMap({ q: 'same-model', page: '2' }));
+    fixture.detectChanges();
+    pending.next(pageOne);
+    pending.complete();
+    fixture.detectChanges();
+
+    expect(root.querySelector('.card-image img')?.getAttribute('src')).toBe('/page-two.webp');
+    expect(root.textContent).toContain('Page 2 of 2');
+  });
+
   it('keeps guest browsing public while replacing personal controls with sign-in links', () => {
     const auth = TestBed.inject(AuthService) as unknown as {
       user: WritableSignal<Record<string, string> | null>;

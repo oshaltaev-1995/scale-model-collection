@@ -88,6 +88,43 @@ describe('CatalogueSeriesPage', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Page 2 of 13');
   });
 
+  it('refreshes a late card image with the displayed series filters and page', () => {
+    const record = {
+      id: 'record-a',
+      name: 'Model A',
+      manufacturer,
+      series,
+      primary_image: { url: '/series-stale.webp', alt_text: 'Model A' },
+    };
+    const page = { items: [record], page: 2, page_size: 24, total: 310 };
+    listItems.mockReturnValueOnce(of(page)).mockReturnValueOnce(
+      of({
+        ...page,
+        items: [{ ...record, primary_image: { ...record.primary_image, url: '/series-new.webp' } }],
+      }),
+    );
+    query.next(
+      convertToParamMap({ q: 'published model', sort: 'article', ownership: 'owned', page: '2' }),
+    );
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector('.item-grid img[loading="lazy"]')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(listItems).toHaveBeenLastCalledWith({
+      seriesId: 'series-a',
+      q: 'published model',
+      sort: 'article',
+      ownership: 'owned',
+      page: 2,
+      pageSize: 24,
+    });
+    expect(root.querySelector('.item-grid img[loading="lazy"]')?.getAttribute('src')).toBe(
+      '/series-new.webp',
+    );
+    expect(root.textContent).toContain('Page 2 of 13');
+  });
+
   it('keeps paging in the route query state', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const next = [...fixture.nativeElement.querySelectorAll('button')].find(

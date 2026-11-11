@@ -90,6 +90,124 @@ async def _apply(
     )
 
 
+async def _create_audited_history(
+    client: AsyncClient, item_id: str, headers: dict[str, str]
+) -> dict[str, UUID]:
+    unknown_date = {"precision": "unknown"}
+    cases = (
+        (
+            "packaging_record",
+            "packaging",
+            {"presence": "present", "kind": "original", "condition": "normal"},
+        ),
+        ("valuation", "valuations", {"date": unknown_date, "amount": "10", "currency": "EUR"}),
+        ("custom_event", "custom-events", {"event_type": "note", "date": unknown_date}),
+        ("disposition", "disposition", {"kind": "gift", "date": unknown_date, "confirmed": True}),
+    )
+    ids = {}
+    for resource_type, path, payload in cases:
+        response = await client.post(
+            f"/api/v1/items/{item_id}/{path}", headers=headers, json=payload
+        )
+        assert response.status_code == 201, response.text
+        ids[resource_type] = UUID(response.json()["id"])
+    return ids
+
+
+async def _history_audits(
+    database: Database, owner_id: UUID, resources: dict[str, UUID]
+) -> set[tuple[str, UUID]]:
+    async with database.sessions() as session:
+        rows = await session.execute(
+            select(AuditEvent.resource_type, AuditEvent.resource_id).where(
+                AuditEvent.target_user_id == owner_id,
+                AuditEvent.resource_id.in_(resources.values()),
+            )
+        )
+        return {
+            (kind, resource_id) for kind, resource_id in rows if resources.get(kind) == resource_id
+        }
+
+
+@pytest.mark.integration
+async def test_purge_removes_exact_history_audits_and_repeat_preserves_new_history(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    owner_id, collection_id, item_id, headers = await _setup(media_context)
+    old_resources = await _create_audited_history(client, item_id, headers)
+    assert await _history_audits(database, owner_id, old_resources) == set(old_resources.items())
+
+    client.cookies.clear()
+    other_headers = await _register_verify_login(
+        client, database, settings, email="history-other@example.com"
+    )
+    other_me = (await client.get("/api/v1/auth/me")).json()
+    other_owner_id = UUID(other_me["id"])
+    other_item = await client.post(
+        f"/api/v1/collections/{other_me['default_collection_id']}/items",
+        headers=other_headers,
+        json={"name": "Other owner's history"},
+    )
+    assert other_item.status_code == 201
+    other_resources = await _create_audited_history(client, other_item.json()["id"], other_headers)
+    preserved = {
+        "user": ("auth.login", owner_id, owner_id),
+        "catalogue_item": ("catalogue_item.updated", old_resources["packaging_record"], owner_id),
+        "r7_media_recovery_job": ("r7.media_review.approved", old_resources["valuation"], owner_id),
+        "valuation": ("valuation.created", old_resources["valuation"], other_owner_id),
+    }
+    preserved_ids = {kind: uuid4() for kind in preserved}
+    async with database.sessions.begin() as session:
+        session.add_all(
+            [
+                AuditEvent(
+                    id=preserved_ids[kind],
+                    action=action,
+                    resource_type=kind,
+                    resource_id=resource_id,
+                    target_user_id=target_id,
+                )
+                for kind, (action, resource_id, target_id) in preserved.items()
+            ]
+        )
+    manifest = await _manifest(database, settings, owner_id)
+    assert (await _apply(database, storage, settings, manifest))["status"] == "applied"
+    assert await _history_audits(database, owner_id, old_resources) == set()
+
+    client.cookies.clear()
+    login_headers = await _headers(client)
+    login = await client.post(
+        "/api/v1/auth/login",
+        headers=login_headers,
+        json={"email": "purge-owner@example.com", "password": "a secure password for phase two"},
+    )
+    assert login.status_code == 200
+    current_headers = await _headers(client)
+    new_item = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=current_headers,
+        json={"name": "New history after purge"},
+    )
+    assert new_item.status_code == 201
+    new_resources = await _create_audited_history(client, new_item.json()["id"], current_headers)
+    assert (await _apply(database, storage, settings, manifest))["status"] == "already_applied"
+    assert await _history_audits(database, owner_id, new_resources) == set(new_resources.items())
+    assert await _history_audits(database, other_owner_id, other_resources) == set(
+        other_resources.items()
+    )
+    async with database.sessions() as session:
+        assert await session.get(CollectionItem, UUID(new_item.json()["id"])) is not None
+        assert await session.get(CollectionItem, UUID(other_item.json()["id"])) is not None
+        for event_id in preserved_ids.values():
+            assert await session.get(AuditEvent, event_id) is not None
+        purge_journal = await session.get(AuditEvent, manifest.operation_id)
+        assert purge_journal is not None
+        assert purge_journal.action == "personal_collection.operator_purged"
+        assert purge_journal.resource_type == "user"
+        assert purge_journal.metadata_json["manifest_sha256"] == manifest.fingerprint()
+
+
 @pytest.mark.integration
 async def test_exact_purge_all_states_copies_jobs_photos_and_history_keeps_account_and_other_owner(
     media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
@@ -440,8 +558,8 @@ async def test_replay_requires_quarantine_and_reerases_exact_restored_items_with
     media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
     tmp_path: Path,
 ) -> None:
-    _, database, settings, storage = media_context
-    owner_id, collection_id, item_id, _ = await _setup(media_context)
+    client, database, settings, storage = media_context
+    owner_id, collection_id, item_id, headers = await _setup(media_context)
     original = await _manifest(database, settings, owner_id)
     replay = replay_manifest(original)
     assert set(replay.model_dump()) == {
@@ -485,9 +603,14 @@ async def test_replay_requires_quarantine_and_reerases_exact_restored_items_with
         await replay_personal_purge(database.sessions, storage, settings, **arguments)
     async with database.sessions.begin() as session:
         await session.delete(await session.get(CollectionItem, unexpected_id))
+    restored_resources = await _create_audited_history(client, item_id, headers)
+    assert await _history_audits(database, owner_id, restored_resources) == set(
+        restored_resources.items()
+    )
     assert (await replay_personal_purge(database.sessions, storage, settings, **arguments))[
         "status"
     ] == "applied"
+    assert await _history_audits(database, owner_id, restored_resources) == set()
     async with database.sessions() as session:
         assert await session.get(CollectionItem, UUID(item_id)) is None
         assert await session.get(User, owner_id) is not None

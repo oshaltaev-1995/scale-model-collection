@@ -32310,6 +32310,10 @@
         <source>Image unavailable</source>
         <target state="final">Изображение недоступно</target>
       </trans-unit>
+      <trans-unit id="catalogueGalleryRetryImage" datatype="html">
+        <source>Retry image</source>
+        <target state="final">Повторить загрузку изображения</target>
+      </trans-unit>
       <trans-unit id="ownerImageTemporarilyUnavailable" datatype="html">
         <source>Image temporarily unavailable.</source>
         <target state="final">Изображение временно недоступно.</target>

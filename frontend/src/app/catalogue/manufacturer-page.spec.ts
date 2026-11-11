@@ -38,7 +38,10 @@ describe('CatalogueManufacturerPage', () => {
   let fixture: ComponentFixture<CatalogueManufacturerPage>;
   let listItems: ReturnType<typeof vi.fn>;
 
+  let query: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
+
   beforeEach(async () => {
+    query = new BehaviorSubject(convertToParamMap({ page: '4' }));
     listItems = vi.fn(() => of({ items: [], page: 4, page_size: 24, total: 310 }));
     await TestBed.configureTestingModule({
       imports: [CatalogueManufacturerPage],
@@ -59,7 +62,7 @@ describe('CatalogueManufacturerPage', () => {
           provide: ActivatedRoute,
           useValue: {
             paramMap: new BehaviorSubject(convertToParamMap({ manufacturerId: 'maker-a' })),
-            queryParamMap: new BehaviorSubject(convertToParamMap({ page: '4' })),
+            queryParamMap: query,
           },
         },
         {
@@ -87,6 +90,40 @@ describe('CatalogueManufacturerPage', () => {
     });
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Page 4 of 13');
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('310 records');
+  });
+
+  it('refreshes a late card image with the displayed manufacturer filters and page', () => {
+    const record = {
+      id: 'record-a',
+      name: 'Model A',
+      manufacturer,
+      series,
+      primary_image: { url: '/manufacturer-stale.webp', alt_text: 'Model A' },
+    };
+    const page = { items: [record], page: 4, page_size: 24, total: 310 };
+    listItems.mockReturnValueOnce(of(page)).mockReturnValueOnce(
+      of({
+        ...page,
+        items: [{ ...record, primary_image: { ...record.primary_image, url: '/maker-new.webp' } }],
+      }),
+    );
+    query.next(convertToParamMap({ q: 'published model', sort: 'title', page: '4' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector('.item-grid img[loading="lazy"]')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(listItems).toHaveBeenLastCalledWith({
+      manufacturerId: 'maker-a',
+      q: 'published model',
+      sort: 'title',
+      page: 4,
+      pageSize: 24,
+    });
+    expect(root.querySelector('.item-grid img[loading="lazy"]')?.getAttribute('src')).toBe(
+      '/maker-new.webp',
+    );
+    expect(root.textContent).toContain('Page 4 of 13');
   });
 
   it('renders all six expanded series with managed logos and exact counts', () => {

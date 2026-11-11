@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { combineLatest, finalize, map, Subscription, switchMap, tap } from 'rxjs';
 
 import {
+  CatalogueItemQuery,
   CatalogueItemReference,
   CatalogueManufacturerDetail,
   CatalogueService,
@@ -11,10 +12,10 @@ import {
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { localizedCountNoun } from '../core/localized-count';
-import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { CatalogueGalleryImage } from './catalogue-gallery-image';
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
+  imports: [CatalogueGalleryImage, FormsModule, RouterLink],
   selector: 'app-catalogue-manufacturer-page',
   styleUrl: './taxonomy-page.scss',
   templateUrl: './manufacturer-page.html',
@@ -28,6 +29,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   private request?: Subscription;
   protected readonly manufacturer = signal<CatalogueManufacturerDetail | null>(null);
   protected readonly items = signal<CatalogueItemReference[]>([]);
+  protected readonly itemsQuery = signal<CatalogueItemQuery>({});
   protected readonly loading = signal(true);
   protected readonly error = signal('');
   protected readonly page = signal(1);
@@ -57,24 +59,26 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
           this.sort =
             requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
           return this.api.getManufacturer(params.get('manufacturerId') ?? '').pipe(
-            switchMap((manufacturer) =>
-              this.api
-                .listItems({
-                  manufacturerId: manufacturer.manufacturer.id,
-                  q: this.search,
-                  sort: this.sort,
-                  page: requestedPage,
-                  pageSize: this.pageSize,
-                })
-                .pipe(map((items) => ({ items, manufacturer }))),
-            ),
+            switchMap((manufacturer) => {
+              const query: CatalogueItemQuery = {
+                manufacturerId: manufacturer.manufacturer.id,
+                q: this.search,
+                sort: this.sort,
+                page: requestedPage,
+                pageSize: this.pageSize,
+              };
+              return this.api
+                .listItems(query)
+                .pipe(map((items) => ({ items, manufacturer, query })));
+            }),
           );
         }),
         finalize(() => this.loading.set(false)),
       )
       .subscribe({
-        next: ({ items, manufacturer }) => {
+        next: ({ items, manufacturer, query }) => {
           this.manufacturer.set(manufacturer);
+          this.itemsQuery.set(query);
           this.items.set(items.items);
           this.page.set(items.page);
           this.total.set(items.total);

@@ -28717,6 +28717,9 @@
       <trans-unit id="ownerImageUnavailable" datatype="html">
         <source>Image unavailable</source>
       </trans-unit>
+      <trans-unit id="catalogueGalleryRetryImage" datatype="html">
+        <source>Retry image</source>
+      </trans-unit>
       <trans-unit id="ownerImageTemporarilyUnavailable" datatype="html">
         <source>Image temporarily unavailable.</source>
       </trans-unit>

@@ -31,17 +31,21 @@ from scale_model_collection.models import (
     BackgroundJob,
     Collection,
     CollectionItem,
+    CustomEvent,
+    Disposition,
     ExportJob,
     ImportJob,
     ImportRow,
     JobStatus,
     Media,
     MediaDerivative,
+    PackagingRecord,
     PortableRestoreJob,
     PublicItemComment,
     ShareLink,
     User,
     UserStatus,
+    Valuation,
 )
 from scale_model_collection.privacy_quarantine import read_privacy_quarantine
 from scale_model_collection.security import decrypt_job_payload, utcnow
@@ -65,6 +69,12 @@ PERSONAL_JOB_KINDS = frozenset(
     }
 )
 TARGET_MODELS: tuple[Any, ...] = (CollectionItem, Media, ImportJob, ExportJob, PortableRestoreJob)
+ITEM_HISTORY_AUDIT_MODELS: dict[str, Any] = {
+    "packaging_record": PackagingRecord,
+    "valuation": Valuation,
+    "disposition": Disposition,
+    "custom_event": CustomEvent,
+}
 
 
 class PersonalPurgeRefused(RuntimeError):
@@ -226,6 +236,21 @@ async def personal_purge_manifest(
         or 0
     )
     item_ids = [UUID(row["id"]) for row in rows["collection_items"]]
+    # Capture the child identities while their owner/item foreign keys still exist.
+    for model in ITEM_HISTORY_AUDIT_MODELS.values():
+        history_rows = [
+            _row_version(row)
+            for row in await session.scalars(
+                select(model)
+                .where(
+                    model.owner_user_id == owner_user_id,
+                    model.collection_item_id.in_(item_ids),
+                )
+                .order_by(model.id)
+            )
+        ]
+        rows[model.__tablename__] = history_rows
+        counts[model.__tablename__] = len(history_rows)
     rows["item_share_links"] = [
         _row_version(row)
         for row in await session.scalars(
@@ -363,6 +388,13 @@ async def apply_personal_purge(
             is not None
         ):
             raise PersonalPurgeRefused("running jobs remain; stop/drain worker before apply")
+        # Item-history writers lock the parent even when they change only a child.
+        await session.execute(
+            select(CollectionItem.id)
+            .where(CollectionItem.owner_user_id == owner.id)
+            .order_by(CollectionItem.id)
+            .with_for_update()
+        )
         current = await personal_purge_manifest(
             session,
             settings,
@@ -407,14 +439,19 @@ async def apply_personal_purge(
             "portable_restore_job": manifest.rows["portable_restore_jobs"],
             "share_link": manifest.rows["item_share_links"],
             "public_item_comment": manifest.rows["public_item_comments"],
+            **{
+                resource_type: manifest.rows[model.__tablename__]
+                for resource_type, model in ITEM_HISTORY_AUDIT_MODELS.items()
+            },
         }
         for resource_type, resource_versions in resource_rows.items():
-            await session.execute(
-                delete(AuditEvent).where(
-                    AuditEvent.resource_type == resource_type,
-                    AuditEvent.resource_id.in_([UUID(row["id"]) for row in resource_versions]),
-                )
+            deletion = delete(AuditEvent).where(
+                AuditEvent.resource_type == resource_type,
+                AuditEvent.resource_id.in_([UUID(row["id"]) for row in resource_versions]),
             )
+            if resource_type in ITEM_HISTORY_AUDIT_MODELS:
+                deletion = deletion.where(AuditEvent.target_user_id == owner.id)
+            await session.execute(deletion)
         session.add(
             AuditEvent(
                 id=manifest.operation_id,

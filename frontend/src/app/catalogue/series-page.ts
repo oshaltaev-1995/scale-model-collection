@@ -14,6 +14,7 @@ import {
 } from 'rxjs';
 
 import {
+  CatalogueItemQuery,
   CatalogueItemReference,
   CatalogueProgress,
   CatalogueSeriesDetail,
@@ -21,10 +22,10 @@ import {
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
-import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { CatalogueGalleryImage } from './catalogue-gallery-image';
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
+  imports: [CatalogueGalleryImage, FormsModule, RouterLink],
   selector: 'app-catalogue-series-page',
   styleUrl: './taxonomy-page.scss',
   templateUrl: './series-page.html',
@@ -38,6 +39,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   private request?: Subscription;
   protected readonly series = signal<CatalogueSeriesDetail | null>(null);
   protected readonly items = signal<CatalogueItemReference[]>([]);
+  protected readonly itemsQuery = signal<CatalogueItemQuery>({});
   protected readonly progress = signal<CatalogueProgress | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal('');
@@ -74,29 +76,31 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
               ? requestedOwnership
               : 'all';
           return this.api.getSeries(params.get('seriesId') ?? '').pipe(
-            switchMap((series) =>
-              forkJoin({
-                items: this.api.listItems({
-                  seriesId: series.series.id,
-                  q: this.search,
-                  sort: this.sort,
-                  ownership: this.ownership,
-                  page: requestedPage,
-                  pageSize: this.pageSize,
-                }),
+            switchMap((series) => {
+              const query: CatalogueItemQuery = {
+                seriesId: series.series.id,
+                q: this.search,
+                sort: this.sort,
+                ownership: this.ownership,
+                page: requestedPage,
+                pageSize: this.pageSize,
+              };
+              return forkJoin({
+                items: this.api.listItems(query),
                 progress: this.auth.user()
                   ? this.api.getSeriesProgress(series.series.id).pipe(catchError(() => of(null)))
                   : of(null),
-              }).pipe(map(({ items, progress }) => ({ items, progress, series }))),
-            ),
+              }).pipe(map(({ items, progress }) => ({ items, progress, series, query })));
+            }),
           );
         }),
         finalize(() => this.loading.set(false)),
       )
       .subscribe({
-        next: ({ items, progress, series }) => {
+        next: ({ items, progress, series, query }) => {
           this.series.set(series);
           this.progress.set(progress);
+          this.itemsQuery.set(query);
           this.items.set(items.items);
           this.page.set(items.page);
           this.total.set(items.total);

@@ -5,6 +5,7 @@ import { englishOrigin, russianOrigin } from './environment';
 
 const collectionId = 'collection-p2-4';
 const itemId = 'item-p2-4-authoritative';
+const catalogueLabel = 'Москвич-407 — DeAgostini · Автолегенды СССР · #1 · Красный';
 
 const collection = {
   id: collectionId,
@@ -433,7 +434,9 @@ test('P3.1 linked Catalogue reference unlinks by keyboard without changing the I
   await page.goto(`${englishOrigin}/items/${itemId}`);
 
   await expect(page.getByRole('heading', { name: 'Catalogue' })).toBeVisible();
-  await expect(page.getByText('Автолегенды СССР #1 — Москвич-407')).toBeVisible();
+  const catalogueLink = page.getByRole('link', { name: catalogueLabel, exact: true });
+  await expect(catalogueLink).toBeVisible();
+  await expect(catalogueLink).toHaveAttribute('href', '/en/catalogue/items/catalogue-p3-1');
   await expect(page.getByText('Source-backed')).toBeVisible();
   await page.getByText('Sources', { exact: true }).click();
   await expect(page.getByRole('link', { name: 'Issue schedule' })).toBeVisible();
@@ -454,7 +457,7 @@ test('P3.3 suggestion requires confirmation and unlink preserves the physical It
   await page.goto(`${englishOrigin}/items/${itemId}`);
 
   await expect(page.getByText('Strong match')).toBeVisible();
-  await expect(page.getByText('Автолегенды СССР #1 — Москвич-407')).toBeVisible();
+  await expect(page.getByText(catalogueLabel, { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Quick captured model' })).toBeVisible();
   await page.getByRole('button', { name: 'Link reference' }).click();
   await expect(page.getByRole('button', { name: 'Unlink' })).toBeVisible();
@@ -473,7 +476,9 @@ test('P3.1 Catalogue reference is localized in Russian while catalogue data stay
   await page.goto(`${russianOrigin}/items/${itemId}`);
 
   await expect(page.getByRole('heading', { name: 'Каталог' })).toBeVisible();
-  await expect(page.getByText('Автолегенды СССР #1 — Москвич-407')).toBeVisible();
+  const catalogueLink = page.getByRole('link', { name: catalogueLabel, exact: true });
+  await expect(catalogueLink).toBeVisible();
+  await expect(catalogueLink).toHaveAttribute('href', '/ru/catalogue/items/catalogue-p3-1');
   await expect(page.getByRole('button', { name: 'Отвязать' })).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });

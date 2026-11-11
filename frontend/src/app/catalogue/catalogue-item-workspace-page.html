@@ -326,7 +326,7 @@
               [itemId]="currentRecord.id"
               [recordVersion]="currentRecord.lock_version"
             />
-            <details class="readiness-details">
+            <details class="record-lifecycle">
               <summary i18n="@@catalogueRecordManagement">Record actions</summary>
               @if (confirmRecordLifecycle(); as action) {
                 <div

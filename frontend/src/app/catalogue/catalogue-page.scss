@@ -116,6 +116,10 @@
   min-width: 0;
 }
 
+.catalogue-breadcrumb {
+  justify-self: start;
+}
+
 .catalogue-header h1 {
   font-family: var(--smc-font-display);
   font-size: clamp(2rem, 6vw, 3.5rem);

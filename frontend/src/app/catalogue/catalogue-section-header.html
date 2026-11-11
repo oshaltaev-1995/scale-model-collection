@@ -1,0 +1,26 @@
+<header class="taxonomy-header ui-page-header">
+  @if (logo()?.logo_url; as url) {
+    <span class="taxonomy-logo" aria-hidden="true">
+      <img [src]="url" alt="" decoding="async" />
+    </span>
+  }
+  <div class="taxonomy-header-copy">
+    <ng-content select="[eyebrow]" />
+    <div class="taxonomy-title">
+      <h1>{{ title() }}</h1>
+      @if (details(); as text) {
+        <app-info-disclosure label="More information" i18n-label="@@moreInformation">
+          <p>{{ text }}</p>
+        </app-info-disclosure>
+      }
+    </div>
+    <ng-content />
+    @if (logo()?.logo_source_url; as source) {
+      <p class="logo-credit">
+        <a [href]="source" target="_blank" rel="noopener noreferrer">
+          {{ logo()?.logo_attribution || logoSourceLabel }}
+        </a>
+      </p>
+    }
+  </div>
+</header>

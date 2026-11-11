@@ -18,7 +18,10 @@ from scale_model_collection.api.catalogue_review_auth import (
 )
 from scale_model_collection.api.owner_admin_auth import OwnerAdminUnsafeAuth
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
-from scale_model_collection.catalogue_display_names import catalogue_item_display_name
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    requested_locale,
+)
 from scale_model_collection.catalogue_illustration_factory import sync_illustration_moderation
 from scale_model_collection.catalogue_media import (
     ACTIVE_SUBMISSION_STATUSES,
@@ -38,6 +41,7 @@ from scale_model_collection.catalogue_media import (
 )
 from scale_model_collection.catalogue_media_review import (
     CatalogueIllustrationReviewError,
+    current_selections,
     select_item_media,
 )
 from scale_model_collection.catalogue_merges import CatalogueMergeError, resolve_catalogue_item
@@ -247,6 +251,7 @@ class CatalogueMediaSubmissionResponse(BaseModel):
     reviewed_at: datetime | None
     duplicate_of_id: UUID | None
     is_primary: bool
+    is_selected: bool | None = None
     upload_expires_at: datetime
     created_at: datetime
     derivatives: list[CatalogueMediaDerivativeResponse]
@@ -376,9 +381,12 @@ async def _target(
     if row is None:
         raise CatalogueMediaError("CATALOGUE_MEDIA_ITEM_NOT_FOUND")
     item, manufacturer = row
+    manufacturer_name = (
+        manufacturer.display_name_ru if locale == "ru" else manufacturer.display_name_en
+    )
     return CatalogueMediaTargetResponse(
         id=item.id,
-        manufacturer=manufacturer.name,
+        manufacturer=manufacturer_name or manufacturer.name,
         name=catalogue_item_display_name(item, locale),
     )
 
@@ -392,6 +400,7 @@ async def _submission_response(
     include_submitter: bool = False,
     merged_from_id: UUID | None = None,
     locale: str = "en",
+    is_selected: bool | None = None,
 ) -> CatalogueMediaSubmissionResponse:
     derivatives = list(
         await session.scalars(
@@ -564,6 +573,7 @@ async def _submission_response(
         reviewed_at=row.reviewed_at,
         duplicate_of_id=row.duplicate_of_id,
         is_primary=row.is_primary,
+        is_selected=is_selected,
         upload_expires_at=row.upload_expires_at,
         created_at=row.created_at,
         derivatives=[
@@ -1069,7 +1079,20 @@ async def list_my_catalogue_media_submissions(
             .limit(page_size)
         )
     )
-    items = [await _submission_response(row, session, storage, _settings(request)) for row in rows]
+    selections = await current_selections(session, [row.catalogue_item_id for row in rows])
+    selected_ids = {item_id: selection.media.id for item_id, selection in selections.items()}
+    locale = requested_locale(request, auth.user.preferred_locale)
+    items = [
+        await _submission_response(
+            row,
+            session,
+            storage,
+            _settings(request),
+            locale=locale,
+            is_selected=selected_ids.get(row.catalogue_item_id) == row.id,
+        )
+        for row in rows
+    ]
     return CatalogueMediaSubmissionPage(items=items, page=page, page_size=page_size, total=total)
 
 
@@ -1083,7 +1106,16 @@ async def get_my_catalogue_media_submission(
 ) -> CatalogueMediaSubmissionResponse:
     try:
         row = await _owned_submission(session, media_id=media_id, submitter_user_id=auth.user.id)
-        return await _submission_response(row, session, storage, _settings(request))
+        selections = await current_selections(session, [row.catalogue_item_id])
+        selection = selections.get(row.catalogue_item_id)
+        return await _submission_response(
+            row,
+            session,
+            storage,
+            _settings(request),
+            locale=requested_locale(request, auth.user.preferred_locale),
+            is_selected=selection is not None and selection.media.id == row.id,
+        )
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
 
@@ -1761,7 +1793,8 @@ async def select_catalogue_media_candidate(
             storage,
             _settings(request),
             include_submitter=True,
-            locale=auth.user.preferred_locale,
+            locale=requested_locale(request, auth.user.preferred_locale),
+            is_selected=True,
         )
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc

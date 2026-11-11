@@ -202,7 +202,7 @@ describe('CatalogueDetailPage', () => {
     ).not.toBeNull();
   });
 
-  it('offers Owner image upload beside the exact model image with a safe return route', async () => {
+  it('separates Owner image management from explicit upload with a safe return route', async () => {
     await configure(record);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -211,13 +211,19 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     const action = root.querySelector<HTMLAnchorElement>('.detail-image .image-edit-action')!;
-    expect(action.textContent).toContain('Add image');
+    expect(action.textContent).toContain('Manage image');
     expect(action.getAttribute('href')).toBe(
+      '/catalogue/manage/items/catalogue-a?return=%2Fcatalogue%2Fitems%2Fcatalogue-a',
+    );
+    const upload = root.querySelector<HTMLAnchorElement>('.detail-image .image-upload-action')!;
+    expect(upload.textContent).toContain('Upload a new image');
+    expect(upload.getAttribute('href')).toBe(
       '/catalogue/manage/items/catalogue-a?image=upload&return=%2Fcatalogue%2Fitems%2Fcatalogue-a',
     );
     auth.user.update((user) => (user ? { ...user, is_owner_admin: false } : user));
     fixture.detectChanges();
     expect(root.querySelector('.image-edit-action')).toBeNull();
+    expect(root.querySelector('.image-upload-action')).toBeNull();
   });
 
   it('keeps explicit image credit in the caption flow instead of covering the artwork', async () => {
@@ -341,9 +347,9 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('a[href="/catalogue?maker=saratov-lineage"]')?.textContent).toContain(
-      'Saratov line',
-    );
+    expect(
+      root.querySelector('a[href="/catalogue/sections/saratov-lineage"]')?.textContent,
+    ).toContain('Saratov line');
     expect(root.querySelector('a[href="/catalogue/series/radon-series"]')).toBeNull();
     expect(root.textContent).toContain('Тантал');
   });

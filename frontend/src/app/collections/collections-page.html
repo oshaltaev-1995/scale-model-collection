@@ -94,9 +94,9 @@
         [attr.aria-expanded]="scopeChooserOpen()"
         aria-controls="collection-scope-chooser"
         (click)="openScopeChooser()"
-        i18n="@@changeCollectionScope"
+        i18n="@@chooseCollections"
       >
-        Change
+        Choose Collections
       </button>
     </div>
     <div class="collection-actions">
@@ -1627,7 +1627,7 @@
     >
       ×
     </button>
-    <p class="eyebrow" i18n="@@quickEyebrow">Fast mobile capture</p>
+    <p class="eyebrow" i18n="@@quickEyebrow">Quick Add</p>
     <h2 id="quick-title" i18n="@@quickTitle">Add an item</h2>
     <p i18n="@@quickHelp">Only the collection and item name are required.</p>
     @if (quickAddCatalogueId()) {

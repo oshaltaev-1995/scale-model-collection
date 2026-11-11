@@ -200,8 +200,7 @@
     <section class="panel">
       <h2 i18n="@@catalogueMediaChooseTargetTitle">Choose an exact Catalogue entry first</h2>
       <p i18n="@@catalogueMediaChooseTargetBody">
-        Open Catalogue records, select a model, then choose “Review or upload images” so the shared
-        target is explicit.
+        Open a model from Catalogue records to manage its images.
       </p>
       <a class="button-link" routerLink="/catalogue/manage" i18n="@@catalogueMediaOpenRecords"
         >Open Catalogue records</a
@@ -213,7 +212,7 @@
     <h2 id="catalogue-media-history-heading" i18n="@@catalogueMediaHistoryTitle">
       Your submissions
     </h2>
-    @if (loading()) {
+    @if (loading() && !submissions().length) {
       <p role="status" i18n="@@catalogueMediaLoading">Loading Catalogue image submissions…</p>
     } @else if (!targetSubmissions().length) {
       <p i18n="@@catalogueMediaEmpty">You have not submitted any Catalogue images.</p>
@@ -234,9 +233,26 @@
               <span class="status" [attr.data-status]="row.status">{{
                 statusLabel(row.status)
               }}</span>
+              @if (row.is_selected) {
+                <span
+                  class="status"
+                  data-status="selected"
+                  i18n="@@catalogueWorkspaceSelectionActive"
+                  >Candidate selected</span
+                >
+              }
               <span>{{ rightsLabel(row.rights_basis) }}</span>
               @if (row.review_reason) {
-                <span>{{ row.review_reason }}</span>
+                @if (row.status === 'approved') {
+                  <app-info-disclosure
+                    label="Technical details"
+                    i18n-label="@@catalogueIllustrationTechnicalDetails"
+                  >
+                    <p class="review-reason">{{ row.review_reason }}</p>
+                  </app-info-disclosure>
+                } @else {
+                  <span class="review-reason">{{ row.review_reason }}</span>
+                }
               }
               @if (row.duplicate_of_id) {
                 <span i18n="@@catalogueMediaExactDuplicateNote">
@@ -258,7 +274,7 @@
                   Approve technical media checks
                 </button>
               }
-              @if (row.status === 'approved' && !row.is_primary) {
+              @if (row.status === 'approved' && row.is_selected === false) {
                 <button
                   type="button"
                   (click)="selectCandidate(row)"
@@ -268,13 +284,13 @@
                   Select this candidate
                 </button>
               }
-              @if (row.status === 'approved' && row.is_primary) {
+              @if (row.is_selected) {
                 <a
-                  [routerLink]="['/catalogue/media-review']"
-                  [queryParams]="{ item: row.target.id }"
+                  [routerLink]="['/catalogue/manage/items', row.target.id]"
+                  [queryParams]="{ candidate: row.id, return: '/catalogue/media' }"
                   i18n="@@catalogueMediaOpenSuitabilityReview"
                 >
-                  Open suitability review
+                  Continue in model workspace
                 </a>
               }
             </div>

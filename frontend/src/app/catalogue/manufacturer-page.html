@@ -9,34 +9,22 @@
   } @else if (error()) {
     <p class="inline-error" role="alert">{{ error() }}</p>
   } @else if (manufacturer(); as detail) {
-    <header class="taxonomy-header ui-page-header">
-      @if (detail.manufacturer.logo_url) {
-        <img [src]="detail.manufacturer.logo_url" [alt]="detail.manufacturer.name" />
+    <app-catalogue-section-header
+      [title]="detail.manufacturer.display_name || detail.manufacturer.name"
+      [logo]="detail.manufacturer"
+      [details]="
+        detail.manufacturer.is_catalogue_placeholder ? detail.manufacturer.description : null
+      "
+    >
+      <p eyebrow class="ui-eyebrow" i18n="@@catalogueManufacturerEyebrow">
+        Scale-model maker / publisher
+      </p>
+      @if (detail.manufacturer.is_catalogue_placeholder) {
+        <p class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</p>
+      } @else if (detail.manufacturer.description) {
+        <p>{{ detail.manufacturer.description }}</p>
       }
-      <div>
-        <p class="ui-eyebrow" i18n="@@catalogueManufacturerEyebrow">
-          Scale-model maker / publisher
-        </p>
-        <h1>{{ detail.manufacturer.display_name || detail.manufacturer.name }}</h1>
-        @if (detail.manufacturer.description) {
-          <p>{{ detail.manufacturer.description }}</p>
-        }
-        @if (detail.manufacturer.is_catalogue_placeholder) {
-          <p class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</p>
-        }
-        @if (detail.manufacturer.logo_source_url) {
-          <p class="logo-credit">
-            <a
-              [href]="detail.manufacturer.logo_source_url"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {{ detail.manufacturer.logo_attribution || logoSourceLabel }}
-            </a>
-          </p>
-        }
-      </div>
-    </header>
+    </app-catalogue-section-header>
     @if (detail.series.length) {
       <section aria-labelledby="maker-series-title">
         <h2 id="maker-series-title" i18n="@@catalogueSeriesTitle">Series</h2>
@@ -46,7 +34,7 @@
               <a [routerLink]="['/catalogue/series', series.public_slug || series.id]">
                 @if (series.logo_url) {
                   <span class="series-logo"
-                    ><img [src]="series.logo_url" [alt]="series.name"
+                    ><img [src]="series.logo_url" [alt]="series.display_name || series.name"
                   /></span>
                 }
                 <strong>{{ series.display_name || series.name }}</strong
@@ -94,7 +82,12 @@
                 [query]="itemsQuery()"
               ></span>
               <strong>{{ item.name }}</strong>
-              <small>{{ item.series?.name || item.manufacturer.name }}</small>
+              <small>{{
+                item.series?.display_name ||
+                  item.series?.name ||
+                  item.manufacturer.display_name ||
+                  item.manufacturer.name
+              }}</small>
             </a>
             @if (photo.unavailable()) {
               <button type="button" (click)="photo.retry()" i18n="@@catalogueGalleryRetryImage">

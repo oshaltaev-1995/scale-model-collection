@@ -42,8 +42,19 @@
   min-width: 0;
 }
 
-.image-edit-action {
-  justify-self: start;
+.image-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+}
+
+.image-upload-action {
+  align-items: center;
+  color: var(--smc-text);
+  display: inline-flex;
+  font-weight: 750;
+  min-height: 2.75rem;
 }
 
 .detail-image-frame {

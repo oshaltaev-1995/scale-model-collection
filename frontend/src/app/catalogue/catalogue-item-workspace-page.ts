@@ -143,7 +143,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (!element || !this.uploadEntryPending) return;
     this.uploadEntryPending = false;
     queueMicrotask(() => {
-      if (this.destroyed || !element.nativeElement.isConnected) return;
+      if (this.destroyed || !this.showUpload() || !element.nativeElement.isConnected) return;
       element.nativeElement.scrollIntoView?.({ block: 'center' });
       element.nativeElement.focus({ preventScroll: true });
     });
@@ -194,6 +194,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   private destroyed = false;
   private viewGeneration = 0;
   private routeIdentity: string | null = null;
+  private routeUpload = false;
   private uploadEntryPending = false;
   private transitioningCreatedItemId: string | null = null;
   private readonly subscriptions = new Subscription();
@@ -1068,7 +1069,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
         next: () => {
           if (!this.isCurrentView(generation, itemId)) return;
           this.notice.set(
-            $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Suitability review is required for these exact bytes.`,
+            $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Confirm that this image matches the model before publishing.`,
           );
           this.loadWorkspace(false, candidate.id);
         },
@@ -1221,6 +1222,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }): void {
     if (this.destroyed) return;
     const identityChanged = state.itemId !== this.routeIdentity;
+    const uploadChanged = state.upload !== this.routeUpload;
+    this.routeUpload = state.upload;
     const historyChanged = state.history !== this.openHistoryInitially;
     const candidateChanged = Boolean(
       state.candidate && state.candidate !== this.activeCandidateId(),
@@ -1229,9 +1232,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.openHistoryInitially = state.history;
 
     if (!identityChanged) {
-      if (state.upload && this.isOwner()) {
-        this.uploadEntryPending = true;
-        this.showUpload.set(true);
+      if (uploadChanged && this.isOwner()) {
+        this.uploadEntryPending = state.upload;
+        this.showUpload.set(state.upload);
       }
       if (historyChanged && state.history && !this.initialTimeline()) {
         this.loadHistoryEntry(state.candidate || undefined, false);
@@ -1296,6 +1299,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.publicImageFailed.set(false);
     this.failedMediaImages.set(new Set());
     this.verificationPending.set(false);
+    this.uploadEntryPending = false;
     this.showUpload.set(false);
     this.uploadStage.set('idle');
     this.confirmRecordPublication.set(false);
@@ -1417,7 +1421,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           );
           const nextCandidate =
             candidates.find((entry) => entry.id === previousCandidate)?.id ??
-            candidates.find((entry) => entry.id === quickIntent?.catalogue_media_id)?.id ??
+            candidates.find(
+              (entry) =>
+                quickIntent?.status !== 'published' && entry.id === quickIntent?.catalogue_media_id,
+            )?.id ??
             review.selection?.media_id ??
             candidates[0]?.id ??
             '';

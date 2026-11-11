@@ -480,7 +480,8 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await marquePicker.fill('Москвич');
   await page.getByRole('option', { name: /Москвич/ }).click();
   await page.getByRole('button', { name: 'Show records' }).click();
-  await expect(page).toHaveURL(/\/catalogue\?q=.*maker=saratov-lineage.*brand=/);
+  await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?q=.*brand=/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
   await page.getByRole('link', { name: /Москвич-426/ }).click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
   await expect(page.getByText('not a sale listing')).toBeVisible();
@@ -506,9 +507,10 @@ test('Saratov detail breadcrumb returns to the complete public section', async (
   const section = page
     .getByRole('navigation', { name: 'Breadcrumbs' })
     .getByRole('link', { name: 'Saratov line' });
-  await expect(section).toHaveAttribute('href', '/en/catalogue?maker=saratov-lineage');
+  await expect(section).toHaveAttribute('href', '/en/catalogue/sections/saratov-lineage');
   await section.click();
-  await expect(page).toHaveURL(/\/en\/catalogue\?maker=saratov-lineage/);
+  await expect(page).toHaveURL(`${englishOrigin}/catalogue/sections/saratov-lineage`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
 });
 
 test('Catalogue overview opens DeAgostini series and keeps empty placeholders out of filters', async ({

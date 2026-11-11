@@ -152,7 +152,14 @@ describe('authenticatedGuard', () => {
     expect(
       routes.find((route) => route.path === 'notifications/preferences')?.canActivate,
     ).toContain(authenticatedGuard);
-    expect(routes.find((route) => route.path === 'catalogue')?.canActivate).toBeUndefined();
+    expect(routes.find((route) => route.path === 'catalogue')?.canActivate).not.toContain(
+      authenticatedGuard,
+    );
+    for (const section of ['saratov-lineage', 'nash-avtoprom']) {
+      const sectionRoute = routes.find((route) => route.path === `catalogue/sections/${section}`);
+      expect(sectionRoute?.loadComponent).toBeDefined();
+      expect(sectionRoute?.canActivate).toBeUndefined();
+    }
     expect(routes.find((route) => route.path === 'getting-started')?.canActivate).toContain(
       authenticatedGuard,
     );

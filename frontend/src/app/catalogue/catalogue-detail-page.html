@@ -5,16 +5,16 @@
       @if (item(); as breadcrumbRecord) {
         <li>
           @if (breadcrumbRecord.catalogue_section; as section) {
-            <a routerLink="/catalogue" [queryParams]="{ maker: section.key }">{{
-              section.display_name
-            }}</a>
+            <a [routerLink]="['/catalogue/sections', section.key]">{{ section.display_name }}</a>
           } @else {
             <a
               [routerLink]="[
                 '/catalogue/manufacturers',
                 breadcrumbRecord.manufacturer.public_slug || breadcrumbRecord.manufacturer.id,
               ]"
-              >{{ breadcrumbRecord.manufacturer.name }}</a
+              >{{
+                breadcrumbRecord.manufacturer.display_name || breadcrumbRecord.manufacturer.name
+              }}</a
             >
           }
         </li>
@@ -25,7 +25,7 @@
                 '/catalogue/series',
                 breadcrumbRecord.series.public_slug || breadcrumbRecord.series.id,
               ]"
-              >{{ breadcrumbRecord.series.name }}</a
+              >{{ breadcrumbRecord.series.display_name || breadcrumbRecord.series.name }}</a
             >
           </li>
         }
@@ -71,17 +71,22 @@
           }
         </div>
         @if (auth.user()?.is_owner_admin) {
-          <a
-            class="button-link image-edit-action"
-            [routerLink]="['/catalogue/manage/items', record.id]"
-            [queryParams]="{ image: 'upload', return: '/catalogue/items/' + record.id }"
-          >
-            @if (record.primary_image) {
-              <span i18n="@@catalogueReplaceImage">Replace image</span>
-            } @else {
-              <span i18n="@@catalogueAddImage">Add image</span>
-            }
-          </a>
+          <div class="image-actions">
+            <a
+              class="button-link image-edit-action"
+              [routerLink]="['/catalogue/manage/items', record.id]"
+              [queryParams]="{ return: '/catalogue/items/' + record.id }"
+              i18n="@@catalogueManageImage"
+              >Manage image</a
+            >
+            <a
+              class="image-upload-action"
+              [routerLink]="['/catalogue/manage/items', record.id]"
+              [queryParams]="{ image: 'upload', return: '/catalogue/items/' + record.id }"
+              i18n="@@catalogueUploadNewImage"
+              >Upload a new image</a
+            >
+          </div>
         }
         @if (record.primary_image; as image) {
           <div class="detail-image-caption">
@@ -113,8 +118,8 @@
         </div>
         <h1>{{ record.name }}</h1>
         @if (record.catalogue_section; as section) {
-          <a class="record-maker" routerLink="/catalogue" [queryParams]="{ maker: section.key }">{{
-            record.manufacturer.name
+          <a class="record-maker" [routerLink]="['/catalogue/sections', section.key]">{{
+            record.manufacturer.display_name || record.manufacturer.name
           }}</a>
         } @else {
           <a
@@ -123,7 +128,7 @@
               '/catalogue/manufacturers',
               record.manufacturer.public_slug || record.manufacturer.id,
             ]"
-            >{{ record.manufacturer.name }}</a
+            >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
           >
         }
         <p class="reference-note" i18n="@@catalogueReferenceNote">
@@ -179,8 +184,8 @@
             <dt i18n="@@catalogueFactManufacturer">Scale-model maker / publisher</dt>
             <dd>
               @if (record.catalogue_section; as section) {
-                <a routerLink="/catalogue" [queryParams]="{ maker: section.key }">{{
-                  record.manufacturer.name
+                <a [routerLink]="['/catalogue/sections', section.key]">{{
+                  record.manufacturer.display_name || record.manufacturer.name
                 }}</a>
               } @else {
                 <a
@@ -188,7 +193,7 @@
                     '/catalogue/manufacturers',
                     record.manufacturer.public_slug || record.manufacturer.id,
                   ]"
-                  >{{ record.manufacturer.name }}</a
+                  >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
                 >
               }
             </dd>
@@ -204,14 +209,14 @@
               <dt i18n="@@catalogueFactSeries">Series</dt>
               <dd>
                 @if (record.catalogue_section) {
-                  {{ record.series.name }}
+                  {{ record.series.display_name || record.series.name }}
                 } @else {
                   <a
                     [routerLink]="[
                       '/catalogue/series',
                       record.series.public_slug || record.series.id,
                     ]"
-                    >{{ record.series.name }}</a
+                    >{{ record.series.display_name || record.series.name }}</a
                   >
                 }
               </dd>

@@ -5,6 +5,11 @@ import { catchError, map, of, switchMap } from 'rxjs';
 import { AuthPage } from './auth/auth-page';
 import { AuthService } from './core/auth.service';
 import { canManageCatalogue } from './core/catalogue-access';
+import {
+  CATALOGUE_SECTION_KEYS,
+  catalogueSectionKey,
+  SARATOV_HISTORICAL_LINEAGE_GROUP,
+} from './core/catalogue.service';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 import { LocalCollectionsPage } from './local-collections/local-collections-page';
@@ -48,6 +53,23 @@ export const catalogueManagerGuard: CanActivateFn = () => {
         canManageCatalogue(user) ? true : router.createUrlTree(user ? ['/home'] : ['/login']),
       ),
     );
+};
+
+const catalogueSectionRedirect: CanActivateFn = (route) => {
+  const maker = route.queryParamMap.get('maker');
+  const isHistoricalGroup =
+    maker === SARATOV_HISTORICAL_LINEAGE_GROUP ||
+    (!maker && route.queryParamMap.get('group') === SARATOV_HISTORICAL_LINEAGE_GROUP);
+  const section = catalogueSectionKey(isHistoricalGroup ? 'saratov-lineage' : maker);
+  if (!section) return true;
+
+  const queryParams = { ...route.queryParams };
+  delete queryParams['maker'];
+  if (section === 'saratov-lineage') delete queryParams['group'];
+  return inject(Router).createUrlTree(['/catalogue/sections', section], {
+    queryParams,
+    fragment: route.fragment ?? undefined,
+  });
 };
 
 export const catalogueItemWorkspaceGuard: CanActivateFn = (route) => {
@@ -319,9 +341,18 @@ export const routes: Routes = [
   },
   {
     path: 'catalogue',
+    pathMatch: 'full',
+    canActivate: [catalogueSectionRedirect],
+    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
     loadComponent: () =>
       import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
   },
+  ...CATALOGUE_SECTION_KEYS.map((sectionKey) => ({
+    path: `catalogue/sections/${sectionKey}`,
+    data: { sectionKey },
+    loadComponent: () =>
+      import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
+  })),
   {
     path: 'catalogue/items/:catalogueItemId',
     loadComponent: () =>

@@ -659,7 +659,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       .subscribe({
         next: () => {
           this.notice.set(
-            $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Suitability review is required for these exact bytes.`,
+            $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Confirm that this image matches the model before publishing.`,
           );
           this.loadItems();
           this.loadDetail(item.id);

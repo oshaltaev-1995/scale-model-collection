@@ -43,6 +43,7 @@ import {
   VisibilityState,
 } from '../core/collection.service';
 import {
+  CatalogueItemPage,
   CatalogueItemProvenance,
   CatalogueItemReference,
   CatalogueService,
@@ -90,6 +91,7 @@ function stableSnapshot(value: unknown): string {
 }
 
 const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
+const CATALOGUE_SEARCH_PAGE_SIZE = 8;
 
 @Component({
   imports: [DialogFocusDirective, FormsModule, InfoDisclosure, PhotoViewer, RouterLink],
@@ -118,9 +120,17 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly catalogueSearchResults = signal<CatalogueItemReference[]>([]);
   protected readonly catalogueLoading = signal(false);
   protected readonly catalogueSearchLoading = signal(false);
-  protected readonly catalogueSearchCompleted = signal(false);
+  protected readonly catalogueSearchPage = signal<Omit<CatalogueItemPage, 'items'> | null>(null);
+  protected readonly catalogueSearchHasMore = computed(() => {
+    const page = this.catalogueSearchPage();
+    return page !== null && page.page * page.page_size < page.total;
+  });
+  protected readonly catalogueSearchOpen = signal(false);
+  protected readonly catalogueLinkSaved = signal(false);
+  protected readonly catalogueSearchError = signal('');
   protected readonly catalogueError = signal('');
   protected readonly cataloguePending = signal(false);
+  private catalogueSearchRequest?: Subscription;
   protected catalogueSearchQuery = '';
   protected readonly draft = signal<EditorItem | null>(null);
   protected readonly loading = signal(true);
@@ -481,13 +491,11 @@ export class ItemPage implements OnInit, OnDestroy {
     this.catalogueProvenance.set(null);
     this.catalogueProvenanceUnavailable.set(false);
     this.catalogueSuggestions.set([]);
-    this.catalogueSearchResults.set([]);
-    this.catalogueSearchCompleted.set(false);
+    this.closeCatalogueSearch();
+    this.catalogueLinkSaved.set(false);
     this.catalogueLoading.set(false);
-    this.catalogueSearchLoading.set(false);
     this.catalogueError.set('');
     this.cataloguePending.set(false);
-    this.catalogueSearchQuery = '';
     this.categories.set([]);
     this.definitions.set([]);
     this.tags.set([]);
@@ -1234,7 +1242,6 @@ export class ItemPage implements OnInit, OnDestroy {
     this.catalogueProvenance.set(null);
     this.catalogueProvenanceUnavailable.set(false);
     this.catalogueSuggestions.set([]);
-    this.catalogueSearchResults.set([]);
     this.catalogueError.set('');
     if (!item.catalogue_item_id) {
       if (item.archived_at || item.deleted_at) {
@@ -1301,13 +1308,11 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected catalogueReferenceLabel(reference: CatalogueItemReference): string {
-    const identity = reference.series?.name ?? reference.manufacturer.name;
-    const number = reference.issue_number
-      ? ` #${reference.issue_number}`
-      : reference.article_number
-        ? ` ${reference.article_number}`
-        : '';
-    return `${identity}${number} — ${reference.name}`;
+    return this.catalogueItemLabel(
+      reference,
+      reference.manufacturer.display_name || reference.manufacturer.name,
+      reference.series?.display_name || reference.series?.name,
+    );
   }
 
   protected catalogueFactLabel(key: string): string {
@@ -1343,13 +1348,22 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected catalogueMatchLabel(item: CatalogueMatchItem): string {
-    const identity = item.series ?? item.manufacturer;
-    const number = item.issue_number
-      ? ` #${item.issue_number}`
-      : item.article_number
-        ? ` ${item.article_number}`
-        : '';
-    return `${identity}${number} — ${item.name}`;
+    return this.catalogueItemLabel(item, item.manufacturer, item.series);
+  }
+
+  private catalogueItemLabel(
+    item: Pick<CatalogueItemReference, 'name' | 'issue_number' | 'article_number' | 'colour_name'>,
+    manufacturer: string,
+    series?: string | null,
+  ): string {
+    const details = [
+      manufacturer,
+      series === manufacturer ? null : series,
+      item.issue_number ? `#${item.issue_number}` : null,
+      item.article_number,
+      item.colour_name,
+    ].filter(Boolean);
+    return `${item.name} — ${details.join(' · ')}`;
   }
 
   protected catalogueReasonLabel(reason: CatalogueMatchReason): string {
@@ -1388,12 +1402,12 @@ export class ItemPage implements OnInit, OnDestroy {
         next: (updated) => {
           if (!this.isCurrentEpisode(current.id, generation)) return;
           this.adoptAuthoritativeItem(updated);
-          this.catalogueSuggestions.set([]);
-          this.catalogueSearchResults.set([]);
-          this.saved.set($localize`:@@catalogueLinked:Catalogue reference linked.`);
+          this.closeCatalogueSearch();
+          this.catalogueLinkSaved.set(true);
           this.loadCatalogueReference(updated);
           this.loadExchangeState(updated.id);
           this.refreshOwnerImageProjection(updated.id, this.mediaLoadGeneration);
+          this.focusCatalogueControl('catalogue-link-saved');
         },
         error: () => {
           if (this.isCurrentEpisode(current.id, generation)) {
@@ -1436,35 +1450,73 @@ export class ItemPage implements OnInit, OnDestroy {
       });
   }
 
+  protected setCatalogueSearchQuery(value: string): void {
+    if (this.catalogueSearchQuery.trim() !== value.trim()) this.resetCatalogueSearchResults();
+    this.catalogueSearchQuery = value;
+  }
+
   protected searchCatalogue(): void {
-    const query = this.catalogueSearchQuery.trim();
-    if (!query || this.catalogueSearchLoading()) return;
-    this.catalogueSearchLoading.set(true);
-    this.catalogueSearchCompleted.set(false);
-    this.catalogueSearchResults.set([]);
+    if (this.catalogueSearchLoading() || this.cataloguePending()) return;
+    this.resetCatalogueSearchResults();
     this.catalogueError.set('');
+    this.loadCatalogueSearchPage(1);
+  }
+
+  protected loadMoreCatalogueResults(): void {
+    const current = this.catalogueSearchPage();
+    if (!current || !this.catalogueSearchHasMore()) return;
+    this.loadCatalogueSearchPage(current.page + 1);
+  }
+
+  private loadCatalogueSearchPage(page: number): void {
+    const query = this.catalogueSearchQuery.trim();
+    if (!query || this.catalogueSearchLoading() || this.cataloguePending()) return;
+    this.catalogueSearchLoading.set(true);
+    this.catalogueSearchError.set('');
     const generation = this.itemEpisodeGeneration;
     const itemId = this.routeItemId;
-    this.catalogueApi
-      .listItems({ q: query, pageSize: 8 })
+    this.catalogueSearchRequest = this.catalogueApi
+      .listItems({ q: query, page, pageSize: CATALOGUE_SEARCH_PAGE_SIZE })
       .pipe(
         finalize(() => {
           if (this.isCurrentEpisode(itemId, generation)) this.catalogueSearchLoading.set(false);
         }),
       )
       .subscribe({
-        next: (response) => {
-          if (this.isCurrentEpisode(itemId, generation)) {
-            this.catalogueSearchResults.set(response.items);
-            this.catalogueSearchCompleted.set(true);
+        next: ({ items, ...resultPage }) => {
+          if (!this.isCurrentEpisode(itemId, generation)) return;
+          const previous = page === 1 ? [] : this.catalogueSearchResults();
+          const ids = new Set(previous.map((row) => row.id));
+          const added = items.filter((row) => !ids.has(row.id));
+          this.catalogueSearchResults.set([...previous, ...added]);
+          this.catalogueSearchPage.set(resultPage);
+          if (page > 1 && this.document.activeElement?.id === 'catalogue-load-more' && added[0]) {
+            this.focusCatalogueControl(`catalogue-link-${added[0].id}`);
           }
         },
         error: () => {
           if (this.isCurrentEpisode(itemId, generation)) {
-            this.catalogueError.set($localize`:@@catalogueSearchError:Catalogue search failed.`);
+            this.catalogueSearchError.set(
+              $localize`:@@catalogueSearchError:Catalogue search failed.`,
+            );
           }
         },
       });
+  }
+
+  private resetCatalogueSearchResults(): void {
+    this.catalogueSearchRequest?.unsubscribe();
+    this.catalogueSearchRequest = undefined;
+    this.catalogueSearchLoading.set(false);
+    this.catalogueSearchPage.set(null);
+    this.catalogueSearchResults.set([]);
+    this.catalogueSearchError.set('');
+  }
+
+  private closeCatalogueSearch(): void {
+    this.resetCatalogueSearchResults();
+    this.catalogueSearchQuery = '';
+    this.catalogueSearchOpen.set(false);
   }
 
   protected unlinkCatalogue(): void {
@@ -1484,7 +1536,8 @@ export class ItemPage implements OnInit, OnDestroy {
         next: (updated) => {
           if (!this.isCurrentEpisode(current.id, generation)) return;
           this.adoptAuthoritativeItem(updated);
-          this.catalogueReference.set(null);
+          this.closeCatalogueSearch();
+          this.catalogueLinkSaved.set(false);
           this.saved.set($localize`:@@catalogueUnlinked:Catalogue reference unlinked.`);
           this.loadCatalogueReference(updated);
           this.loadExchangeState(updated.id);
@@ -1501,9 +1554,17 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected focusCatalogueSearch(): void {
-    const input = this.document.getElementById('catalogue-search');
-    input?.scrollIntoView?.({ block: 'center' });
-    input?.focus({ preventScroll: true });
+    this.catalogueSearchOpen.set(true);
+    this.catalogueLinkSaved.set(false);
+    this.focusCatalogueControl('catalogue-search');
+  }
+
+  private focusCatalogueControl(id: string): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
+    setTimeout(() => {
+      if (this.isCurrentEpisode(itemId, generation)) this.document.getElementById(id)?.focus();
+    });
   }
 
   ngOnDestroy(): void {
@@ -1513,6 +1574,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.ownerImageRefreshGeneration += 1;
     this.exchangeGeneration += 1;
     this.routeSubscription?.unsubscribe();
+    this.catalogueSearchRequest?.unsubscribe();
     if (this.mediaPoll) clearTimeout(this.mediaPoll);
     if (this.messageTimer) clearTimeout(this.messageTimer);
   }

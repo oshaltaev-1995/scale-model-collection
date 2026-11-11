@@ -685,8 +685,13 @@ async def test_catalogue_projects_reviewed_russian_title_and_preserves_canonical
     async with database.sessions() as session, session.begin():
         service = CatalogueMutationService(session)
         maker = await service.create_manufacturer("DeAgostini")
+        maker.display_name_ru = "ДеАгостини"
+        series = await service.create_series(maker.id, "Autolegends")
+        series.display_name_en = "Soviet Autolegends"
+        series.display_name_ru = "Автолегенды СССР"
         item = await service.create_item(
             manufacturer_id=maker.id,
+            series_id=series.id,
             name='VAZ-2101 "Zhigulí"',
             issue_number="1",
         )
@@ -709,7 +714,11 @@ async def test_catalogue_projects_reviewed_russian_title_and_preserves_canonical
         headers={"X-OMA-Locale": "ru"},
     )
     assert ru_page.status_code == 200
-    assert ru_page.json()["items"][0]["name"] == 'ВАЗ-2101 "Жигули"'
+    ru_item = ru_page.json()["items"][0]
+    assert ru_item["name"] == 'ВАЗ-2101 "Жигули"'
+    assert ru_item["manufacturer"]["name"] == "ДеАгостини"
+    assert ru_item["series"]["name"] == "Автолегенды СССР"
+    assert ru_item["series"]["display_name"] == "Автолегенды СССР"
     latin_search = await client.get(
         "/api/v1/catalogue/items",
         params={"q": "VAZ-2101"},
@@ -720,6 +729,8 @@ async def test_catalogue_projects_reviewed_russian_title_and_preserves_canonical
         f"/api/v1/catalogue/items/{item_id}",
         headers={"X-OMA-Locale": "en"},
     )
+    assert en_detail.json()["manufacturer"]["name"] == "DeAgostini"
+    assert en_detail.json()["series"]["name"] == "Soviet Autolegends"
     assert en_detail.json()["name"] == 'VAZ-2101 "Zhigulí"'
 
 

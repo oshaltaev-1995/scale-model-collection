@@ -10,6 +10,8 @@ from sqlalchemy import select
 
 from scale_model_collection.api.catalogue import (
     CataloguePrimaryImageResponse,
+    _manufacturer_response,
+    _series_response,
     primary_image_projections,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
@@ -113,9 +115,9 @@ async def get_catalogue_suggestions(
             CatalogueMatchSuggestionResponse(
                 catalogue_item=CatalogueMatchItemResponse(
                     id=match.catalogue_item.id,
-                    manufacturer=match.manufacturer.name,
+                    manufacturer=_manufacturer_response(match.manufacturer, locale).name,
                     brand=match.brand.name if match.brand else None,
-                    series=match.series.name if match.series else None,
+                    series=_series_response(match.series, locale).name if match.series else None,
                     scale=match.scale.display_name if match.scale else None,
                     name=catalogue_item_display_name(match.catalogue_item, locale),
                     article_number=match.catalogue_item.article_number,

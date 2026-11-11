@@ -65,6 +65,8 @@ async def _seed_matching_catalogue(database: Database) -> dict[str, UUID]:
         duplicate_maker = await mutation.create_manufacturer("Duplicate maker")
         scale = await mutation.create_scale(43)
         series = await mutation.create_series(deagostini.id, "Автолегенды СССР")
+        deagostini.display_name_ru = "ДеАгостини"
+        series.display_name_en = "Soviet Autolegends"
         a11 = await mutation.create_item(
             manufacturer_id=tantal.id,
             scale_id=scale.id,
@@ -340,9 +342,16 @@ async def test_dismiss_confirm_unlink_are_owner_scoped_and_preserve_personal_dat
     assert first.status_code == 200
     first_candidate = first.json()["suggestions"][0]
     assert first_candidate["catalogue_item"]["id"] == str(ids["issue"])
+    assert first_candidate["catalogue_item"]["manufacturer"] == "DeAgostini"
+    assert first_candidate["catalogue_item"]["series"] == "Soviet Autolegends"
     assert first_candidate["strength"] == "strong"
     assert first_candidate["ambiguous"] is False
     assert "exact_series_issue" in first_candidate["reasons"]
+    russian = await owner.get(suggestions_url, headers={"X-OMA-Locale": "ru"})
+    assert russian.status_code == 200
+    russian_candidate = russian.json()["suggestions"][0]["catalogue_item"]
+    assert russian_candidate["manufacturer"] == "ДеАгостини"
+    assert russian_candidate["series"] == "Автолегенды СССР"
 
     dismiss = await owner.put(
         f"{suggestions_url}/{ids['issue']}/dismiss",

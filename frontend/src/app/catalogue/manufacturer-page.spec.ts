@@ -9,7 +9,13 @@ import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CatalogueManufacturerPage } from './manufacturer-page';
 
-const manufacturer = { id: 'maker-a', name: 'DeAgostini', created_at: '', updated_at: '' };
+const manufacturer = {
+  id: 'maker-a',
+  name: 'DeAgostini',
+  logo_url: '/catalogue-logos/deagostini.webp',
+  created_at: '',
+  updated_at: '',
+};
 const series = {
   id: 'series-a',
   manufacturer_id: 'maker-a',
@@ -88,8 +94,13 @@ describe('CatalogueManufacturerPage', () => {
       page: 4,
       pageSize: 24,
     });
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Page 4 of 13');
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('310 records');
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('app-catalogue-section-header h1')?.textContent).toBe('DeAgostini');
+    expect(root.querySelector('.taxonomy-logo img')?.getAttribute('src')).toBe(
+      manufacturer.logo_url,
+    );
+    expect(root.textContent).toContain('Page 4 of 13');
+    expect(root.textContent).toContain('310 records');
   });
 
   it('refreshes a late card image with the displayed manufacturer filters and page', () => {

@@ -8,7 +8,10 @@ export const p213ItemId = '30000000-0000-4000-8000-000000000013';
 
 /** Apply one explicit Collection through the current multi-scope chooser. */
 export async function selectSingleCollectionScope(page: Page, collectionId: string): Promise<void> {
-  await page.getByRole('button', { name: 'Change', exact: true }).click();
+  await page
+    .locator('#collection')
+    .getByRole('button', { name: 'Choose Collections', exact: true })
+    .click();
   const chooser = page.locator('#collection-scope-chooser');
   await chooser.getByRole('radio', { name: 'Selected collections' }).check();
   const choices = chooser.locator('input[type="checkbox"][data-collection-id]');

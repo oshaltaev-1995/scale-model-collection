@@ -4,6 +4,13 @@ import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 
+export const CATALOGUE_SECTION_KEYS = ['saratov-lineage', 'nash-avtoprom'] as const;
+export type CatalogueSectionKey = (typeof CATALOGUE_SECTION_KEYS)[number];
+
+export function catalogueSectionKey(value: string | null): CatalogueSectionKey | undefined {
+  return CATALOGUE_SECTION_KEYS.find((key) => key === value);
+}
+
 export interface CatalogueManufacturer {
   id: string;
   name: string;

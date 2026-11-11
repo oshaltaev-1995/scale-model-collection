@@ -23,9 +23,10 @@ import {
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
+import { CatalogueSectionHeader } from './catalogue-section-header';
 
 @Component({
-  imports: [CatalogueGalleryImage, FormsModule, RouterLink],
+  imports: [CatalogueGalleryImage, CatalogueSectionHeader, FormsModule, RouterLink],
   selector: 'app-catalogue-series-page',
   styleUrl: './taxonomy-page.scss',
   templateUrl: './series-page.html',
@@ -51,7 +52,6 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
   protected ownership: 'all' | 'owned' | 'missing' = 'all';
-  protected readonly logoSourceLabel = $localize`:@@catalogueLogoPublicSource:Logo source`;
 
   ngOnInit(): void {
     this.auth.ensureInitialized().subscribe(() => this.initializePage());

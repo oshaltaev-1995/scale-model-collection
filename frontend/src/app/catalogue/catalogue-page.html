@@ -1,64 +1,76 @@
 <section class="catalogue-page">
-  <header class="catalogue-header ui-page-header">
-    <div>
-      <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
-      <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
-      <div class="catalogue-intro-row">
-        <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
-          Explore the shared scale-model reference catalogue. Records describe models and their
-          provenance; this is not a shop or marketplace.
-        </p>
-        <app-info-disclosure
-          label="About Catalogue illustrations"
-          i18n-label="@@catalogueIllustrationDisclosureLabel"
-        >
-          <p i18n="@@catalogueIllustrationDisclosure">
-            The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a
-            specific scale model.
+  @if (section(); as current) {
+    <nav class="catalogue-breadcrumb" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
+      <a routerLink="/catalogue" i18n="@@catalogueBrowseTitle">Catalogue</a>
+    </nav>
+    <app-catalogue-section-header
+      [title]="groupLabel(current)"
+      [logo]="current"
+      [details]="current.description"
+    />
+  } @else {
+    <header class="catalogue-header ui-page-header">
+      <div>
+        <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
+        <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
+        <div class="catalogue-intro-row">
+          <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
+            Explore the shared scale-model reference catalogue. Records describe models and their
+            provenance; this is not a shop or marketplace.
           </p>
-        </app-info-disclosure>
-      </div>
-    </div>
-  </header>
-
-  @if (catalogueSections().length) {
-    <section class="catalogue-overview" aria-labelledby="catalogue-makers-title">
-      <div class="catalogue-results-heading">
-        <div>
-          <p class="ui-eyebrow" i18n="@@catalogueBrowseByMakerEyebrow">Browse the library</p>
-          <h2 id="catalogue-makers-title" i18n="@@catalogueBrowseByCatalogues">Catalogues</h2>
+          <app-info-disclosure
+            label="About Catalogue illustrations"
+            i18n-label="@@catalogueIllustrationDisclosureLabel"
+          >
+            <p i18n="@@catalogueIllustrationDisclosure">
+              The Catalogue uses generated illustrations of vehicle prototypes. They may differ from
+              a specific scale model.
+            </p>
+          </app-info-disclosure>
         </div>
       </div>
-      <ul class="catalogue-overview-grid">
-        @for (catalogue of catalogueSections(); track catalogue.key) {
-          <li>
-            <a
-              [routerLink]="catalogueSectionLink(catalogue)"
-              [queryParams]="catalogueSectionQuery(catalogue)"
-            >
-              <span class="catalogue-logo" aria-hidden="true">
-                @if (catalogue.logo_url) {
-                  <img [src]="catalogue.logo_url" alt="" loading="lazy" decoding="async" />
-                }
-              </span>
-              <span class="catalogue-overview-copy">
-                <strong>{{ groupLabel(catalogue) }}</strong>
-                @if (catalogue.is_catalogue_placeholder) {
-                  <small class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</small>
-                } @else {
-                  <small
-                    >{{ catalogue.item_count }} {{ recordCountLabel(catalogue.item_count) }}</small
-                  >
-                }
-              </span>
-            </a>
-          </li>
-        }
-      </ul>
-      <a class="catalogue-all-link" routerLink="/catalogue" i18n="@@catalogueAllModelsLink"
-        >All models and search</a
-      >
-    </section>
+    </header>
+
+    @if (catalogueSections().length) {
+      <section class="catalogue-overview" aria-labelledby="catalogue-makers-title">
+        <div class="catalogue-results-heading">
+          <div>
+            <p class="ui-eyebrow" i18n="@@catalogueBrowseByMakerEyebrow">Browse the library</p>
+            <h2 id="catalogue-makers-title" i18n="@@catalogueBrowseByCatalogues">Catalogues</h2>
+          </div>
+        </div>
+        <ul class="catalogue-overview-grid">
+          @for (catalogue of catalogueSections(); track catalogue.key) {
+            <li>
+              <a
+                [routerLink]="catalogueSectionLink(catalogue)"
+                [queryParams]="catalogueSectionQuery(catalogue)"
+              >
+                <span class="catalogue-logo" aria-hidden="true">
+                  @if (catalogue.logo_url) {
+                    <img [src]="catalogue.logo_url" alt="" loading="lazy" decoding="async" />
+                  }
+                </span>
+                <span class="catalogue-overview-copy">
+                  <strong>{{ groupLabel(catalogue) }}</strong>
+                  @if (catalogue.is_catalogue_placeholder) {
+                    <small class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</small>
+                  } @else {
+                    <small
+                      >{{ catalogue.item_count }}
+                      {{ recordCountLabel(catalogue.item_count) }}</small
+                    >
+                  }
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+        <a class="catalogue-all-link" routerLink="/catalogue" i18n="@@catalogueAllModelsLink"
+          >All models and search</a
+        >
+      </section>
+    }
   }
 
   <form class="catalogue-filters ui-surface" (ngSubmit)="applyFilters()">
@@ -75,16 +87,18 @@
       />
     </div>
     <div class="filter-grid">
-      <app-searchable-picker
-        label="Scale-model maker / publisher"
-        i18n-label="@@catalogueManufacturerFilter"
-        placeholder="All manufacturers"
-        i18n-placeholder="@@catalogueAllManufacturers"
-        [options]="manufacturerOptions()"
-        [value]="manufacturerFilterValue()"
-        [disabled]="filtersLoading()"
-        (valueChange)="manufacturerChanged($event)"
-      />
+      @if (!sectionKey) {
+        <app-searchable-picker
+          label="Scale-model maker / publisher"
+          i18n-label="@@catalogueManufacturerFilter"
+          placeholder="All manufacturers"
+          i18n-placeholder="@@catalogueAllManufacturers"
+          [options]="manufacturerOptions()"
+          [value]="manufacturerFilterValue()"
+          [disabled]="filtersLoading()"
+          (valueChange)="manufacturerChanged($event)"
+        />
+      }
       <app-searchable-picker
         label="Prototype marque"
         i18n-label="@@catalogueBrandFilter"
@@ -188,6 +202,8 @@
         <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
           Clear filters
         </button>
+      } @else if (sectionKey) {
+        <p i18n="@@catalogueNoPublishedRecords">No published records yet.</p>
       } @else {
         <h2 i18n="@@catalogueEmptyTitle">The Catalogue is empty</h2>
         <p i18n="@@catalogueEmptyBody">Reference records will appear here when available.</p>
@@ -211,7 +227,9 @@
               [query]="itemsQuery()"
             ></span>
             <span class="card-body">
-              <span class="card-maker">{{ item.manufacturer.name }}</span>
+              <span class="card-maker">{{
+                item.manufacturer.display_name || item.manufacturer.name
+              }}</span>
               <strong>{{ item.name }}</strong>
               <span class="card-meta">{{ itemMeta(item) }}</span>
             </span>

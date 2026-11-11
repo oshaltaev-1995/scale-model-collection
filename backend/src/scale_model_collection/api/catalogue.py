@@ -461,15 +461,11 @@ def _item_response(
 ) -> CatalogueItemResponse:
     return CatalogueItemResponse(
         id=item.id,
-        manufacturer=CatalogueManufacturerResponse.model_validate(
-            manufacturer, from_attributes=True
-        ),
+        manufacturer=_manufacturer_response(manufacturer, locale),
         brand=(
             CatalogueBrandResponse.model_validate(brand, from_attributes=True) if brand else None
         ),
-        series=(
-            CatalogueSeriesResponse.model_validate(series, from_attributes=True) if series else None
-        ),
+        series=_series_response(series, locale) if series else None,
         scale=(
             CatalogueScaleResponse.model_validate(scale, from_attributes=True) if scale else None
         ),

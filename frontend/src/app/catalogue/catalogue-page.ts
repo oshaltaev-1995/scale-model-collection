@@ -1,4 +1,5 @@
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, finalize, forkJoin, of, Subscription } from 'rxjs';
@@ -10,6 +11,7 @@ import {
   CatalogueManufacturerGroup,
   CatalogueManufacturer,
   CatalogueScale,
+  catalogueSectionKey,
   CatalogueSeries,
   CatalogueService,
   SARATOV_HISTORICAL_LINEAGE_GROUP,
@@ -20,9 +22,17 @@ import { localizedCountNoun } from '../core/localized-count';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
+import { CatalogueSectionHeader } from './catalogue-section-header';
 
 @Component({
-  imports: [CatalogueGalleryImage, FormsModule, InfoDisclosure, RouterLink, SearchablePicker],
+  imports: [
+    CatalogueGalleryImage,
+    CatalogueSectionHeader,
+    FormsModule,
+    InfoDisclosure,
+    RouterLink,
+    SearchablePicker,
+  ],
   selector: 'app-catalogue-page',
   styleUrl: './catalogue-page.scss',
   templateUrl: './catalogue-page.html',
@@ -33,6 +43,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   private readonly collectionsApi = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
   private routeSubscription?: Subscription;
   private authSubscription?: Subscription;
   private itemsRequest?: Subscription;
@@ -56,9 +67,15 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly wishlistError = signal('');
   protected readonly total = signal(0);
   protected readonly page = signal(1);
-  protected readonly activePresentationGroup = signal('');
   protected readonly pageSize = 24;
-  protected readonly saratovHistoricalLineageGroup = SARATOV_HISTORICAL_LINEAGE_GROUP;
+  protected readonly sectionKey = catalogueSectionKey(this.route.snapshot.data?.['sectionKey']);
+  protected readonly section = computed(() => {
+    const key = this.sectionKey;
+    if (!key) return null;
+    return this.describeGroup(
+      this.manufacturerGroups().find((group) => group.key === key) ?? { key, item_count: 0 },
+    );
+  });
 
   protected search = '';
   protected manufacturerId = '';
@@ -77,21 +94,23 @@ export class CataloguePage implements OnInit, OnDestroy {
   private initializePage(): void {
     this.loadReferenceData();
     forkJoin({
-      overview: this.api.getOverview(),
-      manufacturers: this.api.listManufacturers(),
+      overview:
+        !this.sectionKey || this.sectionKey === 'saratov-lineage'
+          ? this.api.getOverview().pipe(catchError(() => of(null)))
+          : of(null),
+      manufacturers: this.sectionKey
+        ? of(null)
+        : this.api.listManufacturers().pipe(catchError(() => of(null))),
     })
-      .pipe(catchError(() => of(null)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
-        this.navigationManufacturers.set(result?.manufacturers.items ?? []);
-        this.overviewGroups.set(result?.overview.presentation_groups ?? []);
+        this.navigationManufacturers.set(result.manufacturers?.items ?? []);
+        this.overviewGroups.set(result.overview?.presentation_groups ?? []);
       });
     this.routeSubscription = this.route.queryParamMap.subscribe((params) => {
       this.search = params.get('q') ?? '';
       this.manufacturerId = params.get('manufacturer') ?? '';
-      this.manufacturerGroup = params.get('maker') ?? '';
-      if (this.manufacturerGroup === SARATOV_HISTORICAL_LINEAGE_GROUP) {
-        this.manufacturerGroup = 'saratov-lineage';
-      }
+      this.manufacturerGroup = this.sectionKey ?? params.get('maker') ?? '';
       this.brandId = params.get('brand') ?? '';
       this.seriesId = params.get('series') ?? '';
       this.scaleId = params.get('scale') ?? '';
@@ -101,16 +120,13 @@ export class CataloguePage implements OnInit, OnDestroy {
           ? requestedOwnership
           : 'all';
       this.presentationGroup =
+        this.sectionKey !== 'saratov-lineage' &&
         params.get('group') === SARATOV_HISTORICAL_LINEAGE_GROUP
           ? SARATOV_HISTORICAL_LINEAGE_GROUP
           : '';
-      if (this.presentationGroup && !this.manufacturerGroup) {
-        this.manufacturerGroup = 'saratov-lineage';
-      }
       const requestedSort = params.get('sort');
       this.sort =
         requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
-      this.activePresentationGroup.set(this.presentationGroup);
       this.page.set(this.validPage(params.get('page')));
       this.loadSeries(this.manufacturerId || undefined, this.manufacturerGroup || undefined);
       this.loadItems();
@@ -126,11 +142,12 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected applyFilters(): void {
-    void this.router.navigate(['/catalogue'], {
+    const section = this.sectionKey ?? catalogueSectionKey(this.manufacturerGroup);
+    void this.router.navigate(section ? ['/catalogue/sections', section] : ['/catalogue'], {
       queryParams: {
         q: this.search.trim() || null,
         manufacturer: this.manufacturerId || null,
-        maker: this.manufacturerGroup || null,
+        maker: section ? null : this.manufacturerGroup || null,
         brand: this.brandId || null,
         series: this.seriesId || null,
         scale: this.scaleId || null,
@@ -145,22 +162,22 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected clearFilters(): void {
     this.search = '';
     this.manufacturerId = '';
-    this.manufacturerGroup = '';
+    this.manufacturerGroup = this.sectionKey ?? '';
     this.brandId = '';
     this.seriesId = '';
     this.scaleId = '';
     this.presentationGroup = '';
     this.sort = 'catalogue';
     this.ownership = 'all';
-    this.activePresentationGroup.set('');
-    void this.router.navigate(['/catalogue']);
+    void this.router.navigate(
+      this.sectionKey ? ['/catalogue/sections', this.sectionKey] : ['/catalogue'],
+    );
   }
 
   protected manufacturerChanged(value: string): void {
     this.manufacturerId = value.startsWith('manufacturer:') ? value.slice(13) : '';
     this.manufacturerGroup = value.startsWith('group:') ? value.slice(6) : '';
     this.presentationGroup = '';
-    this.activePresentationGroup.set('');
     this.seriesId = '';
     this.loadSeries(this.manufacturerId || undefined, this.manufacturerGroup || undefined);
   }
@@ -182,24 +199,9 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected catalogueSections(): CatalogueManufacturerGroup[] {
-    const editorial = new Map(
-      this.overviewGroups().map((group) => [
-        group.key === SARATOV_HISTORICAL_LINEAGE_GROUP ? 'saratov-lineage' : group.key,
-        group,
-      ]),
-    );
     const groups = this.manufacturerGroups()
       .filter((group) => group.item_count > 0)
-      .map((group) => {
-        const presentation = editorial.get(group.key);
-        return {
-          ...presentation,
-          ...group,
-          key: group.key,
-          display_name: presentation?.display_name ?? group.display_name,
-          description: presentation?.description ?? group.description,
-        };
-      });
+      .map((group) => this.describeGroup(group));
     const ownerManagedManufacturers = this.navigationManufacturers()
       .filter(
         (manufacturer) =>
@@ -221,6 +223,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected catalogueSectionLink(group: CatalogueManufacturerGroup): string[] {
+    if (catalogueSectionKey(group.key)) return ['/catalogue/sections', group.key];
     if (group.landing_manufacturer_id) {
       return ['/catalogue/manufacturers', group.landing_manufacturer_id];
     }
@@ -231,7 +234,9 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected catalogueSectionQuery(group: CatalogueManufacturerGroup): { maker: string } | null {
-    return group.key.startsWith('manufacturer:') || group.landing_manufacturer_id
+    return catalogueSectionKey(group.key) ||
+      group.key.startsWith('manufacturer:') ||
+      group.landing_manufacturer_id
       ? null
       : { maker: group.key };
   }
@@ -243,7 +248,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected seriesOptions(): SearchablePickerOption[] {
-    return this.series().map((row) => ({ value: row.id, label: row.name }));
+    return this.series().map((row) => ({ value: row.id, label: row.display_name || row.name }));
   }
 
   protected brandOptions(): SearchablePickerOption[] {
@@ -265,7 +270,8 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected goToPage(page: number): void {
-    if (page < 1 || page > this.pageCount() || page === this.page()) return;
+    if (page < 1 || (!this.paginationFailure() && page > this.pageCount()) || page === this.page())
+      return;
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { page: page === 1 ? null : page },
@@ -288,7 +294,7 @@ export class CataloguePage implements OnInit, OnDestroy {
 
   protected itemMeta(item: CatalogueItemReference): string {
     return [
-      item.series?.name ?? item.manufacturer.name,
+      item.series?.display_name || item.series?.name,
       item.scale?.display_name,
       item.issue_number ? `#${item.issue_number}` : item.article_number,
     ]
@@ -300,7 +306,7 @@ export class CataloguePage implements OnInit, OnDestroy {
     return Boolean(
       this.search.trim() ||
       this.manufacturerId ||
-      this.manufacturerGroup ||
+      (!this.sectionKey && this.manufacturerGroup) ||
       this.brandId ||
       this.seriesId ||
       this.scaleId ||
@@ -367,7 +373,10 @@ export class CataloguePage implements OnInit, OnDestroy {
       manufacturerGroups: this.api.listManufacturerGroups(),
       scales: this.api.listScales(),
     })
-      .pipe(finalize(() => this.filtersLoading.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.filtersLoading.set(false)),
+      )
       .subscribe({
         next: ({ brands, manufacturerGroups, scales }) => {
           this.brands.set(brands.items);
@@ -376,6 +385,16 @@ export class CataloguePage implements OnInit, OnDestroy {
         },
         error: (error) => this.filtersError.set(this.api.errorMessage(error)),
       });
+  }
+
+  private describeGroup(group: CatalogueManufacturerGroup): CatalogueManufacturerGroup {
+    const key = group.key === 'saratov-lineage' ? SARATOV_HISTORICAL_LINEAGE_GROUP : group.key;
+    const presentation = this.overviewGroups().find((row) => row.key === key);
+    return {
+      ...group,
+      display_name: presentation?.display_name ?? group.display_name,
+      description: presentation?.description ?? group.description,
+    };
   }
 
   private loadSeries(manufacturerId?: string, manufacturerGroup?: string): void {

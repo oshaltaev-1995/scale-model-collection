@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { RouterLink } from '@angular/router';
-import { firstValueFrom, finalize } from 'rxjs';
+import { firstValueFrom, finalize, Subscription } from 'rxjs';
 
 import {
   CatalogueMediaContentKind,
@@ -28,6 +29,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   private readonly catalogue = inject(CatalogueService);
   private readonly authoring = inject(CatalogueAuthoringService);
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly submissions = signal<CatalogueMediaSubmission[]>([]);
   protected readonly loading = signal(true);
@@ -52,6 +54,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   protected rightsConfirmed = false;
   private clientRequestId: string | null = null;
   private pollTimer?: ReturnType<typeof setTimeout>;
+  private submissionsRequest?: Subscription;
 
   ngOnInit(): void {
     this.catalogueItemId = this.route.snapshot.queryParamMap.get('catalogueItemId') ?? '';
@@ -80,6 +83,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     if (this.pollTimer) clearTimeout(this.pollTimer);
+    this.submissionsRequest?.unsubscribe();
     if (this.previewUrl()) URL.revokeObjectURL(this.previewUrl());
   }
 
@@ -201,13 +205,27 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   protected selectCandidate(row: CatalogueMediaSubmission): void {
     if (this.submitting()) return;
     this.submitting.set(true);
+    this.error.set('');
+    this.message.set('');
     this.api
       .selectCandidate(row.id)
-      .pipe(finalize(() => this.submitting.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.submitting.set(false)),
+      )
       .subscribe({
-        next: () => {
+        next: (selected) => {
+          if (selected.is_selected) {
+            this.submissions.update((rows) =>
+              rows.map((candidate) =>
+                candidate.target.id === selected.target.id
+                  ? { ...candidate, is_selected: candidate.id === selected.id }
+                  : candidate,
+              ),
+            );
+          }
           this.message.set(
-            $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Suitability review is required for these exact bytes.`,
+            $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Confirm that this image matches the model before publishing.`,
           );
           this.loadSubmissions();
         },
@@ -258,8 +276,11 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   }
 
   private loadSubmissions(poll = false): void {
+    if (this.destroyRef.destroyed) return;
+    if (this.pollTimer) clearTimeout(this.pollTimer);
+    this.submissionsRequest?.unsubscribe();
     this.loading.set(true);
-    this.api
+    this.submissionsRequest = this.api
       .listMine()
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({

@@ -13,9 +13,10 @@ import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { localizedCountNoun } from '../core/localized-count';
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
+import { CatalogueSectionHeader } from './catalogue-section-header';
 
 @Component({
-  imports: [CatalogueGalleryImage, FormsModule, RouterLink],
+  imports: [CatalogueGalleryImage, CatalogueSectionHeader, FormsModule, RouterLink],
   selector: 'app-catalogue-manufacturer-page',
   styleUrl: './taxonomy-page.scss',
   templateUrl: './manufacturer-page.html',
@@ -39,7 +40,6 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly pageSize = 24;
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
-  protected readonly logoSourceLabel = $localize`:@@catalogueLogoPublicSource:Logo source`;
 
   ngOnInit(): void {
     this.auth.ensureInitialized().subscribe(() => this.initializePage());

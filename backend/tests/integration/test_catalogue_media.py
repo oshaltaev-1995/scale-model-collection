@@ -1215,6 +1215,57 @@ async def test_owner_manual_generated_candidate_can_enter_review_without_factory
 
 
 @pytest.mark.integration
+async def test_owned_media_submissions_show_exact_current_selection_over_legacy_primary(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id = await _catalogue_item(database, "Exact selection in owned submissions")
+    original = await _submit(
+        owner, database, settings, storage, owner_headers, item_id, _jpeg("blue")
+    )
+    replacement = await _submit(
+        owner, database, settings, storage, owner_headers, item_id, _jpeg("yellow")
+    )
+    await _approve_primary(owner, owner_headers, original)
+    await _approve_candidate(owner, owner_headers, replacement)
+    path = "/api/v1/catalogue/media/submissions"
+    before = await owner.get(path)
+    assert before.status_code == 200, before.text
+    before_by_id = {row["id"]: row for row in before.json()["items"]}
+    assert before_by_id[original["id"]]["is_selected"] is True
+    assert before_by_id[replacement["id"]]["is_selected"] is False
+
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
+        reviewer_user.is_catalogue_reviewer = True
+    select_path = f"/api/v1/catalogue/review/media/{replacement['id']}/select"
+    forbidden = await reviewer.post(select_path, headers=reviewer_headers, json={})
+    assert forbidden.status_code == 403
+    selected = await owner.post(select_path, headers=owner_headers, json={})
+    assert selected.status_code == 200, selected.text
+    assert selected.json()["is_selected"] is True
+    assert selected.json()["is_primary"] is False
+    assert selected.json()["checksum_sha256"] == replacement["checksum_sha256"]
+
+    reloaded = await owner.get(path)
+    assert reloaded.status_code == 200, reloaded.text
+    after_by_id = {row["id"]: row for row in reloaded.json()["items"]}
+    assert after_by_id[original["id"]]["is_primary"] is True
+    assert after_by_id[original["id"]]["is_selected"] is False
+    assert after_by_id[replacement["id"]]["is_selected"] is True
+    reopened = await owner.get(f"{path}/{replacement['id']}")
+    assert reopened.status_code == 200, reopened.text
+    assert reopened.json()["is_selected"] is True
+    foreign = await reviewer.get(f"{path}/{replacement['id']}")
+    assert foreign.status_code == 404
+
+
+@pytest.mark.integration
 async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicle_media(
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:

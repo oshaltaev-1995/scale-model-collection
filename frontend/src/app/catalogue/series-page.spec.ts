@@ -14,6 +14,8 @@ const series = {
   id: 'series-a',
   manufacturer_id: 'maker-a',
   name: 'Автолегенды СССР',
+  display_name: 'Autolegends USSR',
+  logo_url: '/catalogue-logos/autolegends.webp',
   created_at: '',
   updated_at: '',
 };
@@ -85,7 +87,12 @@ describe('CatalogueSeriesPage', () => {
       page: 2,
       pageSize: 24,
     });
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Page 2 of 13');
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('app-catalogue-section-header h1')?.textContent).toBe(
+      series.display_name,
+    );
+    expect(root.querySelector('.taxonomy-logo img')?.getAttribute('src')).toBe(series.logo_url);
+    expect(root.textContent).toContain('Page 2 of 13');
   });
 
   it('refreshes a late card image with the displayed series filters and page', () => {

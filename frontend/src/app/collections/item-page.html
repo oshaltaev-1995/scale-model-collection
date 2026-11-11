@@ -717,6 +717,17 @@
       aria-labelledby="catalogue-reference-title"
     >
       <h2 id="catalogue-reference-title" i18n="@@catalogueReferenceTitle">Catalogue</h2>
+      @if (catalogueLinkSaved()) {
+        <p
+          id="catalogue-link-saved"
+          class="flash success"
+          role="status"
+          tabindex="-1"
+          i18n="@@catalogueLinked"
+        >
+          Catalogue reference linked.
+        </p>
+      }
       @if (catalogueLoading()) {
         <p class="operation-status" role="status" i18n="@@catalogueReferenceLoading">
           Loading Catalogue reference…
@@ -824,7 +835,7 @@
             Unlink
           </button>
         }
-      } @else {
+      } @else if (!current.catalogue_item_id) {
         <p class="hint" i18n="@@catalogueNotLinked">Not linked</p>
         @if (!current.archived_at && !current.deleted_at) {
           @if (catalogueSuggestions().length) {
@@ -893,7 +904,40 @@
           }
         }
       }
-      @if (!current.archived_at && !current.deleted_at && !catalogueLoading()) {
+      @if (catalogueLinkSaved()) {
+        <div class="catalogue-actions">
+          @if (!editing()) {
+            <button
+              type="button"
+              (click)="startEdit()"
+              [disabled]="editorDataLoading() || editorDataError()"
+              i18n="@@editItemAction"
+            >
+              Edit
+            </button>
+          }
+          <button
+            type="button"
+            (click)="openPhotoManagement($event.currentTarget)"
+            i18n="@@addPhotoOfYourModel"
+          >
+            Add a photo of your model
+          </button>
+          <a
+            routerLink="/collections"
+            [queryParams]="collectionReturnQuery()"
+            i18n="@@returnToCollections"
+          >
+            Return to collections
+          </a>
+        </div>
+      }
+      @if (
+        !current.archived_at &&
+        !current.deleted_at &&
+        !catalogueLoading() &&
+        (!current.catalogue_item_id || catalogueSearchOpen())
+      ) {
         <form class="catalogue-search" (ngSubmit)="searchCatalogue()">
           <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
             >Search Catalogue manually</label
@@ -902,44 +946,55 @@
             <input
               id="catalogue-search"
               name="catalogueSearch"
-              [(ngModel)]="catalogueSearchQuery"
+              [ngModel]="catalogueSearchQuery"
+              (ngModelChange)="setCatalogueSearchQuery($event)"
               type="search"
               maxlength="200"
+              [disabled]="cataloguePending()"
               i18n-placeholder="@@catalogueManualSearchPlaceholder"
               placeholder="Model, article or alias"
             />
             <button
               type="submit"
-              [disabled]="catalogueSearchLoading() || !catalogueSearchQuery.trim()"
+              [disabled]="
+                cataloguePending() || catalogueSearchLoading() || !catalogueSearchQuery.trim()
+              "
               i18n="@@searchAction"
             >
               Search
             </button>
           </span>
         </form>
-        @if (catalogueSearchLoading()) {
-          <p role="status" i18n="@@catalogueSearchLoading">Searching Catalogue…</p>
-        } @else if (catalogueSearchCompleted() && !catalogueSearchResults().length) {
-          <p role="status" i18n="@@catalogueSearchEmpty">
-            No models found. Try another name or article.
-          </p>
+        @if (catalogueSearchPage(); as resultPage) {
+          @if (catalogueSearchResults().length) {
+            <p role="status" i18n="@@itemCatalogueSearchResultProgress">
+              Showing {{ catalogueSearchResults().length }} of {{ resultPage.total }} results
+            </p>
+          } @else {
+            <p role="status" i18n="@@catalogueSearchEmpty">
+              No models found. Try another name or article.
+            </p>
+          }
         }
         @if (catalogueSearchResults().length) {
           <ul class="catalogue-candidates catalogue-search-results">
             @for (result of catalogueSearchResults(); track result.id) {
               <li>
-                @if (result.primary_image; as primary) {
-                  <img class="catalogue-thumbnail" [src]="primary.url" [alt]="primary.alt_text" />
-                  @if (primary.content_kind === 'prototype_illustration') {
-                    <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
-                      >Catalogue illustration</span
-                    >
+                <div class="catalogue-result-identity">
+                  @if (result.primary_image; as primary) {
+                    <img class="catalogue-thumbnail" [src]="primary.url" [alt]="primary.alt_text" />
                   }
-                } @else {
-                  <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true">◇</span>
-                }
-                <strong>{{ catalogueReferenceLabel(result) }}</strong>
+                  <div>
+                    <strong>{{ catalogueReferenceLabel(result) }}</strong>
+                    @if (result.primary_image?.content_kind === 'prototype_illustration') {
+                      <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
+                        >Catalogue illustration</span
+                      >
+                    }
+                  </div>
+                </div>
                 <button
+                  [id]="'catalogue-link-' + result.id"
                   type="button"
                   (click)="confirmCatalogue(result.id)"
                   [disabled]="cataloguePending()"
@@ -950,6 +1005,24 @@
               </li>
             }
           </ul>
+        }
+        @if (catalogueSearchHasMore()) {
+          <button
+            id="catalogue-load-more"
+            type="button"
+            class="secondary"
+            (click)="loadMoreCatalogueResults()"
+            [attr.aria-disabled]="catalogueSearchLoading() || cataloguePending()"
+            i18n="@@loadMoreCatalogueResults"
+          >
+            Load more Catalogue results
+          </button>
+        }
+        @if (catalogueSearchLoading()) {
+          <p role="status" i18n="@@catalogueSearchLoading">Searching Catalogue…</p>
+        }
+        @if (catalogueSearchError()) {
+          <p class="inline-error" role="alert">{{ catalogueSearchError() }}</p>
         }
       }
       @if (catalogueError()) {
@@ -2322,21 +2395,6 @@
                     >
                       →
                     </button>
-                    @if (photo.processing_status === 'ready' && !photo.is_primary) {
-                      <button
-                        type="button"
-                        [disabled]="
-                          mediaPrimaryPending() ||
-                          mediaReorderPending() ||
-                          mediaRowPending(photo.id)
-                        "
-                        (click)="setPrimary(photo)"
-                        [attr.aria-label]="makePhotoPrimaryLabel(photo)"
-                        i18n="@@mediaMakePrimary"
-                      >
-                        Make primary
-                      </button>
-                    }
                     @if (photo.processing_status === 'awaiting_upload') {
                       <button
                         type="button"
@@ -2358,9 +2416,25 @@
                       ×
                     </button>
                   </div>
-                  @if (photo.is_primary) {
-                    <small class="badge" i18n="@@mediaPrimaryBadge">Primary</small>
-                  }
+                  <div class="manage-primary">
+                    @if (photo.is_primary) {
+                      <small class="badge" i18n="@@mediaPrimaryBadge">Primary</small>
+                    } @else if (photo.processing_status === 'ready') {
+                      <button
+                        type="button"
+                        [disabled]="
+                          mediaPrimaryPending() ||
+                          mediaReorderPending() ||
+                          mediaRowPending(photo.id)
+                        "
+                        (click)="setPrimary(photo)"
+                        [attr.aria-label]="makePhotoPrimaryLabel(photo)"
+                        i18n="@@mediaMakePrimary"
+                      >
+                        Make primary
+                      </button>
+                    }
+                  </div>
                 </article>
               }
             </div>

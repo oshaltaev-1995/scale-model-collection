@@ -1,17 +1,28 @@
+import { Location } from '@angular/common';
+import { provideLocationMocks } from '@angular/common/testing';
 import { signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  NavigationEnd,
+  provideRouter,
+  Router,
+} from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { BehaviorSubject, filter, firstValueFrom, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import {
   CatalogueItemPage,
+  CatalogueItemQuery,
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CataloguePage } from './catalogue-page';
+import { routes } from '../app.routes';
 
 const item = {
   id: 'catalogue-a',
@@ -498,22 +509,8 @@ describe('CataloguePage', () => {
     );
   });
 
-  it('maps the legacy Saratov URL to the exact public maker group without using a UUID field', () => {
-    queryParams.next(convertToParamMap({ group: 'saratov-historical-lineage-v1' }));
-    fixture.detectChanges();
-
-    const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).not.toContain('Historical group');
-    expect(listItems).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        manufacturerGroup: 'saratov-lineage',
-        presentationGroup: 'saratov-historical-lineage-v1',
-      }),
-    );
-  });
-
   it('renders server-provided maker groups in the searchable picker and preserves URL sorting', () => {
-    queryParams.next(convertToParamMap({ maker: 'saratov-lineage', sort: 'article' }));
+    queryParams.next(convertToParamMap({ maker: 'deagostini', sort: 'article' }));
     fixture.detectChanges();
 
     const maker = fixture.nativeElement.querySelector(
@@ -528,11 +525,11 @@ describe('CataloguePage', () => {
     expect(pickerText).toContain('Our Autoprom');
     expect(pickerText).toContain('Saratov line');
     expect(listItems).toHaveBeenLastCalledWith(
-      expect.objectContaining({ manufacturerGroup: 'saratov-lineage', sort: 'article' }),
+      expect.objectContaining({ manufacturerGroup: 'deagostini', sort: 'article' }),
     );
   });
 
-  it('keeps public catalogue sections query-backed and owner-managed manufacturers route-backed', () => {
+  it('links public sections and manufacturers to their dedicated pages', () => {
     const root = fixture.nativeElement as HTMLElement;
     const deagostini = root.querySelector(
       'a[href="/catalogue/manufacturers/deagostini-id"]',
@@ -541,8 +538,8 @@ describe('CataloguePage', () => {
     expect(deagostini.querySelector('img')?.getAttribute('src')).toBe(
       '/catalogue-logos/deagostini.webp',
     );
-    expect(root.querySelector('a[href="/catalogue?maker=nash-avtoprom"]')).not.toBeNull();
-    expect(root.querySelector('a[href="/catalogue?maker=saratov-lineage"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/catalogue/sections/nash-avtoprom"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/catalogue/sections/saratov-lineage"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue/manufacturers/new-maker"]')).not.toBeNull();
     const placeholder = root.querySelector(
       'a[href="/catalogue/manufacturers/ist-models"]',
@@ -551,5 +548,155 @@ describe('CataloguePage', () => {
     expect(placeholder.textContent).toContain('Coming soon');
     expect(placeholder.textContent).not.toContain('0 records');
     expect(placeholder.textContent).not.toContain('future verified records');
+  });
+});
+
+describe('Catalogue section routes', () => {
+  const groups = [
+    { key: 'saratov-lineage', item_count: 52, logo_url: '/catalogue-logos/saratov.webp' },
+    { key: 'nash-avtoprom', item_count: 37, logo_url: '/catalogue-logos/nash.webp' },
+  ];
+  const paginated = (items: unknown[] = []) =>
+    of({ items, page: 1, page_size: 100, total: items.length });
+  let listItems: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    listItems = vi.fn((query: CatalogueItemQuery) =>
+      of({
+        items: [
+          {
+            ...item,
+            manufacturer: { ...item.manufacturer, display_name: 'Tantal' },
+            series: { ...item.series, display_name: 'Saratov numbered releases' },
+          },
+        ],
+        page: query.page ?? 1,
+        page_size: 24,
+        total: groups.find((group) => group.key === query.manufacturerGroup)?.item_count ?? 89,
+      }),
+    );
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(
+          routes.filter(
+            ({ path }) => path === 'catalogue' || path?.startsWith('catalogue/sections/'),
+          ),
+        ),
+        {
+          provide: AuthService,
+          useValue: { user: signal(null), ensureInitialized: () => of(null) },
+        },
+        provideLocationMocks(),
+        { provide: CollectionService, useValue: {} },
+        {
+          provide: CatalogueService,
+          useValue: {
+            listItems,
+            listBrands: paginated,
+            listSeries: () =>
+              paginated([{ ...item.series, display_name: 'Saratov numbered releases' }]),
+            listScales: () => paginated([item.scale]),
+            listManufacturers: paginated,
+            listManufacturerGroups: () => of({ items: groups, total: groups.length }),
+            getOverview: () =>
+              of({
+                presentation_groups: [
+                  {
+                    key: 'saratov-historical-lineage-v1',
+                    description: 'Editorial preparation details',
+                  },
+                ],
+              }),
+          },
+        },
+      ],
+    });
+  });
+
+  it.each([
+    ['maker=saratov-lineage', 'saratov-lineage', 'Saratov line', 52],
+    ['maker=saratov-historical-lineage-v1', 'saratov-lineage', 'Saratov line', 52],
+    ['group=saratov-historical-lineage-v1', 'saratov-lineage', 'Saratov line', 52],
+    ['maker=nash-avtoprom', 'nash-avtoprom', 'Our Autoprom', 37],
+  ])('redirects %s before requesting the scoped page', async (legacy, key, title, total) => {
+    const query = 'q=Moskvich&series=series-a&scale=scale-a&sort=article&page=2';
+    const harness = await RouterTestingHarness.create(`/catalogue?${legacy}&${query}`);
+    expect(TestBed.inject(Router).url).toBe(`/catalogue/sections/${key}?${query}`);
+    const root = harness.routeNativeElement!;
+    expect(root.querySelector('h1')?.textContent).toBe(title);
+    expect(root.querySelector('.taxonomy-logo img')?.getAttribute('src')).toBe(
+      groups.find((group) => group.key === key)?.logo_url,
+    );
+    expect(root.querySelector('.catalogue-breadcrumb a')?.getAttribute('href')).toBe('/catalogue');
+    expect(root.querySelector('.catalogue-overview-grid')).toBeNull();
+    expect(root.querySelector('.card-maker')?.textContent?.trim()).toBe('Tantal');
+    expect(root.querySelector('.card-meta')?.textContent).toContain('Saratov numbered releases');
+    expect(root.textContent).toContain(`${total} Catalogue records`);
+    expect(listItems).toHaveBeenCalledTimes(1);
+    expect(listItems).toHaveBeenCalledWith(
+      expect.objectContaining({
+        manufacturerGroup: key,
+        seriesId: 'series-a',
+        scaleId: 'scale-a',
+        q: 'Moskvich',
+        sort: 'article',
+        page: 2,
+      }),
+    );
+  });
+
+  it('keeps section scope on a direct URL, during pagination and after clearing filters', async () => {
+    const sectionUrl = '/catalogue/sections/saratov-lineage';
+    const harness = await RouterTestingHarness.create(`${sectionUrl}?q=Moskvich&page=2`);
+    const router = TestBed.inject(Router);
+    const root = harness.routeNativeElement!;
+    expect(root.textContent).toContain('Page 2 of 3');
+    expect(root.textContent).not.toContain('Editorial preparation details');
+    root.querySelector<HTMLButtonElement>('app-info-disclosure button')!.click();
+    harness.detectChanges();
+    expect(root.textContent).toContain('Editorial preparation details');
+
+    const pageButtons = root.querySelectorAll<HTMLButtonElement>('.catalogue-pagination button');
+    pageButtons[1].click();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    expect(router.url).toBe(`${sectionUrl}?q=Moskvich&page=3`);
+    expect(root.textContent).toContain('Page 3 of 3');
+    const clear = Array.from(root.querySelectorAll('button')).find(
+      (button) => button.textContent?.trim() === 'Clear filters',
+    )!;
+    clear.click();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    expect(router.url).toBe(sectionUrl);
+    expect(root.textContent).toContain('Page 1 of 3');
+    expect(listItems).toHaveBeenLastCalledWith(
+      expect.objectContaining({ manufacturerGroup: 'saratov-lineage', q: '', page: 1 }),
+    );
+  });
+
+  it('redirects a legacy link from the mounted browse page and restores browse with Back', async () => {
+    const browse = '/catalogue?q=original';
+    const section = '/catalogue/sections/nash-avtoprom?page=2';
+    const router = TestBed.inject(Router);
+    router.setUpLocationChangeListener();
+    const harness = await RouterTestingHarness.create(browse);
+
+    await harness.navigateByUrl('/catalogue?maker=nash-avtoprom&page=2', CataloguePage);
+    expect(router.url).toBe(section);
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Our Autoprom');
+    expect(listItems).toHaveBeenCalledTimes(2);
+
+    const back = firstValueFrom(
+      router.events.pipe(filter((event) => event instanceof NavigationEnd)),
+    );
+    TestBed.inject(Location).back();
+    await back;
+    harness.detectChanges();
+    expect(router.url).toBe(browse);
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Catalogue');
+    expect(listItems).toHaveBeenLastCalledWith(
+      expect.objectContaining({ q: 'original', manufacturerGroup: '', page: 1 }),
+    );
   });
 });

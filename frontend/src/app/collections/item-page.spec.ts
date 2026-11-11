@@ -35,7 +35,7 @@ import {
   TimelineEntry,
   Valuation,
 } from '../core/collection.service';
-import { CatalogueService } from '../core/catalogue.service';
+import { CatalogueItemPage, CatalogueItemQuery, CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { CollectionReturnContextService } from '../core/collection-return-context.service';
 import { ExchangeService } from '../core/exchange.service';
@@ -386,7 +386,7 @@ function makeApi(
     getCatalogueItemProvenance: vi.fn(() => of(catalogueProvenance)),
     getCatalogueSuggestions: vi.fn(() => of({ state: 'unlinked', suggestions: [] })),
     dismissCatalogueSuggestion: vi.fn(() => of(undefined)),
-    searchCatalogueItems: vi.fn((query?: string) => {
+    searchCatalogueItems: vi.fn((query: CatalogueItemQuery) => {
       void query;
       return of({ items: [catalogueReference], page: 1, page_size: 8, total: 1 });
     }),
@@ -723,7 +723,7 @@ async function render(
         useValue: {
           getItem: api.getCatalogueItem,
           getProvenance: api.getCatalogueItemProvenance,
-          listItems: (query: { q?: string }) => api.searchCatalogueItems(query.q ?? ''),
+          listItems: api.searchCatalogueItems,
         },
       },
       {
@@ -760,6 +760,13 @@ function click(fixture: ComponentFixture<ItemPage>, text: string): void {
     (candidate: HTMLButtonElement) => candidate.textContent?.trim() === text,
   ) as HTMLButtonElement;
   button.click();
+  fixture.detectChanges();
+}
+
+function typeCatalogueSearch(fixture: ComponentFixture<ItemPage>, query: string): void {
+  const input = fixture.nativeElement.querySelector('#catalogue-search') as HTMLInputElement;
+  input.value = query;
+  input.dispatchEvent(new Event('input'));
   fixture.detectChanges();
 }
 
@@ -1081,13 +1088,103 @@ describe('ItemPage collector view and edit modes', () => {
     const { fixture } = await render(baseItem, false, false, false, null, {
       searchCatalogueItems,
     });
-    const input = fixture.nativeElement.querySelector('#catalogue-search') as HTMLInputElement;
-    input.value = 'Москвич';
-    input.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
+    typeCatalogueSearch(fixture, 'Москвич');
     click(fixture, 'Search');
-    expect(searchCatalogueItems).toHaveBeenCalledWith('Москвич');
-    expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+    expect(searchCatalogueItems).toHaveBeenCalledWith({ q: 'Москвич', page: 1, pageSize: 8 });
+    expect(fixture.nativeElement.textContent).toContain(
+      'Москвич-407 — DeAgostini · Автолегенды СССР · #1',
+    );
+  });
+
+  it.each(['Москвич 412', 'Москвич-412'])(
+    'offers the ninth result for %s and clears old pages when the query changes',
+    async (query) => {
+      const variants = Array.from({ length: 10 }, (_, index) => ({
+        ...catalogueReference,
+        id: `variant-${index}`,
+        name: 'Москвич-412',
+        manufacturer: {
+          ...catalogueReference.manufacturer,
+          name: 'Saratov legacy',
+          display_name: 'Саратов',
+        },
+        series: {
+          ...catalogueReference.series!,
+          name: 'Numbered models legacy',
+          display_name: 'Номерные модели',
+        },
+        issue_number: null,
+        article_number: index === 0 ? 'A10' : index === 8 ? 'A2' : `B${index}`,
+      }));
+      const searchCatalogueItems = vi.fn(({ q, page = 1 }: CatalogueItemQuery) => {
+        const results = q === query ? variants : [catalogueReference];
+        return of({
+          items: results.slice((page - 1) * 8, page * 8),
+          page,
+          page_size: 8,
+          total: results.length,
+        });
+      });
+      const { fixture, api } = await render(baseItem, false, false, false, null, {
+        searchCatalogueItems,
+      });
+      const root = fixture.nativeElement as HTMLElement;
+      typeCatalogueSearch(fixture, query);
+      click(fixture, 'Search');
+      expect(root.textContent).toContain('Showing 8 of 10 results');
+      expect(root.querySelector('#catalogue-link-variant-8')).toBeNull();
+      click(fixture, 'Load more Catalogue results');
+      expect(searchCatalogueItems).toHaveBeenLastCalledWith({ q: query, page: 2, pageSize: 8 });
+      expect(root.textContent).toContain('Showing 10 of 10 results');
+      expect(root.querySelector('#catalogue-link-variant-0')?.parentElement?.textContent).toContain(
+        'Москвич-412 — Саратов · Номерные модели · A10',
+      );
+      expect(root.querySelector('#catalogue-link-variant-8')?.parentElement?.textContent).toContain(
+        'Москвич-412 — Саратов · Номерные модели · A2 ·',
+      );
+      expect(root.textContent).not.toContain('Numbered models legacy');
+      expect(root.querySelector('#catalogue-load-more')).toBeNull();
+      expect(api.setCatalogueLink).not.toHaveBeenCalled();
+      typeCatalogueSearch(fixture, '407');
+      expect(root.querySelector('.catalogue-search-results')).toBeNull();
+      click(fixture, 'Search');
+      expect(searchCatalogueItems).toHaveBeenLastCalledWith({ q: '407', page: 1, pageSize: 8 });
+      expect(root.textContent).toContain('Showing 1 of 1 results');
+      expect(root.querySelector('#catalogue-link-variant-8')).toBeNull();
+    },
+  );
+
+  it('retains the first page on a next-page error and discards an obsolete next-page request', async () => {
+    const late = new Subject<CatalogueItemPage>();
+    const firstPage = { items: [catalogueReference], page: 1, page_size: 8, total: 9 };
+    const searchCatalogueItems = vi
+      .fn()
+      .mockReturnValueOnce(of(firstPage))
+      .mockReturnValueOnce(throwError(() => new Error('next page failed')))
+      .mockReturnValueOnce(late)
+      .mockReturnValueOnce(of({ ...firstPage, items: [], total: 0 }));
+    const { fixture } = await render(baseItem, false, false, false, null, {
+      searchCatalogueItems,
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    typeCatalogueSearch(fixture, '407');
+    click(fixture, 'Search');
+    click(fixture, 'Load more Catalogue results');
+    expect(root.querySelector('.catalogue-search-results li')).not.toBeNull();
+    expect(root.querySelector('.catalogue-workspace [role="alert"]')?.textContent).toContain(
+      'Catalogue search failed.',
+    );
+    click(fixture, 'Load more Catalogue results');
+    click(fixture, 'Load more Catalogue results');
+    expect(searchCatalogueItems).toHaveBeenCalledTimes(3);
+    typeCatalogueSearch(fixture, '412');
+    click(fixture, 'Search');
+    late.next({ items: [catalogueReference], page: 2, page_size: 8, total: 9 });
+    late.complete();
+    fixture.detectChanges();
+    expect(root.querySelector('.catalogue-search-results')).toBeNull();
+    expect(root.querySelector('.catalogue-workspace [role="alert"]')).toBeNull();
+    expect(root.textContent).toContain('No models found. Try another name or article.');
   });
 
   it('keeps manual Catalogue search actionable after suggestions fail and can replace a link', async () => {
@@ -1103,18 +1200,88 @@ describe('ItemPage collector view and edit modes', () => {
       'Link to Catalogue',
     );
     expect(root.textContent).toContain('Catalogue suggestions are unavailable');
-    const input = root.querySelector<HTMLInputElement>('#catalogue-search')!;
-    input.value = 'Moskvich';
-    input.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
+    typeCatalogueSearch(fixture, 'Moskvich');
     click(fixture, 'Search');
-    expect(api.searchCatalogueItems).toHaveBeenCalledWith('Moskvich');
+    expect(api.searchCatalogueItems).toHaveBeenCalledWith({ q: 'Moskvich', page: 1, pageSize: 8 });
     click(fixture, 'Link reference');
     expect(setCatalogueLink).toHaveBeenCalledWith(baseItem.id, catalogueReference.id);
     expect(root.querySelector('[data-catalogue-link-action]')?.textContent).toContain(
       'Change Catalogue link',
     );
-    expect(root.querySelector('#catalogue-search')).not.toBeNull();
+    expect(root.querySelector('#catalogue-search')).toBeNull();
+    expect(root.querySelector('#catalogue-link-saved')?.textContent).toContain(
+      'Catalogue reference linked.',
+    );
+    expect(root.textContent).not.toContain('No models found');
+    click(fixture, 'Change Catalogue link');
+    expect(root.querySelector<HTMLInputElement>('#catalogue-search')?.value).toBe('');
+    expect(root.querySelector('#catalogue-link-saved')).toBeNull();
+  });
+
+  it('reopens the linked item with its own fields, photos and acquisition intact', async () => {
+    let stored = baseItem;
+    const params = new BehaviorSubject(convertToParamMap({ itemId: baseItem.id }));
+    const { fixture, api } = await render(
+      baseItem,
+      true,
+      false,
+      false,
+      acquisitionRecord,
+      {
+        getItem: vi.fn((id: string) => of({ ...stored, id })),
+        setCatalogueLink: vi.fn((_id: string, catalogueItemId: string) => {
+          stored = { ...stored, catalogue_item_id: catalogueItemId };
+          return of(stored);
+        }),
+      },
+      {},
+      true,
+      { paramMap: params, queryParamMap: of(convertToParamMap({})) },
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    typeCatalogueSearch(fixture, '407');
+    click(fixture, 'Search');
+    click(fixture, 'Link reference');
+    const nextActions = root.querySelector('.catalogue-workspace .catalogue-actions');
+    expect(nextActions?.textContent).toContain('Edit');
+    expect(nextActions?.textContent).toContain('Add a photo of your model');
+    expect(nextActions?.querySelector('a[href="/collections"]')).not.toBeNull();
+    params.next(convertToParamMap({ itemId: 'item-b' }));
+    fixture.detectChanges();
+    params.next(convertToParamMap({ itemId: baseItem.id }));
+    fixture.detectChanges();
+    expect(root.querySelector('.catalogue-identity a')?.getAttribute('href')).toBe(
+      `/catalogue/items/${catalogueReference.id}`,
+    );
+    expect(root.querySelector('.media-hero img')?.getAttribute('src')).toBe('/detail-a');
+    expect(root.querySelector('#catalogue-link-saved')).toBeNull();
+    expect(editor(fixture).item()).toEqual({
+      ...baseItem,
+      catalogue_item_id: catalogueReference.id,
+    });
+    click(fixture, 'Edit');
+    expect(editor(fixture).acquisitionSeller).toBe(acquisitionRecord.seller_name);
+    expect(editor(fixture).acquisitionNotes).toBe(acquisitionRecord.notes);
+    expect(api.updateItem).not.toHaveBeenCalled();
+    expect(api.putAcquisition).not.toHaveBeenCalled();
+  });
+
+  it('keeps a saved link truthful when the follow-up Catalogue read fails', async () => {
+    const { fixture } = await render(baseItem, false, false, false, null, {
+      setCatalogueLink: vi.fn(() => of({ ...baseItem, catalogue_item_id: catalogueReference.id })),
+      getCatalogueItem: vi.fn(() => throwError(() => new Error('Catalogue read failed'))),
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    typeCatalogueSearch(fixture, '407');
+    click(fixture, 'Search');
+    click(fixture, 'Link reference');
+    expect(root.querySelector('.catalogue-workspace [role="alert"]')?.textContent).toContain(
+      'Catalogue reference is unavailable.',
+    );
+    expect(root.querySelector('#catalogue-link-saved')?.textContent).toContain(
+      'Catalogue reference linked.',
+    );
+    expect(root.querySelector('.catalogue-workspace')?.textContent).not.toContain('Not linked');
   });
 
   it('explains missing legal acknowledgement with an Account return path while retaining transient Retry', async () => {
@@ -1193,7 +1360,9 @@ describe('ItemPage collector view and edit modes', () => {
 
     expect(api.getCatalogueItem).toHaveBeenCalledWith(catalogueReference.id);
     expect(api.getCatalogueItemProvenance).toHaveBeenCalledWith(catalogueReference.id);
-    expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+    expect(fixture.nativeElement.textContent).toContain(
+      'Москвич-407 — DeAgostini · Автолегенды СССР · #1',
+    );
     expect(
       fixture.nativeElement.querySelector(`a[href="/catalogue/items/${catalogueReference.id}"]`),
     ).not.toBeNull();
@@ -1216,7 +1385,9 @@ describe('ItemPage collector view and edit modes', () => {
       ),
     });
 
-    expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+    expect(fixture.nativeElement.textContent).toContain(
+      'Москвич-407 — DeAgostini · Автолегенды СССР · #1',
+    );
     expect(fixture.nativeElement.textContent).toContain('Provenance unavailable');
   });
 
@@ -1230,7 +1401,9 @@ describe('ItemPage collector view and edit modes', () => {
     expect(fixture.nativeElement.textContent).toContain(
       'Could not unlink the Catalogue reference.',
     );
-    expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+    expect(fixture.nativeElement.textContent).toContain(
+      'Москвич-407 — DeAgostini · Автолегенды СССР · #1',
+    );
   });
 
   it('does not revive an old Catalogue source after unlink while recovery is in flight', async () => {
@@ -2081,7 +2254,14 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
   });
 
   it('keeps the gallery clean until Manage photos is explicitly selected', async () => {
-    const { fixture, api } = await render();
+    let rows = media;
+    const { fixture, api } = await render(baseItem, true, true, false, null, {
+      listMedia: vi.fn(() => of(rows)),
+      setPrimaryMedia: vi.fn((id: string) => {
+        rows = rows.map((photo) => ({ ...photo, is_primary: photo.id === id }));
+        return of(rows.find((photo) => photo.id === id));
+      }),
+    });
     expect(fixture.nativeElement.querySelector('.hero-thumbnails')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.hero-gallery select')).toBeNull();
     click(fixture, 'Manage photos');
@@ -2091,8 +2271,19 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
       2,
     );
     expect(fixture.nativeElement.querySelectorAll('.manage-preview + select')).toHaveLength(2);
+    expect(fixture.nativeElement.querySelectorAll('.media-actions + .manage-primary')).toHaveLength(
+      2,
+    );
     click(fixture, 'Make primary');
     expect(api.setPrimaryMedia).toHaveBeenCalledWith('media-b');
+    expect(
+      fixture.nativeElement.querySelector('[data-media-id="media-b"] .manage-primary .badge')
+        ?.textContent,
+    ).toContain('Primary');
+    expect(
+      fixture.nativeElement.querySelector('[data-media-id="media-a"] .manage-primary button')
+        ?.textContent,
+    ).toContain('Make primary');
     vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
     (
       fixture.nativeElement.querySelector('button[aria-label^="Delete photo"]') as HTMLButtonElement
@@ -3792,7 +3983,7 @@ describe('ItemPage real router continuity', () => {
           useValue: {
             getItem: api.getCatalogueItem,
             getProvenance: api.getCatalogueItemProvenance,
-            listItems: (query: { q?: string }) => api.searchCatalogueItems(query.q ?? ''),
+            listItems: api.searchCatalogueItems,
           },
         },
         {
@@ -3878,7 +4069,7 @@ describe('ItemPage real router continuity', () => {
           useValue: {
             getItem: api.getCatalogueItem,
             getProvenance: api.getCatalogueItemProvenance,
-            listItems: (query: { q?: string }) => api.searchCatalogueItems(query.q ?? ''),
+            listItems: api.searchCatalogueItems,
           },
         },
         {

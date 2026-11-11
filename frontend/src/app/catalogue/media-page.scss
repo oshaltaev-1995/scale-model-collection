@@ -147,6 +147,10 @@ button {
   min-width: 0;
 }
 
+.review-reason {
+  overflow-wrap: anywhere;
+}
+
 .status[data-status='approved'] {
   color: var(--smc-success);
 }
@@ -226,7 +230,8 @@ textarea {
   @include data.status-chip;
 }
 
-.status[data-status='approved'] {
+.status[data-status='approved'],
+.status[data-status='selected'] {
   @include data.status-chip(success);
 }
 

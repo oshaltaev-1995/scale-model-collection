@@ -5875,7 +5875,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaSelectedNotice" datatype="html">
-        <source>Candidate selected. Suitability review is required for these exact bytes.</source>
+        <source>Candidate selected. Confirm that this image matches the model before publishing.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">657</context>
@@ -8338,7 +8338,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaChooseTargetBody" datatype="html">
-        <source> Open Catalogue records, select a model, then choose “Review or upload images” so the shared target is explicit. </source>
+        <source>Open a model from Catalogue records to manage its images.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">203,206</context>
@@ -8394,10 +8394,10 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaOpenSuitabilityReview" datatype="html">
-        <source> Open suitability review </source>
+        <source> Continue in model workspace </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
-          <context context-type="linenumber">277,279</context>
+          <context context-type="linenumber">290,292</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaTargetError" datatype="html">
@@ -10427,10 +10427,10 @@
         </context-group>
       </trans-unit>
       <trans-unit id="quickEyebrow" datatype="html">
-        <source>Fast mobile capture</source>
+        <source>Quick Add</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
-          <context context-type="linenumber">1142,1143</context>
+          <context context-type="linenumber">1630,1631</context>
         </context-group>
       </trans-unit>
       <trans-unit id="quickTitle" datatype="html">
@@ -29258,9 +29258,6 @@
       <trans-unit id="collectionScope" datatype="html">
         <source>Browse</source>
       </trans-unit>
-      <trans-unit id="changeCollectionScope" datatype="html">
-        <source>Change</source>
-      </trans-unit>
       <trans-unit id="chooseCollections" datatype="html">
         <source>Choose Collections</source>
       </trans-unit>
@@ -29497,6 +29494,34 @@
       <trans-unit id="r7ReviewPreparedOnly" datatype="html"><source>This queue contains candidates prepared through the R7 workflow.</source></trans-unit>
       <trans-unit id="r7ReviewManualImages" datatype="html"><source>View manual uploads in Images</source></trans-unit>
       <trans-unit id="catalogueWorkspaceBackToModel" datatype="html"><source>Back to model</source></trans-unit>
+      <trans-unit id="catalogueManageImage" datatype="html">
+        <source>Manage image</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
+          <context context-type="linenumber">80,83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueUploadNewImage" datatype="html">
+        <source>Upload a new image</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
+          <context context-type="linenumber">87,90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceBackToImages" datatype="html">
+        <source>Back to Catalogue images</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="itemCatalogueSearchResultProgress" datatype="html">
+        <source> Showing <x id="INTERPOLATION" equiv-text="{{ catalogueSearchResults().length }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ resultPage.total }}"/> results </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.html</context>
+          <context context-type="linenumber">971,973</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

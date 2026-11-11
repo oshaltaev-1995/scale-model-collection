@@ -3,6 +3,8 @@
     <span aria-hidden="true">←</span>
     @if (returnUrl.startsWith('/catalogue/items/')) {
       <span i18n="@@catalogueWorkspaceBackToModel">Back to model</span>
+    } @else if (returnUrl === '/catalogue/media') {
+      <span i18n="@@catalogueWorkspaceBackToImages">Back to Catalogue images</span>
     } @else {
       <span i18n="@@catalogueWorkspaceBack">Back to Catalogue records</span>
     }

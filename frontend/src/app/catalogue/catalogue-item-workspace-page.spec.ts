@@ -118,6 +118,31 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.textContent).toContain('Guided model');
     (fixture.componentInstance as unknown as { back(): void }).back();
     expect(router.navigateByUrl).toHaveBeenCalledWith('/catalogue/items/item-a');
+    routeQuery.next(convertToParamMap({ return: '/catalogue/items/item-a' }));
+    fixture.detectChanges();
+    expect(root.querySelector('#workspace-file')).toBeNull();
+    expect(root.textContent).toContain('Publish this model image');
+  });
+
+  it('opens the current selected candidate ahead of a past completed Quick Publish', async () => {
+    const workspaceMedia = mediaApi();
+    const currentReview = review();
+    currentReview.media_history.unshift({
+      source: 'catalogue_media',
+      id: 'previous-media',
+      status: 'approved',
+      content_sha256: 'b'.repeat(64),
+      url: '/media/previous.jpg',
+    });
+    workspaceMedia.getIllustrationReviewItem.mockReturnValue(of(currentReview));
+    workspaceMedia.getLatestQuickPublishIntent.mockReturnValue(
+      of(quickIntent({ status: 'published', catalogue_media_id: 'previous-media' })),
+    );
+    await render({ mediaOverride: workspaceMedia });
+    const root = fixture.nativeElement as HTMLElement;
+    expect(workspaceMedia.getForReview).toHaveBeenCalledExactlyOnceWith('media-a');
+    expect(root.textContent).toContain('Publish this model image');
+    expect(root.querySelector('#workspace-file')).toBeNull();
   });
 
   it('does not open an upload form for a Reviewer deep link', async () => {

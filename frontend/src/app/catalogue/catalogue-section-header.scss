@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.taxonomy-header {
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--ov-space-4) var(--ov-space-5);
+  justify-content: start;
+}
+
+.taxonomy-logo {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  height: clamp(6.5rem, 11vw, 8rem);
+  justify-content: start;
+  max-width: 100%;
+  width: clamp(11rem, 24vw, 16rem);
+}
+
+.taxonomy-logo img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.taxonomy-header-copy {
+  flex: 1 1 min(100%, 16rem);
+  min-width: 0;
+}
+
+.taxonomy-title {
+  align-items: center;
+  display: flex;
+  gap: var(--ov-space-2);
+}
+
+.taxonomy-title h1 {
+  overflow-wrap: anywhere;
+}
+
+.logo-credit {
+  font-size: var(--ov-text-sm);
+  margin-block: var(--ov-space-2) 0;
+}

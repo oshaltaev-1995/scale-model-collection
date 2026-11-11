@@ -333,6 +333,7 @@ export interface CatalogueMediaSubmission {
   reviewed_at: string | null;
   duplicate_of_id: string | null;
   is_primary: boolean;
+  is_selected?: boolean | null;
   upload_expires_at: string;
   created_at: string;
   derivatives: CatalogueMediaDerivative[];

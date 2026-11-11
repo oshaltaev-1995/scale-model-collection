@@ -34,7 +34,10 @@ test('ordinary owner moves from one to selected to All and retains truthful navi
   await setTheme(page, 'light');
   await expect(page.getByRole('link', { name: 'R3E browser A2', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'R3E browser A20', exact: true })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Change', exact: true }).click();
+  await page
+    .locator('#collection')
+    .getByRole('button', { name: 'Choose Collections', exact: true })
+    .click();
   await expect(page.getByRole('heading', { name: 'Choose Collections' })).toBeVisible();
   await expectNoOverflow(page);
   await capture(page, '01-scope-chooser-en-light-1440.png');
@@ -55,7 +58,10 @@ test('ordinary owner moves from one to selected to All and retains truthful navi
   await expectNoOverflow(page);
   await capture(page, '02-selected-two-en-dark-768.png');
 
-  await page.getByRole('button', { name: 'Change', exact: true }).click();
+  await page
+    .locator('#collection')
+    .getByRole('button', { name: 'Choose Collections', exact: true })
+    .click();
   await page.locator('input[name="scopeMode"][value="all"]').check();
   await page.getByRole('button', { name: 'Apply scope' }).click();
   await expect(page.getByRole('link', { name: 'R3E browser A200', exact: true })).toBeVisible();
@@ -291,12 +297,18 @@ async function assertObsoleteSelectedResponseIsFenced(
       // The old XHR may be cancelled when the applied scope changes.
     }
   });
-  await page.getByRole('button', { name: 'Change', exact: true }).click();
+  await page
+    .locator('#collection')
+    .getByRole('button', { name: 'Choose Collections', exact: true })
+    .click();
   await page.locator(`[data-collection-id="${fixture.secondCollectionId}"]`).check();
   await page.getByRole('button', { name: 'Apply scope' }).click();
   const heldRequest = await intercepted;
   const terminal = requestTerminal(page, heldRequest);
-  await page.getByRole('button', { name: 'Change', exact: true }).click();
+  await page
+    .locator('#collection')
+    .getByRole('button', { name: 'Choose Collections', exact: true })
+    .click();
   await page.locator('input[name="scopeMode"][value="all"]').check();
   await page.getByRole('button', { name: 'Apply scope' }).click();
   await expect(page.getByRole('link', { name: 'R3E browser A200', exact: true })).toBeVisible();

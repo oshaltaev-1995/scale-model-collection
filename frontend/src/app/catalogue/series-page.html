@@ -4,9 +4,13 @@
       <li><a routerLink="/catalogue" i18n="@@catalogueBrowseTitle">Catalogue</a></li>
       @if (series(); as row) {
         <li>
-          <a [routerLink]="['/catalogue/manufacturers', row.manufacturer.id]">{{
-            row.manufacturer.name
-          }}</a>
+          <a
+            [routerLink]="[
+              '/catalogue/manufacturers',
+              row.manufacturer.public_slug || row.manufacturer.id,
+            ]"
+            >{{ row.manufacturer.display_name || row.manufacturer.name }}</a
+          >
         </li>
       }
     </ol>
@@ -16,48 +20,36 @@
   } @else if (error()) {
     <p class="inline-error" role="alert">{{ error() }}</p>
   } @else if (series(); as row) {
-    <header class="taxonomy-header ui-page-header">
-      @if (row.series.logo_url) {
-        <img [src]="row.series.logo_url" [alt]="row.series.name" />
+    <app-catalogue-section-header
+      [title]="row.series.display_name || row.series.name"
+      [logo]="row.series"
+    >
+      <p eyebrow class="ui-eyebrow">{{ row.manufacturer.display_name || row.manufacturer.name }}</p>
+      @if (row.series.description) {
+        <p>{{ row.series.description }}</p>
       }
-      <div>
-        <p class="ui-eyebrow">{{ row.manufacturer.name }}</p>
-        <h1>{{ row.series.display_name || row.series.name }}</h1>
-        @if (row.series.description) {
-          <p>{{ row.series.description }}</p>
+      <ul class="taxonomy-facts">
+        <li>{{ releaseStateLabel(row.series.release_state) }}</li>
+        <li>{{ completenessLabel(row.series.catalogue_completeness) }}</li>
+        @if (
+          releasePeriodLabel(
+            row.series.release_start,
+            row.series.release_end,
+            row.series.release_date_precision
+          );
+          as releasePeriod
+        ) {
+          <li><span i18n="@@catalogueReleasePeriod">Release period:</span> {{ releasePeriod }}</li>
         }
-        @if (row.series.logo_source_url) {
-          <p class="logo-credit">
-            <a [href]="row.series.logo_source_url" target="_blank" rel="noopener noreferrer">
-              {{ row.series.logo_attribution || logoSourceLabel }}
-            </a>
-          </p>
+        @if (
+          row.series.expected_item_count !== null && row.series.expected_item_count !== undefined
+        ) {
+          <li i18n="@@catalogueExpectedComposition">
+            Expected composition: {{ row.series.expected_item_count }}
+          </li>
         }
-        <ul class="taxonomy-facts">
-          <li>{{ releaseStateLabel(row.series.release_state) }}</li>
-          <li>{{ completenessLabel(row.series.catalogue_completeness) }}</li>
-          @if (
-            releasePeriodLabel(
-              row.series.release_start,
-              row.series.release_end,
-              row.series.release_date_precision
-            );
-            as releasePeriod
-          ) {
-            <li>
-              <span i18n="@@catalogueReleasePeriod">Release period:</span> {{ releasePeriod }}
-            </li>
-          }
-          @if (
-            row.series.expected_item_count !== null && row.series.expected_item_count !== undefined
-          ) {
-            <li i18n="@@catalogueExpectedComposition">
-              Expected composition: {{ row.series.expected_item_count }}
-            </li>
-          }
-        </ul>
-      </div>
-    </header>
+      </ul>
+    </app-catalogue-section-header>
     @if (progress(); as seriesProgress) {
       <section class="series-progress ui-surface" aria-labelledby="series-progress-title">
         <div>

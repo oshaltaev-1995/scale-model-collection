@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
-import { of } from 'rxjs';
+import { ActivatedRoute, provideRouter } from '@angular/router';
+import { of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueMediaPage } from './media-page';
@@ -15,6 +15,7 @@ describe('CatalogueMediaPage', () => {
     createUploadIntent: ReturnType<typeof vi.fn>;
     finalize: ReturnType<typeof vi.fn>;
     withdraw: ReturnType<typeof vi.fn>;
+    selectCandidate: ReturnType<typeof vi.fn>;
     errorMessage: ReturnType<typeof vi.fn>;
   };
 
@@ -24,11 +25,13 @@ describe('CatalogueMediaPage', () => {
       createUploadIntent: vi.fn(),
       finalize: vi.fn(),
       withdraw: vi.fn(),
+      selectCandidate: vi.fn(),
       errorMessage: vi.fn(() => 'Could not submit image'),
     };
     await TestBed.configureTestingModule({
       imports: [CatalogueMediaPage],
       providers: [
+        provideRouter([]),
         { provide: CatalogueMediaService, useValue: api },
         {
           provide: CatalogueAuthoringService,
@@ -93,5 +96,70 @@ describe('CatalogueMediaPage', () => {
     expect(root.querySelector('option[value="generated"]')).not.toBeNull();
     expect(root.querySelector<HTMLSelectElement>('[name="rightsBasis"]')?.value).toBe('generated');
     expect(root.querySelector<HTMLTextAreaElement>('[name="evidenceNote"]')?.required).toBe(true);
+  });
+
+  it('shows the selected candidate and its next step after selection and reopening', async () => {
+    const original = {
+      id: 'original',
+      target: { id: 'catalogue-a', manufacturer: 'Тантал', name: 'ВАЗ-2102' },
+      status: 'approved',
+      rights_basis: 'own_work',
+      derivatives: [],
+      is_primary: true,
+      is_selected: true,
+    };
+    const replacement = {
+      ...original,
+      id: 'replacement',
+      is_primary: false,
+      is_selected: false,
+      review_reason: 'Owner Quick Publish authorization 12345678-1234-1234-1234-123456789abc',
+    };
+    const selected = { ...replacement, is_selected: true };
+    const page = (items: object[]) => ({ items, page: 1, page_size: 20, total: 2 });
+    const refresh = new Subject<ReturnType<typeof page>>();
+    api.listMine
+      .mockReturnValueOnce(of(page([original, replacement])))
+      .mockReturnValueOnce(refresh)
+      .mockReturnValue(of(page([{ ...original, is_selected: false }, selected])));
+    api.selectCandidate.mockReturnValue(of(selected));
+
+    fixture.destroy();
+    fixture = TestBed.createComponent(CatalogueMediaPage);
+    fixture.detectChanges();
+    const rows = () => Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('li'));
+    expect(rows()[0].textContent).toContain('Candidate selected');
+    expect(rows()[1].textContent).not.toContain('Owner Quick Publish authorization');
+    expect(rows()[1].querySelector('app-info-disclosure')).not.toBeNull();
+    const selectButton = Array.from(rows()[1].querySelectorAll('button')).find(
+      (button) => button.textContent?.trim() === 'Select this candidate',
+    );
+    expect(selectButton).toBeDefined();
+    selectButton!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const assertSelectedReplacement = () => {
+      expect(rows()[0].textContent).toContain('Select this candidate');
+      expect(rows()[1].textContent).toContain('Candidate selected');
+      expect(rows()[1].textContent).not.toContain('Select this candidate');
+      expect(rows()[1].querySelector('a')?.getAttribute('href')).toBe(
+        '/catalogue/manage/items/catalogue-a?candidate=replacement&return=%2Fcatalogue%2Fmedia',
+      );
+    };
+    expect(api.selectCandidate).toHaveBeenCalledExactlyOnceWith('replacement');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Candidate selected. Confirm that this image matches the model before publishing.',
+    );
+    assertSelectedReplacement();
+    refresh.error(new Error('Temporary refresh error'));
+    fixture.detectChanges();
+    assertSelectedReplacement();
+
+    fixture.destroy();
+    fixture = TestBed.createComponent(CatalogueMediaPage);
+    fixture.detectChanges();
+    assertSelectedReplacement();
   });
 });

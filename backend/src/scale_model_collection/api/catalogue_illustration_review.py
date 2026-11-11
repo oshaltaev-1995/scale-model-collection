@@ -100,7 +100,7 @@ class IllustrationItemResponse(BaseModel):
     id: UUID
     name: str
     display_name_ru: str | None
-    editorial_state: Literal["draft", "published", "archived"]
+    editorial_state: Literal["draft", "published", "archived", "deleted"]
     article_number: str | None
     issue_number: str | None
     manufacturer_id: UUID

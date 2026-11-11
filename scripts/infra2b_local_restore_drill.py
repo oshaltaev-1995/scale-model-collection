@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
-CURRENT_REVISION = "20261108_0077"
+CURRENT_REVISION = "20261111_0078"
 HISTORICAL_REVISION = "20261103_0076"
 LOCAL_BACKUP_REPOSITORY = "s3:http://backup-storage:3900/p713-backup/restic"
 LOCAL_BACKUP_REGION = "garage"
@@ -506,7 +506,7 @@ def _current_restore(root: Path) -> dict[str, object]:
             )
         )
         if backup.get("alembic_revision") != CURRENT_REVISION:
-            raise RuntimeError("current INFRA-2B backup metadata is not 0077")
+            raise RuntimeError(f"current INFRA-2B backup metadata is not {CURRENT_REVISION}")
 
         contradiction = environment | {
             "P713_EXPECTED_ALEMBIC_REVISION": HISTORICAL_REVISION
@@ -524,7 +524,7 @@ def _current_restore(root: Path) -> dict[str, object]:
         )
         if "backup schema revision is unsupported" not in conflict:
             raise RuntimeError(
-                "0076/0077 contradiction did not fail at backup metadata"
+                f"{HISTORICAL_REVISION}/{CURRENT_REVISION} contradiction did not fail at backup metadata"
             )
         restore_untouched = _restore_db_query(
             compose,
@@ -676,7 +676,7 @@ def _historical_restore(root: Path) -> dict[str, object]:
         )
         if sentinel_after != sentinel_before:
             raise RuntimeError(
-                "historical synthetic record changed during 0076 -> 0077 migration"
+                f"historical synthetic record changed during {HISTORICAL_REVISION} -> {CURRENT_REVISION} migration"
             )
         r7_objects = _restore_db_query(
             compose,

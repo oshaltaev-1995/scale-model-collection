@@ -266,7 +266,7 @@ async def get_catalogue_exchange_offers(
     limit: Annotated[int, Query(ge=1, le=48)] = 12,
 ) -> PublicExchangeOfferPage:
     resolved = await resolve_catalogue_item(session, catalogue_item_id)
-    if resolved is None:
+    if resolved is None or resolved[0].editorial_state == "deleted":
         raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
     catalogue_item, _path = resolved
     before_created_at, before_id = _cursor_or_error(cursor)

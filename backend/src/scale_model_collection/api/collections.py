@@ -353,6 +353,7 @@ class ItemResponse(BaseModel):
     id: UUID
     collection_id: UUID
     catalogue_item_id: UUID | None
+    catalogue_link_state: Literal["deleted"] | None = None
     name: str
     lifecycle_status: str
     holding_role: str
@@ -558,6 +559,7 @@ def _item_response(
         id=item.id,
         collection_id=item.collection_id,
         catalogue_item_id=item.catalogue_item_id,
+        catalogue_link_state=projection.catalogue_link_state,
         name=item.name,
         lifecycle_status=item.lifecycle_status,
         holding_role=item.holding_role,
@@ -1180,11 +1182,13 @@ async def create_item(
         )
         if payload.catalogue_item_id is not None:
             catalogue_item = await session.scalar(
-                select(CatalogueItem).where(
+                select(CatalogueItem)
+                .where(
                     CatalogueItem.id == payload.catalogue_item_id,
                     CatalogueItem.editorial_state == "published",
                     CatalogueItem.merged_into_id.is_(None),
                 )
+                .with_for_update(read=True)
             )
             if catalogue_item is None:
                 raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
@@ -1369,7 +1373,7 @@ async def set_item_catalogue_link(
         resolved_catalogue_item_id = payload.catalogue_item_id
         if payload.catalogue_item_id is not None:
             resolved = await resolve_catalogue_item(session, payload.catalogue_item_id, lock=True)
-            if resolved is None:
+            if resolved is None or resolved[0].editorial_state == "deleted":
                 raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_422_UNPROCESSABLE_CONTENT)
             resolved_catalogue_item_id = resolved[0].id
             await clear_catalogue_match_dismissal(

@@ -611,6 +611,19 @@ async def delete_wishlist_item(wishlist_id: UUID, auth: UnsafeAuth, session: DBS
         row.deleted_at = row.deleted_at or utcnow()
 
 
+async def _catalogue_id_for_conversion(
+    session: DBSession, catalogue_item_id: UUID | None
+) -> UUID | None:
+    if catalogue_item_id is None:
+        return None
+    catalogue_state = await session.scalar(
+        select(CatalogueItem.editorial_state)
+        .where(CatalogueItem.id == catalogue_item_id)
+        .with_for_update(read=True)
+    )
+    return None if catalogue_state == "deleted" else catalogue_item_id
+
+
 @router.post("/wishlist/{wishlist_id}/convert", response_model=WishlistConversionResponse)
 async def convert_wishlist_item(
     wishlist_id: UUID,
@@ -654,12 +667,15 @@ async def convert_wishlist_item(
                 ).scalar_one_or_none()
                 if existing_item is None:
                     raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-                if row.catalogue_item_id is not None:
-                    if existing_item.catalogue_item_id not in (None, row.catalogue_item_id):
+                catalogue_item_id = await _catalogue_id_for_conversion(
+                    session, row.catalogue_item_id
+                )
+                if catalogue_item_id is not None:
+                    if existing_item.catalogue_item_id not in (None, catalogue_item_id):
                         raise auth_error(
                             "WISHLIST_CATALOGUE_ITEM_MISMATCH", status.HTTP_409_CONFLICT
                         )
-                    existing_item.catalogue_item_id = row.catalogue_item_id
+                    existing_item.catalogue_item_id = catalogue_item_id
                 row.fulfilled_at = utcnow()
                 row.fulfilled_collection_item_id = existing_item.id
                 audit(
@@ -719,7 +735,9 @@ async def convert_wishlist_item(
             item = CollectionItem(
                 owner_user_id=auth.user.id,
                 collection_id=target.id,
-                catalogue_item_id=row.catalogue_item_id,
+                catalogue_item_id=await _catalogue_id_for_conversion(
+                    session, row.catalogue_item_id
+                ),
                 name=row.name,
                 lifecycle_status=LifecycleStatus.OWNED,
                 holding_role=payload.holding_role or "collection",

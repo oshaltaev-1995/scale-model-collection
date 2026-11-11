@@ -225,3 +225,39 @@ async def test_owner_can_publish_a_direct_manufacturer_item_without_a_series(
     assert detail.status_code == 200
     assert detail.json()["series"] == []
     assert detail.json()["item_count"] == 1
+
+    manufacturer_path = f"/api/v1/catalogue/authoring/manufacturers/{manufacturer['id']}"
+    archive_payload = {"expected_lock_version": manufacturer["lock_version"] + 1}
+    blocked = await client.post(
+        f"{manufacturer_path}/archive", headers=headers, json=archive_payload
+    )
+    assert blocked.status_code == 409
+    assert blocked.json()["detail"] == {
+        "code": "CATALOGUE_PUBLISHED_CHILDREN_EXIST",
+        "published_series_count": 0,
+        "published_direct_item_count": 1,
+    }
+
+    item_path = f"/api/v1/catalogue/authoring/items/{item['id']}"
+    archived = await client.post(
+        f"{item_path}/archive",
+        headers=headers,
+        json={"expected_lock_version": item["lock_version"] + 1},
+    )
+    assert archived.status_code == 200 and archived.json()["deleted_at"] is None
+    republished = await client.post(
+        f"{item_path}/publish",
+        headers=headers,
+        json={"expected_lock_version": archived.json()["lock_version"]},
+    )
+    assert republished.status_code == 200
+    removed = await client.post(
+        f"{item_path}/delete",
+        headers=headers,
+        json={"expected_lock_version": republished.json()["lock_version"]},
+    )
+    assert removed.status_code == 200 and removed.json()["deleted_at"] is not None
+    assert removed.json()["id"] == item["id"]
+    assert (
+        await client.post(f"{manufacturer_path}/archive", headers=headers, json=archive_payload)
+    ).status_code == 200

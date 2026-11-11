@@ -197,6 +197,7 @@ async def _current_subjects(
             select(CatalogueItem).where(
                 CatalogueItem.id.in_(catalogue_ids),
                 CatalogueItem.merged_into_id.is_(None),
+                CatalogueItem.editorial_state != "deleted",
             )
         )
     }

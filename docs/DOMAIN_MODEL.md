@@ -367,11 +367,18 @@ source fact. It is not a canonical Item price and is never inferred from article
 The required `CatalogueItem.manufacturer_id` remains a primary/reference display manufacturer, not
 an exhaustive immutable history. Series remains manufacturer-scoped and is not a Saratov umbrella.
 
-A `CataloguePresentationGroup` is a source-controlled read projection, not a persisted domain
-entity. Its exact ordered Item membership may present a reviewed historical lineage across real
-manufacturers and production periods without changing Catalogue identity, Series ownership,
-article evidence, production assignments, or provenance. Membership never propagates by shared
-prototype or media target.
+A `CataloguePresentationGroup` uses persisted `CataloguePresentationGroupItem` rows for ordered
+Item membership across manufacturers and production periods. The source-controlled Saratov cohort
+records the initial reviewed 52 identities. An Owner may add, remove or reorder exact Item IDs in
+the live presentation. Manufacturer and Series ownership, article evidence, production
+assignments, provenance and media authorization remain separate. Membership never propagates by
+shared prototype or media target.
+
+Owner logical removal of a Catalogue Item records the terminal editorial state and removal time.
+Public Catalogue reads and new links require an eligible published record. Existing personal links
+retain their UUID and expose the deleted reference state to the item owner. Catalogue dependencies,
+including media, provenance and publication history, remain available to their authorized
+administrative readers. The physical item's data and media stay under its own lifecycle.
 
 All evidence rows retain SourceRecord/fact provenance. Composite foreign keys ensure referenced
 Variants and ArticleAssignments belong to the same Item. `CollectionItem.catalogue_item_id` remains
@@ -1161,8 +1168,9 @@ Lock the immutable approved operation, verify it is not already applied, create 
 17. Original media remains private and canonical storage uses internal keys.
 18. Real-outcome removal is archive-first; explicit owned `mistaken_entry` correction alone may use
     recoverable deletion without disposition/archive, and nothing is automatically deleted.
-19. Catalogue links are optional, removable, and non-authoritative; Catalogue never gates a physical
-    Item and Catalogue deletion sets the link to `NULL`.
+19. Catalogue links are optional, removable and non-authoritative. The physical Item remains
+    independent. Owner logical Catalogue removal preserves existing links with a deleted reference
+    state. The foreign key's physical-deletion fallback remains `ON DELETE SET NULL`.
 20. Disposition does not auto-archive; archive accepts only terminal lifecycle states.
 21. Voiding the active disposition restores `owned`, the prior holding role, and clears archive.
 22. Current valuation excludes voided and superseded rows and is selected per currency.

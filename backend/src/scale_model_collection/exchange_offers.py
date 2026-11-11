@@ -55,6 +55,7 @@ def public_exchange_offer_predicates() -> tuple[ColumnElement[bool], ...]:
         CollectionItem.visibility == ResourceVisibility.PUBLIC,
         CollectionItem.catalogue_item_id.is_not(None),
         CatalogueItem.merged_into_id.is_(None),
+        CatalogueItem.editorial_state != "deleted",
         User.status == UserStatus.ACTIVE,
         User.deleted_at.is_(None),
         PublicProfile.status == PublicProfileStatus.ACTIVE,
@@ -84,7 +85,11 @@ def exchange_offer_eligibility(
         reason = ExchangeOfferReason.ITEM_PRIVATE
     elif item.catalogue_item_id is None:
         reason = ExchangeOfferReason.CATALOGUE_LINK_MISSING
-    elif catalogue_item is None or catalogue_item.merged_into_id is not None:
+    elif (
+        catalogue_item is None
+        or catalogue_item.merged_into_id is not None
+        or catalogue_item.editorial_state == "deleted"
+    ):
         reason = ExchangeOfferReason.CATALOGUE_ITEM_UNAVAILABLE
     elif owner.status != UserStatus.ACTIVE or owner.deleted_at is not None:
         reason = ExchangeOfferReason.OWNER_UNAVAILABLE

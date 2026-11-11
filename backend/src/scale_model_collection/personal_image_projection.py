@@ -19,7 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.config import Settings
-from scale_model_collection.models import CollectionItem, Media, MediaDerivative
+from scale_model_collection.models import CatalogueItem, CollectionItem, Media, MediaDerivative
 from scale_model_collection.storage import ObjectStorage, ReadGrant, StorageError
 
 DisplayImageSource = Literal["personal", "catalogue"]
@@ -50,6 +50,7 @@ class OwnerPersonalMediaSummaryResponse(BaseModel):
 
 
 class OwnerImageProjectionResponse(BaseModel):
+    catalogue_link_state: Literal["deleted"] | None = None
     display_image: OwnerDisplayImageResponse | None = None
     display_delivery_state: DisplayDeliveryState = "none"
     personal_media_state: PersonalMediaState = "none"
@@ -155,9 +156,28 @@ async def owner_image_projections(
             failed_count=sum(row[0].processing_status == "failed" for row in item_rows),
         )
 
+    linked_catalogue_ids = {
+        item.catalogue_item_id for item in items if item.catalogue_item_id is not None
+    }
+    deleted_catalogue_ids = (
+        set(
+            await session.scalars(
+                select(CatalogueItem.id).where(
+                    CatalogueItem.id.in_(linked_catalogue_ids),
+                    CatalogueItem.editorial_state == "deleted",
+                )
+            )
+        )
+        if linked_catalogue_ids
+        else set()
+    )
     catalogue_rows = await approved_primary_rows(
         session,
-        list(dict.fromkeys(catalogue_item_ids)),
+        list(
+            dict.fromkeys(
+                item_id for item_id in catalogue_item_ids if item_id not in deleted_catalogue_ids
+            )
+        ),
         derivative_kind=derivative_kind,
     )
 
@@ -192,6 +212,9 @@ async def owner_image_projections(
     for item in items:
         summary = summaries[item.id]
         personal_state = _personal_state(summary)
+        link_state: Literal["deleted"] | None = (
+            "deleted" if item.catalogue_item_id in deleted_catalogue_ids else None
+        )
         if (personal := selected_personal.get(item.id)) is not None:
             media, derivative = personal
             grant = (
@@ -200,6 +223,7 @@ async def owner_image_projections(
                 else None
             )
             result[item.id] = OwnerImageProjectionResponse(
+                catalogue_link_state=link_state,
                 display_image=OwnerDisplayImageResponse(
                     source="personal",
                     media_id=media.id,
@@ -227,6 +251,7 @@ async def owner_image_projections(
             media, derivative = catalogue
             grant = grants.get(("catalogue", media.id, derivative.storage_key))
             result[item.id] = OwnerImageProjectionResponse(
+                catalogue_link_state=link_state,
                 display_image=OwnerDisplayImageResponse(
                     source="catalogue",
                     media_id=media.id,
@@ -248,6 +273,7 @@ async def owner_image_projections(
             continue
 
         result[item.id] = OwnerImageProjectionResponse(
+            catalogue_link_state=link_state,
             personal_media_state=personal_state,
             personal_media_summary=summary,
         )

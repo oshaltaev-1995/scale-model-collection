@@ -328,7 +328,11 @@ class CommunityLinkResolverRegistry:
                 .join(
                     CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id
                 )
-                .where(CatalogueItem.id.in_(survivor_ids), CatalogueItem.merged_into_id.is_(None))
+                .where(
+                    CatalogueItem.id.in_(survivor_ids),
+                    CatalogueItem.merged_into_id.is_(None),
+                    CatalogueItem.editorial_state != "deleted",
+                )
             )
         ).all()
         survivor_context = {item.id: (item, maker) for item, maker in rows}

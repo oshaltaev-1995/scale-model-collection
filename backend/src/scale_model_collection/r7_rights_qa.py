@@ -1250,6 +1250,7 @@ async def validate_r7_packet_eligibility(
         or not owner.is_owner_admin
         or item is None
         or item.merged_into_id is not None
+        or (require_current_job and item.editorial_state == "deleted")
         or item_facts_fingerprint(item) != job.expected_item_facts_fingerprint
     ):
         raise R7EligibilityError("resource_scope_denied")

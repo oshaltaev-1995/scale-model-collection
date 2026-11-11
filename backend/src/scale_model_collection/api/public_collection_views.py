@@ -222,7 +222,11 @@ async def _catalogue_projections(
             .outerjoin(CatalogueBrand, CatalogueBrand.id == CatalogueItem.brand_id)
             .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
             .outerjoin(CatalogueScale, CatalogueScale.id == CatalogueItem.scale_id)
-            .where(CatalogueItem.id.in_(catalogue_ids), CatalogueItem.merged_into_id.is_(None))
+            .where(
+                CatalogueItem.id.in_(catalogue_ids),
+                CatalogueItem.merged_into_id.is_(None),
+                CatalogueItem.editorial_state != "deleted",
+            )
         )
     ).all()
     settings = cast(Settings, request.app.state.settings)

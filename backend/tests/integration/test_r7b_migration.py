@@ -19,10 +19,10 @@ async def test_r7b_fresh_upgrade_has_one_head_and_no_schema_drift() -> None:
         assert upgrade.returncode == 0, upgrade.stderr
         heads = await _alembic(database_url, "heads")
         assert heads.returncode == 0, heads.stderr
-        assert heads.stdout.strip() == "20261108_0077 (head)"
+        assert heads.stdout.strip() == "20261111_0078 (head)"
         current = await _alembic(database_url, "current")
         assert current.returncode == 0, current.stderr
-        assert current.stdout.strip() == "20261108_0077 (head)"
+        assert current.stdout.strip() == "20261111_0078 (head)"
         drift = await _alembic(database_url, "check")
         assert drift.returncode == 0, drift.stderr
         assert "No new upgrade operations detected" in drift.stdout
@@ -174,6 +174,6 @@ async def test_r7b_upgrades_0071_preserves_data_enforces_constraints_and_round_t
         assert reupgraded.returncode == 0, reupgraded.stderr
         current = await _alembic(database_url, "current")
         assert current.returncode == 0, current.stderr
-        assert current.stdout.strip() == "20261108_0077 (head)"
+        assert current.stdout.strip() == "20261111_0078 (head)"
         drift = await _alembic(database_url, "check")
         assert drift.returncode == 0, drift.stderr

@@ -268,6 +268,7 @@ def _timeline_selects(item_id: UUID, families: tuple[TimelineFamily, ...]) -> li
             "catalogue.authoring.item_updated": "record.authoring_updated",
             "catalogue.authoring.catalogueitem_published": "record.published",
             "catalogue.authoring.catalogueitem_archived": "record.archived",
+            "catalogue.authoring.catalogueitem_deleted": "record.deleted",
         }
         rows.append(
             _event(

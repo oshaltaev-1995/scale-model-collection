@@ -214,6 +214,7 @@ def _effective_statement() -> Select[tuple[SocialActivity]]:
                     CatalogueContribution.resulting_catalogue_item_id
                     == SocialActivity.catalogue_item_id,
                     CatalogueItem.merged_into_id.is_(None),
+                    CatalogueItem.editorial_state != "deleted",
                 ),
             ),
         )

@@ -1976,8 +1976,12 @@ class CatalogueItem(TimestampMixin, Base):
             name="ck_catalogue_items_merge_shape",
         ),
         CheckConstraint(
-            "editorial_state IN ('draft', 'published', 'archived')",
+            "editorial_state IN ('draft', 'published', 'archived', 'deleted')",
             name="ck_catalogue_items_editorial_state",
+        ),
+        CheckConstraint(
+            "(editorial_state = 'deleted') = (deleted_at IS NOT NULL)",
+            name="ck_catalogue_items_deletion_shape",
         ),
         CheckConstraint("lock_version >= 1", name="ck_catalogue_items_lock_version"),
         CheckConstraint("display_order >= 0", name="ck_catalogue_items_display_order"),
@@ -2030,6 +2034,7 @@ class CatalogueItem(TimestampMixin, Base):
     lock_version: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"))
     display_order: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     article_number: Mapped[str | None] = mapped_column(String(100))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     issue_number: Mapped[str | None] = mapped_column(String(64))
     prototype_model: Mapped[str | None] = mapped_column(String(200))
     colour_name: Mapped[str | None] = mapped_column(String(100))

@@ -22,6 +22,9 @@ from scale_model_collection.api.catalogue_contributions import (
     reviewer_router as catalogue_reviewer_router,
 )
 from scale_model_collection.api.catalogue_exports import router as catalogue_exports_router
+from scale_model_collection.api.catalogue_group_authoring import (
+    router as catalogue_group_authoring_router,
+)
 from scale_model_collection.api.catalogue_illustration_review import (
     router as catalogue_illustration_review_router,
 )
@@ -186,6 +189,7 @@ def create_app(
     app.include_router(account_router)
     app.include_router(catalogue_router)
     app.include_router(catalogue_authoring_router)
+    app.include_router(catalogue_group_authoring_router)
     app.include_router(catalogue_exports_router)
     app.include_router(catalogue_contributor_router)
     app.include_router(catalogue_reviewer_router)

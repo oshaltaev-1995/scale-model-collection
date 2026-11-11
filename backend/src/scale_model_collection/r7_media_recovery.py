@@ -1549,6 +1549,7 @@ class R7FoundationRepository:
         if (
             item is None
             or item.merged_into_id is not None
+            or item.editorial_state == "deleted"
             or item_facts_fingerprint(item) != job.expected_item_facts_fingerprint
         ):
             raise R7Conflict("packet_item_facts_stale")

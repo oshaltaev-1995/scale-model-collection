@@ -141,7 +141,7 @@ async def test_r7h1_downgrade_rejects_nonvisual_packet_without_reinterpretation(
         assert "nonvisual packet evidence cannot be reinterpreted" in downgrade.stderr
         current = await _alembic(database_url, "current")
         assert current.returncode == 0
-        assert current.stdout.strip() == "20261108_0077 (head)"
+        assert current.stdout.strip() == "20261108_0077"
 
         database = Database(database_url)
         async with database.sessions() as session:

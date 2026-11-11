@@ -12,7 +12,10 @@ from sqlalchemy import delete, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
-from scale_model_collection.catalogue_content_revisions import publish_scope_revision
+from scale_model_collection.catalogue_content_revisions import (
+    lock_item_presentation_groups,
+    publish_scope_revision,
+)
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_media import approved_primary_rows, review_fingerprint
 from scale_model_collection.catalogue_search import (
@@ -43,7 +46,6 @@ from scale_model_collection.models import (
     CatalogueMediaQuickPublishIntent,
     CatalogueMediaStatus,
     CatalogueMerge,
-    CataloguePresentationGroup,
     CataloguePresentationGroupItem,
     CataloguePriceEvidence,
     CatalogueProductionAssignment,
@@ -188,7 +190,11 @@ async def duplicate_candidates(
     """Return exact deterministic hints; never a merge decision."""
 
     target_context = await _context(session, item_id)
-    if target_context is None or target_context[0].merged_into_id is not None:
+    if (
+        target_context is None
+        or target_context[0].merged_into_id is not None
+        or target_context[0].editorial_state == "deleted"
+    ):
         raise CatalogueMergeError("CATALOGUE_MERGE_ITEM_UNAVAILABLE")
     target, target_manufacturer, _target_brand, target_series, _target_scale = target_context
     rows = cast(
@@ -200,6 +206,7 @@ async def duplicate_candidates(
                     .where(
                         CatalogueItem.id != target.id,
                         CatalogueItem.merged_into_id.is_(None),
+                        CatalogueItem.editorial_state != "deleted",
                         CatalogueItem.manufacturer_id == target.manufacturer_id,
                     )
                     .order_by(CatalogueItem.normalized_name, CatalogueItem.id)
@@ -257,7 +264,11 @@ async def duplicate_candidates(
 
 async def merge_item(session: AsyncSession, *, item_id: UUID) -> CatalogueMergeCandidate:
     context = await _context(session, item_id)
-    if context is None or context[0].merged_into_id is not None:
+    if (
+        context is None
+        or context[0].merged_into_id is not None
+        or context[0].editorial_state == "deleted"
+    ):
         raise CatalogueMergeError("CATALOGUE_MERGE_ITEM_UNAVAILABLE")
     item, manufacturer, brand, series, scale = context
     aliases = await _aliases_by_item(session, [item.id])
@@ -286,6 +297,7 @@ async def search_merge_items(
                     _context_statement()
                     .where(
                         CatalogueItem.merged_into_id.is_(None),
+                        CatalogueItem.editorial_state != "deleted",
                         catalogue_search_predicate(normalized),
                     )
                     .order_by(
@@ -967,6 +979,11 @@ async def build_merge_preview(
     survivor_context = cast(CatalogueContext, contexts[survivor_item_id])
     duplicate_context = cast(CatalogueContext, contexts[duplicate_item_id])
     if (
+        survivor_context[0].editorial_state == "deleted"
+        or duplicate_context[0].editorial_state == "deleted"
+    ):
+        raise CatalogueMergeError("CATALOGUE_MERGE_ITEM_UNAVAILABLE")
+    if (
         survivor_context[0].merged_into_id is not None
         or duplicate_context[0].merged_into_id is not None
     ):
@@ -1322,7 +1339,7 @@ async def execute_catalogue_merge(
             select(CatalogueItem)
             .where(CatalogueItem.id.in_([survivor_item_id, duplicate_item_id]))
             .order_by(CatalogueItem.id)
-            .with_for_update()
+            .with_for_update(key_share=True)
         )
     )
     if len(locked_items) != 2:
@@ -1355,6 +1372,7 @@ async def execute_catalogue_merge(
     if survivor_item.merged_into_id is not None:
         raise CatalogueMergeError("CATALOGUE_MERGE_SURVIVOR_OBSOLETE")
 
+    groups = await lock_item_presentation_groups(session, [survivor_item_id, duplicate_item_id])
     plan = await build_merge_preview(
         session,
         survivor_item_id=survivor_item_id,
@@ -1373,19 +1391,7 @@ async def execute_catalogue_merge(
                 str(item.series_id or item.manufacturer_id),
             )
         )
-    group_keys = list(
-        await session.scalars(
-            select(CataloguePresentationGroup.key)
-            .join(CataloguePresentationGroupItem)
-            .where(
-                CataloguePresentationGroupItem.catalogue_item_id.in_(
-                    [survivor_item_id, duplicate_item_id]
-                )
-            )
-            .order_by(CataloguePresentationGroup.key)
-        )
-    )
-    affected_scopes.update(("presentation_group", key) for key in group_keys)
+    affected_scopes.update(("presentation_group", group.key) for group in groups)
 
     await session.execute(
         text(
@@ -1489,6 +1495,8 @@ async def execute_catalogue_merge(
     now = utcnow()
     duplicate_item.merged_into_id = survivor_item_id
     duplicate_item.merged_at = now
+    for group in groups:
+        group.lock_version += 1
     for scope_kind, scope_key in sorted(affected_scopes):
         await publish_scope_revision(
             session,

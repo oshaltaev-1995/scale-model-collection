@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import func, select
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.api.catalogue_group_authoring import change_group_member
 from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_content_revisions import (
@@ -37,6 +38,7 @@ from scale_model_collection.security import utcnow
 
 router = APIRouter(prefix="/api/v1/catalogue/authoring", tags=["catalogue-authoring"])
 EditorialState = Literal["draft", "published", "archived"]
+ItemEditorialState = Literal["draft", "published", "archived", "deleted"]
 
 
 class VersionedMutation(BaseModel):
@@ -158,6 +160,7 @@ class ItemCreate(BaseModel):
     release_date: date | None = None
     display_order: int = Field(default=0, ge=0)
     aliases: list[str] = Field(default_factory=list, max_length=50)
+    presentation_group_key: str | None = Field(default=None, min_length=1, max_length=200)
 
 
 class ItemUpdate(VersionedMutation):
@@ -195,9 +198,10 @@ class ItemResponse(BaseModel):
     colour_name: str | None
     release_date: date | None
     display_order: int
-    editorial_state: EditorialState
+    editorial_state: ItemEditorialState
     published_at: datetime | None
     archived_at: datetime | None
+    deleted_at: datetime | None
     lock_version: int
     aliases: list[str] = Field(default_factory=list)
 
@@ -227,16 +231,48 @@ def _clean(value: str | None) -> str | None:
 
 
 async def _locked(session: DBSession, model: Any, row_id: UUID, expected: int) -> Any:
-    row = await session.scalar(select(model).where(model.id == row_id).with_for_update())
+    # Item revisions can reference other already-locked items via foreign keys.
+    row = await session.scalar(
+        select(model).where(model.id == row_id).with_for_update(key_share=model is CatalogueItem)
+    )
     if row is None:
         raise auth_error("CATALOGUE_AUTHORING_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    _require_version(row, expected)
+    return row
+
+
+def _require_version(row: Any, expected: int) -> None:
     if row.lock_version != expected:
         raise auth_error(
             "CATALOGUE_AUTHORING_VERSION_CONFLICT",
             status.HTTP_409_CONFLICT,
             lock_version=row.lock_version,
         )
-    return row
+
+
+def _require_editable_item(item: CatalogueItem) -> None:
+    if item.merged_into_id is not None:
+        raise auth_error("CATALOGUE_AUTHORING_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    if item.editorial_state == "deleted":
+        raise auth_error("CATALOGUE_ITEM_DELETED", status.HTTP_409_CONFLICT)
+
+
+async def _require_published_parents(
+    session: DBSession, manufacturer_id: UUID, series_id: UUID | None = None
+) -> None:
+    # Every child publisher locks series before manufacturer. Parent archive owns the same
+    # row before counting public children, so the state and dependency checks serialize.
+    if series_id is not None:
+        series = await session.get(
+            CatalogueSeries, series_id, with_for_update=True, populate_existing=True
+        )
+        if series is None or series.editorial_state != "published":
+            raise auth_error("CATALOGUE_PARENT_NOT_PUBLISHED", status.HTTP_409_CONFLICT)
+    maker = await session.get(
+        CatalogueManufacturer, manufacturer_id, with_for_update=True, populate_existing=True
+    )
+    if maker is None or maker.editorial_state != "published":
+        raise auth_error("CATALOGUE_PARENT_NOT_PUBLISHED", status.HTTP_409_CONFLICT)
 
 
 def _audit(
@@ -544,7 +580,9 @@ async def create_item(
     payload: ItemCreate, request: Request, auth: OwnerAdminUnsafeAuth, session: DBSession
 ) -> ItemResponse:
     name, normalized = normalize_catalogue_name(payload.name)
-    values = payload.model_dump(exclude={"name", "display_name_ru", "aliases"})
+    values = payload.model_dump(
+        exclude={"name", "display_name_ru", "aliases", "presentation_group_key"}
+    )
     display_ru = _clean(payload.display_name_ru)
     async with session.begin():
         maker = await session.get(CatalogueManufacturer, payload.manufacturer_id)
@@ -576,6 +614,14 @@ async def create_item(
         session.add(row)
         await session.flush()
         await _append_aliases(session, row.id, payload.aliases)
+        if payload.presentation_group_key is not None:
+            await change_group_member(
+                session,
+                key=payload.presentation_group_key,
+                item=row,
+                request=request,
+                auth=auth,
+            )
         _audit(request, session, auth, row, "item_created")
     return await _item_response(session, row)
 
@@ -590,6 +636,7 @@ async def update_item(
 ) -> ItemResponse:
     async with session.begin():
         row = await _locked(session, CatalogueItem, row_id, payload.expected_lock_version)
+        _require_editable_item(row)
         old_scope = (
             "series" if row.series_id else "manufacturer",
             str(row.series_id or row.manufacturer_id),
@@ -625,6 +672,10 @@ async def update_item(
         if "scale_id" in values and values["scale_id"] is not None:
             if await session.get(CatalogueScale, values["scale_id"]) is None:
                 raise auth_error("CATALOGUE_SCALE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        if row.editorial_state == "published" and (
+            target_manufacturer_id != row.manufacturer_id or target_series_id != row.series_id
+        ):
+            await _require_published_parents(session, target_manufacturer_id, target_series_id)
         image_identity_changed = any(
             key in values and values[key] != getattr(row, key)
             for key in ("prototype_model", "colour_name")
@@ -685,44 +736,53 @@ async def _state_change(
 ) -> BaseModel:
     async with session.begin():
         row = await _locked(session, model, row_id, payload.expected_lock_version)
+        if isinstance(row, CatalogueItem):
+            _require_editable_item(row)
         if target == "published":
             if isinstance(row, CatalogueSeries):
-                maker = await session.get(CatalogueManufacturer, row.manufacturer_id)
-                if maker is None or maker.editorial_state != "published":
-                    raise auth_error("CATALOGUE_PARENT_NOT_PUBLISHED", status.HTTP_409_CONFLICT)
+                await _require_published_parents(session, row.manufacturer_id)
             if isinstance(row, CatalogueItem):
-                maker = await session.get(CatalogueManufacturer, row.manufacturer_id)
-                series_row = (
-                    await session.get(CatalogueSeries, row.series_id) if row.series_id else None
-                )
-                if (
-                    maker is None
-                    or maker.editorial_state != "published"
-                    or (
-                        row.series_id
-                        and (series_row is None or series_row.editorial_state != "published")
-                    )
-                ):
-                    raise auth_error("CATALOGUE_PARENT_NOT_PUBLISHED", status.HTTP_409_CONFLICT)
+                await _require_published_parents(session, row.manufacturer_id, row.series_id)
             row.editorial_state = "published"
             row.published_at = row.published_at or utcnow()
             row.archived_at = None
         else:
-            if not isinstance(row, CatalogueItem):
-                child = (
-                    CatalogueSeries.manufacturer_id == row.id
-                    if isinstance(row, CatalogueManufacturer)
-                    else CatalogueItem.series_id == row.id
+            if isinstance(row, CatalogueManufacturer):
+                series_count = await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueSeries)
+                    .where(
+                        CatalogueSeries.manufacturer_id == row.id,
+                        CatalogueSeries.editorial_state == "published",
+                    )
                 )
-                child_model = (
-                    CatalogueSeries if isinstance(row, CatalogueManufacturer) else CatalogueItem
+                direct_item_count = await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueItem)
+                    .where(
+                        CatalogueItem.manufacturer_id == row.id,
+                        CatalogueItem.series_id.is_(None),
+                        CatalogueItem.merged_into_id.is_(None),
+                        CatalogueItem.editorial_state == "published",
+                    )
                 )
-                if await session.scalar(
-                    select(child_model.id)
-                    .where(child, child_model.editorial_state == "published")
-                    .limit(1)
-                ):
-                    raise auth_error("CATALOGUE_PUBLISHED_CHILDREN_EXIST", status.HTTP_409_CONFLICT)
+                if series_count or direct_item_count:
+                    raise auth_error(
+                        "CATALOGUE_PUBLISHED_CHILDREN_EXIST",
+                        status.HTTP_409_CONFLICT,
+                        published_series_count=series_count or 0,
+                        published_direct_item_count=direct_item_count or 0,
+                    )
+            elif isinstance(row, CatalogueSeries) and await session.scalar(
+                select(CatalogueItem.id)
+                .where(
+                    CatalogueItem.series_id == row.id,
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
+                .limit(1)
+            ):
+                raise auth_error("CATALOGUE_PUBLISHED_CHILDREN_EXIST", status.HTTP_409_CONFLICT)
             row.editorial_state = "archived"
             row.archived_at = utcnow()
         row.lock_version += 1
@@ -840,3 +900,31 @@ async def archive_item(
             CatalogueItem, ItemResponse, row_id, payload, request, auth, session, "archived"
         ),
     )
+
+
+@router.post("/items/{row_id}/delete", response_model=ItemResponse)
+async def delete_item(
+    row_id: UUID,
+    payload: VersionedMutation,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+) -> ItemResponse:
+    """Withdraw one exact record permanently from public use and retain its references."""
+
+    async with session.begin():
+        row = await session.scalar(
+            select(CatalogueItem)
+            .where(CatalogueItem.id == row_id, CatalogueItem.merged_into_id.is_(None))
+            .with_for_update(key_share=True)
+        )
+        if row is None:
+            raise auth_error("CATALOGUE_AUTHORING_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        if row.editorial_state != "deleted":
+            _require_version(row, payload.expected_lock_version)
+            row.editorial_state = "deleted"
+            row.deleted_at = utcnow()
+            row.lock_version += 1
+            await _publish_revision(session, row, auth.user.id)
+            _audit(request, session, auth, row, "catalogueitem_deleted")
+    return await _item_response(session, row)

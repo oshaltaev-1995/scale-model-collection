@@ -1100,15 +1100,16 @@ async def list_catalogue_manufacturer_groups(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueManufacturerGroupPage:
-    landing_manufacturer_ids: dict[str, UUID] = {}
-    deagostini_id = await session.scalar(
-        select(CatalogueManufacturer.id).where(
-            CatalogueManufacturer.normalized_name == "deagostini",
-            CatalogueManufacturer.editorial_state == "published",
+    maker_groups = {"deagostini": "deagostini", "наш автопром": "nash-avtoprom"}
+    landing_manufacturer_ids = {
+        maker_groups[name]: maker_id
+        for name, maker_id in await session.execute(
+            select(CatalogueManufacturer.normalized_name, CatalogueManufacturer.id).where(
+                CatalogueManufacturer.normalized_name.in_(maker_groups),
+                CatalogueManufacturer.editorial_state == "published",
+            )
         )
-    )
-    if deagostini_id is not None:
-        landing_manufacturer_ids["deagostini"] = deagostini_id
+    }
     logo_targets = [("manufacturer_group", key) for key in PUBLIC_MANUFACTURER_GROUPS]
     logo_targets.extend(
         ("manufacturer", str(manufacturer_id))

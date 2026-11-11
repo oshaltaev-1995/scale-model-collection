@@ -246,7 +246,9 @@ async def _lock_exact_item(
     session: AsyncSession, intent: CatalogueMediaQuickPublishIntent
 ) -> CatalogueItem:
     item = await session.scalar(
-        select(CatalogueItem).where(CatalogueItem.id == intent.catalogue_item_id).with_for_update()
+        select(CatalogueItem)
+        .where(CatalogueItem.id == intent.catalogue_item_id)
+        .with_for_update(key_share=True)
     )
     if item is None or item.merged_into_id is not None:
         raise QuickPublishError("CATALOGUE_QUICK_PUBLISH_ITEM_CHANGED")
@@ -546,8 +548,12 @@ async def _publish_record(sessions: async_sessionmaker[AsyncSession], intent_id:
             return
         if not intent.authorize_record_publication or item.editorial_state != "draft":
             raise QuickPublishError("CATALOGUE_QUICK_PUBLISH_RECORD_AUTHORIZATION_REQUIRED")
-        maker = await session.get(CatalogueManufacturer, item.manufacturer_id)
-        series = await session.get(CatalogueSeries, item.series_id) if item.series_id else None
+        series = (
+            await session.get(CatalogueSeries, item.series_id, with_for_update=True)
+            if item.series_id
+            else None
+        )
+        maker = await session.get(CatalogueManufacturer, item.manufacturer_id, with_for_update=True)
         if (
             maker is None
             or maker.editorial_state != "published"

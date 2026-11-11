@@ -747,6 +747,7 @@ async def _context(
         or not owner.is_owner_admin
         or item is None
         or item.merged_into_id is not None
+        or (require_running_parent and item.editorial_state == "deleted")
         or item_facts_fingerprint(item) != job.expected_item_facts_fingerprint
     ):
         raise R7HandoffError("resource_scope_denied")
@@ -863,6 +864,8 @@ def _require_new_effect_context(context: _Context, *, now: datetime | None = Non
 
     if context.job.state != R7JobState.RUNNING:
         raise R7HandoffError("parent_job_phase_denied")
+    if context.item.editorial_state == "deleted":
+        raise R7HandoffError("resource_scope_denied")
     effective_now = (now or datetime.now(UTC)).astimezone(UTC)
     if context.handoff.deadline_at.astimezone(UTC) <= effective_now:
         raise R7HandoffError("handoff_deadline_exceeded")

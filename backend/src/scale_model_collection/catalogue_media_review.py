@@ -306,6 +306,8 @@ async def set_item_decision(
     )
     if item is None:
         raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_SELECTION_MISSING")
+    if item.editorial_state == "deleted":
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_ITEM_CHANGED")
     if item.lock_version != expected_item_lock_version:
         raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_ITEM_CHANGED")
     selection = (await current_selections(session, [item_id])).get(item_id)
@@ -363,9 +365,11 @@ async def select_item_media(
 ) -> CatalogueItemMediaSelection:
     """Append an explicit owner selection and retire suitability for the old bytes."""
 
-    await session.execute(
-        select(CatalogueItem.id).where(CatalogueItem.id == item_id).with_for_update()
+    item = await session.scalar(
+        select(CatalogueItem).where(CatalogueItem.id == item_id).with_for_update()
     )
+    if item is None or item.editorial_state == "deleted":
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_SELECTION_INVALID")
     media = await session.scalar(
         select(CatalogueMedia)
         .where(
@@ -1023,16 +1027,16 @@ async def cohort_item_ids(
     lock_for_publication: bool = False,
 ) -> tuple[UUID, ...]:
     async def _lock_items(item_ids: tuple[UUID, ...]) -> None:
-        if not lock_for_publication or not item_ids:
+        if not item_ids:
             return
-        # Every workflow that can change item membership or the authoritative selection locks the
-        # CatalogueItem. UUID order gives overlapping scopes one lock order and avoids a global
-        # publication lock.
+        # Scope writes lock items before their groups or taxonomy parents.
+        # Keep UUID order across overlapping scopes and permit FK references
+        # to these unchanged primary keys from another scope's revision.
         await session.execute(
             select(CatalogueItem.id)
             .where(CatalogueItem.id.in_(item_ids))
             .order_by(CatalogueItem.id)
-            .with_for_update()
+            .with_for_update(key_share=True)
         )
 
     async def _presentation_group_ids(group_id: UUID) -> tuple[UUID, ...]:
@@ -1067,16 +1071,23 @@ async def cohort_item_ids(
             CataloguePresentationGroup.key == scope_key,
             CataloguePresentationGroup.editorial_state == "published",
         )
-        if lock_for_publication:
-            statement = statement.with_for_update()
         group = await session.scalar(statement)
         if group is None:
             raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN")
         item_ids = await _presentation_group_ids(group.id)
-        await _lock_items(item_ids)
-        # Re-read after item locks. The locked group row prevents membership phantoms through its
-        # FK, while this second read observes any item transaction that committed before our lock.
-        return await _presentation_group_ids(group.id) if lock_for_publication else item_ids
+        if lock_for_publication:
+            await _lock_items(item_ids)
+            # A writer can commit while the item locks are pending. Lock the
+            # group and reject changed membership instead of locking new rows
+            # while holding a group lock another writer may need.
+            current_group = await session.scalar(statement.with_for_update())
+            if (
+                current_group is None
+                or current_group.id != group.id
+                or await _presentation_group_ids(group.id) != item_ids
+            ):
+                raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_STALE")
+        return item_ids
     if scope_kind == "series":
         try:
             series_id = UUID(scope_key)
@@ -1094,8 +1105,6 @@ async def cohort_item_ids(
                 CatalogueManufacturer.editorial_state == "published",
             )
         )
-        if lock_for_publication:
-            series_statement = series_statement.with_for_update()
         series = await session.scalar(series_statement)
         if series is None:
             raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN")
@@ -1114,8 +1123,25 @@ async def cohort_item_ids(
             )
 
         item_ids = await _series_ids()
-        await _lock_items(item_ids)
-        return await _series_ids() if lock_for_publication else item_ids
+        if lock_for_publication:
+            await _lock_items(item_ids)
+            current_series = await session.scalar(
+                series_statement.with_for_update(of=CatalogueSeries)
+            )
+            if current_series is None:
+                raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_STALE")
+            # The authoring path uses the same series-then-manufacturer order.
+            current_manufacturer = await session.scalar(
+                select(CatalogueManufacturer.id)
+                .where(
+                    CatalogueManufacturer.id == current_series.manufacturer_id,
+                    CatalogueManufacturer.editorial_state == "published",
+                )
+                .with_for_update()
+            )
+            if current_manufacturer is None or await _series_ids() != item_ids:
+                raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_STALE")
+        return item_ids
     if scope_kind == "manufacturer":
         try:
             manufacturer_id = UUID(scope_key)
@@ -1125,8 +1151,6 @@ async def cohort_item_ids(
             CatalogueManufacturer.id == manufacturer_id,
             CatalogueManufacturer.editorial_state == "published",
         )
-        if lock_for_publication:
-            manufacturer_statement = manufacturer_statement.with_for_update()
         manufacturer = await session.scalar(manufacturer_statement)
         if manufacturer is None:
             raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN")
@@ -1145,8 +1169,12 @@ async def cohort_item_ids(
             )
 
         item_ids = await _manufacturer_ids()
-        await _lock_items(item_ids)
-        return await _manufacturer_ids() if lock_for_publication else item_ids
+        if lock_for_publication:
+            await _lock_items(item_ids)
+            current_manufacturer = await session.scalar(manufacturer_statement.with_for_update())
+            if current_manufacturer is None or await _manufacturer_ids() != item_ids:
+                raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_STALE")
+        return item_ids
     raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_KIND_INVALID")
 
 

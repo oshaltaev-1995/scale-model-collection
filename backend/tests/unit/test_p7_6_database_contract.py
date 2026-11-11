@@ -92,7 +92,7 @@ def test_restore_and_foundation_smokes_track_the_repository_alembic_head(
     backend_root = Path(__file__).resolve().parents[2]
     target, _scripts = alembic_graph(backend_root)
     smoke = run_path(str(backend_root.parent / "scripts" / operator_script))
-    assert EXPECTED_RELEASE_SCHEMA_HEAD == "20261108_0077"
+    assert EXPECTED_RELEASE_SCHEMA_HEAD == "20261111_0078"
     assert smoke["CURRENT_REVISION"] == target == EXPECTED_RELEASE_SCHEMA_HEAD
 
 
@@ -110,35 +110,35 @@ def test_operational_schema_head_rejects_stale_missing_and_multiple_heads(tmp_pa
     _revision(versions / "0076.py", revision="20261103_0076", down_revision=None)
 
     assert repository_alembic_heads(backend_root) == ("20261103_0076",)
-    with pytest.raises(RuntimeError, match="expected=20261108_0077 actual=20261103_0076"):
+    with pytest.raises(RuntimeError, match="expected=20261111_0078 actual=20261103_0076"):
         require_expected_repository_head(backend_root)
 
     _revision(
-        versions / "0077.py",
-        revision="20261108_0077",
+        versions / "0078.py",
+        revision="20261111_0078",
         down_revision="20261103_0076",
     )
-    assert require_expected_repository_head(backend_root) == "20261108_0077"
+    assert require_expected_repository_head(backend_root) == "20261111_0078"
 
     _revision(versions / "branch.py", revision="branch_head", down_revision="20261103_0076")
     with pytest.raises(RuntimeError, match="exactly one repository Alembic head"):
         require_expected_repository_head(backend_root)
 
 
-def test_operational_database_current_requires_exact_0077() -> None:
-    assert require_expected_database_current("20261108_0077 (head)\n") == "20261108_0077"
+def test_operational_database_current_requires_exact_release_head() -> None:
+    assert require_expected_database_current("20261111_0078 (head)\n") == "20261111_0078"
     for stale in (
         "20261103_0076 (head)\n",
-        "20261103_0076\n20261108_0077 (head)\n",
+        "20261103_0076\n20261111_0078 (head)\n",
         "",
     ):
-        with pytest.raises(RuntimeError, match="expected=20261108_0077"):
+        with pytest.raises(RuntimeError, match="expected=20261111_0078"):
             require_expected_database_current(stale)
 
 
 def test_operational_database_current_rejects_an_additional_named_revision() -> None:
     with pytest.raises(RuntimeError, match="exactly one database Alembic revision"):
-        require_expected_database_current("20261108_0077 (head)\nbranch_head (head)\n")
+        require_expected_database_current("20261111_0078 (head)\nbranch_head (head)\n")
 
 
 def test_operational_repository_head_rejects_a_missing_parent(tmp_path: Path) -> None:
@@ -146,8 +146,8 @@ def test_operational_repository_head_rejects_a_missing_parent(tmp_path: Path) ->
     versions = backend_root / "alembic" / "versions"
     versions.mkdir(parents=True)
     _revision(
-        versions / "0077.py",
-        revision="20261108_0077",
+        versions / "0078.py",
+        revision="20261111_0078",
         down_revision="20261103_0076",
     )
 

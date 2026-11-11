@@ -166,11 +166,11 @@ reviewed alias manifest, not fuzzy matching or globally rewritten identity keys.
 reconciler locks and verifies each exact Catalogue identity, appends only missing aliases in one
 transaction, and is idempotent.
 
-Recovery 3B adds a read-only, manifest-backed Catalogue presentation group for the 52-record
-Saratov historical lineage. It is an exact ordered UUID projection used only by browse filtering;
-it does not create a CatalogueSeries, merge manufacturers, alter provenance, or infer membership
-from a shared prototype or illustration target. The runtime registry is source-controlled and a
-parity test pins it to the owner-reviewed cohort manifest.
+Recovery 3B established the 52-record Saratov historical lineage. The source-controlled registry
+and parity test preserve that initial reviewed cohort. The current browse projection reads
+persisted ordered membership. Owner authoring can explicitly add, remove or reorder a record in
+that membership. Series ownership, manufacturer identity, provenance and publication evidence
+remain independent of group membership.
 
 ### Catalogue ingestion and staging
 

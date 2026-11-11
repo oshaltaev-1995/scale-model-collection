@@ -18,6 +18,27 @@ from scale_model_collection.models import (
 from scale_model_collection.security import utcnow
 
 
+async def lock_item_presentation_groups(
+    session: AsyncSession, item_ids: list[UUID]
+) -> list[CataloguePresentationGroup]:
+    """Serialize membership changes, item lifecycle changes, and merge snapshots."""
+
+    return list(
+        await session.scalars(
+            select(CataloguePresentationGroup)
+            .where(
+                CataloguePresentationGroup.id.in_(
+                    select(CataloguePresentationGroupItem.presentation_group_id).where(
+                        CataloguePresentationGroupItem.catalogue_item_id.in_(item_ids)
+                    )
+                )
+            )
+            .order_by(CataloguePresentationGroup.key)
+            .with_for_update()
+        )
+    )
+
+
 async def publish_scope_revision(
     session: AsyncSession,
     scope_kind: str,
@@ -28,6 +49,12 @@ async def publish_scope_revision(
 ) -> CatalogueContentRevision | None:
     """Publish the current membership without mutating an earlier snapshot."""
 
+    if scope_kind == "presentation_group":
+        await session.scalar(
+            select(CataloguePresentationGroup.id)
+            .where(CataloguePresentationGroup.key == scope_key)
+            .with_for_update()
+        )
     now = utcnow()
     active = await session.scalar(
         select(CatalogueContentRevision)
@@ -123,22 +150,16 @@ async def publish_item_scope_revisions(
 ) -> None:
     """Publish every current membership projection affected by one Catalogue item."""
 
+    # Item rows are locked by callers before group rows. Take the group locks
+    # before revision locks, including the item's own manufacturer/series scope.
+    groups = await lock_item_presentation_groups(session, [item.id])
     await publish_scope_revision(
         session,
         "series" if item.series_id else "manufacturer",
         str(item.series_id or item.manufacturer_id),
         actor_id,
     )
-    group_keys = list(
-        await session.scalars(
-            select(CataloguePresentationGroup.key)
-            .join(CataloguePresentationGroupItem)
-            .where(
-                CataloguePresentationGroupItem.catalogue_item_id == item.id,
-                CataloguePresentationGroup.editorial_state == "published",
-            )
-            .order_by(CataloguePresentationGroup.key)
-        )
-    )
-    for key in group_keys:
-        await publish_scope_revision(session, "presentation_group", key, actor_id)
+    for group in groups:
+        group.lock_version += 1
+        if group.editorial_state == "published":
+            await publish_scope_revision(session, "presentation_group", group.key, actor_id)

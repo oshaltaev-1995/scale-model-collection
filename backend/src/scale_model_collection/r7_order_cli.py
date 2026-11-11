@@ -254,7 +254,7 @@ async def prepare_exact_order(database: Database, request: R7OrderRequest) -> di
             .with_for_update()
             .execution_options(populate_existing=True)
         )
-        if item is None or item.merged_into_id is not None:
+        if item is None or item.merged_into_id is not None or item.editorial_state == "deleted":
             raise R7AuthorityDenied("catalogue_item_unavailable")
         facts = item_facts_fingerprint(item)
 

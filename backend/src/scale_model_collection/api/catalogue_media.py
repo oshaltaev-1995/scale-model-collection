@@ -338,7 +338,7 @@ async def _canonical_item(
         resolved = await resolve_catalogue_item(session, item_id, lock=lock)
     except CatalogueMergeError as exc:
         raise CatalogueMediaError("CATALOGUE_MEDIA_ITEM_NOT_FOUND") from exc
-    if resolved is None:
+    if resolved is None or resolved[0].editorial_state == "deleted":
         raise CatalogueMediaError("CATALOGUE_MEDIA_ITEM_NOT_FOUND")
     item, path = resolved
     return item, item_id if len(path) > 1 else None

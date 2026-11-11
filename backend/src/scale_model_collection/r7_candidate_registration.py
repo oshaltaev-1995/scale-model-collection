@@ -469,7 +469,11 @@ class R7CandidateRegistrationService:
             ):
                 raise R7CandidateRegistrationError("registration_parent_state_invalid")
             item = await session.get(CatalogueItem, command.catalogue_item_id)
-            if item is None or item.merged_into_id is not None:
+            if (
+                item is None
+                or item.merged_into_id is not None
+                or (item.editorial_state == "deleted" and not historical_replay)
+            ):
                 raise R7CandidateRegistrationError("registration_scope_denied")
             if (
                 item_facts_fingerprint(item) != command.expected_item_facts_fingerprint
@@ -585,7 +589,7 @@ class R7CandidateRegistrationService:
             ):
                 raise R7CandidateRegistrationError("output_already_registered")
             item = await session.get(CatalogueItem, command.catalogue_item_id)
-            if item is None or item.merged_into_id is not None:
+            if item is None or item.merged_into_id is not None or item.editorial_state == "deleted":
                 raise R7CandidateRegistrationError("registration_scope_denied")
             current_facts = item_facts_fingerprint(item)
             if (
@@ -721,7 +725,7 @@ class R7CandidateRegistrationService:
         item = await session.get(CatalogueItem, command.catalogue_item_id, with_for_update=True)
         if owner is None or owner.status != UserStatus.ACTIVE or not owner.is_owner_admin:
             raise R7CandidateRegistrationError("registration_scope_denied")
-        if item is None or item.merged_into_id is not None:
+        if item is None or item.merged_into_id is not None or item.editorial_state == "deleted":
             raise R7CandidateRegistrationError("registration_scope_denied")
         if item_facts_fingerprint(item) != command.expected_item_facts_fingerprint:
             raise R7CandidateRegistrationError("item_facts_stale")

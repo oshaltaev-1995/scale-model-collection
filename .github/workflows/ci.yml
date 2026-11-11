@@ -80,7 +80,21 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - name: Install and verify Playwright Chromium
+        run: |
+          npx playwright install chromium
+          node --input-type=module <<'JS'
+          import { chromium } from '@playwright/test';
+          const browser = await chromium.launch({ headless: true, timeout: 30000 });
+          try {
+            const page = await browser.newPage();
+            await page.setContent('<title>Chromium ready</title>');
+            if (await page.title() !== 'Chromium ready') throw new Error('Chromium launch check failed');
+            console.log(`Playwright Chromium ${browser.version()} launched successfully`);
+          } finally {
+            await browser.close();
+          }
+          JS
       - name: Run isolated Playwright journey with the real R1B Catalogue fixture
         run: make e2e
         working-directory: .

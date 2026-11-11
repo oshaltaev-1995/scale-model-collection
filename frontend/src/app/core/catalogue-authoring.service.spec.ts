@@ -94,6 +94,8 @@ describe('CatalogueAuthoringService', () => {
     service.removePresentationMembership(group, record.id).subscribe();
     const remove = http.expectOne(`${url}?expected_lock_version=7`);
     expect(remove.request.method).toBe('DELETE');
+    expect(remove.request.body).toEqual({});
+    expect(remove.request.detectContentTypeHeader()).toBe('application/json');
     remove.flush({ ...group, lock_version: 8, member_position: null });
   });
 

@@ -201,6 +201,7 @@ export class CatalogueAuthoringService {
     itemId: string,
   ): Observable<CataloguePresentationGroup> {
     return this.http.delete<CataloguePresentationGroup>(this.membershipUrl(group.key, itemId), {
+      body: {},
       params: { expected_lock_version: group.lock_version },
     });
   }

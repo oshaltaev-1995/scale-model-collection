@@ -648,11 +648,32 @@ async def update_item(
         target_series_id = values.get("series_id", row.series_id)
         if target_manufacturer_id is None:
             raise auth_error("CATALOGUE_MANUFACTURER_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-        maker = await session.get(CatalogueManufacturer, target_manufacturer_id)
+        lock_parents = row.editorial_state == "published" and (
+            target_manufacturer_id != row.manufacturer_id or target_series_id != row.series_id
+        )
+        # A taxonomy edit can move a published model into a draft series. Lock
+        # destinations in publication order to serialize cohort and archive checks.
+        target_series = (
+            await session.get(
+                CatalogueSeries,
+                target_series_id,
+                with_for_update=lock_parents,
+                populate_existing=lock_parents,
+            )
+            if target_series_id is not None
+            else None
+        )
+        maker = await session.get(
+            CatalogueManufacturer,
+            target_manufacturer_id,
+            with_for_update=lock_parents,
+            populate_existing=lock_parents,
+        )
         if maker is None:
             raise auth_error("CATALOGUE_MANUFACTURER_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        if lock_parents and target_series_id is None and maker.editorial_state == "archived":
+            raise auth_error("CATALOGUE_PARENT_NOT_PUBLISHED", status.HTTP_409_CONFLICT)
         if target_series_id is not None:
-            target_series = await session.get(CatalogueSeries, target_series_id)
             if target_series is None or target_series.manufacturer_id != target_manufacturer_id:
                 raise auth_error("CATALOGUE_SERIES_INVALID", status.HTTP_409_CONFLICT)
             target_issue = values.get("issue_number", row.issue_number)
@@ -672,10 +693,6 @@ async def update_item(
         if "scale_id" in values and values["scale_id"] is not None:
             if await session.get(CatalogueScale, values["scale_id"]) is None:
                 raise auth_error("CATALOGUE_SCALE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-        if row.editorial_state == "published" and (
-            target_manufacturer_id != row.manufacturer_id or target_series_id != row.series_id
-        ):
-            await _require_published_parents(session, target_manufacturer_id, target_series_id)
         image_identity_changed = any(
             key in values and values[key] != getattr(row, key)
             for key in ("prototype_model", "colour_name")

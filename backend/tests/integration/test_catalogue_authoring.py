@@ -239,6 +239,33 @@ async def test_owner_can_publish_a_direct_manufacturer_item_without_a_series(
     }
 
     item_path = f"/api/v1/catalogue/authoring/items/{item['id']}"
+    destination = await client.post(
+        "/api/v1/catalogue/authoring/manufacturers",
+        headers=headers,
+        json={"name": "Archived destination maker"},
+    )
+    assert destination.status_code == 201
+    destination_data = destination.json()
+    archived_destination = await client.post(
+        f"/api/v1/catalogue/authoring/manufacturers/{destination_data['id']}/archive",
+        headers=headers,
+        json={"expected_lock_version": destination_data["lock_version"]},
+    )
+    assert archived_destination.status_code == 200
+    reparent_denied = await client.patch(
+        item_path,
+        headers=headers,
+        json={
+            "expected_lock_version": item["lock_version"] + 1,
+            "manufacturer_id": destination_data["id"],
+        },
+    )
+    assert reparent_denied.status_code == 409
+    assert reparent_denied.json()["detail"]["code"] == "CATALOGUE_PARENT_NOT_PUBLISHED"
+    original = (await client.get(item_path, headers=headers)).json()
+    assert original["manufacturer_id"] == manufacturer["id"] and original["series_id"] is None
+    assert original["lock_version"] == item["lock_version"] + 1
+
     archived = await client.post(
         f"{item_path}/archive",
         headers=headers,

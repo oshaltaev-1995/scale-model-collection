@@ -136,6 +136,11 @@ async def test_r7h1_downgrade_rejects_nonvisual_packet_without_reinterpretation(
         graph = await _text_only_packet(database)
         await database.dispose()
 
+        # The fixture uses the current ORM. Commit the historical starting revision
+        # separately so a rejected downgrade leaves the database at exactly 0077.
+        at_0077 = await _alembic(database_url, "downgrade", "20261108_0077")
+        assert at_0077.returncode == 0, at_0077.stderr
+
         downgrade = await _alembic(database_url, "downgrade", "20261103_0076")
         assert downgrade.returncode != 0
         assert "nonvisual packet evidence cannot be reinterpreted" in downgrade.stderr

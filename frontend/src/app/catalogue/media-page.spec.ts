@@ -162,4 +162,53 @@ describe('CatalogueMediaPage', () => {
     fixture.detectChanges();
     assertSelectedReplacement();
   });
+
+  it('continues polling another upload after selection supersedes a pending poll response', () => {
+    const ready = {
+      id: 'ready',
+      target: { id: 'catalogue-a', manufacturer: 'Тантал', name: 'ВАЗ-2102' },
+      status: 'approved',
+      derivatives: [],
+      is_selected: false,
+    };
+    const processing = { ...ready, id: 'processing', status: 'processing' };
+    const selected = { ...ready, is_selected: true };
+    const page = (items: object[]) => ({ items, page: 1, page_size: 20, total: 2 });
+    const obsoletePoll = new Subject<ReturnType<typeof page>>();
+    api.listMine
+      .mockReturnValueOnce(of(page([ready, processing])))
+      .mockReturnValueOnce(obsoletePoll)
+      .mockReturnValueOnce(of(page([selected, processing])))
+      .mockReturnValueOnce(of(page([selected, { ...processing, status: 'pending_review' }])));
+    api.selectCandidate.mockReturnValue(of(selected));
+
+    vi.useFakeTimers();
+    try {
+      // This is the same poll entry used after a successful upload.
+      (
+        fixture.componentInstance as unknown as { loadSubmissions(poll: boolean): void }
+      ).loadSubmissions(true);
+      fixture.detectChanges();
+      vi.advanceTimersByTime(1500);
+
+      const root = fixture.nativeElement as HTMLElement;
+      const select = Array.from(root.querySelectorAll('.submission-list button')).find(
+        (button): button is HTMLButtonElement =>
+          button instanceof HTMLButtonElement &&
+          button.textContent?.trim() === 'Select this candidate',
+      );
+      expect(select).toBeDefined();
+      select!.click();
+      obsoletePoll.next(page([ready, processing]));
+      vi.advanceTimersByTime(1500);
+      fixture.detectChanges();
+      expect(root.textContent).toContain('Pending review');
+      expect(root.textContent).toContain('Candidate selected');
+      expect(api.listMine).toHaveBeenCalledTimes(5);
+      vi.advanceTimersByTime(1500);
+      expect(api.listMine).toHaveBeenCalledTimes(5);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

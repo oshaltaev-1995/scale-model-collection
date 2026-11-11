@@ -54,6 +54,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   protected rightsConfirmed = false;
   private clientRequestId: string | null = null;
   private pollTimer?: ReturnType<typeof setTimeout>;
+  private pollingSubmissions = false;
   private submissionsRequest?: Subscription;
 
   ngOnInit(): void {
@@ -277,6 +278,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
 
   private loadSubmissions(poll = false): void {
     if (this.destroyRef.destroyed) return;
+    this.pollingSubmissions ||= poll;
     if (this.pollTimer) clearTimeout(this.pollTimer);
     this.submissionsRequest?.unsubscribe();
     this.loading.set(true);
@@ -286,10 +288,10 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
       .subscribe({
         next: (page) => {
           this.submissions.set(page.items);
-          if (
-            poll &&
-            page.items.some((row) => ['quarantined', 'processing'].includes(row.status))
-          ) {
+          this.pollingSubmissions &&= page.items.some((row) =>
+            ['quarantined', 'processing'].includes(row.status),
+          );
+          if (this.pollingSubmissions) {
             this.pollTimer = setTimeout(() => this.loadSubmissions(true), 1500);
           }
         },

@@ -42,7 +42,10 @@ class CatalogueGalleryGrants {
 }
 
 @Component({
-  selector: 'app-catalogue-gallery-image',
+  // The existing span is the image frame, including the native image's aspect ratio.
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'span[appCatalogueGalleryImage]',
+  exportAs: 'catalogueGalleryImage',
   imports: [CatalogueMediaPlaceholder],
   template: `
     @let delivery = state();
@@ -65,9 +68,6 @@ class CatalogueGalleryGrants {
     }
   `,
   styles: `
-    :host {
-      display: contents;
-    }
     img {
       width: 100%;
       height: 100%;

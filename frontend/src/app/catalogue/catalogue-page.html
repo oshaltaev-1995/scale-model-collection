@@ -202,14 +202,14 @@
       @for (item of items(); track item.id) {
         <li>
           <a class="catalogue-card" [routerLink]="['/catalogue/items', item.id]">
-            <span class="card-image">
-              <app-catalogue-gallery-image
-                #photo
-                [itemId]="item.id"
-                [initialImage]="item.primary_image"
-                [query]="itemsQuery()"
-              />
-            </span>
+            <span
+              class="card-image"
+              appCatalogueGalleryImage
+              #photo="catalogueGalleryImage"
+              [itemId]="item.id"
+              [initialImage]="item.primary_image"
+              [query]="itemsQuery()"
+            ></span>
             <span class="card-body">
               <span class="card-maker">{{ item.manufacturer.name }}</span>
               <strong>{{ item.name }}</strong>

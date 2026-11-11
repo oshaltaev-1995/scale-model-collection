@@ -207,6 +207,7 @@ describe('CataloguePage', () => {
     expect(image.getAttribute('height')).toBe('640');
     expect(image.getAttribute('loading')).toBe('lazy');
     expect(image.getAttribute('decoding')).toBe('async');
+    expect(image.parentElement?.matches('span.card-image')).toBe(true);
   });
 
   it('coalesces late card failures into one refresh of the displayed page without navigating', () => {

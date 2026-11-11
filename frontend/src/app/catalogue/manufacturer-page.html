@@ -84,16 +84,18 @@
       <ul class="item-grid">
         @for (item of items(); track item.id) {
           <li>
-            <a [routerLink]="['/catalogue/items', item.id]"
-              ><span class="image">
-                <app-catalogue-gallery-image
-                  #photo
-                  [itemId]="item.id"
-                  [initialImage]="item.primary_image"
-                  [query]="itemsQuery()" /></span
-              ><strong>{{ item.name }}</strong
-              ><small>{{ item.series?.name || item.manufacturer.name }}</small></a
-            >
+            <a [routerLink]="['/catalogue/items', item.id]">
+              <span
+                class="image"
+                appCatalogueGalleryImage
+                #photo="catalogueGalleryImage"
+                [itemId]="item.id"
+                [initialImage]="item.primary_image"
+                [query]="itemsQuery()"
+              ></span>
+              <strong>{{ item.name }}</strong>
+              <small>{{ item.series?.name || item.manufacturer.name }}</small>
+            </a>
             @if (photo.unavailable()) {
               <button type="button" (click)="photo.retry()" i18n="@@catalogueGalleryRetryImage">
                 Retry image

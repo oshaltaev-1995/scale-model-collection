@@ -5,13 +5,18 @@ from decimal import Decimal
 from typing import Annotated, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Query, Request, status
+from fastapi import APIRouter, HTTPException, Query, Request, Response, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.api.catalogue import (
+    CataloguePrimaryImageResponse,
+    Storage,
+    primary_image_projections,
+)
 from scale_model_collection.api.collections import (
     AcquisitionWrite,
     ConditionValue,
@@ -22,7 +27,10 @@ from scale_model_collection.api.collections import (
     _owned_collection,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
-from scale_model_collection.catalogue_display_names import catalogue_item_display_name
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    requested_locale,
+)
 from scale_model_collection.models import (
     Acquisition,
     CatalogueItem,
@@ -162,8 +170,17 @@ class WishlistResponse(BaseModel):
     updated_at: datetime
 
 
+class WishlistCataloguePreview(BaseModel):
+    issue_number: str | None
+    image: CataloguePrimaryImageResponse | None
+
+
+class WishlistListItemResponse(WishlistResponse):
+    catalogue_preview: WishlistCataloguePreview | None
+
+
 class WishlistPage(BaseModel):
-    items: list[WishlistResponse]
+    items: list[WishlistListItemResponse]
     page: int
     page_size: int
     total: int
@@ -341,8 +358,11 @@ def _request_id(request: Request) -> str | None:
 
 @router.get("/wishlist", response_model=WishlistPage)
 async def list_wishlist(
+    request: Request,
+    response: Response,
     auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
     state: WishlistState = "active",
     q: Annotated[str | None, Query(max_length=200)] = None,
     priority: Priority | None = None,
@@ -410,8 +430,52 @@ async def list_wishlist(
         .scalars()
         .all()
     )
+    previews: dict[UUID, WishlistCataloguePreview] = {}
+    catalogue_ids = {row.catalogue_item_id for row in rows if row.catalogue_item_id is not None}
+    if catalogue_ids:
+        catalogue_rows = list(
+            (
+                await session.execute(
+                    select(CatalogueItem, CatalogueManufacturer)
+                    .join(CatalogueManufacturer)
+                    .where(
+                        CatalogueItem.id.in_(catalogue_ids),
+                        CatalogueItem.editorial_state == "published",
+                        CatalogueItem.merged_into_id.is_(None),
+                        CatalogueManufacturer.editorial_state == "published",
+                    )
+                )
+            ).tuples()
+        )
+        images = await primary_image_projections(
+            session,
+            storage,
+            request.app.state.settings,
+            catalogue_rows,
+            derivative_kind="thumbnail",
+            locale=requested_locale(request, auth.user.preferred_locale or "en"),
+            skip_unavailable=True,
+        )
+        previews = {
+            item.id: WishlistCataloguePreview(
+                issue_number=item.issue_number, image=images.get(item.id)
+            )
+            for item, _manufacturer in catalogue_rows
+        }
+    response.headers["Cache-Control"] = "private, no-store"
     return WishlistPage(
-        items=[_wishlist_response(row) for row in rows], page=page, page_size=page_size, total=total
+        items=[
+            WishlistListItemResponse(
+                **_wishlist_response(row).model_dump(),
+                catalogue_preview=previews.get(row.catalogue_item_id)
+                if row.catalogue_item_id
+                else None,
+            )
+            for row in rows
+        ],
+        page=page,
+        page_size=page_size,
+        total=total,
     )
 
 

@@ -353,7 +353,7 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
   await secondaryActions.click();
   await expect(page.getByRole('button', { name: 'Edit' })).toBeVisible();
   await secondaryActions.click();
-  await page.getByRole('button', { name: /Convert Wishlist item .* to an owned item/ }).click();
+  await page.getByRole('button', { name: /^Add to collection: / }).click();
   await expect(
     page.getByRole('dialog', { name: 'Convert to owned item: Wanted electric bus' }),
   ).toBeVisible();

@@ -7,6 +7,7 @@ import {
   CatalogueItemReference,
   CatalogueManufacturer,
   CatalogueManufacturerGroup,
+  CataloguePrimaryImage,
   CatalogueScale,
   CatalogueSeries,
   CatalogueService,
@@ -47,8 +48,12 @@ export class WishlistPage implements OnInit, OnDestroy {
   private readonly display = inject(DisplayFormatService);
   private readonly router = inject(Router);
   private wishlistRequest?: Subscription;
+  private previewRequest?: Subscription;
   private catalogueSeriesRequest?: Subscription;
   private wishlistRequestGeneration = 0;
+  private appliedQuery?: Parameters<CollectionService['listWishlist']>[0];
+  private readonly renewedPreviewUrls = new Set<string>();
+  protected readonly failedPreviewUrls = signal<ReadonlySet<string>>(new Set());
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly items = signal<WishlistItem[]>([]);
   protected readonly state = signal<WishlistState>('active');
@@ -136,6 +141,7 @@ export class WishlistPage implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.wishlistRequestGeneration += 1;
     this.wishlistRequest?.unsubscribe();
+    this.previewRequest?.unsubscribe();
     this.catalogueSeriesRequest?.unsubscribe();
   }
 
@@ -147,17 +153,21 @@ export class WishlistPage implements OnInit, OnDestroy {
   protected load(): void {
     const requestGeneration = ++this.wishlistRequestGeneration;
     this.wishlistRequest?.unsubscribe();
+    this.previewRequest?.unsubscribe();
+    this.renewedPreviewUrls.clear();
+    this.failedPreviewUrls.set(new Set());
     this.items.set([]);
     this.total.set(0);
     this.loading.set(true);
     this.listError.set('');
+    this.appliedQuery = {
+      state: this.state(),
+      q: this.search,
+      priority: this.priorityFilter || undefined,
+      target_collection_id: this.targetFilter || undefined,
+    };
     this.wishlistRequest = this.api
-      .listWishlist({
-        state: this.state(),
-        q: this.search,
-        priority: this.priorityFilter || undefined,
-        target_collection_id: this.targetFilter || undefined,
-      })
+      .listWishlist(this.appliedQuery)
       .pipe(
         finalize(() => {
           if (requestGeneration === this.wishlistRequestGeneration) this.loading.set(false);
@@ -174,6 +184,59 @@ export class WishlistPage implements OnInit, OnDestroy {
           this.listError.set($localize`:@@wishlistLoadError:Could not load Wishlist.`);
         },
       });
+  }
+
+  protected wishlistCardMetadata(item: WishlistItem): string {
+    const issue = item.catalogue_preview?.issue_number;
+    return [
+      item.manufacturer,
+      item.scale,
+      issue ? `#${issue}` : item.model_number || item.article_number,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  }
+
+  protected onPreviewError(item: WishlistItem, image: CataloguePrimaryImage): void {
+    if (!this.items().includes(item) || this.failedPreviewUrls().has(image.url)) return;
+    this.failedPreviewUrls.update((failed) => new Set([...failed, image.url]));
+    const query = this.appliedQuery;
+    if (!query || (this.previewRequest && !this.previewRequest.closed)) return;
+    const expired = Date.parse(image.url_expires_at) <= Date.now();
+    if (this.renewedPreviewUrls.has(image.url) && !expired) return;
+
+    // Renew the displayed page, using its applied filters even while the search form is edited.
+    const generation = this.wishlistRequestGeneration;
+    this.previewRequest = this.api.listWishlist(query).subscribe({
+      next: ({ items }) => {
+        if (generation !== this.wishlistRequestGeneration) return;
+        const byId = new Map(items.map((row) => [row.id, row]));
+        const failed = new Set<string>();
+        this.renewedPreviewUrls.clear();
+        this.items.update((rows) =>
+          rows.map((row) => {
+            const refreshed = byId.get(row.id);
+            const preview =
+              refreshed?.catalogue_item_id === row.catalogue_item_id
+                ? (refreshed?.catalogue_preview ?? null)
+                : null;
+            const grant = preview?.image;
+            if (grant) {
+              this.renewedPreviewUrls.add(grant.url);
+              if (
+                this.failedPreviewUrls().has(grant.url) ||
+                Date.parse(grant.url_expires_at) <= Date.now()
+              )
+                failed.add(grant.url);
+            }
+            return { ...row, catalogue_preview: preview };
+          }),
+        );
+        this.failedPreviewUrls.set(failed);
+      },
+      // Keep the affected image as a neutral placeholder if the renewal request fails.
+      error: () => undefined,
+    });
   }
 
   protected applyFilters(): void {
@@ -466,7 +529,7 @@ export class WishlistPage implements OnInit, OnDestroy {
   }
 
   protected convertWishlistLabel(itemName: string): string {
-    return $localize`:@@convertWishlistContext:Convert Wishlist item ${itemName}:ITEM_NAME: to an owned item`;
+    return $localize`:@@convertWishlistContext:Add to collection: ${itemName}:ITEM_NAME:`;
   }
 
   protected editWishlistLabel(itemName: string): string {

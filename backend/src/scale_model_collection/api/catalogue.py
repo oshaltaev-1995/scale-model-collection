@@ -654,6 +654,7 @@ async def primary_image_projections(
     *,
     derivative_kind: Literal["thumbnail", "gallery", "detail"],
     locale: str = "en",
+    skip_unavailable: bool = False,
 ) -> dict[UUID, CataloguePrimaryImageResponse]:
     primary_rows = await approved_primary_rows(
         session,
@@ -673,12 +674,18 @@ async def primary_image_projections(
                     expires_seconds=settings.s3_read_grant_seconds,
                 )
                 for _item, _maker, _media, derivative in ordered
-            )
+            ),
+            return_exceptions=skip_unavailable,
         )
     except StorageError as exc:
         raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
-    return {
-        item.id: CataloguePrimaryImageResponse(
+    result: dict[UUID, CataloguePrimaryImageResponse] = {}
+    for (item, maker, media, derivative), grant in zip(ordered, grants, strict=True):
+        if isinstance(grant, StorageError):
+            continue
+        if isinstance(grant, BaseException):
+            raise grant
+        result[item.id] = CataloguePrimaryImageResponse(
             media_id=media.id,
             url=grant.url,
             url_expires_at=grant.expires_at,
@@ -692,8 +699,7 @@ async def primary_image_projections(
             attribution_required=media.attribution_required,
             public_attribution=media.public_attribution,
         )
-        for (item, maker, media, derivative), grant in zip(ordered, grants, strict=True)
-    }
+    return result
 
 
 def _item_statement() -> tuple[Any, Any, Any, Any]:

@@ -68,6 +68,31 @@ const catalogueItem = {
   issue_number: null,
 } as CatalogueItemReference;
 
+const exactWish: WishlistItem = {
+  ...wishlistItem,
+  id: 'catalogue-wish',
+  catalogue_item_id: catalogueItem.id,
+  series: 'A long special issue series name to keep readable',
+  manufacturer: 'Maker',
+  catalogue_preview: {
+    issue_number: '42',
+    image: {
+      media_id: 'public-image',
+      url: '/expired.webp',
+      url_expires_at: '2020-01-01T00:00:00Z',
+      media_type: 'image/webp',
+      width: 320,
+      height: 240,
+      view_type: null,
+      content_kind: 'prototype_illustration',
+      prototype_granularity: 'exact_modification',
+      alt_text: 'Exact Catalogue model',
+      attribution_required: true,
+      public_attribution: 'Public image credit',
+    },
+  },
+};
+
 interface WishlistHarness {
   catalogueManufacturerId: string;
   catalogueQuery: string;
@@ -106,6 +131,7 @@ describe('WishlistPage collection targets', () => {
     createWishlist: ReturnType<typeof vi.fn>;
     addCatalogueWishlist: ReturnType<typeof vi.fn>;
     personalSearch: ReturnType<typeof vi.fn>;
+    convertWishlist: ReturnType<typeof vi.fn>;
   };
   let catalogueApi: {
     listItems: ReturnType<typeof vi.fn>;
@@ -123,6 +149,7 @@ describe('WishlistPage collection targets', () => {
       createWishlist: vi.fn(() => of(wishlistItem)),
       addCatalogueWishlist: vi.fn(() => of({ ...wishlistItem, catalogue_item_id: 'catalogue-a' })),
       personalSearch: vi.fn(() => of({ items: [], page: 1, page_size: 50, total: 0 })),
+      convertWishlist: vi.fn(),
     };
     catalogueApi = {
       listItems: vi.fn(() => of({ items: [], page: 1, page_size: 20, total: 0 })),
@@ -200,6 +227,94 @@ describe('WishlistPage collection targets', () => {
     expect(fixture.nativeElement.querySelector('#wishlist-conversion-title').textContent).toContain(
       'Convert to owned item: Wanted tram',
     );
+  });
+
+  it('shows the exact preview, credit and series while an equally named manual wish has a placeholder', () => {
+    api.listWishlist.mockReturnValueOnce(
+      of({ items: [exactWish, wishlistItem], page: 1, page_size: 24, total: 2 }),
+    );
+    page.load();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const [linked, manual] = root.querySelectorAll('.wishlist-card');
+    expect(linked.querySelector('img')?.getAttribute('src')).toBe('/expired.webp');
+    expect(linked.textContent).toContain('Maker · 1:43 · #42');
+    expect(linked.textContent).toContain(exactWish.series);
+    expect(linked.textContent).toContain('Public image credit');
+    expect(manual.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
+    expect(manual.querySelector('.card-image > img')).toBeNull();
+    expect(catalogueApi.listItems).not.toHaveBeenCalled();
+  });
+
+  it('renews the applied Wishlist page once for simultaneous image errors and bounds retries', () => {
+    const preview = exactWish.catalogue_preview!;
+    const second = {
+      ...exactWish,
+      id: 'second-wish',
+      catalogue_item_id: 'second-catalogue-model',
+      catalogue_preview: {
+        ...preview,
+        image: { ...preview.image!, url: '/second-expired.webp' },
+      },
+    };
+    api.listWishlist.mockReturnValueOnce(
+      of({ items: [exactWish, second], page: 1, page_size: 24, total: 2 }),
+    );
+    page.load();
+    fixture.detectChanges();
+    const refreshed = new Subject<{
+      items: WishlistItem[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    api.listWishlist.mockReturnValueOnce(refreshed);
+    const root = fixture.nativeElement as HTMLElement;
+    for (const img of root.querySelectorAll('.card-image > img'))
+      img.dispatchEvent(new Event('error'));
+    expect(api.listWishlist).toHaveBeenCalledTimes(3); // initial list, explicit reload, renewal
+    expect(api.listWishlist.mock.calls[2][0]).toEqual(api.listWishlist.mock.calls[1][0]);
+    refreshed.next({
+      items: [
+        {
+          ...exactWish,
+          catalogue_preview: {
+            ...preview,
+            image: {
+              ...preview.image!,
+              url: '/renewed.webp',
+              url_expires_at: '2099-01-01T00:00:00Z',
+            },
+          },
+        },
+        { ...second, catalogue_item_id: 'changed-link' },
+      ],
+      page: 1,
+      page_size: 24,
+      total: 2,
+    });
+    refreshed.complete();
+    fixture.detectChanges();
+    const renewed = root.querySelector('.card-image > img');
+    expect(renewed?.getAttribute('src')).toBe('/renewed.webp');
+    expect(root.querySelectorAll('.card-image > img')).toHaveLength(1);
+    renewed?.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.card-image app-catalogue-media-placeholder')).toHaveLength(2);
+    expect(api.listWishlist).toHaveBeenCalledTimes(3);
+    expect(catalogueApi.listItems).not.toHaveBeenCalled();
+  });
+
+  it('opens acquisition from the card and cancels without changing the wish', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('.wishlist-card .actions .primary')!.click();
+    fixture.detectChanges();
+    const form = root.querySelector('[aria-labelledby="wishlist-conversion-title"]')!;
+    form.querySelector<HTMLButtonElement>('footer button[type="button"]')!.click();
+    fixture.detectChanges();
+    expect(root.querySelector('[role="dialog"]')).toBeNull();
+    expect(api.convertWishlist).not.toHaveBeenCalled();
+    expect(page.items()).toEqual([wishlistItem]);
   });
 
   it('keeps one primary add action in the active empty state', () => {

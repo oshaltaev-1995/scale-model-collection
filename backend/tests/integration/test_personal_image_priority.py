@@ -26,7 +26,13 @@ from scale_model_collection.database import Database
 from scale_model_collection.email import EmailCommand
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker
-from scale_model_collection.models import CatalogueItem, Media, MediaDerivative, User
+from scale_model_collection.models import (
+    CatalogueItem,
+    CatalogueMediaDerivative,
+    Media,
+    MediaDerivative,
+    User,
+)
 from scale_model_collection.storage import ReadGrant
 
 ORIGIN = "http://testserver"
@@ -188,6 +194,112 @@ def _assert_catalogue_projection(
     if "primary_media_id" in payload:
         assert payload["primary_media_id"] is None
     assert payload["primary_thumbnail_url"] is None
+
+
+@pytest.mark.integration
+async def test_wishlist_uses_only_public_previews_for_exact_links_on_the_requested_page(
+    r3b_catalogue_media_context: tuple[
+        AsyncClient, AsyncClient, Database, Settings, _CountingMemoryStorage
+    ],
+) -> None:
+    owner, other, database, settings, storage = r3b_catalogue_media_context
+    owner_headers, other_headers, owner_id, _other_id = await _authenticate(
+        r3b_catalogue_media_context
+    )
+    name = "Requested release with a published image"
+    async with database.sessions.begin() as session:
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("Wishlist release maker")
+        series = await service.create_series(maker.id, "A long series name, retained in the wish")
+        release = await service.create_item(
+            manufacturer_id=maker.id, series_id=series.id, name=name, issue_number="42"
+        )
+        release_id = release.id
+    _, media_id = await _publish_catalogue_image(
+        owner, database, settings, storage, owner_headers, name=name, existing_item_id=release_id
+    )
+    alternative_id, alternative_media_id = await _publish_catalogue_image(
+        owner, database, settings, storage, owner_headers, name="Another release", colour="red"
+    )
+    _, physical_id = await _create_physical_item(
+        owner, owner_headers, name=name, catalogue_item_id=release_id
+    )
+    await _upload_ready(
+        owner, database, settings, storage, owner_headers, physical_id, "private.jpg"
+    )
+
+    async with database.sessions.begin() as session:
+        user = await session.get(User, owner_id)
+        assert user is not None
+        user.is_owner_admin = False
+        user.is_catalogue_reviewer = False
+        thumb_key = await session.scalar(
+            select(CatalogueMediaDerivative.storage_key).where(
+                CatalogueMediaDerivative.catalogue_media_id == UUID(media_id),
+                CatalogueMediaDerivative.kind == "thumbnail",
+            )
+        )
+        assert thumb_key is not None
+
+    preferred = await owner.put(
+        f"/api/v1/wishlist/catalogue/{release_id}", headers=owner_headers, json={"priority": "high"}
+    )
+    alternative = await owner.put(
+        f"/api/v1/wishlist/catalogue/{alternative_id}", headers=owner_headers, json={}
+    )
+    manual = await owner.post("/api/v1/wishlist", headers=owner_headers, json={"name": name})
+    foreign = await other.put(
+        f"/api/v1/wishlist/catalogue/{release_id}", headers=other_headers, json={}
+    )
+    assert preferred.status_code == alternative.status_code == foreign.status_code == 200
+    assert manual.status_code == 201
+    url = "/api/v1/wishlist"
+
+    storage.read_grant_keys.clear()
+    first = await owner.get(url, params={"page_size": 1})
+    assert first.status_code == 200
+    assert first.headers["cache-control"] == "private, no-store"
+    assert first.json()["total"] == 3
+    (first_row,) = first.json()["items"]
+    assert first_row["id"] == preferred.json()["id"]
+    assert first_row["catalogue_preview"]["issue_number"] == "42"
+    assert first_row["catalogue_preview"]["image"]["media_id"] == media_id
+    assert first_row["catalogue_preview"]["image"]["url_expires_at"]
+    assert storage.read_grant_keys == [thumb_key]
+    assert (
+        not {"storage_key", "evidence_note", "private_media"}
+        & first_row["catalogue_preview"]["image"].keys()
+    )
+
+    # Missing public storage delivery affects only that preview. A matching
+    # private photo, an equal-name manual wish and another owner's wish cannot substitute it.
+    storage.objects.pop(thumb_key)
+    listed = await owner.get(url)
+    assert listed.status_code == 200
+    rows = {row["id"]: row for row in listed.json()["items"]}
+    assert set(rows) == {response.json()["id"] for response in (preferred, alternative, manual)}
+    assert rows[preferred.json()["id"]]["catalogue_preview"] == {
+        "issue_number": "42",
+        "image": None,
+    }
+    assert rows[manual.json()["id"]]["catalogue_preview"] is None
+    assert (
+        rows[alternative.json()["id"]]["catalogue_preview"]["image"]["media_id"]
+        == alternative_media_id
+    )
+
+    async with database.sessions.begin() as session:
+        item = await session.get(CatalogueItem, alternative_id)
+        assert item is not None
+        item.editorial_state = "draft"
+    hidden = await owner.get(url)
+    assert hidden.status_code == 200
+    assert (
+        next(row for row in hidden.json()["items"] if row["id"] == alternative.json()["id"])[
+            "catalogue_preview"
+        ]
+        is None
+    )
 
 
 @pytest.mark.integration

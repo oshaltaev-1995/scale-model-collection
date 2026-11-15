@@ -601,8 +601,8 @@ function wishlist(
   catalog: CatalogueItemReference[],
   { method, path, body, query }: DemoRequest,
 ) {
-  if (method === 'GET' && path.length === 1)
-    return paginate(
+  if (method === 'GET' && path.length === 1) {
+    const page = paginate(
       state.wishlist
         .filter(
           (w) =>
@@ -622,6 +622,20 @@ function wishlist(
         .sort((a, b) => b.created_at.localeCompare(a.created_at) || a.id.localeCompare(b.id)),
       query,
     );
+    const catalogueById = new Map(catalog.map((item) => [item.id, item]));
+    return {
+      ...page,
+      items: page.items.map((wish) => {
+        const ref = wish.catalogue_item_id ? catalogueById.get(wish.catalogue_item_id) : undefined;
+        return {
+          ...wish,
+          catalogue_preview: ref
+            ? { issue_number: ref.issue_number, image: ref.primary_image ?? null }
+            : null,
+        };
+      }),
+    };
+  }
   const time = now();
   const isCatalogue = method === 'PUT' && path[1] === 'catalogue' && path.length === 3;
   const ref = isCatalogue ? catalog.find((x) => x.id === path[2]) : undefined;

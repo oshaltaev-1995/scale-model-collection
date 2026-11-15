@@ -122,61 +122,77 @@
   <div class="wishlist-grid">
     @for (item of items(); track item.id) {
       <article class="wishlist-card ui-surface">
-        <div class="card-heading">
-          <div>
-            <h2>{{ item.name }}</h2>
-            @if (item.manufacturer) {
-              <p>{{ item.manufacturer }}</p>
-            }
-          </div>
-          <span
-            class="priority"
-            [class.high]="item.priority === 'high'"
-            [class.low]="item.priority === 'low'"
-            >{{ priorityLabel(item.priority) }}</span
-          >
+        @let image = item.catalogue_preview?.image;
+        @let preview = image && !failedPreviewUrls().has(image.url) ? image : null;
+        <div class="card-image">
+          @if (preview) {
+            <img
+              [src]="preview.url"
+              [alt]="preview.alt_text"
+              [attr.width]="preview.width"
+              [attr.height]="preview.height"
+              loading="lazy"
+              decoding="async"
+              (error)="onPreviewError(item, preview)"
+            />
+          } @else {
+            <app-catalogue-media-placeholder />
+          }
         </div>
-        <dl>
-          @if (item.scale) {
-            <div>
-              <dt i18n="@@scaleLabel">Scale</dt>
-              <dd>{{ item.scale }}</dd>
-            </div>
+        <div class="card-body">
+          @if (preview?.attribution_required && preview?.public_attribution) {
+            <small class="card-credit">{{ preview.public_attribution }}</small>
+          }
+          <h2>{{ item.name }}</h2>
+          @if (wishlistCardMetadata(item); as metadata) {
+            <p class="card-metadata">{{ metadata }}</p>
           }
           @if (item.series) {
-            <div>
-              <dt i18n="@@seriesLabel">Series</dt>
-              <dd>{{ item.series }}</dd>
-            </div>
+            <p class="card-metadata">{{ item.series }}</p>
           }
-          @if (item.model_number) {
-            <div>
-              <dt i18n="@@modelNumber">Model number</dt>
-              <dd>{{ item.model_number }}</dd>
-            </div>
+          @let targetCollection = collectionName(item.target_collection_id);
+          @if (
+            item.desired_variant ||
+            item.desired_condition ||
+            item.maximum_price !== null ||
+            targetCollection
+          ) {
+            <dl class="wish-facts">
+              @if (item.desired_variant) {
+                <div>
+                  <dt i18n="@@desiredVariant">Desired variant</dt>
+                  <dd>{{ item.desired_variant }}</dd>
+                </div>
+              }
+              @if (item.desired_condition) {
+                <div>
+                  <dt i18n="@@desiredCondition">Desired condition</dt>
+                  <dd>{{ item.desired_condition }}</dd>
+                </div>
+              }
+              @if (item.maximum_price !== null) {
+                <div>
+                  <dt i18n="@@maximumPrice">Maximum price</dt>
+                  <dd>{{ money(item.maximum_price, item.currency) }}</dd>
+                </div>
+              }
+              @if (targetCollection) {
+                <div>
+                  <dt i18n="@@targetCollection">Target collection</dt>
+                  <dd>{{ targetCollection }}</dd>
+                </div>
+              }
+            </dl>
           }
-          @if (item.desired_variant) {
-            <div>
-              <dt i18n="@@desiredVariant">Desired variant</dt>
-              <dd>{{ item.desired_variant }}</dd>
-            </div>
+          @if (item.notes) {
+            <p class="notes">{{ item.notes }}</p>
           }
-          @if (item.maximum_price !== null) {
-            <div>
-              <dt i18n="@@maximumPrice">Maximum price</dt>
-              <dd>{{ money(item.maximum_price, item.currency) }}</dd>
-            </div>
+          @if (item.priority !== 'normal') {
+            <span class="priority" [class.high]="item.priority === 'high'">{{
+              priorityLabel(item.priority)
+            }}</span>
           }
-          @if (collectionName(item.target_collection_id); as collection) {
-            <div>
-              <dt i18n="@@targetCollection">Target collection</dt>
-              <dd>{{ collection }}</dd>
-            </div>
-          }
-        </dl>
-        @if (item.notes) {
-          <p class="notes">{{ item.notes }}</p>
-        }
+        </div>
         <div class="actions">
           @if (item.state === 'active') {
             <button
@@ -187,10 +203,10 @@
               [attr.aria-label]="convertWishlistLabel(item.name)"
               i18n="@@convertToCollection"
             >
-              Acquired — convert
+              Add to collection
             </button>
             <details class="card-action-menu">
-              <summary [attr.aria-label]="moreWishlistActionsLabel(item.name)">•••</summary>
+              <summary [attr.aria-label]="moreWishlistActionsLabel(item.name)">…</summary>
               <div>
                 <button
                   type="button"
@@ -234,7 +250,7 @@
               Reactivate
             </button>
             <details class="card-action-menu">
-              <summary [attr.aria-label]="moreWishlistActionsLabel(item.name)">•••</summary>
+              <summary [attr.aria-label]="moreWishlistActionsLabel(item.name)">…</summary>
               <div>
                 <button
                   class="danger"

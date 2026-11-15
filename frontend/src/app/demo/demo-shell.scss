@@ -1,10 +1,7 @@
 :host {
   display: block;
-}
-.demo-surface {
   min-width: 0;
-  width: min(100%, var(--smc-workspace-width));
-  margin-inline: auto;
+  width: min(100%, var(--smc-task-width));
 }
 .demo-header {
   position: sticky;

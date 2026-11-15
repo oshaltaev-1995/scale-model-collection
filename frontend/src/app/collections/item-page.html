@@ -1102,7 +1102,32 @@
         <section class="edit-workspace" aria-labelledby="edit-title">
           <div class="section-heading">
             <div>
-              <h2 id="edit-title" tabindex="-1">{{ editSectionLabel() }}</h2>
+              <div class="item-editor-title">
+                <h2 id="edit-title" tabindex="-1">{{ editSectionLabel() }}</h2>
+                @if (editSection() !== 'overview') {
+                  <app-info-disclosure [label]="editSectionLabel()">
+                    @switch (editSection()) {
+                      @case ('tags') {
+                        <p i18n="@@tagsPrivateHelp">
+                          Private personal labels. They are separate from Category and shared model
+                          facts.
+                        </p>
+                      }
+                      @case ('acquisition') {
+                        <p i18n="@@acquisitionSaveBoundary">
+                          Acquisition is saved separately from item information.
+                        </p>
+                      }
+                      @case ('packaging') {
+                        <p i18n="@@packagingSaveBoundary">
+                          Record a real packaging-state change as a new event. Use Correct only to
+                          repair the selected event.
+                        </p>
+                      }
+                    }
+                  </app-info-disclosure>
+                }
+              </div>
               @if (hasDirtyDrafts()) {
                 <p class="unsaved-state" role="status" i18n="@@unsavedChanges">Unsaved changes</p>
               }
@@ -1332,9 +1357,7 @@
               </summary>
               <section class="panel stack-form tag-editor" [attr.aria-busy]="tagsPending()">
                 <h3 class="sr-only" i18n="@@tagsTitle">Tags</h3>
-                <p class="section-boundary" i18n="@@tagsPrivateHelp">
-                  Private personal labels. They are separate from Category and shared model facts.
-                </p>
+
                 @if (tagsError()) {
                   <div class="flash error" role="alert">
                     <span>{{ tagsError() }}</span>
@@ -1490,9 +1513,7 @@
                 [attr.aria-busy]="acquisitionPending()"
               >
                 <h3 class="sr-only" i18n="@@acquisitionTitle">Acquisition</h3>
-                <p class="section-boundary" i18n="@@acquisitionSaveBoundary">
-                  Acquisition is saved separately from item information.
-                </p>
+
                 @if (acquisitionError()) {
                   <p class="flash error" role="alert">{{ acquisitionError() }}</p>
                 }
@@ -1624,10 +1645,7 @@
                 [attr.aria-busy]="packagingPending()"
               >
                 <h3 class="sr-only" i18n="@@packagingTitle">Packaging</h3>
-                <p class="section-boundary" i18n="@@packagingSaveBoundary">
-                  Record a real packaging-state change as a new event. Use Correct only to repair
-                  the selected event.
-                </p>
+
                 @if (packagingEditId) {
                   <p class="badge" i18n="@@correctingPackaging">Correcting packaging event</p>
                 }
@@ -1671,80 +1689,92 @@
                     [(ngModel)]="packagingDescription"
                   ></textarea>
                 </label>
-                <fieldset class="date-fields">
-                  <legend i18n="@@packagingAcquisitionDate">Separate acquisition date</legend>
-                  <div class="fields">
-                    <label
-                      ><span i18n="@@precision">Precision</span
-                      ><select name="packagingPrecision" [(ngModel)]="packagingPrecision">
-                        <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
-                        <option value="month" i18n="@@dateMonth">Month</option>
-                        <option value="year" i18n="@@dateYear">Year</option>
-                        <option value="range" i18n="@@dateRange">Range</option>
-                        <option value="approximate" i18n="@@dateApproximate">Approximate</option>
-                        <option value="unknown" i18n="@@dateUnknown">Unknown</option>
-                      </select></label
-                    >
-                    @if (packagingPrecision !== 'unknown') {
+                <details class="additional-fields">
+                  <summary i18n="@@additionalFields">Additional fields</summary>
+                  <div class="stack-form">
+                    <fieldset class="date-fields">
+                      <legend i18n="@@packagingAcquisitionDate">Separate acquisition date</legend>
+                      <div class="fields">
+                        <label
+                          ><span i18n="@@precision">Precision</span
+                          ><select name="packagingPrecision" [(ngModel)]="packagingPrecision">
+                            <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
+                            <option value="month" i18n="@@dateMonth">Month</option>
+                            <option value="year" i18n="@@dateYear">Year</option>
+                            <option value="range" i18n="@@dateRange">Range</option>
+                            <option value="approximate" i18n="@@dateApproximate">
+                              Approximate
+                            </option>
+                            <option value="unknown" i18n="@@dateUnknown">Unknown</option>
+                          </select></label
+                        >
+                        @if (packagingPrecision !== 'unknown') {
+                          <label
+                            ><span i18n="@@startBoundary">Start boundary</span
+                            ><input name="packagingStart" type="date" [(ngModel)]="packagingStart"
+                          /></label>
+                        }
+                        @if (packagingPrecision === 'range') {
+                          <label
+                            ><span i18n="@@endBoundary">End boundary</span
+                            ><input name="packagingEnd" type="date" [(ngModel)]="packagingEnd"
+                          /></label>
+                        }
+                        @if (
+                          packagingPrecision === 'range' || packagingPrecision === 'approximate'
+                        ) {
+                          <label
+                            ><span i18n="@@displayText">Display text</span
+                            ><input
+                              name="packagingDisplay"
+                              [(ngModel)]="packagingDisplay"
+                              maxlength="160"
+                          /></label>
+                        }
+                      </div>
+                    </fieldset>
+                    <div class="fields">
                       <label
-                        ><span i18n="@@startBoundary">Start boundary</span
-                        ><input name="packagingStart" type="date" [(ngModel)]="packagingStart"
-                      /></label>
-                    }
-                    @if (packagingPrecision === 'range') {
-                      <label
-                        ><span i18n="@@endBoundary">End boundary</span
-                        ><input name="packagingEnd" type="date" [(ngModel)]="packagingEnd"
-                      /></label>
-                    }
-                    @if (packagingPrecision === 'range' || packagingPrecision === 'approximate') {
-                      <label
-                        ><span i18n="@@displayText">Display text</span
+                        ><span i18n="@@seller">Seller</span
                         ><input
-                          name="packagingDisplay"
-                          [(ngModel)]="packagingDisplay"
-                          maxlength="160"
+                          name="packagingSeller"
+                          [(ngModel)]="packagingSeller"
+                          maxlength="200" /></label
+                      ><label
+                        ><span i18n="@@source">Source</span
+                        ><input
+                          name="packagingSource"
+                          [(ngModel)]="packagingSource"
+                          maxlength="300"
                       /></label>
-                    }
+                    </div>
+                    <div class="money">
+                      <label
+                        ><span i18n="@@price">Price</span
+                        ><input
+                          name="packagingPrice"
+                          inputmode="decimal"
+                          [(ngModel)]="packagingPrice" /></label
+                      ><label
+                        ><span i18n="@@currency">Currency</span
+                        ><input
+                          name="packagingCurrency"
+                          minlength="3"
+                          maxlength="3"
+                          pattern="[A-Za-z]{3}"
+                          [(ngModel)]="packagingCurrency"
+                      /></label>
+                    </div>
+                    <label
+                      ><span i18n="@@notes">Notes</span
+                      ><textarea
+                        name="packagingNotes"
+                        maxlength="50000"
+                        [(ngModel)]="packagingNotes"
+                      ></textarea>
+                    </label>
                   </div>
-                </fieldset>
-                <div class="fields">
-                  <label
-                    ><span i18n="@@seller">Seller</span
-                    ><input
-                      name="packagingSeller"
-                      [(ngModel)]="packagingSeller"
-                      maxlength="200" /></label
-                  ><label
-                    ><span i18n="@@source">Source</span
-                    ><input name="packagingSource" [(ngModel)]="packagingSource" maxlength="300"
-                  /></label>
-                </div>
-                <div class="money">
-                  <label
-                    ><span i18n="@@price">Price</span
-                    ><input
-                      name="packagingPrice"
-                      inputmode="decimal"
-                      [(ngModel)]="packagingPrice" /></label
-                  ><label
-                    ><span i18n="@@currency">Currency</span
-                    ><input
-                      name="packagingCurrency"
-                      minlength="3"
-                      maxlength="3"
-                      pattern="[A-Za-z]{3}"
-                      [(ngModel)]="packagingCurrency"
-                  /></label>
-                </div>
-                <label
-                  ><span i18n="@@notes">Notes</span
-                  ><textarea
-                    name="packagingNotes"
-                    maxlength="50000"
-                    [(ngModel)]="packagingNotes"
-                  ></textarea>
-                </label>
+                </details>
                 <div class="record-actions">
                   <button
                     class="primary"

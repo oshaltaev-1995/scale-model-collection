@@ -789,6 +789,12 @@ app-item-page {
     display: none;
   }
 
+  .item-editor-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   .item-record-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1474,6 +1480,7 @@ app-item-page {
   }
   .tag-choice-list input {
     flex: 0 0 auto;
+    width: auto;
   }
   .tag-management .compact-list li {
     align-items: center;

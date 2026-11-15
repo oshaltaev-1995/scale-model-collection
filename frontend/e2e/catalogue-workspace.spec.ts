@@ -489,7 +489,7 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await expect(
     page.getByText('No collectors have marked this model for exchange yet.'),
   ).toBeVisible();
-  await page.getByText('Name', { exact: true }).click();
+  await page.getByText('Original name', { exact: true }).click();
   await expect(page.getByRole('link', { name: 'Factory register' })).toBeVisible();
   await expectAccessible(page);
   await capture(page, 'catalogue-detail-desktop.png');
@@ -760,7 +760,7 @@ test('Russian Catalogue route is translated and functional', async ({ page }) =>
   await expect(page.getByLabel('Поиск по Каталогу')).toBeVisible();
   await expect(page.getByLabel('Изготовитель модели / издатель')).toBeVisible();
   await expect(page.getByLabel('Марка автомобиля')).toBeVisible();
-  await expect(page.getByText('Записей в Каталоге: 1')).toBeVisible();
+  await expect(page.getByText('Результатов в каталоге: 1')).toBeVisible();
   await expect(page.getByRole('img', { name: 'Изображение Каталога на проверке' })).toBeVisible();
   await capture(page, 'catalogue-browse-ru.png');
 });

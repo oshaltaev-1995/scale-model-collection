@@ -328,11 +328,11 @@ test('personal search paginates beyond twelve results and keeps Collection conte
   const requestedPages: string[] = [];
   await page.route('**/api/v1/search/items**', (route) => {
     const url = new URL(route.request().url());
-    if (url.searchParams.get('page_size') === '4') {
+    if (url.searchParams.get('sort') === 'created') {
       return route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: '{"items":[],"page":1,"page_size":4,"total":0}',
+        body: '{"items":[],"page":1,"page_size":8,"total":0}',
       });
     }
     const requestedPage = url.searchParams.get('page') ?? '1';

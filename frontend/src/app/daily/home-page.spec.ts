@@ -181,6 +181,7 @@ describe('HomePage personal search', () => {
     fixture.destroy();
     fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
+    expect(api.personalSearch).toHaveBeenCalledWith({ page: 1, page_size: 8, sort: 'created' });
     const root = fixture.nativeElement as HTMLElement;
     const disclosure = root.querySelector<HTMLButtonElement>('[aria-controls="home-recent-list"]');
     expect(root.querySelectorAll('#home-recent-list a')).toHaveLength(4);

@@ -763,6 +763,6 @@ test('Russian Catalogue route is translated and functional', async ({ page }) =>
   await expect(page.getByLabel('Изготовитель модели / издатель')).toBeVisible();
   await expect(page.getByLabel('Марка автомобиля')).toBeVisible();
   await expect(page.getByText('Результатов в каталоге: 1')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Изображение Каталога на проверке' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Изображения пока нет' })).toBeVisible();
   await capture(page, 'catalogue-browse-ru.png');
 });

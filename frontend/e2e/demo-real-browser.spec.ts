@@ -324,7 +324,7 @@ test('existing collector pages complete the local demo journey', async ({ page }
   await expect(wanted).toBeVisible();
 
   await demoNav(page).getByRole('link', { name: 'Analytics', exact: true }).click();
-  const curated = page.locator('[data-state="curated"] strong');
+  const curated = page.locator('[data-state="curated"] dd');
   await expect(curated).toHaveText('21');
   const beforeRemoval = Number(await curated.textContent());
   await capture(page, 'analytics-updated-en-light-1440');

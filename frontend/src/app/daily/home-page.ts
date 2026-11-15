@@ -128,12 +128,13 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected loadDashboard(): void {
     const dashboardGeneration = ++this.dashboardRequestGeneration;
+    const recentPageSize = this.dashboardLimit * 2;
     this.clearImageFailures('recent');
     this.dashboardLoading.set(true);
     forkJoin({
       recent: this.api
-        .personalSearch({ page: 1, page_size: 4, sort: 'created' })
-        .pipe(catchError(() => of({ items: [], page: 1, page_size: 4, total: 0 }))),
+        .personalSearch({ page: 1, page_size: recentPageSize, sort: 'created' })
+        .pipe(catchError(() => of({ items: [], page: 1, page_size: recentPageSize, total: 0 }))),
       progress: this.catalogue
         .listProgress()
         .pipe(catchError(() => of({ items: [] as CatalogueProgress[] }))),

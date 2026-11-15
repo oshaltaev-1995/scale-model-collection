@@ -118,6 +118,7 @@ export interface OwnedCatalogueCopy {
   id: string;
   name: string;
   collection_name: string;
+  created_at: string;
 }
 
 export interface OwnedCatalogueCopies {

@@ -209,6 +209,7 @@ class OwnedCatalogueCopy(BaseModel):
     id: UUID
     name: str
     collection_name: str
+    created_at: datetime
 
 
 class OwnedCatalogueCopies(BaseModel):
@@ -959,7 +960,12 @@ async def list_owned_catalogue_copies(
     page_size = 20
     rows = (
         await session.execute(
-            select(CollectionItem.id, CollectionItem.name, Collection.name)
+            select(
+                CollectionItem.id,
+                CollectionItem.name,
+                Collection.name,
+                CollectionItem.created_at,
+            )
             .join(Collection, Collection.id == CollectionItem.collection_id)
             .join(CatalogueItem, CatalogueItem.id == CollectionItem.catalogue_item_id)
             .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
@@ -980,8 +986,10 @@ async def list_owned_catalogue_copies(
     ).all()
     return OwnedCatalogueCopies(
         items=[
-            OwnedCatalogueCopy(id=item_id, name=name, collection_name=collection_name)
-            for item_id, name, collection_name in rows[:page_size]
+            OwnedCatalogueCopy(
+                id=item_id, name=name, collection_name=collection_name, created_at=created_at
+            )
+            for item_id, name, collection_name, created_at in rows[:page_size]
         ],
         has_more=len(rows) > page_size,
     )

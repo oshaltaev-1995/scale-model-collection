@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import {
   afterNextRender,
   Component,
@@ -30,11 +31,14 @@ import {
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 type CollectDialog = 'add' | 'copies' | 'saved' | 'sign-in-collection' | 'sign-in-wishlist' | null;
-type CollectContext = { viewerId: string | undefined; itemId: string };
+interface CollectContext {
+  viewerId: string | undefined;
+  itemId: string;
+}
 
 @Component({
   selector: 'app-catalogue-collect-actions',
-  imports: [DialogFocusDirective, RouterLink],
+  imports: [DatePipe, DialogFocusDirective, RouterLink],
   styleUrl: './catalogue-collect-actions.scss',
   templateUrl: './catalogue-collect-actions.html',
 })

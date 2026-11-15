@@ -7608,8 +7608,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueAllBrands" datatype="html">
-        <source>All prototype marques</source>
-        <target state="final">Все марки автомобилей</target>
+        <source>All vehicle brands</source>
+        <target state="final">Все марки</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">91,92</context>
@@ -8032,8 +8032,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueResultCount" datatype="html">
-        <source><x id="INTERPOLATION" equiv-text="count"/> Catalogue records</source>
-        <target state="final">Записей в Каталоге: <x id="INTERPOLATION" equiv-text="count"/></target>
+        <source>Catalogue results: <x id="INTERPOLATION" equiv-text="count"/></source>
+        <target state="final">Результатов в каталоге: <x id="INTERPOLATION" equiv-text="count"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.ts</context>
           <context context-type="linenumber">284</context>
@@ -33749,6 +33749,10 @@
       <trans-unit id="catalogueCollectSignIn" datatype="html">
         <source>Sign in to add to your collection</source>
         <target state="final">Войдите, чтобы добавить модель в коллекцию</target>
+      </trans-unit>
+      <trans-unit id="catalogueCopyAddedAt" datatype="html">
+        <source>Added <x id="INTERPOLATION" equiv-text=" copy.created_at | date: 'medium' "/></source>
+        <target state="final">Добавлено <x id="INTERPOLATION" equiv-text=" copy.created_at | date: 'medium' "/></target>
       </trans-unit>
     </body>
   </file>

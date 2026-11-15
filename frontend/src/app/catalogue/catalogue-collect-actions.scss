@@ -97,10 +97,16 @@
 }
 .copy-list li {
   border-bottom: 1px solid var(--ov-border);
-  display: grid;
-  gap: var(--ov-space-1);
-  padding-bottom: var(--ov-space-2);
 }
 .copy-list a {
-  padding-block: var(--ov-space-1);
+  display: grid;
+  gap: var(--ov-space-1);
+  padding-block: var(--ov-space-1) var(--ov-space-2);
+  text-decoration: none;
+}
+.copy-list a > span {
+  text-decoration: underline;
+}
+.copy-list small {
+  color: var(--smc-text-secondary);
 }

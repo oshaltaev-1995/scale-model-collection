@@ -114,10 +114,18 @@ test('guest Catalogue remains public and uses an explicit sign-in Wishlist actio
   await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
   await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
   await expect(page.getByText('Published catalogue model')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Sign in to use Wishlist' })).toHaveAttribute(
+  await expect(page.getByText('Sign in to use Wishlist')).toHaveCount(0);
+  const wishlist = page.getByRole('button', { name: 'Add to Wishlist' }).first();
+  await wishlist.focus();
+  await page.keyboard.press('Enter');
+  const prompt = page.getByRole('dialog', { name: 'Sign in to use Wishlist' });
+  await expect(prompt).toBeVisible();
+  await expect(prompt.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
     'href',
     /\/en\/login\?returnUrl=/,
   );
+  await page.keyboard.press('Escape');
+  await expect(wishlist).toBeFocused();
   await expect(page.locator('#catalogue-ownership')).toHaveCount(0);
   expect(requests).toHaveLength(1);
   expect(requests[0]!.searchParams.get('ownership')).not.toBe('owned');

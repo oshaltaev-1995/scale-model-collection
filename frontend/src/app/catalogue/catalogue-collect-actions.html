@@ -117,8 +117,15 @@
             <ul class="copy-list">
               @for (copy of copies(); track copy.id) {
                 <li>
-                  <a [routerLink]="['/items', copy.id]">{{ copy.name }}</a>
-                  <small>{{ copy.collection_name }}</small>
+                  <a [routerLink]="['/items', copy.id]">
+                    <span>{{ copy.name }}</span>
+                    <small>
+                      {{ copy.collection_name }} ·
+                      <span i18n="@@catalogueCopyAddedAt"
+                        >Added {{ copy.created_at | date: 'medium' }}</span
+                      >
+                    </small>
+                  </a>
                 </li>
               } @empty {
                 <li i18n="@@catalogueCollectNoCopies">

@@ -304,7 +304,7 @@ export class CataloguePage implements OnInit, OnDestroy {
 
   protected resultSummary(): string {
     const count = this.total();
-    return $localize`:@@catalogueResultCount:${count}:INTERPOLATION: Catalogue records`;
+    return $localize`:@@catalogueResultCount:Catalogue results: ${count}:INTERPOLATION:`;
   }
 
   protected hasFilters(): boolean {

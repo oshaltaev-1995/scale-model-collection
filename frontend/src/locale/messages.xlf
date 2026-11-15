@@ -6867,7 +6867,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueAllBrands" datatype="html">
-        <source>All prototype marques</source>
+        <source>All vehicle brands</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">91,92</context>
@@ -7262,7 +7262,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueResultCount" datatype="html">
-        <source><x id="INTERPOLATION" equiv-text="count"/> Catalogue records</source>
+        <source>Catalogue results: <x id="INTERPOLATION" equiv-text="count"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.ts</context>
           <context context-type="linenumber">284</context>
@@ -29967,6 +29967,9 @@
       </trans-unit>
       <trans-unit id="catalogueCollectSignIn" datatype="html">
         <source>Sign in to add to your collection</source>
+      </trans-unit>
+      <trans-unit id="catalogueCopyAddedAt" datatype="html">
+        <source>Added <x id="INTERPOLATION" equiv-text=" copy.created_at | date: 'medium' "/></source>
       </trans-unit>
     </body>
   </file>

@@ -481,7 +481,14 @@ describe('CataloguePage', () => {
     auth.user.set({ id: 'next-viewer' });
     fixture.detectChanges();
     response.next({
-      items: [{ id: 'old-private-copy', name: 'Old private name', collection_name: 'old' }],
+      items: [
+        {
+          id: 'old-private-copy',
+          name: 'Old private name',
+          collection_name: 'old',
+          created_at: '2026-11-15T00:00:00Z',
+        },
+      ],
       has_more: false,
     });
     response.complete();
@@ -711,7 +718,7 @@ describe('Catalogue section routes', () => {
     expect(root.querySelector('.catalogue-overview-grid')).toBeNull();
     expect(root.querySelector('.card-maker')?.textContent?.trim()).toBe('Tantal');
     expect(root.querySelector('.card-meta')?.textContent).toContain('Saratov numbered releases');
-    expect(root.textContent).toContain(`${total} Catalogue records`);
+    expect(root.textContent).toContain(`Catalogue results: ${total}`);
     expect(listItems).toHaveBeenCalledTimes(1);
     expect(listItems).toHaveBeenCalledWith(
       expect.objectContaining({

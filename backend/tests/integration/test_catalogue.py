@@ -1,6 +1,7 @@
 """PostgreSQL and API acceptance tests for Platform P3.1 Catalogue Foundation."""
 
 from collections.abc import AsyncIterator
+from datetime import datetime
 from uuid import UUID, uuid4
 
 import pytest
@@ -420,8 +421,10 @@ async def test_owned_copies_are_exact_bounded_and_never_include_another_viewer(
     rows = first.json()["items"] + second.json()["items"]
     assert len(first.json()["items"]) == 20 and len(second.json()["items"]) == 1
     assert {row["id"] for row in rows} == expected
-    assert all(set(row) == {"id", "name", "collection_name"} for row in rows)
+    assert all(set(row) == {"id", "name", "collection_name", "created_at"} for row in rows)
     assert all(row["collection_name"] == collection["name"] for row in rows)
+    timestamps = [datetime.fromisoformat(row["created_at"]) for row in rows]
+    assert timestamps == sorted(timestamps, reverse=True)
 
 
 @pytest.mark.integration

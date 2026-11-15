@@ -1721,6 +1721,11 @@ app-collections-page {
         gap: var(--ov-space-2);
       }
 
+      .collection-selector button {
+        font-size: var(--ov-text-sm);
+        padding-inline: var(--ov-space-2);
+      }
+
       .state-navigation {
         overflow: visible;
       }
@@ -1733,6 +1738,12 @@ app-collections-page {
         flex-wrap: wrap;
         gap: var(--ov-space-2);
         overflow: visible;
+        padding-inline: 0;
+      }
+
+      .role-tabs [role='tab'] {
+        font-size: var(--ov-text-sm);
+        gap: var(--ov-space-1);
         padding-inline: 0;
       }
 

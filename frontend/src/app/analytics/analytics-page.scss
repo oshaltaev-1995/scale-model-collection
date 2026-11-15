@@ -545,6 +545,23 @@ app-analytics-page {
     margin-bottom: var(--ov-space-2);
   }
 
+  @media (max-width: 42rem) {
+    .composition-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .composition-intro app-info-disclosure {
+      display: contents;
+    }
+
+    .composition-intro .info-popover {
+      grid-column: 1 / -1;
+      position: static;
+      width: 100%;
+    }
+  }
+
   .analytics-section > .section-info {
     display: flex;
     margin: 0.15rem 0 0.35rem auto;

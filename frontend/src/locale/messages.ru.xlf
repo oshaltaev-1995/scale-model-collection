@@ -1059,11 +1059,27 @@
         </context-group>
       </trans-unit>
       <trans-unit id="analyticsPersonalMetadataDefinition" datatype="html">
-        <source> These groups use values recorded on your physical collection items. They are separate from linked Catalogue identities and Catalogue series coverage. </source>
-        <target state="final">Эти группы используют значения, записанные у физических экземпляров в вашей коллекции. Они отделены от связанных идентификаторов Catalogue и прогресса по сериям Catalogue.</target>
+        <source> Grouped by the details recorded on your models. </source>
+        <target state="final">Группировка по сведениям, указанным у ваших моделей.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
-          <context context-type="linenumber">311,315</context>
+          <context context-type="linenumber">473,475</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="aboutCollectionComposition" datatype="html">
+        <source>About collection composition</source>
+        <target state="final">О составе коллекции</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">477,478</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsCompositionHelp" datatype="html">
+        <source> This breakdown uses the details on your collection items, such as manufacturer and scale. Series progress uses links to Catalogue entries. </source>
+        <target state="final">Здесь учитываются сведения в ваших карточках, например производитель и масштаб. Прогресс по сериям рассчитывается по связям с записями каталога.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">480,483</context>
         </context-group>
       </trans-unit>
       <trans-unit id="analyticsTopEight" datatype="html">

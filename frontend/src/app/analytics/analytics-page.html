@@ -469,10 +469,20 @@
 
       <details class="panel ui-surface analytics-section" open aria-labelledby="composition-title">
         <summary><h2 id="composition-title" i18n="@@compositionAnalytics">Composition</h2></summary>
-        <p class="definition" i18n="@@analyticsPersonalMetadataDefinition">
-          These groups use values recorded on your physical collection items. They are separate from
-          linked Catalogue identities and Catalogue series coverage.
-        </p>
+        <div class="title-with-info composition-intro">
+          <p class="definition" i18n="@@analyticsPersonalMetadataDefinition">
+            Grouped by the details recorded on your models.
+          </p>
+          <app-info-disclosure
+            label="About collection composition"
+            i18n-label="@@aboutCollectionComposition"
+          >
+            <p i18n="@@analyticsCompositionHelp">
+              This breakdown uses the details on your collection items, such as manufacturer and
+              scale. Series progress uses links to Catalogue entries.
+            </p>
+          </app-info-disclosure>
+        </div>
         <h3>
           <span i18n="@@analyticsTopEight">Top 8</span> ·
           <span i18n="@@analyticsRecordedModelManufacturers"

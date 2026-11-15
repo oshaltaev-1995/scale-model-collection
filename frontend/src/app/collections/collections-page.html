@@ -1,4 +1,8 @@
-<section class="workspace" [class.first-item-workspace]="showFirstItemChoices()">
+<section
+  class="workspace"
+  [class.first-item-workspace]="showFirstItemChoices()"
+  [class.demo-collection-workspace]="workspace.demo"
+>
   <aside
     class="storage-mode-note ui-surface"
     aria-labelledby="server-storage-heading"
@@ -22,49 +26,54 @@
   </aside>
   <header class="workspace-header ui-page-header">
     <div class="workspace-heading">
-      <p class="eyebrow ui-eyebrow" i18n="@@collectionsEyebrow">Private collection workspace</p>
+      @if (!workspace.demo) {
+        <p class="eyebrow ui-eyebrow" i18n="@@collectionsEyebrow">Private collection workspace</p>
+      }
       <h1 data-collection-heading tabindex="-1">{{ workspaceTitle() }}</h1>
       @if (selected()?.description) {
         <p>{{ selected()?.description }}</p>
       }
-      <div class="collection-header-meta">
-        @if (selected(); as collection) {
-          @if (collection.is_default) {
-            <span i18n="@@defaultCollection">Default collection</span>
-          }
-          @if (collection.archived_at) {
-            <span i18n="@@archivedCollectionLabel">Archived</span>
-          }
-          <span
-            ><strong>{{ total() }}</strong> <span i18n="@@results">Results</span></span
-          >
-        } @else {
+      @if (selected(); as collection) {
+        @if (collection.is_default || collection.archived_at) {
+          <div class="collection-header-meta">
+            @if (collection.is_default) {
+              <span i18n="@@defaultCollection">Default collection</span>
+            }
+            @if (collection.archived_at) {
+              <span i18n="@@archivedCollectionLabel">Archived</span>
+            }
+          </div>
+        }
+      } @else {
+        <div class="collection-header-meta">
           <span
             ><strong>{{ appliedScopeCollections().length }}</strong>
             <span i18n="@@collectionsTitle">Collections</span></span
           >
-          <span
-            ><strong>{{ total() }}</strong> <span i18n="@@results">Results</span></span
-          >
-        }
-      </div>
+        </div>
+      }
     </div>
-    @if (!showFirstItemChoices()) {
+    @if (workspace.demo || !showFirstItemChoices()) {
       <div class="collection-add">
-        <button
-          class="primary"
-          type="button"
-          [disabled]="!canAddItems()"
-          (click)="openQuickAdd()"
-          i18n="@@quickAdd"
-        >
-          Quick Add
-        </button>
-        @if (canAddItems()) {
-          <details class="collection-add-menu">
-            <summary i18n="@@collectionMoreAddOptions">Other ways to add</summary>
-            <ng-container *ngTemplateOutlet="otherAddOptions" />
-          </details>
+        @if (workspace.demo) {
+          <ng-container *ngTemplateOutlet="collectionPicker" />
+        }
+        @if (!showFirstItemChoices()) {
+          <button
+            class="primary"
+            type="button"
+            [disabled]="!canAddItems()"
+            (click)="openQuickAdd()"
+            i18n="@@quickAdd"
+          >
+            Quick Add
+          </button>
+          @if (canAddItems()) {
+            <details class="collection-add-menu">
+              <summary i18n="@@collectionMoreAddOptions">Other ways to add</summary>
+              <ng-container *ngTemplateOutlet="otherAddOptions" />
+            </details>
+          }
         }
       </div>
     }
@@ -91,7 +100,7 @@
     <p class="operation-status" role="status" i18n="@@loadingCollections">Loading collections…</p>
   }
 
-  <div class="collection-bar ui-surface">
+  <ng-template #collectionPicker>
     <div id="collection" class="collection-selector scope-summary">
       <span class="sr-only">
         @for (collection of collections(); track collection.id) {
@@ -111,7 +120,11 @@
         Choose Collections
       </button>
     </div>
-    @if (!workspace.demo) {
+  </ng-template>
+
+  @if (!workspace.demo) {
+    <div class="collection-bar ui-surface">
+      <ng-container *ngTemplateOutlet="collectionPicker" />
       <details class="collection-management">
         <summary i18n="@@collectionManageOptions">Manage collections</summary>
         <div class="collection-actions">
@@ -147,8 +160,8 @@
           </button>
         </div>
       </details>
-    }
-  </div>
+    </div>
+  }
 
   @if (scopeChooserOpen()) {
     <section
@@ -623,7 +636,7 @@
       role="tablist"
       aria-label="Item views"
       i18n-aria-label="@@itemViewTabs"
-      aria-describedby="state-navigation-hint"
+      [attr.aria-describedby]="workspace.demo ? null : 'state-navigation-hint'"
       tabindex="-1"
       (keydown)="navigateStateTabs($event)"
       data-testid="collection-state-navigation"
@@ -736,8 +749,24 @@
             Gallery
           </button>
         </div>
+        @if (workspace.demo) {
+          <button
+            type="button"
+            class="demo-options-toggle"
+            [attr.aria-expanded]="demoOptionsOpen()"
+            aria-controls="collection-navigator-options"
+            (click)="demoOptionsOpen.set(!demoOptionsOpen())"
+            i18n="@@demoCollectionOptions"
+          >
+            Sort &amp; filter
+          </button>
+        }
       </div>
-      <div class="toolbar-secondary">
+      <div
+        id="collection-navigator-options"
+        class="toolbar-secondary"
+        [class.demo-options-open]="demoOptionsOpen()"
+      >
         <div class="sort-controls">
           <label for="sort">
             <span i18n="@@sortItems">Sort</span>

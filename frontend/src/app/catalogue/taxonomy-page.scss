@@ -1,3 +1,5 @@
+@use 'catalogue-card-layout';
+
 :host {
   display: block;
   width: min(100%, 76rem);
@@ -68,7 +70,11 @@
   color: inherit;
   display: grid;
   gap: var(--ov-space-2);
+  grid-template-rows: 5.5rem auto 1fr;
+  height: 100%;
+  min-width: 0;
   overflow: hidden;
+  overflow-wrap: anywhere;
   padding: var(--ov-space-4);
   text-decoration: none;
 }
@@ -77,11 +83,11 @@
   box-shadow: var(--ov-shadow-subtle);
 }
 .taxonomy-cards small {
+  align-self: end;
   color: var(--smc-muted);
 }
-.taxonomy-cards a {
-  grid-template-rows: 5.5rem auto auto;
-  min-height: 10.5rem;
+.item-grid {
+  @include catalogue-card-layout.align-card-rows;
 }
 .taxonomy-cards .series-logo {
   align-items: center;
@@ -91,6 +97,11 @@
   justify-content: center;
   overflow: hidden;
   padding: var(--ov-space-2);
+}
+.taxonomy-cards .series-logo span {
+  color: var(--smc-muted);
+  font-weight: 750;
+  text-align: center;
 }
 .taxonomy-cards .series-logo img {
   height: 100%;

@@ -1,9 +1,12 @@
 import { DOCUMENT, Location } from '@angular/common';
-import { Component, effect, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import { LocaleService } from '../core/locale.service';
+import { ThemeService } from '../core/theme.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { ThemeSelector } from '../ui/theme-selector';
 import { DemoStateStore } from './demo-state';
@@ -18,11 +21,23 @@ export class DemoShell {
   protected readonly store = inject(DemoStateStore);
   protected readonly locale = inject(LocaleService);
   protected readonly auth = inject(AuthService);
+  protected readonly theme = inject(ThemeService);
   protected readonly confirming = signal(false);
   protected readonly resetting = signal(false);
   protected readonly resetFailed = signal(false);
   private readonly document = inject(DOCUMENT);
   private readonly location = inject(Location);
+  private readonly router = inject(Router);
+  private readonly routeUrl = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+  protected readonly collectionsActive = computed(() =>
+    /^\/demo\/(?:collections|items)(?:[/?#]|$)/u.test(this.routeUrl()),
+  );
   private revision = this.store.externalRevision();
 
   constructor() {

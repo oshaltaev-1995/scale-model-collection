@@ -122,6 +122,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly scopeCollectionIds = signal<string[]>([]);
   protected readonly scopeRecoveryRequired = signal(false);
   protected readonly scopeChooserOpen = signal(false);
+  protected readonly demoOptionsOpen = signal(false);
   protected scopeDraftMode: 'selected' | 'all' = 'selected';
   protected scopeDraftCollectionIds: string[] = [];
   protected scopeSearch = '';

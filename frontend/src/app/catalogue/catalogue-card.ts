@@ -12,37 +12,47 @@ import { WorkspaceScope } from '../core/workspace-scope';
   imports: [CatalogueCollectActions, CatalogueGalleryImage, RouterLink],
   styleUrl: './catalogue-card.scss',
   template: `
-    <a
-      class="catalogue-card"
-      [routerLink]="workspace.link('/catalogue/items', item().id)"
-      [queryParams]="{ addToCollection: route.snapshot?.queryParamMap.get('addToCollection') }"
-    >
-      <span
-        class="card-image"
-        appCatalogueGalleryImage
-        #photo="catalogueGalleryImage"
-        [itemId]="item().id"
-        [initialImage]="item().primary_image"
-        [query]="query()"
-      ></span>
-      <span class="card-body">
-        <span class="card-maker">{{
-          item().manufacturer.display_name || item().manufacturer.name
-        }}</span>
-        <strong>{{ item().name }}</strong>
-        @if (meta()) {
-          <span class="card-meta">{{ meta() }}</span>
-        }
-      </span>
-    </a>
-    <div class="card-actions">
+    <div class="card-preview">
+      <a
+        class="catalogue-card"
+        [routerLink]="workspace.link('/catalogue/items', item().id)"
+        [queryParams]="{ addToCollection: route.snapshot?.queryParamMap.get('addToCollection') }"
+      >
+        <span
+          class="card-image"
+          appCatalogueGalleryImage
+          #photo="catalogueGalleryImage"
+          [itemId]="item().id"
+          [initialImage]="item().primary_image"
+          [query]="query()"
+        ></span>
+        <span class="card-body">
+          <span class="card-maker">{{
+            item().manufacturer.display_name || item().manufacturer.name
+          }}</span>
+          <strong>{{ item().name }}</strong>
+          @if (meta()) {
+            <span class="card-meta">{{ meta() }}</span>
+          }
+        </span>
+      </a>
       @if (photo.unavailable()) {
-        <button type="button" (click)="photo.retry()" i18n="@@catalogueGalleryRetryImage">
+        <button
+          type="button"
+          class="card-retry"
+          (click)="photo.retry()"
+          i18n="@@catalogueGalleryRetryImage"
+        >
           Retry image
         </button>
       }
-      <app-catalogue-collect-actions [item]="item()" [compact]="true" (created)="created.emit()" />
     </div>
+    <app-catalogue-collect-actions
+      class="card-actions"
+      [item]="item()"
+      [compact]="true"
+      (created)="created.emit()"
+    />
   `,
 })
 export class CatalogueCard {

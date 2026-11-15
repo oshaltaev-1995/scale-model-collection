@@ -15,8 +15,8 @@
   @if (error()) {
     <p class="alert error" role="alert">{{ error() }}</p>
   }
-  @if (notice()) {
-    <p class="alert" role="status">{{ notice() }}</p>
+  @if (tab() === 'import' ? importNotice() : notice(); as currentNotice) {
+    <p class="alert" role="status">{{ currentNotice }}</p>
   }
   @if (exportStatusAnnouncement()) {
     <p class="sr-only" role="status" aria-live="polite">{{ exportStatusAnnouncement() }}</p>
@@ -50,119 +50,11 @@
   </nav>
 
   @if (tab() === 'import') {
-    <div class="two-column">
-      <form class="panel start-panel import-start-panel" (ngSubmit)="startImport()">
-        <div>
-          <h2 i18n="@@importModelList">Import a model list</h2>
-          <p i18n="@@importModelFormats">
-            Excel (.xlsx), UTF-8 CSV (.csv), or a simple Word table (.docx). Maximum file size 20
-            MiB.
-          </p>
-        </div>
-        <label>
-          <span i18n="@@targetCollection">Target collection</span>
-          <select
-            name="importCollection"
-            [ngModel]="targetCollectionId"
-            (ngModelChange)="selectImportCollection($event)"
-            [disabled]="busy()"
-            [attr.aria-describedby]="targetUnavailable() ? 'import-target-unavailable' : null"
-            required
-          >
-            <option value="" disabled i18n="@@chooseImportCollection">Choose a collection</option>
-            @for (collection of activeCollections(); track collection.id) {
-              <option [value]="collection.id">
-                {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
-              </option>
-            }
-          </select>
-        </label>
-        @if (targetUnavailable()) {
-          <p
-            id="import-target-unavailable"
-            class="alert error"
-            role="alert"
-            i18n="@@importTargetUnavailable"
-          >
-            This collection cannot receive imports. Choose an active collection.
-          </p>
-        }
-        <label>
-          <span i18n="@@importChooseFile">Choose a file</span>
-          <input
-            name="sourceFile"
-            type="file"
-            accept=".xlsx,.csv,.docx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv"
-            (input)="chooseFile($event)"
-            (change)="chooseFile($event)"
-            required
-          />
-        </label>
-        @if (isCsvFile()) {
-          <label>
-            <span i18n="@@csvDelimiter">CSV delimiter</span>
-            <select name="csvDelimiter" [(ngModel)]="delimiterMode">
-              <option value="auto" i18n="@@csvDelimiterAuto">Auto</option>
-              <option value="comma" i18n="@@csvDelimiterComma">Comma</option>
-              <option value="semicolon" i18n="@@csvDelimiterSemicolon">Semicolon</option>
-              <option value="tab" i18n="@@csvDelimiterTab">Tab</option>
-            </select>
-            <small i18n="@@csvDelimiterHelp">
-              Choose the separator used in your file if detection fails.
-            </small>
-          </label>
-        }
-        <button
-          class="primary"
-          type="submit"
-          [disabled]="busy() || !sourceFile() || !targetCollectionId"
-          i18n="@@importReadFile"
-        >
-          Read file
-        </button>
-      </form>
-
-      <section class="panel jobs-panel">
-        <header class="panel-heading">
-          <div>
-            <h2 i18n="@@recentImports">Recent imports</h2>
-          </div>
-          <button type="button" (click)="reloadJobs()" i18n="@@refreshAction">Refresh</button>
-        </header>
-        @if (importsLoading()) {
-          <p class="empty" role="status" i18n="@@importsLoading">Loading import history…</p>
-        } @else if (importsLoadError()) {
-          <div class="alert error import-list-error" role="alert">
-            <span i18n="@@importsLoadError">Could not load import history.</span>
-            <button type="button" (click)="reloadImports()" i18n="@@retryAction">Retry</button>
-          </div>
-        } @else if (imports().length === 0) {
-          <p class="empty" i18n="@@noImports">No imports yet.</p>
-        } @else {
-          <div class="job-list">
-            @for (job of imports(); track job.id) {
-              <button class="job-card" type="button" (click)="openImport(job)">
-                <span>
-                  <strong>{{ job.filename }}</strong>
-                  <small>{{ formatLabel(job) }}</small>
-                  <small>{{ collectionName(job.target_collection_id) }}</small>
-                  <time [attr.datetime]="job.created_at">{{ formatDateTime(job.created_at) }}</time>
-                </span>
-                <span class="status" [class.failed]="job.status === 'failed'">{{
-                  importStatusLabel(job.status)
-                }}</span>
-              </button>
-            }
-          </div>
-        }
-      </section>
-    </div>
-
     @if (activeImport(); as job) {
-      <section class="wizard" aria-labelledby="import-wizard-title">
+      <section class="wizard import-current" aria-labelledby="import-wizard-title">
         <header class="panel-heading">
           <div>
-            <h2 id="import-wizard-title">{{ job.filename }}</h2>
+            <h2 id="import-wizard-title" tabindex="-1">{{ job.filename }}</h2>
             <p>
               {{ collectionName(job.target_collection_id) }} · {{ formatLabel(job) }} ·
               {{ importStatusLabel(job.status) }}
@@ -188,7 +80,7 @@
           <section class="completion-card" role="status">
             <span aria-hidden="true">✓</span>
             <div>
-              <h3 i18n="@@importAddedToCollection">
+              <h3 id="import-completion-title" tabindex="-1" i18n="@@importAddedToCollection">
                 Added {{ job.summary['applied'] || 0 }} models to
                 {{ collectionName(job.target_collection_id) }}
               </h3>
@@ -1131,6 +1023,139 @@
         </ng-template>
       </section>
     }
+
+    <div class="two-column">
+      <form class="panel start-panel import-start-panel" (ngSubmit)="startImport()">
+        <div>
+          <h2 i18n="@@importModelList">Import a model list</h2>
+          <p i18n="@@importModelFormats">
+            Excel (.xlsx), UTF-8 CSV (.csv), or a simple Word table (.docx). Maximum file size 20
+            MiB.
+          </p>
+        </div>
+        <label>
+          <span i18n="@@targetCollection">Target collection</span>
+          <select
+            name="importCollection"
+            [ngModel]="targetCollectionId"
+            (ngModelChange)="selectImportCollection($event)"
+            [disabled]="busy()"
+            [attr.aria-describedby]="targetUnavailable() ? 'import-target-unavailable' : null"
+            required
+          >
+            <option value="" disabled i18n="@@chooseImportCollection">Choose a collection</option>
+            @for (collection of activeCollections(); track collection.id) {
+              <option [value]="collection.id">
+                {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
+              </option>
+            }
+          </select>
+        </label>
+        @if (targetUnavailable()) {
+          <p
+            id="import-target-unavailable"
+            class="alert error"
+            role="alert"
+            i18n="@@importTargetUnavailable"
+          >
+            This collection cannot receive imports. Choose an active collection.
+          </p>
+        }
+        <label>
+          <span i18n="@@importChooseFile">Choose a file</span>
+          <input
+            name="sourceFile"
+            type="file"
+            accept=".xlsx,.csv,.docx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv"
+            (input)="chooseFile($event)"
+            (change)="chooseFile($event)"
+            required
+          />
+        </label>
+        @if (isCsvFile()) {
+          <label>
+            <span i18n="@@csvDelimiter">CSV delimiter</span>
+            <select name="csvDelimiter" [(ngModel)]="delimiterMode">
+              <option value="auto" i18n="@@csvDelimiterAuto">Auto</option>
+              <option value="comma" i18n="@@csvDelimiterComma">Comma</option>
+              <option value="semicolon" i18n="@@csvDelimiterSemicolon">Semicolon</option>
+              <option value="tab" i18n="@@csvDelimiterTab">Tab</option>
+            </select>
+            <small i18n="@@csvDelimiterHelp">
+              Choose the separator used in your file if detection fails.
+            </small>
+          </label>
+        }
+        <button
+          class="primary"
+          type="submit"
+          [disabled]="busy() || !sourceFile() || !targetCollectionId"
+          i18n="@@importReadFile"
+        >
+          Read file
+        </button>
+      </form>
+
+      <section class="panel jobs-panel import-history" aria-labelledby="import-history-title">
+        <header class="panel-heading">
+          <div>
+            <h2 id="import-history-title" i18n="@@recentImports">Recent imports</h2>
+          </div>
+          <button type="button" (click)="reloadJobs()" i18n="@@refreshAction">Refresh</button>
+        </header>
+        @if (importsLoading()) {
+          <p class="empty" role="status" i18n="@@importsLoading">Loading import history…</p>
+        } @else if (importsLoadError()) {
+          <div class="alert error import-list-error" role="alert">
+            <span i18n="@@importsLoadError">Could not load import history.</span>
+            <button type="button" (click)="reloadImports()" i18n="@@retryAction">Retry</button>
+          </div>
+        } @else if (imports().length === 0) {
+          <p class="empty" i18n="@@noImports">No imports yet.</p>
+        } @else {
+          <div class="job-list">
+            @for (job of imports().slice(0, recentImportLimit); track job.id) {
+              <ng-container
+                [ngTemplateOutlet]="importHistoryJob"
+                [ngTemplateOutletContext]="{ $implicit: job }"
+              />
+            }
+          </div>
+          @if (imports().length > recentImportLimit) {
+            <details class="import-history-more">
+              <summary i18n="@@earlierImports">Earlier imports</summary>
+              <div class="job-list">
+                @for (job of imports().slice(recentImportLimit); track job.id) {
+                  <ng-container
+                    [ngTemplateOutlet]="importHistoryJob"
+                    [ngTemplateOutletContext]="{ $implicit: job }"
+                  />
+                }
+              </div>
+            </details>
+          }
+        }
+        <ng-template #importHistoryJob let-job>
+          <button
+            class="job-card"
+            type="button"
+            [attr.aria-current]="activeImport()?.id === job.id ? 'true' : null"
+            (click)="openImport(job)"
+          >
+            <span>
+              <strong>{{ job.filename }}</strong>
+              <small>
+                {{ collectionName(job.target_collection_id) }} · {{ formatLabel(job) }} ·
+                <time [attr.datetime]="job.created_at">{{ formatDateTime(job.created_at) }}</time>
+              </small>
+            </span>
+            <span class="status" [class.failed]="job.status === 'failed'">{{
+              importStatusLabel(job.status)
+            }}</span>
+          </button>
+        </ng-template>
+      </section>
+    </div>
   } @else if (tab() === 'export') {
     <div class="two-column">
       <form class="panel" (ngSubmit)="createExport()">

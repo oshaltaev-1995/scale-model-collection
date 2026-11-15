@@ -47,17 +47,19 @@
                 [routerLink]="workspace.link('/catalogue/series', series.public_slug || series.id)"
                 [queryParams]="{ addToCollection: selectedCollection() }"
               >
-                @if (series.logo_url) {
-                  <span class="series-logo"
-                    ><img [src]="series.logo_url" [alt]="series.display_name || series.name"
-                  /></span>
-                }
-                <strong>{{ series.display_name || series.name }}</strong
-                ><small
+                <span class="series-logo" aria-hidden="true">
+                  @if (series.logo_url) {
+                    <img [src]="series.logo_url" alt="" decoding="async" />
+                  } @else {
+                    <span>{{ detail.manufacturer.display_name || detail.manufacturer.name }}</span>
+                  }
+                </span>
+                <strong>{{ series.display_name || series.name }}</strong>
+                <small
                   >{{ series.item_count || 0 }}
                   {{ recordCountLabel(series.item_count || 0) }}</small
-                ></a
-              >
+                >
+              </a>
             </li>
           }
         </ul>

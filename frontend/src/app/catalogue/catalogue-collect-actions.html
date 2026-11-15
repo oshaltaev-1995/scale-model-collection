@@ -23,14 +23,21 @@
     <span [class.sr-only]="compact()">{{ wishlistLabel() }}</span>
   </button>
 </div>
-@if ((workspace.demo || auth.user()) && owned()) {
-  <button type="button" class="add-another" (click)="openAdd()" i18n="@@catalogueCollectAddAnother">
-    Add another copy
-  </button>
-}
-@if (wishlistError()) {
-  <p class="inline-error" role="alert">{{ wishlistError() }}</p>
-}
+<div class="collect-followup">
+  @if ((workspace.demo || auth.user()) && owned()) {
+    <button
+      type="button"
+      class="add-another"
+      (click)="openAdd()"
+      i18n="@@catalogueCollectAddAnother"
+    >
+      Add another copy
+    </button>
+  }
+  @if (wishlistError()) {
+    <p class="inline-error" role="alert">{{ wishlistError() }}</p>
+  }
+</div>
 
 @if (dialog()) {
   <div class="collect-backdrop">

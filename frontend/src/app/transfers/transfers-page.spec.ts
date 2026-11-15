@@ -385,6 +385,15 @@ describe('TransfersPage import state', () => {
   });
 
   it('keeps the current transfer action before the secondary job history', () => {
+    const olderImport = { ...importJob('older-import', 'completed'), summary: { applied: 2 } };
+    transfers.listImports.mockReturnValue(
+      of([
+        importJob('recent-import-a', 'completed'),
+        importJob('recent-import-b', 'completed'),
+        importJob('recent-import-c', 'completed'),
+        olderImport,
+      ]),
+    );
     fixture.detectChanges();
     const currentTask = fixture.nativeElement.querySelector(
       '.two-column .start-panel',
@@ -397,6 +406,17 @@ describe('TransfersPage import state', () => {
       currentTask.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(history.textContent).toContain('Recent imports');
+    const earlier = history.querySelector('details') as HTMLDetailsElement;
+    expect(earlier.open).toBe(false);
+    earlier.open = true;
+    const olderButton = earlier.querySelector('button') as HTMLButtonElement;
+    olderButton.click();
+    fixture.detectChanges();
+
+    const result = fixture.nativeElement.querySelector('.completion-card') as HTMLElement;
+    expect(result.textContent).toContain('Added 2 models');
+    expect(olderButton.getAttribute('aria-current')).toBe('true');
+    expect(result.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('renders stable issue and terminal worker codes without raw backend detail', () => {

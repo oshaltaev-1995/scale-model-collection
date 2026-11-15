@@ -1,14 +1,19 @@
 <section class="demo-surface">
   <header class="demo-header">
     <div class="demo-header-main">
-      <div>
-        <strong i18n="@@demoMode">Demo</strong>
-        @if (store.unavailable()) {
-          <span i18n="@@demoMemoryOnly">Changes last until you close this page.</span>
-        } @else {
-          <span i18n="@@demoOnlyInBrowser">Changes are saved only in this browser.</span>
-        }
-      </div>
+      <a class="demo-brand" routerLink="/demo/collections">
+        <img
+          [src]="
+            theme.effective() === 'dark'
+              ? 'brand/oma-verstas-wordmark-light.svg'
+              : 'brand/oma-verstas-wordmark-dark.svg'
+          "
+          width="2048"
+          height="682"
+          alt=""
+        />
+        <span class="sr-only" i18n="@@applicationBrand">OMA VERSTAS</span>
+      </a>
       <div class="demo-tools">
         <a routerLink="/login">
           @if (auth.user()) {
@@ -22,6 +27,14 @@
         </button>
       </div>
     </div>
+    <p class="demo-notice">
+      <strong i18n="@@demoMode">Demo</strong>
+      @if (store.unavailable()) {
+        <span i18n="@@demoMemoryOnly">Changes last until you close this page.</span>
+      } @else {
+        <span i18n="@@demoOnlyInBrowser">Changes are saved only in this browser.</span>
+      }
+    </p>
     @if (store.peerChanges()) {
       <div class="demo-update">
         <span role="status" i18n="@@demoPeerChanges">The demo was updated in another tab.</span>
@@ -33,8 +46,7 @@
     <nav class="demo-nav" aria-label="Demo navigation" i18n-aria-label="@@demoNavigation">
       <a
         routerLink="/demo/collections"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
+        [attr.aria-current]="collectionsActive() ? 'page' : null"
         i18n="@@navCollections"
         >Collections</a
       >
@@ -66,8 +78,23 @@
       tabindex="-1"
       (keydown.escape)="closePreferences(preferences, $event)"
     >
-      <summary i18n="@@demoPreferences">Language and theme</summary>
-      <div>
+      <summary>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16" />
+          <path d="M8 4v4m8 2v4m-6 2v4" />
+        </svg>
+        <span class="sr-only" i18n="@@demoPreferences">Language and theme</span>
+      </summary>
+      <div class="demo-preferences-panel">
         <div class="demo-languages">
           <a
             [href]="locale.url('en')"
@@ -86,7 +113,7 @@
       </div>
     </details>
   </header>
-  <router-outlet />
+  <div class="demo-content"><router-outlet /></div>
 </section>
 @if (confirming()) {
   <div class="demo-dialog-layer">

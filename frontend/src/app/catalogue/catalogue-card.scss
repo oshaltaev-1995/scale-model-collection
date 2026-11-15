@@ -10,6 +10,10 @@
 :host(:hover) {
   border-color: var(--ov-border-strong);
 }
+.card-preview {
+  border-radius: inherit;
+  min-width: 0;
+}
 .catalogue-card {
   border-radius: inherit;
   color: inherit;
@@ -39,6 +43,21 @@
 }
 .card-actions {
   padding-block-start: 0;
+}
+.card-retry {
+  margin: 0 var(--ov-space-3) var(--ov-space-2);
+}
+@supports (grid-template-rows: subgrid) {
+  :host {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  .card-actions {
+    grid-row: 2 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
 }
 .card-maker,
 .card-meta {

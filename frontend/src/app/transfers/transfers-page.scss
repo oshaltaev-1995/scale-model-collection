@@ -83,6 +83,32 @@ app-transfers-page {
     align-self: start;
   }
 
+  .import-history {
+    align-self: start;
+    gap: var(--ov-space-3);
+  }
+
+  .import-history .job-list,
+  .import-history .job-card {
+    gap: var(--ov-space-2);
+  }
+
+  .import-history .job-card[aria-current='true'] {
+    border-color: var(--smc-brass);
+  }
+
+  .import-history .job-card .status {
+    flex: 0 0 auto;
+    max-inline-size: 40%;
+    white-space: normal;
+  }
+
+  .import-history-more > summary {
+    cursor: pointer;
+    font-weight: var(--ov-weight-semibold);
+    padding-block: var(--ov-space-2);
+  }
+
   .step-number {
     align-items: center;
     background: var(--smc-control-primary-background);
@@ -194,6 +220,10 @@ app-transfers-page {
 
   .wizard {
     margin-top: 1rem;
+  }
+
+  .import-current {
+    margin-top: 0;
   }
 
   .progress-block {

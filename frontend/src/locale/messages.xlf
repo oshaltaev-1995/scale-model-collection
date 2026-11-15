@@ -30091,6 +30091,12 @@
       <trans-unit id="savePackagingDetails" datatype="html">
         <source> Save packaging </source>
       </trans-unit>
+      <trans-unit id="demoCollectionOptions" datatype="html">
+        <source>Sort &amp; filter</source>
+      </trans-unit>
+      <trans-unit id="earlierImports" datatype="html">
+        <source>Earlier imports</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

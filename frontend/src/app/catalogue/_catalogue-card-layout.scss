@@ -1,0 +1,12 @@
+@mixin align-card-rows {
+  @supports (grid-template-rows: subgrid) {
+    row-gap: 0;
+
+    > li:has(> app-catalogue-card) {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      margin-block-end: var(--ov-space-4);
+    }
+  }
+}

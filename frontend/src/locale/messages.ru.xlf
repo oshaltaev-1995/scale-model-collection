@@ -33918,6 +33918,14 @@
         <source> Save packaging </source>
         <target state="final">Сохранить упаковку</target>
       </trans-unit>
+      <trans-unit id="demoCollectionOptions" datatype="html">
+        <source>Sort &amp; filter</source>
+        <target state="final">Сортировка и фильтры</target>
+      </trans-unit>
+      <trans-unit id="earlierImports" datatype="html">
+        <source>Earlier imports</source>
+        <target state="final">Более ранние импорты</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

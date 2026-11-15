@@ -10,6 +10,7 @@
   gap: var(--ov-space-2);
 }
 .collect-actions.compact {
+  align-items: stretch;
   flex-wrap: nowrap;
 }
 .compact .primary {

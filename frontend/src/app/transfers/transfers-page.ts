@@ -1,6 +1,16 @@
 import { JsonPipe, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  OnDestroy,
+  OnInit,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize, Subscription, switchMap, takeWhile, timer } from 'rxjs';
@@ -54,10 +64,13 @@ export class TransfersPage implements OnInit, OnDestroy {
   private readonly onboarding = inject(OnboardingService);
   private readonly route = inject(ActivatedRoute);
   private readonly display = inject(DisplayFormatService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
   protected readonly imports = signal<ImportJob[]>([]);
+  protected readonly recentImportLimit = 3;
   protected readonly importsLoading = signal(true);
   protected readonly importsLoadError = signal(false);
   protected readonly exports = signal<ExportJob[]>([]);
@@ -93,6 +106,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
+  protected readonly importNotice = signal('');
   protected readonly gettingStarted = signal(
     this.route.snapshot.queryParamMap.get('gettingStarted') === '1',
   );
@@ -405,7 +419,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     const generation = this.beginImportWork();
     this.busy.set(true);
     this.error.set('');
-    this.notice.set($localize`:@@importUploading:Uploading source to private quarantine…`);
+    this.importNotice.set($localize`:@@importUploading:Uploading source to private quarantine…`);
     this.transfers
       .createImport(this.targetCollectionId, file.name, this.delimiterMode)
       .pipe(
@@ -422,7 +436,10 @@ export class TransfersPage implements OnInit, OnDestroy {
         next: (job) => {
           if (generation !== this.importGeneration) return;
           this.activeImport.set(job);
-          this.notice.set($localize`:@@importQueued:Source queued for safe background parsing.`);
+          this.importNotice.set(
+            $localize`:@@importQueued:Source queued for safe background parsing.`,
+          );
+          this.focusCurrentImport(generation);
           this.watchImport(job.id, generation);
         },
         error: (reason: unknown) => {
@@ -433,6 +450,7 @@ export class TransfersPage implements OnInit, OnDestroy {
                 $localize`:@@importUploadError:Source upload could not be completed.`,
               ),
             );
+            this.importNotice.set('');
           }
         },
       });
@@ -442,6 +460,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     const generation = this.beginImportWork();
     this.busy.set(false);
     this.error.set('');
+    this.importNotice.set('');
     this.activeImport.set(job);
     this.recognizeImportSuccess(job);
     this.reviewed = false;
@@ -452,6 +471,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.expandedPreviewRow.set(null);
     this.clearCatalogueChoices();
     this.prepareMapping(job);
+    this.focusCurrentImport(generation);
     if (job.summary['source_rows']) this.loadPreview(job.id, 1, generation);
     if (this.processingImport(job.status)) this.watchImport(job.id, generation);
   }
@@ -459,6 +479,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected closeImport(): void {
     this.invalidateImportWork();
     this.busy.set(false);
+    this.importNotice.set('');
     this.activeImport.set(null);
     this.previewRows.set([]);
     this.previewPage.set(1);
@@ -607,7 +628,7 @@ export class TransfersPage implements OnInit, OnDestroy {
         next: (updated) => {
           if (generation !== this.importGeneration) return;
           this.activeImport.set(updated);
-          this.notice.set(
+          this.importNotice.set(
             $localize`:@@previewQueued:Preview queued. No items have been created yet.`,
           );
           this.watchImport(updated.id, generation);
@@ -644,7 +665,12 @@ export class TransfersPage implements OnInit, OnDestroy {
         next: (updated) => {
           if (generation !== this.importGeneration) return;
           this.activeImport.set(updated);
-          this.notice.set($localize`:@@importApplying:Approved snapshot is applying atomically.`);
+          this.importNotice.set(
+            this.processingImport(updated.status)
+              ? $localize`:@@importApplying:Approved snapshot is applying atomically.`
+              : '',
+          );
+          if (updated.status === 'completed') this.focusCurrentImport(generation);
           this.watchImport(updated.id, generation);
         },
         error: (reason: unknown) => {
@@ -1129,7 +1155,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       delete summary['preview_hash'];
       return { ...job, summary };
     });
-    this.notice.set(
+    this.importNotice.set(
       $localize`:@@importPreviewStale:Settings changed. Save the mapping to build and review a new preview.`,
     );
   }
@@ -1259,7 +1285,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       delete summary['preview_hash'];
       return { ...job, summary };
     });
-    this.notice.set(
+    this.importNotice.set(
       $localize`:@@importPreviewStale:Settings changed. Save the mapping to build and review a new preview.`,
     );
   }
@@ -1311,7 +1337,18 @@ export class TransfersPage implements OnInit, OnDestroy {
           const previous = this.activeImport();
           this.activeImport.set(job);
           this.recognizeImportSuccess(job);
+          if (job.status === 'completed' && previous?.status !== 'completed') {
+            const element = this.host.nativeElement;
+            const document = element.ownerDocument;
+            if (
+              document.activeElement === document.body ||
+              element.querySelector('.import-current')?.contains(document.activeElement)
+            ) {
+              this.focusCurrentImport(generation);
+            }
+          }
           if (!this.processingImport(job.status)) {
+            this.importNotice.set('');
             const preservesCurrentMapping =
               previous?.id === job.id &&
               previous.mapping_revision === job.mapping_revision &&
@@ -1327,10 +1364,25 @@ export class TransfersPage implements OnInit, OnDestroy {
         },
         error: () => {
           if (generation === this.importGeneration && this.activeImport()?.id === id) {
+            this.importNotice.set('');
             this.error.set($localize`:@@importStatusError:Could not refresh import status.`);
           }
         },
       });
+  }
+
+  private focusCurrentImport(generation: number): void {
+    afterNextRender(
+      () => {
+        if (generation !== this.importGeneration || this.tab() !== 'import') return;
+        const title =
+          this.activeImport()?.status === 'completed'
+            ? '#import-completion-title'
+            : '#import-wizard-title';
+        this.host.nativeElement.querySelector<HTMLElement>(title)?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 
   protected loadPreviewPage(page: number): void {

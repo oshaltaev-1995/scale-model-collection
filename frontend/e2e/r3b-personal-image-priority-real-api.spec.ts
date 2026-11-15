@@ -120,7 +120,7 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
   await expect(page.getByRole('status')).toContainText('Overview saved');
   await expectLoadedImage(page.locator('.media-hero'));
   expectCatalogue(await ownerProjection(context, 'detail'));
-  await page.locator('.edit-workspace > .section-heading button').click();
+  await page.locator('.edit-workspace > .section-heading > button').click();
   await page.getByRole('button', { name: 'Add a photo of your model' }).click();
   const validFinalize = page.waitForResponse(
     (response) =>

@@ -2252,7 +2252,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     seller.dispatchEvent(new Event('input', { bubbles: true }));
     await fixture.whenStable();
     expect(editor(fixture).acquisitionSeller).toBe('Unsaved collector note');
-    root.querySelector<HTMLButtonElement>('.edit-workspace > .section-heading button')?.click();
+    root.querySelector<HTMLButtonElement>('.edit-workspace > .section-heading > button')?.click();
     fixture.detectChanges();
     expect(root.querySelector('.unsaved-dialog[role="alertdialog"]')).not.toBeNull();
   });

@@ -25119,7 +25119,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="convertToCollection" datatype="html">
-        <source> Acquired — convert </source>
+        <source> Add to collection </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">190,191</context>
@@ -25535,7 +25535,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="convertWishlistContext" datatype="html">
-        <source>Convert Wishlist item <x id="ITEM_NAME" equiv-text="itemName"/> to an owned item</source>
+        <source>Add to collection: <x id="ITEM_NAME" equiv-text="itemName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">466</context>
@@ -29930,7 +29930,7 @@
         <source> Choose from Catalogue </source>
       </trans-unit>
       <trans-unit id="collectionEditDetails" datatype="html">
-        <source>Edit details</source>
+        <source> Edit details </source>
       </trans-unit>
       <trans-unit id="collectionFillDetails" datatype="html">
         <source> Fill in details </source>
@@ -30096,6 +30096,124 @@
       </trans-unit>
       <trans-unit id="earlierImports" datatype="html">
         <source>Earlier imports</source>
+      </trans-unit>
+      <trans-unit id="demoInfoLabel" datatype="html">
+        <source>About the demo</source>
+      </trans-unit>
+      <trans-unit id="demoCatalogueAndPhotos" datatype="html">
+        <source> The demo includes a small selection from the Catalogue. You can add your own photos in a regular account. </source>
+      </trans-unit>
+      <trans-unit id="loginExploreWithoutAccount" datatype="html">
+        <source> Explore without signing in </source>
+      </trans-unit>
+      <trans-unit id="homeShowFewer" datatype="html">
+        <source>Show fewer</source>
+      </trans-unit>
+      <trans-unit id="homeShowMore" datatype="html">
+        <source>Show more</source>
+      </trans-unit>
+      <trans-unit id="homeLoadingOverview" datatype="html">
+        <source>Loading…</source>
+      </trans-unit>
+      <trans-unit id="catalogueMediaNotPublished" datatype="html">
+        <source>No Catalogue image yet</source>
+      </trans-unit>
+      <trans-unit id="catalogueSubmissionNoPreview" datatype="html">
+        <source>No preview</source>
+      </trans-unit>
+      <trans-unit id="catalogueSubmissionPages" datatype="html">
+        <source>Submission pages</source>
+      </trans-unit>
+      <trans-unit id="quickAddSuccessInCollection" datatype="html">
+        <source> Model added to “<x id="INTERPOLATION" equiv-text="{{ target.name }}"/>”. </source>
+      </trans-unit>
+      <trans-unit id="quickAddSuccess" datatype="html">
+        <source>Model added.</source>
+      </trans-unit>
+      <trans-unit id="itemDemoCatalogueSearch" datatype="html">
+        <source>Search the demo catalogue</source>
+      </trans-unit>
+      <trans-unit id="itemDemoCatalogueEmpty" datatype="html">
+        <source> This model may be outside the demo catalogue. You can leave it unlinked. </source>
+      </trans-unit>
+      <trans-unit id="analyticsMainCollection" datatype="html">
+        <source>Main collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">231,232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsMoreRecentAdditions" datatype="html">
+        <source>More recent additions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">293,294</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsMissingMetadataPopulation" datatype="html">
+        <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> owned item assessed, including duplicates.} other {<x id="INTERPOLATION"/> owned items assessed, including duplicates.}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">311,313</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsMissingMetadataRules" datatype="html">
+        <source> Counts can overlap. Former and recently deleted items are excluded. A usable photo has finished processing and remains in the collection. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">316,318</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsPurchasesMissingPriceCount" datatype="html">
+        <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> purchase has no recorded price.} other {<x id="INTERPOLATION"/> purchases have no recorded price.}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">379,381</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsOtherLifecycleOutcomes" datatype="html">
+        <source>Other lifecycle outcomes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">420,422</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historicalLossStatus" datatype="html">
+        <source>Reported lost</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">424,425</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+          <context context-type="linenumber">2816</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">4208</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">434,436</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">366</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsDatesExcludedCount" datatype="html">
+        <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> acquisition is outside the chart because its date is approximate, a range or unknown.} other {<x id="INTERPOLATION"/> acquisitions are outside the chart because their dates are approximate, ranges or unknown.}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">463,465</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsValuationsOutsideTrendCount" datatype="html">
+        <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> current valuation has a date too imprecise for the trend.} other {<x id="INTERPOLATION"/> current valuations have dates too imprecise for the trend.}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">608,610</context>
+        </context-group>
       </trans-unit>
     </body>
   </file>

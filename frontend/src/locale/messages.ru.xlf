@@ -28083,8 +28083,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="convertToCollection" datatype="html">
-        <source> Acquired — convert </source>
-        <target state="final"> Приобретено — добавить в коллекцию </target>
+        <source> Add to collection </source>
+        <target state="final">В коллекцию</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">190,191</context>
@@ -28555,8 +28555,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="convertWishlistContext" datatype="html">
-        <source>Convert Wishlist item <x id="ITEM_NAME" equiv-text="itemName"/> to an owned item</source>
-        <target state="final">Преобразовать запись списка желаний <x id="ITEM_NAME" equiv-text="itemName"/> в предмет коллекции</target>
+        <source>Add to collection: <x id="ITEM_NAME" equiv-text="itemName"/></source>
+        <target state="final">В коллекцию: <x id="ITEM_NAME" equiv-text="itemName"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">466</context>
@@ -33703,8 +33703,8 @@
         <target state="final">Выбрать из каталога</target>
       </trans-unit>
       <trans-unit id="collectionEditDetails" datatype="html">
-        <source>Edit details</source>
-        <target state="final">Редактировать сведения</target>
+        <source> Edit details </source>
+        <target state="final">Изменить сведения</target>
       </trans-unit>
       <trans-unit id="collectionFillDetails" datatype="html">
         <source> Fill in details </source>
@@ -33925,6 +33925,146 @@
       <trans-unit id="earlierImports" datatype="html">
         <source>Earlier imports</source>
         <target state="final">Более ранние импорты</target>
+      </trans-unit>
+      <trans-unit id="demoInfoLabel" datatype="html">
+        <source>About the demo</source>
+        <target state="final">О демо</target>
+      </trans-unit>
+      <trans-unit id="demoCatalogueAndPhotos" datatype="html">
+        <source> The demo includes a small selection from the Catalogue. You can add your own photos in a regular account. </source>
+        <target state="final">В демо доступна небольшая часть каталога. Добавлять свои фотографии можно в обычном аккаунте.</target>
+      </trans-unit>
+      <trans-unit id="loginExploreWithoutAccount" datatype="html">
+        <source> Explore without signing in </source>
+        <target state="final">Познакомиться без входа</target>
+      </trans-unit>
+      <trans-unit id="homeShowFewer" datatype="html">
+        <source>Show fewer</source>
+        <target state="final">Свернуть</target>
+      </trans-unit>
+      <trans-unit id="homeShowMore" datatype="html">
+        <source>Show more</source>
+        <target state="final">Показать ещё</target>
+      </trans-unit>
+      <trans-unit id="homeLoadingOverview" datatype="html">
+        <source>Loading…</source>
+        <target state="final">Загрузка…</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaNotPublished" datatype="html">
+        <source>No Catalogue image yet</source>
+        <target state="final">Изображения пока нет</target>
+      </trans-unit>
+      <trans-unit id="catalogueSubmissionNoPreview" datatype="html">
+        <source>No preview</source>
+        <target state="final">Нет превью</target>
+      </trans-unit>
+      <trans-unit id="catalogueSubmissionPages" datatype="html">
+        <source>Submission pages</source>
+        <target state="final">Страницы отправок</target>
+      </trans-unit>
+      <trans-unit id="quickAddSuccessInCollection" datatype="html">
+        <source> Model added to “<x id="INTERPOLATION" equiv-text="{{ target.name }}"/>”. </source>
+        <target state="final">Модель добавлена в коллекцию „<x id="INTERPOLATION" equiv-text="{{ target.name }}"/>“.</target>
+      </trans-unit>
+      <trans-unit id="quickAddSuccess" datatype="html">
+        <source>Model added.</source>
+        <target state="final">Модель добавлена.</target>
+      </trans-unit>
+      <trans-unit id="itemDemoCatalogueSearch" datatype="html">
+        <source>Search the demo catalogue</source>
+        <target state="final">Поиск в демонстрационном каталоге</target>
+      </trans-unit>
+      <trans-unit id="itemDemoCatalogueEmpty" datatype="html">
+        <source> This model may be outside the demo catalogue. You can leave it unlinked. </source>
+        <target state="final">Этой модели может не быть в демонстрационном каталоге. Её можно оставить без связи.</target>
+      </trans-unit>
+      <trans-unit id="analyticsMainCollection" datatype="html">
+        <source>Main collection</source>
+        <target state="final">Основная коллекция</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">231,232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsMoreRecentAdditions" datatype="html">
+        <source>More recent additions</source>
+        <target state="final">Другие недавние добавления</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">293,294</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsMissingMetadataPopulation" datatype="html">
+        <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> owned item assessed, including duplicates.} other {<x id="INTERPOLATION"/> owned items assessed, including duplicates.}}</source>
+        <target state="final">{VAR_PLURAL, plural, one {В выборке <x id="INTERPOLATION"/> модель во владении, включая дубли.} few {В выборке <x id="INTERPOLATION"/> модели во владении, включая дубли.} many {В выборке <x id="INTERPOLATION"/> моделей во владении, включая дубли.} other {В выборке <x id="INTERPOLATION"/> модели во владении, включая дубли.}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">311,313</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsMissingMetadataRules" datatype="html">
+        <source> Counts can overlap. Former and recently deleted items are excluded. A usable photo has finished processing and remains in the collection. </source>
+        <target state="final">Показатели могут пересекаться. Выбывшие и недавно удалённые модели не учитываются. Фото считается доступным после обработки, если оно не удалено.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">316,318</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsPurchasesMissingPriceCount" datatype="html">
+        <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> purchase has no recorded price.} other {<x id="INTERPOLATION"/> purchases have no recorded price.}}</source>
+        <target state="final">{VAR_PLURAL, plural, one {У <x id="INTERPOLATION"/> покупки не указана цена.} few {У <x id="INTERPOLATION"/> покупок не указана цена.} many {У <x id="INTERPOLATION"/> покупок не указана цена.} other {У <x id="INTERPOLATION"/> покупки не указана цена.}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">379,381</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsOtherLifecycleOutcomes" datatype="html">
+        <source>Other lifecycle outcomes</source>
+        <target state="final">Другие случаи выбытия</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">420,422</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historicalLossStatus" datatype="html">
+        <source>Reported lost</source>
+        <target state="final">Отмечено как утерянное</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">424,425</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+          <context context-type="linenumber">2816</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">4208</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.html</context>
+          <context context-type="linenumber">434,436</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/local-collections/local-collections-page.ts</context>
+          <context context-type="linenumber">366</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsDatesExcludedCount" datatype="html">
+        <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> acquisition is outside the chart because its date is approximate, a range or unknown.} other {<x id="INTERPOLATION"/> acquisitions are outside the chart because their dates are approximate, ranges or unknown.}}</source>
+        <target state="final">{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> приобретение не попало на график из-за приблизительной или неизвестной даты либо диапазона дат.} few {<x id="INTERPOLATION"/> приобретения не попали на график из-за приблизительных или неизвестных дат либо диапазонов дат.} many {<x id="INTERPOLATION"/> приобретений не попали на график из-за приблизительных или неизвестных дат либо диапазонов дат.} other {<x id="INTERPOLATION"/> приобретения не попали на график из-за приблизительных или неизвестных дат либо диапазонов дат.}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">463,465</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="analyticsValuationsOutsideTrendCount" datatype="html">
+        <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> current valuation has a date too imprecise for the trend.} other {<x id="INTERPOLATION"/> current valuations have dates too imprecise for the trend.}}</source>
+        <target state="final">{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> текущая оценка не учтена в динамике стоимости из-за недостаточно точной даты.} few {<x id="INTERPOLATION"/> текущие оценки не учтены в динамике стоимости из-за недостаточно точных дат.} many {<x id="INTERPOLATION"/> текущих оценок не учтены в динамике стоимости из-за недостаточно точных дат.} other {<x id="INTERPOLATION"/> текущей оценки не учтены в динамике стоимости из-за недостаточно точных дат.}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
+          <context context-type="linenumber">608,610</context>
+        </context-group>
       </trans-unit>
     </body>
   </file>

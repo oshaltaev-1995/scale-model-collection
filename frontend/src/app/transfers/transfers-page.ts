@@ -1,4 +1,4 @@
-import { JsonPipe } from '@angular/common';
+import { JsonPipe, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -42,7 +42,7 @@ interface ColumnMapping {
 }
 
 @Component({
-  imports: [FormsModule, InfoDisclosure, JsonPipe, RouterLink],
+  imports: [FormsModule, InfoDisclosure, JsonPipe, NgTemplateOutlet, RouterLink],
   selector: 'app-transfers-page',
   templateUrl: './transfers-page.html',
 })
@@ -93,7 +93,6 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
-  protected readonly firstImportSuccess = signal(false);
   protected readonly gettingStarted = signal(
     this.route.snapshot.queryParamMap.get('gettingStarted') === '1',
   );
@@ -691,6 +690,17 @@ export class TransfersPage implements OnInit, OnDestroy {
       error: () =>
         this.error.set($localize`:@@exportDownloadError:Export download is not available.`),
     });
+  }
+
+  protected importStatusLabel(value: string): string {
+    const labels: Record<string, string> = {
+      parsing: $localize`:@@importReadingFile:Reading the file…`,
+      mapping_required: $localize`:@@importCheckColumnsAndRows:Review columns and rows`,
+      previewing: $localize`:@@importGettingRowsReady:Getting the rows ready…`,
+      ready_to_apply: $localize`:@@importReadyToAdd:Ready to add`,
+      applying: $localize`:@@importAddingModels:Adding models…`,
+    };
+    return labels[value] ?? this.statusLabel(value);
   }
 
   protected statusLabel(value: string): string {
@@ -1440,7 +1450,6 @@ export class TransfersPage implements OnInit, OnDestroy {
     }
     const userId = this.auth.user()?.id;
     if (userId) this.onboarding.complete(userId, 'import');
-    this.firstImportSuccess.set(true);
   }
 
   private mergeExports(incoming: ExportJob[]): void {

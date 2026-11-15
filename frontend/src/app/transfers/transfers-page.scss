@@ -79,6 +79,10 @@ app-transfers-page {
     align-content: start;
   }
 
+  .import-start-panel {
+    align-self: start;
+  }
+
   .step-number {
     align-items: center;
     background: var(--smc-control-primary-background);
@@ -550,6 +554,25 @@ app-transfers-page {
   .completion-card > span {
     color: var(--smc-success);
     font-size: 2rem;
+  }
+
+  .import-open-collection {
+    align-items: center;
+    border-radius: var(--ov-radius-sm);
+    display: inline-flex;
+    font-weight: var(--ov-weight-semibold);
+    min-height: var(--ov-control-height);
+    padding: 0.45rem 0.8rem;
+    text-decoration: none;
+  }
+
+  .import-details > summary {
+    cursor: pointer;
+    font-weight: var(--ov-weight-semibold);
+  }
+
+  .import-reference {
+    overflow-wrap: anywhere;
   }
 
   .completion-summary {

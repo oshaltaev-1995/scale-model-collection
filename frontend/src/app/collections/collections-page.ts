@@ -50,6 +50,8 @@ import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 type NavigatorScope =
   { mode: 'selected'; collectionIds: string[] } | { mode: 'all'; collectionIds: [] };
 
+import { WorkspaceScope } from '../core/workspace-scope';
+
 @Component({
   imports: [
     DialogFocusDirective,
@@ -63,6 +65,7 @@ type NavigatorScope =
   templateUrl: './collections-page.html',
 })
 export class CollectionsPage implements OnInit, OnDestroy {
+  protected readonly workspace = inject(WorkspaceScope);
   @ViewChild('newCollectionNameInput')
   private newCollectionNameInput?: ElementRef<HTMLInputElement>;
   @ViewChild('filterPanel')
@@ -469,7 +472,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
 
   private initializeReturnContext(hasCanonicalState: boolean): void {
     const requested = this.route.snapshot.queryParamMap.get('returnContext');
-    const userId = this.auth.user()?.id ?? '';
+    const userId = this.workspace.collectorId(this.auth.user()?.id) ?? '';
     const restored = requested && userId ? this.returnContexts.read(requested, userId) : null;
     const key = this.returnContexts.createKey();
     this.returnContextKey.set(key);
@@ -877,7 +880,9 @@ export class CollectionsPage implements OnInit, OnDestroy {
     )
       return;
     const url = this.router.serializeUrl(
-      this.router.createUrlTree(['/collections'], { queryParams: this.navigatorQueryParams() }),
+      this.router.createUrlTree(this.workspace.link('/collections'), {
+        queryParams: this.navigatorQueryParams(),
+      }),
     );
     if (replace) this.location.replaceState(url);
     else this.location.go(url);
@@ -1001,7 +1006,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
 
   protected rememberItemReturn(itemId: string): void {
     const key = this.returnContextKey();
-    const userId = this.auth.user()?.id ?? '';
+    const userId = this.workspace.collectorId(this.auth.user()?.id) ?? '';
     if (!key || !userId) return;
     this.returnContexts.save(key, {
       version: 2,
@@ -1059,7 +1064,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
 
   protected openRemove(item: CollectionItem): void {
     this.rememberItemReturn(item.id);
-    void this.router.navigate(['/items', item.id], {
+    void this.router.navigate(this.workspace.link('/items', item.id), {
       queryParams: { ...(this.itemReturnQuery() ?? {}), remove: '1' },
     });
   }
@@ -1438,6 +1443,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   private loadCollectionVisibility(collectionId: string): void {
+    if (this.workspace.demo) return;
     this.visibilityState.set(null);
     this.api.getCollectionVisibility?.(collectionId).subscribe({
       next: (state) => this.visibilityState.set(state),
@@ -2241,11 +2247,11 @@ export class CollectionsPage implements OnInit, OnDestroy {
           this.quickAddCatalogueId.set(null);
           this.quickAddError.set('');
           this.showQuickAdd.set(false);
-          const firstRun = this.gettingStarted();
+          const firstRun = !this.workspace.demo && this.gettingStarted();
           const userId = this.auth.user()?.id;
           if (firstRun && userId) this.onboarding.complete(userId, 'manual');
           this.rememberItemReturn(item.id);
-          void this.router.navigate(['/items', item.id], {
+          void this.router.navigate(this.workspace.link('/items', item.id), {
             queryParams: {
               added: 1,
               ...(firstRun ? { firstSuccess: 1 } : {}),

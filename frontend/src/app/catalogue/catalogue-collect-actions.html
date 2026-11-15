@@ -1,6 +1,10 @@
 <div class="collect-actions" [class.compact]="compact()">
-  <button type="button" class="primary" (click)="auth.user() && owned() ? openCopies() : openAdd()">
-    @if (auth.user() && owned()) {
+  <button
+    type="button"
+    class="primary"
+    (click)="(workspace.demo || auth.user()) && owned() ? openCopies() : openAdd()"
+  >
+    @if ((workspace.demo || auth.user()) && owned()) {
       <span i18n="@@catalogueCollectOpenCopies">Open my copies</span>
     } @else {
       <span i18n="@@catalogueAddCollection">Add to collection</span>
@@ -19,7 +23,7 @@
     <span [class.sr-only]="compact()">{{ wishlistLabel() }}</span>
   </button>
 </div>
-@if (auth.user() && owned()) {
+@if ((workspace.demo || auth.user()) && owned()) {
   <button type="button" class="add-another" (click)="openAdd()" i18n="@@catalogueCollectAddAnother">
     Add another copy
   </button>
@@ -90,7 +94,9 @@
               <p i18n="@@catalogueCollectNoCollections">
                 You need an active collection for this model.
               </p>
-              <a routerLink="/collections" i18n="@@collectionsTitle">Collections</a>
+              <a [routerLink]="workspace.path('/collections')" i18n="@@collectionsTitle"
+                >Collections</a
+              >
             }
             <div class="dialog-actions">
               @if (error() && !choices().length) {
@@ -117,7 +123,7 @@
             <ul class="copy-list">
               @for (copy of copies(); track copy.id) {
                 <li>
-                  <a [routerLink]="['/items', copy.id]">
+                  <a [routerLink]="workspace.link('/items', copy.id)">
                     <span>{{ copy.name }}</span>
                     <small>
                       {{ copy.collection_name }} ·
@@ -163,7 +169,7 @@
               <a
                 class="primary button-link"
                 data-catalogue-collect-saved-focus
-                [routerLink]="['/items', result.id]"
+                [routerLink]="workspace.link('/items', result.id)"
                 [queryParams]="{ editDetails: 1 }"
                 i18n="@@catalogueCollectFillDetails"
                 >Fill in details</a

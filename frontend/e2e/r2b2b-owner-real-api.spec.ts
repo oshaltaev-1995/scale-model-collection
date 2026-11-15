@@ -246,7 +246,7 @@ test('Owner creates, resumes, publishes and safely replaces one model image', as
     await page.getByRole('button', { name: 'Select this candidate' }).click();
     await expect(page.getByText('Replacement staged.', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Confirm suitability' }).first().click();
-    await expect(page.getByRole('button', { name: 'Publish public image' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Replace published image' })).toBeVisible();
 
     const stagedPublicItem = await publicItem(context, publishedItemId);
     expect(stagedPublicItem.primary_image?.media_id).toBe(firstPublicMediaId);
@@ -264,14 +264,14 @@ test('Owner creates, resumes, publishes and safely replaces one model image', as
     await captureViewport(page, '10a-replacement-staged-light-390-viewport.png');
     await page.setViewportSize({ width: 1440, height: 1000 });
 
-    await page.getByRole('button', { name: 'Publish public image' }).click();
+    await page.getByRole('button', { name: 'Replace published image' }).click();
     const replacementPublication = page.waitForResponse(
       (response) =>
         response.url().endsWith(`/items/${publishedItemId}/publication/publish`) &&
         response.request().method() === 'POST' &&
         response.status() === 200,
     );
-    await page.getByRole('button', { name: 'Publish image', exact: true }).click();
+    await page.getByRole('button', { name: 'Replace image now', exact: true }).click();
     await replacementPublication;
     await expect(
       page.getByText('The image is published and loaded from the public Catalogue projection.'),
@@ -327,8 +327,8 @@ test('Reviewer sees the same evidence read-only and direct mutations remain forb
     });
 
     await page.goto(`${englishOrigin}/catalogue/manage/items/${publishedItemId}`);
-    await expect(page.getByText('Read-only review', { exact: true })).toBeVisible();
-    await expect(page.getByText('Read-only review', { exact: true })).toHaveCount(1);
+    await expect(page.getByText('Review only', { exact: true })).toBeVisible();
+    await expect(page.getByText('Review only', { exact: true })).toHaveCount(1);
     await expect(page.getByRole('heading', { level: 2, name: 'Model images' })).toBeVisible();
     for (const name of [
       'Add replacement',

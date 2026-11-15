@@ -250,7 +250,7 @@
             </details>
           } @else if (item.fulfilled_collection_item_id) {
             <a
-              [routerLink]="['/items', item.fulfilled_collection_item_id]"
+              [routerLink]="workspace.link('/items', item.fulfilled_collection_item_id)"
               i18n="@@openAcquiredItem"
               >Open acquired item</a
             >

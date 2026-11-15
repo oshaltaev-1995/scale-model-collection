@@ -1,0 +1,91 @@
+:host {
+  display: block;
+}
+.demo-surface {
+  min-width: 0;
+}
+.demo-header {
+  position: sticky;
+  z-index: 7;
+  top: 0;
+  padding: 0.65rem clamp(0.75rem, 3vw, 1.5rem);
+  background: var(--smc-surface);
+  border-bottom: 1px solid var(--smc-border);
+  display: grid;
+  gap: 0.5rem;
+}
+.demo-header-main,
+.demo-tools,
+.demo-update,
+.demo-nav,
+.demo-languages,
+.demo-preferences > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+.demo-header-main {
+  justify-content: space-between;
+}
+.demo-header-main > div:first-child span {
+  margin-inline-start: 0.45rem;
+  color: var(--smc-muted);
+}
+.demo-tools button,
+.demo-nav a,
+.demo-languages a,
+.demo-preferences summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.45rem;
+}
+.demo-nav a.active {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25rem;
+}
+.demo-preferences summary {
+  cursor: pointer;
+  padding-inline: 0;
+  gap: 0.45rem;
+}
+.demo-preferences summary::after {
+  content: '';
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-0.12rem) rotate(45deg);
+}
+.demo-preferences[open] summary::after {
+  transform: translateY(0.12rem) rotate(225deg);
+}
+.demo-dialog-layer {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--smc-overlay, rgb(0 0 0 / 65%));
+}
+.demo-dialog {
+  width: min(100%, 28rem);
+  padding: 1rem;
+  background: var(--smc-surface);
+}
+.demo-dialog h2 {
+  margin-block-start: 0;
+}
+@media (max-width: 36rem) {
+  .demo-header {
+    position: static;
+    gap: 0.25rem;
+  }
+  .demo-tools,
+  .demo-nav {
+    column-gap: 0.35rem;
+  }
+}

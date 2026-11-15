@@ -2,7 +2,7 @@
   <aside
     class="storage-mode-note ui-surface"
     aria-labelledby="server-storage-heading"
-    [hidden]="showFirstItemChoices()"
+    [hidden]="workspace.demo || showFirstItemChoices()"
   >
     <div>
       <strong id="server-storage-heading" i18n="@@serverStorageMode"
@@ -111,38 +111,43 @@
         Choose Collections
       </button>
     </div>
-    <div class="collection-actions">
-      <button
-        type="button"
-        [attr.aria-expanded]="showCollectionForm()"
-        aria-controls="new-collection-form"
-        [disabled]="!!collectionMutation()"
-        (click)="toggleCollectionForm()"
-        i18n="@@newCollection"
-      >
-        New collection
-      </button>
-      @if (selected() && !selected()?.is_default && !selected()?.archived_at) {
-        <button
-          type="button"
-          [disabled]="!!collectionMutation()"
-          (click)="setDefault()"
-          i18n="@@setDefault"
-        >
-          Set as default
-        </button>
-      }
-      <button
-        type="button"
-        [attr.aria-expanded]="showSettings()"
-        aria-controls="collection-settings-panel"
-        [disabled]="!selected() || !!collectionMutation()"
-        (click)="toggleSettings()"
-        i18n="@@collectionSettings"
-      >
-        Settings
-      </button>
-    </div>
+    @if (!workspace.demo) {
+      <details class="collection-management">
+        <summary i18n="@@collectionManageOptions">Manage collections</summary>
+        <div class="collection-actions">
+          <button
+            type="button"
+            [attr.aria-expanded]="showCollectionForm()"
+            aria-controls="new-collection-form"
+            [disabled]="!!collectionMutation()"
+            (click)="toggleCollectionForm()"
+            i18n="@@newCollection"
+          >
+            New collection
+          </button>
+          @if (selected() && !selected()?.is_default && !selected()?.archived_at) {
+            <button
+              type="button"
+              [disabled]="!!collectionMutation()"
+              (click)="setDefault()"
+              i18n="@@setDefault"
+            >
+              Set as default
+            </button>
+          }
+          <button
+            type="button"
+            [attr.aria-expanded]="showSettings()"
+            aria-controls="collection-settings-panel"
+            [disabled]="!selected() || !!collectionMutation()"
+            (click)="toggleSettings()"
+            i18n="@@collectionSettings"
+          >
+            Settings
+          </button>
+        </div>
+      </details>
+    }
   </div>
 
   @if (scopeChooserOpen()) {
@@ -647,30 +652,32 @@
         <span i18n="@@duplicates">Duplicates</span>
         <strong>{{ sectionCounts().duplicate }}</strong>
       </button>
-      <button
-        id="state-tab-former"
-        type="button"
-        role="tab"
-        [attr.aria-selected]="section() === 'former'"
-        [attr.tabindex]="section() === 'former' ? 0 : -1"
-        aria-controls="collection-state-panel"
-        (click)="chooseSection('former')"
-        i18n="@@formerItems"
-      >
-        Former Items
-      </button>
-      <button
-        id="state-tab-archive"
-        type="button"
-        role="tab"
-        [attr.aria-selected]="section() === 'archive'"
-        [attr.tabindex]="section() === 'archive' ? 0 : -1"
-        aria-controls="collection-state-panel"
-        (click)="chooseSection('archive')"
-        i18n="@@archiveTab"
-      >
-        Archive
-      </button>
+      @if (!workspace.demo) {
+        <button
+          id="state-tab-former"
+          type="button"
+          role="tab"
+          [attr.aria-selected]="section() === 'former'"
+          [attr.tabindex]="section() === 'former' ? 0 : -1"
+          aria-controls="collection-state-panel"
+          (click)="chooseSection('former')"
+          i18n="@@formerItems"
+        >
+          Former Items
+        </button>
+        <button
+          id="state-tab-archive"
+          type="button"
+          role="tab"
+          [attr.aria-selected]="section() === 'archive'"
+          [attr.tabindex]="section() === 'archive' ? 0 : -1"
+          aria-controls="collection-state-panel"
+          (click)="chooseSection('archive')"
+          i18n="@@archiveTab"
+        >
+          Archive
+        </button>
+      }
       <button
         id="state-tab-deleted"
         type="button"
@@ -1193,7 +1200,7 @@
             <ng-container *ngTemplateOutlet="otherAddOptions" />
           </div>
         }
-        @if (showFirstItemChoices()) {
+        @if (!workspace.demo && showFirstItemChoices()) {
           <a class="empty-storage-link" routerLink="/collections/local" i18n="@@useLocalCollection">
             Use on-device storage
           </a>
@@ -1221,7 +1228,7 @@
                     <strong>{{ item.name }}</strong>
                   } @else {
                     <a
-                      [routerLink]="['/items', item.id]"
+                      [routerLink]="workspace.link('/items', item.id)"
                       [queryParams]="itemReturnQuery()"
                       [attr.data-collection-item-link]="item.id"
                       (click)="rememberItemReturn(item.id)"
@@ -1268,7 +1275,9 @@
                     <div>
                       @switch (section()) {
                         @case ('collection') {
-                          <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                          @if (!workspace.demo) {
+                            <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                          }
                           <button
                             type="button"
                             (click)="openRemove(item)"
@@ -1278,7 +1287,9 @@
                           </button>
                         }
                         @case ('duplicate') {
-                          <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                          @if (!workspace.demo) {
+                            <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                          }
                           <button
                             type="button"
                             (click)="openRemove(item)"
@@ -1356,7 +1367,7 @@
                 <strong>{{ item.name }}</strong>
               } @else {
                 <a
-                  [routerLink]="['/items', item.id]"
+                  [routerLink]="workspace.link('/items', item.id)"
                   [queryParams]="itemReturnQuery()"
                   [attr.data-collection-item-link]="item.id"
                   (click)="rememberItemReturn(item.id)"
@@ -1411,13 +1422,17 @@
               <div>
                 @switch (section()) {
                   @case ('collection') {
-                    <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                    @if (!workspace.demo) {
+                      <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                    }
                     <button type="button" (click)="openRemove(item)" i18n="@@removeItemAction">
                       Remove
                     </button>
                   }
                   @case ('duplicate') {
-                    <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                    @if (!workspace.demo) {
+                      <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                    }
                     <button type="button" (click)="openRemove(item)" i18n="@@removeItemAction">
                       Remove
                     </button>
@@ -1504,7 +1519,7 @@
                   } @else {
                     <a
                       class="card-title"
-                      [routerLink]="['/items', item.id]"
+                      [routerLink]="workspace.link('/items', item.id)"
                       [queryParams]="itemReturnQuery()"
                       [attr.data-collection-item-link]="item.id"
                       [title]="item.name"
@@ -1517,7 +1532,9 @@
                   <summary [attr.aria-label]="moreItemActionsLabel(item.name)">•••</summary>
                   <div>
                     @if (section() === 'collection' || section() === 'duplicate') {
-                      <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                      @if (!workspace.demo) {
+                        <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                      }
                       <button type="button" (click)="openRemove(item)" i18n="@@removeItemAction">
                         Remove
                       </button>
@@ -1623,20 +1640,22 @@
 <ng-template #otherAddOptions>
   <a
     class="secondary"
-    routerLink="/catalogue"
+    [routerLink]="workspace.path('/catalogue')"
     [queryParams]="selectedId() ? { addToCollection: selectedId() } : {}"
     i18n="@@collectionChooseFromCatalogue"
   >
     Choose from Catalogue
   </a>
-  <a
-    class="secondary"
-    routerLink="/transfers"
-    [queryParams]="selectedId() ? { collectionId: selectedId() } : {}"
-    i18n="@@collectionImportList"
-  >
-    Import a list
-  </a>
+  @if (!workspace.demo) {
+    <a
+      class="secondary"
+      routerLink="/transfers"
+      [queryParams]="selectedId() ? { collectionId: selectedId() } : {}"
+      i18n="@@collectionImportList"
+    >
+      Import a list
+    </a>
+  }
 </ng-template>
 
 @if (showQuickAdd()) {

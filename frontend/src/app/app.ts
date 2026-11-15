@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   effect,
@@ -29,6 +29,7 @@ import { NativeRuntimeService } from './core/native-runtime.service';
 import { NotificationService } from './core/notification.service';
 import { PwaStatusService } from './core/pwa-status.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
+import { isDemoPath } from './core/workspace-scope';
 import { ThemeService } from './core/theme.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
 import { ThemeSelector } from './ui/theme-selector';
@@ -56,6 +57,8 @@ export class App implements OnInit, OnDestroy {
   protected readonly pwa = inject(PwaStatusService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
   protected readonly theme = inject(ThemeService);
+  protected readonly demoActive = signal(isDemoPath(inject(DOCUMENT).location?.pathname ?? ''));
+  private webInitialized = false;
   private readonly navigationScroll = inject(NavigationScrollService);
   @HostBinding('class.native-runtime')
   protected readonly nativeRuntime = this.native.isNative;
@@ -72,6 +75,7 @@ export class App implements OnInit, OnDestroy {
     let notificationUserId: string | null = null;
     let messagingUserId: string | null = null;
     effect(() => {
+      if (this.demoActive()) return;
       const userId = this.auth.user()?.id ?? null;
       const enabled = this.capabilities.messagingExchangeEnabled();
       if (userId !== notificationUserId) {
@@ -97,10 +101,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    if (!this.native.isNative) {
-      this.capabilities.load().subscribe();
-      this.auth.initialize();
-    }
+    this.initializeWebOutsideDemo();
     this.navigationScroll.start();
     this.lastRoutePath = this.router.url.split(/[?#]/u, 1)[0];
     this.routeFocusSubscription = this.router.events
@@ -116,6 +117,8 @@ export class App implements OnInit, OnDestroy {
           return;
         }
         const routePath = event.urlAfterRedirects.split(/[?#]/u, 1)[0];
+        this.demoActive.set(isDemoPath(routePath));
+        this.initializeWebOutsideDemo();
         if (!this.routeNavigationSeen) {
           this.routeNavigationSeen = true;
           this.lastRoutePath = routePath;
@@ -128,6 +131,13 @@ export class App implements OnInit, OnDestroy {
           document.querySelector<HTMLElement>('#main-content')?.focus({ preventScroll: true }),
         );
       });
+  }
+
+  private initializeWebOutsideDemo(): void {
+    if (this.native.isNative || this.demoActive() || this.webInitialized) return;
+    this.webInitialized = true;
+    this.capabilities.load().subscribe();
+    this.auth.initialize();
   }
 
   ngOnDestroy(): void {

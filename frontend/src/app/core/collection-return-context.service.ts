@@ -1,4 +1,6 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+
+import { DEMO_WORKSPACE } from './workspace-scope';
 
 const PREFIX = 'oma-verstas.collection-return.v1.';
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -26,6 +28,10 @@ export interface CollectionReturnContext {
 
 @Injectable({ providedIn: 'root' })
 export class CollectionReturnContextService {
+  private readonly prefix = inject(DEMO_WORKSPACE, { optional: true })
+    ? 'oma-verstas.demo-return.v1.'
+    : PREFIX;
+
   createKey(): string {
     return crypto.randomUUID();
   }
@@ -37,7 +43,7 @@ export class CollectionReturnContextService {
   save(key: string, context: CollectionReturnContext): void {
     if (!this.validKey(key) || !validContext(context)) return;
     try {
-      sessionStorage.setItem(`${PREFIX}${key}`, JSON.stringify(context));
+      sessionStorage.setItem(`${this.prefix}${key}`, JSON.stringify(context));
       this.prune(context.userId);
     } catch {
       // Navigation remains usable when private/session storage is unavailable.
@@ -47,7 +53,7 @@ export class CollectionReturnContextService {
   read(key: string, userId: string): CollectionReturnContext | null {
     if (!this.validKey(key) || !boundedText(userId, 200)) return null;
     try {
-      const raw = sessionStorage.getItem(`${PREFIX}${key}`);
+      const raw = sessionStorage.getItem(`${this.prefix}${key}`);
       if (!raw) return null;
       const value: unknown = JSON.parse(raw);
       if (
@@ -55,7 +61,7 @@ export class CollectionReturnContextService {
         value.userId !== userId ||
         Date.now() - value.savedAt > MAX_AGE_MS
       ) {
-        sessionStorage.removeItem(`${PREFIX}${key}`);
+        sessionStorage.removeItem(`${this.prefix}${key}`);
         return null;
       }
       return value;
@@ -69,7 +75,7 @@ export class CollectionReturnContextService {
     const now = Date.now();
     for (let index = 0; index < sessionStorage.length; index += 1) {
       const key = sessionStorage.key(index);
-      if (!key?.startsWith(PREFIX)) continue;
+      if (!key?.startsWith(this.prefix)) continue;
       try {
         const raw = sessionStorage.getItem(key);
         const value: unknown = raw ? JSON.parse(raw) : null;

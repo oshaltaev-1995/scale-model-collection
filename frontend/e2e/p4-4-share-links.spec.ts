@@ -91,6 +91,7 @@ test('owner creates and revokes an unlisted live Collection link without publish
   });
 
   await page.goto(`${englishOrigin}/collections`);
+  await page.getByText('Manage collections', { exact: true }).click();
   await page.getByRole('button', { name: 'Settings' }).click();
   await expect(page.getByText(/new items added later/i)).toBeVisible();
   await page.getByRole('button', { name: 'Create share link' }).click();

@@ -1,14 +1,18 @@
-<section class="taxonomy-page">
+<section class="taxonomy-page series-page">
   <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
     <ol>
-      <li><a routerLink="/catalogue" i18n="@@catalogueBrowseTitle">Catalogue</a></li>
+      <li>
+        <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
+      </li>
       @if (series(); as row) {
         <li>
           <a
-            [routerLink]="[
-              '/catalogue/manufacturers',
-              row.manufacturer.public_slug || row.manufacturer.id,
-            ]"
+            [routerLink]="
+              workspace.link(
+                '/catalogue/manufacturers',
+                row.manufacturer.public_slug || row.manufacturer.id
+              )
+            "
             >{{ row.manufacturer.display_name || row.manufacturer.name }}</a
           >
         </li>
@@ -23,6 +27,7 @@
   } @else if (series(); as row) {
     <app-catalogue-section-header
       [title]="row.series.display_name || row.series.name"
+      [compact]="true"
       [logo]="row.series"
       [details]="seriesDetails(row)"
       detailsLabel="About this series"
@@ -38,7 +43,7 @@
           {{ seriesProgress.total_positions }} checklist positions
         </p>
       }
-      @if (auth.user()?.is_owner_admin) {
+      @if (!workspace.demo && auth.user()?.is_owner_admin) {
         <app-catalogue-section-actions
           [manufacturerId]="row.manufacturer.id"
           [seriesId]="row.series.id"
@@ -46,7 +51,7 @@
         />
       }
     </app-catalogue-section-header>
-    <section aria-labelledby="series-records-title">
+    <section aria-labelledby="series-records-title" class="series-records">
       <div class="section-heading">
         <h2 id="series-records-title" i18n="@@catalogueSeriesComposition">Series composition</h2>
         @if (search || sort !== 'catalogue' || ownership !== 'all') {
@@ -76,7 +81,7 @@
             <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
           </select></label
         >
-        @if (auth.user()) {
+        @if (workspace.demo || auth.user()) {
           <label for="series-ownership"
             ><span i18n="@@catalogueOwnershipFilter">Collection status</span
             ><select

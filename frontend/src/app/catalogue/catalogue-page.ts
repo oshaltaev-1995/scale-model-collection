@@ -24,6 +24,8 @@ import { CatalogueCard } from './catalogue-card';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
+import { WorkspaceScope } from '../core/workspace-scope';
+
 @Component({
   imports: [
     CatalogueCard,
@@ -39,6 +41,7 @@ import { CatalogueSectionHeader } from './catalogue-section-header';
   templateUrl: './catalogue-page.html',
 })
 export class CataloguePage implements OnInit, OnDestroy {
+  protected readonly workspace = inject(WorkspaceScope);
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
@@ -88,6 +91,10 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected ownership: 'all' | 'owned' | 'missing' = 'all';
 
   ngOnInit(): void {
+    if (this.workspace.demo) {
+      this.initializePage();
+      return;
+    }
     this.authSubscription = this.auth.ensureInitialized().subscribe(() => this.initializePage());
   }
 
@@ -116,7 +123,8 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.scaleId = params.get('scale') ?? '';
       const requestedOwnership = params.get('ownership');
       this.ownership =
-        this.auth.user() && (requestedOwnership === 'owned' || requestedOwnership === 'missing')
+        (this.workspace.demo || this.auth.user()) &&
+        (requestedOwnership === 'owned' || requestedOwnership === 'missing')
           ? requestedOwnership
           : 'all';
       this.presentationGroup =
@@ -142,22 +150,27 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected applyFilters(): void {
-    const section = this.sectionKey ?? catalogueSectionKey(this.manufacturerGroup);
-    void this.router.navigate(section ? ['/catalogue/sections', section] : ['/catalogue'], {
-      queryParams: {
-        q: this.search.trim() || null,
-        manufacturer: this.manufacturerId || null,
-        maker: section ? null : this.manufacturerGroup || null,
-        brand: this.brandId || null,
-        series: this.seriesId || null,
-        scale: this.scaleId || null,
-        group: null,
-        sort: this.sort === 'catalogue' ? null : this.sort,
-        ownership: this.ownership === 'all' ? null : this.ownership,
-        page: null,
-        addToCollection: this.route.snapshot.queryParamMap.get('addToCollection'),
+    const section = this.workspace.demo
+      ? null
+      : (this.sectionKey ?? catalogueSectionKey(this.manufacturerGroup));
+    void this.router.navigate(
+      section ? ['/catalogue/sections', section] : this.workspace.link('/catalogue'),
+      {
+        queryParams: {
+          q: this.search.trim() || null,
+          manufacturer: this.manufacturerId || null,
+          maker: section ? null : this.manufacturerGroup || null,
+          brand: this.brandId || null,
+          series: this.seriesId || null,
+          scale: this.scaleId || null,
+          group: null,
+          sort: this.sort === 'catalogue' ? null : this.sort,
+          ownership: this.ownership === 'all' ? null : this.ownership,
+          page: null,
+          addToCollection: this.route.snapshot.queryParamMap.get('addToCollection'),
+        },
       },
-    });
+    );
   }
 
   protected refreshAfterCollectionChange(): void {
@@ -175,7 +188,9 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.sort = 'catalogue';
     this.ownership = 'all';
     void this.router.navigate(
-      this.sectionKey ? ['/catalogue/sections', this.sectionKey] : ['/catalogue'],
+      this.sectionKey
+        ? ['/catalogue/sections', this.sectionKey]
+        : this.workspace.link('/catalogue'),
       {
         queryParams: { addToCollection: this.route.snapshot.queryParamMap.get('addToCollection') },
       },

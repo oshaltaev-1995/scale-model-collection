@@ -1,6 +1,6 @@
 <section class="item-workspace" [attr.aria-busy]="loading() || saving()">
   <a
-    routerLink="/collections"
+    [routerLink]="workspace.path('/collections')"
     [queryParams]="collectionReturnQuery()"
     class="back"
     i18n="@@backCollections"
@@ -42,14 +42,16 @@
               Fill in details
             </button>
             <a
-              routerLink="/collections"
+              [routerLink]="workspace.path('/collections')"
               [queryParams]="collectionReturnQuery()"
               i18n="@@continueAction"
               >Continue</a
             >
           </div>
         } @else if (!recentlyAdded()) {
-          <a routerLink="/catalogue" i18n="@@browseCatalogue">Browse Catalogue</a>
+          <a [routerLink]="workspace.path('/catalogue')" i18n="@@browseCatalogue"
+            >Browse Catalogue</a
+          >
         }
       </section>
     }
@@ -159,9 +161,13 @@
               i18n-aria-label="@@emptyMediaAccessibleLabel"
             >
               <span class="no-photo-icon" aria-hidden="true"></span>
-              <strong i18n="@@emptyMediaTitle">Make this item yours</strong>
-              <span i18n="@@emptyMediaDescription">Add a photo of your collection item.</span>
-              @if (!current.deleted_at && !editing()) {
+              @if (workspace.demo) {
+                <strong i18n="@@demoItemNoImage">No illustration for this item</strong>
+              } @else {
+                <strong i18n="@@emptyMediaTitle">Make this item yours</strong>
+                <span i18n="@@emptyMediaDescription">Add a photo of your collection item.</span>
+              }
+              @if (!workspace.demo && !current.deleted_at && !editing()) {
                 <button
                   class="primary"
                   type="button"
@@ -200,7 +206,7 @@
                   </small>
                 }
               </div>
-              @if (!current.deleted_at && !editing()) {
+              @if (!workspace.demo && !current.deleted_at && !editing()) {
                 <button
                   class="prototype-add-photo"
                   type="button"
@@ -257,7 +263,7 @@
                 }
               </button>
             }
-            @if (!current.deleted_at && !editing()) {
+            @if (!workspace.demo && !current.deleted_at && !editing()) {
               <button
                 class="hero-thumbnail hero-add-photo"
                 type="button"
@@ -357,7 +363,7 @@
               <dt i18n="@@collectionContext">Collection</dt>
               <dd>
                 <a
-                  routerLink="/collections"
+                  [routerLink]="workspace.path('/collections')"
                   [queryParams]="{
                     collectionId: collection.id,
                     section: collectionSection(current),
@@ -413,31 +419,35 @@
               </button>
               @if (actionMenuOpen()) {
                 <div id="item-action-disclosure" class="menu">
-                  <button
-                    type="button"
-                    (click)="openCustomEvent($event.currentTarget)"
-                    [disabled]="historyActionPending()"
-                    i18n="@@addEventAction"
-                  >
-                    Add event
-                  </button>
-                  @if (current.lifecycle_status === 'owned') {
+                  @if (!workspace.demo) {
                     <button
                       type="button"
-                      (click)="move()"
-                      [disabled]="holdingRolePending()"
-                      [attr.aria-busy]="holdingRolePending()"
-                    >
-                      {{ moveLabel() }}
-                    </button>
-                    <button
-                      type="button"
-                      (click)="openValuation($event.currentTarget)"
+                      (click)="openCustomEvent($event.currentTarget)"
                       [disabled]="historyActionPending()"
-                      i18n="@@addValuation"
+                      i18n="@@addEventAction"
                     >
-                      Add valuation
+                      Add event
                     </button>
+                  }
+                  @if (current.lifecycle_status === 'owned') {
+                    @if (!workspace.demo) {
+                      <button
+                        type="button"
+                        (click)="move()"
+                        [disabled]="holdingRolePending()"
+                        [attr.aria-busy]="holdingRolePending()"
+                      >
+                        {{ moveLabel() }}
+                      </button>
+                      <button
+                        type="button"
+                        (click)="openValuation($event.currentTarget)"
+                        [disabled]="historyActionPending()"
+                        i18n="@@addValuation"
+                      >
+                        Add valuation
+                      </button>
+                    }
                     <button
                       type="button"
                       (click)="openRemove($event.currentTarget)"
@@ -516,7 +526,7 @@
             }
           }
         </div>
-        @if (!current.deleted_at) {
+        @if (!workspace.demo && !current.deleted_at) {
           <details class="visibility-control" (toggle)="loadItemSharingContext($event)">
             <summary id="item-visibility-heading" i18n="@@visibilityAndSharing">
               Visibility & sharing
@@ -616,7 +626,7 @@
             </div>
           </details>
         }
-        @if (capabilities.messagingExchangeEnabled() && !current.deleted_at) {
+        @if (!workspace.demo && capabilities.messagingExchangeEnabled() && !current.deleted_at) {
           <section
             class="exchange-control"
             aria-labelledby="item-exchange-heading"
@@ -826,7 +836,7 @@
             <span class="catalogue-no-image" aria-hidden="true">◇</span>
           }
           <p>
-            <a [routerLink]="['/catalogue/items', reference.id]">{{
+            <a [routerLink]="workspace.link('/catalogue/items', reference.id)">{{
               catalogueReferenceLabel(reference)
             }}</a>
           </p>
@@ -976,7 +986,7 @@
                 </li>
               }
             </ul>
-          } @else {
+          } @else if (!workspace.demo) {
             <p class="hint" i18n="@@catalogueNoSuggestions">No reliable suggestions found.</p>
           }
         }
@@ -1142,9 +1152,6 @@
           >
             <h3>
               <span i18n="@@basicInformation">Basic information</span>
-              @if (sectionDirty('overview')) {
-                <small class="unsaved-state" i18n="@@unsavedChanges">Unsaved changes</small>
-              }
             </h3>
             <div class="fields">
               <label
@@ -1543,7 +1550,14 @@
                     >
                     @if (acquisitionPrecision !== 'unknown') {
                       <label
-                        ><span i18n="@@startBoundary">Start boundary</span
+                        ><span>
+                          @if (acquisitionPrecision === 'range') {
+                            <ng-container i18n="@@startBoundary">Start boundary</ng-container>
+                          } @else {
+                            <ng-container i18n="@@acquisitionSimpleDate"
+                              >Acquisition date</ng-container
+                            >
+                          }</span
                         ><input name="acquisitionStart" type="date" [(ngModel)]="acquisitionStart"
                       /></label>
                     }
@@ -1780,9 +1794,9 @@
                     class="primary"
                     type="submit"
                     [disabled]="packagingPending()"
-                    i18n="@@savePackaging"
+                    i18n="@@savePackagingDetails"
                   >
-                    Save packaging event
+                    Save packaging
                   </button>
                   <button
                     type="button"
@@ -2042,7 +2056,7 @@
             <button type="button" (click)="retryHistory()" i18n="@@retry">Retry</button>
           </div>
         </section>
-      } @else if (!timeline().length) {
+      } @else if (!workspace.demo && !timeline().length) {
         <section class="collector-section history-state">
           <p class="empty-state" i18n="@@historyEmpty">
             No history has been recorded for this item yet.
@@ -2383,7 +2397,7 @@
           </div>
         </details>
       }
-      @if (photoManagement()) {
+      @if (!workspace.demo && photoManagement()) {
         <div class="photo-management-backdrop">
           <section
             appDialogFocus
@@ -2471,25 +2485,28 @@
                       </div>
                     }
                   </div>
-                  <select
-                    [ngModel]="photo.photo_type"
-                    (ngModelChange)="changePhotoType(photo, $event)"
-                    [name]="'photo-type-' + photo.id"
-                    [attr.aria-label]="photoTypeControlLabel(photo)"
-                    [disabled]="mediaRowPending(photo.id) || mediaReorderPending()"
-                  >
-                    <option [ngValue]="null" i18n="@@photoTypeUnspecified">Not specified</option>
-                    <option value="general" i18n="@@photoGeneral">General</option>
-                    <option value="front" i18n="@@photoFront">Front</option>
-                    <option value="rear" i18n="@@photoRear">Rear</option>
-                    <option value="side" i18n="@@photoSide">Side</option>
-                    <option value="bottom" i18n="@@photoBottom">Bottom</option>
-                    <option value="interior" i18n="@@photoInterior">Interior</option>
-                    <option value="packaging" i18n="@@photoPackaging">Packaging</option>
-                    <option value="marking" i18n="@@photoMarking">Marking</option>
-                    <option value="defect" i18n="@@photoDefect">Defect</option>
-                    <option value="other" i18n="@@photoOther">Other</option>
-                  </select>
+                  <label class="manage-photo-type">
+                    <span i18n="@@photoTypeField">Photo type</span>
+                    <select
+                      [ngModel]="photo.photo_type"
+                      (ngModelChange)="changePhotoType(photo, $event)"
+                      [name]="'photo-type-' + photo.id"
+                      [attr.aria-label]="photoTypeControlLabel(photo)"
+                      [disabled]="mediaRowPending(photo.id) || mediaReorderPending()"
+                    >
+                      <option [ngValue]="null" i18n="@@photoTypeUnspecified">Not specified</option>
+                      <option value="general" i18n="@@photoGeneral">General</option>
+                      <option value="front" i18n="@@photoFront">Front</option>
+                      <option value="rear" i18n="@@photoRear">Rear</option>
+                      <option value="side" i18n="@@photoSide">Side</option>
+                      <option value="bottom" i18n="@@photoBottom">Bottom</option>
+                      <option value="interior" i18n="@@photoInterior">Interior</option>
+                      <option value="packaging" i18n="@@photoPackaging">Packaging</option>
+                      <option value="marking" i18n="@@photoMarking">Marking</option>
+                      <option value="defect" i18n="@@photoDefect">Defect</option>
+                      <option value="other" i18n="@@photoOther">Other</option>
+                    </select>
+                  </label>
                   <div class="media-actions">
                     <button
                       type="button"
@@ -2785,19 +2802,22 @@
             <div class="stack-form" [attr.aria-busy]="historyActionPending()">
               @if (removeStep() === 'choice') {
                 <p i18n="@@removeItemQuestion">What happened to this model?</p>
-                <button
-                  class="primary"
-                  type="button"
-                  data-dialog-initial-focus
-                  data-remove-outcome-choice
-                  (click)="chooseRemovalOutcome()"
-                  i18n="@@removeNoLongerOwned"
-                >
-                  I no longer own this model
-                </button>
+                @if (!workspace.demo) {
+                  <button
+                    class="primary"
+                    type="button"
+                    data-dialog-initial-focus
+                    data-remove-outcome-choice
+                    (click)="chooseRemovalOutcome()"
+                    i18n="@@removeNoLongerOwned"
+                  >
+                    I no longer own this model
+                  </button>
+                }
                 <button
                   type="button"
                   data-remove-mistake-choice
+                  [attr.data-dialog-initial-focus]="workspace.demo ? '' : null"
                   (click)="chooseMistakenEntry()"
                   i18n="@@removeAddedByMistake"
                 >
@@ -2985,7 +3005,7 @@
     <div class="load-failure" role="alert">
       <strong>{{ error() }}</strong
       ><a
-        routerLink="/collections"
+        [routerLink]="workspace.path('/collections')"
         [queryParams]="collectionReturnQuery()"
         i18n="@@returnToCollections"
         >Return to collections</a

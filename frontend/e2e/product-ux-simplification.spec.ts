@@ -758,6 +758,7 @@ test('collection gallery prioritises identity and settings progressively disclos
   await page.setViewportSize({ width: 1440, height: 1000 });
 
   await selectSingleCollectionScope(page, extraCollectionId);
+  await page.getByText('Manage collections', { exact: true }).click();
   await page.getByRole('button', { name: 'Settings' }).click();
   await expect(page.getByText('Advanced', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Delete collection' })).toBeVisible();
@@ -825,6 +826,7 @@ test('unified collector flows remain compact on Pixel 7', async ({ page }) => {
   await capture(page, 'collections-gallery-mobile.png');
 
   await selectSingleCollectionScope(page, extraCollectionId);
+  await page.getByText('Manage collections', { exact: true }).click();
   await page.getByRole('button', { name: 'Settings' }).click();
   await expectNoHorizontalOverflow(page);
   await capture(page, 'collection-settings-mobile.png');

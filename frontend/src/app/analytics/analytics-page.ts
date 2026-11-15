@@ -37,12 +37,15 @@ interface ParsedAnalyticsState {
   error: string;
 }
 
+import { WorkspaceScope } from '../core/workspace-scope';
+
 @Component({
   imports: [FormsModule, InfoDisclosure, RouterLink],
   selector: 'app-analytics-page',
   templateUrl: './analytics-page.html',
 })
 export class AnalyticsPage implements OnInit, OnDestroy {
+  protected readonly workspace = inject(WorkspaceScope);
   private readonly analyticsApi = inject(AnalyticsService);
   private readonly collectionApi = inject(CollectionService);
   private readonly display = inject(DisplayFormatService);

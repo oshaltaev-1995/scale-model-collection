@@ -1,7 +1,9 @@
 <section class="taxonomy-page">
   <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
     <ol>
-      <li><a routerLink="/catalogue" i18n="@@catalogueBrowseTitle">Catalogue</a></li>
+      <li>
+        <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
+      </li>
     </ol>
   </nav>
   @if (loading()) {
@@ -27,7 +29,7 @@
           {{ detail.item_count }} published records
         </p>
       }
-      @if (auth.user()?.is_owner_admin) {
+      @if (!workspace.demo && auth.user()?.is_owner_admin) {
         <app-catalogue-section-actions
           [manufacturerId]="detail.manufacturer.id"
           [manufacturerPage]="true"
@@ -42,7 +44,7 @@
           @for (series of detail.series; track series.id) {
             <li>
               <a
-                [routerLink]="['/catalogue/series', series.public_slug || series.id]"
+                [routerLink]="workspace.link('/catalogue/series', series.public_slug || series.id)"
                 [queryParams]="{ addToCollection: selectedCollection() }"
               >
                 @if (series.logo_url) {

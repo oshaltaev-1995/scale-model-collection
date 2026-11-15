@@ -1,0 +1,831 @@
+{
+  "version": 1,
+  "dataset_kind": "public_catalogue_prototype_illustrations",
+  "checked_public_api_origin": "https://omaverstas.com",
+  "checks": "Anonymous public ownership status and precise media identity; exact derivative WebP SHA-256. No expiring link or private original.",
+  "assets": [
+    {
+      "key": "al-53",
+      "item_id": "f74f482a-06d5-48e2-81e1-5042e9e62ba3",
+      "media_id": "0e6145ad-4e81-5f2c-b63d-982f71964fda",
+      "sha256": "01dff6ab6f0bf984f65da0c99fd7c74d9428165c21f9fc520ae6939a4a7b188d",
+      "bytes": 47130,
+      "width": 1536,
+      "height": 1024,
+      "path": "/demo/v1/images/al-53.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/f74f482a-06d5-48e2-81e1-5042e9e62ba3",
+      "approval_evidence": "AUTOLEGENDS-51-100-20261115/publication-ledger.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": null,
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "ZAZ-968M \"Zaporozhets\" (1979-1994)",
+        "ru": "ЗАЗ-968M \"Запорожец\" (1979-1994)"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+        "en": "Автолегенды СССР",
+        "ru": "Автолегенды СССР"
+      },
+      "brand": {
+        "id": "245dfe17-1541-4462-bf36-ba46b93ed606",
+        "en": "ЗАЗ",
+        "ru": "ЗАЗ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "53",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2011-02-15",
+      "aliases": ["ZAZ-968M \"Zaporozhets\" (1979-1994)", "ЗАЗ-968M \"Запорожец\" (1979-1994)"],
+      "catalogue_section": null
+    },
+    {
+      "key": "al-57",
+      "item_id": "09e4d83f-43fa-402f-9dca-27c876b7852b",
+      "media_id": "fff4356d-ad50-5590-b6d0-03f23d8c1c0a",
+      "sha256": "53071a4a718a14a07d5d43ee9ede58131e1e12be8721b2ad8f43ec22ffed4622",
+      "bytes": 54192,
+      "width": 1536,
+      "height": 1024,
+      "path": "/demo/v1/images/al-57.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/09e4d83f-43fa-402f-9dca-27c876b7852b",
+      "approval_evidence": "AUTOLEGENDS-51-100-20261115/publication-ledger.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": null,
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "Moskvich-427 (1967-1976)",
+        "ru": "Москвич-427 (1967-1976)"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+        "en": "Автолегенды СССР",
+        "ru": "Автолегенды СССР"
+      },
+      "brand": {
+        "id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "en": "Москвич",
+        "ru": "Москвич"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "57",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2011-04-12",
+      "aliases": ["Moskvich-427 (1967-1976)", "Москвич-427 (1967-1976)"],
+      "catalogue_section": null
+    },
+    {
+      "key": "al-60",
+      "item_id": "7e8bf4e1-6405-44d5-a295-6cdd045947be",
+      "media_id": "c942e831-e2d4-5d1e-a55a-0e3778ad40cd",
+      "sha256": "9b2d4d0d42d0baffd7555458cfa657f1a14aee1d9fe0751765f02da0147b6b1b",
+      "bytes": 38852,
+      "width": 1536,
+      "height": 1024,
+      "path": "/demo/v1/images/al-60.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/7e8bf4e1-6405-44d5-a295-6cdd045947be",
+      "approval_evidence": "AUTOLEGENDS-51-100-20261115/publication-ledger.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": null,
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "IZH-2126 \"Orbita\" (1990-2005)",
+        "ru": "ИЖ-2126 \"Орбита\" (1990-2005)"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+        "en": "Автолегенды СССР",
+        "ru": "Автолегенды СССР"
+      },
+      "brand": {
+        "id": "951ae12e-314e-450f-a43e-7142b35635cd",
+        "en": "ИЖ",
+        "ru": "ИЖ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "60",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2011-05-24",
+      "aliases": ["IZH-2126 \"Orbita\" (1990-2005)", "ИЖ-2126 \"Орбита\" (1990-2005)"],
+      "catalogue_section": null
+    },
+    {
+      "key": "al-67",
+      "item_id": "0870649c-e7b2-4fd6-869f-86293b658407",
+      "media_id": "c5bcc09a-60d9-5e06-baec-384db1feb739",
+      "sha256": "3dd14e6440e220e96a864322ed7aedd4cb8f6f1c76a72618b340a57b72dd8297",
+      "bytes": 49786,
+      "width": 1536,
+      "height": 1024,
+      "path": "/demo/v1/images/al-67.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/0870649c-e7b2-4fd6-869f-86293b658407",
+      "approval_evidence": "AUTOLEGENDS-51-100-20261115/publication-ledger.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": null,
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "Moskvich-2140SL (1981-1988)",
+        "ru": "Москвич-2140SL (1981-1988)"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+        "en": "Автолегенды СССР",
+        "ru": "Автолегенды СССР"
+      },
+      "brand": {
+        "id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "en": "Москвич",
+        "ru": "Москвич"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "67",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2011-08-30",
+      "aliases": ["Moskvich-2140SL (1981-1988)", "Москвич-2140SL (1981-1988)"],
+      "catalogue_section": null
+    },
+    {
+      "key": "al-68",
+      "item_id": "fd9500ed-f535-4506-a502-5bc80a7a4353",
+      "media_id": "a747726d-f153-5849-b0c7-03b4c2a9a639",
+      "sha256": "c77e3e3de71bc40342c101a8b558068aef55aad01cf7affba665c259667b1669",
+      "bytes": 49560,
+      "width": 1536,
+      "height": 1024,
+      "path": "/demo/v1/images/al-68.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/fd9500ed-f535-4506-a502-5bc80a7a4353",
+      "approval_evidence": "AUTOLEGENDS-51-100-20261115/publication-ledger.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": null,
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "ZIL-118K \"Youth\" (1970-1998)",
+        "ru": "ЗИЛ-118K \"Юность\" (1970-1998)"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+        "en": "Автолегенды СССР",
+        "ru": "Автолегенды СССР"
+      },
+      "brand": {
+        "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "en": "ЗИЛ",
+        "ru": "ЗИЛ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "68",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2011-09-13",
+      "aliases": ["ZIL-118K \"Youth\" (1970-1998)", "ЗИЛ-118K \"Юность\" (1970-1998)"],
+      "catalogue_section": null
+    },
+    {
+      "key": "al-73",
+      "item_id": "15192c81-37c3-40a1-9d18-34cbadbd421b",
+      "media_id": "69a14597-dd41-5fd6-86fa-6fb8a900ec24",
+      "sha256": "8b07915dafcbffbcf716535e25b508be666e24f4f1d59bf3339123b1d6bc6098",
+      "bytes": 50974,
+      "width": 1536,
+      "height": 1024,
+      "path": "/demo/v1/images/al-73.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/15192c81-37c3-40a1-9d18-34cbadbd421b",
+      "approval_evidence": "AUTOLEGENDS-51-100-20261115/publication-ledger.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": null,
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "GAZ-21P \"Volga\" (1965-1970)",
+        "ru": "ГАЗ-21P \"Волга\" (1965-1970)"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+        "en": "Автолегенды СССР",
+        "ru": "Автолегенды СССР"
+      },
+      "brand": {
+        "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "en": "ГАЗ",
+        "ru": "ГАЗ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "73",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2011-11-22",
+      "aliases": ["GAZ-21P \"Volga\" (1965-1970)", "ГАЗ-21P \"Волга\" (1965-1970)"],
+      "catalogue_section": null
+    },
+    {
+      "key": "al-98",
+      "item_id": "a1190fdf-4938-41a0-b40e-d81104e4fb56",
+      "media_id": "e07e8246-587e-593b-813d-838332ff0943",
+      "sha256": "614ae78ea6b2264e6841a873609f6ab72e19ec9539fe2476dafe24045d511577",
+      "bytes": 59104,
+      "width": 1536,
+      "height": 1024,
+      "path": "/demo/v1/images/al-98.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/a1190fdf-4938-41a0-b40e-d81104e4fb56",
+      "approval_evidence": "AUTOLEGENDS-51-100-20261115/publication-ledger.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": null,
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "GAZ-3105 \"Volga\" (1992-1996)",
+        "ru": "ГАЗ-3105 \"Волга\" (1992-1996)"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+        "en": "Автолегенды СССР",
+        "ru": "Автолегенды СССР"
+      },
+      "brand": {
+        "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "en": "ГАЗ",
+        "ru": "ГАЗ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "98",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2012-11-06",
+      "aliases": ["GAZ-3105 \"Volga\" (1992-1996)", "ГАЗ-3105 \"Волга\" (1992-1996)"],
+      "catalogue_section": null
+    },
+    {
+      "key": "saratov-a2",
+      "item_id": "3aed2932-abcf-4024-9c92-7ea9457eac96",
+      "media_id": "ba80d6a4-def7-5cb8-ae5a-a54368e77466",
+      "sha256": "913b9daaef40d311ba5f950fe5f2377a3d64cd7b5213d14ba6947894f1d2eef8",
+      "bytes": 31882,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/saratov-a2.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/3aed2932-abcf-4024-9c92-7ea9457eac96",
+      "approval_evidence": "PROD-IMAGE-AUDIT-CLOSEOUT-20261111/production/saratov-public-after/results.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "view_type": "general",
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "Москвич-412",
+        "ru": "Москвич-412"
+      },
+      "manufacturer": {
+        "id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+        "en": "ПО «Тантал»",
+        "ru": "ПО «Тантал»"
+      },
+      "series": null,
+      "brand": {
+        "id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+        "en": "Москвич",
+        "ru": "Москвич"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": null,
+      "aliases": ["A2", "Москвич-412"],
+      "catalogue_section": {
+        "key": "saratov-lineage",
+        "en": "Saratov historical lineage",
+        "ru": "Саратовская историческая линия"
+      }
+    },
+    {
+      "key": "saratov-a12",
+      "item_id": "57f7aa6e-4f73-4065-b57e-3337055dc447",
+      "media_id": "f84604a0-63b9-51bf-8a24-68e721174ea9",
+      "sha256": "716a8e53777eb2c10ccc8036311da042eaeb3a89af7d5188fd7f8e7f0c4e6c7c",
+      "bytes": 42432,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/saratov-a12.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/57f7aa6e-4f73-4065-b57e-3337055dc447",
+      "approval_evidence": "PROD-IMAGE-AUDIT-CLOSEOUT-20261111/production/saratov-public-after/results.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "view_type": "general",
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "ИЖ-1500 Комби (ИЖ-2125)",
+        "ru": "ИЖ-1500 Комби (ИЖ-2125)"
+      },
+      "manufacturer": {
+        "id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+        "en": "ПО «Тантал»",
+        "ru": "ПО «Тантал»"
+      },
+      "series": null,
+      "brand": {
+        "id": "951ae12e-314e-450f-a43e-7142b35635cd",
+        "en": "ИЖ",
+        "ru": "ИЖ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": null,
+      "aliases": [
+        "A12",
+        "ИЖ 2125",
+        "ИЖ Комби",
+        "ИЖ-1500 Комби",
+        "ИЖ-2125",
+        "ИЖ-1500 Комби (ИЖ-2125)"
+      ],
+      "catalogue_section": {
+        "key": "saratov-lineage",
+        "en": "Saratov historical lineage",
+        "ru": "Саратовская историческая линия"
+      }
+    },
+    {
+      "key": "saratov-a17",
+      "item_id": "5073811c-2749-4c38-ab59-7e6561868966",
+      "media_id": "948c0232-76c8-5d01-bb62-d2fa725a1584",
+      "sha256": "a07713754c0d0df0cd59b4e99322b6bbde5250829499494dbc2bacc0a97bc129",
+      "bytes": 32614,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/saratov-a17.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/5073811c-2749-4c38-ab59-7e6561868966",
+      "approval_evidence": "PROD-IMAGE-AUDIT-CLOSEOUT-20261111/production/saratov-public-after/results.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": "general",
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "ВАЗ-2101 ГАИ",
+        "ru": "ВАЗ-2101 ГАИ"
+      },
+      "manufacturer": {
+        "id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+        "en": "Радон",
+        "ru": "Радон"
+      },
+      "series": null,
+      "brand": {
+        "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "en": "ВАЗ",
+        "ru": "ВАЗ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": null,
+      "aliases": ["A17", "ВАЗ-2101 ГАИ"],
+      "catalogue_section": {
+        "key": "saratov-lineage",
+        "en": "Saratov historical lineage",
+        "ru": "Саратовская историческая линия"
+      }
+    },
+    {
+      "key": "saratov-a18",
+      "item_id": "8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+      "media_id": "dac89f4b-a2fa-595d-b2ce-9f547cd44da7",
+      "sha256": "fcb5bb8b65c3959d9e4362d3bd0c5fff4dc9e3cbbecda8a98db493b1f3de62e7",
+      "bytes": 39806,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/saratov-a18.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+      "approval_evidence": "PROD-IMAGE-AUDIT-CLOSEOUT-20261111/production/saratov-public-after/results.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": "general",
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "РАФ-2203",
+        "ru": "РАФ-2203"
+      },
+      "manufacturer": {
+        "id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+        "en": "Радон",
+        "ru": "Радон"
+      },
+      "series": null,
+      "brand": {
+        "id": "00b0f2e8-4366-4ba8-a8fe-790b2fcbd43c",
+        "en": "РАФ",
+        "ru": "РАФ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": null,
+      "aliases": ["A18", "РАФ-2203"],
+      "catalogue_section": {
+        "key": "saratov-lineage",
+        "en": "Saratov historical lineage",
+        "ru": "Саратовская историческая линия"
+      }
+    },
+    {
+      "key": "saratov-a20",
+      "item_id": "bda9fc22-47f8-46c2-b592-976b3276321a",
+      "media_id": "df606352-4525-5a4d-ac18-f5d893c6579d",
+      "sha256": "3ef17fb42c84b04ec8ac4dd3faac040063c608ceb8a053ae925adf4e2fa7cd03",
+      "bytes": 42116,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/saratov-a20.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/bda9fc22-47f8-46c2-b592-976b3276321a",
+      "approval_evidence": "PROD-IMAGE-AUDIT-CLOSEOUT-20261111/production/saratov-public-after/results.json",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": "general",
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "ВАЗ-2121 Нива",
+        "ru": "ВАЗ-2121 Нива"
+      },
+      "manufacturer": {
+        "id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+        "en": "Радон",
+        "ru": "Радон"
+      },
+      "series": null,
+      "brand": {
+        "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "en": "ВАЗ",
+        "ru": "ВАЗ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": null,
+      "aliases": ["A20", "ВАЗ-2121 Нива"],
+      "catalogue_section": {
+        "key": "saratov-lineage",
+        "en": "Saratov historical lineage",
+        "ru": "Саратовская историческая линия"
+      }
+    },
+    {
+      "key": "sport-pobeda",
+      "item_id": "059b0628-5305-4438-ba2c-65c5b3c6913c",
+      "media_id": "29d510ed-1773-53f8-93a8-bb859fc5fdac",
+      "sha256": "3b0bf78b624f2490280bb451876437960e00ceef8c1daf3dad973476715ac244",
+      "bytes": 29492,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/sport-pobeda.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/059b0628-5305-4438-ba2c-65c5b3c6913c",
+      "approval_evidence": "Anonymous published primary_image DTO and checksummed public WebP GET",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": null,
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "GAZ-M-20 Pobeda \"Victory\" Sport SG1",
+        "ru": "ГАЗ-M-20 Победа \"Победа\" Sport SG1"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+        "en": "Autolegends of the USSR — Sport Special",
+        "ru": "Автолегенды СССР. Спецвыпуск «Спорт»"
+      },
+      "brand": {
+        "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+        "en": "ГАЗ",
+        "ru": "ГАЗ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "1",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2017-11-15",
+      "aliases": ["GAZ-M-20 Pobeda \"Victory\" Sport SG1", "ГАЗ-M-20 Победа \"Победа\" Sport SG1"],
+      "catalogue_section": null
+    },
+    {
+      "key": "sport-zis",
+      "item_id": "0a56f077-aa9c-4bfc-8f7f-c0da2665040b",
+      "media_id": "09814a8a-8c0e-5f63-b6cf-52d4351e296f",
+      "sha256": "fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e",
+      "bytes": 43146,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/sport-zis.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/0a56f077-aa9c-4bfc-8f7f-c0da2665040b",
+      "approval_evidence": "Anonymous published primary_image DTO and checksummed public WebP GET",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle",
+      "view_type": null,
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "ZIS-101 A Sport",
+        "ru": "ЗИС-101 A Sport"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+        "en": "Autolegends of the USSR — Sport Special",
+        "ru": "Автолегенды СССР. Спецвыпуск «Спорт»"
+      },
+      "brand": {
+        "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+        "en": "ЗИС",
+        "ru": "ЗИС"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "2",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2018-03-01",
+      "aliases": ["ZIS-101 A Sport", "ЗИС-101 A Sport"],
+      "catalogue_section": null
+    },
+    {
+      "key": "sport-samara",
+      "item_id": "e88e3608-552b-4eba-8236-7a7ff5c58b5e",
+      "media_id": "12103ffc-9f76-595a-95e2-2e18bfc21fda",
+      "sha256": "fabf0223c65b1a8602ccf5e0bf19254135e5cf84d6e77e7771e6ceabe65eeb23",
+      "bytes": 38954,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/sport-samara.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/e88e3608-552b-4eba-8236-7a7ff5c58b5e",
+      "approval_evidence": "Anonymous published primary_image DTO and checksummed public WebP GET",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": "general",
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "Lada Samara T3 Dakar",
+        "ru": "Лада Samara T3 Dakar"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+        "en": "Autolegends of the USSR — Sport Special",
+        "ru": "Автолегенды СССР. Спецвыпуск «Спорт»"
+      },
+      "brand": {
+        "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+        "en": "ВАЗ",
+        "ru": "ВАЗ"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "3",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2018-09-11",
+      "aliases": ["Lada Samara T3 Dakar", "Лада Samara T3 Dakar"],
+      "catalogue_section": null
+    },
+    {
+      "key": "fso-fiat",
+      "item_id": "be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+      "media_id": "a8394820-8890-5c40-9897-340e87d613c9",
+      "sha256": "1642f221226eaa3b2d71977f0f71705c0add760a4c55695cac954cbd7b866828",
+      "bytes": 30648,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/fso-fiat.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/be48d4c8-0d97-4bf8-b5be-57d47b1683a3",
+      "approval_evidence": "Anonymous published primary_image DTO and checksummed public WebP GET",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": "general",
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "FIAT 125P (Polonia)",
+        "ru": "FIAT 125P (Polonia)"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "91697757-c5b4-5114-a000-862b113d3a41",
+        "en": "Autolegends of the USSR and Socialist Countries",
+        "ru": "Автолегенды СССР и Соцстран"
+      },
+      "brand": {
+        "id": "d9e08adb-61f2-4992-9b57-7b33f6438815",
+        "en": "FIAT",
+        "ru": "FIAT"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "165",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2015-06-24",
+      "aliases": ["FIAT 125P (Polonia)"],
+      "catalogue_section": null
+    },
+    {
+      "key": "wartburg",
+      "item_id": "9db2c4ae-da50-40f5-be8e-eeb7775c9cc8",
+      "media_id": "59451c04-d3c8-5249-a13c-ac0ca59af9f1",
+      "sha256": "a0a60ebb6dbdf7a59b99cb81e57d6aab27701f3e0f3b91f489307d6315bfe294",
+      "bytes": 29258,
+      "width": 960,
+      "height": 640,
+      "path": "/demo/v1/images/wartburg.webp",
+      "verified_public_catalogue_path": "/api/v1/catalogue/items/9db2c4ae-da50-40f5-be8e-eeb7775c9cc8",
+      "approval_evidence": "Anonymous published primary_image DTO and checksummed public WebP GET",
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "exact_modification",
+      "view_type": "general",
+      "attribution_required": false,
+      "public_attribution": null,
+      "name": {
+        "en": "WARTBURG 312 (Alemania Democrática)",
+        "ru": "WARTBURG 312 (Alemania Democrática)"
+      },
+      "manufacturer": {
+        "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "en": "DeAgostini",
+        "ru": "DeAgostini"
+      },
+      "series": {
+        "id": "91697757-c5b4-5114-a000-862b113d3a41",
+        "en": "Autolegends of the USSR and Socialist Countries",
+        "ru": "Автолегенды СССР и Соцстран"
+      },
+      "brand": {
+        "id": "13bd8c6a-6fae-44ea-bbb8-080a1dbcfc9d",
+        "en": "Wartburg",
+        "ru": "Wartburg"
+      },
+      "scale": {
+        "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "denominator": 43,
+        "display_name": "1:43"
+      },
+      "article_number": null,
+      "issue_number": "172",
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": "2015-09-30",
+      "aliases": ["WARTBURG 312 (Alemania Democrática)"],
+      "catalogue_section": null
+    }
+  ]
+}

@@ -185,6 +185,7 @@ test('desktop Collection management completes create, edit, default, archive, re
 
   const selector = page.locator('#collection');
   await expect(selector).toContainText('Default collection');
+  await page.getByText('Manage collections', { exact: true }).click();
   const createToggle = page.getByRole('button', { name: 'New collection' });
   await expect(createToggle).toHaveAttribute('aria-expanded', 'false');
   await createToggle.focus();
@@ -234,6 +235,7 @@ test('Pixel 7 Russian management keeps keyboard focus, localized state, and acti
   const selector = page.locator('#collection');
   await expect(selector).toContainText('Коллекция по умолчанию');
   await expect(selector).toContainText('В архиве');
+  await page.getByText('Управление коллекциями', { exact: true }).click();
   const createToggle = page.getByRole('button', { name: 'Новая коллекция' });
   await createToggle.focus();
   await createToggle.press('Enter');

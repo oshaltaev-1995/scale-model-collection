@@ -22040,11 +22040,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="csvDelimiterHelp" datatype="html">
-        <source> Auto fails safely when more than one delimiter is plausible. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">95,96</context>
-        </context-group>
+        <source> Choose the separator used in your file if detection fails. </source>
       </trans-unit>
       <trans-unit id="uploadParse" datatype="html">
         <source> Upload and parse safely </source>
@@ -22082,11 +22078,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="noImports" datatype="html">
-        <source>No import jobs yet.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">125,127</context>
-        </context-group>
+        <source>No imports yet.</source>
       </trans-unit>
       <trans-unit id="importWizardEyebrow" datatype="html">
         <source>Import wizard</source>
@@ -23039,11 +23031,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="previewReviewed" datatype="html">
-        <source> I reviewed this exact preview and want to create these physical items. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">1033,1034</context>
-        </context-group>
+        <source> I’ve checked these rows and want to add the models. </source>
       </trans-unit>
       <trans-unit id="approveApply" datatype="html">
         <source> Approve and apply once </source>
@@ -29970,6 +29958,138 @@
       </trans-unit>
       <trans-unit id="catalogueCopyAddedAt" datatype="html">
         <source>Added <x id="INTERPOLATION" equiv-text=" copy.created_at | date: 'medium' "/></source>
+      </trans-unit>
+      <trans-unit id="acquisitionSimpleDate" datatype="html">
+        <source>Acquisition date</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceConfirmReplaceImage" datatype="html">
+        <source>Replace image now</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceConfirmReplacementTitle" datatype="html">
+        <source>Replace the published image?</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReplacePublishedImage" datatype="html">
+        <source>Replace published image</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReplacementReady" datatype="html">
+        <source>Replacement ready</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRetrySaveAndPublish" datatype="html">
+        <source>Retry saving and publishing</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRetrySaveCandidate" datatype="html">
+        <source>Retry saving candidate</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReviewAccess" datatype="html">
+        <source>About review access</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReviewOnly" datatype="html">
+        <source>Review only</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSaveNotFinished" datatype="html">
+        <source> The file was uploaded. Saving could not be completed. </source>
+      </trans-unit>
+      <trans-unit id="collectionManageOptions" datatype="html">
+        <source>Manage collections</source>
+      </trans-unit>
+      <trans-unit id="demoAccountReturn" datatype="html">
+        <source>Back to your account</source>
+      </trans-unit>
+      <trans-unit id="demoCatalogueSelection" datatype="html">
+        <source>A selection of models from the OMA VERSTAS catalogue.</source>
+      </trans-unit>
+      <trans-unit id="demoExit" datatype="html">
+        <source>Leave demo</source>
+      </trans-unit>
+      <trans-unit id="demoItemNoImage" datatype="html">
+        <source>No illustration for this item</source>
+      </trans-unit>
+      <trans-unit id="demoPeerChanges" datatype="html">
+        <source>The demo was updated in another tab.</source>
+      </trans-unit>
+      <trans-unit id="demoRefreshChanges" datatype="html">
+        <source>Refresh demo</source>
+      </trans-unit>
+      <trans-unit id="demoMemoryOnly" datatype="html">
+        <source>Changes last until you close this page.</source>
+      </trans-unit>
+      <trans-unit id="demoMode" datatype="html">
+        <source>Demo</source>
+      </trans-unit>
+      <trans-unit id="demoNavigation" datatype="html">
+        <source>Demo navigation</source>
+      </trans-unit>
+      <trans-unit id="demoOnlyInBrowser" datatype="html">
+        <source>Changes are saved only in this browser.</source>
+      </trans-unit>
+      <trans-unit id="demoPreferences" datatype="html">
+        <source>Language and theme</source>
+      </trans-unit>
+      <trans-unit id="demoResetBody" datatype="html">
+        <source>Restore the original demo collections and discard your demo changes.</source>
+      </trans-unit>
+      <trans-unit id="demoResetFailed" datatype="html">
+        <source>Could not reset the demo. Try again.</source>
+      </trans-unit>
+      <trans-unit id="demoStartOver" datatype="html">
+        <source>Start over</source>
+      </trans-unit>
+      <trans-unit id="demoTry" datatype="html">
+        <source>Try the demo</source>
+      </trans-unit>
+      <trans-unit id="importAddModels" datatype="html">
+        <source> Add models </source>
+      </trans-unit>
+      <trans-unit id="importAddedToCollection" datatype="html">
+        <source> Added <x id="INTERPOLATION" equiv-text="{{ job.summary[&apos;applied&apos;] || 0 }}"/> models to <x id="INTERPOLATION_1" equiv-text="{{ collectionName(job.target_collection_id) }}"/> </source>
+      </trans-unit>
+      <trans-unit id="importAddingModels" datatype="html">
+        <source>Adding models…</source>
+      </trans-unit>
+      <trans-unit id="importCheckColumnsAndRows" datatype="html">
+        <source> Review columns and rows </source>
+      </trans-unit>
+      <trans-unit id="importChooseFile" datatype="html">
+        <source>Choose a file</source>
+      </trans-unit>
+      <trans-unit id="importDetails" datatype="html">
+        <source>Import details</source>
+      </trans-unit>
+      <trans-unit id="importGettingRowsReady" datatype="html">
+        <source>Getting the rows ready…</source>
+      </trans-unit>
+      <trans-unit id="importModelFormats" datatype="html">
+        <source> Excel (.xlsx), UTF-8 CSV (.csv), or a simple Word table (.docx). Maximum file size 20 MiB. </source>
+      </trans-unit>
+      <trans-unit id="importModelList" datatype="html">
+        <source>Import a model list</source>
+      </trans-unit>
+      <trans-unit id="importOpenCollection" datatype="html">
+        <source>Open collection</source>
+      </trans-unit>
+      <trans-unit id="importProcessingDetails" datatype="html">
+        <source> The file is processed in the background. An approved preview is applied exactly once, in a single transaction. </source>
+      </trans-unit>
+      <trans-unit id="importReadFile" datatype="html">
+        <source> Read file </source>
+      </trans-unit>
+      <trans-unit id="importReadingFile" datatype="html">
+        <source>Reading the file…</source>
+      </trans-unit>
+      <trans-unit id="importReadyToAdd" datatype="html">
+        <source>Ready to add</source>
+      </trans-unit>
+      <trans-unit id="importReference" datatype="html">
+        <source>Import reference</source>
+      </trans-unit>
+      <trans-unit id="importReviewRows" datatype="html">
+        <source>Review the rows</source>
+      </trans-unit>
+      <trans-unit id="photoTypeField" datatype="html">
+        <source>Photo type</source>
+      </trans-unit>
+      <trans-unit id="savePackagingDetails" datatype="html">
+        <source> Save packaging </source>
       </trans-unit>
     </body>
   </file>

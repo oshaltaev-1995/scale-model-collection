@@ -24,6 +24,8 @@ import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { CatalogueCollectActions } from './catalogue-collect-actions';
 
+import { WorkspaceScope } from '../core/workspace-scope';
+
 @Component({
   imports: [
     CatalogueCollectActions,
@@ -38,6 +40,7 @@ import { CatalogueCollectActions } from './catalogue-collect-actions';
   templateUrl: './catalogue-detail-page.html',
 })
 export class CatalogueDetailPage implements OnInit, OnDestroy {
+  protected readonly workspace = inject(WorkspaceScope);
   protected readonly conditionLabel = conditionLabel;
   protected readonly assertionNoun = (count: number): string =>
     localizedCountNoun(count, 'assertion');
@@ -74,11 +77,15 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly exchangeComposeOffer = signal<PublicExchangeOffer | null>(null);
 
   ngOnInit(): void {
+    if (this.workspace.demo) {
+      this.initializePage();
+      return;
+    }
     this.authRequest = this.auth.ensureInitialized().subscribe(() => this.initializePage());
   }
 
   private initializePage(): void {
-    if (this.auth.user()) {
+    if (!this.workspace.demo && this.auth.user()) {
       this.ownProfileRequest = this.profiles
         .getOwn()
         .pipe(catchError(() => of(null)))
@@ -225,13 +232,16 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
         next: (item) => {
           if (generation !== this.requestGeneration) return;
           if (item.merged_into_id && item.merged_into_id !== item.id) {
-            void this.router.navigate(['/catalogue/items', item.merged_into_id], {
-              replaceUrl: true,
-            });
+            void this.router.navigate(
+              this.workspace.link('/catalogue/items', item.merged_into_id),
+              {
+                replaceUrl: true,
+              },
+            );
             return;
           }
           this.item.set(item);
-          this.loadProvenance(item.id, generation);
+          if (!this.workspace.demo) this.loadProvenance(item.id, generation);
           this.loadOffers(item.id, generation, false);
         },
         error: (error) => {
@@ -253,7 +263,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   }
 
   private loadOffers(id: string, generation: number, append: boolean): void {
-    if (!this.auth.user()) return;
+    if (this.workspace.demo || !this.auth.user()) return;
     this.offersRequest?.unsubscribe();
     const cursor = append ? (this.offersCursor() ?? undefined) : undefined;
     if (append) {

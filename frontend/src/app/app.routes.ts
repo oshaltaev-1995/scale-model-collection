@@ -138,6 +138,10 @@ export const communityNetworkGuard: CanActivateFn = () => {
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
+  {
+    path: 'demo',
+    loadChildren: () => import('./demo/demo.routes').then((module) => module.demoRoutes),
+  },
   { path: 'login', component: AuthPage, canActivate: [guestOnlyGuard], data: { mode: 'login' } },
   {
     path: 'register',

@@ -683,7 +683,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected taskEyebrow(): string {
-    if (!this.isOwner()) return $localize`:@@catalogueWorkspaceReadOnlyEyebrow:Read-only`;
     if (this.nextAction() === 'quick_publish' || this.quickPublishNeedsReview()) {
       return $localize`:@@catalogueQuickPublishEyebrow:Quick Publish`;
     }
@@ -893,7 +892,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected nextActionTitle(): string {
     if (!this.isOwner()) {
-      return $localize`:@@catalogueWorkspaceReadOnlyTitle:Read-only review`;
+      return $localize`:@@catalogueWorkspaceReviewOnly:Review only`;
+    }
+    if (this.nextAction() === 'publish_image' && this.isReplacement()) {
+      return $localize`:@@catalogueWorkspaceReplacementReady:Replacement ready`;
     }
     if (this.quickPublishNeedsReview()) return this.quickPublishStatusLabel();
     if (this.uploadStage() === 'uploading' && this.nextAction() === 'refresh') {
@@ -917,9 +919,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected nextActionBody(): string {
-    if (!this.isOwner()) {
-      return $localize`:@@catalogueWorkspaceReadOnlyBody:You can inspect candidates, evidence and publication readiness. Only an Owner/Admin can change global Catalogue media.`;
-    }
     if (this.quickPublishNeedsReview()) return this.quickPublishStatusBody();
     if (this.uploadStage() === 'uploading' && this.nextAction() === 'refresh') {
       return $localize`:@@catalogueQuickPublishUploadingBody:Keep this page open until the file transfer finishes. If this is a replacement, the current Catalogue image stays visible.`;
@@ -1007,6 +1006,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.selectedFile = file;
     this.clientRequestId = crypto.randomUUID();
     this.filePreviewUrl = URL.createObjectURL(file);
+  }
+
+  protected pendingFinalizeMode(): UploadMode | null {
+    return this.transferredSubmission?.mode ?? null;
   }
 
   protected contentKindChanged(): void {
@@ -1159,18 +1162,16 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     } catch (reason) {
       if (!this.isCurrentView(generation, itemId)) return;
       this.uploadStage.set('idle');
-      const transferred = finalizing && this.transferredSubmission !== null;
-      if (reason instanceof HttpErrorResponse && reason.status > 0) {
-        const detail = this.media.errorMessage(reason);
+      if (finalizing && this.transferredSubmission) {
         this.uploadError.set(
-          transferred
-            ? $localize`:@@catalogueWorkspaceFinalizeRejected:The file was transferred. ${detail}:reason: Retry the same save option to finish submitting it.`
-            : detail,
+          reason instanceof HttpErrorResponse && reason.status > 0
+            ? this.media.errorMessage(reason)
+            : '',
         );
       } else {
         this.uploadError.set(
-          transferred
-            ? $localize`:@@catalogueWorkspaceFinalizeFailed:The file was transferred, but submission could not be confirmed. Retry the same save option.`
+          reason instanceof HttpErrorResponse && reason.status > 0
+            ? this.media.errorMessage(reason)
             : $localize`:@@catalogueWorkspaceUploadFailed:The image transfer could not be completed. Check storage availability and try again.`,
         );
       }

@@ -337,3 +337,10 @@ nav a {
     line-height: 1.12;
   }
 }
+
+.auth-public-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}

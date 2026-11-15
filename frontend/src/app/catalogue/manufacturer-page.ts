@@ -25,6 +25,8 @@ import { CatalogueCard } from './catalogue-card';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
+import { WorkspaceScope } from '../core/workspace-scope';
+
 @Component({
   imports: [
     CatalogueCard,
@@ -38,6 +40,7 @@ import { CatalogueSectionHeader } from './catalogue-section-header';
   templateUrl: './manufacturer-page.html',
 })
 export class CatalogueManufacturerPage implements OnInit, OnDestroy {
+  protected readonly workspace = inject(WorkspaceScope);
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
@@ -57,6 +60,10 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
 
   ngOnInit(): void {
+    if (this.workspace.demo) {
+      this.initializePage();
+      return;
+    }
     this.authRequest = this.auth.ensureInitialized().subscribe(() => this.initializePage());
   }
 

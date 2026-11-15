@@ -5,6 +5,8 @@ import { CatalogueItemQuery, CatalogueItemReference } from '../core/catalogue.se
 import { CatalogueCollectActions } from './catalogue-collect-actions';
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
 
+import { WorkspaceScope } from '../core/workspace-scope';
+
 @Component({
   selector: 'app-catalogue-card',
   imports: [CatalogueCollectActions, CatalogueGalleryImage, RouterLink],
@@ -12,7 +14,7 @@ import { CatalogueGalleryImage } from './catalogue-gallery-image';
   template: `
     <a
       class="catalogue-card"
-      [routerLink]="['/catalogue/items', item().id]"
+      [routerLink]="workspace.link('/catalogue/items', item().id)"
       [queryParams]="{ addToCollection: route.snapshot?.queryParamMap.get('addToCollection') }"
     >
       <span
@@ -44,6 +46,7 @@ import { CatalogueGalleryImage } from './catalogue-gallery-image';
   `,
 })
 export class CatalogueCard {
+  protected readonly workspace = inject(WorkspaceScope);
   readonly item = input.required<CatalogueItemReference>();
   readonly query = input.required<CatalogueItemQuery>();
   readonly created = output<void>();

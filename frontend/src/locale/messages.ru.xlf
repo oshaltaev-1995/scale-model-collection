@@ -24583,12 +24583,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="csvDelimiterHelp" datatype="html">
-        <source> Auto fails safely when more than one delimiter is plausible. </source>
-        <target state="final"> Если подходят несколько разделителей, автоматический выбор безопасно завершится ошибкой. </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">95,96</context>
-        </context-group>
+        <source> Choose the separator used in your file if detection fails. </source>
+        <target state="final">Если разделитель не определён, выберите тот, который использован в файле.</target>
       </trans-unit>
       <trans-unit id="uploadParse" datatype="html">
         <source> Upload and parse safely </source>
@@ -24631,12 +24627,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="noImports" datatype="html">
-        <source>No import jobs yet.</source>
-        <target state="final">Заданий импорта пока нет.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">125,127</context>
-        </context-group>
+        <source>No imports yet.</source>
+        <target state="final">Импортов пока нет.</target>
       </trans-unit>
       <trans-unit id="importWizardEyebrow" datatype="html">
         <source>Import wizard</source>
@@ -25715,12 +25707,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="previewReviewed" datatype="html">
-        <source> I reviewed this exact preview and want to create these physical items. </source>
-        <target state="final"> Я проверил именно этот предпросмотр и хочу создать эти физические предметы. </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">1033,1034</context>
-        </context-group>
+        <source> I’ve checked these rows and want to add the models. </source>
+        <target state="final">Я проверил строки и хочу добавить модели.</target>
       </trans-unit>
       <trans-unit id="approveApply" datatype="html">
         <source> Approve and apply once </source>
@@ -33753,6 +33741,182 @@
       <trans-unit id="catalogueCopyAddedAt" datatype="html">
         <source>Added <x id="INTERPOLATION" equiv-text=" copy.created_at | date: 'medium' "/></source>
         <target state="final">Добавлено <x id="INTERPOLATION" equiv-text=" copy.created_at | date: 'medium' "/></target>
+      </trans-unit>
+      <trans-unit id="acquisitionSimpleDate" datatype="html">
+        <source>Acquisition date</source>
+        <target state="final">Дата приобретения</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceConfirmReplaceImage" datatype="html">
+        <source>Replace image now</source>
+        <target state="final">Заменить изображение сейчас</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceConfirmReplacementTitle" datatype="html">
+        <source>Replace the published image?</source>
+        <target state="final">Заменить опубликованное изображение?</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReplacePublishedImage" datatype="html">
+        <source>Replace published image</source>
+        <target state="final">Заменить опубликованное изображение</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReplacementReady" datatype="html">
+        <source>Replacement ready</source>
+        <target state="final">Замена готова</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRetrySaveAndPublish" datatype="html">
+        <source>Retry saving and publishing</source>
+        <target state="final">Повторить сохранение и публикацию</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRetrySaveCandidate" datatype="html">
+        <source>Retry saving candidate</source>
+        <target state="final">Повторить сохранение кандидата</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReviewAccess" datatype="html">
+        <source>About review access</source>
+        <target state="final">О доступе к проверке</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceReviewOnly" datatype="html">
+        <source>Review only</source>
+        <target state="final">Только проверка</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSaveNotFinished" datatype="html">
+        <source> The file was uploaded. Saving could not be completed. </source>
+        <target state="final">Файл загружен. Не удалось завершить сохранение.</target>
+      </trans-unit>
+      <trans-unit id="collectionManageOptions" datatype="html">
+        <source>Manage collections</source>
+        <target state="final">Управление коллекциями</target>
+      </trans-unit>
+      <trans-unit id="demoAccountReturn" datatype="html">
+        <source>Back to your account</source>
+        <target state="final">Вернуться в аккаунт</target>
+      </trans-unit>
+      <trans-unit id="demoCatalogueSelection" datatype="html">
+        <source>A selection of models from the OMA VERSTAS catalogue.</source>
+        <target state="final">Подборка моделей из каталога OMA VERSTAS.</target>
+      </trans-unit>
+      <trans-unit id="demoExit" datatype="html">
+        <source>Leave demo</source>
+        <target state="final">Выйти из демо</target>
+      </trans-unit>
+      <trans-unit id="demoItemNoImage" datatype="html">
+        <source>No illustration for this item</source>
+        <target state="final">Для этого экземпляра нет иллюстрации.</target>
+      </trans-unit>
+      <trans-unit id="demoPeerChanges" datatype="html">
+        <source>The demo was updated in another tab.</source>
+        <target>Демо изменилось в другой вкладке.</target>
+      </trans-unit>
+      <trans-unit id="demoRefreshChanges" datatype="html">
+        <source>Refresh demo</source>
+        <target>Обновить демо</target>
+      </trans-unit>
+      <trans-unit id="demoMemoryOnly" datatype="html">
+        <source>Changes last until you close this page.</source>
+        <target state="final">Изменения сохраняются до закрытия этой страницы.</target>
+      </trans-unit>
+      <trans-unit id="demoMode" datatype="html">
+        <source>Demo</source>
+        <target state="final">Демо</target>
+      </trans-unit>
+      <trans-unit id="demoNavigation" datatype="html">
+        <source>Demo navigation</source>
+        <target state="final">Навигация по демо</target>
+      </trans-unit>
+      <trans-unit id="demoOnlyInBrowser" datatype="html">
+        <source>Changes are saved only in this browser.</source>
+        <target state="final">Изменения сохраняются только в этом браузере.</target>
+      </trans-unit>
+      <trans-unit id="demoPreferences" datatype="html">
+        <source>Language and theme</source>
+        <target state="final">Язык и тема</target>
+      </trans-unit>
+      <trans-unit id="demoResetBody" datatype="html">
+        <source>Restore the original demo collections and discard your demo changes.</source>
+        <target state="final">Восстановить исходные коллекции и удалить изменения в демо.</target>
+      </trans-unit>
+      <trans-unit id="demoResetFailed" datatype="html">
+        <source>Could not reset the demo. Try again.</source>
+        <target state="final">Не удалось сбросить демо. Попробуйте снова.</target>
+      </trans-unit>
+      <trans-unit id="demoStartOver" datatype="html">
+        <source>Start over</source>
+        <target state="final">Начать заново</target>
+      </trans-unit>
+      <trans-unit id="demoTry" datatype="html">
+        <source>Try the demo</source>
+        <target state="final">Попробовать демо</target>
+      </trans-unit>
+      <trans-unit id="importAddModels" datatype="html">
+        <source> Add models </source>
+        <target state="final">Добавить модели</target>
+      </trans-unit>
+      <trans-unit id="importAddedToCollection" datatype="html">
+        <source> Added <x id="INTERPOLATION" equiv-text="{{ job.summary[&apos;applied&apos;] || 0 }}"/> models to <x id="INTERPOLATION_1" equiv-text="{{ collectionName(job.target_collection_id) }}"/> </source>
+        <target state="final">В коллекцию «<x id="INTERPOLATION_1" equiv-text="{{ collectionName(job.target_collection_id) }}"/>» добавлено моделей: <x id="INTERPOLATION" equiv-text="{{ job.summary[&apos;applied&apos;] || 0 }}"/></target>
+      </trans-unit>
+      <trans-unit id="importAddingModels" datatype="html">
+        <source>Adding models…</source>
+        <target state="final">Добавляем модели…</target>
+      </trans-unit>
+      <trans-unit id="importCheckColumnsAndRows" datatype="html">
+        <source> Review columns and rows </source>
+        <target state="final">Проверьте столбцы и строки</target>
+      </trans-unit>
+      <trans-unit id="importChooseFile" datatype="html">
+        <source>Choose a file</source>
+        <target state="final">Выберите файл</target>
+      </trans-unit>
+      <trans-unit id="importDetails" datatype="html">
+        <source>Import details</source>
+        <target state="final">Подробности импорта</target>
+      </trans-unit>
+      <trans-unit id="importGettingRowsReady" datatype="html">
+        <source>Getting the rows ready…</source>
+        <target state="final">Готовим строки к проверке…</target>
+      </trans-unit>
+      <trans-unit id="importModelFormats" datatype="html">
+        <source> Excel (.xlsx), UTF-8 CSV (.csv), or a simple Word table (.docx). Maximum file size 20 MiB. </source>
+        <target state="final">Excel (.xlsx), CSV в UTF-8 (.csv) или простая таблица Word (.docx). Размер файла до 20 МиБ.</target>
+      </trans-unit>
+      <trans-unit id="importModelList" datatype="html">
+        <source>Import a model list</source>
+        <target state="final">Импортировать список моделей</target>
+      </trans-unit>
+      <trans-unit id="importOpenCollection" datatype="html">
+        <source>Open collection</source>
+        <target state="final">Открыть коллекцию</target>
+      </trans-unit>
+      <trans-unit id="importProcessingDetails" datatype="html">
+        <source> The file is processed in the background. An approved preview is applied exactly once, in a single transaction. </source>
+        <target state="final">Файл обрабатывается в фоне. Подтверждённый результат проверки применяется один раз в одной транзакции.</target>
+      </trans-unit>
+      <trans-unit id="importReadFile" datatype="html">
+        <source> Read file </source>
+        <target state="final">Прочитать файл</target>
+      </trans-unit>
+      <trans-unit id="importReadingFile" datatype="html">
+        <source>Reading the file…</source>
+        <target state="final">Читаем файл…</target>
+      </trans-unit>
+      <trans-unit id="importReadyToAdd" datatype="html">
+        <source>Ready to add</source>
+        <target state="final">Можно добавить</target>
+      </trans-unit>
+      <trans-unit id="importReference" datatype="html">
+        <source>Import reference</source>
+        <target state="final">Номер импорта</target>
+      </trans-unit>
+      <trans-unit id="importReviewRows" datatype="html">
+        <source>Review the rows</source>
+        <target state="final">Проверьте строки</target>
+      </trans-unit>
+      <trans-unit id="photoTypeField" datatype="html">
+        <source>Photo type</source>
+        <target state="final">Тип фото</target>
+      </trans-unit>
+      <trans-unit id="savePackagingDetails" datatype="html">
+        <source> Save packaging </source>
+        <target state="final">Сохранить упаковку</target>
       </trans-unit>
     </body>
   </file>

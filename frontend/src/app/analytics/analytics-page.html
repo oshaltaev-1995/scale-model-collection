@@ -277,7 +277,7 @@
           @for (item of data.recent_additions; track item.id) {
             <li>
               <span>
-                <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+                <a [routerLink]="workspace.link('/items', item.id)">{{ item.name }}</a>
                 <small>{{ item.collection_name }} · {{ createdAt(item.created_at) }}</small>
               </span>
               @if (item.holding_role === 'duplicate') {

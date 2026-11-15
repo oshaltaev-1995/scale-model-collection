@@ -443,12 +443,12 @@ test('phone import maps a non-first header, previews normalized rows, and applie
   );
 
   await page.goto(`${origin}/transfers`);
-  await page.getByLabel('XLSX, CSV, or DOCX source').setInputFiles({
+  await page.getByLabel('Choose a file').setInputFiles({
     name: 'collection.xlsx',
     mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     buffer: Buffer.from('mocked xlsx upload'),
   });
-  await page.getByRole('button', { name: 'Upload and parse safely' }).click();
+  await page.getByRole('button', { name: 'Read file', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Choose sheet and header' })).toBeVisible();
   await page.getByLabel('Header row').fill('2');
   await page.getByLabel('Header row').press('Tab');
@@ -460,11 +460,9 @@ test('phone import maps a non-first header, previews normalized rows, and applie
   await page.getByLabel('Target field').nth(2).selectOption('custom-new:column-3');
   await page.getByLabel('Characteristic name').fill('Collector note code');
   await page.getByLabel('Characteristic type').selectOption('text');
-  await page.getByRole('button', { name: 'Build a new preview' }).click();
-  await expect(page.getByText('Ready for review')).toBeVisible();
-  await expect(
-    page.getByRole('heading', { name: 'Review source → normalized preview' }),
-  ).toBeVisible();
+  await page.getByRole('button', { name: 'Review columns and rows', exact: true }).click();
+  await expect(page.getByText('Ready to add').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Review the rows' })).toBeVisible();
   await expect(page.getByText('Physical model A').first()).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expectPhase4Accessible(page);
@@ -477,11 +475,9 @@ test('phone import maps a non-first header, previews normalized rows, and applie
   await capturePhase4(page, 'import-export-desktop-dark.png');
   await page.setViewportSize({ width: 390, height: 844 });
   await capturePhase4(page, 'import-export-mobile-dark.png');
-  await page
-    .getByLabel('I reviewed this exact preview and want to create these physical items.')
-    .check();
-  await page.getByRole('button', { name: 'Approve and apply once' }).click();
-  await expect(page.getByRole('heading', { name: 'Import completed' })).toBeVisible();
+  await page.getByLabel('I’ve checked these rows and want to add the models.').check();
+  await page.getByRole('button', { name: 'Add models', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /^Added [0-9]+ models to /u })).toBeVisible();
   expect(mappedPayload).toMatchObject({
     sheet_name: 'Models',
     header_row: 2,
@@ -547,15 +543,17 @@ test('CSV selection freezes delimiter metadata and renders a localized terminal 
   );
 
   await page.goto(`${origin}/transfers`);
-  await page.getByLabel('XLSX, CSV, or DOCX source').setInputFiles({
+  await page.getByLabel('Choose a file').setInputFiles({
     name: 'collection.csv',
     mimeType: 'text/csv',
     buffer: Buffer.from('Name;Scale\nМодель;1:43\n'),
   });
   await page.getByLabel('CSV delimiter').selectOption('semicolon');
-  await page.getByRole('button', { name: 'Upload and parse safely' }).click();
+  await page.getByRole('button', { name: 'Read file', exact: true }).click();
 
   await expect(page.getByText('CSV must use UTF-8 or UTF-8 with BOM.')).toBeVisible();
+  await expect(page.getByText(/Encoding: utf-8-bom/)).toBeHidden();
+  await page.getByText('Import details', { exact: true }).click();
   await expect(page.getByText(/Encoding: utf-8-bom/)).toBeVisible();
   expect(intentPayload).toEqual({
     target_collection_id: collectionId,
@@ -659,14 +657,14 @@ test('CSV history exposes explicit unresolved decisions and preview pagination',
       'acquisition.type',
     ]),
   );
-  await page.getByRole('button', { name: 'Build a new preview' }).click();
+  await page.getByRole('button', { name: 'Review columns and rows', exact: true }).click();
   await expect(
     page.getByText('Choose a target or explicitly Ignore every source column.'),
   ).toBeVisible();
   await unresolved.selectOption('ignore');
   await expect(unresolved).toHaveValue('ignore');
   await expect(page.getByText('Page 1 of 5 · 120 rows')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Build a new preview' }).click();
+  await page.getByRole('button', { name: 'Review columns and rows', exact: true }).click();
   await expect(page.getByText('Exact normalized duplicate rows are marked below.')).toBeVisible();
   await expect(page.getByText('Page 1 of 5 · 120 rows')).toBeVisible();
   await page.getByRole('button', { name: 'Next' }).click();
@@ -923,11 +921,10 @@ for (const sourceFormat of ['xlsx', 'csv'] as const) {
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
       .toBe(true);
-    await page
-      .getByLabel('I reviewed this exact preview and want to create these physical items.')
-      .check();
-    await page.getByRole('button', { name: 'Approve and apply once' }).click();
-    await expect(page.getByRole('heading', { name: 'Import completed' })).toBeVisible();
+    await page.getByLabel('I’ve checked these rows and want to add the models.').check();
+    await page.getByRole('button', { name: 'Add models', exact: true }).click();
+    await expect(page.getByRole('heading', { name: /^Added [0-9]+ models to /u })).toBeVisible();
+    await page.getByText('Import details', { exact: true }).click();
     await expect(page.getByText('Tag definitions created').locator('..')).toContainText('1');
     await expect(page.getByText('Tag definitions reused').locator('..')).toContainText('1');
     await expect(page.getByText('Tag assignments created').locator('..')).toContainText('2');
@@ -1213,7 +1210,7 @@ test('Russian phone transfer workspace localizes import and export states', asyn
   await page.goto(`${ruOrigin}/transfers`);
   await expect(page.getByRole('heading', { name: 'Импорт и экспорт' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Импорт XLSX / CSV / DOCX' })).toBeVisible();
-  await expect(page.getByText('Нужно сопоставление')).toBeVisible();
+  await expect(page.getByText('Проверьте столбцы и строки')).toBeVisible();
   await page.getByRole('button', { name: /collection\.xlsx/ }).click();
   await expect(page.locator('option[value="tags"]').first()).toHaveText('Теги');
   await page.getByRole('button', { name: 'Экспорт данных' }).click();

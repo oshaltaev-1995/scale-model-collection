@@ -27,6 +27,8 @@ import { CatalogueCard } from './catalogue-card';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
+import { WorkspaceScope } from '../core/workspace-scope';
+
 @Component({
   imports: [
     CatalogueCard,
@@ -40,6 +42,7 @@ import { CatalogueSectionHeader } from './catalogue-section-header';
   templateUrl: './series-page.html',
 })
 export class CatalogueSeriesPage implements OnInit, OnDestroy {
+  protected readonly workspace = inject(WorkspaceScope);
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
@@ -62,6 +65,10 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected ownership: 'all' | 'owned' | 'missing' = 'all';
 
   ngOnInit(): void {
+    if (this.workspace.demo) {
+      this.initializePage();
+      return;
+    }
     this.authRequest = this.auth.ensureInitialized().subscribe(() => this.initializePage());
   }
 
@@ -81,7 +88,8 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
             requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
           const requestedOwnership = query.get('ownership');
           this.ownership =
-            this.auth.user() && (requestedOwnership === 'owned' || requestedOwnership === 'missing')
+            (this.workspace.demo || this.auth.user()) &&
+            (requestedOwnership === 'owned' || requestedOwnership === 'missing')
               ? requestedOwnership
               : 'all';
           return this.api.getSeries(params.get('seriesId') ?? '').pipe(
@@ -96,9 +104,10 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
               };
               return forkJoin({
                 items: this.api.listItems(query),
-                progress: this.auth.user()
-                  ? this.api.getSeriesProgress(series.series.id).pipe(catchError(() => of(null)))
-                  : of(null),
+                progress:
+                  this.workspace.demo || this.auth.user()
+                    ? this.api.getSeriesProgress(series.series.id).pipe(catchError(() => of(null)))
+                    : of(null),
               }).pipe(map(({ items, progress }) => ({ items, progress, series, query })));
             }),
             catchError((error) => {
@@ -137,14 +146,17 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
       return;
     }
     const seriesId = this.series()?.series.id;
-    const viewerId = this.auth.user()?.id;
+    const viewerId = this.workspace.collectorId(this.auth.user()?.id);
     if (!seriesId || !viewerId) return;
     this.progressRefresh?.unsubscribe();
     this.progressRefresh = this.api
       .getSeriesProgress(seriesId)
       .pipe(catchError(() => of(null)))
       .subscribe((progress) => {
-        if (this.series()?.series.id === seriesId && this.auth.user()?.id === viewerId) {
+        if (
+          this.series()?.series.id === seriesId &&
+          this.workspace.collectorId(this.auth.user()?.id) === viewerId
+        ) {
           this.progress.set(progress);
         }
       });

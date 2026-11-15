@@ -1,7 +1,7 @@
 <section class="catalogue-page">
   @if (section(); as current) {
     <nav class="catalogue-breadcrumb" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
-      <a routerLink="/catalogue" i18n="@@catalogueBrowseTitle">Catalogue</a>
+      <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
     </nav>
     <app-catalogue-section-header
       [title]="groupLabel(current)"
@@ -28,10 +28,16 @@
         <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
         <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
         <div class="catalogue-intro-row">
-          <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
-            Explore the shared scale-model reference catalogue. Records describe models and their
-            provenance; this is not a shop or marketplace.
-          </p>
+          @if (workspace.demo) {
+            <p class="catalogue-intro" i18n="@@demoCatalogueSelection">
+              A selection of models from the OMA VERSTAS catalogue.
+            </p>
+          } @else {
+            <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
+              Explore the shared scale-model reference catalogue. Records describe models and their
+              provenance; this is not a shop or marketplace.
+            </p>
+          }
           <app-info-disclosure
             label="About Catalogue illustrations"
             i18n-label="@@catalogueIllustrationDisclosureLabel"
@@ -45,7 +51,7 @@
       </div>
     </header>
 
-    @if (catalogueSections().length || auth.user()?.is_owner_admin) {
+    @if (!workspace.demo && (catalogueSections().length || auth.user()?.is_owner_admin)) {
       <section class="catalogue-overview" aria-labelledby="catalogue-makers-title">
         <div class="catalogue-results-heading">
           <div>
@@ -53,7 +59,7 @@
             <h2 id="catalogue-makers-title" i18n="@@catalogueBrowseByCatalogues">Catalogues</h2>
           </div>
         </div>
-        @if (auth.user()?.is_owner_admin) {
+        @if (!workspace.demo && auth.user()?.is_owner_admin) {
           <a
             routerLink="/catalogue/manage"
             [queryParams]="{ kind: 'manufacturers', create: 1 }"
@@ -88,7 +94,10 @@
             </li>
           }
         </ul>
-        <a class="catalogue-all-link" routerLink="/catalogue" i18n="@@catalogueAllModelsLink"
+        <a
+          class="catalogue-all-link"
+          [routerLink]="workspace.path('/catalogue')"
+          i18n="@@catalogueAllModelsLink"
           >All models and search</a
         >
       </section>
@@ -170,7 +179,7 @@
           <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
         </select>
       </label>
-      @if (auth.user()) {
+      @if (workspace.demo || auth.user()) {
         <label for="catalogue-ownership">
           <span i18n="@@catalogueOwnershipFilter">Collection status</span>
           <select

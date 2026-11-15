@@ -36,6 +36,8 @@ interface CollectContext {
   itemId: string;
 }
 
+import { WorkspaceScope } from '../core/workspace-scope';
+
 @Component({
   selector: 'app-catalogue-collect-actions',
   imports: [DatePipe, DialogFocusDirective, RouterLink],
@@ -43,6 +45,7 @@ interface CollectContext {
   templateUrl: './catalogue-collect-actions.html',
 })
 export class CatalogueCollectActions {
+  protected readonly workspace = inject(WorkspaceScope);
   readonly item = input.required<CatalogueItemReference>();
   readonly compact = input(false);
   readonly created = output<void>();
@@ -55,7 +58,7 @@ export class CatalogueCollectActions {
   private readonly injector = inject(Injector);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private request?: Subscription;
-  private readonly viewerId = computed(() => this.auth.user()?.id);
+  private readonly viewerId = computed(() => this.workspace.collectorId(this.auth.user()?.id));
   private readonly itemId = computed(() => this.item().id);
   private readonly actionContext = computed<CollectContext>(() => ({
     viewerId: this.viewerId(),
@@ -63,10 +66,13 @@ export class CatalogueCollectActions {
   }));
   private readonly projectedViewer = linkedSignal({
     source: this.item,
-    computation: () => untracked(() => this.auth.user()?.id),
+    computation: () => untracked(() => this.workspace.collectorId(this.auth.user()?.id)),
   });
   private readonly projectionApplies = computed(() =>
-    Boolean(this.auth.user()?.id && this.auth.user()?.id === this.projectedViewer()),
+    Boolean(
+      this.workspace.collectorId(this.auth.user()?.id) &&
+      this.workspace.collectorId(this.auth.user()?.id) === this.projectedViewer(),
+    ),
   );
   private readonly madeCopy = this.scoped(false);
 
@@ -111,7 +117,7 @@ export class CatalogueCollectActions {
   }
 
   protected toggleWishlist(): void {
-    const userId = this.auth.user()?.id;
+    const userId = this.workspace.collectorId(this.auth.user()?.id);
     if (!userId) {
       this.signIn('wishlist');
       return;
@@ -150,7 +156,7 @@ export class CatalogueCollectActions {
   }
 
   protected openAdd(): void {
-    if (!this.auth.user()) {
+    if (!this.workspace.collectorId(this.auth.user()?.id)) {
       this.signIn('collection');
       return;
     }
@@ -195,7 +201,7 @@ export class CatalogueCollectActions {
 
   protected save(event: Event): void {
     event.preventDefault();
-    const userId = this.auth.user()?.id;
+    const userId = this.workspace.collectorId(this.auth.user()?.id);
     const target = this.choices().find((choice) => choice.id === this.destination());
     if (!userId || !target || this.saving()) return;
     const context = this.actionContext();

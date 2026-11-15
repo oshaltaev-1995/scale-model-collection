@@ -1,7 +1,6 @@
 <section class="transfer-workspace">
   <header class="page-header ui-page-header">
     <div>
-      <p class="eyebrow ui-eyebrow" i18n="@@transferEyebrow">Private data portability</p>
       <div class="title-with-info">
         <h1 i18n="@@transferTitle">Import & export</h1>
         <app-info-disclosure label="About import and export" i18n-label="@@aboutImportExport">
@@ -52,13 +51,12 @@
 
   @if (tab() === 'import') {
     <div class="two-column">
-      <form class="panel start-panel" (ngSubmit)="startImport()">
-        <div class="step-number">1</div>
+      <form class="panel start-panel import-start-panel" (ngSubmit)="startImport()">
         <div>
-          <h2 i18n="@@uploadTabularSource">Upload tabular source</h2>
-          <p i18n="@@uploadTabularSourceHelp">
-            Excel .xlsx, UTF-8 .csv, or a simple table in .docx, up to 20 MiB. The private source is
-            inspected by a background worker.
+          <h2 i18n="@@importModelList">Import a model list</h2>
+          <p i18n="@@importModelFormats">
+            Excel (.xlsx), UTF-8 CSV (.csv), or a simple Word table (.docx). Maximum file size 20
+            MiB.
           </p>
         </div>
         <label>
@@ -90,7 +88,7 @@
           </p>
         }
         <label>
-          <span i18n="@@tabularSourceFile">XLSX, CSV, or DOCX source</span>
+          <span i18n="@@importChooseFile">Choose a file</span>
           <input
             name="sourceFile"
             type="file"
@@ -110,7 +108,7 @@
               <option value="tab" i18n="@@csvDelimiterTab">Tab</option>
             </select>
             <small i18n="@@csvDelimiterHelp">
-              Auto fails safely when more than one delimiter is plausible.
+              Choose the separator used in your file if detection fails.
             </small>
           </label>
         }
@@ -118,16 +116,15 @@
           class="primary"
           type="submit"
           [disabled]="busy() || !sourceFile() || !targetCollectionId"
-          i18n="@@uploadParse"
+          i18n="@@importReadFile"
         >
-          Upload and parse safely
+          Read file
         </button>
       </form>
 
       <section class="panel jobs-panel">
         <header class="panel-heading">
           <div>
-            <p class="eyebrow" i18n="@@importJobsEyebrow">Background jobs</p>
             <h2 i18n="@@recentImports">Recent imports</h2>
           </div>
           <button type="button" (click)="reloadJobs()" i18n="@@refreshAction">Refresh</button>
@@ -140,7 +137,7 @@
             <button type="button" (click)="reloadImports()" i18n="@@retryAction">Retry</button>
           </div>
         } @else if (imports().length === 0) {
-          <p class="empty" i18n="@@noImports">No import jobs yet.</p>
+          <p class="empty" i18n="@@noImports">No imports yet.</p>
         } @else {
           <div class="job-list">
             @for (job of imports(); track job.id) {
@@ -152,7 +149,7 @@
                   <time [attr.datetime]="job.created_at">{{ formatDateTime(job.created_at) }}</time>
                 </span>
                 <span class="status" [class.failed]="job.status === 'failed'">{{
-                  statusLabel(job.status)
+                  importStatusLabel(job.status)
                 }}</span>
               </button>
             }
@@ -165,19 +162,11 @@
       <section class="wizard" aria-labelledby="import-wizard-title">
         <header class="panel-heading">
           <div>
-            <p class="eyebrow" i18n="@@importWizardEyebrow">Import wizard</p>
             <h2 id="import-wizard-title">{{ job.filename }}</h2>
             <p>
               {{ collectionName(job.target_collection_id) }} · {{ formatLabel(job) }} ·
-              {{ statusLabel(job.status) }}
+              {{ importStatusLabel(job.status) }}
             </p>
-            @if (job.source_format === 'csv') {
-              <p class="format-meta">
-                <span i18n="@@csvEncoding">Encoding</span>: {{ job.encoding || 'UTF-8' }} ·
-                <span i18n="@@csvDetectedDelimiter">Delimiter</span>:
-                {{ delimiterLabel(job.delimiter || job.delimiter_mode || 'auto') }}
-              </p>
-            }
           </div>
           <button type="button" (click)="closeImport()" i18n="@@closeAction">Close</button>
         </header>
@@ -190,19 +179,89 @@
           <div class="progress-block">
             <span class="spinner" aria-hidden="true"></span>
             <div>
-              <strong>{{ statusLabel(job.status) }}</strong>
-              <p i18n="@@backgroundSafeToLeave">
-                This work continues in the background. It is safe to leave this page.
-              </p>
+              <strong>{{ importStatusLabel(job.status) }}</strong>
             </div>
           </div>
         }
 
-        @if (
-          job.status === 'mapping_required' ||
-          job.status === 'ready_to_apply' ||
-          job.status === 'completed'
-        ) {
+        @if (job.status === 'completed') {
+          <section class="completion-card" role="status">
+            <span aria-hidden="true">✓</span>
+            <div>
+              <h3 i18n="@@importAddedToCollection">
+                Added {{ job.summary['applied'] || 0 }} models to
+                {{ collectionName(job.target_collection_id) }}
+              </h3>
+              <a
+                class="primary import-open-collection"
+                routerLink="/collections"
+                [queryParams]="{ collectionId: job.target_collection_id }"
+                i18n="@@importOpenCollection"
+                >Open collection</a
+              >
+            </div>
+          </section>
+        }
+
+        <details class="wizard-section import-details">
+          <summary i18n="@@importDetails">Import details</summary>
+          <p i18n="@@importProcessingDetails">
+            The file is processed in the background. An approved preview is applied exactly once, in
+            a single transaction.
+          </p>
+          <dl class="summary-grid">
+            <div>
+              <dt i18n="@@importReference">Import reference</dt>
+              <dd class="import-reference">{{ job.id }}</dd>
+            </div>
+            @if (job.status === 'completed') {
+              <div>
+                <dt i18n="@@warningRows">Warnings</dt>
+                <dd>{{ job.summary['warning'] || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@skippedRows">Skipped</dt>
+                <dd>{{ job.summary['skipped'] || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@categoriesCreated">Categories created</dt>
+                <dd>{{ job.summary['categories_created'] || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@characteristicsCreated">Custom characteristics created</dt>
+                <dd>{{ job.summary['characteristics_created'] || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@tagsCreated">Tag definitions created</dt>
+                <dd>{{ job.summary['tags_created'] || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@tagsReused">Tag definitions reused</dt>
+                <dd>{{ job.summary['tags_reused'] || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@tagAssignmentsCreated">Tag assignments created</dt>
+                <dd>{{ job.summary['tag_assignments_created'] || 0 }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@columnsIgnored">Columns ignored</dt>
+                <dd>{{ job.summary['ignored_columns'] || 0 }}</dd>
+              </div>
+            }
+          </dl>
+          @if (job.source_format === 'csv') {
+            <p class="format-meta">
+              <span i18n="@@csvEncoding">Encoding</span>: {{ job.encoding || 'UTF-8' }} ·
+              <span i18n="@@csvDetectedDelimiter">Delimiter</span>:
+              {{ delimiterLabel(job.delimiter || job.delimiter_mode || 'auto') }}
+            </p>
+          }
+          @if (job.status === 'completed') {
+            <ng-container [ngTemplateOutlet]="importPreview" />
+          }
+        </details>
+
+        @if (job.status === 'mapping_required' || job.status === 'ready_to_apply') {
           <ol class="stepper" aria-label="Import steps" i18n-aria-label="@@importSteps">
             <li
               [class.done]="importStepState(job, 'uploaded') === 'completed'"
@@ -238,345 +297,342 @@
             </li>
           </ol>
 
-          @if (job.status !== 'completed') {
-            <section class="wizard-section">
-              <div class="section-heading">
-                <span class="step-number">2</span>
-                <div>
-                  <h3 i18n="@@chooseSheetHeader">Choose sheet and header</h3>
-                  <p i18n="@@chooseSheetHeaderHelp">
-                    The header may be below row 1. Review the provided row context before mapping.
-                  </p>
-                </div>
+          <section class="wizard-section">
+            <div class="section-heading">
+              <span class="step-number">2</span>
+              <div>
+                <h3 i18n="@@chooseSheetHeader">Choose sheet and header</h3>
+                <p i18n="@@chooseSheetHeaderHelp">
+                  The header may be below row 1. Review the provided row context before mapping.
+                </p>
               </div>
-              <div class="form-grid">
-                <label>
-                  <span i18n="@@worksheet">Worksheet</span>
-                  <select
-                    name="sheetName"
-                    [ngModel]="sheetName()"
-                    (ngModelChange)="sheetName.set($event); selectSheet()"
-                  >
-                    @for (sheet of job.sheets; track sheet.name) {
-                      <option [value]="sheet.name">
-                        {{ sheet.name }} · {{ sheet.rows }} × {{ sheet.columns }}
-                      </option>
-                    }
-                  </select>
-                </label>
-                <label>
-                  <span i18n="@@headerRow">Header row</span>
-                  <input
-                    name="headerRow"
-                    type="number"
-                    min="1"
-                    [max]="currentSheet()?.context?.length || 1"
-                    [(ngModel)]="headerRow"
-                    (change)="headerRowChanged()"
-                  />
-                </label>
-              </div>
-              @if (currentSheet(); as sheet) {
-                <div
-                  class="context-table"
-                  role="region"
-                  aria-label="Workbook context"
-                  i18n-aria-label="@@workbookContext"
+            </div>
+            <div class="form-grid">
+              <label>
+                <span i18n="@@worksheet">Worksheet</span>
+                <select
+                  name="sheetName"
+                  [ngModel]="sheetName()"
+                  (ngModelChange)="sheetName.set($event); selectSheet()"
                 >
-                  <table>
-                    <tbody>
-                      @for (row of sheet.context; track $index) {
-                        <tr [class.selected-header]="$index + 1 === headerRow">
-                          <th scope="row">{{ $index + 1 }}</th>
-                          @for (cell of row; track $index) {
-                            <td>
-                              {{ cell.value }}
-                              @if (cell.formula) {
-                                <span class="formula" i18n="@@formulaBadge">formula</span>
-                              }
-                            </td>
-                          }
-                        </tr>
-                      }
-                    </tbody>
-                  </table>
-                </div>
-              }
-            </section>
-
-            <section class="wizard-section">
-              <div class="section-heading">
-                <span class="step-number">3</span>
-                <div>
-                  <h3 i18n="@@mapColumns">Map columns explicitly</h3>
-                  <p i18n="@@mapColumnsHelp">
-                    Only Item name is required. Choose Ignore for every column you do not want to
-                    import.
-                  </p>
-                </div>
-              </div>
-              <div class="mapping-list">
-                @for (mapping of columnMappings(); track mapping.column) {
-                  <div class="mapping-row" [class.unresolved]="mapping.target === 'unresolved'">
-                    <div>
-                      <span class="column-index">{{ mapping.column }}</span>
-                      <strong>{{ mapping.header || '—' }}</strong>
-                    </div>
-                    <span aria-hidden="true">→</span>
-                    <label>
-                      <span class="sr-only" i18n="@@targetField">Target field</span>
-                      <select
-                        [name]="'mapping-' + mapping.column"
-                        [(ngModel)]="mapping.target"
-                        (change)="mappingChanged(mapping)"
-                      >
-                        <option value="unresolved" disabled i18n="@@chooseImportTarget">
-                          Choose target…
-                        </option>
-                        <option value="ignore" i18n="@@ignoreColumn">Ignore</option>
-                        <optgroup label="Item" i18n-label="@@itemFields">
-                          <option value="item.name" i18n="@@itemName">Item name</option>
-                          <option value="item.model_manufacturer" i18n="@@importManufacturer">
-                            Model manufacturer
-                          </option>
-                          <option value="item.prototype_brand" i18n="@@prototypeBrandLabel">
-                            Prototype brand
-                          </option>
-                          <option value="item.prototype_model" i18n="@@prototypeModelLabel">
-                            Prototype model
-                          </option>
-                          <option value="item.model_number" i18n="@@importModelNumber">
-                            Model number
-                          </option>
-                          <option value="item.issue_number" i18n="@@importIssueNumber">
-                            Issue number
-                          </option>
-                          <option value="item.article_number" i18n="@@importArticleNumber">
-                            Article number
-                          </option>
-                          <option value="catalogue.id" i18n="@@importCatalogueId">
-                            Exact Catalogue ID
-                          </option>
-                          <option value="item.series" i18n="@@seriesLabel">Series</option>
-                          <option value="item.scale" i18n="@@scaleLabel">Scale</option>
-                          <option value="item.colour" i18n="@@colourLabel">Colour</option>
-                          <option value="item.vehicle_type" i18n="@@vehicleTypeLabel">
-                            Vehicle type
-                          </option>
-                          <option value="item.production_date" i18n="@@importProductionDate">
-                            Production date
-                          </option>
-                          <option value="item.description" i18n="@@descriptionLabel">
-                            Description
-                          </option>
-                          <option value="item.private_notes" i18n="@@importPrivateNotes">
-                            Private notes
-                          </option>
-                          <option value="item.holding_role" i18n="@@importHoldingRole">
-                            Holding role
-                          </option>
-                          <option value="item.condition" i18n="@@conditionLabel">Condition</option>
-                          <option value="category" i18n="@@categoryLabel">Category</option>
-                        </optgroup>
-                        <optgroup label="Personal organization" i18n-label="@@personalOrganization">
-                          <option value="tags" i18n="@@tagsLabel">Tags</option>
-                        </optgroup>
-                        <optgroup label="Acquisition" i18n-label="@@acquisitionSection">
-                          <option value="acquisition.type" i18n="@@acquisitionType">
-                            Acquisition type
-                          </option>
-                          <option value="acquisition.date" i18n="@@importAcquisitionDate">
-                            Acquisition date
-                          </option>
-                          <option value="acquisition.seller_name" i18n="@@importSellerName">
-                            Seller
-                          </option>
-                          <option value="acquisition.source" i18n="@@sourceLabel">Source</option>
-                          <option value="acquisition.price" i18n="@@priceLabel">Price</option>
-                          <option value="acquisition.currency" i18n="@@currency">Currency</option>
-                          <option value="acquisition.notes" i18n="@@acquisitionNotes">
-                            Acquisition notes
-                          </option>
-                        </optgroup>
-                        <optgroup label="Packaging" i18n-label="@@packagingSection">
-                          <option value="packaging.status" i18n="@@importPackagingStatus">
-                            Packaging status
-                          </option>
-                          <option value="packaging.description" i18n="@@packagingDescription">
-                            Packaging description
-                          </option>
-                          <option value="packaging.date" i18n="@@packagingAcquired">
-                            Packaging acquired date
-                          </option>
-                          <option value="packaging.seller_name" i18n="@@packagingSeller">
-                            Packaging seller
-                          </option>
-                          <option value="packaging.source" i18n="@@packagingSource">
-                            Packaging source
-                          </option>
-                          <option value="packaging.price" i18n="@@packagingPrice">
-                            Packaging price
-                          </option>
-                          <option value="packaging.currency" i18n="@@packagingCurrency">
-                            Packaging currency
-                          </option>
-                          <option value="packaging.notes" i18n="@@packagingNotes">
-                            Packaging notes
-                          </option>
-                        </optgroup>
-                        <optgroup
-                          label="Custom characteristics"
-                          i18n-label="@@customCharacteristics"
-                        >
-                          @for (definition of definitions(); track definition.id) {
-                            <option [value]="'custom:' + definition.id">
-                              {{ definition.name }}
-                            </option>
-                          }
-                          <option
-                            [value]="'custom-new:column-' + mapping.column"
-                            i18n="@@newImportCharacteristic"
-                          >
-                            New characteristic…
-                          </option>
-                        </optgroup>
-                      </select>
-                    </label>
-                    @if (mapping.target.startsWith('custom-new:')) {
-                      <div class="custom-definition">
-                        <label class="custom-name">
-                          <span i18n="@@characteristicName">Characteristic name</span>
-                          <input
-                            [name]="'custom-name-' + mapping.column"
-                            [(ngModel)]="customNames[mapping.target]"
-                            maxlength="100"
-                            required
-                          />
-                        </label>
-                        <label>
-                          <span i18n="@@characteristicType">Characteristic type</span>
-                          <select
-                            [name]="'custom-type-' + mapping.column"
-                            [(ngModel)]="customTypes[mapping.target]"
-                          >
-                            <option value="text" i18n="@@characteristicTypeText">Text</option>
-                            <option value="number" i18n="@@characteristicTypeNumber">Number</option>
-                            <option value="boolean" i18n="@@characteristicTypeBoolean">
-                              Yes / no
-                            </option>
-                            <option value="date" i18n="@@characteristicTypeDate">
-                              Historical date
-                            </option>
-                            <option value="select" i18n="@@characteristicTypeSelect">
-                              One option
-                            </option>
-                            <option value="multi_select" i18n="@@characteristicTypeMultiSelect">
-                              Multiple options
-                            </option>
-                          </select>
-                        </label>
-                        @if (
-                          customTypes[mapping.target] === 'select' ||
-                          customTypes[mapping.target] === 'multi_select'
-                        ) {
-                          <label class="custom-options">
-                            <span i18n="@@characteristicOptions">Allowed options</span>
-                            <textarea
-                              [name]="'custom-options-' + mapping.column"
-                              [(ngModel)]="customOptions[mapping.target]"
-                              required
-                              rows="2"
-                              i18n-placeholder="@@importCharacteristicOptionsPlaceholder"
-                              placeholder="One option per line or separated by semicolons"
-                            ></textarea>
-                          </label>
+                  @for (sheet of job.sheets; track sheet.name) {
+                    <option [value]="sheet.name">
+                      {{ sheet.name }} · {{ sheet.rows }} × {{ sheet.columns }}
+                    </option>
+                  }
+                </select>
+              </label>
+              <label>
+                <span i18n="@@headerRow">Header row</span>
+                <input
+                  name="headerRow"
+                  type="number"
+                  min="1"
+                  [max]="currentSheet()?.context?.length || 1"
+                  [(ngModel)]="headerRow"
+                  (change)="headerRowChanged()"
+                />
+              </label>
+            </div>
+            @if (currentSheet(); as sheet) {
+              <div
+                class="context-table"
+                role="region"
+                aria-label="Workbook context"
+                i18n-aria-label="@@workbookContext"
+              >
+                <table>
+                  <tbody>
+                    @for (row of sheet.context; track $index) {
+                      <tr [class.selected-header]="$index + 1 === headerRow">
+                        <th scope="row">{{ $index + 1 }}</th>
+                        @for (cell of row; track $index) {
+                          <td>
+                            {{ cell.value }}
+                            @if (cell.formula) {
+                              <span class="formula" i18n="@@formulaBadge">formula</span>
+                            }
+                          </td>
                         }
-                      </div>
+                      </tr>
                     }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </section>
+
+          <section class="wizard-section">
+            <div class="section-heading">
+              <span class="step-number">3</span>
+              <div>
+                <h3 i18n="@@mapColumns">Map columns explicitly</h3>
+                <p i18n="@@mapColumnsHelp">
+                  Only Item name is required. Choose Ignore for every column you do not want to
+                  import.
+                </p>
+              </div>
+            </div>
+            <div class="mapping-list">
+              @for (mapping of columnMappings(); track mapping.column) {
+                <div class="mapping-row" [class.unresolved]="mapping.target === 'unresolved'">
+                  <div>
+                    <span class="column-index">{{ mapping.column }}</span>
+                    <strong>{{ mapping.header || '—' }}</strong>
                   </div>
-                }
-              </div>
-
-              <div class="form-grid options-grid">
-                <label>
-                  <span i18n="@@defaultCurrency">Default currency (optional)</span>
-                  <input name="defaultCurrency" [(ngModel)]="defaultCurrency" maxlength="3" />
-                </label>
-                <label>
-                  <span i18n="@@defaultAcquisitionType">Default acquisition type</span>
-                  <select name="defaultAcquisition" [(ngModel)]="defaultAcquisitionType">
-                    <option value="purchase" i18n="@@purchaseType">Purchase</option>
-                    <option value="gift" i18n="@@giftType">Gift</option>
-                    <option value="exchange" i18n="@@exchangeType">Exchange</option>
-                    <option value="inheritance" i18n="@@inheritanceType">Inheritance</option>
-                    <option value="other" i18n="@@otherType">Other</option>
-                  </select>
-                </label>
-                <label>
-                  <span i18n="@@defaultPackagingStatus">Default packaging status</span>
-                  <select name="defaultPackaging" [(ngModel)]="defaultPackagingStatus">
-                    <option value="" i18n="@@noDefault">No default</option>
-                    <option value="present" i18n="@@packagingPresent">Present</option>
-                    <option value="none" i18n="@@importPackagingNone">Absent</option>
-                    <option value="unknown" i18n="@@packagingUnknown">Unknown</option>
-                  </select>
-                </label>
-                <label class="check wide">
-                  <input name="skipInvalid" type="checkbox" [(ngModel)]="skipInvalidRows" />
-                  <span i18n="@@skipInvalidRows">Explicitly skip rows with blocking errors</span>
-                </label>
-              </div>
-
-              @if (categoryValues().length > 0) {
-                <div class="category-mapping">
-                  <h4 i18n="@@categoryValueMapping">Category value mapping</h4>
-                  <p i18n="@@categoryValueMappingHelp">
-                    Each source value needs an explicit existing or new category.
-                  </p>
-                  @for (value of categoryValues(); track value) {
-                    <div class="category-row">
-                      <strong>{{ value }}</strong>
-                      <select [name]="'category-' + $index" [(ngModel)]="categoryChoices[value]">
-                        <option value="" i18n="@@chooseCategory">Choose…</option>
-                        @for (category of categories(); track category.id) {
-                          <option [value]="'existing:' + category.id">{{ category.name }}</option>
+                  <span aria-hidden="true">→</span>
+                  <label>
+                    <span class="sr-only" i18n="@@targetField">Target field</span>
+                    <select
+                      [name]="'mapping-' + mapping.column"
+                      [(ngModel)]="mapping.target"
+                      (change)="mappingChanged(mapping)"
+                    >
+                      <option value="unresolved" disabled i18n="@@chooseImportTarget">
+                        Choose target…
+                      </option>
+                      <option value="ignore" i18n="@@ignoreColumn">Ignore</option>
+                      <optgroup label="Item" i18n-label="@@itemFields">
+                        <option value="item.name" i18n="@@itemName">Item name</option>
+                        <option value="item.model_manufacturer" i18n="@@importManufacturer">
+                          Model manufacturer
+                        </option>
+                        <option value="item.prototype_brand" i18n="@@prototypeBrandLabel">
+                          Prototype brand
+                        </option>
+                        <option value="item.prototype_model" i18n="@@prototypeModelLabel">
+                          Prototype model
+                        </option>
+                        <option value="item.model_number" i18n="@@importModelNumber">
+                          Model number
+                        </option>
+                        <option value="item.issue_number" i18n="@@importIssueNumber">
+                          Issue number
+                        </option>
+                        <option value="item.article_number" i18n="@@importArticleNumber">
+                          Article number
+                        </option>
+                        <option value="catalogue.id" i18n="@@importCatalogueId">
+                          Exact Catalogue ID
+                        </option>
+                        <option value="item.series" i18n="@@seriesLabel">Series</option>
+                        <option value="item.scale" i18n="@@scaleLabel">Scale</option>
+                        <option value="item.colour" i18n="@@colourLabel">Colour</option>
+                        <option value="item.vehicle_type" i18n="@@vehicleTypeLabel">
+                          Vehicle type
+                        </option>
+                        <option value="item.production_date" i18n="@@importProductionDate">
+                          Production date
+                        </option>
+                        <option value="item.description" i18n="@@descriptionLabel">
+                          Description
+                        </option>
+                        <option value="item.private_notes" i18n="@@importPrivateNotes">
+                          Private notes
+                        </option>
+                        <option value="item.holding_role" i18n="@@importHoldingRole">
+                          Holding role
+                        </option>
+                        <option value="item.condition" i18n="@@conditionLabel">Condition</option>
+                        <option value="category" i18n="@@categoryLabel">Category</option>
+                      </optgroup>
+                      <optgroup label="Personal organization" i18n-label="@@personalOrganization">
+                        <option value="tags" i18n="@@tagsLabel">Tags</option>
+                      </optgroup>
+                      <optgroup label="Acquisition" i18n-label="@@acquisitionSection">
+                        <option value="acquisition.type" i18n="@@acquisitionType">
+                          Acquisition type
+                        </option>
+                        <option value="acquisition.date" i18n="@@importAcquisitionDate">
+                          Acquisition date
+                        </option>
+                        <option value="acquisition.seller_name" i18n="@@importSellerName">
+                          Seller
+                        </option>
+                        <option value="acquisition.source" i18n="@@sourceLabel">Source</option>
+                        <option value="acquisition.price" i18n="@@priceLabel">Price</option>
+                        <option value="acquisition.currency" i18n="@@currency">Currency</option>
+                        <option value="acquisition.notes" i18n="@@acquisitionNotes">
+                          Acquisition notes
+                        </option>
+                      </optgroup>
+                      <optgroup label="Packaging" i18n-label="@@packagingSection">
+                        <option value="packaging.status" i18n="@@importPackagingStatus">
+                          Packaging status
+                        </option>
+                        <option value="packaging.description" i18n="@@packagingDescription">
+                          Packaging description
+                        </option>
+                        <option value="packaging.date" i18n="@@packagingAcquired">
+                          Packaging acquired date
+                        </option>
+                        <option value="packaging.seller_name" i18n="@@packagingSeller">
+                          Packaging seller
+                        </option>
+                        <option value="packaging.source" i18n="@@packagingSource">
+                          Packaging source
+                        </option>
+                        <option value="packaging.price" i18n="@@packagingPrice">
+                          Packaging price
+                        </option>
+                        <option value="packaging.currency" i18n="@@packagingCurrency">
+                          Packaging currency
+                        </option>
+                        <option value="packaging.notes" i18n="@@packagingNotes">
+                          Packaging notes
+                        </option>
+                      </optgroup>
+                      <optgroup label="Custom characteristics" i18n-label="@@customCharacteristics">
+                        @for (definition of definitions(); track definition.id) {
+                          <option [value]="'custom:' + definition.id">
+                            {{ definition.name }}
+                          </option>
                         }
-                        <option value="new" i18n="@@createNewCategory">Create new category</option>
-                      </select>
-                      @if (categoryChoices[value] === 'new') {
+                        <option
+                          [value]="'custom-new:column-' + mapping.column"
+                          i18n="@@newImportCharacteristic"
+                        >
+                          New characteristic…
+                        </option>
+                      </optgroup>
+                    </select>
+                  </label>
+                  @if (mapping.target.startsWith('custom-new:')) {
+                    <div class="custom-definition">
+                      <label class="custom-name">
+                        <span i18n="@@characteristicName">Characteristic name</span>
                         <input
-                          [name]="'category-new-' + $index"
-                          [(ngModel)]="categoryNewNames[value]"
-                          [placeholder]="value"
+                          [name]="'custom-name-' + mapping.column"
+                          [(ngModel)]="customNames[mapping.target]"
                           maxlength="100"
+                          required
                         />
+                      </label>
+                      <label>
+                        <span i18n="@@characteristicType">Characteristic type</span>
+                        <select
+                          [name]="'custom-type-' + mapping.column"
+                          [(ngModel)]="customTypes[mapping.target]"
+                        >
+                          <option value="text" i18n="@@characteristicTypeText">Text</option>
+                          <option value="number" i18n="@@characteristicTypeNumber">Number</option>
+                          <option value="boolean" i18n="@@characteristicTypeBoolean">
+                            Yes / no
+                          </option>
+                          <option value="date" i18n="@@characteristicTypeDate">
+                            Historical date
+                          </option>
+                          <option value="select" i18n="@@characteristicTypeSelect">
+                            One option
+                          </option>
+                          <option value="multi_select" i18n="@@characteristicTypeMultiSelect">
+                            Multiple options
+                          </option>
+                        </select>
+                      </label>
+                      @if (
+                        customTypes[mapping.target] === 'select' ||
+                        customTypes[mapping.target] === 'multi_select'
+                      ) {
+                        <label class="custom-options">
+                          <span i18n="@@characteristicOptions">Allowed options</span>
+                          <textarea
+                            [name]="'custom-options-' + mapping.column"
+                            [(ngModel)]="customOptions[mapping.target]"
+                            required
+                            rows="2"
+                            i18n-placeholder="@@importCharacteristicOptionsPlaceholder"
+                            placeholder="One option per line or separated by semicolons"
+                          ></textarea>
+                        </label>
                       }
                     </div>
                   }
                 </div>
               }
-              <button
-                class="primary"
-                type="button"
-                (click)="submitMapping()"
-                [disabled]="busy()"
-                i18n="@@buildPreview"
-              >
-                Build a new preview
-              </button>
-            </section>
-          }
+            </div>
 
+            <div class="form-grid options-grid">
+              <label>
+                <span i18n="@@defaultCurrency">Default currency (optional)</span>
+                <input name="defaultCurrency" [(ngModel)]="defaultCurrency" maxlength="3" />
+              </label>
+              <label>
+                <span i18n="@@defaultAcquisitionType">Default acquisition type</span>
+                <select name="defaultAcquisition" [(ngModel)]="defaultAcquisitionType">
+                  <option value="purchase" i18n="@@purchaseType">Purchase</option>
+                  <option value="gift" i18n="@@giftType">Gift</option>
+                  <option value="exchange" i18n="@@exchangeType">Exchange</option>
+                  <option value="inheritance" i18n="@@inheritanceType">Inheritance</option>
+                  <option value="other" i18n="@@otherType">Other</option>
+                </select>
+              </label>
+              <label>
+                <span i18n="@@defaultPackagingStatus">Default packaging status</span>
+                <select name="defaultPackaging" [(ngModel)]="defaultPackagingStatus">
+                  <option value="" i18n="@@noDefault">No default</option>
+                  <option value="present" i18n="@@packagingPresent">Present</option>
+                  <option value="none" i18n="@@importPackagingNone">Absent</option>
+                  <option value="unknown" i18n="@@packagingUnknown">Unknown</option>
+                </select>
+              </label>
+              <label class="check wide">
+                <input name="skipInvalid" type="checkbox" [(ngModel)]="skipInvalidRows" />
+                <span i18n="@@skipInvalidRows">Explicitly skip rows with blocking errors</span>
+              </label>
+            </div>
+
+            @if (categoryValues().length > 0) {
+              <div class="category-mapping">
+                <h4 i18n="@@categoryValueMapping">Category value mapping</h4>
+                <p i18n="@@categoryValueMappingHelp">
+                  Each source value needs an explicit existing or new category.
+                </p>
+                @for (value of categoryValues(); track value) {
+                  <div class="category-row">
+                    <strong>{{ value }}</strong>
+                    <select [name]="'category-' + $index" [(ngModel)]="categoryChoices[value]">
+                      <option value="" i18n="@@chooseCategory">Choose…</option>
+                      @for (category of categories(); track category.id) {
+                        <option [value]="'existing:' + category.id">{{ category.name }}</option>
+                      }
+                      <option value="new" i18n="@@createNewCategory">Create new category</option>
+                    </select>
+                    @if (categoryChoices[value] === 'new') {
+                      <input
+                        [name]="'category-new-' + $index"
+                        [(ngModel)]="categoryNewNames[value]"
+                        [placeholder]="value"
+                        maxlength="100"
+                      />
+                    }
+                  </div>
+                }
+              </div>
+            }
+            <button
+              class="primary"
+              type="button"
+              (click)="submitMapping()"
+              [disabled]="busy()"
+              i18n="@@importCheckColumnsAndRows"
+            >
+              Review columns and rows
+            </button>
+          </section>
+        }
+
+        @if (job.status !== 'completed') {
+          <ng-container [ngTemplateOutlet]="importPreview" />
+        }
+
+        <ng-template #importPreview>
           @if (job.summary['source_rows']) {
             <section class="wizard-section preview-section">
               <div class="section-heading">
                 <span class="step-number">4</span>
                 <div>
-                  <h3 i18n="@@reviewPreview">Review source → normalized preview</h3>
-                  <p i18n="@@reviewPreviewHelp">
-                    This frozen preview is the only snapshot that can be applied. Mapping changes
-                    invalidate approval.
-                  </p>
+                  <h3 i18n="@@importReviewRows">Review the rows</h3>
                 </div>
               </div>
               <dl class="summary-grid">
@@ -1051,7 +1107,7 @@
                   <label class="check">
                     <input name="reviewed" type="checkbox" [(ngModel)]="reviewed" />
                     <span i18n="@@previewReviewed">
-                      I reviewed this exact preview and want to create these physical items.
+                      I’ve checked these rows and want to add the models.
                     </span>
                   </label>
                   <button
@@ -1059,9 +1115,9 @@
                     type="button"
                     (click)="approveAndApply()"
                     [disabled]="busy() || !reviewed"
-                    i18n="@@approveApply"
+                    i18n="@@importAddModels"
                   >
-                    Approve and apply once
+                    Add models
                   </button>
                 </div>
               } @else if (job.status === 'mapping_required') {
@@ -1072,81 +1128,7 @@
               }
             </section>
           }
-
-          @if (job.status === 'completed') {
-            <section class="completion-card">
-              <span aria-hidden="true">✓</span>
-              <div>
-                <h3 i18n="@@importComplete">Import completed</h3>
-                <p i18n="@@importCompleteHelp">
-                  The approved snapshot was applied exactly once in one database transaction.
-                </p>
-                <strong i18n="@@itemsCreated">Items created: {{ job.summary['applied'] }}</strong>
-                <dl class="completion-summary">
-                  <div>
-                    <dt i18n="@@targetCollection">Target collection</dt>
-                    <dd>{{ collectionName(job.target_collection_id) }}</dd>
-                  </div>
-                  <div>
-                    <dt i18n="@@warningRows">Warnings</dt>
-                    <dd>{{ job.summary['warning'] || 0 }}</dd>
-                  </div>
-                  <div>
-                    <dt i18n="@@skippedRows">Skipped</dt>
-                    <dd>{{ job.summary['skipped'] || 0 }}</dd>
-                  </div>
-                  <div>
-                    <dt i18n="@@categoriesCreated">Categories created</dt>
-                    <dd>{{ job.summary['categories_created'] || 0 }}</dd>
-                  </div>
-                  <div>
-                    <dt i18n="@@characteristicsCreated">Custom characteristics created</dt>
-                    <dd>{{ job.summary['characteristics_created'] || 0 }}</dd>
-                  </div>
-                  <div>
-                    <dt i18n="@@tagsCreated">Tag definitions created</dt>
-                    <dd>{{ job.summary['tags_created'] || 0 }}</dd>
-                  </div>
-                  <div>
-                    <dt i18n="@@tagsReused">Tag definitions reused</dt>
-                    <dd>{{ job.summary['tags_reused'] || 0 }}</dd>
-                  </div>
-                  <div>
-                    <dt i18n="@@tagAssignmentsCreated">Tag assignments created</dt>
-                    <dd>{{ job.summary['tag_assignments_created'] || 0 }}</dd>
-                  </div>
-                  <div>
-                    <dt i18n="@@columnsIgnored">Columns ignored</dt>
-                    <dd>{{ job.summary['ignored_columns'] || 0 }}</dd>
-                  </div>
-                </dl>
-              </div>
-            </section>
-            @if (firstImportSuccess()) {
-              <section
-                class="completion-card first-run-completion"
-                role="status"
-                aria-labelledby="import-first-success-title"
-              >
-                <span aria-hidden="true">✓</span>
-                <div>
-                  <h3 id="import-first-success-title" i18n="@@firstImportSuccessTitle">
-                    Your collection has started.
-                  </h3>
-                  <p i18n="@@firstImportSuccessBody">
-                    Your reviewed items are now in the selected private Collection.
-                  </p>
-                  <a
-                    routerLink="/collections"
-                    [queryParams]="{ collectionId: job.target_collection_id }"
-                    i18n="@@openImportedCollection"
-                    >Open imported collection</a
-                  >
-                </div>
-              </section>
-            }
-          }
-        }
+        </ng-template>
       </section>
     }
   } @else if (tab() === 'export') {

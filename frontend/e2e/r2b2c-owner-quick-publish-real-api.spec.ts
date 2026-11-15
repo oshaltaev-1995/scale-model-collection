@@ -401,7 +401,7 @@ test('Reviewer, ordinary user and guest cannot create or execute an Owner intent
       if (email === reviewerEmail) {
         const page = await context.newPage();
         await page.goto(`${englishOrigin}/catalogue/manage/items/${quickItemId}`);
-        await expect(page.getByText('Read-only review', { exact: true })).toBeVisible();
+        await expect(page.getByText('Review only', { exact: true })).toBeVisible();
         await expect(page.getByRole('button', { name: 'Save and publish' })).toHaveCount(0);
         await expect(page.getByRole('button', { name: 'Save as candidate' })).toHaveCount(0);
       }

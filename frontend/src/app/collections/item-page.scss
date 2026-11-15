@@ -1045,6 +1045,8 @@ app-item-page {
   }
 
   .photo-management {
+    --photo-manager-padding: var(--photo-manager-padding);
+
     align-content: start;
     background: var(--smc-surface);
     border-radius: 1rem;
@@ -1063,9 +1065,33 @@ app-item-page {
   }
 
   .photo-management .dialog-heading {
-    flex-wrap: wrap;
+    background: var(--smc-surface);
     gap: 0.55rem;
+    margin: calc(-1 * var(--photo-manager-padding)) calc(-1 * var(--photo-manager-padding)) 0;
     overflow-wrap: anywhere;
+    padding: var(--photo-manager-padding) var(--photo-manager-padding) 0.5rem;
+    position: sticky;
+    top: calc(-1 * var(--photo-manager-padding));
+    z-index: 1;
+  }
+
+  .photo-management .dialog-heading h2 {
+    margin-block: 0;
+  }
+
+  .photo-management .dialog-heading button {
+    flex: 0 0 auto;
+    min-height: var(--ov-control-height);
+  }
+
+  .manage-photo-type {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .manage-photo-type span {
+    color: var(--smc-muted);
+    font-size: var(--ov-text-sm);
   }
 
   .manage-card {
@@ -1567,9 +1593,10 @@ app-item-page {
       padding: 0;
     }
     .photo-management {
+      --photo-manager-padding: 1rem;
+
       border-radius: 1rem 1rem 0 0;
       max-height: 92dvh;
-      padding: 1rem;
     }
     .tag-management .compact-list li {
       align-items: stretch;

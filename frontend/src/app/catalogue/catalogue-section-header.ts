@@ -10,6 +10,7 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 })
 export class CatalogueSectionHeader {
   readonly title = input.required<string>();
+  readonly compact = input(false);
   readonly logo = input<{
     logo_url?: string | null;
     logo_source_url?: string | null;

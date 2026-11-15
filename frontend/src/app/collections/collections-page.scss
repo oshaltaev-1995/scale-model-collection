@@ -160,6 +160,21 @@ app-collections-page {
     font-size: 0.78rem;
     font-weight: 750;
   }
+  .collection-management {
+    min-width: 0;
+  }
+
+  .collection-management > summary {
+    align-content: center;
+    color: var(--smc-muted);
+    cursor: pointer;
+    min-height: var(--ov-control-height);
+  }
+
+  .collection-management[open] .collection-actions {
+    margin-top: var(--ov-space-2);
+  }
+
   .collection-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1541,7 +1556,8 @@ app-collections-page {
     }
 
     .collection-actions {
-      display: contents;
+      display: grid;
+      grid-template-columns: 1fr;
     }
 
     .collection-bar button {

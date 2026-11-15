@@ -1,4 +1,4 @@
-<header class="taxonomy-header ui-page-header">
+<header class="taxonomy-header ui-page-header" [class.compact]="compact()">
   @if (logo()?.logo_url; as url) {
     <span class="taxonomy-logo" aria-hidden="true">
       <img [src]="url" alt="" decoding="async" />

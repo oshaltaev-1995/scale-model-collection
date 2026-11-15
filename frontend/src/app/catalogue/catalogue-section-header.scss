@@ -46,3 +46,33 @@
   font-size: var(--ov-text-sm);
   margin-block: var(--ov-space-2) 0;
 }
+
+@media (max-width: 38rem) {
+  .taxonomy-header.compact {
+    column-gap: var(--ov-space-3);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .taxonomy-header.compact:has(.taxonomy-logo) {
+    grid-template-columns: clamp(4rem, 19vw, 7rem) minmax(0, 1fr);
+  }
+
+  .taxonomy-header.compact .taxonomy-logo {
+    height: clamp(4rem, 18vw, 5rem);
+    width: 100%;
+  }
+
+  .taxonomy-header.compact .taxonomy-title {
+    display: block;
+  }
+
+  .taxonomy-header.compact .taxonomy-title h1 {
+    display: inline;
+  }
+
+  .taxonomy-header.compact .taxonomy-title app-info-disclosure {
+    margin-inline-start: var(--ov-space-2);
+    vertical-align: middle;
+  }
+}

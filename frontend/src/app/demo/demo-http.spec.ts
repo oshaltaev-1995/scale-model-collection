@@ -1,0 +1,155 @@
+import { HttpErrorResponse, HttpRequest, HttpResponse } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { firstValueFrom, of } from 'rxjs';
+import { describe, expect, it, vi } from 'vitest';
+import { createDemoSeed } from './demo-seed';
+import { demoHttpInterceptor } from './demo-http';
+import { DEMO_DATABASE, DemoStateStore } from './demo-state';
+import { LocaleService } from '../core/locale.service';
+
+describe('public Demo data boundary', () => {
+  function transport() {
+    const state = createDemoSeed('en');
+    let db = state;
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: LocaleService, useValue: { current: 'en' } },
+        {
+          provide: DemoStateStore,
+          useValue: {
+            read: (f: (current: typeof state) => unknown) => f(structuredClone(db)),
+            write: (f: (current: typeof state) => unknown) => {
+              const copy = structuredClone(db),
+                result = f(copy);
+              db = copy;
+              return result;
+            },
+          },
+        },
+      ],
+    });
+    const downstream = vi.fn(() => of(new HttpResponse({ body: { private: 'leaked' } })));
+    const send = (method: string, url: string, body: Record<string, unknown> | null = null) =>
+      firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          demoHttpInterceptor(new HttpRequest(method, url, body), downstream),
+        ),
+      );
+    return { send, downstream, state };
+  }
+
+  it('fails closed for private, Owner, unsupported methods and foreign URL paths', async () => {
+    const { send, downstream } = transport();
+    for (const [method, path] of [
+      ['GET', '/api/v1/auth/me'],
+      ['GET', '/api/v1/public-profile'],
+      ['GET', '/api/v1/messages'],
+      ['POST', '/api/v1/catalogue/manage/items'],
+      ['POST', '/api/v1/collections'],
+      ['GET', 'https://not-a-demo-host.invalid/api/v1/collections'],
+      ['GET', '/api/v1/corrupted%2Fpath'],
+    ])
+      await expect(send(method, path)).rejects.toMatchObject({ status: 403 });
+    expect(downstream).not.toHaveBeenCalled();
+  });
+
+  it('keeps synthetic acquisition and notes on link, rejects stale deletion, and restores the same exact item', async () => {
+    const { send, downstream, state } = transport();
+    const ref = state.items.find((i) => i.catalogue_item_id)!;
+    const owner = state.collections[0].id;
+    const result = (await send('POST', '/api/v1/collections/' + owner + '/items', {
+      name: 'A separate physical model',
+    })) as HttpResponse<{ id: string; updated_at: string }>;
+    const physicalId = result.body!.id,
+      old = result.body!.updated_at;
+    const path = '/api/v1/items/' + physicalId;
+    await send('PATCH', path, { private_notes: 'Private demo note' });
+    await send('PUT', path + '/acquisition', {
+      acquisition_type: 'purchase',
+      price: '0',
+      currency: 'EUR',
+    });
+    const linked = (await send('PUT', path + '/catalogue-link', {
+      catalogue_item_id: ref.catalogue_item_id,
+    })) as HttpResponse<{
+      updated_at: string;
+      private_notes: string;
+      display_image: { source: string };
+    }>;
+    expect(linked.body).toMatchObject({
+      private_notes: 'Private demo note',
+      display_image: { source: 'catalogue' },
+    });
+    const acquisition = (await send('GET', path + '/acquisition')) as HttpResponse<unknown>;
+    expect(acquisition.body).toMatchObject({ price: '0.0000', currency: 'EUR' });
+    const removal = {
+      confirmed: true,
+      purpose: 'mistaken_entry',
+      expected_previous_deletion_generation_id: null,
+      deletion_generation_id: crypto.randomUUID(),
+    };
+    await expect(
+      send('POST', path + '/soft-delete', { ...removal, expected_item_updated_at: old }),
+    ).rejects.toBeInstanceOf(HttpErrorResponse);
+    const removed = (await send('POST', path + '/soft-delete', {
+      ...removal,
+      expected_item_updated_at: linked.body!.updated_at,
+    })) as HttpResponse<{ deleted_at: string }>;
+    const restored = (await send('POST', path + '/restore', {
+      confirmed: true,
+      deletion_generation_id: removal.deletion_generation_id,
+      expected_deleted_at: removed.body!.deleted_at,
+    })) as HttpResponse<unknown>;
+    expect(restored.body).toMatchObject({
+      id: physicalId,
+      deleted_at: null,
+      private_notes: 'Private demo note',
+    });
+    expect(downstream).not.toHaveBeenCalled();
+  });
+
+  it('never uses the ordinary local collection database name', () => {
+    expect(DEMO_DATABASE).not.toBe('oma-verstas-local');
+  });
+
+  it('fulfils a Wishlist entry with an existing copy and retains that history after a new save', async () => {
+    const { send, state, downstream } = transport();
+    const ref = state.items.find(
+      (item) =>
+        item.catalogue_item_id &&
+        !state.wishlist.some((wish) => wish.catalogue_item_id === item.catalogue_item_id),
+    )!.catalogue_item_id!;
+    const physical = (await send(
+      'POST',
+      '/api/v1/collections/' + state.collections[0].id + '/items',
+      { name: 'Unlinked physical model' },
+    )) as HttpResponse<{ id: string }>;
+    await send('PATCH', '/api/v1/items/' + physical.body!.id, { private_notes: 'Keep this note' });
+    const path = '/api/v1/wishlist/catalogue/' + ref;
+    const saved = (await send('PUT', path)) as HttpResponse<{ id: string }>;
+    const wishPath = '/api/v1/wishlist/' + saved.body!.id;
+    const converted = (await send('POST', wishPath + '/convert', {
+      existing_collection_item_id: physical.body!.id,
+    })) as HttpResponse<unknown>;
+    expect(converted.body).toMatchObject({
+      collection_item: {
+        id: physical.body!.id,
+        catalogue_item_id: ref,
+        private_notes: 'Keep this note',
+      },
+    });
+    const newWish = (await send('PUT', path)) as HttpResponse<{ id: string; state: string }>;
+    expect(newWish.body!.id).not.toBe(saved.body!.id);
+    expect(newWish.body!.state).toBe('active');
+    const fulfilled = (await send('GET', '/api/v1/wishlist?state=fulfilled')) as HttpResponse<{
+      items: unknown[];
+    }>;
+    expect(fulfilled.body!.items).toContainEqual(
+      expect.objectContaining({
+        id: saved.body!.id,
+        fulfilled_collection_item_id: physical.body!.id,
+      }),
+    );
+    expect(downstream).not.toHaveBeenCalled();
+  });
+});

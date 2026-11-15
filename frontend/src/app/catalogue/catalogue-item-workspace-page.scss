@@ -47,6 +47,11 @@
 :is(.section-heading, .task-panel) :is(h2, p) {
   margin: 0;
 }
+.replacement-note {
+  background: var(--smc-surface-subtle);
+  border-radius: var(--ov-radius-md);
+  padding: 0.65rem;
+}
 .replacement-note strong {
   margin-inline-end: 0.35rem;
 }
@@ -201,7 +206,6 @@
     [data-state='quarantined'],
     [data-state='pending_review'],
     [data-state='requires_review'],
-    [data-state='replacement_staged'],
     [data-state='draft']
   ) {
   border-block-start-color: var(--ov-warning);
@@ -308,11 +312,16 @@
   position: sticky;
   top: 1rem;
 }
-.task-panel:is(.complete, .read-only) {
+.task-panel:is(.complete, .read-only, .replacement-ready) {
   background: var(--smc-surface-subtle);
 }
 .task-panel.complete {
   border-color: var(--ov-success);
+}
+.task-heading {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
 }
 .task-panel h2 {
   font-size: clamp(1.45rem, 3vw, 2rem);

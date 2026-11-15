@@ -26,6 +26,8 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 
+import { WorkspaceScope } from '../core/workspace-scope';
+
 @Component({
   imports: [
     CatalogueMediaPlaceholder,
@@ -39,6 +41,7 @@ import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picke
   templateUrl: './wishlist-page.html',
 })
 export class WishlistPage implements OnInit, OnDestroy {
+  protected readonly workspace = inject(WorkspaceScope);
   private readonly api = inject(CollectionService);
   private readonly catalogueApi = inject(CatalogueService);
   private readonly display = inject(DisplayFormatService);
@@ -395,7 +398,7 @@ export class WishlistPage implements OnInit, OnDestroy {
         .subscribe({
           next: (result) => {
             this.converting.set(null);
-            void this.router.navigate(['/items', result.collection_item.id]);
+            void this.router.navigate(this.workspace.link('/items', result.collection_item.id));
           },
           error: () =>
             this.dialogError.set($localize`:@@wishlistConvertError:Could not convert this item.`),
@@ -451,7 +454,7 @@ export class WishlistPage implements OnInit, OnDestroy {
       .subscribe({
         next: (result) => {
           this.converting.set(null);
-          void this.router.navigate(['/items', result.collection_item.id]);
+          void this.router.navigate(this.workspace.link('/items', result.collection_item.id));
         },
         error: () =>
           this.dialogError.set($localize`:@@wishlistConvertError:Could not convert this item.`),

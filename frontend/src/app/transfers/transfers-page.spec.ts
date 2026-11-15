@@ -115,7 +115,6 @@ function exportJob(id: string, status: ExportJob['status']): ExportJob {
 
 interface TransfersHarness {
   activeImport: () => ImportJob | null;
-  firstImportSuccess: () => boolean;
   gettingStarted: { set(value: boolean): void };
   error: () => string;
   importsLoading: () => boolean;
@@ -377,8 +376,12 @@ describe('TransfersPage import state', () => {
     fixture.detectChanges();
 
     expect(onboardingStub.complete).toHaveBeenCalledWith('collector-a', 'import');
-    expect(page.firstImportSuccess()).toBe(true);
-    expect(fixture.nativeElement.textContent).toContain('Your collection has started.');
+    const completion = fixture.nativeElement.querySelector('.completion-card');
+    expect(completion.textContent).toContain('Added 3 models');
+    const openCollection = completion.querySelector('a');
+    expect(openCollection.textContent.trim()).toBe('Open collection');
+    expect(openCollection.getAttribute('href')).toBe('/collections?collectionId=collection-a');
+    expect(fixture.nativeElement.querySelector('.import-details').open).toBe(false);
   });
 
   it('keeps the current transfer action before the secondary job history', () => {
@@ -866,7 +869,7 @@ describe('TransfersPage import state', () => {
     fixture.detectChanges();
     expect(page.importsLoading()).toBe(true);
     expect(fixture.nativeElement.textContent).toContain('Loading import history…');
-    expect(fixture.nativeElement.textContent).not.toContain('No import jobs yet.');
+    expect(fixture.nativeElement.textContent).not.toContain('No imports yet.');
 
     pending.error(new Error('offline'));
     fixture.detectChanges();
@@ -877,7 +880,7 @@ describe('TransfersPage import state', () => {
     fixture.detectChanges();
     expect(page.importsLoading()).toBe(false);
     expect(page.importsLoadError()).toBe(false);
-    expect(fixture.nativeElement.textContent).toContain('No import jobs yet.');
+    expect(fixture.nativeElement.textContent).toContain('No imports yet.');
   });
 
   it('exposes explicit completed, current, and pending import step states', () => {

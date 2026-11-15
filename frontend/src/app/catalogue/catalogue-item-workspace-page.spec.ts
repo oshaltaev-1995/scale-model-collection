@@ -896,6 +896,16 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelectorAll('.image-stage')).toHaveLength(2);
     expect(root.textContent).toContain('Visible in Catalogue');
     expect(root.textContent).toContain('Prepared replacement');
+    expect(root.querySelector('.replacement-note')?.classList.contains('alert')).toBe(false);
+    expect(root.querySelector('.task-panel.replacement-ready')).not.toBeNull();
+    const openConfirmation = [...root.querySelectorAll<HTMLButtonElement>('button')].find(
+      (button) => button.textContent?.trim() === 'Replace published image',
+    );
+    expect(openConfirmation).toBeDefined();
+    openConfirmation?.click();
+    fixture.detectChanges();
+    expect(root.textContent).toContain('Replace the published image?');
+    expect(media.publishItem).not.toHaveBeenCalled();
   });
 
   it('keeps the workspace readable when public and candidate image delivery fails', async () => {
@@ -930,14 +940,14 @@ describe('CatalogueItemWorkspacePage', () => {
     await render({ owner: false });
     const root = fixture.nativeElement as HTMLElement;
 
-    expect(root.textContent).toContain('Read-only review');
+    expect(root.textContent).toContain('Review only');
     expect(root.textContent).toContain('History');
     expect(root.textContent).toContain('Rights and technical details');
     expect(root.querySelector('.record-editor')).toBeNull();
     expect(root.querySelector('.upload-panel')).toBeNull();
     expect(root.textContent).not.toContain('Review the current blockers');
     expect(root.textContent).not.toContain('Publish public image');
-    expect(root.textContent?.match(/Read-only review/g)).toHaveLength(1);
+    expect(root.textContent?.match(/Review only/g)).toHaveLength(1);
     expect(root.querySelector('.task-panel.read-only')).not.toBeNull();
     expect(authoring.get).not.toHaveBeenCalled();
   });
@@ -1221,10 +1231,14 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.textContent).toContain('Publication is a separate step.');
   });
 
-  it('retries finalization with the original candidate and only one file transfer', async () => {
-    await render();
-    media.createUploadIntent.mockReturnValueOnce(
-      of({
+  it.each([
+    ['candidate', 'quick_publish', 'Retry saving candidate'],
+    ['quick_publish', 'candidate', 'Retry saving and publishing'],
+  ] as const)(
+    'retries %s finalization with the same media ID and one file transfer',
+    async (mode, otherMode, retryLabel) => {
+      await render();
+      const upload = {
         submission: { ...candidate(), status: 'awaiting_upload' as const },
         upload: {
           url: 'https://storage.test/upload',
@@ -1232,44 +1246,49 @@ describe('CatalogueItemWorkspacePage', () => {
           expires_at: '2026-11-14T12:00:00Z',
           maximum_bytes: 20_000,
         },
-      }),
-    );
-    media.finalize.mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 0 })));
-    media.finalize.mockReturnValueOnce(of({ ...candidate(), status: 'quarantined' as const }));
-    const transfer = vi.fn(() => Promise.resolve({ ok: true }));
-    vi.stubGlobal('fetch', transfer);
-    const component = fixture.componentInstance as unknown as {
-      selectedFile: File;
-      contentKind: 'photograph';
-      rightsBasis: 'own_work';
-      rightsConfirmed: boolean;
-      showUpload: { set(value: boolean): void };
-      uploadCandidate(mode: 'candidate' | 'quick_publish'): Promise<void>;
-    };
-    component.selectedFile = new File(['synthetic'], 'candidate.png', { type: 'image/png' });
-    component.contentKind = 'photograph';
-    component.rightsBasis = 'own_work';
-    component.rightsConfirmed = true;
-    component.showUpload.set(true);
-    await component.uploadCandidate('candidate');
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('.upload-panel [role="alert"]')?.textContent).toContain(
-      'submission could not be confirmed',
-    );
-    expect(
-      [...root.querySelectorAll<HTMLButtonElement>('.upload-panel button')].find((button) =>
-        button.textContent?.includes('Save and publish'),
-      )?.disabled,
-    ).toBe(true);
-    await component.uploadCandidate('quick_publish');
-    expect(media.createQuickPublishIntent).not.toHaveBeenCalled();
-    await component.uploadCandidate('candidate');
-    expect(media.createUploadIntent).toHaveBeenCalledTimes(1);
-    expect(transfer).toHaveBeenCalledTimes(1);
-    expect(media.finalize).toHaveBeenCalledTimes(2);
-    expect(media.finalize.mock.calls[0]).toEqual(media.finalize.mock.calls[1]);
-  });
+      };
+      media.createUploadIntent.mockReturnValueOnce(of(upload));
+      media.createQuickPublishIntent.mockReturnValueOnce(of({ ...upload, intent: quickIntent() }));
+      media.finalize.mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 0 })));
+      media.finalize.mockReturnValueOnce(of({ ...candidate(), status: 'quarantined' as const }));
+      const transfer = vi.fn(() => Promise.resolve({ ok: true }));
+      vi.stubGlobal('fetch', transfer);
+      const component = fixture.componentInstance as unknown as {
+        selectedFile: File;
+        contentKind: 'photograph';
+        rightsBasis: 'own_work';
+        rightsConfirmed: boolean;
+        showUpload: { set(value: boolean): void };
+        uploadCandidate(mode: 'candidate' | 'quick_publish'): Promise<void>;
+      };
+      component.selectedFile = new File(['synthetic'], 'candidate.png', { type: 'image/png' });
+      component.contentKind = 'photograph';
+      component.rightsBasis = 'own_work';
+      component.rightsConfirmed = true;
+      component.showUpload.set(true);
+      await component.uploadCandidate(mode);
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('.upload-panel [role="alert"]')?.textContent).toContain(
+        'The file was uploaded. Saving could not be completed.',
+      );
+      const actions = [
+        ...root.querySelectorAll<HTMLButtonElement>('.upload-panel .upload-actions button'),
+      ];
+      expect(actions.map((button) => button.textContent?.trim())).toEqual([retryLabel]);
+      expect(actions[0].disabled).toBe(false);
+      await component.uploadCandidate(otherMode);
+      actions[0].click();
+      await fixture.whenStable();
+      expect(media.createUploadIntent).toHaveBeenCalledTimes(mode === 'candidate' ? 1 : 0);
+      expect(media.createQuickPublishIntent).toHaveBeenCalledTimes(
+        mode === 'quick_publish' ? 1 : 0,
+      );
+      expect(transfer).toHaveBeenCalledTimes(1);
+      expect(media.finalize).toHaveBeenCalledTimes(2);
+      expect(media.finalize.mock.calls[0]).toEqual(media.finalize.mock.calls[1]);
+    },
+  );
 
   it('reports object-storage failure without claiming that a candidate was created', async () => {
     await render();

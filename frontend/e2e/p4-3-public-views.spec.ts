@@ -132,6 +132,7 @@ test('owner changes Collection visibility and opens the effective public preview
   );
 
   await page.goto(`${englishOrigin}/collections`);
+  await page.getByText('Manage collections', { exact: true }).click();
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByLabel('Visibility', { exact: true }).selectOption('public');
   const preview = page.getByRole('link', { name: 'View public page' });

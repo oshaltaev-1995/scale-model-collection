@@ -536,7 +536,7 @@
               </div>
 
               @if (publication()?.publication_state === 'replacement_staged') {
-                <p class="alert replacement-note" role="status">
+                <p class="replacement-note" role="status">
                   <strong i18n="@@catalogueWorkspaceReplacementStagedTitle"
                     >Replacement staged.</strong
                   >
@@ -551,13 +551,27 @@
               class="ui-surface task-panel"
               [class.complete]="nextAction() === 'replace'"
               [class.read-only]="!isOwner()"
+              [class.replacement-ready]="nextAction() === 'publish_image' && isReplacement()"
               aria-labelledby="workspace-next-title"
             >
-              @if (nextAction() !== 'replace') {
+              @if (isOwner() && nextAction() !== 'replace') {
                 <p class="eyebrow">{{ taskEyebrow() }}</p>
               }
-              <h2 id="workspace-next-title">{{ nextActionTitle() }}</h2>
-              @if (nextAction() !== 'replace') {
+              <div class="task-heading">
+                <h2 id="workspace-next-title">{{ nextActionTitle() }}</h2>
+                @if (!isOwner()) {
+                  <app-info-disclosure
+                    label="About review access"
+                    i18n-label="@@catalogueWorkspaceReviewAccess"
+                  >
+                    <p i18n="@@catalogueWorkspaceReadOnlyBody">
+                      You can inspect candidates, evidence and publication readiness. Only an
+                      Owner/Admin can change global Catalogue media.
+                    </p>
+                  </app-info-disclosure>
+                }
+              </div>
+              @if (isOwner() && nextAction() !== 'replace') {
                 <p>{{ nextActionBody() }}</p>
               }
 
@@ -654,9 +668,16 @@
                       class="primary primary-action"
                       type="button"
                       (click)="confirmImagePublication.set(true)"
-                      i18n="@@catalogueWorkspacePublishImage"
                     >
-                      Publish public image
+                      @if (isReplacement()) {
+                        <ng-container i18n="@@catalogueWorkspaceReplacePublishedImage"
+                          >Replace published image</ng-container
+                        >
+                      } @else {
+                        <ng-container i18n="@@catalogueWorkspacePublishImage"
+                          >Publish public image</ng-container
+                        >
+                      }
                     </button>
                   } @else {
                     <div
@@ -665,9 +686,15 @@
                       aria-label="Confirm image publication"
                       i18n-aria-label="@@catalogueWorkspaceConfirmImageAria"
                     >
-                      <strong i18n="@@catalogueWorkspaceConfirmImageTitle"
-                        >Publish this image?</strong
-                      >
+                      @if (isReplacement()) {
+                        <strong i18n="@@catalogueWorkspaceConfirmReplacementTitle"
+                          >Replace the published image?</strong
+                        >
+                      } @else {
+                        <strong i18n="@@catalogueWorkspaceConfirmImageTitle"
+                          >Publish this image?</strong
+                        >
+                      }
                       <p i18n="@@catalogueWorkspaceConfirmImageBody">
                         We will check the selected image, rights and readiness again before it
                         becomes visible.
@@ -678,9 +705,16 @@
                           type="button"
                           (click)="publishImage()"
                           [disabled]="busy()"
-                          i18n="@@catalogueWorkspaceConfirmPublishImage"
                         >
-                          Publish image
+                          @if (isReplacement()) {
+                            <ng-container i18n="@@catalogueWorkspaceConfirmReplaceImage"
+                              >Replace image now</ng-container
+                            >
+                          } @else {
+                            <ng-container i18n="@@catalogueWorkspaceConfirmPublishImage"
+                              >Publish image</ng-container
+                            >
+                          }
                         </button>
                         <button
                           class="quiet"
@@ -1150,61 +1184,94 @@
                   }
                 </div>
 
-                @if (uploadError()) {
-                  <p class="alert error feedback" role="alert">{{ uploadError() }}</p>
+                @if (uploadError() || (pendingFinalizeMode() && uploadStage() === 'idle')) {
+                  <div class="alert error feedback" role="alert">
+                    @if (pendingFinalizeMode() && uploadStage() === 'idle') {
+                      <p i18n="@@catalogueWorkspaceSaveNotFinished">
+                        The file was uploaded. Saving could not be completed.
+                      </p>
+                    }
+                    @if (uploadError() !== '') {
+                      <p>{{ uploadError() }}</p>
+                    }
+                  </div>
                 }
-                @if (uploadDisabledReason('candidate'); as reason) {
-                  <p id="workspace-upload-reason" class="action-reason" role="status">
-                    {{ reason }}
+                @if (pendingFinalizeMode(); as mode) {
+                  @if (uploadDisabledReason(mode); as reason) {
+                    <p class="action-reason" role="status">{{ reason }}</p>
+                  }
+                  <div class="upload-actions">
+                    <button
+                      class="primary primary-action"
+                      type="button"
+                      (click)="uploadCandidate(mode)"
+                      [disabled]="!!uploadDisabledReason(mode) || busy()"
+                    >
+                      @if (mode === 'candidate') {
+                        <ng-container i18n="@@catalogueWorkspaceRetrySaveCandidate"
+                          >Retry saving candidate</ng-container
+                        >
+                      } @else {
+                        <ng-container i18n="@@catalogueWorkspaceRetrySaveAndPublish"
+                          >Retry saving and publishing</ng-container
+                        >
+                      }
+                    </button>
+                  </div>
+                } @else {
+                  @if (uploadDisabledReason('candidate'); as reason) {
+                    <p id="workspace-upload-reason" class="action-reason" role="status">
+                      {{ reason }}
+                    </p>
+                  }
+                  @if (
+                    !uploadDisabledReason('candidate') && uploadDisabledReason('quick_publish');
+                    as quickReason
+                  ) {
+                    <p id="workspace-quick-publish-reason" class="action-reason" role="status">
+                      {{ quickReason }}
+                    </p>
+                  }
+                  <p
+                    id="workspace-publish-consequence"
+                    class="publish-consequence"
+                    i18n="@@catalogueQuickPublishVisibleConsequence"
+                  >
+                    “Save and publish” makes this image public after the required checks. “Save as
+                    candidate” keeps it for later review.
                   </p>
-                }
-                @if (
-                  !uploadDisabledReason('candidate') && uploadDisabledReason('quick_publish');
-                  as quickReason
-                ) {
-                  <p id="workspace-quick-publish-reason" class="action-reason" role="status">
-                    {{ quickReason }}
-                  </p>
-                }
-                <p
-                  id="workspace-publish-consequence"
-                  class="publish-consequence"
-                  i18n="@@catalogueQuickPublishVisibleConsequence"
-                >
-                  “Save and publish” makes this image public after the required checks. “Save as
-                  candidate” keeps it for later review.
-                </p>
-                <div class="upload-actions">
-                  <button
-                    class="primary primary-action"
-                    type="button"
-                    (click)="uploadCandidate('quick_publish')"
-                    [disabled]="!!uploadDisabledReason('quick_publish') || busy()"
-                    [attr.aria-describedby]="
-                      uploadDisabledReason('quick_publish')
-                        ? uploadDisabledReason('candidate')
+                  <div class="upload-actions">
+                    <button
+                      class="primary primary-action"
+                      type="button"
+                      (click)="uploadCandidate('quick_publish')"
+                      [disabled]="!!uploadDisabledReason('quick_publish') || busy()"
+                      [attr.aria-describedby]="
+                        uploadDisabledReason('quick_publish')
+                          ? uploadDisabledReason('candidate')
+                            ? 'workspace-upload-reason'
+                            : 'workspace-quick-publish-reason'
+                          : 'workspace-publish-consequence'
+                      "
+                      i18n="@@catalogueQuickPublishSaveAndPublish"
+                    >
+                      Save and publish
+                    </button>
+                    <button
+                      class="quiet secondary-action"
+                      type="submit"
+                      [disabled]="!!uploadDisabledReason('candidate') || busy()"
+                      [attr.aria-describedby]="
+                        uploadDisabledReason('candidate')
                           ? 'workspace-upload-reason'
-                          : 'workspace-quick-publish-reason'
-                        : 'workspace-publish-consequence'
-                    "
-                    i18n="@@catalogueQuickPublishSaveAndPublish"
-                  >
-                    Save and publish
-                  </button>
-                  <button
-                    class="quiet secondary-action"
-                    type="submit"
-                    [disabled]="!!uploadDisabledReason('candidate') || busy()"
-                    [attr.aria-describedby]="
-                      uploadDisabledReason('candidate')
-                        ? 'workspace-upload-reason'
-                        : 'workspace-publish-consequence'
-                    "
-                    i18n="@@catalogueQuickPublishSaveCandidate"
-                  >
-                    Save as candidate
-                  </button>
-                </div>
+                          : 'workspace-publish-consequence'
+                      "
+                      i18n="@@catalogueQuickPublishSaveCandidate"
+                    >
+                      Save as candidate
+                    </button>
+                  </div>
+                }
               </div>
             </form>
           </section>

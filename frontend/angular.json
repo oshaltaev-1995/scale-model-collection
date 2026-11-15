@@ -69,7 +69,8 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "namedChunks": true
             },
             "native": {
               "outputPath": "dist/scale-model-collection-native",

@@ -6,7 +6,7 @@
   >Skip to main content</a
 >
 
-@if (!pwa.online()) {
+@if (!demoActive() && !pwa.online()) {
   <aside class="network-status offline" role="status">
     <span i18n="@@offlineStatusMessage"
       >The OMA VERSTAS server is unavailable. On-device collections remain available; account and
@@ -287,7 +287,9 @@
   </div>
 </ng-template>
 
-@if (auth.user()) {
+@if (demoActive()) {
+  <main id="main-content" tabindex="-1"><router-outlet /></main>
+} @else if (auth.user()) {
   <div class="app-shell">
     <aside class="app-sidebar">
       <a class="brand app-brand" routerLink="/home">

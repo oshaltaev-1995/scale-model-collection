@@ -2354,7 +2354,9 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(fixture.nativeElement.querySelectorAll('.manage-card > .manage-preview')).toHaveLength(
       2,
     );
-    expect(fixture.nativeElement.querySelectorAll('.manage-preview + select')).toHaveLength(2);
+    expect(fixture.nativeElement.querySelectorAll('.manage-preview + label select')).toHaveLength(
+      2,
+    );
     expect(fixture.nativeElement.querySelectorAll('.media-actions + .manage-primary')).toHaveLength(
       2,
     );

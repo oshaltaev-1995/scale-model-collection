@@ -27,7 +27,7 @@
       "installMode": "lazy",
       "updateMode": "lazy",
       "resources": {
-        "files": ["/demo.routes-*.js", "/demo/v1/**"]
+        "files": ["/demo.routes-*.js", "/demo-assets/v1/**"]
       }
     }
   ],

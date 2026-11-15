@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import manifest from '../public/demo/v1/manifest.json';
+import manifest from '../public/demo-assets/v1/manifest.json';
 import { englishOrigin, russianOrigin } from './environment';
 
 const workshop = 'Workshop van';
@@ -14,7 +14,7 @@ async function capture(page: Page, name: string) {
   await page.evaluate(() => document.fonts.ready);
   await expect
     .poll(() =>
-      page.locator('img[src*="/demo/v1/"]:visible').evaluateAll(
+      page.locator('img[src*="/demo-assets/v1/"]:visible').evaluateAll(
         (images) =>
           images.filter((image) => {
             const bitmap = image as HTMLImageElement;

@@ -1,4 +1,4 @@
-import manifest from '../../../public/demo/v1/manifest.json';
+import manifest from '../../../public/demo-assets/v1/manifest.json';
 import type { CatalogueItemReference, CataloguePrimaryImage } from '../core/catalogue.service';
 import type {
   AcquisitionRecord,

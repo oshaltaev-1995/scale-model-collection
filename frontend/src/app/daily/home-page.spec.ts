@@ -173,6 +173,26 @@ describe('HomePage personal search', () => {
 
   afterEach(() => vi.restoreAllMocks());
 
+  it('keeps the first four recent additions visible and reveals the rest without another request', () => {
+    const items = Array.from({ length: 6 }, (_, index) =>
+      searchResult(`recent-${index}`, `Model ${index + 1}`),
+    );
+    api.personalSearch.mockReturnValue(of(searchPage(items)));
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const disclosure = root.querySelector<HTMLButtonElement>('[aria-controls="home-recent-list"]');
+    expect(root.querySelectorAll('#home-recent-list a')).toHaveLength(4);
+    expect(disclosure?.getAttribute('aria-expanded')).toBe('false');
+    const calls = api.personalSearch.mock.calls.length;
+    disclosure?.click();
+    fixture.detectChanges();
+    expect(root.querySelectorAll('#home-recent-list a')).toHaveLength(6);
+    expect(disclosure?.getAttribute('aria-expanded')).toBe('true');
+    expect(api.personalSearch).toHaveBeenCalledTimes(calls);
+  });
+
   it('reaches results after the first twelve and preserves collection context', () => {
     api.personalSearch.mockReturnValueOnce(
       of(searchPage([searchResult('item-13', 'Thirteenth result')], 2, 13)),

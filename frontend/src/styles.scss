@@ -819,23 +819,10 @@ app-wishlist-page .filter-actions button {
     font-size: 1.2rem;
     margin-left: auto;
   }
-
-  app-wishlist-page .wishlist-card {
-    padding: 0.9rem;
-  }
-
-  app-wishlist-page .wishlist-card dl {
-    gap: 0.3rem;
-    margin-block: 0.8rem;
-  }
-
-  app-wishlist-page .wishlist-card .notes {
-    margin-bottom: 0;
-    padding-top: 0.6rem;
-  }
 }
 // Daily Home dashboard blocks are global to keep the existing component style budget stable.
 .home-dashboard {
+  align-items: start;
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -851,6 +838,10 @@ app-wishlist-page .filter-actions button {
   display: flex;
   gap: 1rem;
   justify-content: space-between;
+}
+
+.home-block .home-disclosure {
+  margin-block-start: var(--ov-space-2);
 }
 
 .home-block h2 {
@@ -894,6 +885,7 @@ app-wishlist-page .filter-actions button {
 .home-block strong,
 .home-block small {
   display: block;
+  overflow-wrap: anywhere;
 }
 
 .home-block small {

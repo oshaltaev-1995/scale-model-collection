@@ -872,7 +872,7 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector('.public-stage')).toBeNull();
     expect(root.querySelector('.candidate-stage img')).not.toBeNull();
     expect(root.textContent).toContain('Prepared candidate');
-    expect(root.textContent).not.toContain('Catalogue image under review');
+    expect(root.textContent).not.toContain('No Catalogue image yet');
   });
 
   it('shows the public image and a staged replacement with unambiguous labels', async () => {
@@ -1199,7 +1199,7 @@ describe('CatalogueItemWorkspacePage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('No image yet');
-    expect(root.textContent).not.toContain('Catalogue image under review');
+    expect(root.textContent).not.toContain('No Catalogue image yet');
   });
 
   it('offers a separate technical recheck of the exact stale candidate', async () => {

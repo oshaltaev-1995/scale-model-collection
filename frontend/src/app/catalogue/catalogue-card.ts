@@ -58,6 +58,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 export class CatalogueCard {
   protected readonly workspace = inject(WorkspaceScope);
   readonly item = input.required<CatalogueItemReference>();
+  readonly showSeries = input(true);
   readonly query = input.required<CatalogueItemQuery>();
   readonly created = output<void>();
   protected readonly route = inject(ActivatedRoute);
@@ -65,7 +66,7 @@ export class CatalogueCard {
   protected readonly meta = computed(() => {
     const item = this.item();
     return [
-      item.series?.display_name || item.series?.name,
+      this.showSeries() && (item.series?.display_name || item.series?.name),
       item.scale?.display_name,
       item.issue_number ? `#${item.issue_number}` : item.article_number,
     ]

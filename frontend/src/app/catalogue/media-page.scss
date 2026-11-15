@@ -112,25 +112,27 @@ button {
 
 .submission-list {
   display: grid;
-  gap: 0.8rem;
+  gap: var(--ov-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   padding: 0;
   list-style: none;
 }
 
 .submission-list li {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  gap: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--line, #d8ddd7);
-  border-radius: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ov-space-2);
+  min-width: 0;
+  padding: var(--ov-space-3);
+  border: 1px solid var(--smc-border);
+  overflow-wrap: anywhere;
 }
 
 .submission-list img,
 .no-image {
-  width: 7rem;
-  height: 5rem;
-  border-radius: 0.4rem;
+  width: 100%;
+  height: clamp(5rem, 13vw, 9rem);
+  border-radius: var(--ov-radius-sm);
   background: var(--smc-surface-subtle);
   object-fit: contain;
 }
@@ -138,17 +140,56 @@ button {
 .no-image {
   display: grid;
   place-items: center;
-  font-size: 2rem;
+  color: var(--smc-muted);
+  font-size: var(--ov-text-sm);
 }
 
-.submission-list li > div {
-  display: grid;
-  gap: 0.35rem;
-  min-width: 0;
+.submission-list h3,
+.submission-list p {
+  margin: 0;
 }
 
-.review-reason {
-  overflow-wrap: anywhere;
+.submission-maker {
+  color: var(--smc-muted);
+  font-size: var(--ov-text-sm);
+}
+
+.submission-status,
+.submission-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ov-space-2);
+  align-items: center;
+}
+
+.submission-action {
+  margin-block-start: auto;
+}
+
+.submission-action button,
+.submission-action a {
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+
+.submission-action a {
+  display: inline-grid;
+  min-height: var(--ov-control-height);
+  place-content: center;
+  padding: var(--ov-space-2);
+  border: 1px solid var(--smc-border-strong);
+  border-radius: var(--ov-radius-sm);
+  text-decoration: none;
+}
+
+.submission-action a:hover {
+  background: var(--smc-surface-subtle);
+}
+
+.submission-pagination {
+  justify-content: center;
 }
 
 .status[data-status='approved'] {
@@ -165,8 +206,7 @@ button {
     padding: 1rem;
   }
 
-  .field-grid,
-  .submission-list li {
+  .field-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -243,11 +283,5 @@ textarea {
 @media (max-width: 44rem) {
   .catalogue-media-page {
     padding: 0;
-  }
-
-  .submission-list img,
-  .no-image {
-    height: 10rem;
-    width: 100%;
   }
 }

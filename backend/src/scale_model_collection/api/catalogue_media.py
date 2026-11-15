@@ -1067,18 +1067,21 @@ async def list_my_catalogue_media_submissions(
     auth: CurrentAuth,
     session: DBSession,
     storage: Storage,
+    catalogue_item_id: UUID | None = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> CatalogueMediaSubmissionPage:
-    predicate = CatalogueMedia.submitter_user_id == auth.user.id
+    predicates = [CatalogueMedia.submitter_user_id == auth.user.id]
+    if catalogue_item_id is not None:
+        predicates.append(CatalogueMedia.catalogue_item_id == catalogue_item_id)
     total = int(
-        (await session.scalar(select(func.count()).select_from(CatalogueMedia).where(predicate)))
+        (await session.scalar(select(func.count()).select_from(CatalogueMedia).where(*predicates)))
         or 0
     )
     rows = list(
         await session.scalars(
             select(CatalogueMedia)
-            .where(predicate)
+            .where(*predicates)
             .order_by(CatalogueMedia.created_at.desc(), CatalogueMedia.id.desc())
             .offset((page - 1) * page_size)
             .limit(page_size)

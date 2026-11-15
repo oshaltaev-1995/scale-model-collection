@@ -1233,9 +1233,24 @@ async def test_owned_media_submissions_show_exact_current_selection_over_legacy_
     replacement = await _submit(
         owner, database, settings, storage, owner_headers, item_id, _jpeg("yellow")
     )
+    other_target_id = await _catalogue_item(database, "A separate submissions target")
+    other = await _submit(
+        owner, database, settings, storage, owner_headers, other_target_id, _jpeg("green")
+    )
     await _approve_primary(owner, owner_headers, original)
     await _approve_candidate(owner, owner_headers, replacement)
     path = "/api/v1/catalogue/media/submissions"
+    seen: list[str] = []
+    for page in (1, 2):
+        scoped = await owner.get(
+            path, params={"catalogue_item_id": str(item_id), "page": page, "page_size": 1}
+        )
+        assert scoped.status_code == 200, scoped.text
+        assert scoped.json()["total"] == 2
+        assert len(scoped.json()["items"]) == 1
+        seen.append(scoped.json()["items"][0]["id"])
+    assert set(seen) == {original["id"], replacement["id"]}
+    assert other["id"] not in seen
     before = await owner.get(path)
     assert before.status_code == 200, before.text
     before_by_id = {row["id"]: row for row in before.json()["items"]}

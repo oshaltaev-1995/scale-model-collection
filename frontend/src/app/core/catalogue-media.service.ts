@@ -814,8 +814,14 @@ export class CatalogueMediaService {
     );
   }
 
-  listMine(): Observable<CatalogueMediaPage> {
-    return this.http.get<CatalogueMediaPage>(`${this.apiBase}/catalogue/media/submissions`);
+  listMine(page = 1, catalogueItemId = ''): Observable<CatalogueMediaPage> {
+    return this.http.get<CatalogueMediaPage>(`${this.apiBase}/catalogue/media/submissions`, {
+      params: {
+        page,
+        page_size: 12,
+        ...(catalogueItemId ? { catalogue_item_id: catalogueItemId } : {}),
+      },
+    });
   }
 
   getSubmission(id: string): Observable<CatalogueMediaSubmission> {

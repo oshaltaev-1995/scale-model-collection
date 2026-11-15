@@ -7,9 +7,7 @@
 
 .catalogue-media-placeholder {
   align-items: center;
-  background:
-    radial-gradient(circle at 50% 18%, var(--smc-brass-soft), transparent 52%),
-    var(--smc-surface-subtle);
+  background: var(--smc-surface-subtle);
   color: var(--smc-muted);
   display: flex;
   flex-direction: column;
@@ -26,23 +24,16 @@ img {
   display: block;
   height: auto;
   max-width: 15rem;
-  width: min(64%, 15rem);
-}
-
-.placeholder-rule {
-  background: var(--smc-brass);
-  height: 1px;
-  opacity: 0.8;
-  width: min(4rem, 30%);
+  opacity: 0.75;
+  width: min(52%, 10rem);
 }
 
 .placeholder-copy {
   font-size: clamp(0.68rem, 1.8vw, 0.8rem);
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1.35;
   max-width: 18rem;
-  text-transform: uppercase;
 }
 
 .detail img {

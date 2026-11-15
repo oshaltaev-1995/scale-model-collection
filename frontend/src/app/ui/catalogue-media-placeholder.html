@@ -2,12 +2,9 @@
   class="catalogue-media-placeholder"
   [class.detail]="variant() === 'detail'"
   role="img"
-  aria-label="Catalogue image under review"
-  i18n-aria-label="@@catalogueMediaUnderReview"
+  aria-label="No Catalogue image yet"
+  i18n-aria-label="@@catalogueMediaNotPublished"
 >
   <img [src]="wordmark()" alt="" aria-hidden="true" />
-  <span class="placeholder-rule" aria-hidden="true"></span>
-  <span class="placeholder-copy" i18n="@@catalogueMediaUnderReview"
-    >Catalogue image under review</span
-  >
+  <span class="placeholder-copy" i18n="@@catalogueMediaNotPublished">No Catalogue image yet</span>
 </span>

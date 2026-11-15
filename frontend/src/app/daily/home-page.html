@@ -96,8 +96,14 @@
         <h2 i18n="@@homeRecentAdded">Recently added</h2>
         <a routerLink="/collections" i18n="@@viewAllAction">View all</a>
       </header>
-      <div class="home-card-list">
-        @for (item of recentItems(); track item.id) {
+      <div class="home-card-list" id="home-recent-list">
+        @for (
+          item of recentItems().slice(
+            0,
+            expandedLists().has('recent') ? undefined : dashboardLimit
+          );
+          track item.id
+        ) {
           <a [routerLink]="['/items', item.id]">
             @if (imageUrl(item, 'recent'); as image) {
               <img
@@ -124,17 +130,42 @@
             </span>
           </a>
         } @empty {
-          <p i18n="@@homeRecentEmpty">Your newly added models will appear here.</p>
+          @if (dashboardLoading()) {
+            <p role="status" i18n="@@homeLoadingOverview">Loading…</p>
+          } @else {
+            <p i18n="@@homeRecentEmpty">Your newly added models will appear here.</p>
+          }
         }
       </div>
+      @if (recentItems().length > dashboardLimit) {
+        <button
+          class="home-disclosure"
+          type="button"
+          [attr.aria-controls]="'home-recent-list'"
+          [attr.aria-expanded]="expandedLists().has('recent')"
+          (click)="toggleDashboardList('recent')"
+        >
+          @if (expandedLists().has('recent')) {
+            <span i18n="@@homeShowFewer">Show fewer</span>
+          } @else {
+            <span i18n="@@homeShowMore">Show more</span>
+          }
+        </button>
+      }
     </article>
     <article class="home-block ui-surface">
       <header>
         <h2 i18n="@@catalogueMySeries">My series</h2>
         <a routerLink="/catalogue" i18n="@@catalogueBrowseAction">Browse Catalogue</a>
       </header>
-      <div class="progress-list">
-        @for (row of seriesProgress(); track row.revision_id) {
+      <div class="progress-list" id="home-series-list">
+        @for (
+          row of seriesProgress().slice(
+            0,
+            expandedLists().has('series') ? undefined : dashboardLimit
+          );
+          track row.revision_id
+        ) {
           <a
             [routerLink]="row.route.split('?')[0]"
             [queryParams]="row.route.includes('?') ? { group: row.scope_key } : null"
@@ -146,27 +177,71 @@
             <progress [value]="row.owned_positions" [max]="row.total_positions || 1"></progress>
           </a>
         } @empty {
-          <p i18n="@@homeSeriesEmpty">
-            Link Catalogue models to your collection to see series progress.
-          </p>
+          @if (dashboardLoading()) {
+            <p role="status" i18n="@@homeLoadingOverview">Loading…</p>
+          } @else {
+            <p i18n="@@homeSeriesEmpty">
+              Link Catalogue models to your collection to see series progress.
+            </p>
+          }
         }
       </div>
+      @if (seriesProgress().length > dashboardLimit) {
+        <button
+          class="home-disclosure"
+          type="button"
+          [attr.aria-controls]="'home-series-list'"
+          [attr.aria-expanded]="expandedLists().has('series')"
+          (click)="toggleDashboardList('series')"
+        >
+          @if (expandedLists().has('series')) {
+            <span i18n="@@homeShowFewer">Show fewer</span>
+          } @else {
+            <span i18n="@@homeShowMore">Show more</span>
+          }
+        </button>
+      }
     </article>
     <article class="home-block ui-surface">
       <header>
         <h2 i18n="@@homeCatalogueNew">New in Catalogue</h2>
         <a routerLink="/catalogue" i18n="@@viewAllAction">View all</a>
       </header>
-      <div class="catalogue-news-list">
-        @for (record of catalogueNews(); track record.id) {
+      <div class="catalogue-news-list" id="home-catalogue-list">
+        @for (
+          record of catalogueNews().slice(
+            0,
+            expandedLists().has('catalogue') ? undefined : dashboardLimit
+          );
+          track record.id
+        ) {
           <a [routerLink]="['/catalogue/items', record.id]">
             <strong>{{ record.name }}</strong>
             <small>{{ record.series?.name || record.manufacturer.name }}</small>
           </a>
         } @empty {
-          <p i18n="@@homeCatalogueNewEmpty">No recent Catalogue publications.</p>
+          @if (dashboardLoading()) {
+            <p role="status" i18n="@@homeLoadingOverview">Loading…</p>
+          } @else {
+            <p i18n="@@homeCatalogueNewEmpty">No recent Catalogue publications.</p>
+          }
         }
       </div>
+      @if (catalogueNews().length > dashboardLimit) {
+        <button
+          class="home-disclosure"
+          type="button"
+          [attr.aria-controls]="'home-catalogue-list'"
+          [attr.aria-expanded]="expandedLists().has('catalogue')"
+          (click)="toggleDashboardList('catalogue')"
+        >
+          @if (expandedLists().has('catalogue')) {
+            <span i18n="@@homeShowFewer">Show fewer</span>
+          } @else {
+            <span i18n="@@homeShowMore">Show more</span>
+          }
+        </button>
+      }
     </article>
     <article class="home-block ui-surface">
       <header>
@@ -182,7 +257,11 @@
             </a>
           }
         } @empty {
-          <p i18n="@@homeCommunityEmpty">Allowed community activity will appear here.</p>
+          @if (dashboardLoading()) {
+            <p role="status" i18n="@@homeLoadingOverview">Loading…</p>
+          } @else {
+            <p i18n="@@homeCommunityEmpty">Allowed community activity will appear here.</p>
+          }
         }
       </div>
     </article>

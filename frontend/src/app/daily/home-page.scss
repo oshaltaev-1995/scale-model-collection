@@ -353,7 +353,7 @@ p {
   background: var(--smc-surface-subtle);
   border-radius: var(--ov-radius-sm);
   height: 4.75rem;
-  object-fit: cover;
+  object-fit: contain;
   overflow: hidden;
   width: 4.75rem;
 }

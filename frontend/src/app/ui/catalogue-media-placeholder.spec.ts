@@ -22,8 +22,8 @@ describe('CatalogueMediaPlaceholder', () => {
   it('renders an intentional accessible 4:3-ready branded fallback', () => {
     const root = fixture.nativeElement as HTMLElement;
     const placeholder = root.querySelector('[role="img"]');
-    expect(placeholder?.getAttribute('aria-label')).toBe('Catalogue image under review');
-    expect(root.textContent).toContain('Catalogue image under review');
+    expect(placeholder?.getAttribute('aria-label')).toBe('No Catalogue image yet');
+    expect(root.textContent).toContain('No Catalogue image yet');
     expect(root.querySelector('img')?.getAttribute('src')).toBe(
       'brand/oma-verstas-wordmark-dark.svg',
     );

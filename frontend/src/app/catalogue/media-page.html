@@ -212,24 +212,29 @@
     <h2 id="catalogue-media-history-heading" i18n="@@catalogueMediaHistoryTitle">
       Your submissions
     </h2>
-    @if (loading() && !submissions().length) {
+    @if (listError()) {
+      <div class="message error" role="alert">
+        <span>{{ listError() }}</span>
+        <button type="button" (click)="retrySubmissions()" i18n="@@retryAction">Retry</button>
+      </div>
+    }
+    @if (loading()) {
       <p role="status" i18n="@@catalogueMediaLoading">Loading Catalogue image submissions…</p>
-    } @else if (!targetSubmissions().length) {
+    } @else if (!listError() && !submissions().length) {
       <p i18n="@@catalogueMediaEmpty">You have not submitted any Catalogue images.</p>
-    } @else {
+    }
+    @if (submissions().length) {
       <ul class="submission-list">
-        @for (row of targetSubmissions(); track row.id) {
+        @for (row of submissions(); track row.id) {
           <li>
-            @if (derivative(row)) {
-              <img
-                [src]="derivative(row)"
-                [alt]="row.target.manufacturer + ' ' + row.target.name"
-              />
+            @if (derivative(row); as image) {
+              <img [src]="image" alt="" loading="lazy" (error)="previewUnavailable(image)" />
             } @else {
-              <span class="no-image" aria-hidden="true">◇</span>
+              <span class="no-image" i18n="@@catalogueSubmissionNoPreview">No preview</span>
             }
-            <div>
-              <strong>{{ row.target.manufacturer }} · {{ row.target.name }}</strong>
+            <h3>{{ row.target.name }}</h3>
+            <span class="submission-maker">{{ row.target.manufacturer }}</span>
+            <div class="submission-status">
               <span class="status" [attr.data-status]="row.status">{{
                 statusLabel(row.status)
               }}</span>
@@ -238,33 +243,45 @@
                   class="status"
                   data-status="selected"
                   i18n="@@catalogueWorkspaceSelectionActive"
-                  >Candidate selected</span
                 >
-              }
-              <span>{{ rightsLabel(row.rights_basis) }}</span>
-              @if (row.review_reason) {
-                @if (row.status === 'approved') {
-                  <app-info-disclosure
-                    label="Technical details"
-                    i18n-label="@@catalogueIllustrationTechnicalDetails"
-                  >
-                    <p class="review-reason">{{ row.review_reason }}</p>
-                  </app-info-disclosure>
-                } @else {
-                  <span class="review-reason">{{ row.review_reason }}</span>
-                }
-              }
-              @if (row.duplicate_of_id) {
-                <span i18n="@@catalogueMediaExactDuplicateNote">
-                  Exact bytes already exist for this Catalogue entry.
+                  Candidate selected
                 </span>
               }
-              @if (canWithdraw(row)) {
-                <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
-                  Withdraw submission
-                </button>
-              }
-              @if (row.status === 'pending_review') {
+            </div>
+            @if (row.review_reason && row.status !== 'approved') {
+              <p class="review-reason">{{ row.review_reason }}</p>
+            }
+            @if (row.duplicate_of_id) {
+              <p i18n="@@catalogueMediaExactDuplicateNote">
+                Exact bytes already exist for this Catalogue entry.
+              </p>
+            }
+            @if (
+              row.rights_basis ||
+              (row.review_reason && row.status === 'approved') ||
+              canApprove(row)
+            ) {
+              <div class="submission-details">
+                <app-info-disclosure
+                  label="Technical details"
+                  i18n-label="@@catalogueIllustrationTechnicalDetails"
+                >
+                  @if (row.rights_basis) {
+                    <p>{{ rightsLabel(row.rights_basis) }}</p>
+                  }
+                  @if (row.review_reason && row.status === 'approved') {
+                    <p class="review-reason">{{ row.review_reason }}</p>
+                  }
+                  @if (canApprove(row)) {
+                    <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
+                      Withdraw submission
+                    </button>
+                  }
+                </app-info-disclosure>
+              </div>
+            }
+            <div class="submission-action">
+              @if (canApprove(row)) {
                 <button
                   type="button"
                   (click)="approve(row)"
@@ -273,8 +290,7 @@
                 >
                   Approve technical media checks
                 </button>
-              }
-              @if (row.status === 'approved' && row.is_selected === false) {
+              } @else if (row.status === 'approved' && row.is_selected === false) {
                 <button
                   type="button"
                   (click)="selectCandidate(row)"
@@ -283,20 +299,49 @@
                 >
                   Select this candidate
                 </button>
-              }
-              @if (row.is_selected) {
+              } @else if (row.is_selected) {
                 <a
+                  class="button-link"
                   [routerLink]="['/catalogue/manage/items', row.target.id]"
                   [queryParams]="{ candidate: row.id, return: '/catalogue/media' }"
                   i18n="@@catalogueMediaOpenSuitabilityReview"
                 >
                   Continue in model workspace
                 </a>
+              } @else if (canWithdraw(row)) {
+                <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
+                  Withdraw submission
+                </button>
               }
             </div>
           </li>
         }
       </ul>
+    }
+    @if (submissionPages() > 1) {
+      <nav
+        class="submission-pagination"
+        aria-label="Submission pages"
+        i18n-aria-label="@@catalogueSubmissionPages"
+      >
+        <button
+          type="button"
+          [disabled]="loading() || submissionPage() === 1"
+          (click)="goToSubmissionsPage(submissionPage() - 1)"
+          i18n="@@previousPage"
+        >
+          Previous
+        </button>
+        <span>{{ submissionPage() }} / {{ submissionPages() }}</span>
+        <button
+          type="button"
+          [disabled]="loading() || submissionPage() === submissionPages()"
+          (click)="goToSubmissionsPage(submissionPage() + 1)"
+          i18n="@@nextPage"
+        >
+          Next
+        </button>
+      </nav>
     }
   </section>
 </section>

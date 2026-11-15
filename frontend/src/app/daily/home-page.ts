@@ -20,6 +20,7 @@ import { AuthService } from '../core/auth.service';
 import { FeedItem, FeedService } from '../core/feed.service';
 import { OnboardingService } from '../core/onboarding.service';
 
+type DashboardList = 'recent' | 'series' | 'catalogue';
 type ImageOccurrence = 'recent' | 'results';
 
 @Component({
@@ -57,12 +58,23 @@ export class HomePage implements OnInit, OnDestroy {
   protected readonly seriesProgress = signal<CatalogueProgress[]>([]);
   protected readonly catalogueNews = signal<CatalogueItemReference[]>([]);
   protected readonly communityItems = signal<FeedItem[]>([]);
+  protected readonly expandedLists = signal<ReadonlySet<DashboardList>>(new Set());
+  protected readonly dashboardLimit = 4;
   protected readonly dashboardLoading = signal(true);
   protected readonly pageSize = 12;
   protected query = '';
   protected appliedQuery = '';
   protected selectedTagIds: string[] = [];
   protected appliedTagIds: string[] = [];
+
+  protected toggleDashboardList(list: DashboardList): void {
+    this.expandedLists.update((current) => {
+      const next = new Set(current);
+      if (next.has(list)) next.delete(list);
+      else next.add(list);
+      return next;
+    });
+  }
 
   ngOnInit(): void {
     this.loadCollections();

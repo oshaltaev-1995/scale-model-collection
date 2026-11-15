@@ -98,6 +98,40 @@ describe('CatalogueMediaPage', () => {
     expect(root.querySelector<HTMLTextAreaElement>('[name="evidenceNote"]')?.required).toBe(true);
   });
 
+  it('requests the next bounded page for the exact target and keeps the loaded card on image failure', () => {
+    const row = {
+      id: 'first',
+      target: { id: 'catalogue-a', manufacturer: 'Тантал', name: 'First model' },
+      status: 'withdrawn',
+      derivatives: [{ kind: 'thumbnail', url: '/broken.webp' }],
+    };
+    const second = {
+      ...row,
+      id: 'second',
+      target: { ...row.target, name: 'Next model' },
+      derivatives: [],
+    };
+    api.listMine.mockImplementation((page: number) =>
+      of({ items: page === 2 ? [second] : [row], page, page_size: 1, total: 2 }),
+    );
+    fixture.destroy();
+    fixture = TestBed.createComponent(CatalogueMediaPage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(api.listMine).toHaveBeenLastCalledWith(1, 'catalogue-a');
+
+    root.querySelector('.submission-list img')?.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(root.querySelector('.submission-list img')).toBeNull();
+    expect(root.querySelector('.submission-list')?.textContent).toContain('First model');
+
+    root.querySelector<HTMLButtonElement>('.submission-pagination button:last-child')?.click();
+    fixture.detectChanges();
+    expect(api.listMine).toHaveBeenLastCalledWith(2, 'catalogue-a');
+    expect(root.querySelector('.submission-list')?.textContent).toContain('Next model');
+    expect(root.querySelector('.submission-list')?.textContent).not.toContain('First model');
+  });
+
   it('shows the selected candidate and its next step after selection and reopening', async () => {
     const original = {
       id: 'original',

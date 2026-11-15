@@ -166,7 +166,7 @@ describe('CatalogueDetailPage', () => {
     expect(root.textContent).toContain('1:43');
     expect(root.textContent).toContain('Scale-model maker / publisher');
     expect(root.textContent).toContain('Prototype marque');
-    expect(root.textContent).toContain('Catalogue image under review');
+    expect(root.textContent).toContain('No Catalogue image yet');
     expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
     expect(root.textContent).toContain('Supported');
     expect(root.textContent).toContain('Original name');

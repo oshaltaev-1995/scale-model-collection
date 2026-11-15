@@ -469,7 +469,7 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
   await expect(page.getByText('Москвич-426')).toBeVisible();
   await expect(page.getByText('not a shop or marketplace')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
   await expectPlaceholderBrandAsset(page);
   await capture(page, 'catalogue-browse-desktop.png');
   await page.getByLabel('Search Catalogue').fill('Москвич');
@@ -486,7 +486,7 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await page.getByRole('link', { name: /Москвич-426/ }).click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
   await expect(page.getByText('not a sale listing')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Available for exchange' })).toBeVisible();
   await expect(
     page.getByText('No collectors have marked this model for exchange yet.'),
@@ -681,7 +681,7 @@ test('mobile drawer, filters, detail, and back navigation form one bounded flow'
   await mockCatalogue(page);
   await page.goto(`${englishOrigin}/catalogue`);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
   await expectPlaceholderBrandAsset(page);
   await capture(page, 'catalogue-browse-mobile-dark.png');
   await page.getByRole('button', { name: 'Menu' }).click();
@@ -705,11 +705,11 @@ test('Catalogue browse and detail remain bounded at required viewport widths', a
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
     await page.goto(`${englishOrigin}/catalogue`);
     await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
-    await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
     await expectNoOverflow(page);
     await page.goto(`${englishOrigin}/catalogue/items/${catalogueId}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
-    await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
     await expectNoOverflow(page);
     if (width === 390) await capture(page, 'catalogue-detail-mobile.png');
   }

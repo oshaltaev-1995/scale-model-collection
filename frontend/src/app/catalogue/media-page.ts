@@ -33,6 +33,10 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
 
   protected readonly submissions = signal<CatalogueMediaSubmission[]>([]);
   protected readonly loading = signal(true);
+  protected readonly submissionPage = signal(1);
+  protected readonly submissionPages = signal(1);
+  protected readonly listError = signal('');
+  private readonly failedPreviews = signal<ReadonlySet<string>>(new Set());
   protected readonly submitting = signal(false);
   protected readonly error = signal('');
   protected readonly message = signal('');
@@ -164,7 +168,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
         $localize`:@@catalogueMediaSubmitted:The image is processing and will remain pending until an Owner Admin makes the publication decision.`,
       );
       this.resetForm();
-      this.loadSubmissions(true);
+      this.loadSubmissions(true, 1);
     } catch (reason) {
       this.message.set('');
       this.error.set(this.api.errorMessage(reason));
@@ -234,10 +238,18 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
       });
   }
 
-  protected targetSubmissions(): CatalogueMediaSubmission[] {
-    return this.catalogueItemId
-      ? this.submissions().filter((row) => row.target.id === this.catalogueItemId)
-      : this.submissions();
+  protected goToSubmissionsPage(page: number): void {
+    if (this.loading() || page < 1 || page > this.submissionPages()) return;
+    this.pollingSubmissions = false;
+    this.loadSubmissions(false, page);
+  }
+
+  protected retrySubmissions(): void {
+    this.loadSubmissions();
+  }
+
+  protected canApprove(row: CatalogueMediaSubmission): boolean {
+    return row.status === 'pending_review' && !!row.review_fingerprint;
   }
 
   protected canWithdraw(row: CatalogueMediaSubmission): boolean {
@@ -273,21 +285,30 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   }
 
   protected derivative(row: CatalogueMediaSubmission): string {
-    return row.derivatives.find((value) => value.kind === 'thumbnail')?.url ?? '';
+    const url = row.derivatives.find((value) => value.kind === 'thumbnail')?.url ?? '';
+    return this.failedPreviews().has(url) ? '' : url;
   }
 
-  private loadSubmissions(poll = false): void {
+  protected previewUnavailable(url: string): void {
+    this.failedPreviews.update((current) => new Set(current).add(url));
+  }
+
+  private loadSubmissions(poll = false, requestedPage = this.submissionPage()): void {
     if (this.destroyRef.destroyed) return;
     this.pollingSubmissions ||= poll;
     if (this.pollTimer) clearTimeout(this.pollTimer);
     this.submissionsRequest?.unsubscribe();
     this.loading.set(true);
+    this.listError.set('');
     this.submissionsRequest = this.api
-      .listMine()
+      .listMine(requestedPage, this.catalogueItemId)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (page) => {
           this.submissions.set(page.items);
+          this.submissionPage.set(page.page);
+          this.submissionPages.set(Math.max(1, Math.ceil(page.total / page.page_size)));
+          this.failedPreviews.set(new Set());
           this.pollingSubmissions &&= page.items.some((row) =>
             ['quarantined', 'processing'].includes(row.status),
           );
@@ -295,7 +316,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
             this.pollTimer = setTimeout(() => this.loadSubmissions(true), 1500);
           }
         },
-        error: (reason) => this.error.set(this.api.errorMessage(reason)),
+        error: (reason) => this.listError.set(this.api.errorMessage(reason)),
       });
   }
 

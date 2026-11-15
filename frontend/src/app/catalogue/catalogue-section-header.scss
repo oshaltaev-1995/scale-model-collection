@@ -7,7 +7,7 @@
   align-items: center;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--ov-space-4) var(--ov-space-5);
+  gap: var(--ov-space-3) var(--ov-space-5);
   justify-content: start;
 }
 
@@ -15,10 +15,10 @@
   align-items: center;
   display: flex;
   flex: 0 0 auto;
-  height: clamp(6.5rem, 11vw, 8rem);
+  height: clamp(4rem, 8vw, 6rem);
   justify-content: start;
   max-width: 100%;
-  width: clamp(11rem, 24vw, 16rem);
+  width: clamp(8rem, 17vw, 13rem);
 }
 
 .taxonomy-logo img {
@@ -28,7 +28,9 @@
 }
 
 .taxonomy-header-copy {
+  display: grid;
   flex: 1 1 min(100%, 16rem);
+  gap: var(--ov-space-1);
   min-width: 0;
 }
 
@@ -39,6 +41,7 @@
 }
 
 .taxonomy-title h1 {
+  margin: 0;
   overflow-wrap: anywhere;
 }
 

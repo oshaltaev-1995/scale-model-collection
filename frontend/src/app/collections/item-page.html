@@ -16,9 +16,12 @@
       >
         <div role="status">
           @if (recentlyAdded()) {
-            <strong id="first-success-title" i18n="@@collectionModelAdded">Model added</strong>
             @if (itemCollection(); as target) {
-              <span i18n="@@collectionModelAddedTo">Added to {{ target.name }}.</span>
+              <p id="first-success-title" i18n="@@quickAddSuccessInCollection">
+                Model added to “{{ target.name }}”.
+              </p>
+            } @else {
+              <p id="first-success-title" i18n="@@quickAddSuccess">Model added.</p>
             }
           } @else {
             <strong id="first-success-title" i18n="@@firstItemSuccessTitle"
@@ -42,8 +45,9 @@
               Fill in details
             </button>
             <a
+              class="button-link continue-action"
               [routerLink]="workspace.path('/collections')"
-              [queryParams]="collectionReturnQuery()"
+              [queryParams]="collectionReturnQuery({ collectionId: current.collection_id })"
               i18n="@@continueAction"
               >Continue</a
             >
@@ -82,7 +86,7 @@
       <ng-container *ngTemplateOutlet="itemEditor" />
     }
 
-    <section class="item-hero" [class.editing]="editing()" aria-labelledby="item-title">
+    <section class="item-hero" aria-labelledby="item-title">
       <div class="hero-gallery">
         <div
           class="media-hero"
@@ -279,7 +283,165 @@
       </div>
 
       <div class="item-summary">
-        <p class="eyebrow" i18n="@@collectionItemEyebrow">Collection item</p>
+        <div class="item-summary-heading">
+          <p class="eyebrow" i18n="@@collectionItemEyebrow">Collection item</p>
+          @if (!current.deleted_at) {
+            <div class="action-menu">
+              <button
+                id="item-action-trigger"
+                type="button"
+                class="icon-action"
+                aria-label="More item actions"
+                i18n-aria-label="@@moreItemActions"
+                aria-controls="item-action-disclosure"
+                [attr.aria-expanded]="actionMenuOpen()"
+                [disabled]="editing() || cataloguePending()"
+                (click)="toggleActionMenu()"
+              >
+                •••
+              </button>
+              @if (actionMenuOpen()) {
+                <div id="item-action-disclosure" class="menu">
+                  <button
+                    type="button"
+                    data-edit-item
+                    (click)="startEdit('overview', true)"
+                    [disabled]="editorDataLoading() || editorDataError()"
+                    i18n="@@collectionEditDetails"
+                  >
+                    Edit details
+                  </button>
+                  <button
+                    type="button"
+                    (click)="startEdit('acquisition', true)"
+                    [disabled]="editorDataLoading() || editorDataError()"
+                    i18n="@@acquisitionTitle"
+                  >
+                    Acquisition
+                  </button>
+                  <button
+                    type="button"
+                    (click)="startEdit('packaging', true)"
+                    [disabled]="editorDataLoading() || editorDataError()"
+                    i18n="@@packagingTitle"
+                  >
+                    Packaging
+                  </button>
+                  @if (!current.archived_at) {
+                    <button
+                      type="button"
+                      data-catalogue-link-action
+                      [disabled]="catalogueLoading()"
+                      (click)="focusCatalogueSearch()"
+                    >
+                      @if (current.catalogue_item_id) {
+                        <span i18n="@@catalogueChangeLink">Change Catalogue link</span>
+                      } @else {
+                        <span i18n="@@catalogueLinkItem">Link to Catalogue</span>
+                      }
+                    </button>
+                  }
+                  <button
+                    type="button"
+                    (click)="startEdit('tags', true)"
+                    [disabled]="editorDataLoading() || editorDataError()"
+                    i18n="@@tagsTitle"
+                  >
+                    Tags
+                  </button>
+                  @if (current.lifecycle_status === 'owned') {
+                    <button
+                      class="danger"
+                      type="button"
+                      (click)="openRemove()"
+                      [disabled]="historyActionPending()"
+                      i18n="@@removeItemTitle"
+                    >
+                      Remove model
+                    </button>
+                  }
+                  @if (!workspace.demo) {
+                    <button
+                      type="button"
+                      (click)="openCustomEvent($event.currentTarget)"
+                      [disabled]="historyActionPending()"
+                      i18n="@@addEventAction"
+                    >
+                      Add event
+                    </button>
+                  }
+                  @if (current.lifecycle_status === 'owned') {
+                    @if (!workspace.demo) {
+                      <button
+                        type="button"
+                        (click)="move()"
+                        [disabled]="holdingRolePending()"
+                        [attr.aria-busy]="holdingRolePending()"
+                      >
+                        {{ moveLabel() }}
+                      </button>
+                      <button
+                        type="button"
+                        (click)="openValuation($event.currentTarget)"
+                        [disabled]="historyActionPending()"
+                        i18n="@@addValuation"
+                      >
+                        Add valuation
+                      </button>
+                    }
+                  } @else if (current.archived_at) {
+                    <button
+                      type="button"
+                      (click)="unarchive()"
+                      [disabled]="historyActionPending()"
+                      i18n="@@unarchiveAction"
+                    >
+                      Unarchive
+                    </button>
+                    <button
+                      class="danger"
+                      type="button"
+                      (click)="softDelete()"
+                      [disabled]="historyActionPending()"
+                      i18n="@@delete"
+                    >
+                      Delete
+                    </button>
+                    @if (dispositions().length) {
+                      <button
+                        type="button"
+                        (click)="openVoidDisposition($event.currentTarget)"
+                        [disabled]="historyActionPending()"
+                        i18n="@@voidDispositionShort"
+                      >
+                        Void disposition
+                      </button>
+                    }
+                  } @else {
+                    <button
+                      type="button"
+                      (click)="archive()"
+                      [disabled]="historyActionPending()"
+                      i18n="@@archiveAction"
+                    >
+                      Archive
+                    </button>
+                    @if (dispositions().length) {
+                      <button
+                        type="button"
+                        (click)="openVoidDisposition($event.currentTarget)"
+                        [disabled]="historyActionPending()"
+                        i18n="@@voidDispositionShort"
+                      >
+                        Void disposition
+                      </button>
+                    }
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
         <h1 id="item-title" tabindex="-1">{{ current.name }}</h1>
         @if (
           current.model_manufacturer ||
@@ -308,7 +470,7 @@
                 @if (current.colour) {
                   {{ current.colour }}
                 } @else {
-                  <span i18n="@@customColourShade">Custom shade</span>
+                  <span class="sr-only" i18n="@@colour">Colour</span>
                 }
               </span>
             }
@@ -374,158 +536,53 @@
             </div>
           }
         </dl>
-        <div class="item-actions">
-          @if (!current.deleted_at && !current.archived_at) {
+        @if (collectionContextLoading()) {
+          <p class="operation-status" role="status" i18n="@@collectionContextLoading">
+            Loading Collection context…
+          </p>
+        } @else if (collectionContextError()) {
+          <div class="inline-error" role="alert">
+            <span i18n="@@collectionContextError">Collection context is unavailable.</span>
+            <button type="button" (click)="retryCollectionContext()" i18n="@@retry">Retry</button>
+          </div>
+        }
+        @if (tagsLoading()) {
+          <p class="operation-status" role="status" i18n="@@loadingTags">Loading Tags…</p>
+        } @else if (tagsError() && assignedTags().length === 0) {
+          <div class="inline-error" role="alert">
+            <span>{{ tagsError() }}</span>
+            <button type="button" (click)="loadTags()" i18n="@@retry">Retry</button>
+          </div>
+        } @else if (assignedTags().length) {
+          <div
+            class="tag-chips"
+            role="group"
+            aria-label="Assigned Tags"
+            i18n-aria-label="@@assignedTags"
+          >
+            @for (tag of assignedTags(); track tag.id) {
+              <span class="tag-chip">{{ tag.name }}</span>
+            }
+          </div>
+        }
+        @if (current.deleted_at) {
+          @if (recoveryAvailable(current)) {
             <button
+              class="primary"
               type="button"
-              data-catalogue-link-action
-              [disabled]="catalogueLoading()"
-              (click)="focusCatalogueSearch()"
+              (click)="restore()"
+              [disabled]="historyActionPending()"
+              [attr.aria-busy]="historyActionPending()"
+              i18n="@@restoreAction"
             >
-              @if (current.catalogue_item_id) {
-                <span i18n="@@catalogueChangeLink">Change Catalogue link</span>
-              } @else {
-                <span i18n="@@catalogueLinkItem">Link to Catalogue</span>
-              }
+              Restore
             </button>
-          }
-          @if (!current.deleted_at) {
-            @if (!recentlyAdded() && !catalogueLinkSaved()) {
-              <button
-                class="primary"
-                data-edit-item
-                type="button"
-                (click)="startEdit()"
-                [disabled]="editorDataLoading() || editorDataError()"
-              >
-                @if (hasModelDetails(current)) {
-                  <span i18n="@@collectionEditDetails">Edit details</span>
-                } @else {
-                  <span i18n="@@collectionFillDetails">Fill in details</span>
-                }
-              </button>
-            }
-            <div class="action-menu">
-              <button
-                type="button"
-                class="icon-action"
-                aria-label="More item actions"
-                i18n-aria-label="@@moreItemActions"
-                aria-controls="item-action-disclosure"
-                [attr.aria-expanded]="actionMenuOpen()"
-                (click)="toggleActionMenu()"
-              >
-                •••
-              </button>
-              @if (actionMenuOpen()) {
-                <div id="item-action-disclosure" class="menu">
-                  @if (!workspace.demo) {
-                    <button
-                      type="button"
-                      (click)="openCustomEvent($event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@addEventAction"
-                    >
-                      Add event
-                    </button>
-                  }
-                  @if (current.lifecycle_status === 'owned') {
-                    @if (!workspace.demo) {
-                      <button
-                        type="button"
-                        (click)="move()"
-                        [disabled]="holdingRolePending()"
-                        [attr.aria-busy]="holdingRolePending()"
-                      >
-                        {{ moveLabel() }}
-                      </button>
-                      <button
-                        type="button"
-                        (click)="openValuation($event.currentTarget)"
-                        [disabled]="historyActionPending()"
-                        i18n="@@addValuation"
-                      >
-                        Add valuation
-                      </button>
-                    }
-                    <button
-                      type="button"
-                      (click)="openRemove($event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@removeItemAction"
-                    >
-                      Remove
-                    </button>
-                  } @else if (current.archived_at) {
-                    <button
-                      type="button"
-                      (click)="unarchive()"
-                      [disabled]="historyActionPending()"
-                      i18n="@@unarchiveAction"
-                    >
-                      Unarchive
-                    </button>
-                    <button
-                      class="danger"
-                      type="button"
-                      (click)="softDelete()"
-                      [disabled]="historyActionPending()"
-                      i18n="@@delete"
-                    >
-                      Delete
-                    </button>
-                    @if (dispositions().length) {
-                      <button
-                        type="button"
-                        (click)="openVoidDisposition($event.currentTarget)"
-                        [disabled]="historyActionPending()"
-                        i18n="@@voidDispositionShort"
-                      >
-                        Void disposition
-                      </button>
-                    }
-                  } @else {
-                    <button
-                      type="button"
-                      (click)="archive()"
-                      [disabled]="historyActionPending()"
-                      i18n="@@archiveAction"
-                    >
-                      Archive
-                    </button>
-                    @if (dispositions().length) {
-                      <button
-                        type="button"
-                        (click)="openVoidDisposition($event.currentTarget)"
-                        [disabled]="historyActionPending()"
-                        i18n="@@voidDispositionShort"
-                      >
-                        Void disposition
-                      </button>
-                    }
-                  }
-                </div>
-              }
-            </div>
           } @else {
-            @if (recoveryAvailable(current)) {
-              <button
-                class="primary"
-                type="button"
-                (click)="restore()"
-                [disabled]="historyActionPending()"
-                [attr.aria-busy]="historyActionPending()"
-                i18n="@@restoreAction"
-              >
-                Restore
-              </button>
-            } @else {
-              <p class="expired-recovery" role="status" i18n="@@itemRecoveryExpired">
-                The 30-day recovery period has ended. This item can no longer be restored.
-              </p>
-            }
+            <p class="expired-recovery" role="status" i18n="@@itemRecoveryExpired">
+              The 30-day recovery period has ended. This item can no longer be restored.
+            </p>
           }
-        </div>
+        }
         @if (!workspace.demo && !current.deleted_at) {
           <details class="visibility-control" (toggle)="loadItemSharingContext($event)">
             <summary id="item-visibility-heading" i18n="@@visibilityAndSharing">
@@ -698,7 +755,11 @@
                       Review public profile
                     </a>
                   } @else if (state.reason === 'catalogue_link_missing') {
-                    <a href="#catalogue-reference-title" i18n="@@exchangeLinkCatalogue">
+                    <a
+                      href="#catalogue-reference-title"
+                      (click)="focusCatalogueSearch()"
+                      i18n="@@exchangeLinkCatalogue"
+                    >
                       Link a Catalogue record
                     </a>
                   }
@@ -721,67 +782,6 @@
               }
             </div>
           </section>
-        }
-        <section
-          class="item-tags"
-          aria-labelledby="item-tags-title"
-          [attr.aria-busy]="tagsLoading()"
-        >
-          <h2 id="item-tags-title" i18n="@@tagsTitle">Tags</h2>
-          @if (tagsLoading()) {
-            <p class="operation-status" role="status" i18n="@@loadingTags">Loading Tags…</p>
-          } @else if (tagsError() && assignedTags().length === 0) {
-            <div class="inline-error" role="alert">
-              <span>{{ tagsError() }}</span>
-              <button type="button" (click)="loadTags()" i18n="@@retry">Retry</button>
-            </div>
-          } @else if (assignedTags().length) {
-            <div class="tag-chips" aria-label="Assigned Tags" i18n-aria-label="@@assignedTags">
-              @for (tag of assignedTags(); track tag.id) {
-                <span class="tag-chip">{{ tag.name }}</span>
-              }
-            </div>
-          } @else {
-            <p class="hint" i18n="@@noAssignedTags">No Tags assigned.</p>
-          }
-        </section>
-        @if (!current.deleted_at) {
-          <div class="item-record-actions" [hidden]="editing()">
-            <button
-              type="button"
-              (click)="startEdit('acquisition')"
-              [disabled]="editorDataLoading() || editorDataError()"
-              i18n="@@acquisitionTitle"
-            >
-              Acquisition
-            </button>
-            <button
-              type="button"
-              (click)="startEdit('tags')"
-              [disabled]="editorDataLoading() || editorDataError()"
-              i18n="@@tagsTitle"
-            >
-              Tags
-            </button>
-            <button
-              type="button"
-              (click)="startEdit('packaging')"
-              [disabled]="editorDataLoading() || editorDataError()"
-              i18n="@@packagingTitle"
-            >
-              Packaging
-            </button>
-          </div>
-        }
-        @if (collectionContextLoading()) {
-          <p class="operation-status" role="status" i18n="@@collectionContextLoading">
-            Loading Collection context…
-          </p>
-        } @else if (collectionContextError()) {
-          <div class="inline-error" role="alert">
-            <span i18n="@@collectionContextError">Collection context is unavailable.</span>
-            <button type="button" (click)="retryCollectionContext()" i18n="@@retry">Retry</button>
-          </div>
         }
       </div>
     </section>
@@ -934,11 +934,6 @@
                 <li>
                   @if (suggestion.catalogue_item.primary_image; as primary) {
                     <img class="catalogue-thumbnail" [src]="primary.url" [alt]="primary.alt_text" />
-                    @if (primary.content_kind === 'prototype_illustration') {
-                      <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
-                        >Catalogue illustration</span
-                      >
-                    }
                   } @else {
                     <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true">◇</span>
                   }
@@ -991,34 +986,19 @@
           }
         }
       }
-      @if (catalogueLinkSaved()) {
-        <div class="catalogue-actions">
-          @if (!editing() && !recentlyAdded()) {
-            <button
-              type="button"
-              data-edit-item
-              (click)="startEdit()"
-              [disabled]="editorDataLoading() || editorDataError()"
-              i18n="@@collectionFillDetails"
-            >
-              Fill in details
-            </button>
-          }
-          <button type="button" (click)="returnToItemSummary()" i18n="@@collectionReturnToItem">
-            Return to item
-          </button>
-        </div>
-      }
       @if (
-        !current.archived_at &&
-        !current.deleted_at &&
-        !catalogueLoading() &&
-        (!current.catalogue_item_id || catalogueSearchOpen())
+        !current.archived_at && !current.deleted_at && !catalogueLoading() && catalogueSearchOpen()
       ) {
         <form class="catalogue-search" (ngSubmit)="searchCatalogue()">
-          <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
-            >Search Catalogue manually</label
-          >
+          @if (workspace.demo) {
+            <label for="catalogue-search" i18n="@@itemDemoCatalogueSearch"
+              >Search the demo catalogue</label
+            >
+          } @else {
+            <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
+              >Search Catalogue manually</label
+            >
+          }
           <span class="catalogue-search-row">
             <input
               id="catalogue-search"
@@ -1042,10 +1022,24 @@
             </button>
           </span>
         </form>
+        <div class="catalogue-actions">
+          <button
+            type="button"
+            (click)="cancelCatalogueSearch()"
+            [disabled]="cataloguePending()"
+            i18n="@@cancel"
+          >
+            Cancel
+          </button>
+        </div>
         @if (catalogueSearchPage(); as resultPage) {
           @if (catalogueSearchResults().length) {
             <p role="status" i18n="@@itemCatalogueSearchResultProgress">
               Showing {{ catalogueSearchResults().length }} of {{ resultPage.total }} results
+            </p>
+          } @else if (workspace.demo) {
+            <p role="status" i18n="@@itemDemoCatalogueEmpty">
+              This model may be outside the demo catalogue. You can leave it unlinked.
             </p>
           } @else {
             <p role="status" i18n="@@catalogueSearchEmpty">
@@ -1063,11 +1057,6 @@
                   }
                   <div>
                     <strong>{{ catalogueReferenceLabel(result) }}</strong>
-                    @if (result.primary_image?.content_kind === 'prototype_illustration') {
-                      <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
-                        >Catalogue illustration</span
-                      >
-                    }
                   </div>
                 </div>
                 <button
@@ -1182,35 +1171,36 @@
                   placeholder="1:43, H0, N…"
               /></label>
               <div class="colour-editor-field">
-                <label
-                  ><span i18n="@@colour">Colour</span
-                  ><input name="colour" [(ngModel)]="editable.colour" maxlength="100"
-                /></label>
-                <div class="colour-shade-control">
-                  <span
-                    class="colour-swatch colour-shade-preview"
-                    [style.background-color]="colourStyle(editable.colour, editable.colour_hex)"
-                    aria-hidden="true"
-                  ></span>
-                  <label class="colour-picker-label" for="item-colour-shade">
-                    <span i18n="@@chooseColourShade">Choose shade</span>
-                    <input
-                      id="item-colour-shade"
-                      name="colourHex"
-                      type="color"
-                      [ngModel]="editable.colour_hex ?? colourStyle(editable.colour)"
-                      (ngModelChange)="setColourHex($event)"
-                    />
-                  </label>
+                <div class="colour-editor-controls">
+                  <label for="item-colour-name" i18n="@@colour">Colour</label>
+                  <input
+                    id="item-colour-shade"
+                    name="colourHex"
+                    type="color"
+                    aria-label="Choose shade"
+                    i18n-aria-label="@@chooseColourShade"
+                    [ngModel]="editable.colour_hex ?? colourStyle(editable.colour)"
+                    (ngModelChange)="setColourHex($event)"
+                  />
                   @if (editable.colour_hex) {
-                    <button type="button" (click)="resetColourHex()" i18n="@@resetColourShade">
-                      Reset shade
+                    <button
+                      type="button"
+                      (click)="resetColourHex()"
+                      aria-label="Reset shade"
+                      i18n-aria-label="@@resetColourShade"
+                      title="Reset shade"
+                      i18n-title="@@resetColourShade"
+                    >
+                      <span aria-hidden="true">↺</span>
                     </button>
-                    <small i18n="@@customColourShade">Custom shade</small>
-                  } @else {
-                    <small i18n="@@automaticColourShade">Automatic shade</small>
                   }
                 </div>
+                <input
+                  id="item-colour-name"
+                  name="colour"
+                  [(ngModel)]="editable.colour"
+                  maxlength="100"
+                />
               </div>
               <label
                 ><span i18n="@@articleNumber">Article number</span
@@ -2845,16 +2835,6 @@
                   </button>
                   <button type="button" (click)="openDisposition('gift')" i18n="@@giftAction">
                     Gift
-                  </button>
-                  <button type="button" (click)="openDisposition('lost')" i18n="@@markLostAction">
-                    Mark lost
-                  </button>
-                  <button
-                    type="button"
-                    (click)="openDisposition('disposed')"
-                    i18n="@@disposeAction"
-                  >
-                    Dispose
                   </button>
                   <button
                     type="button"

@@ -701,13 +701,14 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await page.getByRole('button', { name: 'Дополнительные действия с моделью' }).click();
   await expect(page.getByRole('button', { name: 'Добавить событие' })).toBeVisible();
-  await page.getByRole('button', { name: 'Убрать' }).click();
+  await page.getByRole('button', { name: 'Убрать модель', exact: true }).click();
   const removal = page.getByRole('dialog', { name: 'Убрать модель' });
   await removal.getByRole('button', { name: 'Модель больше не у меня' }).click();
   await expect(removal.getByRole('button', { name: 'Продать' })).toBeVisible();
   await expect(removal.getByRole('button', { name: 'Обменять' })).toBeVisible();
   await expect(removal.getByRole('button', { name: 'Подарить' })).toBeVisible();
-  await expect(removal.getByRole('button', { name: 'Отметить потерянной' })).toBeVisible();
+  await expect(removal.getByRole('button', { name: 'Отметить потерянной' })).toHaveCount(0);
+  await expect(removal.getByRole('button', { name: 'Другое выбытие' })).toBeVisible();
   await removal.getByRole('button', { name: 'Закрыть' }).click();
   await expect(page.getByRole('link', { name: 'Моя коллекция' })).toBeVisible();
   const additional = page.locator('details.item-additional');
@@ -1156,7 +1157,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await expect(additional.getByText('Axle repaired')).toBeVisible();
 
   await page.getByRole('button', { name: 'More item actions' }).click();
-  await page.getByRole('button', { name: 'Remove' }).click();
+  await page.getByRole('button', { name: 'Remove model', exact: true }).click();
   await page.getByRole('button', { name: 'I no longer own this model' }).click();
   await page.getByRole('button', { name: 'Sell' }).click();
   const disposition = page.getByRole('dialog');
@@ -1182,7 +1183,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await page.getByRole('button', { name: 'Void disposition and restore ownership' }).click();
   await expect(page.getByText('Sold', { exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'More item actions' }).click();
-  await page.getByRole('button', { name: 'Remove' }).click();
+  await page.getByRole('button', { name: 'Remove model', exact: true }).click();
   const restoredRemoval = page.getByRole('dialog', { name: 'Remove model' });
   await restoredRemoval.getByRole('button', { name: 'I no longer own this model' }).click();
   await expect(restoredRemoval.getByRole('button', { name: 'Sell' })).toBeVisible();

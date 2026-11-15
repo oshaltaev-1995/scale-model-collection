@@ -390,15 +390,17 @@ test('post-Phase-2 visual shade is optional, saved explicitly, and reset to auto
   await page.setViewportSize({ width: 360, height: 800 });
   await mockWorkspace(page);
   await page.goto(`${englishOrigin}/items/${itemId}`);
-  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Edit details', exact: true }).click();
 
   await page.getByLabel('Colour', { exact: true }).fill('Green');
   const picker = page.getByLabel('Choose shade');
   await expect(picker).toHaveAttribute('type', 'color');
   await picker.fill('#123abc');
-  await expect(page.getByText('Custom shade').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reset shade' })).toBeVisible();
   await page.getByRole('button', { name: 'Save item information' }).click();
-  await expect(page.getByRole('status')).toContainText('Overview saved');
+  await expect(page.getByText('Overview saved.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'More item actions' })).toBeFocused();
   await expect(page.locator('.item-summary .colour-swatch')).toHaveCSS(
     'background-color',
     'rgb(18, 58, 188)',
@@ -409,12 +411,15 @@ test('post-Phase-2 visual shade is optional, saved explicitly, and reset to auto
   await expect(card.locator('.colour-value')).toContainText('Green');
   await expect(card.locator('.colour-swatch')).toHaveCSS('background-color', 'rgb(18, 58, 188)');
   await card.getByRole('link', { name: 'Quick captured model' }).click();
-  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Edit details', exact: true }).click();
 
   await page.getByRole('button', { name: 'Reset shade' }).click();
-  await expect(page.getByText('Automatic shade')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reset shade' })).toHaveCount(0);
+  await expect(page.getByLabel('Colour', { exact: true })).toHaveValue('Green');
   await page.getByRole('button', { name: 'Save item information' }).click();
-  await expect(page.getByRole('status')).toContainText('Overview saved');
+  await expect(page.getByText('Overview saved.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'More item actions' })).toBeFocused();
   await expect(page.locator('.item-summary .colour-swatch')).toHaveCSS(
     'background-color',
     'rgb(82, 118, 91)',
@@ -489,7 +494,8 @@ test('P2.9 Item Tags load, create explicitly, assign authoritatively, and wrap o
   await mockWorkspace(page);
   await page.goto(`${englishOrigin}/items/${itemId}`);
   await expect(page.getByLabel('Assigned Tags')).toContainText('Favourite');
-  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Edit details', exact: true }).click();
   const tagsEditor = page.locator('details.edit-disclosure').filter({ hasText: 'Tags' }).first();
   await tagsEditor.locator('summary').first().click();
   await tagsEditor.getByLabel('СССР').check();

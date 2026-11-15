@@ -153,6 +153,8 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly editing = signal(false);
   protected readonly editSection = signal<ItemEditSection>('overview');
   private editReturnFocus: HTMLElement | null = null;
+  private editingFromMenu = false;
+  private editSession = 0;
   protected readonly photoManagement = signal(false);
   protected readonly actionMenuOpen = signal(false);
   protected readonly unsavedDialogOpen = signal(false);
@@ -514,6 +516,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.saving.set(false);
     this.editing.set(false);
     this.editReturnFocus = null;
+    this.editingFromMenu = false;
     this.editSection.set('overview');
     this.photoManagement.set(false);
     this.actionMenuOpen.set(false);
@@ -1451,7 +1454,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.loadCatalogueReference(updated);
           this.loadExchangeState(updated.id);
           this.refreshOwnerImageProjection(updated.id, this.mediaLoadGeneration);
-          this.focusCatalogueControl('catalogue-link-saved');
+          this.focusItemControl('item-action-trigger');
         },
         error: () => {
           if (this.isCurrentEpisode(current.id, generation)) {
@@ -1535,7 +1538,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.catalogueSearchResults.set([...previous, ...added]);
           this.catalogueSearchPage.set(resultPage);
           if (page > 1 && this.document.activeElement?.id === 'catalogue-load-more' && added[0]) {
-            this.focusCatalogueControl(`catalogue-link-${added[0].id}`);
+            this.focusItemControl(`catalogue-link-${added[0].id}`);
           }
         },
         error: () => {
@@ -1586,6 +1589,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.loadCatalogueReference(updated);
           this.loadExchangeState(updated.id);
           this.refreshOwnerImageProjection(updated.id, this.mediaLoadGeneration);
+          if (!this.editing()) this.focusItemControl('item-action-trigger');
         },
         error: () => {
           if (this.isCurrentEpisode(current.id, generation)) {
@@ -1598,17 +1602,22 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected focusCatalogueSearch(): void {
+    const item = this.item();
+    if (!item || item.archived_at || item.deleted_at || this.catalogueLoading()) return;
+    this.actionMenuOpen.set(false);
     this.catalogueSearchOpen.set(true);
     this.catalogueLinkSaved.set(false);
-    this.focusCatalogueControl('catalogue-search');
+    this.focusItemControl('catalogue-search');
   }
 
-  protected returnToItemSummary(): void {
-    this.catalogueLinkSaved.set(false);
-    this.focusCatalogueControl('item-title');
+  protected cancelCatalogueSearch(): void {
+    if (this.cataloguePending()) return;
+    this.closeCatalogueSearch();
+    this.catalogueError.set('');
+    this.focusItemControl('item-action-trigger');
   }
 
-  private focusCatalogueControl(id: string): void {
+  private focusItemControl(id: string): void {
     const itemId = this.routeItemId;
     const generation = this.itemEpisodeGeneration;
     setTimeout(() => {
@@ -2753,6 +2762,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.packagingError.set('');
     this.resetPackagingForm();
     this.packagingBaseline = this.packagingSnapshot();
+    this.finishMenuEdit('packaging');
   }
 
   private resetPackagingForm(): void {
@@ -2772,22 +2782,6 @@ export class ItemPage implements OnInit, OnDestroy {
     this.packagingNotes = '';
   }
 
-  protected hasModelDetails(item: CollectionItem): boolean {
-    return !!(
-      item.model_manufacturer ||
-      item.model_number ||
-      item.issue_number ||
-      item.article_number ||
-      item.scale ||
-      item.colour ||
-      item.condition ||
-      item.production_date ||
-      item.description ||
-      item.category_id ||
-      item.private_notes
-    );
-  }
-
   protected editSectionLabel(): string {
     switch (this.editSection()) {
       case 'acquisition':
@@ -2801,11 +2795,15 @@ export class ItemPage implements OnInit, OnDestroy {
     }
   }
 
-  protected startEdit(section: ItemEditSection = 'overview'): void {
+  protected startEdit(section: ItemEditSection = 'overview', fromMenu = false): void {
     const item = this.item();
     if (!item || item.deleted_at || this.editorDataLoading() || this.editorDataError()) return;
     if (this.editing()) return;
     const generation = this.itemEpisodeGeneration;
+    this.editSession += 1;
+    this.editingFromMenu = fromMenu;
+    this.actionMenuOpen.set(false);
+    this.closeCatalogueSearch();
     this.editReturnFocus =
       this.document.activeElement instanceof HTMLElement &&
       this.document.activeElement !== this.document.body
@@ -2846,7 +2844,6 @@ export class ItemPage implements OnInit, OnDestroy {
 
   private finishCancelEdit(): void {
     const item = this.item();
-    const generation = this.itemEpisodeGeneration;
     if (item) this.draft.set(structuredClone(item));
     this.applyAcquisitionDraft(this.acquisition());
     this.resetPackagingForm();
@@ -2856,24 +2853,43 @@ export class ItemPage implements OnInit, OnDestroy {
     this.tagsStatus.set('');
     this.clearSectionMessages();
     this.clearMessages();
+    this.finishEdit();
+  }
+
+  private finishEdit(): void {
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
+    const trigger = this.editingFromMenu ? null : this.editReturnFocus;
+    this.editReturnFocus = null;
+    this.editingFromMenu = false;
     this.editing.set(false);
     this.resetDraftBaselines();
     setTimeout(() => {
-      if (item && this.isCurrentEpisode(item.id, generation)) {
-        const trigger = this.editReturnFocus;
-        this.editReturnFocus = null;
+      if (this.isCurrentEpisode(itemId, generation) && !this.editing()) {
         (trigger?.isConnected
           ? trigger
-          : this.document.querySelector<HTMLElement>('[data-edit-item]')
+          : this.document.getElementById('item-action-trigger')
         )?.focus();
       }
     });
+  }
+
+  private finishMenuEdit(section: ItemEditSection, session = this.editSession): void {
+    if (
+      session === this.editSession &&
+      this.editingFromMenu &&
+      this.editSection() === section &&
+      !this.hasDirtyDrafts()
+    ) {
+      this.finishEdit();
+    }
   }
 
   protected cancelAcquisitionEdit(): void {
     this.applyAcquisitionDraft(this.acquisition());
     this.acquisitionError.set('');
     this.acquisitionBaseline = this.acquisitionSnapshot();
+    this.finishMenuEdit('acquisition');
   }
 
   protected cancelCharacteristicsEdit(): void {
@@ -2902,12 +2918,14 @@ export class ItemPage implements OnInit, OnDestroy {
     this.tagsError.set('');
     this.tagsStatus.set('');
     this.tagsBaseline = this.tagsSnapshot();
+    this.finishMenuEdit('tags');
   }
 
   protected saveTags(): void {
     const item = this.item();
     if (!item || this.tagsPending()) return;
     const generation = this.itemEpisodeGeneration;
+    const editSession = this.editSession;
     this.tagsPending.set(true);
     this.tagsError.set('');
     this.tagsStatus.set('');
@@ -2926,8 +2944,10 @@ export class ItemPage implements OnInit, OnDestroy {
           this.persistedTagIds.set(ids);
           this.tagDraftIds.set([...ids]);
           this.tagsBaseline = this.tagsSnapshot();
-          this.tagsStatus.set($localize`:@@tagsSaved:Tags saved.`);
+          if (this.editingFromMenu) this.showSaved($localize`:@@tagsSaved:Tags saved.`);
+          else this.tagsStatus.set($localize`:@@tagsSaved:Tags saved.`);
           this.refreshTagDefinitions();
+          this.finishMenuEdit('tags', editSession);
         },
         error: () => {
           if (this.isCurrentEpisode(item.id, generation)) {
@@ -3091,12 +3111,17 @@ export class ItemPage implements OnInit, OnDestroy {
   private openDialog(kind: Exclude<ItemDialog, null>, trigger?: EventTarget | null): void {
     const itemId = this.routeItemId;
     const generation = this.itemEpisodeGeneration;
-    this.dialogReturnFocus =
-      trigger instanceof HTMLElement
-        ? trigger
-        : document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : null;
+    if (this.actionMenuOpen()) {
+      this.dialogReturnFocus = this.document.getElementById('item-action-trigger');
+    } else if (!this.dialog()) {
+      const active = this.document.activeElement;
+      this.dialogReturnFocus =
+        trigger instanceof HTMLElement
+          ? trigger
+          : active instanceof HTMLElement && active !== this.document.body
+            ? active
+            : null;
+    }
     this.actionMenuOpen.set(false);
     this.dialog.set(kind);
     setTimeout(() => {
@@ -3187,7 +3212,7 @@ export class ItemPage implements OnInit, OnDestroy {
       if (this.isCurrentEpisode(itemId, generation)) {
         (target?.isConnected
           ? target
-          : document.querySelector<HTMLElement>('.icon-action')
+          : this.document.getElementById('item-action-trigger')
         )?.focus();
       }
     });
@@ -3222,17 +3247,19 @@ export class ItemPage implements OnInit, OnDestroy {
       this.stayOnItem();
       return;
     }
-    if (this.dialog() && !this.historyActionPending()) this.closeDialog();
-    if (this.photoManagement() && !this.mediaDialogBusy()) this.closePhotoManagement();
+    if (this.dialog()) {
+      if (!this.historyActionPending()) this.closeDialog();
+      return;
+    }
+    if (this.photoManagement()) {
+      if (!this.mediaDialogBusy()) this.closePhotoManagement();
+      return;
+    }
     if (this.actionMenuOpen()) {
-      const itemId = this.routeItemId;
-      const generation = this.itemEpisodeGeneration;
       this.actionMenuOpen.set(false);
-      setTimeout(() => {
-        if (this.isCurrentEpisode(itemId, generation)) {
-          document.querySelector<HTMLElement>('.icon-action')?.focus();
-        }
-      });
+      this.focusItemControl('item-action-trigger');
+    } else if (this.catalogueSearchOpen()) {
+      this.cancelCatalogueSearch();
     }
   }
 
@@ -3244,7 +3271,9 @@ export class ItemPage implements OnInit, OnDestroy {
       const generation = this.itemEpisodeGeneration;
       setTimeout(() => {
         if (this.isCurrentEpisode(itemId, generation)) {
-          document.querySelector<HTMLElement>('.menu button')?.focus();
+          document
+            .querySelector<HTMLElement>('#item-action-disclosure button:not(:disabled)')
+            ?.focus();
         }
       });
     }
@@ -3353,6 +3382,7 @@ export class ItemPage implements OnInit, OnDestroy {
     const draft = this.draft();
     if (!item || !draft || this.saving()) return;
     const generation = this.itemEpisodeGeneration;
+    const editSession = this.editSession;
     const production_date = this.historicalDate(
       this.productionPrecision,
       this.productionStart,
@@ -3432,6 +3462,7 @@ export class ItemPage implements OnInit, OnDestroy {
             this.productionDisplay = savedProduction.display;
           }
           this.showSaved($localize`:@@overviewSaved:Overview saved.`);
+          this.finishMenuEdit('overview', editSession);
           this.clearAddedNotice(item.id);
         },
         error: (reason: unknown) => {
@@ -3498,6 +3529,7 @@ export class ItemPage implements OnInit, OnDestroy {
     const item = this.item();
     if (!item || this.acquisitionPending()) return;
     const generation = this.itemEpisodeGeneration;
+    const editSession = this.editSession;
     const date = this.historicalDate(
       this.acquisitionPrecision,
       this.acquisitionStart,
@@ -3552,6 +3584,7 @@ export class ItemPage implements OnInit, OnDestroy {
           if (hasNewerDraft) this.restoreAcquisitionDraft(newerDraft);
           this.loadTimeline(item.id);
           this.showSaved($localize`:@@acquisitionSaved:Acquisition saved.`);
+          this.finishMenuEdit('acquisition', editSession);
         },
         error: (reason: unknown) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
@@ -3569,6 +3602,7 @@ export class ItemPage implements OnInit, OnDestroy {
     const item = this.item();
     if (!item || this.packagingPending()) return;
     const generation = this.itemEpisodeGeneration;
+    const editSession = this.editSession;
     const acquiredDate = this.historicalDate(
       this.packagingPrecision,
       this.packagingStart,
@@ -3632,6 +3666,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.refreshPackaging(item.id);
           this.loadTimeline(item.id);
           this.showSaved($localize`:@@packagingSaved:Packaging history saved.`);
+          this.finishMenuEdit('packaging', editSession);
         },
         error: (reason: unknown) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
@@ -4186,8 +4221,8 @@ export class ItemPage implements OnInit, OnDestroy {
       sold: $localize`:@@lifecycleSold:Sold`,
       exchanged: $localize`:@@lifecycleExchanged:Exchanged`,
       gifted: $localize`:@@lifecycleGifted:Gifted`,
-      lost: $localize`:@@lifecycleLost:Lost`,
-      disposed: $localize`:@@lifecycleDisposed:Disposed`,
+      lost: $localize`:@@historicalLossStatus:Reported lost`,
+      disposed: $localize`:@@dispositionOther:Other disposition`,
     };
     return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
@@ -4218,6 +4253,7 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected resetColourHex(): void {
     this.draft.update((draft) => (draft ? { ...draft, colour_hex: null } : draft));
+    this.focusItemControl('item-colour-shade');
   }
 
   protected hasRecordedCharacteristics(): boolean {

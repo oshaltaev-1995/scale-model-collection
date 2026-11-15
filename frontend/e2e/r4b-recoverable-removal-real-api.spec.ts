@@ -19,7 +19,8 @@ test('collector removes a mistaken entry, restores it, and stale generation stay
   await login(context);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${englishOrigin}/items/${itemId}`);
-  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Edit details', exact: true }).click();
   await page.locator('.edit-workspace > .section-heading > button').click();
   await page.getByRole('button', { name: 'Add a photo of your model' }).click();
   const finalizedPhoto = page.waitForResponse(
@@ -40,7 +41,7 @@ test('collector removes a mistaken entry, restores it, and stale generation stay
   await page.getByRole('button', { name: 'Done managing' }).click();
   const itemActions = page.getByRole('button', { name: 'More item actions' });
   await itemActions.click();
-  await page.getByRole('button', { name: 'Remove', exact: true }).click();
+  await page.getByRole('button', { name: 'Remove model', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Remove model' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'I no longer own this model' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'I added it by mistake' })).toBeVisible();
@@ -68,7 +69,7 @@ test('collector removes a mistaken entry, restores it, and stale generation stay
   await expect(page.getByRole('heading', { name: 'Remove model' })).toHaveCount(0);
   await expect(itemActions).toBeFocused();
   await itemActions.click();
-  await page.getByRole('button', { name: 'Remove', exact: true }).click();
+  await page.getByRole('button', { name: 'Remove model', exact: true }).click();
   await page.getByRole('button', { name: 'I added it by mistake' }).click();
   const firstDeleteResponse = page.waitForResponse((response) =>
     response.url().endsWith(`/api/v1/items/${itemId}/soft-delete`),
@@ -128,7 +129,7 @@ test('collector removes a mistaken entry, restores it, and stale generation stay
   await page.setViewportSize({ width: 768, height: 850 });
   await setTheme(page, 'light');
   await page.locator('.icon-action').click();
-  await page.getByRole('button', { name: 'Убрать', exact: true }).click();
+  await page.getByRole('button', { name: 'Убрать модель', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Убрать модель' })).toBeVisible();
   await capture(page, '05-remove-choice-ru-light-768.png');
   await page.getByRole('button', { name: 'Я добавил модель по ошибке' }).click();

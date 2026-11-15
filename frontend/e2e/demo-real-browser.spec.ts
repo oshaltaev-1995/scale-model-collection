@@ -202,17 +202,25 @@ test('existing collector pages complete the local demo journey', async ({ page }
   const closeEditor = page.locator('.edit-workspace > .section-heading > button');
   await closeEditor.click();
 
-  const itemRecord = page.locator('.item-record-actions');
+  const itemActions = page.getByRole('button', { name: 'More item actions' });
+  const itemRecord = page.locator('#item-action-disclosure');
+  await itemActions.click();
   await itemRecord.getByRole('button', { name: 'Acquisition', exact: true }).click();
   await page.locator('[name="acquisitionSeller"]').fill('Demo browser test seller');
   await page.locator('[name="acquisitionStart"]').fill('2025-05-07');
   await page.locator('[name="acquisitionPrice"]').fill('15.50');
   await page.locator('[name="acquisitionCurrency"]').fill('EUR');
-  await page.getByRole('button', { name: 'Save acquisition' }).click();
-  await expect(page.locator('[name="acquisitionPrice"]')).toHaveValue('15.5000');
   await capture(page, 'acquisition-en-light-1440');
-  if (await closeEditor.isVisible()) await closeEditor.click();
+  await page.getByRole('button', { name: 'Save acquisition' }).click();
+  await expect(page.getByText('Acquisition saved.', { exact: true })).toBeVisible();
+  await expect(itemActions).toBeFocused();
+  await itemActions.click();
+  await itemRecord.getByRole('button', { name: 'Acquisition', exact: true }).click();
+  await expect(page.locator('[name="acquisitionPrice"]')).toHaveValue('15.5000');
+  await closeEditor.click();
+  await expect(itemActions).toBeFocused();
 
+  await itemActions.click();
   await itemRecord.getByRole('button', { name: 'Tags', exact: true }).click();
   await page.locator('#new-tag-name').fill('Demo browser tag');
   await page.getByRole('button', { name: 'Create Tag', exact: true }).click();
@@ -222,22 +230,25 @@ test('existing collector pages complete the local demo journey', async ({ page }
       .getByLabel('Assigned Tags', { exact: true })
       .getByText('Demo browser tag', { exact: true }),
   ).toBeVisible();
-  if (await closeEditor.isVisible()) await closeEditor.click();
+  await expect(itemActions).toBeFocused();
 
+  await itemActions.click();
   await itemRecord.getByRole('button', { name: 'Packaging', exact: true }).click();
   await page.locator('[name="packagingPresence"]').selectOption('present');
   await page.locator('[name="packagingKind"]').selectOption('original');
   await page.locator('[name="packagingDescription"]').fill('Demo browser original box');
   await page.getByRole('button', { name: 'Save packaging', exact: true }).click();
   await expect(page.getByText('Packaging history saved.', { exact: true })).toBeVisible();
-  if (await closeEditor.isVisible()) await closeEditor.click();
+  await expect(itemActions).toBeFocused();
   await expect(page.getByText('Demo browser original box')).toBeVisible();
 
   const catalogue = manifest.assets.find(({ key }) => key === 'al-60')!;
+  await itemActions.click();
   await page.locator('[data-catalogue-link-action]').click();
   await page.locator('#catalogue-search').fill('IZH-2126');
   await page.locator('form.catalogue-search button[type=submit]').click();
   await page.locator('#catalogue-link-' + catalogue.item_id).click();
+  await expect(itemActions).toBeFocused();
   await expect(page.getByText('Deep purple', { exact: true })).toBeVisible();
   await expect(page.getByText('Private browser-only note')).toBeVisible();
   await expect(page.locator('img.prototype-hero-image')).toBeVisible();
@@ -298,7 +309,7 @@ test('existing collector pages complete the local demo journey', async ({ page }
   await expect(removableCard).toHaveCount(0);
   await wanted
     .getByRole('button', {
-      name: 'Convert Wishlist item ' + wantedItem + ' to an owned item',
+      name: 'Add to collection: ' + wantedItem,
       exact: true,
     })
     .click();
@@ -319,7 +330,7 @@ test('existing collector pages complete the local demo journey', async ({ page }
   await capture(page, 'analytics-updated-en-light-1440');
   await page.goto(itemUrl);
   await page.getByRole('button', { name: 'More item actions', exact: true }).click();
-  await page.getByRole('button', { name: 'Remove', exact: true }).click();
+  await page.getByRole('button', { name: 'Remove model', exact: true }).click();
   await page.getByRole('button', { name: 'I added it by mistake' }).click();
   await page.getByRole('button', { name: 'Move to Recently Deleted', exact: true }).click();
   await demoNav(page).getByRole('link', { name: 'Analytics', exact: true }).click();

@@ -114,13 +114,14 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
 
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.goto(`${englishOrigin}/items/${itemId}`);
-  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Edit details', exact: true }).click();
   await page.getByLabel('Colour', { exact: true }).fill('Terracotta red');
   await page.getByRole('button', { name: 'Save item information' }).click();
   await expect(page.getByRole('status')).toContainText('Overview saved');
   await expectLoadedImage(page.locator('.media-hero'));
   expectCatalogue(await ownerProjection(context, 'detail'));
-  await page.locator('.edit-workspace > .section-heading > button').click();
+  await expect(page.getByRole('button', { name: 'More item actions' })).toBeFocused();
   await page.getByRole('button', { name: 'Add a photo of your model' }).click();
   const validFinalize = page.waitForResponse(
     (response) =>

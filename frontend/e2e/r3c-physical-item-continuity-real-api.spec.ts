@@ -29,7 +29,7 @@ test('first-item status stays in flow beside save feedback and editable details'
   await page.getByRole('button', { name: 'Save', exact: true }).click();
 
   const firstItemStatus = page.getByRole('status').filter({
-    has: page.getByText('Model added', { exact: true }),
+    hasText: /^Model added to “.+”\.$/u,
   });
   await expect(firstItemStatus).toBeVisible();
   await expect
@@ -109,7 +109,8 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   );
   await page.goForward();
   await expect(page.getByRole('heading', { name: 'My R3B physical model' })).toBeVisible();
-  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('button', { name: 'Edit details', exact: true }).click();
   const name = page.getByLabel('Name', { exact: true });
   await expect(name).toBeFocused();
   await name.fill('My R3B physical model — R3C checked');

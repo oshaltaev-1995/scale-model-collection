@@ -12,6 +12,7 @@ from tests.integration.test_catalogue import catalogue_context  # noqa: F401
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_private_media import MemoryStorage
 
+from scale_model_collection.catalogue_media import review_fingerprint
 from scale_model_collection.catalogue_merges import build_merge_preview, execute_catalogue_merge
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
@@ -456,12 +457,10 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
     final_survivor_id = await _create_item(client, headers, manufacturer_id, "Timeline vehicle")
     now = utcnow()
     checksum = b"m" * 32
-    review_fingerprint = b"r" * 32
     selection_fingerprint = b"s" * 32
     private_sentinel = "R2D2C1-PRIVATE-HISTORY-SENTINEL"
     media_id = uuid4()
     rejected_media_id = uuid4()
-    rejected_review_fingerprint = b"j" * 32
     legacy_media_id = uuid4()
     legacy_audit_media_id = uuid4()
     legacy_audit_id = uuid4()
@@ -578,7 +577,6 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
                     rights_confirmed=True,
                     evidence_note=private_sentinel,
                     attribution_required=False,
-                    review_fingerprint=review_fingerprint,
                     sort_order=0,
                     is_primary=False,
                     upload_expires_at=now + timedelta(days=1),
@@ -606,7 +604,6 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
                     rights_declared_at=now,
                     rights_confirmed=True,
                     attribution_required=False,
-                    review_fingerprint=rejected_review_fingerprint,
                     sort_order=1,
                     is_primary=False,
                     upload_expires_at=now + timedelta(days=1),
@@ -683,6 +680,18 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
                 ),
             ]
         )
+        # Pending-review rows require authoritative fingerprints at insert time.
+        pending_candidates = {
+            row.id: row
+            for row in session.new
+            if isinstance(row, CatalogueMedia) and row.id in (media_id, rejected_media_id)
+        }
+        approved_candidate = pending_candidates[media_id]
+        rejected_candidate = pending_candidates[rejected_media_id]
+        approved_review_fingerprint = review_fingerprint(approved_candidate)
+        rejected_review_fingerprint = review_fingerprint(rejected_candidate)
+        approved_candidate.review_fingerprint = approved_review_fingerprint
+        rejected_candidate.review_fingerprint = rejected_review_fingerprint
         await session.flush()
         session.add_all(
             [
@@ -704,7 +713,7 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
         f"/api/v1/catalogue/review/media/{media_id}/approve",
         headers=headers,
         json={
-            "review_fingerprint": review_fingerprint.hex(),
+            "review_fingerprint": approved_review_fingerprint.hex(),
             "reason": "Owner approved exact synthetic bytes before merge.",
         },
     )
@@ -773,7 +782,7 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
             selection_id=selection_id,
             content_sha256=checksum,
             selection_fingerprint=selection_fingerprint,
-            media_review_fingerprint=review_fingerprint,
+            media_review_fingerprint=approved_review_fingerprint,
             canonical_review_fingerprint=b"1" * 32,
             derivative_manifest_fingerprint=b"2" * 32,
             item_facts_fingerprint=b"3" * 32,
@@ -801,7 +810,7 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
             status="published",
             current_step="completed",
             content_sha256=checksum,
-            media_review_fingerprint=review_fingerprint,
+            media_review_fingerprint=approved_review_fingerprint,
             selection_id=selection_id,
             selection_fingerprint=selection_fingerprint,
             decision_id=decision_id,

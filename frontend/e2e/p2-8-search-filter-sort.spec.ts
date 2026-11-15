@@ -218,9 +218,11 @@ test('Collection filters compose, sort direction is explicit, and filtered zero 
   await expect(page.locator('.active-filter-chips button')).toHaveCount(3);
 
   await page.getByRole('tab', { name: 'Former Items' }).click();
-  await page.getByLabel('Lifecycle').selectOption('disposed');
+  const lifecycle = page.getByLabel('Lifecycle');
+  await expect(lifecycle.locator('option[value="lost"], option[value="disposed"]')).toHaveCount(0);
+  await lifecycle.selectOption('sold');
   await page.getByRole('button', { name: 'Apply filters' }).click();
-  await expect.poll(() => requests.at(-1)?.searchParams.get('lifecycle')).toBe('disposed');
+  await expect.poll(() => requests.at(-1)?.searchParams.get('lifecycle')).toBe('sold');
   expect(requests.at(-1)?.searchParams.get('view')).toBe('former');
   expect(requests.at(-1)?.searchParams.get('page')).toBe('1');
 

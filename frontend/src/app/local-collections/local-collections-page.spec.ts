@@ -37,6 +37,7 @@ describe('LocalCollectionsPage native shell', () => {
     listCollections: ReturnType<typeof vi.fn>;
     storageEstimate: ReturnType<typeof vi.fn>;
     listItems: ReturnType<typeof vi.fn>;
+    saveItem: ReturnType<typeof vi.fn>;
     listPhotos: ReturnType<typeof vi.fn>;
     photoBlob: ReturnType<typeof vi.fn>;
     setPrimaryPhoto: ReturnType<typeof vi.fn>;
@@ -52,6 +53,7 @@ describe('LocalCollectionsPage native shell', () => {
       listCollections: vi.fn().mockResolvedValue([]),
       storageEstimate: vi.fn().mockResolvedValue({ usage: 1024, quota: 1024 * 1024 }),
       listItems: vi.fn().mockResolvedValue([]),
+      saveItem: vi.fn().mockImplementation(async (_id, item) => ({ ...item })),
       listPhotos: vi.fn().mockResolvedValue([]),
       photoBlob: vi.fn(),
       setPrimaryPhoto: vi.fn().mockResolvedValue([]),
@@ -163,6 +165,84 @@ describe('LocalCollectionsPage native shell', () => {
     expect(card.textContent).not.toContain('owned');
     expect(card.textContent).not.toContain('— · —');
     expect(card.getAttribute('aria-label')).toContain('Edit Moskvich-408');
+  });
+
+  it('keeps local browser summaries scoped and excludes historical statuses for a new item', async () => {
+    native.isNative = false;
+    storage.listCollections.mockResolvedValue([
+      { id: 'collection-a', name: 'A', description: '', createdAt: '', updatedAt: '' },
+    ]);
+    storage.stats.mockResolvedValue({
+      total: 0,
+      current: 0,
+      duplicate: 0,
+      former: 0,
+      knownPrices: {},
+      unknownPrices: 0,
+    });
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.collection-summary .local-stat-grid > span')?.textContent).toBe(
+      '0items',
+    );
+    root.querySelector<HTMLButtonElement>('.add-item-action')?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const lifecycle = root.querySelector<HTMLSelectElement>('#local-lifecycle')!;
+    expect([...lifecycle.options].map((option) => option.value)).toEqual([
+      'owned',
+      'sold',
+      'exchanged',
+      'gifted',
+    ]);
+  });
+
+  it.each([
+    ['lost', 'Reported lost'],
+    ['disposed', 'Other disposition'],
+  ])('preserves browser-local %s on an ordinary edit', async (lifecycleStatus, label) => {
+    native.isNative = false;
+    const item = { ...localItem('historic-item', 'Historical model'), lifecycleStatus };
+    storage.listCollections.mockResolvedValue([
+      { id: 'collection-a', name: 'A', description: '', createdAt: '', updatedAt: '' },
+    ]);
+    storage.listItems.mockResolvedValue([item]);
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('.local-item-card')?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const lifecycle = root.querySelector<HTMLSelectElement>('#local-lifecycle')!;
+    expect(lifecycle.value).toBe(lifecycleStatus);
+    expect(lifecycle.selectedOptions[0]?.textContent?.trim()).toBe(label);
+    expect([...lifecycle.options].map((option) => option.value)).toEqual([
+      'owned',
+      'sold',
+      'exchanged',
+      'gifted',
+      lifecycleStatus,
+    ]);
+
+    const name = root.querySelector<HTMLInputElement>('#local-name')!;
+    name.value = 'Edited historical model';
+    name.dispatchEvent(new Event('input', { bubbles: true }));
+    name.form?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    expect(storage.saveItem).toHaveBeenCalledWith(
+      'collection-a',
+      expect.objectContaining({ id: item.id, name: name.value, lifecycleStatus }),
+    );
   });
 
   it('restores the selected local collection across localized route recreation', async () => {

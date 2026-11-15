@@ -226,40 +226,32 @@
           </p>
         </app-info-disclosure>
       </div>
-      <div class="stat-grid" data-testid="analytics-state-grid">
-        <article class="primary-state" data-state="curated">
-          <strong>{{ data.overview.state.curated }}</strong
-          ><span i18n="@@curatedItems">Curated items</span>
-        </article>
-        <article class="primary-state" data-state="duplicates">
-          <strong>{{ data.overview.state.duplicates }}</strong
-          ><span i18n="@@duplicates">Duplicates</span>
-        </article>
-        <article class="secondary-state" data-state="sold">
-          <strong>{{ data.overview.state.sold }}</strong
-          ><span i18n="@@lifecycleSold">Sold</span>
-        </article>
-        <article class="secondary-state" data-state="exchanged">
-          <strong>{{ data.overview.state.exchanged }}</strong
-          ><span i18n="@@lifecycleExchanged">Exchanged</span>
-        </article>
-        <article class="secondary-state" data-state="gifted">
-          <strong>{{ data.overview.state.gifted }}</strong
-          ><span i18n="@@lifecycleGifted">Gifted</span>
-        </article>
-        <article class="deemphasized-state" data-state="lost">
-          <strong>{{ data.overview.state.lost }}</strong
-          ><span i18n="@@lifecycleLost">Lost</span>
-        </article>
-        <article class="deemphasized-state" data-state="disposed">
-          <strong>{{ data.overview.state.disposed }}</strong
-          ><span i18n="@@lifecycleDisposed">Disposed</span>
-        </article>
-        <article class="secondary-state" data-state="archived">
-          <strong>{{ data.overview.state.archived }}</strong
-          ><span i18n="@@archivedItems">Archived</span>
-        </article>
-      </div>
+      <dl class="state-metrics" data-testid="analytics-state-grid">
+        <div class="state-metric primary-state" data-state="curated">
+          <dt i18n="@@analyticsMainCollection">Main collection</dt>
+          <dd>{{ data.overview.state.curated }}</dd>
+        </div>
+        <div class="state-metric primary-state" data-state="duplicates">
+          <dt i18n="@@duplicates">Duplicates</dt>
+          <dd>{{ data.overview.state.duplicates }}</dd>
+        </div>
+        <div class="state-metric" data-state="sold">
+          <dt i18n="@@lifecycleSold">Sold</dt>
+          <dd>{{ data.overview.state.sold }}</dd>
+        </div>
+        <div class="state-metric" data-state="exchanged">
+          <dt i18n="@@lifecycleExchanged">Exchanged</dt>
+          <dd>{{ data.overview.state.exchanged }}</dd>
+        </div>
+        <div class="state-metric" data-state="gifted">
+          <dt i18n="@@lifecycleGifted">Gifted</dt>
+          <dd>{{ data.overview.state.gifted }}</dd>
+        </div>
+        <div class="state-metric" data-state="archived">
+          <dt i18n="@@archivedItems">Archived</dt>
+          <dd>{{ data.overview.state.archived }}</dd>
+        </div>
+      </dl>
     </section>
 
     <div class="section-grid">
@@ -273,58 +265,81 @@
             </p>
           </app-info-disclosure>
         </header>
-        <ul class="ranked-list recent-additions">
-          @for (item of data.recent_additions; track item.id) {
+        <ng-template #recentRows let-items>
+          @for (item of items; track item.id) {
             <li>
               <span>
                 <a [routerLink]="workspace.link('/items', item.id)">{{ item.name }}</a>
                 <small>{{ item.collection_name }} · {{ createdAt(item.created_at) }}</small>
               </span>
               @if (item.holding_role === 'duplicate') {
-                <strong i18n="@@duplicates">Duplicates</strong>
+                <strong i18n="@@holdingDuplicate">Duplicate</strong>
               }
             </li>
           } @empty {
             <li class="muted" i18n="@@analyticsNoRecentAdditions">No current items added yet</li>
           }
+        </ng-template>
+        <ul class="ranked-list recent-additions">
+          <ng-container
+            *ngTemplateOutlet="
+              recentRows;
+              context: { $implicit: data.recent_additions.slice(0, 4) }
+            "
+          />
         </ul>
+        @if (data.recent_additions.length > 4) {
+          <details class="recent-disclosure">
+            <summary i18n="@@analyticsMoreRecentAdditions">More recent additions</summary>
+            <ul class="ranked-list recent-additions">
+              <ng-container
+                *ngTemplateOutlet="
+                  recentRows;
+                  context: { $implicit: data.recent_additions.slice(4) }
+                "
+              />
+            </ul>
+          </details>
+        }
       </section>
 
       <section class="panel ui-surface" aria-labelledby="missing-metadata-title">
         <header>
           <h2 id="missing-metadata-title" i18n="@@analyticsMissingMetadata">Missing metadata</h2>
           <app-info-disclosure label="About missing metadata" i18n-label="@@aboutMissingMetadata">
-            <p class="definition">
-              <strong>{{ data.missing_metadata.population_count }}</strong>
-              <span i18n="@@analyticsMissingMetadataDefinition">
-                current owned items assessed, including duplicates. Counts are independent; Former
-                and recently deleted items are excluded. A usable photo is ready and not deleted.
-              </span>
+            <!-- prettier-ignore -->
+            <p i18n="@@analyticsMissingMetadataPopulation">{data.missing_metadata.population_count, plural,
+              one {{{ data.missing_metadata.population_count }} owned item assessed, including duplicates.}
+              other {{{ data.missing_metadata.population_count }} owned items assessed, including duplicates.}
+            }</p>
+            <p i18n="@@analyticsMissingMetadataRules">
+              Counts can overlap. Former and recently deleted items are excluded. A usable photo has
+              finished processing and remains in the collection.
             </p>
           </app-info-disclosure>
         </header>
-        <div class="mini-stats">
+        <dl class="compact-metrics">
           <div>
-            <strong>{{ data.missing_metadata.missing_manufacturer }}</strong
-            ><span i18n="@@analyticsMissingManufacturer">Missing manufacturer</span>
+            <dt i18n="@@analyticsMissingManufacturer">Missing manufacturer</dt>
+            <dd>{{ data.missing_metadata.missing_manufacturer }}</dd>
           </div>
           <div>
-            <strong>{{ data.missing_metadata.missing_scale }}</strong
-            ><span i18n="@@analyticsMissingScale">Missing scale</span>
+            <dt i18n="@@analyticsMissingScale">Missing scale</dt>
+            <dd>{{ data.missing_metadata.missing_scale }}</dd>
           </div>
           <div>
-            <strong>{{ data.missing_metadata.no_acquisition }}</strong
-            ><span i18n="@@analyticsNoAcquisition">No Acquisition</span>
+            <dt i18n="@@analyticsNoAcquisition">No Acquisition</dt>
+            <dd>{{ data.missing_metadata.no_acquisition }}</dd>
           </div>
           <div>
-            <strong>{{ data.missing_metadata.no_usable_photo }}</strong
-            ><span i18n="@@analyticsNoUsablePhoto">No usable photo</span>
+            <dt i18n="@@analyticsNoUsablePhoto">No usable photo</dt>
+            <dd>{{ data.missing_metadata.no_usable_photo }}</dd>
           </div>
-        </div>
+        </dl>
       </section>
     </div>
 
-    <div class="section-grid">
+    <div class="analytics-sections">
       <details class="panel ui-surface analytics-section" open aria-labelledby="acquisition-title">
         <summary>
           <h2 id="acquisition-title" i18n="@@acquisitionAnalytics">Acquisitions</h2>
@@ -360,10 +375,11 @@
           }
         </ul>
         @if (data.acquisitions.purchases_without_recorded_price) {
-          <p>
-            {{ data.acquisitions.purchases_without_recorded_price }}
-            <span i18n="@@purchasesMissingPrice">purchases have no recorded price.</span>
-          </p>
+          <!-- prettier-ignore -->
+          <p class="definition" i18n="@@analyticsPurchasesMissingPriceCount">{data.acquisitions.purchases_without_recorded_price, plural,
+            one {{{ data.acquisitions.purchases_without_recorded_price }} purchase has no recorded price.}
+            other {{{ data.acquisitions.purchases_without_recorded_price }} purchases have no recorded price.}
+          }</p>
         }
       </details>
 
@@ -400,44 +416,57 @@
             <li class="muted" i18n="@@noRecordedProceeds">No recorded sale proceeds</li>
           }
         </ul>
+        @if (data.overview.state.lost || data.overview.state.disposed) {
+          <h3 i18n="@@analyticsOtherLifecycleOutcomes">Other lifecycle outcomes</h3>
+          <dl class="compact-metrics">
+            @if (data.overview.state.lost) {
+              <div>
+                <dt i18n="@@historicalLossStatus">Reported lost</dt>
+                <dd>{{ data.overview.state.lost }}</dd>
+              </div>
+            }
+            @if (data.overview.state.disposed) {
+              <div>
+                <dt i18n="@@dispositionOther">Other disposition</dt>
+                <dd>{{ data.overview.state.disposed }}</dd>
+              </div>
+            }
+          </dl>
+        }
       </details>
-    </div>
 
-    <section class="panel full ui-surface" aria-labelledby="activity-title">
-      <header>
-        <h2 id="activity-title" i18n="@@acquisitionActivity">Acquisition activity</h2>
-      </header>
-      @if (data.acquisitions.by_period.length) {
-        <ol
-          class="bar-chart"
-          aria-label="Acquisitions over time"
-          i18n-aria-label="@@acquisitionsOverTime"
-        >
-          @for (row of data.acquisitions.by_period; track row.period) {
-            <li>
-              <span>{{ periodValue(row.period) }}</span>
-              <div><i [style.width.%]="percentage(row.count)"></i></div>
-              <strong>{{ row.count }}</strong>
-            </li>
-          }
-        </ol>
-      } @else {
-        <p class="empty" i18n="@@noStrictDateActivity">
-          No acquisitions have dates precise enough for this grouping.
-        </p>
-      }
-      @if (data.acquisitions.insufficient_date_count) {
-        <p class="definition">
-          <strong>{{ data.acquisitions.insufficient_date_count }}</strong>
-          <span i18n="@@datesExcludedFromSeries"
-            >records have approximate, ranged or unknown dates and are shown outside strict time
-            series.</span
+      <section class="panel ui-surface" aria-labelledby="activity-title">
+        <header>
+          <h2 id="activity-title" i18n="@@acquisitionActivity">Acquisition activity</h2>
+        </header>
+        @if (data.acquisitions.by_period.length) {
+          <ol
+            class="bar-chart"
+            aria-label="Acquisitions over time"
+            i18n-aria-label="@@acquisitionsOverTime"
           >
-        </p>
-      }
-    </section>
+            @for (row of data.acquisitions.by_period; track row.period) {
+              <li>
+                <span>{{ periodValue(row.period) }}</span>
+                <div><i [style.width.%]="percentage(row.count)"></i></div>
+                <strong>{{ row.count }}</strong>
+              </li>
+            }
+          </ol>
+        } @else {
+          <p class="empty" i18n="@@noStrictDateActivity">
+            No acquisitions have dates precise enough for this grouping.
+          </p>
+        }
+        @if (data.acquisitions.insufficient_date_count) {
+          <!-- prettier-ignore -->
+          <p class="definition" i18n="@@analyticsDatesExcludedCount">{data.acquisitions.insufficient_date_count, plural,
+            one {{{ data.acquisitions.insufficient_date_count }} acquisition is outside the chart because its date is approximate, a range or unknown.}
+            other {{{ data.acquisitions.insufficient_date_count }} acquisitions are outside the chart because their dates are approximate, ranges or unknown.}
+          }</p>
+        }
+      </section>
 
-    <div class="section-grid">
       <details class="panel ui-surface analytics-section" open aria-labelledby="composition-title">
         <summary><h2 id="composition-title" i18n="@@compositionAnalytics">Composition</h2></summary>
         <p class="definition" i18n="@@analyticsPersonalMetadataDefinition">
@@ -575,12 +604,11 @@
           }
         </ul>
         @if (data.valuations.current.insufficient_date_item_count) {
-          <p>
-            {{ data.valuations.current.insufficient_date_item_count }}
-            <span i18n="@@valuationsOutsideTrend"
-              >current valuations have dates too imprecise for the trend.</span
-            >
-          </p>
+          <!-- prettier-ignore -->
+          <p class="definition" i18n="@@analyticsValuationsOutsideTrendCount">{data.valuations.current.insufficient_date_item_count, plural,
+            one {{{ data.valuations.current.insufficient_date_item_count }} current valuation has a date too imprecise for the trend.}
+            other {{{ data.valuations.current.insufficient_date_item_count }} current valuations have dates too imprecise for the trend.}
+          }</p>
         }
         <h3 i18n="@@valuationTrend">Valuation trend</h3>
         <div class="table-scroll" tabindex="0">
@@ -608,9 +636,7 @@
           </table>
         </div>
       </details>
-    </div>
 
-    <div class="section-grid">
       <details class="panel ui-surface analytics-section" open aria-labelledby="categories-title">
         <summary><h2 id="categories-title" i18n="@@categoriesTitle">Categories</h2></summary>
         <app-info-disclosure

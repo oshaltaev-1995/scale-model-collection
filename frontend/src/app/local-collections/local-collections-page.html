@@ -211,7 +211,7 @@
         <h2>{{ collection.name }}</h2>
       </div>
       @if (stats(); as summary) {
-        <div class="stat-grid">
+        <div class="local-stat-grid">
           <span
             ><strong>{{ summary.total }}</strong
             ><small i18n="@@localItemsCountLabel">items</small></span
@@ -426,8 +426,16 @@
                     <option value="owned" i18n="@@owned">Owned</option>
                     <option value="sold" i18n="@@sold">Sold</option>
                     <option value="exchanged" i18n="@@exchanged">Exchanged</option>
-                    <option value="lost" i18n="@@lost">Lost</option>
+                    @if (native.isNative) {
+                      <option value="lost" i18n="@@lost">Lost</option>
+                    }
                     <option value="gifted" i18n="@@gifted">Gifted</option>
+                    @if (!native.isNative && selectedItem()?.lifecycleStatus === 'lost') {
+                      <option value="lost" i18n="@@historicalLossStatus">Reported lost</option>
+                    }
+                    @if (!native.isNative && selectedItem()?.lifecycleStatus === 'disposed') {
+                      <option value="disposed">{{ lifecycleLabel('disposed') }}</option>
+                    }
                   </select>
                 </div>
               </div>

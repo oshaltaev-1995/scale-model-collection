@@ -1292,6 +1292,49 @@ describe('CollectionsPage collection management', () => {
     );
   });
 
+  it('preserves a historical former filter during unrelated edits without offering it as a new filter', async () => {
+    fixture.destroy();
+    routeQuery = { collection: 'second', section: 'former', lifecycle: 'disposed' };
+    api.listItems.mockClear();
+    fixture = TestBed.createComponent(CollectionsPage);
+    page = fixture.componentInstance as unknown as PageHarness;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const lifecycle = (fixture.nativeElement as HTMLElement).querySelector<HTMLSelectElement>(
+      '#filter-lifecycle',
+    )!;
+    expect(lifecycle.value).toBe('disposed');
+    expect(lifecycle.selectedOptions[0]?.textContent?.trim()).toBe('Other disposition');
+    expect([...lifecycle.options].map((option) => option.value)).not.toContain('lost');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'second',
+      expect.objectContaining({ view: 'former', lifecycle: 'disposed' }),
+    );
+
+    page.filterManufacturer = 'Historic studio';
+    page.applyFilters();
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'second',
+      expect.objectContaining({ manufacturer: 'Historic studio', lifecycle: 'disposed' }),
+    );
+    lifecycle.value = '';
+    lifecycle.dispatchEvent(new Event('change', { bubbles: true }));
+    page.applyFilters();
+    fixture.detectChanges();
+    expect([...lifecycle.options].map((option) => option.value)).toEqual([
+      '',
+      'sold',
+      'exchanged',
+      'gifted',
+    ]);
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'second',
+      expect.objectContaining({ lifecycle: undefined }),
+    );
+  });
+
   it('applies advanced navigator filters together, validates currency, and removes chips', () => {
     api.listItems.mockClear();
     page.filterAcquiredFrom = '2020-01-01';

@@ -311,14 +311,14 @@ app-local-collections-page {
   margin-bottom: 0;
 }
 
-.stat-grid {
+.local-stat-grid {
   display: grid;
   gap: 0.45rem;
   grid-template-columns: repeat(3, minmax(6.5rem, 1fr));
   width: min(100%, 34rem);
 }
 
-.stat-grid span {
+.local-stat-grid > span {
   background: var(--smc-surface);
   border: 1px solid var(--smc-border);
   border-radius: 0.75rem;
@@ -327,18 +327,18 @@ app-local-collections-page {
   padding: 0.65rem 0.75rem;
 }
 
-.stat-grid strong {
+.local-stat-grid strong {
   font-size: 1.15rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-.stat-grid small {
+.local-stat-grid small {
   color: var(--smc-muted);
   line-height: 1.25;
 }
 
-.stat-grid .stat-money {
+.local-stat-grid .stat-money {
   grid-column: span 2;
 }
 
@@ -759,7 +759,7 @@ app-local-collections-page button {
   }
 
   .collection-tools,
-  .stat-grid {
+  .local-stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -776,11 +776,11 @@ app-local-collections-page button {
     grid-template-columns: 1fr 1fr;
   }
 
-  .stat-grid {
+  .local-stat-grid {
     width: 100%;
   }
 
-  .stat-grid .stat-money {
+  .local-stat-grid .stat-money {
     grid-column: span 1;
   }
 

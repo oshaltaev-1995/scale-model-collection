@@ -361,8 +361,12 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
       sold: $localize`:@@sold:Sold`,
       exchanged: $localize`:@@exchanged:Exchanged`,
       gifted: $localize`:@@gifted:Gifted`,
-      lost: $localize`:@@lost:Lost`,
-      disposed: $localize`:@@disposed:Disposed`,
+      lost: this.native.isNative
+        ? $localize`:@@lost:Lost`
+        : $localize`:@@historicalLossStatus:Reported lost`,
+      disposed: this.native.isNative
+        ? $localize`:@@disposed:Disposed`
+        : $localize`:@@dispositionOther:Other disposition`,
     };
     return labels[status] ?? $localize`:@@localStatusUnknown:Status not specified`;
   }

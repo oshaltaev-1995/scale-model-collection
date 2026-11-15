@@ -226,7 +226,7 @@ test('phone analytics keeps currencies separate and switches to one collection',
   await expect(page.getByText('items across other recorded values').locator('..')).toContainText(
     '4 items across other recorded values',
   );
-  await expect(page.locator('[data-testid="analytics-state-grid"] article')).toHaveCount(8);
+  await expect(page.getByTestId('analytics-state-grid').locator('[data-state]')).toHaveCount(6);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expectPhase4Accessible(page);
   await capturePhase4(page, 'analytics-desktop-final.png');
@@ -241,14 +241,32 @@ test('phone analytics keeps currencies separate and switches to one collection',
   await page.keyboard.press('Escape');
   await expect(page.getByRole('note')).toHaveCount(0);
   await expect(analyticsInfo).toBeFocused();
-  const acquisitions = page.locator('details').filter({ hasText: 'Acquisitions' }).first();
-  const disclosure = acquisitions.locator('summary');
-  expect((await disclosure.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await disclosure.click();
-  await expect(acquisitions).not.toHaveAttribute('open', '');
+  const sections = page.locator('.analytics-sections > details');
+  const summaries = sections.locator('summary');
+  const sectionCount = await sections.count();
+  expect(sectionCount).toBeGreaterThan(1);
+  expect((await summaries.first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const fullWidth = (await page.locator('.analytics-sections').boundingBox())!.width;
+  const assertFullWidth = async (openCount: number) => {
+    await expect(page.locator('.analytics-sections > details[open]')).toHaveCount(openCount);
+    for (const section of await sections.all()) {
+      expect((await section.boundingBox())!.width).toBeCloseTo(fullWidth, 0);
+    }
+  };
+  await assertFullWidth(sectionCount);
+  for (const summary of await summaries.all()) await summary.click();
+  await assertFullWidth(0);
+  for (const summary of await summaries.all()) {
+    await summary.click();
+    await assertFullWidth(1);
+    await summary.click();
+  }
+  await summaries.first().click();
+  await summaries.last().click();
+  await assertFullWidth(2);
+  for (const summary of (await summaries.all()).slice(1, -1)) await summary.click();
+  await assertFullWidth(sectionCount);
   await expect(page.getByRole('heading', { name: 'Collection state' })).toBeVisible();
-  await disclosure.click();
-  await expect(acquisitions).toHaveAttribute('open', '');
   await capturePhase4(page, 'analytics-expanded-desktop.png');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();

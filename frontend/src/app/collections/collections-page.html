@@ -818,8 +818,11 @@
                   <option value="sold" i18n="@@lifecycleSold">Sold</option>
                   <option value="exchanged" i18n="@@lifecycleExchanged">Exchanged</option>
                   <option value="gifted" i18n="@@lifecycleGifted">Gifted</option>
-                  <option value="lost" i18n="@@lifecycleLost">Lost</option>
-                  <option value="disposed" i18n="@@lifecycleDisposed">Disposed</option>
+                  @if (appliedLifecycle === 'lost' || appliedLifecycle === 'disposed') {
+                    <option [value]="appliedLifecycle">
+                      {{ lifecycleLabel(appliedLifecycle) }}
+                    </option>
+                  }
                 </select>
               </label>
             }

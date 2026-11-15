@@ -157,7 +157,7 @@ test('Analytics and Collections use coherent responsive cards and the authentica
   await mockP213Workspace(page);
 
   await page.goto(`${p213Origin}/analytics`);
-  await expect(page.getByTestId('analytics-state-grid').locator('article')).toHaveCount(8);
+  await expect(page.getByTestId('analytics-state-grid').locator('[data-state]')).toHaveCount(6);
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Apps' })).toBeVisible();
   await captureEvidence(page, 'analytics-desktop-dark');
 

@@ -5,7 +5,8 @@ app-analytics-page {
   width: min(100%, var(--smc-workspace-width));
   .analytics {
     display: grid;
-    gap: 1.5rem;
+    gap: var(--ov-space-4);
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
   }
   .analytics-header h1 {
@@ -168,10 +169,8 @@ app-analytics-page {
     padding: 0.75rem 1rem;
   }
   .state-summary {
-    background: var(--smc-paper-raised);
-    border: 1px solid var(--smc-border);
-    border-radius: 1rem;
-    padding: clamp(1rem, 2vw, 1.25rem);
+    @include data.surface;
+    padding: clamp(0.8rem, 2vw, 1.15rem);
   }
   h2 {
     font-size: 1.25rem;
@@ -184,39 +183,55 @@ app-analytics-page {
     margin: 1.25rem 0 0.5rem;
     text-transform: uppercase;
   }
-  .stat-grid {
+  .state-metrics {
     display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--ov-space-3) var(--ov-space-2);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
   }
-  .stat-grid article {
-    background: var(--smc-surface);
-    border: 1px solid var(--smc-border);
-    border-radius: 0.8rem;
-    display: grid;
-    gap: 0.2rem;
+  .state-metric {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .state-metric,
+  .compact-metrics > div {
     min-width: 0;
-    padding: 1rem;
+    overflow-wrap: anywhere;
   }
-  .stat-grid article.primary-state {
-    background: color-mix(in srgb, var(--smc-accent-soft) 48%, var(--smc-surface));
-    border-color: color-mix(in srgb, var(--smc-accent) 48%, var(--smc-border));
-  }
-  .stat-grid article.deemphasized-state {
-    background: transparent;
-    border-style: dashed;
-  }
-  .stat-grid article.deemphasized-state strong {
+  .state-metric dt,
+  .compact-metrics dt {
     color: var(--smc-muted);
-    font-size: 1.45rem;
+    font-size: var(--ov-text-sm);
   }
-  .stat-grid strong {
+  .state-metric dd,
+  .compact-metrics dd {
     color: var(--smc-graphite);
-    font-size: 1.8rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--ov-weight-bold);
+    margin: 0;
   }
-  .stat-grid span {
-    color: var(--smc-muted);
-    font-size: 0.82rem;
+  .state-metric dd {
+    font-size: 1.6rem;
+  }
+  .state-metric.primary-state dt {
+    color: var(--smc-graphite);
+    font-weight: var(--ov-weight-bold);
+  }
+  .compact-metrics {
+    display: grid;
+    margin: 0;
+  }
+  .compact-metrics > div {
+    align-items: baseline;
+    border-bottom: 1px solid var(--smc-border);
+    display: grid;
+    gap: var(--ov-space-2);
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 0.45rem;
+  }
+  .compact-metrics > div:last-child {
+    border-bottom: 0;
   }
   .definition,
   .muted {
@@ -230,30 +245,34 @@ app-analytics-page {
     gap: 1rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .section-grid:has(> .analytics-section:not([open])) {
+  .analytics-sections {
+    display: grid;
+    gap: var(--ov-space-3);
     grid-template-columns: minmax(0, 1fr);
   }
-  .section-grid:has(> .analytics-section:not([open])) > .analytics-section[open] {
-    width: 100%;
-  }
   .panel {
-    background: var(--smc-surface);
-    border: 1px solid var(--smc-border);
-    border-radius: 1rem;
+    @include data.surface;
     box-shadow: var(--smc-shadow-subtle);
-    min-width: 0;
-    padding: clamp(1rem, 3vw, 1.5rem);
+    padding: clamp(0.8rem, 2vw, 1.15rem);
   }
   .panel > header,
   .analytics-section > summary {
-    align-items: baseline;
+    align-items: center;
     display: flex;
+    gap: var(--ov-space-2);
     justify-content: space-between;
   }
   .panel > header > strong,
   .analytics-section > summary > strong {
     color: var(--smc-graphite);
     font-size: 1.5rem;
+  }
+  .panel > header {
+    justify-content: flex-start;
+    margin-bottom: var(--ov-space-2);
+  }
+  .panel > header h2 {
+    margin: 0;
   }
   .analytics-section > summary {
     border-radius: 0.45rem;
@@ -266,23 +285,23 @@ app-analytics-page {
     display: none;
   }
   .analytics-section > summary::after {
-    align-content: center;
-    border: 1px solid var(--smc-border);
-    border-radius: 50%;
-    color: var(--smc-graphite);
-    content: '⌃';
-    flex: 0 0 1.9rem;
-    font-size: 0.85rem;
-    height: 1.9rem;
-    margin-left: 0.75rem;
-    text-align: center;
+    border: solid currentcolor;
+    border-width: 0 2px 2px 0;
+    content: '';
+    flex: none;
+    height: 0.5rem;
+    margin-inline: 0.35rem 0.25rem;
+    transform: rotate(45deg);
+    width: 0.5rem;
   }
-  .analytics-section:not([open]) > summary::after {
-    content: '⌄';
+  .analytics-section[open] > summary::after {
+    transform: rotate(225deg);
   }
   .analytics-section > summary h2 {
     flex: 1;
     margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .ranked-list,
   .money-list,
@@ -303,9 +322,26 @@ app-analytics-page {
   .ranked-list li span {
     overflow-wrap: anywhere;
   }
+  .recent-additions li {
+    flex-wrap: wrap;
+    gap: 0.25rem var(--ov-space-2);
+  }
   .recent-additions li > span {
     display: grid;
+    flex: 1 1 8rem;
     gap: 0.15rem;
+    min-width: 0;
+  }
+  .recent-disclosure {
+    margin-top: var(--ov-space-2);
+  }
+  .recent-disclosure > summary {
+    align-content: center;
+    border-radius: var(--ov-radius-sm);
+    color: var(--smc-graphite);
+    cursor: pointer;
+    font-weight: var(--ov-weight-bold);
+    min-height: 2.75rem;
   }
   .recent-additions a {
     color: var(--smc-graphite);
@@ -318,7 +354,7 @@ app-analytics-page {
   .recent-additions li > strong {
     color: var(--smc-muted);
     font-size: 0.75rem;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   .money-list,
   .valuation-total {
@@ -397,13 +433,16 @@ app-analytics-page {
     text-align: left;
     white-space: nowrap;
   }
-  .analytics-loading,
-  .empty {
+  .analytics-loading {
     background: var(--smc-surface);
     border: 1px dashed var(--smc-border);
     border-radius: 0.8rem;
-    padding: 2rem;
+    padding: var(--ov-space-4);
     text-align: center;
+  }
+  .empty {
+    color: var(--smc-muted);
+    margin: 0;
   }
   .alert {
     align-items: center;
@@ -443,6 +482,9 @@ app-analytics-page {
     opacity: 1;
   }
   @media (max-width: 62rem) {
+    .state-metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .analytics-filters {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -459,7 +501,7 @@ app-analytics-page {
   @media (max-width: 42rem) {
     .analytics-filters,
     .section-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .scope-control {
       grid-column: auto;
@@ -484,18 +526,6 @@ app-analytics-page {
     .alert button {
       width: 100%;
     }
-    .stat-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .stat-grid article:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
-    .state-summary {
-      margin-inline: 0;
-    }
-    .analytics-section:not([open]) {
-      padding-block: 0.7rem;
-    }
     .bar-chart li {
       grid-template-columns: 4.5rem minmax(3rem, 1fr) 2rem;
     }
@@ -512,7 +542,7 @@ app-analytics-page {
   }
 
   .section-title-with-info {
-    margin-bottom: 1rem;
+    margin-bottom: var(--ov-space-2);
   }
 
   .analytics-section > .section-info {
@@ -530,22 +560,6 @@ app-analytics-page {
     @include data.feedback(info);
   }
 
-  .state-summary,
-  .panel {
-    @include data.surface;
-  }
-
-  .stat-grid article {
-    background: var(--smc-surface-subtle);
-    border: 1px solid var(--smc-border);
-    border-radius: var(--ov-radius-md);
-    padding: 1rem;
-  }
-
-  .analytics-section > summary::after {
-    border-color: var(--smc-border-strong);
-  }
-
   th {
     background: var(--smc-surface-subtle);
     color: var(--smc-muted);
@@ -553,26 +567,5 @@ app-analytics-page {
     font-weight: var(--ov-weight-bold);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-  }
-
-  @media (max-width: 42rem) {
-    .stat-grid article {
-      border: 1px solid var(--smc-border);
-    }
-  }
-
-  .stat-grid article.primary-state {
-    background: color-mix(in srgb, var(--smc-accent-soft) 48%, var(--smc-surface));
-    border-color: color-mix(in srgb, var(--smc-accent) 48%, var(--smc-border));
-  }
-
-  .stat-grid article.deemphasized-state {
-    background: transparent;
-    border-style: dashed;
-  }
-
-  .stat-grid article.deemphasized-state strong {
-    color: var(--smc-muted);
-    font-size: 1.45rem;
   }
 }

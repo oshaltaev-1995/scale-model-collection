@@ -815,15 +815,82 @@ describe('AnalyticsPage', () => {
     expect(harness.routeNativeElement?.textContent).not.toContain('NaN');
   });
 
-  it('distinguishes primary collection state from subdued loss outcomes', async () => {
-    const harness = await createHarness('/analytics');
+  it('keeps historical lifecycle counts distinct from main state and exact disposition events', async () => {
+    const report = analyticsReport();
+    report.overview.state.lost = 2;
+    report.overview.state.disposed = 3;
+    report.dispositions.recorded_count = 2;
+    report.dispositions.by_type = [
+      { key: 'lost', count: 1 },
+      { key: 'other', count: 1 },
+    ];
+    const harness = await createHarness('/analytics', () => of(report));
     const root = harness.routeNativeElement as HTMLElement;
-    expect(root.querySelector('[data-state="curated"]')?.classList).toContain('primary-state');
-    expect(root.querySelector('[data-state="duplicates"]')?.classList).toContain('primary-state');
-    expect(root.querySelector('[data-state="lost"]')?.classList).toContain('deemphasized-state');
-    expect(root.querySelector('[data-state="disposed"]')?.classList).toContain(
-      'deemphasized-state',
-    );
+    const grid = root.querySelector('[data-testid="analytics-state-grid"]')!;
+    expect(
+      [...grid.querySelectorAll('[data-state]')].map((metric) => [
+        metric.getAttribute('data-state'),
+        metric.querySelector('dd')?.textContent,
+      ]),
+    ).toEqual([
+      ['curated', '4'],
+      ['duplicates', '1'],
+      ['sold', '1'],
+      ['exchanged', '0'],
+      ['gifted', '0'],
+      ['archived', '1'],
+    ]);
+    const dispositions = root.querySelector('details[aria-labelledby="disposition-title"]')!;
+    expect(
+      [...dispositions.querySelectorAll('.ranked-list li')].map((row) => row.textContent?.trim()),
+    ).toEqual(['Loss1', 'Other disposition1']);
+    const historic = dispositions.querySelector('.compact-metrics')!;
+    expect([...historic.querySelectorAll('dt, dd')].map((entry) => entry.textContent)).toEqual([
+      'Reported lost',
+      '2',
+      'Other disposition',
+      '3',
+    ]);
     expect(root.querySelector<HTMLElement>('.table-scroll')?.tabIndex).toBe(0);
+  });
+
+  it('shows the four newest rows by default and preserves links to the remaining returned items', async () => {
+    const report = analyticsReport();
+    report.recent_additions = Array.from({ length: 8 }, (_, index) => ({
+      ...report.recent_additions[0],
+      id: `item-${index + 1}`,
+      name: `Recent model ${index + 1}`,
+    }));
+    const harness = await createHarness('/analytics', () => of(report));
+    const root = harness.routeNativeElement as HTMLElement;
+    const recent = root.querySelector('section[aria-labelledby="recent-additions-title"]')!;
+    const initial = recent.querySelectorAll(':scope > ul > li > span > a');
+    expect([...initial].map((link) => link.textContent)).toEqual([
+      'Recent model 1',
+      'Recent model 2',
+      'Recent model 3',
+      'Recent model 4',
+    ]);
+    const overflow = recent.querySelector('details')!;
+    expect(overflow.open).toBe(false);
+    overflow.open = true;
+    expect([...overflow.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '/items/item-5',
+      '/items/item-6',
+      '/items/item-7',
+      '/items/item-8',
+    ]);
+  });
+
+  it('uses singular and plural report sentences for quantitative date and price messages', async () => {
+    const report = analyticsReport();
+    report.acquisitions.insufficient_date_count = 1;
+    report.acquisitions.purchases_without_recorded_price = 2;
+    report.valuations.current.insufficient_date_item_count = 3;
+    const harness = await createHarness('/analytics', () => of(report));
+    const content = harness.routeNativeElement?.textContent;
+    expect(content).toContain('1 acquisition is outside the chart');
+    expect(content).toContain('2 purchases have no recorded price.');
+    expect(content).toContain('3 current valuations have dates too imprecise for the trend.');
   });
 });

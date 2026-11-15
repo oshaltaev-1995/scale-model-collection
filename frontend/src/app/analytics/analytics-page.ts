@@ -1,4 +1,4 @@
-import { Location } from '@angular/common';
+import { Location, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
@@ -40,7 +40,7 @@ interface ParsedAnalyticsState {
 import { WorkspaceScope } from '../core/workspace-scope';
 
 @Component({
-  imports: [FormsModule, InfoDisclosure, RouterLink],
+  imports: [FormsModule, InfoDisclosure, NgTemplateOutlet, RouterLink],
   selector: 'app-analytics-page',
   templateUrl: './analytics-page.html',
 })

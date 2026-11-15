@@ -13,6 +13,7 @@ import type {
 import type { CatalogueItemReference } from '../core/catalogue.service';
 import type { DemoItem, DemoState } from './demo-state';
 import { demoPurchaseAmount } from './demo-analytics';
+import { DEMO_AUTOLEGENDS_SERIES } from './demo-seed';
 
 export const demoError = (status: number, detail: string) =>
   new HttpErrorResponse({ status, error: { detail } });
@@ -596,12 +597,26 @@ function tags(state: DemoState, { method, path, body }: DemoRequest) {
   }
   throw demoUnsupported();
 }
+function wishlistCatalogueSeries(
+  wish: WishlistItem,
+  ref: CatalogueItemReference | undefined,
+): string | null {
+  const series = ref?.series;
+  if (series?.id !== DEMO_AUTOLEGENDS_SERIES.id) return null;
+  // The card can localize a known Catalogue label while the editor keeps the saved value.
+  return wish.series === DEMO_AUTOLEGENDS_SERIES.en || wish.series === DEMO_AUTOLEGENDS_SERIES.ru
+    ? series.name
+    : null;
+}
 function wishlist(
   state: DemoState,
   catalog: CatalogueItemReference[],
   { method, path, body, query }: DemoRequest,
 ) {
   if (method === 'GET' && path.length === 1) {
+    const catalogueById = new Map(catalog.map((item) => [item.id, item]));
+    const reference = (wish: WishlistItem) =>
+      wish.catalogue_item_id ? catalogueById.get(wish.catalogue_item_id) : undefined;
     const page = paginate(
       state.wishlist
         .filter(
@@ -616,21 +631,25 @@ function wishlist(
               w.manufacturer,
               w.model_number,
               w.series,
+              wishlistCatalogueSeries(w, reference(w)),
               w.article_number,
             ),
         )
         .sort((a, b) => b.created_at.localeCompare(a.created_at) || a.id.localeCompare(b.id)),
       query,
     );
-    const catalogueById = new Map(catalog.map((item) => [item.id, item]));
     return {
       ...page,
       items: page.items.map((wish) => {
-        const ref = wish.catalogue_item_id ? catalogueById.get(wish.catalogue_item_id) : undefined;
+        const ref = reference(wish);
         return {
           ...wish,
           catalogue_preview: ref
-            ? { issue_number: ref.issue_number, image: ref.primary_image ?? null }
+            ? {
+                issue_number: ref.issue_number,
+                image: ref.primary_image ?? null,
+                series_name: wishlistCatalogueSeries(wish, ref),
+              }
             : null,
         };
       }),

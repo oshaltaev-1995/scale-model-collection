@@ -2,19 +2,21 @@ import { HttpErrorResponse, HttpRequest, HttpResponse } from '@angular/common/ht
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, of } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
-import { createDemoSeed } from './demo-seed';
+import { createDemoSeed, type DemoLocale } from './demo-seed';
 import { demoHttpInterceptor } from './demo-http';
 import { DEMO_DATABASE, DemoStateStore } from './demo-state';
+import type { CatalogueItemReference } from '../core/catalogue.service';
 import { LocaleService } from '../core/locale.service';
 import type { WishlistPageResult } from '../core/collection.service';
 
 describe('public Demo data boundary', () => {
-  function transport() {
-    const state = createDemoSeed('en');
+  function transport(seedLocale: DemoLocale = 'en') {
+    const state = createDemoSeed(seedLocale);
+    const locale = { current: seedLocale };
     let db = state;
     TestBed.configureTestingModule({
       providers: [
-        { provide: LocaleService, useValue: { current: 'en' } },
+        { provide: LocaleService, useValue: locale },
         {
           provide: DemoStateStore,
           useValue: {
@@ -36,7 +38,7 @@ describe('public Demo data boundary', () => {
           demoHttpInterceptor(new HttpRequest(method, url, body), downstream),
         ),
       );
-    return { send, downstream, state };
+    return { send, downstream, state, locale, snapshot: () => structuredClone(db) };
   }
 
   it('fails closed for private, Owner, unsupported methods and foreign URL paths', async () => {
@@ -161,6 +163,53 @@ describe('public Demo data boundary', () => {
     );
     expect(rows.find((row) => row.id === manual.body!.id)?.catalogue_preview).toBeNull();
     expect(downstream).not.toHaveBeenCalled();
+  });
+
+  it('localizes the confirmed series in Catalogue and Wishlist without editing the saved session', async () => {
+    // Older English demos stored the same Russian series text as these seeded wishes.
+    const { send, state, locale, snapshot } = transport('ru');
+    const seriesId = '9247bf3c-4983-4377-9e6b-b305c685d627';
+    const russian = 'Автолегенды СССР';
+    const english = 'Autolegends of the USSR';
+    const [saved, edited] = state.wishlist.filter((row) => row.series === russian);
+    await send('PATCH', '/api/v1/wishlist/' + edited.id, {
+      name: 'My own wishlist title',
+      series: 'My own series',
+      notes: 'Private demo note',
+    });
+    const before = snapshot();
+
+    for (const [language, seriesName] of [
+      ['en', english],
+      ['ru', russian],
+      ['en', english],
+    ] as const) {
+      locale.current = language;
+      const catalogue = (await send(
+        'GET',
+        '/api/v1/catalogue/items?series_id=' + seriesId,
+      )) as HttpResponse<{ items: CatalogueItemReference[] }>;
+      expect(catalogue.body!.items).toHaveLength(8);
+      expect(catalogue.body!.items.every((row) => row.series?.name === seriesName)).toBe(true);
+
+      const list = (await send('GET', '/api/v1/wishlist')) as HttpResponse<WishlistPageResult>;
+      expect(list.body!.items.find((row) => row.id === saved.id)).toMatchObject({
+        series: russian,
+        catalogue_preview: { series_name: seriesName },
+      });
+      expect(list.body!.items.find((row) => row.id === edited.id)).toMatchObject({
+        name: 'My own wishlist title',
+        series: 'My own series',
+        notes: 'Private demo note',
+        catalogue_preview: { series_name: null },
+      });
+    }
+    const matches = (await send(
+      'GET',
+      '/api/v1/wishlist?q=' + encodeURIComponent(english),
+    )) as HttpResponse<WishlistPageResult>;
+    expect(matches.body!.items.map((row) => row.id)).toContain(saved.id);
+    expect(snapshot()).toEqual(before);
   });
 
   it('fulfils a Wishlist entry with an existing copy and retains that history after a new save', async () => {

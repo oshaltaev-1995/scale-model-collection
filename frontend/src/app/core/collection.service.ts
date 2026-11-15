@@ -478,7 +478,11 @@ export interface WishlistItem {
   notes: string | null;
   target_collection_id: string | null;
   catalogue_item_id: string | null;
-  catalogue_preview?: { issue_number: string | null; image: CataloguePrimaryImage | null } | null;
+  catalogue_preview?: {
+    issue_number: string | null;
+    image: CataloguePrimaryImage | null;
+    series_name?: string | null;
+  } | null;
   state: WishlistState;
   fulfilled_at: string | null;
   fulfilled_collection_item_id: string | null;

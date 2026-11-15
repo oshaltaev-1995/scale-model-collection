@@ -16,6 +16,12 @@ export type DemoLocale = 'en' | 'ru';
 
 export const DEMO_SEED_VERSION = manifest.version;
 
+export const DEMO_AUTOLEGENDS_SERIES = {
+  id: '9247bf3c-4983-4377-9e6b-b305c685d627',
+  en: 'Autolegends of the USSR',
+  ru: 'Автолегенды СССР',
+} as const;
+
 const fixtureDate = '2025-02-01T12:00:00.000Z';
 
 function identity(namespace: number, index: number): string {
@@ -99,9 +105,9 @@ export function demoCatalogue(locale: DemoLocale): CatalogueItemReference[] {
       updated_at: fixtureDate,
     },
     series: {
-      id: '9247bf3c-4983-4377-9e6b-b305c685d627',
+      id: DEMO_AUTOLEGENDS_SERIES.id,
       manufacturer_id: 'b9f200e2-d4dd-4b82-801b-09b131384cfc',
-      name: choose(locale, 'Autolegends of the USSR', 'Автолегенды СССР'),
+      name: DEMO_AUTOLEGENDS_SERIES[locale],
       created_at: fixtureDate,
       updated_at: fixtureDate,
     },

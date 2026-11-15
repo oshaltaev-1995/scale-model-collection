@@ -147,8 +147,8 @@
           @if (wishlistCardMetadata(item); as metadata) {
             <p class="card-metadata">{{ metadata }}</p>
           }
-          @if (item.series) {
-            <p class="card-metadata">{{ item.series }}</p>
+          @if (item.catalogue_preview?.series_name ?? item.series; as seriesName) {
+            <p class="card-metadata">{{ seriesName }}</p>
           }
           @let targetCollection = collectionName(item.target_collection_id);
           @if (

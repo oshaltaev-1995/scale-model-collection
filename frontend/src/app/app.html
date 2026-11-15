@@ -86,7 +86,7 @@
     >
     @if (auth.user()?.is_owner_admin) {
       <a
-        data-nav-icon="catalogue"
+        data-nav-icon="records"
         routerLink="/catalogue/manage"
         routerLinkActive="active"
         ariaCurrentWhenActive="page"
@@ -126,7 +126,7 @@
     }
     @if (auth.user()?.is_owner_admin) {
       <a
-        data-nav-icon="catalogue"
+        data-nav-icon="logos"
         routerLink="/catalogue/logos"
         routerLinkActive="active"
         ariaCurrentWhenActive="page"
@@ -616,15 +616,11 @@
       />
       <span class="sr-only" i18n="@@mobileProductName">OMA VERSTAS</span>
     </a>
-    <nav
-      class="public-desktop-nav"
-      aria-label="Language and appearance"
-      i18n-aria-label="@@publicUtilitiesLabel"
-    >
-      <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>
-      <a routerLink="/apps" i18n="@@navApps">Apps</a>
+    <nav class="public-desktop-nav" aria-label="Public pages" i18n-aria-label="@@publicPages">
       <a routerLink="/login" i18n="@@navLogin">Log in</a>
       <a routerLink="/register" i18n="@@navRegister">Register</a>
+      <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>
+      <a routerLink="/apps" i18n="@@navApps">Apps</a>
       <a
         [href]="locale.url('en')"
         lang="en"
@@ -687,12 +683,12 @@
         </button>
       </div>
       <nav class="public-drawer-links" aria-label="Public pages" i18n-aria-label="@@publicPages">
+        <a routerLink="/login" (click)="closePublicMenu(false)" i18n="@@navLogin">Log in</a>
+        <a routerLink="/register" (click)="closePublicMenu(false)" i18n="@@navRegister">Register</a>
         <a routerLink="/catalogue" (click)="closePublicMenu(false)" i18n="@@navCatalogueBrowse"
           >Catalogue</a
         >
         <a routerLink="/apps" (click)="closePublicMenu(false)" i18n="@@navApps">Apps</a>
-        <a routerLink="/login" (click)="closePublicMenu(false)" i18n="@@navLogin">Log in</a>
-        <a routerLink="/register" (click)="closePublicMenu(false)" i18n="@@navRegister">Register</a>
         <a
           class="public-support-link"
           routerLink="/support-project"

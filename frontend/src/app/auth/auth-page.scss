@@ -338,9 +338,24 @@ nav a {
   }
 }
 
+.auth-public {
+  border-block-start: 1px solid var(--smc-border);
+  padding-block-start: var(--ov-space-3);
+}
+.auth-public h2 {
+  color: var(--smc-text-secondary);
+  font-family: var(--smc-font-ui);
+  font-size: var(--ov-text-sm);
+  margin: 0 0 var(--ov-space-2);
+}
 .auth-public-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
+  gap: var(--ov-space-2);
+}
+.auth-public-actions .button-link {
+  border: 1px solid var(--smc-border-strong);
+  border-radius: var(--ov-radius-sm);
+  min-height: var(--ov-control-height);
+  padding: var(--ov-space-2) var(--ov-space-3);
 }

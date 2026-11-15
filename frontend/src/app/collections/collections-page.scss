@@ -1030,12 +1030,20 @@ app-collections-page {
 
   .role-tabs button {
     background: transparent;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
+    border: 1px solid transparent;
+    border-radius: var(--ov-radius-sm);
     color: var(--smc-muted);
-    min-height: 3.25rem;
-    padding: 0.7rem 0.05rem;
+    min-height: var(--ov-control-height);
+    padding: 0.4rem var(--ov-space-2);
+  }
+
+  .role-tabs button:hover {
+    background: var(--smc-surface-subtle);
+  }
+
+  .role-tabs button:focus-visible {
+    outline: 2px solid var(--smc-focus);
+    outline-offset: -2px;
   }
 
   .role-tabs button strong {
@@ -1049,9 +1057,8 @@ app-collections-page {
   }
 
   .role-tabs button[aria-selected='true'] {
-    background: transparent;
-    border-color: var(--smc-accent);
-    color: var(--brand-link);
+    background: var(--smc-accent-soft);
+    color: var(--smc-accent-strong);
   }
 
   .role-tabs button[aria-selected='true'] strong {

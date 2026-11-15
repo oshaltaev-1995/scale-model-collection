@@ -20,6 +20,9 @@ app-root {
   height: 100dvh;
   overflow-y: auto;
   padding: 1.35rem 1rem 1rem;
+  scrollbar-color: rgb(255 255 255 / 26%) transparent;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
   position: sticky;
   top: 0;
 }
@@ -73,10 +76,7 @@ app-root {
   flex: 1 0 auto;
   margin-top: 0.55rem;
   min-height: 0;
-  overflow-y: visible;
   padding: 0.35rem 0.35rem 1rem;
-  scrollbar-color: rgb(255 255 255 / 18%) transparent;
-  scrollbar-width: thin;
 }
 
 .nav-group {
@@ -153,9 +153,27 @@ app-root {
 [data-nav-icon='contribute'] .nav-icon::before {
   content: '＋';
 }
+[data-nav-icon='records'] .nav-icon::before,
 [data-nav-icon='images'] .nav-icon::before,
-[data-nav-icon='review'] .nav-icon::before {
-  content: '▧';
+[data-nav-icon='review'] .nav-icon::before,
+[data-nav-icon='logos'] .nav-icon::before {
+  background: currentColor;
+  content: '';
+  height: 1.05rem;
+  width: 1.05rem;
+  mask: var(--catalogue-nav-icon) center / contain no-repeat;
+}
+[data-nav-icon='records'] {
+  --catalogue-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6'/%3E%3C/svg%3E");
+}
+[data-nav-icon='images'] {
+  --catalogue-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='m4 17 5-5 4 4 3-3 4 4'/%3E%3Ccircle cx='15.5' cy='8.5' r='1.2'/%3E%3C/svg%3E");
+}
+[data-nav-icon='review'] {
+  --catalogue-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5H5v16h14V5h-4m-6 0V3h6v4H9zM8 13l3 3 5-5'/%3E%3C/svg%3E");
+}
+[data-nav-icon='logos'] {
+  --catalogue-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 8 5v8l-8 5-8-5V8z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
 }
 [data-nav-icon='duplicates'] .nav-icon::before {
   content: '⧉';
@@ -304,9 +322,7 @@ app-root {
 
 .account-copy small {
   color: rgb(255 254 250 / 58%);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .shell-utilities {
@@ -395,9 +411,14 @@ app-root {
   align-items: center;
   display: flex;
   justify-content: space-between;
+  gap: clamp(1rem, 4vw, 3rem);
   margin: 0 auto;
   max-width: 88rem;
   padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+
+.site-header .public-desktop-nav {
+  gap: var(--ov-space-3);
 }
 
 .site-header nav app-theme-selector {

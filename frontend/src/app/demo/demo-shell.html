@@ -1,40 +1,54 @@
 <section class="demo-surface">
   <header class="demo-header">
     <div class="demo-header-main">
-      <a class="demo-brand" routerLink="/demo/collections">
-        <img
-          [src]="
-            theme.effective() === 'dark'
-              ? 'brand/oma-verstas-wordmark-light.svg'
-              : 'brand/oma-verstas-wordmark-dark.svg'
-          "
-          width="2048"
-          height="682"
-          alt=""
-        />
-        <span class="sr-only" i18n="@@applicationBrand">OMA VERSTAS</span>
-      </a>
+      <div class="demo-identity">
+        <a class="demo-brand" routerLink="/demo/collections">
+          <img
+            [src]="
+              theme.effective() === 'dark'
+                ? 'brand/oma-verstas-wordmark-light.svg'
+                : 'brand/oma-verstas-wordmark-dark.svg'
+            "
+            width="2048"
+            height="682"
+            alt=""
+          />
+          <span class="sr-only" i18n="@@applicationBrand">OMA VERSTAS</span>
+        </a>
+        <span class="demo-mode">
+          <strong i18n="@@demoMode">Demo</strong>
+          <app-info-disclosure label="About the demo" i18n-label="@@demoInfoLabel">
+            <p i18n="@@demoOnlyInBrowser">Changes are saved only in this browser.</p>
+            <p i18n="@@demoCatalogueAndPhotos">
+              The demo includes a small selection from the Catalogue. You can add your own photos in
+              a regular account.
+            </p>
+          </app-info-disclosure>
+        </span>
+      </div>
       <div class="demo-tools">
-        <a routerLink="/login">
+        <a class="secondary-button" routerLink="/login">
           @if (auth.user()) {
             <span i18n="@@demoAccountReturn">Back to your account</span>
           } @else {
             <span i18n="@@demoExit">Leave demo</span>
           }
         </a>
-        <button type="button" (click)="confirming.set(true)" i18n="@@demoStartOver">
+        <button
+          class="secondary-button"
+          type="button"
+          (click)="confirming.set(true)"
+          i18n="@@demoStartOver"
+        >
           Start over
         </button>
       </div>
     </div>
-    <p class="demo-notice">
-      <strong i18n="@@demoMode">Demo</strong>
-      @if (store.unavailable()) {
-        <span i18n="@@demoMemoryOnly">Changes last until you close this page.</span>
-      } @else {
-        <span i18n="@@demoOnlyInBrowser">Changes are saved only in this browser.</span>
-      }
-    </p>
+    @if (store.unavailable()) {
+      <p class="demo-notice" role="status" i18n="@@demoMemoryOnly">
+        Changes last until you close this page.
+      </p>
+    }
     @if (store.peerChanges()) {
       <div class="demo-update">
         <span role="status" i18n="@@demoPeerChanges">The demo was updated in another tab.</span>

@@ -3,6 +3,8 @@
 }
 .demo-surface {
   min-width: 0;
+  width: min(100%, var(--smc-workspace-width));
+  margin-inline: auto;
 }
 .demo-header {
   position: sticky;
@@ -14,9 +16,11 @@
   display: grid;
   gap: var(--ov-space-1);
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'brand brand' 'notice notice' 'nav preferences' 'update update';
+  grid-template-areas: 'brand brand' 'nav preferences' 'notice notice' 'update update';
 }
 .demo-header-main,
+.demo-identity,
+.demo-mode,
 .demo-tools,
 .demo-update,
 .demo-nav,
@@ -30,6 +34,7 @@
 .demo-header-main {
   grid-area: brand;
   justify-content: space-between;
+  row-gap: var(--ov-space-2);
 }
 .demo-update {
   grid-area: update;
@@ -50,9 +55,23 @@
   margin: 0;
   font-size: var(--ov-text-sm);
 }
-.demo-notice span {
-  margin-inline-start: var(--ov-space-1);
-  color: var(--smc-muted);
+.demo-mode {
+  gap: 0;
+  color: var(--smc-text-secondary);
+  font-size: var(--ov-text-sm);
+}
+.demo-tools .secondary-button {
+  color: var(--smc-text);
+  background: var(--smc-control-background);
+  border: 1px solid var(--smc-border-strong);
+  border-radius: var(--ov-radius-sm);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+.demo-tools .secondary-button:hover,
+.demo-nav a:hover {
+  background: var(--smc-surface-subtle);
 }
 .demo-nav {
   grid-area: nav;
@@ -72,10 +91,13 @@
   min-height: var(--ov-control-height);
   padding-inline: var(--ov-space-2);
 }
-.demo-nav a[aria-current='page'] {
-  color: var(--smc-control-primary-text);
-  background: var(--smc-control-primary-background);
+.demo-nav a {
   border-radius: var(--ov-radius-sm);
+  text-decoration: none;
+}
+.demo-nav a[aria-current='page'] {
+  color: var(--smc-accent-strong);
+  background: var(--smc-accent-soft);
 }
 .demo-preferences summary {
   cursor: pointer;
@@ -121,7 +143,6 @@
 @media (max-width: 36rem) {
   .demo-header {
     position: relative;
-    grid-template-areas: 'brand brand' 'notice preferences' 'nav nav' 'update update';
   }
   .demo-tools {
     column-gap: var(--ov-space-1);

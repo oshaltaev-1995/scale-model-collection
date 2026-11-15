@@ -8,11 +8,19 @@ import { AuthService } from '../core/auth.service';
 import { LocaleService } from '../core/locale.service';
 import { ThemeService } from '../core/theme.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { ThemeSelector } from '../ui/theme-selector';
 import { DemoStateStore } from './demo-state';
 
 @Component({
-  imports: [DialogFocusDirective, RouterLink, RouterLinkActive, RouterOutlet, ThemeSelector],
+  imports: [
+    DialogFocusDirective,
+    InfoDisclosure,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    ThemeSelector,
+  ],
   selector: 'app-demo-shell',
   templateUrl: './demo-shell.html',
   styleUrl: './demo-shell.scss',

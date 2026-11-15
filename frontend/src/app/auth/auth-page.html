@@ -64,10 +64,6 @@
       @default {
         <p class="eyebrow" i18n="@@loginEyebrow">Collection manager</p>
         <h1 i18n="@@loginTitle">Return to your collection</h1>
-        <div class="auth-public-actions">
-          <a class="button-link primary" routerLink="/demo" i18n="@@demoTry">Try the demo</a>
-          <a routerLink="/catalogue" i18n="@@browseCatalogue">Browse Catalogue</a>
-        </div>
       }
     }
 
@@ -150,6 +146,20 @@
         }
       </button>
     </form>
+
+    @if (mode === 'login') {
+      <section class="auth-public" aria-labelledby="auth-public-heading">
+        <h2 id="auth-public-heading" i18n="@@loginExploreWithoutAccount">
+          Explore without signing in
+        </h2>
+        <div class="auth-public-actions">
+          <a class="button-link" routerLink="/demo" i18n="@@demoTry">Try the demo</a>
+          <a class="button-link" routerLink="/catalogue" i18n="@@browseCatalogue"
+            >Browse Catalogue</a
+          >
+        </div>
+      </section>
+    }
 
     @if (mode === 'verify') {
       <div class="secondary">

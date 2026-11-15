@@ -2,6 +2,7 @@
 
 :host {
   display: block;
+  width: min(100%, var(--smc-workspace-width));
 }
 
 .catalogue-media-page {
@@ -62,6 +63,7 @@ label {
 
 form {
   gap: 1rem;
+  max-width: 44rem;
 }
 
 .field-grid {

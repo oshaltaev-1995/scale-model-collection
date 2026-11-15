@@ -268,6 +268,9 @@ async def test_database_time_expiry_between_validation_and_commit_rolls_back_eve
         action="execute",
         nonce=nonce,
     )
+    baseline = await _authority_counts(r7_database)
+    # Allow the real transaction to reach the barrier before expiry, even on a busy runner.
+    # The barrier below still holds COMMIT until PostgreSQL observes the exact deadline.
     async with r7_database.engine.begin() as connection:
         if expiry == "grant":
             await connection.execute(
@@ -276,19 +279,20 @@ async def test_database_time_expiry_between_validation_and_commit_rolls_back_eve
                     "trg_r7_owner_grant_transition"
                 )
             )
-            await connection.execute(
+            deadline = await connection.scalar(
                 text(
                     "UPDATE r7_owner_recovery_grants SET expires_at = "
-                    "clock_timestamp() + interval '1 second' WHERE id = :row_id"
+                    "clock_timestamp() + interval '6 seconds' WHERE id = :row_id "
+                    "RETURNING expires_at"
                 ),
                 {"row_id": grant.grant_id},
             )
         else:
             column = "idle_expires_at" if expiry == "idle" else "absolute_expires_at"
-            await connection.execute(
+            deadline = await connection.scalar(
                 text(
-                    f"UPDATE sessions SET {column} = clock_timestamp() + interval '1 second' "  # noqa: S608
-                    "WHERE id = :row_id"
+                    f"UPDATE sessions SET {column} = clock_timestamp() + interval '6 seconds' "  # noqa: S608
+                    f"WHERE id = :row_id RETURNING {column}"
                 ),
                 {"row_id": context.session.id},
             )
@@ -300,8 +304,8 @@ async def test_database_time_expiry_between_validation_and_commit_rolls_back_eve
                     "trg_r7_owner_grant_transition"
                 )
             )
+    assert deadline is not None
 
-    baseline = await _authority_counts(r7_database)
     ready, release = asyncio.Event(), asyncio.Event()
     service = R7RecoveryService(
         _BarrierSessions(r7_database.sessions, ready, release),  # type: ignore[arg-type]
@@ -316,13 +320,34 @@ async def test_database_time_expiry_between_validation_and_commit_rolls_back_eve
             nonce=nonce,
         )
     )
-    await asyncio.wait_for(ready.wait(), timeout=10)
-    print(f"R7G3_TRACE EXPIRY body-ready expiry={expiry}")
-    async with r7_database.engine.connect() as connection:
-        await connection.execute(text("SELECT pg_sleep(1.1)"))
-    release.set()
-    with pytest.raises((R7RecoveryError, DBAPIError)):
-        await asyncio.wait_for(task, timeout=10)
+    body_ready = asyncio.create_task(ready.wait())
+    try:
+        completed, _ = await asyncio.wait(
+            {body_ready, task}, timeout=10, return_when=asyncio.FIRST_COMPLETED
+        )
+        if task in completed:
+            await task  # Preserve any setup/validation failure instead of masking it as a timeout.
+            pytest.fail("Authorization completed before the precommit barrier")
+        assert body_ready in completed, "Authorization did not reach the precommit barrier"
+        async with r7_database.engine.connect() as connection:
+            assert await connection.scalar(text("SELECT clock_timestamp()")) < deadline
+            print(f"R7G3_TRACE EXPIRY body-ready expiry={expiry}")
+            await connection.execute(
+                text(
+                    "SELECT pg_sleep(GREATEST("
+                    "EXTRACT(EPOCH FROM (CAST(:deadline AS timestamptz) - clock_timestamp())), 0)"
+                    " + 0.05)"
+                ),
+                {"deadline": deadline},
+            )
+            assert await connection.scalar(text("SELECT clock_timestamp()")) >= deadline
+        release.set()
+        with pytest.raises((R7RecoveryError, DBAPIError)):
+            await asyncio.wait_for(task, timeout=10)
+    finally:
+        body_ready.cancel()
+        task.cancel()
+        await asyncio.gather(body_ready, task, return_exceptions=True)
     print(f"R7G3_TRACE EXPIRY commit-rejected expiry={expiry}")
     assert await _authority_counts(r7_database) == baseline
 

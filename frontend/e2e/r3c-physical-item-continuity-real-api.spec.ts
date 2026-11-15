@@ -136,9 +136,10 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
 
   await page.getByRole('button', { name: 'Save item information' }).click();
   await expect(page.getByText('Overview saved.', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Cancel', exact: true }).first().click();
+  const itemActions = page.getByRole('button', { name: 'More item actions' });
+  await expect(itemActions).toBeFocused();
 
-  await page.getByRole('button', { name: 'More item actions' }).click();
+  await itemActions.click();
   await page.getByRole('button', { name: 'Move to duplicates', exact: true }).click();
   await expect(page.getByText('Holding role updated.', { exact: true })).toBeVisible();
   await expect(page.getByText('Duplicates', { exact: true })).toBeVisible();

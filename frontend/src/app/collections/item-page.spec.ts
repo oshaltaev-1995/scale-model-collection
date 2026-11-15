@@ -1885,6 +1885,27 @@ describe('ItemPage collector view and edit modes', () => {
     expect(state.draft()).toEqual(originalDraft);
   });
 
+  it('announces Tags saves in the workspace that remains visible', async () => {
+    const { fixture } = await render();
+    const root = fixture.nativeElement as HTMLElement;
+    chooseItemAction(fixture, 'Edit details');
+    root
+      .querySelector<HTMLDetailsElement>('.tag-editor')
+      ?.closest('details')
+      ?.setAttribute('open', '');
+    click(fixture, 'Save Tags');
+    expect(root.querySelector('.tag-editor [role="status"]')?.textContent).toContain('Tags saved.');
+    expect(root.querySelector('.item-workspace > .success')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.edit-workspace > .section-heading > button')!.click();
+    fixture.detectChanges();
+
+    chooseItemAction(fixture, 'Tags');
+    click(fixture, 'Save Tags');
+    expect(root.querySelector('.tag-editor')).toBeNull();
+    expect(root.querySelector('.item-workspace > .success')?.textContent).toContain('Tags saved.');
+    await vi.waitFor(() => expect(document.activeElement?.id).toBe('item-action-trigger'));
+  });
+
   it('serializes a valid year intent to canonical API boundaries and restores the action trigger', async () => {
     const { fixture, api } = await render();
     chooseItemAction(fixture, 'Edit details');

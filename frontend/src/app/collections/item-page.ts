@@ -2874,7 +2874,7 @@ export class ItemPage implements OnInit, OnDestroy {
     });
   }
 
-  private finishMenuEdit(section: ItemEditSection, session = this.editSession): void {
+  private finishMenuEdit(section: ItemEditSection, session = this.editSession): boolean {
     if (
       session === this.editSession &&
       this.editingFromMenu &&
@@ -2882,7 +2882,9 @@ export class ItemPage implements OnInit, OnDestroy {
       !this.hasDirtyDrafts()
     ) {
       this.finishEdit();
+      return true;
     }
+    return false;
   }
 
   protected cancelAcquisitionEdit(): void {
@@ -2944,10 +2946,13 @@ export class ItemPage implements OnInit, OnDestroy {
           this.persistedTagIds.set(ids);
           this.tagDraftIds.set([...ids]);
           this.tagsBaseline = this.tagsSnapshot();
-          if (this.editingFromMenu) this.showSaved($localize`:@@tagsSaved:Tags saved.`);
-          else this.tagsStatus.set($localize`:@@tagsSaved:Tags saved.`);
           this.refreshTagDefinitions();
-          this.finishMenuEdit('tags', editSession);
+          const message = $localize`:@@tagsSaved:Tags saved.`;
+          if (this.finishMenuEdit('tags', editSession)) {
+            this.showSaved(message);
+          } else {
+            this.tagsStatus.set(message);
+          }
         },
         error: () => {
           if (this.isCurrentEpisode(item.id, generation)) {

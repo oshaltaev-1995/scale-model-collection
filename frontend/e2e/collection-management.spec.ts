@@ -242,7 +242,7 @@ test('Pixel 7 Russian management keeps keyboard focus, localized state, and acti
   await expect(page.getByLabel('Название коллекции').last()).toBeFocused();
   await page.getByRole('button', { name: 'Отмена' }).click();
 
-  await page.getByRole('button', { name: 'Быстро добавить' }).click();
+  await page.getByRole('button', { name: 'Добавить вручную', exact: true }).click();
   await expect(page.locator('#quick-collection option')).toHaveCount(1);
   await expectNoHorizontalOverflow(page);
 });

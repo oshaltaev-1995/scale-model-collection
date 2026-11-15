@@ -476,6 +476,8 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   const makerPicker = page.getByLabel('Scale-model maker / publisher');
   await makerPicker.fill('Saratov');
   await page.getByRole('option', { name: /Saratov line/ }).click();
+  await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?/u);
+  await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
   const marquePicker = page.getByLabel('Prototype marque');
   await marquePicker.fill('Москвич');
   await page.getByRole('option', { name: /Москвич/ }).click();

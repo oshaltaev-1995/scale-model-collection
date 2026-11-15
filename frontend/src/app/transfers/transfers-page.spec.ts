@@ -4,7 +4,7 @@ import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
-import { CollectionService } from '../core/collection.service';
+import { CollectionService, CollectionSummary } from '../core/collection.service';
 import { CatalogueService } from '../core/catalogue.service';
 import { OnboardingService } from '../core/onboarding.service';
 import {
@@ -183,6 +183,7 @@ describe('TransfersPage import state', () => {
   let oldPoll: Subject<ImportJob>;
   let routeStub: { snapshot: { queryParamMap: ReturnType<typeof convertToParamMap> } };
   let gettingStarted: boolean;
+  let requestedCollection: string | undefined;
   let onboardingStub: { complete: ReturnType<typeof vi.fn> };
   let transfers: {
     listImports: ReturnType<typeof vi.fn>;
@@ -201,10 +202,14 @@ describe('TransfersPage import state', () => {
     vi.useFakeTimers();
     oldPoll = new Subject<ImportJob>();
     gettingStarted = false;
+    requestedCollection = undefined;
     routeStub = {
       snapshot: {
         get queryParamMap() {
-          return convertToParamMap(gettingStarted ? { gettingStarted: 1 } : {});
+          return convertToParamMap({
+            ...(gettingStarted ? { gettingStarted: 1 } : {}),
+            ...(requestedCollection ? { collectionId: requestedCollection } : {}),
+          });
         },
       },
     };
@@ -296,6 +301,52 @@ describe('TransfersPage import state', () => {
     fixture.destroy();
     vi.useRealTimers();
   });
+
+  it.each([
+    ['requested', 'requested', false],
+    ['archived', '', true],
+    ['missing', '', true],
+  ])(
+    'honours the explicitly selected collection import target %s',
+    async (requested, expected, invalid) => {
+      requestedCollection = requested;
+      const collection: CollectionSummary = {
+        id: 'default',
+        name: 'Default collection',
+        description: null,
+        slug: 'default',
+        created_at: '2026-11-12T00:00:00Z',
+        updated_at: '2026-11-12T00:00:00Z',
+        archived_at: null,
+        is_default: true,
+        item_count: 0,
+        duplicate_count: 0,
+      };
+      vi.spyOn(TestBed.inject(CollectionService), 'listCollections').mockReturnValue(
+        of([
+          collection,
+          { ...collection, id: 'requested', name: 'Requested collection', is_default: false },
+          {
+            ...collection,
+            id: 'archived',
+            name: 'Archived collection',
+            archived_at: '2026-11-12',
+            is_default: false,
+          },
+        ]),
+      );
+      fixture.detectChanges();
+      await vi.advanceTimersByTimeAsync(0);
+      fixture.detectChanges();
+      const select = fixture.nativeElement.querySelector(
+        '[name="importCollection"]',
+      ) as HTMLSelectElement;
+      expect(select.value).toBe(expected);
+      expect(
+        fixture.nativeElement.textContent.includes('This collection cannot receive imports'),
+      ).toBe(invalid);
+    },
+  );
 
   it('cancels an older poll when another job is opened or the wizard is closed', async () => {
     const oldJob = importJob('old-job', 'parsing');

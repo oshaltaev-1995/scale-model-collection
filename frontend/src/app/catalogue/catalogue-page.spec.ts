@@ -386,7 +386,7 @@ describe('CataloguePage', () => {
     expect(root.textContent).toContain('Page 2 of 2');
   });
 
-  it('keeps guest browsing public while replacing personal controls with sign-in links', () => {
+  it('asks guests to sign in from a chosen action instead of repeating invitations on cards', () => {
     const auth = TestBed.inject(AuthService) as unknown as {
       user: WritableSignal<Record<string, string> | null>;
     };
@@ -395,8 +395,12 @@ describe('CataloguePage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('#catalogue-ownership')).toBeNull();
-    expect(root.querySelector('a.guest-wishlist-action[href^="/login"]')).not.toBeNull();
-    expect(root.textContent).toContain('Sign in to use Wishlist');
+    expect(root.textContent).not.toContain('Sign in to use Wishlist');
+    (root.querySelector('.wishlist-action') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const prompt = root.querySelector('[role="dialog"]')!;
+    expect(prompt.textContent).toContain('Sign in to use Wishlist');
+    expect(prompt.querySelector('a')?.getAttribute('href')).toMatch(/^\/login\?returnUrl=/);
   });
 
   it('exposes Wishlist state without relying on heart colour alone', () => {
@@ -411,6 +415,80 @@ describe('CataloguePage', () => {
     fixture.detectChanges();
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(button.querySelector('.wishlist-heart')?.textContent).toBe('♥');
+  });
+
+  it('creates one linked copy in the shown collection and keeps browsing available', async () => {
+    const api = TestBed.inject(CollectionService);
+    api.listCollections = vi.fn(() =>
+      of([
+        {
+          id: 'garage',
+          name: 'My Garage',
+          is_default: true,
+          archived_at: null,
+          description: null,
+          slug: 'my-garage',
+          item_count: 0,
+          duplicate_count: 0,
+          created_at: '',
+          updated_at: '',
+        },
+      ]),
+    );
+    api.createItem = vi.fn(() =>
+      of({ id: 'physical-a' } as unknown as import('../core/collection.service').CollectionItem),
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    (
+      root.querySelector('app-catalogue-collect-actions button.primary') as HTMLButtonElement
+    ).click();
+    fixture.detectChanges();
+    const dialog = root.querySelector('[role="dialog"]')!;
+    expect(dialog.querySelector('option[value="garage"]')?.textContent).toContain('My Garage');
+    dialog.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(api.createItem).toHaveBeenCalledExactlyOnceWith('garage', item.name, item.id);
+    expect(dialog.textContent).toContain('Added to My Garage.');
+    expect(dialog.querySelector('a')?.getAttribute('href')).toBe('/items/physical-a?editDetails=1');
+    (dialog.querySelector('.dialog-actions button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(root.querySelector('[role="dialog"]')).toBeNull();
+    expect(root.querySelector('a[href="/catalogue/items/catalogue-a"]')).not.toBeNull();
+    expect(
+      root.querySelector('app-catalogue-collect-actions button.primary')?.textContent,
+    ).toContain('Open my copies');
+  });
+
+  it('discards a pending owned-copy result when the account changes', () => {
+    listItems.mockReturnValueOnce(
+      of({ items: [{ ...item, owned: true }], page: 1, page_size: 24, total: 1 }),
+    );
+    queryParams.next(convertToParamMap({ q: item.name }));
+    const api = TestBed.inject(CatalogueService);
+    const response = new Subject<import('../core/catalogue.service').OwnedCatalogueCopies>();
+    api.listOwnedCopies = vi.fn(() => response);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const primary = () =>
+      root.querySelector<HTMLButtonElement>('app-catalogue-collect-actions button.primary')!;
+    primary().click();
+    fixture.detectChanges();
+    expect(root.querySelector('[role="dialog"]')).not.toBeNull();
+    const auth = TestBed.inject(AuthService) as unknown as {
+      user: WritableSignal<Record<string, string> | null>;
+    };
+    auth.user.set({ id: 'next-viewer' });
+    fixture.detectChanges();
+    response.next({
+      items: [{ id: 'old-private-copy', name: 'Old private name', collection_name: 'old' }],
+      has_more: false,
+    });
+    response.complete();
+    fixture.detectChanges();
+    expect(root.querySelector('[role="dialog"]')).toBeNull();
+    expect(root.textContent).not.toContain('Old private name');
+    expect(primary().textContent).toContain('Add to collection');
   });
 
   it('suppresses a superseded response after a query change', () => {
@@ -455,7 +533,9 @@ describe('CataloguePage', () => {
       (button: HTMLButtonElement) => button.textContent?.trim() === 'Clear filters',
     ) as HTMLButtonElement;
     clear.click();
-    expect(navigate).toHaveBeenCalledWith(['/catalogue']);
+    expect(navigate).toHaveBeenCalledWith(['/catalogue'], {
+      queryParams: { addToCollection: null },
+    });
 
     listItems.mockReturnValueOnce(throwError(() => new Error('synthetic failure')));
     queryParams.next(convertToParamMap({ q: 'failure' }));

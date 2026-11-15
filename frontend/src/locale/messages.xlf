@@ -29857,6 +29857,117 @@
           <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueAboutExpectedPositions" datatype="html">
+        <source>Expected positions: <x id="COUNT" equiv-text="series.expected_item_count"/>.</source>
+      </trans-unit>
+      <trans-unit id="catalogueAboutManufacturer" datatype="html">
+        <source>About this manufacturer</source>
+      </trans-unit>
+      <trans-unit id="catalogueAboutReleasePeriod" datatype="html">
+        <source>Release period: <x id="PERIOD" equiv-text="period"/>.</source>
+      </trans-unit>
+      <trans-unit id="catalogueAboutSeries" datatype="html">
+        <source>About this series</source>
+      </trans-unit>
+      <trans-unit id="catalogueChangeImage" datatype="html">
+        <source>Change image</source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectAddAnother" datatype="html">
+        <source> Add another copy </source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectAddedTitle" datatype="html">
+        <source>Model added</source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectAddedTo" datatype="html">
+        <source> Added to <x id="INTERPOLATION" equiv-text="{{ result.collectionName }}"/>. </source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectChoose" datatype="html">
+        <source>Choose a collection</source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectContinue" datatype="html">
+        <source> Continue browsing </source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectDestination" datatype="html">
+        <source>Collection</source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectFillDetails" datatype="html">
+        <source>Fill in details</source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectLoadCollectionsFailed" datatype="html">
+        <source>Could not load your collections.</source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectLoadCopiesFailed" datatype="html">
+        <source>Could not find your copies.</source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectLoading" datatype="html">
+        <source>Loading…</source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectNoCollections" datatype="html">
+        <source> You need an active collection for this model. </source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectNoCopies" datatype="html">
+        <source> You do not have a current copy of this model. </source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectOpenCopies" datatype="html">
+        <source> Open my copies </source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectSaving" datatype="html">
+        <source>Adding…</source>
+      </trans-unit>
+      <trans-unit id="catalogueMatchingRecordCount" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ total() }}"/> matching records</source>
+      </trans-unit>
+      <trans-unit id="catalogueTrackedSeriesProgress" datatype="html">
+        <source> Collected <x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> checklist positions </source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceFactoryHistory" datatype="html">
+        <source>Factory history</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceFinalizeRejected" datatype="html">
+        <source>The file was transferred. <x id="reason" equiv-text="detail"/> Retry the same save option to finish submitting it.</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRecheckRecovery" datatype="html">
+        <source>This image needs a separate recovery review. You can also upload a different image.</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceUploadAlternative" datatype="html">
+        <source> Upload a different image </source>
+      </trans-unit>
+      <trans-unit id="chooseImportCollection" datatype="html">
+        <source>Choose a collection</source>
+      </trans-unit>
+      <trans-unit id="collectionAddManually" datatype="html">
+        <source> Add manually </source>
+      </trans-unit>
+      <trans-unit id="collectionChooseFromCatalogue" datatype="html">
+        <source> Choose from Catalogue </source>
+      </trans-unit>
+      <trans-unit id="collectionEditDetails" datatype="html">
+        <source>Edit details</source>
+      </trans-unit>
+      <trans-unit id="collectionFillDetails" datatype="html">
+        <source> Fill in details </source>
+      </trans-unit>
+      <trans-unit id="collectionImportList" datatype="html">
+        <source> Import a list </source>
+      </trans-unit>
+      <trans-unit id="collectionModelAdded" datatype="html">
+        <source>Model added</source>
+      </trans-unit>
+      <trans-unit id="collectionModelAddedTo" datatype="html">
+        <source>Added to <x id="INTERPOLATION" equiv-text="{{ target.name }}"/>.</source>
+      </trans-unit>
+      <trans-unit id="collectionMoreAddOptions" datatype="html">
+        <source>Other ways to add</source>
+      </trans-unit>
+      <trans-unit id="collectionReturnToItem" datatype="html">
+        <source> Return to item </source>
+      </trans-unit>
+      <trans-unit id="importTargetUnavailable" datatype="html">
+        <source> This collection cannot receive imports. Choose an active collection. </source>
+      </trans-unit>
+      <trans-unit id="catalogueCollectSignIn" datatype="html">
+        <source>Sign in to add to your collection</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

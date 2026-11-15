@@ -19,36 +19,25 @@
     <p role="status" i18n="@@catalogueSeriesLoading">Loading series…</p>
   } @else if (error()) {
     <p class="inline-error" role="alert">{{ error() }}</p>
+    <div><button type="button" (click)="retry()" i18n="@@retryAction">Retry</button></div>
   } @else if (series(); as row) {
     <app-catalogue-section-header
       [title]="row.series.display_name || row.series.name"
       [logo]="row.series"
+      [details]="seriesDetails(row)"
+      detailsLabel="About this series"
+      i18n-detailsLabel="@@catalogueAboutSeries"
     >
       <p eyebrow class="ui-eyebrow">{{ row.manufacturer.display_name || row.manufacturer.name }}</p>
-      @if (row.series.description) {
-        <p>{{ row.series.description }}</p>
+      <p class="section-count" i18n="@@catalogueSeriesPublishedCount">
+        {{ row.item_count }} published records
+      </p>
+      @if (progress(); as seriesProgress) {
+        <p class="section-count series-progress" i18n="@@catalogueTrackedSeriesProgress">
+          Collected {{ seriesProgress.owned_positions }} of
+          {{ seriesProgress.total_positions }} checklist positions
+        </p>
       }
-      <ul class="taxonomy-facts">
-        <li>{{ releaseStateLabel(row.series.release_state) }}</li>
-        <li>{{ completenessLabel(row.series.catalogue_completeness) }}</li>
-        @if (
-          releasePeriodLabel(
-            row.series.release_start,
-            row.series.release_end,
-            row.series.release_date_precision
-          );
-          as releasePeriod
-        ) {
-          <li><span i18n="@@catalogueReleasePeriod">Release period:</span> {{ releasePeriod }}</li>
-        }
-        @if (
-          row.series.expected_item_count !== null && row.series.expected_item_count !== undefined
-        ) {
-          <li i18n="@@catalogueExpectedComposition">
-            Expected composition: {{ row.series.expected_item_count }}
-          </li>
-        }
-      </ul>
       @if (auth.user()?.is_owner_admin) {
         <app-catalogue-section-actions
           [manufacturerId]="row.manufacturer.id"
@@ -57,34 +46,12 @@
         />
       }
     </app-catalogue-section-header>
-    @if (progress(); as seriesProgress) {
-      <section class="series-progress ui-surface" aria-labelledby="series-progress-title">
-        <div>
-          <p class="ui-eyebrow" i18n="@@catalogueMySeries">My series</p>
-          <h2 id="series-progress-title" i18n="@@catalogueSeriesProgress">
-            {{ seriesProgress.owned_positions }} of {{ seriesProgress.total_positions }} positions
-          </h2>
-          @if (seriesProgress.catalogue_completeness === 'complete') {
-            <p i18n="@@catalogueSeriesMissing">Missing {{ seriesProgress.missing_positions }}</p>
-          } @else {
-            <p i18n="@@catalogueSeriesGrowing">
-              {{ seriesProgress.owned_positions }} of {{ seriesProgress.total_positions }} recorded
-              positions. Catalogue is being expanded.
-            </p>
-          }
-        </div>
-        <progress
-          [value]="seriesProgress.owned_positions"
-          [max]="seriesProgress.total_positions || 1"
-        >
-          {{ seriesProgress.owned_positions }} / {{ seriesProgress.total_positions }}
-        </progress>
-      </section>
-    }
     <section aria-labelledby="series-records-title">
       <div class="section-heading">
         <h2 id="series-records-title" i18n="@@catalogueSeriesComposition">Series composition</h2>
-        <p i18n="@@catalogueSeriesPublishedCount">{{ row.item_count }} published records</p>
+        @if (search || sort !== 'catalogue' || ownership !== 'all') {
+          <p i18n="@@catalogueMatchingRecordCount">{{ total() }} matching records</p>
+        }
       </div>
       <form class="taxonomy-filters ui-surface" (ngSubmit)="applyFilters()">
         <label for="series-search"
@@ -98,7 +65,12 @@
         /></label>
         <label for="series-sort"
           ><span i18n="@@catalogueSortLabel">Order</span
-          ><select id="series-sort" name="seriesSort" [(ngModel)]="sort">
+          ><select
+            id="series-sort"
+            name="seriesSort"
+            [ngModel]="sort"
+            (ngModelChange)="sort = $event; applyFilters()"
+          >
             <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
             <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
             <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
@@ -107,66 +79,33 @@
         @if (auth.user()) {
           <label for="series-ownership"
             ><span i18n="@@catalogueOwnershipFilter">Collection status</span
-            ><select id="series-ownership" name="seriesOwnership" [(ngModel)]="ownership">
+            ><select
+              id="series-ownership"
+              name="seriesOwnership"
+              [ngModel]="ownership"
+              (ngModelChange)="ownership = $event; applyFilters()"
+            >
               <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
               <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
               <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
             </select></label
           >
         }
-        <button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
+        <button class="primary" type="submit" i18n="@@searchAction">Search</button>
       </form>
       <ul class="item-grid">
         @for (item of items(); track item.id) {
           <li>
-            <a [routerLink]="['/catalogue/items', item.id]">
-              <span
-                class="image"
-                appCatalogueGalleryImage
-                #photo="catalogueGalleryImage"
-                [itemId]="item.id"
-                [initialImage]="item.primary_image"
-                [query]="itemsQuery()"
-              ></span>
-              <strong>{{ item.name }}</strong>
-              <small>{{ item.issue_number ? '#' + item.issue_number : item.article_number }}</small>
-            </a>
-            @if (photo.unavailable()) {
-              <button type="button" (click)="photo.retry()" i18n="@@catalogueGalleryRetryImage">
-                Retry image
-              </button>
-            }
-            @if (auth.user()) {
-              <button
-                type="button"
-                class="wishlist-action"
-                [class.active]="item.wishlist_state === 'active'"
-                [disabled]="wishlistBusy().has(item.id)"
-                [attr.aria-pressed]="item.wishlist_state === 'active'"
-                (click)="toggleWishlist(item)"
-              >
-                <span class="wishlist-heart" aria-hidden="true">{{
-                  item.wishlist_state === 'active' ? '♥' : '♡'
-                }}</span>
-                {{ wishlistLabel(item) }}
-              </button>
-            } @else {
-              <a
-                class="wishlist-action guest-wishlist-action"
-                routerLink="/login"
-                [queryParams]="{ returnUrl: '/catalogue/items/' + item.id }"
-                i18n="@@catalogueSignInWishlist"
-                >Sign in to use Wishlist</a
-              >
-            }
+            <app-catalogue-card
+              [item]="item"
+              [query]="itemsQuery()"
+              (created)="refreshAfterCollectionChange()"
+            />
           </li>
         } @empty {
           <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
         }
       </ul>
-      @if (wishlistError()) {
-        <p class="inline-error" role="alert">{{ wishlistError() }}</p>
-      }
       @if (pageCount() > 1) {
         <nav
           class="taxonomy-pagination"

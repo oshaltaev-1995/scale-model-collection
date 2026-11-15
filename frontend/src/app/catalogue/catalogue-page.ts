@@ -17,17 +17,16 @@ import {
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
-import { CollectionService } from '../core/collection.service';
 import { localizedCountNoun } from '../core/localized-count';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
-import { CatalogueGalleryImage } from './catalogue-gallery-image';
+import { CatalogueCard } from './catalogue-card';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 @Component({
   imports: [
-    CatalogueGalleryImage,
+    CatalogueCard,
     CatalogueSectionActions,
     CatalogueSectionHeader,
     FormsModule,
@@ -42,7 +41,6 @@ import { CatalogueSectionHeader } from './catalogue-section-header';
 export class CataloguePage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
-  private readonly collectionsApi = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -50,6 +48,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   private authSubscription?: Subscription;
   private itemsRequest?: Subscription;
   private seriesRequest?: Subscription;
+  private seriesScopeKey?: string;
   private requestGeneration = 0;
 
   protected readonly items = signal<CatalogueItemReference[]>([]);
@@ -65,8 +64,6 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly filtersError = signal('');
   protected readonly paginationFailure = signal(false);
-  protected readonly wishlistBusy = signal(new Set<string>());
-  protected readonly wishlistError = signal('');
   protected readonly total = signal(0);
   protected readonly page = signal(1);
   protected readonly pageSize = 24;
@@ -158,8 +155,13 @@ export class CataloguePage implements OnInit, OnDestroy {
         sort: this.sort === 'catalogue' ? null : this.sort,
         ownership: this.ownership === 'all' ? null : this.ownership,
         page: null,
+        addToCollection: this.route.snapshot.queryParamMap.get('addToCollection'),
       },
     });
+  }
+
+  protected refreshAfterCollectionChange(): void {
+    if (this.ownership !== 'all') this.loadItems();
   }
 
   protected clearFilters(): void {
@@ -174,6 +176,9 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.ownership = 'all';
     void this.router.navigate(
       this.sectionKey ? ['/catalogue/sections', this.sectionKey] : ['/catalogue'],
+      {
+        queryParams: { addToCollection: this.route.snapshot.queryParamMap.get('addToCollection') },
+      },
     );
   }
 
@@ -182,7 +187,7 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.manufacturerGroup = value.startsWith('group:') ? value.slice(6) : '';
     this.presentationGroup = '';
     this.seriesId = '';
-    this.loadSeries(this.manufacturerId || undefined, this.manufacturerGroup || undefined);
+    this.applyFilters();
   }
 
   protected manufacturerOptions(): SearchablePickerOption[] {
@@ -237,12 +242,18 @@ export class CataloguePage implements OnInit, OnDestroy {
     return ['/catalogue'];
   }
 
-  protected catalogueSectionQuery(group: CatalogueManufacturerGroup): { maker: string } | null {
-    return catalogueSectionKey(group.key) ||
+  protected catalogueSectionQuery(group: CatalogueManufacturerGroup): {
+    maker: string | null;
+    addToCollection: string | null;
+  } {
+    const dedicated =
+      catalogueSectionKey(group.key) ||
       group.key.startsWith('manufacturer:') ||
-      group.landing_manufacturer_id
-      ? null
-      : { maker: group.key };
+      group.landing_manufacturer_id;
+    return {
+      maker: dedicated ? null : group.key,
+      addToCollection: this.route.snapshot.queryParamMap.get('addToCollection'),
+    };
   }
 
   protected manufacturerFilterValue(): string {
@@ -296,16 +307,6 @@ export class CataloguePage implements OnInit, OnDestroy {
     return $localize`:@@catalogueResultCount:${count}:INTERPOLATION: Catalogue records`;
   }
 
-  protected itemMeta(item: CatalogueItemReference): string {
-    return [
-      item.series?.display_name || item.series?.name,
-      item.scale?.display_name,
-      item.issue_number ? `#${item.issue_number}` : item.article_number,
-    ]
-      .filter(Boolean)
-      .join(' · ');
-  }
-
   protected hasFilters(): boolean {
     return Boolean(
       this.search.trim() ||
@@ -318,55 +319,6 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.sort !== 'catalogue' ||
       this.ownership !== 'all',
     );
-  }
-
-  protected toggleWishlist(item: CatalogueItemReference): void {
-    if (!this.auth.user()) {
-      void this.router.navigate(['/login'], {
-        queryParams: { returnUrl: this.router.url },
-      });
-      return;
-    }
-    if (this.wishlistBusy().has(item.id)) return;
-    this.wishlistError.set('');
-    this.wishlistBusy.update((value) => new Set(value).add(item.id));
-    const request =
-      item.wishlist_state === 'active' && item.wishlist_item_id
-        ? this.collectionsApi.dismissWishlist(item.wishlist_item_id)
-        : this.collectionsApi.addCatalogueWishlist(item.id);
-    request.pipe(finalize(() => this.finishWishlist(item.id))).subscribe({
-      next: (wishlist) => {
-        this.items.update((rows) =>
-          rows.map((row) =>
-            row.id === item.id
-              ? {
-                  ...row,
-                  wishlist_state: wishlist.state,
-                  wishlist_item_id: wishlist.id,
-                }
-              : row,
-          ),
-        );
-      },
-      error: () =>
-        this.wishlistError.set(
-          $localize`:@@catalogueWishlistError:Could not update this Wishlist item.`,
-        ),
-    });
-  }
-
-  protected wishlistLabel(item: CatalogueItemReference): string {
-    return item.wishlist_state === 'active'
-      ? $localize`:@@catalogueInWishlist:In Wishlist`
-      : $localize`:@@catalogueAddWishlist:Add to Wishlist`;
-  }
-
-  private finishWishlist(itemId: string): void {
-    this.wishlistBusy.update((value) => {
-      const next = new Set(value);
-      next.delete(itemId);
-      return next;
-    });
   }
 
   private loadReferenceData(): void {
@@ -402,10 +354,16 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   private loadSeries(manufacturerId?: string, manufacturerGroup?: string): void {
+    const scopeKey = JSON.stringify([manufacturerId, manufacturerGroup]);
+    if (scopeKey === this.seriesScopeKey) return;
+    this.seriesScopeKey = scopeKey;
     this.seriesRequest?.unsubscribe();
     this.seriesRequest = this.api.listSeries(manufacturerId, manufacturerGroup).subscribe({
       next: (page) => this.series.set(page.items),
-      error: () => this.series.set([]),
+      error: () => {
+        this.seriesScopeKey = undefined;
+        this.series.set([]);
+      },
     });
   }
 

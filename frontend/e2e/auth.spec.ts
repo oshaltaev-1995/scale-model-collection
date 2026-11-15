@@ -524,7 +524,7 @@ test('Quick Add is mobile-safe and switches between collection and duplicates', 
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
   await page.goto(`${origin}/collections`);
-  await page.getByRole('button', { name: 'Quick Add' }).click();
+  await page.getByRole('button', { name: /^(Quick Add|Add manually)$/u }).click();
   await expect(page.getByRole('dialog', { name: 'Add an item' })).toBeVisible();
   await expect(page.getByLabel('Target collection')).toHaveValue(collectionId);
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();

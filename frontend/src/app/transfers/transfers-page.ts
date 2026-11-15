@@ -103,6 +103,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     return job?.sheets.find((sheet) => sheet.name === this.sheetName()) ?? null;
   });
   protected targetCollectionId = '';
+  protected readonly targetUnavailable = signal(false);
   protected readonly sourceFile = signal<File | null>(null);
   protected delimiterMode: CsvDelimiterMode = 'auto';
   protected readonly sheetName = signal('');
@@ -149,9 +150,16 @@ export class TransfersPage implements OnInit, OnDestroy {
       next: (rows) => {
         this.collections.set(rows);
         const preferred = actualDefaultCollection(rows);
-        this.targetCollectionId ||= preferred?.id ?? '';
+        const requestedTarget = this.route.snapshot.queryParamMap.get('collectionId');
+        const activeTarget = activeCollectionChoices(rows).find(
+          (row) => row.id === requestedTarget,
+        );
+        this.targetCollectionId = requestedTarget
+          ? (activeTarget?.id ?? '')
+          : (preferred?.id ?? '');
         this.exportCollectionId ||= preferred?.id ?? '';
-        if (!preferred) {
+        this.targetUnavailable.set(!!requestedTarget && !activeTarget);
+        if (!preferred && !this.targetUnavailable()) {
           this.error.set(
             $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
           );
@@ -177,6 +185,11 @@ export class TransfersPage implements OnInit, OnDestroy {
 
   protected activeCollections(): CollectionSummary[] {
     return activeCollectionChoices(this.collections());
+  }
+
+  protected selectImportCollection(id: string): void {
+    this.targetCollectionId = id;
+    this.targetUnavailable.set(false);
   }
 
   protected reloadJobs(): void {
@@ -381,7 +394,8 @@ export class TransfersPage implements OnInit, OnDestroy {
 
   protected startImport(): void {
     const file = this.sourceFile();
-    if (!file || !this.targetCollectionId) return;
+    if (!file || !this.activeCollections().some((row) => row.id === this.targetCollectionId))
+      return;
     const lowered = file.name.toLocaleLowerCase();
     if (!lowered.endsWith('.xlsx') && !lowered.endsWith('.csv') && !lowered.endsWith('.docx')) {
       this.error.set(

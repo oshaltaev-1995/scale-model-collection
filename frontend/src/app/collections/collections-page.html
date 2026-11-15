@@ -1,5 +1,9 @@
-<section class="workspace">
-  <aside class="storage-mode-note ui-surface" aria-labelledby="server-storage-heading">
+<section class="workspace" [class.first-item-workspace]="showFirstItemChoices()">
+  <aside
+    class="storage-mode-note ui-surface"
+    aria-labelledby="server-storage-heading"
+    [hidden]="showFirstItemChoices()"
+  >
     <div>
       <strong id="server-storage-heading" i18n="@@serverStorageMode"
         >Stored in your OMA VERSTAS account</strong
@@ -45,15 +49,25 @@
         }
       </div>
     </div>
-    <button
-      class="primary"
-      type="button"
-      [disabled]="scopeRecoveryRequired() || activeCollections().length === 0"
-      (click)="openQuickAdd()"
-      i18n="@@quickAdd"
-    >
-      Quick Add
-    </button>
+    @if (!showFirstItemChoices()) {
+      <div class="collection-add">
+        <button
+          class="primary"
+          type="button"
+          [disabled]="!canAddItems()"
+          (click)="openQuickAdd()"
+          i18n="@@quickAdd"
+        >
+          Quick Add
+        </button>
+        @if (canAddItems()) {
+          <details class="collection-add-menu">
+            <summary i18n="@@collectionMoreAddOptions">Other ways to add</summary>
+            <ng-container *ngTemplateOutlet="otherAddOptions" />
+          </details>
+        }
+      </div>
+    }
   </header>
 
   @if (error()) {
@@ -79,8 +93,6 @@
 
   <div class="collection-bar ui-surface">
     <div id="collection" class="collection-selector scope-summary">
-      <span i18n="@@collectionScope">Browse</span>
-      <strong>{{ scopeSummary() }}</strong>
       <span class="sr-only">
         @for (collection of collections(); track collection.id) {
           {{ collection.name }}
@@ -681,7 +693,7 @@
     [attr.aria-labelledby]="activeStateTabId()"
     tabindex="0"
   >
-    <div class="toolbar ui-surface">
+    <div class="toolbar ui-surface" [hidden]="showFirstItemChoices()">
       <div class="toolbar-primary">
         <form class="search" (ngSubmit)="applySearch()">
           <label class="sr-only" for="search" i18n="@@searchItems">Search items</label>
@@ -1144,7 +1156,7 @@
         }
       </div>
     }
-    @if (!loading() && !itemsError()) {
+    @if (!loading() && !itemsError() && !showFirstItemChoices()) {
       <p class="result-count" role="status" aria-live="polite">{{ resultCountLabel() }}</p>
     }
 
@@ -1168,16 +1180,23 @@
         } @else {
           <h2>{{ emptyTitle() }}</h2>
         }
-        @if (!hasAppliedQuery() && (section() === 'collection' || section() === 'duplicate')) {
-          <p i18n="@@emptyItemsBody">Quick Add needs only a name. Details can be added later.</p>
-          <button
-            class="primary"
-            type="button"
-            (click)="showQuickAdd.set(true)"
-            i18n="@@addFirstItem"
-          >
-            Add an item
-          </button>
+        @if (showFirstItemChoices() && canAddItems()) {
+          <div class="empty-actions">
+            <button
+              class="primary"
+              type="button"
+              (click)="openQuickAdd()"
+              i18n="@@collectionAddManually"
+            >
+              Add manually
+            </button>
+            <ng-container *ngTemplateOutlet="otherAddOptions" />
+          </div>
+        }
+        @if (showFirstItemChoices()) {
+          <a class="empty-storage-link" routerLink="/collections/local" i18n="@@useLocalCollection">
+            Use on-device storage
+          </a>
         }
       </div>
     } @else if (!loading() && !itemsError() && view() === 'table') {
@@ -1601,6 +1620,25 @@
   }
 </section>
 
+<ng-template #otherAddOptions>
+  <a
+    class="secondary"
+    routerLink="/catalogue"
+    [queryParams]="selectedId() ? { addToCollection: selectedId() } : {}"
+    i18n="@@collectionChooseFromCatalogue"
+  >
+    Choose from Catalogue
+  </a>
+  <a
+    class="secondary"
+    routerLink="/transfers"
+    [queryParams]="selectedId() ? { collectionId: selectedId() } : {}"
+    i18n="@@collectionImportList"
+  >
+    Import a list
+  </a>
+</ng-template>
+
 @if (showQuickAdd()) {
   <button
     class="scrim"
@@ -1676,7 +1714,7 @@
         @if (quickAddPending()) {
           <span i18n="@@savingItemStatus">Saving item…</span>
         } @else {
-          <span i18n="@@saveAndContinue">Save and add details</span>
+          <span i18n="@@saveAction">Save</span>
         }
       </button>
     </form>

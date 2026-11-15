@@ -8,23 +8,24 @@
     <p role="status" i18n="@@catalogueMakerLoading">Loading manufacturer…</p>
   } @else if (error()) {
     <p class="inline-error" role="alert">{{ error() }}</p>
+    <div><button type="button" (click)="retry()" i18n="@@retryAction">Retry</button></div>
   } @else if (manufacturer(); as detail) {
     <app-catalogue-section-header
       [title]="detail.manufacturer.display_name || detail.manufacturer.name"
       [logo]="detail.manufacturer"
-      [details]="
-        detail.manufacturer.is_catalogue_placeholder && !detail.item_count
-          ? detail.manufacturer.description
-          : null
-      "
+      [details]="detail.manufacturer.description"
+      detailsLabel="About this manufacturer"
+      i18n-detailsLabel="@@catalogueAboutManufacturer"
     >
       <p eyebrow class="ui-eyebrow" i18n="@@catalogueManufacturerEyebrow">
         Scale-model maker / publisher
       </p>
       @if (detail.manufacturer.is_catalogue_placeholder && !detail.item_count) {
         <p class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</p>
-      } @else if (detail.manufacturer.description) {
-        <p>{{ detail.manufacturer.description }}</p>
+      } @else {
+        <p class="section-count" i18n="@@catalogueSeriesPublishedCount">
+          {{ detail.item_count }} published records
+        </p>
       }
       @if (auth.user()?.is_owner_admin) {
         <app-catalogue-section-actions
@@ -40,7 +41,10 @@
         <ul class="taxonomy-cards">
           @for (series of detail.series; track series.id) {
             <li>
-              <a [routerLink]="['/catalogue/series', series.public_slug || series.id]">
+              <a
+                [routerLink]="['/catalogue/series', series.public_slug || series.id]"
+                [queryParams]="{ addToCollection: selectedCollection() }"
+              >
                 @if (series.logo_url) {
                   <span class="series-logo"
                     ><img [src]="series.logo_url" [alt]="series.display_name || series.name"
@@ -71,69 +75,25 @@
         /></label>
         <label for="manufacturer-sort"
           ><span i18n="@@catalogueSortLabel">Order</span
-          ><select id="manufacturer-sort" name="manufacturerSort" [(ngModel)]="sort">
+          ><select
+            id="manufacturer-sort"
+            name="manufacturerSort"
+            [ngModel]="sort"
+            (ngModelChange)="sort = $event; applyFilters()"
+          >
             <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
             <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
             <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
           </select></label
-        ><button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
+        ><button class="primary" type="submit" i18n="@@searchAction">Search</button>
       </form>
       <ul class="item-grid">
         @for (item of items(); track item.id) {
-          <li>
-            <a [routerLink]="['/catalogue/items', item.id]">
-              <span
-                class="image"
-                appCatalogueGalleryImage
-                #photo="catalogueGalleryImage"
-                [itemId]="item.id"
-                [initialImage]="item.primary_image"
-                [query]="itemsQuery()"
-              ></span>
-              <strong>{{ item.name }}</strong>
-              <small>{{
-                item.series?.display_name ||
-                  item.series?.name ||
-                  item.manufacturer.display_name ||
-                  item.manufacturer.name
-              }}</small>
-            </a>
-            @if (photo.unavailable()) {
-              <button type="button" (click)="photo.retry()" i18n="@@catalogueGalleryRetryImage">
-                Retry image
-              </button>
-            }
-            @if (auth.user()) {
-              <button
-                type="button"
-                class="wishlist-action"
-                [class.active]="item.wishlist_state === 'active'"
-                [disabled]="wishlistBusy().has(item.id)"
-                [attr.aria-pressed]="item.wishlist_state === 'active'"
-                (click)="toggleWishlist(item)"
-              >
-                <span class="wishlist-heart" aria-hidden="true">{{
-                  item.wishlist_state === 'active' ? '♥' : '♡'
-                }}</span>
-                {{ wishlistLabel(item) }}
-              </button>
-            } @else {
-              <a
-                class="wishlist-action guest-wishlist-action"
-                routerLink="/login"
-                [queryParams]="{ returnUrl: '/catalogue/items/' + item.id }"
-                i18n="@@catalogueSignInWishlist"
-                >Sign in to use Wishlist</a
-              >
-            }
-          </li>
+          <li><app-catalogue-card [item]="item" [query]="itemsQuery()" /></li>
         } @empty {
           <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
         }
       </ul>
-      @if (wishlistError()) {
-        <p class="inline-error" role="alert">{{ wishlistError() }}</p>
-      }
       @if (pageCount() > 1) {
         <nav
           class="taxonomy-pagination"

@@ -16,5 +16,6 @@ export class CatalogueSectionHeader {
     logo_attribution?: string | null;
   }>();
   readonly details = input<string | null>();
+  readonly detailsLabel = input($localize`:@@moreInformation:More information`);
   protected readonly logoSourceLabel = $localize`:@@catalogueLogoPublicSource:Logo source`;
 }

@@ -47,6 +47,9 @@
 :is(.section-heading, .task-panel) :is(h2, p) {
   margin: 0;
 }
+.replacement-note strong {
+  margin-inline-end: 0.35rem;
+}
 .record-state {
   flex: 0 0 auto;
 }
@@ -151,17 +154,12 @@
   min-width: 0;
 }
 .readiness-details > summary {
-  align-items: center;
   background: var(--smc-surface-subtle);
   border: 1px solid var(--smc-border);
   border-radius: var(--ov-radius-md);
-  cursor: pointer;
-  gap: 0.75rem;
-  justify-content: space-between;
-  padding: 0.8rem 1rem;
-}
-.readiness-details > summary span {
   color: var(--smc-muted);
+  cursor: pointer;
+  padding: 0.8rem 1rem;
 }
 .state-summary {
   display: grid;
@@ -390,6 +388,9 @@
   .technical-panel {
     order: 4;
   }
+  .workspace-history {
+    order: 6;
+  }
   :is(.workspace-main, .upload-form) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -403,23 +404,8 @@
   .readiness-details {
     order: 2;
   }
-  .readiness-details > summary {
-    display: flex;
-  }
-  .readiness-details:not([open]) > .state-summary {
-    display: none;
-  }
   .state-summary {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 54.01rem) {
-  .readiness-details > summary {
-    display: none;
-  }
-  .readiness-details:not([open]) > .state-summary {
-    display: grid;
   }
 }
 

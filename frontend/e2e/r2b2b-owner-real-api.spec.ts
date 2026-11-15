@@ -422,11 +422,16 @@ test('factory-linked canonical selection resumes without a manual re-upload', as
   await page.goto(
     `${englishOrigin}/catalogue/manage/items/${publishedItemId}?candidate=${publishedMediaId}`,
   );
-  const factoryLinkedCandidate = page.getByText('Factory-linked candidate', { exact: true });
-  await expect(factoryLinkedCandidate).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Add image' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Add replacement' })).toHaveCount(1);
-  await factoryLinkedCandidate.scrollIntoViewIfNeeded();
+  await expect(page.locator('.candidate-card')).toHaveCount(2);
+  const technical = page.locator('.technical-panel');
+  const factoryLineage = technical.getByText(/Selected from the factory lineage/u);
+  await expect(factoryLineage).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Add image', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Replace image', exact: true })).toHaveCount(1);
+  await technical.locator('summary').click();
+  await expect(factoryLineage).toBeVisible();
+  await expect(technical.getByText('Factory history', { exact: true })).toBeVisible();
+  await factoryLineage.scrollIntoViewIfNeeded();
   await capture(page, '17-factory-lineage-light-1440.png');
 });
 

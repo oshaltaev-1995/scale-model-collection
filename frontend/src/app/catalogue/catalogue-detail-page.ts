@@ -10,7 +10,6 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
-import { CollectionService } from '../core/collection.service';
 import { conditionLabel } from '../core/condition-label';
 import { localizedCountNoun } from '../core/localized-count';
 import {
@@ -23,9 +22,17 @@ import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
+import { CatalogueCollectActions } from './catalogue-collect-actions';
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, DatePipe, ExchangeMessageDialog, InfoDisclosure, RouterLink],
+  imports: [
+    CatalogueCollectActions,
+    CatalogueMediaPlaceholder,
+    DatePipe,
+    ExchangeMessageDialog,
+    InfoDisclosure,
+    RouterLink,
+  ],
   selector: 'app-catalogue-detail-page',
   styleUrl: './catalogue-detail-page.scss',
   templateUrl: './catalogue-detail-page.html',
@@ -36,7 +43,6 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     localizedCountNoun(count, 'assertion');
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
-  private readonly collectionsApi = inject(CollectionService);
   private readonly exchange = inject(ExchangeService);
   private readonly profiles = inject(PublicProfileService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
@@ -66,8 +72,6 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly offersPageError = signal('');
   protected readonly ownHandle = signal<string | null>(null);
   protected readonly exchangeComposeOffer = signal<PublicExchangeOffer | null>(null);
-  protected readonly wishlistBusy = signal(false);
-  protected readonly wishlistError = signal('');
 
   ngOnInit(): void {
     this.authRequest = this.auth.ensureInitialized().subscribe(() => this.initializePage());
@@ -144,39 +148,6 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
 
   protected openExchangeCompose(offer: PublicExchangeOffer): void {
     if (this.mayProposeExchange(offer)) this.exchangeComposeOffer.set(offer);
-  }
-
-  protected toggleWishlist(): void {
-    const current = this.item();
-    if (!current || this.wishlistBusy()) return;
-    if (!this.auth.user()) {
-      void this.router.navigate(['/login'], {
-        queryParams: { returnUrl: this.router.url },
-      });
-      return;
-    }
-    this.wishlistBusy.set(true);
-    this.wishlistError.set('');
-    const request =
-      current.wishlist_state === 'active' && current.wishlist_item_id
-        ? this.collectionsApi.dismissWishlist(current.wishlist_item_id)
-        : this.collectionsApi.addCatalogueWishlist(current.id);
-    request.pipe(finalize(() => this.wishlistBusy.set(false))).subscribe({
-      next: (wishlist) =>
-        this.item.update((record) =>
-          record
-            ? {
-                ...record,
-                wishlist_state: wishlist.state,
-                wishlist_item_id: wishlist.id,
-              }
-            : record,
-        ),
-      error: () =>
-        this.wishlistError.set(
-          $localize`:@@catalogueWishlistError:Could not update this Wishlist item.`,
-        ),
-    });
   }
 
   protected factLabel(key: string): string {

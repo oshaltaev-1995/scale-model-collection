@@ -148,6 +148,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected readonly failedMediaImages = signal<ReadonlySet<string>>(new Set());
   protected readonly verificationPending = signal(false);
   protected readonly showUpload = signal(false);
+  protected readonly uploadError = signal('');
   protected readonly uploadStage = signal<'idle' | 'uploading' | 'processing'>('idle');
   protected readonly quickPublishDraftConfirmed = signal(false);
   protected readonly confirmRecordPublication = signal(false);
@@ -417,7 +418,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           );
           if (created) {
             this.transitioningCreatedItemId = saved.id;
-            this.showUpload.set(true);
+            this.openUpload();
             void this.router.navigate(['/catalogue/manage/items', saved.id], {
               queryParams: { return: this.returnUrl },
               replaceUrl: true,
@@ -582,12 +583,14 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     return authoringDisplayName(record, this.locale);
   }
 
-  protected mediaEntries(): CatalogueIllustrationMediaHistoryEntry[] {
-    return this.review()?.media_history ?? [];
+  protected catalogueCandidates(): CatalogueIllustrationMediaHistoryEntry[] {
+    return this.review()?.media_history.filter((entry) => entry.source === 'catalogue_media') ?? [];
   }
 
-  protected catalogueCandidates(): CatalogueIllustrationMediaHistoryEntry[] {
-    return this.mediaEntries().filter((entry) => entry.source === 'catalogue_media');
+  protected factoryAttempts(): CatalogueIllustrationMediaHistoryEntry[] {
+    return (
+      this.review()?.media_history.filter((entry) => entry.source === 'illustration_attempt') ?? []
+    );
   }
 
   protected chooseCandidate(entry: CatalogueIllustrationMediaHistoryEntry): void {
@@ -893,6 +896,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       return $localize`:@@catalogueWorkspaceReadOnlyTitle:Read-only review`;
     }
     if (this.quickPublishNeedsReview()) return this.quickPublishStatusLabel();
+    if (this.uploadStage() === 'uploading' && this.nextAction() === 'refresh') {
+      return $localize`:@@catalogueWorkspaceUploadingImage:Uploading image…`;
+    }
     const labels: Record<WorkspaceAction, string> = {
       save: $localize`:@@catalogueWorkspaceNextSave:Save this draft first`,
       upload: $localize`:@@catalogueWorkspaceNextUpload:Add an image`,
@@ -915,6 +921,13 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       return $localize`:@@catalogueWorkspaceReadOnlyBody:You can inspect candidates, evidence and publication readiness. Only an Owner/Admin can change global Catalogue media.`;
     }
     if (this.quickPublishNeedsReview()) return this.quickPublishStatusBody();
+    if (this.uploadStage() === 'uploading' && this.nextAction() === 'refresh') {
+      return $localize`:@@catalogueQuickPublishUploadingBody:Keep this page open until the file transfer finishes. If this is a replacement, the current Catalogue image stays visible.`;
+    }
+    const candidate = this.candidate();
+    if (candidate?.technical_recheck_required && !candidate.technical_recheck_fingerprint) {
+      return $localize`:@@catalogueWorkspaceRecheckRecovery:This image needs a separate recovery review. You can also upload a different image.`;
+    }
     const labels: Record<WorkspaceAction, string> = {
       save: $localize`:@@catalogueWorkspaceNextSaveBody:Create the stable draft before uploading rights-documented media.`,
       upload: $localize`:@@catalogueWorkspaceNextUploadBody:Choose a photograph or illustration and add its source information.`,
@@ -962,6 +975,12 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     return labels[blocker] ?? blocker.replaceAll('_', ' ');
   }
 
+  protected openUpload(): void {
+    if (this.showUpload()) return;
+    this.uploadEntryPending = true;
+    this.showUpload.set(true);
+  }
+
   protected selectFile(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0] ?? null;
     if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
@@ -969,18 +988,20 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.selectedFile = null;
     this.clientRequestId = null;
     this.transferredSubmission = null;
-    this.error.set('');
+    this.uploadError.set('');
     if (!file) return;
     try {
       this.uploadMediaType(file);
     } catch {
-      this.error.set(
+      this.uploadError.set(
         $localize`:@@catalogueWorkspaceInvalidFileType:Choose a JPEG, PNG or WebP image.`,
       );
       return;
     }
     if (file.size > 20 * 1024 * 1024) {
-      this.error.set($localize`:@@catalogueMediaErrorTooLarge:This image is larger than 20 MiB.`);
+      this.uploadError.set(
+        $localize`:@@catalogueMediaErrorTooLarge:This image is larger than 20 MiB.`,
+      );
       return;
     }
     this.selectedFile = file;
@@ -993,6 +1014,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected uploadDisabledReason(mode: UploadMode = 'candidate'): string {
+    if (this.transferredSubmission && mode !== this.transferredSubmission.mode) {
+      return $localize`:@@catalogueWorkspaceUploadModeChanged:Continue with the original save option, or choose the file again to start a new upload.`;
+    }
     if (!this.selectedFile) return $localize`:@@catalogueWorkspaceChooseFile:Choose an image file.`;
     if (!this.contentKind) {
       return $localize`:@@catalogueWorkspaceChooseImageType:Choose whether this is a photograph or an illustration.`;
@@ -1037,22 +1061,27 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected async uploadCandidate(mode: UploadMode = 'candidate'): Promise<void> {
     const file = this.selectedFile;
     const contentKind = this.contentKind;
-    if (!file || !contentKind || !this.itemId || this.uploadDisabledReason(mode) || this.busy()) {
+    if (
+      !this.isOwner() ||
+      !file ||
+      !contentKind ||
+      !this.itemId ||
+      this.uploadDisabledReason(mode) ||
+      this.busy()
+    ) {
       return;
     }
     const generation = this.viewGeneration;
     const itemId = this.itemId;
     let finalizing = false;
     this.startMutation();
+    this.uploadError.set('');
     this.uploadStage.set('uploading');
     try {
-      const idempotencyKey = this.clientRequestId ?? crypto.randomUUID();
+      const transferred = this.transferredSubmission;
+      const idempotencyKey = transferred?.operation ?? this.clientRequestId ?? crypto.randomUUID();
       this.clientRequestId = idempotencyKey;
       const declaration = this.mediaDeclaration();
-      const transferred = this.transferredSubmission;
-      if (transferred && (transferred.operation !== idempotencyKey || transferred.mode !== mode)) {
-        throw new Error('CATALOGUE_MEDIA_UPLOAD_MODE_CHANGED');
-      }
       const quick =
         !transferred && mode === 'quick_publish'
           ? await firstValueFrom(
@@ -1130,15 +1159,21 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     } catch (reason) {
       if (!this.isCurrentView(generation, itemId)) return;
       this.uploadStage.set('idle');
-      this.error.set(
-        reason instanceof Error && reason.message === 'CATALOGUE_MEDIA_UPLOAD_MODE_CHANGED'
-          ? $localize`:@@catalogueWorkspaceUploadModeChanged:Continue with the original save option, or choose the file again to start a new upload.`
-          : reason instanceof HttpErrorResponse && reason.status > 0
-            ? this.media.errorMessage(reason)
-            : finalizing
-              ? $localize`:@@catalogueWorkspaceFinalizeFailed:The file was transferred, but submission could not be confirmed. Retry the same save option.`
-              : $localize`:@@catalogueWorkspaceUploadFailed:The image transfer could not be completed. Check storage availability and try again.`,
-      );
+      const transferred = finalizing && this.transferredSubmission !== null;
+      if (reason instanceof HttpErrorResponse && reason.status > 0) {
+        const detail = this.media.errorMessage(reason);
+        this.uploadError.set(
+          transferred
+            ? $localize`:@@catalogueWorkspaceFinalizeRejected:The file was transferred. ${detail}:reason: Retry the same save option to finish submitting it.`
+            : detail,
+        );
+      } else {
+        this.uploadError.set(
+          transferred
+            ? $localize`:@@catalogueWorkspaceFinalizeFailed:The file was transferred, but submission could not be confirmed. Retry the same save option.`
+            : $localize`:@@catalogueWorkspaceUploadFailed:The image transfer could not be completed. Check storage availability and try again.`,
+        );
+      }
     } finally {
       if (this.isCurrentView(generation, itemId)) this.busy.set(false);
     }
@@ -1927,6 +1962,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   private resetUploadForm(): void {
+    this.uploadError.set('');
     if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
     this.filePreviewUrl = '';
     this.selectedFile = null;

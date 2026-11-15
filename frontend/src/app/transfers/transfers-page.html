@@ -63,7 +63,15 @@
         </div>
         <label>
           <span i18n="@@targetCollection">Target collection</span>
-          <select name="importCollection" [(ngModel)]="targetCollectionId" required>
+          <select
+            name="importCollection"
+            [ngModel]="targetCollectionId"
+            (ngModelChange)="selectImportCollection($event)"
+            [disabled]="busy()"
+            [attr.aria-describedby]="targetUnavailable() ? 'import-target-unavailable' : null"
+            required
+          >
+            <option value="" disabled i18n="@@chooseImportCollection">Choose a collection</option>
             @for (collection of activeCollections(); track collection.id) {
               <option [value]="collection.id">
                 {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
@@ -71,6 +79,16 @@
             }
           </select>
         </label>
+        @if (targetUnavailable()) {
+          <p
+            id="import-target-unavailable"
+            class="alert error"
+            role="alert"
+            i18n="@@importTargetUnavailable"
+          >
+            This collection cannot receive imports. Choose an active collection.
+          </p>
+        }
         <label>
           <span i18n="@@tabularSourceFile">XLSX, CSV, or DOCX source</span>
           <input
@@ -99,7 +117,7 @@
         <button
           class="primary"
           type="submit"
-          [disabled]="busy() || !sourceFile()"
+          [disabled]="busy() || !sourceFile() || !targetCollectionId"
           i18n="@@uploadParse"
         >
           Upload and parse safely

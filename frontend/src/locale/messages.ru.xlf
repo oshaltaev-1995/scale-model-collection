@@ -33602,6 +33602,154 @@
           <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueAboutExpectedPositions" datatype="html">
+        <source>Expected positions: <x id="COUNT" equiv-text="series.expected_item_count"/>.</source>
+        <target state="final">Ожидается позиций: <x id="COUNT" equiv-text="series.expected_item_count"/>.</target>
+      </trans-unit>
+      <trans-unit id="catalogueAboutManufacturer" datatype="html">
+        <source>About this manufacturer</source>
+        <target state="final">О производителе</target>
+      </trans-unit>
+      <trans-unit id="catalogueAboutReleasePeriod" datatype="html">
+        <source>Release period: <x id="PERIOD" equiv-text="period"/>.</source>
+        <target state="final">Период выпуска: <x id="PERIOD" equiv-text="period"/>.</target>
+      </trans-unit>
+      <trans-unit id="catalogueAboutSeries" datatype="html">
+        <source>About this series</source>
+        <target state="final">О серии</target>
+      </trans-unit>
+      <trans-unit id="catalogueChangeImage" datatype="html">
+        <source>Change image</source>
+        <target state="final">Изменить изображение</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectAddAnother" datatype="html">
+        <source> Add another copy </source>
+        <target state="final">Добавить ещё экземпляр</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectAddedTitle" datatype="html">
+        <source>Model added</source>
+        <target state="final">Модель добавлена</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectAddedTo" datatype="html">
+        <source> Added to <x id="INTERPOLATION" equiv-text="{{ result.collectionName }}"/>. </source>
+        <target state="final">Добавлено в коллекцию «<x id="INTERPOLATION" equiv-text="{{ result.collectionName }}"/>».</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectChoose" datatype="html">
+        <source>Choose a collection</source>
+        <target state="final">Выберите коллекцию</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectContinue" datatype="html">
+        <source> Continue browsing </source>
+        <target state="final">Продолжить просмотр</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectDestination" datatype="html">
+        <source>Collection</source>
+        <target state="final">Коллекция</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectFillDetails" datatype="html">
+        <source>Fill in details</source>
+        <target state="final">Заполнить сведения</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectLoadCollectionsFailed" datatype="html">
+        <source>Could not load your collections.</source>
+        <target state="final">Не удалось загрузить ваши коллекции.</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectLoadCopiesFailed" datatype="html">
+        <source>Could not find your copies.</source>
+        <target state="final">Не удалось загрузить ваши экземпляры.</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectLoading" datatype="html">
+        <source>Loading…</source>
+        <target state="final">Загрузка…</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectNoCollections" datatype="html">
+        <source> You need an active collection for this model. </source>
+        <target state="final">Для добавления модели нужна действующая коллекция.</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectNoCopies" datatype="html">
+        <source> You do not have a current copy of this model. </source>
+        <target state="final">У вас нет этой модели в коллекции.</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectOpenCopies" datatype="html">
+        <source> Open my copies </source>
+        <target state="final">Открыть мои экземпляры</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectSaving" datatype="html">
+        <source>Adding…</source>
+        <target state="final">Добавляем…</target>
+      </trans-unit>
+      <trans-unit id="catalogueMatchingRecordCount" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ total() }}"/> matching records</source>
+        <target state="final">Найдено записей: <x id="INTERPOLATION" equiv-text="{{ total() }}"/></target>
+      </trans-unit>
+      <trans-unit id="catalogueTrackedSeriesProgress" datatype="html">
+        <source> Collected <x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> checklist positions </source>
+        <target state="final">Собрано <x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> позиций списка</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceFactoryHistory" datatype="html">
+        <source>Factory history</source>
+        <target state="final">История фабрики</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceFinalizeRejected" datatype="html">
+        <source>The file was transferred. <x id="reason" equiv-text="detail"/> Retry the same save option to finish submitting it.</source>
+        <target state="final">Файл загружен. <x id="reason" equiv-text="detail"/> Повторите то же действие сохранения, чтобы завершить отправку.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRecheckRecovery" datatype="html">
+        <source>This image needs a separate recovery review. You can also upload a different image.</source>
+        <target state="final">Для этого изображения нужна отдельная проверка восстановления. Также можно загрузить другое изображение.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceUploadAlternative" datatype="html">
+        <source> Upload a different image </source>
+        <target state="final">Загрузить другое изображение</target>
+      </trans-unit>
+      <trans-unit id="chooseImportCollection" datatype="html">
+        <source>Choose a collection</source>
+        <target state="final">Выберите коллекцию</target>
+      </trans-unit>
+      <trans-unit id="collectionAddManually" datatype="html">
+        <source> Add manually </source>
+        <target state="final">Добавить вручную</target>
+      </trans-unit>
+      <trans-unit id="collectionChooseFromCatalogue" datatype="html">
+        <source> Choose from Catalogue </source>
+        <target state="final">Выбрать из каталога</target>
+      </trans-unit>
+      <trans-unit id="collectionEditDetails" datatype="html">
+        <source>Edit details</source>
+        <target state="final">Редактировать сведения</target>
+      </trans-unit>
+      <trans-unit id="collectionFillDetails" datatype="html">
+        <source> Fill in details </source>
+        <target state="final">Заполнить сведения</target>
+      </trans-unit>
+      <trans-unit id="collectionImportList" datatype="html">
+        <source> Import a list </source>
+        <target state="final">Импортировать список</target>
+      </trans-unit>
+      <trans-unit id="collectionModelAdded" datatype="html">
+        <source>Model added</source>
+        <target state="final">Модель добавлена</target>
+      </trans-unit>
+      <trans-unit id="collectionModelAddedTo" datatype="html">
+        <source>Added to <x id="INTERPOLATION" equiv-text="{{ target.name }}"/>.</source>
+        <target state="final">Добавлено в коллекцию «<x id="INTERPOLATION" equiv-text="{{ target.name }}"/>».</target>
+      </trans-unit>
+      <trans-unit id="collectionMoreAddOptions" datatype="html">
+        <source>Other ways to add</source>
+        <target state="final">Другие способы добавления</target>
+      </trans-unit>
+      <trans-unit id="collectionReturnToItem" datatype="html">
+        <source> Return to item </source>
+        <target state="final">Вернуться к экземпляру</target>
+      </trans-unit>
+      <trans-unit id="importTargetUnavailable" datatype="html">
+        <source> This collection cannot receive imports. Choose an active collection. </source>
+        <target state="final">В эту коллекцию нельзя импортировать список. Выберите активную коллекцию.</target>
+      </trans-unit>
+      <trans-unit id="catalogueCollectSignIn" datatype="html">
+        <source>Sign in to add to your collection</source>
+        <target state="final">Войдите, чтобы добавить модель в коллекцию</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

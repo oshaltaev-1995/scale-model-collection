@@ -1117,7 +1117,8 @@ describe('CatalogueItemWorkspacePage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Image published');
-    expect(root.textContent).toContain('It is already visible in the Catalogue.');
+    expect(root.querySelector('.task-panel')?.textContent).toContain('View in Catalogue');
+    expect(root.querySelector('.task-panel .eyebrow')).toBeNull();
     expect(root.textContent).not.toContain('Next step');
     expect(root.textContent?.match(/Replace image/g)).toHaveLength(1);
     expect(root.textContent?.match(/View in Catalogue/g)).toHaveLength(1);
@@ -1242,17 +1243,25 @@ describe('CatalogueItemWorkspacePage', () => {
       contentKind: 'photograph';
       rightsBasis: 'own_work';
       rightsConfirmed: boolean;
+      showUpload: { set(value: boolean): void };
       uploadCandidate(mode: 'candidate' | 'quick_publish'): Promise<void>;
     };
     component.selectedFile = new File(['synthetic'], 'candidate.png', { type: 'image/png' });
     component.contentKind = 'photograph';
     component.rightsBasis = 'own_work';
     component.rightsConfirmed = true;
+    component.showUpload.set(true);
     await component.uploadCandidate('candidate');
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.upload-panel [role="alert"]')?.textContent).toContain(
       'submission could not be confirmed',
     );
+    expect(
+      [...root.querySelectorAll<HTMLButtonElement>('.upload-panel button')].find((button) =>
+        button.textContent?.includes('Save and publish'),
+      )?.disabled,
+    ).toBe(true);
     await component.uploadCandidate('quick_publish');
     expect(media.createQuickPublishIntent).not.toHaveBeenCalled();
     await component.uploadCandidate('candidate');
@@ -1279,12 +1288,14 @@ describe('CatalogueItemWorkspacePage', () => {
       contentKind: 'photograph';
       rightsBasis: 'own_work';
       rightsConfirmed: boolean;
+      showUpload: { set(value: boolean): void };
       uploadCandidate(): Promise<void>;
     };
     component.selectedFile = new File(['synthetic'], 'candidate.png', { type: 'image/png' });
     component.contentKind = 'photograph';
     component.rightsBasis = 'own_work';
     component.rightsConfirmed = true;
+    component.showUpload.set(true);
     await component.uploadCandidate();
     fixture.detectChanges();
 

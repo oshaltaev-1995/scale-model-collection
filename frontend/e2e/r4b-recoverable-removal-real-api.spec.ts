@@ -19,7 +19,7 @@ test('collector removes a mistaken entry, restores it, and stale generation stay
   await login(context);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${englishOrigin}/items/${itemId}`);
-  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
   await page.locator('.edit-workspace > .section-heading button').click();
   await page.getByRole('button', { name: 'Add a photo of your model' }).click();
   const finalizedPhoto = page.waitForResponse(

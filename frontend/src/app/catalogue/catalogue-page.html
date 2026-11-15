@@ -8,6 +8,9 @@
       [logo]="current"
       [details]="current.description"
     >
+      <p class="section-count" i18n="@@catalogueSeriesPublishedCount">
+        {{ current.item_count }} published records
+      </p>
       @if (
         auth.user()?.is_owner_admin &&
         (sectionKey === 'saratov-lineage' || current.landing_manufacturer_id)
@@ -42,7 +45,7 @@
       </div>
     </header>
 
-    @if (catalogueSections().length) {
+    @if (catalogueSections().length || auth.user()?.is_owner_admin) {
       <section class="catalogue-overview" aria-labelledby="catalogue-makers-title">
         <div class="catalogue-results-heading">
           <div>
@@ -50,6 +53,14 @@
             <h2 id="catalogue-makers-title" i18n="@@catalogueBrowseByCatalogues">Catalogues</h2>
           </div>
         </div>
+        @if (auth.user()?.is_owner_admin) {
+          <a
+            routerLink="/catalogue/manage"
+            [queryParams]="{ kind: 'manufacturers', create: 1 }"
+            i18n="@@catalogueContextCreateManufacturer"
+            >Create a manufacturer</a
+          >
+        }
         <ul class="catalogue-overview-grid">
           @for (catalogue of catalogueSections(); track catalogue.key) {
             <li>
@@ -96,8 +107,9 @@
         placeholder="Model, alias, article or issue number"
         i18n-placeholder="@@catalogueSearchPlaceholder"
       />
+      <button class="primary" type="submit" i18n="@@searchAction">Search</button>
     </div>
-    <div class="filter-grid">
+    <div class="filter-grid" [class.with-maker]="!sectionKey">
       @if (!sectionKey) {
         <app-searchable-picker
           label="Scale-model maker / publisher"
@@ -118,7 +130,7 @@
         [options]="brandOptions()"
         [value]="brandId"
         [disabled]="filtersLoading()"
-        (valueChange)="brandId = $event"
+        (valueChange)="brandId = $event; applyFilters()"
       />
       <app-searchable-picker
         label="Series"
@@ -128,14 +140,15 @@
         [options]="seriesOptions()"
         [value]="seriesId"
         [disabled]="filtersLoading()"
-        (valueChange)="seriesId = $event"
+        (valueChange)="seriesId = $event; applyFilters()"
       />
       <label for="catalogue-scale">
         <span i18n="@@catalogueScaleFilter">Scale</span>
         <select
           id="catalogue-scale"
           name="catalogueScale"
-          [(ngModel)]="scaleId"
+          [ngModel]="scaleId"
+          (ngModelChange)="scaleId = $event; applyFilters()"
           [disabled]="filtersLoading()"
         >
           <option value="" i18n="@@catalogueAllScales">All scales</option>
@@ -146,7 +159,12 @@
       </label>
       <label for="catalogue-sort">
         <span i18n="@@catalogueSortLabel">Order</span>
-        <select id="catalogue-sort" name="catalogueSort" [(ngModel)]="sort">
+        <select
+          id="catalogue-sort"
+          name="catalogueSort"
+          [ngModel]="sort"
+          (ngModelChange)="sort = $event; applyFilters()"
+        >
           <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
           <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
           <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
@@ -155,7 +173,12 @@
       @if (auth.user()) {
         <label for="catalogue-ownership">
           <span i18n="@@catalogueOwnershipFilter">Collection status</span>
-          <select id="catalogue-ownership" name="catalogueOwnership" [(ngModel)]="ownership">
+          <select
+            id="catalogue-ownership"
+            name="catalogueOwnership"
+            [ngModel]="ownership"
+            (ngModelChange)="ownership = $event; applyFilters()"
+          >
             <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
             <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
             <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
@@ -163,24 +186,22 @@
         </label>
       }
     </div>
-    <div class="filter-actions">
-      <button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
-      @if (hasFilters()) {
+    @if (hasFilters()) {
+      <div class="filter-actions">
         <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
           Clear filters
         </button>
-      }
-    </div>
+      </div>
+    }
     @if (filtersError()) {
       <p class="inline-error" role="alert">{{ filtersError() }}</p>
     }
   </form>
 
-  <div class="catalogue-results-heading">
-    <p aria-live="polite">{{ resultSummary() }}</p>
-  </div>
-  @if (wishlistError()) {
-    <p class="inline-error" role="alert">{{ wishlistError() }}</p>
+  @if (!section() || hasFilters()) {
+    <div class="catalogue-results-heading">
+      <p aria-live="polite">{{ resultSummary() }}</p>
+    </div>
   }
 
   @if (loading()) {
@@ -228,51 +249,11 @@
     >
       @for (item of items(); track item.id) {
         <li>
-          <a class="catalogue-card" [routerLink]="['/catalogue/items', item.id]">
-            <span
-              class="card-image"
-              appCatalogueGalleryImage
-              #photo="catalogueGalleryImage"
-              [itemId]="item.id"
-              [initialImage]="item.primary_image"
-              [query]="itemsQuery()"
-            ></span>
-            <span class="card-body">
-              <span class="card-maker">{{
-                item.manufacturer.display_name || item.manufacturer.name
-              }}</span>
-              <strong>{{ item.name }}</strong>
-              <span class="card-meta">{{ itemMeta(item) }}</span>
-            </span>
-          </a>
-          @if (photo.unavailable()) {
-            <button type="button" (click)="photo.retry()" i18n="@@catalogueGalleryRetryImage">
-              Retry image
-            </button>
-          }
-          @if (auth.user()) {
-            <button
-              class="wishlist-action"
-              type="button"
-              [class.active]="item.wishlist_state === 'active'"
-              [disabled]="wishlistBusy().has(item.id)"
-              [attr.aria-pressed]="item.wishlist_state === 'active'"
-              (click)="toggleWishlist(item)"
-            >
-              <span class="wishlist-heart" aria-hidden="true">{{
-                item.wishlist_state === 'active' ? '♥' : '♡'
-              }}</span>
-              {{ wishlistLabel(item) }}
-            </button>
-          } @else {
-            <a
-              class="wishlist-action guest-wishlist-action"
-              routerLink="/login"
-              [queryParams]="{ returnUrl: '/catalogue/items/' + item.id }"
-              i18n="@@catalogueSignInWishlist"
-              >Sign in to use Wishlist</a
-            >
-          }
+          <app-catalogue-card
+            [item]="item"
+            [query]="itemsQuery()"
+            (created)="refreshAfterCollectionChange()"
+          />
         </li>
       }
     </ul>

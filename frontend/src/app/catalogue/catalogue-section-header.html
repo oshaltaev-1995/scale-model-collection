@@ -8,19 +8,21 @@
     <ng-content select="[eyebrow]" />
     <div class="taxonomy-title">
       <h1>{{ title() }}</h1>
-      @if (details(); as text) {
-        <app-info-disclosure label="More information" i18n-label="@@moreInformation">
-          <p>{{ text }}</p>
+      @if (details() || logo()?.logo_source_url) {
+        <app-info-disclosure [label]="detailsLabel()">
+          @if (details(); as text) {
+            <p>{{ text }}</p>
+          }
+          @if (logo()?.logo_source_url; as source) {
+            <p class="logo-credit">
+              <a [href]="source" target="_blank" rel="noopener noreferrer">
+                {{ logo()?.logo_attribution || logoSourceLabel }}
+              </a>
+            </p>
+          }
         </app-info-disclosure>
       }
     </div>
     <ng-content />
-    @if (logo()?.logo_source_url; as source) {
-      <p class="logo-credit">
-        <a [href]="source" target="_blank" rel="noopener noreferrer">
-          {{ logo()?.logo_attribution || logoSourceLabel }}
-        </a>
-      </p>
-    }
   </div>
 </header>

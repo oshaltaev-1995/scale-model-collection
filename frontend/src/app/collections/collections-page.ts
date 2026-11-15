@@ -1,4 +1,4 @@
-import { Location } from '@angular/common';
+import { Location, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
@@ -51,7 +51,14 @@ type NavigatorScope =
   { mode: 'selected'; collectionIds: string[] } | { mode: 'all'; collectionIds: [] };
 
 @Component({
-  imports: [DialogFocusDirective, FormsModule, InfoDisclosure, PhotoViewer, RouterLink],
+  imports: [
+    DialogFocusDirective,
+    FormsModule,
+    InfoDisclosure,
+    NgTemplateOutlet,
+    PhotoViewer,
+    RouterLink,
+  ],
   selector: 'app-collections-page',
   templateUrl: './collections-page.html',
 })
@@ -1156,7 +1163,29 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return activeCollectionChoices(this.collections());
   }
 
+  protected canAddItems(): boolean {
+    return (
+      !this.scopeRecoveryRequired() &&
+      !this.selected()?.archived_at &&
+      this.activeCollections().length > 0
+    );
+  }
+
+  protected showFirstItemChoices(): boolean {
+    return (
+      !this.collectionsLoading() &&
+      !this.loading() &&
+      !this.itemsError() &&
+      this.section() === 'collection' &&
+      !this.hasAppliedQuery() &&
+      this.total() === 0 &&
+      this.sectionCounts().collection === 0 &&
+      this.sectionCounts().duplicate === 0
+    );
+  }
+
   protected openQuickAdd(): void {
+    if (!this.canAddItems()) return;
     this.quickAddError.set('');
     this.showQuickAdd.set(true);
   }
@@ -2201,31 +2230,34 @@ export class CollectionsPage implements OnInit, OnDestroy {
     }
     this.quickAddError.set('');
     this.quickAddPending.set(true);
+    const generation = this.navigationGeneration;
     this.api
       .createItem(target.id, name, this.quickAddCatalogueId() ?? undefined)
       .pipe(finalize(() => this.quickAddPending.set(false)))
       .subscribe({
         next: (item) => {
+          if (!this.navigationIsCurrent(generation)) return;
           this.newItemName = '';
           this.quickAddCatalogueId.set(null);
           this.quickAddError.set('');
           this.showQuickAdd.set(false);
-          this.loadCollections(this.appliedScope());
           const firstRun = this.gettingStarted();
           const userId = this.auth.user()?.id;
           if (firstRun && userId) this.onboarding.complete(userId, 'manual');
           this.rememberItemReturn(item.id);
-          if (firstRun) {
-            void this.router.navigate(['/items', item.id], {
-              queryParams: { firstSuccess: 1, returnContext: this.returnContextKey() },
-            });
-          } else {
-            void this.router.navigate(['/items', item.id], {
-              queryParams: { returnContext: this.returnContextKey() },
-            });
+          void this.router.navigate(['/items', item.id], {
+            queryParams: {
+              added: 1,
+              ...(firstRun ? { firstSuccess: 1 } : {}),
+              returnContext: this.returnContextKey(),
+            },
+          });
+        },
+        error: () => {
+          if (this.navigationIsCurrent(generation)) {
+            this.quickAddError.set($localize`:@@itemCreateError:Could not save the item.`);
           }
         },
-        error: () => this.quickAddError.set($localize`:@@itemCreateError:Could not save the item.`),
       });
   }
 

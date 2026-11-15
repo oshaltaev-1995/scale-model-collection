@@ -24,12 +24,12 @@ test('first-item status stays in flow beside save feedback and editable details'
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${englishOrigin}/collections?gettingStarted=1`);
   await setTheme(page, 'light');
-  await page.getByRole('button', { name: 'Quick Add' }).click();
+  await page.getByRole('button', { name: /^(Quick Add|Add manually)$/u }).click();
   await page.getByLabel('Item name').fill('UAT first-item banner regression');
-  await page.getByRole('button', { name: 'Save and add details' }).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
 
   const firstItemStatus = page.getByRole('status').filter({
-    has: page.getByText('Your collection has started.', { exact: true }),
+    has: page.getByText('Model added', { exact: true }),
   });
   await expect(firstItemStatus).toBeVisible();
   await expect
@@ -40,7 +40,7 @@ test('first-item status stays in flow beside save feedback and editable details'
 
   await page.setViewportSize({ width: 390, height: 844 });
   await setTheme(page, 'dark');
-  const editButton = page.getByRole('button', { name: 'Edit', exact: true });
+  const editButton = page.getByRole('button', { name: /^(Edit details|Fill in details)$/u });
   await expect(editButton).toBeVisible();
   await expect(page.getByText('Loading item editor data…', { exact: true })).toBeHidden();
   await expect(page.getByText('Loading photos…', { exact: true })).toBeHidden();
@@ -109,7 +109,7 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   );
   await page.goForward();
   await expect(page.getByRole('heading', { name: 'My R3B physical model' })).toBeVisible();
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
   const name = page.getByLabel('Name', { exact: true });
   await expect(name).toBeFocused();
   await name.fill('My R3B physical model — R3C checked');
@@ -226,9 +226,9 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await expect(page.getByLabel('Search items')).toHaveValue('R3B physical model');
 
   await page.locator('.search-clear').click();
-  await page.getByRole('button', { name: 'Quick Add' }).click();
+  await page.getByRole('button', { name: /^(Quick Add|Add manually)$/u }).click();
   await page.getByLabel('Item name').fill('R3C photo workspace model');
-  await page.getByRole('button', { name: 'Save and add details' }).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'R3C photo workspace model' })).toBeVisible();
   const createdItemId = new URL(page.url()).pathname.split('/').at(-1) ?? '';
   expect(createdItemId).toMatch(/^[0-9a-f-]{36}$/u);

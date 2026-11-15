@@ -1,13 +1,15 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
   computed,
+  effect,
   HostListener,
   inject,
   OnDestroy,
   OnInit,
   signal,
+  untracked,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -63,6 +65,7 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 
+type ItemEditSection = 'overview' | 'acquisition' | 'tags' | 'packaging';
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
 type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | 'remove' | null;
 type RemoveStep = 'choice' | 'outcome' | 'mistake';
@@ -94,7 +97,14 @@ const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
 const CATALOGUE_SEARCH_PAGE_SIZE = 8;
 
 @Component({
-  imports: [DialogFocusDirective, FormsModule, InfoDisclosure, PhotoViewer, RouterLink],
+  imports: [
+    DialogFocusDirective,
+    FormsModule,
+    InfoDisclosure,
+    NgTemplateOutlet,
+    PhotoViewer,
+    RouterLink,
+  ],
   selector: 'app-item-page',
   templateUrl: './item-page.html',
 })
@@ -112,6 +122,8 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly firstSuccess = signal(
     this.route.snapshot.queryParamMap.get('firstSuccess') === '1',
   );
+  protected readonly recentlyAdded = signal(false);
+  private readonly requestDetailsEdit = signal(false);
   protected readonly returnContextKey = signal('');
   protected readonly catalogueReference = signal<CatalogueItemReference | null>(null);
   protected readonly catalogueProvenance = signal<CatalogueItemProvenance | null>(null);
@@ -136,6 +148,8 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
   protected readonly editing = signal(false);
+  protected readonly editSection = signal<ItemEditSection>('overview');
+  private editReturnFocus: HTMLElement | null = null;
   protected readonly photoManagement = signal(false);
   protected readonly actionMenuOpen = signal(false);
   protected readonly unsavedDialogOpen = signal(false);
@@ -384,19 +398,38 @@ export class ItemPage implements OnInit, OnDestroy {
   private unsavedDialogReturnFocus: HTMLElement | null = null;
   private removeRouteRequest = '';
 
+  constructor() {
+    effect(() => {
+      const current = this.item();
+      if (
+        this.requestDetailsEdit() &&
+        current &&
+        !current.deleted_at &&
+        !this.editorDataLoading() &&
+        !this.editorDataError()
+      ) {
+        this.requestDetailsEdit.set(false);
+        untracked(() => this.startEdit());
+      }
+    });
+  }
+
   ngOnInit(): void {
     this.routeSubscription = combineLatest([
       this.route.paramMap,
       this.route.queryParamMap,
     ]).subscribe(([params, query]) => {
       this.firstSuccess.set(query.get('firstSuccess') === '1');
+      this.recentlyAdded.set(query.get('added') === '1');
       const returnKey = query.get('returnContext');
       this.returnContextKey.set(this.returnContexts.validKey(returnKey) ? returnKey : '');
       const id = params.get('itemId') ?? '';
       const wantsRemove = query.get('remove') === '1';
       if (!wantsRemove) this.removeRouteRequest = '';
-      if (id && id !== this.routeItemId) this.loadRouteItem(id);
-      else if (
+      if (id && id !== this.routeItemId) {
+        this.requestDetailsEdit.set(query.get('editDetails') === '1' && !wantsRemove);
+        this.loadRouteItem(id);
+      } else if (
         id &&
         wantsRemove &&
         this.item()?.id === id &&
@@ -477,6 +510,8 @@ export class ItemPage implements OnInit, OnDestroy {
     this.loading.set(true);
     this.saving.set(false);
     this.editing.set(false);
+    this.editReturnFocus = null;
+    this.editSection.set('overview');
     this.photoManagement.set(false);
     this.actionMenuOpen.set(false);
     this.dialog.set(null);
@@ -1561,6 +1596,11 @@ export class ItemPage implements OnInit, OnDestroy {
     this.catalogueSearchOpen.set(true);
     this.catalogueLinkSaved.set(false);
     this.focusCatalogueControl('catalogue-search');
+  }
+
+  protected returnToItemSummary(): void {
+    this.catalogueLinkSaved.set(false);
+    this.focusCatalogueControl('item-title');
   }
 
   private focusCatalogueControl(id: string): void {
@@ -2723,10 +2763,46 @@ export class ItemPage implements OnInit, OnDestroy {
     this.packagingNotes = '';
   }
 
-  protected startEdit(): void {
+  protected hasModelDetails(item: CollectionItem): boolean {
+    return !!(
+      item.model_manufacturer ||
+      item.model_number ||
+      item.issue_number ||
+      item.article_number ||
+      item.scale ||
+      item.colour ||
+      item.condition ||
+      item.production_date ||
+      item.description ||
+      item.category_id ||
+      item.private_notes
+    );
+  }
+
+  protected editSectionLabel(): string {
+    switch (this.editSection()) {
+      case 'acquisition':
+        return $localize`:@@acquisitionTitle:Acquisition`;
+      case 'tags':
+        return $localize`:@@tagsTitle:Tags`;
+      case 'packaging':
+        return $localize`:@@packagingTitle:Packaging`;
+      default:
+        return $localize`:@@editItemTitle:Edit item information`;
+    }
+  }
+
+  protected startEdit(section: ItemEditSection = 'overview'): void {
     const item = this.item();
-    if (!item || this.editorDataLoading() || this.editorDataError()) return;
+    if (!item || item.deleted_at || this.editorDataLoading() || this.editorDataError()) return;
+    if (this.editing()) return;
     const generation = this.itemEpisodeGeneration;
+    this.editReturnFocus =
+      this.document.activeElement instanceof HTMLElement &&
+      this.document.activeElement !== this.document.body
+        ? this.document.activeElement
+        : null;
+    this.editSection.set(section);
     this.draft.set(structuredClone(item));
     this.productionPrecision = item.production_date?.precision ?? '';
     this.productionStart = item.production_date?.start ?? '';
@@ -2742,7 +2818,11 @@ export class ItemPage implements OnInit, OnDestroy {
     this.captureDraftBaselines();
     setTimeout(() => {
       if (this.isCurrentEpisode(item.id, generation)) {
-        document.querySelector<HTMLInputElement>('[name="name"]')?.focus();
+        this.document
+          .querySelector<HTMLElement>(
+            section === 'overview' ? '.edit-workspace [name="name"]' : '#edit-title',
+          )
+          ?.focus();
       }
     });
   }
@@ -2771,7 +2851,12 @@ export class ItemPage implements OnInit, OnDestroy {
     this.resetDraftBaselines();
     setTimeout(() => {
       if (item && this.isCurrentEpisode(item.id, generation)) {
-        document.querySelector<HTMLElement>('[data-edit-item]')?.focus();
+        const trigger = this.editReturnFocus;
+        this.editReturnFocus = null;
+        (trigger?.isConnected
+          ? trigger
+          : this.document.querySelector<HTMLElement>('[data-edit-item]')
+        )?.focus();
       }
     });
   }
@@ -3234,6 +3319,26 @@ export class ItemPage implements OnInit, OnDestroy {
     return Array.isArray(value) && value.includes(option);
   }
 
+  private clearAddedNotice(itemId: string): void {
+    const snapshot = this.route.snapshot;
+    const query = snapshot.queryParamMap;
+    if (
+      snapshot.paramMap.get('itemId') !== itemId ||
+      query.get('remove') === '1' ||
+      this.router.currentNavigation() ||
+      (query.get('added') !== '1' && query.get('firstSuccess') !== '1')
+    ) {
+      return;
+    }
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { added: null, firstSuccess: null },
+      queryParamsHandling: 'merge',
+      preserveFragment: true,
+      replaceUrl: true,
+    });
+  }
+
   protected saveOverview(): void {
     const item = this.item();
     const draft = this.draft();
@@ -3318,6 +3423,7 @@ export class ItemPage implements OnInit, OnDestroy {
             this.productionDisplay = savedProduction.display;
           }
           this.showSaved($localize`:@@overviewSaved:Overview saved.`);
+          this.clearAddedNotice(item.id);
         },
         error: (reason: unknown) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;

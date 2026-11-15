@@ -1,0 +1,185 @@
+<div class="collect-actions" [class.compact]="compact()">
+  <button type="button" class="primary" (click)="auth.user() && owned() ? openCopies() : openAdd()">
+    @if (auth.user() && owned()) {
+      <span i18n="@@catalogueCollectOpenCopies">Open my copies</span>
+    } @else {
+      <span i18n="@@catalogueAddCollection">Add to collection</span>
+    }
+  </button>
+  <button
+    type="button"
+    class="wishlist-action"
+    [class.active]="wishlistActive()"
+    [disabled]="wishlistBusy()"
+    [attr.aria-label]="wishlistLabel()"
+    [attr.aria-pressed]="wishlistActive()"
+    (click)="toggleWishlist()"
+  >
+    <span class="wishlist-heart" aria-hidden="true">{{ wishlistActive() ? '♥' : '♡' }}</span>
+    <span [class.sr-only]="compact()">{{ wishlistLabel() }}</span>
+  </button>
+</div>
+@if (auth.user() && owned()) {
+  <button type="button" class="add-another" (click)="openAdd()" i18n="@@catalogueCollectAddAnother">
+    Add another copy
+  </button>
+}
+@if (wishlistError()) {
+  <p class="inline-error" role="alert">{{ wishlistError() }}</p>
+}
+
+@if (dialog()) {
+  <div class="collect-backdrop">
+    <section
+      appDialogFocus
+      class="collect-dialog ui-surface"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="'collect-title-' + item().id"
+      (keydown.escape)="close($event)"
+    >
+      <h2 [id]="'collect-title-' + item().id">
+        @switch (dialog()) {
+          @case ('add') {
+            <span i18n="@@catalogueAddCollection">Add to collection</span>
+          }
+          @case ('copies') {
+            <span i18n="@@catalogueCollectOpenCopies">Open my copies</span>
+          }
+          @case ('saved') {
+            <span i18n="@@catalogueCollectAddedTitle">Model added</span>
+          }
+          @case ('sign-in-collection') {
+            <span i18n="@@catalogueCollectSignIn">Sign in to add to your collection</span>
+          }
+          @case ('sign-in-wishlist') {
+            <span i18n="@@catalogueSignInWishlist">Sign in to use Wishlist</span>
+          }
+        }
+      </h2>
+      <p>{{ item().name }}</p>
+      @if (error()) {
+        <p class="inline-error" role="alert">{{ error() }}</p>
+      }
+      @if (loading()) {
+        <p role="status" i18n="@@catalogueCollectLoading">Loading…</p>
+      }
+      @switch (dialog()) {
+        @case ('add') {
+          <form (submit)="save($event)">
+            @if (choices().length) {
+              <label>
+                <span i18n="@@catalogueCollectDestination">Collection</span>
+                <select
+                  #target
+                  [value]="destination()"
+                  [disabled]="saving() || loading()"
+                  (change)="destination.set(target.value)"
+                >
+                  @if (!destination()) {
+                    <option value="" i18n="@@catalogueCollectChoose">Choose a collection</option>
+                  }
+                  @for (choice of choices(); track choice.id) {
+                    <option [value]="choice.id" [selected]="choice.id === destination()">
+                      {{ choice.name }}
+                    </option>
+                  }
+                </select>
+              </label>
+            } @else if (!loading() && !error()) {
+              <p i18n="@@catalogueCollectNoCollections">
+                You need an active collection for this model.
+              </p>
+              <a routerLink="/collections" i18n="@@collectionsTitle">Collections</a>
+            }
+            <div class="dialog-actions">
+              @if (error() && !choices().length) {
+                <button type="button" (click)="loadCollections()" i18n="@@retryAction">
+                  Retry
+                </button>
+              } @else if (choices().length) {
+                <button class="primary" type="submit" [disabled]="saving() || !destination()">
+                  @if (saving()) {
+                    <span i18n="@@catalogueCollectSaving">Adding…</span>
+                  } @else {
+                    <span i18n="@@catalogueAddCollection">Add to collection</span>
+                  }
+                </button>
+              }
+              <button type="button" [disabled]="saving()" (click)="close()" i18n="@@cancelAction">
+                Cancel
+              </button>
+            </div>
+          </form>
+        }
+        @case ('copies') {
+          @if (!loading() && !error()) {
+            <ul class="copy-list">
+              @for (copy of copies(); track copy.id) {
+                <li>
+                  <a [routerLink]="['/items', copy.id]">{{ copy.name }}</a>
+                  <small>{{ copy.collection_name }}</small>
+                </li>
+              } @empty {
+                <li i18n="@@catalogueCollectNoCopies">
+                  You do not have a current copy of this model.
+                </li>
+              }
+            </ul>
+          }
+          <div class="dialog-actions">
+            @if (error()) {
+              <button type="button" (click)="loadCopies(copyPage())" i18n="@@retryAction">
+                Retry
+              </button>
+            } @else if (!loading()) {
+              @if (copyPage() > 1) {
+                <button type="button" (click)="loadCopies(copyPage() - 1)" i18n="@@previousPage">
+                  Previous
+                </button>
+              }
+              @if (moreCopies()) {
+                <button type="button" (click)="loadCopies(copyPage() + 1)" i18n="@@nextPage">
+                  Next
+                </button>
+              }
+            }
+            <button type="button" (click)="close()" i18n="@@closeAction">Close</button>
+          </div>
+        }
+        @case ('saved') {
+          @if (saved(); as result) {
+            <p role="status" i18n="@@catalogueCollectAddedTo">
+              Added to {{ result.collectionName }}.
+            </p>
+            <div class="dialog-actions">
+              <a
+                class="primary button-link"
+                data-catalogue-collect-saved-focus
+                [routerLink]="['/items', result.id]"
+                [queryParams]="{ editDetails: 1 }"
+                i18n="@@catalogueCollectFillDetails"
+                >Fill in details</a
+              >
+              <button type="button" (click)="close()" i18n="@@catalogueCollectContinue">
+                Continue browsing
+              </button>
+            </div>
+          }
+        }
+        @default {
+          <div class="dialog-actions">
+            <a
+              class="primary button-link"
+              routerLink="/login"
+              [queryParams]="{ returnUrl: router.url }"
+              i18n="@@loginAction"
+              >Sign in</a
+            >
+            <button type="button" (click)="close()" i18n="@@cancelAction">Cancel</button>
+          </div>
+        }
+      }
+    </section>
+  </div>
+}

@@ -127,7 +127,7 @@ test('ordinary owner filters one Collection and keeps canonical navigation state
   await page.goto(`${englishOrigin}/items/${created.issueZeroOne}`);
   await page.setViewportSize({ width: 768, height: 900 });
   await setTheme(page, 'light');
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
   await expect(page.getByLabel('Issue number')).toHaveValue('01');
   await page.getByLabel('Issue number').fill('01A');
   await expectNoOverflow(page);

@@ -479,7 +479,6 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   const marquePicker = page.getByLabel('Prototype marque');
   await marquePicker.fill('Москвич');
   await page.getByRole('option', { name: /Москвич/ }).click();
-  await page.getByRole('button', { name: 'Show records' }).click();
   await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?q=.*brand=/);
   await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
   await page.getByRole('link', { name: /Москвич-426/ }).click();
@@ -687,7 +686,7 @@ test('mobile drawer, filters, detail, and back navigation form one bounded flow'
   const drawer = page.locator('#mobile-navigation');
   await drawer.getByRole('link', { name: 'Catalogue', exact: true }).click();
   await page.getByLabel('Search Catalogue').fill('Москвич');
-  await page.getByRole('button', { name: 'Show records' }).click();
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByRole('link', { name: /Москвич-426/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
   await expectNoOverflow(page);

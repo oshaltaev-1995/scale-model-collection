@@ -1,0 +1,50 @@
+:host {
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-md);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  min-width: 0;
+}
+:host(:hover) {
+  border-color: var(--ov-border-strong);
+}
+.catalogue-card {
+  border-radius: inherit;
+  color: inherit;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+}
+.catalogue-card:focus-visible {
+  outline-offset: -2px;
+}
+.card-image {
+  align-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--smc-canvas);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.card-body,
+.card-actions {
+  display: grid;
+  gap: var(--ov-space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: var(--ov-space-3);
+}
+.card-actions {
+  padding-block-start: 0;
+}
+.card-maker,
+.card-meta {
+  color: var(--smc-muted);
+  font-size: var(--ov-text-sm);
+}
+.card-maker {
+  font-weight: 700;
+}

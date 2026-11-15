@@ -8,22 +8,49 @@
   >
 
   @if (item(); as current) {
-    @if (firstSuccess()) {
+    @if (recentlyAdded() || firstSuccess()) {
       <section
         class="flash success first-success"
         data-layout="flow"
-        role="status"
         aria-labelledby="first-success-title"
       >
-        <div>
-          <strong id="first-success-title" i18n="@@firstItemSuccessTitle"
-            >Your collection has started.</strong
-          >
-          <span i18n="@@firstItemSuccessBody"
-            >This item is private. Add details now or return whenever you are ready.</span
-          >
+        <div role="status">
+          @if (recentlyAdded()) {
+            <strong id="first-success-title" i18n="@@collectionModelAdded">Model added</strong>
+            @if (itemCollection(); as target) {
+              <span i18n="@@collectionModelAddedTo">Added to {{ target.name }}.</span>
+            }
+          } @else {
+            <strong id="first-success-title" i18n="@@firstItemSuccessTitle"
+              >Your collection has started.</strong
+            >
+            <span i18n="@@firstItemSuccessBody"
+              >This item is private. Add details now or return whenever you are ready.</span
+            >
+          }
         </div>
-        <a routerLink="/catalogue" i18n="@@browseCatalogue">Browse Catalogue</a>
+        @if (recentlyAdded() && !editing()) {
+          <div class="form-actions">
+            <button
+              class="primary"
+              type="button"
+              data-edit-item
+              (click)="startEdit()"
+              [disabled]="editorDataLoading() || editorDataError()"
+              i18n="@@collectionFillDetails"
+            >
+              Fill in details
+            </button>
+            <a
+              routerLink="/collections"
+              [queryParams]="collectionReturnQuery()"
+              i18n="@@continueAction"
+              >Continue</a
+            >
+          </div>
+        } @else if (!recentlyAdded()) {
+          <a routerLink="/catalogue" i18n="@@browseCatalogue">Browse Catalogue</a>
+        }
       </section>
     }
     @if (saved()) {
@@ -47,6 +74,10 @@
         <span i18n="@@itemEditorDataLoadError">Some item details could not be loaded.</span>
         <button type="button" (click)="retryEditorData()" i18n="@@retry">Retry</button>
       </div>
+    }
+
+    @if (editing()) {
+      <ng-container *ngTemplateOutlet="itemEditor" />
     }
 
     <section class="item-hero" [class.editing]="editing()" aria-labelledby="item-title">
@@ -243,7 +274,7 @@
 
       <div class="item-summary">
         <p class="eyebrow" i18n="@@collectionItemEyebrow">Collection item</p>
-        <h1 id="item-title">{{ current.name }}</h1>
+        <h1 id="item-title" tabindex="-1">{{ current.name }}</h1>
         @if (
           current.model_manufacturer ||
           current.scale ||
@@ -353,16 +384,21 @@
             </button>
           }
           @if (!current.deleted_at) {
-            <button
-              class="primary"
-              data-edit-item
-              type="button"
-              (click)="startEdit()"
-              [disabled]="editorDataLoading() || editorDataError()"
-              i18n="@@editItemAction"
-            >
-              Edit
-            </button>
+            @if (!recentlyAdded() && !catalogueLinkSaved()) {
+              <button
+                class="primary"
+                data-edit-item
+                type="button"
+                (click)="startEdit()"
+                [disabled]="editorDataLoading() || editorDataError()"
+              >
+                @if (hasModelDetails(current)) {
+                  <span i18n="@@collectionEditDetails">Edit details</span>
+                } @else {
+                  <span i18n="@@collectionFillDetails">Fill in details</span>
+                }
+              </button>
+            }
             <div class="action-menu">
               <button
                 type="button"
@@ -699,6 +735,34 @@
             <p class="hint" i18n="@@noAssignedTags">No Tags assigned.</p>
           }
         </section>
+        @if (!current.deleted_at) {
+          <div class="item-record-actions" [hidden]="editing()">
+            <button
+              type="button"
+              (click)="startEdit('acquisition')"
+              [disabled]="editorDataLoading() || editorDataError()"
+              i18n="@@acquisitionTitle"
+            >
+              Acquisition
+            </button>
+            <button
+              type="button"
+              (click)="startEdit('tags')"
+              [disabled]="editorDataLoading() || editorDataError()"
+              i18n="@@tagsTitle"
+            >
+              Tags
+            </button>
+            <button
+              type="button"
+              (click)="startEdit('packaging')"
+              [disabled]="editorDataLoading() || editorDataError()"
+              i18n="@@packagingTitle"
+            >
+              Packaging
+            </button>
+          </div>
+        }
         @if (collectionContextLoading()) {
           <p class="operation-status" role="status" i18n="@@collectionContextLoading">
             Loading Collection context…
@@ -919,30 +983,20 @@
       }
       @if (catalogueLinkSaved()) {
         <div class="catalogue-actions">
-          @if (!editing()) {
+          @if (!editing() && !recentlyAdded()) {
             <button
               type="button"
+              data-edit-item
               (click)="startEdit()"
               [disabled]="editorDataLoading() || editorDataError()"
-              i18n="@@editItemAction"
+              i18n="@@collectionFillDetails"
             >
-              Edit
+              Fill in details
             </button>
           }
-          <button
-            type="button"
-            (click)="openPhotoManagement($event.currentTarget)"
-            i18n="@@addPhotoOfYourModel"
-          >
-            Add a photo of your model
+          <button type="button" (click)="returnToItemSummary()" i18n="@@collectionReturnToItem">
+            Return to item
           </button>
-          <a
-            routerLink="/collections"
-            [queryParams]="collectionReturnQuery()"
-            i18n="@@returnToCollections"
-          >
-            Return to collections
-          </a>
         </div>
       }
       @if (
@@ -1043,20 +1097,24 @@
       }
     </section>
 
-    @if (editing()) {
+    <ng-template #itemEditor>
       @if (draft(); as editable) {
         <section class="edit-workspace" aria-labelledby="edit-title">
           <div class="section-heading">
             <div>
-              <p class="eyebrow" i18n="@@editModeEyebrow">Edit mode</p>
-              <h2 id="edit-title" i18n="@@editItemTitle">Edit item information</h2>
+              <h2 id="edit-title" tabindex="-1">{{ editSectionLabel() }}</h2>
               @if (hasDirtyDrafts()) {
                 <p class="unsaved-state" role="status" i18n="@@unsavedChanges">Unsaved changes</p>
               }
             </div>
             <button type="button" (click)="cancelEdit()" i18n="@@cancel">Cancel</button>
           </div>
-          <form class="panel stack-form" (ngSubmit)="saveOverview()" [attr.aria-busy]="saving()">
+          <form
+            class="panel stack-form"
+            [hidden]="editSection() !== 'overview'"
+            (ngSubmit)="saveOverview()"
+            [attr.aria-busy]="saving()"
+          >
             <h3>
               <span i18n="@@basicInformation">Basic information</span>
               @if (sectionDirty('overview')) {
@@ -1258,8 +1316,12 @@
             </div>
           </form>
 
-          <div class="edit-sections">
-            <details class="edit-disclosure">
+          <div class="edit-sections" [class.single-editor]="editSection() !== 'overview'">
+            <details
+              class="edit-disclosure"
+              [hidden]="editSection() !== 'overview' && editSection() !== 'tags'"
+              [open]="editSection() === 'tags'"
+            >
               <summary>
                 <span i18n="@@tagsTitle">Tags</span>
                 @if (sectionDirty('tags')) {
@@ -1409,7 +1471,11 @@
                 </details>
               </section>
             </details>
-            <details class="edit-disclosure">
+            <details
+              class="edit-disclosure"
+              [hidden]="editSection() !== 'overview' && editSection() !== 'acquisition'"
+              [open]="editSection() === 'acquisition'"
+            >
               <summary>
                 <span i18n="@@acquisitionTitle">Acquisition</span>
                 @if (sectionDirty('acquisition')) {
@@ -1539,7 +1605,11 @@
                 </div>
               </form>
             </details>
-            <details class="edit-disclosure" [open]="packagingEditId !== ''">
+            <details
+              class="edit-disclosure"
+              [hidden]="editSection() !== 'overview' && editSection() !== 'packaging'"
+              [open]="editSection() === 'packaging' || packagingEditId !== ''"
+            >
               <summary>
                 <span i18n="@@packagingTitle">Packaging</span>
                 @if (sectionDirty('packaging')) {
@@ -1696,7 +1766,7 @@
               </form>
             </details>
           </div>
-          @if (definitions().length) {
+          @if (editSection() === 'overview' && definitions().length) {
             <details class="edit-disclosure">
               <summary>
                 <span i18n="@@itemCharacteristicsTitle">Characteristics</span>
@@ -1813,7 +1883,9 @@
           }
         </section>
       }
-    } @else {
+    </ng-template>
+
+    @if (!editing()) {
       <section
         class="collector-record"
         aria-label="Item details"

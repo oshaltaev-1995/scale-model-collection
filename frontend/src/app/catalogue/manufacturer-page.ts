@@ -1,7 +1,17 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { combineLatest, finalize, map, Subscription, switchMap, tap } from 'rxjs';
+import {
+  BehaviorSubject,
+  catchError,
+  combineLatest,
+  EMPTY,
+  finalize,
+  map,
+  Subscription,
+  switchMap,
+  tap,
+} from 'rxjs';
 
 import {
   CatalogueItemQuery,
@@ -10,15 +20,14 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
-import { CollectionService } from '../core/collection.service';
 import { localizedCountNoun } from '../core/localized-count';
-import { CatalogueGalleryImage } from './catalogue-gallery-image';
+import { CatalogueCard } from './catalogue-card';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 @Component({
   imports: [
-    CatalogueGalleryImage,
+    CatalogueCard,
     CatalogueSectionActions,
     CatalogueSectionHeader,
     FormsModule,
@@ -31,10 +40,11 @@ import { CatalogueSectionHeader } from './catalogue-section-header';
 export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
-  private readonly collectionsApi = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private request?: Subscription;
+  private authRequest?: Subscription;
+  private readonly reload = new BehaviorSubject(0);
   protected readonly manufacturer = signal<CatalogueManufacturerDetail | null>(null);
   protected readonly items = signal<CatalogueItemReference[]>([]);
   protected readonly itemsQuery = signal<CatalogueItemQuery>({});
@@ -42,18 +52,16 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly page = signal(1);
   protected readonly total = signal(0);
-  protected readonly wishlistBusy = signal(new Set<string>());
-  protected readonly wishlistError = signal('');
   protected readonly pageSize = 24;
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
 
   ngOnInit(): void {
-    this.auth.ensureInitialized().subscribe(() => this.initializePage());
+    this.authRequest = this.auth.ensureInitialized().subscribe(() => this.initializePage());
   }
 
   private initializePage(): void {
-    this.request = combineLatest([this.route.paramMap, this.route.queryParamMap])
+    this.request = combineLatest([this.route.paramMap, this.route.queryParamMap, this.reload])
       .pipe(
         tap(() => {
           this.loading.set(true);
@@ -78,6 +86,11 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
                 .listItems(query)
                 .pipe(map((items) => ({ items, manufacturer, query })));
             }),
+            catchError((error) => {
+              this.error.set(this.api.errorMessage(error));
+              this.loading.set(false);
+              return EMPTY;
+            }),
           );
         }),
         finalize(() => this.loading.set(false)),
@@ -98,8 +111,16 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
       });
   }
 
+  protected retry(): void {
+    this.reload.next(this.reload.value + 1);
+  }
+
   protected pageCount(): number {
     return Math.max(1, Math.ceil(this.total() / this.pageSize));
+  }
+
+  protected selectedCollection(): string | null {
+    return this.route.snapshot?.queryParamMap.get('addToCollection') ?? null;
   }
 
   protected applyFilters(): void {
@@ -123,51 +144,8 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
     });
   }
 
-  protected toggleWishlist(item: CatalogueItemReference): void {
-    if (!this.auth.user()) {
-      void this.router.navigate(['/login'], {
-        queryParams: { returnUrl: this.router.url },
-      });
-      return;
-    }
-    if (this.wishlistBusy().has(item.id)) return;
-    this.wishlistBusy.update((value) => new Set(value).add(item.id));
-    const request =
-      item.wishlist_state === 'active' && item.wishlist_item_id
-        ? this.collectionsApi.dismissWishlist(item.wishlist_item_id)
-        : this.collectionsApi.addCatalogueWishlist(item.id);
-    request.pipe(finalize(() => this.finishWishlist(item.id))).subscribe({
-      next: (wishlist) =>
-        this.items.update((rows) =>
-          rows.map((row) =>
-            row.id === item.id
-              ? { ...row, wishlist_state: wishlist.state, wishlist_item_id: wishlist.id }
-              : row,
-          ),
-        ),
-      error: () =>
-        this.wishlistError.set(
-          $localize`:@@catalogueWishlistError:Could not update this Wishlist item.`,
-        ),
-    });
-  }
-
-  protected wishlistLabel(item: CatalogueItemReference): string {
-    return item.wishlist_state === 'active'
-      ? $localize`:@@catalogueInWishlist:In Wishlist`
-      : $localize`:@@catalogueAddWishlist:Add to Wishlist`;
-  }
-
   protected recordCountLabel(count: number): string {
     return localizedCountNoun(count, 'record');
-  }
-
-  private finishWishlist(itemId: string): void {
-    this.wishlistBusy.update((value) => {
-      const next = new Set(value);
-      next.delete(itemId);
-      return next;
-    });
   }
 
   private validPage(value: string | null): number {
@@ -176,6 +154,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.authRequest?.unsubscribe();
     this.request?.unsubscribe();
   }
 }

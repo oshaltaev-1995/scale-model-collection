@@ -353,6 +353,78 @@ async def test_public_catalogue_read_is_bounded_searchable_and_viewer_safe(
 
 
 @pytest.mark.integration
+async def test_owned_copies_are_exact_bounded_and_never_include_another_viewer(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    ids = await _seed_catalogue(database)
+    url = f"/api/v1/catalogue/items/{ids['issue']}/owned-copies"
+    assert (await client.get(url)).status_code == 401
+    foreign_headers = await _register_verify_login(
+        client, database, settings, email="copies-foreign@example.com"
+    )
+    foreign_collection = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    assert (
+        await client.post("/api/v1/auth/logout", headers=foreign_headers, json={})
+    ).status_code == 200
+    await _register_verify_login(client, database, settings, email="copies-owner@example.com")
+    collection = (await client.get("/api/v1/collections")).json()[0]
+    async with database.sessions() as session, session.begin():
+        owner = await session.scalar(select(User).where(User.email == "copies-owner@example.com"))
+        foreign = await session.scalar(
+            select(User).where(User.email == "copies-foreign@example.com")
+        )
+        assert owner is not None and foreign is not None
+        own_rows = [
+            CollectionItem(
+                owner_user_id=owner.id,
+                collection_id=UUID(collection["id"]),
+                catalogue_item_id=ids["issue"],
+                name=f"Model {i}",
+                holding_role="duplicate" if i % 2 else "collection",
+            )
+            for i in range(21)
+        ]
+        session.add_all(
+            [
+                *own_rows,
+                CollectionItem(
+                    owner_user_id=owner.id,
+                    collection_id=UUID(collection["id"]),
+                    catalogue_item_id=ids["truck"],
+                    name="Another Catalogue model",
+                ),
+                CollectionItem(
+                    owner_user_id=owner.id,
+                    collection_id=UUID(collection["id"]),
+                    catalogue_item_id=ids["issue"],
+                    lifecycle_status=LifecycleStatus.SOLD,
+                    name="Former copy",
+                ),
+                CollectionItem(
+                    owner_user_id=foreign.id,
+                    collection_id=foreign_collection,
+                    catalogue_item_id=ids["issue"],
+                    name="Foreign private copy",
+                ),
+            ]
+        )
+        await session.flush()
+        expected = {str(row.id) for row in own_rows}
+    first = await client.get(url)
+    second = await client.get(url, params={"page": 2})
+    assert first.status_code == second.status_code == 200
+    assert first.headers["cache-control"] == "private, no-store"
+    assert first.json()["has_more"] is True
+    assert second.json()["has_more"] is False
+    rows = first.json()["items"] + second.json()["items"]
+    assert len(first.json()["items"]) == 20 and len(second.json()["items"]) == 1
+    assert {row["id"] for row in rows} == expected
+    assert all(set(row) == {"id", "name", "collection_name"} for row in rows)
+    assert all(row["collection_name"] == collection["name"] for row in rows)
+
+
+@pytest.mark.integration
 async def test_catalogue_wishlist_is_exact_idempotent_and_supports_both_conversion_modes(
     catalogue_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

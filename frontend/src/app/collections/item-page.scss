@@ -784,6 +784,26 @@ app-item-page {
     padding: 1rem;
   }
 
+  .item-record-actions[hidden],
+  .edit-workspace [hidden] {
+    display: none;
+  }
+
+  .item-record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .edit-sections.single-editor {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 46rem;
+  }
+
+  .single-editor > details > summary {
+    display: none;
+  }
+
   .fields,
   .edit-sections,
   .money {
@@ -1092,7 +1112,8 @@ app-item-page {
   }
 
   .manage-primary {
-    align-self: center;
+    align-content: center;
+    min-height: 2.75rem;
     min-width: 0;
   }
 

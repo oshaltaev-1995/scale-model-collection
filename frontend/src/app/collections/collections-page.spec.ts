@@ -1052,7 +1052,7 @@ describe('CollectionsPage collection management', () => {
     expect(page.newItemName).toBe('');
     expect(page.showQuickAdd()).toBe(false);
     expect(navigate).toHaveBeenCalledWith(['/items', 'authoritative-id'], {
-      queryParams: { returnContext: page.returnContextKey() },
+      queryParams: { added: 1, returnContext: page.returnContextKey() },
     });
   });
 
@@ -1067,7 +1067,7 @@ describe('CollectionsPage collection management', () => {
 
     expect(onboardingStub.complete).toHaveBeenCalledWith('collector-a', 'manual');
     expect(navigate).toHaveBeenCalledWith(['/items', 'first-item'], {
-      queryParams: { firstSuccess: 1, returnContext: page.returnContextKey() },
+      queryParams: { added: 1, firstSuccess: 1, returnContext: page.returnContextKey() },
     });
   });
 
@@ -1096,7 +1096,7 @@ describe('CollectionsPage collection management', () => {
 
   it('focuses and contains Quick Add, closes on Escape, and returns focus to its trigger', async () => {
     const trigger = [...fixture.nativeElement.querySelectorAll('button')].find(
-      (button: HTMLButtonElement) => button.textContent?.trim() === 'Quick Add',
+      (button: HTMLButtonElement) => button.textContent?.trim() === 'Add manually',
     ) as HTMLButtonElement;
     page.newItemName = 'Focus model';
     trigger.focus();
@@ -1488,17 +1488,27 @@ describe('CollectionsPage collection management', () => {
     );
   });
 
+  it('shows three first-item options with collection context and hides the browse toolbar', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const actions = root.querySelector('.empty-actions');
+    expect(root.querySelector<HTMLElement>('.toolbar')?.hidden).toBe(true);
+    expect(root.querySelector<HTMLElement>('.storage-mode-note')?.hidden).toBe(true);
+    expect(actions?.querySelector('button')?.textContent).toContain('Add manually');
+    expect(actions?.querySelector('a[href="/catalogue?addToCollection=default"]')).not.toBeNull();
+    expect(actions?.querySelector('a[href="/transfers?collectionId=default"]')).not.toBeNull();
+  });
+
   it('distinguishes filtered-zero from a genuinely empty collection and clears search', () => {
     page.search = 'missing';
     page.applySearch();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('No matching items');
-    expect(fixture.nativeElement.textContent).not.toContain('Quick Add needs only a name');
+    expect(fixture.nativeElement.textContent).not.toContain('Add manually');
 
     page.clearSearch();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('No items here yet');
-    expect(fixture.nativeElement.textContent).toContain('Quick Add needs only a name');
+    expect(fixture.nativeElement.textContent).toContain('Add manually');
   });
 
   it('publishes only the latest collection request and keeps its loading generation authoritative', () => {

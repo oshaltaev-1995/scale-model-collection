@@ -71,22 +71,17 @@
           }
         </div>
         @if (auth.user()?.is_owner_admin) {
-          <div class="image-actions">
-            <a
-              class="button-link image-edit-action"
-              [routerLink]="['/catalogue/manage/items', record.id]"
-              [queryParams]="{ return: '/catalogue/items/' + record.id }"
-              i18n="@@catalogueManageImage"
-              >Manage image</a
-            >
-            <a
-              class="image-upload-action"
-              [routerLink]="['/catalogue/manage/items', record.id]"
-              [queryParams]="{ image: 'upload', return: '/catalogue/items/' + record.id }"
-              i18n="@@catalogueUploadNewImage"
-              >Upload a new image</a
-            >
-          </div>
+          <a
+            class="button-link image-edit-action"
+            [routerLink]="['/catalogue/manage/items', record.id]"
+            [queryParams]="{ return: '/catalogue/items/' + record.id }"
+          >
+            @if (record.primary_image) {
+              <span i18n="@@catalogueChangeImage">Change image</span>
+            } @else {
+              <span i18n="@@catalogueAddImage">Add image</span>
+            }
+          </a>
         }
         @if (record.primary_image; as image) {
           <div class="detail-image-caption">
@@ -145,43 +140,8 @@
               >Edit model</a
             >
           }
-          @if (auth.user()) {
-            <a
-              class="primary button-link"
-              routerLink="/collections"
-              [queryParams]="{ quickAdd: 1, catalogueItem: record.id }"
-              i18n="@@catalogueAddCollection"
-              >Add to collection</a
-            >
-            <button
-              type="button"
-              [class.active]="record.wishlist_state === 'active'"
-              [disabled]="wishlistBusy()"
-              [attr.aria-pressed]="record.wishlist_state === 'active'"
-              (click)="toggleWishlist()"
-            >
-              <span class="wishlist-heart" aria-hidden="true">{{
-                record.wishlist_state === 'active' ? '♥' : '♡'
-              }}</span>
-              @if (record.wishlist_state === 'active') {
-                <span i18n="@@catalogueInWishlist">In Wishlist</span>
-              } @else {
-                <span i18n="@@catalogueAddWishlist">Add to Wishlist</span>
-              }
-            </button>
-          } @else {
-            <a
-              class="primary button-link"
-              routerLink="/login"
-              [queryParams]="{ returnUrl: '/catalogue/items/' + record.id }"
-              i18n="@@catalogueSignInToCollect"
-              >Sign in to add to your collection or Wishlist</a
-            >
-          }
+          <app-catalogue-collect-actions [item]="record" />
         </div>
-        @if (wishlistError()) {
-          <p class="inline-error" role="alert">{{ wishlistError() }}</p>
-        }
       </div>
     </header>
 

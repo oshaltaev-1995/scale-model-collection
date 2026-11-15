@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.collect-actions,
+.dialog-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ov-space-2);
+}
+.collect-actions.compact {
+  flex-wrap: nowrap;
+}
+.compact .primary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wishlist-action {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 0.45rem;
+  justify-content: center;
+  min-height: 2.6rem;
+  min-width: 2.6rem;
+}
+.wishlist-heart {
+  color: var(--smc-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.wishlist-action.active {
+  background: var(--smc-accent-soft);
+  border-color: var(--smc-accent-strong);
+}
+.wishlist-action.active .wishlist-heart {
+  color: var(--smc-accent-strong);
+}
+.add-another {
+  background: transparent;
+  border-color: transparent;
+  justify-content: start;
+  margin-top: var(--ov-space-1);
+  padding-inline: var(--ov-space-2);
+}
+.collect-backdrop {
+  align-items: center;
+  background: rgb(0 0 0 / 55%);
+  display: grid;
+  inset: 0;
+  justify-items: center;
+  overflow: auto;
+  padding: var(--ov-space-3);
+  position: fixed;
+  z-index: 1100;
+}
+.collect-dialog {
+  display: grid;
+  gap: var(--ov-space-3);
+  max-height: calc(100dvh - 2 * var(--ov-space-3));
+  max-width: 27rem;
+  min-width: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: var(--ov-space-4);
+  width: 100%;
+}
+.collect-dialog h2,
+.collect-dialog p {
+  margin: 0;
+}
+.collect-dialog select,
+.collect-dialog form > label {
+  display: grid;
+  gap: var(--ov-space-2);
+  min-width: 0;
+  width: 100%;
+}
+.collect-dialog form {
+  display: grid;
+  gap: var(--ov-space-3);
+}
+.dialog-actions a {
+  border: 1px solid;
+  border-radius: var(--ov-radius-sm);
+  padding: 0.6rem 0.8rem;
+  text-decoration: none;
+}
+.copy-list {
+  display: grid;
+  gap: var(--ov-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.copy-list li {
+  border-bottom: 1px solid var(--ov-border);
+  display: grid;
+  gap: var(--ov-space-1);
+  padding-bottom: var(--ov-space-2);
+}
+.copy-list a {
+  padding-block: var(--ov-space-1);
+}

@@ -426,47 +426,6 @@
 
       @if (itemId) {
         <div class="workspace-flow">
-          <details class="readiness-details">
-            <summary>
-              <span i18n="@@catalogueWorkspaceReadinessDetails">Technical status</span>
-              <strong>{{ publicationStateLabel(publication()?.publication_state) }}</strong>
-            </summary>
-            <section
-              class="state-summary"
-              aria-label="Model readiness"
-              i18n-aria-label="@@catalogueWorkspaceStateSummary"
-            >
-              <div [attr.data-state]="recordState()">
-                <span i18n="@@catalogueWorkspaceStateRecord">Catalogue record</span>
-                <strong>{{ recordStateLabel() }}</strong>
-              </div>
-              <div
-                [attr.data-state]="
-                  uploadStage() !== 'idle'
-                    ? uploadStage()
-                    : relevantQuickIntent()?.status
-                      ? relevantQuickIntent()!.status
-                      : (candidate()?.status ?? candidateEntry()?.status ?? 'missing')
-                "
-              >
-                <span i18n="@@catalogueWorkspaceStateMedia">Media</span>
-                <strong>{{ mediaSummaryLabel() }}</strong>
-              </div>
-              <div [attr.data-state]="review()?.selection ? 'selected' : 'missing'">
-                <span i18n="@@catalogueWorkspaceStateSelection">Selected image</span>
-                <strong>{{ selectionLabel() }}</strong>
-              </div>
-              <div [attr.data-state]="review()?.review_state ?? 'no_image'">
-                <span i18n="@@catalogueWorkspaceStateSuitability">Suitability</span>
-                <strong>{{ reviewStateLabel() }}</strong>
-              </div>
-              <div [attr.data-state]="publication()?.publication_state ?? 'unpublished'">
-                <span i18n="@@catalogueWorkspaceStatePublic">Public image</span>
-                <strong>{{ publicationStateLabel(publication()?.publication_state) }}</strong>
-              </div>
-            </section>
-          </details>
-
           <div class="workspace-main">
             <section class="ui-surface visual-panel" aria-labelledby="workspace-visual-title">
               <div class="section-heading">
@@ -487,9 +446,8 @@
                 @if (publicImageUrl(); as imageUrl) {
                   <figure class="image-stage public-stage">
                     <figcaption>
-                      <strong i18n="@@catalogueWorkspacePublishedNow">Currently public</strong>
-                      <span i18n="@@catalogueWorkspaceVisibleInCatalogue"
-                        >Visible in Catalogue</span
+                      <strong i18n="@@catalogueWorkspaceVisibleInCatalogue"
+                        >Visible in Catalogue</strong
                       >
                     </figcaption>
                     <button
@@ -546,15 +504,10 @@
                           >Prepared candidate</strong
                         >
                       }
-                      <span>{{
-                        candidateStatusLabel(candidate()?.status ?? candidateEntry()?.status)
-                      }}</span>
+                      <span i18n="@@catalogueWorkspaceLocalFileNotPublished"
+                        >Not published yet</span
+                      >
                     </figcaption>
-                    @if (factoryLineageSelected()) {
-                      <p class="lineage-note" i18n="@@catalogueWorkspaceFactoryLineage">
-                        Selected from the factory lineage; reviewed as canonical Catalogue media.
-                      </p>
-                    }
                     <button
                       class="image-frame image-open"
                       type="button"
@@ -600,9 +553,13 @@
               [class.read-only]="!isOwner()"
               aria-labelledby="workspace-next-title"
             >
-              <p class="eyebrow">{{ taskEyebrow() }}</p>
+              @if (nextAction() !== 'replace') {
+                <p class="eyebrow">{{ taskEyebrow() }}</p>
+              }
               <h2 id="workspace-next-title">{{ nextActionTitle() }}</h2>
-              <p>{{ nextActionBody() }}</p>
+              @if (nextAction() !== 'replace') {
+                <p>{{ nextActionBody() }}</p>
+              }
 
               @switch (nextAction()) {
                 @case ('save') {
@@ -620,22 +577,29 @@
                   <button
                     class="primary primary-action"
                     type="button"
-                    (click)="showUpload.set(true)"
+                    (click)="openUpload()"
+                    [disabled]="showUpload()"
                     i18n="@@catalogueWorkspaceAddImage"
                   >
                     Add image
                   </button>
                 }
                 @case ('refresh') {
-                  <button
-                    class="primary primary-action"
-                    type="button"
-                    (click)="refreshProcessing()"
-                    [disabled]="busy()"
-                    i18n="@@catalogueWorkspaceRefreshProcessing"
-                  >
-                    Refresh processing state
-                  </button>
+                  @if (uploadStage() === 'uploading') {
+                    <span class="task-processing-indicator" aria-hidden="true">
+                      <span class="processing-indicator"></span>
+                    </span>
+                  } @else {
+                    <button
+                      class="primary primary-action"
+                      type="button"
+                      (click)="refreshProcessing()"
+                      [disabled]="busy()"
+                      i18n="@@catalogueWorkspaceRefreshProcessing"
+                    >
+                      Refresh processing state
+                    </button>
+                  }
                 }
                 @case ('approve') {
                   <button
@@ -759,7 +723,8 @@
                   <button
                     class="quiet secondary-action"
                     type="button"
-                    (click)="showUpload.set(true)"
+                    (click)="openUpload()"
+                    [disabled]="showUpload()"
                     i18n="@@catalogueWorkspaceStageReplacement"
                   >
                     Replace image
@@ -789,6 +754,26 @@
                 }
               }
 
+              @if (
+                isOwner() &&
+                hasCandidate() &&
+                !showUpload() &&
+                nextAction() !== 'upload' &&
+                nextAction() !== 'replace' &&
+                nextAction() !== 'refresh' &&
+                nextAction() !== 'quick_publish'
+              ) {
+                <button
+                  class="quiet secondary-action"
+                  type="button"
+                  (click)="openUpload()"
+                  [disabled]="busy()"
+                  i18n="@@catalogueWorkspaceUploadAlternative"
+                >
+                  Upload a different image
+                </button>
+              }
+
               @if (publicImageFailed()) {
                 <p
                   class="verification-error"
@@ -800,6 +785,45 @@
               }
             </section>
           </div>
+          <details class="readiness-details">
+            <summary>
+              <span i18n="@@catalogueWorkspaceReadinessDetails">Technical status</span>
+            </summary>
+            <section
+              class="state-summary"
+              aria-label="Model readiness"
+              i18n-aria-label="@@catalogueWorkspaceStateSummary"
+            >
+              <div [attr.data-state]="recordState()">
+                <span i18n="@@catalogueWorkspaceStateRecord">Catalogue record</span>
+                <strong>{{ recordStateLabel() }}</strong>
+              </div>
+              <div
+                [attr.data-state]="
+                  uploadStage() !== 'idle'
+                    ? uploadStage()
+                    : relevantQuickIntent()?.status
+                      ? relevantQuickIntent()!.status
+                      : (candidate()?.status ?? candidateEntry()?.status ?? 'missing')
+                "
+              >
+                <span i18n="@@catalogueWorkspaceStateMedia">Media</span>
+                <strong>{{ mediaSummaryLabel() }}</strong>
+              </div>
+              <div [attr.data-state]="review()?.selection ? 'selected' : 'missing'">
+                <span i18n="@@catalogueWorkspaceStateSelection">Selected image</span>
+                <strong>{{ selectionLabel() }}</strong>
+              </div>
+              <div [attr.data-state]="review()?.review_state ?? 'no_image'">
+                <span i18n="@@catalogueWorkspaceStateSuitability">Suitability</span>
+                <strong>{{ reviewStateLabel() }}</strong>
+              </div>
+              <div [attr.data-state]="publication()?.publication_state ?? 'unpublished'">
+                <span i18n="@@catalogueWorkspaceStatePublic">Public image</span>
+                <strong>{{ publicationStateLabel(publication()?.publication_state) }}</strong>
+              </div>
+            </section>
+          </details>
         </div>
 
         @if (showUpload() && isOwner()) {
@@ -1126,6 +1150,9 @@
                   }
                 </div>
 
+                @if (uploadError()) {
+                  <p class="alert error feedback" role="alert">{{ uploadError() }}</p>
+                }
                 @if (uploadDisabledReason('candidate'); as reason) {
                   <p id="workspace-upload-reason" class="action-reason" role="status">
                     {{ reason }}
@@ -1183,7 +1210,8 @@
           </section>
         }
 
-        @if (mediaEntries().length) {
+        @let candidates = catalogueCandidates();
+        @if (candidates.length) {
           <section class="ui-surface candidate-panel" aria-labelledby="workspace-candidates-title">
             <div class="section-heading">
               <div>
@@ -1194,11 +1222,11 @@
               </div>
               <span class="candidate-count">
                 <span i18n="@@catalogueWorkspaceImageCount">Images:</span>
-                {{ mediaEntries().length }}
+                {{ candidates.length }}
               </span>
             </div>
             <div class="candidate-carousel">
-              @if (mediaEntries().length > 1) {
+              @if (candidates.length > 1) {
                 <button
                   class="candidate-nav previous"
                   type="button"
@@ -1217,15 +1245,12 @@
                 aria-label="Image options"
                 i18n-aria-label="@@catalogueWorkspaceCandidateStrip"
               >
-                @for (entry of mediaEntries(); track entry.source + entry.id) {
+                @for (entry of candidates; track entry.id) {
                   <button
                     type="button"
                     class="candidate-card"
                     [class.active]="entry.id === activeCandidateId()"
-                    [attr.aria-pressed]="
-                      entry.source === 'catalogue_media' ? entry.id === activeCandidateId() : null
-                    "
-                    [disabled]="entry.source !== 'catalogue_media'"
+                    [attr.aria-pressed]="entry.id === activeCandidateId()"
                     (click)="chooseCandidate(entry)"
                   >
                     <span class="candidate-thumb">
@@ -1236,27 +1261,15 @@
                       }
                     </span>
                     <span class="candidate-copy">
-                      <strong>
-                        @if (entry.source === 'catalogue_media') {
-                          @if (entry.id === activeCandidateId() && factoryLineageSelected()) {
-                            <span i18n="@@catalogueWorkspaceFactoryLinkedCandidate"
-                              >Factory-linked candidate</span
-                            >
-                          } @else {
-                            <span i18n="@@catalogueWorkspaceManualCandidate"
-                              >Catalogue candidate</span
-                            >
-                          }
-                        } @else {
-                          <span i18n="@@catalogueWorkspaceFactoryAttempt">Factory attempt</span>
-                        }
-                      </strong>
+                      <strong i18n="@@catalogueWorkspaceManualCandidate"
+                        >Catalogue candidate</strong
+                      >
                       <span>{{ candidateStatusLabel(entry.status) }}</span>
                     </span>
                   </button>
                 }
               </div>
-              @if (mediaEntries().length > 1) {
+              @if (candidates.length > 1) {
                 <button
                   class="candidate-nav next"
                   type="button"
@@ -1272,6 +1285,7 @@
         }
 
         <app-catalogue-timeline-panel
+          class="workspace-history"
           [itemId]="itemId"
           [initialPage]="initialTimeline()"
           [openInitially]="openHistoryInitially"
@@ -1292,6 +1306,11 @@
             <section>
               <h3 i18n="@@catalogueWorkspaceRightsTitle">Candidate rights and provenance</h3>
               @if (candidate(); as selectedCandidate) {
+                @if (factoryLineageSelected()) {
+                  <p i18n="@@catalogueWorkspaceFactoryLineage">
+                    Selected from the factory lineage; reviewed as canonical Catalogue media.
+                  </p>
+                }
                 <dl class="detail-list">
                   <div>
                     <dt i18n="@@catalogueMediaRightsBasis">Rights basis</dt>
@@ -1334,6 +1353,21 @@
               }
             </section>
 
+            @let attempts = factoryAttempts();
+            @if (attempts.length) {
+              <section>
+                <h3 i18n="@@catalogueWorkspaceFactoryHistory">Factory history</h3>
+                <ul>
+                  @for (attempt of attempts; track attempt.id) {
+                    <li>
+                      <span i18n="@@catalogueWorkspaceFactoryAttempt">Factory attempt</span>
+                      {{ attempt.attempt_number }}
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+
             @if (isOwner() && review()?.selection) {
               <section>
                 <h3 i18n="@@catalogueWorkspaceSuitabilityActions">Suitability decision</h3>
@@ -1347,14 +1381,16 @@
                   ></textarea>
                 </label>
                 <div class="detail-actions">
-                  <button
-                    type="button"
-                    (click)="decide('suitable')"
-                    [disabled]="busy()"
-                    i18n="@@catalogueWorkspaceConfirmSuitability"
-                  >
-                    Confirm suitability
-                  </button>
+                  @if (nextAction() !== 'suitability') {
+                    <button
+                      type="button"
+                      (click)="decide('suitable')"
+                      [disabled]="busy()"
+                      i18n="@@catalogueWorkspaceConfirmSuitability"
+                    >
+                      Confirm suitability
+                    </button>
+                  }
                   <button
                     class="danger"
                     type="button"

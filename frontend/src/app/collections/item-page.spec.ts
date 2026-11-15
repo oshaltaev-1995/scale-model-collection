@@ -1251,9 +1251,8 @@ describe('ItemPage collector view and edit modes', () => {
     click(fixture, 'Search');
     click(fixture, 'Link reference');
     const nextActions = root.querySelector('.catalogue-workspace .catalogue-actions');
-    expect(nextActions?.textContent).toContain('Edit');
-    expect(nextActions?.textContent).toContain('Add a photo of your model');
-    expect(nextActions?.querySelector('a[href="/collections"]')).not.toBeNull();
+    expect(nextActions?.textContent).toContain('Fill in details');
+    expect(nextActions?.textContent).toContain('Return to item');
     params.next(convertToParamMap({ itemId: 'item-b' }));
     fixture.detectChanges();
     params.next(convertToParamMap({ itemId: baseItem.id }));
@@ -1267,7 +1266,7 @@ describe('ItemPage collector view and edit modes', () => {
       ...baseItem,
       catalogue_item_id: catalogueReference.id,
     });
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     expect(editor(fixture).acquisitionSeller).toBe(acquisitionRecord.seller_name);
     expect(editor(fixture).acquisitionNotes).toBe(acquisitionRecord.notes);
     expect(api.updateItem).not.toHaveBeenCalled();
@@ -1585,7 +1584,7 @@ describe('ItemPage collector view and edit modes', () => {
     expect(fixture.nativeElement.querySelector('[role="menuitem"]')).toBeNull();
     expect(fixture.nativeElement.querySelector('#item-action-disclosure button')).not.toBeNull();
 
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     expect(editor(fixture).removeTagLabel({ id: 'tag-a', name: 'Favourite' })).toBe(
       'Remove tag Favourite',
     );
@@ -1602,7 +1601,7 @@ describe('ItemPage collector view and edit modes', () => {
 
   it('opens explicit Edit mode, keeps advanced fields collapsed, and cancels without persistence', async () => {
     const { fixture, api } = await render();
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     const name = fixture.nativeElement.querySelector('input[name="name"]') as HTMLInputElement;
     name.value = 'Uncommitted name';
     name.dispatchEvent(new Event('input'));
@@ -1713,7 +1712,7 @@ describe('ItemPage collector view and edit modes', () => {
 
   it('uses an accessible leave-or-stay dialog only for dirty drafts', async () => {
     const { fixture } = await render(baseItem, false, false);
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     editor(fixture).draft()!.name = 'Unsaved collector name';
     fixture.detectChanges();
     const page = editor(fixture);
@@ -1783,7 +1782,7 @@ describe('ItemPage collector view and edit modes', () => {
       true,
       { paramMap: params, queryParamMap: queries },
     );
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     editor(fixture).draft()!.name = 'Saved A';
     editor(fixture).saveOverview();
 
@@ -1853,7 +1852,7 @@ describe('ItemPage collector view and edit modes', () => {
 
   it('serializes a valid year intent to canonical API boundaries and keeps editing', async () => {
     const { fixture, api } = await render();
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     (fixture.componentInstance as unknown as { productionPrecision: string }).productionPrecision =
       'year';
     fixture.detectChanges();
@@ -1882,7 +1881,7 @@ describe('ItemPage collector view and edit modes', () => {
     const { fixture, api } = await render(baseItem, true, true, false, acquisitionRecord);
     api.putValues.mockReturnValueOnce(of(normalizedValues));
     api.putAcquisition.mockReturnValueOnce(of(authoritativeAcquisition));
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     const page = editor(fixture);
 
     page.acquisitionSeller = 'Unsaved acquisition seller';
@@ -1911,7 +1910,7 @@ describe('ItemPage collector view and edit modes', () => {
 
   it('keeps the editor and supporting drafts open after an Overview save', async () => {
     const { fixture, api } = await render(baseItem, true, true, false, acquisitionRecord);
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     const page = editor(fixture);
     page.acquisitionSeller = 'Unsaved acquisition seller';
     page.packagingNotes = 'Unsaved packaging notes';
@@ -1938,7 +1937,7 @@ describe('ItemPage collector view and edit modes', () => {
         .mockReturnValueOnce(link.asObservable())
         .mockReturnValueOnce(unlink.asObservable()),
     });
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     const page = editor(fixture);
     page.draft.set({
       ...page.draft()!,
@@ -2002,7 +2001,7 @@ describe('ItemPage collector view and edit modes', () => {
       createPackaging: vi.fn(() => packaging),
       putValues: vi.fn(() => characteristics),
     });
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     const page = editor(fixture);
 
     const name = fixture.nativeElement.querySelector('input[name="name"]') as HTMLInputElement;
@@ -2051,7 +2050,7 @@ describe('ItemPage collector view and edit modes', () => {
 
   it('cancels each supporting draft back to authoritative state and does not revive it', async () => {
     const { fixture } = await render(baseItem, true, true, false, acquisitionRecord);
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     const page = editor(fixture);
 
     page.acquisitionSeller = 'Discard acquisition';
@@ -2074,7 +2073,9 @@ describe('ItemPage collector view and edit modes', () => {
     page.packagingNotes = 'Discard on close';
     page.setValue('definition-a', 'Discard on close');
     page.cancelEdit();
-    page.startEdit();
+    fixture.detectChanges();
+    click(fixture, 'Leave without saving');
+    click(fixture, 'Edit details');
     expect(page.acquisitionSeller).toBe('Persisted seller');
     expect(page.packagingNotes).toBe('');
     expect(page.values()['definition-a']).toBe('Metal');
@@ -2086,7 +2087,7 @@ describe('ItemPage collector view and edit modes', () => {
     const { fixture, api } = await render();
     api.putAcquisition.mockReturnValueOnce(acquisitionPending.asObservable());
     api.createPackaging.mockReturnValueOnce(packagingPending.asObservable());
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     const page = editor(fixture);
 
     page.acquisitionSeller = 'Retry seller';
@@ -2161,7 +2162,7 @@ describe('ItemPage collector view and edit modes', () => {
 
   it('aligns practical bounded inputs with the current item API contract', async () => {
     const { fixture } = await render();
-    click(fixture, 'Edit');
+    click(fixture, 'Edit details');
     expect(
       (fixture.nativeElement.querySelector('input[name="manufacturer"]') as HTMLInputElement)
         .maxLength,
@@ -2200,6 +2201,60 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Details about this model');
     expect(fixture.nativeElement.textContent).not.toContain('Model facts');
     expect(fixture.nativeElement.textContent).not.toContain('Collector details');
+  });
+
+  it('offers the added destination and brings the existing details editor above the hero', async () => {
+    const { fixture } = await render(baseItem, true, true, false, null, {}, {}, true, {
+      paramMap: of(convertToParamMap({ itemId: baseItem.id })),
+      queryParamMap: of(convertToParamMap({ added: '1' })),
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.first-success [role="status"]')?.textContent).toContain(
+      'Model added',
+    );
+    expect(root.querySelector('.first-success [role="status"]')?.textContent).toContain(
+      collectionSummary.name,
+    );
+    expect(root.querySelector('.first-success a')?.textContent).toContain('Continue');
+    click(fixture, 'Fill in details');
+    expect(root.querySelector('#edit-title')?.textContent).toContain('Edit item information');
+    const editor = root.querySelector('.edit-workspace')!;
+    const hero = root.querySelector('.item-hero')!;
+    expect(editor.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('opens the requested details editor directly from the Catalogue continuation', async () => {
+    const { fixture } = await render(baseItem, true, true, false, null, {}, {}, true, {
+      paramMap: of(convertToParamMap({ itemId: baseItem.id })),
+      queryParamMap: of(convertToParamMap({ editDetails: '1' })),
+    });
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('.edit-workspace [name="name"]')).not.toBeNull();
+  });
+
+  it('opens only the chosen collector form and protects its unsaved changes', async () => {
+    const { fixture } = await render(baseItem, true, true, false, acquisitionRecord);
+    const root = fixture.nativeElement as HTMLElement;
+    const trigger = root.querySelector<HTMLButtonElement>('.item-record-actions button')!;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    expect(root.querySelector('#edit-title')?.textContent).toContain('Acquisition');
+    const sections = [
+      ...root.querySelectorAll<HTMLDetailsElement>('.edit-sections details.edit-disclosure'),
+    ];
+    expect(sections.filter((section) => !section.hidden).map((section) => section.open)).toEqual([
+      true,
+    ]);
+    await fixture.whenStable();
+    const seller = root.querySelector<HTMLInputElement>('[name="acquisitionSeller"]')!;
+    seller.value = 'Unsaved collector note';
+    seller.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(editor(fixture).acquisitionSeller).toBe('Unsaved collector note');
+    root.querySelector<HTMLButtonElement>('.edit-workspace > .section-heading button')?.click();
+    fixture.detectChanges();
+    expect(root.querySelector('.unsaved-dialog[role="alertdialog"]')).not.toBeNull();
   });
 
   it('keeps the primary item action before specialist controls and uses a valid heading outline', async () => {
@@ -3985,7 +4040,7 @@ describe('ItemPage real router continuity', () => {
     TestBed.resetTestingModule();
   });
 
-  it('reuses the route safely and blocks a dirty departure until the collector decides', async () => {
+  it('clears the added notice after save and blocks a dirty departure until the collector decides', async () => {
     const api = makeApi(baseItem, false, false, false, null);
     const getItem = vi.fn((id: string, derivative?: string) =>
       of({
@@ -4032,9 +4087,37 @@ describe('ItemPage real router continuity', () => {
         },
       ],
     }).compileComponents();
-    const harness = await RouterTestingHarness.create('/items/item-a');
+    const router = TestBed.inject(Router);
+    const key = TestBed.inject(CollectionReturnContextService).createKey();
+    const remainingUrl = `/items/item-a?returnContext=${key}&sample=available#collection`;
+    const harness = await RouterTestingHarness.create(
+      `/items/item-a?added=1&firstSuccess=1&returnContext=${key}&sample=available#collection`,
+    );
     expect(harness.routeNativeElement?.querySelector('#item-title')?.textContent).toContain(
       'Route item A',
+    );
+    expect(harness.routeNativeElement?.querySelector('.first-success')?.textContent).toContain(
+      'Model added',
+    );
+    const addedPage = harness.routeDebugElement?.componentInstance as EditorHarness;
+    const cleanupNavigation = firstValueFrom(
+      router.events.pipe(
+        filter((event) => event instanceof NavigationEnd),
+        take(1),
+      ),
+    );
+    addedPage.startEdit();
+    addedPage.draft()!.name = 'Saved overview';
+    addedPage.saveOverview();
+    await cleanupNavigation;
+    harness.detectChanges();
+    expect(router.url).toBe(remainingUrl);
+    expect(harness.routeNativeElement?.querySelector('.first-success')).toBeNull();
+    expect(addedPage.editing()).toBe(true);
+    addedPage.cancelEdit();
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('[data-edit-item]')?.textContent).toContain(
+      'Edit details',
     );
 
     await harness.navigateByUrl('/items/item-b', ItemPage);

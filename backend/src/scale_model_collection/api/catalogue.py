@@ -5,7 +5,7 @@ from datetime import date, datetime
 from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Request, status
+from fastapi import APIRouter, Depends, Query, Request, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy import Integer, case, exists, func, select
 from sqlalchemy import cast as sql_cast
@@ -45,6 +45,7 @@ from scale_model_collection.models import (
     CataloguePresentationGroupItem,
     CatalogueScale,
     CatalogueSeries,
+    Collection,
     CollectionItem,
     LifecycleStatus,
     WishlistItem,
@@ -202,6 +203,17 @@ class CatalogueItemPage(BaseModel):
     page: int
     page_size: int
     total: int
+
+
+class OwnedCatalogueCopy(BaseModel):
+    id: UUID
+    name: str
+    collection_name: str
+
+
+class OwnedCatalogueCopies(BaseModel):
+    items: list[OwnedCatalogueCopy]
+    has_more: bool
 
 
 class CatalogueProgressResponse(BaseModel):
@@ -932,6 +944,46 @@ async def get_catalogue_item(
         wishlist_item_id=(wishlist_states[row[0].id][1] if row[0].id in wishlist_states else None),
         locale=locale,
         catalogue_section=catalogue_section,
+    )
+
+
+@router.get("/items/{catalogue_item_id}/owned-copies", response_model=OwnedCatalogueCopies)
+async def list_owned_catalogue_copies(
+    catalogue_item_id: UUID,
+    auth: CurrentAuth,
+    session: DBSession,
+    response: Response,
+    page: Annotated[int, Query(ge=1, le=1000)] = 1,
+) -> OwnedCatalogueCopies:
+    response.headers["Cache-Control"] = "private, no-store"
+    page_size = 20
+    rows = (
+        await session.execute(
+            select(CollectionItem.id, CollectionItem.name, Collection.name)
+            .join(Collection, Collection.id == CollectionItem.collection_id)
+            .join(CatalogueItem, CatalogueItem.id == CollectionItem.catalogue_item_id)
+            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+            .where(
+                Collection.owner_user_id == auth.user.id,
+                CollectionItem.owner_user_id == auth.user.id,
+                CollectionItem.catalogue_item_id == catalogue_item_id,
+                CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+                CollectionItem.deleted_at.is_(None),
+                CatalogueItem.merged_into_id.is_(None),
+                CatalogueItem.editorial_state == "published",
+                CatalogueManufacturer.editorial_state == "published",
+            )
+            .order_by(CollectionItem.created_at.desc(), CollectionItem.id)
+            .offset((page - 1) * page_size)
+            .limit(page_size + 1)
+        )
+    ).all()
+    return OwnedCatalogueCopies(
+        items=[
+            OwnedCatalogueCopy(id=item_id, name=name, collection_name=collection_name)
+            for item_id, name, collection_name in rows[:page_size]
+        ],
+        has_more=len(rows) > page_size,
     )
 
 

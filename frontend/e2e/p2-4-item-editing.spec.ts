@@ -348,17 +348,17 @@ test('P2.4 Quick Add shows a local error, retains its draft, and retries to the 
   const attempts = await mockWorkspace(page, true);
   await page.goto(`${englishOrigin}/collections`);
 
-  const trigger = page.getByRole('button', { name: 'Quick Add' });
+  const trigger = page.getByRole('button', { name: /^(Quick Add|Add manually)$/u });
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Add an item' });
   const name = dialog.getByLabel('Item name');
   await expect(name).toBeFocused();
   await name.fill('Quick captured model');
-  await dialog.getByRole('button', { name: 'Save and add details' }).click();
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
 
   await expect(dialog.getByRole('alert')).toHaveText('Could not save the item.');
   await expect(name).toHaveValue('Quick captured model');
-  await dialog.getByRole('button', { name: 'Save and add details' }).click();
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
 
   await expect(page).toHaveURL((url) => url.pathname === `/en/items/${itemId}`);
   await expect(page.getByRole('heading', { name: 'Quick captured model' })).toBeVisible();
@@ -370,7 +370,7 @@ test('P2.4 Quick Add keeps phone focus contained and returns it after Escape', a
   await mockWorkspace(page);
   await page.goto(`${englishOrigin}/collections`);
 
-  const trigger = page.getByRole('button', { name: 'Quick Add' });
+  const trigger = page.getByRole('button', { name: /^(Quick Add|Add manually)$/u });
   await trigger.focus();
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Add an item' });
@@ -390,7 +390,7 @@ test('post-Phase-2 visual shade is optional, saved explicitly, and reset to auto
   await page.setViewportSize({ width: 360, height: 800 });
   await mockWorkspace(page);
   await page.goto(`${englishOrigin}/items/${itemId}`);
-  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
 
   await page.getByLabel('Colour', { exact: true }).fill('Green');
   const picker = page.getByLabel('Choose shade');
@@ -409,7 +409,7 @@ test('post-Phase-2 visual shade is optional, saved explicitly, and reset to auto
   await expect(card.locator('.colour-value')).toContainText('Green');
   await expect(card.locator('.colour-swatch')).toHaveCSS('background-color', 'rgb(18, 58, 188)');
   await card.getByRole('link', { name: 'Quick captured model' }).click();
-  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
 
   await page.getByRole('button', { name: 'Reset shade' }).click();
   await expect(page.getByText('Automatic shade')).toBeVisible();
@@ -489,7 +489,7 @@ test('P2.9 Item Tags load, create explicitly, assign authoritatively, and wrap o
   await mockWorkspace(page);
   await page.goto(`${englishOrigin}/items/${itemId}`);
   await expect(page.getByLabel('Assigned Tags')).toContainText('Favourite');
-  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
   const tagsEditor = page.locator('details.edit-disclosure').filter({ hasText: 'Tags' }).first();
   await tagsEditor.locator('summary').first().click();
   await tagsEditor.getByLabel('СССР').check();

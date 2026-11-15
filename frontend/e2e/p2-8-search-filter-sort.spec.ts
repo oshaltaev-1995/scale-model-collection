@@ -227,9 +227,7 @@ test('Collection filters compose, sort direction is explicit, and filtered zero 
   await page.locator('#filter-brand').fill('Missing');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.getByRole('heading', { name: 'No matching items' })).toBeVisible();
-  await expect(
-    page.getByText('Quick Add needs only a name. Details can be added later.'),
-  ).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Add manually' })).toBeHidden();
 
   await page.getByRole('button', { name: 'Clear filters' }).first().click();
   await page.getByRole('button', { name: 'Clear search' }).first().click();

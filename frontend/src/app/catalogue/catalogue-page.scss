@@ -202,7 +202,13 @@ button:disabled {
   align-items: end;
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+@media (44rem < width <= 94rem) {
+  .filter-grid.with-maker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .filter-grid > :where(label, app-searchable-picker) {
@@ -237,93 +243,13 @@ button:disabled {
 }
 
 .catalogue-grid li {
-  display: grid;
-  gap: 0.45rem;
   min-width: 0;
-}
-
-.wishlist-action {
-  align-items: center;
-  display: inline-flex;
-  gap: 0.4rem;
-  justify-content: center;
-  min-height: 2.6rem;
-  width: 100%;
-}
-
-.wishlist-action.active {
-  background: var(--smc-accent-soft);
-  border-color: var(--smc-accent-strong);
-  color: var(--smc-text);
-}
-
-.wishlist-heart {
-  color: var(--smc-muted);
-  font-size: 1.15rem;
-  line-height: 1;
-}
-
-.wishlist-action.active .wishlist-heart {
-  color: var(--smc-accent-strong);
-}
-
-.guest-wishlist-action {
-  color: var(--brand-link);
-  text-decoration: none;
-}
-
-.catalogue-card {
-  background: var(--smc-surface);
-  border: 1px solid var(--smc-border);
-  border-radius: 1rem;
-  color: inherit;
-  display: grid;
-  height: 100%;
-  overflow: hidden;
-  text-decoration: none;
-  transition:
-    border-color 120ms ease,
-    transform 120ms ease;
-}
-
-.catalogue-card:hover,
-.catalogue-card:focus-visible {
-  border-color: var(--smc-brass);
-  transform: translateY(-2px);
-}
-
-.card-image {
-  align-items: center;
-  aspect-ratio: 4 / 3;
-  background: var(--smc-canvas);
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
 }
 
 .catalogue-state-mark {
   color: var(--smc-brass);
   font-family: var(--smc-font-display);
   font-size: 3rem;
-}
-
-.card-body {
-  display: grid;
-  gap: 0.3rem;
-  padding: 0.9rem;
-}
-
-.card-maker,
-.card-meta {
-  color: var(--smc-muted);
-  font-size: 0.78rem;
-}
-
-.card-maker {
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .catalogue-state {
@@ -377,4 +303,17 @@ button:disabled {
     flex-wrap: wrap;
     gap: 0.55rem;
   }
+}
+
+.search-field {
+  align-items: end;
+  column-gap: var(--ov-space-3);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.search-field label {
+  grid-column: 1 / -1;
+}
+.section-count {
+  color: var(--smc-muted);
+  margin: var(--ov-space-1) 0 0;
 }

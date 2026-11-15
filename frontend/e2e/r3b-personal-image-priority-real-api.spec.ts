@@ -114,7 +114,7 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
 
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.goto(`${englishOrigin}/items/${itemId}`);
-  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: /^(Edit details|Fill in details)$/u }).click();
   await page.getByLabel('Colour', { exact: true }).fill('Terracotta red');
   await page.getByRole('button', { name: 'Save item information' }).click();
   await expect(page.getByRole('status')).toContainText('Overview saved');

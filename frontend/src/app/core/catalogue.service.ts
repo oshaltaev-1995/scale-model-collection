@@ -114,6 +114,17 @@ export interface CatalogueItemReference {
   catalogue_section?: { key: string; display_name: string } | null;
 }
 
+export interface OwnedCatalogueCopy {
+  id: string;
+  name: string;
+  collection_name: string;
+}
+
+export interface OwnedCatalogueCopies {
+  items: OwnedCatalogueCopy[];
+  has_more: boolean;
+}
+
 export interface CataloguePage<T> {
   items: T[];
   page: number;
@@ -282,6 +293,13 @@ export class CatalogueService {
 
   getItem(id: string): Observable<CatalogueItemReference> {
     return this.http.get<CatalogueItemReference>(`${this.apiBase}/catalogue/items/${id}`);
+  }
+
+  listOwnedCopies(id: string, page: number): Observable<OwnedCatalogueCopies> {
+    return this.http.get<OwnedCatalogueCopies>(
+      `${this.apiBase}/catalogue/items/${encodeURIComponent(id)}/owned-copies`,
+      { params: { page } },
+    );
   }
 
   getProvenance(id: string): Observable<CatalogueItemProvenance> {

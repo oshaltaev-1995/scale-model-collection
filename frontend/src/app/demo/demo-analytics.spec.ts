@@ -22,7 +22,7 @@ describe('demo seed and analytics', () => {
     expect(ru.collections[0].name).not.toBe(en.collections[0].name);
     expect(new Set(catalogue.flatMap((row) => (row.series ? [row.series.id] : []))).size).toBe(3);
     for (const row of catalogue) {
-      expect(row.primary_image?.url).toMatch(/^\/en\/demo\/v1\/images\/[a-z0-9-]+\.webp$/u);
+      expect(row.primary_image?.url).toMatch(/^\/en\/demo-assets\/v1\/images\/[a-z0-9-]+\.webp$/u);
       expect(row.primary_image?.content_kind).toBe('prototype_illustration');
     }
   });

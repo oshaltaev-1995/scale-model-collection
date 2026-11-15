@@ -1,14 +1,17 @@
+import { Injector } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import {
   CollectionReturnContext,
   CollectionReturnContextService,
 } from './collection-return-context.service';
+import { DEMO_WORKSPACE } from './workspace-scope';
 
 describe('CollectionReturnContextService', () => {
   let service: CollectionReturnContextService;
 
   beforeEach(() => {
     sessionStorage.clear();
-    service = new CollectionReturnContextService();
+    service = TestBed.inject(CollectionReturnContextService);
   });
 
   it('restores a bounded context only for the same account', () => {
@@ -34,6 +37,35 @@ describe('CollectionReturnContextService', () => {
     service.save(key, context);
     expect(service.read(key, 'collector-a')).toEqual(context);
     expect(service.read(key, 'collector-b')).toBeNull();
+  });
+
+  it('keeps a demo return snapshot apart from the real account even at the same key', () => {
+    const demo = Injector.create({
+      providers: [CollectionReturnContextService, { provide: DEMO_WORKSPACE, useValue: true }],
+    }).get(CollectionReturnContextService);
+    const key = service.createKey();
+    const context: CollectionReturnContext = {
+      version: 1,
+      userId: 'same-id',
+      savedAt: Date.now(),
+      collectionId: 'collection-a',
+      section: 'collection',
+      view: 'gallery',
+      page: 1,
+      pageSize: 24,
+      search: 'Demo models',
+      sortBy: 'created_at',
+      sortDirection: 'desc',
+      filters: {},
+      tagIds: [],
+      scrollY: 0,
+      focusItemId: 'item-a',
+    };
+    demo.save(key, context);
+    expect(service.read(key, context.userId)).toBeNull();
+    service.save(key, { ...context, search: 'Real models' });
+    expect(demo.read(key, context.userId)?.search).toBe('Demo models');
+    expect(service.read(key, context.userId)?.search).toBe('Real models');
   });
 
   it('stores a canonical selected scope while retaining version-one compatibility', () => {

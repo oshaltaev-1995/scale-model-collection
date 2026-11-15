@@ -9,6 +9,7 @@ export type CatalogueRecordStatus = 'draft' | 'published' | 'archived' | 'delete
 export interface AuthoringRecord {
   id: string;
   name: string;
+  display_name?: string | null;
   display_name_en?: string | null;
   display_name_ru?: string | null;
   description_en?: string | null;
@@ -37,6 +38,13 @@ export interface AuthoringRecord {
   aliases?: string[];
   editorial_state: CatalogueRecordStatus;
   lock_version: number;
+}
+
+export function authoringDisplayName(record: AuthoringRecord, locale: string): string {
+  const persisted = locale.toLowerCase().startsWith('ru')
+    ? record.display_name_ru
+    : record.display_name_en;
+  return persisted?.trim() || record.display_name || record.name;
 }
 
 export interface AuthoringOverview {

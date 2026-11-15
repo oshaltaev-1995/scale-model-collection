@@ -185,7 +185,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
       brand: $localize`:@@catalogueFactBrand:Prototype marque`,
       series: $localize`:@@catalogueFactSeries:Series`,
       scale: $localize`:@@catalogueFactScale:Scale`,
-      name: $localize`:@@catalogueFactName:Name`,
+      name: $localize`:@@catalogueFactName:Original name`,
       article_number: $localize`:@@catalogueFactArticle:Article`,
       issue_number: $localize`:@@catalogueFactIssue:Issue`,
       prototype_model: $localize`:@@catalogueFactPrototype:Prototype`,

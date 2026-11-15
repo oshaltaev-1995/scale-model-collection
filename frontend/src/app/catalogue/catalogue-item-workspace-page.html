@@ -90,7 +90,7 @@
               <span>
                 <strong i18n="@@catalogueWorkspaceEditDetails">Edit model details</strong>
                 <small i18n="@@catalogueWorkspaceEditDetailsHint"
-                  >Canonical facts and localized descriptions</small
+                  >Names, identification and descriptions</small
                 >
               </span>
             } @else {
@@ -107,7 +107,7 @@
           <form id="catalogue-workspace-record-form" class="record-form" (ngSubmit)="saveRecord()">
             <label for="workspace-name" class="wide-field">
               <span class="field-label">
-                <span i18n="@@nameLabel">Name</span>
+                <span i18n="@@catalogueCanonicalNameLabel">Original name</span>
                 <span class="required" i18n="@@requiredField">Required</span>
               </span>
               <input
@@ -120,7 +120,6 @@
               />
             </label>
             <p id="workspace-canonical-name" class="canonical-note">
-              <strong i18n="@@catalogueCanonicalNameLabel">Canonical name</strong>
               @if (record()) {
                 <span i18n="@@catalogueCanonicalNameHint"
                   >The canonical identity name is immutable after creation. Use the localized
@@ -134,6 +133,15 @@
                 >
               }
             </p>
+
+            <label for="workspace-name-ru">
+              <span i18n="@@catalogueDisplayNameRu">Display name (RU)</span>
+              <input id="workspace-name-ru" name="workspaceNameRu" [(ngModel)]="displayNameRu" />
+            </label>
+            <label for="workspace-name-en">
+              <span i18n="@@catalogueDisplayNameEn">Display name (EN)</span>
+              <input id="workspace-name-en" name="workspaceNameEn" [(ngModel)]="displayNameEn" />
+            </label>
 
             <app-searchable-picker
               label="Manufacturer / publisher"
@@ -229,22 +237,6 @@
                 Descriptions and additional facts
               </summary>
               <div class="localized-grid">
-                <label for="workspace-name-en">
-                  <span i18n="@@catalogueDisplayNameEn">Display name (EN)</span>
-                  <input
-                    id="workspace-name-en"
-                    name="workspaceNameEn"
-                    [(ngModel)]="displayNameEn"
-                  />
-                </label>
-                <label for="workspace-name-ru">
-                  <span i18n="@@catalogueDisplayNameRu">Display name (RU)</span>
-                  <input
-                    id="workspace-name-ru"
-                    name="workspaceNameRu"
-                    [(ngModel)]="displayNameRu"
-                  />
-                </label>
                 <label for="workspace-description-en">
                   <span i18n="@@catalogueDescriptionEn">Description (EN)</span>
                   <textarea
@@ -520,7 +512,13 @@
                 @if (filePreviewUrl) {
                   <figure class="image-stage local-preview-stage">
                     <figcaption>
-                      <strong i18n="@@catalogueWorkspaceSelectedLocalFile">Selected file</strong>
+                      @if (publicImageUrl()) {
+                        <strong i18n="@@catalogueWorkspaceSelectedReplacementFile"
+                          >Selected replacement file</strong
+                        >
+                      } @else {
+                        <strong i18n="@@catalogueWorkspaceSelectedLocalFile">Selected file</strong>
+                      }
                       <span i18n="@@catalogueWorkspaceLocalFileNotPublished"
                         >Not published yet</span
                       >
@@ -659,6 +657,17 @@
                     i18n="@@catalogueMediaSelectCandidate"
                   >
                     Select this candidate
+                  </button>
+                }
+                @case ('recheck') {
+                  <button
+                    class="primary primary-action"
+                    type="button"
+                    (click)="recheckCandidate()"
+                    [disabled]="busy()"
+                    i18n="@@catalogueWorkspaceRecheckCandidate"
+                  >
+                    Repeat technical review
                   </button>
                 }
                 @case ('suitability') {

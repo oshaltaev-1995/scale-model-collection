@@ -169,11 +169,27 @@ describe('CatalogueDetailPage', () => {
     expect(root.textContent).toContain('Catalogue image under review');
     expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
     expect(root.textContent).toContain('Supported');
+    expect(root.textContent).toContain('Original name');
     expect(root.querySelector('details:not([open])')).not.toBeNull();
     expect(root.querySelector('a[href*="catalogue/contributions"]')).toBeNull();
     expect(root.textContent).not.toContain('Suggest a correction');
     expect(root.textContent).toContain('No collectors have marked this model for exchange yet.');
     expect(listCatalogueOffers).toHaveBeenCalledWith('catalogue-a', undefined);
+  });
+
+  it('retains the original source assertion when the public display title differs', async () => {
+    await configure({ ...record, name: 'Moskvich-426 station wagon' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('h1')?.textContent).toContain('Moskvich-426 station wagon');
+    const nameFact = Array.from(root.querySelectorAll('details.fact-row')).find((fact) =>
+      fact.textContent?.includes('Original name'),
+    );
+    expect(nameFact?.textContent).toContain('Москвич-426');
+    expect(nameFact?.textContent).toContain('Supported');
+    expect(nameFact?.textContent).not.toContain('Moskvich-426 station wagon');
   });
 
   it('renders the detail derivative at its intrinsic dimensions without eager fallback requests', async () => {

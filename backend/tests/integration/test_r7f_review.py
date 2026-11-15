@@ -312,6 +312,16 @@ async def test_r7f_role_matrix_recommendation_owner_approval_and_zero_product_ef
         owner_body = owner_detail.json()
         assert owner_body["owner_decision_allowed"] is True
         assert len(owner_body["history"]) == 1
+        ordinary_recheck = await owner.post(
+            f"/api/v1/catalogue/review/media/{fixture.media_id}/technical-recheck",
+            headers=owner_headers,
+            json={"review_fingerprint": owner_body["review_fingerprint"]},
+        )
+        assert ordinary_recheck.status_code == 409
+        assert (
+            ordinary_recheck.json()["detail"]["code"]
+            == "CATALOGUE_MEDIA_TECHNICAL_RECHECK_R7_REQUIRED"
+        )
         approved = await owner.post(
             f"/api/v1/catalogue/review/media/{fixture.media_id}/approve",
             headers=owner_headers,

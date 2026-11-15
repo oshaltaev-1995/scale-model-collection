@@ -28,6 +28,7 @@ import {
 
 import { AuthService } from '../core/auth.service';
 import {
+  authoringDisplayName,
   AuthoringInput,
   AuthoringRecord,
   CatalogueAuthoringService,
@@ -71,6 +72,7 @@ type WorkspaceAction =
   | 'upload'
   | 'refresh'
   | 'approve'
+  | 'recheck'
   | 'select'
   | 'suitability'
   | 'publish_record'
@@ -228,6 +230,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected revokeReason = '';
 
   private clientRequestId: string | null = null;
+  private transferredSubmission: { id: string; operation: string; mode: UploadMode } | null = null;
   private pollTimer?: ReturnType<typeof setTimeout>;
   private pollCount = 0;
   private quickPollCount = 0;
@@ -311,14 +314,15 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       archived: $localize`:@@catalogueStatusArchived:Archived`,
       deleted: $localize`:@@catalogueStatusDeleted:Deleted`,
       draft: $localize`:@@catalogueStatusDraft:Draft`,
-      published: $localize`:@@catalogueStatusPublished:Published`,
+      published: $localize`:@@catalogueWorkspaceCardPublished:Catalogue record published`,
     }[this.recordState()];
   }
 
   protected title(): string {
+    const record = this.record();
     return (
       (this.tombstoneTimeline()?.item.name ??
-        this.record()?.name ??
+        (record && this.displayRecordName(record)) ??
         this.review()?.name ??
         this.initialTimeline()?.item.name ??
         this.name.trim()) ||
@@ -575,8 +579,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   private displayRecordName(record: AuthoringRecord): string {
-    const label = this.locale.startsWith('ru') ? record.display_name_ru : record.display_name_en;
-    return label || record.name;
+    return authoringDisplayName(record, this.locale);
   }
 
   protected mediaEntries(): CatalogueIllustrationMediaHistoryEntry[] {
@@ -861,6 +864,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (!entries.length && !candidate) return 'upload';
     if (!candidate) return 'none';
     if (PROCESSING_STATUSES.has(candidate.status)) return 'refresh';
+    if (candidate.technical_recheck_required) {
+      return candidate.technical_recheck_fingerprint ? 'recheck' : 'none';
+    }
     if (candidate.status === 'pending_review') return 'approve';
     if (candidate.status !== 'approved') return 'upload';
     if (this.review()?.selection?.media_id !== candidate.id) return 'select';
@@ -892,6 +898,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       upload: $localize`:@@catalogueWorkspaceNextUpload:Add an image`,
       refresh: $localize`:@@catalogueWorkspaceNextProcessing:Image processing is still running`,
       approve: $localize`:@@catalogueWorkspaceNextApprove:Complete the technical review`,
+      recheck: $localize`:@@catalogueWorkspaceNextRecheck:Repeat the technical review`,
       select: $localize`:@@catalogueWorkspaceNextSelect:Choose this candidate for the model`,
       suitability: $localize`:@@catalogueWorkspaceNextSuitability:Confirm that the image matches this model`,
       publish_record: $localize`:@@catalogueWorkspaceNextRecordPublish:Publish the Catalogue record`,
@@ -913,6 +920,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       upload: $localize`:@@catalogueWorkspaceNextUploadBody:Choose a photograph or illustration and add its source information.`,
       refresh: $localize`:@@catalogueWorkspaceNextProcessingBody:The image is still being prepared. Check again in a moment.`,
       approve: $localize`:@@catalogueWorkspaceNextApproveBody:Inspect the processed candidate and approve its technical result.`,
+      recheck: $localize`:@@catalogueWorkspaceNextRecheckBody:Inspect this candidate again. The system will check the stored image and its current rights before you proceed.`,
       select: $localize`:@@catalogueWorkspaceNextSelectBody:Selection records which exact candidate should represent this model.`,
       suitability: $localize`:@@catalogueWorkspaceNextSuitabilityBody:Check that the image matches the model’s name and characteristics.`,
       publish_record: $localize`:@@catalogueWorkspaceNextRecordPublishBody:The image is ready, but the Catalogue record itself is still a draft.`,
@@ -938,7 +946,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       series_not_published: $localize`:@@catalogueWorkspaceBlockerSeries:The series must be published first.`,
       selection_missing: $localize`:@@catalogueWorkspaceBlockerSelection:Select an approved candidate.`,
       checksum_missing: $localize`:@@catalogueWorkspaceBlockerChecksum:The candidate checksum is not ready.`,
-      media_review_stale: $localize`:@@catalogueWorkspaceBlockerReviewStale:The technical review is stale. Reload and inspect the candidate.`,
+      media_review_stale: $localize`:@@catalogueWorkspaceBlockerReviewStale:The technical review is stale. Inspect the candidate and repeat its technical review when available.`,
       media_not_approved: $localize`:@@catalogueWorkspaceBlockerApproval:The selected candidate needs technical approval.`,
       rights_incomplete: $localize`:@@catalogueWorkspaceBlockerRights:Rights or provenance evidence is incomplete.`,
       content_kind_invalid: $localize`:@@catalogueWorkspaceBlockerContentKind:The candidate content type is not publishable.`,
@@ -960,6 +968,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.filePreviewUrl = '';
     this.selectedFile = null;
     this.clientRequestId = null;
+    this.transferredSubmission = null;
     this.error.set('');
     if (!file) return;
     try {
@@ -1033,14 +1042,19 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     }
     const generation = this.viewGeneration;
     const itemId = this.itemId;
+    let finalizing = false;
     this.startMutation();
     this.uploadStage.set('uploading');
     try {
       const idempotencyKey = this.clientRequestId ?? crypto.randomUUID();
       this.clientRequestId = idempotencyKey;
       const declaration = this.mediaDeclaration();
+      const transferred = this.transferredSubmission;
+      if (transferred && (transferred.operation !== idempotencyKey || transferred.mode !== mode)) {
+        throw new Error('CATALOGUE_MEDIA_UPLOAD_MODE_CHANGED');
+      }
       const quick =
-        mode === 'quick_publish'
+        !transferred && mode === 'quick_publish'
           ? await firstValueFrom(
               this.media.createQuickPublishIntent(
                 itemId,
@@ -1059,32 +1073,39 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
               ),
             )
           : null;
-      const standard = quick
-        ? null
-        : await firstValueFrom(
-            this.media.createUploadIntent(itemId, file.name, this.uploadMediaType(file), null, {
-              contentKind,
-              prototypeGranularity:
-                contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
-              clientRequestId: idempotencyKey,
-            }),
-          );
+      const standard =
+        transferred || quick
+          ? null
+          : await firstValueFrom(
+              this.media.createUploadIntent(itemId, file.name, this.uploadMediaType(file), null, {
+                contentKind,
+                prototypeGranularity:
+                  contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
+                clientRequestId: idempotencyKey,
+              }),
+            );
       const uploadIntent = quick ?? standard;
-      if (!uploadIntent?.upload) throw new Error('CATALOGUE_MEDIA_UPLOAD_GRANT_MISSING');
       if (quick && this.isCurrentView(generation, itemId)) this.quickIntent.set(quick.intent);
-      const body = new FormData();
-      for (const [key, value] of Object.entries(uploadIntent.upload.fields))
-        body.append(key, value);
-      body.append('file', file, file.name);
-      const upload = await fetch(uploadIntent.upload.url, {
-        method: 'POST',
-        body,
-        credentials: 'omit',
-      });
-      if (!upload.ok) throw new Error('CATALOGUE_MEDIA_DIRECT_UPLOAD_FAILED');
-      const finalized = await firstValueFrom(
-        this.media.finalize(uploadIntent.submission.id, declaration),
-      );
+      const submission = transferred?.id ?? uploadIntent?.submission.id;
+      if (!submission) throw new Error('CATALOGUE_MEDIA_UPLOAD_GRANT_MISSING');
+      if (!transferred && uploadIntent?.submission.status === 'awaiting_upload') {
+        if (!uploadIntent.upload) throw new Error('CATALOGUE_MEDIA_UPLOAD_GRANT_MISSING');
+        const body = new FormData();
+        for (const [key, value] of Object.entries(uploadIntent.upload.fields))
+          body.append(key, value);
+        body.append('file', file, file.name);
+        const upload = await fetch(uploadIntent.upload.url, {
+          method: 'POST',
+          body,
+          credentials: 'omit',
+        });
+        if (!upload.ok) throw new Error('CATALOGUE_MEDIA_DIRECT_UPLOAD_FAILED');
+        if (this.isCurrentView(generation, itemId)) {
+          this.transferredSubmission = { id: submission, operation: idempotencyKey, mode };
+        }
+      }
+      finalizing = true;
+      const finalized = await firstValueFrom(this.media.finalize(submission, declaration));
       if (!this.isCurrentView(generation, itemId)) return;
       this.candidate.set(finalized);
       this.activeCandidateId.set(finalized.id);
@@ -1097,9 +1118,11 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       this.resetUploadForm();
       this.showUpload.set(false);
       this.loadWorkspace(false, finalized.id);
-      if (quick) {
+      const activeQuickIntent =
+        mode === 'quick_publish' ? (quick?.intent ?? this.quickIntent()) : null;
+      if (activeQuickIntent) {
         this.quickPollCount = 0;
-        this.scheduleQuickPoll(quick.intent.id);
+        this.scheduleQuickPoll(activeQuickIntent.id);
       } else {
         this.pollCount = 0;
         this.schedulePoll(finalized.id);
@@ -1108,9 +1131,13 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       if (!this.isCurrentView(generation, itemId)) return;
       this.uploadStage.set('idle');
       this.error.set(
-        reason instanceof HttpErrorResponse
-          ? this.media.errorMessage(reason)
-          : $localize`:@@catalogueWorkspaceUploadFailed:The image transfer could not be completed. Check storage availability and try again.`,
+        reason instanceof Error && reason.message === 'CATALOGUE_MEDIA_UPLOAD_MODE_CHANGED'
+          ? $localize`:@@catalogueWorkspaceUploadModeChanged:Continue with the original save option, or choose the file again to start a new upload.`
+          : reason instanceof HttpErrorResponse && reason.status > 0
+            ? this.media.errorMessage(reason)
+            : finalizing
+              ? $localize`:@@catalogueWorkspaceFinalizeFailed:The file was transferred, but submission could not be confirmed. Retry the same save option.`
+              : $localize`:@@catalogueWorkspaceUploadFailed:The image transfer could not be completed. Check storage availability and try again.`,
       );
     } finally {
       if (this.isCurrentView(generation, itemId)) this.busy.set(false);
@@ -1190,6 +1217,35 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       });
   }
 
+  protected recheckCandidate(): void {
+    const candidate = this.candidate();
+    const fingerprint = candidate?.technical_recheck_fingerprint;
+    if (!candidate || !fingerprint || this.nextAction() !== 'recheck' || this.busy()) return;
+    const generation = this.viewGeneration;
+    const itemId = this.itemId;
+    this.startMutation();
+    this.media
+      .recheckTechnicalReview(candidate.id, fingerprint)
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentView(generation, itemId)) this.busy.set(false);
+        }),
+      )
+      .subscribe({
+        next: (rechecked) => {
+          if (!this.isCurrentView(generation, itemId)) return;
+          this.candidate.set(rechecked);
+          this.notice.set(
+            $localize`:@@catalogueWorkspaceTechnicalRechecked:Technical review repeated. Publication is a separate step.`,
+          );
+          this.loadWorkspace(false, candidate.id);
+        },
+        error: (reason) => {
+          if (this.isCurrentView(generation, itemId)) this.handleMediaError(reason);
+        },
+      });
+  }
+
   protected selectCandidate(): void {
     const candidate = this.candidate();
     if (!candidate || !this.isOwner() || this.busy()) return;
@@ -1243,7 +1299,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           this.decisionComment = '';
           this.notice.set(
             decision === 'suitable'
-              ? $localize`:@@catalogueWorkspaceSuitabilitySaved:Suitability saved for the exact selected image. It is not public yet.`
+              ? $localize`:@@catalogueWorkspaceSuitabilitySaved:Suitability saved for the selected image. Publication is a separate step.`
               : $localize`:@@catalogueIllustrationReplacementSaved:Replacement requirement saved.`,
           );
           this.loadWorkspace(false, review.selection?.media_id);
@@ -1875,6 +1931,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.filePreviewUrl = '';
     this.selectedFile = null;
     this.clientRequestId = null;
+    this.transferredSubmission = null;
     this.contentKind = '';
     this.prototypeGranularity = 'exact_modification';
     this.rightsBasis = '';

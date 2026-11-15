@@ -142,6 +142,89 @@ async def test_owner_authoring_is_versioned_audited_and_publication_is_explicit(
 
 
 @pytest.mark.integration
+async def test_saved_titles_agree_between_editor_public_search_and_detail(
+    catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
+) -> None:
+    client, database, settings = catalogue_context
+    owner_email = "catalogue-localized-owner@example.com"
+    headers = await _register_verify_login(client, database, settings, email=owner_email)
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == owner_email))
+        assert owner is not None
+        owner.is_owner_admin = True
+
+    authoring = "/api/v1/catalogue/authoring"
+    maker = await client.post(
+        f"{authoring}/manufacturers", headers=headers, json={"name": "Localized maker"}
+    )
+    assert maker.status_code == 201, maker.text
+    maker_id = maker.json()["id"]
+    assert (
+        await client.post(
+            f"{authoring}/manufacturers/{maker_id}/publish",
+            headers=headers,
+            json={"expected_lock_version": 1},
+        )
+    ).status_code == 200
+    original = 'RAF-977DM "Latvija"'
+    draft = await client.post(
+        f"{authoring}/items",
+        headers={**headers, "X-OMA-Locale": "ru"},
+        json={"manufacturer_id": maker_id, "name": original},
+    )
+    assert draft.status_code == 201, draft.text
+    item_id = draft.json()["id"]
+    assert draft.json()["display_name"] == 'РАФ-977DM "Латвия"'
+
+    ru_title, en_title = "РАФ-977ДМ «Латвия»", "RAF-977DM Latvia Minibus"
+    saved = await client.patch(
+        f"{authoring}/items/{item_id}",
+        headers={**headers, "X-OMA-Locale": "en"},
+        json={
+            "expected_lock_version": 1,
+            "display_name_ru": ru_title,
+            "display_name_en": en_title,
+        },
+    )
+    assert saved.status_code == 200, saved.text
+    assert (saved.json()["name"], saved.json()["display_name"]) == (original, en_title)
+    published = await client.post(
+        f"{authoring}/items/{item_id}/publish",
+        headers={**headers, "X-OMA-Locale": "ru"},
+        json={"expected_lock_version": 2},
+    )
+    assert published.status_code == 200, published.text
+    assert published.json()["display_name"] == ru_title
+
+    for locale, query, title in (
+        ("ru", "977ДМ", ru_title),
+        ("en", "Latvia Minibus", en_title),
+    ):
+        localized = {**headers, "X-OMA-Locale": locale}
+        authored = await client.get(f"{authoring}/items/{item_id}", headers=localized)
+        assert (authored.json()["name"], authored.json()["display_name"]) == (original, title)
+        authoring_list = await client.get(
+            f"{authoring}/items/page", params={"q": query}, headers=localized
+        )
+        assert [(row["id"], row["display_name"]) for row in authoring_list.json()["items"]] == [
+            (item_id, title)
+        ]
+        public_list = await client.get(
+            "/api/v1/catalogue/items", params={"q": query}, headers=localized
+        )
+        assert [(row["id"], row["name"]) for row in public_list.json()["items"]] == [
+            (item_id, title)
+        ]
+        detail = await client.get(f"/api/v1/catalogue/items/{item_id}", headers=localized)
+        assert detail.json()["name"] == title
+        provenance = await client.get(
+            f"/api/v1/catalogue/items/{item_id}/provenance", headers=localized
+        )
+        names = [fact for fact in provenance.json()["facts"] if fact["fact_key"] == "name"]
+        assert [fact["current_value"] for fact in names] == [original]
+
+
+@pytest.mark.integration
 async def test_reviewer_cannot_author_or_publish(
     catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
 ) -> None:

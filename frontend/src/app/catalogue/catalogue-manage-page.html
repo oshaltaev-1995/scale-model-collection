@@ -130,7 +130,7 @@
                 (click)="edit(record)"
               >
                 <span class="record-copy">
-                  <strong [title]="record.name">{{ record.name }}</strong>
+                  <strong [title]="displayLabel(record)">{{ displayLabel(record) }}</strong>
                   @if (recordMeta(record)) {
                     <small>{{ recordMeta(record) }}</small>
                   }
@@ -208,7 +208,7 @@
       }
       <label for="record-name"
         ><span class="field-label"
-          ><span i18n="@@nameLabel">Name</span>
+          ><span i18n="@@catalogueCanonicalNameLabel">Original name</span>
           <span class="required-label" i18n="@@requiredField">Required</span></span
         ><input
           id="record-name"
@@ -219,7 +219,6 @@
           [(ngModel)]="name"
       /></label>
       <div id="catalogue-canonical-name-note" class="canonical-name-note" role="note">
-        <strong i18n="@@catalogueCanonicalNameLabel">Canonical name</strong>
         @if (selected()) {
           <span i18n="@@catalogueCanonicalNameHint">
             The canonical identity name is immutable after creation. Use the localized display names

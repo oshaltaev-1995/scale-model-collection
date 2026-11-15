@@ -4044,8 +4044,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueFactName" datatype="html">
-        <source>Name</source>
-        <target state="final">Название</target>
+        <source>Original name</source>
+        <target state="final">Исходное название</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.ts</context>
           <context context-type="linenumber">183</context>
@@ -4292,8 +4292,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceEditDetailsHint" datatype="html">
-        <source>Canonical facts and localized descriptions</source>
-        <target state="final">Канонические факты и локализованные описания</target>
+        <source>Names, identification and descriptions</source>
+        <target state="final">Названия, идентификация и описания</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">55,58</context>
@@ -4323,18 +4323,6 @@
           <context context-type="linenumber">63,65</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="nameLabel" datatype="html">
-        <source>Name</source>
-        <target state="final">Название</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
-          <context context-type="linenumber">72,73</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
-          <context context-type="linenumber">204,205</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="requiredField" datatype="html">
         <source>Required</source>
         <target state="final">Обязательно</target>
@@ -4352,8 +4340,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueCanonicalNameLabel" datatype="html">
-        <source>Canonical name</source>
-        <target state="final">Каноническое название</target>
+        <source>Original name</source>
+        <target state="final">Исходное название</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">85,87</context>
@@ -5759,6 +5747,62 @@
           <context context-type="linenumber">288</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueWorkspaceCardPublished" datatype="html">
+        <source>Catalogue record published</source>
+        <target state="final">Карточка опубликована</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceNextRecheck" datatype="html">
+        <source>Repeat the technical review</source>
+        <target state="final">Повторите техническую проверку</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceNextRecheckBody" datatype="html">
+        <source>Inspect this candidate again. The system will check the stored image and its current rights before you proceed.</source>
+        <target state="final">Осмотрите кандидата снова. Перед продолжением система проверит сохранённый файл и действующие права.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceTechnicalRechecked" datatype="html">
+        <source>Technical review repeated. Publication is a separate step.</source>
+        <target state="final">Техническая проверка повторена. Публикация выполняется отдельно.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceRecheckCandidate" datatype="html">
+        <source>Repeat technical review</source>
+        <target state="final">Повторить техническую проверку</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceSelectedReplacementFile" datatype="html">
+        <source>Selected replacement file</source>
+        <target state="final">Выбран файл замены</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceUploadModeChanged" datatype="html">
+        <source>Continue with the original save option, or choose the file again to start a new upload.</source>
+        <target state="final">Продолжите с прежним способом сохранения или выберите файл заново для новой загрузки.</target>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspaceFinalizeFailed" datatype="html">
+        <source>The file was transferred, but submission could not be confirmed. Retry the same save option.</source>
+        <target state="final">Файл передан, но подтверждение отправки не получено. Повторите сохранение тем же способом.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaErrorLegacyLimit" datatype="html">
+        <source>This account has reached the Catalogue upload limit.</source>
+        <target state="final">Достигнут лимит отправок изображений в каталог для этого аккаунта.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaErrorAlreadyFinalized" datatype="html">
+        <source>The file was already submitted. Refresh to see the current candidate.</source>
+        <target state="final">Файл уже отправлен. Обновите страницу, чтобы увидеть текущее состояние кандидата.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaErrorUploadChanged" datatype="html">
+        <source>This upload was started with different file details. Choose the file again to start a different upload.</source>
+        <target state="final">Эта отправка начата с другими данными файла. Выберите файл заново для новой отправки.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaErrorRecheckR7" datatype="html">
+        <source>Use the controlled recovery review for this candidate.</source>
+        <target state="final">Откройте проверку кандидата в разделе контролируемого восстановления.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaErrorRecheckLegacy" datatype="html">
+        <source>This image is linked to an earlier publication. Prepare a fresh candidate for a separate publication.</source>
+        <target state="final">Изображение связано с прежней публикацией. Подготовьте нового кандидата для отдельной публикации.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaErrorRecheckFile" datatype="html">
+        <source>The stored image or previews could not be verified. Upload the checked file as a new candidate.</source>
+        <target state="final">Не удалось проверить сохранённое изображение или его версии. Загрузите проверенный файл как нового кандидата.</target>
+      </trans-unit>
       <trans-unit id="catalogueWorkspaceRecordPublished" datatype="html">
         <source>The Catalogue record is public. Its image remains a separate publication decision.</source>
         <target state="final">Запись каталога опубликована. Её изображение публикуется отдельным решением.</target>
@@ -6264,8 +6308,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceBlockerReviewStale" datatype="html">
-        <source>The technical review is stale. Reload and inspect the candidate.</source>
-        <target state="final">Техническая проверка устарела. Обновите данные и проверьте кандидата.</target>
+        <source>The technical review is stale. Inspect the candidate and repeat its technical review when available.</source>
+        <target state="final">Техническая проверка устарела. Осмотрите кандидата и повторите техническую проверку, если она доступна.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">487</context>
@@ -6520,8 +6564,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceSuitabilitySaved" datatype="html">
-        <source>Suitability saved for the exact selected image. It is not public yet.</source>
-        <target state="final">Соответствие сохранено для точно выбранного изображения. Оно ещё не опубликовано.</target>
+        <source>Suitability saved for the selected image. Publication is a separate step.</source>
+        <target state="final">Соответствие выбранного изображения сохранено. Публикация выполняется отдельно.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">684</context>

@@ -10,6 +10,7 @@ from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 from fastapi import APIRouter, Depends, Query, Request, status
 from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import and_, case, func, or_, select
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -34,6 +35,7 @@ from scale_model_collection.catalogue_media import (
     declarations_match,
     enqueue_catalogue_media_processing,
     promote_primary_fallback,
+    review_fingerprint,
     review_row,
     rights_declaration_fingerprint,
     set_primary,
@@ -43,6 +45,11 @@ from scale_model_collection.catalogue_media_review import (
     CatalogueIllustrationReviewError,
     current_selections,
     select_item_media,
+)
+from scale_model_collection.catalogue_media_technical_review import (
+    TechnicalReview,
+    recheck_technical_review,
+    technical_review,
 )
 from scale_model_collection.catalogue_merges import CatalogueMergeError, resolve_catalogue_item
 from scale_model_collection.catalogue_prototype_display import prototype_display_labels
@@ -91,7 +98,6 @@ ALLOWED_UPLOAD_MEDIA_TYPES = {
     "image/heic",
     "image/heif",
 }
-MAX_UPLOAD_INTENTS_PER_USER_24_HOURS = 50
 
 
 class StrictRequest(BaseModel):
@@ -247,6 +253,8 @@ class CatalogueMediaSubmissionResponse(BaseModel):
     attribution_required: bool
     public_attribution: str | None
     review_fingerprint: str | None
+    technical_recheck_required: bool = False
+    technical_recheck_fingerprint: str | None = None
     review_reason: str | None
     reviewed_at: datetime | None
     duplicate_of_id: UUID | None
@@ -401,6 +409,7 @@ async def _submission_response(
     merged_from_id: UUID | None = None,
     locale: str = "en",
     is_selected: bool | None = None,
+    include_recheck: bool = False,
 ) -> CatalogueMediaSubmissionResponse:
     derivatives = list(
         await session.scalars(
@@ -543,6 +552,9 @@ async def _submission_response(
                     if isinstance(job_warnings, list)
                     else [],
                 }
+    recheck: TechnicalReview | None = None
+    if include_recheck:
+        recheck = await technical_review(session, row)
     return CatalogueMediaSubmissionResponse(
         id=row.id,
         target=target,
@@ -569,6 +581,10 @@ async def _submission_response(
         attribution_required=row.attribution_required,
         public_attribution=row.public_attribution,
         review_fingerprint=row.review_fingerprint.hex() if row.review_fingerprint else None,
+        technical_recheck_required=recheck.stale if recheck else False,
+        technical_recheck_fingerprint=(
+            recheck.fingerprint.hex() if recheck is not None and recheck.fingerprint else None
+        ),
         review_reason=row.review_reason,
         reviewed_at=row.reviewed_at,
         duplicate_of_id=row.duplicate_of_id,
@@ -742,7 +758,11 @@ def _expected_fingerprint(value: str) -> bytes:
 
 
 def _assert_review_current(row: CatalogueMedia, fingerprint: str) -> None:
-    if row.review_fingerprint != _expected_fingerprint(fingerprint):
+    if (
+        row.content_sha256 is None
+        or row.review_fingerprint != _expected_fingerprint(fingerprint)
+        or row.review_fingerprint != review_fingerprint(row)
+    ):
         raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_STALE")
 
 
@@ -849,21 +869,6 @@ async def create_catalogue_media_upload_intent(
                         maximum_bytes=settings.media_max_input_bytes,
                     ),
                 )
-            recent_intents = int(
-                (
-                    await session.scalar(
-                        select(func.count())
-                        .select_from(CatalogueMedia)
-                        .where(
-                            CatalogueMedia.submitter_user_id == auth.user.id,
-                            CatalogueMedia.created_at >= now - timedelta(hours=24),
-                        )
-                    )
-                )
-                or 0
-            )
-            if recent_intents >= MAX_UPLOAD_INTENTS_PER_USER_24_HOURS:
-                raise CatalogueMediaError("CATALOGUE_MEDIA_SUBMISSION_LIMIT_REACHED")
             active_count = int(
                 (
                     await session.scalar(
@@ -879,7 +884,7 @@ async def create_catalogue_media_upload_intent(
                 or 0
             )
             if active_count >= settings.media_max_photos_per_item:
-                raise CatalogueMediaError("CATALOGUE_MEDIA_SUBMISSION_LIMIT_REACHED")
+                raise CatalogueMediaError("CATALOGUE_MEDIA_ACTIVE_CANDIDATE_LIMIT_REACHED")
             max_sort = await session.scalar(
                 select(func.max(CatalogueMedia.sort_order)).where(
                     CatalogueMedia.catalogue_item_id == item.id
@@ -1359,7 +1364,50 @@ async def get_catalogue_media_for_review(
             _settings(request),
             include_submitter=True,
             locale=_auth.user.preferred_locale,
+            include_recheck=True,
         )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@reviewer_router.post(
+    "/{media_id}/technical-recheck", response_model=CatalogueMediaSubmissionResponse
+)
+async def recheck_catalogue_media(
+    media_id: UUID,
+    payload: ReviewFingerprintRequest,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    settings = _settings(request)
+    try:
+        async with session.begin():
+            row = await recheck_technical_review(
+                session,
+                storage=storage,
+                settings=settings,
+                media_id=media_id,
+                expected_fingerprint=_expected_fingerprint(payload.review_fingerprint),
+                owner_id=auth.user.id,
+                request_id=_request_id(request),
+            )
+        return await _submission_response(
+            row,
+            session,
+            storage,
+            settings,
+            include_submitter=True,
+            locale=requested_locale(request, auth.user.preferred_locale),
+            include_recheck=True,
+        )
+    except StorageError as exc:
+        raise _storage_error() from exc
+    except DBAPIError as exc:
+        if getattr(exc.orig, "sqlstate", None) == "55P03":
+            raise _media_error(CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_STALE")) from exc
+        raise
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
 
@@ -1406,10 +1454,12 @@ async def approve_catalogue_media(
                 )
                 if derivative_kinds != {"thumbnail", "gallery", "detail"}:
                     raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_READY")
+                # Merged items must be reviewed against their new attachment, not an old token.
                 item, _merged_from = await _canonical_item(
                     session, row.catalogue_item_id, lock=True
                 )
-                row.catalogue_item_id = item.id
+                if row.catalogue_item_id != item.id:
+                    raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_STALE")
                 row.processing_status = CatalogueMediaStatus.APPROVED
                 row.is_primary = False
                 review_row(row, reviewer_user_id=auth.user.id, reason=payload.reason)

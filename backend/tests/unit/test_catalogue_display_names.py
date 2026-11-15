@@ -1,4 +1,26 @@
-from scale_model_collection.catalogue_display_names import conservative_russian_catalogue_name
+from types import SimpleNamespace
+
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    conservative_russian_catalogue_name,
+)
+
+
+def test_display_name_prefers_the_requested_locale_and_keeps_the_source() -> None:
+    item = SimpleNamespace(
+        name='RAF-977DM "Latvija"',
+        display_name_ru=" РАФ-977ДМ «Латвия» ",
+        display_name_en=' RAF-977DM "Latvia" ',
+    )
+    assert catalogue_item_display_name(item, "ru") == "РАФ-977ДМ «Латвия»"
+    assert catalogue_item_display_name(item, "en") == 'RAF-977DM "Latvia"'
+    assert item.name == 'RAF-977DM "Latvija"'
+
+
+def test_display_name_applies_locale_specific_legacy_fallback() -> None:
+    item = SimpleNamespace(name='RAF-2203 "Latvija"', display_name_ru=None, display_name_en=" ")
+    assert catalogue_item_display_name(item, "ru") == 'РАФ-2203 "Латвия"'
+    assert catalogue_item_display_name(item, "en") == 'RAF-2203 "Latvija"'
 
 
 def test_projects_only_reviewed_domestic_vocabulary() -> None:

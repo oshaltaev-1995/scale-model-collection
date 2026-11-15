@@ -53,6 +53,7 @@ def catalogue_search_predicate(
     item_columns: tuple[Any, ...] = (
         CatalogueItem.name,
         CatalogueItem.normalized_name,
+        CatalogueItem.display_name_en,
         CatalogueItem.display_name_ru,
         CatalogueItem.normalized_display_name_ru,
         CatalogueItem.article_number,

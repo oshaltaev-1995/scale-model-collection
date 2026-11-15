@@ -18,6 +18,7 @@ from scale_model_collection.catalogue_media import (
     RightsDeclaration,
     approved_primary_rows,
     catalogue_media_keys,
+    review_fingerprint,
     review_row,
     rights_declaration_fingerprint,
 )
@@ -290,6 +291,7 @@ async def _lock_exact_media(
     if (
         intent.media_review_fingerprint is None
         or media.review_fingerprint != intent.media_review_fingerprint
+        or media.review_fingerprint != review_fingerprint(media)
     ):
         raise QuickPublishError("CATALOGUE_QUICK_PUBLISH_REVIEW_CHANGED")
     return media

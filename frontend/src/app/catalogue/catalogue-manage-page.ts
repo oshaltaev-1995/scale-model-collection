@@ -14,6 +14,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin, Subscription } from 'rxjs';
 
 import {
+  authoringDisplayName,
   AuthoringInput,
   AuthoringRecord,
   CatalogueAuthoringKind,
@@ -201,7 +202,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   }
 
   protected editorTitle(): string {
-    const recordName = this.selected()?.name;
+    const selected = this.selected();
+    const recordName = selected && this.displayLabel(selected);
     if (this.kind() === 'manufacturers') {
       return recordName
         ? $localize`:@@catalogueEditManufacturerTitle:Edit manufacturer: ${recordName}:RECORD_NAME:`
@@ -420,9 +422,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     return ['/catalogue', this.kind(), record.id];
   }
 
-  private displayLabel(record: AuthoringRecord): string {
-    const label = this.locale.startsWith('ru') ? record.display_name_ru : record.display_name_en;
-    return label || record.name;
+  protected displayLabel(record: AuthoringRecord): string {
+    return authoringDisplayName(record, this.locale);
   }
 
   protected listManufacturerOptions(): SearchablePickerOption[] {

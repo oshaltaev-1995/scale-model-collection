@@ -330,6 +330,8 @@ export interface CatalogueMediaSubmission {
   attribution_required: boolean;
   public_attribution: string | null;
   review_fingerprint: string | null;
+  technical_recheck_required?: boolean;
+  technical_recheck_fingerprint?: string | null;
   review_reason: string | null;
   reviewed_at: string | null;
   duplicate_of_id: string | null;
@@ -933,6 +935,13 @@ export class CatalogueMediaService {
     );
   }
 
+  recheckTechnicalReview(id: string, fingerprint: string): Observable<CatalogueMediaSubmission> {
+    return this.http.post<CatalogueMediaSubmission>(
+      `${this.apiBase}/catalogue/review/media/${id}/technical-recheck`,
+      { review_fingerprint: fingerprint },
+    );
+  }
+
   reject(row: CatalogueMediaSubmission, reason: string): Observable<CatalogueMediaSubmission> {
     return this.http.post<CatalogueMediaSubmission>(
       `${this.apiBase}/catalogue/review/media/${row.id}/reject`,
@@ -1044,7 +1053,13 @@ export class CatalogueMediaService {
       CATALOGUE_ILLUSTRATION_ITEM_NOT_READY: $localize`:@@catalogueIllustrationItemNotReady:This model is not ready for image publication. Review the blocking reason first.`,
       CATALOGUE_ILLUSTRATION_PUBLISH_FORBIDDEN: $localize`:@@catalogueIllustrationPublishForbidden:Only an Owner/Admin can change public Catalogue availability.`,
       CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE: $localize`:@@catalogueIllustrationErrorInactive:This prototype candidate is no longer attached to an active Catalogue plan. Reload the review queue.`,
-      CATALOGUE_MEDIA_SUBMISSION_LIMIT_REACHED: $localize`:@@catalogueMediaErrorLimit:Too many image submissions are pending for this Catalogue entry.`,
+      CATALOGUE_MEDIA_SUBMISSION_LIMIT_REACHED: $localize`:@@catalogueMediaErrorLegacyLimit:This account has reached the Catalogue upload limit.`,
+      CATALOGUE_MEDIA_ACTIVE_CANDIDATE_LIMIT_REACHED: $localize`:@@catalogueMediaErrorLimit:Too many image submissions are pending for this Catalogue entry.`,
+      CATALOGUE_MEDIA_UPLOAD_ALREADY_FINALIZED: $localize`:@@catalogueMediaErrorAlreadyFinalized:The file was already submitted. Refresh to see the current candidate.`,
+      CATALOGUE_MEDIA_UPLOAD_IDEMPOTENCY_CONFLICT: $localize`:@@catalogueMediaErrorUploadChanged:This upload was started with different file details. Choose the file again to start a different upload.`,
+      CATALOGUE_MEDIA_TECHNICAL_RECHECK_R7_REQUIRED: $localize`:@@catalogueMediaErrorRecheckR7:Use the controlled recovery review for this candidate.`,
+      CATALOGUE_MEDIA_TECHNICAL_RECHECK_PUBLICATION_CONFLICT: $localize`:@@catalogueMediaErrorRecheckLegacy:This image is linked to an earlier publication. Prepare a fresh candidate for a separate publication.`,
+      CATALOGUE_MEDIA_TECHNICAL_RECHECK_FILE_MISMATCH: $localize`:@@catalogueMediaErrorRecheckFile:The stored image or previews could not be verified. Upload the checked file as a new candidate.`,
       MEDIA_FILE_TOO_LARGE: $localize`:@@catalogueMediaErrorTooLarge:This image is larger than 20 MiB.`,
       MEDIA_STORAGE_UNAVAILABLE: $localize`:@@catalogueMediaErrorStorage:Image storage is temporarily unavailable.`,
       REQUEST_INVALID: $localize`:@@catalogueMediaErrorInvalid:Check the image and rights evidence, then try again.`,

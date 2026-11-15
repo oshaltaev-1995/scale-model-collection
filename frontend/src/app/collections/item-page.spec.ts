@@ -1082,18 +1082,26 @@ describe('ItemPage collector view and edit modes', () => {
   });
 
   it('offers manual Catalogue search when deterministic evidence has no candidate', async () => {
+    const localized = { ...catalogueReference, name: 'Москвич-407, ранний выпуск' };
     const searchCatalogueItems = vi.fn(() =>
-      of({ items: [catalogueReference], page: 1, page_size: 8, total: 1 }),
+      of({ items: [localized], page: 1, page_size: 8, total: 1 }),
     );
+    const setCatalogueLink = vi.fn(() => of({ ...baseItem, catalogue_item_id: localized.id }));
     const { fixture } = await render(baseItem, false, false, false, null, {
       searchCatalogueItems,
+      setCatalogueLink,
+      getCatalogueItem: vi.fn(() => of(localized)),
     });
     typeCatalogueSearch(fixture, 'Москвич');
     click(fixture, 'Search');
     expect(searchCatalogueItems).toHaveBeenCalledWith({ q: 'Москвич', page: 1, pageSize: 8 });
     expect(fixture.nativeElement.textContent).toContain(
-      'Москвич-407 — DeAgostini · Автолегенды СССР · #1',
+      'Москвич-407, ранний выпуск — DeAgostini · Автолегенды СССР · #1',
     );
+    click(fixture, 'Link reference');
+    expect(setCatalogueLink).toHaveBeenCalledWith(baseItem.id, localized.id);
+    expect(editor(fixture).item()?.name).toBe(baseItem.name);
+    expect(fixture.nativeElement.textContent).toContain(localized.name);
   });
 
   it.each(['Москвич 412', 'Москвич-412'])(

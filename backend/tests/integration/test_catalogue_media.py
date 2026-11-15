@@ -21,6 +21,7 @@ from scale_model_collection.catalogue_media import (
     delete_catalogue_media_objects,
     expire_catalogue_media_upload,
     process_catalogue_media,
+    review_fingerprint,
 )
 from scale_model_collection.catalogue_merges import (
     CatalogueMergeError,
@@ -46,6 +47,7 @@ from scale_model_collection.models import (
     CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
     CatalogueMediaItemPublication,
+    CatalogueMediaStatus,
     CataloguePresentationGroup,
     CataloguePresentationGroupItem,
     Media,
@@ -251,6 +253,8 @@ async def _attach_illustration_candidate(
         media.prototype_granularity = granularity
         media.rights_basis = "generated"
         media.rights_declaration_version = "catalogue-prototype-illustration-v1"
+        # Production records these declaration fields before the worker computes its fingerprint.
+        media.review_fingerprint = review_fingerprint(media)
         job = CatalogueIllustrationJob(
             id=uuid4(),
             prototype_key=prototype_key,
@@ -2276,7 +2280,7 @@ async def test_review_queue_excludes_inactive_illustrations_orders_and_filters_a
         f"/api/v1/catalogue/review/media/{base_media['id']}/approve",
         headers=reviewer_headers,
         json={
-            "review_fingerprint": base_media["review_fingerprint"],
+            "review_fingerprint": rows_by_id[base_media["id"]]["review_fingerprint"],
             "reason": "A queued candidate whose plan changed must fail closed",
         },
     )
@@ -2779,6 +2783,335 @@ async def _ready_manual_item_publication(
     assert preview.json()["ready"] is True
     assert preview.json()["publication_state"] == "unpublished"
     return item_id, media, preview.json()
+
+
+@pytest.mark.integration
+async def test_owner_catalogue_upload_has_no_daily_cap_and_keeps_limits_and_replay(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, owner_id, reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    target = await _catalogue_item(database, "Upload limit target")
+    history = await _catalogue_item(database, "Upload limit history")
+    quick_target = await _catalogue_item(database, "Quick upload limit target")
+
+    def submission(item_id: UUID, processing_status: CatalogueMediaStatus) -> CatalogueMedia:
+        media_id = uuid4()
+        return CatalogueMedia(
+            id=media_id,
+            original_target_catalogue_item_id=item_id,
+            catalogue_item_id=item_id,
+            submitter_user_id=owner_id,
+            quarantine_storage_key=f"synthetic-uploads/{media_id}",
+            original_filename="test.jpg",
+            declared_media_type="image/jpeg",
+            processing_status=processing_status,
+            upload_expires_at=utcnow() + timedelta(hours=1),
+        )
+
+    async with database.sessions.begin() as session:
+        session.add_all(
+            [submission(history, CatalogueMediaStatus.FAILED) for _ in range(51)]
+            + [
+                submission(target, CatalogueMediaStatus.AWAITING_UPLOAD)
+                for _ in range(settings.media_max_photos_per_item - 1)
+            ]
+        )
+        reviewer_account = await session.get(User, reviewer_id)
+        assert reviewer_account is not None
+        reviewer_account.is_owner_admin = False
+
+    path = f"/api/v1/catalogue/media/items/{target}/upload-intent"
+    upload = {"filename": "test.jpg", "media_type": "image/jpeg", "client_request_id": str(uuid4())}
+    denied = await reviewer.post(path, headers=reviewer_headers, json=upload)
+    assert denied.status_code == 403
+    assert denied.json()["detail"]["code"] == "CATALOGUE_MEDIA_USER_UPLOAD_DISABLED"
+    created = await owner.post(path, headers=owner_headers, json=upload)
+    assert created.status_code == 201, created.text
+    replay = await owner.post(path, headers=owner_headers, json=upload)
+    assert replay.status_code == 201, replay.text
+    assert created.json()["submission"]["id"] == replay.json()["submission"]["id"]
+    assert created.json()["upload"]["fields"]["key"] == replay.json()["upload"]["fields"]["key"]
+    exhausted = await owner.post(
+        path, headers=owner_headers, json={**upload, "client_request_id": str(uuid4())}
+    )
+    assert exhausted.status_code == 409
+    assert exhausted.json()["detail"]["code"] == "CATALOGUE_MEDIA_ACTIVE_CANDIDATE_LIMIT_REACHED"
+
+    media_id = created.json()["submission"]["id"]
+    await storage.put(
+        key=created.json()["upload"]["fields"]["key"], body=_jpeg(), content_type="image/jpeg"
+    )
+    for _ in range(2):
+        completed = await owner.post(
+            f"/api/v1/catalogue/media/{media_id}/finalize",
+            headers=owner_headers,
+            json={"rights_basis": "own_work", "rights_confirmed": True},
+        )
+        assert completed.status_code == 200, completed.text
+        assert completed.json()["id"] == media_id
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueMedia)
+                .where(CatalogueMedia.catalogue_item_id == target)
+            )
+            == settings.media_max_photos_per_item
+        )
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(BackgroundJob)
+                .where(BackgroundJob.kind == "process_catalogue_media")
+            )
+            == 1
+        )
+        item = await session.get(CatalogueItem, quick_target)
+        assert item is not None
+        lock_version = item.lock_version
+        draft = item.editorial_state == "draft"
+
+    quick_key = str(uuid4())
+    quick = await owner.post(
+        f"/api/v1/catalogue/media/items/{quick_target}/quick-publish-intents",
+        headers=owner_headers,
+        json={
+            "upload": {**upload, "client_request_id": quick_key},
+            "declaration": {"rights_basis": "own_work", "rights_confirmed": True},
+            "expected_item_lock_version": lock_version,
+            "authorize_record_publication": draft,
+            "idempotency_key": quick_key,
+        },
+    )
+    assert quick.status_code == 201, quick.text
+
+
+@pytest.mark.integration
+async def test_exact_technical_recheck_validates_current_facts_and_leaves_publication_separate(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, owner_id, reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, media, preview = await _ready_manual_item_publication(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        name="Exact technical recheck evidence",
+        colour="teal",
+    )
+    media_id = UUID(str(media["id"]))
+    path = f"/api/v1/catalogue/review/media/{media_id}"
+    review_detail = f"/api/v1/catalogue/review/illustrations/items/{item_id}"
+    publication = f"{review_detail}/publication"
+    original_decision = (await owner.get(review_detail, headers=owner_headers)).json()["decision"]
+
+    async def recheck_token() -> str:
+        response = await owner.get(path, headers=owner_headers)
+        assert response.status_code == 200, response.text
+        assert response.json()["technical_recheck_required"] is True
+        token = response.json()["technical_recheck_fingerprint"]
+        assert isinstance(token, str)
+        return token
+
+    async with database.sessions.begin() as session:
+        row = await session.get(CatalogueMedia, media_id)
+        assert row is not None
+        stored = row.review_fingerprint
+        reviewed_at = row.reviewed_at
+        assert row.original_storage_key
+        original_key = row.original_storage_key
+        detail_key = await session.scalar(
+            select(CatalogueMediaDerivative.storage_key).where(
+                CatalogueMediaDerivative.catalogue_media_id == media_id,
+                CatalogueMediaDerivative.kind == "detail",
+            )
+        )
+        assert detail_key
+        row.caption = "Changed rights declaration text"
+        reviewer_account = await session.get(User, reviewer_id)
+        assert reviewer_account is not None
+        reviewer_account.is_owner_admin = False
+
+    blocked = await owner.get(publication, headers=owner_headers)
+    assert blocked.json()["blockers"] == ["media_review_stale", "canonical_review_stale"]
+    refused = await owner.post(
+        f"{publication}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": blocked.json()["readiness_fingerprint"]},
+    )
+    assert refused.status_code == 409
+    repeated_approval = await owner.post(
+        f"{path}/approve",
+        headers=owner_headers,
+        json={"review_fingerprint": media["review_fingerprint"], "reason": "Old review"},
+    )
+    assert repeated_approval.status_code == 409
+    assert repeated_approval.json()["detail"]["code"] == "CATALOGUE_MEDIA_REVIEW_STALE"
+
+    token = await recheck_token()
+    denied = await reviewer.post(
+        f"{path}/technical-recheck",
+        headers=reviewer_headers,
+        json={"review_fingerprint": token},
+    )
+    assert denied.status_code == 403
+    for key in (original_key, detail_key):
+        original = storage.objects[key]
+        storage.objects[key] = bytes([original[0] ^ 1]) + original[1:]
+        mismatch = await owner.post(
+            f"{path}/technical-recheck",
+            headers=owner_headers,
+            json={"review_fingerprint": token},
+        )
+        assert mismatch.status_code == 409, mismatch.text
+        assert (
+            mismatch.json()["detail"]["code"] == "CATALOGUE_MEDIA_TECHNICAL_RECHECK_FILE_MISMATCH"
+        )
+        storage.objects[key] = original
+    async with database.sessions.begin() as session:
+        row = await session.get(CatalogueMedia, media_id)
+        assert row is not None and row.review_fingerprint == stored
+        row.caption = "Current rights declaration text"
+    outdated = await owner.post(
+        f"{path}/technical-recheck", headers=owner_headers, json={"review_fingerprint": token}
+    )
+    assert outdated.status_code == 409, outdated.text
+    assert outdated.json()["detail"]["code"] == "CATALOGUE_MEDIA_REVIEW_STALE"
+
+    token = await recheck_token()
+    for _ in range(2):
+        finished = await owner.post(
+            f"{path}/technical-recheck", headers=owner_headers, json={"review_fingerprint": token}
+        )
+        assert finished.status_code == 200, finished.text
+        assert finished.json()["technical_recheck_required"] is False
+        assert finished.json()["status"] == "approved"
+
+    still_private = await reviewer.get(f"/api/v1/catalogue/items/{item_id}")
+    assert still_private.status_code == 200
+    assert still_private.json()["primary_image"] is None
+    ready = await owner.get(publication, headers=owner_headers)
+    assert ready.json()["ready"] is True
+    assert ready.json()["publication_state"] == "unpublished"
+    assert ready.json()["selected_media_id"] == preview["selected_media_id"]
+    assert (await owner.get(review_detail, headers=owner_headers)).json()[
+        "decision"
+    ] == original_decision
+    async with database.sessions() as session:
+        row = await session.get(CatalogueMedia, media_id)
+        assert row is not None and row.review_fingerprint == review_fingerprint(row)
+        assert row.content_sha256 is not None
+        assert row.reviewed_at == reviewed_at
+        events = list(
+            await session.scalars(
+                select(AuditEvent).where(
+                    AuditEvent.resource_id == media_id,
+                    AuditEvent.action == "catalogue_media.technical_rechecked",
+                )
+            )
+        )
+        assert len(events) == 1
+        assert events[0].actor_user_id == owner_id
+        assert events[0].metadata_json["object_sha256"] == {
+            "original": row.content_sha256.hex(),
+            **{
+                kind: hashlib.sha256(storage.objects[key]).hexdigest()
+                for kind, key in (
+                    await session.execute(
+                        select(
+                            CatalogueMediaDerivative.kind, CatalogueMediaDerivative.storage_key
+                        ).where(CatalogueMediaDerivative.catalogue_media_id == media_id)
+                    )
+                ).all()
+            },
+        }
+        assert (
+            await session.scalar(select(func.count()).select_from(CatalogueMediaItemPublication))
+            == 0
+        )
+
+    published = await owner.post(
+        f"{publication}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": ready.json()["readiness_fingerprint"]},
+    )
+    assert published.status_code == 200, published.text
+    detail = await reviewer.get(f"/api/v1/catalogue/items/{item_id}")
+    assert detail.json()["primary_image"]["media_id"] == str(media_id)
+
+    # Even restoring precisely the fingerprint recorded in an active checkpoint may
+    # not resurrect that checkpoint through technical review.
+    async with database.sessions.begin() as session:
+        row = await session.get(CatalogueMedia, media_id)
+        assert row is not None
+        row.review_fingerprint = stored
+    conflict = await owner.post(
+        f"{path}/technical-recheck",
+        headers=owner_headers,
+        json={"review_fingerprint": await recheck_token()},
+    )
+    assert conflict.status_code == 409, conflict.text
+    assert (
+        conflict.json()["detail"]["code"]
+        == "CATALOGUE_MEDIA_TECHNICAL_RECHECK_PUBLICATION_CONFLICT"
+    )
+    detail = await reviewer.get(f"/api/v1/catalogue/items/{item_id}")
+    assert detail.json()["primary_image"] is None
+
+
+@pytest.mark.integration
+async def test_technical_recheck_cannot_restore_a_legacy_cohort_image(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, series_id, fingerprint = await _ready_series_cohort(
+        owner,
+        reviewer,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        reviewer_headers,
+        name="Legacy recheck publication conflict",
+    )
+    cohort = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": fingerprint},
+    )
+    assert cohort.status_code == 200, cohort.text
+    public_path = f"/api/v1/catalogue/items/{item_id}"
+    before = (await owner.get(public_path)).json()["primary_image"]
+    media_id = before["media_id"]
+    async with database.sessions.begin() as session:
+        row = await session.get(CatalogueMedia, UUID(media_id))
+        assert row is not None
+        row.caption = "Current declaration"
+    assert (await owner.get(public_path)).json()["primary_image"] is None
+    review_path = f"/api/v1/catalogue/review/media/{media_id}"
+    review = (await owner.get(review_path, headers=owner_headers)).json()
+    assert review["technical_recheck_required"] is True
+    conflict = await owner.post(
+        f"{review_path}/technical-recheck",
+        headers=owner_headers,
+        json={"review_fingerprint": review["technical_recheck_fingerprint"]},
+    )
+    assert conflict.status_code == 409, conflict.text
+    assert (
+        conflict.json()["detail"]["code"]
+        == "CATALOGUE_MEDIA_TECHNICAL_RECHECK_PUBLICATION_CONFLICT"
+    )
+    assert (await owner.get(public_path)).json()["primary_image"] is None
 
 
 @pytest.mark.integration

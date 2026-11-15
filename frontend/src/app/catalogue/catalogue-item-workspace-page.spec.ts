@@ -122,6 +122,39 @@ describe('CatalogueItemWorkspacePage', () => {
     TestBed.resetTestingModule();
   });
 
+  it.each([
+    ['ru', 'РАФ-977ДМ «Латвия»'],
+    ['en', 'RAF-977DM Latvia'],
+  ])('shows the saved %s title and keeps original name separate', async (locale, title) => {
+    const saved = {
+      ...record(),
+      name: 'RAF-977DM "Latvija"',
+      display_name_ru: 'РАФ-977ДМ «Латвия»',
+      display_name_en: 'RAF-977DM Latvia',
+    };
+    await render({ locale, authoringRecord: saved });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('h1')?.textContent?.trim()).toBe(title);
+    expect(root.querySelector('label[for=workspace-name]')?.textContent).toContain('Original name');
+    expect(root.querySelector<HTMLInputElement>('#workspace-name')?.value).toBe(saved.name);
+    expect(root.querySelector<HTMLInputElement>('#workspace-name')?.readOnly).toBe(true);
+    for (const language of ['ru', 'en']) {
+      const field = root.querySelector<HTMLInputElement>(`#workspace-name-${language}`)!;
+      expect(field.closest('details')?.classList.contains('record-editor')).toBe(true);
+      expect(field.value).toBe(language === 'ru' ? saved.display_name_ru : saved.display_name_en);
+    }
+  });
+
+  it('uses the server-projected legacy fallback for the workspace title', async () => {
+    await render({
+      locale: 'ru',
+      authoringRecord: { ...record(), name: 'RAF-2203', display_name: 'РАФ-2203' },
+    });
+    expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toBe('РАФ-2203');
+  });
+
   it('offers one deferred action and one explicit Owner Quick Publish action', async () => {
     await render();
     const component = fixture.componentInstance as unknown as {
@@ -1158,6 +1191,77 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.textContent).not.toContain('Catalogue image under review');
   });
 
+  it('offers a separate technical recheck of the exact stale candidate', async () => {
+    const api = mediaApi();
+    api.getForReview.mockReturnValueOnce(
+      of({
+        ...candidate(),
+        status: 'approved',
+        technical_recheck_required: true,
+        technical_recheck_fingerprint: 'current-review-token',
+      }),
+    );
+    await render({ mediaOverride: api });
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Catalogue record published');
+    const recheck = [...root.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Repeat technical review',
+    );
+    expect(recheck).toBeDefined();
+    recheck?.click();
+    fixture.detectChanges();
+    expect(media.recheckTechnicalReview).toHaveBeenCalledExactlyOnceWith(
+      'media-a',
+      'current-review-token',
+    );
+    expect(media.selectCandidate).not.toHaveBeenCalled();
+    expect(media.decideIllustration).not.toHaveBeenCalled();
+    expect(media.publishItem).not.toHaveBeenCalled();
+    expect(root.textContent).toContain('Publication is a separate step.');
+  });
+
+  it('retries finalization with the original candidate and only one file transfer', async () => {
+    await render();
+    media.createUploadIntent.mockReturnValueOnce(
+      of({
+        submission: { ...candidate(), status: 'awaiting_upload' as const },
+        upload: {
+          url: 'https://storage.test/upload',
+          fields: {},
+          expires_at: '2026-11-14T12:00:00Z',
+          maximum_bytes: 20_000,
+        },
+      }),
+    );
+    media.finalize.mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 0 })));
+    media.finalize.mockReturnValueOnce(of({ ...candidate(), status: 'quarantined' as const }));
+    const transfer = vi.fn(() => Promise.resolve({ ok: true }));
+    vi.stubGlobal('fetch', transfer);
+    const component = fixture.componentInstance as unknown as {
+      selectedFile: File;
+      contentKind: 'photograph';
+      rightsBasis: 'own_work';
+      rightsConfirmed: boolean;
+      uploadCandidate(mode: 'candidate' | 'quick_publish'): Promise<void>;
+    };
+    component.selectedFile = new File(['synthetic'], 'candidate.png', { type: 'image/png' });
+    component.contentKind = 'photograph';
+    component.rightsBasis = 'own_work';
+    component.rightsConfirmed = true;
+    await component.uploadCandidate('candidate');
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'submission could not be confirmed',
+    );
+    await component.uploadCandidate('quick_publish');
+    expect(media.createQuickPublishIntent).not.toHaveBeenCalled();
+    await component.uploadCandidate('candidate');
+    expect(media.createUploadIntent).toHaveBeenCalledTimes(1);
+    expect(transfer).toHaveBeenCalledTimes(1);
+    expect(media.finalize).toHaveBeenCalledTimes(2);
+    expect(media.finalize.mock.calls[0]).toEqual(media.finalize.mock.calls[1]);
+  });
+
   it('reports object-storage failure without claiming that a candidate was created', async () => {
     await render();
     media.createUploadIntent.mockReturnValueOnce(
@@ -1519,6 +1623,7 @@ function mediaApi() {
     createUploadIntent: vi.fn(),
     finalize: vi.fn(),
     approve: vi.fn(() => of(candidate())),
+    recheckTechnicalReview: vi.fn(() => of(candidate())),
     selectCandidate: vi.fn(() => of(candidate())),
     decideIllustration: vi.fn(() => of(review().decision!)),
     publishItem: vi.fn(() =>

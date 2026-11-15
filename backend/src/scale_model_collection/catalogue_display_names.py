@@ -134,11 +134,14 @@ def conservative_russian_catalogue_name(source_name: str) -> str:
 
 
 def catalogue_item_display_name(item: Any, locale: str) -> str:
-    """Project the public title without changing the canonical/source name."""
+    """Use the saved name for this locale, keeping the source identity separate."""
 
+    field = "display_name_ru" if locale == "ru" else "display_name_en"
+    persisted = getattr(item, field, None)
+    if isinstance(persisted, str) and persisted.strip():
+        return persisted.strip()
     if locale == "ru":
-        persisted = getattr(item, "display_name_ru", None)
-        return persisted or conservative_russian_catalogue_name(item.name)
+        return conservative_russian_catalogue_name(item.name)
     return cast(str, item.name)
 
 
@@ -148,7 +151,10 @@ def catalogue_item_sort_expression(locale: str) -> Any:
             CatalogueItem.normalized_display_name_ru,
             CatalogueItem.normalized_name,
         )
-    return CatalogueItem.normalized_name
+    return func.coalesce(
+        func.nullif(func.lower(func.trim(CatalogueItem.display_name_en)), ""),
+        CatalogueItem.normalized_name,
+    )
 
 
 def normalized_russian_catalogue_name(source_name: str) -> tuple[str, str]:

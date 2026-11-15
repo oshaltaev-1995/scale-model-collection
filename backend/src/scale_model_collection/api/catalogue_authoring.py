@@ -16,6 +16,10 @@ from scale_model_collection.catalogue_content_revisions import (
     publish_item_scope_revisions,
     publish_scope_revision,
 )
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    requested_locale,
+)
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_presentation_groups import (
     PUBLIC_MANUFACTURER_GROUPS,
@@ -188,6 +192,7 @@ class ItemResponse(BaseModel):
     brand_id: UUID | None
     scale_id: UUID | None
     name: str
+    display_name: str | None = None
     display_name_en: str | None
     display_name_ru: str | None
     description_en: str | None
@@ -328,8 +333,9 @@ async def _append_aliases(session: DBSession, item_id: UUID, aliases: list[str])
     return added
 
 
-async def _item_response(session: DBSession, row: CatalogueItem) -> ItemResponse:
+async def _item_response(session: DBSession, row: CatalogueItem, locale: str) -> ItemResponse:
     response = ItemResponse.model_validate(row, from_attributes=True)
+    response.display_name = catalogue_item_display_name(row, locale)
     response.aliases = list(
         await session.scalars(
             select(CatalogueAlias.value)
@@ -501,7 +507,7 @@ async def update_series(
 
 
 @router.get("/items", response_model=list[ItemResponse])
-async def items(_auth: OwnerAdminAuth, session: DBSession) -> list[ItemResponse]:
+async def items(request: Request, auth: OwnerAdminAuth, session: DBSession) -> list[ItemResponse]:
     rows = (
         await session.scalars(
             select(CatalogueItem)
@@ -509,12 +515,14 @@ async def items(_auth: OwnerAdminAuth, session: DBSession) -> list[ItemResponse]
             .order_by(CatalogueItem.display_order, CatalogueItem.normalized_name)
         )
     ).all()
-    return [await _item_response(session, row) for row in rows]
+    locale = requested_locale(request, auth.user.preferred_locale)
+    return [await _item_response(session, row, locale) for row in rows]
 
 
 @router.get("/items/page", response_model=ItemPage)
 async def item_page(
-    _auth: OwnerAdminAuth,
+    request: Request,
+    auth: OwnerAdminAuth,
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
@@ -559,8 +567,9 @@ async def item_page(
             .limit(page_size)
         )
     )
+    locale = requested_locale(request, auth.user.preferred_locale)
     return ItemPage(
-        items=[await _item_response(session, row) for row in rows],
+        items=[await _item_response(session, row, locale) for row in rows],
         page=page,
         page_size=page_size,
         total=total,
@@ -568,11 +577,13 @@ async def item_page(
 
 
 @router.get("/items/{row_id}", response_model=ItemResponse)
-async def get_item(row_id: UUID, _auth: OwnerAdminAuth, session: DBSession) -> ItemResponse:
+async def get_item(
+    row_id: UUID, request: Request, auth: OwnerAdminAuth, session: DBSession
+) -> ItemResponse:
     row = await session.get(CatalogueItem, row_id)
     if row is None or row.merged_into_id is not None:
         raise auth_error("CATALOGUE_AUTHORING_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-    return await _item_response(session, row)
+    return await _item_response(session, row, requested_locale(request, auth.user.preferred_locale))
 
 
 @router.post("/items", response_model=ItemResponse, status_code=status.HTTP_201_CREATED)
@@ -623,7 +634,7 @@ async def create_item(
                 auth=auth,
             )
         _audit(request, session, auth, row, "item_created")
-    return await _item_response(session, row)
+    return await _item_response(session, row, requested_locale(request, auth.user.preferred_locale))
 
 
 @router.patch("/items/{row_id}", response_model=ItemResponse)
@@ -738,7 +749,7 @@ async def update_item(
                 "publication_scope_changed": old_scope != new_scope,
             },
         )
-    return await _item_response(session, row)
+    return await _item_response(session, row, requested_locale(request, auth.user.preferred_locale))
 
 
 async def _state_change(
@@ -806,7 +817,11 @@ async def _state_change(
         if isinstance(row, CatalogueItem):
             await _publish_revision(session, row, auth.user.id)
         _audit(request, session, auth, row, f"{type(row).__name__.lower()}_{target}")
-    return _response(row, response)
+    result = _response(row, response)
+    if isinstance(row, CatalogueItem) and isinstance(result, ItemResponse):
+        locale = requested_locale(request, auth.user.preferred_locale)
+        result.display_name = catalogue_item_display_name(row, locale)
+    return result
 
 
 @router.post("/manufacturers/{row_id}/publish", response_model=ManufacturerResponse)
@@ -944,4 +959,4 @@ async def delete_item(
             row.lock_version += 1
             await _publish_revision(session, row, auth.user.id)
             _audit(request, session, auth, row, "catalogueitem_deleted")
-    return await _item_response(session, row)
+    return await _item_response(session, row, requested_locale(request, auth.user.preferred_locale))

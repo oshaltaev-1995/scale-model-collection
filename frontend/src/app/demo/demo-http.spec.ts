@@ -6,6 +6,7 @@ import { createDemoSeed } from './demo-seed';
 import { demoHttpInterceptor } from './demo-http';
 import { DEMO_DATABASE, DemoStateStore } from './demo-state';
 import { LocaleService } from '../core/locale.service';
+import type { WishlistPageResult } from '../core/collection.service';
 
 describe('public Demo data boundary', () => {
   function transport() {
@@ -108,8 +109,58 @@ describe('public Demo data boundary', () => {
     expect(downstream).not.toHaveBeenCalled();
   });
 
+  it('finds, pages and links an exact published demo identity without a bundled image', async () => {
+    const { send, state, downstream } = transport();
+    const gaz24 = '84606a5a-2a74-450f-a2c5-5b0a149323a7';
+    const items = '/api/v1/catalogue/items';
+    for (const alias of ['газ 24', 'газ-24', 'ГАЗ‑24', 'GAZ 24', 'GAZ-24 Volga']) {
+      const result = await send('GET', items + '?q=' + encodeURIComponent(alias));
+      expect(result).toMatchObject({
+        body: {
+          items: [{ id: gaz24, issue_number: '9', primary_image: null }],
+          total: 1,
+        },
+      });
+    }
+    const first = (await send('GET', items + '?page_size=4')) as HttpResponse<{
+      items: { id: string }[];
+    }>;
+    const second = (await send('GET', items + '?page_size=4&page=2')) as typeof first;
+    expect(first.body?.items).toHaveLength(4);
+    expect(second.body?.items).toHaveLength(4);
+    expect(
+      second.body?.items.every((row) => !first.body?.items.some(({ id }) => id === row.id)),
+    ).toBe(true);
+    const physical = (await send(
+      'POST',
+      '/api/v1/collections/' + state.collections[0].id + '/items',
+      { name: 'My GAZ-24' },
+    )) as HttpResponse<{ id: string }>;
+    const path = '/api/v1/items/' + physical.body!.id;
+    await send('PUT', path + '/catalogue-link', { catalogue_item_id: gaz24 });
+    expect(await send('GET', path)).toMatchObject({
+      body: { catalogue_item_id: gaz24, display_image: null },
+    });
+    expect(downstream).not.toHaveBeenCalled();
+  });
+
   it('never uses the ordinary local collection database name', () => {
     expect(DEMO_DATABASE).not.toBe('oma-verstas-local');
+  });
+
+  it('projects only exact demo Catalogue images onto the local Wishlist page', async () => {
+    const { send, state, downstream } = transport();
+    const wish = state.wishlist.find((item) => item.catalogue_item_id)!;
+    const manual = (await send('POST', '/api/v1/wishlist', { name: wish.name })) as HttpResponse<{
+      id: string;
+    }>;
+    const listed = (await send('GET', '/api/v1/wishlist')) as HttpResponse<WishlistPageResult>;
+    const rows = listed.body!.items;
+    expect(rows.find((row) => row.id === wish.id)?.catalogue_preview?.image?.url).toMatch(
+      /^\/en\/.*\.webp$/,
+    );
+    expect(rows.find((row) => row.id === manual.body!.id)?.catalogue_preview).toBeNull();
+    expect(downstream).not.toHaveBeenCalled();
   });
 
   it('fulfils a Wishlist entry with an existing copy and retains that history after a new save', async () => {

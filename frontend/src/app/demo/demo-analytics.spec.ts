@@ -21,7 +21,10 @@ describe('demo seed and analytics', () => {
     expect(ru.collections[0].id).toBe(en.collections[0].id);
     expect(ru.collections[0].name).not.toBe(en.collections[0].name);
     expect(new Set(catalogue.flatMap((row) => (row.series ? [row.series.id] : []))).size).toBe(3);
-    for (const row of catalogue) {
+    const illustrated = catalogue.filter((row) => row.primary_image);
+    expect(illustrated).toHaveLength(17);
+    expect(catalogue).toHaveLength(18);
+    for (const row of illustrated) {
       expect(row.primary_image?.url).toMatch(/^\/en\/demo-assets\/v1\/images\/[a-z0-9-]+\.webp$/u);
       expect(row.primary_image?.content_kind).toBe('prototype_illustration');
     }
@@ -98,7 +101,7 @@ describe('demo seed and analytics', () => {
     expect(empty.recent_additions).toEqual([]);
     expect(empty.acquisitions.purchase_spending).toEqual([]);
     expect(empty.missing_metadata.population_count).toBe(0);
-    expect(progress()).toMatchObject({ owned_positions: 0, total_positions: 7 });
+    expect(progress()).toMatchObject({ owned_positions: 0, total_positions: 8 });
   });
 
   it('follows exact date and target wishlist scope rules', () => {

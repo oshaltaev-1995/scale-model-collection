@@ -34,7 +34,7 @@ function granularity(value: string | null): CataloguePrimaryImage['prototype_gra
 }
 
 export function demoCatalogue(locale: DemoLocale): CatalogueItemReference[] {
-  return manifest.assets.map((asset) => {
+  const illustrated = manifest.assets.map((asset): CatalogueItemReference => {
     const series = asset.series;
     const section = asset.catalogue_section;
     const name = asset.name[locale];
@@ -86,6 +86,44 @@ export function demoCatalogue(locale: DemoLocale): CatalogueItemReference[] {
       updated_at: fixtureDate,
     };
   });
+
+  // This is the public DeAgostini issue 9 identity. The demo has no bundled derivative for it.
+  const gaz24: CatalogueItemReference = {
+    id: '84606a5a-2a74-450f-a2c5-5b0a149323a7',
+    name: choose(locale, 'GAZ-24 Volga (1970–1984)', 'ГАЗ-24 «Волга» (1970–1984)'),
+    aliases: ['ГАЗ-24', 'GAZ-24', 'GAZ-24 Volga'],
+    manufacturer: {
+      id: 'b9f200e2-d4dd-4b82-801b-09b131384cfc',
+      name: 'DeAgostini',
+      created_at: fixtureDate,
+      updated_at: fixtureDate,
+    },
+    series: {
+      id: '9247bf3c-4983-4377-9e6b-b305c685d627',
+      manufacturer_id: 'b9f200e2-d4dd-4b82-801b-09b131384cfc',
+      name: choose(locale, 'Autolegends of the USSR', 'Автолегенды СССР'),
+      created_at: fixtureDate,
+      updated_at: fixtureDate,
+    },
+    brand: { id: '4dd2dc51-0742-4d4f-894b-13595d469923', name: choose(locale, 'GAZ', 'ГАЗ') },
+    scale: {
+      id: '88ea0fcf-d443-4247-8a78-26f20e11fbf4',
+      denominator: 43,
+      display_name: '1:43',
+      created_at: fixtureDate,
+      updated_at: fixtureDate,
+    },
+    article_number: null,
+    issue_number: '9',
+    prototype_model: null,
+    colour_name: null,
+    release_date: '2009-06-09',
+    primary_image: null,
+    created_at: fixtureDate,
+    updated_at: fixtureDate,
+  };
+
+  return [...illustrated, gaz24];
 }
 
 export function newDemoItem(

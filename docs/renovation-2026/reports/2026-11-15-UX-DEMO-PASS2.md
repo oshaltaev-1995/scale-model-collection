@@ -48,3 +48,9 @@ Runtime источники браузерных прогонов: `3a88ea8a7af23
 Для воспроизведения открыть рабочий checkout `/Users/olegshaltaev/Code/scale-model-collection-ux-demo-pass1`. Из каталога материалов прохода 1 запустить `./stand.sh status`, `./stand.sh start candidate`, после проверки `./stand.sh stop`. Если сборки отсутствуют: `./stand.sh build-backend` и затем `npm run build` в `frontend` рабочего checkout. Точки входа: `http://127.0.0.1:24301/en/demo` и `http://127.0.0.1:24301/ru/demo`.
 
 Физические устройства, packaged native runtime и production UAT не проверялись. Main, registry и production не изменялись. Оставшиеся фабричные изображения не публиковались. Интеграция, скан immutable digest, резервная копия, rollback и один deployment — отдельный проход 3.
+
+## Evidence
+
+Локальный файл `UX-DEMO-PASS2-20261115-evidence.zip` находится в `/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/UX-DEMO-PASS2-20261115`.
+
+SHA-256: `1805bdd2b4d842deda124dbf28d24dc80565198b1771b96fd9416b99421fa4d1`. После отдельной распаковки проверены CRC, инвентарь и **180/180** payload-хэшей. Четыре снимка отчёта, контракта, seed и manifest побайтно сверены с Git snapshot `0c00216b7cf6889ac76558ac0e0d1c6d293a7e7f`, потомком exact CI candidate `46b1797862532ecdb42abacf4a87696bf95bc125`. Этот последующий документационный коммит фиксирует контрольную сумму снаружи архива; исходники и evidence snapshot не переписывались.

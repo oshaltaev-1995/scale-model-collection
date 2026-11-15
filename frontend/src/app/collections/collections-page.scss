@@ -1737,12 +1737,15 @@ app-collections-page {
       }
 
       .toolbar-primary {
-        display: grid;
+        display: flex;
+        flex-flow: row wrap;
         gap: var(--ov-space-2);
-        grid-template-columns: minmax(0, 1fr) auto;
       }
 
-      .search,
+      .search {
+        flex: 1 0 100%;
+      }
+
       .search-clear {
         grid-column: 1 / -1;
       }
@@ -1752,11 +1755,14 @@ app-collections-page {
       }
 
       .view-switch {
+        max-width: 100%;
         width: fit-content;
       }
 
       .demo-options-toggle {
         display: block;
+        margin-inline-start: auto;
+        max-width: 100%;
         min-width: 0;
         padding-inline: var(--ov-space-2);
       }

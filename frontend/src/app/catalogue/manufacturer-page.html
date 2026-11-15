@@ -47,11 +47,17 @@
                 [routerLink]="workspace.link('/catalogue/series', series.public_slug || series.id)"
                 [queryParams]="{ addToCollection: selectedCollection() }"
               >
-                <span class="series-logo" aria-hidden="true">
+                <span class="series-logo">
                   @if (series.logo_url) {
-                    <img [src]="series.logo_url" alt="" decoding="async" />
+                    <img
+                      [src]="series.logo_url"
+                      [alt]="series.display_name || series.name"
+                      decoding="async"
+                    />
                   } @else {
-                    <span>{{ detail.manufacturer.display_name || detail.manufacturer.name }}</span>
+                    <span aria-hidden="true">{{
+                      detail.manufacturer.display_name || detail.manufacturer.name
+                    }}</span>
                   }
                 </span>
                 <strong>{{ series.display_name || series.name }}</strong>

@@ -2061,7 +2061,11 @@ export class CollectionsPage implements OnInit, OnDestroy {
     const add = (key: string, label: string, value: string): void => {
       if (value) chips.push({ key, label: `${label}: ${value}` });
     };
-    add('condition', $localize`:@@conditionColumn:Condition`, this.appliedFilterCondition);
+    add(
+      'condition',
+      $localize`:@@conditionColumn:Condition`,
+      this.appliedFilterCondition && this.conditionLabel(this.appliedFilterCondition),
+    );
     add(
       'manufacturer',
       $localize`:@@manufacturerColumn:Manufacturer`,
@@ -2077,7 +2081,11 @@ export class CollectionsPage implements OnInit, OnDestroy {
       $localize`:@@category:Category`,
       category ? this.categoryFilterLabel(category) : this.appliedFilterCategoryId,
     );
-    add('lifecycle', $localize`:@@lifecycleFilter:Lifecycle`, this.appliedLifecycle);
+    add(
+      'lifecycle',
+      $localize`:@@lifecycleFilter:Lifecycle`,
+      this.appliedLifecycle && this.lifecycleLabel(this.appliedLifecycle),
+    );
     if (this.appliedFilterTagIds.length) {
       const names = this.appliedFilterTagIds.map(
         (id) => this.tags().find((row) => row.id === id)?.name ?? id,
@@ -2095,12 +2103,12 @@ export class CollectionsPage implements OnInit, OnDestroy {
     add(
       'acquisitionDateState',
       $localize`:@@navigatorAcquisitionDateState:Acquisition date`,
-      this.appliedFilterAcquisitionDateState,
+      this.filterStateLabel(this.appliedFilterAcquisitionDateState),
     );
     add(
       'productionDateState',
       $localize`:@@navigatorProductionDateState:Production date`,
-      this.appliedFilterProductionDateState,
+      this.filterStateLabel(this.appliedFilterProductionDateState),
     );
     add(
       'modelNumberExact',
@@ -2116,7 +2124,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     add(
       'sellerState',
       $localize`:@@navigatorSellerState:Seller data`,
-      this.appliedFilterSellerState,
+      this.filterStateLabel(this.appliedFilterSellerState),
     );
     const price = [this.appliedFilterPriceMin, this.appliedFilterPriceMax]
       .filter(Boolean)
@@ -2126,13 +2134,32 @@ export class CollectionsPage implements OnInit, OnDestroy {
       $localize`:@@navigatorAcquisitionPrice:Acquisition price`,
       [price, this.appliedFilterPriceCurrency].filter(Boolean).join(' '),
     );
-    add('priceState', $localize`:@@navigatorPriceState:Price data`, this.appliedFilterPriceState);
+    add(
+      'priceState',
+      $localize`:@@navigatorPriceState:Price data`,
+      this.filterStateLabel(this.appliedFilterPriceState),
+    );
     add(
       'acquisitionState',
       $localize`:@@navigatorAcquisitionState:Acquisition record`,
-      this.appliedFilterAcquisitionState,
+      this.filterStateLabel(this.appliedFilterAcquisitionState),
     );
     return chips;
+  }
+
+  private filterStateLabel(value: string): string {
+    switch (value) {
+      case 'known':
+        return $localize`:@@navigatorKnown:Known`;
+      case 'unknown':
+        return $localize`:@@navigatorUnknown:Explicitly unknown`;
+      case 'missing':
+        return $localize`:@@navigatorMissing:Missing`;
+      case 'present':
+        return $localize`:@@navigatorPresent:Present`;
+      default:
+        return value;
+    }
   }
 
   protected removeFilterChip(key: string): void {

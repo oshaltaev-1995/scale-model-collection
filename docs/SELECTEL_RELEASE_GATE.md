@@ -36,7 +36,9 @@ For the exact current `origin/main` commit, the gate runs sequentially:
 
 1. secret hygiene, documentation links and Compose rendering/safety validation;
 2. backend format, lint, type, migration, full database/S3 test and dependency-audit checks;
-3. frontend format, i18n, lint, unit, localized build, Playwright and production-dependency audit;
+3. frontend format, i18n, lint, unit, localized build, Playwright and production-dependency audit.
+   After the isolated API and worker are ready, the gate seeds the guarded R1B Catalogue fixture,
+   enables its live Playwright case in that invocation, and removes the fixture before teardown;
 4. the P7.5, P7.6, P7.9, P7.11, P7.12, P7.13, P7.14 and P7.18 isolated foundation rehearsals;
 5. for each changed production component, a fresh `linux/amd64` `--pull --no-cache` build with
    provenance and SBOM, publication to GHCR, immutable-digest resolution and a Trivy scan requiring

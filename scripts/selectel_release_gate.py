@@ -399,10 +399,46 @@ class Gate:
             "npm test && npm run build && npm run test:e2e -- --workers=1 && "
             "npm audit --omit=dev --audit-level=high"
         )
-        self._run(
-            "frontend checks, build, and Playwright",
-            self._compose("run", "--rm", "frontend-gate", "bash", "-ceu", frontend_command),
+        fixture = self._compose(
+            "run",
+            "--rm",
+            "--no-deps",
+            "--env",
+            "SMC_RUN_DATABASE_TESTS=1",
+            "--env",
+            "SMC_R1B_REAL_CATALOGUE=1",
+            "backend",
+            "uv",
+            "run",
+            "python",
+            "scripts/r1b_guest_catalogue_fixture.py",
         )
+        frontend_failed = False
+        try:
+            self._run("seed isolated R1B Catalogue fixture", [*fixture, "seed"])
+            self._run(
+                "frontend checks, build, and Playwright",
+                self._compose(
+                    "run",
+                    "--rm",
+                    "--env",
+                    "SMC_R1B_REAL_CATALOGUE=1",
+                    "frontend-gate",
+                    "bash",
+                    "-ceu",
+                    frontend_command,
+                ),
+            )
+        except BaseException:
+            frontend_failed = True
+            raise
+        finally:
+            try:
+                self._run("remove isolated R1B Catalogue fixture", [*fixture, "cleanup"])
+            except GATE_EXCEPTIONS as cleanup_error:
+                if not frontend_failed:
+                    raise
+                print(f"R1B fixture cleanup also failed: {cleanup_error}", file=sys.stderr)
 
     def _foundation(self) -> None:
         self._run(
@@ -588,7 +624,10 @@ class Gate:
             self._build_scan_publish()
             self._write_evidence("pass")
         except GATE_EXCEPTIONS:
-            self._write_evidence("failed", failure="release_gate")
+            failure = next(
+                (step.name for step in self.steps if step.status == "fail"), "release_gate"
+            )
+            self._write_evidence("failed", failure=failure)
             raise
         finally:
             self.cleanup()

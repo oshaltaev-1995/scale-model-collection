@@ -43,15 +43,6 @@
             {{ imageStateLabel(item) }}
           </span>
         }
-        <button
-          class="open-item"
-          type="button"
-          [id]="'review-item-' + item.id"
-          (click)="itemOpened.emit(item)"
-        >
-          <span i18n="@@catalogueIllustrationOpenReview">Review model</span>
-          <span class="sr-only">: {{ item.manufacturer_name }} {{ item.name }}</span>
-        </button>
         <details>
           <summary i18n="@@catalogueMediaAuditMoreFacts">Image facts</summary>
           <p class="candidate-meta">
@@ -62,6 +53,15 @@
             <p class="publication-state">{{ publicationStateLabel(item.publication_state) }}</p>
           }
         </details>
+        <button
+          class="open-item"
+          type="button"
+          [id]="'review-item-' + item.id"
+          (click)="itemOpened.emit(item)"
+        >
+          <span i18n="@@catalogueIllustrationOpenReview">Review model</span>
+          <span class="sr-only">: {{ item.manufacturer_name }} {{ item.name }}</span>
+        </button>
       </div>
     </article>
   }

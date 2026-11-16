@@ -3,7 +3,9 @@
     <strong>{{ scopeLabel }}</strong>
     <span>
       {{ total }}
-      <span i18n="@@catalogueIllustrationQueueResults">models in this view</span>
+      <span i18n="@@catalogueIllustrationQueueResults">
+        {total, plural, one {model in this view} other {models in this view}}
+      </span>
     </span>
   </p>
   <details>

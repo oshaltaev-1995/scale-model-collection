@@ -1,0 +1,40 @@
+:host {
+  display: grid;
+  gap: 0.65rem;
+}
+
+:is(.workspace-views, .library-workspace-row, .library-scope) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.library-workspace-row {
+  column-gap: 0.75rem;
+  border-block-end: 1px solid var(--smc-border);
+  padding-block-end: 0.45rem;
+}
+
+.workspace-views button,
+.library-attention,
+.library-scope a {
+  min-height: var(--ov-control-height);
+  background: transparent;
+  color: var(--smc-text-muted);
+}
+
+.library-scope a {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-sm);
+  text-decoration: none;
+}
+
+:is(.workspace-views button, .library-scope a)[aria-current='page'] {
+  background: var(--smc-surface-subtle);
+  border-color: var(--smc-brass);
+  color: var(--smc-text);
+}

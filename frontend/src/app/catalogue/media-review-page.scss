@@ -20,24 +20,21 @@
   @include data.title-with-info;
 }
 
-:is(.workspace-views, .workspace-lenses) {
+.workspace-lenses {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
-}
-
-.workspace-lenses {
   border-block-end: 1px solid var(--smc-border);
   padding-block-end: 0.45rem;
 }
 
-:is(.workspace-views, .workspace-lenses) button {
+.workspace-lenses button {
   background: transparent;
   color: var(--smc-text-muted);
 }
 
-:is(.workspace-views, .workspace-lenses) button:is([aria-current='page'], [aria-pressed='true']) {
+.workspace-lenses button[aria-pressed='true'] {
   background: var(--smc-surface-subtle);
   color: var(--smc-text);
 }

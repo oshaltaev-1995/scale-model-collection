@@ -2,8 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, UrlTree } from '@angular/router';
 import { firstValueFrom, finalize, Subscription } from 'rxjs';
 
 import {
@@ -17,9 +16,13 @@ import {
 import { CatalogueService } from '../core/catalogue.service';
 import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { InfoDisclosure } from '../ui/info-disclosure';
+import {
+  CatalogueMediaDestination,
+  CatalogueMediaWorkspaceNav,
+} from './catalogue-media-workspace-nav';
 
 @Component({
-  imports: [CommonModule, FormsModule, InfoDisclosure, RouterLink],
+  imports: [CatalogueMediaWorkspaceNav, CommonModule, FormsModule, InfoDisclosure, RouterLink],
   selector: 'app-catalogue-media-page',
   styleUrl: './media-page.scss',
   templateUrl: './media-page.html',
@@ -30,6 +33,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   private readonly authoring = inject(CatalogueAuthoringService);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly router = inject(Router);
 
   protected readonly submissions = signal<CatalogueMediaSubmission[]>([]);
   protected readonly loading = signal(true);
@@ -90,6 +94,27 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
     if (this.pollTimer) clearTimeout(this.pollTimer);
     this.submissionsRequest?.unsubscribe();
     if (this.previewUrl()) URL.revokeObjectURL(this.previewUrl());
+  }
+
+  protected imagesReturn(): UrlTree {
+    const value = this.route.snapshot.queryParamMap.get('return');
+    if (value?.startsWith('/catalogue/media-review?')) {
+      const tree = this.router.parseUrl(value);
+      if (tree.queryParamMap.get('view') === 'images') return tree;
+    }
+    return this.router.createUrlTree(['/catalogue/media-review'], {
+      queryParams: { view: 'images' },
+    });
+  }
+
+  protected openWorkspace(view: CatalogueMediaDestination): void {
+    const target =
+      view === 'images'
+        ? this.imagesReturn()
+        : this.router.createUrlTree(['/catalogue/media-review'], {
+            queryParams: view === 'models' ? {} : { view },
+          });
+    void this.router.navigateByUrl(target);
   }
 
   protected selectFile(event: Event): void {

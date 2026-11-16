@@ -4,7 +4,6 @@
 }
 
 .review-grid {
-  align-items: start;
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -74,7 +73,8 @@
 }
 
 .card-copy {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.45rem;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -102,7 +102,7 @@
   color: var(--smc-text);
   font-size: 0.84rem;
   font-weight: 750;
-  justify-self: start;
+  align-self: flex-start;
   padding: 0.25rem 0.5rem;
 }
 
@@ -111,7 +111,7 @@
 }
 
 .open-item {
-  margin-top: 0.2rem;
+  margin-block-start: auto;
   width: 100%;
 }
 

@@ -54,7 +54,7 @@ test('protected queue is cross-browser, keyboard accessible and has zero axe vio
     const page = await context.newPage();
     await page.goto(`${englishOrigin}/catalogue/media-review?view=r7&r7_state=all`);
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Prepared candidate review' }),
+      page.getByRole('heading', { level: 1, name: 'Prepared candidates' }),
     ).toBeVisible();
     await expect(page.locator('.candidate-card')).toHaveCount(3);
     await expect(page.getByRole('button', { name: 'Approve candidate' })).toHaveCount(0);
@@ -67,7 +67,7 @@ test('protected queue is cross-browser, keyboard accessible and has zero axe vio
     await open.press('Enter');
     await expect(page.locator('#r7-review-detail-heading')).toBeFocused();
     await expect(
-      page.getByRole('heading', { level: 4, name: 'Reviewer recommendation' }),
+      page.getByRole('heading', { level: 3, name: 'Reviewer recommendation' }),
     ).toBeVisible();
     await expect(
       page.getByText('This does not approve, select or publish the image.'),
@@ -86,6 +86,18 @@ test('protected queue is cross-browser, keyboard accessible and has zero axe vio
     await page.keyboard.press('Escape');
     await expect(open).toBeFocused();
     if (browserName === 'chromium') {
+      await expect
+        .poll(() =>
+          page
+            .locator('.candidate-card img')
+            .evaluateAll((images) =>
+              images.every(
+                (image) =>
+                  image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
+              ),
+            ),
+        )
+        .toBe(true);
       await capture(page, '01-reviewer-queue-en-light-1440.png');
     }
   } finally {
@@ -141,6 +153,7 @@ test('role matrix denies Guest, ordinary collector and Reviewer Owner-mutations'
         'owned',
         'primary_image',
         'prototype_model',
+        'prototype_production_years',
         'release_date',
         'scale',
         'series',
@@ -179,6 +192,13 @@ test('role matrix denies Guest, ordinary collector and Reviewer Owner-mutations'
       },
     );
     expect(denied.status()).toBe(403);
+    const reviewerPage = await reviewer.newPage();
+    await reviewerPage.goto(englishOrigin + '/catalogue/media-review?view=images');
+    await expect(reviewerPage.getByRole('heading', { name: 'Catalogue images' })).toBeVisible();
+    await expect(reviewerPage.getByRole('link', { name: 'My submissions' })).toHaveCount(0);
+    await reviewerPage.goto(englishOrigin + '/catalogue/media');
+    await expect(reviewerPage.locator('.catalogue-media-page')).toHaveCount(0);
+    await expect(reviewerPage).not.toHaveURL(englishOrigin + '/catalogue/media');
   } finally {
     await Promise.all([guest.close(), ordinary.close(), reviewer.close()]);
   }
@@ -221,6 +241,16 @@ test('Owner inspects a staged candidate while the existing public image stays un
     await expectLoadedImage(page);
     await expectNoOverflow(page);
     await capture(page, '02-owner-staged-candidate-en-dark-768.png');
+
+    await page.getByRole('link', { name: 'Open in editor' }).click();
+    await expect(page.getByRole('heading', { name: 'Choose without re-uploading' })).toBeVisible();
+    expect(new URL(page.url()).searchParams.get('candidate')).toBe(candidate.media_id);
+    await expect(page.locator('.candidate-strip button[aria-pressed="true"]')).toContainText(
+      'Pending review',
+    );
+    await page.goBack();
+    await expect(page.locator('.owner-panel')).toBeVisible();
+    expect(new URL(page.url()).searchParams.get('r7_candidate')).toBe(candidate.registration_id);
 
     await page.goto(`${russianOrigin}/catalogue/items/${candidate.item_id}`);
     const publicImage = page.locator('.detail-image-frame img');
@@ -366,7 +396,7 @@ test('rejected candidate remains readable after terminal parent and ordinary wor
     await page.goto(
       `${englishOrigin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
     );
-    await expect(page.getByRole('heading', { level: 4, name: 'Owner decision' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 3, name: 'Owner decision' })).toBeVisible();
     await expect(page.getByText('Rejected by Owner')).toBeVisible();
     await expect(page.getByText('Owner explicitly rejects this exact candidate.')).toBeVisible();
     await page.locator('details.history summary').click();
@@ -380,6 +410,22 @@ test('rejected candidate remains readable after terminal parent and ordinary wor
       page.locator('.owner-decision-history'),
       '07-rejected-terminal-history-en-dark-390.png',
     );
+    await page.getByRole('button', { name: 'Back to candidates' }).click();
+    await expect(page.getByRole('button', { name: 'To review' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.locator('.candidate-card')).toHaveCount(1);
+    const rejectedRow = page.locator('#r7-review-row-' + candidate.registration_id);
+    await expect(rejectedRow).toHaveCount(0);
+    await page.getByRole('button', { name: 'Decided' }).click();
+    await expect(page.getByRole('button', { name: 'Decided' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.locator('.candidate-card')).toHaveCount(2);
+    await rejectedRow.click();
+    await expect(page.getByText('Rejected by Owner')).toBeVisible();
   } finally {
     await context.close();
   }

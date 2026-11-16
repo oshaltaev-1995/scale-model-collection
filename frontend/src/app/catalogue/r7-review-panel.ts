@@ -32,7 +32,7 @@ export class R7ReviewPanel implements OnInit, OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly api = inject(CatalogueMediaService);
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
+  protected readonly router = inject(Router);
   private routeSubscription?: Subscription;
   private listSubscription?: Subscription;
   private detailSubscription?: Subscription;

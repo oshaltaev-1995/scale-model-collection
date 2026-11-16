@@ -25,6 +25,19 @@
           </app-info-disclosure>
         </div>
       }
+      @case ('r7') {
+        <div class="title-with-info">
+          <h1 i18n="@@r7ReviewWorkspaceView">Prepared candidates</h1>
+          <app-info-disclosure label="Prepared candidates" i18n-label="@@r7ReviewWorkspaceView">
+            <p i18n="@@r7ReviewPreparedOnly">
+              This queue contains candidates prepared through the R7 workflow.
+            </p>
+            <p i18n="@@r7OwnerNoPublication">
+              Approval does not select this image or publish it in the Catalogue.
+            </p>
+          </app-info-disclosure>
+        </div>
+      }
       @default {
         <div class="title-with-info">
           <h1 i18n="@@catalogueIllustrationReviewTitle">Review queue</h1>
@@ -39,36 +52,11 @@
     }
   </header>
 
-  <nav
-    class="workspace-views"
-    aria-label="Catalogue media workspace views"
-    i18n-aria-label="@@catalogueMediaAuditViews"
-  >
-    <button
-      type="button"
-      [attr.aria-current]="queueView() ? 'page' : null"
-      (click)="setWorkspaceView('models')"
-      i18n="@@catalogueIllustrationReviewTitle"
-    >
-      Review queue
-    </button>
-    <button
-      type="button"
-      [attr.aria-current]="workspaceView() === 'images' ? 'page' : null"
-      (click)="setWorkspaceView('images')"
-      i18n="@@catalogueMediaAuditImagesView"
-    >
-      Images
-    </button>
-    <button
-      type="button"
-      [attr.aria-current]="workspaceView() === 'history' ? 'page' : null"
-      (click)="setWorkspaceView('history')"
-      i18n="@@catalogueMediaAuditHistoryView"
-    >
-      History
-    </button>
-  </nav>
+  <app-catalogue-media-workspace-nav
+    [view]="workspaceView()"
+    [canViewSubmissions]="isOwner()"
+    (viewChange)="setWorkspaceView($event)"
+  />
 
   @if (queueView()) {
     <nav
@@ -99,26 +87,6 @@
         i18n="@@r7ReviewWorkspaceView"
       >
         Prepared candidates
-      </button>
-    </nav>
-  } @else if (workspaceView() === 'images') {
-    <nav
-      class="workspace-lenses"
-      aria-label="Image library scope"
-      i18n-aria-label="@@catalogueMediaLibraryScope"
-    >
-      <strong aria-current="page" i18n="@@catalogueMediaAvailableLibrary">
-        All available images
-      </strong>
-      @if (isOwner()) {
-        <a routerLink="/catalogue/media" i18n="@@catalogueMediaHistoryTitle">My submissions</a>
-      }
-      <button
-        type="button"
-        (click)="setWorkspaceView('attention')"
-        i18n="@@catalogueMediaAuditAttentionView"
-      >
-        Needs attention
       </button>
     </nav>
   }

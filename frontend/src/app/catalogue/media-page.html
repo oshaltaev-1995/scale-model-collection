@@ -1,8 +1,8 @@
 <section class="catalogue-media-page">
   <header class="page-header">
-    <p class="eyebrow" i18n="@@catalogueMediaEyebrow">Shared Catalogue</p>
+    <p class="eyebrow" i18n="@@catalogueMediaReviewerEyebrow">Catalogue administration</p>
     <div class="title-with-info">
-      <h1 i18n="@@catalogueMediaTitle">Catalogue images</h1>
+      <h1 i18n="@@catalogueMediaAuditImagesTitle">Catalogue images</h1>
       <app-info-disclosure label="About Catalogue images" i18n-label="@@aboutCatalogueImages">
         <p i18n="@@catalogueMediaIntro">
           Catalogue images are shared reference media. They are separate from private photos of your
@@ -13,20 +13,12 @@
     </div>
   </header>
 
-  <div class="library-scope">
-    <a
-      routerLink="/catalogue/media-review"
-      [queryParams]="{ view: 'images' }"
-      i18n="@@catalogueMediaAvailableLibrary"
-      >All available images</a
-    >
-    <strong aria-current="page" i18n="@@catalogueMediaHistoryTitle">My submissions</strong>
-    @if (!catalogueItemId) {
-      <a routerLink="/catalogue/manage" i18n="@@catalogueMediaOpenRecords"
-        >Open Catalogue records</a
-      >
-    }
-  </div>
+  <app-catalogue-media-workspace-nav
+    view="submissions"
+    [canViewSubmissions]="true"
+    [imagesReturn]="imagesReturn()"
+    (viewChange)="openWorkspace($event)"
+  />
 
   @if (error()) {
     <p class="message error" role="alert">{{ error() }}</p>
@@ -287,7 +279,7 @@
               <a
                 class="button-link"
                 [routerLink]="['/catalogue/manage/items', row.target.id]"
-                [queryParams]="{ candidate: row.id, return: '/catalogue/media' }"
+                [queryParams]="{ candidate: row.id, return: router.url }"
                 i18n="@@catalogueMediaOpenSuitabilityReview"
               >
                 Open in editor

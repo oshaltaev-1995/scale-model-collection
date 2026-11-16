@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, provideRouter } from '@angular/router';
+import { ActivatedRoute, Router, provideRouter } from '@angular/router';
 import { of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
@@ -53,6 +53,9 @@ describe('CatalogueMediaPage', () => {
         },
       ],
     }).compileComponents();
+    vi.spyOn(TestBed.inject(Router), 'url', 'get').mockReturnValue(
+      '/catalogue/media?catalogueItemId=catalogue-a',
+    );
     fixture = TestBed.createComponent(CatalogueMediaPage);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -179,7 +182,7 @@ describe('CatalogueMediaPage', () => {
       expect(rows()[1].textContent).toContain('Candidate selected');
       expect(rows()[1].textContent).not.toContain('Select this candidate');
       expect(rows()[1].querySelector('a')?.getAttribute('href')).toBe(
-        '/catalogue/manage/items/catalogue-a?candidate=replacement&return=%2Fcatalogue%2Fmedia',
+        '/catalogue/manage/items/catalogue-a?candidate=replacement&return=%2Fcatalogue%2Fmedia%3FcatalogueItemId%3Dcatalogue-a',
       );
     };
     expect(api.selectCandidate).toHaveBeenCalledExactlyOnceWith('replacement');

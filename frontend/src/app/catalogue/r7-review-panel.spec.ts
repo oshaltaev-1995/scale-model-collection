@@ -49,12 +49,31 @@ describe('R7ReviewPanel', () => {
     const harness = await RouterTestingHarness.create('/r7');
     harness.detectChanges();
     const root = harness.routeNativeElement as HTMLElement;
-    expect(root.textContent).toContain('prepared through the R7 workflow');
+    expect(root.textContent).toContain(
+      'Check prepared images before they are used in the Catalogue.',
+    );
+    expect(root.textContent).toContain('Only the authorized Owner can approve or reject an image.');
+    expect(root.textContent).not.toContain('prepared through the R7 workflow');
     expect(root.querySelector('a')?.getAttribute('href')).toBe(
       '/catalogue/media-review?view=images',
     );
     expect(api.recommendR7Candidate).not.toHaveBeenCalled();
     expect(api.approveR7Candidate).not.toHaveBeenCalled();
+  });
+
+  it('keeps the state filters, count and refresh in the same toolbar above a prepared card', async () => {
+    const harness = await RouterTestingHarness.create('/r7');
+    harness.detectChanges();
+    const root = harness.routeNativeElement as HTMLElement;
+    const tools = root.querySelector('.queue-tools')!;
+    expect(tools.querySelector('[aria-pressed="true"]')?.textContent).toContain('To review');
+    expect(tools.querySelector('[aria-live="polite"]')?.textContent).toMatch(/Candidates:\s+1/u);
+    const refresh = [...tools.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Refresh',
+    )!;
+    refresh.click();
+    expect(api.listR7ReviewCandidates).toHaveBeenCalledTimes(2);
+    expect(root.querySelector('.candidate-card img')).not.toBeNull();
   });
 
   it('keeps recommendation advisory and exposes no Owner mutation control to a Reviewer', async () => {
@@ -70,6 +89,11 @@ describe('R7ReviewPanel', () => {
     expect(root.textContent).toContain('Reviewer recommendation');
     expect(root.textContent).toContain('This does not approve, select or publish the image.');
     expect(root.textContent).not.toContain('Approve candidate');
+    const editor = root.querySelector<HTMLAnchorElement>('.editor-link')!;
+    const editorUrl = new URL(editor.href);
+    expect(editorUrl.pathname).toContain('/catalogue/manage/items/' + detail().catalogue_item_id);
+    expect(editorUrl.searchParams.get('candidate')).toBe(MEDIA_ID);
+    expect(editorUrl.searchParams.get('return')).toBe('/r7?r7_candidate=' + REGISTRATION_ID);
 
     const reason = root.querySelector<HTMLTextAreaElement>('textarea');
     expect(reason).toBeTruthy();

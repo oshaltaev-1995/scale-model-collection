@@ -9,8 +9,9 @@
   gap: 1rem;
 }
 
-.panel-heading,
+.detail-tools,
 .queue-tools,
+.queue-status,
 .owner-actions,
 .status-line {
   display: flex;
@@ -18,6 +19,32 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.panel-intro p,
+.queue-status p {
+  margin: 0;
+  color: var(--smc-text-muted);
+}
+
+.panel-intro p + p {
+  margin-top: 0.25rem;
+}
+
+.queue-tools {
+  border-block: 1px solid var(--smc-border);
+  padding-block: 0.4rem;
+}
+
+.editor-link {
+  justify-self: start;
+}
+
+.candidate-card h2,
+.candidate-copy > h2,
+.empty-state h2 {
+  margin: 0;
+  font-size: var(--ov-text-lg);
 }
 
 .eyebrow {
@@ -63,7 +90,7 @@
   gap: 1rem;
 }
 
-.candidate-card :is(img, app-catalogue-media-placeholder) {
+:is(.candidate-card, .candidate-visual) :is(img, app-catalogue-media-placeholder) {
   aspect-ratio: 4 / 3;
   width: 100%;
   overflow: hidden;
@@ -85,13 +112,8 @@
 }
 
 .candidate-visual :is(img, app-catalogue-media-placeholder) {
-  aspect-ratio: 4 / 3;
-  width: 100%;
-  overflow: hidden;
   border: 1px solid var(--smc-border);
   border-radius: var(--ov-radius-lg);
-  background: var(--smc-surface-subtle);
-  object-fit: contain;
 }
 
 .candidate-copy,

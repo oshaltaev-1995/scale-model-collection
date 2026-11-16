@@ -6,7 +6,9 @@ import { signal } from '@angular/core';
 import { vi } from 'vitest';
 
 import { CatalogueMediaReviewPage } from './media-review-page';
+import { CatalogueMediaPage } from './media-page';
 import { AuthService } from '../core/auth.service';
+import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import {
   CatalogueIllustrationReviewDetail,
   CatalogueIllustrationReviewItem,
@@ -749,8 +751,10 @@ function cohort(overrides: Record<string, unknown> = {}) {
 describe('CatalogueMediaReviewPage routing contract', () => {
   const manufacturerId = '10000000-0000-4000-8000-000000000011';
   const seriesId = '10000000-0000-4000-8000-000000000012';
+  const libraryUser = signal(user(true));
 
   beforeEach(async () => {
+    libraryUser.set(user(true));
     const routingApi = {
       listIllustrationReviewItems: vi.fn(() => of(page([item()]))),
       previewIllustrationBatch: vi.fn(() =>
@@ -773,12 +777,31 @@ describe('CatalogueMediaReviewPage routing contract', () => {
       listR7ReviewCandidates: vi.fn(() =>
         of({ items: [], next_cursor: null, page_size: 24, total: 0 }),
       ),
+      listMine: vi.fn(() =>
+        of({
+          items: [
+            {
+              id: 'my-media',
+              target: { id: 'my-item', name: 'A submitted model' },
+              status: 'withdrawn',
+              derivatives: [],
+            },
+          ],
+          page: 1,
+          page_size: 20,
+          total: 1,
+        }),
+      ),
       errorMessage: vi.fn(() => 'Review failed'),
     };
     await TestBed.configureTestingModule({
       providers: [
-        provideRouter([{ path: 'catalogue/media-review', component: CatalogueMediaReviewPage }]),
+        provideRouter([
+          { path: 'catalogue/media-review', component: CatalogueMediaReviewPage },
+          { path: 'catalogue/media', component: CatalogueMediaPage },
+        ]),
         { provide: CatalogueMediaService, useValue: routingApi },
+        { provide: CatalogueAuthoringService, useValue: {} },
         {
           provide: CatalogueService,
           useValue: {
@@ -788,12 +811,49 @@ describe('CatalogueMediaReviewPage routing contract', () => {
             errorMessage: vi.fn(() => 'Catalogue failed'),
           },
         },
-        { provide: AuthService, useValue: { user: signal(user(true)) } },
+        { provide: AuthService, useValue: { user: libraryUser } },
       ],
     }).compileComponents();
   });
 
   afterEach(() => TestBed.resetTestingModule());
+
+  it('uses the same images navigation in both libraries and returns to the applied filter', async () => {
+    const origin = '/catalogue/media-review?view=images&q=Volga&source=manual_upload';
+    const harness = await RouterTestingHarness.create(origin);
+    const router = TestBed.inject(Router);
+    const root = () => harness.routeNativeElement as HTMLElement;
+    expect(root().querySelector('.library-scope [aria-current="page"]')?.textContent).toContain(
+      'All available images',
+    );
+    const submissions = root().querySelector<HTMLAnchorElement>('.library-scope a:last-child');
+    submissions?.click();
+    await vi.waitFor(() => expect(router.url).toMatch(/^\/catalogue\/media\?return=/u));
+    harness.detectChanges();
+
+    expect(root().querySelector('.workspace-views [aria-current="page"]')?.textContent).toContain(
+      'Images',
+    );
+    expect(root().querySelector('.library-scope [aria-current="page"]')?.textContent).toContain(
+      'My submissions',
+    );
+    expect(root().querySelector('.submission-list')?.textContent).toContain('A submitted model');
+    const editor = new URL(root().querySelector<HTMLAnchorElement>('.submission-action a')!.href);
+    expect(editor.pathname).toBe('/catalogue/manage/items/my-item');
+    expect(editor.searchParams.get('candidate')).toBe('my-media');
+    expect(editor.searchParams.get('return')).toBe(router.url);
+    root().querySelector<HTMLAnchorElement>('.library-scope a')?.click();
+    await vi.waitFor(() => expect(router.url).toBe(origin));
+  });
+
+  it('keeps the personal scope out of Reviewer navigation', async () => {
+    libraryUser.set(user(false));
+    const harness = await RouterTestingHarness.create('/catalogue/media-review?view=images');
+    const root = harness.routeNativeElement as HTMLElement;
+    expect(root.querySelectorAll('.workspace-views button')).toHaveLength(3);
+    expect(root.querySelector('.library-scope')).toBeNull();
+    expect(root.querySelector<HTMLButtonElement>('.library-attention')).not.toBeNull();
+  });
 
   it('preserves shared filters and normalizes manufacturer scope across real view links', async () => {
     const harness = await RouterTestingHarness.create(
@@ -807,7 +867,7 @@ describe('CatalogueMediaReviewPage routing contract', () => {
       harness.detectChanges();
       const button = [
         ...(harness.routeNativeElement?.querySelectorAll<HTMLButtonElement>(
-          '.workspace-views button, .workspace-lenses button',
+          '.workspace-views button, .workspace-lenses button, .library-attention',
         ) ?? []),
       ].find((candidate) => candidate.textContent?.trim() === label);
       expect(button).toBeTruthy();

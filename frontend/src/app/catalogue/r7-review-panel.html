@@ -1,16 +1,11 @@
-<section class="r7-review-panel" aria-labelledby="r7-review-title">
-  <div class="panel-heading">
-    <div>
-      <p class="eyebrow" i18n="@@r7ReviewEyebrow">Controlled media recovery</p>
-      <h2 id="r7-review-title" i18n="@@r7ReviewTitle">Human review</h2>
-      <p i18n="@@r7ReviewIntro">
-        Review prepared candidates. A recommendation is advisory; only the Owner can approve or
-        reject an image.
-      </p>
-    </div>
-    <button type="button" class="secondary" (click)="refresh()" [disabled]="loading()">
-      <span i18n="@@r7ReviewRefresh">Refresh</span>
-    </button>
+<section class="r7-review-panel" aria-labelledby="r7-review-intro">
+  <div class="panel-intro">
+    <p id="r7-review-intro" i18n="@@r7ReviewPreparedIntro">
+      Check prepared images before they are used in the Catalogue.
+    </p>
+    <p i18n="@@r7ReviewAuthoritySummary">
+      Reviewers can recommend a decision. Only the authorized Owner can approve or reject an image.
+    </p>
   </div>
 
   @if (error()) {
@@ -24,10 +19,21 @@
   }
 
   @if (selectedRegistrationId) {
-    <button type="button" class="back-link" (click)="closeDetail()">
-      <span aria-hidden="true">←</span>
-      <span i18n="@@r7ReviewBack">Back to candidates</span>
-    </button>
+    <div class="detail-tools">
+      <button type="button" class="back-link" (click)="closeDetail()">
+        <span aria-hidden="true">←</span>
+        <span i18n="@@r7ReviewBack">Back to candidates</span>
+      </button>
+      <button
+        type="button"
+        class="secondary"
+        (click)="refresh()"
+        [disabled]="loading() || detailLoading() || pending()"
+        i18n="@@r7ReviewRefresh"
+      >
+        Refresh
+      </button>
+    </div>
 
     @if (detailLoading()) {
       <p role="status" i18n="@@r7ReviewDetailLoading">Loading candidate…</p>
@@ -50,11 +56,18 @@
 
         <section class="candidate-copy">
           <p class="eyebrow">{{ candidate.manufacturer }}</p>
-          <h3 id="r7-review-detail-heading" tabindex="-1">{{ candidate.name }}</h3>
+          <h2 id="r7-review-detail-heading" tabindex="-1">{{ candidate.name }}</h2>
           <div class="status-line">
             <strong>{{ mediaStatusLabel(candidate.media_status) }}</strong>
             <span>{{ contentKindLabel(candidate.content_kind) }}</span>
           </div>
+          <a
+            class="editor-link"
+            [routerLink]="['/catalogue/manage/items', candidate.catalogue_item_id]"
+            [queryParams]="{ candidate: candidate.catalogue_media_id, return: router.url }"
+            i18n="@@catalogueMediaOpenSuitabilityReview"
+            >Open in editor</a
+          >
 
           @if (candidate.blocker) {
             <p class="message warning" role="alert" i18n="@@r7ReviewChanged">
@@ -105,9 +118,9 @@
 
           @if (candidate.recommendation_allowed) {
             <section class="recommendation-panel" aria-labelledby="r7-recommendation-heading">
-              <h4 id="r7-recommendation-heading" i18n="@@r7RecommendationHeading">
+              <h3 id="r7-recommendation-heading" i18n="@@r7RecommendationHeading">
                 Reviewer recommendation
-              </h4>
+              </h3>
               <label>
                 <span i18n="@@r7RecommendationOutcome">Recommendation</span>
                 <select name="r7RecommendationOutcome" [(ngModel)]="outcome">
@@ -139,7 +152,7 @@
 
           @if (candidate.owner_decision_allowed) {
             <section class="owner-panel" aria-labelledby="r7-owner-heading">
-              <h4 id="r7-owner-heading" i18n="@@r7OwnerDecisionHeading">Owner decision</h4>
+              <h3 id="r7-owner-heading" i18n="@@r7OwnerDecisionHeading">Owner decision</h3>
               @if (!candidate.recommendation) {
                 <p i18n="@@r7OwnerNoRecommendation">
                   No Reviewer recommendation has been recorded. You may still make an explicit
@@ -194,7 +207,7 @@
               class="history owner-decision-history"
               aria-labelledby="r7-owner-history-heading"
             >
-              <h4 id="r7-owner-history-heading" i18n="@@r7OwnerDecisionHistory">Owner decision</h4>
+              <h3 id="r7-owner-history-heading" i18n="@@r7OwnerDecisionHistory">Owner decision</h3>
               <strong>{{ ownerDecisionLabel(decision.outcome) }}</strong>
               @if (decision.reason) {
                 <p>{{ decision.reason }}</p>
@@ -260,20 +273,28 @@
           All
         </button>
       </div>
-      <p>
-        {{ total() }}
-        <span i18n="@@r7ReviewCandidateCount">candidates</span>
-      </p>
+      <div class="queue-status">
+        <p aria-live="polite">
+          <span i18n="@@r7ReviewCandidateCount">Candidates:</span>
+          {{ total() }}
+        </p>
+        <button
+          type="button"
+          class="secondary"
+          (click)="refresh()"
+          [disabled]="loading()"
+          i18n="@@r7ReviewRefresh"
+        >
+          Refresh
+        </button>
+      </div>
     </div>
 
     @if (loading()) {
       <p role="status" i18n="@@r7ReviewQueueLoading">Loading candidates…</p>
     } @else if (!rows().length) {
       <div class="empty-state">
-        <h3 i18n="@@r7ReviewEmptyTitle">No candidates in this view</h3>
-        <p i18n="@@r7ReviewPreparedOnly">
-          This queue contains candidates prepared through the R7 workflow.
-        </p>
+        <h2 i18n="@@r7ReviewEmptyTitle">No candidates in this view</h2>
         <a
           routerLink="/catalogue/media-review"
           [queryParams]="{ view: 'images' }"
@@ -297,7 +318,7 @@
             }
             <div>
               <p class="eyebrow">{{ row.manufacturer }}</p>
-              <h3>{{ row.name }}</h3>
+              <h2>{{ row.name }}</h2>
               <p class="status-line">
                 <strong>{{ mediaStatusLabel(row.media_status) }}</strong>
                 <span>{{ recommendationLabel(row.recommendation?.outcome) }}</span>

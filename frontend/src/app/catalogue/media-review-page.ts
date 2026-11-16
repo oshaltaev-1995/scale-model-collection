@@ -41,6 +41,7 @@ import { CatalogueMediaAuditPanel } from './catalogue-media-audit-panel';
 import { CatalogueMediaAlternatives } from './catalogue-media-alternatives';
 import { CatalogueMediaQueueSummary } from './catalogue-media-queue-summary';
 import { CatalogueMediaReviewGrid } from './catalogue-media-review-grid';
+import { CatalogueMediaWorkspaceNav } from './catalogue-media-workspace-nav';
 import { R7ReviewPanel } from './r7-review-panel';
 
 const SARATOV_MAKER_VALUE = 'group:saratov-lineage';
@@ -53,6 +54,7 @@ const SARATOV_MAKER_VALUE = 'group:saratov-lineage';
     CatalogueMediaPlaceholder,
     CatalogueMediaQueueSummary,
     CatalogueMediaReviewGrid,
+    CatalogueMediaWorkspaceNav,
     FormsModule,
     InfoDisclosure,
     R7ReviewPanel,

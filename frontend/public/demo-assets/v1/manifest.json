@@ -21,9 +21,10 @@
       "attribution_required": false,
       "public_attribution": null,
       "name": {
-        "en": "ZAZ-968M \"Zaporozhets\" (1979-1994)",
-        "ru": "ЗАЗ-968M \"Запорожец\" (1979-1994)"
+        "en": "ZAZ-968M «Zaporozhets»",
+        "ru": "ЗАЗ-968М «Запорожец»"
       },
+      "prototype_production_years": "1979–1994",
       "manufacturer": {
         "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
         "en": "DeAgostini",
@@ -69,9 +70,10 @@
       "attribution_required": false,
       "public_attribution": null,
       "name": {
-        "en": "Moskvich-427 (1967-1976)",
-        "ru": "Москвич-427 (1967-1976)"
+        "en": "Moskvich-427",
+        "ru": "Москвич-427"
       },
+      "prototype_production_years": "1967–1976",
       "manufacturer": {
         "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
         "en": "DeAgostini",
@@ -117,9 +119,10 @@
       "attribution_required": false,
       "public_attribution": null,
       "name": {
-        "en": "IZH-2126 \"Orbita\" (1990-2005)",
-        "ru": "ИЖ-2126 \"Орбита\" (1990-2005)"
+        "en": "IZH-2126 «Orbita»",
+        "ru": "ИЖ-2126 «Орбита»"
       },
+      "prototype_production_years": "1990–2005",
       "manufacturer": {
         "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
         "en": "DeAgostini",
@@ -165,9 +168,10 @@
       "attribution_required": false,
       "public_attribution": null,
       "name": {
-        "en": "Moskvich-2140SL (1981-1988)",
-        "ru": "Москвич-2140SL (1981-1988)"
+        "en": "Moskvich-2140SL",
+        "ru": "Москвич-2140СЛ"
       },
+      "prototype_production_years": "1981–1988",
       "manufacturer": {
         "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
         "en": "DeAgostini",
@@ -213,9 +217,10 @@
       "attribution_required": false,
       "public_attribution": null,
       "name": {
-        "en": "ZIL-118K \"Youth\" (1970-1998)",
-        "ru": "ЗИЛ-118K \"Юность\" (1970-1998)"
+        "en": "ZIL-118K «Yunost»",
+        "ru": "ЗИЛ-118К «Юность»"
       },
+      "prototype_production_years": "1970–1998",
       "manufacturer": {
         "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
         "en": "DeAgostini",
@@ -261,9 +266,10 @@
       "attribution_required": false,
       "public_attribution": null,
       "name": {
-        "en": "GAZ-21P \"Volga\" (1965-1970)",
-        "ru": "ГАЗ-21P \"Волга\" (1965-1970)"
+        "en": "GAZ-21R «Volga»",
+        "ru": "ГАЗ-21Р «Волга»"
       },
+      "prototype_production_years": "1965–1970",
       "manufacturer": {
         "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
         "en": "DeAgostini",
@@ -309,9 +315,10 @@
       "attribution_required": false,
       "public_attribution": null,
       "name": {
-        "en": "GAZ-3105 \"Volga\" (1992-1996)",
-        "ru": "ГАЗ-3105 \"Волга\" (1992-1996)"
+        "en": "GAZ-3105 «Volga»",
+        "ru": "ГАЗ-3105 «Волга»"
       },
+      "prototype_production_years": "1992–1996",
       "manufacturer": {
         "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
         "en": "DeAgostini",
@@ -748,8 +755,8 @@
       "attribution_required": false,
       "public_attribution": null,
       "name": {
-        "en": "FIAT 125P (Polonia)",
-        "ru": "FIAT 125P (Polonia)"
+        "en": "Polski Fiat 125p",
+        "ru": "Polski Fiat 125p"
       },
       "manufacturer": {
         "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
@@ -796,8 +803,8 @@
       "attribution_required": false,
       "public_attribution": null,
       "name": {
-        "en": "WARTBURG 312 (Alemania Democrática)",
-        "ru": "WARTBURG 312 (Alemania Democrática)"
+        "en": "Wartburg 312",
+        "ru": "Wartburg 312"
       },
       "manufacturer": {
         "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",

@@ -15,6 +15,7 @@ import type { DemoItem, DemoState } from './demo-state';
 export type DemoLocale = 'en' | 'ru';
 
 export const DEMO_SEED_VERSION = manifest.version;
+export const DEMO_SEED_TITLE_REVISION = 2;
 
 export const DEMO_AUTOLEGENDS_SERIES = {
   id: '9247bf3c-4983-4377-9e6b-b305c685d627',
@@ -71,6 +72,7 @@ export function demoCatalogue(locale: DemoLocale): CatalogueItemReference[] {
       article_number: asset.article_number,
       issue_number: asset.issue_number,
       prototype_model: asset.prototype_model,
+      prototype_production_years: asset.prototype_production_years ?? null,
       colour_name: asset.colour_name,
       release_date: asset.release_date,
       primary_image: {
@@ -96,8 +98,14 @@ export function demoCatalogue(locale: DemoLocale): CatalogueItemReference[] {
   // This is the public DeAgostini issue 9 identity. The demo has no bundled derivative for it.
   const gaz24: CatalogueItemReference = {
     id: '84606a5a-2a74-450f-a2c5-5b0a149323a7',
-    name: choose(locale, 'GAZ-24 Volga (1970–1984)', 'ГАЗ-24 «Волга» (1970–1984)'),
-    aliases: ['ГАЗ-24', 'GAZ-24', 'GAZ-24 Volga'],
+    name: choose(locale, 'GAZ-24 «Volga»', 'ГАЗ-24 «Волга»'),
+    aliases: [
+      'ГАЗ-24',
+      'GAZ-24',
+      'GAZ-24 Volga',
+      'GAZ-24 Volga (1970–1984)',
+      'ГАЗ-24 «Волга» (1970–1984)',
+    ],
     manufacturer: {
       id: 'b9f200e2-d4dd-4b82-801b-09b131384cfc',
       name: 'DeAgostini',
@@ -122,6 +130,7 @@ export function demoCatalogue(locale: DemoLocale): CatalogueItemReference[] {
     article_number: null,
     issue_number: '9',
     prototype_model: null,
+    prototype_production_years: '1970–1984',
     colour_name: null,
     release_date: '2009-06-09',
     primary_image: null,
@@ -231,6 +240,65 @@ const plans: readonly (readonly ItemPlan[])[] = [
     },
   ],
 ];
+
+/**
+ * The exact default titles for these physical rows in the first public demo.
+ * Ordinals and catalogue IDs are fixed to that edition of the seed. Matching the
+ * visitor's saved language keeps default item names stable across locale changes.
+ */
+const LEGACY_PHYSICAL_TITLES = [
+  [
+    1,
+    '15192c81-37c3-40a1-9d18-34cbadbd421b',
+    'GAZ-21P "Volga" (1965-1970)',
+    'ГАЗ-21P "Волга" (1965-1970)',
+  ],
+  [
+    3,
+    'f74f482a-06d5-48e2-81e1-5042e9e62ba3',
+    'ZAZ-968M "Zaporozhets" (1979-1994)',
+    'ЗАЗ-968M "Запорожец" (1979-1994)',
+  ],
+  [
+    4,
+    '09e4d83f-43fa-402f-9dca-27c876b7852b',
+    'Moskvich-427 (1967-1976)',
+    'Москвич-427 (1967-1976)',
+  ],
+  [
+    9,
+    'fd9500ed-f535-4506-a502-5bc80a7a4353',
+    'ZIL-118K "Youth" (1970-1998)',
+    'ЗИЛ-118K "Юность" (1970-1998)',
+  ],
+  [15, 'be48d4c8-0d97-4bf8-b5be-57d47b1683a3', 'FIAT 125P (Polonia)', 'FIAT 125P (Polonia)'],
+  [
+    16,
+    '9db2c4ae-da50-40f5-be8e-eeb7775c9cc8',
+    'WARTBURG 312 (Alemania Democrática)',
+    'WARTBURG 312 (Alemania Democrática)',
+  ],
+] as const;
+
+export function refreshSeededDemoItemTitles(state: DemoState): DemoState {
+  const edited = new Map<string, string>();
+  for (const [ordinal, catalogueId, oldEn, oldRu] of LEGACY_PHYSICAL_TITLES) {
+    const item = state.items.find(({ id }) => id === identity(2, ordinal));
+    if (!item || item.catalogue_item_id !== catalogueId || item.deleted_at) continue;
+    const name = manifest.assets.find((asset) => asset.item_id === catalogueId)?.name;
+    if (name && item.name === oldEn) edited.set(item.id, name.en);
+    else if (name && item.name === oldRu) edited.set(item.id, name.ru);
+  }
+  return edited.size
+    ? {
+        ...state,
+        items: state.items.map((item) => {
+          const name = edited.get(item.id);
+          return name === undefined ? item : { ...item, name };
+        }),
+      }
+    : state;
+}
 
 function seedItem(
   plan: ItemPlan,

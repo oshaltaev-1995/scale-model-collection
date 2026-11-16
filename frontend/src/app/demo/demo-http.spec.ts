@@ -146,6 +146,53 @@ describe('public Demo data boundary', () => {
     expect(downstream).not.toHaveBeenCalled();
   });
 
+  it('serves refreshed exact catalogue names in both locales and retains searches by old names', async () => {
+    const { send, locale, downstream } = transport();
+    const cases = [
+      [
+        'be48d4c8-0d97-4bf8-b5be-57d47b1683a3',
+        'FIAT 125P (Polonia)',
+        'Polski Fiat 125p',
+        'Polski Fiat 125p',
+        null,
+      ],
+      [
+        '9db2c4ae-da50-40f5-be8e-eeb7775c9cc8',
+        'WARTBURG 312 (Alemania Democrática)',
+        'Wartburg 312',
+        'Wartburg 312',
+        null,
+      ],
+      [
+        '84606a5a-2a74-450f-a2c5-5b0a149323a7',
+        'GAZ-24 Volga (1970–1984)',
+        'GAZ-24 «Volga»',
+        'ГАЗ-24 «Волга»',
+        '1970–1984',
+      ],
+      [
+        '09e4d83f-43fa-402f-9dca-27c876b7852b',
+        'Moskvich-427 (1967-1976)',
+        'Moskvich-427',
+        'Москвич-427',
+        '1967–1976',
+      ],
+    ] as const;
+    for (const language of ['en', 'ru'] as const) {
+      locale.current = language;
+      for (const [id, oldName, en, ru, years] of cases) {
+        const newName = language === 'ru' ? ru : en;
+        expect(await send('GET', '/api/v1/catalogue/items/' + id)).toMatchObject({
+          body: { id, name: newName, prototype_production_years: years },
+        });
+        expect(
+          await send('GET', '/api/v1/catalogue/items?q=' + encodeURIComponent(oldName)),
+        ).toMatchObject({ body: { total: 1, items: [{ id, name: newName }] } });
+      }
+    }
+    expect(downstream).not.toHaveBeenCalled();
+  });
+
   it('never uses the ordinary local collection database name', () => {
     expect(DEMO_DATABASE).not.toBe('oma-verstas-local');
   });

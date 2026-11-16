@@ -10,7 +10,7 @@ import type {
   WishlistItem,
 } from '../core/collection.service';
 import { LocaleService } from '../core/locale.service';
-import { createDemoSeed } from './demo-seed';
+import { createDemoSeed, DEMO_SEED_TITLE_REVISION, refreshSeededDemoItemTitles } from './demo-seed';
 
 export type DemoItem = CollectionItem & {
   created_at: string;
@@ -31,6 +31,7 @@ export interface DemoState {
 interface Snapshot {
   epoch: string;
   revision: number;
+  seedTitleRevision?: number;
   state: DemoState;
 }
 
@@ -129,7 +130,12 @@ export class DemoStateStore {
   }
 
   private seed(): Snapshot {
-    return { epoch: crypto.randomUUID(), revision: 0, state: createDemoSeed(this.locale) };
+    return {
+      epoch: crypto.randomUUID(),
+      revision: 0,
+      seedTitleRevision: DEMO_SEED_TITLE_REVISION,
+      state: createDemoSeed(this.locale),
+    };
   }
 
   private observe(row: Snapshot): void {
@@ -172,8 +178,20 @@ export class DemoStateStore {
     });
     try {
       db.onversionchange = () => db.close();
-      const record = await this.transact(db, 'readwrite', (current) => current);
+      let titlesChanged = false;
+      const record = await this.transact(db, 'readwrite', (current) => {
+        if ((current.seedTitleRevision ?? 1) >= DEMO_SEED_TITLE_REVISION) return current;
+        const state = refreshSeededDemoItemTitles(current.state);
+        titlesChanged = state !== current.state;
+        return {
+          ...current,
+          state,
+          revision: current.revision + (titlesChanged ? 1 : 0),
+          seedTitleRevision: DEMO_SEED_TITLE_REVISION,
+        };
+      });
       this.observe(record);
+      if (titlesChanged) this.broadcast(record);
       return db;
     } catch (error) {
       db.close();

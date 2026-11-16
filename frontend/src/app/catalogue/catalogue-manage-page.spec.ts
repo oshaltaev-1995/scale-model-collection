@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
@@ -116,6 +116,26 @@ describe('CatalogueManagePage', () => {
     expect(
       fixture.nativeElement.querySelector('a[href^="/catalogue/manage/items/a9"]'),
     ).not.toBeNull();
+  });
+
+  it('keeps the loading message visible until the first model page has settled', () => {
+    const delayed = new Subject<{
+      items: typeof pageItems;
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    api.listItemsPage.mockReturnValue(delayed);
+    const fresh = TestBed.createComponent(CatalogueManagePage);
+    fresh.detectChanges();
+    const root = fresh.nativeElement as HTMLElement;
+    expect(root.querySelector('.record-list [role="status"]')?.textContent).toContain('Loading');
+    expect(root.querySelector('.result-summary')).toBeNull();
+    delayed.next({ items: pageItems, page: 1, page_size: 24, total: 1042 });
+    delayed.complete();
+    fresh.detectChanges();
+    expect(root.querySelector('.result-summary')?.textContent).toContain('1042');
+    fresh.destroy();
   });
 
   it('creates an empty manufacturer and reports saving before separate publication', async () => {

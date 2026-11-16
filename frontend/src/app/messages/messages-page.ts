@@ -431,6 +431,12 @@ export class MessagesPage implements OnInit {
 
   private scrollToLatest(): void {
     const viewport = this.messageHistory?.nativeElement;
-    if (viewport) viewport.scrollTop = viewport.scrollHeight;
+    if (viewport) {
+      requestAnimationFrame(() => {
+        if (this.messageHistory?.nativeElement === viewport) {
+          viewport.scrollTop = viewport.scrollHeight;
+        }
+      });
+    }
   }
 }

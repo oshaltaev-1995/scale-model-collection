@@ -1,13 +1,13 @@
 :host {
   display: block;
   min-width: 0;
+  width: min(100%, 82rem);
 }
 
 .messages-page {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   gap: var(--ov-space-4);
-  width: min(100%, 82rem);
   min-width: 0;
   height: max(30rem, calc(100dvh - 5rem));
 }

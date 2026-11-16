@@ -591,19 +591,20 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
       brands: this.catalogue.listBrands(),
       scales: this.catalogue.listScales(),
       manufacturerGroups: this.catalogue.listManufacturerGroups(),
-    })
-      .pipe(finalize(() => this.loading.set(false)))
-      .subscribe({
-        next: (result) => {
-          this.manufacturers.set(result.manufacturers);
-          this.series.set(result.series);
-          this.brands.set(result.brands.items);
-          this.scales.set(result.scales.items);
-          this.manufacturerGroups.set(result.manufacturerGroups.items);
-          this.loadList();
-        },
-        error: (error) => this.error.set(this.api.errorMessage(error)),
-      });
+    }).subscribe({
+      next: (result) => {
+        this.manufacturers.set(result.manufacturers);
+        this.series.set(result.series);
+        this.brands.set(result.brands.items);
+        this.scales.set(result.scales.items);
+        this.manufacturerGroups.set(result.manufacturerGroups.items);
+        this.loadList();
+      },
+      error: (error) => {
+        this.loading.set(false);
+        this.error.set(this.api.errorMessage(error));
+      },
+    });
   }
 
   private loadList(): void {

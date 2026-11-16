@@ -87,6 +87,9 @@
 .record-copy strong {
   overflow-wrap: anywhere;
 }
+.record-copy small {
+  overflow-wrap: anywhere;
+}
 .record-copy small,
 .result-summary {
   color: var(--smc-muted);
@@ -231,6 +234,11 @@
   }
 }
 @media (max-width: 28rem) {
+  .record-list li button {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
   .field-row {
     grid-template-columns: 1fr;
   }

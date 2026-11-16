@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, Router, provideRouter } from '@angular/router';
-import { of, Subject } from 'rxjs';
+import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
+import { BehaviorSubject, of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueMediaPage } from './media-page';
@@ -10,6 +10,7 @@ import { CatalogueService } from '../core/catalogue.service';
 
 describe('CatalogueMediaPage', () => {
   let fixture: ComponentFixture<CatalogueMediaPage>;
+  let queryParams: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let api: {
     listMine: ReturnType<typeof vi.fn>;
     createUploadIntent: ReturnType<typeof vi.fn>;
@@ -20,6 +21,7 @@ describe('CatalogueMediaPage', () => {
   };
 
   beforeEach(async () => {
+    queryParams = new BehaviorSubject(convertToParamMap({ catalogueItemId: 'catalogue-a' }));
     api = {
       listMine: vi.fn(() => of({ items: [], page: 1, page_size: 20, total: 0 })),
       createUploadIntent: vi.fn(),
@@ -48,7 +50,8 @@ describe('CatalogueMediaPage', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            snapshot: { queryParamMap: { get: () => 'catalogue-a' } },
+            snapshot: { queryParamMap: queryParams.value },
+            queryParamMap: queryParams,
           },
         },
       ],
@@ -128,11 +131,38 @@ describe('CatalogueMediaPage', () => {
     expect(root.querySelector('.submission-list img')).toBeNull();
     expect(root.querySelector('.submission-list')?.textContent).toContain('First model');
 
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     root.querySelector<HTMLButtonElement>('.submission-pagination button:last-child')?.click();
+    expect(navigate).toHaveBeenCalledWith(
+      [],
+      expect.objectContaining({
+        queryParams: { submissions_page: 2 },
+        queryParamsHandling: 'merge',
+      }),
+    );
+    expect(api.listMine).toHaveBeenLastCalledWith(1, 'catalogue-a');
+    queryParams.next(convertToParamMap({ catalogueItemId: 'catalogue-a', submissions_page: 2 }));
     fixture.detectChanges();
     expect(api.listMine).toHaveBeenLastCalledWith(2, 'catalogue-a');
     expect(root.querySelector('.submission-list')?.textContent).toContain('Next model');
     expect(root.querySelector('.submission-list')?.textContent).not.toContain('First model');
+  });
+
+  it('reads the page from a return URL and resumes the exact page after re-entering the library', () => {
+    api.listMine.mockImplementation((page: number) =>
+      of({ items: [], page, page_size: 20, total: 45 }),
+    );
+    fixture.destroy();
+    queryParams.next(convertToParamMap({ catalogueItemId: 'catalogue-a', submissions_page: 2 }));
+    fixture = TestBed.createComponent(CatalogueMediaPage);
+    fixture.detectChanges();
+    expect(api.listMine).toHaveBeenLastCalledWith(2, 'catalogue-a');
+    queryParams.next(
+      convertToParamMap({ catalogueItemId: 'catalogue-a', submissions_page: 2, ignored: 'change' }),
+    );
+    expect(api.listMine.mock.calls.filter(([page]) => page === 2)).toHaveLength(1);
+    queryParams.next(convertToParamMap({ catalogueItemId: 'catalogue-a' }));
+    expect(api.listMine).toHaveBeenLastCalledWith(1, 'catalogue-a');
   });
 
   it('shows the selected candidate and its next step after selection and reopening', async () => {

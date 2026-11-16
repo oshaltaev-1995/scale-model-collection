@@ -63,6 +63,8 @@ describe('App', () => {
         provideRouter([
           { path: 'home', component: HomeTestPage },
           { path: 'collections', component: CollectionsTestPage },
+          { path: 'catalogue/media', component: HomeTestPage },
+          { path: 'catalogue/media-review', component: HomeTestPage },
         ]),
         { provide: AuthService, useValue: auth },
         {
@@ -396,6 +398,7 @@ describe('App', () => {
     fixture.detectChanges();
     expect(catalogueLinks()).toEqual([
       { path: '/catalogue', text: 'Catalogue' },
+      { path: '/catalogue/media-review', text: 'Images' },
       { path: '/catalogue/media-review', text: 'Review queue' },
       { path: '/catalogue/duplicates', text: 'Duplicates' },
     ]);
@@ -413,6 +416,43 @@ describe('App', () => {
     expect(
       fixture.nativeElement.querySelector('a[routerlink="/catalogue/contributions"]'),
     ).toBeNull();
+  });
+
+  it('marks Images current on both library tabs and Review queue only for its queue routes', async () => {
+    user.set({
+      id: 'owner-a',
+      email: 'collector@example.test',
+      preferred_locale: 'en',
+      preferred_currency: 'EUR',
+      status: 'active',
+      default_collection_id: 'collection-a',
+      default_collection_name: 'My Collection',
+      is_catalogue_reviewer: false,
+      is_owner_admin: true,
+    });
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    fixture.detectChanges();
+    const checkCurrent = async (url: string, icon: string) => {
+      await router.navigateByUrl(url);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const active = fixture.nativeElement.querySelectorAll(
+        '.app-sidebar :is([data-nav-icon="images"], [data-nav-icon="review"]).active',
+      ) as NodeListOf<HTMLAnchorElement>;
+      expect([...active].map((link) => link.dataset['navIcon'])).toEqual([icon]);
+      expect(active[0].getAttribute('aria-current')).toBe('page');
+    };
+    await checkCurrent('/catalogue/media-review', 'review');
+    await checkCurrent('/catalogue/media-review?view=images&q=Volga', 'images');
+    await checkCurrent('/catalogue/media?return=%2Fcatalogue%2Fmedia-review', 'images');
+    await checkCurrent('/catalogue/media-review?view=attention', 'review');
+    user.set({ ...user()!, is_owner_admin: false, is_catalogue_reviewer: true });
+    await checkCurrent('/catalogue/media-review?view=images', 'images');
+    const reviewerLink = fixture.nativeElement.querySelector(
+      '.app-sidebar [data-nav-icon="images"]',
+    ) as HTMLAnchorElement;
+    expect(reviewerLink.getAttribute('href')).toBe('/catalogue/media-review?view=images');
   });
 
   it('exposes the current page in authenticated mobile navigation', async () => {

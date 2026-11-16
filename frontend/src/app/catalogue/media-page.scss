@@ -1,4 +1,5 @@
 @use '../data-workspace' as data;
+@use './catalogue-media-tiles' as tiles;
 
 :host {
   display: block;
@@ -120,32 +121,32 @@ button {
   overflow-wrap: anywhere;
 }
 
-.submission-list {
-  align-items: start;
+.submissions-panel {
   display: grid;
   gap: var(--ov-space-3);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  min-width: 0;
+}
+
+.submissions-panel :is(h2, p),
+.submission-list {
+  margin: 0;
+}
+
+.submission-list {
+  @include tiles.grid;
   padding: 0;
   list-style: none;
 }
 
 .submission-list li {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ov-space-2);
-  min-width: 0;
-  padding: var(--ov-space-3);
+  @include tiles.card;
   border: 1px solid var(--smc-border);
-  overflow-wrap: anywhere;
+  border-radius: var(--ov-radius-md);
 }
 
 .submission-list img,
 .no-image {
-  width: 100%;
-  height: clamp(5rem, 13vw, 9rem);
-  border-radius: var(--ov-radius-sm);
-  background: var(--smc-surface-subtle);
-  object-fit: contain;
+  @include tiles.preview;
 }
 
 .no-image {
@@ -176,7 +177,6 @@ button {
 .submission-action {
   display: grid;
   gap: 0.35rem;
-  margin-block-start: auto;
 }
 
 .submission-action button,

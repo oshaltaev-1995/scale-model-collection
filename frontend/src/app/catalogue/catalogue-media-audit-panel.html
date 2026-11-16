@@ -13,7 +13,7 @@
         name="auditSearch"
         type="search"
         [(ngModel)]="search"
-        placeholder="Model, manufacturer, article or issue"
+        placeholder="Model or number"
         i18n-placeholder="@@catalogueMediaAuditSearchPlaceholder"
       />
     </label>
@@ -428,11 +428,13 @@
             }
           </div>
           <div class="candidate-copy">
-            <p class="eyebrow">{{ row.current_item.manufacturer_name }}</p>
             <h2>{{ row.current_item.name }}</h2>
-            @if (row.current_item.series_name) {
-              <p class="model-context">{{ row.current_item.series_name }}</p>
-            }
+            <div class="candidate-context model-context">
+              <p>{{ row.current_item.manufacturer_name }}</p>
+              @if (row.current_item.series_name) {
+                <p>{{ row.current_item.series_name }}</p>
+              }
+            </div>
             <div class="primary-statuses">
               @if (row.relationship.publication_state === 'current') {
                 <span class="ui-status-current" data-state="current">
@@ -445,95 +447,99 @@
                 }}</span>
               }
             </div>
-            @if (view() === 'attention' && row.attention_reasons.length) {
-              <ul class="attention-list">
-                @for (reason of row.attention_reasons; track reason) {
-                  <li>{{ attentionLabel(reason) }}</li>
-                }
-              </ul>
-            }
-            @if (row.moved_after_merge) {
-              <p class="merge-context" i18n="@@catalogueMediaAuditMovedAfterMerge">
-                This image is now attached to the surviving model; its original model history is
-                preserved separately.
-              </p>
-            }
-            <div class="card-actions">
-              <a
-                [routerLink]="['/catalogue/manage/items', row.current_item.id]"
-                [queryParams]="{
-                  candidate: row.media_id,
-                  return: candidateReturnUrl(row.media_id),
-                }"
-                i18n="@@catalogueMediaAuditOpenCandidate"
-                >Open this image</a
-              >
+            <div class="candidate-notes">
+              @if (view() === 'attention' && row.attention_reasons.length) {
+                <ul class="attention-list">
+                  @for (reason of row.attention_reasons; track reason) {
+                    <li>{{ attentionLabel(reason) }}</li>
+                  }
+                </ul>
+              }
               @if (row.moved_after_merge) {
+                <p class="merge-context" i18n="@@catalogueMediaAuditMovedAfterMerge">
+                  This image is now attached to the surviving model; its original model history is
+                  preserved separately.
+                </p>
+              }
+            </div>
+            <div class="candidate-end">
+              <div class="card-actions">
                 <a
-                  class="secondary-link"
-                  [routerLink]="['/catalogue/manage/items', row.original_item.id]"
+                  [routerLink]="['/catalogue/manage/items', row.current_item.id]"
                   [queryParams]="{
-                    history: 1,
                     candidate: row.media_id,
                     return: candidateReturnUrl(row.media_id),
                   }"
-                  i18n="@@catalogueMediaAuditOpenOriginalHistory"
-                  >Original model history</a
+                  i18n="@@catalogueMediaAuditOpenCandidate"
+                  >Open this image</a
                 >
-              }
-            </div>
-            <details class="technical-details">
-              <summary i18n="@@catalogueMediaAuditMoreFacts">Image facts</summary>
-              <dl>
-                <div>
-                  <dt i18n="@@catalogueMediaAuditTechnicalState">Technical state</dt>
-                  <dd>{{ technicalLabel(row.technical_state) }}</dd>
-                </div>
-                <div>
-                  <dt i18n="@@catalogueMediaAuditSelection">Selection</dt>
-                  <dd>{{ selectionLabel(row.relationship.selection_state) }}</dd>
-                </div>
-                <div>
-                  <dt i18n="@@catalogueMediaAuditPublication">Publication</dt>
-                  <dd>{{ publicationLabel(row.relationship.publication_state) }}</dd>
-                </div>
-                <div>
-                  <dt i18n="@@catalogueIllustrationSourceFilter">Candidate source</dt>
-                  <dd>{{ lineageLabel(row.lineage) }}</dd>
-                </div>
-                <div>
-                  <dt i18n="@@catalogueMediaAuditRights">Rights</dt>
-                  <dd>{{ rightsLabel(row.rights_state) }}</dd>
-                </div>
-                <div>
-                  <dt i18n="@@catalogueMediaAuditSuitability">Suitability</dt>
-                  <dd>{{ suitabilityLabel(row.relationship.suitability_state) }}</dd>
-                </div>
-                @if (row.relationship.quick_publish_state) {
-                  <div>
-                    <dt i18n="@@catalogueMediaAuditQuickPublish">Quick Publish</dt>
-                    <dd>{{ row.relationship.quick_publish_state }}</dd>
-                  </div>
+                @if (row.moved_after_merge) {
+                  <a
+                    class="secondary-link"
+                    [routerLink]="['/catalogue/manage/items', row.original_item.id]"
+                    [queryParams]="{
+                      history: 1,
+                      candidate: row.media_id,
+                      return: candidateReturnUrl(row.media_id),
+                    }"
+                    i18n="@@catalogueMediaAuditOpenOriginalHistory"
+                    >Original model history</a
+                  >
                 }
-                @if (row.relationship.batch_state) {
+              </div>
+              <details class="technical-details">
+                <summary i18n="@@catalogueMediaAuditMoreFacts">Image facts</summary>
+                <dl>
                   <div>
-                    <dt i18n="@@catalogueMediaAuditBatch">Batch publication</dt>
+                    <dt i18n="@@catalogueMediaAuditTechnicalState">Technical state</dt>
+                    <dd>{{ technicalLabel(row.technical_state) }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@catalogueMediaAuditSelection">Selection</dt>
+                    <dd>{{ selectionLabel(row.relationship.selection_state) }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@catalogueMediaAuditPublication">Publication</dt>
+                    <dd>{{ publicationLabel(row.relationship.publication_state) }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@catalogueIllustrationSourceFilter">Candidate source</dt>
+                    <dd>{{ lineageLabel(row.lineage) }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@catalogueMediaAuditRights">Rights</dt>
+                    <dd>{{ rightsLabel(row.rights_state) }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@catalogueMediaAuditSuitability">Suitability</dt>
+                    <dd>{{ suitabilityLabel(row.relationship.suitability_state) }}</dd>
+                  </div>
+                  @if (row.relationship.quick_publish_state) {
+                    <div>
+                      <dt i18n="@@catalogueMediaAuditQuickPublish">Quick Publish</dt>
+                      <dd>{{ row.relationship.quick_publish_state }}</dd>
+                    </div>
+                  }
+                  @if (row.relationship.batch_state) {
+                    <div>
+                      <dt i18n="@@catalogueMediaAuditBatch">Batch publication</dt>
+                      <dd>
+                        {{ row.relationship.batch_state }}
+                        @if (row.relationship.batch_result) {
+                          · {{ outcomeLabel(row.relationship.batch_result) }}
+                        }
+                      </dd>
+                    </div>
+                  }
+                  <div>
+                    <dt i18n="@@catalogueIllustrationMediaId">Media ID</dt>
                     <dd>
-                      {{ row.relationship.batch_state }}
-                      @if (row.relationship.batch_result) {
-                        · {{ outcomeLabel(row.relationship.batch_result) }}
-                      }
+                      <code>{{ row.media_id }}</code>
                     </dd>
                   </div>
-                }
-                <div>
-                  <dt i18n="@@catalogueIllustrationMediaId">Media ID</dt>
-                  <dd>
-                    <code>{{ row.media_id }}</code>
-                  </dd>
-                </div>
-              </dl>
-            </details>
+                </dl>
+              </details>
+            </div>
           </div>
         </article>
       }

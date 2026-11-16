@@ -155,4 +155,68 @@ describe('AdminPage', () => {
     expect(admin.listAudit).toHaveBeenLastCalledWith(1);
     expect(root.querySelectorAll('.audit-list li')).toHaveLength(3);
   });
+
+  it('shows only the current authorized account email for invitations with a matching acceptance', () => {
+    const date = '2026-10-18T10:00:00Z';
+    const invitation = (
+      id: string,
+      state: AdminInvitation['state'],
+      acceptedUserId: string | null,
+    ): AdminInvitation => ({
+      id,
+      state,
+      accepted_user_id: acceptedUserId,
+      accepted_at: state === 'accepted' ? date : null,
+      revoked_at: state === 'revoked' ? date : null,
+      created_at: date,
+      updated_at: date,
+    });
+    const deletedUser = {
+      ...participant,
+      id: 'deleted-id',
+      email: 'deleted@example.com',
+      deleted_at: date,
+    };
+    admin.listUsers.mockClear();
+    admin.listUsers.mockReturnValueOnce(
+      of({ users: [owner, participant, deletedUser], page: 1, page_size: 25, total: 3 }),
+    );
+    admin.listInvitations.mockReturnValueOnce(
+      of({
+        invitations: [
+          invitation('known-id', 'accepted', participant.id),
+          invitation('unloaded-id', 'accepted', 'not-in-results'),
+          invitation('erased-id', 'accepted', deletedUser.id),
+          Object.assign(invitation('active-id', 'active', null), {
+            email: 'original-invite@example.com',
+            email_hmac: 'hidden-hmac-sentinel',
+          }),
+          invitation('revoked-id', 'revoked', owner.id),
+        ],
+        page: 1,
+        page_size: 25,
+        total: 5,
+      }),
+    );
+    fixture.destroy();
+    fixture = TestBed.createComponent(AdminPage);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const records = Array.from(root.querySelectorAll('.invitation-record'));
+    const summary = (index: number) => records[index].querySelector('summary')?.textContent;
+    expect(records).toHaveLength(5);
+    expect(summary(0)).toContain('participant@example.com');
+    expect(summary(0)).toContain('Accepted');
+    expect(summary(0)).not.toContain('participant-id');
+    for (const index of [1, 2, 3, 4]) {
+      expect(summary(index)).toContain('Address unavailable');
+      expect(records[index].textContent).not.toContain('@example.com');
+    }
+    expect(records[1].textContent).not.toContain('participant@example.com');
+    expect(records[3].textContent).not.toContain('hidden-hmac-sentinel');
+    expect(summary(3)).toContain('Active');
+    expect(summary(4)).toContain('Revoked');
+    expect(admin.listUsers).toHaveBeenCalledExactlyOnceWith('');
+  });
 });

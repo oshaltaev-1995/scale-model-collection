@@ -1,6 +1,7 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
+  computed,
   effect,
   HostBinding,
   HostListener,
@@ -12,6 +13,7 @@ import {
 import {
   NavigationEnd,
   NavigationStart,
+  PRIMARY_OUTLET,
   Router,
   RouterLink,
   RouterLinkActive,
@@ -66,6 +68,17 @@ export class App implements OnInit, OnDestroy {
   protected readonly publicMenuOpen = signal(false);
   protected readonly canManageCatalogue = canManageCatalogue;
   private readonly router = inject(Router);
+  protected readonly catalogueMediaSection = computed(() => {
+    const url =
+      this.router.lastSuccessfulNavigation()?.finalUrl ?? this.router.parseUrl(this.router.url);
+    const route = url.root.children[PRIMARY_OUTLET]?.segments.map((segment) => segment.path);
+    if (route?.length !== 2 || route[0] !== 'catalogue') return null;
+    if (route[1] === 'media') return 'images';
+    if (route[1] === 'media-review') {
+      return url.queryParamMap.get('view') === 'images' ? 'images' : 'review';
+    }
+    return null;
+  });
   private routeFocusSubscription?: Subscription;
   private lastRoutePath = '';
   private routeNavigationSeen = false;

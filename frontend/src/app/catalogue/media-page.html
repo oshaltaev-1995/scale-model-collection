@@ -205,7 +205,7 @@
     </section>
   }
 
-  <section class="panel" aria-labelledby="catalogue-media-history-heading">
+  <section class="submissions-panel" aria-labelledby="catalogue-media-history-heading">
     <h2 id="catalogue-media-history-heading" i18n="@@catalogueMediaHistoryTitle">My submissions</h2>
     @if (listError()) {
       <div class="message error" role="alert">
@@ -267,14 +267,16 @@
                 </span>
               }
             </div>
-            @if (row.review_reason && row.status !== 'approved') {
-              <p class="review-reason">{{ row.review_reason }}</p>
-            }
-            @if (row.duplicate_of_id) {
-              <p i18n="@@catalogueMediaExactDuplicateNote">
-                Exact bytes already exist for this Catalogue entry.
-              </p>
-            }
+            <div class="submission-notes">
+              @if (row.review_reason && row.status !== 'approved') {
+                <p class="review-reason">{{ row.review_reason }}</p>
+              }
+              @if (row.duplicate_of_id) {
+                <p i18n="@@catalogueMediaExactDuplicateNote">
+                  Exact bytes already exist for this Catalogue entry.
+                </p>
+              }
+            </div>
             <div class="submission-action">
               <a
                 class="button-link"

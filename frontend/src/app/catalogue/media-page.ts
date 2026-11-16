@@ -3,7 +3,7 @@ import { Component, DestroyRef, inject, OnDestroy, OnInit, signal } from '@angul
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink, UrlTree } from '@angular/router';
-import { firstValueFrom, finalize, Subscription } from 'rxjs';
+import { distinctUntilChanged, firstValueFrom, finalize, map, Subscription } from 'rxjs';
 
 import {
   CatalogueMediaContentKind,
@@ -64,6 +64,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   private pollTimer?: ReturnType<typeof setTimeout>;
   private pollingSubmissions = false;
   private submissionsRequest?: Subscription;
+  private requestedSubmissionPage = 1;
 
   ngOnInit(): void {
     this.catalogueItemId = this.route.snapshot.queryParamMap.get('catalogueItemId') ?? '';
@@ -87,7 +88,19 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
           }),
       });
     }
-    this.loadSubmissions();
+    this.route.queryParamMap
+      .pipe(
+        map((params) => {
+          const value = params.get('submissions_page');
+          return value && /^[1-9]\d{0,4}$/u.test(value) ? Number(value) : 1;
+        }),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((page) => {
+        this.requestedSubmissionPage = page;
+        this.loadSubmissions();
+      });
   }
 
   ngOnDestroy(): void {
@@ -193,7 +206,11 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
         $localize`:@@catalogueMediaSubmitted:The image is processing and will remain pending until an Owner Admin makes the publication decision.`,
       );
       this.resetForm();
-      this.loadSubmissions(true, 1);
+      if (this.requestedSubmissionPage === 1) this.loadSubmissions(true);
+      else {
+        this.pollingSubmissions = true;
+        this.navigateToSubmissionsPage(1, true);
+      }
     } catch (reason) {
       this.message.set('');
       this.error.set(this.api.errorMessage(reason));
@@ -266,7 +283,16 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   protected goToSubmissionsPage(page: number): void {
     if (this.loading() || page < 1 || page > this.submissionPages()) return;
     this.pollingSubmissions = false;
-    this.loadSubmissions(false, page);
+    this.navigateToSubmissionsPage(page);
+  }
+
+  private navigateToSubmissionsPage(page: number, replaceUrl = false): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { submissions_page: page > 1 ? page : null },
+      queryParamsHandling: 'merge',
+      replaceUrl,
+    });
   }
 
   protected retrySubmissions(): void {
@@ -318,7 +344,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
     this.failedPreviews.update((current) => new Set(current).add(url));
   }
 
-  private loadSubmissions(poll = false, requestedPage = this.submissionPage()): void {
+  private loadSubmissions(poll = false): void {
     if (this.destroyRef.destroyed) return;
     this.pollingSubmissions ||= poll;
     if (this.pollTimer) clearTimeout(this.pollTimer);
@@ -326,7 +352,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
     this.loading.set(true);
     this.listError.set('');
     this.submissionsRequest = this.api
-      .listMine(requestedPage, this.catalogueItemId)
+      .listMine(this.requestedSubmissionPage, this.catalogueItemId)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (page) => {

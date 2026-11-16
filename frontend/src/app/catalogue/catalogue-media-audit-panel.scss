@@ -1,4 +1,5 @@
 @use '../data-workspace' as data;
+@use './catalogue-media-tiles' as tiles;
 
 :host {
   display: block;
@@ -166,6 +167,44 @@
 .candidate-copy :is(h2, p),
 .history-copy :is(h2, p) {
   margin: 0;
+}
+
+.candidate-context {
+  overflow-wrap: anywhere;
+}
+
+.candidate-end,
+.candidate-notes:not(:empty) {
+  display: grid;
+  gap: var(--ov-space-2);
+  min-width: 0;
+}
+
+.media-audit[data-view='images'] {
+  .candidate-grid {
+    @include tiles.grid;
+    align-items: stretch;
+  }
+
+  .candidate-card {
+    @include tiles.card;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .candidate-copy {
+    display: contents;
+  }
+
+  .candidate-copy h2 {
+    font-size: var(--ov-text-md);
+  }
+
+  .candidate-preview {
+    @include tiles.preview;
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 0;
+  }
 }
 
 .candidate-copy h2,

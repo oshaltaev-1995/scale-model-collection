@@ -199,6 +199,15 @@ export class AdminPage implements OnInit {
     return labels[state];
   }
 
+  protected acceptedAccountEmail(invitation: AdminInvitation): string | null {
+    if (invitation.state !== 'accepted' || !invitation.accepted_user_id) return null;
+    return (
+      this.users().find(
+        (user) => user.id === invitation.accepted_user_id && user.deleted_at === null,
+      )?.email || null
+    );
+  }
+
   protected auditLabel(action: string): string {
     switch (action) {
       case 'owner_admin.delegated_roles_updated':

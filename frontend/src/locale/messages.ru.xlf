@@ -227,11 +227,19 @@
         </context-group>
       </trans-unit>
       <trans-unit id="adminInvitationPrivacy" datatype="html">
-        <source> Invitation emails are converted to a one-way HMAC and are not stored. Existing records can therefore be identified only by ID and state. </source>
-        <target state="final">Email приглашения преобразуется в односторонний HMAC и не хранится. Поэтому существующие записи можно определить только по ID и состоянию.</target>
+        <source> Invitation addresses are not stored. For accepted invitations, the current account email appears when that account is in the user list. </source>
+        <target state="final">Адреса приглашений не хранятся. У принятых приглашений видна текущая почта аккаунта, если этот аккаунт есть в списке пользователей.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/admin-page.html</context>
           <context context-type="linenumber">174,177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminInvitationAddressUnavailable" datatype="html">
+        <source>Address unavailable</source>
+        <target state="final">Адрес недоступен</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">201</context>
         </context-group>
       </trans-unit>
       <trans-unit id="adminInvitationId" datatype="html">
@@ -7616,8 +7624,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSearchPlaceholder" datatype="html">
-        <source>Model, alias, article or issue number</source>
-        <target state="final">Модель, альтернативное название, артикул или номер выпуска</target>
+        <source>Model or number</source>
+        <target state="final">Модель или №</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">73,74</context>
@@ -9616,8 +9624,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationSearchPlaceholder" datatype="html">
-        <source>Model, article or issue number</source>
-        <target state="final">Модель, артикул или номер выпуска</target>
+        <source>Model or number</source>
+        <target state="final">Модель или №</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">266,267</context>
@@ -31155,8 +31163,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaAuditSearchPlaceholder" datatype="html">
-        <source>Model, manufacturer, article or issue</source>
-        <target state="final">Модель, производитель, артикул или выпуск</target>
+        <source>Model or number</source>
+        <target state="final">Модель или №</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
           <context context-type="linenumber">16,17</context>

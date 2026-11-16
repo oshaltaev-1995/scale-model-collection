@@ -199,10 +199,17 @@
         </context-group>
       </trans-unit>
       <trans-unit id="adminInvitationPrivacy" datatype="html">
-        <source> Invitation emails are converted to a one-way HMAC and are not stored. Existing records can therefore be identified only by ID and state. </source>
+        <source> Invitation addresses are not stored. For accepted invitations, the current account email appears when that account is in the user list. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/admin-page.html</context>
           <context context-type="linenumber">174,177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="adminInvitationAddressUnavailable" datatype="html">
+        <source>Address unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">201</context>
         </context-group>
       </trans-unit>
       <trans-unit id="adminInvitationId" datatype="html">
@@ -6874,7 +6881,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSearchPlaceholder" datatype="html">
-        <source>Model, alias, article or issue number</source>
+        <source>Model or number</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">73,74</context>
@@ -8650,7 +8657,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationSearchPlaceholder" datatype="html">
-        <source>Model, article or issue number</source>
+        <source>Model or number</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">266,267</context>
@@ -27672,7 +27679,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaAuditSearchPlaceholder" datatype="html">
-        <source>Model, manufacturer, article or issue</source>
+        <source>Model or number</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
           <context context-type="linenumber">16,17</context>

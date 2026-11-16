@@ -1,0 +1,29 @@
+@mixin grid {
+  display: grid;
+  gap: var(--ov-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+@mixin card {
+  align-items: start;
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: var(--ov-space-3);
+  row-gap: var(--ov-space-2);
+
+  // Each shelf shares its preview, title, context, status, note and action tracks.
+  @supports (grid-template-rows: subgrid) {
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+}
+
+@mixin preview {
+  background: var(--smc-surface-subtle);
+  border-radius: var(--ov-radius-sm);
+  height: clamp(5rem, 13vw, 9rem);
+  object-fit: contain;
+  width: 100%;
+}

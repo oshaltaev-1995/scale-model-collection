@@ -71,6 +71,13 @@ describe('upgrading an existing browser demo', () => {
     const wartburg = current.items[15];
     volga.name = oldVolga;
     volga.private_notes = 'My repaired Volga';
+    volga.production_date = {
+      start: '1975-01-01',
+      end: '1975-12-31',
+      precision: 'year',
+      display_text: '1975',
+    };
+    volga.updated_at = '2026-11-14T12:00:00.000Z';
     current.acquisitions[volga.id].price = '29.1250';
     relinked.name = oldZaz;
     relinked.catalogue_item_id = fiat.catalogue_item_id;

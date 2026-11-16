@@ -1130,7 +1130,7 @@
         <div>
           <h2 i18n="@@importModelList">Import a model list</h2>
           <p i18n="@@importModelFormats">
-            Excel (.xlsx), UTF-8 CSV (.csv), or a simple Word table (.docx). Maximum file size 20
+            Excel (.xlsx), CSV or TXT in UTF-8, or a simple Word table (.docx). Maximum file size 20
             MiB.
           </p>
         </div>
@@ -1171,7 +1171,6 @@
             (input)="chooseFile($event)"
             (change)="chooseFile($event)"
           />
-          <small i18n="@@transferSourceFormats">XLSX, CSV, DOCX, or UTF-8 TXT</small>
         </label>
         @if (!sourceFile()) {
           <label>

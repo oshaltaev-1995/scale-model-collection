@@ -1209,7 +1209,13 @@ test('Russian phone transfer workspace localizes import and export states', asyn
 
   await page.goto(`${ruOrigin}/transfers`);
   await expect(page.getByRole('heading', { name: 'Импорт и экспорт' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Импорт XLSX / CSV / DOCX' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Импорт моделей', exact: true })).toHaveAttribute(
+    'aria-current',
+    'true',
+  );
+  await expect(page.getByRole('button', { name: 'Прочитать файл', exact: true })).toBeVisible();
+  await expect(page.getByText(/CSV или TXT в UTF-8/)).toBeVisible();
+  await expect(page.getByLabel('Выберите файл')).toHaveAttribute('accept', /\.txt/);
   await expect(page.getByText('Проверьте столбцы и строки')).toBeVisible();
   await page.getByRole('button', { name: /collection\.xlsx/ }).click();
   await expect(page.locator('option[value="tags"]').first()).toHaveText('Теги');

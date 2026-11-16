@@ -30063,7 +30063,7 @@
         <source>Getting the rows ready…</source>
       </trans-unit>
       <trans-unit id="importModelFormats" datatype="html">
-        <source> Excel (.xlsx), UTF-8 CSV (.csv), or a simple Word table (.docx). Maximum file size 20 MiB. </source>
+        <source> Excel (.xlsx), CSV or TXT in UTF-8, or a simple Word table (.docx). Maximum file size 20 MiB. </source>
       </trans-unit>
       <trans-unit id="importModelList" datatype="html">
         <source>Import a model list</source>
@@ -30346,9 +30346,6 @@
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
           <context context-type="linenumber">867,868</context>
         </context-group>
-      </trans-unit>
-      <trans-unit id="transferSourceFormats" datatype="html">
-        <source>XLSX, CSV, DOCX, or UTF-8 TXT</source>
       </trans-unit>
       <trans-unit id="transferSupportedSourceError" datatype="html">
         <source>Choose an XLSX, CSV, DOCX, or UTF-8 TXT file.</source>

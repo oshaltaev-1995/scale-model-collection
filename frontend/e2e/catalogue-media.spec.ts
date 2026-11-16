@@ -280,6 +280,27 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   page,
 }) => {
   const items = await mockReviewWorkspace(page);
+  const firstCard = page.locator('.review-card').nth(0);
+  const secondCard = page.locator('.review-card').nth(1);
+  const firstAction = page.locator(`#review-item-${items[0]?.id}`);
+  const secondAction = page.locator(`#review-item-${items[1]?.id}`);
+  const expectCardTabOrder = async () => {
+    await expect(firstAction).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(firstCard.locator('summary')).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(firstCard.getByRole('checkbox')).toBeFocused();
+    for (const target of [
+      firstCard.locator('summary'),
+      firstAction,
+      secondCard.getByRole('checkbox'),
+      secondCard.locator('summary'),
+      secondAction,
+    ]) {
+      await page.keyboard.press('Tab');
+      await expect(target).toBeFocused();
+    }
+  };
   await page.addInitScript(() => {
     if (!localStorage.getItem('oma-verstas.theme')) {
       localStorage.setItem('oma-verstas.theme', 'light');
@@ -308,12 +329,7 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   await capturePhase4(page, 'catalogue-illustration-detail-en-dark-desktop.png');
 
   await page.getByRole('button', { name: 'Back to review grid' }).click();
-  await expect(page.locator(`#review-item-${items[0]?.id}`)).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(page.locator('.review-card').first().locator('summary')).toBeFocused();
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  await expect(page.locator(`#review-item-${items[1]?.id}`)).toBeFocused();
+  await expectCardTabOrder();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${russianOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
@@ -324,7 +340,7 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   await expect(page.getByText('Другие медиа')).toBeVisible();
   await expect(page.getByText('История решений')).toHaveCount(0);
   await page.getByRole('button', { name: 'Вернуться к сетке проверки' }).click();
-  await expect(page.locator(`#review-item-${items[0]?.id}`)).toBeFocused();
+  await expectCardTabOrder();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth + 1),
   );

@@ -290,3 +290,17 @@ textarea {
 .status[data-status='failed'] {
   @include data.status-chip(error);
 }
+
+@media (max-width: 36rem) {
+  .page-header {
+    gap: 0.25rem;
+  }
+
+  .page-header .eyebrow {
+    display: none;
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.65rem, 9vw, 2.2rem);
+  }
+}

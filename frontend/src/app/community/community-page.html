@@ -8,11 +8,11 @@
   </header>
 
   @if (profileMissing()) {
-    <section class="state-card ui-surface">
-      <h2 i18n="@@communityProfileHeading">A public profile is needed</h2>
-      <p i18n="@@communityProfileBody">
-        Create your collector identity before sharing with the community.
-      </p>
+    <section class="state-card profile-gate ui-surface">
+      <div>
+        <h2 i18n="@@communityProfileHeading">A public profile is needed</h2>
+        <p i18n="@@communityProfileBody">Create a public profile to post and reply.</p>
+      </div>
       <a class="primary-action" routerLink="/profile" i18n="@@communityOpenProfile">Open profile</a>
     </section>
   } @else {

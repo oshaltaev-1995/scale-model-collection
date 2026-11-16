@@ -340,9 +340,11 @@ test('Owner navigates the three views and returns to an exact candidate without 
     expect(imagesUrl.searchParams.has('status')).toBe(false);
 
     await page.getByRole('button', { name: 'Needs attention' }).click();
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Images needing attention' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Review queue' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Needs attention' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     const attentionUrl = new URL(page.url());
     expect(attentionUrl.searchParams.get('q')).toBe('Москвич');
     expect(attentionUrl.searchParams.get('maker')).toBe(manufacturerId);
@@ -355,9 +357,11 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await page.goBack();
     await expect(page.getByRole('heading', { level: 1, name: 'Catalogue images' })).toBeVisible();
     await page.goForward();
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Images needing attention' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Review queue' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Needs attention' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     await page.getByRole('button', { name: 'History' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Image history' })).toBeVisible();
     const historyTransitionUrl = new URL(page.url());
@@ -367,12 +371,10 @@ test('Owner navigates the three views and returns to an exact candidate without 
     expect(historyTransitionUrl.searchParams.has('technical')).toBe(false);
     expect(historyTransitionUrl.searchParams.has('publication')).toBe(false);
     await page.goBack();
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Images needing attention' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Review queue' })).toBeVisible();
     await page.goForward();
     await expect(page.getByRole('heading', { level: 1, name: 'Image history' })).toBeVisible();
-    await page.getByRole('button', { name: 'Models' }).click();
+    await page.getByRole('button', { name: 'Review queue' }).click();
     const modelsUrl = new URL(page.url());
     expect(modelsUrl.searchParams.get('maker')).toBe(`manufacturer:${manufacturerId}`);
     expect(modelsUrl.searchParams.get('q')).toBe('Москвич');
@@ -387,9 +389,7 @@ test('Owner navigates the three views and returns to an exact candidate without 
     await page.goto(
       `${russianOrigin}/catalogue/media-review?view=attention&reason=processing_failed`,
     );
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Изображения, требующие внимания' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Очередь проверки' })).toBeVisible();
     await expect(page.locator('.attention-list').first()).toContainText('Ошибка обработки');
     await expectNoOverflow(page);
     await capture(page, '03-attention-reason-ru-dark-390.png');
@@ -463,7 +463,7 @@ test('Owner navigates the three views and returns to an exact candidate without 
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`${englishOrigin}/catalogue/media-review?q=Lada%20Niva&status=no_image`);
-    await expect(page.getByRole('heading', { level: 1, name: 'Image review queue' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Review queue' })).toBeVisible();
     const noImageCard = page.locator('app-catalogue-media-review-grid .review-card').filter({
       hasText: 'Lada Niva — no image fixture',
     });

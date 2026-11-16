@@ -112,7 +112,26 @@ button {
   object-fit: contain;
 }
 
+.library-scope {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+}
+
+.submission-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.45rem;
+}
+
+.submission-heading h3 {
+  overflow-wrap: anywhere;
+}
+
 .submission-list {
+  align-items: start;
   display: grid;
   gap: var(--ov-space-3);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -165,6 +184,8 @@ button {
 }
 
 .submission-action {
+  display: grid;
+  gap: 0.35rem;
   margin-block-start: auto;
 }
 

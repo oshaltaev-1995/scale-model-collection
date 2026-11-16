@@ -12,7 +12,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, forkJoin } from 'rxjs';
+import { finalize, forkJoin, fromEvent } from 'rxjs';
 
 import { DiscussionReportReason } from '../core/discussion-report.service';
 import { conditionLabel } from '../core/condition-label';
@@ -63,6 +63,7 @@ export class MessagesPage implements OnInit {
   protected readonly reportMessage = signal<DirectMessage | null>(null);
   protected readonly reporting = signal(false);
   protected readonly reportError = signal('');
+  protected readonly visibleHeight = signal<number | null>(null);
   protected draft = '';
   protected reportReason: DiscussionReportReason = 'spam';
   protected reportDetails = '';
@@ -72,6 +73,21 @@ export class MessagesPage implements OnInit {
       this.requestVersion += 1;
       this.inboxRequestVersion += 1;
     });
+    const viewport = window.visualViewport;
+    if (viewport) {
+      const resize = (): void => {
+        const keyboardIsOpen = window.innerHeight - viewport.height > 100 && viewport.scale === 1;
+        this.visibleHeight.set(keyboardIsOpen ? Math.round(viewport.height) : null);
+        const input = document.activeElement;
+        if (keyboardIsOpen && input?.id === 'message-draft') {
+          requestAnimationFrame(() => {
+            if (document.activeElement === input) input.scrollIntoView({ block: 'nearest' });
+          });
+        }
+      };
+      fromEvent(viewport, 'resize').pipe(takeUntilDestroyed(this.destroyRef)).subscribe(resize);
+      resize();
+    }
     this.loadInbox();
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const conversationId = params.get('conversationId');

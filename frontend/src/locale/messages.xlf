@@ -6243,7 +6243,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueManageTitle" datatype="html">
-        <source>Catalogue management</source>
+        <source>Catalogue records</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">5,6</context>
@@ -8397,7 +8397,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaHistoryTitle" datatype="html">
-        <source> Your submissions </source>
+        <source>My submissions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">214,217</context>
@@ -8439,7 +8439,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaOpenSuitabilityReview" datatype="html">
-        <source> Continue in model workspace </source>
+        <source>Open in editor</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">290,292</context>
@@ -8492,7 +8492,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationReviewTitle" datatype="html">
-        <source>Image review queue</source>
+        <source>Review queue</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">4,5</context>
@@ -8771,7 +8771,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationReviewEmptyTitle" datatype="html">
-        <source>No matching releases</source>
+        <source>No matching models</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">366,367</context>
@@ -14949,7 +14949,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="communityProfileBody" datatype="html">
-        <source> Create your collector identity before sharing with the community. </source>
+        <source>Create a public profile to post and reply.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
           <context context-type="linenumber">14,16</context>
@@ -25886,14 +25886,14 @@
         <source>Uploading image…</source>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueStatusFilter" datatype="html">
-        <source>Image status</source>
+        <source>Status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">292,293</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueAllStates" datatype="html">
-        <source>All image states</source>
+        <source>All statuses</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">294,295</context>
@@ -28452,7 +28452,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaAuditEmptyBody" datatype="html">
-        <source> Clear a filter or choose another Catalogue scope. Models without images remain available in the Models view. </source>
+        <source>Change the filters or open the review queue for models without images.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
           <context context-type="linenumber">404,408</context>
@@ -30228,6 +30228,120 @@
           <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
           <context context-type="linenumber">608,610</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="itemTransferTemplateHeaders" datatype="html">
+        <source>Name,Model manufacturer,Series,Scale,Colour,Model number,Issue number,Article number,Production date,Condition,Acquisition type,Acquisition date,Acquisition price,Acquisition currency,Packaging,Packaging description</source>
+      </trans-unit>
+      <trans-unit id="itemTransferTemplateExample" datatype="html">
+        <source>Example car,Example manufacturer,,1:43,Blue,A2,009,,1976,Good,Gift,,,,Present,Original box</source>
+      </trans-unit>
+      <trans-unit id="transferIssuePriceRequired" datatype="html">
+        <source>Enter an amount with a currency.</source>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingInferred" datatype="html">
+        <source>Packaging presence was read from the source text.</source>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingUncertain" datatype="html">
+        <source>Packaging presence is unknown. Review the source description or choose a default.</source>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingDetails" datatype="html">
+        <source>Choose Present to enter the packaging kind or condition.</source>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingKind" datatype="html">
+        <source>Choose a supported packaging kind.</source>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingCondition" datatype="html">
+        <source>Choose a supported packaging condition.</source>
+      </trans-unit>
+      <trans-unit id="transferPreserveExtras" datatype="html">
+        <source>Keep extra columns</source>
+      </trans-unit>
+      <trans-unit id="transferCombinedPackaging" datatype="html">
+        <source>Packaging presence and description</source>
+      </trans-unit>
+      <trans-unit id="transferFindCatalogueLinks" datatype="html">
+        <source>Find Catalogue matches</source>
+      </trans-unit>
+      <trans-unit id="transferImportWithoutCatalogue" datatype="html">
+        <source>Import without Catalogue links</source>
+      </trans-unit>
+      <trans-unit id="transferPasteSource" datatype="html">
+        <source>Or paste a model list</source>
+      </trans-unit>
+      <trans-unit id="transferPastedFormat" datatype="html">
+        <source>Enter one model name per line. For tab-separated columns, put the headers on the first line.</source>
+      </trans-unit>
+      <trans-unit id="transferTemplate" datatype="html">
+        <source>Download optional CSV template</source>
+      </trans-unit>
+      <trans-unit id="transferExplicitExclusions" datatype="html">
+        <source>Excluded by you</source>
+      </trans-unit>
+      <trans-unit id="catalogueMediaQueueLenses" datatype="html">
+        <source>Review queue filters</source>
+      </trans-unit>
+      <trans-unit id="catalogueMediaQueueByModel" datatype="html">
+        <source>By model</source>
+      </trans-unit>
+      <trans-unit id="catalogueMediaLibraryScope" datatype="html">
+        <source>Image library scope</source>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAvailableLibrary" datatype="html">
+        <source>All available images</source>
+      </trans-unit>
+      <trans-unit id="appsTitleDevices" datatype="html">
+        <source>on your devices</source>
+      </trans-unit>
+      <trans-unit id="adminAuditActionCode" datatype="html">
+        <source>Action code</source>
+      </trans-unit>
+      <trans-unit id="adminAuditShowRecent" datatype="html">
+        <source>Show latest three</source>
+      </trans-unit>
+      <trans-unit id="adminAuditShowAll" datatype="html">
+        <source>Show all</source>
+      </trans-unit>
+      <trans-unit id="adminAuditRolesUpdated" datatype="html">
+        <source>Capabilities updated</source>
+      </trans-unit>
+      <trans-unit id="adminAuditAccessUpdated" datatype="html">
+        <source>Account access updated</source>
+      </trans-unit>
+      <trans-unit id="adminAuditInvitationGranted" datatype="html">
+        <source>Invitation created</source>
+      </trans-unit>
+      <trans-unit id="adminAuditInvitationRevoked" datatype="html">
+        <source>Invitation revoked</source>
+      </trans-unit>
+      <trans-unit id="adminAuditRoleGranted" datatype="html">
+        <source>Role granted</source>
+      </trans-unit>
+      <trans-unit id="adminAuditRoleRevoked" datatype="html">
+        <source>Role revoked</source>
+      </trans-unit>
+      <trans-unit id="adminAuditUnknownAction" datatype="html">
+        <source>Administrative action</source>
+      </trans-unit>
+      <trans-unit id="catalogueCreateSeriesAction" datatype="html">
+        <source>Create series</source>
+      </trans-unit>
+      <trans-unit id="catalogueTitleMediaWorkActive" datatype="html">
+        <source>Finish the active image upload or preparation before changing this title.</source>
+      </trans-unit>
+      <trans-unit id="catalogueTitlePublicationChanged" datatype="html">
+        <source>The current image publication could not be preserved. Reload the record and check the published image.</source>
+      </trans-unit>
+      <trans-unit id="cataloguePrototypeYearsInvalid" datatype="html">
+        <source>Enter a year or a valid range, for example 1976 or 1976–1984. Enter a source only when years are filled in.</source>
+      </trans-unit>
+      <trans-unit id="cataloguePrototypeProductionYears" datatype="html">
+        <source>Prototype production years</source>
+      </trans-unit>
+      <trans-unit id="cataloguePrototypeYearsSource" datatype="html">
+        <source>Source of prototype years</source>
+      </trans-unit>
+      <trans-unit id="transferMetadataError" datatype="html">
+        <source>Could not load categories or characteristics for this collection.</source>
       </trans-unit>
     </body>
   </file>

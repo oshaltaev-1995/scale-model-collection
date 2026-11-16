@@ -1928,6 +1928,45 @@ describe('ItemPage collector view and edit modes', () => {
     await vi.waitFor(() => expect(document.activeElement?.id).toBe('item-action-trigger'));
   });
 
+  it('submits an untouched historical characteristic and false alongside a changed value', async () => {
+    const historical = {
+      start: '1976-05-01',
+      end: '1976-08-31',
+      precision: 'approximate',
+      display_text: 'середина 1976 г.',
+    };
+    const definitions = [
+      { id: 'definition-a', name: 'Material', value_type: 'text' },
+      { id: 'date-a', name: 'Historical', value_type: 'date' },
+      { id: 'flag-a', name: 'Repainted', value_type: 'boolean' },
+    ].map((definition) => ({
+      ...definition,
+      collection_id: 'collection-a',
+      options: null,
+      sort_order: 0,
+      is_active: true,
+    }));
+    const { fixture, api } = await render(baseItem, true, true, false, null, {
+      listDefinitions: vi.fn(() => of(definitions)),
+      getValues: vi.fn(() =>
+        of([
+          { definition_id: 'definition-a', value: 'Metal' },
+          { definition_id: 'date-a', value: historical },
+          { definition_id: 'flag-a', value: false },
+        ]),
+      ),
+    });
+    chooseItemAction(fixture, 'Edit details');
+    const page = editor(fixture);
+    page.setValue('definition-a', 'Alloy');
+    page.saveCharacteristics();
+    expect(api.putValues).toHaveBeenCalledWith(baseItem.id, [
+      { definition_id: 'definition-a', value: 'Alloy' },
+      { definition_id: 'date-a', value: historical },
+      { definition_id: 'flag-a', value: false },
+    ]);
+  });
+
   it('keeps supporting drafts isolated and adopts authoritative section responses', async () => {
     const normalizedValues = [{ definition_id: 'definition-a', value: 'Die-cast metal' }];
     const authoritativeAcquisition = {

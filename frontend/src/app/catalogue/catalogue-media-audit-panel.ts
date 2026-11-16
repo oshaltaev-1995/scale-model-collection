@@ -361,6 +361,11 @@ export class CatalogueMediaAuditPanel implements OnInit, OnDestroy {
     return state === 'available' && Boolean(url) && !this.brokenPreviews().has(identity);
   }
 
+  protected refresh(): void {
+    this.brokenPreviews.set(new Set());
+    this.load();
+  }
+
   protected toggleAdvancedFilters(): void {
     this.advancedOpen.update((open) => !open);
   }

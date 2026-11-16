@@ -2,33 +2,13 @@
   <header class="ui-page-header">
     <div>
       <p class="ui-eyebrow" i18n="@@catalogueManageEyebrow">Owner workspace</p>
-      <h1 i18n="@@catalogueManageTitle">Catalogue management</h1>
+      <h1 i18n="@@catalogueManageTitle">Catalogue records</h1>
       <p i18n="@@catalogueManageIntro">
         Create and maintain reference records. Publishing is always a separate deliberate action.
       </p>
     </div>
-    <div class="header-actions">
-      <a
-        class="primary-link"
-        routerLink="/catalogue/manage/items/new"
-        [queryParams]="{ return: workspaceReturnUrl() }"
-        i18n="@@catalogueWorkspaceCreateModel"
-        >Create model</a
-      >
-      <button
-        type="button"
-        (click)="createManufacturer()"
-        i18n="@@catalogueContextCreateManufacturer"
-      >
-        Create manufacturer
-      </button>
-      <a routerLink="/catalogue/media-review" i18n="@@catalogueOpenMediaReview"
-        >Open image review</a
-      >
-      <a routerLink="/catalogue/logos" i18n="@@catalogueOpenLogoManager">Manage logos</a>
-    </div>
   </header>
-  <div class="entity-navigation">
+  <div class="entity-navigation" [hidden]="editorOpen()">
     <p
       id="catalogue-kind-navigation-hint"
       class="tab-navigation-hint"
@@ -74,9 +54,14 @@
     id="catalogue-record-workspace"
     class="manage-layout"
     role="tabpanel"
-    [attr.aria-labelledby]="activeKindTabId()"
+    [attr.aria-labelledby]="editorOpen() ? 'catalogue-form-heading' : activeKindTabId()"
   >
-    <aside class="record-list ui-surface">
+    <section class="record-list ui-surface" [hidden]="editorOpen()">
+      <div class="list-actions">
+        <button #newRecordButton class="primary new-record" type="button" (click)="createRecord()">
+          {{ creationLabel() }}
+        </button>
+      </div>
       <form (ngSubmit)="search()">
         <label for="manage-search" i18n="@@catalogueManageSearch">Search records</label>
         <div>
@@ -108,15 +93,9 @@
           />
         }
       </form>
-      <button
-        #newRecordButton
-        class="new-record"
-        type="button"
-        (click)="newRecord(true)"
-        i18n="@@catalogueNewRecord"
-      >
-        New record
-      </button>
+      @if (error()) {
+        <p class="inline-error" role="alert">{{ error() }}</p>
+      }
       @if (loading()) {
         <p role="status" i18n="@@loading">Loading…</p>
       } @else {
@@ -126,6 +105,7 @@
             <li>
               <button
                 type="button"
+                [id]="'catalogue-record-' + record.id"
                 [class.selected]="selected()?.id === record.id"
                 (click)="edit(record)"
               >
@@ -160,12 +140,13 @@
           </nav>
         }
       }
-    </aside>
-    <form class="record-editor ui-surface" (ngSubmit)="save()">
+    </section>
+    <form class="record-editor ui-surface" [hidden]="!editorOpen()" (ngSubmit)="save()">
       <button
-        class="mobile-record-return"
+        class="record-return"
         type="button"
         (click)="returnToRecords()"
+        [disabled]="saving()"
         i18n="@@catalogueBackToRecords"
       >
         Back to records
@@ -175,7 +156,7 @@
           <p class="ui-eyebrow">
             {{ statusLabel(selected() ? selected()!.editorial_state : 'draft') }}
           </p>
-          <h2 #editorHeading tabindex="-1">{{ editorTitle() }}</h2>
+          <h2 id="catalogue-form-heading" #editorHeading tabindex="-1">{{ editorTitle() }}</h2>
         </div>
         @if (selected(); as current) {
           @if (kind() === 'manufacturers' || kind() === 'series') {
@@ -450,6 +431,28 @@
             ><span i18n="@@catalogueColourName">Colour / execution</span
             ><input id="record-colour" name="recordColour" [(ngModel)]="colourName"
           /></label>
+        </div>
+        <div class="field-row">
+          <label for="record-prototype-years">
+            <span i18n="@@cataloguePrototypeProductionYears">Prototype production years</span>
+            <input
+              id="record-prototype-years"
+              name="recordPrototypeYears"
+              maxlength="80"
+              [(ngModel)]="prototypeProductionYears"
+            />
+          </label>
+          @if (prototypeProductionYears.trim()) {
+            <label for="record-prototype-years-source">
+              <span i18n="@@cataloguePrototypeYearsSource">Source of prototype years</span>
+              <input
+                id="record-prototype-years-source"
+                name="recordPrototypeYearsSource"
+                maxlength="500"
+                [(ngModel)]="prototypeProductionYearsSource"
+              />
+            </label>
+          }
         </div>
         <div class="field-row">
           <label for="record-release-date"

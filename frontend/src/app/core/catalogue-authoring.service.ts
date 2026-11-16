@@ -25,6 +25,8 @@ export interface AuthoringRecord {
   article_number?: string | null;
   issue_number?: string | null;
   prototype_model?: string | null;
+  prototype_production_years?: string | null;
+  prototype_production_years_source?: string | null;
   colour_name?: string | null;
   release_date?: string | null;
   release_state?: 'ongoing' | 'completed' | 'unknown';
@@ -92,6 +94,8 @@ export interface AuthoringInput {
   article_number?: string | null;
   issue_number?: string | null;
   prototype_model?: string | null;
+  prototype_production_years?: string | null;
+  prototype_production_years_source?: string | null;
   colour_name?: string | null;
   release_date?: string | null;
   release_state?: 'ongoing' | 'completed' | 'unknown';
@@ -171,7 +175,7 @@ export class CatalogueAuthoringService {
   ): Observable<AuthoringRecord> {
     return this.http.patch<AuthoringRecord>(
       `${this.root}/${kind}/${encodeURIComponent(record.id)}`,
-      { ...this.updatePayload(kind, input), expected_lock_version: record.lock_version },
+      { ...this.updatePayload(kind, record, input), expected_lock_version: record.lock_version },
     );
   }
 
@@ -240,6 +244,15 @@ export class CatalogueAuthoringService {
     }
     if (detail?.code === 'CATALOGUE_ITEM_DELETED') {
       return $localize`:@@catalogueDeletedReadOnly:This Catalogue record was deleted. Its history is available here.`;
+    }
+    if (detail?.code === 'CATALOGUE_AUTHORING_MEDIA_WORK_ACTIVE') {
+      return $localize`:@@catalogueTitleMediaWorkActive:Finish the active image upload or preparation before changing this title.`;
+    }
+    if (detail?.code === 'CATALOGUE_AUTHORING_PUBLICATION_CHANGED') {
+      return $localize`:@@catalogueTitlePublicationChanged:The current image publication could not be preserved. Reload the record and check the published image.`;
+    }
+    if (detail?.code === 'CATALOGUE_PROTOTYPE_YEARS_INVALID') {
+      return $localize`:@@cataloguePrototypeYearsInvalid:Enter a year or a valid range, for example 1976 or 1976–1984. Enter a source only when years are filled in.`;
     }
     if (detail?.code === 'CATALOGUE_PARENT_NOT_PUBLISHED') {
       return $localize`:@@cataloguePublishParentRequired:Publish the selected manufacturer and, if applicable, its series before publishing this model.`;
@@ -316,6 +329,8 @@ export class CatalogueAuthoringService {
       article_number: input.article_number ?? null,
       issue_number: input.issue_number ?? null,
       prototype_model: input.prototype_model ?? null,
+      prototype_production_years: input.prototype_production_years ?? null,
+      prototype_production_years_source: input.prototype_production_years_source ?? null,
       colour_name: input.colour_name ?? null,
       release_date: input.release_date ?? null,
       display_order: input.display_order ?? 0,
@@ -328,46 +343,52 @@ export class CatalogueAuthoringService {
 
   private updatePayload(
     kind: CatalogueAuthoringKind,
+    record: AuthoringRecord,
     input: AuthoringInput,
   ): Record<string, unknown> {
-    const localized = this.localized(input);
+    const fields: (keyof AuthoringInput & keyof AuthoringRecord)[] = [
+      'display_name_en',
+      'display_name_ru',
+      'description_en',
+      'description_ru',
+      'display_order',
+    ];
     if (kind === 'manufacturers') {
-      return {
-        ...localized,
-        official_website_url: input.official_website_url ?? null,
-        display_order: input.display_order ?? 0,
-        ...(input.is_catalogue_placeholder === undefined
-          ? {}
-          : { is_catalogue_placeholder: input.is_catalogue_placeholder }),
-      };
+      fields.push('official_website_url', 'is_catalogue_placeholder');
+    } else if (kind === 'series') {
+      fields.push(
+        'release_state',
+        'catalogue_completeness',
+        'expected_item_count',
+        'composition_source_url',
+        'composition_source_note',
+        'release_start',
+        'release_end',
+        'release_date_precision',
+      );
+    } else {
+      fields.push(
+        'manufacturer_id',
+        'series_id',
+        'brand_id',
+        'scale_id',
+        'article_number',
+        'issue_number',
+        'prototype_model',
+        'prototype_production_years',
+        'prototype_production_years_source',
+        'colour_name',
+        'release_date',
+      );
     }
-    if (kind === 'series') {
-      return {
-        ...localized,
-        release_state: input.release_state,
-        catalogue_completeness: input.catalogue_completeness,
-        expected_item_count: input.expected_item_count ?? null,
-        composition_source_url: input.composition_source_url ?? null,
-        composition_source_note: input.composition_source_note ?? null,
-        release_start: input.release_start ?? null,
-        release_end: input.release_end ?? null,
-        release_date_precision: input.release_date_precision,
-        display_order: input.display_order ?? 0,
-      };
+    const patch: Record<string, unknown> = {};
+    for (const field of fields) {
+      const value = input[field];
+      const previous = record[field];
+      const before = typeof previous === 'string' ? previous.trim() || null : (previous ?? null);
+      if (value !== undefined && value !== before) patch[field] = value;
     }
-    return {
-      ...localized,
-      ...(input.manufacturer_id !== undefined ? { manufacturer_id: input.manufacturer_id } : {}),
-      ...(input.series_id !== undefined ? { series_id: input.series_id } : {}),
-      ...(input.brand_id !== undefined ? { brand_id: input.brand_id } : {}),
-      ...(input.scale_id !== undefined ? { scale_id: input.scale_id } : {}),
-      article_number: input.article_number ?? null,
-      issue_number: input.issue_number ?? null,
-      prototype_model: input.prototype_model ?? null,
-      colour_name: input.colour_name ?? null,
-      release_date: input.release_date ?? null,
-      display_order: input.display_order ?? 0,
-      aliases_to_add: input.aliases ?? [],
-    };
+    if (kind === 'items' && input.aliases?.length) patch['aliases_to_add'] = input.aliases;
+    return patch;
   }
 }

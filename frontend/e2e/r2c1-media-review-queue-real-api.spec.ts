@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { BrowserContext, expect, Page, test } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -13,6 +14,15 @@ const password = 'bounded R2B2C browser passphrase';
 const manufacturerId = '72b2c000-0000-4000-8000-000000000003';
 const seriesId = '72b2c000-0000-4000-8000-000000000004';
 const evidenceDirectory = process.env['SMC_R2C1_EVIDENCE_DIR'];
+const fixturePrefix = `R2C1 Queue ${randomUUID().slice(0, 8)}`;
+const fixtureQuery = encodeURIComponent(fixturePrefix);
+const names = {
+  noImage: `${fixturePrefix} No Image`,
+  pending: `${fixturePrefix} Pending`,
+  ready: `${fixturePrefix} Ready`,
+  published: `${fixturePrefix} Published`,
+  replacement: `${fixturePrefix} Replacement`,
+};
 
 let noImageId = '';
 let pendingId = '';
@@ -26,18 +36,18 @@ test.skip(
   'requires the guarded R2C.1 isolated real-API fixture',
 );
 
-test('real Owner queue represents five honest states and previews a bounded subset', async ({
+test('real Owner queue excludes completed work, keeps replacement and previews a bounded subset', async ({
   context,
   page,
 }) => {
   test.setTimeout(300_000);
   await login(context, ownerEmail);
 
-  noImageId = await createPublishedItem(context, 'R2C1 Queue No Image', 'R2C1-001');
-  pendingId = await createPublishedItem(context, 'R2C1 Queue Pending', 'R2C1-002');
-  readyId = await createPublishedItem(context, 'R2C1 Queue Ready', 'R2C1-003');
-  publishedId = await createPublishedItem(context, 'R2C1 Queue Published', 'R2C1-004');
-  replacementId = await createPublishedItem(context, 'R2C1 Queue Replacement', 'R2C1-005');
+  noImageId = await createPublishedItem(context, names.noImage, '001');
+  pendingId = await createPublishedItem(context, names.pending, '002');
+  readyId = await createPublishedItem(context, names.ready, '003');
+  publishedId = await createPublishedItem(context, names.published, '004');
+  replacementId = await createPublishedItem(context, names.replacement, '005');
 
   await uploadCandidate(page, pendingId, 'PENDING', '#4c3426', '#c9774d');
   await uploadCandidate(page, readyId, 'READY', '#183f36', '#d3a75f');
@@ -51,32 +61,45 @@ test('real Owner queue represents five honest states and previews a bounded subs
   await uploadCandidate(page, replacementId, 'STAGED B', '#61353d', '#d58a67');
 
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(`${englishOrigin}/catalogue/media-review?q=R2C1%20Queue`);
-  await expect(page.locator('.review-card')).toHaveCount(5);
-  await expect(card(page, 'R2C1 Queue No Image')).toContainText('No image');
-  await expect(card(page, 'R2C1 Queue Pending')).toContainText('Needs review');
-  await expect(card(page, 'R2C1 Queue Ready')).toContainText('Ready to publish');
-  await expect(card(page, 'R2C1 Queue Published')).toContainText('Published');
-  await expect(card(page, 'R2C1 Queue Replacement')).toContainText('Replacement prepared');
+  await page.goto(`${englishOrigin}/catalogue/media-review?q=${fixtureQuery}`);
+  await expect(page.locator('.review-card')).toHaveCount(4);
+  await expect(card(page, names.noImage)).toContainText('No image');
+  await expect(card(page, names.pending)).toContainText('Needs review');
+  await expect(card(page, names.ready)).toContainText('Ready to publish');
+  await expect(card(page, names.published)).toHaveCount(0);
+  await expect(page.locator('.queue-overview')).toContainText('4 models in this view');
+  await expect(card(page, names.replacement)).toContainText('Replacement prepared');
   await expectNoOverflow(page);
   await capture(page, '01-owner-queue-en-light-1440.png');
 
-  await card(page, 'R2C1 Queue Ready').getByRole('checkbox', { name: 'Select model' }).check();
-  await card(page, 'R2C1 Queue No Image').getByRole('checkbox', { name: 'Select model' }).check();
+  await page.getByRole('button', { name: 'Images', exact: true }).click();
+  const publishedImage = page.locator('.candidate-card').filter({ hasText: names.published });
+  await expect(publishedImage).toContainText('Visible in the Catalogue');
+  await page.goBack();
+  await expect(page.locator('.review-card')).toHaveCount(4);
+
+  await card(page, names.ready).getByRole('checkbox', { name: 'Select model' }).check();
+  await card(page, names.noImage).getByRole('checkbox', { name: 'Select model' }).check();
   await expect
     .poll(() => new URL(page.url()).searchParams.get('selected'))
     .toBe(`${readyId},${noImageId}`);
   await page.getByRole('button', { name: 'Preview readiness' }).click();
   const preview = page.locator('.batch-preview');
-  await expect(preview).toContainText(/1\s*ready/u);
-  await expect(preview).toContainText(/1\s*blocked/u);
+  await expect(preview).toContainText(/Ready:\s*1/u);
+  await expect(preview).toContainText(/Blocked:\s*1/u);
   await expect(preview).toContainText('No image is selected.');
-  await expect(preview.getByRole('button', { name: /publish/iu })).toHaveCount(0);
+  await expect(preview.getByRole('button', { name: 'Publish: 1' })).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  const readyGallery = await context.request.get(
+    `${gatewayOrigin}/api/v1/catalogue/media/items/${readyId}/gallery`,
+  );
+  expect(readyGallery.status()).toBe(200);
+  expect((await readyGallery.json()).items).toHaveLength(0);
   await capture(page, '02-owner-batch-preview-en-light-1440.png');
 
   await page.reload();
   await expect(page.getByText(/Selected:\s*2/u)).toBeVisible();
-  await expect(page.locator('.review-card')).toHaveCount(5);
+  await expect(page.locator('.review-card')).toHaveCount(4);
   await page.locator('app-theme-selector [data-theme-choice="dark"]:visible').first().click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.setViewportSize({ width: 768, height: 1024 });
@@ -99,10 +122,10 @@ test('status/source URL filters, exact-item return focus and RU mobile remain us
   await login(context, ownerEmail);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(
-    `${russianOrigin}/catalogue/media-review?q=R2C1%20Queue&status=ready&source=manual_upload`,
+    `${russianOrigin}/catalogue/media-review?q=${fixtureQuery}&status=ready&source=manual_upload`,
   );
   await expect(page.locator('.review-card')).toHaveCount(1);
-  await expect(page.getByText('R2C1 Queue Ready', { exact: true })).toBeVisible();
+  await expect(page.getByText(names.ready, { exact: true })).toBeVisible();
   await expectNoOverflow(page);
   await capture(page, '04-owner-ready-filter-ru-light-390.png');
 
@@ -110,7 +133,7 @@ test('status/source URL filters, exact-item return focus and RU mobile remain us
   await open.focus();
   await open.click();
   await expect.poll(() => new URL(page.url()).searchParams.get('item')).toBe(readyId);
-  await expect(page.getByRole('heading', { name: 'R2C1 Queue Ready' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: names.ready })).toBeVisible();
   await page.locator('.back-link').click();
   await expect.poll(() => new URL(page.url()).searchParams.get('item')).toBeNull();
   await expect(page.getByRole('button', { name: 'Проверить модель' })).toBeFocused();
@@ -128,14 +151,14 @@ test('Reviewer can inspect and preview while Ordinary and Guest cannot enter the
   try {
     await login(reviewer, reviewerEmail);
     const page = await reviewer.newPage();
-    await page.goto(`${englishOrigin}/catalogue/media-review?q=R2C1%20Queue`);
-    await expect(page.locator('.review-card')).toHaveCount(5);
-    await card(page, 'R2C1 Queue Ready').getByRole('checkbox', { name: 'Select model' }).check();
-    await card(page, 'R2C1 Queue No Image').getByRole('checkbox', { name: 'Select model' }).check();
+    await page.goto(`${englishOrigin}/catalogue/media-review?q=${fixtureQuery}`);
+    await expect(page.locator('.review-card')).toHaveCount(4);
+    await card(page, names.ready).getByRole('checkbox', { name: 'Select model' }).check();
+    await card(page, names.noImage).getByRole('checkbox', { name: 'Select model' }).check();
     await page.getByRole('button', { name: 'Preview readiness' }).click();
-    await expect(page.locator('.batch-preview')).toContainText(/1\s*blocked/u);
+    await expect(page.locator('.batch-preview')).toContainText(/Blocked:\s*1/u);
     await expect(page.getByRole('button', { name: /Publish selected/iu })).toHaveCount(0);
-    await card(page, 'R2C1 Queue Ready').getByRole('button', { name: 'Review model' }).click();
+    await card(page, names.ready).getByRole('button', { name: 'Review model' }).click();
     await expect(page.locator('.detail-panel')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Mark suitable' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Require replacement' })).toHaveCount(0);
@@ -198,7 +221,7 @@ async function createPublishedItem(
       name,
       display_name_en: name,
       display_name_ru: name,
-      article_number: article,
+      article_number: `${fixturePrefix}-${article}`,
       prototype_model: 'Synthetic isolated R2C.1 acceptance model',
       aliases: [],
     },

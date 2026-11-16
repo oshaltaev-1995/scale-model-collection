@@ -33,7 +33,7 @@
 }
 
 .hero-copy {
-  max-width: 48rem;
+  max-width: 58rem;
 }
 
 .hero-mark {
@@ -61,7 +61,10 @@ h1 {
   letter-spacing: -0.045em;
   line-height: 1.02;
   margin: 0;
-  max-width: 15ch;
+}
+
+h1 span {
+  display: block;
 }
 
 .lead {

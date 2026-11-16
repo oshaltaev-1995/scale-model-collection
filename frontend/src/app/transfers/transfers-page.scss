@@ -279,7 +279,28 @@ app-transfers-page {
 
   .mapping-row {
     border-bottom: 1px solid var(--smc-border);
+    display: grid;
+    gap: var(--ov-space-3);
+    grid-template-columns: minmax(0, 1fr) auto minmax(14rem, 0.8fr);
     padding-bottom: 0.9rem;
+  }
+
+  .mapping-row > label {
+    min-width: 0;
+  }
+
+  .mapping-row select {
+    width: 100%;
+  }
+
+  .mapping-heading {
+    display: grid;
+    min-width: 0;
+  }
+
+  .mapping-samples {
+    color: var(--smc-muted);
+    overflow-wrap: anywhere;
   }
 
   .mapping-row.unresolved {
@@ -703,7 +724,7 @@ app-transfers-page {
 
     .mapping-row {
       align-items: stretch;
-      flex-direction: column;
+      grid-template-columns: minmax(0, 1fr);
       min-width: 0;
     }
 

@@ -3490,15 +3490,23 @@ export class ItemPage implements OnInit, OnDestroy {
       .filter((definition) => definition.is_active)
       .filter((definition) => {
         const value = this.values()[definition.id];
-        return value !== undefined && value !== '' && (!Array.isArray(value) || value.length > 0);
+        return (
+          value !== null &&
+          value !== undefined &&
+          value !== '' &&
+          (!Array.isArray(value) || value.length > 0)
+        );
       })
-      .map((definition) => ({
-        definition_id: definition.id,
-        value:
-          definition.value_type === 'date'
-            ? this.historicalDate('exact_day', String(this.values()[definition.id]), '', '')
-            : this.values()[definition.id],
-      }));
+      .map((definition) => {
+        const existing = this.values()[definition.id];
+        return {
+          definition_id: definition.id,
+          value:
+            definition.value_type === 'date' && typeof existing === 'string'
+              ? this.historicalDate('exact_day', existing, '', '')
+              : existing,
+        };
+      });
     const submittedSnapshot = this.characteristicsSnapshot();
     this.characteristicsError.set('');
     this.characteristicsPending.set(true);
@@ -4296,6 +4304,31 @@ export class ItemPage implements OnInit, OnDestroy {
       unknown: $localize`:@@conditionUnknown:Unknown`,
     };
     return labels[value];
+  }
+
+  protected characteristicDateInput(definitionId: string): string {
+    const value = this.values()[definitionId];
+    if (typeof value === 'string') return value;
+    if (
+      value &&
+      typeof value === 'object' &&
+      'precision' in value &&
+      value.precision === 'exact_day' &&
+      'start' in value
+    ) {
+      return typeof value.start === 'string' ? value.start : '';
+    }
+    return '';
+  }
+
+  protected characteristicHistoricalDate(definitionId: string): string {
+    const value = this.values()[definitionId];
+    return value &&
+      typeof value === 'object' &&
+      'precision' in value &&
+      value.precision !== 'exact_day'
+      ? this.dateLabel(value as HistoricalDate)
+      : '';
   }
 
   protected characteristicValue(definition: CharacteristicDefinition): string {

@@ -240,6 +240,12 @@
               <dd>{{ record.colour_name }}</dd>
             </div>
           }
+          @if (record.prototype_production_years) {
+            <div class="fact-row">
+              <dt i18n="@@cataloguePrototypeProductionYears">Prototype production years</dt>
+              <dd>{{ record.prototype_production_years }}</dd>
+            </div>
+          }
           @if (record.release_date) {
             <div>
               <dt i18n="@@catalogueFactReleaseDate">Release date</dt>

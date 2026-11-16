@@ -86,6 +86,9 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected readonly workspaceView = signal<'models' | 'images' | 'attention' | 'history' | 'r7'>(
     'models',
   );
+  protected readonly queueView = computed(
+    () => this.workspaceView() !== 'images' && this.workspaceView() !== 'history',
+  );
   protected readonly manufacturers = signal<CatalogueManufacturer[]>([]);
   protected readonly manufacturerGroups = signal<CatalogueManufacturerGroup[]>([]);
   protected readonly series = signal<CatalogueSeries[]>([]);
@@ -105,6 +108,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected readonly advancedFiltersOpen = signal(false);
   protected readonly pending = signal(false);
   protected readonly error = signal('');
+  protected readonly listError = signal('');
   protected readonly notice = signal('');
   protected readonly total = signal(0);
   protected readonly page = signal(1);
@@ -678,6 +682,10 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       .join(' · ');
   }
 
+  protected refreshQueue(): void {
+    this.loadItems();
+  }
+
   protected reviewLabel(state: CatalogueIllustrationReviewState): string {
     return {
       requires_review: $localize`:@@catalogueIllustrationRequiresReview:Requires review`,
@@ -739,24 +747,24 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     const generation = ++this.listGeneration;
     this.listSubscription?.unsubscribe();
     this.loading.set(true);
-    this.error.set('');
+    this.listError.set('');
+    const { q, maker, series, status, source } = this.appliedFilters();
     this.listSubscription = this.api
       .listIllustrationReviewItems({
-        q: this.search,
-        manufacturerId: this.maker.startsWith('group:')
+        q,
+        manufacturerId: maker.startsWith('group:')
           ? undefined
-          : this.maker.startsWith('manufacturer:')
-            ? this.maker.slice(13)
-            : this.maker || undefined,
+          : maker.startsWith('manufacturer:')
+            ? maker.slice(13)
+            : maker || undefined,
         manufacturerGroup:
-          this.maker.startsWith('group:') && this.maker !== SARATOV_MAKER_VALUE
-            ? this.maker.slice(6)
-            : undefined,
+          maker.startsWith('group:') && maker !== SARATOV_MAKER_VALUE ? maker.slice(6) : undefined,
         presentationGroup:
-          this.maker === SARATOV_MAKER_VALUE ? SARATOV_HISTORICAL_LINEAGE_GROUP : undefined,
-        seriesId: this.seriesId || undefined,
-        queueState: this.queueState || undefined,
-        candidateSource: this.candidateSource || undefined,
+          maker === SARATOV_MAKER_VALUE ? SARATOV_HISTORICAL_LINEAGE_GROUP : undefined,
+        seriesId: series || undefined,
+        queueState: status || undefined,
+        openWorkOnly: status !== 'published',
+        candidateSource: source || undefined,
         page: this.page(),
         pageSize: this.pageSize,
       })
@@ -788,7 +796,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
           }
         },
         error: (error) => {
-          if (generation === this.listGeneration) this.error.set(this.api.errorMessage(error));
+          if (generation === this.listGeneration) this.listError.set(this.api.errorMessage(error));
         },
       });
   }

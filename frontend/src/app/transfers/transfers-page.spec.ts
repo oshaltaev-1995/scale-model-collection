@@ -120,8 +120,8 @@ interface TransfersHarness {
   importsLoading: () => boolean;
   importsLoadError: () => boolean;
   columnMappings: {
-    (): { column: number; header: string; target: string }[];
-    set(value: { column: number; header: string; target: string }[]): void;
+    (): { column: number; header: string; target: string; samples: string[] }[];
+    set(value: { column: number; header: string; target: string; samples: string[] }[]): void;
   };
   categoryValues: () => string[];
   previewRows: { (): unknown[]; set(value: unknown[]): void };
@@ -151,7 +151,12 @@ interface TransfersHarness {
   applyRestore(): void;
   openImport(job: ImportJob): void;
   selectSheet(): void;
-  mappingChanged(mapping: { column: number; header: string; target: string }): void;
+  mappingChanged(mapping: {
+    column: number;
+    header: string;
+    target: string;
+    samples: string[];
+  }): void;
   catalogueChoiceChanged(): void;
   searchCatalogue(row: ImportPreviewRow): void;
   catalogueCandidates(row: ImportPreviewRow): { id: string }[];
@@ -299,6 +304,73 @@ describe('TransfersPage import state', () => {
   afterEach(() => {
     fixture.destroy();
     vi.useRealTimers();
+  });
+
+  it('suggests unambiguous standard fields and reuses a compatible extra definition', async () => {
+    vi.spyOn(TestBed.inject(CollectionService), 'listDefinitions').mockReturnValue(
+      of([
+        {
+          id: 'prices',
+          collection_id: 'collection-a',
+          name: 'Цена СССР',
+          value_type: 'text',
+          options: null,
+          sort_order: 0,
+          is_active: true,
+        },
+      ]),
+    );
+    const job = importJob('models', 'mapping_required');
+    const headings = [
+      'Модель',
+      'Номер',
+      'Номер выпуска',
+      'Год выпуска',
+      'Коробка',
+      'Цена СССР',
+      'Цена 2024',
+      'Категория ценности',
+    ];
+    job.sheets[0].columns = headings.length;
+    job.sheets[0].context = [
+      headings,
+      ['Sample', 'А2', '009', '1976', 'оригинал', '5', '24', 'Редкая'],
+    ].map((row) => row.map((value) => ({ value, formula: false })));
+    fixture.detectChanges();
+    page.openImport(job);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(0);
+    fixture.detectChanges();
+    expect(page.columnMappings().map((row) => row.target)).toEqual([
+      'item.name',
+      'item.model_number',
+      'item.issue_number',
+      'item.production_date',
+      'packaging.combined',
+      'unresolved',
+      'unresolved',
+      'unresolved',
+    ]);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.mapping-samples')?.textContent?.trim()).toBe('Sample');
+    const preserve = [...root.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Keep extra columns',
+    );
+    expect(preserve).toBeTruthy();
+    preserve!.click();
+    fixture.detectChanges();
+    page.submitMapping();
+    expect(transfers.mapImport).toHaveBeenCalledWith(
+      'models',
+      expect.objectContaining({
+        default_currency: null,
+        columns: expect.arrayContaining([{ column: 6, target: 'custom:prices' }]),
+        new_characteristics: [
+          expect.objectContaining({ name: 'Цена 2024', value_type: 'text' }),
+          expect.objectContaining({ name: 'Категория ценности', value_type: 'text' }),
+        ],
+      }),
+    );
   });
 
   it.each([
@@ -687,8 +759,8 @@ describe('TransfersPage import state', () => {
     previewing.sheets[0].context[0].push({ value: 'Collector heading', formula: false });
     page.openImport(previewing);
     page.columnMappings.set([
-      { column: 1, header: 'Name', target: 'item.name' },
-      { column: 2, header: 'Collector heading', target: 'category' },
+      { column: 1, header: 'Name', target: 'item.name', samples: [] },
+      { column: 2, header: 'Collector heading', target: 'category', samples: [] },
     ]);
     await vi.advanceTimersByTimeAsync(0);
 

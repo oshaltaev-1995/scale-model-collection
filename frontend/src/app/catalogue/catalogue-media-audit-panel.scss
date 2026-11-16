@@ -22,7 +22,7 @@
 .audit-toolbar {
   @include data.toolbar;
   display: grid;
-  grid-template-columns: minmax(16rem, 1.4fr) repeat(2, minmax(13rem, 1fr));
+  grid-template-columns: minmax(14rem, 2fr) repeat(2, minmax(12rem, 1fr));
   align-items: end;
 }
 
@@ -48,7 +48,7 @@
 .advanced-filters {
   display: none;
   grid-column: 1 / -1;
-  grid-template-columns: repeat(4, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
 }
 
 .advanced-filters.open {
@@ -94,6 +94,7 @@
 }
 
 .candidate-grid {
+  align-items: start;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
   gap: 1rem;
@@ -171,6 +172,7 @@
 .history-copy h2 {
   font-size: clamp(1.05rem, 2vw, 1.3rem);
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .eyebrow {
@@ -269,23 +271,38 @@
 
 .history-feed {
   display: grid;
-  gap: 0.8rem;
+  gap: 0.4rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .history-card {
+  align-items: start;
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: clamp(3.2rem, 10vw, 6rem) minmax(0, 1fr);
+  padding-inline-start: 0.65rem;
 }
 
 .history-preview {
   align-items: center;
+  aspect-ratio: 3 / 2;
   background: var(--smc-surface-subtle);
+  border-radius: var(--ov-radius-sm);
   display: flex;
   justify-content: center;
-  min-height: 9rem;
+  margin-block-start: 0.65rem;
+}
+
+.history-copy {
+  gap: 0.35rem;
+  padding: 0.65rem;
+}
+
+.history-copy .card-actions a {
+  background: transparent;
+  border-color: var(--smc-border);
+  color: var(--smc-text);
 }
 
 .history-heading {
@@ -326,10 +343,6 @@
   .audit-toolbar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .advanced-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 40rem) {
@@ -352,11 +365,6 @@
   .audit-toolbar {
     gap: 0.65rem;
     padding: 0.75rem;
-  }
-
-  .filter-actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .candidate-card {
@@ -390,18 +398,6 @@
     font-size: 1.4rem;
   }
 
-  .history-card {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-  }
-
-  .history-preview {
-    min-height: 6rem;
-  }
-
-  .history-copy {
-    padding: 0.8rem;
-  }
-
   .history-heading {
     display: grid;
   }
@@ -413,27 +409,11 @@
 }
 
 @media (max-width: 22rem) {
-  .filter-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .filter-actions button {
-    width: 100%;
-  }
-
   .candidate-card {
     grid-template-columns: 6rem minmax(0, 1fr);
   }
 
   .candidate-preview {
     min-height: 6rem;
-  }
-
-  .history-card {
-    grid-template-columns: 1fr;
-  }
-
-  .history-preview {
-    max-height: 8rem;
   }
 }

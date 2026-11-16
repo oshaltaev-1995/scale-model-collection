@@ -6,20 +6,14 @@
 .messages-page {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 1.25rem;
-  width: min(100%, 92rem);
+  gap: var(--ov-space-4);
+  width: min(100%, 82rem);
   min-width: 0;
-  height: 100dvh;
-  margin: 0 auto;
-  padding: 1.5rem;
+  height: max(30rem, calc(100dvh - 5rem));
 }
 
 .messages-heading {
-  flex: 0 0 auto;
-}
-
-.messages-heading p:last-child {
-  margin-block: 0.35rem 0;
+  margin: 0;
 }
 
 .messages-workspace {
@@ -222,6 +216,7 @@
   min-height: 0;
   padding: 0.9rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .message-history ol {
@@ -419,12 +414,7 @@
 
 @media (max-width: 50rem) {
   .messages-page {
-    height: calc(100dvh - 4.75rem);
-    padding: 0;
-  }
-
-  .messages-heading {
-    padding: 1rem;
+    height: max(24rem, calc(var(--messages-visible-height, 100dvh) - 6.5rem));
   }
 
   .messages-workspace {
@@ -445,6 +435,14 @@
     display: grid;
   }
 
+  .messages-page.has-selection .messages-heading {
+    display: none;
+  }
+
+  .messages-page.has-selection {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
   .mobile-back {
     display: inline-flex;
     margin-bottom: 0.75rem;
@@ -455,22 +453,7 @@
   }
 }
 
-@media (max-width: 50rem) and (max-height: 35rem) {
-  .messages-page {
-    height: auto;
-    min-height: calc(100dvh - 4.75rem);
-  }
-
-  .messages-workspace {
-    min-height: 34rem;
-  }
-}
-
 @media (max-width: 25rem) {
-  .messages-heading p:last-child {
-    display: none;
-  }
-
   .conversation-identity {
     align-items: flex-start;
   }

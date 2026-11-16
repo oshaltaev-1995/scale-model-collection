@@ -1,10 +1,12 @@
-<section class="messages-page" [class.has-selection]="conversation() || conversationLoading()">
-  <app-social-return-link />
+<section
+  class="messages-page"
+  [class.has-selection]="conversation() || conversationLoading() || conversationError()"
+  [style.--messages-visible-height]="visibleHeight() ? visibleHeight() + 'px' : null"
+>
   <header class="messages-heading ui-page-header">
+    <app-social-return-link />
     <div>
-      <p class="ui-eyebrow" i18n="@@messagesEyebrow">Collector conversations</p>
       <h1 i18n="@@messagesHeading">Messages</h1>
-      <p i18n="@@messagesIntroduction">Private one-to-one conversations with other collectors.</p>
     </div>
   </header>
 
@@ -90,12 +92,17 @@
 
     <section class="conversation-pane" aria-labelledby="conversation-heading">
       @if (conversationLoading()) {
-        <p class="pane-state" role="status" i18n="@@messagesConversationLoading">
+        <p
+          id="conversation-heading"
+          class="pane-state"
+          role="status"
+          i18n="@@messagesConversationLoading"
+        >
           Loading conversation…
         </p>
       } @else if (conversationError()) {
         <div class="pane-state error" role="alert">
-          <p>{{ conversationError() }}</p>
+          <p id="conversation-heading">{{ conversationError() }}</p>
           <button type="button" (click)="backToInbox()" i18n="@@messagesBackToInbox">
             Back to inbox
           </button>

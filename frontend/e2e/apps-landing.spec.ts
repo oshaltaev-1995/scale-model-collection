@@ -52,10 +52,22 @@ for (const [locale, origin, heading] of [
       [1440, 900],
       [900, 900],
       [390, 844],
+      [320, 760],
     ] as const) {
       await page.setViewportSize({ width, height });
       await page.goto(`${origin}/apps`);
       await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+      if (width === 1440) {
+        const lines = await page.locator('h1 > span').evaluateAll((parts) =>
+          parts.map((part) => {
+            const range = document.createRange();
+            range.selectNodeContents(part);
+            return Array.from(range.getClientRects(), (rect) => rect.top);
+          }),
+        );
+        expect(lines.map((part) => part.length)).toEqual([1, 1]);
+        expect(lines[1][0]).toBeGreaterThan(lines[0][0]);
+      }
       await expect(
         page.getByText(
           locale === 'en' ? 'Public version in preparation' : 'Публичная версия готовится',

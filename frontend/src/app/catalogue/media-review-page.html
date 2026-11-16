@@ -15,19 +15,6 @@
           </app-info-disclosure>
         </div>
       }
-      @case ('attention') {
-        <div class="title-with-info">
-          <h1 i18n="@@catalogueMediaAuditAttentionTitle">Images needing attention</h1>
-          <app-info-disclosure
-            label="Images needing attention"
-            i18n-label="@@catalogueMediaAuditAttentionTitle"
-          >
-            <p i18n="@@catalogueMediaAuditAttentionIntro">
-              See the exact image and the server-derived reason that requires an Owner decision.
-            </p>
-          </app-info-disclosure>
-        </div>
-      }
       @case ('history') {
         <div class="title-with-info">
           <h1 i18n="@@catalogueMediaAuditHistoryTitle">Image history</h1>
@@ -38,26 +25,10 @@
           </app-info-disclosure>
         </div>
       }
-      @case ('r7') {
-        <div class="title-with-info">
-          <h1 i18n="@@r7ReviewWorkspaceTitle">Prepared candidate review</h1>
-          <app-info-disclosure
-            label="Prepared candidate review"
-            i18n-label="@@r7ReviewWorkspaceTitle"
-          >
-            <p i18n="@@r7ReviewWorkspaceIntro">
-              Review controlled-recovery candidates and keep the Owner decision explicit.
-            </p>
-          </app-info-disclosure>
-        </div>
-      }
       @default {
         <div class="title-with-info">
-          <h1 i18n="@@catalogueIllustrationReviewTitle">Image review queue</h1>
-          <app-info-disclosure
-            label="Image review queue"
-            i18n-label="@@catalogueIllustrationReviewTitle"
-          >
+          <h1 i18n="@@catalogueIllustrationReviewTitle">Review queue</h1>
+          <app-info-disclosure label="Review queue" i18n-label="@@catalogueIllustrationReviewTitle">
             <p i18n="@@catalogueIllustrationReviewIntro">
               Find image candidates, check publication readiness, and open only the models that need
               attention.
@@ -75,11 +46,11 @@
   >
     <button
       type="button"
-      [attr.aria-current]="workspaceView() === 'models' ? 'page' : null"
+      [attr.aria-current]="queueView() ? 'page' : null"
       (click)="setWorkspaceView('models')"
-      i18n="@@catalogueMediaAuditModelsView"
+      i18n="@@catalogueIllustrationReviewTitle"
     >
-      Models
+      Review queue
     </button>
     <button
       type="button"
@@ -91,29 +62,66 @@
     </button>
     <button
       type="button"
-      [attr.aria-current]="workspaceView() === 'attention' ? 'page' : null"
-      (click)="setWorkspaceView('attention')"
-      i18n="@@catalogueMediaAuditAttentionView"
-    >
-      Needs attention
-    </button>
-    <button
-      type="button"
       [attr.aria-current]="workspaceView() === 'history' ? 'page' : null"
       (click)="setWorkspaceView('history')"
       i18n="@@catalogueMediaAuditHistoryView"
     >
       History
     </button>
-    <button
-      type="button"
-      [attr.aria-current]="workspaceView() === 'r7' ? 'page' : null"
-      (click)="setWorkspaceView('r7')"
-      i18n="@@r7ReviewWorkspaceView"
-    >
-      Prepared candidates
-    </button>
   </nav>
+
+  @if (queueView()) {
+    <nav
+      class="workspace-lenses"
+      aria-label="Review queue filters"
+      i18n-aria-label="@@catalogueMediaQueueLenses"
+    >
+      <button
+        type="button"
+        [attr.aria-pressed]="workspaceView() === 'models'"
+        (click)="setWorkspaceView('models')"
+        i18n="@@catalogueMediaQueueByModel"
+      >
+        By model
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="workspaceView() === 'attention'"
+        (click)="setWorkspaceView('attention')"
+        i18n="@@catalogueMediaAuditAttentionView"
+      >
+        Needs attention
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="workspaceView() === 'r7'"
+        (click)="setWorkspaceView('r7')"
+        i18n="@@r7ReviewWorkspaceView"
+      >
+        Prepared candidates
+      </button>
+    </nav>
+  } @else if (workspaceView() === 'images') {
+    <nav
+      class="workspace-lenses"
+      aria-label="Image library scope"
+      i18n-aria-label="@@catalogueMediaLibraryScope"
+    >
+      <strong aria-current="page" i18n="@@catalogueMediaAvailableLibrary">
+        All available images
+      </strong>
+      @if (isOwner()) {
+        <a routerLink="/catalogue/media" i18n="@@catalogueMediaHistoryTitle">My submissions</a>
+      }
+      <button
+        type="button"
+        (click)="setWorkspaceView('attention')"
+        i18n="@@catalogueMediaAuditAttentionView"
+      >
+        Needs attention
+      </button>
+    </nav>
+  }
 
   @if (workspaceView() === 'r7') {
     <app-r7-review-panel />
@@ -399,11 +407,9 @@
             />
           </label>
           <label>
-            <span i18n="@@catalogueIllustrationQueueStatusFilter">Image status</span>
+            <span i18n="@@catalogueIllustrationQueueStatusFilter">Status</span>
             <select name="queueState" [(ngModel)]="queueState">
-              <option value="" i18n="@@catalogueIllustrationQueueAllStates">
-                All image states
-              </option>
+              <option value="" i18n="@@catalogueIllustrationQueueAllStates">All statuses</option>
               <option value="no_image" i18n="@@catalogueIllustrationQueueNoImage">No image</option>
               <option value="processing" i18n="@@catalogueIllustrationQueueProcessing">
                 Processing
@@ -480,6 +486,15 @@
           <button type="button" class="secondary" (click)="clearFilters()" i18n="@@clearFilters">
             Clear filters
           </button>
+          <button
+            type="button"
+            class="secondary"
+            (click)="refreshQueue()"
+            [disabled]="loading()"
+            i18n="@@r7ReviewRefresh"
+          >
+            Refresh
+          </button>
         </div>
       </form>
 
@@ -495,11 +510,13 @@
         </div>
       }
 
-      <app-catalogue-media-queue-summary
-        [counts]="readiness()"
-        [total]="total()"
-        [scopeLabel]="summaryScopeLabel()"
-      />
+      @if (!loading() && !listError()) {
+        <app-catalogue-media-queue-summary
+          [counts]="readiness()"
+          [total]="total()"
+          [scopeLabel]="summaryScopeLabel()"
+        />
+      }
 
       <app-catalogue-batch-publication-panel
         [selectedCount]="selectedCount()"
@@ -523,9 +540,11 @@
 
       @if (loading()) {
         <p role="status" i18n="@@catalogueMediaReviewLoading">Loading Catalogue image review…</p>
+      } @else if (listError()) {
+        <p class="message error" role="alert">{{ listError() }}</p>
       } @else if (!rows().length) {
         <section class="empty-state">
-          <h2 i18n="@@catalogueIllustrationReviewEmptyTitle">No matching releases</h2>
+          <h2 i18n="@@catalogueIllustrationReviewEmptyTitle">No matching models</h2>
           <p i18n="@@catalogueIllustrationReviewEmptyBody">
             Change the review filters or clear the search to continue.
           </p>

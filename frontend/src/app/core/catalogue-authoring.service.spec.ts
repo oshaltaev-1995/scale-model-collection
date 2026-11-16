@@ -71,6 +71,29 @@ describe('CatalogueAuthoringService', () => {
     model.flush(record);
   });
 
+  it('patches only the intended title change and keeps canonical identity on the server', () => {
+    const existing = {
+      ...record,
+      display_name_ru: '  ВАЗ-2101  ',
+      description_en: 'Kept on the server',
+      article_number: '001',
+    };
+    service
+      .update('items', existing, {
+        name: existing.name,
+        display_name_ru: 'ВАЗ-2101',
+        display_name_en: 'Lada 1200',
+        series_id: null,
+        brand_id: null,
+        article_number: '001',
+        aliases: [],
+      })
+      .subscribe();
+    const update = http.expectOne('/api/v1/catalogue/authoring/items/a9');
+    expect(update.request.body).toEqual({ display_name_en: 'Lada 1200', expected_lock_version: 7 });
+    update.flush(existing);
+  });
+
   it('uses group revision for add, move and remove calls', () => {
     const group = {
       key: 'saratov-lineage',

@@ -28,28 +28,21 @@
         } @else {
           <app-catalogue-media-placeholder />
         }
-        <span class="image-state" [attr.data-state]="item.image_state">
-          {{ imageStateLabel(item.image_state) }}
-        </span>
       </span>
-      <span class="card-copy">
+      <div class="card-copy">
         <span class="maker">{{ item.manufacturer_name }}</span>
         <strong>{{ item.name }}</strong>
         <span>{{ itemMeta(item) }}</span>
-        <span class="candidate-meta">
-          {{ candidateSourceLabel(item.candidate_source) }} · {{ item.candidate_count }}
-          {{ candidateCountNoun(item.candidate_count) }}
-        </span>
-        <span
-          class="publication-state"
-          [class.ui-status-current]="item.publication_state === 'active'"
-        >
-          @if (item.publication_state === 'active') {
+        @if (item.image_state === 'published' && item.publication_state === 'active') {
+          <span class="image-state publication-state ui-status-current">
             <span aria-hidden="true">✓</span>
-          }
-          {{ publicationStateLabel(item.publication_state) }}
-        </span>
-        <span class="owner-action">{{ ownerActionLabel(item) }}</span>
+            {{ publicationStateLabel(item.publication_state) }}
+          </span>
+        } @else {
+          <span class="image-state" [attr.data-state]="item.image_state">
+            {{ imageStateLabel(item) }}
+          </span>
+        }
         <button
           class="open-item"
           type="button"
@@ -59,7 +52,17 @@
           <span i18n="@@catalogueIllustrationOpenReview">Review model</span>
           <span class="sr-only">: {{ item.manufacturer_name }} {{ item.name }}</span>
         </button>
-      </span>
+        <details>
+          <summary i18n="@@catalogueMediaAuditMoreFacts">Image facts</summary>
+          <p class="candidate-meta">
+            {{ candidateSourceLabel(item.candidate_source) }} · {{ item.candidate_count }}
+            {{ candidateCountNoun(item.candidate_count) }}
+          </p>
+          @if (item.image_state !== 'published' || item.publication_state !== 'active') {
+            <p class="publication-state">{{ publicationStateLabel(item.publication_state) }}</p>
+          }
+        </details>
+      </div>
     </article>
   }
 </div>

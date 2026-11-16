@@ -265,12 +265,28 @@
                 </p>
               </div>
             </div>
+            @if (hasExtraColumns()) {
+              <button
+                type="button"
+                (click)="preserveExtraColumns()"
+                i18n="@@transferPreserveExtras"
+              >
+                Keep extra columns
+              </button>
+            }
             <div class="mapping-list">
               @for (mapping of columnMappings(); track mapping.column) {
                 <div class="mapping-row" [class.unresolved]="mapping.target === 'unresolved'">
                   <div>
                     <span class="column-index">{{ mapping.column }}</span>
-                    <strong>{{ mapping.header || '—' }}</strong>
+                    <div class="mapping-heading">
+                      <strong>{{ mapping.header || '—' }}</strong>
+                      @if (mapping.samples.length > 0) {
+                        <small class="muted mapping-samples">{{
+                          mapping.samples.join(' · ')
+                        }}</small>
+                      }
+                    </div>
                   </div>
                   <span aria-hidden="true">→</span>
                   <label>
@@ -351,6 +367,15 @@
                       <optgroup label="Packaging" i18n-label="@@packagingSection">
                         <option value="packaging.status" i18n="@@importPackagingStatus">
                           Packaging status
+                        </option>
+                        <option value="packaging.combined" i18n="@@transferCombinedPackaging">
+                          Packaging presence and description
+                        </option>
+                        <option value="packaging.kind" i18n="@@packagingKind">
+                          Packaging kind
+                        </option>
+                        <option value="packaging.condition" i18n="@@packagingCondition">
+                          Packaging condition
                         </option>
                         <option value="packaging.description" i18n="@@packagingDescription">
                           Packaging description
@@ -548,7 +573,34 @@
                   <dt i18n="@@skippedRows">Skipped</dt>
                   <dd>{{ job.summary['skipped'] }}</dd>
                 </div>
+                @if (job.summary['excluded']) {
+                  <div>
+                    <dt i18n="@@transferExplicitExclusions">Excluded by you</dt>
+                    <dd>{{ job.summary['excluded'] }}</dd>
+                  </div>
+                }
               </dl>
+              @if (job.status !== 'completed') {
+                @if (catalogueMode === 'unlinked') {
+                  <button
+                    type="button"
+                    [disabled]="busy()"
+                    (click)="changeCatalogueMode('auto')"
+                    i18n="@@transferFindCatalogueLinks"
+                  >
+                    Find Catalogue matches
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    [disabled]="busy()"
+                    (click)="changeCatalogueMode('unlinked')"
+                    i18n="@@transferImportWithoutCatalogue"
+                  >
+                    Import without Catalogue links
+                  </button>
+                }
+              }
               @if (job.summary['embedded_media_ignored']) {
                 <p class="alert" i18n="@@embeddedMediaIgnored">
                   Embedded workbook images were detected and intentionally ignored as item media.
@@ -811,6 +863,17 @@
                                   </div>
                                 }
 
+                                @if (job.status !== 'completed' && row.status === 'error') {
+                                  <button
+                                    type="button"
+                                    class="secondary"
+                                    [disabled]="busy()"
+                                    (click)="excludeSourceRow(row)"
+                                    i18n="@@importExcludeRow"
+                                  >
+                                    Exclude this source row
+                                  </button>
+                                }
                                 @if (catalogueMatch(row); as match) {
                                   <div class="catalogue-decision">
                                     <label>
@@ -944,6 +1007,31 @@
                                   </details>
                                 }
 
+                                @if (
+                                  job.status !== 'completed' ? packagingStatus(row) : '';
+                                  as presence
+                                ) {
+                                  <label>
+                                    <span i18n="@@importPackagingStatus">Packaging status</span>
+                                    <select
+                                      [name]="'packaging-presence-' + row.source_row_number"
+                                      [ngModel]="presence"
+                                      [ngModelOptions]="{ standalone: true }"
+                                      [disabled]="busy()"
+                                      (ngModelChange)="choosePackagingPresence(row, $event)"
+                                    >
+                                      <option value="present" i18n="@@packagingPresent">
+                                        Present
+                                      </option>
+                                      <option value="none" i18n="@@importPackagingNone">
+                                        Absent
+                                      </option>
+                                      <option value="unknown" i18n="@@packagingUnknown">
+                                        Unknown
+                                      </option>
+                                    </select>
+                                  </label>
+                                }
                                 <details class="diagnostic-json">
                                   <summary i18n="@@importTechnicalDiagnostics">
                                     Technical diagnostics
@@ -1069,9 +1157,24 @@
             accept=".xlsx,.csv,.docx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv"
             (input)="chooseFile($event)"
             (change)="chooseFile($event)"
-            required
           />
         </label>
+        @if (!sourceFile()) {
+          <label>
+            <span i18n="@@transferPasteSource">Or paste a model list</span>
+            <textarea
+              name="pastedText"
+              rows="4"
+              [(ngModel)]="pastedText"
+              [disabled]="busy()"
+              aria-describedby="pasted-source-format"
+            ></textarea>
+            <small id="pasted-source-format" i18n="@@transferPastedFormat">
+              Enter one model name per line. For tab-separated columns, put the headers on the first
+              line.
+            </small>
+          </label>
+        }
         @if (isCsvFile()) {
           <label>
             <span i18n="@@csvDelimiter">CSV delimiter</span>
@@ -1089,10 +1192,13 @@
         <button
           class="primary"
           type="submit"
-          [disabled]="busy() || !sourceFile() || !targetCollectionId"
+          [disabled]="busy() || (!sourceFile() && !pastedText.trim()) || !targetCollectionId"
           i18n="@@importReadFile"
         >
           Read file
+        </button>
+        <button type="button" (click)="downloadImportTemplate()" i18n="@@transferTemplate">
+          Download optional CSV template
         </button>
       </form>
 

@@ -19,19 +19,6 @@
   display: flex;
   justify-content: space-between;
 }
-.header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ov-space-3);
-}
-.header-actions .primary-link {
-  background: var(--smc-primary);
-  border-radius: var(--ov-radius-sm);
-  color: var(--smc-text-inverse);
-  font-weight: var(--ov-weight-semibold);
-  padding: 0.65rem 1rem;
-  text-decoration: none;
-}
 .ui-page-header p {
   color: var(--smc-text-secondary);
   max-width: 45rem;
@@ -45,7 +32,7 @@
   align-items: start;
   display: grid;
   gap: var(--ov-space-5);
-  grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 .record-list,
 .record-editor {
@@ -55,6 +42,11 @@
 .record-list form {
   display: grid;
   gap: var(--ov-space-2);
+  grid-template-columns: minmax(12rem, 2fr) repeat(2, minmax(9rem, 1fr));
+  align-items: end;
+}
+.record-list form > label {
+  grid-column: 1 / -1;
 }
 .record-list form > div {
   display: flex;
@@ -64,17 +56,16 @@
   min-width: 0;
   width: 100%;
 }
-.new-record {
-  margin-block: var(--ov-space-4);
-  width: 100%;
+.list-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--ov-space-4);
 }
 .record-list ul {
   display: grid;
   gap: 0.35rem;
   list-style: none;
   margin: 0;
-  max-height: 38rem;
-  overflow: auto;
   padding: 0;
 }
 .record-list li button {
@@ -82,6 +73,7 @@
   background: transparent;
   border-color: transparent;
   display: flex;
+  gap: var(--ov-space-3);
   justify-content: space-between;
   text-align: left;
   width: 100%;
@@ -92,11 +84,7 @@
   min-width: 0;
 }
 .record-copy strong {
-  display: -webkit-box;
-  overflow: hidden;
   overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 .record-copy small,
 .result-summary {
@@ -125,6 +113,11 @@
 .record-editor {
   display: grid;
   gap: var(--ov-space-4);
+}
+.record-list[hidden],
+.record-editor[hidden],
+.entity-navigation[hidden] {
+  display: none;
 }
 .record-editor input,
 .record-editor select,
@@ -203,8 +196,8 @@
   flex-wrap: wrap;
   gap: var(--ov-space-2);
 }
-.mobile-record-return {
-  display: none;
+.record-return {
+  justify-self: start;
 }
 .danger {
   color: var(--smc-danger);
@@ -227,20 +220,13 @@
   margin: 0.25rem 0 0;
 }
 @media (max-width: 48rem) {
-  .manage-layout {
+  .record-list form {
     grid-template-columns: 1fr;
-  }
-  .record-list ul {
-    max-height: 18rem;
   }
   .ui-page-header,
   .media-hook {
     align-items: start;
     flex-direction: column;
-  }
-  .mobile-record-return {
-    display: inline-flex;
-    justify-self: start;
   }
 }
 @media (max-width: 28rem) {

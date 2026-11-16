@@ -106,9 +106,9 @@
       </label>
     } @else {
       <label>
-        <span i18n="@@catalogueMediaAuditTechnicalState">Technical state</span>
+        <span i18n="@@catalogueIllustrationQueueStatusFilter">Status</span>
         <select name="auditTechnical" [(ngModel)]="technicalState">
-          <option value="" i18n="@@catalogueMediaAuditAllTechnicalStates">All states</option>
+          <option value="" i18n="@@catalogueIllustrationQueueAllStates">All statuses</option>
           <option value="awaiting_upload" i18n="@@catalogueMediaAuditAwaitingUpload">
             Awaiting upload
           </option>
@@ -272,6 +272,15 @@
       <button class="secondary" type="button" (click)="clearFilters()" i18n="@@clearFilters">
         Clear filters
       </button>
+      <button
+        class="secondary"
+        type="button"
+        (click)="refresh()"
+        [disabled]="loading()"
+        i18n="@@r7ReviewRefresh"
+      >
+        Refresh
+      </button>
     </div>
   </form>
 
@@ -287,7 +296,7 @@
     <section class="audit-state error-state" role="alert">
       <h2 i18n="@@catalogueMediaAuditErrorTitle">The media audit could not be loaded</h2>
       <p>{{ error() }}</p>
-      <button type="button" (click)="applyFilters()" i18n="@@tryAgain">Try again</button>
+      <button type="button" (click)="refresh()" i18n="@@tryAgain">Try again</button>
     </section>
   } @else if (loading()) {
     <p class="audit-state" role="status" i18n="@@catalogueMediaAuditLoading">
@@ -397,8 +406,7 @@
     <section class="audit-state empty-state">
       <h2 i18n="@@catalogueMediaAuditEmptyTitle">No images match these filters</h2>
       <p i18n="@@catalogueMediaAuditEmptyBody">
-        Clear a filter or choose another Catalogue scope. Models without images remain available in
-        the Models view.
+        Change a filter or open the review queue for models without images.
       </p>
     </section>
   } @else {
@@ -426,21 +434,16 @@
               <p class="model-context">{{ row.current_item.series_name }}</p>
             }
             <div class="primary-statuses">
-              <span [attr.data-state]="row.technical_state">{{
-                technicalLabel(row.technical_state)
-              }}</span>
-              <span [attr.data-state]="row.relationship.selection_state">{{
-                selectionLabel(row.relationship.selection_state)
-              }}</span>
-              <span
-                [attr.data-state]="row.relationship.publication_state"
-                [class.ui-status-current]="row.relationship.publication_state === 'current'"
-              >
-                @if (row.relationship.publication_state === 'current') {
+              @if (row.relationship.publication_state === 'current') {
+                <span class="ui-status-current" data-state="current">
                   <span aria-hidden="true">✓</span>
-                }
-                {{ publicationLabel(row.relationship.publication_state) }}
-              </span>
+                  {{ publicationLabel(row.relationship.publication_state) }}
+                </span>
+              } @else {
+                <span [attr.data-state]="row.technical_state">{{
+                  technicalLabel(row.technical_state)
+                }}</span>
+              }
             </div>
             @if (view() === 'attention' && row.attention_reasons.length) {
               <ul class="attention-list">
@@ -482,6 +485,18 @@
             <details class="technical-details">
               <summary i18n="@@catalogueMediaAuditMoreFacts">Image facts</summary>
               <dl>
+                <div>
+                  <dt i18n="@@catalogueMediaAuditTechnicalState">Technical state</dt>
+                  <dd>{{ technicalLabel(row.technical_state) }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@catalogueMediaAuditSelection">Selection</dt>
+                  <dd>{{ selectionLabel(row.relationship.selection_state) }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@catalogueMediaAuditPublication">Publication</dt>
+                  <dd>{{ publicationLabel(row.relationship.publication_state) }}</dd>
+                </div>
                 <div>
                   <dt i18n="@@catalogueIllustrationSourceFilter">Candidate source</dt>
                   <dd>{{ lineageLabel(row.lineage) }}</dd>

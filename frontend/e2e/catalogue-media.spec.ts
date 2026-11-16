@@ -287,7 +287,7 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   });
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto(`${englishOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
-  await expect(page.getByRole('heading', { name: 'Image review queue' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Review queue' })).toBeVisible();
   await expect(page.locator('.review-card')).toHaveCount(24);
   await expect(page.locator('.review-card [data-state="no_image"]')).toBeVisible();
   await expect(page.locator('.review-card [data-state="replacement"]')).toBeVisible();
@@ -310,12 +310,14 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   await page.getByRole('button', { name: 'Back to review grid' }).click();
   await expect(page.locator(`#review-item-${items[0]?.id}`)).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.locator('.review-card').first().locator('summary')).toBeFocused();
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await expect(page.locator(`#review-item-${items[1]?.id}`)).toBeFocused();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${russianOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
-  await expect(page.getByRole('heading', { name: 'Очередь изображений' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Очередь проверки' })).toBeVisible();
   await expect(page.locator('.review-card')).toHaveCount(24);
   await expect(page.getByText('Выбранная серия')).toBeVisible();
   await page.locator(`#review-item-${items[0]?.id}`).click();

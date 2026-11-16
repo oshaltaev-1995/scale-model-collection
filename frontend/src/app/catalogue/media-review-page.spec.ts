@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { convertToParamMap, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, of, throwError } from 'rxjs';
 import { signal } from '@angular/core';
 import { vi } from 'vitest';
 
@@ -85,12 +85,24 @@ describe('CatalogueMediaReviewPage', () => {
 
   it('loads a URL-driven 24-release review grid with separate review and public states', () => {
     expect(api.listIllustrationReviewItems).toHaveBeenCalledWith(
-      expect.objectContaining({ page: 1, pageSize: 24 }),
+      expect.objectContaining({ page: 1, pageSize: 24, openWorkOnly: true }),
     );
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelectorAll('.review-card')).toHaveLength(1);
     expect(root.textContent).toContain('Needs review');
     expect(root.textContent).toContain('Not published');
+  });
+
+  it('keeps valid queue rows visible if auxiliary batch history fails', () => {
+    api.listIllustrationBatchPublications.mockReturnValue(
+      throwError(() => new Error('Batch history unavailable')),
+    );
+    fixture.destroy();
+    fixture = TestBed.createComponent(CatalogueMediaReviewPage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.review-card')).not.toBeNull();
+    expect(root.querySelector('[role="alert"]')?.textContent).toContain('Review failed');
   });
 
   it('renders server-wide summary counts instead of recounting the current page', () => {
@@ -179,6 +191,7 @@ describe('CatalogueMediaReviewPage', () => {
       presentationGroup: undefined,
       seriesId: 'series-a',
       queueState: 'ready',
+      openWorkOnly: true,
       candidateSource: 'manual_upload',
       page: 2,
       pageSize: 24,
@@ -794,7 +807,7 @@ describe('CatalogueMediaReviewPage routing contract', () => {
       harness.detectChanges();
       const button = [
         ...(harness.routeNativeElement?.querySelectorAll<HTMLButtonElement>(
-          '.workspace-views button',
+          '.workspace-views button, .workspace-lenses button',
         ) ?? []),
       ].find((candidate) => candidate.textContent?.trim() === label);
       expect(button).toBeTruthy();
@@ -839,7 +852,7 @@ describe('CatalogueMediaReviewPage routing contract', () => {
     expect(params['technical']).toBeUndefined();
     expect(params['publication']).toBeUndefined();
 
-    await clickView('Models', null);
+    await clickView('Review queue', null);
     params = router.parseUrl(router.url).queryParams;
     expect(params['maker']).toBe(`manufacturer:${manufacturerId}`);
     expect(params['q']).toBe('Москвич 408');
@@ -861,7 +874,7 @@ describe('CatalogueMediaReviewPage routing contract', () => {
     harness.detectChanges();
     const images = [
       ...(harness.routeNativeElement?.querySelectorAll<HTMLButtonElement>(
-        '.workspace-views button',
+        '.workspace-views button, .workspace-lenses button',
       ) ?? []),
     ].find((button) => button.textContent?.trim() === 'Images');
     images?.click();

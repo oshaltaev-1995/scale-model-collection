@@ -120,6 +120,8 @@ describe('CatalogueManagePage', () => {
 
   it('creates an empty manufacturer and reports saving before separate publication', async () => {
     const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('#catalogue-kind-manufacturers')!.click();
+    fixture.detectChanges();
     [...root.querySelectorAll<HTMLButtonElement>('button')]
       .find((button) => button.textContent?.trim() === 'Create manufacturer')!
       .click();
@@ -165,12 +167,15 @@ describe('CatalogueManagePage', () => {
     expect(api.action).not.toHaveBeenCalled();
   });
 
-  it('renders one server page and requests the next page without retaining an editor', () => {
+  it('renders one server page and returns to the same list before changing page', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelectorAll('.record-list li')).toHaveLength(24);
     expect(root.textContent).toContain('1042 records');
 
     (root.querySelector('.record-list li button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLElement>('.record-list')?.hidden).toBe(true);
+    root.querySelector<HTMLButtonElement>('.record-return')!.click();
     fixture.detectChanges();
     const next = [...root.querySelectorAll<HTMLButtonElement>('.pagination button')].find(
       (button) => button.textContent?.trim() === 'Next',
@@ -195,7 +200,7 @@ describe('CatalogueManagePage', () => {
     );
     expect(root.querySelector('.editor-heading h2')?.textContent).toContain('New model');
 
-    tablist.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    tablist.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
     fixture.detectChanges();
     await flushFocus();
 
@@ -211,7 +216,11 @@ describe('CatalogueManagePage', () => {
       'Edit manufacturer: Saratov',
     );
 
-    tablist.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    root.querySelector<HTMLButtonElement>('.record-return')!.click();
+    fixture.detectChanges();
+    await flushFocus();
+    expect(document.activeElement?.id).toBe('catalogue-record-saratov');
+    tablist.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
     fixture.detectChanges();
     await flushFocus();
     expect(root.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toContain(
@@ -276,7 +285,7 @@ describe('CatalogueManagePage', () => {
     const heading = root.querySelector<HTMLElement>('.editor-heading h2');
     const record = root.querySelector<HTMLButtonElement>('.record-list li button');
     const create = root.querySelector<HTMLButtonElement>('.new-record');
-    const back = root.querySelector<HTMLButtonElement>('.mobile-record-return');
+    const back = root.querySelector<HTMLButtonElement>('.record-return');
     if (!heading || !record || !create || !back) throw new Error('Missing workspace controls');
     const scrollIntoView = vi.fn();
     heading.scrollIntoView = scrollIntoView;
@@ -289,6 +298,10 @@ describe('CatalogueManagePage', () => {
     expect(heading.textContent).toContain('Edit model: VAZ-2101');
     expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
 
+    back.click();
+    fixture.detectChanges();
+    await flushFocus();
+    expect(document.activeElement).toBe(record);
     create.click();
     fixture.detectChanges();
     await flushFocus();

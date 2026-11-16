@@ -46,7 +46,10 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   private initialRecordRequest?: Subscription;
   private creationManufacturer = '';
   private focusTimer?: ReturnType<typeof setTimeout>;
-  protected readonly kindTabs: CatalogueAuthoringKind[] = ['manufacturers', 'series', 'items'];
+  private returnScroll = 0;
+  private returnRecordId: string | null = null;
+  protected readonly kindTabs: CatalogueAuthoringKind[] = ['items', 'series', 'manufacturers'];
+  protected readonly editorOpen = signal(false);
   protected readonly kind = signal<CatalogueAuthoringKind>('items');
   protected readonly records = signal<AuthoringRecord[]>([]);
   protected readonly manufacturers = signal<AuthoringRecord[]>([]);
@@ -82,6 +85,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   protected brandId = '';
   protected scaleId = '';
   protected prototypeModel = '';
+  protected prototypeProductionYears = '';
+  protected prototypeProductionYearsSource = '';
   protected colourName = '';
   protected releaseDate = '';
   protected releaseState: 'ongoing' | 'completed' | 'unknown' = 'unknown';
@@ -115,6 +120,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     if (Number.isInteger(requestedPage) && requestedPage > 0) this.page.set(requestedPage);
     this.loadOverview();
     const editId = params.get('edit');
+    this.editorOpen.set(params.get('create') === '1' || Boolean(editId));
     if (editId) {
       this.initialRecordRequest = this.api.get(this.kind(), editId).subscribe({
         next: (record) => this.edit(record),
@@ -140,13 +146,26 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     this.query = '';
     this.listManufacturer = '';
     this.listSeries = '';
+    this.editorOpen.set(false);
     this.newRecord();
     this.loadList();
   }
 
-  protected createManufacturer(): void {
-    this.switchKind('manufacturers');
-    this.revealEditor();
+  protected creationLabel(): string {
+    switch (this.kind()) {
+      case 'items':
+        return $localize`:@@catalogueWorkspaceCreateModel:Create model`;
+      case 'series':
+        return $localize`:@@catalogueCreateSeriesAction:Create series`;
+      case 'manufacturers':
+        return $localize`:@@catalogueContextCreateManufacturer:Create manufacturer`;
+    }
+  }
+
+  protected createRecord(): void {
+    this.returnRecordId = null;
+    this.returnScroll = window.scrollY;
+    this.newRecord(true);
   }
 
   protected search(): void {
@@ -249,6 +268,10 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
       });
       return;
     }
+    if (reveal && !this.editorOpen()) {
+      this.returnScroll = window.scrollY;
+      this.returnRecordId = record.id;
+    }
     this.selected.set(record);
     this.name = record.name;
     this.displayNameEn = record.display_name_en ?? '';
@@ -265,6 +288,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     this.brandId = record.brand_id ?? '';
     this.scaleId = record.scale_id ?? '';
     this.prototypeModel = record.prototype_model ?? '';
+    this.prototypeProductionYears = record.prototype_production_years ?? '';
+    this.prototypeProductionYearsSource = record.prototype_production_years_source ?? '';
     this.colourName = record.colour_name ?? '';
     this.releaseDate = record.release_date ?? '';
     this.releaseState = record.release_state ?? 'unknown';
@@ -301,6 +326,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     this.brandId = '';
     this.scaleId = '';
     this.prototypeModel = '';
+    this.prototypeProductionYears = '';
+    this.prototypeProductionYearsSource = '';
     this.colourName = '';
     this.releaseDate = '';
     this.releaseState = 'unknown';
@@ -320,7 +347,19 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   }
 
   protected returnToRecords(): void {
-    this.scheduleFocus(this.newRecordButton?.nativeElement);
+    if (this.saving()) return;
+    this.editorOpen.set(false);
+    this.initialRecordRequest?.unsubscribe();
+    const item = this.returnRecordId;
+    const scroll = this.returnScroll;
+    if (this.focusTimer) clearTimeout(this.focusTimer);
+    this.focusTimer = setTimeout(() => {
+      this.focusTimer = undefined;
+      const row = item && document.getElementById('catalogue-record-' + item);
+      const target = row || this.newRecordButton?.nativeElement;
+      target?.focus({ preventScroll: true });
+      window.scrollTo({ top: scroll });
+    });
   }
 
   protected save(addNext = false): void {
@@ -452,10 +491,11 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
 
   protected recordMeta(record: AuthoringRecord): string {
     if (this.kind() !== 'items') return '';
-    const series = this.series().find((row) => row.id === record.series_id)?.name;
-    const maker = this.manufacturers().find((row) => row.id === record.manufacturer_id)?.name;
+    const series = this.series().find((row) => row.id === record.series_id);
+    const maker = this.manufacturers().find((row) => row.id === record.manufacturer_id);
     const reference = record.issue_number ? `№${record.issue_number}` : record.article_number || '';
-    return [series || maker, reference].filter(Boolean).join(' · ');
+    const parent = series ?? maker;
+    return [parent ? this.displayLabel(parent) : '', reference].filter(Boolean).join(' · ');
   }
 
   protected statusLabel(status: AuthoringRecord['editorial_state']): string {
@@ -521,6 +561,10 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
       brand_id: this.brandId || null,
       scale_id: this.scaleId || null,
       prototype_model: this.prototypeModel.trim() || null,
+      prototype_production_years: this.prototypeProductionYears.trim() || null,
+      prototype_production_years_source: this.prototypeProductionYears.trim()
+        ? this.prototypeProductionYearsSource.trim() || null
+        : null,
       colour_name: this.colourName.trim() || null,
       release_date: this.releaseDate || null,
       release_state: this.releaseState,
@@ -607,6 +651,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private revealEditor(): void {
+    this.editorOpen.set(true);
     this.scheduleFocus(this.editorHeading?.nativeElement);
   }
 

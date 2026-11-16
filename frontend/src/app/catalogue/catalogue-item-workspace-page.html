@@ -237,6 +237,26 @@
                 Descriptions and additional facts
               </summary>
               <div class="localized-grid">
+                <label for="workspace-prototype-years">
+                  <span i18n="@@cataloguePrototypeProductionYears">Prototype production years</span>
+                  <input
+                    id="workspace-prototype-years"
+                    name="workspacePrototypeYears"
+                    maxlength="80"
+                    [(ngModel)]="prototypeProductionYears"
+                  />
+                </label>
+                @if (prototypeProductionYears.trim()) {
+                  <label for="workspace-prototype-years-source">
+                    <span i18n="@@cataloguePrototypeYearsSource">Source of prototype years</span>
+                    <input
+                      id="workspace-prototype-years-source"
+                      name="workspacePrototypeYearsSource"
+                      maxlength="500"
+                      [(ngModel)]="prototypeProductionYearsSource"
+                    />
+                  </label>
+                }
                 <label for="workspace-description-en">
                   <span i18n="@@catalogueDescriptionEn">Description (EN)</span>
                   <textarea

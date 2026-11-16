@@ -334,6 +334,20 @@ summary:focus-visible {
   text-align: center;
 }
 
+.profile-gate {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ov-space-3);
+  justify-content: space-between;
+  padding: var(--ov-space-4);
+  text-align: start;
+}
+
+.profile-gate :is(h2, p) {
+  margin: 0;
+}
+
 .load-more {
   display: block;
   margin: 1.25rem auto 0;

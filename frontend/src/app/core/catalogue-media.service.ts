@@ -117,6 +117,7 @@ export interface CatalogueIllustrationReviewQuery {
   presentationGroup?: string;
   reviewState?: CatalogueIllustrationReviewState;
   queueState?: CatalogueIllustrationQueueState;
+  openWorkOnly?: boolean;
   candidateSource?: CatalogueIllustrationCandidateSource;
   page?: number;
   pageSize?: number;
@@ -604,6 +605,7 @@ export class CatalogueMediaService {
           ...(query.presentationGroup ? { presentation_group: query.presentationGroup } : {}),
           ...(query.reviewState ? { review_state: query.reviewState } : {}),
           ...(query.queueState ? { queue_state: query.queueState } : {}),
+          ...(query.openWorkOnly ? { open_work_only: true } : {}),
           ...(query.candidateSource ? { candidate_source: query.candidateSource } : {}),
         },
       },

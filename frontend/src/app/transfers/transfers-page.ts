@@ -2,6 +2,7 @@ import { JsonPipe, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
+  DestroyRef,
   ElementRef,
   Injector,
   OnDestroy,
@@ -11,6 +12,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize, Subscription, switchMap, takeWhile, timer } from 'rxjs';
@@ -49,6 +51,7 @@ interface ColumnMapping {
   column: number;
   header: string;
   target: string;
+  samples: string[];
 }
 
 @Component({
@@ -66,6 +69,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   private readonly display = inject(DisplayFormatService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
@@ -118,6 +122,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected targetCollectionId = '';
   protected readonly targetUnavailable = signal(false);
   protected readonly sourceFile = signal<File | null>(null);
+  protected pastedText = '';
   protected delimiterMode: CsvDelimiterMode = 'auto';
   protected readonly sheetName = signal('');
   protected headerRow = 1;
@@ -125,6 +130,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected defaultAcquisitionType: ImportMappingRequest['default_acquisition_type'] = 'purchase';
   protected defaultPackagingStatus: '' | 'present' | 'none' | 'unknown' = '';
   protected skipInvalidRows = false;
+  protected catalogueMode: 'auto' | 'unlinked' = 'auto';
   protected reviewed = false;
   protected readonly customNames: Record<string, string> = {};
   protected readonly customTypes: Record<string, string> = {};
@@ -158,7 +164,6 @@ export class TransfersPage implements OnInit, OnDestroy {
   private readonly restorePolls = new Map<string, Subscription>();
 
   ngOnInit(): void {
-    this.defaultCurrency = this.auth.user()?.preferred_currency ?? '';
     this.collectionsApi.listCollections().subscribe({
       next: (rows) => {
         this.collections.set(rows);
@@ -405,9 +410,39 @@ export class TransfersPage implements OnInit, OnDestroy {
     return this.sourceFile()?.name.toLocaleLowerCase().endsWith('.csv') ?? false;
   }
 
+  private pastedSource(): File {
+    const lines = this.pastedText.replace(/\r\n?/gu, '\n').replace(/\n+$/u, '').split('\n');
+    const table = lines.some((line) => line.includes('\t'));
+    const rows = table
+      ? lines.map((line) => line.split('\t'))
+      : [['Name'], ...lines.map((line) => [line])];
+    const body = rows
+      .map((row) => row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join('\t'))
+      .join('\r\n');
+    return new File([body], 'pasted-list.csv', { type: 'text/csv' });
+  }
+
+  protected downloadImportTemplate(): void {
+    const header = $localize`:@@itemTransferTemplateHeaders:Name,Model manufacturer,Series,Scale,Colour,Model number,Issue number,Article number,Production date,Condition,Acquisition type,Acquisition date,Acquisition price,Acquisition currency,Packaging,Packaging description`;
+    const example = $localize`:@@itemTransferTemplateExample:Example car,Example manufacturer,,1:43,Blue,A2,009,,1976,Good,Gift,,,,Present,Original box`;
+    const url = URL.createObjectURL(
+      new Blob(['\ufeff', header, '\r\n', example, '\r\n'], { type: 'text/csv;charset=utf-8' }),
+    );
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'oma-verstas-import-template.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
   protected startImport(): void {
-    const file = this.sourceFile();
-    if (!file || !this.activeCollections().some((row) => row.id === this.targetCollectionId))
+    const pasted = !this.sourceFile() && this.pastedText.trim() ? this.pastedSource() : null;
+    const file = this.sourceFile() ?? pasted;
+    if (
+      !file ||
+      this.busy() ||
+      !this.activeCollections().some((row) => row.id === this.targetCollectionId)
+    )
       return;
     const lowered = file.name.toLocaleLowerCase();
     if (!lowered.endsWith('.xlsx') && !lowered.endsWith('.csv') && !lowered.endsWith('.docx')) {
@@ -421,7 +456,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.error.set('');
     this.importNotice.set($localize`:@@importUploading:Uploading source to private quarantine…`);
     this.transfers
-      .createImport(this.targetCollectionId, file.name, this.delimiterMode)
+      .createImport(this.targetCollectionId, file.name, pasted ? 'tab' : this.delimiterMode)
       .pipe(
         switchMap((intent) =>
           this.transfers
@@ -516,7 +551,8 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.columnMappings.set(
       Array.from({ length: sheet.columns }, (_, index) => {
         const header = String(row[index]?.value ?? '').trim();
-        return { column: index + 1, header, target: this.suggestTarget(header) };
+        const samples = this.columnSamples(sheet, index);
+        return { column: index + 1, header, samples, target: this.suggestTarget(header, samples) };
       }),
     );
   }
@@ -525,10 +561,107 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.clearCatalogueChoices();
     this.clearRowOverrides();
     if (mapping.target === `custom-new:column-${mapping.column}`) {
-      this.customNames[mapping.target] ||= mapping.header || $localize`:@@customField:Custom field`;
-      this.customTypes[mapping.target] ||= 'text';
+      this.setCustomMapping(mapping);
     }
     this.invalidatePreviewReview();
+  }
+
+  protected preserveExtraColumns(): void {
+    const used = new Set(this.columnMappings().map((mapping) => mapping.target));
+    const columns = this.columnMappings().map((mapping) => {
+      if (mapping.target !== 'unresolved') return mapping;
+      const { name, type } = this.extraColumnDefinition(mapping);
+      const existing = this.definitions().find(
+        (definition) =>
+          definition.is_active &&
+          definition.name.normalize('NFKC').toLowerCase() ===
+            name.normalize('NFKC').toLowerCase() &&
+          (definition.value_type === type ||
+            (type === 'text' && this.samplesFit(definition, mapping.samples))) &&
+          !used.has(`custom:${definition.id}`),
+      );
+      const target = existing ? `custom:${existing.id}` : `custom-new:column-${mapping.column}`;
+      used.add(target);
+      const updated = { ...mapping, target };
+      if (!existing) this.setCustomMapping(updated);
+      return updated;
+    });
+    this.columnMappings.set(columns);
+    this.clearCatalogueChoices();
+    this.clearRowOverrides();
+    this.invalidatePreviewReview();
+  }
+
+  protected hasExtraColumns(): boolean {
+    return this.columnMappings().some((mapping) => mapping.target === 'unresolved');
+  }
+
+  protected changeCatalogueMode(mode: 'auto' | 'unlinked'): void {
+    if (this.busy()) return;
+    this.catalogueMode = mode;
+    for (const [row, choice] of Object.entries(this.catalogueChoices)) {
+      if (choice !== 'exclude') delete this.catalogueChoices[Number(row)];
+    }
+    this.submitMapping();
+  }
+
+  private setCustomMapping(mapping: ColumnMapping): void {
+    const { name, type } = this.extraColumnDefinition(mapping);
+    this.customNames[mapping.target] ||= name;
+    this.customTypes[mapping.target] ||= type;
+    if (type === 'select' || type === 'multi_select') {
+      const options = this.extraColumnOptions(mapping.header);
+      this.customOptions[mapping.target] ||= options.join('\n');
+    }
+  }
+
+  private extraColumnDefinition(mapping: ColumnMapping): {
+    name: string;
+    type: ImportMappingRequest['new_characteristics'][number]['value_type'];
+  } {
+    const header = mapping.header.replace(/^(?:Characteristic|Характеристика)\s+—\s+/iu, '');
+    const match = /^(.*?) \[OMA:(number|boolean|date|select|multi_select)(?::[^\]]*)?\]$/u.exec(
+      header,
+    );
+    return {
+      name: (
+        match?.[1] ||
+        header ||
+        `${$localize`:@@customField:Custom field`} ${mapping.column}`
+      ).slice(0, 100),
+      type: (match?.[2] ??
+        'text') as ImportMappingRequest['new_characteristics'][number]['value_type'],
+    };
+  }
+
+  private extraColumnOptions(header: string): string[] {
+    const match = / \[OMA:(?:select|multi_select):([^\]]+)\]$/u.exec(header);
+    if (!match) return [];
+    try {
+      const options: unknown = JSON.parse(decodeURIComponent(match[1]));
+      return Array.isArray(options)
+        ? options.filter((value): value is string => typeof value === 'string')
+        : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private samplesFit(definition: CharacteristicDefinition, samples: string[]): boolean {
+    switch (definition.value_type) {
+      case 'text':
+        return true;
+      case 'boolean':
+        return samples.every((sample) =>
+          /^(1(?:\.0)?|0(?:\.0)?|true|false|yes|no|да|нет)$/iu.test(sample),
+        );
+      case 'number':
+        return samples.every((sample) => /^[-+]?\d+(?:[.,]\d+)?$/u.test(sample));
+      case 'select':
+        return samples.every((sample) => definition.options?.includes(sample));
+      default:
+        return false;
+    }
   }
 
   protected submitMapping(): void {
@@ -602,6 +735,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       default_acquisition_type: this.defaultAcquisitionType,
       default_packaging_status: this.defaultPackagingStatus || null,
       skip_invalid_rows: this.skipInvalidRows,
+      catalogue_mode: this.catalogueMode,
       catalogue_decisions: Object.entries(this.catalogueChoices).map(([sourceRow, choice]) => ({
         source_row_number: Number(sourceRow),
         action: choice.startsWith('link:')
@@ -755,6 +889,12 @@ export class TransfersPage implements OnInit, OnDestroy {
       ITEM_NAME_REQUIRED: $localize`:@@issueNameRequired:Item name is required.`,
       DATE_UNRECOGNISED: $localize`:@@issueDate:Date needs a different mapping or source value.`,
       CATEGORY_VALUE_UNMAPPED: $localize`:@@issueCategory:Category value needs an explicit choice.`,
+      PRICE_REQUIRED: $localize`:@@transferIssuePriceRequired:Enter an amount with a currency.`,
+      PACKAGING_PRESENCE_INFERRED: $localize`:@@transferIssuePackagingInferred:Packaging presence was read from the source text.`,
+      PACKAGING_PRESENCE_UNCERTAIN: $localize`:@@transferIssuePackagingUncertain:Packaging presence is unknown. Review the source description or choose a default.`,
+      PACKAGING_DETAILS_REQUIRE_PRESENCE: $localize`:@@transferIssuePackagingDetails:Choose Present to enter the packaging kind or condition.`,
+      PACKAGING_KIND_INVALID: $localize`:@@transferIssuePackagingKind:Choose a supported packaging kind.`,
+      PACKAGING_CONDITION_INVALID: $localize`:@@transferIssuePackagingCondition:Choose a supported packaging condition.`,
       CURRENCY_REQUIRED: $localize`:@@issueCurrency:Currency is required with a price.`,
       BLANK_ROW_SKIPPED: $localize`:@@issueBlank:Blank row was skipped.`,
       DEFAULT_CURRENCY_APPLIED: $localize`:@@issueDefaultCurrency:Default currency was applied.`,
@@ -787,6 +927,29 @@ export class TransfersPage implements OnInit, OnDestroy {
       USER_VALUE_OVERRIDE_APPLIED: $localize`:@@issueUserValueOverride:Your explicit corrected value was applied to this preview.`,
     };
     return labels[code] ?? $localize`:@@unknownImportIssue:Unrecognised import issue`;
+  }
+
+  protected packagingStatus(row: ImportPreviewRow): string {
+    const section = row.normalized['packaging'];
+    return section &&
+      typeof section === 'object' &&
+      'status' in section &&
+      typeof section.status === 'string'
+      ? section.status
+      : '';
+  }
+
+  protected choosePackagingPresence(row: ImportPreviewRow, status: string): void {
+    if (this.busy() || !['present', 'none', 'unknown'].includes(status)) return;
+    const overrides = (this.rowOverrides[row.source_row_number] ??= {});
+    overrides['packaging.status'] = status;
+    this.submitMapping();
+  }
+
+  protected excludeSourceRow(row: ImportPreviewRow): void {
+    if (this.busy()) return;
+    this.catalogueChoices[row.source_row_number] = 'exclude';
+    this.submitMapping();
   }
 
   protected rowStatusLabel(row: ImportPreviewRow): string {
@@ -886,8 +1049,19 @@ export class TransfersPage implements OnInit, OnDestroy {
       for (const [field, fieldValue] of Object.entries(value as Record<string, unknown>)) {
         entries.push({
           label: `${this.normalizedSectionLabel(section)} · ${this.issueFieldLabel(`${section}.${field}`)}`,
-          value: this.normalizedValue(fieldValue),
+          value: this.normalizedFieldValue(`${section}.${field}`, fieldValue),
         });
+      }
+    }
+    const custom = row.normalized['custom'];
+    if (custom && typeof custom === 'object') {
+      for (const [target, fieldValue] of Object.entries(custom)) {
+        const mapping = this.columnMappings().find((column) => column.target === target);
+        const name =
+          this.customNames[target] ??
+          this.definitions().find((definition) => target === `custom:${definition.id}`)?.name ??
+          mapping?.header;
+        if (name) entries.push({ label: name, value: this.normalizedValue(fieldValue) });
       }
     }
     return entries;
@@ -899,6 +1073,36 @@ export class TransfersPage implements OnInit, OnDestroy {
       acquisition: $localize`:@@normalizedAcquisitionSection:Acquisition`,
       packaging: $localize`:@@normalizedPackagingSection:Packaging`,
     }[section];
+  }
+
+  private normalizedFieldValue(field: string, value: unknown): string {
+    const labels: Record<string, string> = {
+      'item.holding_role:collection': $localize`:@@collectionLabel:Collection`,
+      'item.holding_role:duplicate': $localize`:@@holdingDuplicate:Duplicate`,
+      'item.condition:mint': $localize`:@@conditionMint:Mint`,
+      'item.condition:excellent': $localize`:@@conditionExcellent:Excellent`,
+      'item.condition:good': $localize`:@@conditionGood:Good`,
+      'item.condition:fair': $localize`:@@conditionFair:Fair`,
+      'item.condition:poor': $localize`:@@conditionPoor:Poor`,
+      'item.condition:damaged': $localize`:@@conditionDamaged:Damaged`,
+      'item.condition:unknown': $localize`:@@conditionUnknown:Unknown`,
+      'item.condition:other': $localize`:@@conditionOther:Other`,
+      'packaging.status:present': $localize`:@@packagingPresent:Present`,
+      'packaging.status:none': $localize`:@@importPackagingNone:Absent`,
+      'packaging.status:unknown': $localize`:@@packagingUnknown:Unknown`,
+      'packaging.kind:original': $localize`:@@packagingKindOriginal:Original`,
+      'packaging.kind:replacement': $localize`:@@packagingKindReplacement:Replacement`,
+      'packaging.kind:unknown': $localize`:@@packagingUnknown:Unknown`,
+      'packaging.condition:normal': $localize`:@@packagingConditionNormal:Normal`,
+      'packaging.condition:damaged': $localize`:@@packagingConditionDamaged:Damaged`,
+      'packaging.condition:unknown': $localize`:@@packagingUnknown:Unknown`,
+      'acquisition.type:purchase': $localize`:@@purchaseType:Purchase`,
+      'acquisition.type:gift': $localize`:@@giftType:Gift`,
+      'acquisition.type:exchange': $localize`:@@exchangeType:Exchange`,
+      'acquisition.type:inheritance': $localize`:@@inheritanceType:Inheritance`,
+      'acquisition.type:other': $localize`:@@otherType:Other`,
+    };
+    return labels[`${field}:${String(value)}`] ?? this.normalizedValue(value);
   }
 
   protected normalizedValue(value: unknown): string {
@@ -1025,6 +1229,10 @@ export class TransfersPage implements OnInit, OnDestroy {
       'acquisition.price': $localize`:@@issueFieldAcquisitionPrice:Acquisition price`,
       'acquisition.currency': $localize`:@@issueFieldAcquisitionCurrency:Acquisition currency`,
       'acquisition.date': $localize`:@@issueFieldAcquisitionDate:Acquisition date`,
+
+      'packaging.kind': $localize`:@@packagingKind:Packaging kind`,
+      'packaging.condition': $localize`:@@packagingCondition:Packaging condition`,
+      'packaging.description': $localize`:@@packagingDescription:Packaging description`,
       'packaging.status': $localize`:@@issueFieldPackagingStatus:Packaging status`,
       'packaging.price': $localize`:@@issueFieldPackagingPrice:Packaging price`,
       'packaging.currency': $localize`:@@issueFieldPackagingCurrency:Packaging currency`,
@@ -1213,6 +1421,11 @@ export class TransfersPage implements OnInit, OnDestroy {
     if (job.mapping_revision > 0 && job.mapping) {
       this.restorePersistedMapping(job, sheet);
     } else {
+      this.defaultCurrency = '';
+      this.defaultAcquisitionType = 'purchase';
+      this.defaultPackagingStatus = '';
+      this.skipInvalidRows = false;
+      this.catalogueMode = 'auto';
       this.prepareColumns();
     }
     this.loadCollectionMetadata(job.target_collection_id);
@@ -1231,6 +1444,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       Array.from({ length: sheet.columns }, (_, index) => ({
         column: index + 1,
         header: String(row[index]?.value ?? '').trim(),
+        samples: this.columnSamples(sheet, index),
         target: targets.get(index + 1) ?? 'unresolved',
       })),
     );
@@ -1238,6 +1452,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.defaultAcquisitionType = persisted.default_acquisition_type ?? 'purchase';
     this.defaultPackagingStatus = persisted.default_packaging_status ?? '';
     this.skipInvalidRows = persisted.skip_invalid_rows ?? false;
+    this.catalogueMode = persisted.catalogue_mode ?? 'auto';
     for (const key of Object.keys(this.categoryChoices)) delete this.categoryChoices[key];
     for (const key of Object.keys(this.categoryNewNames)) delete this.categoryNewNames[key];
     for (const [source, choice] of Object.entries(persisted.category_values ?? {})) {
@@ -1314,12 +1529,35 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   private loadCollectionMetadata(collectionId: string): void {
+    const jobId = this.activeImport()?.id;
+    if (!jobId) return;
+    this.categories.set([]);
+    this.definitions.set([]);
+    const reportError = () => {
+      if (this.activeImport()?.id === jobId) {
+        this.error.set(
+          $localize`:@@transferMetadataError:Could not load categories or characteristics for this collection.`,
+        );
+      }
+    };
     this.collectionsApi
       .listCategories(collectionId)
-      .subscribe({ next: (rows) => this.categories.set(rows) });
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (rows) => {
+          if (this.activeImport()?.id === jobId) this.categories.set(rows);
+        },
+        error: reportError,
+      });
     this.collectionsApi
       .listDefinitions(collectionId)
-      .subscribe({ next: (rows) => this.definitions.set(rows) });
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (rows) => {
+          if (this.activeImport()?.id === jobId) this.definitions.set(rows);
+        },
+        error: reportError,
+      });
   }
 
   private watchImport(id: string, generation: number): void {
@@ -1593,22 +1831,83 @@ export class TransfersPage implements OnInit, OnDestroy {
     return ['awaiting_upload', 'uploaded', 'parsing', 'previewing', 'applying'].includes(status);
   }
 
-  private suggestTarget(header: string): string {
+  private columnSamples(sheet: ImportSheet, index: number): string[] {
+    return sheet.context
+      .slice(this.headerRow)
+      .map((row) => row[index])
+      .filter((cell) => cell && !cell.formula)
+      .map((cell) => String(cell.value ?? '').trim())
+      .filter(Boolean)
+      .slice(0, 3);
+  }
+
+  private suggestTarget(header: string, samples: string[]): string {
     const value = header.trim().toLocaleLowerCase();
+    if (
+      /^(номер|number)$/u.test(value) &&
+      samples.some((sample) => /^[\p{L}]{1,4}[- ]?\d{1,8}[\p{L}]?$/u.test(sample)) &&
+      samples.every((sample) => /^(?:[\p{L}]{1,4}[- ]?)?\d{1,8}[\p{L}]?$/u.test(sample))
+    ) {
+      return 'item.model_number';
+    }
     const suggestions: [RegExp, string][] = [
       [/^(name|item|model|модель|название)$/u, 'item.name'],
-      [/(manufacturer|maker|производитель)/u, 'item.model_manufacturer'],
-      [/(scale|масштаб)/u, 'item.scale'],
-      [/(colour|color|цвет)/u, 'item.colour'],
-      [/(article|артикул)/u, 'item.article_number'],
-      [/(issue|номер выпуска|выпуск серии)/u, 'item.issue_number'],
-      [/(production|год выпуска)/u, 'item.production_date'],
-      [/(purchase|acquisition|покупка модели)/u, 'acquisition.date'],
-      [/(seller|продавец модели)/u, 'acquisition.seller_name'],
-      [/(category|категория)/u, 'category'],
+      [
+        /^(model manufacturer|manufacturer|maker|производитель( модели)?)$/u,
+        'item.model_manufacturer',
+      ],
+      [/^(model number|номер модели)$/u, 'item.model_number'],
+      [/^(vehicle type|тип транспорта)$/u, 'item.vehicle_type'],
+      [/^(prototype brand|марка прототипа)$/u, 'item.prototype_brand'],
+      [/^(prototype model|модель прототипа)$/u, 'item.prototype_model'],
+      [/^(series|серия)$/u, 'item.series'],
+      [/^(scale|масштаб)$/u, 'item.scale'],
+      [/^(colour|color|цвет)$/u, 'item.colour'],
+      [/^(article( number)?|артикул)$/u, 'item.article_number'],
+      [
+        /^(issue( number)?|номер (журнального )?выпуска|выпуск серии|№ выпуска)$/u,
+        'item.issue_number',
+      ],
+      [
+        /^(production( date( \/ period)?)?|год выпуска|период производства|дата производства миниатюры)$/u,
+        'item.production_date',
+      ],
+      [/^(condition|состояние)$/u, 'item.condition'],
+      [/^(holding role|роль экземпляра)$/u, 'item.holding_role'],
+      [/^(description|описание)$/u, 'item.description'],
+      [/^(notes|private notes|особые отметки|личные заметки|заметки)$/u, 'item.private_notes'],
+      [
+        /^(purchase date|acquisition date|покупка модели|дата приобретения|дата покупки)$/u,
+        'acquisition.date',
+      ],
+      [
+        /^(acquisition type|purchase type|тип приобретения|способ приобретения)$/u,
+        'acquisition.type',
+      ],
+      [/^(seller|продавец( модели)?)$/u, 'acquisition.seller_name'],
+      [/^(source|источник)$/u, 'acquisition.source'],
+      [/^(acquisition price|purchase price|цена приобретения|цена покупки)$/u, 'acquisition.price'],
+      [
+        /^(acquisition currency|purchase currency|валюта( приобретения| покупки)?)$/u,
+        'acquisition.currency',
+      ],
+      [/^(acquisition notes|заметки о приобретении)$/u, 'acquisition.notes'],
+      [/^(category|collector category|категория)$/u, 'category'],
       [/^(tags?|теги)$/u, 'tags'],
-      [/(notes|особые отметки|заметки)/u, 'item.private_notes'],
-      [/(box|packaging|коробка)$/u, 'packaging.description'],
+      [/^(box|коробка)$/u, 'packaging.combined'],
+      [/^(packaging|packaging status|упаковка|наличие упаковки)$/u, 'packaging.status'],
+      [/^(packaging kind|тип упаковки)$/u, 'packaging.kind'],
+      [/^(packaging condition|состояние упаковки)$/u, 'packaging.condition'],
+      [/^(packaging description|описание упаковки)$/u, 'packaging.description'],
+      [
+        /^(packaging acquired( date)?|приобретение упаковки|дата приобретения упаковки)$/u,
+        'packaging.date',
+      ],
+      [/^(packaging price|цена упаковки)$/u, 'packaging.price'],
+      [/^(packaging currency|валюта упаковки)$/u, 'packaging.currency'],
+      [/^(packaging seller|продавец упаковки)$/u, 'packaging.seller_name'],
+      [/^(packaging source|источник упаковки)$/u, 'packaging.source'],
+      [/^(packaging notes|заметки об упаковке)$/u, 'packaging.notes'],
     ];
     return suggestions.find(([pattern]) => pattern.test(value))?.[1] ?? 'unresolved';
   }

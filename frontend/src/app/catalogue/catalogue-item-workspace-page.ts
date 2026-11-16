@@ -207,6 +207,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected articleNumber = '';
   protected issueNumber = '';
   protected prototypeModel = '';
+  protected prototypeProductionYears = '';
+  protected prototypeProductionYearsSource = '';
   protected colourName = '';
   protected releaseDate = '';
   protected displayOrder = 0;
@@ -1563,6 +1565,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.articleNumber = '';
     this.issueNumber = '';
     this.prototypeModel = '';
+    this.prototypeProductionYears = '';
+    this.prototypeProductionYearsSource = '';
     this.colourName = '';
     this.releaseDate = '';
     this.displayOrder = 0;
@@ -1896,6 +1900,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.articleNumber = record.article_number ?? '';
     this.issueNumber = record.issue_number ?? '';
     this.prototypeModel = record.prototype_model ?? '';
+    this.prototypeProductionYears = record.prototype_production_years ?? '';
+    this.prototypeProductionYearsSource = record.prototype_production_years_source ?? '';
     this.colourName = record.colour_name ?? '';
     this.releaseDate = record.release_date ?? '';
     this.displayOrder = record.display_order ?? 0;
@@ -1916,6 +1922,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       article_number: this.articleNumber.trim() || null,
       issue_number: this.issueNumber.trim() || null,
       prototype_model: this.prototypeModel.trim() || null,
+      prototype_production_years: this.prototypeProductionYears.trim() || null,
+      prototype_production_years_source: this.prototypeProductionYears.trim()
+        ? this.prototypeProductionYearsSource.trim() || null
+        : null,
       colour_name: this.colourName.trim() || null,
       release_date: this.releaseDate || null,
       display_order: this.displayOrder,

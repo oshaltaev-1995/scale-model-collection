@@ -35,6 +35,7 @@ export interface ImportMappingRequest {
   default_acquisition_type: 'purchase' | 'gift' | 'exchange' | 'inheritance' | 'other';
   default_packaging_status: 'present' | 'none' | 'unknown' | null;
   skip_invalid_rows: boolean;
+  catalogue_mode?: 'auto' | 'unlinked';
   catalogue_decisions: {
     source_row_number: number;
     action: 'auto' | 'link' | 'unlinked' | 'exclude';

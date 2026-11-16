@@ -25,7 +25,9 @@
     <div class="section-heading">
       <div>
         <h2 id="admin-users-heading" i18n="@@adminUsersTitle">Users</h2>
-        <p i18n="@@adminUsersSummary">{{ userTotal() }} accounts found</p>
+        @if (!loading()) {
+          <p i18n="@@adminUsersSummary">{{ userTotal() }} accounts found</p>
+        }
       </div>
       <form class="search-form" (ngSubmit)="findUsers()">
         <label for="admin-user-search" i18n="@@adminUserSearchLabel">Email or exact user ID</label>
@@ -46,104 +48,106 @@
     </div>
 
     @if (loading()) {
-      <p i18n="@@adminLoading">Loading administration data…</p>
+      <p role="status" i18n="@@adminLoading">Loading administration data…</p>
     } @else if (users().length === 0) {
       <p class="empty" i18n="@@adminNoUsers">No matching accounts.</p>
     } @else {
-      <div class="user-grid">
+      <div class="record-list">
         @for (user of users(); track user.id) {
-          <article class="user-card" [class.owner]="user.is_owner_admin">
-            <div class="user-identity">
-              <div>
-                <h3>{{ user.email }}</h3>
-                <code>{{ user.id }}</code>
-              </div>
+          <details class="user-card" [class.owner]="user.is_owner_admin">
+            <summary>
+              <strong class="record-label">{{ user.email }}</strong>
               <span class="status" [attr.data-status]="user.status">{{
                 statusLabel(user.status)
               }}</span>
-            </div>
-            <dl>
-              <div>
-                <dt i18n="@@adminEmailVerification">Email</dt>
-                <dd>
-                  @if (user.email_verified_at) {
-                    <span i18n="@@adminVerified">Verified</span>
-                    · {{ user.email_verified_at | date: 'medium' }}
-                  } @else {
-                    <span i18n="@@adminUnverified">Unverified</span>
-                  }
-                </dd>
-              </div>
-              <div>
-                <dt i18n="@@adminCreated">Created</dt>
-                <dd>{{ user.created_at | date: 'medium' }}</dd>
-              </div>
-            </dl>
+            </summary>
+            <div class="record-content">
+              <code>{{ user.id }}</code>
+              <dl>
+                <div>
+                  <dt i18n="@@adminEmailVerification">Email</dt>
+                  <dd>
+                    @if (user.email_verified_at) {
+                      <span i18n="@@adminVerified">Verified</span>
+                      · {{ user.email_verified_at | date: 'medium' }}
+                    } @else {
+                      <span i18n="@@adminUnverified">Unverified</span>
+                    }
+                  </dd>
+                </div>
+                <div>
+                  <dt i18n="@@adminCreated">Created</dt>
+                  <dd>{{ user.created_at | date: 'medium' }}</dd>
+                </div>
+              </dl>
 
-            <fieldset [disabled]="user.is_owner_admin || user.id === auth.user()?.id">
-              <legend i18n="@@adminCapabilities">Capabilities</legend>
-              @if (user.is_owner_admin) {
-                <p class="owner-note" i18n="@@adminOwnerProtected">
-                  Owner/Admin · protected host-managed capability
-                </p>
-              }
-              <label>
-                <input
-                  type="checkbox"
-                  [(ngModel)]="user.closed_alpha_participant"
-                  [ngModelOptions]="{ standalone: true }"
-                />
-                <span i18n="@@adminAlphaParticipant">Closed Alpha participant</span>
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  [(ngModel)]="user.is_catalogue_reviewer"
-                  [ngModelOptions]="{ standalone: true }"
-                />
-                <span i18n="@@adminCatalogueReviewer">Catalogue reviewer</span>
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  [(ngModel)]="user.is_community_moderator"
-                  [ngModelOptions]="{ standalone: true }"
-                />
-                <span i18n="@@adminCommunityModerator">Community moderator</span>
-              </label>
-            </fieldset>
-
-            <div class="card-actions">
-              <button
-                class="primary"
-                type="button"
-                (click)="saveRoles(user)"
-                [disabled]="
-                  pendingUserId() === user.id || user.is_owner_admin || user.id === auth.user()?.id
-                "
-                i18n="@@adminSaveCapabilities"
-              >
-                Save capabilities
-              </button>
-              <button
-                class="secondary"
-                type="button"
-                (click)="toggleStatus(user)"
-                [disabled]="
-                  pendingUserId() === user.id ||
-                  user.is_owner_admin ||
-                  user.id === auth.user()?.id ||
-                  (user.status === 'pending_verification' && !user.email_verified_at)
-                "
-              >
-                @if (user.status === 'disabled') {
-                  <span i18n="@@adminRestoreAccess">Restore access</span>
-                } @else {
-                  <span i18n="@@adminDisableAccess">Disable access</span>
+              <fieldset [disabled]="user.is_owner_admin || user.id === auth.user()?.id">
+                <legend i18n="@@adminCapabilities">Capabilities</legend>
+                @if (user.is_owner_admin) {
+                  <p class="owner-note" i18n="@@adminOwnerProtected">
+                    Owner/Admin · protected host-managed capability
+                  </p>
                 }
-              </button>
+                <label>
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="user.closed_alpha_participant"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <span i18n="@@adminAlphaParticipant">Closed Alpha participant</span>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="user.is_catalogue_reviewer"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <span i18n="@@adminCatalogueReviewer">Catalogue reviewer</span>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="user.is_community_moderator"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <span i18n="@@adminCommunityModerator">Community moderator</span>
+                </label>
+              </fieldset>
+
+              <div class="card-actions">
+                <button
+                  class="primary"
+                  type="button"
+                  (click)="saveRoles(user)"
+                  [disabled]="
+                    pendingUserId() === user.id ||
+                    user.is_owner_admin ||
+                    user.id === auth.user()?.id
+                  "
+                  i18n="@@adminSaveCapabilities"
+                >
+                  Save capabilities
+                </button>
+                <button
+                  class="secondary"
+                  type="button"
+                  (click)="toggleStatus(user)"
+                  [disabled]="
+                    pendingUserId() === user.id ||
+                    user.is_owner_admin ||
+                    user.id === auth.user()?.id ||
+                    (user.status === 'pending_verification' && !user.email_verified_at)
+                  "
+                >
+                  @if (user.status === 'disabled') {
+                    <span i18n="@@adminRestoreAccess">Restore access</span>
+                  } @else {
+                    <span i18n="@@adminDisableAccess">Disable access</span>
+                  }
+                </button>
+              </div>
             </div>
-          </article>
+          </details>
         }
       </div>
     }
@@ -152,7 +156,15 @@
   <section class="admin-section" aria-labelledby="admin-invitations-heading">
     <div class="section-heading">
       <div>
-        <h2 id="admin-invitations-heading" i18n="@@adminInvitationsTitle">Invitations</h2>
+        <div class="title-with-info">
+          <h2 id="admin-invitations-heading" i18n="@@adminInvitationsTitle">Invitations</h2>
+          <app-info-disclosure label="Invitations" i18n-label="@@adminInvitationsTitle">
+            <p i18n="@@adminInvitationPrivacy">
+              Invitation emails are converted to a one-way HMAC and are not stored. Existing records
+              can therefore be identified only by ID and state.
+            </p>
+          </app-info-disclosure>
+        </div>
         <p i18n="@@adminInvitationsSummary">{{ invitationTotal() }} invitation records</p>
       </div>
       <form class="invitation-form" (ngSubmit)="createInvitation()">
@@ -178,53 +190,50 @@
         </div>
       </form>
     </div>
-    <p class="privacy-note" i18n="@@adminInvitationPrivacy">
-      Invitation emails are converted to a one-way HMAC and are not stored. Existing records can
-      therefore be identified only by ID and state.
-    </p>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col" i18n="@@adminInvitationId">Invitation ID</th>
-            <th scope="col" i18n="@@adminInvitationState">State</th>
-            <th scope="col" i18n="@@adminInvitationCreatedAt">Created</th>
-            <th scope="col" i18n="@@adminInvitationAccount">Accepted account</th>
-            <th scope="col"><span class="sr-only" i18n="@@adminActions">Actions</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (invitation of invitations(); track invitation.id) {
-            <tr>
-              <td>
-                <code>{{ invitation.id }}</code>
-              </td>
-              <td>{{ invitationStateLabel(invitation.state) }}</td>
-              <td>{{ invitation.created_at | date: 'medium' }}</td>
-              <td>
-                <code>{{ invitation.accepted_user_id || '—' }}</code>
-              </td>
-              <td>
-                @if (invitation.state === 'active') {
-                  <button
-                    class="link-button"
-                    type="button"
-                    (click)="revokeInvitation(invitation)"
-                    [disabled]="pendingInvitationId() === invitation.id"
-                    i18n="@@adminRevokeInvitation"
-                  >
-                    Revoke
-                  </button>
-                }
-              </td>
-            </tr>
-          } @empty {
-            <tr class="empty-invitations">
-              <td colspan="5" i18n="@@adminNoInvitations">No invitations yet.</td>
-            </tr>
-          }
-        </tbody>
-      </table>
+    <div class="record-list">
+      @for (invitation of invitations(); track invitation.id) {
+        <details class="invitation-record">
+          <summary>
+            <strong class="record-label">{{ invitationStateLabel(invitation.state) }}</strong>
+            <time [attr.datetime]="invitation.created_at">{{
+              invitation.created_at | date: 'mediumDate'
+            }}</time>
+          </summary>
+          <div class="record-content">
+            <dl>
+              <div>
+                <dt i18n="@@adminInvitationId">Invitation ID</dt>
+                <dd>
+                  <code>{{ invitation.id }}</code>
+                </dd>
+              </div>
+              @if (invitation.accepted_user_id) {
+                <div>
+                  <dt i18n="@@adminInvitationAccount">Accepted account</dt>
+                  <dd>
+                    <code>{{ invitation.accepted_user_id }}</code>
+                  </dd>
+                </div>
+              }
+            </dl>
+            @if (invitation.state === 'active') {
+              <button
+                class="secondary"
+                type="button"
+                (click)="revokeInvitation(invitation)"
+                [disabled]="pendingInvitationId() === invitation.id"
+                i18n="@@adminRevokeInvitation"
+              >
+                Revoke
+              </button>
+            }
+          </div>
+        </details>
+      } @empty {
+        @if (!loading()) {
+          <p class="empty" i18n="@@adminNoInvitations">No invitations yet.</p>
+        }
+      }
     </div>
   </section>
 
@@ -235,24 +244,88 @@
         <p i18n="@@adminAuditSummary">{{ auditTotal() }} recorded actions</p>
       </div>
     </div>
-    <ol class="audit-list">
-      @for (event of auditEvents(); track event.id) {
+    <ol class="record-list audit-list" [attr.aria-busy]="auditLoading()">
+      @for (event of visibleAuditEvents(); track event.id) {
         <li>
-          <div>
-            <strong>{{ event.action }}</strong>
-            <time [attr.datetime]="event.created_at">{{ event.created_at | date: 'medium' }}</time>
-          </div>
-          <p>
-            <span i18n="@@adminAuditActor">Actor</span>:
-            <code>{{ event.actor_user_id || 'host' }}</code> ·
-            <span i18n="@@adminAuditTarget">Target</span>:
-            <code>{{ event.target_user_id || event.resource_id || '—' }}</code>
-          </p>
-          <pre>{{ event.metadata | json }}</pre>
+          <details>
+            <summary>
+              <strong class="record-label">{{ auditLabel(event.action) }}</strong>
+              <time [attr.datetime]="event.created_at">{{
+                event.created_at | date: 'medium'
+              }}</time>
+            </summary>
+            <div class="record-content">
+              <dl>
+                <div>
+                  <dt i18n="@@adminAuditActionCode">Action code</dt>
+                  <dd>
+                    <code>{{ event.action }}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt i18n="@@adminAuditActor">Actor</dt>
+                  <dd>
+                    <code>{{ event.actor_user_id || '—' }}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt i18n="@@adminAuditTarget">Target</dt>
+                  <dd>
+                    <code>{{ event.target_user_id || event.resource_id || '—' }}</code>
+                  </dd>
+                </div>
+              </dl>
+              <pre>{{ event.metadata | json }}</pre>
+            </div>
+          </details>
         </li>
       } @empty {
-        <li class="empty" i18n="@@adminNoAudit">No administrative actions recorded yet.</li>
+        @if (!loading()) {
+          <li class="empty" i18n="@@adminNoAudit">No administrative actions recorded yet.</li>
+        }
       }
     </ol>
+    @if (auditTotal() > 3) {
+      <div class="audit-actions">
+        @if (showAllAudit()) {
+          @if (auditPageCount() > 1) {
+            <button
+              type="button"
+              (click)="loadAuditPage(auditPage() - 1)"
+              [disabled]="auditLoading() || auditPage() <= 1"
+              i18n="@@previous"
+            >
+              Previous
+            </button>
+            <span>{{ auditPage() }} / {{ auditPageCount() }}</span>
+            <button
+              type="button"
+              (click)="loadAuditPage(auditPage() + 1)"
+              [disabled]="auditLoading() || auditPage() >= auditPageCount()"
+              i18n="@@next"
+            >
+              Next
+            </button>
+          }
+          <button
+            type="button"
+            (click)="toggleAudit()"
+            [disabled]="auditLoading()"
+            i18n="@@adminAuditShowRecent"
+          >
+            Show latest three
+          </button>
+        } @else {
+          <button
+            type="button"
+            (click)="toggleAudit()"
+            [disabled]="auditLoading()"
+            i18n="@@adminAuditShowAll"
+          >
+            Show all
+          </button>
+        }
+      </div>
+    }
   </section>
 </main>

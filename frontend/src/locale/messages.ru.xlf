@@ -6916,8 +6916,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueManageTitle" datatype="html">
-        <source>Catalogue management</source>
-        <target state="final">Управление каталогом</target>
+        <source>Catalogue records</source>
+        <target state="final">Записи каталога</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">5,6</context>
@@ -9328,8 +9328,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaHistoryTitle" datatype="html">
-        <source> Your submissions </source>
-        <target state="final"> Ваши отправленные изображения </target>
+        <source>My submissions</source>
+        <target state="final">Мои отправки</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">214,217</context>
@@ -9376,8 +9376,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaOpenSuitabilityReview" datatype="html">
-        <source> Continue in model workspace </source>
-        <target state="final">Продолжить в редакторе модели</target>
+        <source>Open in editor</source>
+        <target state="final">Открыть в редакторе</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">290,292</context>
@@ -9436,8 +9436,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationReviewTitle" datatype="html">
-        <source>Image review queue</source>
-        <target state="final">Очередь изображений</target>
+        <source>Review queue</source>
+        <target state="final">Очередь проверки</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">4,5</context>
@@ -9752,8 +9752,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationReviewEmptyTitle" datatype="html">
-        <source>No matching releases</source>
-        <target state="final">Подходящих выпусков нет</target>
+        <source>No matching models</source>
+        <target state="final">Нет подходящих моделей</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">366,367</context>
@@ -16571,8 +16571,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="communityProfileBody" datatype="html">
-        <source> Create your collector identity before sharing with the community. </source>
-        <target state="final"> Создайте профиль коллекционера, прежде чем публиковать материалы в сообществе. </target>
+        <source>Create a public profile to post and reply.</source>
+        <target state="final">Создайте публичный профиль, чтобы публиковать записи и отвечать.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
           <context context-type="linenumber">14,16</context>
@@ -29007,16 +29007,16 @@
         <target state="final">Загружаем изображение…</target>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueStatusFilter" datatype="html">
-        <source>Image status</source>
-        <target state="final">Статус изображения</target>
+        <source>Status</source>
+        <target state="final">Статус</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">292,293</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueAllStates" datatype="html">
-        <source>All image states</source>
-        <target state="final">Все статусы изображений</target>
+        <source>All statuses</source>
+        <target state="final">Все статусы</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">294,295</context>
@@ -32015,8 +32015,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaAuditEmptyBody" datatype="html">
-        <source> Clear a filter or choose another Catalogue scope. Models without images remain available in the Models view. </source>
-        <target state="final">Сбросьте фильтр или выберите другую область каталога. Модели без изображений доступны в разделе «Модели».</target>
+        <source>Change the filters or open the review queue for models without images.</source>
+        <target state="final">Измените фильтры или откройте очередь проверки для моделей без изображения.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
           <context context-type="linenumber">404,408</context>
@@ -34081,6 +34081,158 @@
           <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
           <context context-type="linenumber">608,610</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="itemTransferTemplateHeaders" datatype="html">
+        <source>Name,Model manufacturer,Series,Scale,Colour,Model number,Issue number,Article number,Production date,Condition,Acquisition type,Acquisition date,Acquisition price,Acquisition currency,Packaging,Packaging description</source>
+        <target state="final">Название,Производитель модели,Серия,Масштаб,Цвет,Номер модели,Номер выпуска,Артикул,Период производства,Состояние,Тип приобретения,Дата приобретения,Цена приобретения,Валюта приобретения,Упаковка,Описание упаковки</target>
+      </trans-unit>
+      <trans-unit id="itemTransferTemplateExample" datatype="html">
+        <source>Example car,Example manufacturer,,1:43,Blue,A2,009,,1976,Good,Gift,,,,Present,Original box</source>
+        <target state="final">Пример модели,Пример производителя,,1:43,Синий,А2,009,,1976,Хорошее,Подарок,,,,Есть,Оригинальная коробка</target>
+      </trans-unit>
+      <trans-unit id="transferIssuePriceRequired" datatype="html">
+        <source>Enter an amount with a currency.</source>
+        <target state="final">Укажите сумму вместе с валютой.</target>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingInferred" datatype="html">
+        <source>Packaging presence was read from the source text.</source>
+        <target state="final">Наличие упаковки определено по исходному тексту.</target>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingUncertain" datatype="html">
+        <source>Packaging presence is unknown. Review the source description or choose a default.</source>
+        <target state="final">Наличие упаковки неизвестно. Проверьте описание или выберите значение по умолчанию.</target>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingDetails" datatype="html">
+        <source>Choose Present to enter the packaging kind or condition.</source>
+        <target state="final">Выберите «Есть», чтобы указать тип или состояние упаковки.</target>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingKind" datatype="html">
+        <source>Choose a supported packaging kind.</source>
+        <target state="final">Выберите подходящий тип упаковки.</target>
+      </trans-unit>
+      <trans-unit id="transferIssuePackagingCondition" datatype="html">
+        <source>Choose a supported packaging condition.</source>
+        <target state="final">Выберите подходящее состояние упаковки.</target>
+      </trans-unit>
+      <trans-unit id="transferPreserveExtras" datatype="html">
+        <source>Keep extra columns</source>
+        <target state="final">Сохранить дополнительные столбцы</target>
+      </trans-unit>
+      <trans-unit id="transferCombinedPackaging" datatype="html">
+        <source>Packaging presence and description</source>
+        <target state="final">Наличие и описание упаковки</target>
+      </trans-unit>
+      <trans-unit id="transferFindCatalogueLinks" datatype="html">
+        <source>Find Catalogue matches</source>
+        <target state="final">Найти совпадения в каталоге</target>
+      </trans-unit>
+      <trans-unit id="transferImportWithoutCatalogue" datatype="html">
+        <source>Import without Catalogue links</source>
+        <target state="final">Импортировать без связи с каталогом</target>
+      </trans-unit>
+      <trans-unit id="transferPasteSource" datatype="html">
+        <source>Or paste a model list</source>
+        <target state="final">Или вставьте список моделей</target>
+      </trans-unit>
+      <trans-unit id="transferPastedFormat" datatype="html">
+        <source>Enter one model name per line. For tab-separated columns, put the headers on the first line.</source>
+        <target state="final">Введите по одному названию на строку. Для столбцов, разделённых табуляцией, введите заголовки в первой строке.</target>
+      </trans-unit>
+      <trans-unit id="transferTemplate" datatype="html">
+        <source>Download optional CSV template</source>
+        <target state="final">Скачать шаблон CSV</target>
+      </trans-unit>
+      <trans-unit id="transferExplicitExclusions" datatype="html">
+        <source>Excluded by you</source>
+        <target state="final">Исключены вами</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaQueueLenses" datatype="html">
+        <source>Review queue filters</source>
+        <target state="final">Фильтры очереди проверки</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaQueueByModel" datatype="html">
+        <source>By model</source>
+        <target state="final">По моделям</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaLibraryScope" datatype="html">
+        <source>Image library scope</source>
+        <target state="final">Раздел библиотеки</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaAvailableLibrary" datatype="html">
+        <source>All available images</source>
+        <target state="final">Все доступные изображения</target>
+      </trans-unit>
+      <trans-unit id="appsTitleDevices" datatype="html">
+        <source>on your devices</source>
+        <target state="final">на ваших устройствах</target>
+      </trans-unit>
+      <trans-unit id="adminAuditActionCode" datatype="html">
+        <source>Action code</source>
+        <target state="final">Код действия</target>
+      </trans-unit>
+      <trans-unit id="adminAuditShowRecent" datatype="html">
+        <source>Show latest three</source>
+        <target state="final">Показать последние три</target>
+      </trans-unit>
+      <trans-unit id="adminAuditShowAll" datatype="html">
+        <source>Show all</source>
+        <target state="final">Показать все</target>
+      </trans-unit>
+      <trans-unit id="adminAuditRolesUpdated" datatype="html">
+        <source>Capabilities updated</source>
+        <target state="final">Права обновлены</target>
+      </trans-unit>
+      <trans-unit id="adminAuditAccessUpdated" datatype="html">
+        <source>Account access updated</source>
+        <target state="final">Доступ к аккаунту изменён</target>
+      </trans-unit>
+      <trans-unit id="adminAuditInvitationGranted" datatype="html">
+        <source>Invitation created</source>
+        <target state="final">Приглашение создано</target>
+      </trans-unit>
+      <trans-unit id="adminAuditInvitationRevoked" datatype="html">
+        <source>Invitation revoked</source>
+        <target state="final">Приглашение отозвано</target>
+      </trans-unit>
+      <trans-unit id="adminAuditRoleGranted" datatype="html">
+        <source>Role granted</source>
+        <target state="final">Роль предоставлена</target>
+      </trans-unit>
+      <trans-unit id="adminAuditRoleRevoked" datatype="html">
+        <source>Role revoked</source>
+        <target state="final">Роль отозвана</target>
+      </trans-unit>
+      <trans-unit id="adminAuditUnknownAction" datatype="html">
+        <source>Administrative action</source>
+        <target state="final">Действие администратора</target>
+      </trans-unit>
+      <trans-unit id="catalogueCreateSeriesAction" datatype="html">
+        <source>Create series</source>
+        <target state="final">Создать серию</target>
+      </trans-unit>
+      <trans-unit id="catalogueTitleMediaWorkActive" datatype="html">
+        <source>Finish the active image upload or preparation before changing this title.</source>
+        <target state="final">Завершите текущую загрузку или подготовку изображения перед изменением названия.</target>
+      </trans-unit>
+      <trans-unit id="catalogueTitlePublicationChanged" datatype="html">
+        <source>The current image publication could not be preserved. Reload the record and check the published image.</source>
+        <target state="final">Не удалось сохранить действующую публикацию изображения. Обновите запись и проверьте изображение в каталоге.</target>
+      </trans-unit>
+      <trans-unit id="cataloguePrototypeYearsInvalid" datatype="html">
+        <source>Enter a year or a valid range, for example 1976 or 1976–1984. Enter a source only when years are filled in.</source>
+        <target state="final">Укажите год или диапазон, например 1976 или 1976–1984. Источник можно указать вместе с годами.</target>
+      </trans-unit>
+      <trans-unit id="cataloguePrototypeProductionYears" datatype="html">
+        <source>Prototype production years</source>
+        <target state="final">Годы выпуска прототипа</target>
+      </trans-unit>
+      <trans-unit id="cataloguePrototypeYearsSource" datatype="html">
+        <source>Source of prototype years</source>
+        <target state="final">Источник сведений о годах выпуска</target>
+      </trans-unit>
+      <trans-unit id="transferMetadataError" datatype="html">
+        <source>Could not load categories or characteristics for this collection.</source>
+        <target state="final">Не удалось загрузить категории или характеристики этой коллекции.</target>
       </trans-unit>
     </body>
   </file>

@@ -13,6 +13,21 @@
     </div>
   </header>
 
+  <div class="library-scope">
+    <a
+      routerLink="/catalogue/media-review"
+      [queryParams]="{ view: 'images' }"
+      i18n="@@catalogueMediaAvailableLibrary"
+      >All available images</a
+    >
+    <strong aria-current="page" i18n="@@catalogueMediaHistoryTitle">My submissions</strong>
+    @if (!catalogueItemId) {
+      <a routerLink="/catalogue/manage" i18n="@@catalogueMediaOpenRecords"
+        >Open Catalogue records</a
+      >
+    }
+  </div>
+
   @if (error()) {
     <p class="message error" role="alert">{{ error() }}</p>
   }
@@ -196,22 +211,10 @@
         </button>
       </form>
     </section>
-  } @else {
-    <section class="panel">
-      <h2 i18n="@@catalogueMediaChooseTargetTitle">Images for another model</h2>
-      <p i18n="@@catalogueMediaChooseTargetBody">
-        Open another model from Catalogue records to manage its images.
-      </p>
-      <a class="button-link" routerLink="/catalogue/manage" i18n="@@catalogueMediaOpenRecords"
-        >Open Catalogue records</a
-      >
-    </section>
   }
 
   <section class="panel" aria-labelledby="catalogue-media-history-heading">
-    <h2 id="catalogue-media-history-heading" i18n="@@catalogueMediaHistoryTitle">
-      Your submissions
-    </h2>
+    <h2 id="catalogue-media-history-heading" i18n="@@catalogueMediaHistoryTitle">My submissions</h2>
     @if (listError()) {
       <div class="message error" role="alert">
         <span>{{ listError() }}</span>
@@ -232,7 +235,31 @@
             } @else {
               <span class="no-image" i18n="@@catalogueSubmissionNoPreview">No preview</span>
             }
-            <h3>{{ row.target.name }}</h3>
+            <div class="submission-heading">
+              <h3>{{ row.target.name }}</h3>
+              @if (
+                row.rights_basis ||
+                (row.review_reason && row.status === 'approved') ||
+                canApprove(row)
+              ) {
+                <app-info-disclosure
+                  label="Technical details"
+                  i18n-label="@@catalogueIllustrationTechnicalDetails"
+                >
+                  @if (row.rights_basis) {
+                    <p>{{ rightsLabel(row.rights_basis) }}</p>
+                  }
+                  @if (row.review_reason && row.status === 'approved') {
+                    <p class="review-reason">{{ row.review_reason }}</p>
+                  }
+                  @if (canApprove(row)) {
+                    <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
+                      Withdraw submission
+                    </button>
+                  }
+                </app-info-disclosure>
+              }
+            </div>
             <span class="submission-maker">{{ row.target.manufacturer }}</span>
             <div class="submission-status">
               <span class="status" [attr.data-status]="row.status">{{
@@ -256,31 +283,15 @@
                 Exact bytes already exist for this Catalogue entry.
               </p>
             }
-            @if (
-              row.rights_basis ||
-              (row.review_reason && row.status === 'approved') ||
-              canApprove(row)
-            ) {
-              <div class="submission-details">
-                <app-info-disclosure
-                  label="Technical details"
-                  i18n-label="@@catalogueIllustrationTechnicalDetails"
-                >
-                  @if (row.rights_basis) {
-                    <p>{{ rightsLabel(row.rights_basis) }}</p>
-                  }
-                  @if (row.review_reason && row.status === 'approved') {
-                    <p class="review-reason">{{ row.review_reason }}</p>
-                  }
-                  @if (canApprove(row)) {
-                    <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
-                      Withdraw submission
-                    </button>
-                  }
-                </app-info-disclosure>
-              </div>
-            }
             <div class="submission-action">
+              <a
+                class="button-link"
+                [routerLink]="['/catalogue/manage/items', row.target.id]"
+                [queryParams]="{ candidate: row.id, return: '/catalogue/media' }"
+                i18n="@@catalogueMediaOpenSuitabilityReview"
+              >
+                Open in editor
+              </a>
               @if (canApprove(row)) {
                 <button
                   type="button"
@@ -299,15 +310,6 @@
                 >
                   Select this candidate
                 </button>
-              } @else if (row.is_selected) {
-                <a
-                  class="button-link"
-                  [routerLink]="['/catalogue/manage/items', row.target.id]"
-                  [queryParams]="{ candidate: row.id, return: '/catalogue/media' }"
-                  i18n="@@catalogueMediaOpenSuitabilityReview"
-                >
-                  Continue in model workspace
-                </a>
               } @else if (canWithdraw(row)) {
                 <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
                   Withdraw submission

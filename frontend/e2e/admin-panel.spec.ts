@@ -16,8 +16,23 @@ for (const locale of [
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${locale.origin}/admin`);
     await expect(page.getByRole('heading', { name: locale.heading })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'owner@example.com' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'participant@example.com' })).toBeVisible();
+    const primary = page.locator('.user-card.owner');
+    const ownerSummary = primary.locator('summary');
+    await expect(ownerSummary).toContainText('owner@example.com');
+    await expect(
+      page.locator('.user-card summary').filter({ hasText: 'participant@example.com' }),
+    ).toBeVisible();
+    await expect(primary).not.toHaveAttribute('open');
+    await ownerSummary.focus();
+    await page.keyboard.press('Enter');
+    await expect(primary).toHaveAttribute('open', '');
+    await expect(primary.locator('fieldset')).toHaveAttribute('disabled', '');
+    for (const control of await primary.locator('fieldset input, .card-actions button').all()) {
+      await expect(control).toBeDisabled();
+    }
+    await page.keyboard.press('Space');
+    await expect(primary).not.toHaveAttribute('open');
+    await expect(ownerSummary).toBeFocused();
     await expect(
       page.getByRole('link', { name: /Catalogue review|Проверка каталога/ }),
     ).toBeVisible();

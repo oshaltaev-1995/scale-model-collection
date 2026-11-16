@@ -20,18 +20,24 @@
   @include data.title-with-info;
 }
 
-.workspace-views {
-  display: grid;
+:is(.workspace-views, .workspace-lenses) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.35rem;
-  grid-template-columns: repeat(5, minmax(0, auto));
 }
 
-.workspace-views button {
+.workspace-lenses {
+  border-block-end: 1px solid var(--smc-border);
+  padding-block-end: 0.45rem;
+}
+
+:is(.workspace-views, .workspace-lenses) button {
   background: transparent;
   color: var(--smc-text-muted);
 }
 
-.workspace-views button[aria-current='page'] {
+:is(.workspace-views, .workspace-lenses) button:is([aria-current='page'], [aria-pressed='true']) {
   background: var(--smc-surface-subtle);
   color: var(--smc-text);
 }
@@ -43,7 +49,7 @@
 .review-tools {
   @include data.toolbar;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
 }
 
@@ -54,15 +60,11 @@
 }
 
 .quick-filter-fields {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
 }
 
 .advanced-filter-fields {
   grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
-}
-
-:is(.quick-filter-fields, .advanced-filter-fields) label > span {
-  min-block-size: 2.4em;
 }
 
 .advanced-filter-toggle {
@@ -345,16 +347,8 @@ button.danger {
 }
 
 @media (max-width: 72rem) {
-  .review-tools {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .quick-filter-fields {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-
   .advanced-filter-fields {
-    grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   }
 }
 
@@ -391,18 +385,9 @@ button.danger {
     font-size: clamp(1.65rem, 9vw, 2.2rem);
   }
 
-  .workspace-views {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .quick-filter-fields,
   .advanced-filter-fields {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .quick-filter-fields label > span,
-  .advanced-filter-fields label > span {
-    min-block-size: 0;
   }
 
   .advanced-filter-toggle {
@@ -420,7 +405,6 @@ button.danger {
     display: grid;
   }
 
-  .filter-actions,
   .decision-actions {
     align-items: stretch;
     flex-direction: column;

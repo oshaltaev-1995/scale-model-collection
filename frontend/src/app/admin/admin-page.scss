@@ -12,8 +12,8 @@
 
 .page-heading,
 .section-heading,
-.user-identity,
 .card-actions,
+.audit-actions,
 .queue-links,
 .search-form > div,
 .invitation-form > div {
@@ -28,14 +28,12 @@
 }
 
 .page-heading h1,
-.admin-section h2,
-.user-card h3 {
+.admin-section h2 {
   margin: 0;
 }
 
 .page-heading p,
-.section-heading p,
-.privacy-note {
+.section-heading p {
   color: var(--color-text-muted);
 }
 
@@ -55,33 +53,89 @@
   white-space: nowrap;
 }
 
-.admin-section,
-.user-card {
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-
 .admin-section {
-  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-lg);
+  background: var(--smc-surface);
+  box-shadow: var(--smc-shadow-soft);
+  min-width: 0;
+  padding: clamp(0.8rem, 2.4vw, 1.4rem);
 }
 
-.user-grid {
+.title-with-info {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.record-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
 }
 
-.user-card {
+.record-list details {
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-md);
+  min-width: 0;
+}
+
+.record-list .owner {
+  border-color: var(--smc-brass);
+}
+
+.record-list summary {
+  align-items: center;
+  cursor: pointer;
   display: grid;
-  gap: 1rem;
-  padding: 1rem;
+  gap: 0.35rem 0.65rem;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  list-style: none;
+  min-block-size: 2.75rem;
+  padding: 0.4rem 0.8rem;
 }
 
-.user-card.owner {
-  border-color: var(--color-accent, #c95737);
+.record-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.record-list summary::after {
+  border: solid currentColor;
+  border-width: 0 0.13rem 0.13rem 0;
+  block-size: 0.48rem;
+  content: '';
+  inline-size: 0.48rem;
+  margin: 0.05rem 0.1rem 0;
+  transform: rotate(45deg);
+}
+
+.record-list details[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+.record-label {
+  overflow-wrap: anywhere;
+}
+
+.record-list time {
+  color: var(--smc-text-muted);
+  font-size: var(--ov-text-sm);
+}
+
+.record-content {
+  align-items: start;
+  border-block-start: 1px solid var(--smc-border);
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+}
+
+.record-content > button {
+  justify-self: start;
 }
 
 code {
@@ -129,6 +183,7 @@ dd {
 
 fieldset {
   display: grid;
+  min-width: 0;
   gap: 0.6rem;
   margin: 0;
   padding: 0.8rem;
@@ -142,8 +197,7 @@ fieldset label {
   gap: 0.55rem;
 }
 
-.owner-note,
-.privacy-note {
+.owner-note {
   margin: 0;
   font-size: 0.9rem;
 }
@@ -169,59 +223,22 @@ input[type='email'] {
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
-.table-scroll {
-  overflow-x: auto;
-  margin-top: 1rem;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  padding: 0.75rem;
-  border-bottom: 1px solid var(--color-border);
-  text-align: left;
-  vertical-align: top;
-}
-
-.audit-list {
-  display: grid;
-  gap: 0.75rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.audit-list li {
-  padding: 0.85rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-}
-
-.audit-list li > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.audit-list p,
-.audit-list pre {
-  margin: 0.5rem 0 0;
+.audit-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-block-start: 0.5rem;
 }
 
 .audit-list pre {
-  overflow-x: auto;
+  font-size: var(--ov-text-xs);
+  margin: 0;
+  overflow-wrap: anywhere;
   white-space: pre-wrap;
-  font-size: 0.75rem;
 }
 
 @media (max-width: 48rem) {
   .page-heading,
   .section-heading,
-  .user-identity,
   .card-actions,
   .search-form > div,
   .invitation-form > div {
@@ -244,8 +261,25 @@ td {
   dl > div {
     grid-template-columns: 1fr;
   }
+}
 
-  .audit-list li > div {
-    flex-direction: column;
+@media (max-width: 29rem) {
+  .admin-page {
+    gap: 0.75rem;
+    padding: 0;
+  }
+
+  .audit-list summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .audit-list summary time {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .audit-list summary::after {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }

@@ -1872,9 +1872,12 @@
                             </span>
                           }
                           @case ('date') {
+                            @if (characteristicHistoricalDate(definition.id); as previousDate) {
+                              <small>{{ previousDate }}</small>
+                            }
                             <input
                               type="date"
-                              [ngModel]="values()[definition.id]"
+                              [ngModel]="characteristicDateInput(definition.id)"
                               (ngModelChange)="setValue(definition.id, $event)"
                               [name]="definition.id"
                               [attr.aria-labelledby]="'characteristic-' + definition.id"

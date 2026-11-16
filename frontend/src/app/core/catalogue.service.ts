@@ -100,6 +100,7 @@ export interface CatalogueItemReference {
   article_number: string | null;
   issue_number: string | null;
   prototype_model: string | null;
+  prototype_production_years?: string | null;
   colour_name: string | null;
   release_date: string | null;
   created_at: string;

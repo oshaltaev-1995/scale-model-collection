@@ -1,14 +1,21 @@
 import { DatePipe, JsonPipe } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
 
-import { AdminAuditEvent, AdminInvitation, AdminService, AdminUser } from '../core/admin.service';
+import {
+  AdminAuditEvent,
+  AdminAuditPage,
+  AdminInvitation,
+  AdminService,
+  AdminUser,
+} from '../core/admin.service';
 import { AuthService } from '../core/auth.service';
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [DatePipe, FormsModule, JsonPipe, RouterLink],
+  imports: [DatePipe, FormsModule, InfoDisclosure, JsonPipe, RouterLink],
   selector: 'app-admin-page',
   styleUrl: './admin-page.scss',
   templateUrl: './admin-page.html',
@@ -27,6 +34,16 @@ export class AdminPage implements OnInit {
   protected readonly userTotal = signal(0);
   protected readonly invitationTotal = signal(0);
   protected readonly auditTotal = signal(0);
+  protected readonly showAllAudit = signal(false);
+  protected readonly auditLoading = signal(false);
+  protected readonly auditPage = signal(1);
+  private readonly auditPageSize = signal(25);
+  protected readonly auditPageCount = computed(() =>
+    Math.max(1, Math.ceil(this.auditTotal() / this.auditPageSize())),
+  );
+  protected readonly visibleAuditEvents = computed(() =>
+    this.showAllAudit() ? this.auditEvents() : this.auditEvents().slice(0, 3),
+  );
   protected search = '';
   protected invitationEmail = '';
 
@@ -49,8 +66,7 @@ export class AdminPage implements OnInit {
           this.userTotal.set(users.total);
           this.invitations.set(invitations.invitations);
           this.invitationTotal.set(invitations.total);
-          this.auditEvents.set(audit.events);
-          this.auditTotal.set(audit.total);
+          this.applyAuditPage(audit);
         },
         error: (error) => this.error.set(this.admin.errorMessage(error)),
       });
@@ -183,17 +199,63 @@ export class AdminPage implements OnInit {
     return labels[state];
   }
 
+  protected auditLabel(action: string): string {
+    switch (action) {
+      case 'owner_admin.delegated_roles_updated':
+        return $localize`:@@adminAuditRolesUpdated:Capabilities updated`;
+      case 'owner_admin.user_status_updated':
+        return $localize`:@@adminAuditAccessUpdated:Account access updated`;
+      case 'owner_admin.invitation_granted':
+      case 'operator.closed_alpha.invitation_granted':
+        return $localize`:@@adminAuditInvitationGranted:Invitation created`;
+      case 'owner_admin.invitation_revoked':
+      case 'operator.closed_alpha.invitation_revoked':
+        return $localize`:@@adminAuditInvitationRevoked:Invitation revoked`;
+      default:
+        if (action.startsWith('operator.role.')) {
+          if (action.endsWith('_granted')) return $localize`:@@adminAuditRoleGranted:Role granted`;
+          if (action.endsWith('_revoked')) return $localize`:@@adminAuditRoleRevoked:Role revoked`;
+        }
+        return $localize`:@@adminAuditUnknownAction:Administrative action`;
+    }
+  }
+
+  protected toggleAudit(): void {
+    if (this.showAllAudit() && this.auditPage() > 1) {
+      this.loadAuditPage(1, false);
+    } else {
+      this.showAllAudit.update((show) => !show);
+    }
+  }
+
+  protected loadAuditPage(page: number, showAll = this.showAllAudit()): void {
+    if (this.auditLoading() || page < 1 || page > this.auditPageCount()) return;
+    this.auditLoading.set(true);
+    this.admin
+      .listAudit(page)
+      .pipe(finalize(() => this.auditLoading.set(false)))
+      .subscribe({
+        next: (response) => {
+          this.applyAuditPage(response);
+          this.showAllAudit.set(showAll);
+        },
+        error: (error) => this.error.set(this.admin.errorMessage(error)),
+      });
+  }
+
   private replaceUser(updated: AdminUser): void {
     this.users.update((rows) => rows.map((row) => (row.id === updated.id ? updated : row)));
   }
 
   private refreshAudit(): void {
-    this.admin.listAudit().subscribe({
-      next: (page) => {
-        this.auditEvents.set(page.events);
-        this.auditTotal.set(page.total);
-      },
-    });
+    this.loadAuditPage(1);
+  }
+
+  private applyAuditPage(page: AdminAuditPage): void {
+    this.auditEvents.set(page.events);
+    this.auditTotal.set(page.total);
+    this.auditPage.set(page.page);
+    this.auditPageSize.set(page.page_size);
   }
 
   private refreshInvitations(): void {

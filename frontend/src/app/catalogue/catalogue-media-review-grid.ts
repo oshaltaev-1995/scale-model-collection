@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 
 import {
   CatalogueIllustrationCandidateSource,
-  CatalogueIllustrationImageState,
   CatalogueIllustrationQueuePublicationState,
   CatalogueIllustrationReviewItem,
 } from '../core/catalogue-media.service';
@@ -49,7 +48,10 @@ export class CatalogueMediaReviewGrid {
       .join(' · ');
   }
 
-  protected imageStateLabel(state: CatalogueIllustrationImageState): string {
+  protected imageStateLabel(item: CatalogueIllustrationReviewItem): string {
+    if (item.candidate_status === 'awaiting_upload') {
+      return $localize`:@@catalogueMediaAuditAwaitingUpload:Awaiting upload`;
+    }
     return {
       no_image: $localize`:@@catalogueIllustrationQueueNoImage:No image`,
       processing: $localize`:@@catalogueIllustrationQueueProcessing:Processing`,
@@ -58,7 +60,7 @@ export class CatalogueMediaReviewGrid {
       published: $localize`:@@catalogueIllustrationQueuePublished:Published`,
       replacement: $localize`:@@catalogueIllustrationQueueReplacement:Replacement prepared`,
       failed: $localize`:@@catalogueIllustrationQueueFailed:Needs attention`,
-    }[state];
+    }[item.image_state];
   }
 
   protected candidateSourceLabel(source: CatalogueIllustrationCandidateSource | null): string {
@@ -92,22 +94,5 @@ export class CatalogueMediaReviewGrid {
       update_required: $localize`:@@catalogueIllustrationPublicationUpdateRequired:Publication needs review`,
       revoked: $localize`:@@catalogueIllustrationPublicationRevoked:Publication revoked`,
     }[state];
-  }
-
-  protected ownerActionLabel(item: CatalogueIllustrationReviewItem): string {
-    if (!item.owner_action_required) {
-      return item.image_state === 'processing'
-        ? $localize`:@@catalogueIllustrationActionWait:Wait for processing`
-        : $localize`:@@catalogueIllustrationActionComplete:No action required`;
-    }
-    return {
-      no_image: $localize`:@@catalogueIllustrationActionAdd:Add an image`,
-      processing: $localize`:@@catalogueIllustrationActionWait:Wait for processing`,
-      needs_review: $localize`:@@catalogueIllustrationActionReview:Review candidate`,
-      ready: $localize`:@@catalogueIllustrationActionPublish:Publish image`,
-      published: $localize`:@@catalogueIllustrationActionComplete:No action required`,
-      replacement: $localize`:@@catalogueIllustrationActionReviewReplacement:Review replacement`,
-      failed: $localize`:@@catalogueIllustrationActionResolve:Resolve media issue`,
-    }[item.image_state];
   }
 }

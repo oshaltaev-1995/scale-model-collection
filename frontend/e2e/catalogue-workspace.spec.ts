@@ -607,9 +607,7 @@ test('owner Catalogue tools and empty Wishlist stay bounded at desktop and mobil
       await page.addInitScript(() => localStorage.setItem('oma-verstas.theme', 'dark'));
 
     await page.goto(`${englishOrigin}/catalogue/manage`);
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Catalogue management' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Catalogue records' })).toBeVisible();
     await expect(page.locator('.record-list li')).toHaveCount(24);
     await expect(page.getByText('1042 records')).toBeVisible();
     await expect(page.getByText('Page 1 of 44')).toBeVisible();

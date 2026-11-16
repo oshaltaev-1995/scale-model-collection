@@ -211,6 +211,9 @@ test('Owner creates a draft, selects it, and edits it without publishing', async
     await expect(page.locator('.record-editor')).toContainText(/Draft/u);
     await expect(page.locator('.record-editor')).toContainText(/Version 1/u);
 
+    await page.getByRole('button', { name: 'Back to records' }).click();
+    await expect(page.locator('.record-list')).toBeVisible();
+    await expect(page.locator('.new-record')).toBeFocused();
     await page.locator('.record-list li button').filter({ hasText: 'R2A Browser Draft' }).click();
     await expectEditorFocusedAndVisible(page);
     await page.locator('#record-name-en').fill('R2A Browser Draft revised');
@@ -319,15 +322,15 @@ test('entity tabs remain keyboard-operable and visible at 320 pixels', async ({ 
     const manufacturers = page.locator('#catalogue-kind-manufacturers');
     const seriesTab = page.locator('#catalogue-kind-series');
     await items.focus();
-    await items.press('Home');
+    await items.press('End');
     await expect(manufacturers).toBeFocused();
     await expect(manufacturers).toHaveAttribute('aria-selected', 'true');
     await expectHorizontallyVisible(page, manufacturers);
-    await manufacturers.press('ArrowRight');
+    await manufacturers.press('ArrowLeft');
     await expect(seriesTab).toBeFocused();
     await expect(seriesTab).toHaveAttribute('aria-selected', 'true');
     await expectHorizontallyVisible(page, seriesTab);
-    await seriesTab.press('End');
+    await seriesTab.press('Home');
     await expect(items).toBeFocused();
     await expect(items).toHaveAttribute('aria-selected', 'true');
     await expectHorizontallyVisible(page, items);

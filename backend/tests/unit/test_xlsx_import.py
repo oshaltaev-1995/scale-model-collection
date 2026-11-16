@@ -697,3 +697,68 @@ def test_tag_invalid_and_assignment_limit_are_blocking(tmp_path: Path, settings:
     assert preview.rows[0].issues[0]["code"] == "TAG_INVALID"
     assert preview.rows[1].status == "error"
     assert any(issue["code"] == "TAG_LIMIT_EXCEEDED" for issue in preview.rows[1].issues)
+
+
+def test_shared_money_and_packaging_rules_are_visible_before_apply(
+    tmp_path: Path, settings: Settings
+) -> None:
+    path = tmp_path / "shared-rules.csv"
+    path.write_text(
+        "Name,Amount,Currency,Box,Flag\n"
+        "Currency alone,,RUB,,\n"
+        "Excess scale,0.00001,EUR,,\n"
+        + "Excess magnitude,1e999999,EUR,,\n"
+        + "None,,,,\n"
+        + "Explicit zero,0,RUB,коробка с надписью,false\n"
+        + "Replacement,,,репринт с надписью,\n",
+        encoding="utf-8",
+    )
+    inspected = inspect_csv(path, settings, delimiter_mode="comma")
+    preview = build_preview(
+        path,
+        sheet_name="CSV",
+        header_row=1,
+        mapping={
+            "csv_delimiter": "comma",
+            "columns": [
+                {"column": 1, "target": "item.name"},
+                {"column": 2, "target": "acquisition.price"},
+                {"column": 3, "target": "acquisition.currency"},
+                {"column": 4, "target": "packaging.combined"},
+                {"column": 5, "target": "custom-new:flag"},
+            ],
+            "custom_types": {"custom-new:flag": {"value_type": "boolean"}},
+            "row_overrides": [
+                {"source_row_number": 6, "target": "packaging.status", "value": "present"}
+            ],
+        },
+        inspected=inspected,
+        settings=settings,
+    )
+    rows = preview.rows
+    assert [row.status for row in rows] == [
+        "error",
+        "error",
+        "error",
+        "ready",
+        "warning",
+        "warning",
+    ]
+    assert rows[0].issues[0]["code"] == "PRICE_REQUIRED"
+    assert rows[1].issues[0]["code"] == rows[2].issues[0]["code"] == "MONEY_INVALID"
+    assert rows[3].normalized == {"item": {"name": "None", "holding_role": "collection"}}
+    assert rows[4].normalized["custom"] == {"custom-new:flag": False}
+    assert rows[4].normalized["acquisition"] == {
+        "price": "0",
+        "currency": "RUB",
+        "type": "purchase",
+    }
+    assert rows[4].normalized["packaging"] == {
+        "status": "present",
+        "description": "коробка с надписью",
+    }
+    assert rows[5].normalized["packaging"] == {
+        "status": "present",
+        "kind": "replacement",
+        "description": "репринт с надписью",
+    }

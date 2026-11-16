@@ -1,7 +1,7 @@
 """Phase 2 collection, personal-item, acquisition, packaging, and characteristic API."""
 
 from datetime import date, datetime
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
@@ -49,13 +49,21 @@ from scale_model_collection.personal_item_query import (
     query_owner_items,
     resolve_collection_scope,
 )
+from scale_model_collection.personal_item_values import (
+    HistoricalDate as HistoricalDate,
+)
+from scale_model_collection.personal_item_values import (
+    MoneyAmount,
+    validate_amount_currency,
+    validate_packaging_details,
+    validated_characteristic_value,
+)
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage
 from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT
 
 router = APIRouter(prefix="/api/v1", tags=["collections"])
 
-DatePrecisionValue = Literal["exact_day", "month", "year", "range", "approximate", "unknown"]
 ConditionValue = Literal["mint", "excellent", "good", "fair", "poor", "damaged", "unknown", "other"]
 CharacteristicType = Literal["text", "number", "boolean", "date", "select", "multi_select"]
 PackagingPresenceValue = Literal["present", "none", "unknown"]
@@ -110,49 +118,6 @@ def _normalized_text_filter(column: Any, value: str | None) -> ColumnElement[boo
     if not value or not (cleaned := value.strip()):
         return None
     return func.lower(func.btrim(column)) == cleaned.lower()
-
-
-class HistoricalDate(StrictRequest):
-    start: date | None = None
-    end: date | None = None
-    precision: DatePrecisionValue
-    display_text: str | None = Field(default=None, max_length=160)
-
-    @field_validator("display_text")
-    @classmethod
-    def clean_display(cls, value: str | None) -> str | None:
-        return _clean_optional(value)
-
-    @model_validator(mode="after")
-    def validate_boundaries(self) -> HistoricalDate:
-        if self.end is not None and self.start is None:
-            raise ValueError("end requires start")
-        if self.start is not None and self.end is not None and self.end < self.start:
-            raise ValueError("end must not precede start")
-        if self.precision == "unknown":
-            if self.start is not None or self.end is not None:
-                raise ValueError("unknown dates cannot have boundaries")
-            return self
-        if self.start is None:
-            raise ValueError("known dates require a start boundary")
-        if self.precision == "exact_day" and self.end not in {None, self.start}:
-            raise ValueError("exact dates have one day")
-        if self.precision == "month":
-            if self.start.day != 1 or self.end is None:
-                raise ValueError("month requires first and last day boundaries")
-            next_month = date(self.end.year + (self.end.month == 12), (self.end.month % 12) + 1, 1)
-            if self.end != next_month.fromordinal(next_month.toordinal() - 1):
-                raise ValueError("month end is not canonical")
-        if self.precision == "year":
-            if self.end is None or self.start != date(self.start.year, 1, 1):
-                raise ValueError("year requires January 1 and December 31 boundaries")
-            if self.end != date(self.start.year, 12, 31):
-                raise ValueError("year boundaries must be in one calendar year")
-        if self.precision == "range" and self.end is None:
-            raise ValueError("range requires both boundaries")
-        if self.precision == "approximate" and not self.display_text:
-            raise ValueError("approximate dates require display text")
-        return self
 
 
 class CollectionCreate(StrictRequest):
@@ -412,7 +377,7 @@ class AcquisitionWrite(StrictRequest):
     date: HistoricalDate | None = None
     seller_name: str | None = Field(default=None, max_length=200)
     source: str | None = Field(default=None, max_length=300)
-    price: Decimal | None = Field(default=None, ge=0, max_digits=20, decimal_places=4)
+    price: MoneyAmount | None = None
     currency: str | None = Field(default=None, min_length=3, max_length=3)
     notes: str | None = Field(default=None, max_length=50_000)
 
@@ -423,10 +388,7 @@ class AcquisitionWrite(StrictRequest):
 
     @model_validator(mode="after")
     def validate_money(self) -> AcquisitionWrite:
-        if (self.price is None) != (self.currency is None):
-            raise ValueError("price and currency must be supplied together")
-        if self.currency:
-            self.currency = self.currency.upper()
+        self.currency = validate_amount_currency(self.price, self.currency)
         return self
 
 
@@ -443,7 +405,7 @@ class PackagingWrite(StrictRequest):
     acquired_date: HistoricalDate | None = None
     seller_name: str | None = Field(default=None, max_length=200)
     source: str | None = Field(default=None, max_length=300)
-    acquisition_price: Decimal | None = Field(default=None, ge=0, max_digits=20, decimal_places=4)
+    acquisition_price: MoneyAmount | None = None
     currency: str | None = Field(default=None, min_length=3, max_length=3)
     notes: str | None = Field(default=None, max_length=50_000)
 
@@ -454,12 +416,8 @@ class PackagingWrite(StrictRequest):
 
     @model_validator(mode="after")
     def validate_money(self) -> PackagingWrite:
-        if (self.acquisition_price is None) != (self.currency is None):
-            raise ValueError("price and currency must be supplied together")
-        if self.currency:
-            self.currency = self.currency.upper()
-        if self.presence != "present" and (self.kind != "unknown" or self.condition != "unknown"):
-            raise ValueError("kind and condition must be unknown unless packaging is present")
+        self.currency = validate_amount_currency(self.acquisition_price, self.currency)
+        validate_packaging_details(self.presence, self.kind, self.condition)
         return self
 
 
@@ -1703,41 +1661,6 @@ async def void_packaging(
     return _packaging_response(row, _current_packaging_id(rows))
 
 
-def _validated_characteristic_value(definition: CharacteristicDefinition, raw: Any) -> object:
-    if definition.value_type == "text":
-        if not isinstance(raw, str) or not raw.strip() or len(raw) > 50_000:
-            raise ValueError
-        return raw.strip()
-    if definition.value_type == "number":
-        if isinstance(raw, bool) or not isinstance(raw, (str, int)):
-            raise ValueError
-        try:
-            value = Decimal(str(raw))
-        except InvalidOperation as exc:
-            raise ValueError from exc
-        if not value.is_finite() or len(value.as_tuple().digits) > 30:
-            raise ValueError
-        return format(value, "f")
-    if definition.value_type == "boolean":
-        if not isinstance(raw, bool):
-            raise ValueError
-        return raw
-    if definition.value_type == "date":
-        return HistoricalDate.model_validate(raw).model_dump(mode="json")
-    options = definition.options_json or []
-    if definition.value_type == "select":
-        if not isinstance(raw, str) or raw not in options:
-            raise ValueError
-        return raw
-    if (
-        not isinstance(raw, list)
-        or any(not isinstance(value, str) or value not in options for value in raw)
-        or len(set(raw)) != len(raw)
-    ):
-        raise ValueError
-    return raw
-
-
 @router.get("/items/{item_id}/characteristics", response_model=list[CharacteristicValueResponse])
 async def get_characteristic_values(
     item_id: UUID, auth: CurrentAuth, session: DBSession
@@ -1787,8 +1710,9 @@ async def put_characteristic_values(
         normalized: list[tuple[UUID, object]] = []
         for supplied in payload.values:
             try:
-                value = _validated_characteristic_value(
-                    by_id[supplied.definition_id], supplied.value
+                definition = by_id[supplied.definition_id]
+                value = validated_characteristic_value(
+                    definition.value_type, supplied.value, definition.options_json
                 )
             except (ValueError, TypeError) as exc:
                 raise auth_error(

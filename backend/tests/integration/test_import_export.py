@@ -3929,3 +3929,306 @@ async def test_completed_import_preview_reports_expired_row_detail_without_losin
     assert completed["summary"]["source_rows"] == 166
     assert completed["summary"]["applied"] == 61
     assert completed["summary"]["source_retained"] is False
+
+
+@pytest.mark.integration
+async def test_readable_xlsx_replays_imported_and_manual_item_fields(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "mila-transfer@example.com")
+    original = (await client.get("/api/v1/collections")).json()[0]["id"]
+    replay = (
+        await client.post("/api/v1/collections", headers=headers, json={"name": "Replay"})
+    ).json()["id"]
+    field_targets = {
+        "Название": "item.name",
+        "Номер модели": "item.model_number",
+        "Номер выпуска": "item.issue_number",
+        "Период производства": "item.production_date",
+        "Состояние": "item.condition",
+        "Роль экземпляра": "item.holding_role",
+        "Тип приобретения": "acquisition.type",
+        "Валюта приобретения": "acquisition.currency",
+        "Цена приобретения": "acquisition.price",
+        "Упаковка": "packaging.status",
+        "Тип упаковки": "packaging.kind",
+        "Состояние упаковки": "packaging.condition",
+        "Описание упаковки": "packaging.description",
+        "Характеристика — Flag [OMA:boolean]": "custom-new:flag",
+        "Характеристика — Historical [OMA:date]": "custom-new:historical",
+        "Характеристика — Edition": "custom-new:edition",
+        "Характеристика — Material [OMA:multi_select:%5B%22Metal%22%2C%22Glass%22%5D]": "custom-new:material",
+    }
+    definitions = [
+        {"key": "flag", "name": "Flag", "value_type": "boolean"},
+        {"key": "historical", "name": "Historical", "value_type": "date"},
+        {"key": "edition", "name": "Edition", "value_type": "text"},
+        {
+            "key": "material",
+            "name": "Material",
+            "value_type": "multi_select",
+            "options": ["Metal", "Glass"],
+        },
+    ]
+
+    async def import_file(
+        filename: str,
+        contents: bytes,
+        target: str,
+        mapping: dict[str, object],
+    ) -> list[dict[str, object]]:
+        response = await client.post(
+            "/api/v1/imports",
+            headers=headers,
+            json={"filename": filename, "target_collection_id": target},
+        )
+        assert response.status_code == 201, response.text
+        intent = response.json()
+        import_id = intent["job"]["id"]
+        url = f"/api/v1/imports/{import_id}"
+        storage.objects[intent["upload"]["fields"]["key"]] = contents
+        assert (await client.post(f"{url}/finalize", headers=headers)).status_code == 200
+        assert (
+            await _run_until(
+                database, settings, storage, ImportJob, import_id, {"mapping_required", "failed"}
+            )
+            == "mapping_required"
+        )
+        status = (await client.get(url)).json()
+        sheet = status["sheets"][0]
+        header_row = sheet["suggested_header_row"]
+        response = await client.put(
+            f"{url}/mapping",
+            headers=headers,
+            json={
+                "sheet_name": sheet["name"],
+                "header_row": header_row,
+                "columns": [
+                    {"column": i, "target": mapping.get(cell["value"], "ignore")}
+                    for i, cell in enumerate(sheet["context"][header_row - 1], start=1)
+                ],
+                "new_characteristics": definitions,
+                "catalogue_mode": "unlinked",
+            },
+        )
+        assert response.status_code == 200, response.text
+        assert (
+            await _run_until(
+                database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}
+            )
+            == "ready_to_apply"
+        )
+        status = (await client.get(url)).json()
+        rows = (await client.get(f"{url}/preview")).json()["rows"]
+        assert len(rows) == status["summary"]["catalogue_unlinked"]
+        assert all(row["status"] in {"ready", "warning"} for row in rows), rows
+        decision = {"preview_hash": status["summary"]["preview_hash"]}
+        assert (
+            await client.post(f"{url}/approve", headers=headers, json=decision)
+        ).status_code == 200
+        assert (
+            await client.post(f"{url}/apply", headers=headers, json=decision)
+        ).status_code == 200
+        assert (
+            await _run_until(
+                database, settings, storage, ImportJob, import_id, {"completed", "failed"}
+            )
+            == "completed"
+        )
+        return rows
+
+    source_map = {
+        "Name": "item.name",
+        "Number": "item.model_number",
+        "Issue number": "item.issue_number",
+        "Production": "item.production_date",
+        "Condition": "item.condition",
+        "Holding role": "item.holding_role",
+        "Type": "acquisition.type",
+        "Amount": "acquisition.price",
+        "Currency": "acquisition.currency",
+        "Коробка": "packaging.combined",
+        "Flag": "custom-new:flag",
+        "Historical": "custom-new:historical",
+        "Edition": "custom-new:edition",
+        "Material": "custom-new:material",
+        "Exact Catalogue ID": "catalogue.id",
+    }
+    workbook = BytesIO()
+    spreadsheet = xlsxwriter.Workbook(workbook, {"in_memory": True})
+    sheet = spreadsheet.add_worksheet("Models")
+    sheet.write_row(0, 0, list(source_map))
+    sheet.write_row(
+        1,
+        0,
+        [
+            "Imported gift",
+            "А2",
+            "009",
+            "1976",
+            "Хорошее",
+            "Дубликат",
+            "Подарок",
+            "0",
+            "RUB",
+            "оригинал: картон",
+            None,
+            "октябрь 1976 г.",
+            "0012",
+            '["Metal","Glass"]',
+            "not a UUID",
+        ],
+    )
+    sheet.write_row(
+        2,
+        0,
+        [
+            "Imported exchange",
+            "007",
+            "001",
+            "середина 1976 г.",
+            "Excellent",
+            "Collection",
+            "Exchange",
+            "2.2500",
+            "EUR",
+            "нет",
+            False,
+        ],
+    )
+    sheet.write_row(
+        3,
+        0,
+        [
+            "Unknown price and box",
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            "Описание без статуса",
+        ],
+    )
+    sheet.write_row(4, 0, ["Item name only"])
+    spreadsheet.close()
+    first = await import_file("models.xlsx", workbook.getvalue(), original, source_map)
+    assert first[0]["normalized"]["catalogue_match"]["state"] == "unlinked"
+    assert first[0]["normalized"]["acquisition"]["price"] == "0"
+    assert first[0]["normalized"]["packaging"] == {
+        "status": "present",
+        "kind": "original",
+        "description": "оригинал: картон",
+    }
+    assert first[2]["normalized"]["packaging"]["status"] == "unknown"
+
+    async def by_name(collection: str) -> dict[str, dict[str, object]]:
+        result = await client.get(f"/api/v1/collections/{collection}/items")
+        assert result.status_code == 200, result.text
+        return {item["name"]: item for item in result.json()["items"]}
+
+    imported = (await by_name(original))["Imported gift"]
+    def_ids = {
+        row["name"]: row["id"]
+        for row in (await client.get(f"/api/v1/collections/{original}/characteristics")).json()
+    }
+    existing = (await client.get(f"/api/v1/items/{imported['id']}/characteristics")).json()
+    assert "Flag" in def_ids and all(row["definition_id"] != def_ids["Flag"] for row in existing)
+    for row in existing:
+        if row["definition_id"] == def_ids["Edition"]:
+            row["value"] = "0007"
+    amended = await client.put(
+        f"/api/v1/items/{imported['id']}/characteristics",
+        headers=headers,
+        json={"values": existing},
+    )
+    assert amended.status_code == 200, amended.text
+
+    created = await client.post(
+        f"/api/v1/collections/{original}/items",
+        headers=headers,
+        json={
+            "name": "Manual car",
+            "model_number": "0002",
+            "condition": "fair",
+            "production_date": {
+                "start": "1976-05-01",
+                "end": "1976-08-30",
+                "precision": "approximate",
+                "display_text": "ручная подпись",
+            },
+        },
+    )
+    assert created.status_code == 201, created.text
+    item_id = created.json()["id"]
+    packaging = await client.post(
+        f"/api/v1/items/{item_id}/packaging",
+        headers=headers,
+        json={"presence": "present", "kind": "replacement", "condition": "damaged"},
+    )
+    assert packaging.status_code == 201, packaging.text
+    for locale in ("ru", "en"):
+        export = await client.post(
+            "/api/v1/exports",
+            headers=headers,
+            json={
+                "scope": "collection",
+                "collection_id": original,
+                "output_kind": "readable_xlsx",
+                "locale": locale,
+            },
+        )
+        assert export.status_code == 201, export.text
+        export_id = export.json()["id"]
+        assert (
+            await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
+            == "ready"
+        )
+        content = next(
+            body
+            for key, body in storage.objects.items()
+            if key.endswith(f"{export_id}/collection-readable.xlsx")
+        )
+        if locale == "ru":
+            await import_file("replay.xlsx", content, replay, field_targets)
+        else:
+            # The same replay creates fresh physical Items and must reuse existing definitions.
+            break
+
+    before, after = await by_name(original), await by_name(replay)
+    assert set(before) == set(after)
+    for name, item in before.items():
+        other = after[name]
+        for field in (
+            "name",
+            "model_number",
+            "issue_number",
+            "condition",
+            "holding_role",
+            "production_date",
+        ):
+            assert item[field] == other[field], (name, field, item[field], other[field])
+        for suffix in ("acquisition", "packaging/current"):
+            left = (await client.get(f"/api/v1/items/{item['id']}/{suffix}")).json()
+            right = (await client.get(f"/api/v1/items/{other['id']}/{suffix}")).json()
+            irrelevant = {"id", "collection_item_id", "created_at", "updated_at"}
+            assert ({k: v for k, v in left.items() if k not in irrelevant} if left else None) == (
+                {k: v for k, v in right.items() if k not in irrelevant} if right else None
+            ), (name, suffix)
+
+        async def values(collection: str, item_id: object) -> dict[str, object]:
+            names = {
+                row["id"]: row["name"]
+                for row in (
+                    await client.get(f"/api/v1/collections/{collection}/characteristics")
+                ).json()
+            }
+            return {
+                names[row["definition_id"]]: row["value"]
+                for row in (await client.get(f"/api/v1/items/{item_id}/characteristics")).json()
+            }
+
+        assert await values(original, item["id"]) == await values(replay, other["id"])

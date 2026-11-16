@@ -11,9 +11,11 @@ from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import xlsxwriter  # type: ignore[import-untyped]
+from pydantic import ValidationError
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -48,8 +50,10 @@ from scale_model_collection.models import (
     Valuation,
     WishlistItem,
 )
+from scale_model_collection.personal_item_values import HistoricalDate, readable_label
 from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import ObjectStorage, StorageNotFound
+from scale_model_collection.xlsx_import import _historical_date
 
 EXPORT_FORMAT_VERSION = "1.3"
 XLSX_MAX_CELL_CHARACTERS = 32_767
@@ -570,81 +574,33 @@ def _write_workbook(path: Path, tables: dict[str, list[dict[str, object]]]) -> N
 def _display_date(row: dict[str, object] | None, prefix: str) -> str:
     if row is None:
         return ""
-    display = row.get(f"{prefix}_display_text")
-    if display:
-        return str(display)
-    start = row.get(f"{prefix}_start")
-    end = row.get(f"{prefix}_end")
-    if start and end and start != end:
-        return f"{start} – {end}"
-    return str(start or "")
-
-
-def _human_code(locale: str, group: str, value: object) -> str:
-    codes = {
-        "condition": {
-            "mint": ("Mint", "Идеальное"),
-            "excellent": ("Excellent", "Отличное"),
-            "good": ("Good", "Хорошее"),
-            "fair": ("Fair", "Удовлетворительное"),
-            "poor": ("Poor", "Плохое"),
-            "damaged": ("Damaged", "Повреждённое"),
-            "unknown": ("Unknown", "Неизвестно"),
-            "other": ("Other", "Другое"),
-        },
-        "packaging": {
-            "present": ("Present", "Есть"),
-            "none": ("None", "Нет"),
-            "unknown": ("Unknown", "Неизвестно"),
-        },
-        "packaging_kind": {
-            "original": ("Original", "Оригинальная"),
-            "replacement": ("Replacement", "Заменяющая"),
-            "unknown": ("Unknown", "Неизвестно"),
-        },
-        "packaging_condition": {
-            "normal": ("Normal", "Обычное"),
-            "damaged": ("Damaged", "Повреждённое"),
-            "unknown": ("Unknown", "Неизвестно"),
-        },
-        "lifecycle": {
-            "owned": ("Owned", "В собственности"),
-            "sold": ("Sold", "Продано"),
-            "exchanged": ("Exchanged", "Обменяно"),
-            "gifted": ("Gifted", "Подарено"),
-            "lost": ("Lost", "Утеряно"),
-            "disposed": ("Disposed", "Выбыло"),
-        },
-        "holding": {
-            "collection": ("Collection", "Коллекция"),
-            "duplicate": ("Duplicate", "Дубликат"),
-        },
-        "acquisition": {
-            "purchase": ("Purchase", "Покупка"),
-            "gift": ("Gift", "Подарок"),
-            "exchange": ("Exchange", "Обмен"),
-            "inheritance": ("Inheritance", "Наследство"),
-            "other": ("Other", "Другое"),
-        },
-        "disposition": {
-            "sale": ("Sale", "Продажа"),
-            "exchange": ("Exchange", "Обмен"),
-            "gift": ("Gift", "Дарение"),
-            "lost": ("Lost", "Утеря"),
-            "disposed": ("Disposed", "Утилизация"),
-            "other": ("Other disposition", "Другое выбытие"),
-        },
-        "wishlist": {
-            "active": ("Active", "Активно"),
-            "fulfilled": ("Fulfilled", "Исполнено"),
-            "dismissed": ("Dismissed", "Отклонено"),
-        },
+    parts = {
+        key: row.get(f"{prefix}_{key}") for key in ("start", "end", "precision", "display_text")
     }
-    raw = str(value or "")
-    pair = codes.get(group, {}).get(raw)
-    if pair is None:
-        return raw
-    return pair[1] if locale == "ru" else pair[0]
+    if parts["precision"] is None:
+        return str(parts["display_text"] or parts["start"] or "")
+    try:
+        date_value = HistoricalDate.model_validate(parts)
+    except ValidationError:
+        # Earlier writers could retain a malformed pair. Keep its visible value readable.
+        return str(parts["display_text"] or parts["start"] or "")
+    display = date_value.display_text
+    start, end = date_value.start, date_value.end
+    if not display:
+        if date_value.precision == "unknown":
+            display = "?"
+        elif start and date_value.precision == "year":
+            display = str(start.year)
+        elif start and date_value.precision == "month":
+            display = f"{start.month:02d}/{start.year}"
+        else:
+            display = f"{start} – {end}" if start and end and start != end else str(start or "")
+    parsed = _historical_date(display, prefix, [])
+    authoritative = date_value.model_dump(mode="json")
+    if parsed and all(parsed[key] == authoritative[key] for key in ("start", "end", "precision")):
+        return display
+    # Keep the readable label first when it cannot encode the original boundaries.
+    return f"{display} ⟦{date_value.model_dump_json()}⟧"
 
 
 def _human_tables(
@@ -697,10 +653,22 @@ def _human_tables(
         if not row.get("voided_at")
     }
     characteristic_prefix = "Характеристика — " if ru else "Characteristic — "
-    definition_names = {
-        str(row["id"]): f"{characteristic_prefix}{row['name']}"
-        for row in tables["CharacteristicDefinitions"]
-    }
+    definition_names = {}
+    for row in tables["CharacteristicDefinitions"]:
+        header = f"{characteristic_prefix}{row['name']}"
+        value_type = row.get("value_type")
+        if value_type and value_type != "text":
+            options = row.get("options_json")
+            encoded = (
+                ":" + quote(json.dumps(options, ensure_ascii=False, separators=(",", ":")), safe="")
+                if isinstance(options, list)
+                else ""
+            )
+            # Full definitions stay in Portable. A bounded typed hint makes normal readable
+            # workbooks replayable without dedicating an extra import sheet.
+            suffix = f" [OMA:{value_type}{encoded}]"
+            header += suffix if len(header) + len(suffix) <= 200 else f" [OMA:{value_type}]"
+        definition_names[str(row["id"])] = header
     characteristic_headers = list(dict.fromkeys(definition_names.values()))
     characteristic_values: dict[str, dict[str, object]] = {}
     for row in tables["CharacteristicValues"]:
@@ -795,12 +763,14 @@ def _human_tables(
             standard_headers["Colour"]: item.get("colour"),
             standard_headers["Production date"]: _display_date(item, "production"),
             standard_headers["Scale"]: item.get("scale"),
-            standard_headers["Condition"]: _human_code(locale, "condition", item.get("condition")),
+            standard_headers["Condition"]: readable_label(
+                locale, "condition", item.get("condition")
+            ),
             standard_headers["Category"]: categories.get(str(item.get("category_id")), ""),
-            standard_headers["Tags"]: "; ".join(item_tags.get(item_id, [])),
+            standard_headers["Tags"]: "\n".join(item_tags.get(item_id, [])),
             standard_headers["Acquisition date"]: _display_date(acquired, "date"),
             standard_headers["Acquisition type"]: (
-                _human_code(locale, "acquisition", acquired.get("acquisition_type"))
+                readable_label(locale, "acquisition", acquired.get("acquisition_type"))
                 if acquired
                 else None
             ),
@@ -812,15 +782,15 @@ def _human_tables(
             else None,
             standard_headers["Acquisition notes"]: acquired.get("notes") if acquired else None,
             standard_headers["Packaging"]: (
-                _human_code(locale, "packaging", box.get("presence") or box.get("status"))
+                readable_label(locale, "packaging", box.get("presence") or box.get("status"))
                 if box
                 else None
             ),
             standard_headers["Packaging kind"]: (
-                _human_code(locale, "packaging_kind", box.get("kind")) if box else None
+                readable_label(locale, "packaging_kind", box.get("kind")) if box else None
             ),
             standard_headers["Packaging condition"]: (
-                _human_code(locale, "packaging_condition", box.get("condition")) if box else None
+                readable_label(locale, "packaging_condition", box.get("condition")) if box else None
             ),
             standard_headers["Packaging description"]: box.get("description") if box else None,
             standard_headers["Packaging acquired"]: _display_date(box, "acquired"),
@@ -835,14 +805,16 @@ def _human_tables(
             ),
             standard_headers["Description"]: item.get("description"),
             standard_headers["Private notes"]: item.get("private_notes"),
-            standard_headers["Lifecycle"]: _human_code(
+            standard_headers["Lifecycle"]: readable_label(
                 locale, "lifecycle", item.get("lifecycle_status")
             ),
-            standard_headers["Holding role"]: _human_code(
+            standard_headers["Holding role"]: readable_label(
                 locale, "holding", item.get("holding_role")
             ),
             standard_headers["Disposition"]: (
-                _human_code(locale, "disposition", disposition.get("kind")) if disposition else None
+                readable_label(locale, "disposition", disposition.get("kind"))
+                if disposition
+                else None
             ),
             standard_headers["Disposition date"]: _display_date(disposition, "occurred"),
             standard_headers["Archived"]: bool(item.get("archived_at")),
@@ -880,7 +852,7 @@ def _human_tables(
                     ),
                     "Максимальная цена" if ru else "Maximum price": item.get("maximum_price"),
                     "Валюта" if ru else "Currency": item.get("currency"),
-                    "Статус" if ru else "State": _human_code(locale, "wishlist", state),
+                    "Статус" if ru else "State": readable_label(locale, "wishlist", state),
                     "Заметки" if ru else "Notes": item.get("notes"),
                 }
             )

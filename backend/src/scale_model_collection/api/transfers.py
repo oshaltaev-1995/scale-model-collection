@@ -27,6 +27,7 @@ from scale_model_collection.models import (
     PortableRestoreJob,
     RestoreStatus,
 )
+from scale_model_collection.personal_item_values import normalize_currency
 from scale_model_collection.security import encrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage, StorageError, StorageNotFound
 
@@ -144,13 +145,14 @@ class ImportMappingRequest(StrictRequest):
     )
     default_packaging_status: Literal["present", "none", "unknown"] | None = None
     skip_invalid_rows: bool = False
+    catalogue_mode: Literal["auto", "unlinked"] = "auto"
     catalogue_decisions: list[CatalogueRowDecision] = Field(default_factory=list, max_length=20_000)
     row_overrides: list[ImportRowOverride] = Field(default_factory=list, max_length=20_000)
 
     @field_validator("default_currency")
     @classmethod
     def currency(cls, value: str | None) -> str | None:
-        return value.upper() if value is not None else None
+        return normalize_currency(value) if value is not None else None
 
     @field_validator("catalogue_decisions")
     @classmethod
@@ -670,6 +672,8 @@ async def map_import(
             for target in targets
             if target != "catalogue.id" and target not in {"category", "tags"}
         }
+        if any(target.startswith("packaging.") for target in targets):
+            overridable_targets.add("packaging.status")
         if any(override.target not in overridable_targets for override in payload.row_overrides):
             raise auth_error("IMPORT_MAPPING_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
         existing_ids: list[UUID] = []

@@ -13,15 +13,25 @@ from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path, PurePosixPath
 from typing import Any, cast
 from uuid import UUID
 
 from defusedxml import ElementTree  # type: ignore[import-untyped]
+from pydantic import ValidationError
 from python_calamine import CalamineError, CalamineWorkbook
 
 from scale_model_collection.config import Settings
+from scale_model_collection.personal_item_values import (
+    MONEY_AMOUNT,
+    HistoricalDate,
+    normalize_currency,
+    readable_code,
+    validate_amount_currency,
+    validate_packaging_details,
+    validated_characteristic_value,
+)
 from scale_model_collection.tag_domain import TAG_ASSIGNMENT_MAX_COUNT, normalize_tag_name
 
 _CELL_REFERENCE = re.compile(rb'<c\b[^>]*\br="([A-Z]{1,4})([1-9][0-9]*)"[^>]*>', re.I)
@@ -139,21 +149,24 @@ _APPROXIMATE_YEAR = re.compile(
     rf"{_ANY_YEAR_SUFFIX}$",
     re.I,
 )
-_CURRENCY = re.compile(r"^[A-Z]{3}$")
+_ISO_DATE_RANGE = re.compile(r"^(\d{4}-\d{2}-\d{2})\s*[-–—]\s*(\d{4}-\d{2}-\d{2})$")
+_DATE_DETAILS = " ⟦"
+_BOX_PRESENCE = re.compile(
+    r"^(да|есть|нет|неизвестно|yes|present|no|none|unknown)(?=$|[\s:.,;—–-])",
+    re.I,
+)
+_BOX_KIND = re.compile(
+    r"^(оригинал(?:ьная)?|репринт|заменяющая|original|reprint|replacement)(?=$|[\s:.,;—–-])",
+    re.I,
+)
+_BOX_CONTRADICTORY_TEXT = re.compile(
+    r"\b(?:без\s+коробки|нет\s+(?:коробки|упаковки)|не\s+оригинал\w*|no\s+box)\b",
+    re.I,
+)
 _CSV_DELIMITERS = {"comma": ",", "semicolon": ";", "tab": "\t"}
 _CSV_SHEET_NAME = "CSV"
 _DOCX_TABLE_PREFIX = "Table "
 IMPORT_TAG_DISTINCT_MAX_COUNT = 10_000
-_ALLOWED_CONDITIONS = {
-    "mint",
-    "excellent",
-    "good",
-    "fair",
-    "poor",
-    "damaged",
-    "unknown",
-    "other",
-}
 _ITEM_TEXT_LIMITS = {
     "name": 240,
     "vehicle_type": 100,
@@ -184,6 +197,9 @@ _ACQUISITION_TARGETS = {
 _PACKAGING_TARGETS = {
     "packaging.status",
     "packaging.description",
+    "packaging.kind",
+    "packaging.condition",
+    "packaging.combined",
     "packaging.seller_name",
     "packaging.source",
     "packaging.price",
@@ -197,6 +213,9 @@ _TEXT_TARGET_LIMITS = {
     "acquisition.currency": 3,
     "acquisition.notes": 50_000,
     "packaging.status": 20,
+    "packaging.kind": 20,
+    "packaging.condition": 20,
+    "packaging.combined": 50_000,
     "packaging.description": 50_000,
     "packaging.seller_name": 200,
     "packaging.source": 300,
@@ -747,6 +766,8 @@ def _issue(code: str, *, field: str | None = None, blocking: bool = False) -> di
 def _text(value: object, limit: int, field: str, issues: list[dict[str, object]]) -> str | None:
     if value is None:
         return None
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
     cleaned = str(value).strip()
     if not cleaned:
         return None
@@ -766,16 +787,14 @@ def _decimal(value: object, field: str, issues: list[dict[str, object]]) -> str 
         cleaned = cleaned.replace(",", ".")
         normalized_format = True
     try:
-        number = Decimal(cleaned)
-    except InvalidOperation:
-        issues.append(_issue("MONEY_INVALID", field=field, blocking=True))
-        return None
-    if not number.is_finite() or number < 0 or len(number.as_tuple().digits) > 20:
+        number = MONEY_AMOUNT.validate_python(cleaned)
+    except ValidationError:
         issues.append(_issue("MONEY_INVALID", field=field, blocking=True))
         return None
     if normalized_format:
         issues.append(_issue("MONEY_FORMAT_NORMALIZED", field=field))
-    return format(number, "f")
+    # Decimal preserves a scale even for zero. Never format an unbounded exponent.
+    return format(number, "f") if number != 0 else "0"
 
 
 def _month_boundaries(year: int, month: int) -> tuple[date, date]:
@@ -829,6 +848,16 @@ def _historical_date(
                 date(numeric_year, 1, 1), date(numeric_year, 12, 31), "year", display
             )
     display = str(value).strip()
+    if display.startswith("{") or (_DATE_DETAILS in display and display.endswith("⟧")):
+        encoded = display if display.startswith("{") else display.rsplit(_DATE_DETAILS, 1)[1][:-1]
+        try:
+            return HistoricalDate.model_validate_json(encoded).model_dump(mode="json")
+        except ValidationError:
+            issues.append(_issue("DATE_UNRECOGNISED", field=field, blocking=True))
+            return None
+    if len(display) > 160:
+        issues.append(_issue("VALUE_TOO_LONG", field=field, blocking=True))
+        return None
     if display.casefold() in {"unknown", "неизвестно", "неизв.", "?"}:
         return {"start": None, "end": None, "precision": "unknown", "display_text": display}
     try:
@@ -837,6 +866,14 @@ def _historical_date(
         exact = None
     if exact is not None:
         return _date_result(exact, exact, "exact_day", display)
+    if match := _ISO_DATE_RANGE.fullmatch(display):
+        try:
+            start, end = (date.fromisoformat(part) for part in match.groups())
+        except ValueError:
+            pass
+        else:
+            if end >= start:
+                return _date_result(start, end, "range", display)
     if match := _DAY_MONTH_YEAR.match(display):
         try:
             exact = date(
@@ -937,39 +974,31 @@ def _normalise_custom(
     mapping: dict[str, object],
     issues: list[dict[str, object]],
 ) -> object | None:
+    if value is None or not str(value).strip():
+        return None
     type_map = mapping.get("custom_types")
     definition = type_map.get(target) if isinstance(type_map, dict) else None
     if not isinstance(definition, dict):
         issues.append(_issue("CUSTOM_DEFINITION_UNRESOLVED", field=target, blocking=True))
         return None
-    value_type = definition.get("value_type")
+    value_type = str(definition.get("value_type"))
     if value_type == "text":
         return _text(value, 50_000, target, issues)
     if value_type == "number":
-        if value is None or str(value).strip() == "":
-            return None
         cleaned = str(value).strip().replace("\u00a0", "").replace(" ", "")
         if cleaned.count(",") == 1 and "." not in cleaned:
             cleaned = cleaned.replace(",", ".")
         try:
-            number = Decimal(cleaned)
-        except InvalidOperation:
+            return validated_characteristic_value(value_type, cleaned)
+        except ValueError:
             issues.append(_issue("CUSTOM_NUMBER_INVALID", field=target, blocking=True))
             return None
-        if not number.is_finite() or len(number.as_tuple().digits) > 30:
-            issues.append(_issue("CUSTOM_NUMBER_INVALID", field=target, blocking=True))
-            return None
-        return format(number, "f")
     if value_type == "boolean":
-        if isinstance(value, bool):
-            return value
         cleaned = str(value).strip().casefold()
-        if cleaned in {"1", "true", "yes", "да"}:
+        if cleaned in {"1", "1.0", "true", "yes", "да"}:
             return True
-        if cleaned in {"0", "false", "no", "нет"}:
+        if cleaned in {"0", "0.0", "false", "no", "нет"}:
             return False
-        if not cleaned:
-            return None
         issues.append(_issue("CUSTOM_BOOLEAN_INVALID", field=target, blocking=True))
         return None
     if value_type == "date":
@@ -981,19 +1010,28 @@ def _normalise_custom(
     if not isinstance(options, list) or not all(isinstance(option, str) for option in options):
         issues.append(_issue("CUSTOM_OPTIONS_INVALID", field=target, blocking=True))
         return None
-    if value_type == "select":
-        if option_text not in options:
-            issues.append(_issue("CUSTOM_OPTION_UNMAPPED", field=target, blocking=True))
-            return None
-        return option_text
+    selected: object = option_text
     if value_type == "multi_select":
-        selected = [item.strip() for item in re.split(r"[;\n]", option_text) if item.strip()]
-        if not selected or any(item not in options for item in selected):
-            issues.append(_issue("CUSTOM_OPTION_UNMAPPED", field=target, blocking=True))
-            return None
-        return list(dict.fromkeys(selected))
-    issues.append(_issue("CUSTOM_TYPE_UNSUPPORTED", field=target, blocking=True))
-    return None
+        try:
+            parsed = json.loads(option_text) if option_text.startswith("[") else None
+        except ValueError:
+            parsed = None
+        if isinstance(parsed, list):
+            selected = parsed
+        else:
+            selected = list(
+                dict.fromkeys(
+                    item.strip() for item in re.split(r"[;\n]", option_text) if item.strip()
+                )
+            )
+    elif value_type != "select":
+        issues.append(_issue("CUSTOM_TYPE_UNSUPPORTED", field=target, blocking=True))
+        return None
+    try:
+        return validated_characteristic_value(value_type, selected, options)
+    except ValueError:
+        issues.append(_issue("CUSTOM_OPTION_UNMAPPED", field=target, blocking=True))
+        return None
 
 
 def _normalise_tags(
@@ -1114,6 +1152,7 @@ def _normalise_row(
     headers: list[str],
     tag_catalog: dict[str, dict[str, str]],
     extra_issues: Sequence[dict[str, object]] = (),
+    catalogue_action: str | None = None,
 ) -> PreviewRow:
     issues: list[dict[str, object]] = list(extra_issues)
     source_cells: list[dict[str, object]] = []
@@ -1145,7 +1184,13 @@ def _normalise_row(
                 **({"override_value": _serialise_cell(value)} if overridden else {}),
             }
         )
-        if target == "ignore":
+        if target == "ignore" or (
+            target == "catalogue.id"
+            and (
+                catalogue_action in {"link", "unlinked", "exclude"}
+                or mapping.get("catalogue_mode") == "unlinked"
+            )
+        ):
             continue
         if overridden:
             issues.append(_issue("USER_VALUE_OVERRIDE_APPLIED", field=target))
@@ -1159,14 +1204,12 @@ def _normalise_row(
             else:
                 item_result = _text(value, _ITEM_TEXT_LIMITS[field], target, issues)
             if item_result is not None:
-                if field == "condition" and item_result.lower() not in _ALLOWED_CONDITIONS:
-                    issues.append(_issue("CONDITION_INVALID", field=target, blocking=True))
-                elif field == "holding_role" and item_result not in {"collection", "duplicate"}:
-                    issues.append(_issue("HOLDING_ROLE_INVALID", field=target, blocking=True))
+                group = {"condition": "condition", "holding_role": "holding"}.get(field)
+                code = readable_code(group, item_result) if group else item_result
+                if code is None:
+                    issues.append(_issue(f"{field.upper()}_INVALID", field=target, blocking=True))
                 else:
-                    normalized["item"][field] = (
-                        item_result.lower() if field == "condition" else item_result
-                    )
+                    normalized["item"][field] = code
         elif target in _DATE_TARGETS:
             date_result = _historical_date(value, target, issues)
             if date_result is not None:
@@ -1215,38 +1258,125 @@ def _normalise_row(
         price = section_data.get("price")
         currency = section_data.get("currency")
         if price is not None and currency is None:
-            default_currency = mapping.get("default_currency")
-            if isinstance(default_currency, str) and _CURRENCY.fullmatch(default_currency.upper()):
-                section_data["currency"] = default_currency.upper()
+            currency = mapping.get("default_currency")
+            if isinstance(currency, str):
                 issues.append(_issue("DEFAULT_CURRENCY_APPLIED", field=f"{section_name}.currency"))
-            else:
-                issues.append(
-                    _issue("CURRENCY_REQUIRED", field=f"{section_name}.currency", blocking=True)
-                )
-        if currency is not None:
-            cleaned_currency = str(currency).strip().upper()
-            if not _CURRENCY.fullmatch(cleaned_currency):
+        if isinstance(currency, str):
+            try:
+                currency = normalize_currency(currency)
+            except ValueError:
                 issues.append(
                     _issue("CURRENCY_INVALID", field=f"{section_name}.currency", blocking=True)
                 )
-            else:
-                section_data["currency"] = cleaned_currency
+                continue
+        try:
+            checked_currency = validate_amount_currency(
+                Decimal(price) if isinstance(price, str) else None,
+                currency if isinstance(currency, str) else None,
+            )
+        except ValueError:
+            issues.append(
+                _issue(
+                    "CURRENCY_REQUIRED" if price is not None else "PRICE_REQUIRED",
+                    field=f"{section_name}.{'currency' if price is not None else 'price'}",
+                    blocking=True,
+                )
+            )
+        else:
+            if checked_currency is not None:
+                section_data["currency"] = checked_currency
     acquisition = normalized.get("acquisition")
     if isinstance(acquisition, dict) and acquisition:
-        acquisition.setdefault("type", str(mapping.get("default_acquisition_type", "purchase")))
-        if acquisition["type"] not in {"purchase", "gift", "exchange", "inheritance", "other"}:
-            issues.append(_issue("ACQUISITION_TYPE_INVALID", blocking=True))
+        acquisition_type = readable_code(
+            "acquisition",
+            str(acquisition.get("type", mapping.get("default_acquisition_type", "purchase"))),
+        )
+        if acquisition_type is None:
+            issues.append(
+                _issue("ACQUISITION_TYPE_INVALID", field="acquisition.type", blocking=True)
+            )
+        else:
+            acquisition["type"] = acquisition_type
     packaging = normalized.get("packaging")
     if isinstance(packaging, dict) and packaging:
+        if "packaging.status" in row_overrides and not any(
+            entry["target"] == "packaging.status" for entry in columns
+        ):
+            status = _text(row_overrides["packaging.status"], 20, "packaging.status", issues)
+            if status:
+                packaging["status"] = status
+                issues.append(_issue("USER_VALUE_OVERRIDE_APPLIED", field="packaging.status"))
+        combined = packaging.pop("combined", None)
+        if isinstance(combined, str):
+            if description := packaging.get("description"):
+                description = f"{description}\n{combined}"
+                packaging["description"] = _text(
+                    description, 50_000, "packaging.description", issues
+                )
+            else:
+                packaging["description"] = combined
+            inferred = None
+            kind = None
+            if match := _BOX_PRESENCE.match(combined):
+                label = match.group()
+                inferred = readable_code("packaging", label) or {
+                    "да": "present",
+                    "yes": "present",
+                    "no": "none",
+                }.get(label.casefold())
+            elif (match := _BOX_KIND.match(combined)) and not _BOX_CONTRADICTORY_TEXT.search(
+                combined
+            ):
+                label = match.group().casefold()
+                inferred = "present"
+                kind = (
+                    "replacement"
+                    if label in {"репринт", "заменяющая", "reprint", "replacement"}
+                    else "original"
+                )
+            if inferred is not None and "status" not in packaging:
+                packaging["status"] = inferred
+                issues.append(_issue("PACKAGING_PRESENCE_INFERRED", field="packaging.status"))
+            if kind and readable_code("packaging", str(packaging.get("status", ""))) == "present":
+                packaging.setdefault("kind", kind)
         if "status" not in packaging:
             default_status = mapping.get("default_packaging_status")
             if default_status in {"present", "none", "unknown"}:
                 packaging["status"] = default_status
-                issues.append(_issue("DEFAULT_PACKAGING_STATUS_APPLIED"))
+                issues.append(_issue("DEFAULT_PACKAGING_STATUS_APPLIED", field="packaging.status"))
             else:
-                issues.append(_issue("PACKAGING_STATUS_REQUIRED", blocking=True))
-        elif packaging["status"] not in {"present", "none", "unknown"}:
-            issues.append(_issue("PACKAGING_STATUS_INVALID", blocking=True))
+                packaging["status"] = "unknown"
+                issues.append(_issue("PACKAGING_PRESENCE_UNCERTAIN", field="packaging.status"))
+        for field, group in (
+            ("status", "packaging"),
+            ("kind", "packaging_kind"),
+            ("condition", "packaging_condition"),
+        ):
+            if field not in packaging:
+                continue
+            code = readable_code(group, packaging[field])
+            if code is None:
+                issues.append(
+                    _issue(
+                        f"PACKAGING_{field.upper()}_INVALID",
+                        field=f"packaging.{field}",
+                        blocking=True,
+                    )
+                )
+            else:
+                packaging[field] = code
+        try:
+            validate_packaging_details(
+                packaging["status"],
+                packaging.get("kind", "unknown"),
+                packaging.get("condition", "unknown"),
+            )
+        except ValueError:
+            issues.append(
+                _issue(
+                    "PACKAGING_DETAILS_REQUIRE_PRESENCE", field="packaging.status", blocking=True
+                )
+            )
     if not normalized.get("custom"):
         normalized.pop("custom", None)
     blocking = any(bool(issue["blocking"]) for issue in issues)
@@ -1453,6 +1583,16 @@ def build_preview(
             (index for index, value in enumerate(headers, start=1) if value),
             default=0,
         )
+    decisions = mapping.get("catalogue_decisions", [])
+    row_actions = (
+        {
+            decision["source_row_number"]: str(decision.get("action"))
+            for decision in decisions
+            if isinstance(decision, dict) and isinstance(decision.get("source_row_number"), int)
+        }
+        if isinstance(decisions, list)
+        else {}
+    )
     rows: list[PreviewRow] = []
     tag_catalog = tag_catalog or {}
     formulas = inspected.formula_cells.get(sheet_name, set())
@@ -1483,6 +1623,7 @@ def build_preview(
                 headers,
                 tag_catalog,
                 extra_issues,
+                row_actions.get(row_number),
             )
         )
     rows = _canonicalize_planned_tag_names(rows)

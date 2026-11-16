@@ -6,8 +6,8 @@ import asyncio
 import hashlib
 import json
 from dataclasses import replace
-from datetime import date, datetime
-from decimal import Decimal, InvalidOperation
+from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import UUID, uuid4
@@ -35,6 +35,13 @@ from scale_model_collection.models import (
     LifecycleStatus,
     PackagingRecord,
     Tag,
+)
+from scale_model_collection.personal_item_values import (
+    MONEY_AMOUNT,
+    HistoricalDate,
+    validate_amount_currency,
+    validate_packaging_details,
+    validated_characteristic_value,
 )
 from scale_model_collection.storage import ObjectStorage
 from scale_model_collection.tag_domain import TAG_ASSIGNMENT_MAX_COUNT, normalize_tag_name
@@ -68,13 +75,16 @@ async def _catalogue_preview(
     sheet_name: str,
     header_row: int,
 ) -> PreviewResult:
-    index = await ImportCatalogueIndex.load(session)
     decisions = _catalogue_decisions(mapping)
+    without_catalogue = mapping.get("catalogue_mode") == "unlinked"
+    index = (
+        None
+        if without_catalogue
+        and all(decision.get("action") != "link" for decision in decisions.values())
+        else await ImportCatalogueIndex.load(session)
+    )
     rows: list[PreviewRow] = []
     for source_row in preview.rows:
-        if source_row.status == "skipped":
-            rows.append(source_row)
-            continue
         decision = decisions.get(source_row.source_row_number, {"action": "auto"})
         action = decision.get("action", "auto")
         if action == "exclude":
@@ -93,9 +103,22 @@ async def _catalogue_preview(
                 )
             )
             continue
-        if source_row.status == "error":
+        if source_row.status in {"skipped", "error"}:
             rows.append(source_row)
             continue
+        if action == "unlinked" or (without_catalogue and action != "link"):
+            rows.append(
+                replace(
+                    source_row,
+                    normalized={
+                        **source_row.normalized,
+                        "catalogue_match": {"state": "unlinked", "selection": "explicit"},
+                    },
+                )
+            )
+            continue
+        if index is None:
+            raise WorkbookRejected("IMPORT_MAPPING_INVALID")
         requested_id = source_row.normalized.get("catalogue_requested_id")
         if action == "link":
             requested_id = decision.get("catalogue_item_id")
@@ -130,17 +153,6 @@ async def _catalogue_preview(
                             "selected": selected.projection(),
                             "selection": "explicit",
                         },
-                    },
-                )
-            )
-            continue
-        if action == "unlinked":
-            rows.append(
-                replace(
-                    source_row,
-                    normalized={
-                        **source_row.normalized,
-                        "catalogue_match": {"state": "unlinked", "selection": "explicit"},
                     },
                 )
             )
@@ -240,23 +252,28 @@ async def _database_now(session: AsyncSession) -> datetime:
 def _date_values(value: object, prefix: str) -> dict[str, object | None]:
     if not isinstance(value, dict):
         return {}
-    start = date.fromisoformat(str(value["start"])) if value.get("start") else None
-    end = date.fromisoformat(str(value["end"])) if value.get("end") else None
-    return {
-        f"{prefix}_start": start,
-        f"{prefix}_end": end,
-        f"{prefix}_precision": value.get("precision"),
-        f"{prefix}_display_text": value.get("display_text"),
-    }
-
-
-def _decimal(value: object | None) -> Decimal | None:
-    if value is None:
-        return None
     try:
-        return Decimal(str(value))
-    except InvalidOperation as exc:  # preview/apply mismatch is a permanent invariant failure
+        normalized = HistoricalDate.model_validate(value)
+    except ValueError as exc:
         raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID") from exc
+    return {f"{prefix}_{field}": value for field, value in normalized.model_dump().items()}
+
+
+def _money_fields(
+    values: dict[str, object],
+    *,
+    amount_key: str,
+) -> dict[str, Decimal | str | None]:
+    value = values.get("price")
+    currency = values.get("currency")
+    try:
+        amount = MONEY_AMOUNT.validate_python(value) if value is not None else None
+        if currency is not None and not isinstance(currency, str):
+            raise ValueError
+        currency = validate_amount_currency(amount, currency)
+    except ValueError as exc:
+        raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID") from exc
+    return {amount_key: amount, "currency": currency}
 
 
 async def _mark_failed(
@@ -974,26 +991,30 @@ async def apply_import_snapshot(
                     acquisition_type=str(acquisition.get("type", "purchase")),
                     seller_name=acquisition.get("seller_name"),
                     source=acquisition.get("source"),
-                    price=_decimal(acquisition.get("price")),
-                    currency=acquisition.get("currency"),
+                    **_money_fields(acquisition, amount_key="price"),
                     notes=acquisition.get("notes"),
                     **_date_values(acquisition.get("date"), "date"),
                 )
             )
         packaging = normalized.get("packaging")
         if isinstance(packaging, dict) and packaging:
+            kind = str(packaging.get("kind", "unknown"))
+            condition = str(packaging.get("condition", "unknown"))
+            try:
+                validate_packaging_details(str(packaging["status"]), kind, condition)
+            except ValueError as exc:
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID") from exc
             session.add(
                 PackagingRecord(
                     collection_item_id=item.id,
                     owner_user_id=owner_user_id,
                     presence=str(packaging["status"]),
-                    kind="unknown",
-                    condition="unknown",
+                    kind=kind,
+                    condition=condition,
                     description=packaging.get("description"),
                     seller_name=packaging.get("seller_name"),
                     source=packaging.get("source"),
-                    acquisition_price=_decimal(packaging.get("price")),
-                    currency=packaging.get("currency"),
+                    **_money_fields(packaging, amount_key="acquisition_price"),
                     notes=packaging.get("notes"),
                     **_date_values(packaging.get("date"), "acquired"),
                 )
@@ -1002,6 +1023,12 @@ async def apply_import_snapshot(
         if isinstance(custom, dict):
             for target, value in custom.items():
                 definition = definitions[target]
+                try:
+                    value = validated_characteristic_value(
+                        definition.value_type, value, definition.options_json
+                    )
+                except ValueError as exc:
+                    raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID") from exc
                 session.add(
                     ItemCharacteristicValue(
                         collection_item_id=item.id,

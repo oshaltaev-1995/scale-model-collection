@@ -69,6 +69,7 @@ describe('plain-text model import', () => {
     await expect(readTextImport(file(new Uint8Array([0xff, 0xfe])))).rejects.toMatchObject({
       code: 'invalid',
     });
+    expect(() => makeTextImport('Model\0name')).toThrow('invalid');
     expect(() => makeTextImport('x\n'.repeat(10_000))).toThrow('too-large');
     expect(() => makeTextImport(' \n')).toThrow('empty');
   });

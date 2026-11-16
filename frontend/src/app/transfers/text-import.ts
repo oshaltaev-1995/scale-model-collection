@@ -121,8 +121,10 @@ export function makeTextImport(source: string): File {
     .replace(/\r\n?/gu, '\n')
     .replace(/\n+$/u, '');
   if (!text.trim()) throw new TextImportError('empty');
-  if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/u.test(text)) {
-    throw new TextImportError('invalid');
+  for (const character of text) {
+    if (character < ' ' && character !== '\t' && character !== '\n') {
+      throw new TextImportError('invalid');
+    }
   }
   const lines = text.split('\n');
   if (lines.length > MAX_LINES) throw new TextImportError('too-large');

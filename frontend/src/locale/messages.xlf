@@ -21961,7 +21961,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="importTab" datatype="html">
-        <source> Import XLSX / CSV / DOCX </source>
+        <source> Import models </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
           <context context-type="linenumber">33,35</context>
@@ -23607,13 +23607,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.ts</context>
           <context context-type="linenumber">372</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="tabularFileOnlyError" datatype="html">
-        <source>Choose an .xlsx, UTF-8 .csv, or simple-table .docx file.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.ts</context>
-          <context context-type="linenumber">388</context>
         </context-group>
       </trans-unit>
       <trans-unit id="importUploading" datatype="html">
@@ -26013,10 +26006,10 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueResults" datatype="html">
-        <source>models in this view</source>
+        <source> <x id="ICU" equiv-text="{total, plural, one {model in this view} other {models in this view}}" xid="5458294615330722429"/> </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">337,340</context>
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-queue-summary.html</context>
+          <context context-type="linenumber">7,10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueSummary" datatype="html">
@@ -29475,7 +29468,7 @@
       <trans-unit id="r7ReviewAll" datatype="html"><source>All</source></trans-unit>
       <trans-unit id="r7ReviewApproved" datatype="html"><source>The candidate was approved. It was not selected or published.</source></trans-unit>
       <trans-unit id="r7ReviewBack" datatype="html"><source>Back to candidates</source></trans-unit>
-      <trans-unit id="r7ReviewCandidateCount" datatype="html"><source>candidates</source></trans-unit>
+      <trans-unit id="r7ReviewCandidateCount" datatype="html"><source>Candidates:</source></trans-unit>
       <trans-unit id="r7ReviewChanged" datatype="html"><source>The candidate or its evidence changed. Reload before making a decision.</source></trans-unit>
       <trans-unit id="r7ReviewCurrentRecommendation" datatype="html"><source>Current recommendation</source></trans-unit>
       <trans-unit id="r7ReviewDecided" datatype="html"><source>Decided</source></trans-unit>
@@ -29487,10 +29480,8 @@
       <trans-unit id="r7ReviewErrorForbidden" datatype="html"><source>Your current role does not allow this review action.</source></trans-unit>
       <trans-unit id="r7ReviewErrorInvalid" datatype="html"><source>Check the recommendation and reason, then try again.</source></trans-unit>
       <trans-unit id="r7ReviewErrorStale" datatype="html"><source>The candidate or its evidence changed. Reload and review the current version.</source></trans-unit>
-      <trans-unit id="r7ReviewEyebrow" datatype="html"><source>Controlled media recovery</source></trans-unit>
       <trans-unit id="r7ReviewFileSize" datatype="html"><source>File size</source></trans-unit>
       <trans-unit id="r7ReviewHistory" datatype="html"><source>Review history</source></trans-unit>
-      <trans-unit id="r7ReviewIntro" datatype="html"><source>Review prepared candidates. A recommendation is advisory; only the Owner can approve or reject an image.</source></trans-unit>
       <trans-unit id="r7ReviewLoadMore" datatype="html"><source>Load more</source></trans-unit>
       <trans-unit id="r7ReviewMediaId" datatype="html"><source>Media ID</source></trans-unit>
       <trans-unit id="r7ReviewOpenCandidate" datatype="html"><source>Review candidate</source></trans-unit>
@@ -29510,7 +29501,6 @@
       <trans-unit id="r7ReviewStateFilter" datatype="html"><source>Candidate state</source></trans-unit>
       <trans-unit id="r7ReviewTechnicalCheck" datatype="html"><source>Technical check</source></trans-unit>
       <trans-unit id="r7ReviewTechnicalDetails" datatype="html"><source>Technical details</source></trans-unit>
-      <trans-unit id="r7ReviewTitle" datatype="html"><source>Human review</source></trans-unit>
       <trans-unit id="r7ReviewVisualCheck" datatype="html"><source>Model match check</source></trans-unit>
       <trans-unit id="r7ReviewWorkspaceIntro" datatype="html"><source>Review controlled-recovery candidates and keep the Owner decision explicit.</source></trans-unit>
       <trans-unit id="r7ReviewWorkspaceTitle" datatype="html"><source>Prepared candidate review</source></trans-unit>
@@ -30269,7 +30259,7 @@
         <source>Or paste a model list</source>
       </trans-unit>
       <trans-unit id="transferPastedFormat" datatype="html">
-        <source>Enter one model name per line. For tab-separated columns, put the headers on the first line.</source>
+        <source> Enter one model per line. Example: GAZ-69, green, bought for 20 EUR. Review or correct the suggested fields before adding. For tab-separated columns, put headers on the first line. </source>
       </trans-unit>
       <trans-unit id="transferTemplate" datatype="html">
         <source>Download optional CSV template</source>
@@ -30342,6 +30332,44 @@
       </trans-unit>
       <trans-unit id="transferMetadataError" datatype="html">
         <source>Could not load categories or characteristics for this collection.</source>
+      </trans-unit>
+      <trans-unit id="5458294615330722429" datatype="html">
+        <source>{VAR_PLURAL, plural, one {model in this view} other {models in this view}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-queue-summary.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="importIssueSourceColumn" datatype="html">
+        <source>Source column</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">867,868</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="transferSourceFormats" datatype="html">
+        <source>XLSX, CSV, DOCX, or UTF-8 TXT</source>
+      </trans-unit>
+      <trans-unit id="transferSupportedSourceError" datatype="html">
+        <source>Choose an XLSX, CSV, DOCX, or UTF-8 TXT file.</source>
+      </trans-unit>
+      <trans-unit id="transferTextFileReview" datatype="html">
+        <source> Review suggested fields in the preview. For a line we cannot split safely, the full line stays as the model name. </source>
+      </trans-unit>
+      <trans-unit id="textImportEmpty" datatype="html">
+        <source>Add at least one model on a line.</source>
+      </trans-unit>
+      <trans-unit id="textImportInvalid" datatype="html">
+        <source>Use plain UTF-8 text.</source>
+      </trans-unit>
+      <trans-unit id="textImportTooLarge" datatype="html">
+        <source>The text exceeds the size or line limit. Split the list into smaller parts.</source>
+      </trans-unit>
+      <trans-unit id="r7ReviewPreparedIntro" datatype="html">
+        <source> Check prepared images before they are used in the Catalogue. </source>
+      </trans-unit>
+      <trans-unit id="r7ReviewAuthoritySummary" datatype="html">
+        <source> Reviewers can recommend a decision. Only the authorized Owner can approve or reject an image. </source>
       </trans-unit>
     </body>
   </file>

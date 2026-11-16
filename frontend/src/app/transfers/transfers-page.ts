@@ -15,7 +15,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { finalize, Subscription, switchMap, takeWhile, timer } from 'rxjs';
+import { defer, EMPTY, finalize, of, Subscription, switchMap, takeWhile, timer } from 'rxjs';
 
 import {
   Category,
@@ -46,6 +46,13 @@ import {
   TransferService,
 } from '../core/transfer.service';
 import { InfoDisclosure } from '../ui/info-disclosure';
+import {
+  makeTextImport,
+  readTextImport,
+  TEXT_IMPORT_FILENAME,
+  TEXT_IMPORT_ORIGINAL_HEADER,
+  TextImportError,
+} from './text-import';
 
 interface ColumnMapping {
   column: number;
@@ -410,16 +417,8 @@ export class TransfersPage implements OnInit, OnDestroy {
     return this.sourceFile()?.name.toLocaleLowerCase().endsWith('.csv') ?? false;
   }
 
-  private pastedSource(): File {
-    const lines = this.pastedText.replace(/\r\n?/gu, '\n').replace(/\n+$/u, '').split('\n');
-    const table = lines.some((line) => line.includes('\t'));
-    const rows = table
-      ? lines.map((line) => line.split('\t'))
-      : [['Name'], ...lines.map((line) => [line])];
-    const body = rows
-      .map((row) => row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join('\t'))
-      .join('\r\n');
-    return new File([body], 'pasted-list.csv', { type: 'text/csv' });
+  protected isTextFile(): boolean {
+    return this.sourceFile()?.name.toLowerCase().endsWith('.txt') ?? false;
   }
 
   protected downloadImportTemplate(): void {
@@ -436,18 +435,25 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   protected startImport(): void {
-    const pasted = !this.sourceFile() && this.pastedText.trim() ? this.pastedSource() : null;
-    const file = this.sourceFile() ?? pasted;
+    const file = this.sourceFile();
+    const pasted = file ? '' : this.pastedText;
+    const collectionId = this.targetCollectionId;
     if (
-      !file ||
+      (!file && !pasted.trim()) ||
       this.busy() ||
-      !this.activeCollections().some((row) => row.id === this.targetCollectionId)
+      !this.activeCollections().some((row) => row.id === collectionId)
     )
       return;
-    const lowered = file.name.toLocaleLowerCase();
-    if (!lowered.endsWith('.xlsx') && !lowered.endsWith('.csv') && !lowered.endsWith('.docx')) {
+    const lowered = file?.name.toLowerCase() ?? '';
+    const isText = lowered.endsWith('.txt') || !file;
+    if (
+      !isText &&
+      !lowered.endsWith('.xlsx') &&
+      !lowered.endsWith('.csv') &&
+      !lowered.endsWith('.docx')
+    ) {
       this.error.set(
-        $localize`:@@tabularFileOnlyError:Choose an .xlsx, UTF-8 .csv, or simple-table .docx file.`,
+        $localize`:@@transferSupportedSourceError:Choose an XLSX, CSV, DOCX, or UTF-8 TXT file.`,
       );
       return;
     }
@@ -455,14 +461,26 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.busy.set(true);
     this.error.set('');
     this.importNotice.set($localize`:@@importUploading:Uploading source to private quarantine…`);
-    this.transfers
-      .createImport(this.targetCollectionId, file.name, pasted ? 'tab' : this.delimiterMode)
+    const delimiter = isText ? 'tab' : this.delimiterMode;
+    const source = defer(() =>
+      file ? (isText ? readTextImport(file) : of(file)) : of(makeTextImport(pasted)),
+    );
+    source
       .pipe(
-        switchMap((intent) =>
-          this.transfers
-            .uploadWorkbook(intent, file)
-            .pipe(switchMap(() => this.transfers.finalizeImport(intent.job.id))),
+        switchMap((preparedFile) =>
+          generation !== this.importGeneration
+            ? EMPTY
+            : this.transfers
+                .createImport(collectionId, preparedFile.name, delimiter)
+                .pipe(
+                  switchMap((intent) =>
+                    this.transfers
+                      .uploadWorkbook(intent, preparedFile)
+                      .pipe(switchMap(() => this.transfers.finalizeImport(intent.job.id))),
+                  ),
+                ),
         ),
+        takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           if (generation === this.importGeneration) this.busy.set(false);
         }),
@@ -479,12 +497,18 @@ export class TransfersPage implements OnInit, OnDestroy {
         },
         error: (reason: unknown) => {
           if (generation === this.importGeneration) {
-            this.error.set(
-              this.importErrorMessage(
-                reason,
-                $localize`:@@importUploadError:Source upload could not be completed.`,
-              ),
-            );
+            const message =
+              reason instanceof TextImportError
+                ? {
+                    empty: $localize`:@@textImportEmpty:Add at least one model on a line.`,
+                    invalid: $localize`:@@textImportInvalid:Use plain UTF-8 text.`,
+                    'too-large': $localize`:@@textImportTooLarge:The text exceeds the size or line limit. Split the list into smaller parts.`,
+                  }[reason.code]
+                : this.importErrorMessage(
+                    reason,
+                    $localize`:@@importUploadError:Source upload could not be completed.`,
+                  );
+            this.error.set(message);
             this.importNotice.set('');
           }
         },
@@ -548,11 +572,17 @@ export class TransfersPage implements OnInit, OnDestroy {
       return;
     }
     const row = sheet.context[this.headerRow - 1] ?? [];
+    const textSource =
+      this.activeImport()?.filename === TEXT_IMPORT_FILENAME && this.headerRow === 1;
     this.columnMappings.set(
       Array.from({ length: sheet.columns }, (_, index) => {
         const header = String(row[index]?.value ?? '').trim();
         const samples = this.columnSamples(sheet, index);
-        return { column: index + 1, header, samples, target: this.suggestTarget(header, samples) };
+        const target =
+          textSource && header === TEXT_IMPORT_ORIGINAL_HEADER
+            ? 'ignore'
+            : this.suggestTarget(header, samples);
+        return { column: index + 1, header, samples, target };
       }),
     );
   }
@@ -1048,7 +1078,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       if (typeof value !== 'object' || value === null) continue;
       for (const [field, fieldValue] of Object.entries(value as Record<string, unknown>)) {
         entries.push({
-          label: `${this.normalizedSectionLabel(section)} · ${this.issueFieldLabel(`${section}.${field}`)}`,
+          label: `${this.normalizedSectionLabel(section)} · ${this.destinationFieldLabel(`${section}.${field}`)}`,
           value: this.normalizedFieldValue(`${section}.${field}`, fieldValue),
         });
       }
@@ -1056,11 +1086,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     const custom = row.normalized['custom'];
     if (custom && typeof custom === 'object') {
       for (const [target, fieldValue] of Object.entries(custom)) {
-        const mapping = this.columnMappings().find((column) => column.target === target);
-        const name =
-          this.customNames[target] ??
-          this.definitions().find((definition) => target === `custom:${definition.id}`)?.name ??
-          mapping?.header;
+        const name = this.characteristicName(target);
         if (name) entries.push({ label: name, value: this.normalizedValue(fieldValue) });
       }
     }
@@ -1216,36 +1242,67 @@ export class TransfersPage implements OnInit, OnDestroy {
     return labels[value ?? 'auto'];
   }
 
-  protected issueFieldLabel(field: string | undefined): string {
-    if (!field) return '';
-    const sourceHeader = this.columnMappings().find((mapping) => mapping.target === field)?.header;
-    if (sourceHeader) return sourceHeader;
+  private characteristicName(target: string): string | undefined {
+    return (
+      this.customNames[target] ??
+      this.definitions().find((definition) => target === `custom:${definition.id}`)?.name ??
+      this.columnMappings().find((mapping) => mapping.target === target)?.header
+    );
+  }
+
+  protected destinationFieldLabel(field: string): string {
     const labels: Record<string, string> = {
       'item.name': $localize`:@@issueFieldItemName:Item name`,
+      'item.model_manufacturer': $localize`:@@importManufacturer:Model manufacturer`,
+      'item.prototype_brand': $localize`:@@prototypeBrandLabel:Prototype brand`,
+      'item.prototype_model': $localize`:@@prototypeModelLabel:Prototype model`,
+      'item.model_number': $localize`:@@importModelNumber:Model number`,
+      'item.issue_number': $localize`:@@importIssueNumber:Issue number`,
+      'item.article_number': $localize`:@@importArticleNumber:Article number`,
+      'item.series': $localize`:@@seriesLabel:Series`,
+      'item.scale': $localize`:@@scaleLabel:Scale`,
+      'item.colour': $localize`:@@colourLabel:Colour`,
+      'item.vehicle_type': $localize`:@@vehicleTypeLabel:Vehicle type`,
+      'item.production_date': $localize`:@@importProductionDate:Production date`,
+      'item.description': $localize`:@@descriptionLabel:Description`,
+      'item.private_notes': $localize`:@@importPrivateNotes:Private notes`,
       'item.condition': $localize`:@@issueFieldCondition:Condition`,
       'item.holding_role': $localize`:@@issueFieldHoldingRole:Holding role`,
-      'item.production_date': $localize`:@@issueFieldProductionDate:Production / release date`,
       'acquisition.type': $localize`:@@issueFieldAcquisitionType:Acquisition type`,
       'acquisition.price': $localize`:@@issueFieldAcquisitionPrice:Acquisition price`,
       'acquisition.currency': $localize`:@@issueFieldAcquisitionCurrency:Acquisition currency`,
       'acquisition.date': $localize`:@@issueFieldAcquisitionDate:Acquisition date`,
-
+      'acquisition.seller_name': $localize`:@@importSellerName:Seller`,
+      'acquisition.source': $localize`:@@sourceLabel:Source`,
+      'acquisition.notes': $localize`:@@acquisitionNotes:Acquisition notes`,
       'packaging.kind': $localize`:@@packagingKind:Packaging kind`,
       'packaging.condition': $localize`:@@packagingCondition:Packaging condition`,
       'packaging.description': $localize`:@@packagingDescription:Packaging description`,
       'packaging.status': $localize`:@@issueFieldPackagingStatus:Packaging status`,
+      'packaging.combined': $localize`:@@transferCombinedPackaging:Packaging presence and description`,
       'packaging.price': $localize`:@@issueFieldPackagingPrice:Packaging price`,
       'packaging.currency': $localize`:@@issueFieldPackagingCurrency:Packaging currency`,
       'packaging.date': $localize`:@@issueFieldPackagingDate:Packaging date`,
+      'packaging.seller_name': $localize`:@@packagingSeller:Packaging seller`,
+      'packaging.source': $localize`:@@packagingSource:Packaging source`,
+      'packaging.notes': $localize`:@@packagingNotes:Packaging notes`,
       category: $localize`:@@issueFieldCategory:Category`,
       tags: $localize`:@@issueFieldTags:Tags`,
       'catalogue.id': $localize`:@@issueFieldCatalogueId:Catalogue ID`,
     };
     if (labels[field]) return labels[field];
-    if (field.startsWith('custom')) {
-      return $localize`:@@issueFieldCharacteristic:Characteristic value`;
+    if (field.startsWith('custom:') || field.startsWith('custom-new:')) {
+      return (
+        this.characteristicName(field) ??
+        $localize`:@@issueFieldCharacteristic:Characteristic value`
+      );
     }
     return $localize`:@@issueFieldSource:Source value`;
+  }
+
+  protected issueSourceColumn(row: ImportPreviewRow, field: string): string {
+    const source = row.source.cells?.find((cell) => cell.target === field)?.header;
+    return source && source !== this.destinationFieldLabel(field) ? source : '';
   }
 
   protected sourceCells(row: ImportPreviewRow): ImportSourceCell[] {

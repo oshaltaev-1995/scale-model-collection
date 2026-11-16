@@ -616,6 +616,69 @@ describe('TransfersPage import state', () => {
     expect(text).toContain('Will reuse');
   });
 
+  it('keeps mixed-language source headings separate from destination labels and errors', () => {
+    const job = importJob('mixed-columns', 'ready_to_apply');
+    job.summary = { source_rows: 1, preview_hash: 'ab'.repeat(32) };
+    const cells = [
+      { header: 'Модель', target: 'item.name', value: 'Москвич-408' },
+      { header: 'Как досталась', target: 'acquisition.type', value: 'gift' },
+      { header: 'Валюта сделки', target: 'acquisition.currency', value: 'RUB' },
+      { header: 'Price from notes', target: 'acquisition.price', value: '???' },
+      {
+        header: 'Описание из журнала',
+        target: 'custom-new:source-example',
+        value: 'Учебный текст',
+      },
+    ].map((cell, index) => ({ ...cell, column: index + 1, formula: false }));
+    job.sheets[0].columns = cells.length;
+    job.sheets[0].context = [cells.map((cell) => ({ value: cell.header, formula: false }))];
+    job.mapping_revision = 1;
+    job.mapping = {
+      columns: cells.map(({ column, target }) => ({ column, target })),
+      new_characteristics: [
+        { key: 'source-example', name: 'Историческая заметка', value_type: 'text', options: null },
+      ],
+    };
+    transfers.previewImport.mockReturnValue(
+      of({
+        rows: [
+          {
+            source_row_number: 2,
+            status: 'error',
+            source: { cells },
+            normalized: {
+              item: { name: 'Москвич-408' },
+              acquisition: { type: 'gift', currency: 'RUB' },
+              custom: { 'custom-new:source-example': 'Учебный текст' },
+            },
+            issues: [{ code: 'MONEY_INVALID', field: 'acquisition.price', blocking: true }],
+          },
+        ],
+        page: 1,
+        page_size: 25,
+        total: 1,
+      }),
+    );
+    page.openImport(job);
+    page.togglePreviewRow(2);
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const text = (selector: string) =>
+      Array.from(root.querySelectorAll(selector), (element) => element.textContent?.trim() ?? '');
+    expect(text('.preview-columns > div:first-child dt')).toContain('Как досталась');
+    expect(text('.preview-columns > div:first-child dt')).toContain('Price from notes');
+    expect(text('.preview-columns > div:nth-child(2) dt')).toEqual([
+      'Item · Item name',
+      'Acquisition · Acquisition type',
+      'Acquisition · Acquisition currency',
+      'Историческая заметка',
+    ]);
+    expect(text('.issues li > strong')).toEqual(['Acquisition price:']);
+    expect(text('.issues li bdi')).toEqual(['Price from notes']);
+    expect(root.querySelector('.context-table')?.getAttribute('tabindex')).toBe('0');
+  });
+
   it('renders compact paged rows, whole-preview counters, and filter requests', () => {
     const job = importJob('compact-preview', 'ready_to_apply');
     job.summary = { source_rows: 31, preview_hash: 'ab'.repeat(32) };

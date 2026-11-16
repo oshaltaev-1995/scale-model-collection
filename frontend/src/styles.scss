@@ -712,13 +712,15 @@ app-transfers-page .preview-columns dl {
 }
 
 app-transfers-page .preview-columns dl div {
+  column-gap: var(--ov-space-2);
   display: grid;
-  grid-template-columns: minmax(6rem, 0.8fr) 1.2fr;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
 }
 
 app-transfers-page .preview-columns dt {
   color: var(--smc-muted);
   font-size: 0.78rem;
+  overflow-wrap: anywhere;
 }
 
 app-transfers-page .preview-columns dd {

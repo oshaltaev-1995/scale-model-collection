@@ -29,7 +29,7 @@
       (click)="tab.set('import')"
       i18n="@@importTab"
     >
-      Import XLSX / CSV / DOCX
+      Import models
     </button>
     <button
       type="button"
@@ -232,6 +232,7 @@
                 role="region"
                 aria-label="Workbook context"
                 i18n-aria-label="@@workbookContext"
+                tabindex="0"
               >
                 <table>
                   <tbody>
@@ -854,9 +855,21 @@
                                       @for (issue of row.issues; track $index) {
                                         <li [class.blocking]="issue.blocking">
                                           @if (issue.field) {
-                                            <strong>{{ issueFieldLabel(issue.field) }}:</strong>
+                                            <strong
+                                              >{{ destinationFieldLabel(issue.field) }}:</strong
+                                            >
                                           }
                                           {{ issueLabel(issue.code) }}
+                                          @if (issue.field) {
+                                            @if (issueSourceColumn(row, issue.field); as heading) {
+                                              <small class="issue-source-column">
+                                                <span i18n="@@importIssueSourceColumn"
+                                                  >Source column</span
+                                                >
+                                                &ngsp;<bdi>{{ heading }}</bdi>
+                                              </small>
+                                            }
+                                          }
                                         </li>
                                       }
                                     </ul>
@@ -966,7 +979,7 @@
                                       <div class="row-correction">
                                         <label>
                                           <span>{{
-                                            cell.header || issueFieldLabel(cell.target)
+                                            cell.header || destinationFieldLabel(cell.target)
                                           }}</span>
                                           <input
                                             [name]="
@@ -1154,10 +1167,11 @@
           <input
             name="sourceFile"
             type="file"
-            accept=".xlsx,.csv,.docx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv"
+            accept=".xlsx,.csv,.docx,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,text/plain"
             (input)="chooseFile($event)"
             (change)="chooseFile($event)"
           />
+          <small i18n="@@transferSourceFormats">XLSX, CSV, DOCX, or UTF-8 TXT</small>
         </label>
         @if (!sourceFile()) {
           <label>
@@ -1170,10 +1184,17 @@
               aria-describedby="pasted-source-format"
             ></textarea>
             <small id="pasted-source-format" i18n="@@transferPastedFormat">
-              Enter one model name per line. For tab-separated columns, put the headers on the first
-              line.
+              Enter one model per line. Example: GAZ-69, green, bought for 20 EUR. Review or correct
+              the suggested fields before adding. For tab-separated columns, put headers on the
+              first line.
             </small>
           </label>
+        }
+        @if (isTextFile()) {
+          <p class="muted" i18n="@@transferTextFileReview">
+            Review suggested fields in the preview. For a line we cannot split safely, the full line
+            stays as the model name.
+          </p>
         }
         @if (isCsvFile()) {
           <label>

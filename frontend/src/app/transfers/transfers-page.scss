@@ -293,6 +293,26 @@ app-transfers-page {
     width: 100%;
   }
 
+  .context-table {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .context-table td {
+    min-inline-size: 6rem;
+    overflow-wrap: break-word;
+  }
+
+  .context-table th[scope='row'] {
+    min-inline-size: 2.5rem;
+    white-space: nowrap;
+  }
+
+  .issue-source-column {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
   .mapping-heading {
     display: grid;
     min-width: 0;

@@ -106,6 +106,10 @@ MVP quality means:
 ### Tabular import (XLSX and CSV)
 
 - XLSX plus UTF-8 and UTF-8 BOM CSV with comma, semicolon, or tab delimiter handling;
+- pasted lists and UTF-8 TXT can suggest a model name, colour and an explicit purchase amount /
+  currency from a single line. The browser prepares a bounded tabular source for the same private
+  import workflow. Original text is visible for review, unknown prose is preserved as a name,
+  conflicting details stay editable, and no amount or currency is guessed from a model number;
 - explicit map-or-ignore decisions, conservative normalization, frozen paginated preview,
   validation/warnings, and hash-bound approval;
 - preservation of long text, Unicode/special characters, and source date display text;

@@ -24495,8 +24495,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="importTab" datatype="html">
-        <source> Import XLSX / CSV / DOCX </source>
-        <target state="final"> Импорт XLSX / CSV / DOCX </target>
+        <source> Import models </source>
+        <target state="final">Импорт моделей</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
           <context context-type="linenumber">33,35</context>
@@ -26364,14 +26364,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.ts</context>
           <context context-type="linenumber">372</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="tabularFileOnlyError" datatype="html">
-        <source>Choose an .xlsx, UTF-8 .csv, or simple-table .docx file.</source>
-        <target state="final">Выберите файл .xlsx, CSV в UTF-8 или .docx с простой таблицей.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.ts</context>
-          <context context-type="linenumber">388</context>
         </context-group>
       </trans-unit>
       <trans-unit id="importUploading" datatype="html">
@@ -29147,11 +29139,11 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueResults" datatype="html">
-        <source>models in this view</source>
-        <target state="final">моделей в этой выборке</target>
+        <source> <x id="ICU" equiv-text="{total, plural, one {model in this view} other {models in this view}}" xid="5458294615330722429"/> </source>
+        <target state="final"> <x id="ICU" equiv-text="{total, plural, one {model in this view} other {models in this view}}" xid="5458294615330722429"/> </target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">337,340</context>
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-queue-summary.html</context>
+          <context context-type="linenumber">7,10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueSummary" datatype="html">
@@ -33178,7 +33170,7 @@
       <trans-unit id="r7ReviewAll" datatype="html"><source>All</source><target state="final">Все</target></trans-unit>
       <trans-unit id="r7ReviewApproved" datatype="html"><source>The candidate was approved. It was not selected or published.</source><target state="final">Вариант одобрен. Он не был выбран или опубликован.</target></trans-unit>
       <trans-unit id="r7ReviewBack" datatype="html"><source>Back to candidates</source><target state="final">Назад к вариантам</target></trans-unit>
-      <trans-unit id="r7ReviewCandidateCount" datatype="html"><source>candidates</source><target state="final">вариантов</target></trans-unit>
+      <trans-unit id="r7ReviewCandidateCount" datatype="html"><source>Candidates:</source><target state="final">Варианты:</target></trans-unit>
       <trans-unit id="r7ReviewChanged" datatype="html"><source>The candidate or its evidence changed. Reload before making a decision.</source><target state="final">Вариант или подтверждающие данные изменились. Обновите страницу перед решением.</target></trans-unit>
       <trans-unit id="r7ReviewCurrentRecommendation" datatype="html"><source>Current recommendation</source><target state="final">Текущая рекомендация</target></trans-unit>
       <trans-unit id="r7ReviewDecided" datatype="html"><source>Decided</source><target state="final">Решённые</target></trans-unit>
@@ -33190,10 +33182,8 @@
       <trans-unit id="r7ReviewErrorForbidden" datatype="html"><source>Your current role does not allow this review action.</source><target state="final">Ваша текущая роль не разрешает это действие.</target></trans-unit>
       <trans-unit id="r7ReviewErrorInvalid" datatype="html"><source>Check the recommendation and reason, then try again.</source><target state="final">Проверьте рекомендацию и пояснение, затем повторите попытку.</target></trans-unit>
       <trans-unit id="r7ReviewErrorStale" datatype="html"><source>The candidate or its evidence changed. Reload and review the current version.</source><target state="final">Вариант или подтверждающие данные изменились. Обновите и проверьте текущую версию.</target></trans-unit>
-      <trans-unit id="r7ReviewEyebrow" datatype="html"><source>Controlled media recovery</source><target state="final">Контролируемая подготовка изображений</target></trans-unit>
       <trans-unit id="r7ReviewFileSize" datatype="html"><source>File size</source><target state="final">Размер файла</target></trans-unit>
       <trans-unit id="r7ReviewHistory" datatype="html"><source>Review history</source><target state="final">История проверки</target></trans-unit>
-      <trans-unit id="r7ReviewIntro" datatype="html"><source>Review prepared candidates. A recommendation is advisory; only the Owner can approve or reject an image.</source><target state="final">Проверьте подготовленные варианты. Рекомендация носит справочный характер; одобрить или отклонить изображение может только владелец.</target></trans-unit>
       <trans-unit id="r7ReviewLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
       <trans-unit id="r7ReviewMediaId" datatype="html"><source>Media ID</source><target state="final">ID изображения</target></trans-unit>
       <trans-unit id="r7ReviewOpenCandidate" datatype="html"><source>Review candidate</source><target state="final">Проверить вариант</target></trans-unit>
@@ -33213,7 +33203,6 @@
       <trans-unit id="r7ReviewStateFilter" datatype="html"><source>Candidate state</source><target state="final">Состояние вариантов</target></trans-unit>
       <trans-unit id="r7ReviewTechnicalCheck" datatype="html"><source>Technical check</source><target state="final">Техническая проверка</target></trans-unit>
       <trans-unit id="r7ReviewTechnicalDetails" datatype="html"><source>Technical details</source><target state="final">Технические сведения</target></trans-unit>
-      <trans-unit id="r7ReviewTitle" datatype="html"><source>Human review</source><target state="final">Проверка человеком</target></trans-unit>
       <trans-unit id="r7ReviewVisualCheck" datatype="html"><source>Model match check</source><target state="final">Проверка соответствия модели</target></trans-unit>
       <trans-unit id="r7ReviewWorkspaceIntro" datatype="html"><source>Review controlled-recovery candidates and keep the Owner decision explicit.</source><target state="final">Проверяйте подготовленные варианты, сохраняя решение владельца отдельным и явным.</target></trans-unit>
       <trans-unit id="r7ReviewWorkspaceTitle" datatype="html"><source>Prepared candidate review</source><target state="final">Проверка подготовленных вариантов</target></trans-unit>
@@ -34135,8 +34124,8 @@
         <target state="final">Или вставьте список моделей</target>
       </trans-unit>
       <trans-unit id="transferPastedFormat" datatype="html">
-        <source>Enter one model name per line. For tab-separated columns, put the headers on the first line.</source>
-        <target state="final">Введите по одному названию на строку. Для столбцов, разделённых табуляцией, введите заголовки в первой строке.</target>
+        <source> Enter one model per line. Example: GAZ-69, green, bought for 20 EUR. Review or correct the suggested fields before adding. For tab-separated columns, put headers on the first line. </source>
+        <target state="final">Одна модель на строку. Например: ГАЗ-69, зелёный, купил за 2000 рублей. Проверьте и при необходимости исправьте предложенные поля. Если вставляете столбцы с табуляцией, укажите заголовки в первой строке.</target>
       </trans-unit>
       <trans-unit id="transferTemplate" datatype="html">
         <source>Download optional CSV template</source>
@@ -34233,6 +34222,54 @@
       <trans-unit id="transferMetadataError" datatype="html">
         <source>Could not load categories or characteristics for this collection.</source>
         <target state="final">Не удалось загрузить категории или характеристики этой коллекции.</target>
+      </trans-unit>
+      <trans-unit id="5458294615330722429" datatype="html">
+        <source>{VAR_PLURAL, plural, one {model in this view} other {models in this view}}</source>
+        <target state="final">{VAR_PLURAL, plural, one {модель в этой выборке} few {модели в этой выборке} many {моделей в этой выборке} other {модели в этой выборке}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-media-queue-summary.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="importIssueSourceColumn" datatype="html">
+        <source>Source column</source>
+        <target state="final">Столбец файла</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">867,868</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="transferSourceFormats" datatype="html">
+        <source>XLSX, CSV, DOCX, or UTF-8 TXT</source>
+        <target>XLSX, CSV, DOCX или TXT в UTF-8</target>
+      </trans-unit>
+      <trans-unit id="transferSupportedSourceError" datatype="html">
+        <source>Choose an XLSX, CSV, DOCX, or UTF-8 TXT file.</source>
+        <target>Выберите файл XLSX, CSV, DOCX или TXT в UTF-8.</target>
+      </trans-unit>
+      <trans-unit id="transferTextFileReview" datatype="html">
+        <source> Review suggested fields in the preview. For a line we cannot split safely, the full line stays as the model name. </source>
+        <target>Проверьте предложенные поля в предпросмотре. Если строку нельзя уверенно разобрать, она целиком останется названием модели.</target>
+      </trans-unit>
+      <trans-unit id="textImportEmpty" datatype="html">
+        <source>Add at least one model on a line.</source>
+        <target>Введите хотя бы одно название модели.</target>
+      </trans-unit>
+      <trans-unit id="textImportInvalid" datatype="html">
+        <source>Use plain UTF-8 text.</source>
+        <target>Используйте обычный текст в UTF-8.</target>
+      </trans-unit>
+      <trans-unit id="textImportTooLarge" datatype="html">
+        <source>The text exceeds the size or line limit. Split the list into smaller parts.</source>
+        <target>Текст превышает допустимый размер или число строк. Разделите список на несколько частей.</target>
+      </trans-unit>
+      <trans-unit id="r7ReviewPreparedIntro" datatype="html">
+        <source> Check prepared images before they are used in the Catalogue. </source>
+        <target>Проверьте подготовленные изображения перед использованием в каталоге.</target>
+      </trans-unit>
+      <trans-unit id="r7ReviewAuthoritySummary" datatype="html">
+        <source> Reviewers can recommend a decision. Only the authorized Owner can approve or reject an image. </source>
+        <target>Проверяющие дают рекомендации. Одобрить или отклонить изображение может только уполномоченный владелец.</target>
       </trans-unit>
     </body>
   </file>

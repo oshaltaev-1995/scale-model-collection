@@ -1,12 +1,13 @@
 """Owner-only, audited Catalogue authoring with optimistic concurrency."""
 
+import re
 from datetime import date, datetime
 from typing import Annotated, Any, Literal, cast
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue_group_authoring import change_group_member
@@ -21,6 +22,11 @@ from scale_model_collection.catalogue_display_names import (
     requested_locale,
 )
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.catalogue_media_review import (
+    CatalogueIllustrationReviewError,
+    continue_item_publication,
+    editable_item_publication,
+)
 from scale_model_collection.catalogue_presentation_groups import (
     PUBLIC_MANUFACTURER_GROUPS,
     public_manufacturer_group_predicate,
@@ -35,14 +41,30 @@ from scale_model_collection.models import (
     CatalogueItem,
     CatalogueItemMediaDecision,
     CatalogueManufacturer,
+    CatalogueMedia,
+    CatalogueMediaQuickPublishIntent,
     CatalogueScale,
     CatalogueSeries,
 )
+from scale_model_collection.r7_models import R7MediaRecoveryJob
 from scale_model_collection.security import utcnow
 
 router = APIRouter(prefix="/api/v1/catalogue/authoring", tags=["catalogue-authoring"])
 EditorialState = Literal["draft", "published", "archived"]
 ItemEditorialState = Literal["draft", "published", "archived", "deleted"]
+ITEM_DISPLAY_TITLES = frozenset({"display_name_en", "display_name_ru"})
+ITEM_EDITORIAL_FIELDS = ITEM_DISPLAY_TITLES | {
+    "description_en",
+    "description_ru",
+    "display_order",
+    "prototype_production_years",
+    "prototype_production_years_source",
+}
+PROTOTYPE_YEAR_EXPRESSION = re.compile(
+    r"(?:[≈~]\s*|(?:около|circa)\s+)?(?P<start>\d{4})"
+    r"(?:\s*[-–—]\s*(?P<end>\d{4}|н\.\s*в\.|present|\?))?",
+    re.IGNORECASE,
+)
 
 
 class VersionedMutation(BaseModel):
@@ -160,6 +182,8 @@ class ItemCreate(BaseModel):
     article_number: str | None = Field(default=None, max_length=100)
     issue_number: str | None = Field(default=None, max_length=64)
     prototype_model: str | None = Field(default=None, max_length=200)
+    prototype_production_years: str | None = Field(default=None, max_length=80)
+    prototype_production_years_source: str | None = Field(default=None, max_length=500)
     colour_name: str | None = Field(default=None, max_length=100)
     release_date: date | None = None
     display_order: int = Field(default=0, ge=0)
@@ -179,6 +203,8 @@ class ItemUpdate(VersionedMutation):
     article_number: str | None = Field(default=None, max_length=100)
     issue_number: str | None = Field(default=None, max_length=64)
     prototype_model: str | None = Field(default=None, max_length=200)
+    prototype_production_years: str | None = Field(default=None, max_length=80)
+    prototype_production_years_source: str | None = Field(default=None, max_length=500)
     colour_name: str | None = Field(default=None, max_length=100)
     release_date: date | None = None
     display_order: int | None = Field(default=None, ge=0)
@@ -200,6 +226,8 @@ class ItemResponse(BaseModel):
     article_number: str | None
     issue_number: str | None
     prototype_model: str | None
+    prototype_production_years: str | None
+    prototype_production_years_source: str | None
     colour_name: str | None
     release_date: date | None
     display_order: int
@@ -233,6 +261,24 @@ def _clean(value: str | None) -> str | None:
         return None
     cleaned = value.strip()
     return cleaned or None
+
+
+def _validate_prototype_years(years: str | None, source: str | None) -> None:
+    if years is None:
+        if source:
+            raise auth_error(
+                "CATALOGUE_PROTOTYPE_YEARS_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+            )
+        return
+    match = PROTOTYPE_YEAR_EXPRESSION.fullmatch(years)
+    if match is not None:
+        start = int(match["start"])
+        end = match["end"]
+        if 1800 <= start <= 2199 and (
+            end is None or not end.isdecimal() or start <= int(end) <= 2199
+        ):
+            return
+    raise auth_error("CATALOGUE_PROTOTYPE_YEARS_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
 
 
 async def _locked(session: DBSession, model: Any, row_id: UUID, expected: int) -> Any:
@@ -594,6 +640,10 @@ async def create_item(
     values = payload.model_dump(
         exclude={"name", "display_name_ru", "aliases", "presentation_group_key"}
     )
+    years = _clean(payload.prototype_production_years)
+    years_source = _clean(payload.prototype_production_years_source)
+    _validate_prototype_years(years, years_source)
+    values.update(prototype_production_years=years, prototype_production_years_source=years_source)
     display_ru = _clean(payload.display_name_ru)
     async with session.begin():
         maker = await session.get(CatalogueManufacturer, payload.manufacturer_id)
@@ -637,6 +687,42 @@ async def create_item(
     return await _item_response(session, row, requested_locale(request, auth.user.preferred_locale))
 
 
+async def _require_title_work_idle(session: DBSession, item_id: UUID) -> None:
+    # Read under the item lock, without locking intents or jobs in reverse order.
+    # Quick Publish and R7 recheck their expected item facts on their own writes.
+    quick_publish = (
+        select(CatalogueMediaQuickPublishIntent.id)
+        .join(
+            CatalogueMedia, CatalogueMedia.id == CatalogueMediaQuickPublishIntent.catalogue_media_id
+        )
+        .where(
+            CatalogueMediaQuickPublishIntent.catalogue_item_id == item_id,
+            or_(
+                CatalogueMediaQuickPublishIntent.status.in_(
+                    ("processing", "advancing", "verification_failed")
+                ),
+                and_(
+                    CatalogueMediaQuickPublishIntent.status == "awaiting_upload",
+                    CatalogueMedia.upload_expires_at > func.clock_timestamp(),
+                ),
+            ),
+        )
+        .exists()
+    )
+    r7 = (
+        select(R7MediaRecoveryJob.id)
+        .where(
+            R7MediaRecoveryJob.catalogue_item_id == item_id,
+            R7MediaRecoveryJob.state.in_(
+                ("draft", "ready", "running", "paused", "cancel_requested")
+            ),
+        )
+        .exists()
+    )
+    if await session.scalar(select(or_(quick_publish, r7))):
+        raise auth_error("CATALOGUE_AUTHORING_MEDIA_WORK_ACTIVE", status.HTTP_409_CONFLICT)
+
+
 @router.patch("/items/{row_id}", response_model=ItemResponse)
 async def update_item(
     row_id: UUID,
@@ -652,9 +738,29 @@ async def update_item(
             "series" if row.series_id else "manufacturer",
             str(row.series_id or row.manufacturer_id),
         )
-        values = payload.model_dump(
+        submitted = payload.model_dump(
             exclude={"expected_lock_version", "aliases_to_add"}, exclude_unset=True
         )
+        values = {}
+        for key, value in submitted.items():
+            cleaned = _clean(value) if isinstance(value, str) else value
+            if cleaned != getattr(row, key):
+                values[key] = cleaned
+        years_fields = {"prototype_production_years", "prototype_production_years_source"}
+        if years_fields.intersection(values):
+            _validate_prototype_years(
+                values.get("prototype_production_years", row.prototype_production_years),
+                values.get(
+                    "prototype_production_years_source", row.prototype_production_years_source
+                ),
+            )
+        previous_publication = None
+        changed_title = bool(ITEM_DISPLAY_TITLES.intersection(values))
+        editorial_title = changed_title and values.keys() <= ITEM_EDITORIAL_FIELDS
+        if changed_title or years_fields.intersection(values):
+            await _require_title_work_idle(session, row.id)
+        if editorial_title:
+            previous_publication = await editable_item_publication(session, row.id)
         target_manufacturer_id = values.get("manufacturer_id", row.manufacturer_id)
         target_series_id = values.get("series_id", row.series_id)
         if target_manufacturer_id is None:
@@ -704,16 +810,12 @@ async def update_item(
         if "scale_id" in values and values["scale_id"] is not None:
             if await session.get(CatalogueScale, values["scale_id"]) is None:
                 raise auth_error("CATALOGUE_SCALE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-        image_identity_changed = any(
-            key in values and values[key] != getattr(row, key)
-            for key in ("prototype_model", "colour_name")
-        )
+        image_identity_changed = bool({"prototype_model", "colour_name"}.intersection(values))
         for key, value in values.items():
-            cleaned = _clean(value) if isinstance(value, str) else value
-            setattr(row, key, cleaned)
+            setattr(row, key, value)
             if key == "display_name_ru":
                 row.normalized_display_name_ru = (
-                    normalize_catalogue_name(cleaned)[1] if cleaned else None
+                    normalize_catalogue_name(value)[1] if value else None
                 )
         invalidated_decision = False
         if image_identity_changed:
@@ -729,7 +831,8 @@ async def update_item(
                 decision.superseded_at = utcnow()
                 invalidated_decision = True
         added_aliases = await _append_aliases(session, row.id, payload.aliases_to_add)
-        row.lock_version += 1
+        if values or added_aliases:
+            row.lock_version += 1
         new_scope = (
             "series" if row.series_id else "manufacturer",
             str(row.series_id or row.manufacturer_id),
@@ -737,18 +840,36 @@ async def update_item(
         if row.editorial_state == "published" and old_scope != new_scope:
             await publish_scope_revision(session, *old_scope, auth.user.id)
             await publish_scope_revision(session, *new_scope, auth.user.id)
-        _audit(
-            request,
-            session,
-            auth,
-            row,
-            "item_updated",
-            extra={
+        if values or added_aliases:
+            evidence: dict[str, object] = {
                 "media_decision_invalidated": invalidated_decision,
                 "aliases_added": len(added_aliases),
                 "publication_scope_changed": old_scope != new_scope,
-            },
-        )
+            }
+            if previous_publication is not None:
+                try:
+                    await session.flush()
+                    continuation = await continue_item_publication(
+                        session, previous=previous_publication, actor_id=auth.user.id
+                    )
+                except CatalogueIllustrationReviewError as exc:
+                    raise auth_error(exc.code, status.HTTP_409_CONFLICT) from exc
+                evidence.update(
+                    {
+                        "publication_continuation_reason": "editorial_display_title",
+                        "previous_publication_id": str(previous_publication.id),
+                        "continued_publication_id": str(continuation.id),
+                    }
+                )
+            elif editorial_title:
+                await session.flush()
+                if await editable_item_publication(session, row.id) is not None:
+                    # Reverting an old name may accidentally make a stale event match.
+                    # A title edit may continue a valid event, but cannot reactivate one.
+                    raise auth_error(
+                        "CATALOGUE_AUTHORING_PUBLICATION_CHANGED", status.HTTP_409_CONFLICT
+                    )
+            _audit(request, session, auth, row, "item_updated", extra=evidence)
     return await _item_response(session, row, requested_locale(request, auth.user.preferred_locale))
 
 

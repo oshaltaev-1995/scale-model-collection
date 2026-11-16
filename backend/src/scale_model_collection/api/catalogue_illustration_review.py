@@ -8,14 +8,17 @@ from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import Integer, case, func, or_, select
+from sqlalchemy import Integer, case, func, or_, select, text, true
+from sqlalchemy.orm import aliased
 from sqlalchemy.sql import cast as sql_cast
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.api.catalogue_media_audit import relational_public_current
 from scale_model_collection.api.catalogue_review_auth import ReviewerAuth
 from scale_model_collection.api.owner_admin_auth import OwnerAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_display_names import (
+    catalogue_context_name_expression,
     catalogue_item_display_name,
     catalogue_item_sort_expression,
     requested_locale,
@@ -359,6 +362,7 @@ async def _item_responses(
     locale: str,
 ) -> list[IllustrationItemResponse]:
     ids = [row[0].id for row in rows]
+    exact_replacements = {row[3] for row in rows if len(row) == 4 and row[3] is not None}
     selections = await current_selections(session, ids)
     decisions = await active_decisions(session, ids)
     item_publications = await latest_item_publications(session, ids)
@@ -371,6 +375,7 @@ async def _item_responses(
             .distinct(CatalogueMedia.catalogue_item_id)
             .order_by(
                 CatalogueMedia.catalogue_item_id,
+                CatalogueMedia.id.in_(exact_replacements).desc(),
                 CatalogueMedia.created_at.desc(),
                 CatalogueMedia.id.desc(),
             )
@@ -450,7 +455,7 @@ async def _item_responses(
         for item_id in group.item_ids
     }
     responses: list[IllustrationItemResponse] = []
-    for item, manufacturer_name, series_name in rows:
+    for item, manufacturer_name, series_name, *_ in rows:
         selection = selections.get(item.id)
         decision = decisions.get(item.id)
         if selection is None:
@@ -675,17 +680,6 @@ def _latest_media_id() -> Any:
     )
 
 
-def _latest_media_status(*statuses: str) -> ColumnElement[bool]:
-    return (
-        select(CatalogueMedia.id)
-        .where(
-            CatalogueMedia.id == _latest_media_id(),
-            CatalogueMedia.processing_status.in_(statuses),
-        )
-        .exists()
-    )
-
-
 def _item_publication_exists() -> ColumnElement[bool]:
     return (
         select(CatalogueMediaItemPublication.id)
@@ -732,23 +726,28 @@ def _public_basis_exists() -> ColumnElement[bool]:
     return or_(current_item, legacy)
 
 
-def _candidate_source_predicate(source: str) -> ColumnElement[bool]:
+def _candidate_source_predicate(source: str, work_replacement: Any = None) -> ColumnElement[bool]:
+    candidate_id = _latest_media_id()
+    context: tuple[Any, ...] = (CatalogueItem,)
+    if work_replacement is not None:
+        candidate_id = func.coalesce(work_replacement.c.id, candidate_id)
+        context += (work_replacement,)
     persisted_for_latest = (
         select(CatalogueItemMediaSelection.id)
         .where(
             CatalogueItemMediaSelection.catalogue_item_id == CatalogueItem.id,
-            CatalogueItemMediaSelection.catalogue_media_id == _latest_media_id(),
+            CatalogueItemMediaSelection.catalogue_media_id == candidate_id,
             CatalogueItemMediaSelection.superseded_at.is_(None),
             CatalogueItemMediaSelection.source == source,
         )
-        .correlate(CatalogueItem)
+        .correlate(*context)
         .exists()
     )
     if source == "factory":
         factory_latest = (
             select(CatalogueIllustrationAttempt.id)
-            .where(CatalogueIllustrationAttempt.catalogue_media_id == _latest_media_id())
-            .correlate(CatalogueItem)
+            .where(CatalogueIllustrationAttempt.catalogue_media_id == candidate_id)
+            .correlate(*context)
             .exists()
         )
         return or_(persisted_for_latest, factory_latest)
@@ -757,24 +756,24 @@ def _candidate_source_predicate(source: str) -> ColumnElement[bool]:
             select(CatalogueItemMediaSelection.id)
             .where(
                 CatalogueItemMediaSelection.catalogue_item_id == CatalogueItem.id,
-                CatalogueItemMediaSelection.catalogue_media_id == _latest_media_id(),
+                CatalogueItemMediaSelection.catalogue_media_id == candidate_id,
                 CatalogueItemMediaSelection.superseded_at.is_(None),
                 CatalogueItemMediaSelection.source == "migration",
             )
-            .correlate(CatalogueItem)
+            .correlate(*context)
             .exists()
         )
         manual_latest = (
             select(CatalogueMedia.id)
             .where(
-                CatalogueMedia.id == _latest_media_id(),
+                CatalogueMedia.id == candidate_id,
                 CatalogueMedia.submitter_user_id.is_not(None),
                 ~historical_latest,
                 ~select(CatalogueIllustrationAttempt.id)
                 .where(CatalogueIllustrationAttempt.catalogue_media_id == CatalogueMedia.id)
                 .exists(),
             )
-            .correlate(CatalogueItem)
+            .correlate(*context)
             .exists()
         )
         return or_(persisted_for_latest, manual_latest)
@@ -794,12 +793,31 @@ def _review_state_predicate(state: str) -> ColumnElement[bool]:
     return selection & ~suitable & ~replacement
 
 
-def _queue_state_predicate(state: str) -> ColumnElement[bool]:
+def _queue_state_predicate(
+    state: str, *, work_public: Any = None, work_replacement: Any = None
+) -> ColumnElement[bool]:
     selection = _selection_exists()
-    public = _public_basis_exists()
-    processing = _latest_media_status("awaiting_upload", "quarantined", "processing")
-    failed = _latest_media_status("failed", "rejected", "duplicate")
-    pending_review = _latest_media_status("pending_review")
+    public = work_public.c.id.is_not(None) if work_public is not None else _public_basis_exists()
+    candidate_id = _latest_media_id()
+    context: tuple[Any, ...] = (CatalogueItem,)
+    if work_replacement is not None:
+        candidate_id = func.coalesce(work_replacement.c.id, candidate_id)
+        context += (work_replacement,)
+
+    def candidate_status(*states: str) -> ColumnElement[bool]:
+        return (
+            select(CatalogueMedia.id)
+            .where(
+                CatalogueMedia.id == candidate_id,
+                CatalogueMedia.processing_status.in_(states),
+            )
+            .correlate(*context)
+            .exists()
+        )
+
+    processing = candidate_status("awaiting_upload", "quarantined", "processing")
+    failed = candidate_status("failed", "rejected", "duplicate")
+    pending_review = candidate_status("pending_review")
     suitable = _decision_exists("suitable")
     replacement = _decision_exists("replacement_required")
     if state == "no_image":
@@ -817,7 +835,56 @@ def _queue_state_predicate(state: str) -> ColumnElement[bool]:
         return suitable & ~public
     if state == "published":
         return public
+    if work_replacement is not None:
+        return or_(replacement, work_replacement.c.id.is_not(None))
     return replacement | (public & (pending_review | processing | failed))
+
+
+def _queue_work_sources() -> tuple[Any, Any]:
+    """Find the valid public file and any independently unfinished candidate per model."""
+
+    public = (
+        select(
+            CatalogueMedia.id,
+            CatalogueMedia.created_at,
+            func.coalesce(CatalogueMedia.duplicate_of_id, CatalogueMedia.id).label("canonical_id"),
+        )
+        .where(
+            CatalogueMedia.catalogue_item_id == CatalogueItem.id,
+            relational_public_current(),
+        )
+        .correlate(CatalogueItem, CatalogueManufacturer, CatalogueSeries)
+        .limit(1)
+        .lateral("queue_public")
+    )
+    candidate = aliased(CatalogueMedia)
+    selected = (
+        select(CatalogueItemMediaSelection.id)
+        .where(
+            CatalogueItemMediaSelection.catalogue_item_id == CatalogueItem.id,
+            CatalogueItemMediaSelection.catalogue_media_id == candidate.id,
+            CatalogueItemMediaSelection.superseded_at.is_(None),
+        )
+        .correlate(CatalogueItem, candidate)
+        .exists()
+    )
+    replacement = (
+        select(candidate.id)
+        .where(
+            public.c.id.is_not(None),
+            candidate.catalogue_item_id == CatalogueItem.id,
+            func.coalesce(candidate.duplicate_of_id, candidate.id) != public.c.canonical_id,
+            candidate.processing_status.in_(
+                ("awaiting_upload", "quarantined", "processing", "pending_review", "approved")
+            ),
+            or_(candidate.created_at > public.c.created_at, selected),
+        )
+        .order_by(candidate.created_at.desc(), candidate.id.desc())
+        .correlate(CatalogueItem, public)
+        .limit(1)
+        .lateral("queue_replacement")
+    )
+    return public, replacement
 
 
 @router.get("/items", response_model=IllustrationItemPage)
@@ -839,6 +906,7 @@ async def list_items(
     | None = None,
     candidate_source: Literal["manual_upload", "factory", "migration"] | None = None,
     q: Annotated[str | None, Query(max_length=200)] = None,
+    open_work_only: bool = False,
 ) -> IllustrationItemPage:
     predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
     if manufacturer_id:
@@ -877,21 +945,38 @@ async def list_items(
             raise auth_error("CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN", status.HTTP_404_NOT_FOUND)
         predicates.append(CatalogueItem.id.in_(group.item_ids))
     summary_predicates = list(predicates)
-    if candidate_source is not None:
-        source_predicate = _candidate_source_predicate(candidate_source)
-        summary_predicates.append(source_predicate)
-        predicates.append(source_predicate)
-    if review_state is not None:
-        predicates.append(_review_state_predicate(review_state))
-    if queue_state is not None:
-        predicates.append(_queue_state_predicate(queue_state))
-
     locale = requested_locale(request, _auth.user.preferred_locale)
     base_from = (
-        select(CatalogueItem, CatalogueManufacturer.name, CatalogueSeries.name)
+        select(
+            CatalogueItem,
+            catalogue_context_name_expression(CatalogueManufacturer, locale),
+            catalogue_context_name_expression(CatalogueSeries, locale),
+        )
         .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
         .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
     )
+    work_public = work_replacement = None
+    if open_work_only:
+        # The audit's exact public predicate contains nested immutable-evidence checks.
+        await session.execute(text("SET LOCAL jit = off"))
+        work_public, work_replacement = _queue_work_sources()
+        base_from = (
+            base_from.outerjoin(work_public, true())
+            .outerjoin(work_replacement, true())
+            .add_columns(work_replacement.c.id)
+        )
+        predicates.append(or_(work_public.c.id.is_(None), work_replacement.c.id.is_not(None)))
+    if candidate_source is not None:
+        summary_predicates.append(_candidate_source_predicate(candidate_source))
+        predicates.append(_candidate_source_predicate(candidate_source, work_replacement))
+    if review_state is not None:
+        predicates.append(_review_state_predicate(review_state))
+    if queue_state is not None:
+        predicates.append(
+            _queue_state_predicate(
+                queue_state, work_public=work_public, work_replacement=work_replacement
+            )
+        )
     total = int(
         await session.scalar(
             select(func.count()).select_from(base_from.where(*predicates).subquery())
@@ -1012,7 +1097,10 @@ async def batch_preview(
     locale = requested_locale(request, auth.user.preferred_locale)
     item_rows = (
         await session.execute(
-            select(CatalogueItem, CatalogueManufacturer.name)
+            select(
+                CatalogueItem,
+                catalogue_context_name_expression(CatalogueManufacturer, locale),
+            )
             .join(
                 CatalogueManufacturer,
                 CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
@@ -1078,9 +1166,14 @@ async def batch_preview(
 async def item_detail(
     item_id: UUID, request: Request, _auth: ReviewerAuth, session: DBSession
 ) -> IllustrationItemDetail:
+    locale = requested_locale(request, _auth.user.preferred_locale)
     row = (
         await session.execute(
-            select(CatalogueItem, CatalogueManufacturer.name, CatalogueSeries.name)
+            select(
+                CatalogueItem,
+                catalogue_context_name_expression(CatalogueManufacturer, locale),
+                catalogue_context_name_expression(CatalogueSeries, locale),
+            )
             .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
             .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
             .where(CatalogueItem.id == item_id, CatalogueItem.merged_into_id.is_(None))
@@ -1088,7 +1181,6 @@ async def item_detail(
     ).one_or_none()
     if row is None:
         raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-    locale = requested_locale(request, _auth.user.preferred_locale)
     base = (await _item_responses(request, session, [tuple(row)], locale=locale))[0]
     media = (
         await session.scalars(

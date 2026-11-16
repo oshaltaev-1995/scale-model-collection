@@ -3740,3 +3740,114 @@ async def test_parallel_item_publish_and_selection_is_serialized_without_partial
     gallery = await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
     assert gallery.status_code == 200
     assert len(gallery.json()["items"]) == event_count
+
+
+@pytest.mark.integration
+async def test_review_queue_counts_only_open_work_and_keeps_exact_replacement(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
+
+    endpoint = "/api/v1/catalogue/review/illustrations/items"
+    first_id, first_media, preview = await _ready_manual_item_publication(
+        owner, database, settings, storage, owner_headers, name="Queue example", colour="navy"
+    )
+    ready = await reviewer.get(
+        endpoint,
+        params={
+            "open_work_only": True,
+            "q": "Queue example",
+            "queue_state": "ready",
+            "candidate_source": "manual_upload",
+        },
+        headers=reviewer_headers,
+    )
+    assert ready.status_code == 200, ready.text
+    assert ready.json()["total"] == 1
+    assert [UUID(row["id"]) for row in ready.json()["items"]] == [first_id]
+    async with database.sessions.begin() as session:
+        item = await session.get(CatalogueItem, first_id)
+        assert item is not None
+        manufacturer = await session.get(CatalogueManufacturer, item.manufacturer_id)
+        assert manufacturer is not None
+        manufacturer.display_name_ru = "Издатель проверки"
+        manufacturer.display_name_en = "Review publisher in English"
+    published = await owner.post(
+        f"{endpoint}/{first_id}/publication/publish",
+        headers=owner_headers,
+        json={"expected_readiness_fingerprint": preview["readiness_fingerprint"]},
+    )
+    assert published.status_code == 200, published.text
+
+    other_id = await _catalogue_item(database, "Queue example waiting for image")
+    initial = await reviewer.get(
+        endpoint,
+        params={"open_work_only": True, "q": "Queue example", "page_size": 1},
+        headers={**reviewer_headers, "X-OMA-Locale": "ru"},
+    )
+    assert initial.status_code == 200, initial.text
+    assert initial.json()["total"] == 1
+    assert [UUID(row["id"]) for row in initial.json()["items"]] == [other_id]
+    assert initial.json()["items"][0]["manufacturer_name"] == "Издатель проверки"
+
+    replacement = await _submit(
+        owner, database, settings, storage, owner_headers, first_id, _jpeg("white")
+    )
+    terminal_alternative = await _submit(
+        owner, database, settings, storage, owner_headers, first_id, _jpeg("gray")
+    )
+    rejected = await owner.post(
+        f"/api/v1/catalogue/review/media/{terminal_alternative['id']}/reject",
+        headers=owner_headers,
+        json={
+            "review_fingerprint": terminal_alternative["review_fingerprint"],
+            "reason": "Incorrect livery",
+        },
+    )
+    assert rejected.status_code == 200, rejected.text
+    during = await reviewer.get(
+        endpoint,
+        params={
+            "open_work_only": True,
+            "q": "Queue example",
+            "queue_state": "replacement",
+            "candidate_source": "manual_upload",
+        },
+        headers={**reviewer_headers, "X-OMA-Locale": "en"},
+    )
+    assert during.status_code == 200, during.text
+    assert during.json()["total"] == 1
+    row = during.json()["items"][0]
+    assert row["id"] == str(first_id)
+    assert row["manufacturer_name"] == "Review publisher in English"
+    assert row["candidate_media_id"] == replacement["id"]
+    assert row["image_state"] == "replacement" and row["public_state"] == "published"
+    gallery = await owner.get(f"/api/v1/catalogue/media/items/{first_id}/gallery")
+    assert [row["id"] for row in gallery.json()["items"]] == [first_media["id"]]
+
+    withdrawn = await owner.post(
+        f"/api/v1/catalogue/media/submissions/{replacement['id']}/withdraw",
+        headers=owner_headers,
+    )
+    assert withdrawn.status_code == 200, withdrawn.text
+    settled = await reviewer.get(
+        endpoint,
+        params={"open_work_only": True, "q": "Queue example"},
+        headers=reviewer_headers,
+    )
+    assert settled.status_code == 200, settled.text
+    assert settled.json()["total"] == 1
+    assert [UUID(row["id"]) for row in settled.json()["items"]] == [other_id]
+
+    unfiltered = await reviewer.get(
+        endpoint, params={"q": "Queue example"}, headers=reviewer_headers
+    )
+    assert unfiltered.status_code == 200, unfiltered.text
+    assert unfiltered.json()["total"] == 2

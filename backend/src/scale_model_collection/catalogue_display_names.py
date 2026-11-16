@@ -157,6 +157,13 @@ def catalogue_item_sort_expression(locale: str) -> Any:
     )
 
 
+def catalogue_context_name_expression(record: Any, locale: str) -> Any:
+    """Display a manufacturer's or series' saved label, falling back to its source name."""
+
+    name = record.display_name_ru if locale == "ru" else record.display_name_en
+    return func.coalesce(func.nullif(func.trim(name), ""), record.name)
+
+
 def normalized_russian_catalogue_name(source_name: str) -> tuple[str, str]:
     return normalize_catalogue_name(conservative_russian_catalogue_name(source_name))
 

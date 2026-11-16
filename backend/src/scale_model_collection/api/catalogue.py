@@ -184,6 +184,7 @@ class CatalogueItemResponse(BaseModel):
     article_number: str | None
     issue_number: str | None
     prototype_model: str | None
+    prototype_production_years: str | None
     colour_name: str | None
     release_date: date | None
     created_at: datetime
@@ -486,6 +487,7 @@ def _item_response(
         article_number=item.article_number,
         issue_number=item.issue_number,
         prototype_model=item.prototype_model,
+        prototype_production_years=item.prototype_production_years,
         colour_name=item.colour_name,
         release_date=item.release_date,
         created_at=item.created_at,

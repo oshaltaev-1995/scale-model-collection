@@ -33,6 +33,7 @@ from sqlalchemy.sql.elements import ColumnElement
 from scale_model_collection.api.catalogue_review_auth import ReviewerAuth
 from scale_model_collection.auth import DBSession, auth_error
 from scale_model_collection.catalogue_display_names import (
+    catalogue_context_name_expression,
     catalogue_item_display_name,
     requested_locale,
 )
@@ -706,6 +707,7 @@ def _valid_latest_item_publication_for_media() -> ColumnElement[bool]:
         .join(selection, selection.id == publication.selection_id)
         .join(decision, decision.id == publication.decision_id)
         .join(canonical_media, canonical_media.id == canonical_id)
+        .correlate(CatalogueMedia, CatalogueItem)
         .where(
             publication.catalogue_item_id == CatalogueMedia.catalogue_item_id,
             publication.event_number == _latest_item_publication_number(),
@@ -832,6 +834,7 @@ def _cohort_scope_matches(publication: Any) -> ColumnElement[bool]:
                     CataloguePresentationGroup.id
                     == CataloguePresentationGroupItem.presentation_group_id,
                 )
+                .correlate(publication, CatalogueItem)
                 .where(
                     CataloguePresentationGroup.key == publication.scope_key,
                     CataloguePresentationGroup.editorial_state == "published",
@@ -879,6 +882,7 @@ def _valid_active_cohort_for_media() -> ColumnElement[bool]:
             .join(selection, selection.id == member.selection_id)
             .join(decision, decision.id == member.decision_id)
             .join(canonical_media, canonical_media.id == canonical_id)
+            .correlate(CatalogueMedia, CatalogueItem, CatalogueSeries)
             .where(
                 member.catalogue_item_id == CatalogueMedia.catalogue_item_id,
                 member.catalogue_media_id == CatalogueMedia.id,
@@ -1067,7 +1071,8 @@ def _recorded_public_basis() -> ColumnElement[bool]:
     return or_(_latest_item_publication_for_media(), _active_cohort_for_media())
 
 
-def _relational_public_current() -> ColumnElement[bool]:
+def relational_public_current() -> ColumnElement[bool]:
+    """SQL public-projector parity for an exact candidate and its joined Catalogue context."""
     return and_(
         CatalogueItem.editorial_state == "published",
         CatalogueItem.merged_into_id.is_(None),
@@ -1090,7 +1095,7 @@ def _effective_publication_expressions() -> dict[PublicationState, ColumnElement
 
     history = _publication_history()
     recorded = _recorded_public_basis()
-    current = _relational_public_current()
+    current = relational_public_current()
     revoked = and_(~current, _revoked_publication_for_media())
     return {
         "current": current,
@@ -1696,6 +1701,7 @@ async def catalogue_media_audit(
     date_from: datetime | None = None,
     date_to: datetime | None = None,
 ) -> MediaAuditPage:
+    locale = requested_locale(request, auth.user.preferred_locale)
     _validate_dates(date_from, date_to)
     date_from_utc = _utc_query_timestamp(date_from)
     date_to_utc = _utc_query_timestamp(date_to)
@@ -1825,8 +1831,8 @@ async def catalogue_media_audit(
     selected_columns = [
         CatalogueMedia,
         CatalogueItem,
-        CatalogueManufacturer.name.label("manufacturer_name"),
-        CatalogueSeries.name.label("series_name"),
+        catalogue_context_name_expression(CatalogueManufacturer, locale).label("manufacturer_name"),
+        catalogue_context_name_expression(CatalogueSeries, locale).label("series_name"),
         attention_rank.label("attention_rank"),
         *(expression.label(f"attention_{reason}") for reason, expression in attention.items()),
     ]
@@ -1870,7 +1876,11 @@ async def catalogue_media_audit(
 
     original_context_rows = (
         await session.execute(
-            select(CatalogueItem, CatalogueManufacturer.name, CatalogueSeries.name)
+            select(
+                CatalogueItem,
+                catalogue_context_name_expression(CatalogueManufacturer, locale),
+                catalogue_context_name_expression(CatalogueSeries, locale),
+            )
             .join(
                 CatalogueManufacturer,
                 CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
@@ -2016,7 +2026,6 @@ async def catalogue_media_audit(
     )
     public_media_by_item = {item: row[0].id for item, row in public_rows.items()}
 
-    locale = requested_locale(request, auth.user.preferred_locale)
     response_items: list[MediaAuditItem] = []
     for raw in scanned_page:
         media = cast(CatalogueMedia, raw[0])
@@ -2177,6 +2186,7 @@ async def catalogue_media_audit_history(
     attention_reason: AttentionReason | None = None,
     orchestration: OrchestrationState | None = None,
 ) -> MediaAuditHistoryPage:
+    locale = requested_locale(request, auth.user.preferred_locale)
     _validate_dates(date_from, date_to)
     date_from_utc = _utc_query_timestamp(date_from)
     date_to_utc = _utc_query_timestamp(date_to)
@@ -2264,8 +2274,10 @@ async def catalogue_media_audit_history(
         select(
             events,
             CatalogueItem,
-            CatalogueManufacturer.name.label("manufacturer_name"),
-            CatalogueSeries.name.label("series_name"),
+            catalogue_context_name_expression(CatalogueManufacturer, locale).label(
+                "manufacturer_name"
+            ),
+            catalogue_context_name_expression(CatalogueSeries, locale).label("series_name"),
         )
         .join(CatalogueItem, CatalogueItem.id == events.c.catalogue_item_id)
         .join(
@@ -2309,7 +2321,6 @@ async def catalogue_media_audit_history(
             )
         )
     )
-    locale = requested_locale(request, auth.user.preferred_locale)
     items: list[MediaAuditHistoryItem] = []
     for row in page:
         mapping = row._mapping

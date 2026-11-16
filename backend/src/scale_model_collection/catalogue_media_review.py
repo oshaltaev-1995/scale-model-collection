@@ -460,6 +460,7 @@ async def item_publication_readiness(
     item_id: UUID,
     *,
     lock_for_publication: bool = False,
+    _continuing: CatalogueMediaItemPublication | None = None,
 ) -> ItemPublicationReadiness:
     item_statement = select(CatalogueItem).where(CatalogueItem.id == item_id)
     if lock_for_publication:
@@ -481,14 +482,38 @@ async def item_publication_readiness(
         if series is None or series.editorial_state != "published":
             blockers.append("series_not_published")
 
-    selection = (await current_selections(session, [item_id])).get(item_id)
-    decision = (await active_decisions(session, [item_id])).get(item_id)
-    persisted_selection = await session.scalar(
-        select(CatalogueItemMediaSelection).where(
-            CatalogueItemMediaSelection.catalogue_item_id == item_id,
-            CatalogueItemMediaSelection.superseded_at.is_(None),
+    if _continuing is None:
+        selection = (await current_selections(session, [item_id])).get(item_id)
+        decision = (await active_decisions(session, [item_id])).get(item_id)
+        persisted_selection = await session.scalar(
+            select(CatalogueItemMediaSelection).where(
+                CatalogueItemMediaSelection.catalogue_item_id == item_id,
+                CatalogueItemMediaSelection.superseded_at.is_(None),
+            )
         )
-    )
+    else:
+        # A title edit continues the public checkpoint, even when there is a different
+        # current selection. Callers must first prove the old checkpoint via the public resolver.
+        if (
+            _continuing.catalogue_item_id != item_id
+            or _continuing.selection_id is None
+            or _continuing.decision_id is None
+            or _continuing.catalogue_media_id is None
+        ):
+            raise CatalogueIllustrationReviewError("CATALOGUE_AUTHORING_PUBLICATION_CHANGED")
+        persisted_selection = await session.get(
+            CatalogueItemMediaSelection, _continuing.selection_id
+        )
+        decision = await session.get(CatalogueItemMediaDecision, _continuing.decision_id)
+        media = await session.get(CatalogueMedia, _continuing.catalogue_media_id)
+        if persisted_selection is None or decision is None or media is None:
+            raise CatalogueIllustrationReviewError("CATALOGUE_AUTHORING_PUBLICATION_CHANGED")
+        selection = IllustrationSelection(
+            item_id,
+            media,
+            persisted_selection.illustration_attempt_id,
+            persisted_selection.selection_fingerprint,
+        )
     canonical_media: CatalogueMedia | None = None
     derivative_manifest: list[dict[str, object]] = []
     current_review_fingerprint: bytes | None = None
@@ -1016,6 +1041,68 @@ async def revoke_item_publication(
     )
     session.add(event)
     await session.flush()
+    return event
+
+
+async def editable_item_publication(
+    session: AsyncSession, item_id: UUID
+) -> CatalogueMediaItemPublication | None:
+    """Find an independently published image actually visible before an item is edited."""
+    prior = (await latest_item_publications(session, [item_id])).get(item_id)
+    if prior is None or prior.event_type != "published":
+        return None
+    projected = await public_rows_from_cohort_publications(
+        session, [item_id], derivative_kind="detail"
+    )
+    return prior if item_id in projected else None
+
+
+async def continue_item_publication(
+    session: AsyncSession,
+    *,
+    previous: CatalogueMediaItemPublication,
+    actor_id: UUID,
+) -> CatalogueMediaItemPublication:
+    """Append a v1 checkpoint for the same exact published selection and its new display facts.
+
+    The caller holds the item lock from the version check, proved the previous authorization
+    before the edit, and classified the normalized item diff as editorial.
+    """
+    item_id = previous.catalogue_item_id
+    readiness = await item_publication_readiness(session, item_id, _continuing=previous)
+    if (
+        not readiness.ready
+        or readiness.latest_publication is not previous
+        or readiness.media_review_fingerprint != previous.media_review_fingerprint
+        or readiness.canonical_review_fingerprint != previous.canonical_review_fingerprint
+        or readiness.derivative_manifest_fingerprint != previous.derivative_manifest_fingerprint
+    ):
+        raise CatalogueIllustrationReviewError("CATALOGUE_AUTHORING_PUBLICATION_CHANGED")
+    event = CatalogueMediaItemPublication(
+        id=uuid4(),
+        catalogue_item_id=item_id,
+        event_number=previous.event_number + 1,
+        event_type="published",
+        policy_version=previous.policy_version,
+        catalogue_media_id=previous.catalogue_media_id,
+        decision_id=previous.decision_id,
+        selection_id=previous.selection_id,
+        content_sha256=previous.content_sha256,
+        selection_fingerprint=previous.selection_fingerprint,
+        media_review_fingerprint=previous.media_review_fingerprint,
+        canonical_review_fingerprint=previous.canonical_review_fingerprint,
+        derivative_manifest_fingerprint=previous.derivative_manifest_fingerprint,
+        item_facts_fingerprint=readiness.item_facts_fingerprint,
+        readiness_fingerprint=readiness.fingerprint,
+        publication_request_fingerprint=readiness.publication_fingerprint,
+        actor_user_id=actor_id,
+    )
+    session.add(event)
+    await session.flush()
+    if item_id not in await public_rows_from_cohort_publications(
+        session, [item_id], derivative_kind="detail"
+    ):
+        raise CatalogueIllustrationReviewError("CATALOGUE_AUTHORING_PUBLICATION_CHANGED")
     return event
 
 

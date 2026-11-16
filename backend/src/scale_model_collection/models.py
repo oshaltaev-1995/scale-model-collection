@@ -1967,6 +1967,10 @@ class CatalogueItem(TimestampMixin, Base):
             name="ck_catalogue_items_issue_number",
         ),
         CheckConstraint(
+            "prototype_production_years_source IS NULL OR prototype_production_years IS NOT NULL",
+            name="ck_catalogue_items_prototype_years_source",
+        ),
+        CheckConstraint(
             "merged_into_id IS NULL OR merged_into_id <> id",
             name="ck_catalogue_items_not_merged_into_self",
         ),
@@ -2037,6 +2041,8 @@ class CatalogueItem(TimestampMixin, Base):
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     issue_number: Mapped[str | None] = mapped_column(String(64))
     prototype_model: Mapped[str | None] = mapped_column(String(200))
+    prototype_production_years: Mapped[str | None] = mapped_column(String(80))
+    prototype_production_years_source: Mapped[str | None] = mapped_column(String(500))
     colour_name: Mapped[str | None] = mapped_column(String(100))
     release_date: Mapped[date | None] = mapped_column(Date)
     merged_into_id: Mapped[UUID | None] = mapped_column(

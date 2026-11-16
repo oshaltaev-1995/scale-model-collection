@@ -353,6 +353,6 @@ async def test_logical_removal_migration_keeps_0077_facts_and_guards_downgrade()
             assert blocked.returncode != 0
             assert "cannot downgrade Catalogue logical removal" in blocked.stderr
             current = await _alembic(database_url, "current")
-            assert current.stdout.strip() == "20261111_0078 (head)"
+            assert current.stdout.strip() == "20261116_0079 (head)"
         finally:
             await database.dispose()

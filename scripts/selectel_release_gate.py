@@ -504,7 +504,9 @@ class Gate:
             self._compose("down", "--volumes", "--remove-orphans"),
         )
         env = self.env.copy()
-        env["SMC_P718_PREVIOUS_RELEASE"] = "53b634c153ff11bb5ba4394ff08366305ba75c84"
+        # The rollback rehearsal uses the current backend/worker source at 0079.
+        # The older bootstrap predates the legal configuration and signup contract.
+        env["SMC_P718_PREVIOUS_RELEASE"] = "487a1844369e9a122a0a660b8ab49a3fceacddea"
         previous = self.env
         self.env = env
         try:

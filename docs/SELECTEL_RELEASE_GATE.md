@@ -105,6 +105,11 @@ sudo /usr/local/sbin/omaverstas-release-gate \
 Documentation/host-only changes use `--components none` and omit `--publish`. Any failed step leaves
 the candidate undeployable. Do not repeatedly push to trigger unavailable GitHub-hosted capacity.
 
+For the public showcase rollout to `20261117_0080`, P7.18 rehearses against
+`487a1844369e9a122a0a660b8ab49a3fceacddea`, the prior deployed backend and worker source at
+`20261116_0079`. The previous edge checkout is a separate identity in this mixed deployment.
+The historical bootstrap pin predates the legal configuration endpoint used by the smoke.
+
 ## Deployment handoff
 
 The gate publishes images but never changes production. The normal root-owned P7.18 operator then:

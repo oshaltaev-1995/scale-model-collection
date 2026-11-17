@@ -1384,13 +1384,17 @@ the existing private decoded-image validation pipeline, and no external classifi
 
 ## 17.42 Closed Alpha access-control boundary
 
-Production registration requires a live, unused invitation selected by a domain-separated HMAC of
-the normalized email under an existing file-backed server secret. Invitation rows contain no
+When `SMC_REGISTRATION_INVITE_ONLY=true`, registration requires a live, unused invitation selected
+by a domain-separated HMAC of the normalized email under an existing file-backed server secret.
+The explicit open-admission mode does not require an invitation. Invitation rows contain no
 plaintext address; missing, consumed, revoked and duplicate-account attempts retain the same
 generic response. Selection and consumption share the User-creation transaction and row lock.
 
-Owner/Admin and participant flags default false for all existing and new accounts. No identifier,
-email domain or registration order implies privilege. Protected social routes enforce active
+Owner/Admin, Reviewer and Moderator flags default false for new accounts; existing accounts are
+not mass-granted capabilities. With participant enforcement enabled, normal registration records
+ordinary participation, effective only after email verification and the required current legal
+acknowledgements. No identifier, email domain or registration order implies a privileged role.
+Protected social routes enforce active
 participation at the backend; Community and Messaging/Exchange additionally require their existing
 runtime gates. Owner/Admin delegation excludes Owner/Admin itself, forbids self-targeting, locks
 both actor and target, and records allowlisted before/after state in `AuditEvent`. The only initial
@@ -1448,6 +1452,13 @@ switch. Opening it keeps email verification, duplicate-response and rate-limit p
 private Collection defaults, independent social flags and the protected social participant
 and current-legal-document checks. Closing it affects new admissions and preserves existing
 accounts. New users acquire no Owner, Reviewer or Moderator authority through registration.
+
+The 2026-11-17 controlled rollout opened this admission flag on release
+`2d7afe9a438d82ca4dfa04a5f419412d177c2cb1`, schema `20261117_0080`, after its complete Selectel gate,
+independent verified backup, isolated restore, real RU/EN email smoke and observation. The
+[deployment report](renovation-2026/reports/2026-11-17-RKN-OPEN-SHOWCASE-PASS2.md) distinguishes
+production evidence from local checks. This authorized admission change preserves session,
+CSRF, private-photo, participant and privileged-role boundaries.
 
 Before enabling the messaging/exchange capability in a small Closed Alpha:
 

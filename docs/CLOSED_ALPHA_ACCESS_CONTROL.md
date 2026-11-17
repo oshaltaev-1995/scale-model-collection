@@ -3,7 +3,14 @@
 **Package:** ALPHA-1 + ROLE-1
 
 **Date:** 2026-10-16
-**Production state (2026-10-18):** the verified inbound privacy-contact and deployment gates passed;
+**Current production state (2026-11-17):** release
+`2d7afe9a438d82ca4dfa04a5f419412d177c2cb1`, schema `20261117_0080`, admits registration without an
+invitation (`SMC_REGISTRATION_INVITE_ONLY=false`). Email verification, current-document checks,
+private defaults and independent Community/Messaging/Exchange gates remain enforced. New accounts
+have ordinary participation and no privileged role. See the
+[Pass 2 deployment report](renovation-2026/reports/2026-11-17-RKN-OPEN-SHOWCASE-PASS2.md).
+
+**Historical production state (2026-10-18):** the verified inbound privacy-contact and deployment gates passed;
 Community and Messaging/Exchange are active for invited Closed Alpha participants. The paired
 fail-closed activation/rollback contract below remains authoritative.
 
@@ -15,10 +22,11 @@ which defaults to `true` in production. An explicit `false` admits new accounts 
 invitation. New accounts remain pending until email verification and start with ordinary
 participation, a private default Collection and no public profile or privileged role. Community routes additionally
 require `SMC_COMMUNITY_NETWORK_ENABLED=true`; Messaging/Exchange routes additionally require
-`SMC_MESSAGING_EXCHANGE_ENABLED=true`. Both product flags are now true in the controlled
-production alpha; `SMC_CLOSED_ALPHA_ENFORCED=true` remains mandatory.
+`SMC_MESSAGING_EXCHANGE_ENABLED=true`. Both product flags remain true in the approved
+production configuration; `SMC_CLOSED_ALPHA_ENFORCED=true` remains enforced.
 
-Open registration was exercised on an isolated web stand only. With both `SMC_CLOSED_ALPHA_ENFORCED=true`
+Open registration was exercised on the isolated web stand and in the controlled production
+RU/EN email-confirmation journeys of 2026-11-17. With both `SMC_CLOSED_ALPHA_ENFORCED=true`
 and `SMC_REGISTRATION_INVITE_ONLY=false`, verified new collectors have ordinary participant
 access, including the existing Profile settings and their own collection operations. The ordinary
 participant flag is not Owner, Reviewer or Moderator authority. An invitation is still recognized
@@ -92,7 +100,7 @@ non-participant rather than granting follower/owner visibility. Public read visi
 collection ownership remain independent;
 personal collection, wishlist, privacy, erasure and account-recovery behavior is unchanged.
 
-## Current controlled-alpha matrix and remaining gates
+## Historical controlled-alpha matrix (2026-10-18/19)
 
 - the permanent Owner/Admin, one Moderator + Catalogue Reviewer and two ordinary users completed
   normal invitation registration and email verification; an anonymous guest supplies the fifth
@@ -117,7 +125,7 @@ complete RELEASE-LEGAL or P7.19. The open-registration switch is separate from t
 for a production change. Invitation creation does not create an account, set a password or send a
 message; an invitee completes normal browser registration and email verification.
 
-## Rollback floor
+## Historical 0052/0053 rollback floor
 
 Migrations `20261016_0052` and `20261017_0053` are additive; `0053` has an explicit downgrade to
 `0052`. The previous runtime intentionally refuses a newer exact schema revision. Rollback therefore
@@ -125,3 +133,12 @@ stops candidate API/worker processes, treats schema downgrade as a separate oper
 only then restores the previous image. Because that previous public release predates invite-only
 registration, production rollback must keep the public edge unavailable until the Closed Alpha
 boundary is restored; it must never silently reopen unrestricted registration.
+
+## Current 0080 recovery boundary
+
+The previous backend expects `20261116_0079` and rejects `0080` at readiness. Prefer closing new
+admissions with the existing invitation-only flag or withholding selected photos by setting the
+affected Collection to `catalogue_only`, preserving ordinary accounts and private media. A reviewed
+`0080` downgrade removes the new showcase selections/modes and requires explicit photo selection
+again after re-upgrade. A full database restore requires separately approved replacement targets;
+it must not erase signups or edits made after the backup boundary as an ordinary application rollback.

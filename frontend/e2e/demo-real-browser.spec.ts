@@ -269,7 +269,7 @@ test('existing collector pages complete the local demo journey', async ({ page }
   await seriesLink.click();
   await expect(page).toHaveURL(new RegExp('/demo/catalogue/series/' + catalogue.series!.id));
   const progress = page.locator('.series-progress');
-  await expect(progress).toContainText(/Collected \d+ of \d+ checklist positions/u);
+  await expect(progress).toContainText(/In my collection: \d+ of \d+/u);
   const alreadyOwned = await progress.innerText();
   const target = manifest.assets.find(({ key }) => key === 'al-67')!;
   const seriesCard = page.locator('app-catalogue-card').filter({ hasText: target.name.en });
@@ -281,8 +281,8 @@ test('existing collector pages complete the local demo journey', async ({ page }
       .selectOption({ label: 'Service vehicles' });
     await dialog.getByRole('button', { name: 'Add to collection', exact: true }).click();
     await dialog.getByRole('button', { name: 'Continue browsing', exact: true }).click();
-    const baseline = Number(/Collected (\d+)/u.exec(alreadyOwned)?.[1]);
-    await expect(progress).toContainText('Collected ' + (baseline + 1) + ' of');
+    const baseline = Number(/In my collection: (\d+)/u.exec(alreadyOwned)?.[1]);
+    await expect(progress).toContainText('In my collection: ' + (baseline + 1) + ' of');
   }
   await capture(page, 'series-progress-en-light-1440');
   await seriesCard.getByRole('button', { name: 'Open my copies', exact: true }).click();

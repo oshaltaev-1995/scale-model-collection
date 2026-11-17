@@ -59,10 +59,18 @@
   outline-offset: 2px;
 }
 
+@media (hover: none) and (pointer: coarse) {
+  :host(.taxonomy-info) .info-trigger {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
 .info-popover {
   background: var(--smc-surface-raised);
   border: 1px solid var(--smc-border-strong);
   border-radius: var(--ov-radius-md);
+  box-sizing: border-box;
   box-shadow: var(--ov-shadow-raised);
   color: var(--smc-graphite);
   font-size: var(--ov-text-sm);
@@ -71,6 +79,7 @@
   margin: 0;
   max-height: calc(100dvh - 2rem);
   overflow: auto;
+  overflow-wrap: anywhere;
   padding: 0.85rem 1rem;
   position: fixed;
   text-align: start;

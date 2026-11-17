@@ -30396,6 +30396,27 @@
           <context context-type="linenumber">175,178</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueModelCount" datatype="html">
+        <source>In the Catalogue: <x id="COUNT" equiv-text="count"/> <x id="MODEL_NOUN" equiv-text="noun"/></source>
+      </trans-unit>
+      <trans-unit id="catalogueCompletedSingleIssue" datatype="html">
+        <source>The series has ended. Its only issue is in the Catalogue.</source>
+      </trans-unit>
+      <trans-unit id="catalogueCompletedAllIssues" datatype="html">
+        <source>The series has ended. All <x id="COUNT" equiv-text="expected"/> <x id="ISSUE_NOUN" equiv-text="noun"/> are in the Catalogue.</source>
+      </trans-unit>
+      <trans-unit id="catalogueCompletedGrowing" datatype="html">
+        <source>The series has ended. The Catalogue is being expanded.</source>
+      </trans-unit>
+      <trans-unit id="catalogueCompletedUnderReview" datatype="html">
+        <source>The series has ended. Some issues are still being verified.</source>
+      </trans-unit>
+      <trans-unit id="catalogueSeriesOwnedCount" datatype="html">
+        <source> In my collection: <x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> </source>
+      </trans-unit>
+      <trans-unit id="catalogueManufacturerBeingFilled" datatype="html">
+        <source> This manufacturer's models will appear as the Catalogue grows. </source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

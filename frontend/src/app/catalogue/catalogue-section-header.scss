@@ -42,6 +42,7 @@
 
 .taxonomy-title h1 {
   margin: 0;
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
@@ -63,15 +64,6 @@
   }
 
   .taxonomy-header.compact .taxonomy-title {
-    display: block;
-  }
-
-  .taxonomy-header.compact .taxonomy-title h1 {
-    display: inline;
-  }
-
-  .taxonomy-header.compact .taxonomy-title app-info-disclosure {
-    margin-inline-start: var(--ov-space-2);
-    vertical-align: middle;
+    align-items: flex-end;
   }
 }

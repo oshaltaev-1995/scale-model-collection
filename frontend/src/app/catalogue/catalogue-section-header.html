@@ -9,7 +9,7 @@
     <div class="taxonomy-title">
       <h1>{{ title() }}</h1>
       @if (details() || logo()?.logo_source_url) {
-        <app-info-disclosure [label]="detailsLabel()">
+        <app-info-disclosure class="taxonomy-info" [label]="detailsLabel()">
           @if (details(); as text) {
             <p>{{ text }}</p>
           }

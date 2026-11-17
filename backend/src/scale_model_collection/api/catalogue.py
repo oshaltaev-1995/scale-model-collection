@@ -7,7 +7,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response, status
 from pydantic import BaseModel, Field
-from sqlalchemy import Integer, case, exists, func, select
+from sqlalchemy import Integer, SQLColumnExpression, String, case, exists, func, or_, select
 from sqlalchemy import cast as sql_cast
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
@@ -326,7 +326,7 @@ def _manufacturer_response(
         id=row.id,
         name=display or row.name,
         display_name=display,
-        description=description,
+        description=_public_taxonomy_description(description),
         created_at=row.created_at,
         updated_at=row.updated_at,
         logo_url=logo.url if logo else None,
@@ -348,7 +348,7 @@ def _series_response(
         manufacturer_id=row.manufacturer_id,
         name=display or row.name,
         display_name=display,
-        description=description,
+        description=_public_taxonomy_description(description),
         release_state=row.release_state,
         catalogue_completeness=row.catalogue_completeness,
         expected_item_count=row.expected_item_count,
@@ -361,6 +361,18 @@ def _series_response(
         logo_source_url=logo.source_url if logo else None,
         logo_attribution=logo.public_attribution if logo else None,
     )
+
+
+def _public_taxonomy_description(description: str | None) -> str | None:
+    # These exact historical import notes remain available in Owner authoring.
+    if description is not None and description.strip() in {
+        "Catalogue section prepared for future verified records.",
+        "Раздел Catalogue подготовлен для будущих проверенных записей.",
+        "A researched DeAgostini numbered line pinned by the versioned v1 manifest.",
+        "Проверенная номерная линия DeAgostini; состав зафиксирован в версии research manifest v1.",
+    }:
+        return None
+    return description
 
 
 def _manufacturer_group_predicate(group_key: str) -> ColumnElement[bool]:
@@ -600,15 +612,16 @@ async def _catalogue_progress(
     )
     if revision is None or revision.published_at is None:
         raise auth_error("CATALOGUE_CONTENT_NOT_PUBLISHED", status.HTTP_404_NOT_FOUND)
-    members = list(
-        (
-            await session.execute(
-                select(CatalogueContentRevisionItem.catalogue_item_id)
-                .where(CatalogueContentRevisionItem.revision_id == revision.id)
-                .order_by(CatalogueContentRevisionItem.ordinal)
-            )
-        ).scalars()
+    members_query = (
+        select(CatalogueContentRevisionItem.catalogue_item_id)
+        .where(CatalogueContentRevisionItem.revision_id == revision.id)
+        .order_by(CatalogueContentRevisionItem.ordinal)
     )
+    if scope_kind == "series":
+        # An earlier import moved published models without republishing the affected
+        # revisions. Keep the snapshot intact, but do not count departed positions.
+        members_query = members_query.where(_current_series_progress_member(scope_key))
+    members = list(await session.scalars(members_query))
     owned = set(
         (
             await session.execute(
@@ -638,6 +651,23 @@ async def _catalogue_progress(
         owned_positions=len(members) - len(missing),
         missing_positions=len(missing),
         missing_catalogue_item_ids=missing,
+    )
+
+
+def _current_series_progress_member(
+    scope_key: str | SQLColumnExpression[str],
+) -> ColumnElement[bool]:
+    return exists(
+        select(CatalogueItem.id)
+        .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+        .where(
+            CatalogueItem.id == CatalogueContentRevisionItem.catalogue_item_id,
+            sql_cast(CatalogueItem.series_id, String) == scope_key,
+            CatalogueItem.editorial_state == "published",
+            CatalogueItem.merged_into_id.is_(None),
+            CatalogueManufacturer.editorial_state == "published",
+        )
+        .correlate(CatalogueContentRevisionItem, CatalogueContentRevision)
     )
 
 
@@ -1639,6 +1669,10 @@ async def list_catalogue_progress(
             CollectionItem.owner_user_id == auth.user.id,
             CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
             CollectionItem.deleted_at.is_(None),
+            or_(
+                CatalogueContentRevision.scope_kind != "series",
+                _current_series_progress_member(CatalogueContentRevision.scope_key),
+            ),
         )
     )
     revisions = list(

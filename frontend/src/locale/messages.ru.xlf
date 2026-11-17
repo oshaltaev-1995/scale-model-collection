@@ -34299,6 +34299,34 @@
           <context context-type="linenumber">175,178</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueModelCount" datatype="html">
+        <source>In the Catalogue: <x id="COUNT" equiv-text="count"/> <x id="MODEL_NOUN" equiv-text="noun"/></source>
+        <target state="final">В каталоге: <x id="COUNT" equiv-text="count"/> <x id="MODEL_NOUN" equiv-text="noun"/></target>
+      </trans-unit>
+      <trans-unit id="catalogueCompletedSingleIssue" datatype="html">
+        <source>The series has ended. Its only issue is in the Catalogue.</source>
+        <target state="final">Серия завершена. В каталоге представлен её единственный выпуск.</target>
+      </trans-unit>
+      <trans-unit id="catalogueCompletedAllIssues" datatype="html">
+        <source>The series has ended. All <x id="COUNT" equiv-text="expected"/> <x id="ISSUE_NOUN" equiv-text="noun"/> are in the Catalogue.</source>
+        <target state="final">Серия завершена. В каталоге представлены все <x id="COUNT" equiv-text="expected"/> <x id="ISSUE_NOUN" equiv-text="noun"/>.</target>
+      </trans-unit>
+      <trans-unit id="catalogueCompletedGrowing" datatype="html">
+        <source>The series has ended. The Catalogue is being expanded.</source>
+        <target state="final">Серия завершена. Каталог пополняется.</target>
+      </trans-unit>
+      <trans-unit id="catalogueCompletedUnderReview" datatype="html">
+        <source>The series has ended. Some issues are still being verified.</source>
+        <target state="final">Серия завершена. Сведения об отдельных выпусках уточняются.</target>
+      </trans-unit>
+      <trans-unit id="catalogueSeriesOwnedCount" datatype="html">
+        <source> In my collection: <x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> </source>
+        <target state="final">В коллекции: <x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/></target>
+      </trans-unit>
+      <trans-unit id="catalogueManufacturerBeingFilled" datatype="html">
+        <source> This manufacturer's models will appear as the Catalogue grows. </source>
+        <target state="final">Модели этого производителя появятся по мере наполнения каталога.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

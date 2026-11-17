@@ -15,6 +15,10 @@ const series = {
   manufacturer_id: 'maker-a',
   name: 'Автолегенды СССР',
   display_name: 'Autolegends USSR',
+  description: '150 numbered issues and 3 taxi specials.',
+  catalogue_completeness: 'complete',
+  release_state: 'completed',
+  expected_item_count: 153,
   logo_url: '/catalogue-logos/autolegends.webp',
   created_at: '',
   updated_at: '',
@@ -27,7 +31,7 @@ describe('CatalogueSeriesPage', () => {
 
   beforeEach(async () => {
     query = new BehaviorSubject(convertToParamMap({ page: '2' }));
-    listItems = vi.fn(() => of({ items: [], page: 2, page_size: 24, total: 310 }));
+    listItems = vi.fn(() => of({ items: [], page: 2, page_size: 24, total: 153 }));
     await TestBed.configureTestingModule({
       imports: [CatalogueSeriesPage],
       providers: [
@@ -53,7 +57,7 @@ describe('CatalogueSeriesPage', () => {
         {
           provide: CatalogueService,
           useValue: {
-            getSeries: () => of({ series, manufacturer, item_count: 310 }),
+            getSeries: () => of({ series, manufacturer, item_count: 153 }),
             getSeriesProgress: () =>
               of({
                 scope_kind: 'series',
@@ -64,9 +68,9 @@ describe('CatalogueSeriesPage', () => {
                 published_at: '2026-10-21T00:00:00Z',
                 complete: false,
                 ongoing: true,
-                total_positions: 310,
-                owned_positions: 0,
-                missing_positions: 310,
+                total_positions: 153,
+                owned_positions: 2,
+                missing_positions: 151,
               }),
             listItems,
             errorMessage: () => 'Unavailable',
@@ -92,7 +96,22 @@ describe('CatalogueSeriesPage', () => {
       series.display_name,
     );
     expect(root.querySelector('.taxonomy-logo img')?.getAttribute('src')).toBe(series.logo_url);
-    expect(root.textContent).toContain('Page 2 of 13');
+    expect(root.textContent).toContain('Page 2 of 7');
+    expect(root.querySelector('.section-count')?.textContent).toContain(
+      'In the Catalogue: 153 models',
+    );
+    expect(root.querySelector('.series-progress')?.textContent).toContain(
+      'In my collection: 2 of 153',
+    );
+  });
+
+  it('shows the composition note only when the information button is opened', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const info = root.querySelector<HTMLButtonElement>('app-info-disclosure button')!;
+    expect(root.textContent).not.toContain(series.description);
+    info.click();
+    fixture.detectChanges();
+    expect(root.querySelector('.info-popover')?.textContent).toContain(series.description);
   });
 
   it('refreshes a late card image with the displayed series filters and page', () => {
@@ -103,7 +122,7 @@ describe('CatalogueSeriesPage', () => {
       series,
       primary_image: { url: '/series-stale.webp', alt_text: 'Model A' },
     };
-    const page = { items: [record], page: 2, page_size: 24, total: 310 };
+    const page = { items: [record], page: 2, page_size: 24, total: 38 };
     listItems.mockReturnValueOnce(of(page)).mockReturnValueOnce(
       of({
         ...page,
@@ -129,7 +148,10 @@ describe('CatalogueSeriesPage', () => {
     expect(root.querySelector('.item-grid img[loading="lazy"]')?.getAttribute('src')).toBe(
       '/series-new.webp',
     );
-    expect(root.textContent).toContain('Page 2 of 13');
+    expect(root.textContent).toContain('Page 2 of 2');
+    expect(root.querySelector('.series-progress')?.textContent).toContain(
+      'In my collection: 2 of 153',
+    );
   });
 
   it('keeps paging in the route query state', () => {

@@ -20,7 +20,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
-import { localizedCountNoun } from '../core/localized-count';
+import { catalogueModelCount } from '../core/localized-count';
 import { CatalogueCard } from './catalogue-card';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
@@ -56,6 +56,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly page = signal(1);
   protected readonly total = signal(0);
   protected readonly pageSize = 24;
+  protected readonly modelCount = catalogueModelCount;
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
 
@@ -149,10 +150,6 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
       queryParams: { page: page === 1 ? null : page },
       queryParamsHandling: 'merge',
     });
-  }
-
-  protected recordCountLabel(count: number): string {
-    return localizedCountNoun(count, 'record');
   }
 
   private validPage(value: string | null): number {

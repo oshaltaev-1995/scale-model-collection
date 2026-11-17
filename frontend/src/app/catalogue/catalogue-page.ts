@@ -17,7 +17,7 @@ import {
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
-import { localizedCountNoun } from '../core/localized-count';
+import { catalogueModelCount } from '../core/localized-count';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 import { CatalogueCard } from './catalogue-card';
@@ -70,6 +70,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly total = signal(0);
   protected readonly page = signal(1);
   protected readonly pageSize = 24;
+  protected readonly modelCount = catalogueModelCount;
   protected readonly saratovGroupKey = SARATOV_HISTORICAL_LINEAGE_GROUP;
   protected readonly sectionKey = catalogueSectionKey(this.route.snapshot.data?.['sectionKey']);
   protected readonly section = computed(() => {
@@ -293,10 +294,6 @@ export class CataloguePage implements OnInit, OnDestroy {
     };
     if (group.key === 'saratov-lineage') return labels[group.key];
     return group.display_name ?? group.name ?? labels[group.key] ?? group.key;
-  }
-
-  protected recordCountLabel(count: number): string {
-    return localizedCountNoun(count, 'record');
   }
 
   protected goToPage(page: number): void {

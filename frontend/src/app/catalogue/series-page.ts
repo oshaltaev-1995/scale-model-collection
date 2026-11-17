@@ -23,6 +23,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
+import { catalogueModelCount, localizedCountNoun } from '../core/localized-count';
 import { CatalogueCard } from './catalogue-card';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
@@ -60,6 +61,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly page = signal(1);
   protected readonly total = signal(0);
   protected readonly pageSize = 24;
+  protected readonly modelCount = catalogueModelCount;
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
   protected ownership: 'all' | 'owned' | 'missing' = 'all';
@@ -181,46 +183,24 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
 
   protected seriesDetails(row: CatalogueSeriesDetail): string {
     const { series } = row;
-    const period = this.releasePeriodLabel(
-      series.release_start,
-      series.release_end,
-      series.release_date_precision,
-    );
-    return [
-      series.description,
-      this.releaseStateLabel(series.release_state),
-      this.completenessLabel(series.catalogue_completeness),
-      period && $localize`:@@catalogueAboutReleasePeriod:Release period: ${period}:PERIOD:.`,
-      series.expected_item_count != null &&
-        $localize`:@@catalogueAboutExpectedPositions:Expected positions: ${series.expected_item_count}:COUNT:.`,
-    ]
-      .filter(Boolean)
-      .join(' · ');
+    return [this.seriesReleaseSummary(row), series.description].filter(Boolean).join(' ');
   }
 
-  protected releaseStateLabel(state: string | undefined): string {
-    if (state === 'ongoing') return $localize`:@@catalogueReleaseOngoing:Ongoing series`;
-    if (state === 'completed') return $localize`:@@catalogueReleaseCompleted:Completed series`;
-    return $localize`:@@catalogueReleaseUnknown:Release status unknown`;
-  }
-
-  protected completenessLabel(state: string | undefined): string {
-    if (state === 'complete')
-      return $localize`:@@catalogueCompletenessComplete:Complete Catalogue composition`;
-    if (state === 'incomplete')
-      return $localize`:@@catalogueCompletenessIncomplete:Catalogue is being expanded`;
-    return $localize`:@@catalogueCompletenessUnknown:Catalogue completeness unknown`;
-  }
-
-  protected releasePeriodLabel(
-    start: string | null | undefined,
-    end: string | null | undefined,
-    precision: string | undefined,
-  ): string {
-    if (!start && !end) return '';
-    const format = (value: string): string => (precision === 'year' ? value.slice(0, 4) : value);
-    if (start && end) return `${format(start)}–${format(end)}`;
-    return format(start ?? end ?? '');
+  private seriesReleaseSummary(row: CatalogueSeriesDetail): string {
+    const { series } = row;
+    if (series.release_state !== 'completed') return '';
+    const expected = series.expected_item_count;
+    if (series.catalogue_completeness === 'complete' && expected && row.item_count === expected) {
+      if (expected === 1) {
+        return $localize`:@@catalogueCompletedSingleIssue:The series has ended. Its only issue is in the Catalogue.`;
+      }
+      const noun = localizedCountNoun(expected, 'issue');
+      return $localize`:@@catalogueCompletedAllIssues:The series has ended. All ${expected}:COUNT: ${noun}:ISSUE_NOUN: are in the Catalogue.`;
+    }
+    if (series.catalogue_completeness === 'incomplete') {
+      return $localize`:@@catalogueCompletedGrowing:The series has ended. The Catalogue is being expanded.`;
+    }
+    return $localize`:@@catalogueCompletedUnderReview:The series has ended. Some issues are still being verified.`;
   }
 
   protected goToPage(page: number): void {

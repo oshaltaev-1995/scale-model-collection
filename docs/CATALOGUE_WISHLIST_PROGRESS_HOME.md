@@ -78,11 +78,16 @@ position closed; ending ownership of the final copy makes it missing. Archive
 alone does not change ownership, and Exchange availability is not a
 disposition. Unlinked personal items are never guessed into a series.
 
-Series and the explicit Saratov presentation group use their active immutable
-revision as the denominator. The API returns owned/missing counts, missing UUIDs,
-revision number and publication timestamp. Draft future issues do not change
-that denominator. Progress endpoints are viewer-scoped and never expose
-another user's private CollectionItems.
+The explicit Saratov presentation group uses its active immutable revision
+as the denominator. Series use the active revision's positions that still
+belong to that series and are publicly visible. Both the progress counts and
+Home's owned-series eligibility use that same boundary. This excludes positions
+left behind by historical scope changes while keeping the original revision
+and members intact. A newly published position joins the checklist when the
+current membership is published as a new revision. The API returns owned and
+missing counts, missing UUIDs and the reference revision's number and publication
+timestamp. Draft issues do not change the denominator. Progress endpoints are
+viewer-scoped and protect other users' private CollectionItems.
 
 ## Home and Catalogue surfaces
 

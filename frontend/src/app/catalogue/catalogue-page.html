@@ -8,9 +8,7 @@
       [logo]="current"
       [details]="current.description"
     >
-      <p class="section-count" i18n="@@catalogueSeriesPublishedCount">
-        {{ current.item_count }} published records
-      </p>
+      <p class="section-count">{{ modelCount(current.item_count) }}</p>
       @if (
         auth.user()?.is_owner_admin &&
         (sectionKey === 'saratov-lineage' || current.landing_manufacturer_id)
@@ -84,10 +82,7 @@
                   @if (catalogue.is_catalogue_placeholder) {
                     <small class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</small>
                   } @else {
-                    <small
-                      >{{ catalogue.item_count }}
-                      {{ recordCountLabel(catalogue.item_count) }}</small
-                    >
+                    <small>{{ modelCount(catalogue.item_count) }}</small>
                   }
                 </span>
               </a>

@@ -655,6 +655,25 @@ async def test_catalogue_progress_uses_published_revision_distinct_current_owner
     assert [row["id"] for row in owned.json()["items"]] == [str(ids["issue"])]
     assert [row["id"] for row in missing.json()["items"]] == [str(second_id)]
 
+    # Reproduce the historical split: a writer changes the item attachment
+    # without replacing the published snapshot.
+    async with database.sessions() as session, session.begin():
+        issue = await session.get(CatalogueItem, ids["issue"])
+        assert issue is not None
+        issue.series_id = None
+    stale_progress = await client.get(f"/api/v1/catalogue/series/{ids['series']}/progress")
+    assert stale_progress.status_code == 200
+    assert stale_progress.json()["revision_id"] == str(revision.id)
+    assert stale_progress.json()["total_positions"] == 1
+    assert stale_progress.json()["owned_positions"] == 0
+    assert stale_progress.json()["missing_catalogue_item_ids"] == [str(second_id)]
+    assert (await client.get("/api/v1/catalogue/progress")).json()["items"] == []
+
+    async with database.sessions() as session, session.begin():
+        issue = await session.get(CatalogueItem, ids["issue"])
+        assert issue is not None
+        issue.series_id = ids["series"]
+
     async with database.sessions() as session, session.begin():
         copies = list(
             await session.scalars(
@@ -678,6 +697,14 @@ async def test_catalogue_progress_uses_published_revision_distinct_current_owner
     final_progress = await client.get(f"/api/v1/catalogue/series/{ids['series']}/progress")
     assert final_progress.json()["owned_positions"] == 0
     assert final_progress.json()["missing_positions"] == 2
+
+    async with database.sessions() as session, session.begin():
+        second = await session.get(CatalogueItem, second_id)
+        assert second is not None
+        second.editorial_state = "archived"
+    archive_progress = await client.get(f"/api/v1/catalogue/series/{ids['series']}/progress")
+    assert archive_progress.json()["total_positions"] == 1
+    assert archive_progress.json()["missing_catalogue_item_ids"] == [str(ids["issue"])]
 
     async with database.sessions() as session:
         active_revision = await session.scalar(

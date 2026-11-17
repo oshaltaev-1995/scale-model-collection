@@ -100,7 +100,7 @@ describe('CatalogueManufacturerPage', () => {
       manufacturer.logo_url,
     );
     expect(root.textContent).toContain('Page 4 of 13');
-    expect(root.textContent).toContain('310 records');
+    expect(root.textContent).toContain('In the Catalogue: 310 models');
   });
 
   it('refreshes a late card image with the displayed manufacturer filters and page', () => {

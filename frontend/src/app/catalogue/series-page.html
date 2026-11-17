@@ -34,13 +34,11 @@
       i18n-detailsLabel="@@catalogueAboutSeries"
     >
       <p eyebrow class="ui-eyebrow">{{ row.manufacturer.display_name || row.manufacturer.name }}</p>
-      <p class="section-count" i18n="@@catalogueSeriesPublishedCount">
-        {{ row.item_count }} published records
-      </p>
+      <p class="section-count">{{ modelCount(row.item_count) }}</p>
       @if (progress(); as seriesProgress) {
-        <p class="section-count series-progress" i18n="@@catalogueTrackedSeriesProgress">
-          Collected {{ seriesProgress.owned_positions }} of
-          {{ seriesProgress.total_positions }} checklist positions
+        <p class="section-count series-progress" i18n="@@catalogueSeriesOwnedCount">
+          In my collection: {{ seriesProgress.owned_positions }} of
+          {{ seriesProgress.total_positions }}
         </p>
       }
       @if (!workspace.demo && auth.user()?.is_owner_admin) {

@@ -94,7 +94,12 @@ Owner дополнительно разрешил публикацию пров�
 
 ## Evidence и граница восстановления
 
-Рабочие evidence: `/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117` и соседний `NAP-FIRST50-AUDIT-20261117`. Итоговые ZIP/контрольные суммы и проверка после распаковки записываются после завершения наполнения; это не ссылка на старый промежуточный архив.
+Точный документационный evidence snapshot: `3d8ecabb219d1c8f8af1afed7e10ae76a93f0231`, parent — tested/deployed source `2d7afe9a438d82ca4dfa04a5f419412d177c2cb1`. Три вложенных Markdown-снимка побайтно сверены с его Git blobs; последующий документационный commit добавляет только ссылки и фактические контрольные суммы ниже. Его полный SHA и окончательное local/upstream/remote состояние передаются отдельно в handoff, чтобы не создавать циклический хэш.
+
+- [Итоговый релизный evidence ZIP](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/RKN-OPEN-SHOWCASE-PASS2-20261117-final-evidence.zip) — **207/207 payload hashes PASS** после отдельной распаковки, 208 файлов, 11608321 байт. SHA-256: `00382cdd357681f89713f486297757818ec022e4b2fc3bdfa0e1afb577c900f9`.
+- [Публикация первой партии НАП — evidence ZIP](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-FIRST50-AUDIT-20261117/NAP-FIRST50-PUBLICATION-20261117-evidence.zip) — **165/165 payload hashes PASS** после отдельной распаковки, 166 файлов, 58180158 байт. SHA-256: `3cb8ac9e8f5446015baec3cbd16b5ebb48d0fa192a3989054e6dc57c1d2f05e3`.
+
+Root повторно проверил каждый payload hash обоих архивов, безопасные пути/отсутствие дубликатов, три Git blob и неизменные bytes защищённого deployment record / gate.json. Код из архивов при проверке не исполнялся. Старые audit/corrections/checkpoint ZIP не перезаписаны. Секреты, приватные authstate, Owner chrome с адресом аккаунта, signed URL и реальные storage keys в распространяемые payload не включены.
 
 Предыдущий backend ожидает 0079. При проблеме предпочтительны закрытие новых регистраций или `catalogue_only` для затронутой витрины. Downgrade 0080 удаляет только новые режимы/выбор фото и требует повторного явного выбора после возврата функции. Фактический production DB restore требует отдельного решения с точными targets; он не является обычным откатом после новых signup/правок.
 

@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import manifest from '../public/demo-assets/v1/manifest.json';
+import type { DemoState } from '../src/app/demo/demo-state';
 import { englishOrigin, russianOrigin } from './environment';
 
 const workshop = 'Workshop van';
@@ -370,4 +371,100 @@ test('normal login entry opens demo and exits through real app routing', async (
   await page.locator('app-demo-shell a[href="/en/login"]').click();
   await expect(page).toHaveURL(/\/en\/login/u);
   await expect(demo).toBeVisible();
+});
+
+interface DemoBrowserSnapshot {
+  epoch: string;
+  revision: number;
+  seedTitleRevision: number;
+  state: DemoState;
+}
+
+function readOrReplaceDemoSnapshot(page: Page, replacement?: DemoBrowserSnapshot) {
+  return page.evaluate(async (record) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open('oma-verstas-public-demo-v1', 1);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    try {
+      return await new Promise<DemoBrowserSnapshot>((resolve, reject) => {
+        const transaction = db.transaction('demo', record ? 'readwrite' : 'readonly');
+        const store = transaction.objectStore('demo');
+        if (record) store.put(record, 'state');
+        const read = store.get('state');
+        transaction.oncomplete = () => resolve(read.result);
+        transaction.onabort = () => reject(transaction.error);
+      });
+    } finally {
+      db.close();
+    }
+  }, replacement);
+}
+
+test('sports Pobeda title updates only its untouched demo item through IndexedDB', async ({
+  browser,
+  page,
+}) => {
+  const sportCatalogueId = '059b0628-5305-4438-ba2c-65c5b3c6913c';
+  const sportSeedId = 'de000002-2025-4000-8000-000000000013';
+  const oldTitle = 'GAZ-M-20 Pobeda "Victory" Sport SG1';
+  const title = 'GAZ-M20V «Pobeda-Sport»';
+  const russianTitle = 'ГАЗ-М20В «Победа-Спорт»';
+  const { violations, errors } = observeDemoTraffic(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(englishOrigin + '/demo/catalogue/items/' + sportCatalogueId);
+  await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  await page.goto(englishOrigin + '/demo/items/' + sportSeedId);
+  await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+
+  const freshRussian = await browser.newContext({ serviceWorkers: 'block' });
+  try {
+    const russianPage = await freshRussian.newPage();
+    await russianPage.setViewportSize({ width: 390, height: 844 });
+    await russianPage.goto(russianOrigin + '/demo/catalogue/items/' + sportCatalogueId);
+    await expect(
+      russianPage.getByRole('heading', { name: russianTitle, exact: true }),
+    ).toBeVisible();
+    await capture(russianPage, 'pobeda-catalogue-ru-390');
+    await russianPage.goto(russianOrigin + '/demo/items/' + sportSeedId);
+    await expect(
+      russianPage.getByRole('heading', { name: russianTitle, exact: true }),
+    ).toBeVisible();
+  } finally {
+    await freshRussian.close();
+  }
+
+  const oldSnapshot = await readOrReplaceDemoSnapshot(page);
+  expect(oldSnapshot.seedTitleRevision).toBe(3);
+  oldSnapshot.seedTitleRevision = 2;
+  const sport = oldSnapshot.state.items.find(({ id }) => id === sportSeedId)!;
+  expect(sport.catalogue_item_id).toBe(sportCatalogueId);
+  sport.name = oldTitle;
+  sport.private_notes = 'Original visitor note';
+  oldSnapshot.state.acquisitions[sport.id].price = '41.70';
+  const retainedCopy = { ...sport, id: 'e8343620-ec09-4502-b349-4d7a9f180862' };
+  oldSnapshot.state.items.push(retainedCopy);
+  await readOrReplaceDemoSnapshot(page, oldSnapshot);
+
+  await page.reload();
+  await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  await expect(page.getByText('Original visitor note', { exact: true })).toBeVisible();
+  await capture(page, 'pobeda-migrated-item-en-1440');
+  const expected = structuredClone(oldSnapshot);
+  expected.seedTitleRevision = 3;
+  expected.revision++;
+  expected.state.items.find(({ id }) => id === sportSeedId)!.name = title;
+  expect(await readOrReplaceDemoSnapshot(page)).toEqual(expected);
+
+  await page.goto(englishOrigin + '/demo/analytics');
+  await page.locator('.recent-disclosure summary').click();
+  const recent = page.locator('[aria-labelledby="recent-additions-title"]');
+  await expect(recent.locator('a[href$="/' + sportSeedId + '"]')).toHaveText(title);
+  await expect(recent.locator('a[href$="/' + retainedCopy.id + '"]')).toHaveText(oldTitle);
+  await page.reload();
+  await expect(recent.getByRole('heading', { name: 'Recent additions' })).toBeVisible();
+  expect(await readOrReplaceDemoSnapshot(page)).toEqual(expected);
+  expect(violations).toEqual([]);
+  expect(errors).toEqual([]);
 });

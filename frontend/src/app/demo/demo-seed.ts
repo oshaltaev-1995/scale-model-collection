@@ -15,7 +15,7 @@ import type { DemoItem, DemoState } from './demo-state';
 export type DemoLocale = 'en' | 'ru';
 
 export const DEMO_SEED_VERSION = manifest.version;
-export const DEMO_SEED_TITLE_REVISION = 2;
+export const DEMO_SEED_TITLE_REVISION = 3;
 
 export const DEMO_AUTOLEGENDS_SERIES = {
   id: '9247bf3c-4983-4377-9e6b-b305c685d627',
@@ -242,11 +242,10 @@ const plans: readonly (readonly ItemPlan[])[] = [
 ];
 
 /**
- * The exact default titles for these physical rows in the first public demo.
- * Ordinals and catalogue IDs are fixed to that edition of the seed. Matching the
- * visitor's saved language keeps default item names stable across locale changes.
+ * Exact seeded labels grouped by the revision that replaces them. A later update
+ * must not rename an earlier item again after the visitor has changed its title.
  */
-const LEGACY_PHYSICAL_TITLES = [
+const LEGACY_PHYSICAL_TITLES_V2 = [
   [
     1,
     '15192c81-37c3-40a1-9d18-34cbadbd421b',
@@ -280,9 +279,22 @@ const LEGACY_PHYSICAL_TITLES = [
   ],
 ] as const;
 
-export function refreshSeededDemoItemTitles(state: DemoState): DemoState {
+const LEGACY_PHYSICAL_TITLES_V3 = [
+  [
+    13,
+    '059b0628-5305-4438-ba2c-65c5b3c6913c',
+    'GAZ-M-20 Pobeda "Victory" Sport SG1',
+    'ГАЗ-M-20 Победа "Победа" Sport SG1',
+  ],
+] as const;
+
+export function refreshSeededDemoItemTitles(state: DemoState, previousRevision: number): DemoState {
   const edited = new Map<string, string>();
-  for (const [ordinal, catalogueId, oldEn, oldRu] of LEGACY_PHYSICAL_TITLES) {
+  const previousTitles = [
+    ...(previousRevision < 2 ? LEGACY_PHYSICAL_TITLES_V2 : []),
+    ...(previousRevision < 3 ? LEGACY_PHYSICAL_TITLES_V3 : []),
+  ];
+  for (const [ordinal, catalogueId, oldEn, oldRu] of previousTitles) {
     const item = state.items.find(({ id }) => id === identity(2, ordinal));
     if (!item || item.catalogue_item_id !== catalogueId || item.deleted_at) continue;
     const name = manifest.assets.find((asset) => asset.item_id === catalogueId)?.name;

@@ -4,7 +4,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocaleService } from '../core/locale.service';
 import { resolveDemoAnalytics } from './demo-analytics';
-import { createDemoSeed, type DemoLocale } from './demo-seed';
+import { createDemoSeed, demoCatalogue, type DemoLocale } from './demo-seed';
 import { DEMO_DATABASE, DemoStateStore, type DemoState } from './demo-state';
 
 interface StoredDemo {
@@ -13,6 +13,14 @@ interface StoredDemo {
   seedTitleRevision?: number;
   state: DemoState;
 }
+
+const sportCatalogueId = '059b0628-5305-4438-ba2c-65c5b3c6913c';
+const sportSeedId = 'de000002-2025-4000-8000-000000000013';
+const oldSportTitle = {
+  en: 'GAZ-M-20 Pobeda "Victory" Sport SG1',
+  ru: 'ГАЗ-M-20 Победа "Победа" Sport SG1',
+};
+const sportTitle = { en: 'GAZ-M20V «Pobeda-Sport»', ru: 'ГАЗ-М20В «Победа-Спорт»' };
 
 describe('upgrading an existing browser demo', () => {
   const injectors: EnvironmentInjector[] = [];
@@ -69,6 +77,7 @@ describe('upgrading an existing browser demo', () => {
     const removed = current.items[8];
     const fiat = current.items[14];
     const wartburg = current.items[15];
+    current.items[12].name = oldSportTitle.ru;
     volga.name = oldVolga;
     volga.private_notes = 'My repaired Volga';
     volga.production_date = {
@@ -90,6 +99,7 @@ describe('upgrading an existing browser demo', () => {
     current.items.push(userCopy);
     const expected = structuredClone(current);
     expected.items[0].name = 'ГАЗ-21Р «Волга»';
+    expected.items[12].name = sportTitle.ru;
     expected.items[14].name = 'Polski Fiat 125p';
     expected.items[15].name = 'Wartburg 312';
     await storedDemo({ epoch: 'same-visitor', revision: 8, state: current });
@@ -103,7 +113,7 @@ describe('upgrading an existing browser demo', () => {
     expect(await storedDemo()).toEqual({
       epoch: 'same-visitor',
       revision: 9,
-      seedTitleRevision: 2,
+      seedTitleRevision: 3,
       state: expected,
     });
     const analytics = resolveDemoAnalytics(snapshots[0], {
@@ -126,4 +136,94 @@ describe('upgrading an existing browser demo', () => {
     expect(await openTab('ru').read((state) => state.items[14].name)).toBe(oldFiat);
     expect((await storedDemo()).revision).toBe(10);
   });
+
+  it.each(['en', 'ru'] as const)(
+    'ships and upgrades the exact sports model (%s)',
+    async (locale) => {
+      const current = createDemoSeed(locale);
+      const sport = current.items.find(({ id }) => id === sportSeedId)!;
+      expect(sport).toMatchObject({
+        catalogue_item_id: sportCatalogueId,
+        name: sportTitle[locale],
+      });
+      expect(demoCatalogue(locale).find(({ id }) => id === sportCatalogueId)).toMatchObject({
+        name: sportTitle[locale],
+        aliases: expect.arrayContaining([oldSportTitle[locale]]),
+        primary_image: {
+          media_id: '29d510ed-1773-53f8-93a8-bb859fc5fdac',
+          alt_text: sportTitle[locale],
+        },
+      });
+
+      sport.name = oldSportTitle[locale];
+      sport.private_notes = 'My restoration notes';
+      sport.primary_media_id = 'e690a6f0-5696-45fc-a716-614b5b0e96ac';
+      sport.personal_media_state = 'ready';
+      sport.personal_media_summary.ready_count = 1;
+      current.acquisitions[sport.id].price = '41.70';
+      // An earlier migration has already run. The visitor then chose the legacy Fiat label.
+      current.items[14].name = 'FIAT 125P (Polonia)';
+      current.items.push({ ...sport, id: crypto.randomUUID(), deleted_at: sport.updated_at });
+      current.items.push({
+        ...sport,
+        id: crypto.randomUUID(),
+        collection_id: current.collections[0].id,
+      });
+      const expected = structuredClone(current);
+      expected.items.find(({ id }) => id === sportSeedId)!.name = sportTitle[locale];
+      await storedDemo({
+        epoch: 'version-two-visitor',
+        revision: 8,
+        seedTitleRevision: 2,
+        state: current,
+      });
+
+      const state = await openTab(locale === 'en' ? 'ru' : 'en').read((row) => row);
+      expect(state).toEqual(expected);
+      expect(await storedDemo()).toEqual({
+        epoch: 'version-two-visitor',
+        revision: 9,
+        seedTitleRevision: 3,
+        state: expected,
+      });
+      const report = resolveDemoAnalytics(state, {
+        scope: 'all',
+        period: 'month',
+        valuationScope: 'curated',
+      });
+      expect(report.recent_additions).toContainEqual(
+        expect.objectContaining({
+          id: sport.id,
+          name: sportTitle[locale],
+          created_at: sport.created_at,
+        }),
+      );
+    },
+  );
+
+  it.each(['custom name', 'relinked', 'deleted'] as const)(
+    'leaves the original sports row with a visitor change alone (%s)',
+    async (change) => {
+      const current = createDemoSeed('en');
+      const sport = current.items.find(({ id }) => id === sportSeedId)!;
+      sport.name = oldSportTitle.en;
+      if (change === 'custom name') sport.name = 'My own sports miniature';
+      if (change === 'relinked') sport.catalogue_item_id = current.items[13].catalogue_item_id;
+      if (change === 'deleted') sport.deleted_at = sport.updated_at;
+      await storedDemo({
+        epoch: 'version-two-visitor',
+        revision: 8,
+        seedTitleRevision: 2,
+        state: current,
+      });
+
+      expect(await openTab('en').read((state) => state)).toEqual(current);
+      expect(await storedDemo()).toEqual({
+        epoch: 'version-two-visitor',
+        revision: 8,
+        seedTitleRevision: 3,
+        state: current,
+      });
+    },
+  );
 });

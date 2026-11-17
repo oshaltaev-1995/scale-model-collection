@@ -180,8 +180,9 @@ export class DemoStateStore {
       db.onversionchange = () => db.close();
       let titlesChanged = false;
       const record = await this.transact(db, 'readwrite', (current) => {
-        if ((current.seedTitleRevision ?? 1) >= DEMO_SEED_TITLE_REVISION) return current;
-        const state = refreshSeededDemoItemTitles(current.state);
+        const previousRevision = current.seedTitleRevision ?? 1;
+        if (previousRevision >= DEMO_SEED_TITLE_REVISION) return current;
+        const state = refreshSeededDemoItemTitles(current.state, previousRevision);
         titlesChanged = state !== current.state;
         return {
           ...current,

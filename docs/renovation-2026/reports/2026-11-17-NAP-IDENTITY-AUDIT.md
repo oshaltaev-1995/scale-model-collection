@@ -59,7 +59,7 @@ Production application/main остаётся `2d7afe9a438d82ca4dfa04a5f419412d17
 
 Финальный authoritative срез **21:28:21 UTC** и независимое сравнение:
 
-- 253 RU, 3 EN; lock_version увеличен ровно на 1 у каждой изменённой карточки. Все остальные поля сохранены; оставшиеся 253 строки среза целиком идентичны.
+- 253 RU, 3 EN; lock_version увеличен ровно на 1 у каждой изменённой карточки. Все остальные перечисленные в срезе поля сохранены; оставшиеся 253 строки среза целиком идентичны.
 - Сохранены все прежние publication events; сервис добавил **22** штатных continuation checkpoints для уже опубликованных изображений. Оператор не нажимал approve/select/suitable/publish и не создавал новую публикацию неопубликованного кандидата. H8520 остаётся без публичного изображения.
 - **47/47** прежних media ID и detail bytes совпали до/после. Защищённый read-only witness повторил **192 exact-key GET**: 47 originals + 141 derivatives и неизменный донор АЛ СССР №51 original/3 derivatives. SHA, размеры и декодирование совпали; bucket/prefix listing и storage writes — 0.
 - **505/505 RU + 505/505 EN** анонимных проекций через 12 реальных paginated запросов, без cookie/credentials, 47 публичных изображений в каждой локали. Административных/приватных полей нет.
@@ -77,7 +77,11 @@ Merge preview может быть технически executable при раз�
 
 ## Материалы
 
-Артефакты: `/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-IDENTITY-AUDIT-20261117`. Полная таблица: [Excel, 505 записей и 10 сравнений](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-IDENTITY-AUDIT-20261117/outputs/nap-identity-audit/NAP-505-audit.xlsx). SHA-256 `0f39b4dee92207019c1380ba7cb6ed11ec79ad5021b47907d8803e97282526b0`. Формулы пересчитаны, значения/структура XLSX сверены со всеми исходными строками; обе оригинальные render-проверки пройдены. Native tables/filter/freeze и ссылки сохранены; desktop Excel не запускался. Семантические заголовки «Код источника»/«Пара кодов» не выдают source codes за подтверждённые заводские артикулы. Evidence ZIP и его внешняя контрольная сумма записываются после упаковки. Предыдущие НАП audit/corrections/publication ZIP сохранены, их результаты не подменены новым аудитом идентичности.
+Артефакты: `/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-IDENTITY-AUDIT-20261117`. Полная таблица: [Excel, 505 записей и 10 сравнений](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-IDENTITY-AUDIT-20261117/outputs/nap-identity-audit/NAP-505-audit.xlsx). SHA-256 `0f39b4dee92207019c1380ba7cb6ed11ec79ad5021b47907d8803e97282526b0`. Формулы пересчитаны, значения/структура XLSX сверены со всеми исходными строками; обе оригинальные render-проверки пройдены. Native tables/filter/freeze и ссылки сохранены; desktop Excel не запускался. Семантические заголовки «Код источника»/«Пара кодов» не выдают source codes за подтверждённые заводские артикулы. [Evidence ZIP](/Users/olegshaltaev/Code/scale-model-collection/artifacts/renovation-2026/NAP-IDENTITY-AUDIT-20261117/NAP-IDENTITY-AUDIT-20261117-evidence.zip) — 4020611 байт, **153/153 payload hashes PASS** после отдельной распаковки, 154 файла. SHA-256: `c55e38c2bd3b0e2a871d3c0ad0f50ce941f031f34582361647e7fa28ba6c89ff`. Root повторно проверил все хэши, финальный XLSX и оба точных Git blob.
+
+Документационный evidence snapshot: `ed45b866027e2c674b3da410ff0de31cf6929c17`, parent `db855c6fbfc489ff8777a0453c08f7182475bcdf`. Копии двух документов побайтно совпадают с его Git blobs. Последующий commit добавляет привязку архива и уточнение границы проверки; полный final documentation SHA и local/upstream/remote состояние передаются отдельно, без циклического хэша.
+
+Проверка сохранности относится к явно перечисленным полям снимка, source/media графу и проверенным полям редактора, а не к полному побайтному дампу всей БД. Производное нормализованное RU-название для поиска пересчитывается приложением вместе с display name. Предыдущие НАП audit/corrections/publication ZIP сохранены, их результаты не подменены новым аудитом идентичности.
 
 Новая волна изображений не начата. Код и deployed SHA остаются прежними; последующие commits содержат только этот отчёт и уточнение значения исходного source count.
 

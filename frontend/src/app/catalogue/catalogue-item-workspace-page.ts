@@ -389,15 +389,17 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     return '';
   }
 
-  protected saveRecord(): void {
+  protected saveRecord(createAnother = false): void {
     if (!this.canSaveRecord()) return;
     const existing = this.record();
     const generation = this.viewGeneration;
     const itemId = this.itemId;
+    const input = this.recordInput();
+    const group = this.presentationGroupKey;
     this.startMutation();
     const request = existing
-      ? this.authoring.update('items', existing, this.recordInput())
-      : this.authoring.create('items', this.recordInput());
+      ? this.authoring.update('items', existing, input)
+      : this.authoring.create('items', input);
     request
       .pipe(
         finalize(() => {
@@ -408,6 +410,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
         next: (saved) => {
           if (!this.isCurrentView(generation, itemId)) return;
           this.busy.set(false);
+          if (createAnother) {
+            this.continueCreating(input.manufacturer_id ?? '', input.series_id ?? '', group);
+            return;
+          }
           const created = !this.itemId;
           this.itemId = saved.id;
           this.record.set(saved);
@@ -434,6 +440,30 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           this.error.set(this.authoring.errorMessage(reason));
         },
       });
+  }
+
+  private continueCreating(manufacturer: string, series: string, group: string): void {
+    const isNew = this.isNew();
+    if (isNew) {
+      // The URL may already be canonical for this form. Reset even when the
+      // Router correctly keeps that same URL.
+      this.resetItemView();
+      this.creationContext = { manufacturer, series };
+      this.presentationGroupKey = group;
+      this.applyCreationContext();
+      this.loadPresentationGroups();
+      this.loading.set(false);
+      this.notice.set($localize`:@@catalogueAuthoringSaved:Catalogue record saved.`);
+    }
+    void this.router.navigate(['/catalogue/manage/items', 'new'], {
+      queryParams: {
+        manufacturer: manufacturer || null,
+        series: series || null,
+        group: group || null,
+        return: this.returnUrl,
+      },
+      replaceUrl: isNew,
+    });
   }
 
   protected reloadRecord(): void {

@@ -585,6 +585,17 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(
       harness.routeNativeElement?.querySelector<HTMLInputElement>('#workspace-name')?.value,
     ).toBe(saved.name);
+
+    const actions = harness.routeNativeElement!.querySelector('.catalogue-editor-actions')!;
+    actions.querySelector<HTMLButtonElement>('button[type=button]')!.click();
+    await vi.waitFor(() => expect(actualRouter.url).toContain('/catalogue/manage/items/new'));
+    harness.detectChanges();
+    expect(actualRouter.url).toContain('manufacturer=maker-a');
+    expect(
+      harness.routeNativeElement?.querySelector<HTMLInputElement>('#workspace-name')?.value,
+    ).toBe('');
+    expect(actualAuthoring.update).toHaveBeenCalledTimes(1);
+    expect(actualAuthoring.create).toHaveBeenCalledTimes(1);
   });
 
   it('clears a merged tombstone when the reused route moves to the create workspace', async () => {

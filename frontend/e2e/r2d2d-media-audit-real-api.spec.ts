@@ -235,7 +235,7 @@ test('Owner navigates the three views and returns to an exact candidate without 
       new RegExp(`/catalogue/manage/items/${liveItemId}.*candidate=${alternativeMediaId}`, 'u'),
     );
     await expect(page.getByRole('heading', { level: 1, name: /Moskvich 408/u })).toBeVisible();
-    await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
+    await page.getByRole('button', { name: 'Back to list' }).click();
     await expect(page).toHaveURL(/catalogue\/media-review.*audit_focus=/u);
     await expect(alternativeCard).toBeFocused();
 
@@ -308,7 +308,7 @@ test('Owner navigates the three views and returns to an exact candidate without 
     expect(pageTwoCardId).toMatch(/^media-audit-media-/u);
     await pageTwoCard.getByRole('link', { name: 'Open this image' }).click();
     await expect(page).toHaveURL(/catalogue\/manage\/items\/72d2d000-0000-4000-8000-000000000011/u);
-    await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
+    await page.getByRole('button', { name: 'Back to list' }).click();
     await expect(page).toHaveURL(/audit_page=2/u);
     await page.reload();
     await expect(page).toHaveURL(/audit_page=2/u);
@@ -438,7 +438,7 @@ test('Owner navigates the three views and returns to an exact candidate without 
     expect(secondHistoryId).toMatch(/^media-audit-event-/u);
     await secondHistoryEvent.getByRole('link', { name: 'Open model history' }).click();
     await expect(page).toHaveURL(/catalogue\/manage\/items\/72d2c000-/u);
-    await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
+    await page.getByRole('button', { name: 'Back to list' }).click();
     await expect(page).toHaveURL(/audit_focus=event/u);
     const returnedHistoryEvent = page.locator(`[id="${secondHistoryId}"]`);
     await expect(returnedHistoryEvent).toBeFocused();

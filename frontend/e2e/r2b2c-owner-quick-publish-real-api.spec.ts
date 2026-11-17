@@ -434,7 +434,10 @@ async function createDraft(page: Page, name: string, article: string): Promise<s
   await page.getByRole('option', { name: seriesName, exact: true }).click();
   await page.getByLabel('Article').fill(article);
   await page.getByLabel('Prototype model').fill('Synthetic isolated acceptance model');
-  await page.getByRole('button', { name: 'Save draft' }).first().click();
+  await page
+    .locator('#catalogue-workspace-record-form')
+    .getByRole('button', { name: 'Save', exact: true })
+    .click();
   await expect(page).toHaveURL(/\/en\/catalogue\/manage\/items\/[0-9a-f-]+/u);
   const itemId = page.url().match(/\/items\/([0-9a-f-]+)/u)?.[1] ?? '';
   expect(itemId).not.toBe('');

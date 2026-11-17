@@ -12,7 +12,7 @@
     ) {
       <span i18n="@@catalogueWorkspaceBackToSection">Back to Catalogue section</span>
     } @else {
-      <span i18n="@@catalogueWorkspaceBack">Back to Catalogue records</span>
+      <span i18n="@@catalogueBackToRecords">Back to list</span>
     }
   </button>
 
@@ -24,12 +24,13 @@
         <p class="context-line">{{ contextLine() }}</p>
       }
       @if (
+        !isOwner() &&
         publicItem() &&
         recordState() === 'published' &&
         (nextAction() !== 'replace' || !publicItem()?.primary_image)
       ) {
         <a [routerLink]="['/catalogue/items', itemId]" i18n="@@catalogueOpenPublicRecord">
-          View in Catalogue
+          Open in Catalogue
         </a>
       }
     </div>
@@ -317,7 +318,7 @@
                 {{ reason }}
               </p>
             }
-            <div class="record-actions wide-field">
+            <div class="catalogue-editor-actions wide-field">
               <button
                 class="primary"
                 type="submit"
@@ -325,12 +326,23 @@
                 [attr.aria-busy]="busy()"
                 [attr.aria-describedby]="saveDisabledReason() ? 'workspace-save-reason' : null"
               >
-                @if (isNew()) {
-                  <span i18n="@@catalogueWorkspaceSaveDraft">Save draft</span>
-                } @else {
-                  <span i18n="@@saveAction">Save</span>
-                }
+                <span i18n="@@saveAction">Save</span>
               </button>
+              <button
+                type="button"
+                [disabled]="!canSaveRecord()"
+                [attr.aria-busy]="busy()"
+                [attr.aria-describedby]="saveDisabledReason() ? 'workspace-save-reason' : null"
+                (click)="saveRecord(true)"
+                i18n="@@catalogueSaveAndNext"
+              >
+                Save and create another
+              </button>
+              @if (recordState() === 'published') {
+                <a [routerLink]="['/catalogue/items', itemId]" i18n="@@catalogueOpenPublicRecord">
+                  Open in Catalogue
+                </a>
+              }
             </div>
           </form>
           @if (record(); as currentRecord) {
@@ -380,6 +392,7 @@
                   }
                   <div>
                     <button
+                      class="danger"
                       type="button"
                       [disabled]="busy()"
                       (click)="changeRecordLifecycle(action)"
@@ -409,6 +422,7 @@
                 <div #lifecycleActions class="record-actions">
                   @if (recordState() !== 'archived') {
                     <button
+                      class="danger"
                       type="button"
                       data-record-action="archive"
                       [disabled]="busy()"
@@ -419,6 +433,7 @@
                     </button>
                   }
                   <button
+                    class="danger"
                     type="button"
                     data-record-action="delete"
                     [disabled]="busy()"

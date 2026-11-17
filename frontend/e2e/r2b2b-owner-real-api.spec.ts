@@ -70,7 +70,10 @@ test('Owner creates, resumes, publishes and safely replaces one model image', as
     await series.press('Enter');
     await page.getByLabel('Article').fill('R2B2B-GUIDED-1');
     await page.getByLabel('Prototype model').fill('Synthetic acceptance model');
-    await page.getByRole('button', { name: 'Save draft' }).first().click();
+    await page
+      .locator('#catalogue-workspace-record-form')
+      .getByRole('button', { name: 'Save', exact: true })
+      .click();
 
     await expect(page).toHaveURL(/\/en\/catalogue\/manage\/items\/[0-9a-f-]+/u);
     const workspaceUrl = page.url();

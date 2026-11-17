@@ -6503,7 +6503,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueBackToRecords" datatype="html">
-        <source> Back to records </source>
+        <source> Back to list </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">164,166</context>
@@ -6688,7 +6688,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSaveAndNext" datatype="html">
-        <source> Save and add next </source>
+        <source> Save and create another </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">495,497</context>
@@ -29666,7 +29666,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueOpenPublicRecord" datatype="html">
-        <source> View in Catalogue </source>
+        <source> Open in Catalogue </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">24,27</context>
@@ -30416,6 +30416,9 @@
       </trans-unit>
       <trans-unit id="catalogueManufacturerBeingFilled" datatype="html">
         <source> This manufacturer's models will appear as the Catalogue grows. </source>
+      </trans-unit>
+      <trans-unit id="catalogueEditorSourcesAndVersion" datatype="html">
+        <source>Sources and version</source>
       </trans-unit>
     </body>
   </file>

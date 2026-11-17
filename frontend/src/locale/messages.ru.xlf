@@ -7200,7 +7200,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueBackToRecords" datatype="html">
-        <source> Back to records </source>
+        <source> Back to list </source>
         <target state="final">Назад к списку</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
@@ -7408,8 +7408,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSaveAndNext" datatype="html">
-        <source> Save and add next </source>
-        <target state="final">Сохранить и добавить следующую</target>
+        <source> Save and create another </source>
+        <target state="final">Сохранить и создать ещё</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">495,497</context>
@@ -33388,7 +33388,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueOpenPublicRecord" datatype="html">
-        <source> View in Catalogue </source>
+        <source> Open in Catalogue </source>
         <target state="final">Открыть в каталоге</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
@@ -34326,6 +34326,10 @@
       <trans-unit id="catalogueManufacturerBeingFilled" datatype="html">
         <source> This manufacturer's models will appear as the Catalogue grows. </source>
         <target state="final">Модели этого производителя появятся по мере наполнения каталога.</target>
+      </trans-unit>
+      <trans-unit id="catalogueEditorSourcesAndVersion" datatype="html">
+        <source>Sources and version</source>
+        <target state="final">Источники и версия</target>
       </trans-unit>
     </body>
   </file>

@@ -211,7 +211,7 @@ test('Owner creates a draft, selects it, and edits it without publishing', async
     await expect(page.locator('.record-editor')).toContainText(/Draft/u);
     await expect(page.locator('.record-editor')).toContainText(/Version 1/u);
 
-    await page.getByRole('button', { name: 'Back to records' }).click();
+    await page.getByRole('button', { name: 'Back to list' }).click();
     await expect(page.locator('.record-list')).toBeVisible();
     await expect(page.locator('.new-record')).toBeFocused();
     await page.locator('.record-list li button').filter({ hasText: 'R2A Browser Draft' }).click();
@@ -435,8 +435,8 @@ async function mockWorkspace(page: Page, role: Role, locale: Locale): Promise<Fi
   await page.route('**/api/v1/legal/acceptance', (route) =>
     route.fulfill(
       json({
-        terms_version: '2026-10-17',
-        privacy_policy_version: '2026-11-10',
+        terms_version: '2026-11-17',
+        privacy_policy_version: '2026-11-17',
         terms_accepted: true,
         privacy_policy_acknowledged: true,
       }),

@@ -418,7 +418,7 @@ test('history jump to the create route clears A and creates a distinct B with PO
       `${englishOrigin}/catalogue/manage/items/${liveItemId}?history=1&return=%2Fcatalogue%2Fmanage`,
     );
     await expectWorkspaceIdentity(page, liveItemId, liveNameEn);
-    await page.getByRole('button', { name: 'Back to Catalogue records' }).click();
+    await page.getByRole('button', { name: 'Back to list' }).click();
     await expect(page).toHaveURL(/\/en\/catalogue\/manage(?:\?|$)/u);
     await page.getByRole('link', { name: 'Create model' }).click();
     await expect(page).toHaveURL(/\/en\/catalogue\/manage\/items\/new/u);
@@ -440,7 +440,10 @@ test('history jump to the create route clears A and creates a distinct B with PO
     const manufacturer = page.getByRole('combobox', { name: 'Manufacturer / publisher' });
     await manufacturer.fill('R2B2C Browser Fixture Maker');
     await manufacturer.press('Enter');
-    await page.getByRole('button', { name: 'Save draft' }).first().click();
+    await page
+      .locator('#catalogue-workspace-record-form')
+      .getByRole('button', { name: 'Save', exact: true })
+      .click();
     await expect(page).toHaveURL(/\/en\/catalogue\/manage\/items\/[0-9a-f-]+/u);
     const createdItemId = page.url().match(/\/items\/([0-9a-f-]+)/u)?.[1] ?? '';
     expect(createdItemId).not.toBe('');

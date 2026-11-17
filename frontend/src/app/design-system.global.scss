@@ -344,7 +344,8 @@ input[type='radio'] {
   min-width: 1.1rem;
 }
 
-button {
+button,
+.catalogue-editor-actions a {
   background: var(--smc-control-background);
   border: 1px solid var(--smc-border-strong);
   color: var(--smc-text);
@@ -359,9 +360,28 @@ button {
     transform 140ms ease;
 }
 
-button:hover:not(:disabled) {
+button:hover:not(:disabled),
+.catalogue-editor-actions a:hover {
   background: var(--smc-control-hover);
   border-color: var(--smc-brass);
+}
+
+.catalogue-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ov-space-2);
+
+  :is(button, a) {
+    align-items: center;
+    border-radius: var(--ov-radius-sm);
+    display: inline-flex;
+    font: inherit;
+    font-weight: var(--ov-weight-semibold);
+    justify-content: center;
+    max-width: 100%;
+    text-align: center;
+    text-decoration: none;
+  }
 }
 
 button:active:not(:disabled) {

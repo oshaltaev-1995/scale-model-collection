@@ -149,7 +149,7 @@
         [disabled]="saving()"
         i18n="@@catalogueBackToRecords"
       >
-        Back to records
+        Back to list
       </button>
       <div class="editor-heading">
         <div>
@@ -158,22 +158,27 @@
           </p>
           <h2 id="catalogue-form-heading" #editorHeading tabindex="-1">{{ editorTitle() }}</h2>
         </div>
-        @if (selected(); as current) {
-          @if (kind() === 'manufacturers' || kind() === 'series') {
-            @for (part of exportParts(); track part) {
-              <a [href]="exportUrl(current, part)">
-                <span i18n="@@catalogueDownloadMaterials">Download source materials</span>
-                @if (exportParts().length > 1) {
-                  <span i18n="@@catalogueExportPart">
-                    · part {{ part }} of {{ exportParts().length }}</span
-                  >
-                }
-              </a>
-            }
-          }
-          <span i18n="@@catalogueVersionLabel">Version {{ current.lock_version }}</span>
-        }
       </div>
+      @if (selected(); as current) {
+        <details class="editor-sources">
+          <summary i18n="@@catalogueEditorSourcesAndVersion">Sources and version</summary>
+          <div>
+            @if (kind() === 'manufacturers' || kind() === 'series') {
+              @for (part of exportParts(); track part) {
+                <a [href]="exportUrl(current, part)">
+                  <span i18n="@@catalogueDownloadMaterials">Download source materials</span>
+                  @if (exportParts().length > 1) {
+                    <span i18n="@@catalogueExportPart">
+                      · part {{ part }} of {{ exportParts().length }}</span
+                    >
+                  }
+                </a>
+              }
+            }
+            <span i18n="@@catalogueVersionLabel">Version {{ current.lock_version }}</span>
+          </div>
+        </details>
+      }
       @if (error()) {
         <div class="inline-error" role="alert">
           <p>{{ error() }}</p>
@@ -495,7 +500,7 @@
           {{ reason }}
         </p>
       }
-      <div class="editor-actions">
+      <div class="editor-actions catalogue-editor-actions">
         <button
           class="primary"
           type="submit"
@@ -513,12 +518,12 @@
           (click)="save(true)"
           i18n="@@catalogueSaveAndNext"
         >
-          Save and add next
+          Save and create another
         </button>
         @if (selected(); as current) {
           @if (current.editorial_state === 'published') {
             <a [routerLink]="publicRecordPath(current)" i18n="@@catalogueOpenPublicRecord">
-              View in Catalogue
+              Open in Catalogue
             </a>
           }
           @if (current.editorial_state !== 'published') {
@@ -531,19 +536,21 @@
               Publish
             </button>
           }
-          @if (current.editorial_state !== 'archived') {
-            <button
-              class="danger"
-              type="button"
-              [disabled]="saving()"
-              (click)="lifecycle('archive')"
-              i18n="@@archiveAction"
-            >
-              Archive
-            </button>
-          }
         }
       </div>
+      @if (selected() && selected()?.editorial_state !== 'archived') {
+        <div class="editor-lifecycle">
+          <button
+            class="danger"
+            type="button"
+            [disabled]="saving()"
+            (click)="lifecycle('archive')"
+            i18n="@@archiveAction"
+          >
+            Archive
+          </button>
+        </div>
+      }
       @if (kind() === 'items') {
         @if (selected(); as current) {
           <aside class="media-hook">

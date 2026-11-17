@@ -1342,6 +1342,20 @@ test('private photo upload processes into a responsive item gallery', async ({ p
       }),
     }),
   );
+  await page.route(`**/api/v1/privacy/items/${itemId}/public-photos`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        collection_id: collectionId,
+        image_mode: 'catalogue_only',
+        effectively_public: false,
+        selected_media_ids: [],
+        cover_media_id: null,
+        updated_at: '2026-08-23T10:00:00Z',
+      }),
+    }),
+  );
   const mediaBody = () => ({
     id: mediaId,
     collection_item_id: itemId,

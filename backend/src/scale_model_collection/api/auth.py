@@ -89,6 +89,10 @@ class StatusResponse(BaseModel):
     code: str
 
 
+class EmailVerificationResponse(StatusResponse):
+    already_verified: Literal[True] | None = None
+
+
 class LocaleRequest(BaseModel):
     preferred_locale: Literal["en", "ru"]
 
@@ -247,10 +251,12 @@ async def register(
     return StatusResponse(code="AUTH_REGISTRATION_ACCEPTED")
 
 
-@router.post("/verify-email", response_model=StatusResponse)
+@router.post(
+    "/verify-email", response_model=EmailVerificationResponse, response_model_exclude_none=True
+)
 async def verify_email(
     payload: TokenRequest, request: Request, session: DBSession, _: PublicCsrf
-) -> StatusResponse:
+) -> EmailVerificationResponse:
     now = utcnow()
     digest = token_digest(payload.token)
     async with session.begin():
@@ -264,7 +270,7 @@ async def verify_email(
         if token is None or token.invalidated_at is not None:
             raise auth_error("AUTH_TOKEN_INVALID", status.HTTP_400_BAD_REQUEST)
         if token.used_at is not None:
-            return StatusResponse(code="AUTH_EMAIL_VERIFIED")
+            return EmailVerificationResponse(code="AUTH_EMAIL_VERIFIED", already_verified=True)
         if token.expires_at <= now:
             raise auth_error("AUTH_TOKEN_EXPIRED", status.HTTP_400_BAD_REQUEST)
         user = (
@@ -283,7 +289,7 @@ async def verify_email(
             request_id=_request_id(request),
             actor_user_id=user.id,
         )
-    return StatusResponse(code="AUTH_EMAIL_VERIFIED")
+    return EmailVerificationResponse(code="AUTH_EMAIL_VERIFIED")
 
 
 @router.post(

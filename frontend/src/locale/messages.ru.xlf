@@ -3184,8 +3184,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="closedAlphaRegistrationBody" datatype="html">
-        <source> Use the email address from your invitation. Then follow the link in your verification email. </source>
-        <target state="final">Используйте адрес из приглашения, затем перейдите по ссылке из письма подтверждения.</target>
+        <source>Use the email address from your invitation. We will send a verification email after registration.</source>
+        <target state="final">Используйте адрес из приглашения. После регистрации мы отправим письмо для подтверждения адреса.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">41,44</context>
@@ -3208,8 +3208,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="verifyIntro" datatype="html">
-        <source>Use the secure token from your latest verification email.</source>
-        <target state="final">Используйте защищённый токен из последнего письма.</target>
+        <source>Confirm this address to finish setting up your account.</source>
+        <target state="final">Подтвердите адрес, чтобы завершить регистрацию.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">50,52</context>
@@ -3336,7 +3336,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="verifyAction" datatype="html">
-        <source>Verify email</source>
+        <source>Confirm email</source>
         <target state="final">Подтвердить почту</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
@@ -3424,8 +3424,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="registrationAccepted" datatype="html">
-        <source>Check your email to finish registration.</source>
-        <target state="final">Проверьте почту, чтобы завершить регистрацию.</target>
+        <source>Check your inbox for the email we sent to confirm your address.</source>
+        <target state="final">Проверьте почту. Мы отправили письмо для подтверждения адреса.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.ts</context>
           <context context-type="linenumber">163</context>
@@ -34276,8 +34276,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="registrationVerificationNote" datatype="html">
-        <source> Follow the link in your verification email to finish creating your account. </source>
-        <target state="final">Перейдите по ссылке из письма подтверждения, чтобы завершить регистрацию.</target>
+        <source>After you register, we will send an email to verify your address.</source>
+        <target state="final">После регистрации мы отправим письмо для подтверждения адреса.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">50,52</context>
@@ -34330,6 +34330,34 @@
       <trans-unit id="catalogueEditorSourcesAndVersion" datatype="html">
         <source>Sources and version</source>
         <target state="final">Источники и версия</target>
+      </trans-unit>
+      <trans-unit id="verificationAlreadyComplete" datatype="html">
+        <source>Your email is already confirmed. Sign in to continue.</source>
+        <target state="final">Почта уже подтверждена. Войдите, чтобы продолжить.</target>
+      </trans-unit>
+      <trans-unit id="verificationLinkInvalid" datatype="html">
+        <source>This verification link or code is invalid. Request a new email.</source>
+        <target state="final">Ссылка или код подтверждения недействительны. Запросите новое письмо.</target>
+      </trans-unit>
+      <trans-unit id="verificationOpenEmail" datatype="html">
+        <source>Open the link in your verification email to confirm your address.</source>
+        <target state="final">Чтобы подтвердить адрес, откройте ссылку в письме.</target>
+      </trans-unit>
+      <trans-unit id="verificationManualOption" datatype="html">
+        <source>Enter a code manually</source>
+        <target state="final">Ввести код вручную</target>
+      </trans-unit>
+      <trans-unit id="verificationManualCode" datatype="html">
+        <source>Code from the verification link</source>
+        <target state="final">Код из ссылки подтверждения</target>
+      </trans-unit>
+      <trans-unit id="verificationRequestLink" datatype="html">
+        <source>Request a verification email</source>
+        <target state="final">Запросить письмо для подтверждения</target>
+      </trans-unit>
+      <trans-unit id="verificationCompleteTitle" datatype="html">
+        <source>Email confirmed</source>
+        <target state="final">Почта подтверждена</target>
       </trans-unit>
     </body>
   </file>

@@ -644,6 +644,8 @@ async def test_pending_and_invalid_login_and_unambiguous_verification_resend(
     )
     assert old.status_code == 400
     assert current.status_code == repeated.status_code == 200
+    assert current.json() == {"code": "AUTH_EMAIL_VERIFIED"}
+    assert repeated.json() == {"code": "AUTH_EMAIL_VERIFIED", "already_verified": True}
 
 
 @pytest.mark.integration
@@ -708,6 +710,10 @@ async def test_concurrent_resend_leaves_one_live_token_and_verification_is_idemp
             second.post("/api/v1/auth/verify-email", headers=second_headers, json={"token": token}),
         )
         assert [response.status_code for response in verified] == [200, 200]
+        assert sorted(response.json().get("already_verified", False) for response in verified) == [
+            False,
+            True,
+        ]
     finally:
         await first.aclose()
         await second.aclose()

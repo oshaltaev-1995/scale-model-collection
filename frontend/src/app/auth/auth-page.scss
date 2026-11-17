@@ -132,7 +132,7 @@ h1 + p {
 }
 
 form,
-.secondary {
+.verification-result {
   display: grid;
   gap: 0.65rem;
   margin-top: 1.6rem;
@@ -186,7 +186,8 @@ select:focus {
   border-color: var(--smc-brass);
 }
 
-button {
+button,
+.verification-result .button-link {
   background: var(--smc-primary);
   border: 1px solid var(--smc-primary);
   border-radius: var(--ov-radius-md);
@@ -202,7 +203,15 @@ button {
     transform 120ms ease;
 }
 
-button:hover:not(:disabled) {
+.verification-result .button-link {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  text-decoration: none;
+}
+
+button:hover:not(:disabled),
+.verification-result .button-link:hover {
   background: var(--smc-primary-hover);
   box-shadow: var(--smc-shadow);
   transform: translateY(-1px);
@@ -243,6 +252,27 @@ button:disabled {
 .secondary {
   border-top: 1px solid var(--smc-border);
   padding-top: 1.25rem;
+}
+
+.verification-manual {
+  margin-top: var(--ov-space-3);
+}
+
+.verification-manual summary {
+  align-content: center;
+  color: var(--brand-link);
+  cursor: pointer;
+  min-block-size: var(--ov-control-height);
+}
+
+.verification-manual form {
+  margin-top: var(--ov-space-2);
+}
+
+.verification-recovery {
+  color: var(--brand-link);
+  font-weight: 700;
+  margin-top: var(--ov-space-3);
 }
 
 .secondary-action {

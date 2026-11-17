@@ -1,4 +1,16 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  Injector,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -21,12 +33,22 @@ export class AuthPage implements OnInit {
   private readonly locale = inject(LocaleService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly verificationTarget = viewChild<ElementRef<HTMLElement>>('verificationTarget');
   protected readonly theme = inject(ThemeService);
   protected readonly mode = this.route.snapshot.data['mode'] as AuthMode;
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly success = signal('');
   protected readonly inviteOnly = signal<boolean | null>(null);
+  protected readonly hasVerificationLink = !!this.route.snapshot.queryParamMap.get('token')?.trim();
+  protected readonly confirmEmailLabel = $localize`:@@verifyAction:Confirm email`;
+  protected readonly verificationFinished = signal(false);
+  protected readonly verificationLinkRejected = signal(false);
+  protected readonly resendStatus = signal('');
+  protected readonly resendError = signal('');
+  protected readonly loginNeedsVerification = signal(false);
   protected readonly termsVersion = TERMS_VERSION;
   protected readonly privacyPolicyVersion = PRIVACY_POLICY_VERSION;
   protected readonly sessionUnavailable = signal(
@@ -76,7 +98,11 @@ export class AuthPage implements OnInit {
       case 'login':
         return controls.email.valid && controls.password.valid;
       case 'verify':
-        return controls.token.value.trim().length > 0;
+        return (
+          !this.verificationFinished() &&
+          !this.verificationLinkRejected() &&
+          controls.token.value.trim().length > 0
+        );
       case 'forgot':
         return controls.email.valid;
       case 'reset':
@@ -88,6 +114,7 @@ export class AuthPage implements OnInit {
     if (this.busy() || !this.canSubmit()) return;
     this.error.set('');
     this.success.set('');
+    this.loginNeedsVerification.set(false);
     this.busy.set(true);
     const value = this.form.getRawValue();
     let request;
@@ -104,8 +131,8 @@ export class AuthPage implements OnInit {
         });
         break;
       case 'verify':
-        request = this.auth.verifyEmail(value.token);
-        break;
+        this.confirmAddress(value.token.trim());
+        return;
       case 'forgot':
         request = this.auth.requestPasswordReset(value.email);
         break;
@@ -122,7 +149,10 @@ export class AuthPage implements OnInit {
               if (user.preferred_locale === this.locale.current) navigate();
               else this.locale.updatePreference(this.locale.current).subscribe({ next: navigate });
             },
-            error: (error: unknown) => this.error.set(this.auth.handleError(error)),
+            error: (error: unknown) => {
+              this.loginNeedsVerification.set(this.errorCode(error) === 'AUTH_EMAIL_NOT_VERIFIED');
+              this.error.set(this.auth.handleError(error));
+            },
           });
         return;
     }
@@ -132,17 +162,72 @@ export class AuthPage implements OnInit {
     });
   }
 
+  private confirmAddress(token: string): void {
+    this.auth
+      .verifyEmail(token)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.busy.set(false)),
+      )
+      .subscribe({
+        next: (result) => {
+          this.success.set(
+            result.already_verified
+              ? $localize`:@@verificationAlreadyComplete:Your email is already confirmed. Sign in to continue.`
+              : $localize`:@@verificationComplete:Email verified. You can now sign in.`,
+          );
+          this.verificationFinished.set(true);
+          this.focusVerificationTarget();
+        },
+        error: (error: unknown) => {
+          const code = this.errorCode(error);
+          if (
+            code === 'AUTH_TOKEN_EXPIRED' ||
+            code === 'AUTH_TOKEN_INVALID' ||
+            (error instanceof HttpErrorResponse && error.status === 422)
+          ) {
+            this.error.set(
+              code === 'AUTH_TOKEN_EXPIRED'
+                ? this.auth.handleError(error)
+                : $localize`:@@verificationLinkInvalid:This verification link or code is invalid. Request a new email.`,
+            );
+            this.verificationLinkRejected.set(true);
+            this.focusVerificationTarget();
+          } else {
+            this.error.set(this.auth.handleError(error));
+          }
+        },
+      });
+  }
+
+  private focusVerificationTarget(): void {
+    afterNextRender(() => this.verificationTarget()?.nativeElement.focus(), {
+      injector: this.injector,
+    });
+  }
+
+  private errorCode(error: unknown): string | undefined {
+    const code = error instanceof HttpErrorResponse ? error.error?.detail?.code : undefined;
+    return typeof code === 'string' ? code : undefined;
+  }
+
   protected resend(): void {
+    if (this.busy() || this.form.controls.email.invalid) return;
+    this.resendStatus.set('');
+    this.resendError.set('');
     this.busy.set(true);
     this.auth
       .resendVerification(this.form.controls.email.value)
-      .pipe(finalize(() => this.busy.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.busy.set(false)),
+      )
       .subscribe({
         next: () =>
-          this.success.set(
+          this.resendStatus.set(
             $localize`:@@verificationGeneric:If the account is eligible, a new email is on its way.`,
           ),
-        error: (error: unknown) => this.error.set(this.auth.handleError(error)),
+        error: (error: unknown) => this.resendError.set(this.auth.handleError(error)),
       });
   }
 
@@ -173,9 +258,7 @@ export class AuthPage implements OnInit {
   private successMessage(): string {
     switch (this.mode) {
       case 'register':
-        return $localize`:@@registrationAccepted:Check your email to finish registration.`;
-      case 'verify':
-        return $localize`:@@verificationComplete:Email verified. You can now sign in.`;
+        return $localize`:@@registrationAccepted:Check your inbox for the email we sent to confirm your address.`;
       case 'forgot':
         return $localize`:@@resetGeneric:If the account is eligible, reset instructions are on their way.`;
       case 'reset':

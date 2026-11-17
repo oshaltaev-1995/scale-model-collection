@@ -354,7 +354,7 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
   ).toEqual({ localKeys: ['oma-verstas.locale'], sessionKeys: [] });
 });
 
-test('verification link preserves its token and posts to the verification endpoint', async ({
+test('verification link hides the token and only posts after explicit confirmation', async ({
   page,
 }) => {
   const origin = englishOrigin;
@@ -371,13 +371,21 @@ test('verification link preserves its token and posts to the verification endpoi
   });
 
   await page.goto(`${origin}/verify-email?token=${encodeURIComponent(token)}`);
-  await expect(page.getByLabel('Secure token')).toHaveValue(token);
-  const verify = page.getByRole('button', { name: 'Verify email' });
+  const card = page.locator('.auth-card');
+  const verify = card.getByRole('button', { name: 'Confirm email' });
+  await expect(verify).toBeVisible();
+  await expect(card.locator('input')).toHaveCount(0);
+  expect(submittedToken).toBe('');
   await expect(verify).toBeEnabled();
   await verify.click();
 
   await expect.poll(() => submittedToken).toBe(token);
   await expect(page.getByText('Email verified. You can now sign in.')).toBeVisible();
+  await expect(verify).toHaveCount(0);
+  const login = card.getByRole('link', { name: 'Sign in', exact: true });
+  await expect(login).toBeFocused();
+  await login.click();
+  await expect(page).toHaveURL(`${origin}/login`);
 });
 
 test('Russian local reset link resolves at its locale mount and preserves its token', async ({
@@ -566,12 +574,19 @@ test('Russian registration is localized and fits a representative phone viewport
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(page.locator('.auth-card select')).toHaveCount(0);
   await expect(page.getByLabel('Предпочитаемая валюта')).toHaveCount(0);
+  const mailNote = page.getByText('После регистрации мы отправим письмо для подтверждения адреса.');
+  const submitted = page.getByText(
+    'Проверьте почту. Мы отправили письмо для подтверждения адреса.',
+  );
+  await expect(mailNote).toBeVisible();
+  await expect(submitted).toHaveCount(0);
   await page.getByLabel('Электронная почта').fill('new-collector@example.test');
   await page.getByLabel('Пароль').fill('a secure password for registration');
   await page.locator('#accept-terms').check();
   await page.locator('#acknowledge-privacy').check();
   await page.getByRole('button', { name: 'Создать аккаунт' }).click();
-  await expect(page.getByText('Проверьте почту, чтобы завершить регистрацию.')).toBeVisible();
+  await expect(submitted).toBeVisible();
+  await expect(mailNote).toHaveCount(0);
   expect(registrationPayload).toEqual({
     email: 'new-collector@example.test',
     password: 'a secure password for registration',

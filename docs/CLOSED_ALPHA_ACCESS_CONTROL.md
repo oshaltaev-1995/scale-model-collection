@@ -18,6 +18,14 @@ require `SMC_COMMUNITY_NETWORK_ENABLED=true`; Messaging/Exchange routes addition
 `SMC_MESSAGING_EXCHANGE_ENABLED=true`. Both product flags are now true in the controlled
 production alpha; `SMC_CLOSED_ALPHA_ENFORCED=true` remains mandatory.
 
+Open registration was exercised on an isolated web stand only. With both `SMC_CLOSED_ALPHA_ENFORCED=true`
+and `SMC_REGISTRATION_INVITE_ONLY=false`, verified new collectors have ordinary participant
+access, including the existing Profile settings and their own collection operations. The ordinary
+participant flag is not Owner, Reviewer or Moderator authority. An invitation is still recognized
+by the normal registration path when present. Visiting a verification URL does not verify an
+account; an explicit CSRF-protected POST does. The stored account and receipts survive return to
+invite-only mode.
+
 When enforcement is active, protected social operations also require evidence that the account
 accepted the current Terms and acknowledged the current Privacy Policy. New registrations write
 that evidence transactionally; existing accounts must confirm both current documents in Account
@@ -104,10 +112,10 @@ mailbox is operational and monitored; its contract remains in
 migration and the admin release is tracked by the current P7.19 release evidence rather than being
 treated as a social-feature activation.
 
-This package admits only explicitly invited Closed Alpha users and does not complete RELEASE-LEGAL
-or P7.19. Invitation
-creation does not create an account, set a password or send a message; each invitee must complete
-normal browser registration and email verification.
+The original production rollout admitted explicitly invited Closed Alpha users and did not
+complete RELEASE-LEGAL or P7.19. The open-registration switch is separate from the authorization
+for a production change. Invitation creation does not create an account, set a password or send a
+message; an invitee completes normal browser registration and email verification.
 
 ## Rollback floor
 

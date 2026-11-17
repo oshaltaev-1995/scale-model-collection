@@ -24,6 +24,10 @@ interface StatusResponse {
   code: string;
 }
 
+interface EmailVerificationResponse extends StatusResponse {
+  already_verified?: true;
+}
+
 export interface LegalAcceptanceStatus {
   terms_version: string;
   privacy_policy_version: string;
@@ -116,8 +120,10 @@ export class AuthService {
       .pipe(map((configuration) => configuration.registration_invite_only));
   }
 
-  verifyEmail(token: string): Observable<StatusResponse> {
-    return this.http.post<StatusResponse>(`${this.apiBase}/auth/verify-email`, { token });
+  verifyEmail(token: string): Observable<EmailVerificationResponse> {
+    return this.http.post<EmailVerificationResponse>(`${this.apiBase}/auth/verify-email`, {
+      token,
+    });
   }
 
   resendVerification(email: string): Observable<StatusResponse> {

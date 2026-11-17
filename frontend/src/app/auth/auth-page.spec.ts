@@ -1,6 +1,7 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import { LocaleService } from '../core/locale.service';
@@ -24,7 +25,7 @@ async function render(
     resetPassword: () => of({ code: 'AUTH_PASSWORD_RESET' }),
     retryInitialization: () => of(null),
     initializationFailed: () => false,
-    verifyEmail: () => of({ code: 'AUTH_EMAIL_VERIFIED' }),
+    verifyEmail: vi.fn(() => of({ code: 'AUTH_EMAIL_VERIFIED' })),
   };
   await TestBed.configureTestingModule({
     imports: [AuthPage],
@@ -65,6 +66,11 @@ function submitButton(fixture: ComponentFixture<AuthPage>): HTMLButtonElement {
   return fixture.nativeElement.querySelector('form button[type="submit"]') as HTMLButtonElement;
 }
 
+function submit(fixture: ComponentFixture<AuthPage>): void {
+  submitButton(fixture).form?.dispatchEvent(new Event('submit', { cancelable: true }));
+  fixture.detectChanges();
+}
+
 describe('AuthPage mode-specific submission', () => {
   afterEach(() => TestBed.resetTestingModule());
 
@@ -78,6 +84,10 @@ describe('AuthPage mode-specific submission', () => {
     expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).toContain(
       'Open testing',
     );
+    expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).toContain(
+      'After you register, we will send an email to verify your address.',
+    );
+    expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
     expect(fixture.nativeElement.querySelector('#locale')).toBeNull();
     expect(fixture.nativeElement.querySelector('#currency')).toBeNull();
     expect(submitButton(fixture).disabled).toBe(true);
@@ -98,6 +108,11 @@ describe('AuthPage mode-specific submission', () => {
     expect(submitButton(fixture).disabled).toBe(false);
     expect(fixture.nativeElement.querySelector('a[href="/terms"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('a[href="/privacy-policy"]')).not.toBeNull();
+
+    submit(fixture);
+    expect(fixture.nativeElement.querySelector('[role="status"]')?.textContent).toContain(
+      'Check your inbox for the email we sent to confirm your address.',
+    );
   });
 
   it('shows invitation wording only when the server requires an invitation', async () => {
@@ -118,15 +133,80 @@ describe('AuthPage mode-specific submission', () => {
     expect(submitButton(fixture).disabled).toBe(false);
   });
 
-  it('requires only a non-blank token for verification', async () => {
+  it('keeps a collapsed manual code fallback when no verification link was provided', async () => {
     const fixture = await render('verify');
-    expect(submitButton(fixture).disabled).toBe(true);
+    const manual = fixture.nativeElement.querySelector(
+      '.verification-manual',
+    ) as HTMLDetailsElement;
+    const confirm = manual.querySelector('button[type="submit"]') as HTMLButtonElement;
+    expect(manual.open).toBe(false);
+    expect(confirm.disabled).toBe(true);
 
+    manual.open = true;
     fill(fixture, '#token', '   ');
-    expect(submitButton(fixture).disabled).toBe(true);
+    expect(confirm.disabled).toBe(true);
 
     fill(fixture, '#token', 'verification-token');
-    expect(submitButton(fixture).disabled).toBe(false);
+    expect(confirm.disabled).toBe(false);
+    expect(fixture.nativeElement.querySelector('#resend-email')).not.toBeNull();
+  });
+
+  it('uses the encoded link only on explicit submit and replaces the form with Sign in', async () => {
+    const token = 'raw-token_+/=';
+    const fixture = await render('verify', token);
+    const auth = TestBed.inject(AuthService);
+    expect(auth.verifyEmail).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('#token')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#resend-email')).toBeNull();
+
+    submit(fixture);
+    expect(auth.verifyEmail).toHaveBeenCalledExactlyOnceWith(token);
+    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[role="status"]')?.textContent).toContain(
+      'Email verified. You can now sign in.',
+    );
+    expect(
+      fixture.nativeElement.querySelector('.verification-result a')?.getAttribute('href'),
+    ).toBe('/login');
+  });
+
+  it('explains a consumed link without offering to resend', async () => {
+    const fixture = await render('verify', 'used-verification-code');
+    vi.mocked(TestBed.inject(AuthService).verifyEmail).mockReturnValueOnce(
+      of({ code: 'AUTH_EMAIL_VERIFIED', already_verified: true }),
+    );
+
+    submit(fixture);
+    expect(fixture.nativeElement.querySelector('[role="status"]')?.textContent).toContain(
+      'Your email is already confirmed.',
+    );
+    expect(fixture.nativeElement.querySelector('#resend-email')).toBeNull();
+  });
+
+  it('offers recovery after an invalid link while keeping network failures retryable', async () => {
+    const fixture = await render('verify', 'broken-verification-code');
+    const verify = vi.mocked(TestBed.inject(AuthService).verifyEmail);
+    verify
+      .mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 503 })))
+      .mockReturnValueOnce(
+        throwError(
+          () =>
+            new HttpErrorResponse({
+              status: 400,
+              error: { detail: { code: 'AUTH_TOKEN_INVALID' } },
+            }),
+        ),
+      );
+
+    submit(fixture);
+    expect(fixture.nativeElement.querySelector('#resend-email')).toBeNull();
+
+    submit(fixture);
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain(
+      'This verification link or code is invalid.',
+    );
+    expect(fixture.nativeElement.querySelector('#resend-email')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('#token')).toBeNull();
   });
 
   it('requires only a valid email for forgot password', async () => {
@@ -148,15 +228,6 @@ describe('AuthPage mode-specific submission', () => {
     expect(submitButton(fixture).disabled).toBe(true);
 
     fill(fixture, '#password', 'correct horse battery staple');
-    expect(submitButton(fixture).disabled).toBe(false);
-  });
-
-  it('prefills an encoded query token without adding JSON quotes', async () => {
-    const token = 'raw-token_+/=';
-    const fixture = await render('verify', token);
-    const input = fixture.nativeElement.querySelector('#token') as HTMLInputElement;
-
-    expect(input.value).toBe(token);
     expect(submitButton(fixture).disabled).toBe(false);
   });
 

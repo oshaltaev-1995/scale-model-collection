@@ -35,27 +35,34 @@
         <p i18n="@@registerIntro">
           Models, photos, catalogue details and collecting history — together in your own space.
         </p>
-        <aside class="registration-note" role="note">
-          @if (inviteOnly() === true) {
-            <strong i18n="@@closedAlphaRegistrationTitle">Registration by invitation</strong>
-            <span i18n="@@closedAlphaRegistrationBody">
-              Use the email address from your invitation. Then follow the link in your verification
-              email.
-            </span>
-          } @else {
-            @if (inviteOnly() === false) {
-              <strong i18n="@@openRegistrationTitle">Open testing</strong>
+        @if (!success()) {
+          <aside class="registration-note" role="note">
+            @if (inviteOnly() === true) {
+              <strong i18n="@@closedAlphaRegistrationTitle">Registration by invitation</strong>
+              <span i18n="@@closedAlphaRegistrationBody">
+                Use the email address from your invitation. We will send a verification email after
+                registration.
+              </span>
+            } @else {
+              @if (inviteOnly() === false) {
+                <strong i18n="@@openRegistrationTitle">Open testing</strong>
+              }
+              <span i18n="@@registrationVerificationNote">
+                After you register, we will send an email to verify your address.
+              </span>
             }
-            <span i18n="@@registrationVerificationNote">
-              Follow the link in your verification email to finish creating your account.
-            </span>
-          }
-        </aside>
+          </aside>
+        }
       }
       @case ('verify') {
-        <p class="eyebrow" i18n="@@verifyEyebrow">Email verification</p>
-        <h1 i18n="@@verifyTitle">Confirm your email</h1>
-        <p i18n="@@verifyIntro">Use the secure token from your latest verification email.</p>
+        @if (verificationFinished()) {
+          <h1 i18n="@@verificationCompleteTitle">Email confirmed</h1>
+        } @else if (hasVerificationLink && !verificationLinkRejected()) {
+          <h1 i18n="@@verifyTitle">Confirm your email</h1>
+          <p i18n="@@verifyIntro">Confirm this address to finish setting up your account.</p>
+        } @else {
+          <h1 i18n="@@verifyEyebrow">Email verification</h1>
+        }
       }
       @case ('forgot') {
         <p class="eyebrow" i18n="@@forgotEyebrow">Account recovery</p>
@@ -75,85 +82,168 @@
       }
     }
 
-    <form [formGroup]="form" (ngSubmit)="submit()">
-      @if (mode === 'login' || mode === 'register' || mode === 'forgot') {
-        <label for="email" i18n="@@emailLabel">Email</label>
-        <input
-          id="email"
-          type="email"
-          autocomplete="email"
-          [formControl]="form.controls.email"
-          required
-        />
-      }
-      @if (mode === 'login' || mode === 'register' || mode === 'reset') {
-        <label for="password" i18n="@@passwordLabel">Password</label>
-        <input
-          id="password"
-          type="password"
-          [autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
-          [formControl]="form.controls.password"
-          required
-          minlength="15"
-          maxlength="128"
-        />
-        @if (mode !== 'login') {
-          <p class="hint" i18n="@@passwordHint">
-            15–128 characters; no forced symbol or uppercase rules.
+    @if (mode === 'verify') {
+      @if (verificationFinished()) {
+        <div class="verification-result">
+          <p class="message success" role="status">{{ success() }}</p>
+          <a
+            #verificationTarget
+            class="button-link primary"
+            routerLink="/login"
+            i18n="@@loginAction"
+          >
+            Sign in
+          </a>
+        </div>
+      } @else {
+        @if (verificationLinkRejected()) {
+          <p #verificationTarget tabindex="-1" class="message error" role="alert">{{ error() }}</p>
+        } @else if (hasVerificationLink) {
+          <form [formGroup]="form" (ngSubmit)="submit()">
+            @if (error()) {
+              <p class="message error" role="alert">{{ error() }}</p>
+            }
+            <button type="submit" [disabled]="busy()" [textContent]="confirmEmailLabel"></button>
+          </form>
+        } @else {
+          <p i18n="@@verificationOpenEmail">
+            Open the link in your verification email to confirm your address.
           </p>
         }
+
+        @if (!hasVerificationLink || verificationLinkRejected()) {
+          <form class="secondary" [formGroup]="form" (ngSubmit)="resend()">
+            <label for="resend-email" i18n="@@resendEmailLabel">
+              Need a new link? Enter your email
+            </label>
+            <input
+              id="resend-email"
+              type="email"
+              autocomplete="email"
+              [formControl]="form.controls.email"
+              required
+            />
+            @if (resendError()) {
+              <p class="message error" role="alert">{{ resendError() }}</p>
+            }
+            @if (resendStatus()) {
+              <p class="message success" role="status">{{ resendStatus() }}</p>
+            }
+            <button
+              type="submit"
+              class="secondary-action"
+              [disabled]="busy() || form.controls.email.invalid"
+              i18n="@@resendAction"
+            >
+              Resend verification
+            </button>
+          </form>
+        }
+
+        @if (!hasVerificationLink && !verificationLinkRejected()) {
+          <details class="verification-manual">
+            <summary i18n="@@verificationManualOption">Enter a code manually</summary>
+            <form [formGroup]="form" (ngSubmit)="submit()">
+              <label for="token" i18n="@@verificationManualCode"
+                >Code from the verification link</label
+              >
+              <input id="token" autocomplete="off" [formControl]="form.controls.token" required />
+              @if (error()) {
+                <p class="message error" role="alert">{{ error() }}</p>
+              }
+              <button
+                type="submit"
+                [disabled]="busy() || !canSubmit()"
+                [textContent]="confirmEmailLabel"
+              ></button>
+            </form>
+          </details>
+        }
       }
-      @if (mode === 'verify' || mode === 'reset') {
-        <label for="token" i18n="@@tokenLabel">Secure token</label>
-        <input id="token" autocomplete="off" [formControl]="form.controls.token" required />
-      }
-      @if (mode === 'register') {
-        <label class="legal-check" for="accept-terms">
-          <input id="accept-terms" type="checkbox" [formControl]="form.controls.acceptTerms" />
-          <span i18n="@@registrationTermsAcceptance">
-            I accept the <a routerLink="/terms">Terms of Use</a> (version {{ termsVersion }}).
-          </span>
-        </label>
-        <label class="legal-check" for="acknowledge-privacy">
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        @if (mode === 'login' || mode === 'register' || mode === 'forgot') {
+          <label for="email" i18n="@@emailLabel">Email</label>
           <input
-            id="acknowledge-privacy"
-            type="checkbox"
-            [formControl]="form.controls.acknowledgePrivacy"
+            id="email"
+            type="email"
+            autocomplete="email"
+            [formControl]="form.controls.email"
+            required
           />
-          <span i18n="@@registrationPrivacyAcknowledgement">
-            I have read the <a routerLink="/privacy-policy">Privacy Policy</a> (version
-            {{ privacyPolicyVersion }}). Publishing my profile requires separate consent.
-          </span>
-        </label>
-      }
-
-      @if (error()) {
-        <p class="message error" role="alert">{{ error() }}</p>
-      }
-      @if (success()) {
-        <p class="message success" role="status">{{ success() }}</p>
-      }
-
-      <button type="submit" [disabled]="busy() || !canSubmit()">
-        @switch (mode) {
-          @case ('register') {
-            <span i18n="@@registerAction">Create account</span>
-          }
-          @case ('verify') {
-            <span i18n="@@verifyAction">Verify email</span>
-          }
-          @case ('forgot') {
-            <span i18n="@@forgotAction">Send reset instructions</span>
-          }
-          @case ('reset') {
-            <span i18n="@@resetAction">Update password</span>
-          }
-          @default {
-            <span i18n="@@loginAction">Sign in</span>
+        }
+        @if (mode === 'login' || mode === 'register' || mode === 'reset') {
+          <label for="password" i18n="@@passwordLabel">Password</label>
+          <input
+            id="password"
+            type="password"
+            [autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
+            [formControl]="form.controls.password"
+            required
+            minlength="15"
+            maxlength="128"
+          />
+          @if (mode !== 'login' && !verificationFinished()) {
+            <p class="hint" i18n="@@passwordHint">
+              15–128 characters; no forced symbol or uppercase rules.
+            </p>
           }
         }
-      </button>
-    </form>
+        @if (mode === 'reset') {
+          <label for="token" i18n="@@tokenLabel">Secure token</label>
+          <input id="token" autocomplete="off" [formControl]="form.controls.token" required />
+        }
+        @if (mode === 'register') {
+          <label class="legal-check" for="accept-terms">
+            <input id="accept-terms" type="checkbox" [formControl]="form.controls.acceptTerms" />
+            <span i18n="@@registrationTermsAcceptance">
+              I accept the <a routerLink="/terms">Terms of Use</a> (version {{ termsVersion }}).
+            </span>
+          </label>
+          <label class="legal-check" for="acknowledge-privacy">
+            <input
+              id="acknowledge-privacy"
+              type="checkbox"
+              [formControl]="form.controls.acknowledgePrivacy"
+            />
+            <span i18n="@@registrationPrivacyAcknowledgement">
+              I have read the <a routerLink="/privacy-policy">Privacy Policy</a> (version
+              {{ privacyPolicyVersion }}). Publishing my profile requires separate consent.
+            </span>
+          </label>
+        }
+
+        @if (error()) {
+          <p class="message error" role="alert">{{ error() }}</p>
+        }
+        @if (success()) {
+          <p class="message success" role="status">{{ success() }}</p>
+        }
+
+        <button type="submit" [disabled]="busy() || !canSubmit()">
+          @switch (mode) {
+            @case ('register') {
+              <span i18n="@@registerAction">Create account</span>
+            }
+            @case ('forgot') {
+              <span i18n="@@forgotAction">Send reset instructions</span>
+            }
+            @case ('reset') {
+              <span i18n="@@resetAction">Update password</span>
+            }
+            @default {
+              <span i18n="@@loginAction">Sign in</span>
+            }
+          }
+        </button>
+      </form>
+    }
+
+    @if (mode === 'login' && loginNeedsVerification()) {
+      <a class="verification-recovery" routerLink="/verify-email" i18n="@@verificationRequestLink">
+        Request a verification email
+      </a>
+    }
 
     @if (mode === 'login') {
       <section class="auth-public" aria-labelledby="auth-public-heading">
@@ -169,31 +259,8 @@
       </section>
     }
 
-    @if (mode === 'verify') {
-      <div class="secondary">
-        <label for="resend-email" i18n="@@resendEmailLabel"
-          >Need a new link? Enter your email</label
-        >
-        <input
-          id="resend-email"
-          type="email"
-          autocomplete="email"
-          [formControl]="form.controls.email"
-        />
-        <button
-          type="button"
-          class="secondary-action"
-          (click)="resend()"
-          [disabled]="busy()"
-          i18n="@@resendAction"
-        >
-          Resend verification
-        </button>
-      </div>
-    }
-
     <nav aria-label="Account links" i18n-aria-label="@@accountLinksLabel">
-      @if (mode !== 'login') {
+      @if (mode !== 'login' && !verificationFinished()) {
         <a routerLink="/login" i18n="@@haveAccount">Already registered? Sign in</a>
       }
       @if (mode === 'login') {

@@ -2877,7 +2877,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="closedAlphaRegistrationBody" datatype="html">
-        <source> Use the email address from your invitation. Then follow the link in your verification email. </source>
+        <source>Use the email address from your invitation. We will send a verification email after registration.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">41,44</context>
@@ -2898,7 +2898,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="verifyIntro" datatype="html">
-        <source>Use the secure token from your latest verification email.</source>
+        <source>Confirm this address to finish setting up your account.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">50,52</context>
@@ -3010,7 +3010,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="verifyAction" datatype="html">
-        <source>Verify email</source>
+        <source>Confirm email</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">135,137</context>
@@ -3087,7 +3087,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="registrationAccepted" datatype="html">
-        <source>Check your email to finish registration.</source>
+        <source>Check your inbox for the email we sent to confirm your address.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.ts</context>
           <context context-type="linenumber">163</context>
@@ -30376,7 +30376,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="registrationVerificationNote" datatype="html">
-        <source> Follow the link in your verification email to finish creating your account. </source>
+        <source>After you register, we will send an email to verify your address.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">50,52</context>
@@ -30419,6 +30419,27 @@
       </trans-unit>
       <trans-unit id="catalogueEditorSourcesAndVersion" datatype="html">
         <source>Sources and version</source>
+      </trans-unit>
+      <trans-unit id="verificationAlreadyComplete" datatype="html">
+        <source>Your email is already confirmed. Sign in to continue.</source>
+      </trans-unit>
+      <trans-unit id="verificationLinkInvalid" datatype="html">
+        <source>This verification link or code is invalid. Request a new email.</source>
+      </trans-unit>
+      <trans-unit id="verificationOpenEmail" datatype="html">
+        <source>Open the link in your verification email to confirm your address.</source>
+      </trans-unit>
+      <trans-unit id="verificationManualOption" datatype="html">
+        <source>Enter a code manually</source>
+      </trans-unit>
+      <trans-unit id="verificationManualCode" datatype="html">
+        <source>Code from the verification link</source>
+      </trans-unit>
+      <trans-unit id="verificationRequestLink" datatype="html">
+        <source>Request a verification email</source>
+      </trans-unit>
+      <trans-unit id="verificationCompleteTitle" datatype="html">
+        <source>Email confirmed</source>
       </trans-unit>
     </body>
   </file>

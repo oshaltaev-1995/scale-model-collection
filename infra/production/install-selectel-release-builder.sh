@@ -132,7 +132,7 @@ if [[ "\$(id -u)" -ne 0 ]]; then
   echo "run with sudo" >&2
   exit 2
 fi
-exec runuser -u $builder -- env \
+exec runuser -u $builder -- env -u DOCKER_CONTEXT \
   HOME=$builder_home \
   USER=$builder \
   XDG_RUNTIME_DIR=$runtime_dir \

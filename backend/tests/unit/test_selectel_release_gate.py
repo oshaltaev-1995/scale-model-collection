@@ -4,6 +4,7 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -126,6 +127,40 @@ def _test_gate(tmp_path: Path) -> gate.Gate:
         components=set(),
         publish=False,
     )
+
+
+def test_storage_preflight_requires_reserve_on_actual_docker_volume(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    release = _test_gate(tmp_path)
+    release.env["DOCKER_HOST"] = "unix:///run/user/1234/docker.sock"
+    release.env.pop("DOCKER_CONTEXT", None)
+    docker_root = tmp_path / "rootless-storage"
+    docker_root.mkdir()
+    maximum = gate.MIN_AVAILABLE_DISK_BYTES + gate.START_DISK_RESERVE_BYTES
+    free_at = {docker_root: maximum - 1}
+    monkeypatch.setattr(
+        gate.shutil, "disk_usage", lambda path: SimpleNamespace(free=free_at.get(path, maximum))
+    )
+    monkeypatch.setattr(
+        release,
+        "_run",
+        lambda *_args, **_kwargs: json.dumps(str(docker_root)) + "\n" + '["name=rootless"]',
+    )
+    with pytest.raises(gate.GateError, match="Docker data:"):
+        release._storage_preflight()
+    free_at[docker_root] = maximum
+    release._storage_preflight()
+
+
+def test_storage_preflight_refuses_remote_endpoint_before_docker(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    release = _test_gate(tmp_path)
+    release.env["DOCKER_HOST"] = "ssh://builder.invalid"
+    monkeypatch.setattr(release, "_run", lambda *_args, **_kw: pytest.fail("Docker queried"))
+    with pytest.raises(gate.GateError, match="explicit local rootless Docker socket"):
+        release._storage_preflight()
 
 
 def test_selectel_playwright_uses_exact_real_r1b_fixture_after_readiness(

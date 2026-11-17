@@ -39,10 +39,12 @@ HERMETIC_TEST_ENV = (
     "SMC_S3_MANAGE_BUCKET",
     "SMC_MESSAGING_EXCHANGE_ENABLED",
     "SMC_COMMUNITY_NETWORK_ENABLED",
+    "SMC_REGISTRATION_INVITE_ONLY",
 )
 GHCR_ROOT = "ghcr.io/oshaltaev-1995"
 MIN_AVAILABLE_MEMORY_BYTES = 4 * 1024**3
 MIN_AVAILABLE_DISK_BYTES = 20 * 1024**3
+START_DISK_RESERVE_BYTES = 12 * 1024**3
 MAX_LOAD_PER_CPU = 1.5
 
 SCRIPT_CHECK_PATHS = (
@@ -183,6 +185,11 @@ class Gate:
         self.publish = publish
         self.project = f"omaverstas-gate-{release[:12]}"
         self.steps: list[StepResult] = []
+        self.disk_paths = {
+            "checkout": self.repository.parent,
+            "evidence": self.evidence_dir,
+        }
+        self.compose_validated = False
         self.images: dict[str, str] = {}
         self.started_at = _utc_now()
         self.env = os.environ.copy()
@@ -224,6 +231,8 @@ class Gate:
             )
             self._write_evidence("failed", failure=name)
             raise GateError(f"gate step failed: {name}") from exc
+        finally:
+            print(f"[timing] {name}: {time.monotonic() - started:.3f}s", flush=True)
         self.steps.append(
             StepResult(
                 name=name,
@@ -235,15 +244,54 @@ class Gate:
 
     def _resource_guard(self) -> None:
         memory = _read_mem_available()
-        disk = shutil.disk_usage(self.repository.parent).free
         cpus = os.cpu_count() or 1
         load = os.getloadavg()[0]
         if memory < MIN_AVAILABLE_MEMORY_BYTES:
             raise GateError(f"available memory gate failed: {memory} bytes")
-        if disk < MIN_AVAILABLE_DISK_BYTES:
-            raise GateError(f"available disk gate failed: {disk} bytes")
+        self._check_storage(MIN_AVAILABLE_DISK_BYTES)
         if load > cpus * MAX_LOAD_PER_CPU:
             raise GateError(f"host load gate failed: load1={load:.2f}, cpus={cpus}")
+
+    def _check_storage(self, minimum: int, *, report: bool = False) -> None:
+        for name, path in self.disk_paths.items():
+            free = shutil.disk_usage(path).free
+            if report:
+                print(f"[disk] {name}: {free // 1024**2} MiB free", flush=True)
+            if free < minimum:
+                raise GateError(
+                    f"{name}: {free // 1024**2} MiB free; requires {minimum // 1024**2} MiB"
+                )
+
+    def _storage_preflight(self) -> None:
+        endpoint = self.env.get("DOCKER_HOST", "")
+        if not endpoint.startswith("unix:///") or self.env.get("DOCKER_CONTEXT"):
+            raise GateError("release gate requires an explicit local rootless Docker socket")
+        reply = self._run(
+            "inspect rootless Docker storage",
+            [
+                "docker",
+                "info",
+                "--format",
+                "{{json .DockerRootDir}}\n{{json .SecurityOptions}}",
+            ],
+            cwd=self.repository,
+            capture=True,
+        ).strip()
+        storage, separator, options = reply.partition("\n")
+        root = json.loads(storage) if separator else None
+        if not isinstance(root, str):
+            raise GateError("Docker did not provide its storage root and security options")
+        docker_root = Path(root)
+        security_options = json.loads(options)
+        if (
+            not docker_root.is_absolute()
+            or not docker_root.is_dir()
+            or not isinstance(security_options, list)
+            or "name=rootless" not in security_options
+        ):
+            raise GateError("Docker storage preflight requires a local rootless daemon")
+        self.disk_paths["Docker data"] = docker_root
+        self._check_storage(MIN_AVAILABLE_DISK_BYTES + START_DISK_RESERVE_BYTES, report=True)
 
     def _compose(self, *arguments: str) -> list[str]:
         return [
@@ -266,6 +314,13 @@ class Gate:
                 raise GateError(f"required command is unavailable: {command}")
         self.evidence_dir.mkdir(parents=True, mode=0o700, exist_ok=True)
         os.chmod(self.evidence_dir, 0o700)
+        started = time.monotonic()
+        try:
+            self._storage_preflight()
+        except GATE_EXCEPTIONS:
+            self.steps.append(StepResult("storage preflight", time.monotonic() - started, "fail"))
+            raise
+        self.steps.append(StepResult("storage preflight", time.monotonic() - started, "pass"))
         self._run(
             "fetch origin/main",
             ["git", "fetch", "--prune", "origin", "main"],
@@ -316,6 +371,7 @@ class Gate:
         except json.JSONDecodeError as exc:
             raise GateError("Compose did not return valid JSON") from exc
         validate_compose_contract(configuration, self.checkout)
+        self.compose_validated = True
 
     def _backend_and_frontend(self) -> None:
         self._run("secret hygiene", ["python3", "scripts/check_secret_hygiene.py"])
@@ -364,7 +420,9 @@ class Gate:
                 "--env",
                 "SMC_S3_PUBLIC_ENDPOINT_URL=http://garage:3900",
                 "backend",
-                *hermetic_pytest_command("tests/integration"),
+                *hermetic_pytest_command(
+                    "--durations=25", "--durations-min=0.1", "tests/integration"
+                ),
             ),
         )
         self._run(
@@ -608,6 +666,8 @@ class Gate:
         temporary.replace(destination)
 
     def cleanup(self) -> None:
+        if not self.compose_validated:
+            return
         subprocess.run(  # noqa: S603 - fixed Compose cleanup argv
             self._compose("down", "--volumes", "--remove-orphans"),
             cwd=self.checkout if self.checkout.exists() else self.repository,
@@ -625,7 +685,8 @@ class Gate:
             self._write_evidence("pass")
         except GATE_EXCEPTIONS:
             failure = next(
-                (step.name for step in self.steps if step.status == "fail"), "release_gate"
+                (step.name for step in self.steps if step.status == "fail"),
+                "release_gate",
             )
             self._write_evidence("failed", failure=failure)
             raise

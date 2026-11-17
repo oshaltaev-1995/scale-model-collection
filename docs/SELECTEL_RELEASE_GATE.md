@@ -19,8 +19,10 @@ The existing Selectel server may provide CPU, memory and disk, but the gate runs
 - receives only a read-only repository deploy key and a dedicated GHCR package credential;
 - is constrained to 200% CPU, 4-GiB `MemoryHigh`, 5-GiB `MemoryMax`, bounded tasks and low I/O
   weight;
-- runs one gate at a time and refuses less than 4 GiB available RAM, 20 GiB available disk or a
-  saturated host.
+- runs one gate at a time and refuses less than 4 GiB available RAM or a saturated host;
+- before checkout or builds, asks the configured local rootless daemon for its storage location
+  and requires 32 GiB free on the checkout, evidence and Docker filesystems. It keeps the existing
+  20 GiB floor at each subsequent stage.
 
 All test credentials, databases, buckets and mail sinks are synthetic and live in release-specific
 rootless Compose resources. Bind mounts must remain read-only and under the detached release
@@ -49,7 +51,19 @@ accepted without publication because the scan must bind to the immutable registr
 
 The protected builder-only `gate.json` contains the release, safe step results, immutable image
 references and zero-Critical/High result. Scanner JSON and registry manifest evidence remain beside
-it. No credential, production response or user data belongs in this evidence.
+it. The primary log records each stage duration and the 25 slowest integration test phases
+(setup, test body or teardown) above 0.1 seconds. No credential, production response or user data
+belongs in this evidence.
+
+The accepted 16 November 2026 run took 86m 36s. Its primary log shows that the integration tests
+accounted for about 52 minutes, backend unit tests for about 23 seconds, and Playwright for about
+7m 30s. The preceding attempt reported 21,011,443,712 bytes free after the edge build, below the
+20 GiB floor. The new 12 GiB starting reserve is an allowance for growth during isolation,
+container builds and scanning. The before-stage floors still detect unexpectedly high growth.
+The test image build, frontend verification and the fresh immutable production image build have
+different outputs. Preserve each. Use the setup/teardown profile to decide where a follow-up
+change to integration fixtures would save time. The gate still runs every required check
+sequentially, with no results carried forward from an earlier run.
 
 ## One-time installation
 

@@ -7,7 +7,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-EXPECTED_RELEASE_SCHEMA_HEAD = "20261116_0079"
+EXPECTED_RELEASE_SCHEMA_HEAD = "20261117_0080"
 _REVISION_LINE = re.compile(r"(?P<revision>[A-Za-z0-9][A-Za-z0-9_.-]*)(?:\s+\(head\))?")
 
 
@@ -18,19 +18,14 @@ def _literal_assignment(module: ast.Module, name: str, *, path: Path) -> str | N
             if node.target.id == name:
                 values.append(node.value)
         elif isinstance(node, ast.Assign) and any(
-            isinstance(target, ast.Name) and target.id == name
-            for target in node.targets
+            isinstance(target, ast.Name) and target.id == name for target in node.targets
         ):
             values.append(node.value)
     if len(values) != 1:
         raise RuntimeError(f"Alembic migration {path.name} must declare one {name}")
     value = values[0]
-    if not isinstance(value, ast.Constant) or not isinstance(
-        value.value, (str, type(None))
-    ):
-        raise TypeError(
-            f"Alembic migration {path.name} has an unsupported {name} declaration"
-        )
+    if not isinstance(value, ast.Constant) or not isinstance(value.value, (str, type(None))):
+        raise TypeError(f"Alembic migration {path.name} has an unsupported {name} declaration")
     return value.value
 
 
@@ -43,9 +38,7 @@ def repository_alembic_heads(backend_root: Path) -> tuple[str, ...]:
         revision = _literal_assignment(module, "revision", path=path)
         down_revision = _literal_assignment(module, "down_revision", path=path)
         if revision is None:
-            raise RuntimeError(
-                f"Alembic migration {path.name} has no revision identifier"
-            )
+            raise RuntimeError(f"Alembic migration {path.name} has no revision identifier")
         if revision in revisions:
             raise RuntimeError(f"duplicate Alembic revision {revision}")
         revisions[revision] = down_revision
@@ -61,14 +54,10 @@ def repository_alembic_heads(backend_root: Path) -> tuple[str, ...]:
         current: str | None = revision
         while current is not None:
             if current in visited:
-                raise RuntimeError(
-                    f"Alembic migration graph contains a cycle at {current}"
-                )
+                raise RuntimeError(f"Alembic migration graph contains a cycle at {current}")
             visited.add(current)
             current = revisions[current]
-    return tuple(
-        sorted(set(revisions) - {value for value in revisions.values() if value})
-    )
+    return tuple(sorted(set(revisions) - {value for value in revisions.values() if value}))
 
 
 def require_expected_repository_head(backend_root: Path) -> str:

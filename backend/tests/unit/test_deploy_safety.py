@@ -153,7 +153,7 @@ def test_deployment_lock_rejects_concurrent_process(tmp_path: Path) -> None:
 def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
     backend_root = Path(__file__).resolve().parents[2]
     target, scripts = alembic_graph(backend_root)
-    assert EXPECTED_RELEASE_SCHEMA_HEAD == "20261116_0079"
+    assert EXPECTED_RELEASE_SCHEMA_HEAD == "20261117_0080"
     assert target == EXPECTED_RELEASE_SCHEMA_HEAD
     paths = migration_path(scripts, current_revision="20261004_0041", target_revision=target)
     assert [path.name for path in paths] == [
@@ -195,6 +195,7 @@ def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
         "20261108_0077_r7h1_packet_evidence_modes.py",
         "20261111_0078_catalogue_item_logical_removal.py",
         "20261116_0079_catalogue_prototype_years.py",
+        "20261117_0080_public_showcase_photos.py",
     ]
     with pytest.raises(DeploySafetyError, match="unknown"):
         migration_path(scripts, current_revision="unknown_revision", target_revision=target)

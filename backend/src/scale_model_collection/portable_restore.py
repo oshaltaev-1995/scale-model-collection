@@ -1368,7 +1368,15 @@ async def _apply_database(
                     **_converted(
                         Collection,
                         source,
-                        exclude={"id", "owner_user_id", "name", "slug", "is_default", "visibility"},
+                        exclude={
+                            "id",
+                            "owner_user_id",
+                            "name",
+                            "slug",
+                            "is_default",
+                            "visibility",
+                            "showcase_image_mode",
+                        },
                     ),
                     id=collection_map[old_id],
                     owner_user_id=owner_user_id,

@@ -1721,6 +1721,10 @@ class Collection(TimestampMixin, Base):
             "visibility IN ('private', 'public')",
             name="ck_collections_visibility",
         ),
+        CheckConstraint(
+            "showcase_image_mode IN ('catalogue_only', 'selected_photos')",
+            name="ck_collections_showcase_image_mode",
+        ),
         Index(
             "ix_collections_owner_visibility_archived",
             "owner_user_id",
@@ -1740,6 +1744,9 @@ class Collection(TimestampMixin, Base):
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     visibility: Mapped[str] = mapped_column(
         String(16), default=ResourceVisibility.PRIVATE, nullable=False
+    )
+    showcase_image_mode: Mapped[str] = mapped_column(
+        String(24), server_default="catalogue_only", nullable=False
     )
 
 
@@ -5993,6 +6000,7 @@ class Media(TimestampMixin, Base):
     __tablename__ = "media"
     __table_args__ = (
         UniqueConstraint("id", "owner_user_id", name="uq_media_id_owner"),
+        UniqueConstraint("id", "collection_item_id", "owner_user_id", name="uq_media_item_owner"),
         UniqueConstraint("quarantine_storage_key", name="uq_media_quarantine_storage_key"),
         UniqueConstraint("original_storage_key", name="uq_media_original_storage_key"),
         ForeignKeyConstraint(
@@ -6062,6 +6070,48 @@ class Media(TimestampMixin, Base):
     upload_expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     objects_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PublicShowcasePhoto(Base):
+    """Owner opt-in to show one processed photo in the item's current collection."""
+
+    __tablename__ = "public_showcase_photos"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["collection_item_id", "collection_id"],
+            ["collection_items.id", "collection_items.collection_id"],
+            name="fk_public_showcase_photos_item_context",
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(
+            ["collection_id", "owner_user_id"],
+            ["collections.id", "collections.owner_user_id"],
+            name="fk_public_showcase_photos_collection_owner",
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(
+            ["media_id", "collection_item_id", "owner_user_id"],
+            ["media.id", "media.collection_item_id", "media.owner_user_id"],
+            name="fk_public_showcase_photos_media_context",
+            ondelete="CASCADE",
+        ),
+        UniqueConstraint(
+            "collection_item_id", "media_id", name="uq_public_showcase_photos_item_media"
+        ),
+        Index(
+            "uq_public_showcase_photos_cover",
+            "collection_item_id",
+            unique=True,
+            postgresql_where=text("is_cover"),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    media_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    is_cover: Mapped[bool] = mapped_column(Boolean, nullable=False)
 
 
 class MediaDerivative(TimestampMixin, Base):

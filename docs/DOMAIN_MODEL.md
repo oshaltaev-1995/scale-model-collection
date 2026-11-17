@@ -1190,8 +1190,11 @@ Lock the immutable approved operation, verify it is not already applied, create 
     PublicProfile, and fails closed for archive/deletion without rewriting stored intent.
 29. Collection and Item visibility do not inherit: a private Item stays private in a public
     Collection, while a public Item does not disclose its private parent Collection.
-30. Personal `Media` remains private regardless of resource visibility; approved Catalogue media
-    is a separate shared aggregate.
+30. Personal media originals and owner read grants remain private. An explicitly selected, ready
+    personal derivative may appear only in the live public showcase for the same public parent
+    Collection and public Item, with a current public profile. `catalogue_only` is the default.
+    Public-photo cover and the personal primary photo are separate; approved Catalogue media is
+    a separate shared aggregate.
 31. A P4.3 public Collection/Item representation is a dedicated server-side allowlist; it is never
     an owner aggregate with fields hidden by the frontend.
 32. Public Collection counts include only independently public active Items, and a standalone
@@ -1208,8 +1211,8 @@ Lock the immutable approved operation, verify it is not already applied, create 
 37. Owner privacy UX presents visibility and ShareLink access as independent dimensions; reducing
     one never silently mutates the other or child visibility.
 38. Every Phase 4 public/share route is an explicit server-authorized allowlist: known route IDs,
-    authenticated-owner UI state and bearer possession outside the target scope never grant access
-    to owner DTOs or personal `Media`.
+    authenticated-owner UI state and bearer possession never grant access to owner DTOs or
+    private originals. The canonical showcase derivative route revalidates the exact context.
 39. A `PublicProfileFollow` is one-way, unique and private owner state from an authenticated User to
     a PublicProfile; it is never friendship, an audience grant or a visibility value.
 40. Stored Follow intent survives temporary target suppression, while effective use requires active

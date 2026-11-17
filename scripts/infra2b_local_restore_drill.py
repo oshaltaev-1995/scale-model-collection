@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
-CURRENT_REVISION = "20261116_0079"
+CURRENT_REVISION = "20261117_0080"
 HISTORICAL_REVISION = "20261103_0076"
 LOCAL_BACKUP_REPOSITORY = "s3:http://backup-storage:3900/p713-backup/restic"
 LOCAL_BACKUP_REGION = "garage"

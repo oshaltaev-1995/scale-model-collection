@@ -210,7 +210,9 @@ async def test_public_collection_and_item_allowlists_enforce_independent_visibil
         "production_date",
         "condition",
         "catalogue",
+        "selected_photo",
     }
+    assert public_item_payload["selected_photo"] is None
     forbidden = (
         "PRIVATE NOTE",
         "SECRET SELLER",
@@ -603,7 +605,9 @@ async def test_public_profile_content_lists_only_explicit_public_resources_and_e
         "condition",
         "catalogue",
         "collection",
+        "selected_photo",
     }
+    assert payload["items"][0]["selected_photo"] is None
     for forbidden in (
         "Private linked shelf",
         "SECRET COLLECTION",

@@ -333,7 +333,8 @@ Collection/CollectionItem ownership check. Guest remains `401`; a foreign or mis
 resource remains the same non-browsable `404`. The server selects only one ready private derivative
 or an independently eligible public Catalogue derivative and returns a short-lived exact delivery
 reference. DTO allowlists omit object keys, originals, rights evidence and operation payloads;
-public profile, ShareLink and public Catalogue DTOs never receive private Media. A known selected
+ShareLink and public Catalogue DTOs never receive personal Media. Canonical public showcase DTOs
+can separately address selected, sanitized derivatives through the exact-context proxy (§17.3). A known selected
 source with delivery failure remains explicitly unavailable and is not silently treated as absence
 or replaced by a lower-priority image. The personal owner projection may return only the existing
 allowlisted `public_attribution` when the exact Catalogue media explicitly requires it. It does not
@@ -558,8 +559,9 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   UUID knowledge grants no visibility read or mutation authority.
 - Collection and Item state never inherits implicitly. A public Item cannot disclose a private
   parent Collection, and a public Collection cannot publish a private Item.
-- Private `Media`, object keys and read grants remain owner-bound regardless of Item visibility.
-  Existing approved Catalogue media is a distinct shared source of truth.
+- Private originals, object keys and owner read grants remain owner-bound regardless of Item
+  visibility. Explicit selection for the public showcase never changes Item visibility or makes an
+  original public. Approved Catalogue media is a distinct shared source of truth.
 - P4.2 creates no anonymous resource retrieval or enumeration endpoint. P4.3 must enforce the
   central policy server-side and use explicit public DTO allowlists.
 - No follower/approved-audience option is stored until such an audience can be enforced.
@@ -576,9 +578,16 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   be inferred from a total.
 - Item UUID and Collection slug are route identifiers, never authorization or secret links. No
   anonymous global enumeration/search endpoint exists.
-- Personal `Media` and grant endpoints remain authenticated owner-only. Public pages may receive
-  only the existing approved shared Catalogue-media projection; non-approved media is excluded by
-  its source-of-truth projector.
+- Personal `Media` and grant endpoints remain authenticated owner-only. The optional showcase is
+  a dedicated allowlist: `catalogue_only` shows eligible shared Catalogue media or a placeholder.
+  `selected_photos` additionally requires the currently public parent Collection, public Item,
+  active verified profile consent and exact owner/item/collection selection for ready Media.
+  ShareLink, feed, saved and Exchange projections retain their previous photo boundary.
+- Only a processed, metadata-stripped WebP derivative can be served. The same-origin public
+  endpoint rechecks all predicates for every request. It neither returns originals, source
+  names, keys or signed URLs, nor trusts cookies or a UI preview marker. It uses `no-store`;
+  there is no independent bearer URL TTL for these photos. Once revocation is committed, a new
+  request fails; already fetched bytes and in-flight delivery are outside that guarantee.
 - Public responses are viewer-invariant: an authenticated owner receives no extra fields on the
   public route. Unsafe visibility mutations remain CSRF/origin protected and stale-safe.
 - P4.3 performs no arbitrary URL fetch and adds no caching that could outlive a visibility change.
@@ -612,8 +621,9 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   private Item to appear or contribute to its count or hero.
 - `ShareLink` is not joined or projected. An active bearer capability cannot make its private target
   discoverable through a profile, and no token, digest, hint or link count is exposed.
-- Personal `Media` and read grants remain owner-only. Profile cards may use only the existing
-  approved shared Catalogue-media projection; pending/rejected/hidden/superseded media is excluded.
+- Personal originals, object keys and read grants remain owner-only. Independent Item cards can
+  use the selected showcase cover under the exact live rules in §17.3. Other profile image
+  surfaces retain their existing Catalogue/absence contract.
 - Responses are viewer-invariant for anonymous visitors, other authenticated users and the owner.
   P4.5 adds no enumeration endpoint beyond a known active handle and no cache that can outlive a
   visibility change.

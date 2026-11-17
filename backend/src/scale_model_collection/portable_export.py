@@ -411,7 +411,9 @@ async def _snapshot(
                 packaging_rows.append(exported)
 
             tables: dict[str, list[dict[str, object]]] = {
-                "Collections": [_row(value) for value in collections],
+                "Collections": [
+                    _row(value, exclude={"showcase_image_mode"}) for value in collections
+                ],
                 "CollectionItems": [_row(value) for value in items],
                 "CatalogueReferences": catalogue_references,
                 "Tags": [_row(value) for value in tags],

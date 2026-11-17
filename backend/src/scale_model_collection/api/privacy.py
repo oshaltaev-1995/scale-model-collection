@@ -4,9 +4,9 @@ from datetime import datetime
 from typing import Annotated, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Query, Request, status
-from pydantic import BaseModel, ConfigDict
-from sqlalchemy import func, select
+from fastapi import APIRouter, Query, Request, Response, status
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from sqlalchemy import delete, func, or_, select
 
 from scale_model_collection.activities import (
     record_collection_publication,
@@ -18,18 +18,32 @@ from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audi
 from scale_model_collection.models import (
     Collection,
     CollectionItem,
+    Media,
+    MediaDerivative,
     PublicProfile,
+    PublicShowcasePhoto,
     ResourceVisibility,
     ShareLink,
     User,
     UserStatus,
 )
 from scale_model_collection.privacy import (
+    PublicAccessReason,
     VisibilityDecision,
     collection_visibility,
     item_visibility,
+    public_identity_available,
     wishlist_visibility,
 )
+from scale_model_collection.public_profile_consent import public_profile_consent_is_current
+from scale_model_collection.public_showcase import (
+    SHOWCASE_CACHE_CONTROL,
+    ShowcaseImageMode,
+    ready_showcase_media,
+    selected_showcase_media,
+    showcase_derivative,
+)
+from scale_model_collection.security import utcnow
 
 router = APIRouter(prefix="/api/v1/privacy", tags=["privacy"])
 
@@ -43,6 +57,10 @@ class StrictRequest(BaseModel):
 class VisibilityUpdate(StrictRequest):
     visibility: VisibilityValue
     expected_updated_at: datetime
+
+
+class CollectionVisibilityUpdate(VisibilityUpdate):
+    image_mode: ShowcaseImageMode | None = None
 
 
 VisibilityReason = Literal[
@@ -60,6 +78,43 @@ class VisibilityResponse(BaseModel):
     visibility: VisibilityValue
     effectively_public: bool
     reason: VisibilityReason
+    updated_at: datetime
+
+
+class CollectionShowcaseResponse(VisibilityResponse):
+    image_mode: ShowcaseImageMode
+    slug: str
+    profile_handle: str | None
+    public_item_count: int
+    private_item_count: int
+    selected_photo_item_count: int
+    active_share_link_count: int
+
+
+class PublicPhotosUpdate(StrictRequest):
+    collection_id: UUID
+    selected_media_ids: list[UUID] = Field(max_length=100)
+    cover_media_id: UUID | None
+    expected_updated_at: datetime
+
+    @model_validator(mode="after")
+    def validate_selection(self) -> PublicPhotosUpdate:
+        selected = set(self.selected_media_ids)
+        if len(selected) != len(self.selected_media_ids):
+            raise ValueError("photos must be distinct")
+        if (selected and self.cover_media_id not in selected) or (
+            not selected and self.cover_media_id is not None
+        ):
+            raise ValueError("a public cover must be one of the selected photos")
+        return self
+
+
+class PublicPhotosResponse(BaseModel):
+    collection_id: UUID
+    image_mode: ShowcaseImageMode
+    effectively_public: bool
+    selected_media_ids: list[UUID]
+    cover_media_id: UUID | None
     updated_at: datetime
 
 
@@ -404,10 +459,90 @@ async def get_collection_visibility(
     )
 
 
+async def _public_showcase_profile(
+    session: DBSession, owner: User, profile: PublicProfile | None
+) -> PublicProfile | None:
+    if (
+        profile is not None
+        and public_identity_available(owner, profile)
+        and await public_profile_consent_is_current(session, profile)
+    ):
+        return profile
+    return None
+
+
+@router.get("/collections/{collection_id}/showcase", response_model=CollectionShowcaseResponse)
+async def get_collection_showcase(
+    collection_id: UUID, response: Response, auth: CurrentAuth, session: DBSession
+) -> CollectionShowcaseResponse:
+    response.headers["Cache-Control"] = SHOWCASE_CACHE_CONTROL
+    row = await _collection(session, auth.user.id, collection_id)
+    profile = await _profile(session, auth.user.id)
+    public_profile = await _public_showcase_profile(session, auth.user, profile)
+    decision = collection_visibility(row, owner=auth.user, profile=profile)
+    if decision.effectively_public and public_profile is None:
+        decision = VisibilityDecision(row.visibility, False, PublicAccessReason.PROFILE_INACTIVE)
+    has_photo = (
+        select(PublicShowcasePhoto.id)
+        .join(Media, selected_showcase_media())
+        .join(MediaDerivative, MediaDerivative.media_id == Media.id)
+        .where(
+            PublicShowcasePhoto.collection_item_id == CollectionItem.id,
+            PublicShowcasePhoto.collection_id == row.id,
+            PublicShowcasePhoto.owner_user_id == row.owner_user_id,
+            *ready_showcase_media(),
+            *showcase_derivative("thumbnail"),
+        )
+        .correlate(CollectionItem)
+        .exists()
+    )
+    public_item = CollectionItem.visibility == ResourceVisibility.PUBLIC
+    items_total, public_total, photographed_total = (
+        await session.execute(
+            select(
+                func.count(),
+                func.count().filter(public_item),
+                func.count().filter(public_item, has_photo),
+            ).where(
+                CollectionItem.collection_id == row.id,
+                CollectionItem.owner_user_id == row.owner_user_id,
+                CollectionItem.archived_at.is_(None),
+                CollectionItem.deleted_at.is_(None),
+            )
+        )
+    ).one()
+    links_total = await session.scalar(
+        select(func.count())
+        .select_from(ShareLink)
+        .outerjoin(CollectionItem, CollectionItem.id == ShareLink.collection_item_id)
+        .where(
+            ShareLink.owner_user_id == row.owner_user_id,
+            ShareLink.revoked_at.is_(None),
+            or_(
+                (ShareLink.collection_id == row.id) & (row.archived_at is None),
+                (CollectionItem.collection_id == row.id)
+                & (CollectionItem.owner_user_id == row.owner_user_id)
+                & CollectionItem.archived_at.is_(None)
+                & CollectionItem.deleted_at.is_(None),
+            ),
+        )
+    )
+    return CollectionShowcaseResponse(
+        **_response(decision, row.updated_at).model_dump(),
+        image_mode=cast(ShowcaseImageMode, row.showcase_image_mode),
+        slug=row.slug,
+        profile_handle=public_profile.handle if public_profile is not None else None,
+        public_item_count=public_total,
+        private_item_count=items_total - public_total,
+        selected_photo_item_count=photographed_total,
+        active_share_link_count=int(links_total or 0),
+    )
+
+
 @router.put("/collections/{collection_id}", response_model=VisibilityResponse)
 async def set_collection_visibility(
     collection_id: UUID,
-    payload: VisibilityUpdate,
+    payload: CollectionVisibilityUpdate,
     request: Request,
     auth: UnsafeAuth,
     session: DBSession,
@@ -418,6 +553,17 @@ async def set_collection_visibility(
         previous_visibility = row.visibility
         next_visibility = ResourceVisibility(payload.visibility)
         row.visibility = next_visibility
+        if payload.image_mode is not None and row.showcase_image_mode != payload.image_mode:
+            row.showcase_image_mode = payload.image_mode
+            audit(
+                session,
+                action="collection.showcase_image_mode_changed",
+                target_user_id=auth.user.id,
+                resource_type="collection",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
         await session.flush()
         if previous_visibility != next_visibility:
             if next_visibility == ResourceVisibility.PUBLIC:
@@ -441,6 +587,138 @@ async def set_collection_visibility(
         )
         profile = await _profile(session, auth.user.id)
     return _response(collection_visibility(row, owner=auth.user, profile=profile), row.updated_at)
+
+
+async def _public_photos_response(
+    session: DBSession, item: CollectionItem, owner: User
+) -> PublicPhotosResponse:
+    collection = await _collection(session, owner.id, item.collection_id)
+    profile = await _public_showcase_profile(session, owner, await _profile(session, owner.id))
+    photos = (
+        await session.execute(
+            select(PublicShowcasePhoto.media_id, PublicShowcasePhoto.is_cover)
+            .join(Media, selected_showcase_media())
+            .join(MediaDerivative, MediaDerivative.media_id == Media.id)
+            .where(
+                PublicShowcasePhoto.collection_item_id == item.id,
+                PublicShowcasePhoto.owner_user_id == owner.id,
+                PublicShowcasePhoto.collection_id == collection.id,
+                *ready_showcase_media(),
+                *showcase_derivative("thumbnail"),
+            )
+            .order_by(
+                PublicShowcasePhoto.is_cover.desc(), Media.sort_order, Media.created_at, Media.id
+            )
+        )
+    ).all()
+    return PublicPhotosResponse(
+        collection_id=collection.id,
+        image_mode=cast(ShowcaseImageMode, collection.showcase_image_mode),
+        effectively_public=(
+            collection.showcase_image_mode == "selected_photos"
+            and collection_visibility(collection, owner=owner, profile=profile).effectively_public
+            and item_visibility(item, owner=owner, profile=profile).effectively_public
+        ),
+        selected_media_ids=[media_id for media_id, _ in photos],
+        cover_media_id=photos[0][0] if photos else None,
+        updated_at=item.updated_at,
+    )
+
+
+@router.get("/items/{item_id}/public-photos", response_model=PublicPhotosResponse)
+async def get_item_public_photos(
+    item_id: UUID, response: Response, auth: CurrentAuth, session: DBSession
+) -> PublicPhotosResponse:
+    response.headers["Cache-Control"] = SHOWCASE_CACHE_CONTROL
+    item = await _item(session, auth.user.id, item_id)
+    return await _public_photos_response(session, item, auth.user)
+
+
+@router.put("/items/{item_id}/public-photos", response_model=PublicPhotosResponse)
+async def set_item_public_photos(
+    item_id: UUID,
+    payload: PublicPhotosUpdate,
+    request: Request,
+    response: Response,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> PublicPhotosResponse:
+    response.headers["Cache-Control"] = SHOWCASE_CACHE_CONTROL
+    async with session.begin():
+        item = await _item(session, auth.user.id, item_id, lock=True)
+        if item.collection_id != payload.collection_id:
+            raise auth_error("PUBLIC_PHOTO_CONTEXT_CHANGED", status.HTTP_409_CONFLICT)
+        _stale(item.updated_at, payload.expected_updated_at)
+        selection = set(payload.selected_media_ids)
+        if selection:
+            selectable = set(
+                await session.scalars(
+                    select(Media.id)
+                    .join(MediaDerivative, MediaDerivative.media_id == Media.id)
+                    .where(
+                        Media.id.in_(selection),
+                        Media.collection_item_id == item.id,
+                        Media.owner_user_id == item.owner_user_id,
+                        *ready_showcase_media(),
+                        *showcase_derivative("thumbnail"),
+                    )
+                )
+            )
+            if selection != selectable:
+                raise auth_error(
+                    "PUBLIC_PHOTO_NOT_SELECTABLE", status.HTTP_422_UNPROCESSABLE_CONTENT
+                )
+
+        context = (
+            PublicShowcasePhoto.collection_item_id == item.id,
+            PublicShowcasePhoto.collection_id == item.collection_id,
+            PublicShowcasePhoto.owner_user_id == item.owner_user_id,
+        )
+        existing = {
+            photo.media_id: photo
+            for photo in await session.scalars(select(PublicShowcasePhoto).where(*context))
+        }
+        existing_cover = next((p for p in existing.values() if p.is_cover), None)
+        if (
+            existing.keys() != selection
+            or (existing_cover.media_id if existing_cover is not None else None)
+            != payload.cover_media_id
+        ):
+            await session.execute(
+                delete(PublicShowcasePhoto).where(
+                    *context, PublicShowcasePhoto.media_id.not_in(selection)
+                )
+            )
+            if existing_cover is not None and existing_cover.media_id in selection:
+                existing_cover.is_cover = False
+                await session.flush()
+            for media_id in selection:
+                is_cover = media_id == payload.cover_media_id
+                photo = existing.get(media_id)
+                if photo is not None:
+                    photo.is_cover = is_cover
+                else:
+                    session.add(
+                        PublicShowcasePhoto(
+                            collection_item_id=item.id,
+                            collection_id=item.collection_id,
+                            owner_user_id=item.owner_user_id,
+                            media_id=media_id,
+                            is_cover=is_cover,
+                        )
+                    )
+            item.updated_at = utcnow()
+            await session.flush()
+            audit(
+                session,
+                action="item.public_photos_changed",
+                target_user_id=auth.user.id,
+                resource_type="collection_item",
+                resource_id=item.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
+        return await _public_photos_response(session, item, auth.user)
 
 
 @router.get("/items/{item_id}", response_model=VisibilityResponse)

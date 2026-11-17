@@ -4,7 +4,7 @@ from datetime import date
 from typing import Annotated, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Path, Query, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Response, status
 from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.sql.elements import ColumnElement
@@ -13,7 +13,7 @@ from scale_model_collection.api.catalogue import (
     CataloguePrimaryImageResponse,
     primary_image_projections,
 )
-from scale_model_collection.auth import DBSession, auth_error
+from scale_model_collection.auth import DBSession
 from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
     requested_locale,
@@ -27,22 +27,35 @@ from scale_model_collection.models import (
     CatalogueSeries,
     Collection,
     CollectionItem,
+    Media,
     PublicProfile,
+    PublicProfileStatus,
+    PublicShowcasePhoto,
     ResourceVisibility,
     User,
+    UserStatus,
 )
 from scale_model_collection.privacy import (
     collection_visibility,
     item_visibility,
     public_identity_available,
 )
-from scale_model_collection.public_profile_consent import public_profile_consent_is_current
+from scale_model_collection.public_profile_consent import (
+    current_public_profile_consent_predicate,
+    public_profile_consent_is_current,
+)
 from scale_model_collection.public_profiles import (
     PUBLIC_PROFILE_HANDLE_MAX_LENGTH,
     PublicProfileValidationError,
     normalize_public_handle,
 )
-from scale_model_collection.storage import ObjectStorage
+from scale_model_collection.public_showcase import (
+    SHOWCASE_CACHE_CONTROL,
+    ShowcasePhotoVariant,
+    is_metadata_free_webp,
+    public_showcase_photo_query,
+)
+from scale_model_collection.storage import ObjectStorage, StorageError
 
 router = APIRouter(prefix="/api/v1/public-profiles", tags=["public-collection-views"])
 
@@ -95,20 +108,31 @@ class PublicCollectionItemProjection(SafeCollectionItemProjection):
     public_id: UUID
 
 
+class SelectedPublicPhoto(BaseModel):
+    url: str
+    width: int
+    height: int
+
+
+class PublicShowcaseItemProjection(PublicCollectionItemProjection):
+    selected_photo: SelectedPublicPhoto | None = None
+
+
 class PublicCollectionResponse(BaseModel):
     slug: str
     name: str
     description: str | None
     owner: PublicOwnerSummary
-    items: list[PublicCollectionItemProjection]
+    items: list[PublicShowcaseItemProjection]
     page: int
     page_size: int
     total: int
 
 
-class PublicCollectionItemResponse(PublicCollectionItemProjection):
+class PublicCollectionItemResponse(PublicShowcaseItemProjection):
     owner: PublicOwnerSummary
     collection: PublicCollectionSummary | None
+    selected_photos: list[SelectedPublicPhoto]
 
 
 class PublicProfileCollectionSummary(BaseModel):
@@ -119,7 +143,7 @@ class PublicProfileCollectionSummary(BaseModel):
     hero_image: CataloguePrimaryImageResponse | None
 
 
-class PublicProfileItemSummary(PublicCollectionItemProjection):
+class PublicProfileItemSummary(PublicShowcaseItemProjection):
     collection: PublicCollectionSummary | None
 
 
@@ -141,8 +165,12 @@ def _storage(request: Request) -> ObjectStorage:
 Storage = Annotated[ObjectStorage, Depends(_storage)]
 
 
-def _not_found() -> Exception:
-    return auth_error("PUBLIC_RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+def _not_found() -> HTTPException:
+    return HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail={"code": "PUBLIC_RESOURCE_NOT_FOUND"},
+        headers={"Cache-Control": SHOWCASE_CACHE_CONTROL},
+    )
 
 
 def _parsed_item_id(value: str) -> UUID:
@@ -282,6 +310,52 @@ def _item_projection(
     )
 
 
+async def _showcase_photos(
+    session: DBSession,
+    profile: PublicProfile,
+    items: list[CollectionItem],
+    *,
+    variant: ShowcasePhotoVariant,
+) -> dict[UUID, list[SelectedPublicPhoto]]:
+    """Return only authorization-checked routes and dimensions in canonical public DTOs."""
+    if not items:
+        return {}
+    query = (
+        public_showcase_photo_query(variant)
+        .where(
+            CollectionItem.owner_user_id == profile.owner_user_id,
+            CollectionItem.id.in_([item.id for item in items]),
+        )
+        .order_by(
+            PublicShowcasePhoto.collection_item_id,
+            PublicShowcasePhoto.is_cover.desc(),
+            Media.sort_order,
+            Media.created_at,
+            Media.id,
+        )
+    )
+    if variant == "thumbnail":
+        # A paginated list projects just one cover per item, even with large selections.
+        query = query.distinct(PublicShowcasePhoto.collection_item_id)
+    grouped: dict[UUID, list[SelectedPublicPhoto]] = {}
+    for item_id, photo_id, width, height, _key, _size in (await session.execute(query)).all():
+        grouped.setdefault(item_id, []).append(
+            SelectedPublicPhoto(
+                url=f"/api/v1/public-profiles/{profile.handle}/items/{item_id}/photos/{photo_id}/{variant}",
+                width=width,
+                height=height,
+            )
+        )
+    return grouped
+
+
+def _showcase_cover(
+    photos: dict[UUID, list[SelectedPublicPhoto]], item_id: UUID
+) -> SelectedPublicPhoto | None:
+    selected = photos.get(item_id)
+    return selected[0] if selected else None
+
+
 def _catalogue_for(
     item: CollectionItem, catalogue: dict[UUID, PublicCatalogueIdentity]
 ) -> PublicCatalogueIdentity | None:
@@ -345,6 +419,7 @@ async def _profile_collection_heroes(
 @router.get("/{handle}/content", response_model=PublicProfileContentResponse)
 async def get_public_profile_content(
     request: Request,
+    response: Response,
     session: DBSession,
     storage: Storage,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
@@ -356,6 +431,7 @@ async def get_public_profile_content(
     profile, owner = await _public_identity(session, handle)
     if not public_identity_available(owner, profile):
         raise _not_found()
+    response.headers["Cache-Control"] = SHOWCASE_CACHE_CONTROL
 
     collection_predicates = (
         Collection.owner_user_id == owner.id,
@@ -422,6 +498,7 @@ async def get_public_profile_content(
         if item_visibility(item, owner=owner, profile=profile).effectively_public
     ]
     catalogue = await _catalogue_projections(request, session, storage, items)
+    photos = await _showcase_photos(session, profile, items, variant="thumbnail")
     parent_ids = list(dict.fromkeys(item.collection_id for item in items))
     parent_rows = list(
         await session.scalars(
@@ -455,6 +532,7 @@ async def get_public_profile_content(
         items=[
             PublicProfileItemSummary(
                 **_item_projection(item, _catalogue_for(item, catalogue)).model_dump(),
+                selected_photo=_showcase_cover(photos, item.id),
                 collection=(
                     PublicCollectionSummary(
                         slug=public_parents[item.collection_id].slug,
@@ -475,6 +553,7 @@ async def get_public_profile_content(
 @router.get("/{handle}/collections/{collection_slug}", response_model=PublicCollectionResponse)
 async def get_public_collection(
     request: Request,
+    response: Response,
     session: DBSession,
     storage: Storage,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
@@ -494,6 +573,7 @@ async def get_public_collection(
         or not collection_visibility(collection, owner=owner, profile=profile).effectively_public
     ):
         raise _not_found()
+    response.headers["Cache-Control"] = SHOWCASE_CACHE_CONTROL
 
     predicates = (
         CollectionItem.owner_user_id == owner.id,
@@ -521,12 +601,19 @@ async def get_public_collection(
         if item_visibility(item, owner=owner, profile=profile).effectively_public
     ]
     catalogue = await _catalogue_projections(request, session, storage, visible_items)
+    photos = await _showcase_photos(session, profile, visible_items, variant="thumbnail")
     return PublicCollectionResponse(
         slug=collection.slug,
         name=collection.name,
         description=collection.description,
         owner=_owner_summary(profile),
-        items=[_item_projection(item, _catalogue_for(item, catalogue)) for item in visible_items],
+        items=[
+            PublicShowcaseItemProjection(
+                **_item_projection(item, _catalogue_for(item, catalogue)).model_dump(),
+                selected_photo=_showcase_cover(photos, item.id),
+            )
+            for item in visible_items
+        ],
         page=page,
         page_size=page_size,
         total=total,
@@ -536,6 +623,7 @@ async def get_public_collection(
 @router.get("/{handle}/items/{public_item_id}", response_model=PublicCollectionItemResponse)
 async def get_public_item(
     request: Request,
+    response: Response,
     session: DBSession,
     storage: Storage,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
@@ -550,6 +638,7 @@ async def get_public_item(
     )
     if item is None or not item_visibility(item, owner=owner, profile=profile).effectively_public:
         raise _not_found()
+    response.headers["Cache-Control"] = SHOWCASE_CACHE_CONTROL
 
     parent = await session.get(Collection, item.collection_id)
     public_parent = (
@@ -562,12 +651,68 @@ async def get_public_item(
         request, session, storage, [item], derivative_kind="detail"
     )
     projection = _item_projection(item, _catalogue_for(item, catalogue))
+    photos = await _showcase_photos(session, profile, [item], variant="detail")
     return PublicCollectionItemResponse(
         **projection.model_dump(),
+        selected_photo=_showcase_cover(photos, item.id),
+        selected_photos=photos.get(item.id, []),
         owner=_owner_summary(profile),
         collection=(
             PublicCollectionSummary(slug=public_parent.slug, name=public_parent.name)
             if public_parent
             else None
         ),
+    )
+
+
+@router.get(
+    "/{handle}/items/{public_item_id}/photos/{public_photo_id}/{variant}", response_class=Response
+)
+async def get_public_showcase_photo(
+    session: DBSession,
+    storage: Storage,
+    handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
+    public_item_id: Annotated[str, Path(min_length=1, max_length=64)],
+    public_photo_id: Annotated[str, Path(min_length=1, max_length=64)],
+    variant: Annotated[str, Path(min_length=1, max_length=16)],
+) -> Response:
+    if variant not in {"thumbnail", "detail"}:
+        raise _not_found()
+    try:
+        _, normalized_handle = normalize_public_handle(handle)
+    except PublicProfileValidationError as error:
+        raise _not_found() from error
+    query = (
+        public_showcase_photo_query(cast(ShowcasePhotoVariant, variant))
+        .join(PublicProfile, PublicProfile.owner_user_id == CollectionItem.owner_user_id)
+        .join(User, User.id == PublicProfile.owner_user_id)
+        .where(
+            PublicProfile.normalized_handle == normalized_handle,
+            PublicProfile.status == PublicProfileStatus.ACTIVE,
+            User.status == UserStatus.ACTIVE,
+            User.deleted_at.is_(None),
+            current_public_profile_consent_predicate(PublicProfile),
+            PublicShowcasePhoto.collection_item_id == _parsed_item_id(public_item_id),
+            PublicShowcasePhoto.id == _parsed_item_id(public_photo_id),
+        )
+    )
+    source = (await session.execute(query)).one_or_none()
+    if source is None:
+        raise _not_found()
+    _, _, _, _, key, size = source
+    # Do not hold a pooled database connection during a storage read.
+    await session.rollback()
+    try:
+        body = await storage.get(key=key)
+    except StorageError:
+        raise _not_found() from None
+    if len(body) != size or not is_metadata_free_webp(body):
+        raise _not_found()
+    # A revocation committed during the storage read wins before any bytes are sent.
+    if (await session.execute(query)).one_or_none() != source:
+        raise _not_found()
+    return Response(
+        body,
+        media_type="image/webp",
+        headers={"Cache-Control": SHOWCASE_CACHE_CONTROL, "X-Content-Type-Options": "nosniff"},
     )

@@ -1270,7 +1270,7 @@ async def test_0076_downgrade_scope_differs_from_mandatory_operator_preflight(
     assert upgrade.returncode == 0, upgrade.stderr
     current = await _alembic(isolated_database_url(), "current")
     assert current.returncode == 0
-    assert current.stdout.strip() == "20261116_0079 (head)"
+    assert current.stdout.strip() == "20261117_0080 (head)"
 
 
 @pytest.mark.parametrize("compensation_shape", ["active", "terminal", "resumed"])
@@ -1322,4 +1322,4 @@ async def test_0076_direct_downgrade_blocks_every_r7g_compensation_shape(
     assert "data-bearing downgrade requires a compatible forward fix" in downgrade.stderr
     current = await _alembic(isolated_database_url(), "current")
     assert current.returncode == 0
-    assert current.stdout.strip() == "20261116_0079 (head)"
+    assert current.stdout.strip() == "20261117_0080 (head)"

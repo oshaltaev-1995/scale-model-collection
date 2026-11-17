@@ -642,12 +642,9 @@ async def _prepare_deleted_portable_restore(
     )
 
 
-def _portable_without_issue_number(source: bytes, item_name: str) -> bytes:
+def _portable_with_data(source: bytes, data: dict[str, object]) -> bytes:
     with zipfile.ZipFile(BytesIO(source)) as archive:
         members = {info.filename: archive.read(info.filename) for info in archive.infolist()}
-    data = json.loads(members["data.json"])
-    item = next(row for row in data["tables"]["CollectionItems"] if row["name"] == item_name)
-    item.pop("issue_number", None)
     members["data.json"] = (
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     ).encode()
@@ -2180,7 +2177,10 @@ async def test_portable_v13_legacy_item_without_issue_number_restores_null(
         )
     assert owner_id is not None
     current = storage.objects[f"exports/{owner_id}/{export_id}/collection-export.zip"]
-    legacy = _portable_without_issue_number(current, "Legacy issue-less model")
+    with zipfile.ZipFile(BytesIO(current)) as archive:
+        data = json.loads(archive.read("data.json"))
+    data["tables"]["CollectionItems"][0].pop("issue_number")
+    legacy = _portable_with_data(current, data)
 
     completed = await _restore_portable_archive(
         client, database, settings, storage, headers, legacy
@@ -2219,6 +2219,7 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
                 slug="round-trip-source",
                 is_default=False,
                 visibility="private",
+                showcase_image_mode="selected_photos",
             )
         )
         await session.flush()
@@ -2385,6 +2386,7 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
     archive_bytes = storage.objects[f"exports/{owner_id}/{source_export_id}/collection-export.zip"]
     with zipfile.ZipFile(BytesIO(archive_bytes)) as archive:
         source_data = json.loads(archive.read("data.json"))
+    assert all("showcase_image_mode" not in row for row in source_data["tables"]["Collections"])
     source_items = [
         row
         for row in source_data["tables"]["CollectionItems"]
@@ -2396,6 +2398,9 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         == "007"
     )
 
+    for property_row in source_data["tables"]["Collections"]:
+        property_row["showcase_image_mode"] = "invalid-portable-field"
+    archive_bytes = _portable_with_data(archive_bytes, source_data)
     intent = await client.post("/api/v1/restores", headers=headers, json={"filename": "backup.zip"})
     assert intent.status_code == 201, intent.text
     restore_id = intent.json()["job"]["id"]
@@ -2459,7 +2464,9 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
             .all()
         )
         assert all(
-            row.owner_user_id == owner_id and row.visibility == "private"
+            row.owner_user_id == owner_id
+            and row.visibility == "private"
+            and row.showcase_image_mode == "catalogue_only"
             for row in restored_collections
         )
         restored_source = next(
@@ -2546,6 +2553,57 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
             second_photo,
         }
 
+    profile = await client.post(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "handle": "portable-showcase",
+            "display_name": "Restored photo collector",
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name"],
+            },
+        },
+    )
+    assert profile.status_code == 201, profile.text
+    restored_photo = restored_media[0]
+    item_path = f"/api/v1/privacy/items/{restored_photo.collection_item_id}"
+    collection_path = f"/api/v1/privacy/collections/{restored_source.id}"
+    for path, props in (
+        (collection_path, {"image_mode": "selected_photos"}),
+        (item_path, {}),
+    ):
+        current = (await client.get(path)).json()
+        result = await client.put(
+            path,
+            headers=headers,
+            json={"visibility": "public", "expected_updated_at": current["updated_at"], **props},
+        )
+        assert result.status_code == 200, result.text
+    selections = f"{item_path}/public-photos"
+    previous = (await client.get(selections)).json()
+    assert previous["selected_media_ids"] == []
+    selected = await client.put(
+        selections,
+        headers=headers,
+        json={
+            "collection_id": previous["collection_id"],
+            "expected_updated_at": previous["updated_at"],
+            "selected_media_ids": [str(restored_photo.id)],
+            "cover_media_id": str(restored_photo.id),
+        },
+    )
+    assert selected.status_code == 200, selected.text
+    app = client._transport.app  # type: ignore[attr-defined]
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as guest:
+        item = await guest.get(
+            f"/api/v1/public-profiles/portable-showcase/items/{restored_photo.collection_item_id}"
+        )
+        assert item.status_code == 200, item.text
+        photo = await guest.get(item.json()["selected_photo"]["url"])
+        assert photo.status_code == 200 and photo.headers["content-type"] == "image/webp"
+
     roundtrip_export = await client.post(
         "/api/v1/exports",
         headers=headers,
@@ -2595,7 +2653,6 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
             hashlib.sha256(second_photo).hexdigest(),
         }
 
-    app = client._transport.app  # type: ignore[attr-defined]
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as other:
         await _register_login(other, database, settings, "restore-other@example.com")
         assert (await other.get(f"/api/v1/restores/{restore_id}")).status_code == 404

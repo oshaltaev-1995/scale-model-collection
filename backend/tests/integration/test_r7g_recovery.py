@@ -796,7 +796,7 @@ async def test_r7g_data_bearing_0076_downgrade_fails_closed(r7_database) -> None
     assert "data-bearing downgrade requires a compatible forward fix" in downgrade.stderr
     current = await _alembic(isolated_database_url(), "current")
     assert current.returncode == 0
-    assert current.stdout.strip() == "20261116_0079 (head)"
+    assert current.stdout.strip() == "20261117_0080 (head)"
 
 
 async def test_r7g_rollback_compensates_only_exact_uncommitted_registration_objects(

@@ -28,6 +28,16 @@ P3.2b adds no migration. Alembic remains `20260831_0015`.
 | `deagostini.autolegends-best` | `deagostini.best-schedule` / `deagostini-best-schedule-1` | [Official DeAgostini schedule](https://cars.deagostini.ru/ussr-best-grafik) | The official source is preferred and retained even though its current textual representation is incomplete. | INCOMPLETE: 90 usable records in the 1–145 range; 55 numbering gaps; 42 nameless cards; one exact duplicate card collapsed with a warning. All 90 remain staged. |
 | `nash-avtoprom.catalogue` | `modelcarsheritage.initial-catalogues` / `modelcarsheritage-initial-1` | [Model Cars Heritage catalogue](https://www.modelcarsheritage.ru/model/nash-avtoprom.php) | This independent specialist catalogue exposes the underlying article, factual designation, explicit scale, safe detail link, and deterministic pagination. Retailer-derived inventory prefixes are not invented or stripped. | COMPLETE: 505 article-identified records across all discovered pages; no duplicate article identity. |
 
+### Meaning of the NAP source count (2026-11-17 reconciliation)
+
+`COMPLETE: 505` above means coverage of the discovered Model Cars Heritage article-identified
+source rows. It does not certify 505 distinct manufactured releases, nor that every source code is
+a verified manufacturer SKU. The [NAP identity audit](renovation-2026/reports/2026-11-17-NAP-IDENTITY-AUDIT.md)
+reconciles all 505 retained source observations, separates possible duplicates from demonstrated
+configuration differences, and records current display-name corrections. No merge is justified by
+matching titles or an executable merge preview alone. The original import counts and observations
+below remain historical records.
+
 The original, Service, Trucks, and New Era choices are independent historical factual lists, not
 collection-management products. Model Cars Heritage is a specialist model catalogue. Direct
 competitor catalogues—including collection-management/catalogue platforms such as Моя Коллекция or

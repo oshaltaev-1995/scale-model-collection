@@ -2848,24 +2848,24 @@
         </context-group>
       </trans-unit>
       <trans-unit id="accountLegalRequired" datatype="html">
-        <source> Review and accept the current documents before using Closed Alpha social features. </source>
-        <target state="final"> Ознакомьтесь с актуальными документами и примите их перед использованием социальных функций закрытой альфы. </target>
+        <source> Review the current documents before using social features. </source>
+        <target state="final">Ознакомьтесь с актуальными документами перед использованием социальных функций.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
           <context context-type="linenumber">100,102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="accountAcceptTerms" datatype="html">
-        <source> I accept the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Terms of Use<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-10-17). </source>
-        <target state="final"> Я принимаю <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Пользовательское соглашение<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия 2026-10-17). </target>
+        <source> I accept the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Terms of Use<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version <x id="INTERPOLATION" equiv-text="{{ termsVersion }}"/>). </source>
+        <target state="final">Я принимаю <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Пользовательское соглашение<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия <x id="INTERPOLATION" equiv-text="{{ termsVersion }}"/>).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
           <context context-type="linenumber">105,106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="accountAcknowledgePrivacy" datatype="html">
-        <source> I have read the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Personal Data Processing Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-11-10). </source>
-        <target state="final"> Я ознакомился с <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Политикой обработки персональных данных<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия 2026-11-10). </target>
+        <source> I have read the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Personal Data Processing Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version <x id="INTERPOLATION" equiv-text="{{ privacyPolicyVersion }}"/>). </source>
+        <target state="final">Я ознакомился(-ась) с <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Политикой обработки персональных данных<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия <x id="INTERPOLATION" equiv-text="{{ privacyPolicyVersion }}"/>).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
           <context context-type="linenumber">111,114</context>
@@ -3176,16 +3176,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="closedAlphaRegistrationTitle" datatype="html">
-        <source>Closed Alpha access</source>
-        <target state="final">Доступ к закрытому тестированию</target>
+        <source>Registration by invitation</source>
+        <target state="final">Регистрация по приглашению</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">39,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closedAlphaRegistrationBody" datatype="html">
-        <source>Registration is currently available only to invited testers. Use the exact email address from your invitation, then confirm it using the separate verification email.</source>
-        <target state="final">Регистрация сейчас доступна только приглашённым тестировщикам. Используйте точный адрес из приглашения, затем подтвердите его в отдельном письме.</target>
+        <source> Use the email address from your invitation. Then follow the link in your verification email. </source>
+        <target state="final">Используйте адрес из приглашения, затем перейдите по ссылке из письма подтверждения.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">41,44</context>
@@ -3312,16 +3312,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="registrationTermsAcceptance" datatype="html">
-        <source> I accept the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Terms of Use<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-10-17). </source>
-        <target state="final">Я принимаю <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Пользовательское соглашение<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия от 17.10.2026).</target>
+        <source> I accept the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Terms of Use<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version <x id="INTERPOLATION" equiv-text="{{ termsVersion }}"/>). </source>
+        <target state="final">Я принимаю <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Пользовательское соглашение<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия <x id="INTERPOLATION" equiv-text="{{ termsVersion }}"/>).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">106,107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="registrationPrivacyAcknowledgement" datatype="html">
-        <source> I have read the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Privacy Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-11-10). This acknowledgement is not consent to publish my profile. </source>
-        <target state="final">Я ознакомился(-ась) с <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Политикой обработки персональных данных<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия от 10.11.2026). Это подтверждение не является согласием на публикацию моего профиля.</target>
+        <source> I have read the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Privacy Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version <x id="INTERPOLATION" equiv-text="{{ privacyPolicyVersion }}"/>). Publishing my profile requires separate consent. </source>
+        <target state="final">Я ознакомился(-ась) с <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Политикой обработки персональных данных<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия <x id="INTERPOLATION" equiv-text="{{ privacyPolicyVersion }}"/>). Для публикации профиля нужно отдельное согласие.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">116,118</context>
@@ -18815,8 +18815,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsEyebrow" datatype="html">
-        <source>Legal · version 2026-10-17</source>
-        <target state="final">Правовая информация · версия от 17.10.2026</target>
+        <source>Legal · version <x id="INTERPOLATION" equiv-text="{{ termsVersion }}"/></source>
+        <target state="final">Правовая информация · версия <x id="INTERPOLATION" equiv-text="{{ termsVersion }}"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">11,12</context>
@@ -18863,8 +18863,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsAccountBody" datatype="html">
-        <source> Closed Alpha registration is invitation-only. You must provide an email you control, keep credentials confidential and use the service lawfully. Account functions may be restricted to protect users, investigate abuse or maintain the service. You may request account deletion through account controls or the contact route. </source>
-        <target state="final">Регистрация в закрытой альфа-версии доступна только по приглашению. Вы должны указать контролируемый вами адрес электронной почты, сохранять данные входа в тайне и использовать сервис законно. Функции учётной записи могут быть ограничены для защиты пользователей, расследования злоупотреблений или обслуживания сервиса. Удаление учётной записи можно запросить в настройках или через указанный канал связи.</target>
+        <source> Use an email address you control and confirm it using the link we send. The registration page shows the current access conditions. Keep your sign-in details confidential and use the service lawfully. Account functions may be restricted to protect users, investigate abuse or maintain the service. You may request account deletion in account settings or through the Contacts page. </source>
+        <target state="final">Укажите свой адрес электронной почты и подтвердите его по ссылке из письма. Актуальные условия доступа указаны на странице регистрации. Храните данные для входа в тайне и используйте сервис законно. Функции учётной записи могут быть ограничены для защиты пользователей, расследования злоупотреблений или обслуживания сервиса. Удаление учётной записи можно запросить в настройках или через страницу «Контакты».</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">27,30</context>
@@ -18911,8 +18911,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="termsAvailabilityBody" datatype="html">
-        <source> Closed Alpha may change and can be temporarily unavailable. Catalogue descriptions are reference material and may contain errors. Users independently assess any exchange and remain responsible for communications, meetings, shipping and property. </source>
-        <target state="final">Закрытая альфа-версия может изменяться и временно быть недоступной. Описания Каталога носят справочный характер и могут содержать ошибки. Пользователи самостоятельно оценивают любой обмен и отвечают за общение, встречи, доставку и имущество.</target>
+        <source> The service may change during testing and can be temporarily unavailable. Catalogue descriptions are reference material and may contain errors. Users independently assess any exchange and remain responsible for communications, meetings, shipping and property. </source>
+        <target state="final">Во время тестирования сервис может меняться и временно быть недоступным. Описания Каталога носят справочный характер и могут содержать ошибки. Пользователи самостоятельно оценивают условия обмена и отвечают за общение, встречи, доставку и имущество.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">49,53</context>
@@ -18935,8 +18935,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPolicyEyebrow" datatype="html">
-        <source>Personal data · version 2026-11-10</source>
-        <target state="final">Персональные данные · версия от 10.11.2026</target>
+        <source> Personal data · version <x id="INTERPOLATION" equiv-text="{{ privacyPolicyVersion }}"/> </source>
+        <target state="final">Персональные данные · версия <x id="INTERPOLATION" equiv-text="{{ privacyPolicyVersion }}"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">60,61</context>
@@ -18951,8 +18951,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPolicyAuthority" datatype="html">
-        <source> The Russian text is authoritative. The personal-data operator is the individual Shaltaev Oleg Alekseevich. A notification was submitted to Roskomnadzor through ESIA on 13 October 2026; registry inclusion is pending and is not represented as approval. </source>
-        <target state="final">Настоящий текст на русском языке является основным. Оператор персональных данных — физическое лицо Шалтаев Олег Алексеевич. Уведомление подано в Роскомнадзор через ЕСИА 13 октября 2026 года; включение в реестр ожидается и не представляется как одобрение.</target>
+        <source> The Russian text is authoritative. The personal-data operator is the individual Shaltaev Oleg Alekseevich. The operator is listed in the register of personal data operators under registration number <x id="INTERPOLATION" equiv-text="{{ registryNumber }}"/> pursuant to Order No. 249 of 11 November 2026. </source>
+        <target state="final">Основным является текст на русском языке. Оператор персональных данных — физическое лицо Шалтаев Олег Алексеевич. Оператор включён в реестр операторов персональных данных под номером <x id="INTERPOLATION" equiv-text="{{ registryNumber }}"/> на основании приказа № 249 от 11 ноября 2026 года.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">63,67</context>
@@ -19047,8 +19047,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="communityGuidelinesEyebrow" datatype="html">
-        <source>Closed Alpha community</source>
-        <target state="final">Сообщество закрытой альфа-версии</target>
+        <source>OMA VERSTAS community</source>
+        <target state="final">Сообщество OMA VERSTAS</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">116,117</context>
@@ -19151,8 +19151,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="contactsOperator" datatype="html">
-        <source> Operator: Shaltaev Oleg Alekseevich, an individual. Do not send passwords, verification tokens, passport scans or payment-card data. </source>
-        <target state="final">Оператор: физическое лицо Шалтаев Олег Алексеевич. Не отправляйте пароли, токены подтверждения, сканы паспорта или данные платёжных карт.</target>
+        <source> The personal-data operator is the individual Shaltaev Oleg Alekseevich. </source>
+        <target state="final">Оператор персональных данных — физическое лицо Шалтаев Олег Алексеевич.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">152,155</context>
@@ -19182,14 +19182,6 @@
           <context context-type="linenumber">163,164</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="contactsClosedAlphaStatus" datatype="html">
-        <source> OMA VERSTAS is in Closed Alpha. Community and Messaging/Exchange are available only to admitted participants with an active account and the required access. </source>
-        <target state="final">OMA VERSTAS находится в закрытой альфа-версии. Сообщество и сообщения/обмен доступны только допущенным участникам с активной учётной записью и необходимым доступом.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
-          <context context-type="linenumber">167,170</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="contactsUnavailable" datatype="html">
         <source> The inbound support channels are temporarily unavailable. Please try this page again later; do not reply to transactional noreply messages. </source>
         <target state="final">Входящие каналы поддержки временно недоступны. Повторите попытку позже; не отвечайте на транзакционные письма с адреса noreply.</target>
@@ -19207,8 +19199,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="contactsRequestBody" datatype="html">
-        <source> State whether you request access, correction, deletion, export, restriction, withdrawal of public-profile dissemination consent or report a security/privacy concern. Write from the account email when possible. Additional identity confirmation may be requested without asking for excessive documents. </source>
-        <target state="final">Укажите, запрашиваете ли вы доступ, исправление, удаление, экспорт, ограничение обработки, отзыв согласия на распространение данных публичного профиля либо сообщаете о проблеме безопасности или приватности. По возможности пишите с адреса учётной записи. Может потребоваться дополнительное подтверждение личности без запроса избыточных документов.</target>
+        <source> State whether you request access, correction, deletion, export, restriction, withdrawal of public-profile dissemination consent or report a security/privacy concern. Write from the account email when possible. Additional identity confirmation may be requested without asking for excessive documents. Keep passwords, verification tokens, passport scans and payment-card data out of your message. </source>
+        <target state="final">Укажите, запрашиваете ли вы доступ, исправление, удаление, экспорт, ограничение обработки, отзыв согласия на распространение данных публичного профиля либо сообщаете о проблеме безопасности или конфиденциальности. По возможности пишите с адреса учётной записи. Мы можем попросить подтвердить личность. Не отправляйте пароли, коды подтверждения, сканы паспорта и данные платёжных карт.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">178,182</context>
@@ -33085,7 +33077,7 @@
       <trans-unit id="savedStateInvalid" datatype="html"><source>This Saved view is no longer valid. Return to the first page.</source><target state="final">Эта страница сохранённого больше недействительна. Вернитесь на первую страницу.</target></trans-unit>
       <trans-unit id="navCollectors" datatype="html"><source>Find collectors</source><target state="final">Найти коллекционеров</target></trans-unit>
       <trans-unit id="clearAction" datatype="html"><source> Clear </source><target state="final">Очистить</target></trans-unit>
-      <trans-unit id="collectorDirectoryEyebrow" datatype="html"><source>Closed Alpha community</source><target state="final">Сообщество закрытой альфы</target></trans-unit>
+      <trans-unit id="collectorDirectoryEyebrow" datatype="html"><source>OMA VERSTAS community</source><target state="final">Сообщество OMA VERSTAS</target></trans-unit>
       <trans-unit id="collectorDirectoryHeading" datatype="html"><source> Find collectors </source><target state="final">Найти коллекционеров</target></trans-unit>
       <trans-unit id="collectorDirectoryIntroduction" datatype="html"><source> Search profiles whose owners chose to appear here. Finding a profile does not unlock private collections or contact options. </source><target state="final">Ищите профили, владельцы которых решили показывать их здесь. Поиск не открывает доступ к личным коллекциям или способам связи.</target></trans-unit>
       <trans-unit id="collectorDirectoryManageProfile" datatype="html"><source>Manage my profile</source><target state="final">Настроить мой профиль</target></trans-unit>
@@ -33104,10 +33096,10 @@
       <trans-unit id="collectorDirectoryQueryInvalid" datatype="html"><source>Enter at least 2 characters and no more than 80.</source><target state="final">Введите от 2 до 80 символов.</target></trans-unit>
       <trans-unit id="collectorDirectoryPageInvalid" datatype="html"><source>This result page is no longer valid. Return to the first page.</source><target state="final">Эта страница результатов больше недействительна. Вернитесь на первую страницу.</target></trans-unit>
       <trans-unit id="collectorDirectoryLegalRequired" datatype="html"><source>Accept the current Terms and Privacy Notice before using collector search.</source><target state="final">Примите текущие Условия и Уведомление о конфиденциальности, прежде чем искать коллекционеров.</target></trans-unit>
-      <trans-unit id="collectorDirectoryNotEligible" datatype="html"><source>Collector search is available to eligible Closed Alpha participants.</source><target state="final">Поиск коллекционеров доступен участникам закрытой альфы.</target></trans-unit>
+      <trans-unit id="collectorDirectoryNotEligible" datatype="html"><source>Collector search requires an active account with access to social features.</source><target state="final">Для поиска коллекционеров нужна активная учётная запись с доступом к социальным функциям.</target></trans-unit>
       <trans-unit id="collectorDirectoryUnavailable" datatype="html"><source>Collector search is temporarily unavailable. Try again.</source><target state="final">Поиск коллекционеров временно недоступен. Повторите попытку.</target></trans-unit>
       <trans-unit id="collectorDirectoryPreferenceHeading" datatype="html"><source> Collector search </source><target state="final">Поиск коллекционеров</target></trans-unit>
-      <trans-unit id="collectorDirectoryPreferenceBody" datatype="html"><source> Let eligible Closed Alpha collectors find this profile by its public handle or display name. Turning this off does not hide an active profile from its direct link. </source><target state="final">Разрешить участникам закрытой альфы находить этот профиль по имени профиля или отображаемому имени. Выключение поиска не скрывает активный профиль по прямой ссылке.</target></trans-unit>
+      <trans-unit id="collectorDirectoryPreferenceBody" datatype="html"><source> Let eligible collectors find this profile by its public handle or display name. Turning this off does not hide an active profile from its direct link. </source><target state="final">Разрешить коллекционерам с доступом к поиску находить этот профиль по имени профиля или отображаемому имени. Выключение поиска не скрывает активный профиль по прямой ссылке.</target></trans-unit>
       <trans-unit id="collectorDirectoryOpen" datatype="html"><source>Open collector search</source><target state="final">Открыть поиск коллекционеров</target></trans-unit>
       <trans-unit id="collectorDirectoryPreferenceLabel" datatype="html"><source>Show my profile in collector search</source><target state="final">Показывать мой профиль в поиске коллекционеров</target></trans-unit>
       <trans-unit id="collectorDirectoryOptInSaved" datatype="html"><source>Your profile can now appear in collector search.</source><target state="final">Теперь ваш профиль может появляться в поиске коллекционеров.</target></trans-unit>
@@ -34274,6 +34266,38 @@
       <trans-unit id="r7ReviewAuthoritySummary" datatype="html">
         <source> Reviewers can recommend a decision. Only the authorized Owner can approve or reject an image. </source>
         <target>Проверяющие дают рекомендации. Одобрить или отклонить изображение может только уполномоченный владелец.</target>
+      </trans-unit>
+      <trans-unit id="openRegistrationTitle" datatype="html">
+        <source>Open testing</source>
+        <target state="final">Открытое тестирование</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registrationVerificationNote" datatype="html">
+        <source> Follow the link in your verification email to finish creating your account. </source>
+        <target state="final">Перейдите по ссылке из письма подтверждения, чтобы завершить регистрацию.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">50,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyPolicyRegistryLink" datatype="html">
+        <source>Roskomnadzor registry entry</source>
+        <target state="final">Запись в реестре Роскомнадзора</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
+          <context context-type="linenumber">71,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contactsRegistry" datatype="html">
+        <source> Roskomnadzor registry entry <x id="START_LINK" ctype="x-a" equiv-text="&lt;a [href]=&quot;registryUrl&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ registryNumber }}"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <target state="final">Запись в реестре Роскомнадзора <x id="START_LINK" ctype="x-a" equiv-text="&lt;a [href]=&quot;registryUrl&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ registryNumber }}"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
+          <context context-type="linenumber">175,178</context>
+        </context-group>
       </trans-unit>
     </body>
   </file>

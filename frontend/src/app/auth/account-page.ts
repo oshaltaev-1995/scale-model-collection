@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthService, LegalAcceptanceStatus } from '../core/auth.service';
+import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { AppLocale, LocaleService } from '../core/locale.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { ThemeSelector } from '../ui/theme-selector';
@@ -25,6 +26,8 @@ export class AccountPage implements OnInit {
   protected readonly locale = inject(LocaleService);
   protected readonly legalAcceptance = signal<LegalAcceptanceStatus | null>(null);
   protected readonly legalLoading = signal(true);
+  protected readonly termsVersion = TERMS_VERSION;
+  protected readonly privacyPolicyVersion = PRIVACY_POLICY_VERSION;
   protected acceptTerms = false;
   protected acknowledgePrivacy = false;
   protected readonly exchangeReturnItem = this.safeItemId(

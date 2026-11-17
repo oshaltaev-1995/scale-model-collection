@@ -102,12 +102,12 @@
           }
         } @else {
           <p i18n="@@accountLegalRequired">
-            Review and accept the current documents before using Closed Alpha social features.
+            Review the current documents before using social features.
           </p>
           <label class="legal-choice">
             <input type="checkbox" name="acceptTerms" [(ngModel)]="acceptTerms" />
             <span i18n="@@accountAcceptTerms">
-              I accept the <a routerLink="/terms">Terms of Use</a> (version 2026-10-17).
+              I accept the <a routerLink="/terms">Terms of Use</a> (version {{ termsVersion }}).
             </span>
           </label>
           <label class="legal-choice">
@@ -115,7 +115,7 @@
             <span i18n="@@accountAcknowledgePrivacy">
               I have read the
               <a routerLink="/privacy-policy">Personal Data Processing Policy</a> (version
-              2026-11-10).
+              {{ privacyPolicyVersion }}).
             </span>
           </label>
           <p class="legal-basis-note" i18n="@@accountLegalBasisNote">

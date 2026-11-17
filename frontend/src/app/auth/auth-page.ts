@@ -1,9 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { LocaleService } from '../core/locale.service';
 import { ThemeService } from '../core/theme.service';
 
@@ -15,7 +16,7 @@ type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
   styleUrl: './auth-page.scss',
   templateUrl: './auth-page.html',
 })
-export class AuthPage {
+export class AuthPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly locale = inject(LocaleService);
   private readonly route = inject(ActivatedRoute);
@@ -25,6 +26,9 @@ export class AuthPage {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly success = signal('');
+  protected readonly inviteOnly = signal<boolean | null>(null);
+  protected readonly termsVersion = TERMS_VERSION;
+  protected readonly privacyPolicyVersion = PRIVACY_POLICY_VERSION;
   protected readonly sessionUnavailable = signal(
     this.route.snapshot.queryParamMap.get('session') === 'unavailable',
   );
@@ -49,6 +53,15 @@ export class AuthPage {
       validators: [Validators.requiredTrue],
     }),
   });
+
+  ngOnInit(): void {
+    if (this.mode === 'register') {
+      this.auth.registrationInviteOnly().subscribe({
+        next: (inviteOnly) => this.inviteOnly.set(inviteOnly),
+        error: () => this.inviteOnly.set(null),
+      });
+    }
+  }
 
   protected canSubmit(): boolean {
     const controls = this.form.controls;
@@ -84,9 +97,9 @@ export class AuthPage {
           email: value.email,
           password: value.password,
           preferred_locale: this.locale.current,
-          terms_version: '2026-10-17',
+          terms_version: this.termsVersion,
           accept_terms: true,
-          privacy_policy_version: '2026-11-10',
+          privacy_policy_version: this.privacyPolicyVersion,
           acknowledge_privacy_policy: true,
         });
         break;

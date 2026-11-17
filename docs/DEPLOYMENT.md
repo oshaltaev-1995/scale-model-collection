@@ -422,8 +422,8 @@ The deployed two-wave Catalogue schema is `20261021_0056`; the bounded Catalogue
 candidate advances through additive `0057` (manufacturer-scoped reviewed cohorts) and `0058`
 (rights-documented Catalogue logos). Closed Alpha, Community and Messaging/Exchange are already enabled for the controlled
 production cohort and must remain enabled through this package. Their safe defaults remain `false`
-for a new environment, while `SMC_CLOSED_ALPHA_ENFORCED=true` independently restricts registration
-and protected social operations. Migrations 0047–0052 are the additive Community Post,
+for a new environment. At that checkpoint `SMC_CLOSED_ALPHA_ENFORCED=true` restricted registration
+and protected social operations together. Migrations 0047–0052 are the additive Community Post,
 interaction, Interest Graph, recommendation-feedback, and trust-safety foundation and did not by
 themselves activate Community. The historical Messaging/Exchange activation sequence was: verify a
 fresh fixed/scanned backend and edge digest; create a verified DB/media backup; run one migrator
@@ -432,6 +432,23 @@ runtime capability false and neutral Messaging/Exchange routes; activate the ind
 monitoring and provider gates; rehearse rollback and run P7.17; then obtain explicit approval,
 change the Messaging/Exchange setting to `true`, restart, and run the bounded ON smoke. Community
 activation was a separate gate; neither toggle runs a migration.
+
+### Open-registration activation boundary
+
+The open-registration candidate keeps `SMC_CLOSED_ALPHA_ENFORCED=true` and makes admission a
+separate `SMC_REGISTRATION_INVITE_ONLY` setting. Production Compose defaults to `true`.
+Preparing or deploying the candidate with that default keeps current admissions closed.
+After the Owner authorizes activation, the operator sets `SMC_REGISTRATION_INVITE_ONLY=false` in
+the protected environment and recreates API and worker according to P7.18. Read
+`GET /api/v1/legal/configuration` to confirm the active setting and verify delivery through the
+production transactional email provider with a dedicated account. Confirm it must verify email
+before sign-in and starts with a private collection and no privileged roles. A local Mailpit
+verification proves the application flow only.
+
+To close admissions again, set `SMC_REGISTRATION_INVITE_ONLY=true`, recreate API/worker and
+verify the public configuration and generic response for an uninvited address. Existing
+accounts and their access remain intact. Keep the existing Community and Messaging/Exchange
+switches and protected social enforcement in place throughout.
 
 The completed Wave B production record is release
 `40878b661efbb6144de5443150c5c847f650a2d7`, schema `20261021_0056`, backend

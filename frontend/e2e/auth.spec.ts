@@ -37,11 +37,11 @@ test('an anonymous session probe does not redirect public legal routes to login'
       contentType: 'application/json',
       body: JSON.stringify({
         operator_name: 'Test Operator',
-        terms_version: '2026-10-17',
-        privacy_policy_version: '2026-11-10',
+        terms_version: '2026-11-17',
+        privacy_policy_version: '2026-11-17',
         public_profile_consent_version: '2026-10-17',
         privacy_contact_email: 'privacy@omaverstas.com',
-        rkn_notification_status: 'submitted_registry_pending',
+        rkn_notification_status: 'registry_included',
       }),
     }),
   );
@@ -63,7 +63,10 @@ test('an anonymous session probe does not redirect public legal routes to login'
     'href',
     'mailto:privacy@omaverstas.com',
   );
-  await expect(page.getByText(/Community and Messaging\/Exchange are available/)).toBeVisible();
+  await expect(page.getByRole('link', { name: '10-26-011557' })).toHaveAttribute(
+    'href',
+    'https://pd.rkn.gov.ru/operators-registry/operators-list/?id=10-26-011557',
+  );
 });
 
 test('root locale chooser prefers an authenticated account and otherwise remembers a guest', async ({
@@ -573,9 +576,9 @@ test('Russian registration is localized and fits a representative phone viewport
     email: 'new-collector@example.test',
     password: 'a secure password for registration',
     preferred_locale: 'ru',
-    terms_version: '2026-10-17',
+    terms_version: '2026-11-17',
     accept_terms: true,
-    privacy_policy_version: '2026-11-10',
+    privacy_policy_version: '2026-11-17',
     acknowledge_privacy_policy: true,
   });
   await expectNoHorizontalOverflow(page);

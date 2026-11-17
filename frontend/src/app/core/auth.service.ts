@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { catchError, map, Observable, of, shareReplay, switchMap, tap } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from './legal-documents';
 
 export interface AuthUser {
   id: string;
@@ -101,12 +102,18 @@ export class AuthService {
     email: string;
     password: string;
     preferred_locale: 'en' | 'ru';
-    terms_version: '2026-10-17';
+    terms_version: typeof TERMS_VERSION;
     accept_terms: true;
-    privacy_policy_version: '2026-11-10';
+    privacy_policy_version: typeof PRIVACY_POLICY_VERSION;
     acknowledge_privacy_policy: true;
   }): Observable<StatusResponse> {
     return this.http.post<StatusResponse>(`${this.apiBase}/auth/register`, input);
+  }
+
+  registrationInviteOnly(): Observable<boolean> {
+    return this.http
+      .get<{ registration_invite_only: boolean }>(`${this.apiBase}/legal/configuration`)
+      .pipe(map((configuration) => configuration.registration_invite_only));
   }
 
   verifyEmail(token: string): Observable<StatusResponse> {
@@ -140,9 +147,9 @@ export class AuthService {
 
   acceptCurrentLegalDocuments(): Observable<LegalAcceptanceStatus> {
     return this.http.post<LegalAcceptanceStatus>(`${this.apiBase}/legal/acceptance`, {
-      terms_version: '2026-10-17',
+      terms_version: TERMS_VERSION,
       accept_terms: true,
-      privacy_policy_version: '2026-11-10',
+      privacy_policy_version: PRIVACY_POLICY_VERSION,
       acknowledge_privacy_policy: true,
     });
   }

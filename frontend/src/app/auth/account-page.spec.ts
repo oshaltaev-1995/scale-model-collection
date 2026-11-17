@@ -14,8 +14,8 @@ describe('AccountPage', () => {
   const logoutAll = vi.fn(() => of({ code: 'AUTH_LOGGED_OUT' }));
   const acceptCurrentLegalDocuments = vi.fn(() =>
     of({
-      terms_version: '2026-10-17',
-      privacy_policy_version: '2026-11-10',
+      terms_version: '2026-11-17',
+      privacy_policy_version: '2026-11-17',
       terms_accepted: true,
       privacy_policy_acknowledged: true,
     }),
@@ -44,8 +44,8 @@ describe('AccountPage', () => {
             }),
             legalAcceptanceStatus: () =>
               of({
-                terms_version: '2026-10-17',
-                privacy_policy_version: '2026-11-10',
+                terms_version: '2026-11-17',
+                privacy_policy_version: '2026-11-17',
                 terms_accepted: false,
                 privacy_policy_acknowledged: false,
               }),

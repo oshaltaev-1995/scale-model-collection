@@ -101,6 +101,7 @@ class Settings(BaseSettings):
     messaging_exchange_enabled: bool = False
     community_network_enabled: bool = False
     closed_alpha_enforced: bool = False
+    registration_invite_only: bool = False
     privacy_contact_email: str | None = None
     privacy_quarantine_marker: str = "/run/omaverstas-privacy-quarantine/active"
 
@@ -197,6 +198,7 @@ class Settings(BaseSettings):
         deployed = values.get("environment", RuntimeEnvironment.LOCAL) in _DEPLOYED_ENVIRONMENTS
         if "closed_alpha_enforced" not in values:
             values["closed_alpha_enforced"] = deployed
+        values.setdefault("registration_invite_only", values["closed_alpha_enforced"])
         file_fields = {
             "csrf_signing_secret": "csrf_signing_secret_file",
             "email_payload_key": "email_payload_key_file",
@@ -287,6 +289,7 @@ class Settings(BaseSettings):
         "messaging_exchange_enabled",
         "community_network_enabled",
         "closed_alpha_enforced",
+        "registration_invite_only",
         mode="before",
     )
     @classmethod
@@ -569,6 +572,7 @@ def safe_configuration_summary(settings: Settings) -> dict[str, object]:
         "messaging_exchange_enabled": settings.messaging_exchange_enabled,
         "community_network_enabled": settings.community_network_enabled,
         "closed_alpha_enforced": settings.closed_alpha_enforced,
+        "registration_invite_only": settings.registration_invite_only,
         "process_role": settings.process_role,
         "public_url_scheme": settings.public_app_url.scheme,
         "storage": "s3" if settings.storage_configured else "unavailable",

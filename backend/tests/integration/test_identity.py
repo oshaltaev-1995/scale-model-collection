@@ -91,9 +91,9 @@ async def _register(
             "password": "a secure password for tests",
             "preferred_locale": locale,
             "preferred_currency": "EUR",
-            "terms_version": "2026-10-17",
+            "terms_version": "2026-11-17",
             "accept_terms": True,
-            "privacy_policy_version": "2026-11-10",
+            "privacy_policy_version": "2026-11-17",
             "acknowledge_privacy_policy": True,
         },
     )
@@ -156,9 +156,9 @@ async def test_registration_is_atomic_and_creates_one_default_collection(
         json={
             "email": "owner@example.com",
             "password": "another valid test password",
-            "terms_version": "2026-10-17",
+            "terms_version": "2026-11-17",
             "accept_terms": True,
-            "privacy_policy_version": "2026-11-10",
+            "privacy_policy_version": "2026-11-17",
             "acknowledge_privacy_policy": True,
         },
     )
@@ -180,8 +180,8 @@ async def test_registration_is_atomic_and_creates_one_default_collection(
     assert default.name == "My Collection" and default.is_default
     assert [row.document_type for row in acceptances] == ["privacy_notice", "terms"]
     assert {(row.document_type, row.document_version) for row in acceptances} == {
-        ("privacy_notice", "2026-11-10"),
-        ("terms", "2026-10-17"),
+        ("privacy_notice", "2026-11-17"),
+        ("terms", "2026-11-17"),
     }
     assert all(row.user_id == user.id and row.accepted_at is not None for row in acceptances)
 
@@ -192,8 +192,8 @@ async def test_registration_is_atomic_and_creates_one_default_collection(
     [
         ("accept_terms", False),
         ("acknowledge_privacy_policy", False),
-        ("terms_version", "2026-10-16"),
-        ("privacy_policy_version", "2026-10-16"),
+        ("terms_version", "2026-10-17"),
+        ("privacy_policy_version", "2026-11-10"),
     ],
 )
 async def test_registration_rejects_missing_or_wrong_current_legal_acceptance(
@@ -206,9 +206,9 @@ async def test_registration_rejects_missing_or_wrong_current_legal_acceptance(
         "password": "a secure password for tests",
         "preferred_locale": "en",
         "preferred_currency": "EUR",
-        "terms_version": "2026-10-17",
+        "terms_version": "2026-11-17",
         "accept_terms": True,
-        "privacy_policy_version": "2026-11-10",
+        "privacy_policy_version": "2026-11-17",
         "acknowledge_privacy_policy": True,
     }
     payload[field] = value
@@ -235,9 +235,9 @@ async def test_russian_registration_persists_localized_default_name(
             "password": "a secure password for tests",
             "preferred_locale": "ru",
             "preferred_currency": "RUB",
-            "terms_version": "2026-10-17",
+            "terms_version": "2026-11-17",
             "accept_terms": True,
-            "privacy_policy_version": "2026-11-10",
+            "privacy_policy_version": "2026-11-17",
             "acknowledge_privacy_policy": True,
         },
     )
@@ -429,9 +429,9 @@ async def test_verification_login_session_csrf_logout_and_tenant_boundary(
             "email": "after-logout@example.com",
             "password": "correct horse battery staple",
             "preferred_locale": "en",
-            "terms_version": "2026-10-17",
+            "terms_version": "2026-11-17",
             "accept_terms": True,
-            "privacy_policy_version": "2026-11-10",
+            "privacy_policy_version": "2026-11-17",
             "acknowledge_privacy_policy": True,
         },
     )
@@ -748,9 +748,9 @@ async def test_logout_all_revokes_other_sessions_and_idle_expiry_is_recorded(
                 "email": "after-logout-all@example.com",
                 "password": "correct horse battery staple",
                 "preferred_locale": "en",
-                "terms_version": "2026-10-17",
+                "terms_version": "2026-11-17",
                 "accept_terms": True,
-                "privacy_policy_version": "2026-11-10",
+                "privacy_policy_version": "2026-11-17",
                 "acknowledge_privacy_policy": True,
             },
         )
@@ -795,9 +795,9 @@ async def test_registration_failure_rolls_back_user_collection_token_and_job(
             json={
                 "email": "rollback@example.com",
                 "password": "a safe transactional password",
-                "terms_version": "2026-10-17",
+                "terms_version": "2026-11-17",
                 "accept_terms": True,
-                "privacy_policy_version": "2026-11-10",
+                "privacy_policy_version": "2026-11-17",
                 "acknowledge_privacy_policy": True,
             },
         )
@@ -825,9 +825,9 @@ async def test_concurrent_same_email_registration_creates_one_account(
                 json={
                     "email": "race@example.com",
                     "password": "a concurrent safe password",
-                    "terms_version": "2026-10-17",
+                    "terms_version": "2026-11-17",
                     "accept_terms": True,
-                    "privacy_policy_version": "2026-11-10",
+                    "privacy_policy_version": "2026-11-17",
                     "acknowledge_privacy_policy": True,
                 },
             )

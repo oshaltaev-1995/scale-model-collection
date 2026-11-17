@@ -20,6 +20,7 @@ from scale_model_collection.models import (
     ClosedAlphaInvitation,
     Collection,
     LegalAcceptance,
+    PublicProfile,
     Session,
     User,
     UserStatus,
@@ -75,9 +76,9 @@ async def test_registration_is_generic_invite_only_and_cannot_self_escalate(
             "password": "a secure password for phase two",
             "preferred_locale": "en",
             "preferred_currency": "EUR",
-            "terms_version": "2026-10-17",
+            "terms_version": "2026-11-17",
             "accept_terms": True,
-            "privacy_policy_version": "2026-11-10",
+            "privacy_policy_version": "2026-11-17",
             "acknowledge_privacy_policy": True,
         },
     )
@@ -98,9 +99,9 @@ async def test_registration_is_generic_invite_only_and_cannot_self_escalate(
             "password": "a secure password for phase two",
             "preferred_locale": "en",
             "preferred_currency": "EUR",
-            "terms_version": "2026-10-17",
+            "terms_version": "2026-11-17",
             "accept_terms": True,
-            "privacy_policy_version": "2026-11-10",
+            "privacy_policy_version": "2026-11-17",
             "acknowledge_privacy_policy": True,
             "is_owner_admin": True,
             "is_community_moderator": True,
@@ -117,6 +118,86 @@ async def test_registration_is_generic_invite_only_and_cannot_self_escalate(
     assert user.is_community_moderator is False
     assert invitation.accepted_user_id == user.id
     assert invitation.accepted_at is not None
+
+
+@pytest.mark.integration
+async def test_open_admission_preserves_account_protections_and_invite_only_rollback(
+    alpha_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = alpha_context
+    settings.registration_invite_only = False
+    configuration = await client.get("/api/v1/legal/configuration")
+    assert configuration.json()["registration_invite_only"] is False
+    assert configuration.json()["rkn_notification_status"] == "registry_included"
+
+    email = "not-invited@example.com"
+    password = "a secure password for phase two"
+    headers = await _headers(client)
+    registration = {
+        "email": email,
+        "password": password,
+        "preferred_locale": "ru",
+        "preferred_currency": "RUB",
+        "terms_version": "2026-11-17",
+        "accept_terms": True,
+        "privacy_policy_version": "2026-11-17",
+        "acknowledge_privacy_policy": True,
+    }
+    accepted = await client.post("/api/v1/auth/register", headers=headers, json=registration)
+    duplicate = await client.post("/api/v1/auth/register", headers=headers, json=registration)
+    assert accepted.status_code == duplicate.status_code == 202
+    assert accepted.json() == duplicate.json() == {"code": "AUTH_REGISTRATION_ACCEPTED"}
+    login = await client.post(
+        "/api/v1/auth/login", headers=headers, json={"email": email, "password": password}
+    )
+    assert login.status_code == 403
+    assert login.json()["detail"]["code"] == "AUTH_EMAIL_NOT_VERIFIED"
+    async with database.sessions() as session:
+        user = await session.scalar(select(User).where(User.email == email))
+        assert user is not None and user.status == UserStatus.PENDING_VERIFICATION
+        assert user.email_verified_at is None
+        assert user.closed_alpha_participant
+        assert not (
+            user.is_owner_admin or user.is_catalogue_reviewer or user.is_community_moderator
+        )
+        assert (
+            await session.scalar(
+                select(PublicProfile).where(PublicProfile.owner_user_id == user.id)
+            )
+            is None
+        )
+        collection = await session.scalar(
+            select(Collection).where(Collection.owner_user_id == user.id)
+        )
+        assert collection is not None and collection.visibility == "private"
+        assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == 1
+
+    # The existing helper recovers and uses the exact queued verification link.
+    headers = await _register_verify_login(client, database, settings, email=email, locale="ru")
+    assert (await client.get("/api/v1/follows")).status_code == 200
+    assert (await client.get("/api/v1/collections")).status_code == 200
+    assert (await client.get("/api/v1/admin/users")).status_code == 403
+
+    settings.registration_invite_only = True
+    configuration = await client.get("/api/v1/legal/configuration")
+    assert configuration.json()["registration_invite_only"] is True
+    assert (await client.get("/api/v1/follows")).status_code == 200
+    assert (await client.get("/api/v1/collections")).status_code == 200
+    assert (await client.post("/api/v1/auth/logout", headers=headers)).status_code == 200
+    headers = await _headers(client)
+    blocked_email = "attempt-after-rollback@example.com"
+    blocked = await client.post(
+        "/api/v1/auth/register", headers=headers, json={**registration, "email": blocked_email}
+    )
+    assert blocked.status_code == 202
+    assert blocked.json() == accepted.json()
+    async with database.sessions() as session:
+        assert await session.scalar(select(User).where(User.email == blocked_email)) is None
+        assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == 1
+    signed_in = await client.post(
+        "/api/v1/auth/login", headers=headers, json={"email": email, "password": password}
+    )
+    assert signed_in.status_code == 200
 
 
 @pytest.mark.integration
@@ -176,6 +257,15 @@ async def test_existing_participant_must_accept_current_legal_documents(
             text("DELETE FROM legal_acceptances WHERE user_id = :user_id"),
             {"user_id": user.id},
         )
+        legacy_receipts = [
+            LegalAcceptance(user_id=user.id, document_type="terms", document_version="2026-10-17"),
+            LegalAcceptance(
+                user_id=user.id, document_type="privacy_notice", document_version="2026-11-10"
+            ),
+        ]
+        session.add_all(legacy_receipts)
+        await session.flush()
+        legacy_evidence = {row.id: row.accepted_at for row in legacy_receipts}
 
     blocked = await client.get("/api/v1/follows")
     assert blocked.status_code == 403
@@ -185,13 +275,26 @@ async def test_existing_participant_must_accept_current_legal_documents(
     assert status_response.json()["terms_accepted"] is False
     assert status_response.json()["privacy_policy_acknowledged"] is False
 
-    accepted = await client.post(
+    obsolete = await client.post(
         "/api/v1/legal/acceptance",
         headers=headers,
         json={
             "terms_version": "2026-10-17",
             "accept_terms": True,
             "privacy_policy_version": "2026-11-10",
+            "acknowledge_privacy_policy": True,
+        },
+    )
+    assert obsolete.status_code == 422
+    assert (await client.get("/api/v1/follows")).status_code == 403
+
+    accepted = await client.post(
+        "/api/v1/legal/acceptance",
+        headers=headers,
+        json={
+            "terms_version": "2026-11-17",
+            "accept_terms": True,
+            "privacy_policy_version": "2026-11-17",
             "acknowledge_privacy_policy": True,
         },
     )
@@ -213,7 +316,10 @@ async def test_existing_participant_must_accept_current_legal_documents(
     assert {(row.document_type, row.document_version) for row in rows} == {
         ("terms", "2026-10-17"),
         ("privacy_notice", "2026-11-10"),
+        ("terms", "2026-11-17"),
+        ("privacy_notice", "2026-11-17"),
     }
+    assert {row.id: row.accepted_at for row in rows if row.id in legacy_evidence} == legacy_evidence
 
 
 @pytest.mark.integration

@@ -1433,6 +1433,12 @@ Before invite-only private beta:
 - dead-job inspection/retry and incident runbooks exist;
 - secrets, logging, dependency, and exposure reviews pass.
 
+Registration admission has a separate production-default-true `SMC_REGISTRATION_INVITE_ONLY`
+switch. Opening it keeps email verification, duplicate-response and rate-limit protections,
+private Collection defaults, independent social flags and the protected social participant
+and current-legal-document checks. Closing it affects new admissions and preserves existing
+accounts. New users acquire no Owner, Reviewer or Moderator authority through registration.
+
 Before enabling the messaging/exchange capability in a small Closed Alpha:
 
 - the feature remains verified absent and fail-closed while OFF;

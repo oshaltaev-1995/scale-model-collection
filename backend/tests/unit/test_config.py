@@ -528,6 +528,15 @@ def test_local_and_automation_provider_conventions_remain_available() -> None:
     assert automation.secure_cookies is False
 
 
+def test_open_registration_can_be_explicit_without_disabling_social_enforcement() -> None:
+    assert deployed_settings().registration_invite_only is True
+    settings = deployed_settings(registration_invite_only="false")
+    assert settings.registration_invite_only is False
+    assert settings.closed_alpha_enforced is True
+    with pytest.raises(ValueError, match="registration_invite_only"):
+        deployed_settings(registration_invite_only="open")
+
+
 def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> None:
     settings = deployed_settings(process_role="worker")
     summary = safe_configuration_summary(settings)
@@ -540,6 +549,7 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
         "messaging_exchange_enabled": False,
         "community_network_enabled": False,
         "closed_alpha_enforced": True,
+        "registration_invite_only": True,
         "process_role": "worker",
         "public_url_scheme": "https",
         "storage": "s3",

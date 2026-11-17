@@ -8,7 +8,7 @@
 
   @switch (document) {
     @case ('terms') {
-      <p class="eyebrow" i18n="@@termsEyebrow">Legal · version 2026-10-17</p>
+      <p class="eyebrow" i18n="@@termsEyebrow">Legal · version {{ termsVersion }}</p>
       <h1 i18n="@@termsTitle">Terms of Use</h1>
       <p i18n="@@termsAuthority">
         The Russian text is authoritative. OMA VERSTAS is operated by the individual Shaltaev Oleg
@@ -24,10 +24,11 @@
       </p>
       <h2 i18n="@@termsAccountHeading">Account and access</h2>
       <p i18n="@@termsAccountBody">
-        Closed Alpha registration is invitation-only. You must provide an email you control, keep
-        credentials confidential and use the service lawfully. Account functions may be restricted
-        to protect users, investigate abuse or maintain the service. You may request account
-        deletion through account controls or the contact route.
+        Use an email address you control and confirm it using the link we send. The registration
+        page shows the current access conditions. Keep your sign-in details confidential and use the
+        service lawfully. Account functions may be restricted to protect users, investigate abuse or
+        maintain the service. You may request account deletion in account settings or through the
+        Contacts page.
       </p>
       <h2 i18n="@@termsContentHeading">Your content</h2>
       <p i18n="@@termsContentBody">
@@ -46,9 +47,9 @@
       </p>
       <h2 i18n="@@termsAvailabilityHeading">Availability and responsibility</h2>
       <p i18n="@@termsAvailabilityBody">
-        Closed Alpha may change and can be temporarily unavailable. Catalogue descriptions are
-        reference material and may contain errors. Users independently assess any exchange and
-        remain responsible for communications, meetings, shipping and property.
+        The service may change during testing and can be temporarily unavailable. Catalogue
+        descriptions are reference material and may contain errors. Users independently assess any
+        exchange and remain responsible for communications, meetings, shipping and property.
       </p>
       <h2 i18n="@@termsChangesHeading">Changes</h2>
       <p i18n="@@termsChangesBody">
@@ -57,12 +58,17 @@
       </p>
     }
     @case ('privacy') {
-      <p class="eyebrow" i18n="@@privacyPolicyEyebrow">Personal data · version 2026-11-10</p>
+      <p class="eyebrow" i18n="@@privacyPolicyEyebrow">
+        Personal data · version {{ privacyPolicyVersion }}
+      </p>
       <h1 i18n="@@privacyPolicyTitle">Personal Data Processing Policy</h1>
       <p i18n="@@privacyPolicyAuthority">
         The Russian text is authoritative. The personal-data operator is the individual Shaltaev
-        Oleg Alekseevich. A notification was submitted to Roskomnadzor through ESIA on 13 October
-        2026; registry inclusion is pending and is not represented as approval.
+        Oleg Alekseevich. The operator is listed in the register of personal data operators under
+        registration number {{ registryNumber }} pursuant to Order No. 249 of 11 November 2026.
+      </p>
+      <p>
+        <a [href]="registryUrl" i18n="@@privacyPolicyRegistryLink">Roskomnadzor registry entry</a>
       </p>
       <h2 i18n="@@privacyPolicyPurposesHeading">Purposes, data and legal grounds</h2>
       <p i18n="@@privacyPolicyPurposesBody">
@@ -127,7 +133,7 @@
       </p>
     }
     @case ('community') {
-      <p class="eyebrow" i18n="@@communityGuidelinesEyebrow">Closed Alpha community</p>
+      <p class="eyebrow" i18n="@@communityGuidelinesEyebrow">OMA VERSTAS community</p>
       <h1 i18n="@@communityGuidelinesTitle">Community Guidelines</h1>
       <p i18n="@@communityGuidelinesIntro">
         Discuss collecting respectfully. Share useful evidence, identify opinion as opinion and
@@ -163,10 +169,14 @@
       <p class="eyebrow" i18n="@@contactsEyebrow">Support and privacy</p>
       <h1 i18n="@@contactsTitle">Contacts & privacy requests</h1>
       <p i18n="@@contactsOperator">
-        Operator: Shaltaev Oleg Alekseevich, an individual. Do not send passwords, verification
-        tokens, passport scans or payment-card data.
+        The personal-data operator is the individual Shaltaev Oleg Alekseevich.
       </p>
-      @if (configuration()?.privacy_contact_email; as email) {
+      <p i18n="@@contactsRegistry">
+        Roskomnadzor registry entry
+        <a [href]="registryUrl">{{ registryNumber }}</a
+        >.
+      </p>
+      @if (privacyContactEmail(); as email) {
         <div class="contact-channels">
           <p class="contact-channel">
             <span i18n="@@contactsSupportChannel">Product support:</span>
@@ -179,11 +189,7 @@
             <a [href]="'mailto:' + email">{{ email }}</a>
           </p>
         </div>
-        <p i18n="@@contactsClosedAlphaStatus">
-          OMA VERSTAS is in Closed Alpha. Community and Messaging/Exchange are available only to
-          admitted participants with an active account and the required access.
-        </p>
-      } @else {
+      } @else if (privacyContactEmail() === null) {
         <p class="contact-unavailable" role="status" i18n="@@contactsUnavailable">
           The inbound support channels are temporarily unavailable. Please try this page again
           later; do not reply to transactional noreply messages.
@@ -194,7 +200,8 @@
         State whether you request access, correction, deletion, export, restriction, withdrawal of
         public-profile dissemination consent or report a security/privacy concern. Write from the
         account email when possible. Additional identity confirmation may be requested without
-        asking for excessive documents.
+        asking for excessive documents. Keep passwords, verification tokens, passport scans and
+        payment-card data out of your message.
       </p>
       <h2 i18n="@@contactsProductSupportHeading">Product support</h2>
       <p i18n="@@contactsProductSupportBody">

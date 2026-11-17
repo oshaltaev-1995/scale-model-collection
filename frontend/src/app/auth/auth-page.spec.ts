@@ -12,11 +12,13 @@ async function render(
   mode: AuthMode,
   token = '',
   sessionUnavailable = false,
+  inviteOnly = false,
 ): Promise<ComponentFixture<AuthPage>> {
   const auth = {
     handleError: () => 'error',
     login: () => of({}),
     register: () => of({ code: 'AUTH_REGISTRATION_ACCEPTED' }),
+    registrationInviteOnly: () => of(inviteOnly),
     requestPasswordReset: () => of({ code: 'AUTH_RESET_ACCEPTED' }),
     resendVerification: () => of({ code: 'AUTH_VERIFICATION_ACCEPTED' }),
     resetPassword: () => of({ code: 'AUTH_PASSWORD_RESET' }),
@@ -73,6 +75,9 @@ describe('AuthPage mode-specific submission', () => {
       'brand/oma-verstas-illustration-primary-transparent.svg',
     );
     expect(fixture.nativeElement.querySelector('.auth-card')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).toContain(
+      'Open testing',
+    );
     expect(fixture.nativeElement.querySelector('#locale')).toBeNull();
     expect(fixture.nativeElement.querySelector('#currency')).toBeNull();
     expect(submitButton(fixture).disabled).toBe(true);
@@ -93,6 +98,14 @@ describe('AuthPage mode-specific submission', () => {
     expect(submitButton(fixture).disabled).toBe(false);
     expect(fixture.nativeElement.querySelector('a[href="/terms"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('a[href="/privacy-policy"]')).not.toBeNull();
+  });
+
+  it('shows invitation wording only when the server requires an invitation', async () => {
+    const fixture = await render('register', '', false, true);
+    const note = fixture.nativeElement.querySelector('.registration-note');
+    expect(note?.textContent).toContain('Registration by invitation');
+    expect(note?.textContent).toContain('Use the email address from your invitation');
+    expect(note?.textContent).not.toContain('Open testing');
   });
 
   it('requires complete valid credentials for login', async () => {

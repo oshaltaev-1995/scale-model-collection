@@ -9,8 +9,11 @@ fail-closed activation/rollback contract below remains authoritative.
 
 ## Boundary
 
-`SMC_CLOSED_ALPHA_ENFORCED=true` makes new registration invite-only and requires an active
-`closed_alpha_participant` account for protected social operations. Community routes additionally
+`SMC_CLOSED_ALPHA_ENFORCED=true` requires an active `closed_alpha_participant` account for
+protected social operations. Candidate admission is governed by `SMC_REGISTRATION_INVITE_ONLY`,
+which defaults to `true` in production. An explicit `false` admits new accounts without an
+invitation. New accounts remain pending until email verification and start with ordinary
+participation, a private default Collection and no public profile or privileged role. Community routes additionally
 require `SMC_COMMUNITY_NETWORK_ENABLED=true`; Messaging/Exchange routes additionally require
 `SMC_MESSAGING_EXCHANGE_ENABLED=true`. Both product flags are now true in the controlled
 production alpha; `SMC_CLOSED_ALPHA_ENFORCED=true` remains mandatory.
@@ -22,8 +25,10 @@ settings. This is independent from optional public-profile dissemination consent
 
 Invitations are single-use database records keyed by a domain-separated HMAC of the normalized
 email. The address and any invitation secret are not stored in Git or returned by the API.
-Uninvited and duplicate registration attempts return the same generic accepted response. Existing
-accounts are preserved and receive no participation or role capability automatically.
+With invite-only admission enabled, an uninvited registration returns the same generic
+accepted response as a duplicate or successful request. Returning to invite-only admission
+preserves existing accounts and their participation. Existing accounts receive no participation
+or role capability automatically.
 Rotating the HMAC source secret intentionally invalidates unused invitations; the operator must
 reissue those bounded entries after such a rotation.
 

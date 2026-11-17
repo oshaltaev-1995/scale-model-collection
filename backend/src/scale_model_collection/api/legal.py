@@ -12,6 +12,8 @@ from scale_model_collection.legal import (
     PRIVACY_POLICY_VERSION,
     PUBLIC_PROFILE_CONSENT_VERSION,
     TERMS_VERSION,
+    CurrentPrivacyPolicyVersion,
+    CurrentTermsVersion,
 )
 from scale_model_collection.models import LegalAcceptance, User
 
@@ -25,14 +27,15 @@ class LegalConfigurationResponse(BaseModel):
     public_profile_consent_version: str
     privacy_contact_email: str | None
     rkn_notification_status: str
+    registration_invite_only: bool
 
 
 class LegalAcceptanceRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    terms_version: Literal["2026-10-17"]
+    terms_version: CurrentTermsVersion
     accept_terms: Literal[True]
-    privacy_policy_version: Literal["2026-11-10"]
+    privacy_policy_version: CurrentPrivacyPolicyVersion
     acknowledge_privacy_policy: Literal[True]
 
 
@@ -68,7 +71,8 @@ async def legal_configuration(request: Request) -> LegalConfigurationResponse:
         privacy_policy_version=PRIVACY_POLICY_VERSION,
         public_profile_consent_version=PUBLIC_PROFILE_CONSENT_VERSION,
         privacy_contact_email=request.app.state.settings.privacy_contact_email,
-        rkn_notification_status="submitted_registry_pending",
+        rkn_notification_status="registry_included",
+        registration_invite_only=request.app.state.settings.registration_invite_only,
     )
 
 

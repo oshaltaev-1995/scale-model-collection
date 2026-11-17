@@ -94,6 +94,8 @@ def authenticated_smoke(base: str, *, env: dict[str, str]) -> None:
     opener = build_opener(HTTPCookieProcessor(cookies))
     status, _ = request_json(opener, Request(f"{base}/api/v1/auth/csrf"))
     assert status == 200
+    status, legal = request_json(opener, Request(f"{base}/api/v1/legal/configuration"))
+    assert status == 200
     csrf = next(cookie.value for cookie in cookies if cookie.name == "XSRF-TOKEN")
     headers = {"Content-Type": "application/json", "Origin": base, "X-XSRF-TOKEN": csrf}
     register = Request(
@@ -104,9 +106,9 @@ def authenticated_smoke(base: str, *, env: dict[str, str]) -> None:
                 "password": "isolated deploy smoke password",
                 "preferred_locale": "en",
                 "preferred_currency": "EUR",
-                "terms_version": "2026-10-17",
+                "terms_version": legal["terms_version"],
                 "accept_terms": True,
-                "privacy_policy_version": "2026-11-10",
+                "privacy_policy_version": legal["privacy_policy_version"],
                 "acknowledge_privacy_policy": True,
             }
         ).encode(),

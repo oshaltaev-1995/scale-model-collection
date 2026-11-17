@@ -3,17 +3,14 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { API_BASE_URL } from '../core/api-base-url';
+import {
+  PRIVACY_POLICY_VERSION,
+  RKN_REGISTRATION_NUMBER,
+  RKN_REGISTRY_URL,
+  TERMS_VERSION,
+} from '../core/legal-documents';
 
 type LegalDocument = 'terms' | 'privacy' | 'community' | 'contacts';
-
-interface LegalConfiguration {
-  operator_name: string;
-  terms_version: string;
-  privacy_policy_version: string;
-  public_profile_consent_version: string;
-  privacy_contact_email: string | null;
-  rkn_notification_status: 'submitted_registry_pending';
-}
 
 @Component({
   imports: [RouterLink],
@@ -27,11 +24,19 @@ export class LegalPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
 
   protected readonly document = this.route.snapshot.data['document'] as LegalDocument;
-  protected readonly configuration = signal<LegalConfiguration | null>(null);
+  protected readonly privacyContactEmail = signal<string | null | undefined>(undefined);
+  protected readonly registryNumber = RKN_REGISTRATION_NUMBER;
+  protected readonly registryUrl = RKN_REGISTRY_URL;
+  protected readonly termsVersion = TERMS_VERSION;
+  protected readonly privacyPolicyVersion = PRIVACY_POLICY_VERSION;
 
   ngOnInit(): void {
+    if (this.document !== 'contacts') return;
     this.http
-      .get<LegalConfiguration>(`${this.apiBase}/legal/configuration`)
-      .subscribe({ next: (configuration) => this.configuration.set(configuration) });
+      .get<{ privacy_contact_email: string | null }>(`${this.apiBase}/legal/configuration`)
+      .subscribe({
+        next: ({ privacy_contact_email }) => this.privacyContactEmail.set(privacy_contact_email),
+        error: () => this.privacyContactEmail.set(null),
+      });
   }
 }

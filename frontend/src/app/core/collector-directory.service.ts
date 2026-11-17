@@ -36,7 +36,7 @@ export class CollectorDirectoryService {
       COLLECTOR_DIRECTORY_QUERY_INVALID: $localize`:@@collectorDirectoryQueryInvalid:Enter at least 2 characters and no more than 80.`,
       COLLECTOR_DIRECTORY_CURSOR_INVALID: $localize`:@@collectorDirectoryPageInvalid:This result page is no longer valid. Return to the first page.`,
       LEGAL_ACCEPTANCE_REQUIRED: $localize`:@@collectorDirectoryLegalRequired:Accept the current Terms and Privacy Notice before using collector search.`,
-      RESOURCE_NOT_FOUND: $localize`:@@collectorDirectoryNotEligible:Collector search is available to eligible Closed Alpha participants.`,
+      RESOURCE_NOT_FOUND: $localize`:@@collectorDirectoryNotEligible:Collector search requires an active account with access to social features.`,
       COLLECTOR_DIRECTORY_UNAVAILABLE: $localize`:@@collectorDirectoryUnavailable:Collector search is temporarily unavailable. Try again.`,
     };
     return messages[code] ?? messages['COLLECTOR_DIRECTORY_UNAVAILABLE'];

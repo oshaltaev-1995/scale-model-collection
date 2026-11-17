@@ -117,8 +117,8 @@ async function mockReviewWorkspace(page: Page, owner = true): Promise<ReturnType
   await page.route('**/api/v1/legal/acceptance', (route) =>
     route.fulfill(
       json({
-        terms_version: '2026-10-17',
-        privacy_policy_version: '2026-11-10',
+        terms_version: '2026-11-17',
+        privacy_policy_version: '2026-11-17',
         terms_accepted: true,
         privacy_policy_acknowledged: true,
       }),

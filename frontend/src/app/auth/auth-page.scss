@@ -115,7 +115,7 @@ h1 + p {
   margin-bottom: 0;
 }
 
-.closed-alpha-note {
+.registration-note {
   background: var(--smc-accent-soft);
   border: 1px solid color-mix(in srgb, var(--smc-brass) 45%, var(--smc-border));
   border-radius: var(--ov-radius-md);
@@ -127,7 +127,7 @@ h1 + p {
   padding: 0.9rem 1rem;
 }
 
-.closed-alpha-note strong {
+.registration-note strong {
   color: var(--smc-text);
 }
 

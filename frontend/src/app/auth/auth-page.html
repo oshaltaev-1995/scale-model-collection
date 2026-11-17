@@ -35,13 +35,21 @@
         <p i18n="@@registerIntro">
           Models, photos, catalogue details and collecting history — together in your own space.
         </p>
-        <aside class="closed-alpha-note" role="note">
-          <strong i18n="@@closedAlphaRegistrationTitle">Closed Alpha access</strong>
-          <span i18n="@@closedAlphaRegistrationBody"
-            >Registration is currently available only to invited testers. Use the exact email
-            address from your invitation, then confirm it using the separate verification
-            email.</span
-          >
+        <aside class="registration-note" role="note">
+          @if (inviteOnly() === true) {
+            <strong i18n="@@closedAlphaRegistrationTitle">Registration by invitation</strong>
+            <span i18n="@@closedAlphaRegistrationBody">
+              Use the email address from your invitation. Then follow the link in your verification
+              email.
+            </span>
+          } @else {
+            @if (inviteOnly() === false) {
+              <strong i18n="@@openRegistrationTitle">Open testing</strong>
+            }
+            <span i18n="@@registrationVerificationNote">
+              Follow the link in your verification email to finish creating your account.
+            </span>
+          }
         </aside>
       }
       @case ('verify') {
@@ -103,7 +111,7 @@
         <label class="legal-check" for="accept-terms">
           <input id="accept-terms" type="checkbox" [formControl]="form.controls.acceptTerms" />
           <span i18n="@@registrationTermsAcceptance">
-            I accept the <a routerLink="/terms">Terms of Use</a> (version 2026-10-17).
+            I accept the <a routerLink="/terms">Terms of Use</a> (version {{ termsVersion }}).
           </span>
         </label>
         <label class="legal-check" for="acknowledge-privacy">
@@ -113,8 +121,8 @@
             [formControl]="form.controls.acknowledgePrivacy"
           />
           <span i18n="@@registrationPrivacyAcknowledgement">
-            I have read the <a routerLink="/privacy-policy">Privacy Policy</a> (version 2026-11-10).
-            This acknowledgement is not consent to publish my profile.
+            I have read the <a routerLink="/privacy-policy">Privacy Policy</a> (version
+            {{ privacyPolicyVersion }}). Publishing my profile requires separate consent.
           </span>
         </label>
       }

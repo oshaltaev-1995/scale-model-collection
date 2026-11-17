@@ -1,11 +1,17 @@
 # Closed Alpha legal minimum
 
 **Package date:** 2026-11-10
-**Status:** legal minimum deployed for controlled Closed Alpha; Community and Messaging/Exchange
+**Status at the package date:** legal minimum deployed for controlled Closed Alpha; Community and Messaging/Exchange
 are active only for invited participants. Broader external-use jurisdiction and qualified-review
 questions remain unresolved. The separately owner-approved voluntary project-support channel is
 governed by `SUPPORT_PROJECT_CHANNEL_PREFLIGHT.md` and does not change that status.
 **Authoritative language:** Russian
+
+**2026-11-17 candidate:** Terms and Privacy Policy advance to version `2026-11-17`. Current
+acceptances are append-only alongside earlier receipts. The version of the separate,
+optional public-profile dissemination consent remains `2026-10-17`. The open-registration
+candidate provides a separate admission switch for later activation under the deployment
+runbook.
 
 ## Product boundary
 
@@ -128,8 +134,10 @@ invented.
 
 ## Open operator/legal decisions
 
-1. The Roskomnadzor notification was submitted through ESIA on 2026-10-13; registry inclusion is
-   pending and must not be described as approval.
+1. The Roskomnadzor notification was submitted through ESIA on 2026-10-13. The later
+   registry inclusion for Шалтаев Олег Алексеевич is recorded under No. 10-26-011557,
+   Order No. 249 of 11 November 2026, based on Owner-supplied evidence.
+   [Public operator registry record](https://pd.rkn.gov.ru/operators-registry/operators-list/?id=10-26-011557)
 2. `support@omaverstas.com` is operational, with `privacy@omaverstas.com` delivered into the same
    monitored mailbox. Inbound SMTP, IMAPS, authenticated submission through the dedicated
    Mailganer relay and independent mailbox backup have been verified. Mailganer remains the

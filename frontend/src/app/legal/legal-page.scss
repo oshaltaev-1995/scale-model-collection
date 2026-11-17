@@ -1,5 +1,6 @@
 :host {
   display: block;
+  min-width: 0;
   width: min(100%, 72rem);
 }
 
@@ -11,6 +12,7 @@
   color: var(--smc-text);
   line-height: 1.7;
   margin-inline: auto;
+  overflow-wrap: anywhere;
   padding: clamp(1.4rem, 4vw, 4rem);
 }
 
@@ -91,6 +93,10 @@ p {
   .legal-document {
     border-radius: var(--smc-radius-lg);
     padding: 1.2rem;
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 7.75vw, 2rem);
   }
 
   .contact-channel {

@@ -128,9 +128,12 @@ registration order.
 
 `ClosedAlphaInvitation` is a single-use enrollment record containing only a domain-separated HMAC
 of a normalized email, optional accepted User reference, acceptance/revocation timestamps and
-ordinary creation/update timestamps. It stores neither the email nor an invitation secret. New
-production registration consumes one active invitation transactionally; uninvited and duplicate
-attempts keep the same generic response.
+ordinary creation/update timestamps. It stores neither the email nor an invitation secret.
+Invite-only registration requires and transactionally consumes one active invitation. With
+open admission, verification and ordinary participation still apply and a matching active
+invitation is consumed when participation enforcement is enabled. Registration responses stay
+generic. The default Collection is private and public-profile publication requires distinct
+consent. Terms acceptance and privacy-policy acknowledgement use separate versioned records.
 
 ## 4.1 PublicProfile (Platform P4.1)
 

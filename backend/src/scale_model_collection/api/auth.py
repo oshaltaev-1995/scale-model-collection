@@ -26,7 +26,12 @@ from scale_model_collection.auth import (
 )
 from scale_model_collection.closed_alpha import invitation_email_digest
 from scale_model_collection.collection_domain import collection_slug_base
-from scale_model_collection.legal import PRIVACY_POLICY_VERSION, TERMS_VERSION
+from scale_model_collection.legal import (
+    PRIVACY_POLICY_VERSION,
+    TERMS_VERSION,
+    CurrentPrivacyPolicyVersion,
+    CurrentTermsVersion,
+)
 from scale_model_collection.models import (
     ClosedAlphaInvitation,
     Collection,
@@ -58,9 +63,9 @@ class RegisterRequest(BaseModel):
     password: SecretStr
     preferred_locale: Literal["en", "ru"] = "en"
     preferred_currency: str = Field(default="EUR", min_length=3, max_length=3)
-    terms_version: Literal["2026-10-17"]
+    terms_version: CurrentTermsVersion
     accept_terms: Literal[True]
-    privacy_policy_version: Literal["2026-11-10"]
+    privacy_policy_version: CurrentPrivacyPolicyVersion
     acknowledge_privacy_policy: Literal[True]
 
 
@@ -172,7 +177,7 @@ async def register(
             ).scalar_one_or_none()
             if existing is None:
                 invitation = None
-                if settings.closed_alpha_enforced:
+                if settings.closed_alpha_enforced or settings.registration_invite_only:
                     invitation = (
                         await session.execute(
                             select(ClosedAlphaInvitation)
@@ -185,8 +190,8 @@ async def register(
                             .with_for_update()
                         )
                     ).scalar_one_or_none()
-                    if invitation is None:
-                        return StatusResponse(code="AUTH_REGISTRATION_ACCEPTED")
+                if settings.registration_invite_only and invitation is None:
+                    return StatusResponse(code="AUTH_REGISTRATION_ACCEPTED")
                 user_id = uuid4()
                 collection_id = uuid4()
                 user = User(

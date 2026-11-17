@@ -1,9 +1,13 @@
 """Versioned public legal-document and dissemination-consent contracts."""
 
 from collections.abc import Iterable
+from typing import Final, Literal
 
-TERMS_VERSION = "2026-10-17"
-PRIVACY_POLICY_VERSION = "2026-11-10"
+type CurrentTermsVersion = Literal["2026-11-17"]
+type CurrentPrivacyPolicyVersion = Literal["2026-11-17"]
+
+TERMS_VERSION: Final[CurrentTermsVersion] = "2026-11-17"
+PRIVACY_POLICY_VERSION: Final[CurrentPrivacyPolicyVersion] = "2026-11-17"
 PUBLIC_PROFILE_CONSENT_VERSION = "2026-10-17"
 
 PUBLIC_PROFILE_REQUIRED_FIELDS = frozenset({"handle", "display_name"})

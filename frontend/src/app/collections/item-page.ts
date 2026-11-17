@@ -10,10 +10,21 @@ import {
   OnInit,
   signal,
   untracked,
+  WritableSignal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { combineLatest, finalize, firstValueFrom, forkJoin, Observable, Subscription } from 'rxjs';
+import {
+  catchError,
+  combineLatest,
+  finalize,
+  firstValueFrom,
+  forkJoin,
+  map,
+  Observable,
+  of,
+  Subscription,
+} from 'rxjs';
 
 import {
   Category,
@@ -159,6 +170,19 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly photoManagement = signal(false);
   protected readonly actionMenuOpen = signal(false);
   protected readonly unsavedDialogOpen = signal(false);
+  protected readonly unsavedNavigation = signal(false);
+  protected readonly unsavedSaving = signal(false);
+  protected readonly unsavedSaveError = signal('');
+  protected readonly unsavedSaveBlocked = computed(
+    () =>
+      this.unsavedSaving() ||
+      this.saving() ||
+      this.acquisitionPending() ||
+      this.packagingPending() ||
+      this.tagsPending() ||
+      this.characteristicsPending() ||
+      (this.publicPhotoDirty() && (this.publicPhotoLoading() || this.mediaDialogBusy())),
+  );
   protected readonly dialog = signal<ItemDialog>(null);
   protected readonly removeStep = signal<RemoveStep>('choice');
   protected readonly categories = signal<Category[]>([]);
@@ -566,6 +590,10 @@ export class ItemPage implements OnInit, OnDestroy {
     this.dialog.set(null);
     this.removeStep.set('choice');
     this.unsavedDialogOpen.set(false);
+    this.unsavedNavigation.set(false);
+    this.unsavedSaving.set(false);
+    this.unsavedSaveError.set('');
+    this.unsavedDialogReturnFocus = null;
     this.pendingLeaveResolver?.(true);
     this.pendingLeaveResolver = undefined;
     this.pendingDiscardAction = undefined;
@@ -673,7 +701,6 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   canDeactivate(): boolean | Promise<boolean> {
-    if (!this.hasDirtyDrafts()) return true;
     if (this.pendingLeaveResolver) {
       return new Promise((resolve) => {
         const previous = this.pendingLeaveResolver!;
@@ -683,6 +710,8 @@ export class ItemPage implements OnInit, OnDestroy {
         };
       });
     }
+    if (!this.hasDirtyDrafts()) return true;
+    this.unsavedNavigation.set(true);
     this.openUnsavedDialog();
     return new Promise((resolve) => (this.pendingLeaveResolver = resolve));
   }
@@ -695,13 +724,16 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected hasDirtyDrafts(): boolean {
+    return this.publicPhotoDirty() || this.hasEditorDrafts();
+  }
+
+  private hasEditorDrafts(): boolean {
     return (
-      this.editing() &&
-      (this.sectionDirty('overview') ||
-        this.sectionDirty('acquisition') ||
-        this.sectionDirty('packaging') ||
-        this.sectionDirty('tags') ||
-        this.sectionDirty('characteristics'))
+      this.sectionDirty('overview') ||
+      this.sectionDirty('acquisition') ||
+      this.sectionDirty('packaging') ||
+      this.sectionDirty('tags') ||
+      this.sectionDirty('characteristics')
     );
   }
 
@@ -727,40 +759,129 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected stayOnItem(): void {
+    if (this.unsavedSaving()) return;
     const itemId = this.routeItemId;
     const generation = this.itemEpisodeGeneration;
-    const resolver = this.pendingLeaveResolver;
-    this.pendingLeaveResolver = undefined;
-    this.pendingDiscardAction = undefined;
-    this.unsavedDialogOpen.set(false);
-    resolver?.(false);
+    const previousFocus = this.unsavedDialogReturnFocus;
+    this.closeUnsavedDialog(false);
     setTimeout(() => {
-      if (this.isCurrentEpisode(itemId, generation)) this.unsavedDialogReturnFocus?.focus();
+      if (!this.isCurrentEpisode(itemId, generation) || this.unsavedDialogOpen()) return;
+      const fallback = this.photoManagement()
+        ? this.document.querySelector<HTMLElement>('[data-media-dialog-focus]')
+        : this.document.getElementById('item-action-trigger');
+      (previousFocus?.isConnected && previousFocus !== this.document.body
+        ? previousFocus
+        : fallback
+      )?.focus();
     });
   }
 
   protected discardUnsavedChanges(): void {
-    const resolver = this.pendingLeaveResolver;
-    const action = this.pendingDiscardAction;
-    this.pendingLeaveResolver = undefined;
-    this.pendingDiscardAction = undefined;
-    this.unsavedDialogOpen.set(false);
-    action?.();
-    resolver?.(true);
+    if (this.unsavedSaving()) return;
+    if (this.unsavedNavigation()) {
+      const state = this.publicPhotoState();
+      if (state && this.publicPhotoDirty()) {
+        this.adoptPublicPhotoState(state);
+        this.publicPhotoError.set('');
+        this.publicPhotoStatus.set('');
+        this.publicPhotoConflict.set(false);
+      }
+      if (this.editing()) this.finishCancelEdit();
+    } else {
+      this.pendingDiscardAction?.();
+    }
+    this.closeUnsavedDialog(true);
+  }
+
+  protected async saveUnsavedChangesAndLeave(): Promise<void> {
+    if (!this.pendingLeaveResolver || this.unsavedSaveBlocked()) return;
+    const itemId = this.routeItemId;
+    const generation = this.itemEpisodeGeneration;
+    const fail = (message?: string) => {
+      if (!this.isCurrentEpisode(itemId, generation)) return;
+      this.unsavedSaveError.set(
+        message ||
+          $localize`:@@unsavedSaveError:Some changes could not be saved. Review the remaining changes and try again.`,
+      );
+    };
+    this.unsavedSaving.set(true);
+    this.unsavedSaveError.set('');
+    try {
+      // The photo endpoint checks the item version held by the selection. Save it
+      // before an overview write advances that version.
+      if (this.publicPhotoDirty() && !(await this.savePublicPhotos())) {
+        fail(this.publicPhotoError());
+        return;
+      }
+      const sections = [
+        ['overview', () => this.saveOverview(), this.error],
+        ['acquisition', () => this.saveAcquisition(), this.acquisitionError],
+        ['packaging', () => this.savePackaging(), this.packagingError],
+        ['tags', () => this.saveTags(), this.tagsError],
+        ['characteristics', () => this.saveCharacteristics(), this.characteristicsError],
+      ] as const;
+      for (const [section, save, error] of sections) {
+        if (!this.isCurrentEpisode(itemId, generation)) return;
+        if (this.sectionDirty(section) && !(await save())) {
+          fail(error());
+          return;
+        }
+      }
+      if (!this.isCurrentEpisode(itemId, generation)) return;
+      if (this.hasDirtyDrafts()) {
+        fail();
+        return;
+      }
+      this.closeUnsavedDialog(true);
+    } finally {
+      if (this.isCurrentEpisode(itemId, generation)) this.unsavedSaving.set(false);
+    }
   }
 
   private openUnsavedDialog(discardAction?: () => void): void {
-    const itemId = this.routeItemId;
-    const generation = this.itemEpisodeGeneration;
     this.unsavedDialogReturnFocus =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      this.document.activeElement instanceof HTMLElement ? this.document.activeElement : null;
     this.pendingDiscardAction = discardAction;
     this.unsavedDialogOpen.set(true);
-    setTimeout(() => {
-      if (this.isCurrentEpisode(itemId, generation)) {
-        document.querySelector<HTMLElement>('[data-unsaved-stay]')?.focus();
-      }
-    });
+  }
+
+  private closeUnsavedDialog(leave: boolean): void {
+    const resolver = this.pendingLeaveResolver;
+    this.pendingLeaveResolver = undefined;
+    this.pendingDiscardAction = undefined;
+    this.unsavedDialogReturnFocus = null;
+    this.unsavedNavigation.set(false);
+    this.unsavedDialogOpen.set(false);
+    this.unsavedSaveError.set('');
+    resolver?.(leave);
+  }
+
+  private persistItemDraft<T>(
+    itemId: string,
+    pending: WritableSignal<boolean>,
+    request: Observable<T>,
+    saved: (result: T) => void,
+    failed: (reason: unknown) => void,
+  ): Promise<boolean> {
+    const generation = this.itemEpisodeGeneration;
+    pending.set(true);
+    return firstValueFrom(
+      request.pipe(
+        map((result) => {
+          if (!this.isCurrentEpisode(itemId, generation)) return false;
+          saved(result);
+          return true;
+        }),
+        catchError((reason: unknown) => {
+          if (this.isCurrentEpisode(itemId, generation)) failed(reason);
+          return of(false);
+        }),
+        finalize(() => {
+          if (this.isCurrentEpisode(itemId, generation)) pending.set(false);
+        }),
+      ),
+      { defaultValue: false },
+    );
   }
 
   private captureDraftBaselines(): void {
@@ -2101,6 +2222,10 @@ export class ItemPage implements OnInit, OnDestroy {
     const item = this.item();
     if (!item || files.length === 0 || this.uploading()) return;
     const generation = this.itemEpisodeGeneration;
+    // Disabling the focused file input for upload would otherwise leave focus
+    // on the document body as soon as the native chooser returns.
+    const focusDialog = this.photoManagement() && input.isConnected;
+    if (focusDialog) input.closest<HTMLElement>('[role="dialog"]')?.focus({ preventScroll: true });
     this.uploading.set(true);
     this.clearMediaFeedback();
     let completed = 0;
@@ -2143,8 +2268,27 @@ export class ItemPage implements OnInit, OnDestroy {
         this.refreshMedia(item.id);
       }
     } finally {
-      if (this.isCurrentEpisode(item.id, generation)) this.uploading.set(false);
       input.value = '';
+      if (this.isCurrentEpisode(item.id, generation)) {
+        this.uploading.set(false);
+        if (focusDialog) {
+          requestAnimationFrame(() => {
+            if (!this.isCurrentEpisode(item.id, generation) || !this.photoManagement()) return;
+            const dialog = input.closest('[role="dialog"]');
+            const focus = this.document.activeElement;
+            if (
+              dialog &&
+              (focus === dialog || focus === this.document.body) &&
+              !this.unsavedDialogOpen()
+            ) {
+              const next = input.disabled
+                ? dialog.querySelector<HTMLButtonElement>('[data-media-dialog-focus]')
+                : input;
+              next?.focus({ preventScroll: true });
+            }
+          });
+        }
+      }
     }
   }
 
@@ -2904,7 +3048,7 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected cancelEdit(): void {
-    if (this.hasDirtyDrafts()) {
+    if (this.hasEditorDrafts()) {
       this.openUnsavedDialog(() => this.finishCancelEdit());
       return;
     }
@@ -2948,7 +3092,7 @@ export class ItemPage implements OnInit, OnDestroy {
       session === this.editSession &&
       this.editingFromMenu &&
       this.editSection() === section &&
-      !this.hasDirtyDrafts()
+      !this.hasEditorDrafts()
     ) {
       this.finishEdit();
       return true;
@@ -2992,43 +3136,34 @@ export class ItemPage implements OnInit, OnDestroy {
     this.finishMenuEdit('tags');
   }
 
-  protected saveTags(): void {
+  protected saveTags(): Promise<boolean> | false {
     const item = this.item();
-    if (!item || this.tagsPending()) return;
-    const generation = this.itemEpisodeGeneration;
+    if (!item || this.tagsPending()) return false;
     const editSession = this.editSession;
-    this.tagsPending.set(true);
     this.tagsError.set('');
     this.tagsStatus.set('');
-    this.api
-      .replaceItemTags(item.id, { tag_ids: this.tagDraftIds() })
-      .pipe(
-        finalize(() => {
-          if (this.isCurrentEpisode(item.id, generation)) this.tagsPending.set(false);
-        }),
-      )
-      .subscribe({
-        next: (assigned) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.assignedTags.set(assigned);
-          const ids = assigned.map((tag) => tag.id);
-          this.persistedTagIds.set(ids);
-          this.tagDraftIds.set([...ids]);
-          this.tagsBaseline = this.tagsSnapshot();
-          this.refreshTagDefinitions();
-          const message = $localize`:@@tagsSaved:Tags saved.`;
-          if (this.finishMenuEdit('tags', editSession)) {
-            this.showSaved(message);
-          } else {
-            this.tagsStatus.set(message);
-          }
-        },
-        error: () => {
-          if (this.isCurrentEpisode(item.id, generation)) {
-            this.tagsError.set($localize`:@@tagsSaveError:Could not save Tags.`);
-          }
-        },
-      });
+    return this.persistItemDraft(
+      item.id,
+      this.tagsPending,
+      this.api.replaceItemTags(item.id, { tag_ids: this.tagDraftIds() }),
+      (assigned) => {
+        this.assignedTags.set(assigned);
+        const ids = assigned.map((tag) => tag.id);
+        this.persistedTagIds.set(ids);
+        this.tagDraftIds.set([...ids]);
+        this.tagsBaseline = this.tagsSnapshot();
+        this.refreshTagDefinitions();
+        const message = $localize`:@@tagsSaved:Tags saved.`;
+        if (this.finishMenuEdit('tags', editSession)) {
+          this.showSaved(message);
+        } else {
+          this.tagsStatus.set(message);
+        }
+      },
+      () => {
+        this.tagsError.set($localize`:@@tagsSaveError:Could not save Tags.`);
+      },
+    );
   }
 
   protected createTag(): void {
@@ -3410,7 +3545,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.publicPhotoStatus.set('');
   }
 
-  protected savePublicPhotos(): void {
+  protected savePublicPhotos(): Promise<boolean> | false {
     const item = this.item();
     const state = this.publicPhotoState();
     if (
@@ -3421,36 +3556,28 @@ export class ItemPage implements OnInit, OnDestroy {
       this.mediaDialogBusy() ||
       this.publicPhotoConflict()
     )
-      return;
-    const generation = this.itemEpisodeGeneration;
-    this.publicPhotoPending.set(true);
+      return false;
     this.publicPhotoError.set('');
     this.publicPhotoStatus.set('');
-    this.api
-      .setItemPublicPhotos(item.id, state, this.publicPhotoIds(), this.publicPhotoCover())
-      .pipe(
-        finalize(() => {
-          if (this.isCurrentEpisode(item.id, generation)) this.publicPhotoPending.set(false);
-        }),
-      )
-      .subscribe({
-        next: (saved) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.adoptPublicPhotoState(saved);
-          this.publicPhotoStatus.set($localize`:@@publicPhotoSaved:Public photo selection saved.`);
-        },
-        error: (error: unknown) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          const conflict =
-            error instanceof HttpErrorResponse && (error.status === 409 || error.status === 422);
-          this.publicPhotoConflict.set(conflict);
-          this.publicPhotoError.set(
-            conflict
-              ? $localize`:@@publicPhotoConflict:The model or its photos changed. Refresh the selection before saving.`
-              : $localize`:@@publicPhotoSaveError:Could not save your selection. Your choices are still here.`,
-          );
-        },
-      });
+    return this.persistItemDraft(
+      item.id,
+      this.publicPhotoPending,
+      this.api.setItemPublicPhotos(item.id, state, this.publicPhotoIds(), this.publicPhotoCover()),
+      (saved) => {
+        this.adoptPublicPhotoState(saved);
+        this.publicPhotoStatus.set($localize`:@@publicPhotoSaved:Public photo selection saved.`);
+      },
+      (error: unknown) => {
+        const conflict =
+          error instanceof HttpErrorResponse && (error.status === 409 || error.status === 422);
+        this.publicPhotoConflict.set(conflict);
+        this.publicPhotoError.set(
+          conflict
+            ? $localize`:@@publicPhotoConflict:The model or its photos changed. Refresh the selection before saving.`
+            : $localize`:@@publicPhotoSaveError:Could not save your selection. Your choices are still here.`,
+        );
+      },
+    );
   }
 
   protected refreshPublicPhotoSelection(): void {
@@ -3603,11 +3730,10 @@ export class ItemPage implements OnInit, OnDestroy {
     });
   }
 
-  protected saveOverview(): void {
+  protected saveOverview(): Promise<boolean> | false {
     const item = this.item();
     const draft = this.draft();
-    if (!item || !draft || this.saving()) return;
-    const generation = this.itemEpisodeGeneration;
+    if (!item || !draft || this.saving()) return false;
     const editSession = this.editSession;
     const production_date = this.historicalDate(
       this.productionPrecision,
@@ -3619,19 +3745,20 @@ export class ItemPage implements OnInit, OnDestroy {
       this.error.set(
         $localize`:@@productionDateValidation:Complete the production date for the selected precision.`,
       );
-      this.focusEditorControl('productionStart');
-      return;
+      if (!this.unsavedDialogOpen()) this.focusEditorControl('productionStart');
+      return false;
     }
     if (!draft.name.trim()) {
       this.error.set($localize`:@@itemNameValidation:Enter an item name.`);
-      this.focusEditorControl('name');
-      return;
+      if (!this.unsavedDialogOpen()) this.focusEditorControl('name');
+      return false;
     }
     const submittedSnapshot = this.overviewSnapshot();
     this.clearMessages();
-    this.saving.set(true);
-    this.api
-      .updateItem(item.id, {
+    return this.persistItemDraft(
+      item.id,
+      this.saving,
+      this.api.updateItem(item.id, {
         name: draft.name,
         vehicle_type: draft.vehicle_type,
         prototype_brand: draft.prototype_brand,
@@ -3649,64 +3776,52 @@ export class ItemPage implements OnInit, OnDestroy {
         category_id: draft.category_id,
         description: draft.description,
         private_notes: draft.private_notes,
-      })
-      .pipe(
-        finalize(() => {
-          if (this.isCurrentEpisode(item.id, generation)) this.saving.set(false);
-        }),
-      )
-      .subscribe({
-        next: (updated) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          const hasNewerDraft = this.overviewSnapshot() !== submittedSnapshot;
-          const newerDraft = this.draft();
-          const newerProduction = {
-            precision: this.productionPrecision,
-            start: this.productionStart,
-            end: this.productionEnd,
-            display: this.productionDisplay,
-          };
-          this.item.set(updated);
-          const savedProduction = {
-            precision: updated.production_date?.precision ?? '',
-            start: updated.production_date?.start ?? '',
-            end: updated.production_date?.end ?? '',
-            display: updated.production_date?.display_text ?? '',
-          };
-          this.overviewBaseline = this.overviewSnapshotFor(updated, savedProduction);
-          if (hasNewerDraft && newerDraft) {
-            Object.assign(newerDraft, this.mergeOverviewDraft(updated, newerDraft));
-            this.productionPrecision = newerProduction.precision;
-            this.productionStart = newerProduction.start;
-            this.productionEnd = newerProduction.end;
-            this.productionDisplay = newerProduction.display;
-          } else {
-            this.draft.set(structuredClone(updated));
-            this.productionPrecision = savedProduction.precision;
-            this.productionStart = savedProduction.start;
-            this.productionEnd = savedProduction.end;
-            this.productionDisplay = savedProduction.display;
-          }
-          this.showSaved($localize`:@@overviewSaved:Overview saved.`);
-          this.finishMenuEdit('overview', editSession);
-          this.clearAddedNotice(item.id);
-        },
-        error: (reason: unknown) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.error.set(
-            this.validationMessage(
-              reason,
-              $localize`:@@overviewSaveError:Could not save overview.`,
-            ),
-          );
-        },
-      });
+      }),
+      (updated) => {
+        const hasNewerDraft = this.overviewSnapshot() !== submittedSnapshot;
+        const newerDraft = this.draft();
+        const newerProduction = {
+          precision: this.productionPrecision,
+          start: this.productionStart,
+          end: this.productionEnd,
+          display: this.productionDisplay,
+        };
+        this.item.set(updated);
+        const savedProduction = {
+          precision: updated.production_date?.precision ?? '',
+          start: updated.production_date?.start ?? '',
+          end: updated.production_date?.end ?? '',
+          display: updated.production_date?.display_text ?? '',
+        };
+        this.overviewBaseline = this.overviewSnapshotFor(updated, savedProduction);
+        if (hasNewerDraft && newerDraft) {
+          Object.assign(newerDraft, this.mergeOverviewDraft(updated, newerDraft));
+          this.productionPrecision = newerProduction.precision;
+          this.productionStart = newerProduction.start;
+          this.productionEnd = newerProduction.end;
+          this.productionDisplay = newerProduction.display;
+        } else {
+          this.draft.set(structuredClone(updated));
+          this.productionPrecision = savedProduction.precision;
+          this.productionStart = savedProduction.start;
+          this.productionEnd = savedProduction.end;
+          this.productionDisplay = savedProduction.display;
+        }
+        this.showSaved($localize`:@@overviewSaved:Overview saved.`);
+        this.finishMenuEdit('overview', editSession);
+        this.clearAddedNotice(item.id);
+      },
+      (reason: unknown) => {
+        this.error.set(
+          this.validationMessage(reason, $localize`:@@overviewSaveError:Could not save overview.`),
+        );
+      },
+    );
   }
 
-  protected saveCharacteristics(): void {
+  protected saveCharacteristics(): Promise<boolean> | false {
     const item = this.item();
-    if (!item || this.characteristicsPending()) return;
-    const generation = this.itemEpisodeGeneration;
+    if (!item || this.characteristicsPending()) return false;
     const values: CharacteristicValue[] = this.definitions()
       .filter((definition) => definition.is_active)
       .filter((definition) => {
@@ -3730,39 +3845,28 @@ export class ItemPage implements OnInit, OnDestroy {
       });
     const submittedSnapshot = this.characteristicsSnapshot();
     this.characteristicsError.set('');
-    this.characteristicsPending.set(true);
-    this.api
-      .putValues(item.id, values)
-      .pipe(
-        finalize(() => {
-          if (this.isCurrentEpisode(item.id, generation)) this.characteristicsPending.set(false);
-        }),
-      )
-      .subscribe({
-        next: (rows) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          const hasNewerDraft = this.characteristicsSnapshot() !== submittedSnapshot;
-          const authoritative = Object.fromEntries(
-            rows.map((row) => [row.definition_id, row.value]),
-          );
-          this.applyCharacteristicValues(rows, !hasNewerDraft);
-          this.characteristicsBaseline = stableSnapshot(authoritative);
-          this.showSaved($localize`:@@characteristicsSaved:Characteristics saved.`);
-        },
-        error: () => {
-          if (this.isCurrentEpisode(item.id, generation)) {
-            this.characteristicsError.set(
-              $localize`:@@characteristicsSaveError:Could not save characteristics.`,
-            );
-          }
-        },
-      });
+    return this.persistItemDraft(
+      item.id,
+      this.characteristicsPending,
+      this.api.putValues(item.id, values),
+      (rows) => {
+        const hasNewerDraft = this.characteristicsSnapshot() !== submittedSnapshot;
+        const authoritative = Object.fromEntries(rows.map((row) => [row.definition_id, row.value]));
+        this.applyCharacteristicValues(rows, !hasNewerDraft);
+        this.characteristicsBaseline = stableSnapshot(authoritative);
+        this.showSaved($localize`:@@characteristicsSaved:Characteristics saved.`);
+      },
+      () => {
+        this.characteristicsError.set(
+          $localize`:@@characteristicsSaveError:Could not save characteristics.`,
+        );
+      },
+    );
   }
 
-  protected saveAcquisition(): void {
+  protected saveAcquisition(): Promise<boolean> | false {
     const item = this.item();
-    if (!item || this.acquisitionPending()) return;
-    const generation = this.itemEpisodeGeneration;
+    if (!item || this.acquisitionPending()) return false;
     const editSession = this.editSession;
     const date = this.historicalDate(
       this.acquisitionPrecision,
@@ -3774,19 +3878,19 @@ export class ItemPage implements OnInit, OnDestroy {
       this.acquisitionError.set(
         $localize`:@@acquisitionDateValidation:Complete the acquisition date.`,
       );
-      return;
+      return false;
     }
     if (Boolean(this.acquisitionPrice) !== Boolean(this.acquisitionCurrency.trim())) {
       this.acquisitionError.set(
         $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
       );
-      return;
+      return false;
     }
     if (this.acquisitionCurrency && !/^[A-Za-z]{3}$/.test(this.acquisitionCurrency.trim())) {
       this.acquisitionError.set(
         $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
       );
-      return;
+      return false;
     }
     this.acquisitionError.set('');
     const input: AcquisitionInput = {
@@ -3799,43 +3903,35 @@ export class ItemPage implements OnInit, OnDestroy {
       notes: this.acquisitionNotes || null,
     };
     const submittedSnapshot = this.acquisitionSnapshot();
-    this.acquisitionPending.set(true);
-    this.api
-      .putAcquisition(item.id, input)
-      .pipe(
-        finalize(() => {
-          if (this.isCurrentEpisode(item.id, generation)) this.acquisitionPending.set(false);
-        }),
-      )
-      .subscribe({
-        next: (row) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          const hasNewerDraft = this.acquisitionSnapshot() !== submittedSnapshot;
-          const newerDraft = this.acquisitionDraftState();
-          this.acquisition.set(row);
-          this.applyAcquisitionDraft(row);
-          this.acquisitionBaseline = this.acquisitionSnapshot();
-          if (hasNewerDraft) this.restoreAcquisitionDraft(newerDraft);
-          this.loadTimeline(item.id);
-          this.showSaved($localize`:@@acquisitionSaved:Acquisition saved.`);
-          this.finishMenuEdit('acquisition', editSession);
-        },
-        error: (reason: unknown) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.acquisitionError.set(
-            this.validationMessage(
-              reason,
-              $localize`:@@acquisitionSaveError:Could not save acquisition.`,
-            ),
-          );
-        },
-      });
+    return this.persistItemDraft(
+      item.id,
+      this.acquisitionPending,
+      this.api.putAcquisition(item.id, input),
+      (row) => {
+        const hasNewerDraft = this.acquisitionSnapshot() !== submittedSnapshot;
+        const newerDraft = this.acquisitionDraftState();
+        this.acquisition.set(row);
+        this.applyAcquisitionDraft(row);
+        this.acquisitionBaseline = this.acquisitionSnapshot();
+        if (hasNewerDraft) this.restoreAcquisitionDraft(newerDraft);
+        this.loadTimeline(item.id);
+        this.showSaved($localize`:@@acquisitionSaved:Acquisition saved.`);
+        this.finishMenuEdit('acquisition', editSession);
+      },
+      (reason: unknown) => {
+        this.acquisitionError.set(
+          this.validationMessage(
+            reason,
+            $localize`:@@acquisitionSaveError:Could not save acquisition.`,
+          ),
+        );
+      },
+    );
   }
 
-  protected savePackaging(): void {
+  protected savePackaging(): Promise<boolean> | false {
     const item = this.item();
-    if (!item || this.packagingPending()) return;
-    const generation = this.itemEpisodeGeneration;
+    if (!item || this.packagingPending()) return false;
     const editSession = this.editSession;
     const acquiredDate = this.historicalDate(
       this.packagingPrecision,
@@ -3847,22 +3943,21 @@ export class ItemPage implements OnInit, OnDestroy {
       this.packagingError.set(
         $localize`:@@packagingDateValidation:Complete the packaging acquisition date.`,
       );
-      return;
+      return false;
     }
     if (Boolean(this.packagingPrice) !== Boolean(this.packagingCurrency.trim())) {
       this.packagingError.set(
         $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
       );
-      return;
+      return false;
     }
     if (this.packagingCurrency && !/^[A-Za-z]{3}$/.test(this.packagingCurrency.trim())) {
       this.packagingError.set(
         $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
       );
-      return;
+      return false;
     }
     this.packagingError.set('');
-    this.packagingPending.set(true);
     const input: PackagingInput = {
       presence: this.packagingPresence,
       kind: this.packagingPresence === 'present' ? this.packagingKind : 'unknown',
@@ -3879,39 +3974,34 @@ export class ItemPage implements OnInit, OnDestroy {
     const operation = this.packagingEditId
       ? this.api.correctPackaging(item.id, this.packagingEditId, input)
       : this.api.createPackaging(item.id, input);
-    operation
-      .pipe(
-        finalize(() => {
-          if (this.isCurrentEpisode(item.id, generation)) this.packagingPending.set(false);
-        }),
-      )
-      .subscribe({
-        next: (row) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          const hasNewerDraft = this.packagingSnapshot() !== submittedSnapshot;
-          const newerDraft = this.packagingDraftState();
-          this.applyPackagingRecords([
-            row,
-            ...this.packagingRecords().filter((candidate) => candidate.id !== row.id),
-          ]);
-          this.resetPackagingForm();
-          this.packagingBaseline = this.packagingSnapshot();
-          if (hasNewerDraft) this.restorePackagingDraft(newerDraft);
-          this.refreshPackaging(item.id);
-          this.loadTimeline(item.id);
-          this.showSaved($localize`:@@packagingSaved:Packaging history saved.`);
-          this.finishMenuEdit('packaging', editSession);
-        },
-        error: (reason: unknown) => {
-          if (!this.isCurrentEpisode(item.id, generation)) return;
-          this.packagingError.set(
-            this.validationMessage(
-              reason,
-              $localize`:@@packagingSaveError:Could not save packaging.`,
-            ),
-          );
-        },
-      });
+    return this.persistItemDraft(
+      item.id,
+      this.packagingPending,
+      operation,
+      (row) => {
+        const hasNewerDraft = this.packagingSnapshot() !== submittedSnapshot;
+        const newerDraft = this.packagingDraftState();
+        this.applyPackagingRecords([
+          row,
+          ...this.packagingRecords().filter((candidate) => candidate.id !== row.id),
+        ]);
+        this.resetPackagingForm();
+        this.packagingBaseline = this.packagingSnapshot();
+        if (hasNewerDraft) this.restorePackagingDraft(newerDraft);
+        this.refreshPackaging(item.id);
+        this.loadTimeline(item.id);
+        this.showSaved($localize`:@@packagingSaved:Packaging history saved.`);
+        this.finishMenuEdit('packaging', editSession);
+      },
+      (reason: unknown) => {
+        this.packagingError.set(
+          this.validationMessage(
+            reason,
+            $localize`:@@packagingSaveError:Could not save packaging.`,
+          ),
+        );
+      },
+    );
   }
 
   protected voidPackaging(row: PackagingRecord): void {

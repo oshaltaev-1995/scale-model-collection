@@ -141,7 +141,7 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
     })
     .toBe('personal');
   await expect(page.locator('.manage-card img')).toBeVisible({ timeout: 90_000 });
-  await page.getByRole('button', { name: 'Done managing' }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   await expectLoadedImage(page.locator('.media-hero'));
 
   const personalDetail = await ownerProjection(context, 'detail');
@@ -173,7 +173,7 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
       timeout: 30_000,
     })
     .toBe('catalogue');
-  await page.getByRole('button', { name: 'Done managing' }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(page.getByText('From Catalogue', { exact: true })).toBeVisible();
   await expectLoadedImage(page.locator('.media-hero'));
   await page.setViewportSize({ width: 390, height: 844 });
@@ -300,7 +300,7 @@ test('ordinary owner sees Catalogue fallback, private priority, failure, and res
   await expect
     .poll(async () => (await ownerProjection(context, 'detail')).display_image?.source)
     .toBe('catalogue');
-  await page.getByRole('button', { name: 'Done managing' }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
 
   const admin = await browser.newContext();
   try {

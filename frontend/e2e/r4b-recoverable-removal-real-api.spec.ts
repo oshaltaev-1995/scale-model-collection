@@ -38,7 +38,7 @@ test('collector removes a mistaken entry, restores it, and stale generation stay
   const beforeRemoval = await waitForPersonalPhoto(context, itemId);
   const originalMediaId = String(beforeRemoval['primary_media_id']);
   const originalBytes = await personalMediaBytes(context, originalMediaId);
-  await page.getByRole('button', { name: 'Done managing' }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   const itemActions = page.getByRole('button', { name: 'More item actions' });
   await itemActions.click();
   await page.getByRole('button', { name: 'Remove model', exact: true }).click();

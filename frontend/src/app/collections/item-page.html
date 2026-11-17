@@ -286,6 +286,9 @@
       </div>
 
       <div class="item-summary">
+        @if (publicPhotoDirty() && !photoManagement()) {
+          <p class="operation-status" role="status" i18n="@@unsavedChanges">Unsaved changes</p>
+        }
         <div class="item-summary-heading">
           <p class="eyebrow" i18n="@@collectionItemEyebrow">Collection item</p>
           @if (!current.deleted_at) {
@@ -624,9 +627,10 @@
             <div class="share-control">
               <h2 i18n="@@shareLink">Share link</h2>
               <p i18n="@@itemShareLinkDifference">
-                A share link gives unlisted read-only access to this item. It does not make the item
-                public. Private photos, prices, seller data, notes, and a private parent collection
-                stay private.
+                Anyone with this link can view the item. The link does not make the item public.
+                Personal photos, prices, purchase and seller details, private notes and a private
+                parent collection stay hidden. Turning off this link does not hide an item that is
+                public on its own.
               </p>
               @if (shareState(); as share) {
                 @if (share.active) {
@@ -2398,13 +2402,14 @@
         </details>
       }
       @if (!workspace.demo && photoManagement()) {
-        <div class="photo-management-backdrop">
+        <div class="photo-management-backdrop" [attr.inert]="unsavedDialogOpen() ? '' : null">
           <section
             appDialogFocus
             class="photo-management"
             role="dialog"
             aria-modal="true"
             aria-labelledby="photo-management-title"
+            tabindex="-1"
             [attr.aria-busy]="mediaDialogBusy() || mediaLoading() || publicPhotoLoading()"
           >
             <div class="dialog-heading">
@@ -2416,9 +2421,12 @@
                 (click)="closePhotoManagement()"
                 i18n="@@doneManagingPhotos"
               >
-                Done managing
+                Close
               </button>
             </div>
+            @if (publicPhotoDirty()) {
+              <p class="operation-status" role="status" i18n="@@unsavedChanges">Unsaved changes</p>
+            }
             @if (mediaActionError()) {
               <p class="operation-error media-feedback" role="alert">{{ mediaActionError() }}</p>
             }
@@ -3132,7 +3140,7 @@
 </section>
 
 @if (unsavedDialogOpen()) {
-  <div class="dialog-backdrop">
+  <div class="dialog-backdrop unsaved-backdrop">
     <section
       appDialogFocus
       class="dialog unsaved-dialog"
@@ -3142,10 +3150,19 @@
       aria-describedby="unsaved-dialog-description"
     >
       <div>
-        <h2 id="unsaved-dialog-title" i18n="@@unsavedLeaveTitle">Leave without saving?</h2>
+        <h2 id="unsaved-dialog-title">
+          @if (unsavedNavigation()) {
+            <span i18n="@@unsavedChanges">Unsaved changes</span>
+          } @else {
+            <span i18n="@@unsavedLeaveTitle">Leave without saving?</span>
+          }
+        </h2>
         <p id="unsaved-dialog-description" i18n="@@unsavedLeaveDescription">
           Changes in this item that have not been saved will be lost.
         </p>
+        @if (unsavedSaveError()) {
+          <p class="operation-error" role="alert">{{ unsavedSaveError() }}</p>
+        }
       </div>
       <div class="form-actions">
         <button
@@ -3153,11 +3170,30 @@
           data-unsaved-stay
           type="button"
           (click)="stayOnItem()"
+          [disabled]="unsavedSaving()"
           i18n="@@stayAndContinueEditing"
         >
           Stay and continue editing
         </button>
-        <button type="button" (click)="discardUnsavedChanges()" i18n="@@leaveWithoutSaving">
+        @if (unsavedNavigation()) {
+          <button
+            type="button"
+            [disabled]="unsavedSaveBlocked()"
+            (click)="saveUnsavedChangesAndLeave()"
+          >
+            @if (unsavedSaving()) {
+              <span i18n="@@savingChanges">Saving changes…</span>
+            } @else {
+              <span i18n="@@saveAndLeave">Save and leave</span>
+            }
+          </button>
+        }
+        <button
+          type="button"
+          [disabled]="unsavedSaving()"
+          (click)="discardUnsavedChanges()"
+          i18n="@@leaveWithoutSaving"
+        >
           Leave without saving
         </button>
       </div>

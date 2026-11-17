@@ -354,12 +354,13 @@
         <section class="visibility-control" aria-labelledby="collection-share-heading">
           <h3 id="collection-share-heading" tabindex="-1" i18n="@@shareLink">Share link</h3>
           <p i18n="@@shareLinkDifference">
-            A share link is unlisted bearer access. It does not make this collection public, and
-            anyone with the link can view the safe read-only page until you revoke it.
+            Anyone with this link can view the collection. Creating a link does not change whether
+            the collection is public. You can turn this link off at any time.
           </p>
           <p class="operation-status" i18n="@@collectionLiveShareWarning">
-            Active items in this collection are shared, including new items added later. Private
-            photos, prices, seller data, and notes remain private.
+            The link also shows active items you add later. It never shows personal photos, prices,
+            purchase or seller details, or private notes. Turning off the link does not hide content
+            you have made public separately.
           </p>
           @if (shareState(); as share) {
             @if (share.active) {

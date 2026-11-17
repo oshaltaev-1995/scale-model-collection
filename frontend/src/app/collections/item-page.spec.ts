@@ -31,6 +31,7 @@ import {
   CustomEvent,
   Disposition,
   ItemMedia,
+  ItemPublicPhotosState,
   PackagingRecord,
   TimelineEntry,
   Valuation,
@@ -349,8 +350,8 @@ function makeApi(
         collection_id: item.collection_id,
         image_mode: 'selected_photos',
         effectively_public: true,
-        selected_media_ids: ['media-a'],
-        cover_media_id: 'media-a',
+        selected_media_ids: withMedia ? ['media-a'] : [],
+        cover_media_id: withMedia ? 'media-a' : null,
         updated_at: item.updated_at,
       }),
     ),
@@ -865,6 +866,15 @@ interface EditorHarness {
   warnBeforeUnload(event: BeforeUnloadEvent): void;
   stayOnItem(): void;
   discardUnsavedChanges(): void;
+  saveUnsavedChangesAndLeave(): Promise<void>;
+  unsavedSaveError: () => string;
+  publicPhotoDirty: () => boolean;
+  publicPhotoIds: () => string[];
+  publicPhotoCover: () => string | null;
+  openPhotoManagement(trigger?: EventTarget | null): void;
+  closePhotoManagement(): void;
+  togglePublicPhoto(row: ItemMedia, checked: boolean): void;
+  choosePublicPhotoCover(row: ItemMedia): void;
   assignedTags: () => { id: string; name: string }[];
   tagDraftIds: () => string[];
   tagsStatus: () => string;
@@ -1828,6 +1838,137 @@ describe('ItemPage collector view and edit modes', () => {
     await expect(leaveDecision).resolves.toBe(true);
   });
 
+  it('guards a cover-only photo draft outside the editor and restores the initiating focus on Stay', async () => {
+    const published: ItemPublicPhotosState = {
+      collection_id: baseItem.collection_id,
+      image_mode: 'catalogue_only',
+      effectively_public: false,
+      selected_media_ids: [media[0].id, media[1].id],
+      cover_media_id: media[0].id,
+      updated_at: baseItem.updated_at,
+    };
+    const { fixture, api } = await render(baseItem, true, false, false, null, {
+      getItemPublicPhotos: vi.fn(() => of(published)),
+    });
+    const page = editor(fixture);
+    page.openPhotoManagement();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const settings = fixture.nativeElement.querySelector(
+      '.photo-showcase-heading a',
+    ) as HTMLAnchorElement;
+    settings.focus();
+    page.choosePublicPhotoCover(media[1]);
+    expect(page.editing()).toBe(false);
+    expect(page.publicPhotoDirty()).toBe(true);
+    const refresh = {
+      preventDefault: vi.fn(),
+      returnValue: undefined,
+    } as unknown as BeforeUnloadEvent;
+    page.warnBeforeUnload(refresh);
+    expect(refresh.preventDefault).toHaveBeenCalledOnce();
+
+    const stay = page.canDeactivate();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="alertdialog"]')).not.toBeNull();
+    page.stayOnItem();
+    fixture.detectChanges();
+    await expect(stay).resolves.toBe(false);
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(document.activeElement).toBe(settings);
+    expect(page.publicPhotoCover()).toBe(media[1].id);
+    page.closePhotoManagement();
+    page.openPhotoManagement();
+    fixture.detectChanges();
+    expect(page.publicPhotoCover()).toBe(media[1].id);
+    // Leaving the ordinary edit UI is an independent action.
+    page.startEdit();
+    page.cancelEdit();
+    expect(page.publicPhotoDirty()).toBe(true);
+
+    const discard = page.canDeactivate();
+    page.discardUnsavedChanges();
+    await expect(discard).resolves.toBe(true);
+    expect(page.publicPhotoIds()).toEqual(published.selected_media_ids);
+    expect(page.publicPhotoCover()).toBe(published.cover_media_id);
+    expect(api.setItemPublicPhotos).not.toHaveBeenCalled();
+  });
+
+  it('holds navigation until explicit saves for both the photo and item drafts succeed', async () => {
+    const savedPhoto = new Subject<ItemPublicPhotosState>();
+    const savedOverview = new Subject<CollectionItem>();
+    const { fixture, api } = await render(baseItem, true, false, false, null, {
+      setItemPublicPhotos: vi.fn(() => savedPhoto),
+      updateItem: vi.fn(() => savedOverview),
+    });
+    const page = editor(fixture);
+    page.startEdit();
+    page.draft()!.name = 'Committed collector name';
+    page.openPhotoManagement();
+    page.togglePublicPhoto(media[1], true);
+    page.choosePublicPhotoCover(media[1]);
+
+    const leave = page.canDeactivate();
+    const decision = vi.fn();
+    void Promise.resolve(leave).then(decision);
+    expect(api.setItemPublicPhotos).not.toHaveBeenCalled();
+    const save = page.saveUnsavedChangesAndLeave();
+    expect(api.setItemPublicPhotos).toHaveBeenCalledWith(
+      baseItem.id,
+      expect.objectContaining({ updated_at: baseItem.updated_at }),
+      [media[0].id, media[1].id],
+      media[1].id,
+    );
+    expect(api.updateItem).not.toHaveBeenCalled();
+    expect(decision).not.toHaveBeenCalled();
+    savedPhoto.next({
+      collection_id: baseItem.collection_id,
+      image_mode: 'selected_photos',
+      effectively_public: true,
+      selected_media_ids: [media[0].id, media[1].id],
+      cover_media_id: media[1].id,
+      updated_at: '2026-10-30T10:01:00Z',
+    });
+    await Promise.resolve();
+    expect(api.updateItem).toHaveBeenCalledWith(
+      baseItem.id,
+      expect.objectContaining({ name: 'Committed collector name' }),
+    );
+    expect(decision).not.toHaveBeenCalled();
+    savedOverview.next({ ...baseItem, name: 'Committed collector name' });
+    await save;
+    await expect(leave).resolves.toBe(true);
+    expect(page.hasDirtyDrafts()).toBe(false);
+  });
+
+  it('keeps navigation pending and preserves the photo selections on save failure', async () => {
+    const setItemPublicPhotos = vi.fn(() =>
+      throwError(() => new HttpErrorResponse({ status: 503 })),
+    );
+    const { fixture, api } = await render(baseItem, true, false, false, null, {
+      setItemPublicPhotos,
+    });
+    const page = editor(fixture);
+    page.openPhotoManagement();
+    page.togglePublicPhoto(media[1], true);
+    page.choosePublicPhotoCover(media[1]);
+    const leave = page.canDeactivate();
+    const decision = vi.fn();
+    void Promise.resolve(leave).then(decision);
+
+    await page.saveUnsavedChangesAndLeave();
+    expect(page.unsavedSaveError()).toContain('Could not save your selection.');
+    expect(page.publicPhotoDirty()).toBe(true);
+    expect(page.publicPhotoIds()).toEqual([media[0].id, media[1].id]);
+    expect(page.publicPhotoCover()).toBe(media[1].id);
+    expect(api.updateItem).not.toHaveBeenCalled();
+    expect(decision).not.toHaveBeenCalled();
+
+    page.stayOnItem();
+    await expect(leave).resolves.toBe(false);
+    expect(page.publicPhotoDirty()).toBe(true);
+  });
+
   it('warns on refresh only for a real draft and clears only the section that was saved', async () => {
     const { fixture, api } = await render(baseItem, true, true, false, acquisitionRecord);
     const page = editor(fixture);
@@ -2575,7 +2716,12 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     ).click();
     fixture.detectChanges();
     expect(api.deleteMedia).toHaveBeenCalledWith('media-a');
-    click(fixture, 'Done managing');
+    const close = fixture.nativeElement.querySelector(
+      '.photo-management [data-media-dialog-focus]',
+    ) as HTMLButtonElement;
+    expect(close.textContent?.trim()).toBe('Close');
+    close.click();
+    fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.hero-thumbnails')).not.toBeNull();
   });
 

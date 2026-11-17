@@ -32,7 +32,7 @@ app-item-page {
   }
 
   .item-workspace label,
-  .item-workspace input:not([type='checkbox'], [type='radio'], [type='color']),
+  .item-workspace input:not([type='checkbox'], [type='radio'], [type='color'], [type='file']),
   .item-workspace select,
   .item-workspace textarea {
     box-sizing: border-box;
@@ -40,7 +40,7 @@ app-item-page {
     min-width: 0;
   }
 
-  .item-workspace input:not([type='checkbox'], [type='radio'], [type='color']),
+  .item-workspace input:not([type='checkbox'], [type='radio'], [type='color'], [type='file']),
   .item-workspace select,
   .item-workspace textarea {
     width: 100%;
@@ -1163,6 +1163,7 @@ app-item-page {
     cursor: pointer;
     font-weight: 800;
     padding: 0.8rem 1rem;
+    position: relative;
     width: fit-content;
   }
 
@@ -1176,11 +1177,17 @@ app-item-page {
   }
 
   .upload-button input {
-    height: 1px;
+    block-size: 1px;
+    inline-size: 1px;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
     opacity: 0;
     overflow: hidden;
     position: absolute;
-    width: 1px;
   }
 
   .dialog-backdrop {
@@ -1205,6 +1212,10 @@ app-item-page {
     overflow-y: auto;
     padding: clamp(1rem, 3vw, 1.5rem);
     width: min(100%, 42rem);
+  }
+
+  .unsaved-backdrop {
+    z-index: 40;
   }
 
   .unsaved-dialog {

@@ -294,7 +294,7 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
     }
     await route.continue();
   });
-  await page.getByRole('button', { name: 'Done managing' }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   const viewerOpener = page.getByRole('button', { name: 'Open photo full screen' });
   await viewerOpener.click();
   const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
@@ -354,7 +354,7 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
   await expect(cards.nth(0).getByText('Primary', { exact: true })).toBeVisible();
   await expect(cards.nth(0).getByRole('combobox')).toBeFocused();
 
-  await page.getByRole('button', { name: 'Done managing' }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   const returnQuery = new URL(page.url()).search;
   await page.goto(`${russianOrigin}/items/${createdItemId}${returnQuery}`);
   await page.getByRole('button', { name: 'Добавить фотографии или управлять ими' }).click();
@@ -369,7 +369,7 @@ test('ordinary collector keeps item, draft, return context, and exact photo stat
     .getByRole('button', { name: /Удалить фотографию 1/u })
     .click();
   await expect(page.locator('.manage-card')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Завершить управление' }).click();
+  await page.getByRole('button', { name: 'Закрыть', exact: true }).click();
   await expect(page.getByText('Покажите свою модель', { exact: true })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await expectNoOverflow(page);

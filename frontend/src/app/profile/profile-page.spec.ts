@@ -40,7 +40,7 @@ describe('ProfilePage', () => {
   it('makes opt-in visibility explicit and keeps the permanent handle read-only', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Active — visible to anyone with the link.');
-    expect(root.textContent).toContain('email and private collection data are never shown');
+    expect(root.textContent).toContain('email and private information stay hidden');
     expect(root.querySelector<HTMLInputElement>('[name="handle"]')?.readOnly).toBe(true);
     expect(root.textContent).toContain('It cannot be changed later.');
     const confirmation = root.querySelector<HTMLInputElement>('[name="consentConfirmed"]');

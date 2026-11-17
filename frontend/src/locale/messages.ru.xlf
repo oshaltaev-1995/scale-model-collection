@@ -10336,16 +10336,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="shareLinkDifference" datatype="html">
-        <source> A share link is unlisted bearer access. It does not make this collection public, and anyone with the link can view the safe read-only page until you revoke it. </source>
-        <target state="final"> Ссылка даёт непубличный доступ предъявителю. Она не делает коллекцию публичной; любой обладатель ссылки сможет открыть безопасную страницу только для чтения, пока вы не отзовёте ссылку. </target>
+        <source>Anyone with this link can view the collection. Creating a link does not change whether the collection is public. You can turn this link off at any time.</source>
+        <target state="final">Коллекцию сможет посмотреть любой, у кого есть эта ссылка. Создание ссылки не меняет её публичность. Доступ по этой ссылке можно отключить в любой момент.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">245,247</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionLiveShareWarning" datatype="html">
-        <source> Active items in this collection are shared, including new items added later. Private photos, prices, seller data, and notes remain private. </source>
-        <target state="final"> По ссылке доступны активные модели в этой коллекции, включая добавленные позже. Личные фотографии, цены, данные продавца и заметки остаются приватными. </target>
+        <source>The link also shows active items you add later. It never shows personal photos, prices, purchase or seller details, or private notes. Turning off the link does not hide content you have made public separately.</source>
+        <target state="final">По ссылке будут видны и активные экземпляры, добавленные позже. Личные фото, цены, сведения о покупке и продавце и личные заметки не показываются. Отключение ссылки не скрывает то, что вы отдельно сделали публичным.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">249,252</context>
@@ -12772,8 +12772,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="itemShareLinkDifference" datatype="html">
-        <source> A share link gives unlisted read-only access to this item. It does not make the item public. Private photos, prices, seller data, notes, and a private parent collection stay private. </source>
-        <target state="final"> Ссылка даёт доступ только для чтения к этой модели без публикации в каталоге. Она не делает модель публичной. Личные фотографии, цены, данные продавца, заметки и приватная родительская коллекция остаются приватными. </target>
+        <source>Anyone with this link can view the item. The link does not make the item public. Personal photos, prices, purchase and seller details, private notes and a private parent collection stay hidden. Turning off this link does not hide an item that is public on its own.</source>
+        <target state="final">Экземпляр сможет посмотреть любой, у кого есть эта ссылка. Она не делает его публичным. Личные фото, цены, сведения о покупке и продавце, личные заметки и закрытая коллекция не видны. Отключение ссылки не скрывает экземпляр, который вы отдельно сделали публичным.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">301,303</context>
@@ -14556,8 +14556,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="doneManagingPhotos" datatype="html">
-        <source> Done managing </source>
-        <target state="final">Завершить управление</target>
+        <source>Close</source>
+        <target state="final">Закрыть</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">2113,2114</context>
@@ -22715,8 +22715,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="publicProfileIntro" datatype="html">
-        <source> Choose what other collectors can see. Your account email and private collection data are never shown here. </source>
-        <target state="final"> Выберите, что смогут видеть другие коллекционеры. Здесь никогда не показываются почта аккаунта и данные личной коллекции. </target>
+        <source>Your account email and private information stay hidden. You choose models and photos for the public showcase separately.</source>
+        <target state="final">Почта аккаунта и приватные сведения остаются скрытыми. Модели и фотографии для публичной витрины вы выбираете отдельно.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/profile-page.html</context>
           <context context-type="linenumber">7,10</context>
@@ -34574,6 +34574,18 @@
       <trans-unit id="verificationCompleteTitle" datatype="html">
         <source>Email confirmed</source>
         <target state="final">Почта подтверждена</target>
+      </trans-unit>
+      <trans-unit id="saveAndLeave" datatype="html">
+        <source>Save and leave</source>
+        <target state="final">Сохранить и выйти</target>
+      </trans-unit>
+      <trans-unit id="savingChanges" datatype="html">
+        <source>Saving changes…</source>
+        <target state="final">Сохраняем изменения…</target>
+      </trans-unit>
+      <trans-unit id="unsavedSaveError" datatype="html">
+        <source>Some changes could not be saved. Review the remaining changes and try again.</source>
+        <target state="final">Не все изменения удалось сохранить. Проверьте оставшиеся изменения и повторите попытку.</target>
       </trans-unit>
     </body>
   </file>

@@ -1485,7 +1485,10 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   await expectNoHorizontalOverflow(page);
   await page.setViewportSize({ width: 360, height: 740 });
   await page.getByRole('button', { name: 'Delete photo' }).click();
-  await page.getByRole('button', { name: 'Done managing' }).click();
+  await page
+    .locator('.photo-management')
+    .getByRole('button', { name: 'Close', exact: true })
+    .click();
   await expect(page.getByRole('group', { name: 'No personal or Catalogue image' })).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await page.goto(`${russianOrigin}/items/${itemId}`);

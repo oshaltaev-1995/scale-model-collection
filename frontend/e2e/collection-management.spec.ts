@@ -184,6 +184,7 @@ test('desktop Collection management completes create, edit, default, archive, re
   await page.goto(`${englishOrigin}/collections`);
 
   const selector = page.locator('#collection');
+  const settings = page.getByRole('button', { name: 'Settings', exact: true });
   await expect(selector).toContainText('Default collection');
   await page.getByText('Manage collections', { exact: true }).click();
   const createToggle = page.getByRole('button', { name: 'New collection' });
@@ -197,7 +198,7 @@ test('desktop Collection management completes create, edit, default, archive, re
   await page.getByRole('button', { name: 'Create collection' }).click();
   await expect(selector).toContainText('Tram models');
 
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await settings.click();
   await page.getByLabel('Collection name').fill('Electric tram models');
   await page.getByLabel('Description').fill('');
   await page.getByRole('button', { name: 'Save collection' }).click();
@@ -212,6 +213,8 @@ test('desktop Collection management completes create, edit, default, archive, re
   await page.getByRole('button', { name: 'Set as default' }).click();
   await expect(selector).toContainText('Electric tram models — Default collection');
   await selectSingleCollectionScope(page, defaultId);
+  await expect(settings).toHaveAttribute('aria-expanded', 'false');
+  await settings.click();
   await page.getByRole('button', { name: 'Archive collection' }).click();
   await expect(page.getByRole('button', { name: 'Restore collection' })).toBeVisible();
   await page.getByRole('button', { name: 'Restore collection' }).click();
@@ -219,6 +222,8 @@ test('desktop Collection management completes create, edit, default, archive, re
   await expect(selector).toContainText('My Collection — Default collection');
   await selectSingleCollectionScope(page, createdId);
   await expect(selector).toContainText('Electric tram models');
+  await expect(settings).toHaveAttribute('aria-expanded', 'false');
+  await settings.click();
   await page.getByRole('button', { name: 'Delete collection' }).click();
   await expect(selector).toContainText('My Collection');
   await expect(selector).not.toContainText('Electric tram models');

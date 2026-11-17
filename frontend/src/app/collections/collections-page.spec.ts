@@ -466,8 +466,14 @@ describe('CollectionsPage collection management', () => {
   it('creates a Collection share link only after the live-sharing warning is visible', () => {
     page.toggleSettings();
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('new items added later');
-    page.createCollectionShareLink();
+    const share = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
+      '[aria-labelledby="collection-share-heading"]',
+    )!;
+    expect(share.textContent).toContain('active items you add later');
+    expect(share.textContent).toContain('never shows personal photos, prices');
+    expect(share.textContent).toContain('does not hide content');
+    expect(api.createShareLink).not.toHaveBeenCalled();
+    share.querySelector<HTMLButtonElement>('button')!.click();
     fixture.detectChanges();
     expect(api.createShareLink).toHaveBeenCalledWith('collections', 'default');
     expect(fixture.nativeElement.querySelector('#collection-share-url').value).toContain('/s/');

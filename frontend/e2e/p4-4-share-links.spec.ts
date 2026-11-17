@@ -93,7 +93,11 @@ test('owner creates and revokes an unlisted live Collection link without publish
   await page.goto(`${englishOrigin}/collections`);
   await page.getByText('Manage collections', { exact: true }).click();
   await page.getByRole('button', { name: 'Settings' }).click();
-  await expect(page.getByText(/new items added later/i)).toBeVisible();
+  const linkWarning = page.getByText(/the link also shows active items you add later/i);
+  await expect(linkWarning).toBeVisible();
+  await expect(linkWarning).toContainText(
+    'Turning off the link does not hide content you have made public separately.',
+  );
   await page.getByRole('button', { name: 'Create share link' }).click();
   await expect(page.getByLabel('Share URL')).toHaveValue(new RegExp(`/en/s/${token}$`));
   await expect(page.getByLabel('Visibility', { exact: true })).toHaveValue('private');

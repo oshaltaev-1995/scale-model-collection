@@ -1,3 +1,4 @@
+import { PublicShowcaseImage } from '../public-collections/public-showcase-image';
 import { DatePipe, Location } from '@angular/common';
 import { Component, DestroyRef, HostListener, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -42,6 +43,7 @@ import { SocialReturnLink } from '../ui/social-return-link';
 
 @Component({
   imports: [
+    PublicShowcaseImage,
     CommunityPostCard,
     CollectorDirectoryReturnLink,
     DatePipe,

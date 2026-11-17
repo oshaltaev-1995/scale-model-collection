@@ -3,7 +3,18 @@ import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, ParamMap, RouterLink } from '@angular/router';
-import { catchError, finalize, forkJoin, map, Observable, of, Subscription, switchMap } from 'rxjs';
+import {
+  catchError,
+  combineLatest,
+  distinctUntilChanged,
+  finalize,
+  forkJoin,
+  map,
+  Observable,
+  of,
+  Subscription,
+  switchMap,
+} from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import {
@@ -17,16 +28,22 @@ import { PublicCollectionService, PublicItem } from '../core/public-collection.s
 import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService, SavedState } from '../core/saved-content.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
+import type { HistoricalDate } from '../core/collection.service';
+import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SavedReturnLink } from '../ui/saved-return-link';
 import { SocialReturnLink } from '../ui/social-return-link';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { MentionText } from './mention-text';
+import { PublicShowcaseImage } from './public-showcase-image';
+import { showcasePreview } from './showcase-preview';
 
 @Component({
   imports: [
     DatePipe,
+    PhotoViewer,
+    PublicShowcaseImage,
     RouterLink,
     MentionText,
     DialogFocusDirective,
@@ -60,6 +77,10 @@ export class PublicItemPage implements OnInit {
   private exchangeRequest?: Subscription;
 
   protected readonly item = signal<PublicItem | null>(null);
+  protected readonly preview = signal<string | null>(null);
+  protected readonly previewPage = signal(1);
+  protected readonly activePhoto = signal<string | null>(null);
+  protected readonly unavailablePhotos = signal(new Set<string>());
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
   protected readonly error = signal('');
@@ -103,16 +124,74 @@ export class PublicItemPage implements OnInit {
 
   ngOnInit(): void {
     const routeParams = (this.route as unknown as { paramMap?: Observable<ParamMap> }).paramMap;
+    const queryParams = (this.route as unknown as { queryParamMap?: Observable<ParamMap> })
+      .queryParamMap;
     if (routeParams) {
-      routeParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
-        this.loadItem(params.get('handle') ?? '', params.get('publicItemId') ?? '');
-      });
+      combineLatest([routeParams, queryParams ?? of(this.route.snapshot.queryParamMap)])
+        .pipe(
+          map(([params, query]) => {
+            const collection = showcasePreview(query?.get('preview'));
+            const page = Number(query?.get('page'));
+            this.previewPage.set(Number.isSafeInteger(page) && page > 0 ? page : 1);
+            return {
+              handle: params.get('handle') ?? '',
+              id: params.get('publicItemId') ?? '',
+              collection,
+            };
+          }),
+          distinctUntilChanged(
+            (a, b) => a.handle === b.handle && a.id === b.id && a.collection === b.collection,
+          ),
+          takeUntilDestroyed(this.destroyRef),
+        )
+        .subscribe(({ handle, id, collection }) => {
+          this.preview.set(collection);
+          this.loadItem(handle, id);
+        });
       return;
     }
+    this.preview.set(showcasePreview(this.route.snapshot.queryParamMap?.get('preview')));
     this.loadItem(
       this.route.snapshot.paramMap.get('handle') ?? '',
       this.route.snapshot.paramMap.get('publicItemId') ?? '',
     );
+  }
+
+  protected gallery(item: PublicItem): PhotoViewerImage[] {
+    const unavailable = this.unavailablePhotos();
+    const selected = (item.selected_photos ?? [])
+      .filter((photo) => !unavailable.has(photo.url))
+      .map((photo) => ({ id: photo.url, src: photo.url, alt: item.name }));
+    if (item.selected_photo && !unavailable.has(item.selected_photo.url)) return selected;
+    const catalogue = item.catalogue?.primary_image;
+    if (!catalogue || unavailable.has(catalogue.url)) return selected;
+    return [
+      {
+        id: catalogue.url,
+        src: catalogue.url,
+        alt: catalogue.alt_text || item.name,
+        caption: catalogue.attribution_required
+          ? (catalogue.public_attribution ?? undefined)
+          : undefined,
+      },
+      ...selected,
+    ];
+  }
+
+  protected selectedImage(item: PublicItem, url: string) {
+    return item.selected_photos?.find((photo) => photo.url === url) ?? null;
+  }
+
+  protected noteImageUnavailable(url: string): void {
+    this.unavailablePhotos.update((previous) => new Set(previous).add(url));
+  }
+
+  protected productionLabel(value: HistoricalDate): string {
+    if (value.display_text) return value.display_text;
+    if (!value.start) return '';
+    if (value.precision === 'year') return value.start.slice(0, 4);
+    if (value.precision === 'month') return value.start.slice(0, 7);
+    return value.end && value.end !== value.start ? value.start + '–' + value.end : value.start;
   }
 
   protected retryExchange(): void {
@@ -138,6 +217,13 @@ export class PublicItemPage implements OnInit {
     this.handle = handle;
     this.publicId = publicId;
     this.item.set(null);
+    this.activePhoto.set(null);
+    this.unavailablePhotos.set(new Set());
+    this.savedState.set(null);
+    this.savePending.set(false);
+    this.saveMessage.set('');
+    this.profileStateReady.set(false);
+    this.exchangeComposeOffer.set(null);
     this.loading.set(true);
     this.notFound.set(false);
     this.error.set('');
@@ -157,10 +243,12 @@ export class PublicItemPage implements OnInit {
           if (generation !== this.itemGeneration) return;
           this.item.set(item);
           this.title.setTitle(`${item.name} — ${item.owner.display_name}`);
-          this.loadSavedState(item);
-          this.loadCommentCapability();
-          this.loadComments(true);
-          this.loadExchangeOffer(handle, publicId, generation);
+          if (!this.preview()) {
+            this.loadSavedState(item, generation);
+            this.loadCommentCapability();
+            this.loadComments(true);
+            this.loadExchangeOffer(handle, publicId, generation);
+          }
         },
         error: (reason) => {
           if (generation !== this.itemGeneration) return;
@@ -486,7 +574,7 @@ export class PublicItemPage implements OnInit {
     });
   }
 
-  private loadSavedState(item: PublicItem): void {
+  private loadSavedState(item: PublicItem, generation: number): void {
     this.auth
       .ensureInitialized()
       .pipe(
@@ -496,8 +584,12 @@ export class PublicItemPage implements OnInit {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: (state) => this.savedState.set(state),
-        error: () => this.savedState.set(null),
+        next: (state) => {
+          if (this.itemGeneration === generation) this.savedState.set(state);
+        },
+        error: () => {
+          if (this.itemGeneration === generation) this.savedState.set(null);
+        },
       });
   }
 

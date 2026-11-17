@@ -188,7 +188,6 @@ interface PageHarness {
   cancelCollectionEdit(): void;
   categoryNameLabel(name: string): string;
   characteristicNameLabel(name: string): string;
-  setCollectionVisibility(visibility: 'private' | 'public'): void;
   createCollectionShareLink(): void;
   revokeCollectionShareLink(): void;
   returnContextKey: () => string;
@@ -224,9 +223,8 @@ describe('CollectionsPage collection management', () => {
     archiveCollection: ReturnType<typeof vi.fn>;
     restoreCollection: ReturnType<typeof vi.fn>;
     deleteCollection: ReturnType<typeof vi.fn>;
-    getOwnPublicProfile: ReturnType<typeof vi.fn>;
-    getCollectionVisibility: ReturnType<typeof vi.fn>;
-    setCollectionVisibility: ReturnType<typeof vi.fn>;
+    getCollectionShowcase: ReturnType<typeof vi.fn>;
+    setCollectionShowcase: ReturnType<typeof vi.fn>;
     getShareLinkState: ReturnType<typeof vi.fn>;
     createShareLink: ReturnType<typeof vi.fn>;
     revokeShareLink: ReturnType<typeof vi.fn>;
@@ -292,28 +290,22 @@ describe('CollectionsPage collection management', () => {
       archiveCollection: vi.fn(() => of(rows[1])),
       restoreCollection: vi.fn(() => of(rows[1])),
       deleteCollection: vi.fn(() => of(undefined)),
-      getOwnPublicProfile: vi.fn(() =>
-        of({
-          handle: 'owner-43',
-          display_name: 'Owner 43',
-          bio: null,
-          location: null,
-          interests: [],
-          links: [],
-          joined_at: timestamps.created_at,
-          status: 'active',
-          updated_at: timestamps.updated_at,
-        }),
-      ),
-      getCollectionVisibility: vi.fn(() =>
+      getCollectionShowcase: vi.fn(() =>
         of({
           visibility: 'private',
           effectively_public: false,
           reason: 'resource_private',
           updated_at: timestamps.updated_at,
+          image_mode: 'catalogue_only',
+          slug: 'my-collection',
+          profile_handle: 'owner-43',
+          public_item_count: 7,
+          private_item_count: 12,
+          selected_photo_item_count: 2,
+          active_share_link_count: 1,
         }),
       ),
-      setCollectionVisibility: vi.fn(() =>
+      setCollectionShowcase: vi.fn(() =>
         of({
           visibility: 'public',
           effectively_public: true,
@@ -410,20 +402,65 @@ describe('CollectionsPage collection management', () => {
     expect(page.defaultInvariantViolation()).toBe(false);
   });
 
-  it('changes visibility stale-safely and exposes a public preview only when effective', () => {
+  it('saves visibility and image mode together then links to the public projection', async () => {
     page.toggleSettings();
     fixture.detectChanges();
-    page.setCollectionVisibility('public');
+    await fixture.whenStable();
     fixture.detectChanges();
-    expect(api.setCollectionVisibility).toHaveBeenCalledWith(
+    expect(fixture.nativeElement.textContent).toContain('Visitors cannot open this showcase');
+    expect(fixture.nativeElement.textContent).toContain('Active share links keep working');
+    expect(fixture.nativeElement.querySelector('a[href*="/u/owner-43/"]')).toBeNull();
+
+    const select = (fixture.nativeElement as HTMLElement).querySelector<HTMLSelectElement>(
+      '#collection-visibility',
+    )!;
+    expect(select.labels?.[0]?.textContent?.trim()).toBe('Visibility');
+    select.value = 'public';
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    const photographs = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>(
+      '[name="showcaseImages"][value="selected_photos"]',
+    )!;
+    photographs.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('This showcase will show 7 models');
+    expect(fixture.nativeElement.textContent).toContain('It will leave 12 models off');
+    expect(api.setCollectionShowcase).not.toHaveBeenCalled();
+
+    api.getCollectionShowcase.mockReturnValueOnce(
+      of({
+        visibility: 'public',
+        effectively_public: true,
+        reason: 'public_eligible',
+        updated_at: '2026-09-18T11:00:00Z',
+        image_mode: 'selected_photos',
+        slug: 'my-collection',
+        profile_handle: 'owner-43',
+        public_item_count: 7,
+        private_item_count: 12,
+        selected_photo_item_count: 2,
+        active_share_link_count: 1,
+      }),
+    );
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('app-collection-showcase-settings button[type="submit"]')!
+      .click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(api.setCollectionShowcase).toHaveBeenCalledWith(
       'default',
       'public',
+      'selected_photos',
       timestamps.updated_at,
     );
     const preview = fixture.nativeElement.querySelector(
-      'a[href="/u/owner-43/collections/my-collection"]',
+      'a[href="/u/owner-43/collections/my-collection?preview=default"]',
     );
-    expect(preview?.textContent).toContain('View public page');
+    expect(preview?.textContent).toContain('View as a visitor');
+    expect(fixture.nativeElement.textContent).toContain(
+      'Models with photos selected for this showcase: 2',
+    );
   });
 
   it('creates a Collection share link only after the live-sharing warning is visible', () => {

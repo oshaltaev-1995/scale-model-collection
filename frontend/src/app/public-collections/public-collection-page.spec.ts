@@ -4,7 +4,10 @@ import { BehaviorSubject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
-import { PublicCollectionService } from '../core/public-collection.service';
+import {
+  PublicCollectionPage as Projection,
+  PublicCollectionService,
+} from '../core/public-collection.service';
 import { SavedContentService } from '../core/saved-content.service';
 import { PublicCollectionPage } from './public-collection-page';
 
@@ -59,7 +62,12 @@ const projection = {
   total: 1,
 };
 
-async function render(response = of(projection), authenticated = false) {
+async function render(
+  response: import('rxjs').Observable<Projection> = of(projection),
+  authenticated = false,
+  params: Record<string, string> = {},
+) {
+  query.next(convertToParamMap(params));
   const api = { getCollection: vi.fn(() => response), isNotFound: vi.fn(() => false) };
   const saved = {
     collectionState: vi.fn(() =>
@@ -114,6 +122,25 @@ describe('PublicCollectionPage', () => {
     expect(fixture.nativeElement.querySelector('img').src).toContain('catalogue-safe.webp');
     expect(text).not.toContain('seller');
     expect(text).not.toContain('valuation');
+  });
+
+  it('uses only the guest projection during a visitor preview and falls back after photo revocation', async () => {
+    const photo = { url: '/api/v1/items/example/public-photo', width: 800, height: 400 };
+    const selected = { ...projection, items: [{ ...projection.items[0], selected_photo: photo }] };
+    const id = 'c3317f9d-0ece-4f9e-921a-e10fd4795415';
+    const { fixture, api, saved } = await render(of(selected), true, { preview: id });
+    expect(api.getCollection).toHaveBeenCalledWith('collector-43', 'soviet-models', 1);
+    expect(saved.collectionState).not.toHaveBeenCalled();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.preview-return')?.getAttribute('href')).toContain(
+      'collection=' + id,
+    );
+    expect(root.querySelector('.item-card')?.getAttribute('href')).toContain('preview=' + id);
+    const bitmap = root.querySelector('img')!;
+    expect(bitmap.getAttribute('src')).toBe(photo.url);
+    bitmap.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(root.querySelector('img')?.getAttribute('src')).toBe('/catalogue-safe.webp');
   });
 
   it('uses the same neutral unavailable view for a missing resource', async () => {

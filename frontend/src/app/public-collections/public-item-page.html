@@ -1,6 +1,16 @@
 <main class="public-item-page">
-  <app-saved-return-link />
-  <app-social-return-link />
+  @if (preview(); as collectionId) {
+    <a
+      class="preview-return"
+      routerLink="/collections"
+      [queryParams]="{ collection: collectionId, settings: 'showcase' }"
+      i18n="@@showcaseBackToSettings"
+      >Back to showcase settings</a
+    >
+  } @else {
+    <app-saved-return-link />
+    <app-social-return-link />
+  }
   @if (loading()) {
     <p class="state-card ui-surface" role="status" i18n="@@publicItemLoading">
       Loading public item…
@@ -19,7 +29,9 @@
   } @else if (item(); as current) {
     <nav class="public-nav" aria-label="Public context" i18n-aria-label="@@publicContext">
       @if (current.collection) {
-        <a [routerLink]="['/u', current.owner.handle, 'collections', current.collection.slug]"
+        <a
+          [routerLink]="['/u', current.owner.handle, 'collections', current.collection.slug]"
+          [queryParams]="preview() ? { preview: preview(), page: previewPage() } : {}"
           >← {{ current.collection.name }}</a
         >
       } @else {
@@ -27,25 +39,62 @@
       }
     </nav>
     <article class="item-card ui-surface">
-      <div class="image-frame">
-        @if (current.catalogue?.primary_image; as image) {
-          <img
-            [src]="image.url"
-            [alt]="image.alt_text"
-            [attr.width]="image.width"
-            [attr.height]="image.height"
-            decoding="async"
-            fetchpriority="high"
-          />
-        } @else {
-          <span
-            class="placeholder"
-            role="img"
-            aria-label="No public image"
-            i18n-aria-label="@@noPublicImage"
-            i18n="@@noPublicImage"
-            >No public image</span
+      <div class="showcase-photos">
+        @let photos = gallery(current);
+        @if (photos[0]; as image) {
+          <button
+            type="button"
+            class="image-frame photo-trigger"
+            (click)="activePhoto.set(image.id)"
+            aria-label="View photo"
+            i18n-aria-label="@@showcaseViewPhoto"
           >
+            <app-public-showcase-image
+              [photo]="selectedImage(current, image.id)"
+              [catalogue]="current.catalogue?.primary_image"
+              [name]="current.name"
+              [eager]="true"
+              (imageUnavailable)="noteImageUnavailable($event)"
+            />
+          </button>
+        } @else {
+          <div class="image-frame">
+            <app-public-showcase-image [name]="current.name" />
+          </div>
+        }
+        @if (photos.length > 1) {
+          <div class="showcase-thumbnails">
+            @for (photo of photos; track photo.id; let position = $index) {
+              <button
+                type="button"
+                (click)="activePhoto.set(photo.id)"
+                class="showcase-thumbnail"
+                aria-label="View photo {{ position + 1 }}"
+                i18n-aria-label="@@showcaseViewPhotoNumber"
+              >
+                <app-public-showcase-image
+                  [photo]="selectedImage(current, photo.id)"
+                  [catalogue]="
+                    photo.id === current.catalogue?.primary_image?.url
+                      ? current.catalogue?.primary_image
+                      : null
+                  "
+                  [name]="current.name"
+                  (imageUnavailable)="noteImageUnavailable($event)"
+                />
+              </button>
+            }
+          </div>
+        }
+        @if (photos[0]?.caption; as credit) {
+          <p class="showcase-credit">{{ credit }}</p>
+        }
+        @if (activePhoto(); as initialId) {
+          <app-photo-viewer
+            [images]="photos"
+            [initialId]="initialId"
+            (closed)="activePhoto.set(null)"
+          />
         }
       </div>
       <div class="item-copy">
@@ -55,7 +104,7 @@
           <span i18n="@@collectedBy">Collected by</span>
           <a [routerLink]="['/u', current.owner.handle]">{{ current.owner.display_name }}</a>
         </p>
-        @if (capabilities.messagingExchangeEnabled()) {
+        @if (!preview() && capabilities.messagingExchangeEnabled()) {
           @if (exchangeLoading()) {
             <p class="exchange-loading" role="status" i18n="@@exchangeStatusLoading">
               Checking exchange availability…
@@ -161,6 +210,14 @@
               <dd>{{ current.colour }}</dd>
             </div>
           }
+          @if (current.production_date; as productionDate) {
+            @if (productionLabel(productionDate); as date) {
+              <div>
+                <dt i18n="@@productionDate">Production date</dt>
+                <dd>{{ date }}</dd>
+              </div>
+            }
+          }
           @if (current.condition) {
             <div>
               <dt i18n="@@itemCondition">Condition</dt>
@@ -172,7 +229,10 @@
           <section class="catalogue" aria-labelledby="public-catalogue-heading">
             <div class="catalogue-heading-row">
               <h2 id="public-catalogue-heading" i18n="@@catalogueReferenceTitle">Catalogue</h2>
-              @if (current.catalogue.primary_image?.content_kind === 'prototype_illustration') {
+              @if (
+                !current.selected_photo &&
+                current.catalogue.primary_image?.content_kind === 'prototype_illustration'
+              ) {
                 <app-info-disclosure
                   label="About Catalogue illustrations"
                   i18n-label="@@catalogueIllustrationDisclosureLabel"
@@ -189,384 +249,388 @@
         }
       </div>
     </article>
-    <section class="discussion ui-surface" aria-labelledby="discussion-heading">
-      <div class="discussion-heading">
-        <div>
-          <p class="eyebrow ui-eyebrow" i18n="@@publicDiscussionLabel">Public discussion</p>
-          <h2 id="discussion-heading" i18n="@@discussionHeading">Discussion</h2>
+    @if (!preview()) {
+      <section class="discussion ui-surface" aria-labelledby="discussion-heading">
+        <div class="discussion-heading">
+          <div>
+            <p class="eyebrow ui-eyebrow" i18n="@@publicDiscussionLabel">Public discussion</p>
+            <h2 id="discussion-heading" i18n="@@discussionHeading">Discussion</h2>
+          </div>
+          @if (!commentsLoading() && !commentsError()) {
+            <p class="comment-count">
+              <span i18n="@@commentsLabel">Comments</span>: {{ commentsTotal() }}
+            </p>
+          }
         </div>
-        @if (!commentsLoading() && !commentsError()) {
-          <p class="comment-count">
-            <span i18n="@@commentsLabel">Comments</span>: {{ commentsTotal() }}
-          </p>
-        }
-      </div>
 
-      @if (commentsLoading()) {
-        <p role="status" i18n="@@commentsLoading">Loading comments…</p>
-      } @else if (commentsError()) {
-        <div class="discussion-state error" role="alert">
-          <p>{{ commentsError() }}</p>
-          <button type="button" class="secondary-action" (click)="retryComments()" i18n="@@retry">
-            Retry
-          </button>
-        </div>
-      } @else {
-        @if (comments().length === 0) {
-          <p class="discussion-state" i18n="@@commentsEmpty">No comments yet.</p>
+        @if (commentsLoading()) {
+          <p role="status" i18n="@@commentsLoading">Loading comments…</p>
+        } @else if (commentsError()) {
+          <div class="discussion-state error" role="alert">
+            <p>{{ commentsError() }}</p>
+            <button type="button" class="secondary-action" (click)="retryComments()" i18n="@@retry">
+              Retry
+            </button>
+          </div>
         } @else {
-          <ol class="comment-list">
-            @for (thread of comments(); track thread.id) {
-              <li class="comment-thread">
-                <article class="comment-card">
-                  @if (thread.kind === 'comment') {
-                    <header>
-                      <a [routerLink]="['/u', thread.author.handle]">
-                        {{ thread.author.display_name }}
-                      </a>
-                      <span class="comment-handle">@{{ thread.author.handle }}</span>
-                      <time [attr.datetime]="thread.created_at">
-                        {{ thread.created_at | date: 'medium' }}
-                      </time>
-                      @if (thread.edited_at) {
-                        <span class="edited-marker" i18n="@@commentEditedMarker">Edited</span>
-                      }
-                    </header>
-                    @if (editCommentId() === thread.id) {
-                      <form class="comment-edit" (submit)="saveEdit($event, thread)">
-                        <label [for]="'edit-' + thread.id" i18n="@@editCommentBody"
-                          >Edit comment</label
-                        >
-                        <small class="mention-hint" i18n="@@mentionHint"
-                          >Use @handle to mention a public collector.</small
-                        >
-                        <textarea
-                          [id]="'edit-' + thread.id"
-                          rows="4"
-                          maxlength="2000"
-                          [value]="editBody()"
-                          [disabled]="editPending()"
-                          (input)="updateEditBody($event)"
-                        ></textarea>
-                        <div class="comment-actions">
-                          <button
-                            type="submit"
-                            [disabled]="editPending() || !editBody().trim()"
-                            i18n="@@saveChanges"
-                          >
-                            Save changes
-                          </button>
-                          <button
-                            type="button"
-                            class="text-action"
-                            [disabled]="editPending()"
-                            (click)="cancelEdit()"
-                            i18n="@@cancel"
-                          >
-                            Cancel
-                          </button>
-                        </div>
-                      </form>
-                    } @else {
-                      <app-mention-text
-                        class="comment-body"
-                        [body]="thread.body"
-                        [mentions]="thread.mentions ?? []"
-                      />
-                    }
-                    <div class="comment-actions">
-                      @if (canComment()) {
-                        <button
-                          type="button"
-                          class="text-action"
-                          (click)="openReply(thread)"
-                          i18n="@@reply"
-                        >
-                          Reply
-                        </button>
-                      }
-                      @if (canManage(thread)) {
-                        @if (canEdit(thread)) {
-                          <button
-                            type="button"
-                            class="text-action"
-                            (click)="startEdit(thread)"
-                            i18n="@@editComment"
-                          >
-                            Edit
-                          </button>
+          @if (comments().length === 0) {
+            <p class="discussion-state" i18n="@@commentsEmpty">No comments yet.</p>
+          } @else {
+            <ol class="comment-list">
+              @for (thread of comments(); track thread.id) {
+                <li class="comment-thread">
+                  <article class="comment-card">
+                    @if (thread.kind === 'comment') {
+                      <header>
+                        <a [routerLink]="['/u', thread.author.handle]">
+                          {{ thread.author.display_name }}
+                        </a>
+                        <span class="comment-handle">@{{ thread.author.handle }}</span>
+                        <time [attr.datetime]="thread.created_at">
+                          {{ thread.created_at | date: 'medium' }}
+                        </time>
+                        @if (thread.edited_at) {
+                          <span class="edited-marker" i18n="@@commentEditedMarker">Edited</span>
                         }
-                        <button
-                          type="button"
-                          class="comment-delete"
-                          [disabled]="deletingCommentId() !== null"
-                          (click)="deleteComment(thread, thread.id)"
-                          i18n="@@deleteComment"
-                        >
-                          Delete comment
-                        </button>
-                      }
-                      @if (canReport(thread)) {
-                        <button
-                          type="button"
-                          class="text-action report-action"
-                          (click)="openReport(thread)"
-                          i18n="@@reportComment"
-                        >
-                          Report
-                        </button>
-                      } @else if (isReported(thread.id)) {
-                        <span class="reported-state" i18n="@@commentReported">Reported</span>
-                      }
-                    </div>
-                    @if (replyRootId() === thread.id) {
-                      <form class="reply-composer" (submit)="postReply($event, thread.id)">
-                        <label [for]="'reply-' + thread.id" i18n="@@addReply">Add a reply</label>
-                        <small class="mention-hint" i18n="@@mentionHint"
-                          >Use @handle to mention a public collector.</small
-                        >
-                        <textarea
-                          [id]="'reply-' + thread.id"
-                          rows="4"
-                          maxlength="2000"
-                          [value]="replyBody()"
-                          [disabled]="replyPending()"
-                          (input)="updateReplyBody($event)"
-                        ></textarea>
-                        <div class="composer-footer">
-                          <span class="character-count">{{ replyBody().length }}/2000</span>
+                      </header>
+                      @if (editCommentId() === thread.id) {
+                        <form class="comment-edit" (submit)="saveEdit($event, thread)">
+                          <label [for]="'edit-' + thread.id" i18n="@@editCommentBody"
+                            >Edit comment</label
+                          >
+                          <small class="mention-hint" i18n="@@mentionHint"
+                            >Use @handle to mention a public collector.</small
+                          >
+                          <textarea
+                            [id]="'edit-' + thread.id"
+                            rows="4"
+                            maxlength="2000"
+                            [value]="editBody()"
+                            [disabled]="editPending()"
+                            (input)="updateEditBody($event)"
+                          ></textarea>
                           <div class="comment-actions">
                             <button
                               type="submit"
-                              [disabled]="replyPending() || !replyBody().trim()"
-                              i18n="@@postReply"
+                              [disabled]="editPending() || !editBody().trim()"
+                              i18n="@@saveChanges"
                             >
-                              Post reply
+                              Save changes
                             </button>
                             <button
                               type="button"
                               class="text-action"
-                              [disabled]="replyPending()"
-                              (click)="cancelReply()"
+                              [disabled]="editPending()"
+                              (click)="cancelEdit()"
                               i18n="@@cancel"
                             >
                               Cancel
                             </button>
                           </div>
-                        </div>
-                      </form>
+                        </form>
+                      } @else {
+                        <app-mention-text
+                          class="comment-body"
+                          [body]="thread.body"
+                          [mentions]="thread.mentions ?? []"
+                        />
+                      }
+                      <div class="comment-actions">
+                        @if (canComment()) {
+                          <button
+                            type="button"
+                            class="text-action"
+                            (click)="openReply(thread)"
+                            i18n="@@reply"
+                          >
+                            Reply
+                          </button>
+                        }
+                        @if (canManage(thread)) {
+                          @if (canEdit(thread)) {
+                            <button
+                              type="button"
+                              class="text-action"
+                              (click)="startEdit(thread)"
+                              i18n="@@editComment"
+                            >
+                              Edit
+                            </button>
+                          }
+                          <button
+                            type="button"
+                            class="comment-delete"
+                            [disabled]="deletingCommentId() !== null"
+                            (click)="deleteComment(thread, thread.id)"
+                            i18n="@@deleteComment"
+                          >
+                            Delete comment
+                          </button>
+                        }
+                        @if (canReport(thread)) {
+                          <button
+                            type="button"
+                            class="text-action report-action"
+                            (click)="openReport(thread)"
+                            i18n="@@reportComment"
+                          >
+                            Report
+                          </button>
+                        } @else if (isReported(thread.id)) {
+                          <span class="reported-state" i18n="@@commentReported">Reported</span>
+                        }
+                      </div>
+                      @if (replyRootId() === thread.id) {
+                        <form class="reply-composer" (submit)="postReply($event, thread.id)">
+                          <label [for]="'reply-' + thread.id" i18n="@@addReply">Add a reply</label>
+                          <small class="mention-hint" i18n="@@mentionHint"
+                            >Use @handle to mention a public collector.</small
+                          >
+                          <textarea
+                            [id]="'reply-' + thread.id"
+                            rows="4"
+                            maxlength="2000"
+                            [value]="replyBody()"
+                            [disabled]="replyPending()"
+                            (input)="updateReplyBody($event)"
+                          ></textarea>
+                          <div class="composer-footer">
+                            <span class="character-count">{{ replyBody().length }}/2000</span>
+                            <div class="comment-actions">
+                              <button
+                                type="submit"
+                                [disabled]="replyPending() || !replyBody().trim()"
+                                i18n="@@postReply"
+                              >
+                                Post reply
+                              </button>
+                              <button
+                                type="button"
+                                class="text-action"
+                                [disabled]="replyPending()"
+                                (click)="cancelReply()"
+                                i18n="@@cancel"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        </form>
+                      }
+                    } @else {
+                      <p class="comment-tombstone" role="note" i18n="@@commentUnavailable">
+                        Comment unavailable
+                      </p>
                     }
-                  } @else {
-                    <p class="comment-tombstone" role="note" i18n="@@commentUnavailable">
-                      Comment unavailable
-                    </p>
-                  }
-                </article>
+                  </article>
 
-                @if (thread.replies.length > 0) {
-                  <ol class="reply-list" i18n-aria-label="@@repliesLabel" aria-label="Replies">
-                    @for (reply of thread.replies; track reply.id) {
-                      <li>
-                        <article class="comment-card reply-card">
-                          <header>
-                            <a [routerLink]="['/u', reply.author.handle]">
-                              {{ reply.author.display_name }}
-                            </a>
-                            <span class="comment-handle">@{{ reply.author.handle }}</span>
-                            <time [attr.datetime]="reply.created_at">
-                              {{ reply.created_at | date: 'medium' }}
-                            </time>
-                            @if (reply.edited_at) {
-                              <span class="edited-marker" i18n="@@commentEditedMarker">Edited</span>
-                            }
-                          </header>
-                          @if (editCommentId() === reply.id) {
-                            <form class="comment-edit" (submit)="saveEdit($event, reply)">
-                              <label [for]="'edit-' + reply.id" i18n="@@editReplyBody"
-                                >Edit reply</label
-                              >
-                              <small class="mention-hint" i18n="@@mentionHint"
-                                >Use @handle to mention a public collector.</small
-                              >
-                              <textarea
-                                [id]="'edit-' + reply.id"
-                                rows="4"
-                                maxlength="2000"
-                                [value]="editBody()"
-                                [disabled]="editPending()"
-                                (input)="updateEditBody($event)"
-                              ></textarea>
-                              <div class="comment-actions">
-                                <button
-                                  type="submit"
-                                  [disabled]="editPending() || !editBody().trim()"
-                                  i18n="@@saveChanges"
+                  @if (thread.replies.length > 0) {
+                    <ol class="reply-list" i18n-aria-label="@@repliesLabel" aria-label="Replies">
+                      @for (reply of thread.replies; track reply.id) {
+                        <li>
+                          <article class="comment-card reply-card">
+                            <header>
+                              <a [routerLink]="['/u', reply.author.handle]">
+                                {{ reply.author.display_name }}
+                              </a>
+                              <span class="comment-handle">@{{ reply.author.handle }}</span>
+                              <time [attr.datetime]="reply.created_at">
+                                {{ reply.created_at | date: 'medium' }}
+                              </time>
+                              @if (reply.edited_at) {
+                                <span class="edited-marker" i18n="@@commentEditedMarker"
+                                  >Edited</span
                                 >
-                                  Save changes
-                                </button>
+                              }
+                            </header>
+                            @if (editCommentId() === reply.id) {
+                              <form class="comment-edit" (submit)="saveEdit($event, reply)">
+                                <label [for]="'edit-' + reply.id" i18n="@@editReplyBody"
+                                  >Edit reply</label
+                                >
+                                <small class="mention-hint" i18n="@@mentionHint"
+                                  >Use @handle to mention a public collector.</small
+                                >
+                                <textarea
+                                  [id]="'edit-' + reply.id"
+                                  rows="4"
+                                  maxlength="2000"
+                                  [value]="editBody()"
+                                  [disabled]="editPending()"
+                                  (input)="updateEditBody($event)"
+                                ></textarea>
+                                <div class="comment-actions">
+                                  <button
+                                    type="submit"
+                                    [disabled]="editPending() || !editBody().trim()"
+                                    i18n="@@saveChanges"
+                                  >
+                                    Save changes
+                                  </button>
+                                  <button
+                                    type="button"
+                                    class="text-action"
+                                    [disabled]="editPending()"
+                                    (click)="cancelEdit()"
+                                    i18n="@@cancel"
+                                  >
+                                    Cancel
+                                  </button>
+                                </div>
+                              </form>
+                            } @else {
+                              <app-mention-text
+                                class="comment-body"
+                                [body]="reply.body"
+                                [mentions]="reply.mentions ?? []"
+                              />
+                            }
+                            @if (canManage(reply)) {
+                              <div class="comment-actions">
+                                @if (canEdit(reply)) {
+                                  <button
+                                    type="button"
+                                    class="text-action"
+                                    (click)="startEdit(reply)"
+                                    i18n="@@editComment"
+                                  >
+                                    Edit
+                                  </button>
+                                }
                                 <button
                                   type="button"
-                                  class="text-action"
-                                  [disabled]="editPending()"
-                                  (click)="cancelEdit()"
-                                  i18n="@@cancel"
+                                  class="comment-delete"
+                                  [disabled]="deletingCommentId() !== null"
+                                  (click)="deleteComment(reply, thread.id)"
+                                  i18n="@@deleteReply"
                                 >
-                                  Cancel
+                                  Delete reply
                                 </button>
                               </div>
-                            </form>
-                          } @else {
-                            <app-mention-text
-                              class="comment-body"
-                              [body]="reply.body"
-                              [mentions]="reply.mentions ?? []"
-                            />
-                          }
-                          @if (canManage(reply)) {
-                            <div class="comment-actions">
-                              @if (canEdit(reply)) {
+                            }
+                            @if (canReport(reply)) {
+                              <div class="comment-actions">
                                 <button
                                   type="button"
-                                  class="text-action"
-                                  (click)="startEdit(reply)"
-                                  i18n="@@editComment"
+                                  class="text-action report-action"
+                                  (click)="openReport(reply)"
+                                  i18n="@@reportComment"
                                 >
-                                  Edit
+                                  Report
                                 </button>
-                              }
-                              <button
-                                type="button"
-                                class="comment-delete"
-                                [disabled]="deletingCommentId() !== null"
-                                (click)="deleteComment(reply, thread.id)"
-                                i18n="@@deleteReply"
-                              >
-                                Delete reply
-                              </button>
-                            </div>
-                          }
-                          @if (canReport(reply)) {
-                            <div class="comment-actions">
-                              <button
-                                type="button"
-                                class="text-action report-action"
-                                (click)="openReport(reply)"
-                                i18n="@@reportComment"
-                              >
-                                Report
-                              </button>
-                            </div>
-                          } @else if (isReported(reply.id)) {
-                            <p class="reported-state" i18n="@@commentReported">Reported</p>
-                          }
-                        </article>
-                      </li>
-                    }
-                  </ol>
-                }
-                @if (thread.has_more_replies) {
-                  <button
-                    type="button"
-                    class="text-action show-replies"
-                    [disabled]="repliesLoadingRootId() !== null"
-                    (click)="loadMoreReplies(thread)"
-                    i18n="@@showMoreReplies"
-                  >
-                    Show more replies
-                  </button>
-                }
-              </li>
-            }
-          </ol>
+                              </div>
+                            } @else if (isReported(reply.id)) {
+                              <p class="reported-state" i18n="@@commentReported">Reported</p>
+                            }
+                          </article>
+                        </li>
+                      }
+                    </ol>
+                  }
+                  @if (thread.has_more_replies) {
+                    <button
+                      type="button"
+                      class="text-action show-replies"
+                      [disabled]="repliesLoadingRootId() !== null"
+                      (click)="loadMoreReplies(thread)"
+                      i18n="@@showMoreReplies"
+                    >
+                      Show more replies
+                    </button>
+                  }
+                </li>
+              }
+            </ol>
+          }
+
+          @if (hasMoreComments()) {
+            <button
+              type="button"
+              class="secondary-action load-more"
+              [disabled]="commentsLoadingMore()"
+              (click)="loadMoreComments()"
+            >
+              @if (commentsLoadingMore()) {
+                <span i18n="@@commentsLoadingMore">Loading…</span>
+              } @else {
+                <span i18n="@@loadMore">Load more</span>
+              }
+            </button>
+          }
+          @if (commentsPageError()) {
+            <p class="error" role="alert">{{ commentsPageError() }}</p>
+          }
         }
 
-        @if (hasMoreComments()) {
-          <button
-            type="button"
-            class="secondary-action load-more"
-            [disabled]="commentsLoadingMore()"
-            (click)="loadMoreComments()"
-          >
-            @if (commentsLoadingMore()) {
-              <span i18n="@@commentsLoadingMore">Loading…</span>
-            } @else {
-              <span i18n="@@loadMore">Load more</span>
-            }
-          </button>
-        }
-        @if (commentsPageError()) {
-          <p class="error" role="alert">{{ commentsPageError() }}</p>
-        }
-      }
-
-      @if (profileStateReady()) {
-        @if (postingRestriction()?.restricted) {
-          <p class="discussion-prompt" role="status">
-            <span i18n="@@communityPostingRestricted"
-              >Community posting is temporarily restricted for this account.</span
-            >
-            @if (postingRestriction()?.expires_at; as expiresAt) {
-              <span>
-                <span i18n="@@communityPostingRestores">Posting restores after</span>
-                <time [attr.datetime]="expiresAt">{{ expiresAt | date: 'medium' }}</time
-                >.
-              </span>
-            }
-            <span i18n="@@communityRestrictionAllowedActions"
-              >You can still read, report, and delete your own comments.</span
-            >
-          </p>
-        } @else if (canComment()) {
-          <form class="comment-composer" (submit)="postComment($event)">
-            <label for="comment-body" i18n="@@addComment">Add a comment</label>
-            <small class="mention-hint" i18n="@@mentionHint"
-              >Use @handle to mention a public collector.</small
-            >
-            <textarea
-              id="comment-body"
-              rows="5"
-              maxlength="2000"
-              [value]="commentBody()"
-              [disabled]="commentPending()"
-              (input)="updateCommentBody($event)"
-            ></textarea>
-            <div class="composer-footer">
-              <span class="character-count">{{ commentBody().length }}/2000</span>
-              <button
-                type="submit"
-                [disabled]="commentPending() || !commentBody().trim()"
-                i18n="@@postComment"
+        @if (profileStateReady()) {
+          @if (postingRestriction()?.restricted) {
+            <p class="discussion-prompt" role="status">
+              <span i18n="@@communityPostingRestricted"
+                >Community posting is temporarily restricted for this account.</span
               >
-                Post comment
-              </button>
-            </div>
-          </form>
-        } @else if (viewerAuthenticated()) {
-          <p class="discussion-prompt">
-            <span i18n="@@commentProfileRequired"
-              >Create and activate a public profile to join the discussion.</span
-            >
-            <a routerLink="/profile" i18n="@@managePublicProfile">Manage public profile</a>
-          </p>
-        } @else {
-          <p class="discussion-prompt">
-            <a routerLink="/login" i18n="@@signInToComment">Sign in to comment</a>
-          </p>
+              @if (postingRestriction()?.expires_at; as expiresAt) {
+                <span>
+                  <span i18n="@@communityPostingRestores">Posting restores after</span>
+                  <time [attr.datetime]="expiresAt">{{ expiresAt | date: 'medium' }}</time
+                  >.
+                </span>
+              }
+              <span i18n="@@communityRestrictionAllowedActions"
+                >You can still read, report, and delete your own comments.</span
+              >
+            </p>
+          } @else if (canComment()) {
+            <form class="comment-composer" (submit)="postComment($event)">
+              <label for="comment-body" i18n="@@addComment">Add a comment</label>
+              <small class="mention-hint" i18n="@@mentionHint"
+                >Use @handle to mention a public collector.</small
+              >
+              <textarea
+                id="comment-body"
+                rows="5"
+                maxlength="2000"
+                [value]="commentBody()"
+                [disabled]="commentPending()"
+                (input)="updateCommentBody($event)"
+              ></textarea>
+              <div class="composer-footer">
+                <span class="character-count">{{ commentBody().length }}/2000</span>
+                <button
+                  type="submit"
+                  [disabled]="commentPending() || !commentBody().trim()"
+                  i18n="@@postComment"
+                >
+                  Post comment
+                </button>
+              </div>
+            </form>
+          } @else if (viewerAuthenticated()) {
+            <p class="discussion-prompt">
+              <span i18n="@@commentProfileRequired"
+                >Create and activate a public profile to join the discussion.</span
+              >
+              <a routerLink="/profile" i18n="@@managePublicProfile">Manage public profile</a>
+            </p>
+          } @else {
+            <p class="discussion-prompt">
+              <a routerLink="/login" i18n="@@signInToComment">Sign in to comment</a>
+            </p>
+          }
         }
-      }
-      @if (commentMessage()) {
-        <p class="comment-status" role="status">{{ commentMessage() }}</p>
-      }
-      @if (reportStatus()) {
-        <p class="comment-status" role="status">{{ reportStatus() }}</p>
-      }
-      @if (commentError()) {
-        <p class="error" role="alert">{{ commentError() }}</p>
-      }
-    </section>
+        @if (commentMessage()) {
+          <p class="comment-status" role="status">{{ commentMessage() }}</p>
+        }
+        @if (reportStatus()) {
+          <p class="comment-status" role="status">{{ reportStatus() }}</p>
+        }
+        @if (commentError()) {
+          <p class="error" role="alert">{{ commentError() }}</p>
+        }
+      </section>
+    }
   }
 
-  @if (reportComment(); as target) {
+  @if (!preview() && reportComment(); as target) {
     <button
       class="report-dialog-scrim"
       type="button"
@@ -648,7 +712,7 @@
       </form>
     </aside>
   }
-  @if (capabilities.messagingExchangeEnabled() && exchangeComposeOffer(); as offer) {
+  @if (!preview() && capabilities.messagingExchangeEnabled() && exchangeComposeOffer(); as offer) {
     <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />
   }
 </main>

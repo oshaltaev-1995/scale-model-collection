@@ -30438,6 +30438,168 @@
       <trans-unit id="verificationRequestLink" datatype="html">
         <source>Request a verification email</source>
       </trans-unit>
+      <trans-unit id="showcaseBackToSettings" datatype="html">
+        <source> Back to showcase settings </source>
+      </trans-unit>
+      <trans-unit id="showcaseViewPhoto" datatype="html">
+        <source>View photo</source>
+      </trans-unit>
+      <trans-unit id="showcaseViewPhotoNumber" datatype="html">
+        <source>View photo <x id="INTERPOLATION" equiv-text="{{ position + 1 }}"/></source>
+      </trans-unit>
+      <trans-unit id="privacyPolicyShowcasePhotos" datatype="html">
+        <source>Personal photos are visible only to you until you choose them for public display. In a public showcase, only selected processed photos can appear, and only while the collection, item and profile are public. Prices, purchase dates, seller details and private notes stay private. Access links never include these personal photos.</source>
+      </trans-unit>
+      <trans-unit id="collectionShowcase" datatype="html">
+        <source> Public showcase </source>
+      </trans-unit>
+      <trans-unit id="itemVisibilityShowcaseHelp" datatype="html">
+        <source> A public model can appear with Catalogue images or photos you choose in a public collection. Prices, seller data and private notes stay private. </source>
+      </trans-unit>
+      <trans-unit id="publicPhotoCatalogueMode" datatype="html">
+        <source> This collection uses Catalogue images. Your selection will be kept for when you switch to your photos. </source>
+      </trans-unit>
+      <trans-unit id="publicPhotoCollectionChanged" datatype="html">
+        <source>This model is now in another collection. Choose the photos again for that collection.</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoConflict" datatype="html">
+        <source>The model or its photos changed. Refresh the selection before saving.</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoCover" datatype="html">
+        <source>Public cover</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoCoverControl" datatype="html">
+        <source>Use photo <x id="PHOTO_INDEX" equiv-text="index"/> as the public cover</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoEmpty" datatype="html">
+        <source> Add a photo to choose it for your showcase. </source>
+      </trans-unit>
+      <trans-unit id="publicPhotoHelp" datatype="html">
+        <source> Choose individual photos and a cover. Your personal main photo is managed separately. </source>
+      </trans-unit>
+      <trans-unit id="publicPhotoHidden" datatype="html">
+        <source> Your selected photos will appear when your profile, collection and model are public. </source>
+      </trans-unit>
+      <trans-unit id="publicPhotoLoadError" datatype="html">
+        <source>Could not load the public photo selection.</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoLoading" datatype="html">
+        <source>Loading your photo selection…</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoSave" datatype="html">
+        <source>Save photo selection</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoSaveError" datatype="html">
+        <source>Could not save your selection. Your choices are still here.</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoSaved" datatype="html">
+        <source>Public photo selection saved.</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoSaving" datatype="html">
+        <source>Saving selection…</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoSelected" datatype="html">
+        <source>Show publicly</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoSelectedControl" datatype="html">
+        <source>Show photo <x id="PHOTO_INDEX" equiv-text="index"/> publicly</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoShowcaseSettings" datatype="html">
+        <source>Showcase settings</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoStoredCount" datatype="html">
+        <source> Photos selected for a future showcase: <x id="INTERPOLATION" equiv-text="{{ publicPhotoIds().length }}"/>. </source>
+      </trans-unit>
+      <trans-unit id="publicPhotoTitle" datatype="html">
+        <source>Photos in the public showcase</source>
+      </trans-unit>
+      <trans-unit id="publicPhotoVisibleCount" datatype="html">
+        <source> Photos visitors will see: <x id="INTERPOLATION" equiv-text="{{ publicPhotoIds().length }}"/>. </source>
+      </trans-unit>
+      <trans-unit id="showcaseApplyImmediately" datatype="html">
+        <source>Your choices will take effect when you save.</source>
+      </trans-unit>
+      <trans-unit id="showcaseCatalogueOnly" datatype="html">
+        <source>Catalogue illustrations</source>
+      </trans-unit>
+      <trans-unit id="showcaseCatalogueOnlyHelp" datatype="html">
+        <source>Show images from the Catalogue when available.</source>
+      </trans-unit>
+      <trans-unit id="showcaseChooseItems" datatype="html">
+        <source> Choose visible models </source>
+      </trans-unit>
+      <trans-unit id="showcaseChoosePhotos" datatype="html">
+        <source> Choose photos </source>
+      </trans-unit>
+      <trans-unit id="showcaseConflict" datatype="html">
+        <source>These settings changed elsewhere. Refresh them before saving your choice.</source>
+      </trans-unit>
+      <trans-unit id="showcaseImages" datatype="html">
+        <source>Images in the showcase</source>
+      </trans-unit>
+      <trans-unit id="showcaseIndependentItems" datatype="html">
+        <source> Items you marked public can still be opened individually. </source>
+      </trans-unit>
+      <trans-unit id="showcaseIndependentLinks" datatype="html">
+        <source> Active share links keep working until you revoke them. </source>
+      </trans-unit>
+      <trans-unit id="showcaseItemImpact" datatype="html">
+        <source>This showcase will show <x id="SHOWN" equiv-text="shown"/> <x id="SHOWN_NOUN" equiv-text="shownNoun"/>. It will leave <x id="HIDDEN" equiv-text="hidden"/> <x id="HIDDEN_NOUN" equiv-text="hiddenNoun"/> off the collection page.</source>
+      </trans-unit>
+      <trans-unit id="showcaseLoadError" datatype="html">
+        <source>Could not load the showcase settings.</source>
+      </trans-unit>
+      <trans-unit id="showcaseLoading" datatype="html">
+        <source>Loading showcase settings…</source>
+      </trans-unit>
+      <trans-unit id="showcaseManageLinks" datatype="html">
+        <source> Manage share links </source>
+      </trans-unit>
+      <trans-unit id="showcaseManageProfile" datatype="html">
+        <source>Manage your public profile</source>
+      </trans-unit>
+      <trans-unit id="showcaseNotVisible" datatype="html">
+        <source>Visitors cannot open this showcase right now.</source>
+      </trans-unit>
+      <trans-unit id="showcasePreview" datatype="html">
+        <source>View as a visitor</source>
+      </trans-unit>
+      <trans-unit id="showcaseRefresh" datatype="html">
+        <source>Refresh</source>
+      </trans-unit>
+      <trans-unit id="showcaseRefreshError" datatype="html">
+        <source>Settings saved. Refresh to see the latest showcase.</source>
+      </trans-unit>
+      <trans-unit id="showcaseSave" datatype="html">
+        <source>Save showcase settings</source>
+      </trans-unit>
+      <trans-unit id="showcaseSaveError" datatype="html">
+        <source>Could not save the showcase. Your choice is still here.</source>
+      </trans-unit>
+      <trans-unit id="showcaseSaved" datatype="html">
+        <source>Showcase settings saved.</source>
+      </trans-unit>
+      <trans-unit id="showcaseSavedWhileHidden" datatype="html">
+        <source> Your choices can be saved while the showcase is hidden. </source>
+      </trans-unit>
+      <trans-unit id="showcaseSaving" datatype="html">
+        <source>Saving settings…</source>
+      </trans-unit>
+      <trans-unit id="showcaseSelectModelForPhotos" datatype="html">
+        <source> Open a model below to choose its public photos. </source>
+      </trans-unit>
+      <trans-unit id="showcaseSelectModelForVisibility" datatype="html">
+        <source> Open a model below to change its visibility. </source>
+      </trans-unit>
+      <trans-unit id="showcaseSelectedPhotoCount" datatype="html">
+        <source> Models with photos selected for this showcase: <x id="INTERPOLATION" equiv-text="{{ current.selected_photo_item_count }}"/>. </source>
+      </trans-unit>
+      <trans-unit id="showcaseSelectedPhotos" datatype="html">
+        <source>My selected photos</source>
+      </trans-unit>
+      <trans-unit id="showcaseSelectedPhotosHelp" datatype="html">
+        <source>Show only the photos you choose. Other models use a Catalogue image when available.</source>
+      </trans-unit>
       <trans-unit id="verificationCompleteTitle" datatype="html">
         <source>Email confirmed</source>
       </trans-unit>

@@ -20,7 +20,7 @@ export interface PublicCatalogueIdentity {
   primary_image: CataloguePrimaryImage | null;
 }
 
-export interface PublicCollectionItem {
+export interface SafePublicCollectionItem {
   public_id: string;
   name: string;
   description: string | null;
@@ -39,6 +39,16 @@ export interface PublicCollectionItem {
   catalogue: PublicCatalogueIdentity | null;
 }
 
+export interface PublicSelectedPhoto {
+  url: string;
+  width: number;
+  height: number;
+}
+
+export interface PublicCollectionItem extends SafePublicCollectionItem {
+  selected_photo?: PublicSelectedPhoto | null;
+}
+
 export interface PublicCollectionPage {
   slug: string;
   name: string;
@@ -51,6 +61,7 @@ export interface PublicCollectionPage {
 }
 
 export interface PublicItem extends PublicCollectionItem {
+  selected_photos?: PublicSelectedPhoto[];
   owner: PublicOwnerSummary;
   collection: { slug: string; name: string } | null;
 }

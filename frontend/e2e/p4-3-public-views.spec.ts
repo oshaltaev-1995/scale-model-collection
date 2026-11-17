@@ -103,6 +103,23 @@ test('owner changes Collection visibility and opens the effective public preview
   await page.route('**/api/v1/collections/*/categories', (route) => route.fulfill(json([])));
   await page.route('**/api/v1/collections/*/characteristics', (route) => route.fulfill(json([])));
   let visibility = 'private';
+  await page.route(`**/api/v1/privacy/collections/${collectionId}/showcase`, (route) =>
+    route.fulfill(
+      json({
+        visibility,
+        effectively_public: visibility === 'public',
+        reason: visibility === 'public' ? 'public_eligible' : 'resource_private',
+        updated_at: visibility === 'public' ? '2026-09-18T10:01:00Z' : timestamp,
+        image_mode: 'catalogue_only',
+        slug: collection.slug,
+        profile_handle: owner.handle,
+        public_item_count: 1,
+        private_item_count: 0,
+        selected_photo_item_count: 0,
+        active_share_link_count: 0,
+      }),
+    ),
+  );
   await page.route(`**/api/v1/privacy/collections/${collectionId}`, async (route) => {
     if (route.request().method() === 'PUT') visibility = 'public';
     await route.fulfill(
@@ -135,7 +152,8 @@ test('owner changes Collection visibility and opens the effective public preview
   await page.getByText('Manage collections', { exact: true }).click();
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByLabel('Visibility', { exact: true }).selectOption('public');
-  const preview = page.getByRole('link', { name: 'View public page' });
+  await page.getByRole('button', { name: 'Save showcase settings' }).click();
+  const preview = page.getByRole('link', { name: 'View as a visitor' });
   await expect(preview).toBeVisible();
   await preview.click();
   await expect(page.getByRole('heading', { name: 'Display cabinet' })).toBeVisible();

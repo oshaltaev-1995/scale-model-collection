@@ -1,5 +1,15 @@
 <main class="public-page">
-  <app-saved-return-link />
+  @if (preview(); as collectionId) {
+    <a
+      class="preview-return"
+      routerLink="/collections"
+      [queryParams]="{ collection: collectionId, settings: 'showcase' }"
+      i18n="@@showcaseBackToSettings"
+      >Back to showcase settings</a
+    >
+  } @else {
+    <app-saved-return-link />
+  }
   @if (loading()) {
     <p class="state-card ui-surface" role="status" i18n="@@publicCollectionLoading">
       Loading public collection…
@@ -71,20 +81,14 @@
           <a
             class="item-card ui-surface"
             [routerLink]="['/u', current.owner.handle, 'items', item.public_id]"
+            [queryParams]="preview() ? { preview: preview(), page: current.page } : {}"
           >
             <div class="image-frame">
-              @if (image(item); as imageUrl) {
-                <img [src]="imageUrl" [alt]="imageAlt(item)" />
-              } @else {
-                <span
-                  class="placeholder"
-                  role="img"
-                  aria-label="No public image"
-                  i18n-aria-label="@@noPublicImage"
-                  i18n="@@noPublicImage"
-                  >No public image</span
-                >
-              }
+              <app-public-showcase-image
+                [photo]="item.selected_photo"
+                [catalogue]="item.catalogue?.primary_image"
+                [name]="item.name"
+              />
             </div>
             <div class="card-copy">
               <h2>{{ item.name }}</h2>
@@ -102,7 +106,7 @@
             [attr.aria-disabled]="current.page <= 1"
             [attr.tabindex]="current.page <= 1 ? -1 : null"
             [routerLink]="[]"
-            [queryParams]="{ page: current.page - 1 }"
+            [queryParams]="{ page: current.page - 1, preview: preview() }"
             i18n="@@previousPage"
             >Previous</a
           >
@@ -112,7 +116,7 @@
             [attr.aria-disabled]="current.page * current.page_size >= current.total"
             [attr.tabindex]="current.page * current.page_size >= current.total ? -1 : null"
             [routerLink]="[]"
-            [queryParams]="{ page: current.page + 1 }"
+            [queryParams]="{ page: current.page + 1, preview: preview() }"
             i18n="@@nextPage"
             >Next</a
           >

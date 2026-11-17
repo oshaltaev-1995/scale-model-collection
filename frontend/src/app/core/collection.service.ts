@@ -31,6 +31,27 @@ export interface VisibilityState {
   updated_at: string;
 }
 
+export type ShowcaseImageMode = 'catalogue_only' | 'selected_photos';
+
+export interface CollectionShowcaseState extends VisibilityState {
+  image_mode: ShowcaseImageMode;
+  slug: string;
+  profile_handle: string | null;
+  public_item_count: number;
+  private_item_count: number;
+  selected_photo_item_count: number;
+  active_share_link_count: number;
+}
+
+export interface ItemPublicPhotosState {
+  collection_id: string;
+  image_mode: ShowcaseImageMode;
+  effectively_public: boolean;
+  selected_media_ids: string[];
+  cover_media_id: string | null;
+  updated_at: string;
+}
+
 export interface CollectionSummary {
   id: string;
   name: string;
@@ -583,6 +604,48 @@ export class CollectionService {
       visibility,
       expected_updated_at: expectedUpdatedAt,
     });
+  }
+
+  getCollectionShowcase(collectionId: string): Observable<CollectionShowcaseState> {
+    return this.http.get<CollectionShowcaseState>(
+      `${this.apiBase}/privacy/collections/${collectionId}/showcase`,
+    );
+  }
+
+  setCollectionShowcase(
+    collectionId: string,
+    visibility: Visibility,
+    imageMode: ShowcaseImageMode,
+    expectedUpdatedAt: string,
+  ): Observable<VisibilityState> {
+    return this.http.put<VisibilityState>(`${this.apiBase}/privacy/collections/${collectionId}`, {
+      visibility,
+      image_mode: imageMode,
+      expected_updated_at: expectedUpdatedAt,
+    });
+  }
+
+  getItemPublicPhotos(itemId: string): Observable<ItemPublicPhotosState> {
+    return this.http.get<ItemPublicPhotosState>(
+      `${this.apiBase}/privacy/items/${itemId}/public-photos`,
+    );
+  }
+
+  setItemPublicPhotos(
+    itemId: string,
+    state: ItemPublicPhotosState,
+    selectedMediaIds: string[],
+    coverMediaId: string | null,
+  ): Observable<ItemPublicPhotosState> {
+    return this.http.put<ItemPublicPhotosState>(
+      `${this.apiBase}/privacy/items/${itemId}/public-photos`,
+      {
+        collection_id: state.collection_id,
+        selected_media_ids: selectedMediaIds,
+        cover_media_id: coverMediaId,
+        expected_updated_at: state.updated_at,
+      },
+    );
   }
 
   getItemVisibility(itemId: string): Observable<VisibilityState> {

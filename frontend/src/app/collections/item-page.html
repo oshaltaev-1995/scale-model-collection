@@ -1,7 +1,7 @@
 <section class="item-workspace" [attr.aria-busy]="loading() || saving()">
   <a
     [routerLink]="workspace.path('/collections')"
-    [queryParams]="collectionReturnQuery()"
+    [queryParams]="collectionListReturnQuery()"
     class="back"
     i18n="@@backCollections"
     >← Collections</a
@@ -175,6 +175,7 @@
                 <button
                   class="primary"
                   type="button"
+                  data-photo-manager-trigger
                   (click)="openPhotoManagement($event.currentTarget)"
                   i18n="@@addPhoto"
                 >
@@ -214,6 +215,7 @@
                 <button
                   class="prototype-add-photo"
                   type="button"
+                  data-photo-manager-trigger
                   (click)="openPhotoManagement($event.currentTarget)"
                   i18n="@@addPhotoOfYourModel"
                 >
@@ -271,6 +273,7 @@
               <button
                 class="hero-thumbnail hero-add-photo"
                 type="button"
+                data-photo-manager-trigger
                 (click)="openPhotoManagement($event.currentTarget)"
                 aria-label="Add or manage photos"
                 i18n-aria-label="@@addOrManagePhotos"
@@ -584,7 +587,11 @@
           }
         }
         @if (!workspace.demo && !current.deleted_at) {
-          <details class="visibility-control" (toggle)="loadItemSharingContext($event)">
+          <details
+            class="visibility-control"
+            [open]="visibilityDetailsOpen()"
+            (toggle)="loadItemSharingContext($event)"
+          >
             <summary id="item-visibility-heading" i18n="@@visibilityAndSharing">
               Visibility & sharing
             </summary>
@@ -599,9 +606,9 @@
                 <option value="private" i18n="@@visibilityPrivate">Private</option>
                 <option value="public" i18n="@@visibilityPublic">Public</option>
               </select>
-              <p i18n="@@itemVisibilityHelp">
-                Public pages use approved Catalogue imagery only. Your private photos, prices,
-                seller data, and notes stay private.
+              <p i18n="@@itemVisibilityShowcaseHelp">
+                A public model can appear with Catalogue images or photos you choose in a public
+                collection. Prices, seller data and private notes stay private.
               </p>
               @if (itemVisibilityReason()) {
                 <p class="operation-status" role="status">{{ itemVisibilityReason() }}</p>
@@ -2398,7 +2405,7 @@
             role="dialog"
             aria-modal="true"
             aria-labelledby="photo-management-title"
-            [attr.aria-busy]="mediaDialogBusy() || mediaLoading()"
+            [attr.aria-busy]="mediaDialogBusy() || mediaLoading() || publicPhotoLoading()"
           >
             <div class="dialog-heading">
               <h2 id="photo-management-title" i18n="@@managePhotos">Manage photos</h2>
@@ -2417,6 +2424,56 @@
             }
             @if (mediaMessage()) {
               <p class="operation-status media-feedback" role="status">{{ mediaMessage() }}</p>
+            }
+            @if (!current.archived_at) {
+              <div class="photo-showcase-heading">
+                <h3 i18n="@@publicPhotoTitle">Photos in the public showcase</h3>
+                @if (publicPhotoLoading() && !publicPhotoState()) {
+                  <p role="status" i18n="@@publicPhotoLoading">Loading your photo selection…</p>
+                } @else if (publicPhotoState(); as publicPhotos) {
+                  <p i18n="@@publicPhotoHelp">
+                    Choose individual photos and a cover. Your personal main photo is managed
+                    separately.
+                  </p>
+                  @if (!publicPhotos.effectively_public) {
+                    @if (publicPhotos.image_mode === 'catalogue_only') {
+                      <p i18n="@@publicPhotoCatalogueMode">
+                        This collection uses Catalogue images. Your selection will be kept for when
+                        you switch to your photos.
+                      </p>
+                    } @else {
+                      <p i18n="@@publicPhotoHidden">
+                        Your selected photos will appear when your profile, collection and model are
+                        public.
+                      </p>
+                    }
+                    <a
+                      [routerLink]="['/collections']"
+                      [queryParams]="{
+                        collection: publicPhotos.collection_id,
+                        settings: 'showcase',
+                      }"
+                      i18n="@@publicPhotoShowcaseSettings"
+                      >Showcase settings</a
+                    >
+                  }
+                }
+              </div>
+            }
+            @if (publicPhotoError()) {
+              <div class="operation-error media-feedback" role="alert">
+                <span>{{ publicPhotoError() }}</span>
+                @if (!publicPhotoState() || publicPhotoConflict()) {
+                  <button
+                    type="button"
+                    [disabled]="publicPhotoLoading()"
+                    (click)="refreshPublicPhotoSelection()"
+                    i18n="@@retry"
+                  >
+                    Retry
+                  </button>
+                }
+              </div>
             }
             @if (mediaLoadError()) {
               <div class="operation-error media-feedback" role="alert">
@@ -2454,10 +2511,16 @@
                 An item can have at most 10 active photos.
               </p>
             }
+            @if (!mediaLoading() && !mediaLoadError() && media().length === 0) {
+              <p class="operation-status" i18n="@@publicPhotoEmpty">
+                Add a photo to choose it for your showcase.
+              </p>
+            }
             <div class="manage-grid">
               @for (photo of media(); track photo.id) {
                 <article
                   class="manage-card"
+                  [class.publicly-selected]="publicPhotoIds().includes(photo.id)"
                   [attr.data-media-id]="photo.id"
                   [attr.aria-busy]="mediaRowPending(photo.id)"
                 >
@@ -2476,6 +2539,38 @@
                           {{ mediaStatusLabel(photo) }}
                         }
                       </div>
+                    }
+                  </div>
+                  <div class="manage-public-photo">
+                    @if (
+                      publicPhotoState() &&
+                      photo.processing_status === 'ready' &&
+                      !current.archived_at
+                    ) {
+                      <label>
+                        <input
+                          #publicCheckbox
+                          type="checkbox"
+                          [checked]="publicPhotoIds().includes(photo.id)"
+                          [disabled]="publicPhotoLoading() || mediaDialogBusy()"
+                          [attr.aria-label]="publicPhotoControlLabel(photo, 'selected')"
+                          (change)="togglePublicPhoto(photo, publicCheckbox.checked)"
+                        />
+                        <span i18n="@@publicPhotoSelected">Show publicly</span>
+                      </label>
+                      @if (publicPhotoIds().includes(photo.id)) {
+                        <label>
+                          <input
+                            type="radio"
+                            name="public-cover"
+                            [checked]="publicPhotoCover() === photo.id"
+                            [disabled]="publicPhotoLoading() || mediaDialogBusy()"
+                            [attr.aria-label]="publicPhotoControlLabel(photo, 'cover')"
+                            (change)="choosePublicPhotoCover(photo)"
+                          />
+                          <span i18n="@@publicPhotoCover">Public cover</span>
+                        </label>
+                      }
                     }
                   </div>
                   <label class="manage-photo-type">
@@ -2563,6 +2658,43 @@
                 </article>
               }
             </div>
+            @if (publicPhotoState(); as publicPhotos) {
+              @if (media().length > 0 && !current.archived_at) {
+                <div class="photo-showcase-actions">
+                  <div aria-live="polite">
+                    @if (publicPhotoStatus()) {
+                      <p class="operation-status">{{ publicPhotoStatus() }}</p>
+                    }
+                    @if (publicPhotos.effectively_public) {
+                      <p i18n="@@publicPhotoVisibleCount">
+                        Photos visitors will see: {{ publicPhotoIds().length }}.
+                      </p>
+                    } @else {
+                      <p i18n="@@publicPhotoStoredCount">
+                        Photos selected for a future showcase: {{ publicPhotoIds().length }}.
+                      </p>
+                    }
+                  </div>
+                  <button
+                    class="primary"
+                    type="button"
+                    (click)="savePublicPhotos()"
+                    [disabled]="
+                      !publicPhotoDirty() ||
+                      publicPhotoLoading() ||
+                      mediaDialogBusy() ||
+                      publicPhotoConflict()
+                    "
+                  >
+                    @if (publicPhotoPending()) {
+                      <span i18n="@@publicPhotoSaving">Saving selection…</span>
+                    } @else {
+                      <span i18n="@@publicPhotoSave">Save photo selection</span>
+                    }
+                  </button>
+                </div>
+              }
+            }
           </section>
         </div>
       }

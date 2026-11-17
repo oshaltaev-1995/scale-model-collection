@@ -344,6 +344,26 @@ function makeApi(
         updated_at: '2026-09-18T00:00:00Z',
       }),
     ),
+    getItemPublicPhotos: vi.fn(() =>
+      of({
+        collection_id: item.collection_id,
+        image_mode: 'selected_photos',
+        effectively_public: true,
+        selected_media_ids: ['media-a'],
+        cover_media_id: 'media-a',
+        updated_at: item.updated_at,
+      }),
+    ),
+    setItemPublicPhotos: vi.fn(() =>
+      of({
+        collection_id: item.collection_id,
+        image_mode: 'selected_photos',
+        effectively_public: true,
+        selected_media_ids: ['media-a', 'media-b'],
+        cover_media_id: 'media-b',
+        updated_at: item.updated_at,
+      }),
+    ),
     getItemVisibility: vi.fn(() =>
       of({
         visibility: 'private',
@@ -1017,6 +1037,51 @@ describe('ItemPage collector view and edit modes', () => {
     page.exchangeState.set(state('catalogue_item_unavailable'));
     expect(page.exchangeStatusHelper()).toContain('Catalogue record is unavailable');
     expect(page.exchangeStatusHelper()).not.toContain('catalogue_item_unavailable');
+  });
+
+  it('keeps photo choices and the public cover after a failed save, independently of primary', async () => {
+    const { fixture, api } = await render();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('[data-photo-manager-trigger]')!.click();
+    fixture.detectChanges();
+    const manager = root.querySelector<HTMLElement>('.photo-management')!;
+    const save = manager.querySelector<HTMLButtonElement>('.photo-showcase-actions .primary')!;
+    expect(save.disabled).toBe(true);
+
+    const unselected = manager.querySelector<HTMLInputElement>(
+      '[data-media-id="media-b"] input[type="checkbox"]',
+    )!;
+    expect(unselected.checked).toBe(false);
+    unselected.click();
+    fixture.detectChanges();
+    const cover = manager.querySelector<HTMLInputElement>(
+      '[data-media-id="media-b"] input[type="radio"]',
+    )!;
+    cover.click();
+    fixture.detectChanges();
+    expect(cover.checked).toBe(true);
+
+    api.setItemPublicPhotos.mockReturnValueOnce(
+      throwError(() => new HttpErrorResponse({ status: 503 })),
+    );
+    save.click();
+    fixture.detectChanges();
+    expect(manager.textContent).toContain('Your choices are still here.');
+    expect(unselected.checked).toBe(true);
+    expect(cover.checked).toBe(true);
+    expect(save.disabled).toBe(false);
+
+    save.click();
+    fixture.detectChanges();
+    expect(api.setItemPublicPhotos).toHaveBeenLastCalledWith(
+      'item-a',
+      expect.objectContaining({ collection_id: 'collection-a', cover_media_id: 'media-a' }),
+      ['media-a', 'media-b'],
+      'media-b',
+    );
+    expect(api.setPrimaryMedia).not.toHaveBeenCalled();
+    expect(manager.textContent).toContain('Public photo selection saved');
+    expect(manager.textContent).toContain('Photos visitors will see: 2');
   });
 
   it('changes Item visibility stale-safely and shows the effective public preview', async () => {
@@ -2488,9 +2553,9 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(fixture.nativeElement.querySelectorAll('.manage-card > .manage-preview')).toHaveLength(
       2,
     );
-    expect(fixture.nativeElement.querySelectorAll('.manage-preview + label select')).toHaveLength(
-      2,
-    );
+    expect(
+      fixture.nativeElement.querySelectorAll('.manage-card .manage-photo-type select'),
+    ).toHaveLength(2);
     expect(fixture.nativeElement.querySelectorAll('.media-actions + .manage-primary')).toHaveLength(
       2,
     );

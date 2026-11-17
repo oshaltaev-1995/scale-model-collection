@@ -32,6 +32,7 @@ import {
   HistoricalDate,
   AcquisitionRecord,
   ItemMedia,
+  ItemPublicPhotosState,
   MediaDerivative,
   OwnerDisplayImage,
   PackagingRecord,
@@ -246,6 +247,26 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly ownerProjectionError = signal(false);
   protected readonly mediaPrimaryPending = signal(false);
   protected readonly mediaReorderPending = signal(false);
+  protected readonly visibilityDetailsOpen = signal(false);
+  protected readonly publicPhotoState = signal<ItemPublicPhotosState | null>(null);
+  protected readonly publicPhotoIds = signal<string[]>([]);
+  protected readonly publicPhotoCover = signal<string | null>(null);
+  protected readonly publicPhotoLoading = signal(false);
+  protected readonly publicPhotoPending = signal(false);
+  protected readonly publicPhotoError = signal('');
+  protected readonly publicPhotoStatus = signal('');
+  protected readonly publicPhotoConflict = signal(false);
+  private publicPhotoLoadGeneration = 0;
+  protected readonly publicPhotoDirty = computed(() => {
+    const state = this.publicPhotoState();
+    const selected = this.publicPhotoIds();
+    return Boolean(
+      state &&
+      (state.cover_media_id !== this.publicPhotoCover() ||
+        state.selected_media_ids.length !== selected.length ||
+        state.selected_media_ids.some((id) => !selected.includes(id))),
+    );
+  });
   private readonly mediaPendingOperations = signal<Record<string, MediaOperation>>({});
   private readonly failedMediaImages = signal<Record<string, boolean>>({});
   private readonly failedOwnerImage = signal(false);
@@ -255,6 +276,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly mediaDialogBusy = computed(
     () =>
       this.uploading() ||
+      this.publicPhotoPending() ||
       this.mediaPrimaryPending() ||
       this.mediaReorderPending() ||
       this.mediaAnyRowPending(),
@@ -453,6 +475,14 @@ export class ItemPage implements OnInit, OnDestroy {
     return key ? { ...extra, returnContext: key } : extra;
   }
 
+  protected collectionListReturnQuery(): Record<string, string> {
+    const item = this.item();
+    const action = this.route.snapshot.queryParamMap.get('showcase');
+    return item && (action === 'visibility' || action === 'photos')
+      ? this.collectionReturnQuery({ collection: item.collection_id, settings: action })
+      : this.collectionReturnQuery();
+  }
+
   private loadRouteItem(id: string): void {
     const generation = ++this.itemEpisodeGeneration;
     this.routeItemId = id;
@@ -489,6 +519,19 @@ export class ItemPage implements OnInit, OnDestroy {
           this.loadSupportingRecords(item.id);
           this.loadTags(item.id);
           this.refreshMedia(item.id, true);
+          if (!this.workspace.demo && !item.deleted_at) {
+            const showcase = this.route.snapshot.queryParamMap.get('showcase');
+            if (showcase === 'visibility') {
+              this.visibilityDetailsOpen.set(true);
+              setTimeout(() => {
+                if (this.isCurrentEpisode(id, generation)) {
+                  this.document.getElementById('item-visibility-heading')?.focus();
+                }
+              });
+            } else if (showcase === 'photos' && !item.archived_at) {
+              this.openPhotoManagement(null);
+            }
+          }
         },
         error: () => {
           if (this.isCurrentEpisode(id, generation)) {
@@ -579,6 +622,16 @@ export class ItemPage implements OnInit, OnDestroy {
     this.packaging.set(null);
     this.packagingRecords.set([]);
     this.media.set([]);
+    this.visibilityDetailsOpen.set(false);
+    this.publicPhotoLoadGeneration += 1;
+    this.publicPhotoState.set(null);
+    this.publicPhotoIds.set([]);
+    this.publicPhotoCover.set(null);
+    this.publicPhotoLoading.set(false);
+    this.publicPhotoPending.set(false);
+    this.publicPhotoError.set('');
+    this.publicPhotoStatus.set('');
+    this.publicPhotoConflict.set(false);
     this.selectedMediaId.set('');
     this.photoViewerMediaId.set('');
     this.photoViewerOpenGeneration += 1;
@@ -909,6 +962,7 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected loadItemSharingContext(event: Event): void {
     const details = event.currentTarget as HTMLDetailsElement;
+    this.visibilityDetailsOpen.set(details.open);
     const current = this.item();
     if (!details.open || !current) return;
     if (!this.visibilityState()) this.loadItemVisibility(current.id);
@@ -1657,6 +1711,15 @@ export class ItemPage implements OnInit, OnDestroy {
         this.mediaLoading.set(false);
         this.mediaLoadError.set(false);
         this.media.set(rows);
+        const eligible = this.publicPhotoIds().filter((id) =>
+          rows.some((row) => row.id === id && row.processing_status === 'ready'),
+        );
+        if (eligible.length !== this.publicPhotoIds().length) {
+          this.publicPhotoIds.set(eligible);
+          if (!eligible.includes(this.publicPhotoCover() ?? '')) {
+            this.publicPhotoCover.set(eligible[0] ?? null);
+          }
+        }
         const projectionRequired = this.invalidateRemovedPersonalProjection(rows);
         this.refreshOwnerImageProjection(itemId, generation, projectionRequired);
         const current = this.selectedMediaId();
@@ -2394,6 +2457,12 @@ export class ItemPage implements OnInit, OnDestroy {
           if (!this.isCurrentEpisode(row.collection_item_id, generation)) return;
           const remaining = this.media().filter((candidate) => candidate.id !== row.id);
           this.media.set(remaining);
+          if (
+            this.publicPhotoIds().includes(row.id) ||
+            this.publicPhotoState()?.selected_media_ids.includes(row.id)
+          ) {
+            this.loadPublicPhotos({ keepDraft: this.publicPhotoDirty(), removedId: row.id });
+          }
           if (this.selectedMediaId() === row.id) {
             this.selectedMediaId.set(
               remaining.find((candidate) => candidate.processing_status === 'ready')?.id ?? '',
@@ -3227,10 +3296,11 @@ export class ItemPage implements OnInit, OnDestroy {
     this.dialogReturnFocus =
       trigger instanceof HTMLElement
         ? trigger
-        : document.activeElement instanceof HTMLElement
+        : trigger !== null && document.activeElement instanceof HTMLElement
           ? document.activeElement
           : null;
     this.photoManagement.set(true);
+    this.loadPublicPhotos({ keepDraft: this.publicPhotoDirty() });
   }
 
   protected closePhotoManagement(): void {
@@ -3242,8 +3312,159 @@ export class ItemPage implements OnInit, OnDestroy {
     const target = this.dialogReturnFocus;
     this.dialogReturnFocus = null;
     setTimeout(() => {
-      if (this.isCurrentEpisode(itemId, generation)) target?.focus();
+      if (this.isCurrentEpisode(itemId, generation)) {
+        (target?.isConnected && target !== this.document.body
+          ? target
+          : [...this.document.querySelectorAll<HTMLElement>('[data-photo-manager-trigger]')].find(
+              (control) => control.getClientRects().length && !control.hasAttribute('disabled'),
+            )
+        )?.focus();
+      }
     });
+  }
+
+  protected loadPublicPhotos({
+    keepDraft = false,
+    removedId,
+  }: { keepDraft?: boolean; removedId?: string } = {}): void {
+    const item = this.item();
+    if (
+      !item ||
+      this.workspace.demo ||
+      item.deleted_at ||
+      item.archived_at ||
+      !this.api.getItemPublicPhotos
+    )
+      return;
+    const generation = this.itemEpisodeGeneration;
+    const request = ++this.publicPhotoLoadGeneration;
+    const previousCollectionId = this.publicPhotoState()?.collection_id;
+    this.publicPhotoLoading.set(true);
+    this.publicPhotoError.set('');
+    this.api
+      .getItemPublicPhotos(item.id)
+      .pipe(
+        finalize(() => {
+          if (
+            this.isCurrentEpisode(item.id, generation) &&
+            request === this.publicPhotoLoadGeneration
+          )
+            this.publicPhotoLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (state) => {
+          if (
+            !this.isCurrentEpisode(item.id, generation) ||
+            request !== this.publicPhotoLoadGeneration
+          )
+            return;
+          this.publicPhotoConflict.set(false);
+          if (keepDraft && previousCollectionId === state.collection_id) {
+            this.publicPhotoState.set(state);
+            const eligible = this.publicPhotoIds().filter((id) => id !== removedId);
+            this.publicPhotoIds.set(eligible);
+            if (!eligible.includes(this.publicPhotoCover() ?? '')) {
+              this.publicPhotoCover.set(eligible[0] ?? null);
+            }
+          } else {
+            this.adoptPublicPhotoState(state);
+            if (keepDraft && previousCollectionId && previousCollectionId !== state.collection_id) {
+              this.publicPhotoError.set(
+                $localize`:@@publicPhotoCollectionChanged:This model is now in another collection. Choose the photos again for that collection.`,
+              );
+            }
+          }
+        },
+        error: () => {
+          if (
+            !this.isCurrentEpisode(item.id, generation) ||
+            request !== this.publicPhotoLoadGeneration
+          )
+            return;
+          this.publicPhotoError.set(
+            $localize`:@@publicPhotoLoadError:Could not load the public photo selection.`,
+          );
+        },
+      });
+  }
+
+  private adoptPublicPhotoState(state: ItemPublicPhotosState): void {
+    this.publicPhotoState.set(state);
+    this.publicPhotoIds.set(state.selected_media_ids);
+    this.publicPhotoCover.set(state.cover_media_id);
+  }
+
+  protected togglePublicPhoto(row: ItemMedia, checked: boolean): void {
+    if (row.processing_status !== 'ready' || this.publicPhotoPending()) return;
+    const ids = this.publicPhotoIds().filter((id) => id !== row.id);
+    if (checked) ids.push(row.id);
+    this.publicPhotoIds.set(ids);
+    if (!ids.includes(this.publicPhotoCover() ?? '')) this.publicPhotoCover.set(ids[0] ?? null);
+    this.publicPhotoStatus.set('');
+  }
+
+  protected choosePublicPhotoCover(row: ItemMedia): void {
+    if (this.publicPhotoPending() || !this.publicPhotoIds().includes(row.id)) return;
+    this.publicPhotoCover.set(row.id);
+    this.publicPhotoStatus.set('');
+  }
+
+  protected savePublicPhotos(): void {
+    const item = this.item();
+    const state = this.publicPhotoState();
+    if (
+      !item ||
+      !state ||
+      !this.publicPhotoDirty() ||
+      this.publicPhotoLoading() ||
+      this.mediaDialogBusy() ||
+      this.publicPhotoConflict()
+    )
+      return;
+    const generation = this.itemEpisodeGeneration;
+    this.publicPhotoPending.set(true);
+    this.publicPhotoError.set('');
+    this.publicPhotoStatus.set('');
+    this.api
+      .setItemPublicPhotos(item.id, state, this.publicPhotoIds(), this.publicPhotoCover())
+      .pipe(
+        finalize(() => {
+          if (this.isCurrentEpisode(item.id, generation)) this.publicPhotoPending.set(false);
+        }),
+      )
+      .subscribe({
+        next: (saved) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
+          this.adoptPublicPhotoState(saved);
+          this.publicPhotoStatus.set($localize`:@@publicPhotoSaved:Public photo selection saved.`);
+        },
+        error: (error: unknown) => {
+          if (!this.isCurrentEpisode(item.id, generation)) return;
+          const conflict =
+            error instanceof HttpErrorResponse && (error.status === 409 || error.status === 422);
+          this.publicPhotoConflict.set(conflict);
+          this.publicPhotoError.set(
+            conflict
+              ? $localize`:@@publicPhotoConflict:The model or its photos changed. Refresh the selection before saving.`
+              : $localize`:@@publicPhotoSaveError:Could not save your selection. Your choices are still here.`,
+          );
+        },
+      });
+  }
+
+  protected refreshPublicPhotoSelection(): void {
+    const item = this.item();
+    if (!item) return;
+    this.refreshMedia(item.id);
+    this.loadPublicPhotos({ keepDraft: this.publicPhotoDirty() });
+  }
+
+  protected publicPhotoControlLabel(row: ItemMedia, field: 'selected' | 'cover'): string {
+    const index = this.photoIndex(row);
+    return field === 'selected'
+      ? $localize`:@@publicPhotoSelectedControl:Show photo ${index}:PHOTO_INDEX: publicly`
+      : $localize`:@@publicPhotoCoverControl:Use photo ${index}:PHOTO_INDEX: as the public cover`;
   }
 
   @HostListener('document:keydown.escape')

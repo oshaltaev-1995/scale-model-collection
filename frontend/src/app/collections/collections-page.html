@@ -344,39 +344,15 @@
             </button>
           </div>
         </form>
-        <section class="visibility-control" aria-labelledby="collection-visibility-heading">
-          <h3 id="collection-visibility-heading" i18n="@@collectionVisibility">
-            Collection visibility
-          </h3>
-          @if (visibilityState(); as visibility) {
-            <label for="collection-visibility" i18n="@@visibilityLabel">Visibility</label>
-            <select
-              id="collection-visibility"
-              [ngModel]="visibility.visibility"
-              [disabled]="visibilityPending()"
-              (ngModelChange)="setCollectionVisibility($event)"
-            >
-              <option value="private" i18n="@@visibilityPrivate">Private</option>
-              <option value="public" i18n="@@visibilityPublic">Public</option>
-            </select>
-            <p i18n="@@collectionVisibilityHelp">
-              Public pages never include private photos, financial details, seller data, or private
-              notes.
-            </p>
-            @if (visibilityReason()) {
-              <p class="operation-status" role="status">{{ visibilityReason() }}</p>
-            }
-            @if (publicCollectionRoute(); as publicRoute) {
-              <a [routerLink]="publicRoute" i18n="@@viewPublicPage">View public page</a>
-            }
-          } @else {
-            <p class="operation-status" role="status" i18n="@@visibilityLoading">
-              Loading visibility…
-            </p>
-          }
-        </section>
+        <app-collection-showcase-settings
+          [collectionId]="selectedId()"
+          [archived]="!!selected()?.archived_at"
+          [activeCollectionLink]="!!shareState()?.active"
+          (chooseItems)="chooseShowcaseItems($event)"
+          (savedVisibility)="updateShowcaseVisibility(selectedId(), $event)"
+        />
         <section class="visibility-control" aria-labelledby="collection-share-heading">
-          <h3 id="collection-share-heading" i18n="@@shareLink">Share link</h3>
+          <h3 id="collection-share-heading" tabindex="-1" i18n="@@shareLink">Share link</h3>
           <p i18n="@@shareLinkDifference">
             A share link is unlisted bearer access. It does not make this collection public, and
             anyone with the link can view the safe read-only page until you revoke it.
@@ -1177,6 +1153,23 @@
         Loading items…
       </p>
     }
+    @if (selectedId() && showcaseItemAction(); as action) {
+      <div class="showcase-selection ui-surface" id="showcase-item-selection" tabindex="-1">
+        @if (action === 'photos') {
+          <p i18n="@@showcaseSelectModelForPhotos">
+            Open a model below to choose its public photos.
+          </p>
+        } @else {
+          <p i18n="@@showcaseSelectModelForVisibility">
+            Open a model below to change its visibility.
+          </p>
+        }
+        <button type="button" (click)="openShowcaseSettings()" i18n="@@showcaseBackToSettings">
+          Back to showcase settings
+        </button>
+      </div>
+    }
+
     @if (itemsError()) {
       <div class="alert" role="alert">
         <p>{{ itemsError() }}</p>
@@ -1261,7 +1254,7 @@
                   } @else {
                     <a
                       [routerLink]="workspace.link('/items', item.id)"
-                      [queryParams]="itemReturnQuery()"
+                      [queryParams]="itemReturnQuery(true)"
                       [attr.data-collection-item-link]="item.id"
                       (click)="rememberItemReturn(item.id)"
                       >{{ item.name }}</a
@@ -1400,7 +1393,7 @@
               } @else {
                 <a
                   [routerLink]="workspace.link('/items', item.id)"
-                  [queryParams]="itemReturnQuery()"
+                  [queryParams]="itemReturnQuery(true)"
                   [attr.data-collection-item-link]="item.id"
                   (click)="rememberItemReturn(item.id)"
                   >{{ item.name }}</a
@@ -1552,7 +1545,7 @@
                     <a
                       class="card-title"
                       [routerLink]="workspace.link('/items', item.id)"
-                      [queryParams]="itemReturnQuery()"
+                      [queryParams]="itemReturnQuery(true)"
                       [attr.data-collection-item-link]="item.id"
                       [title]="item.name"
                       (click)="rememberItemReturn(item.id)"

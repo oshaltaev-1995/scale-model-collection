@@ -320,18 +320,11 @@
                   [routerLink]="['/u', publicProfile.handle, 'items', item.public_id]"
                 >
                   <div class="image-frame">
-                    @if (item.catalogue?.primary_image; as image) {
-                      <img [src]="image.url" [alt]="image.alt_text" />
-                    } @else {
-                      <span
-                        class="placeholder"
-                        role="img"
-                        aria-label="No public image"
-                        i18n-aria-label="@@noPublicImage"
-                        i18n="@@noPublicImage"
-                        >No public image</span
-                      >
-                    }
+                    <app-public-showcase-image
+                      [photo]="item.selected_photo"
+                      [catalogue]="item.catalogue?.primary_image"
+                      [name]="item.name"
+                    />
                   </div>
                   <div class="card-copy">
                     <h3>{{ item.name }}</h3>

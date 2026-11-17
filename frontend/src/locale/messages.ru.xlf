@@ -34355,6 +34355,222 @@
         <source>Request a verification email</source>
         <target state="final">Запросить письмо для подтверждения</target>
       </trans-unit>
+      <trans-unit id="showcaseBackToSettings" datatype="html">
+        <source> Back to showcase settings </source>
+        <target state="final">Назад к настройкам витрины</target>
+      </trans-unit>
+      <trans-unit id="showcaseViewPhoto" datatype="html">
+        <source>View photo</source>
+        <target state="final">Посмотреть фото</target>
+      </trans-unit>
+      <trans-unit id="showcaseViewPhotoNumber" datatype="html">
+        <source>View photo <x id="INTERPOLATION" equiv-text="{{ position + 1 }}"/></source>
+        <target state="final">Посмотреть фото <x id="INTERPOLATION" equiv-text="{{ position + 1 }}"/></target>
+      </trans-unit>
+      <trans-unit id="privacyPolicyShowcasePhotos" datatype="html">
+        <source>Personal photos are visible only to you until you choose them for public display. In a public showcase, only selected processed photos can appear, and only while the collection, item and profile are public. Prices, purchase dates, seller details and private notes stay private. Access links never include these personal photos.</source>
+        <target state="final">Личные фотографии видны только вам, пока вы не выберете их для публичного показа. На витрине видны только выбранные обработанные снимки, пока коллекция, экземпляр и профиль публичны. Цены, даты покупок, сведения о продавцах и личные заметки остаются приватными. Ссылки доступа не открывают эти личные фотографии.</target>
+      </trans-unit>
+      <trans-unit id="collectionShowcase" datatype="html">
+        <source> Public showcase </source>
+        <target state="final">Публичная витрина</target>
+      </trans-unit>
+      <trans-unit id="itemVisibilityShowcaseHelp" datatype="html">
+        <source> A public model can appear with Catalogue images or photos you choose in a public collection. Prices, seller data and private notes stay private. </source>
+        <target state="final">Публичная модель может показываться с картинкой из каталога или с выбранными вами снимками в публичной коллекции. Цены, сведения о продавце и личные заметки остаются приватными.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoCatalogueMode" datatype="html">
+        <source> This collection uses Catalogue images. Your selection will be kept for when you switch to your photos. </source>
+        <target state="final">Коллекция использует картинки из каталога. Выбор сохранится, и снимки можно будет показать после переключения режима.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoCollectionChanged" datatype="html">
+        <source>This model is now in another collection. Choose the photos again for that collection.</source>
+        <target state="final">Модель теперь в другой коллекции. Выберите снимки заново для этой коллекции.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoConflict" datatype="html">
+        <source>The model or its photos changed. Refresh the selection before saving.</source>
+        <target state="final">Модель или её снимки изменились. Обновите выбор перед сохранением.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoCover" datatype="html">
+        <source>Public cover</source>
+        <target state="final">Публичная обложка</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoCoverControl" datatype="html">
+        <source>Use photo <x id="PHOTO_INDEX" equiv-text="index"/> as the public cover</source>
+        <target state="final">Сделать фото <x id="PHOTO_INDEX" equiv-text="index"/> публичной обложкой</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoEmpty" datatype="html">
+        <source> Add a photo to choose it for your showcase. </source>
+        <target state="final">Добавьте фото, чтобы выбрать его для витрины.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoHelp" datatype="html">
+        <source> Choose individual photos and a cover. Your personal main photo is managed separately. </source>
+        <target state="final">Выберите снимки и обложку. Главное фото личной коллекции настраивается отдельно.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoHidden" datatype="html">
+        <source> Your selected photos will appear when your profile, collection and model are public. </source>
+        <target state="final">Выбранные фото будут видны, когда профиль, коллекция и модель будут публичными.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoLoadError" datatype="html">
+        <source>Could not load the public photo selection.</source>
+        <target state="final">Не удалось загрузить выбор публичных фото.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoLoading" datatype="html">
+        <source>Loading your photo selection…</source>
+        <target state="final">Загружаем ваш выбор…</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoSave" datatype="html">
+        <source>Save photo selection</source>
+        <target state="final">Сохранить выбор фото</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoSaveError" datatype="html">
+        <source>Could not save your selection. Your choices are still here.</source>
+        <target state="final">Не удалось сохранить выбор. Ваши отметки остались на месте.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoSaved" datatype="html">
+        <source>Public photo selection saved.</source>
+        <target state="final">Выбор публичных фото сохранён.</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoSaving" datatype="html">
+        <source>Saving selection…</source>
+        <target state="final">Сохраняем выбор…</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoSelected" datatype="html">
+        <source>Show publicly</source>
+        <target state="final">Показывать публично</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoSelectedControl" datatype="html">
+        <source>Show photo <x id="PHOTO_INDEX" equiv-text="index"/> publicly</source>
+        <target state="final">Показывать публично фото <x id="PHOTO_INDEX" equiv-text="index"/></target>
+      </trans-unit>
+      <trans-unit id="publicPhotoShowcaseSettings" datatype="html">
+        <source>Showcase settings</source>
+        <target state="final">Настройки витрины</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoStoredCount" datatype="html">
+        <source> Photos selected for a future showcase: <x id="INTERPOLATION" equiv-text="{{ publicPhotoIds().length }}"/>. </source>
+        <target state="final">Выбрано снимков для будущего показа · <x id="INTERPOLATION" equiv-text="{{ publicPhotoIds().length }}"/></target>
+      </trans-unit>
+      <trans-unit id="publicPhotoTitle" datatype="html">
+        <source>Photos in the public showcase</source>
+        <target state="final">Фотографии на публичной витрине</target>
+      </trans-unit>
+      <trans-unit id="publicPhotoVisibleCount" datatype="html">
+        <source> Photos visitors will see: <x id="INTERPOLATION" equiv-text="{{ publicPhotoIds().length }}"/>. </source>
+        <target state="final">Снимков для показа · <x id="INTERPOLATION" equiv-text="{{ publicPhotoIds().length }}"/></target>
+      </trans-unit>
+      <trans-unit id="showcaseApplyImmediately" datatype="html">
+        <source>Your choices will take effect when you save.</source>
+        <target state="final">Изменения станут видны после сохранения.</target>
+      </trans-unit>
+      <trans-unit id="showcaseCatalogueOnly" datatype="html">
+        <source>Catalogue illustrations</source>
+        <target state="final">Каталожные иллюстрации</target>
+      </trans-unit>
+      <trans-unit id="showcaseCatalogueOnlyHelp" datatype="html">
+        <source>Show images from the Catalogue when available.</source>
+        <target state="final">Показывать картинки из каталога, если они есть.</target>
+      </trans-unit>
+      <trans-unit id="showcaseChooseItems" datatype="html">
+        <source> Choose visible models </source>
+        <target state="final">Выбрать видимые модели</target>
+      </trans-unit>
+      <trans-unit id="showcaseChoosePhotos" datatype="html">
+        <source> Choose photos </source>
+        <target state="final">Выбрать фотографии</target>
+      </trans-unit>
+      <trans-unit id="showcaseConflict" datatype="html">
+        <source>These settings changed elsewhere. Refresh them before saving your choice.</source>
+        <target state="final">Настройки изменились. Обновите их перед сохранением своего выбора.</target>
+      </trans-unit>
+      <trans-unit id="showcaseImages" datatype="html">
+        <source>Images in the showcase</source>
+        <target state="final">Изображения на витрине</target>
+      </trans-unit>
+      <trans-unit id="showcaseIndependentItems" datatype="html">
+        <source> Items you marked public can still be opened individually. </source>
+        <target state="final">Модели, отмеченные как публичные, по-прежнему можно открыть отдельно.</target>
+      </trans-unit>
+      <trans-unit id="showcaseIndependentLinks" datatype="html">
+        <source> Active share links keep working until you revoke them. </source>
+        <target state="final">Действующие ссылки доступа открываются, пока вы их не отзовёте.</target>
+      </trans-unit>
+      <trans-unit id="showcaseItemImpact" datatype="html">
+        <source>This showcase will show <x id="SHOWN" equiv-text="shown"/> <x id="SHOWN_NOUN" equiv-text="shownNoun"/>. It will leave <x id="HIDDEN" equiv-text="hidden"/> <x id="HIDDEN_NOUN" equiv-text="hiddenNoun"/> off the collection page.</source>
+        <target state="final">Витрина покажет <x id="SHOWN" equiv-text="shown"/> <x id="SHOWN_NOUN" equiv-text="shownNoun"/>. За пределами витрины — ещё <x id="HIDDEN" equiv-text="hidden"/> <x id="HIDDEN_NOUN" equiv-text="hiddenNoun"/>.</target>
+      </trans-unit>
+      <trans-unit id="showcaseLoadError" datatype="html">
+        <source>Could not load the showcase settings.</source>
+        <target state="final">Не удалось загрузить настройки витрины.</target>
+      </trans-unit>
+      <trans-unit id="showcaseLoading" datatype="html">
+        <source>Loading showcase settings…</source>
+        <target state="final">Загружаем настройки витрины…</target>
+      </trans-unit>
+      <trans-unit id="showcaseManageLinks" datatype="html">
+        <source> Manage share links </source>
+        <target state="final">Управлять ссылками доступа</target>
+      </trans-unit>
+      <trans-unit id="showcaseManageProfile" datatype="html">
+        <source>Manage your public profile</source>
+        <target state="final">Управлять публичным профилем</target>
+      </trans-unit>
+      <trans-unit id="showcaseNotVisible" datatype="html">
+        <source>Visitors cannot open this showcase right now.</source>
+        <target state="final">Сейчас витрина недоступна посетителям.</target>
+      </trans-unit>
+      <trans-unit id="showcasePreview" datatype="html">
+        <source>View as a visitor</source>
+        <target state="final">Посмотреть как посетитель</target>
+      </trans-unit>
+      <trans-unit id="showcaseRefresh" datatype="html">
+        <source>Refresh</source>
+        <target state="final">Обновить</target>
+      </trans-unit>
+      <trans-unit id="showcaseRefreshError" datatype="html">
+        <source>Settings saved. Refresh to see the latest showcase.</source>
+        <target state="final">Настройки сохранены. Обновите витрину, чтобы увидеть актуальное состояние.</target>
+      </trans-unit>
+      <trans-unit id="showcaseSave" datatype="html">
+        <source>Save showcase settings</source>
+        <target state="final">Сохранить настройки витрины</target>
+      </trans-unit>
+      <trans-unit id="showcaseSaveError" datatype="html">
+        <source>Could not save the showcase. Your choice is still here.</source>
+        <target state="final">Не удалось сохранить настройки витрины. Ваш выбор остался на месте.</target>
+      </trans-unit>
+      <trans-unit id="showcaseSaved" datatype="html">
+        <source>Showcase settings saved.</source>
+        <target state="final">Настройки витрины сохранены.</target>
+      </trans-unit>
+      <trans-unit id="showcaseSavedWhileHidden" datatype="html">
+        <source> Your choices can be saved while the showcase is hidden. </source>
+        <target state="final">Вы можете сохранить настройки, пока витрина закрыта.</target>
+      </trans-unit>
+      <trans-unit id="showcaseSaving" datatype="html">
+        <source>Saving settings…</source>
+        <target state="final">Сохраняем настройки…</target>
+      </trans-unit>
+      <trans-unit id="showcaseSelectModelForPhotos" datatype="html">
+        <source> Open a model below to choose its public photos. </source>
+        <target state="final">Откройте модель ниже, чтобы выбрать её публичные снимки.</target>
+      </trans-unit>
+      <trans-unit id="showcaseSelectModelForVisibility" datatype="html">
+        <source> Open a model below to change its visibility. </source>
+        <target state="final">Откройте модель ниже, чтобы изменить её видимость.</target>
+      </trans-unit>
+      <trans-unit id="showcaseSelectedPhotoCount" datatype="html">
+        <source> Models with photos selected for this showcase: <x id="INTERPOLATION" equiv-text="{{ current.selected_photo_item_count }}"/>. </source>
+        <target state="final">Моделей с выбранными фотографиями · <x id="INTERPOLATION" equiv-text="{{ current.selected_photo_item_count }}"/></target>
+      </trans-unit>
+      <trans-unit id="showcaseSelectedPhotos" datatype="html">
+        <source>My selected photos</source>
+        <target state="final">Мои выбранные фотографии</target>
+      </trans-unit>
+      <trans-unit id="showcaseSelectedPhotosHelp" datatype="html">
+        <source>Show only the photos you choose. Other models use a Catalogue image when available.</source>
+        <target state="final">Показывать выбранные вами снимки. Для остальных моделей использовать картинки из каталога, если они есть.</target>
+      </trans-unit>
       <trans-unit id="verificationCompleteTitle" datatype="html">
         <source>Email confirmed</source>
         <target state="final">Почта подтверждена</target>

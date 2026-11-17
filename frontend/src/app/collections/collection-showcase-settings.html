@@ -1,0 +1,156 @@
+<section class="showcase" aria-labelledby="collection-showcase-heading">
+  <h3 id="collection-showcase-heading" tabindex="-1" i18n="@@collectionShowcase">
+    Public showcase
+  </h3>
+  @if (loading() && !state()) {
+    <p role="status" i18n="@@showcaseLoading">Loading showcase settings…</p>
+  }
+  @if (state(); as current) {
+    <form (ngSubmit)="save()" [attr.aria-busy]="pending() || loading()">
+      <div class="visibility">
+        <label for="collection-visibility" i18n="@@visibilityLabel">Visibility</label>
+        <select
+          id="collection-visibility"
+          name="showcaseVisibility"
+          [ngModel]="visibility()"
+          (ngModelChange)="visibility.set($event)"
+          [disabled]="pending() || loading()"
+        >
+          <option value="private" i18n="@@visibilityPrivate">Private</option>
+          <option value="public" i18n="@@visibilityPublic">Public</option>
+        </select>
+      </div>
+      <fieldset [disabled]="pending() || loading()">
+        <legend i18n="@@showcaseImages">Images in the showcase</legend>
+        <label [class.selected]="imageMode() === 'catalogue_only'">
+          <input
+            type="radio"
+            name="showcaseImages"
+            value="catalogue_only"
+            [ngModel]="imageMode()"
+            (ngModelChange)="imageMode.set($event)"
+          />
+          <span
+            ><strong i18n="@@showcaseCatalogueOnly">Catalogue illustrations</strong>
+            <small i18n="@@showcaseCatalogueOnlyHelp"
+              >Show images from the Catalogue when available.</small
+            ></span
+          >
+        </label>
+        <label [class.selected]="imageMode() === 'selected_photos'">
+          <input
+            type="radio"
+            name="showcaseImages"
+            value="selected_photos"
+            [ngModel]="imageMode()"
+            (ngModelChange)="imageMode.set($event)"
+          />
+          <span
+            ><strong i18n="@@showcaseSelectedPhotos">My selected photos</strong>
+            <small i18n="@@showcaseSelectedPhotosHelp"
+              >Show only the photos you choose. Other models use a Catalogue image when
+              available.</small
+            ></span
+          >
+        </label>
+      </fieldset>
+      <div class="impact">
+        <p>{{ itemImpact(current) }}</p>
+        @if (imageMode() === 'selected_photos') {
+          <p i18n="@@showcaseSelectedPhotoCount">
+            Models with photos selected for this showcase: {{ current.selected_photo_item_count }}.
+          </p>
+        }
+        @if (!current.effectively_public) {
+          <p i18n="@@showcaseNotVisible">Visitors cannot open this showcase right now.</p>
+        }
+        @if (canShow()) {
+          @if (dirty()) {
+            <p i18n="@@showcaseApplyImmediately">Your choices will take effect when you save.</p>
+          }
+        } @else {
+          <p i18n="@@showcaseSavedWhileHidden">
+            Your choices can be saved while the showcase is hidden.
+          </p>
+          @if (!current.profile_handle) {
+            <a routerLink="/profile" i18n="@@showcaseManageProfile">Manage your public profile</a>
+          }
+        }
+        @if (
+          visibility() === 'private' &&
+          (current.public_item_count || current.active_share_link_count || activeCollectionLink())
+        ) {
+          @if (current.public_item_count && current.profile_handle) {
+            <p i18n="@@showcaseIndependentItems">
+              Items you marked public can still be opened individually.
+            </p>
+          }
+          @if (current.active_share_link_count || activeCollectionLink()) {
+            <p i18n="@@showcaseIndependentLinks">
+              Active share links keep working until you revoke them.
+            </p>
+            <a routerLink="/privacy" i18n="@@showcaseManageLinks">Manage share links</a>
+          }
+        }
+        <div class="links">
+          <button
+            class="text-action"
+            type="button"
+            (click)="chooseItems.emit('visibility')"
+            i18n="@@showcaseChooseItems"
+          >
+            Choose visible models
+          </button>
+          @if (current.image_mode === 'selected_photos') {
+            <button
+              class="text-action"
+              type="button"
+              (click)="chooseItems.emit('photos')"
+              i18n="@@showcaseChoosePhotos"
+            >
+              Choose photos
+            </button>
+          }
+        </div>
+      </div>
+      <div class="actions">
+        <button
+          class="primary"
+          type="submit"
+          [disabled]="!dirty() || pending() || loading() || conflict()"
+        >
+          @if (pending()) {
+            <span i18n="@@showcaseSaving">Saving settings…</span>
+          } @else {
+            <span i18n="@@showcaseSave">Save showcase settings</span>
+          }
+        </button>
+        @if (previewRoute(); as route) {
+          <a
+            class="button-link"
+            [routerLink]="route"
+            [queryParams]="{ preview: collectionId() }"
+            i18n="@@showcasePreview"
+            >View as a visitor</a
+          >
+        }
+      </div>
+    </form>
+  }
+  @if (status()) {
+    <p class="operation-status" role="status">{{ status() }}</p>
+  }
+  @if (error()) {
+    <div class="feedback" role="alert">
+      <p>{{ error() }}</p>
+      <button
+        type="button"
+        [disabled]="loading()"
+        (click)="load({ keepDraft: !!state() })"
+        i18n="@@showcaseRefresh"
+      >
+        Refresh
+      </button>
+    </div>
+  }
+</section>

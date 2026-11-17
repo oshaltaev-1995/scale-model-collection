@@ -1,0 +1,122 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.showcase {
+  border-block-start: 1px solid var(--smc-border);
+  display: grid;
+  gap: 0.8rem;
+  margin-block-start: 1.4rem;
+  padding-block-start: 1.15rem;
+}
+
+h3,
+p {
+  margin: 0;
+}
+
+form,
+fieldset,
+.impact,
+.feedback {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.visibility {
+  display: grid;
+  gap: 0.25rem;
+  justify-self: start;
+}
+.visibility select {
+  min-height: var(--ov-control-height);
+  min-width: 9rem;
+}
+
+fieldset {
+  border: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  font-weight: 750;
+  margin-block-end: 0.35rem;
+  padding: 0;
+}
+
+fieldset label {
+  align-items: start;
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: 0.65rem;
+  cursor: pointer;
+  display: flex;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.65rem;
+}
+
+fieldset label.selected {
+  border-color: var(--smc-accent);
+}
+fieldset label span {
+  display: grid;
+  gap: 0.2rem;
+  overflow-wrap: anywhere;
+}
+fieldset small {
+  color: var(--smc-muted);
+}
+fieldset input {
+  flex: none;
+  margin: 0.27rem 0 0;
+}
+
+.impact {
+  color: var(--smc-muted);
+  overflow-wrap: anywhere;
+}
+.links,
+.actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.links button {
+  min-height: var(--ov-control-height);
+}
+.actions > * {
+  min-height: var(--ov-control-height);
+  text-align: center;
+}
+.actions a {
+  align-items: center;
+  background: var(--smc-control-background);
+  border: 1px solid var(--smc-border-strong);
+  border-radius: var(--ov-radius-sm);
+  color: var(--smc-text);
+  display: inline-flex;
+  padding: 0.6rem 0.9rem;
+  text-decoration: none;
+}
+.actions a:hover {
+  background: var(--smc-control-hover);
+  border-color: var(--smc-brass);
+}
+.feedback {
+  color: var(--smc-danger);
+}
+.feedback button {
+  justify-self: start;
+}
+
+@media (max-width: 35rem) {
+  fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

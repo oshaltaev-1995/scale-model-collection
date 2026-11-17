@@ -27,7 +27,6 @@ import {
   SortDirection,
   TagResponse,
   Visibility,
-  VisibilityState,
   activeCollectionChoices,
   actualDefaultCollection,
 } from '../core/collection.service';
@@ -40,12 +39,12 @@ import {
 } from '../core/collection-return-context.service';
 import { OnboardingService } from '../core/onboarding.service';
 import { NavigationScrollService } from '../core/navigation-scroll.service';
-import { OwnerPublicProfile } from '../core/public-profile.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
+import { CollectionShowcaseSettings, ShowcaseItemAction } from './collection-showcase-settings';
 
 type NavigatorScope =
   { mode: 'selected'; collectionIds: string[] } | { mode: 'all'; collectionIds: [] };
@@ -54,6 +53,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 
 @Component({
   imports: [
+    CollectionShowcaseSettings,
     DialogFocusDirective,
     FormsModule,
     InfoDisclosure,
@@ -144,9 +144,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly filterError = signal('');
   protected readonly filterErrorField = signal('');
   protected readonly status = signal('');
-  protected readonly visibilityState = signal<VisibilityState | null>(null);
-  protected readonly visibilityPending = signal(false);
-  protected readonly ownProfile = signal<OwnerPublicProfile | null>(null);
+  protected readonly showcaseItemAction = signal<ShowcaseItemAction | null>(null);
+  private openingShowcase = false;
   protected readonly shareState = signal<ShareLinkState | null>(null);
   protected readonly sharePending = signal(false);
   protected readonly shareUrl = signal('');
@@ -397,6 +396,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     const queryParams = this.route.snapshot.queryParamMap;
     const hasCanonicalState = this.hasCanonicalState(queryParams);
     this.initialNavigatorStatePending = hasCanonicalState;
+    this.readShowcaseIntent(queryParams);
     const canonicalScope = hasCanonicalState ? this.applyCanonicalState(queryParams) : undefined;
     this.initializeReturnContext(hasCanonicalState);
     const requestedSection = queryParams.get('section');
@@ -437,6 +437,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     if (queryParamChanges) {
       this.routeQuerySubscription = queryParamChanges.pipe(skip(1)).subscribe((params) => {
         if (!this.hasCanonicalState(params)) return;
+        this.readShowcaseIntent(params);
         const targetScope = this.applyCanonicalState(params);
         if (this.invalidCanonicalScope) {
           const generation = this.beginScopeTransition();
@@ -449,7 +450,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
           return;
         }
         const signature = this.navigatorSignature(targetScope);
-        if (signature === this.canonicalQuerySignature && !this.scopeRecoveryRequired()) return;
+        if (signature === this.canonicalQuerySignature && !this.scopeRecoveryRequired()) {
+          this.openRequestedShowcase();
+          return;
+        }
         const generation = this.beginScopeTransition();
         this.cancelCollectionsRequest();
         this.canonicalQuerySignature = signature;
@@ -838,6 +842,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
     };
     if (targetScope.mode === 'selected')
       query['collection'] = [...targetScope.collectionIds].sort();
+    if (targetScope.mode === 'selected' && targetScope.collectionIds.length === 1) {
+      if (this.showSettings() || this.openingShowcase) query['settings'] = 'showcase';
+      else if (this.showcaseItemAction()) query['settings'] = this.showcaseItemAction()!;
+    }
     const optional: [string, string][] = [
       ['q', this.appliedSearch],
       ['condition', this.appliedFilterCondition],
@@ -1058,8 +1066,13 @@ export class CollectionsPage implements OnInit, OnDestroy {
     });
   }
 
-  protected itemReturnQuery(): Record<string, string> | null {
+  protected itemReturnQuery(includeShowcase = false): Record<string, string> | null {
     const key = this.returnContextKey();
+    const action =
+      includeShowcase && this.section() !== 'archive' ? this.showcaseItemAction() : null;
+    if (action && this.selectedId()) {
+      return { ...(key ? { returnContext: key } : {}), showcase: action };
+    }
     return key ? { returnContext: key } : null;
   }
 
@@ -1361,6 +1374,10 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.scopeMode.set(target.mode);
     this.scopeCollectionIds.set(collectionIds);
     const soleId = target.mode === 'selected' && collectionIds.length === 1 ? collectionIds[0] : '';
+    if (this.selectedId() && this.selectedId() !== soleId && !this.openingShowcase) {
+      this.showSettings.set(false);
+      if (updateUrl) this.showcaseItemAction.set(null);
+    }
     this.selectedId.set(soleId);
     this.shareState.set(null);
     this.shareUrl.set('');
@@ -1380,6 +1397,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
           ? currentTarget
           : (actualDefaultCollection(this.collections())?.id ?? ''),
     );
+    this.openRequestedShowcase();
     this.loadScopeMetadata(normalizedTarget, () => this.loadItems(), navigationGeneration);
     if (soleId) {
       this.definitionsRequest = this.api.listDefinitions(soleId).subscribe((rows) => {
@@ -1443,75 +1461,54 @@ export class CollectionsPage implements OnInit, OnDestroy {
     });
   }
 
-  private loadCollectionVisibility(collectionId: string): void {
+  protected updateShowcaseVisibility(collectionId: string, visibility: Visibility): void {
+    this.collections.update((rows) =>
+      rows.map((row) => (row.id === collectionId ? { ...row, visibility } : row)),
+    );
+  }
+
+  protected chooseShowcaseItems(action: ShowcaseItemAction): void {
+    if (!this.selectedId()) return;
+    this.showSettings.set(false);
+    this.showcaseItemAction.set(action);
+    if (this.section() === 'archive' || this.section() === 'deleted')
+      this.chooseSection('collection');
+    else this.syncNavigatorUrl();
+    this.focusShowcaseElement('showcase-item-selection');
+  }
+
+  private readShowcaseIntent(params: ParamMap): void {
     if (this.workspace.demo) return;
-    this.visibilityState.set(null);
-    this.api.getCollectionVisibility?.(collectionId).subscribe({
-      next: (state) => this.visibilityState.set(state),
-      error: () => this.error.set($localize`:@@visibilityLoadError:Could not load visibility.`),
+    const setting = params.get('settings');
+    this.openingShowcase = setting === 'showcase';
+    this.showcaseItemAction.set(setting === 'visibility' || setting === 'photos' ? setting : null);
+    if (!this.openingShowcase) this.showSettings.set(false);
+  }
+
+  private openRequestedShowcase(): void {
+    if (!this.openingShowcase || !this.selectedId() || this.workspace.demo) return;
+    this.openingShowcase = false;
+    this.openShowcaseSettings(true);
+  }
+
+  protected openShowcaseSettings(focus = true): void {
+    if (!this.selectedId() || this.workspace.demo) return;
+    this.resetCollectionDraft(this.selected());
+    this.showcaseItemAction.set(null);
+    this.showSettings.set(true);
+    this.loadCollectionShareState(this.selectedId());
+    this.syncNavigatorUrl(true);
+    if (focus) this.focusShowcaseElement('collection-showcase-heading');
+  }
+
+  private focusShowcaseElement(id: string): void {
+    const collectionId = this.selectedId();
+    // The target is inserted by the next render.
+    setTimeout(() => {
+      if (!this.destroyed && this.selectedId() === collectionId) {
+        document.getElementById(id)?.focus();
+      }
     });
-  }
-
-  protected setCollectionVisibility(visibility: Visibility): void {
-    const selected = this.selected();
-    const current = this.visibilityState();
-    if (
-      !selected ||
-      !current ||
-      !this.api.setCollectionVisibility ||
-      current.visibility === visibility ||
-      this.visibilityPending()
-    )
-      return;
-    if (
-      visibility === 'private' &&
-      !globalThis.confirm(
-        this.shareState()?.active
-          ? $localize`:@@collectionPrivateActiveLinkConfirm:This will hide the collection page. Public items inside it will remain public individually, and the active share link will keep working until you revoke it.`
-          : $localize`:@@collectionPrivateConfirm:This will hide the collection page. Public items inside it will remain public individually.`,
-      )
-    )
-      return;
-    this.visibilityPending.set(true);
-    this.error.set('');
-    this.api
-      .setCollectionVisibility(selected.id, visibility, current.updated_at)
-      .pipe(finalize(() => this.visibilityPending.set(false)))
-      .subscribe({
-        next: (state) => {
-          this.visibilityState.set(state);
-          this.collections.update((rows) =>
-            rows.map((row) => (row.id === selected.id ? { ...row, visibility } : row)),
-          );
-          this.status.set($localize`:@@visibilitySaved:Visibility saved.`);
-        },
-        error: () => {
-          this.error.set(
-            $localize`:@@visibilitySaveError:Could not save visibility. Reload and try again.`,
-          );
-          this.loadCollectionVisibility(selected.id);
-        },
-      });
-  }
-
-  protected publicCollectionRoute(): string[] | null {
-    const selected = this.selected();
-    const profile = this.ownProfile();
-    return selected && profile?.status === 'active' && this.visibilityState()?.effectively_public
-      ? ['/u', profile.handle, 'collections', selected.slug]
-      : null;
-  }
-
-  protected visibilityReason(): string {
-    const state = this.visibilityState();
-    if (!state || state.visibility !== 'public' || state.effectively_public) return '';
-    if (state.reason === 'profile_missing')
-      return $localize`:@@publicProfileRequired:Marked public, but unavailable until you create an active public profile.`;
-    if (state.reason === 'profile_inactive')
-      return $localize`:@@publicProfileInactiveReason:Marked public, but unavailable until your public profile is active.`;
-    if (state.reason === 'resource_archived')
-      return $localize`:@@publicResourceArchivedReason:Marked public, but archived content is unavailable publicly.`;
-    return $localize`:@@publicResourceUnavailableReason:Marked public, but currently unavailable.`;
   }
 
   protected chooseSection(
@@ -2456,27 +2453,20 @@ export class CollectionsPage implements OnInit, OnDestroy {
       this.cancelCollectionEdit();
       return;
     }
-    this.resetCollectionDraft(this.selected());
-    this.showSettings.set(true);
-    this.loadCollectionSharingContext(this.selectedId());
-  }
-
-  private loadCollectionSharingContext(collectionId: string): void {
-    this.loadCollectionVisibility(collectionId);
-    this.loadCollectionShareState(collectionId);
-    this.api.getOwnPublicProfile?.().subscribe({
-      next: (profile) => this.ownProfile.set(profile),
-      error: () => this.ownProfile.set(null),
-    });
+    this.openShowcaseSettings(false);
   }
 
   private loadCollectionShareState(collectionId: string): void {
     this.shareUrl.set('');
     this.shareError.set('');
     this.api.getShareLinkState?.('collections', collectionId).subscribe({
-      next: (state) => this.shareState.set(state),
-      error: () =>
-        this.shareError.set($localize`:@@shareStateLoadError:Could not load share-link state.`),
+      next: (state) => {
+        if (this.selectedId() === collectionId && !this.destroyed) this.shareState.set(state);
+      },
+      error: () => {
+        if (this.selectedId() === collectionId && !this.destroyed)
+          this.shareError.set($localize`:@@shareStateLoadError:Could not load share-link state.`);
+      },
     });
   }
 
@@ -2586,6 +2576,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected cancelCollectionEdit(): void {
     this.resetCollectionDraft(this.selected());
     this.showSettings.set(false);
+    this.syncNavigatorUrl(true);
   }
 
   private beginCollectionMutation(

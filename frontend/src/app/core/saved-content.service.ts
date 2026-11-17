@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
-import type { PublicCollectionItem, PublicOwnerSummary } from './public-collection.service';
+import type { SafePublicCollectionItem, PublicOwnerSummary } from './public-collection.service';
 import type { CommunityPost } from './community.service';
 
 export type SavedTargetKind = 'collection' | 'item';
@@ -30,7 +30,7 @@ export interface SavedCollectionSummary {
   public_item_count: number;
 }
 
-export interface SavedItemSummary extends PublicCollectionItem {
+export interface SavedItemSummary extends SafePublicCollectionItem {
   collection: { slug: string; name: string } | null;
 }
 

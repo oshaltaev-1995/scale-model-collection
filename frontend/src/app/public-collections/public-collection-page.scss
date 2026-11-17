@@ -8,6 +8,10 @@
   margin: 0 auto;
   padding: clamp(1rem, 4vw, 3rem);
 }
+.preview-return {
+  display: inline-block;
+  margin-bottom: var(--ov-space-3);
+}
 .public-header {
   display: flex;
   justify-content: space-between;
@@ -24,6 +28,7 @@ h1 {
 .owner,
 .description {
   max-width: 48rem;
+  overflow-wrap: anywhere;
   line-height: 1.6;
 }
 .owner {
@@ -82,14 +87,6 @@ h1 {
   overflow: hidden;
   background: var(--smc-surface-subtle);
 }
-.image-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.placeholder {
-  color: var(--smc-muted);
-}
 .card-copy {
   padding: 1rem;
 }
@@ -100,14 +97,6 @@ h1 {
 }
 .card-copy p {
   margin: 0.25rem 0;
-  color: var(--smc-muted);
-}
-.media-kind,
-.granularity {
-  font-size: 0.75rem;
-  font-weight: 750;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--smc-muted);
 }
 .state-card {

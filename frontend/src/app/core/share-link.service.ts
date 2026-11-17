@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
-import type { PublicCollectionItem, PublicOwnerSummary } from './public-collection.service';
+import type { SafePublicCollectionItem, PublicOwnerSummary } from './public-collection.service';
 
 export type ShareTarget = 'collections' | 'items';
 
@@ -19,7 +19,7 @@ export interface ShareLinkCreated extends ShareLinkState {
   share_path: string;
 }
 
-export type SharedItem = Omit<PublicCollectionItem, 'public_id'>;
+export type SharedItem = Omit<SafePublicCollectionItem, 'public_id'>;
 
 export interface SharedCollection {
   name: string;
